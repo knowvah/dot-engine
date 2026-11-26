@@ -8,6 +8,7 @@
 // invisible; real geometry / color / structure differences surface with a
 // classified diff at a stable path.
 
+import { readFileSync } from 'node:fs';
 import { describe, test, expect } from 'vitest';
 import { compareXdot, canonColor, canonFont } from './compare-xdot.js';
 
@@ -145,5 +146,89 @@ describe('compareXdot', () => {
     // Genuinely different faces stay distinct.
     expect(canonFont('Helvetica')).not.toBe(canonFont('Times-Roman'));
     expect(canonFont('Courier')).not.toBe(canonFont('Times,serif'));
+  });
+});
+
+// Native xdot prints a non-finite coordinate as `inf`, `-inf` or `nan`. The
+// comparator compares non-finite values exactly (#201): same kind passes,
+// anything else is a diff. NATIVE_1221 is the carried 16.1.2 oracle's own
+// `-Kosage -Txdot` output for corpus 1221, whose cluster_2 has
+// bb="inf,inf,nan,nan" (plans/issue-201-comparator-nonfinite/harness/regen.sh).
+describe('compareXdot: non-finite tokens', () => {
+  const NATIVE_1221 = readFileSync(
+    new URL('../../plans/issue-201-comparator-nonfinite/harness/out/1221.osage.xdot', import.meta.url),
+    'utf8',
+  );
+  const NATIVE_FRAME = 'p 4 inf inf inf nan nan nan nan inf ';
+  const NATIVE_BB = 'bb="inf,inf,nan,nan"';
+  const CLUSTER = 'cluster:cluster_2';
+  const FRAME_OP = `${CLUSTER}/_draw_/op[1].unfilled_polygon`;
+
+  /** NATIVE_1221 with the one occurrence of `from` replaced by `to`. */
+  function mutated(from: string, to: string): string {
+    expect(NATIVE_1221.split(from)).toHaveLength(2);
+    return NATIVE_1221.replace(from, to);
+  }
+
+  /** The fields of each diff the assertions pin. */
+  function rows(port: string, oracle: string): unknown[][] {
+    return compareXdot(port, oracle).diffs.map((d) => [
+      d.path, d.actual, d.expected, d.kind, d.delta,
+    ]);
+  }
+
+  test("native's 1221 xdot compares equal to itself", () => {
+    expect(compareXdot(NATIVE_1221, NATIVE_1221)).toEqual({ pass: true, diffs: [] });
+  });
+
+  test('a draw-op nan against a finite value is a numeric diff, in both directions', () => {
+    const finite = mutated(NATIVE_FRAME, 'p 4 inf inf inf 5 nan nan nan inf ');
+    expect(rows(finite, NATIVE_1221)).toEqual([[`${FRAME_OP}[3]`, '5', 'NaN', 'numeric', Infinity]]);
+    expect(rows(NATIVE_1221, finite)).toEqual([[`${FRAME_OP}[3]`, 'NaN', '5', 'numeric', Infinity]]);
+  });
+
+  test('a draw-op nan against inf is a numeric diff', () => {
+    const swapped = mutated(NATIVE_FRAME, 'p 4 inf inf inf inf nan nan nan inf ');
+    expect(rows(swapped, NATIVE_1221)).toEqual([
+      [`${FRAME_OP}[3]`, 'Infinity', 'NaN', 'numeric', Infinity],
+    ]);
+  });
+
+  test('draw-op infinities of opposite sign are a numeric diff', () => {
+    const flipped = mutated(NATIVE_FRAME, 'p 4 -inf inf inf nan nan nan nan inf ');
+    expect(rows(flipped, NATIVE_1221)).toEqual([
+      [`${FRAME_OP}[0]`, '-Infinity', 'Infinity', 'numeric', Infinity],
+    ]);
+  });
+
+  test('an emptied non-finite bb is a structural count diff', () => {
+    expect(rows(mutated(NATIVE_BB, 'bb=""'), NATIVE_1221)).toEqual([
+      [`${CLUSTER}/bb[count]`, '', 'inf,inf,nan,nan', 'structural', undefined],
+    ]);
+  });
+
+  test('bb nan against inf is a numeric diff on each coordinate', () => {
+    expect(rows(mutated(NATIVE_BB, 'bb="inf,inf,inf,inf"'), NATIVE_1221)).toEqual([
+      [`${CLUSTER}/bb[2]`, 'Infinity', 'NaN', 'numeric', Infinity],
+      [`${CLUSTER}/bb[3]`, 'Infinity', 'NaN', 'numeric', Infinity],
+    ]);
+  });
+
+  test('bb nan against a finite value is a numeric diff', () => {
+    expect(rows(mutated(NATIVE_BB, 'bb="inf,inf,nan,40"'), NATIVE_1221)).toEqual([
+      [`${CLUSTER}/bb[3]`, '40', 'NaN', 'numeric', Infinity],
+    ]);
+  });
+
+  test('a node pos of nan,nan equals itself and differs from inf,nan', () => {
+    const nanPos = ORACLE_AB.replace('pos="27,90"', 'pos="nan,nan"');
+    const infPos = ORACLE_AB.replace('pos="27,90"', 'pos="inf,nan"');
+    expect(compareXdot(nanPos, nanPos)).toEqual({ pass: true, diffs: [] });
+    expect(rows(infPos, nanPos)).toEqual([['node:a/pos[0]', 'Infinity', 'NaN', 'numeric', Infinity]]);
+  });
+
+  test('finite values next to non-finite ones keep the tolerance', () => {
+    const near = mutated('bb="0,0,58,40"\n\t\t];\n\t\t1', 'bb="0,0,58.004,40"\n\t\t];\n\t\t1');
+    expect(compareXdot(near, NATIVE_1221)).toEqual({ pass: true, diffs: [] });
   });
 });
