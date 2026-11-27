@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 # 2796 NS-inputs verification (T1, fix/2796-cluster-ranking)
 
+> 2026-11-26: the "port's x-aux graph is acyclic" finding below no longer
+> holds on the current tree; see `.agent-notes/issue-323.md` (the 2796 note).
+
 Method: env-gated `DUMP2796` dumps at `rank2` entry (per-call constraint
 graph: every GD_nlist node + out-edge with minlen/weight) and at
 `make_aux_edge` (creation-ordered, tagged with the constructing function),

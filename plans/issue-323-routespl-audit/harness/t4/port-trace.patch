@@ -1,0 +1,72 @@
+--- /dev/fd/63	2026-11-26 17:22:20
++++ rs323-t4-port/src/layout/dot/splines-flat.ts	2026-11-26 17:21:15
+@@ -350,6 +350,27 @@
+   if (swapEndsP(auxe) !== swapEndsP(orig)) swapEdgeSpline(orig);
+ }
+ 
++
++const T4 = (...a: unknown[]): void => { console.error('T4 ' + a.join(' ')); };
++const t4n = (x: number | undefined): string => String(x);
++// eslint-disable-next-line @typescript-eslint/no-explicit-any
++const t4port = (tag: string, pt: any): void => T4(tag, `p=(${t4n(pt.p.x)},${t4n(pt.p.y)}) theta=${t4n(pt.theta)} defined=${pt.defined ? 1 : 0} constrained=${pt.constrained ? 1 : 0} clip=${pt.clip ? 1 : 0} dyna=${pt.dyna ? 1 : 0} side=${pt.side ?? 0} order=${pt.order ?? 0}`);
++const t4node = (stage: string, n: Node): void => T4(stage, 'node', n.name, `rank=${n.info.rank} order=${n.info.order} coord=(${t4n(n.info.coord.x)},${t4n(n.info.coord.y)}) lw=${t4n(n.info.lw)} rw=${t4n(n.info.rw)} ht=${t4n(n.info.ht)}`);
++const t4edge = (stage: string, e: Edge): void => {
++  T4(stage, 'edge', `${e.tail.name}->${e.head.name}`, `type=${e.info.edge_type ?? 0} tree_index=${e.info.tree_index ?? 0} adjacent=${e.info.adjacent ?? 0} label=${e.info.label ? 1 : 0}`);
++  t4port('  tailport', e.info.tail_port); t4port('  headport', e.info.head_port);
++};
++const t4aux = (stage: string, auxg: Graph): void => {
++  for (let n: Node | undefined = auxg.info.nlist; n; n = n.info.next) t4node(stage, n);
++  const bb = auxg.info.bb;
++  T4(stage, `bb=(${t4n(bb?.ll.x)},${t4n(bb?.ll.y)},${t4n(bb?.ur.x)},${t4n(bb?.ur.y)}) flip=${auxg.info.flip ? 1 : 0} rankdir=${auxg.info.rankdir} ranksep=${auxg.info.ranksep} nodesep=${auxg.info.nodesep}`);
++};
++// eslint-disable-next-line @typescript-eslint/no-explicit-any
++const t4spl = (stage: string, e: Edge): void => {
++  const l = e.info.spl?.list;
++  if (!l) { T4(stage, 'spl', `${e.tail.name}->${e.head.name}`, 'NONE'); return; }
++  l.forEach((b, k) => T4(stage, 'spl', `${e.tail.name}->${e.head.name}`, `k=${k} sflag=${b.sflag ?? 0} eflag=${b.eflag ?? 0} sp=(${t4n(b.sp?.x)},${t4n(b.sp?.y)}) ep=(${t4n(b.ep?.x)},${t4n(b.ep?.y)}) n=${b.size}:`, b.list.slice(0, b.size).map(q => `(${t4n(q.x)},${t4n(q.y)})`).join(' ')));
++};
+ /**
+  * Route adjacent flat edges (with ports) via a rotated auxiliary layout, then
+  * transform the resulting splines back onto the original edges. Installs splines
+@@ -360,17 +381,31 @@
+  * @see lib/dotgen/dotsplines.c:make_flat_adj_edges (1211-1240)
+  */
+ export function makeFlatAdjEdges(g: Graph, edges: Edge[], cnt: number, et: number): number {
++  const lp = flatLeadPair(edges);
++  T4('GVC', `g.info.gvc=${g.info.gvc !== undefined} g.root.info.gvc=${g.root.info.gvc !== undefined} measurer(g)=${g.info.gvc?.textMeasurer !== undefined} measurer(root)=${g.root.info.gvc?.textMeasurer !== undefined}`);
++  T4('ENTRY', `g=${g.name} isroot=${g === g.root ? 1 : 0} flip=${g.info.flip ? 1 : 0} cnt=${cnt} et=${et} rankdir=${g.info.rankdir}`);
++  t4node('ENTRY', lp.tn); t4node('ENTRY', lp.hn);
++  for (let i = 0; i < cnt; i++) t4edge('ENTRY edges[i]', edges[i]);
+   const aux = buildFlatAux(g, edges, cnt);
+   // C setEdgeType(auxg, et); inlined (index.ts's setEdgeType would be an import cycle).
+   aux.auxg.info.flags = (aux.auxg.info.flags & ~0xf) | (et & 0xf);
+   dotInitNodeEdge(aux.auxg, AUX_INIT_SYMS);
++  T4('AUXGVC', `auxg.info.gvc=${aux.auxg.info.gvc !== undefined} measurer=${aux.auxg.root.info.gvc?.textMeasurer !== undefined} auxt.lw=${aux.auxt.info.lw} auxt.ht=${aux.auxt.info.ht}`);
+   const rc = runAuxPipeline(aux.auxg);
+   if (rc !== 0) return rc;
++  t4aux('AFTER_POSITION', aux.auxg);
++  for (const ae of aux.auxg.edges) t4edge('AUXEDGE', ae);
+   repositionFlatAux(g, edges, aux);
++  t4aux('AFTER_REPOSITION', aux.auxg);
+   const splinesRc = runAuxSplines(aux.auxg);
+   if (splinesRc !== 0) return splinesRc;
++  t4aux('AFTER_SPLINES', aux.auxg);
++  for (const ae of aux.auxg.edges) t4spl('AUX_PRE_POST', ae);
+   gvPostprocess(aux.auxg);
++  t4aux('AFTER_POSTPROCESS', aux.auxg);
++  for (const ae of aux.auxg.edges) t4spl('AUX_POST', ae);
+   copyFlatSplines(g, edges, aux);
++  for (let i = 0; i < cnt; i++) t4spl('COPIED', toNormalEdge(edges[i]));
+   cleanupCloneGraph(aux.auxg);
+   return 0;
+ }
+--- /dev/fd/63	2026-11-26 17:22:20
++++ rs323-t4-port/src/layout/dot/pack-components.ts	2026-11-26 17:21:50
+@@ -197,6 +197,7 @@
+   sg.info.rankdir = root.info.rankdir;
+   sg.info.flip = root.info.flip;
+   sg.info.concentrate = root.info.concentrate;
++  if (process.env.T4_GVC) sg.info.gvc = root.info.gvc; // SCRATCH counterfactual
+ }
+ 
+ // ---------------------------------------------------------------------------

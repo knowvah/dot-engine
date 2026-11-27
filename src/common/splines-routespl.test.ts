@@ -52,7 +52,9 @@ function channelPath(dx: number): Path {
   end.p = { x: END.x + dx, y: END.y };
   end.theta = END.theta;
   end.constrained = true;
-  return { start, end, nbox: boxes.length, boxes, data: null };
+  // routesplines_ needs the NORMAL edge beginpath stores in P->data.
+  const data = { tail: { name: '5' }, head: { name: '8' }, info: { edge_type: 0 } };
+  return { start, end, nbox: boxes.length, boxes, data };
 }
 
 /** Shift that re-bases the recorded constants into C's routing frame. */

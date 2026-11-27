@@ -1,0 +1,1 @@
+digraph { splines=curved; a -> b [label=x, headlabel=h, taillabel=t]; a -> b [headlabel=h2]; b -> c [labelangle=30, headlabel=q, taillabel=r]; c -> a }

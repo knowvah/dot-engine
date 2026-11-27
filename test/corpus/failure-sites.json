@@ -1126,7 +1126,7 @@
         "message": "in checkpath, all bounding boxes are below threshold\\n"
       },
       "port": {
-        "file": "src/common/splines-routespl.ts",
+        "file": "src/common/splines-routespl-check.ts",
         "symbol": "checkPath",
         "behaviour": "agerr"
       },
@@ -1145,7 +1145,7 @@
         "message": "in checkpath, box 0 has LL coord > UR coord\\n"
       },
       "port": {
-        "file": "src/common/splines-routespl.ts",
+        "file": "src/common/splines-routespl-check.ts",
         "symbol": "checkPath",
         "behaviour": "agerr"
       },
@@ -1164,7 +1164,7 @@
         "message": "in checkpath, box %"
       },
       "port": {
-        "file": "src/common/splines-routespl.ts",
+        "file": "src/common/splines-routespl-check.ts",
         "symbol": "checkPath",
         "behaviour": "agerr"
       },
@@ -1183,9 +1183,9 @@
         "message": "in routesplines, cannot find NORMAL edge\\n"
       },
       "port": {
-        "file": "src/layout/dot/edge-route-poly.ts",
-        "symbol": "fwdDirs",
-        "behaviour": "renders"
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "illegalPrevNext",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
@@ -1202,9 +1202,9 @@
         "message": "in routesplines, illegal values of prev %d and next %d, "
       },
       "port": {
-        "file": "src/layout/dot/edge-route-poly.ts",
-        "symbol": "fwdDirs",
-        "behaviour": "renders"
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "illegalPrevNext",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
@@ -1221,9 +1221,9 @@
         "message": "in routesplines, illegal values of prev %d and next %d, "
       },
       "port": {
-        "file": "src/layout/dot/edge-route-poly.ts",
-        "symbol": "fwdDirs",
-        "behaviour": "renders"
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "illegalPrevNext",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
@@ -1240,9 +1240,9 @@
         "message": "in routesplines, edge is a loop at %s\\n"
       },
       "port": {
-        "file": "src/layout/dot/edge-route-poly.ts",
-        "symbol": "fwdDirs",
-        "behaviour": "renders"
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "illegalPrevNext",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
@@ -1259,9 +1259,9 @@
         "message": "in routesplines, Pshortestpath failed\\n"
       },
       "port": {
-        "file": "src/layout/dot/edge-route-poly.ts",
-        "symbol": "fwdDirs",
-        "behaviour": "renders"
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "illegalPrevNext",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
@@ -1278,9 +1278,9 @@
         "message": "in routesplines, Proutespline failed\\n"
       },
       "port": {
-        "file": "src/layout/dot/edge-route-poly.ts",
-        "symbol": "fwdDirs",
-        "behaviour": "renders"
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "illegalPrevNext",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
@@ -1297,9 +1297,9 @@
         "message": "cannot allocate ps\\n"
       },
       "port": {
-        "file": "src/layout/dot/edge-route-poly.ts",
-        "symbol": "fwdDirs",
-        "behaviour": "renders"
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "illegalPrevNext",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
@@ -5345,11 +5345,50 @@
       "note": ""
     },
     {
+      "id": "port#src/common/splines-routespl.ts#boxesToPolygon#1",
+      "c": null,
+      "port": {
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "boxesToPolygon",
+        "behaviour": "agerr"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
       "id": "port#src/common/splines-routespl.ts#routeSplinesInternal#1",
       "c": null,
       "port": {
         "file": "src/common/splines-routespl.ts",
         "symbol": "routeSplinesInternal",
+        "behaviour": "agerr"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
+      "id": "port#src/common/splines-routespl.ts#routeSplinesInternal#2",
+      "c": null,
+      "port": {
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "routeSplinesInternal",
+        "behaviour": "agerr"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
+      "id": "port#src/common/splines-routespl.ts#routeThroughPolygon#1",
+      "c": null,
+      "port": {
+        "file": "src/common/splines-routespl.ts",
+        "symbol": "routeThroughPolygon",
         "behaviour": "agerr"
       },
       "class": "port-only",

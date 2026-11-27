@@ -1,0 +1,1 @@
+digraph { splines=line; node [shape=record]; a [label="<x>x|<y>y"]; b [label="<p>p|<q>q"]; a:x -> b:p; a:x -> b:p; a:y -> b:q; b:q -> a:y; a -> c }

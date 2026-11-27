@@ -1,0 +1,1 @@
+digraph { splines=curved; b -> a; a -> b; a -> b; b -> a }

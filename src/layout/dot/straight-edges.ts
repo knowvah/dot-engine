@@ -12,8 +12,17 @@
  * mirrors `makePortLabels` (`splines.c:1205-1220,1307-1309`): a no-op unless
  * `labelangle`/`labeldistance` is declared.
  *
- * @see lib/common/routespl.c:773-1042
- * @see lib/dotgen/dotsplines.c:381-387 (curved dispatch)
+ * C's `nodes_delete` (the `LIST` destructor of a cycle) frees memory only and
+ * has no port: cycles here are arrays the collector reclaims.
+ *
+ * Arithmetic follows the oracle's object code (libgvc 16.1.2, arm64, clang
+ * `-ffp-contract=on`), not the source text read left to right: `DIST` fuses
+ * `dx*dx + dy*dy`, `bend` fuses `midpt - v / magV * r`, and `hypot` is the
+ * host libm's ({@link libmHypot}).
+ *
+ * @see lib/common/routespl.c:makeStraightEdges
+ * @see lib/common/routespl.c:nodes_delete (not needed: memory)
+ * @see lib/dotgen/dotsplines.c:dot_splines_ (curved dispatch)
  */
 
 import type { Graph } from '../../model/graph.js';
@@ -21,11 +30,12 @@ import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import type { Point } from '../../model/geom.js';
 import type { SplineInfo } from '../../common/types.js';
-import { clipAndInstall } from '../../common/splines-clip.js';
+import { clipAndInstall, dist } from '../../common/splines-clip.js';
 import { makePolyline } from '../../pathplan/route.js';
 import { approxEqPt } from '../../common/splines-geom.js';
 import { MILLIPOINT } from '../../common/splines-constants.js';
-import { dist } from '../../common/arrows-geometry.js';
+import { fms } from '../../common/fma.js';
+import { libmHypot } from '../../common/libm-hypot.js';
 import { midPointf } from './compound-geom.js';
 import { placePortlabel, updateBB } from './splines-label.js';
 import { dotRoot } from './mincross-utils.js';
@@ -45,12 +55,12 @@ function addPointf(a: Point, b: Point): Point {
 
 // ---------------------------------------------------------------------------
 // Cycle centroid (curved bend target)
-// @see lib/common/routespl.c:773-931
+// @see lib/common/routespl.c:get_cycle_centroid
 // ---------------------------------------------------------------------------
 
 /**
  * Centroid of the graph bounding box — the fallback bend target.
- * @see lib/common/routespl.c:773-780 (get_centroid)
+ * @see lib/common/routespl.c:get_centroid
  */
 function getCentroid(g: Graph): Point {
   const bb = g.info.bb;
@@ -62,7 +72,7 @@ function getCentroid(g: Graph): Point {
 
 /**
  * True iff the directed edge (tail→head) appears as a consecutive pair in the
- * cyclic node list. @see lib/common/routespl.c:793-809 (cycle_contains_edge)
+ * cyclic node list. @see lib/common/routespl.c:cycle_contains_edge
  */
 function cycleContainsEdge(cycle: Node[], edge: Edge): boolean {
   const start = edge.tail;
@@ -78,7 +88,7 @@ function cycleContainsEdge(cycle: Node[], edge: Edge): boolean {
 
 /**
  * True iff `cycle` is not a permutation of an already-recorded cycle of equal
- * length. @see lib/common/routespl.c:811-837 (is_cycle_unique)
+ * length. @see lib/common/routespl.c:is_cycle_unique
  */
 function isCycleUnique(cycles: Node[][], cycle: Node[]): boolean {
   const cycleLen = cycle.length;
@@ -100,11 +110,11 @@ function isCycleUnique(cycles: Node[][], cycle: Node[]): boolean {
 /**
  * Depth-first walk collecting unique simple cycles back to `end`.
  *
- * NOTE: C iterates `agfstout(g, search)`; this uses `outEdges(g)` (same
- * adjacency). For cycles of length ≥ 3 the routing graph may carry virtual
- * chain nodes; no curved fixture exercises a ≥3 cycle (all hit `getCentroid`),
- * so that path is ported for fidelity but untested here.
- * @see lib/common/routespl.c:839-862 (dfs)
+ * C iterates `agfstout(g, search)`; `outEdges(g)` is the same list in the same
+ * order (head sequence, then edge sequence), and that order decides which of
+ * two equally short cycles is recorded first. Only the graph's own nodes and
+ * edges are walked, as in C: dot's virtual nodes and edges are not in `g`.
+ * @see lib/common/routespl.c:dfs
  */
 function dfs(g: Graph, search: Node, visited: Node[], end: Node, cycles: Node[][]): void {
   if (visited.includes(search)) {
@@ -124,7 +134,11 @@ function dfs(g: Graph, search: Node, visited: Node[], end: Node, cycles: Node[][
   }
 }
 
-/** @see lib/common/routespl.c:864-882 (find_all_cycles) */
+/**
+ * One walk per node in `agfstnode` order, each from an empty `visited` list.
+ * C's `alloced_cycles` keeps those lists only to free them.
+ * @see lib/common/routespl.c:find_all_cycles
+ */
 function findAllCycles(g: Graph): Node[][] {
   const cycles: Node[][] = [];
   for (const n of nodesInSeq(g)) {
@@ -135,7 +149,8 @@ function findAllCycles(g: Graph): Node[][] {
 
 /**
  * Shortest recorded cycle (of length ≥ `minSize`) that contains `edge`.
- * @see lib/common/routespl.c:884-902 (find_shortest_cycle_with_edge)
+ * The first one found wins a tie (`>` on the length, in recording order).
+ * @see lib/common/routespl.c:find_shortest_cycle_with_edge
  */
 function findShortestCycleWithEdge(cycles: Node[][], edge: Edge, minSize: number): Node[] | null {
   let shortest: Node[] | null = null;
@@ -153,7 +168,7 @@ function findShortestCycleWithEdge(cycles: Node[][], edge: Edge, minSize: number
 
 /**
  * Center of the shortest cycle (length ≥ 3) containing `edge`, else the graph
- * bbox centroid. @see lib/common/routespl.c:904-931 (get_cycle_centroid)
+ * bbox centroid. @see lib/common/routespl.c:get_cycle_centroid
  */
 function getCycleCentroid(g: Graph, edge: Edge): Point {
   const cycles = findAllCycles(g);
@@ -174,22 +189,30 @@ function getCycleCentroid(g: Graph, edge: Edge): Point {
 }
 
 // ---------------------------------------------------------------------------
-// bend — pull the two interior control points toward the centroid
-// @see lib/common/routespl.c:937-951
+// bend — push the two interior control points away from the centroid
+// @see lib/common/routespl.c:bend
 // ---------------------------------------------------------------------------
 
-/** @see lib/common/routespl.c:937-951 (bend) */
+/**
+ * The oracle computes `a` as one fused multiply-subtract per coordinate
+ * (`fneg v; fdiv v, magV; fmla midpt, q, r`), `DIST` as
+ * `sqrt(fma(dx, dx, dy * dy))` and `magV` with libm `hypot`; the residue shows
+ * where a control coordinate cancels to zero.
+ * @see lib/common/routespl.c:bend
+ */
 function bend(spl: Point[], centroid: Point): void {
   const midpt = midPointf(spl[0], spl[3]);
   const distVal = dist(spl[3], spl[0]); // DIST(spl[3], spl[0])
   const r = distVal / 5.0;
   const vX = centroid.x - midpt.x;
   const vY = centroid.y - midpt.y;
-  const magV = Math.hypot(vX, vY);
+  const magV = libmHypot(vX, vY);
   // avoid out of range division results
-  if (fdivOverflow(vX, magV) === null || fdivOverflow(vY, magV) === null) return;
-  const ax = midpt.x - (vX / magV) * r; // + would be closest point
-  const ay = midpt.y - (vY / magV) * r;
+  const qX = fdivOverflow(vX, magV);
+  const qY = fdivOverflow(vY, magV);
+  if (qX === null || qY === null) return;
+  const ax = fms(qX, r, midpt.x); // + would be closest point
+  const ay = fms(qY, r, midpt.y);
   // this can be improved
   spl[1].x = spl[2].x = ax;
   spl[1].y = spl[2].y = ay;
@@ -230,7 +253,7 @@ export function addEdgeLabels(e: Edge): void {
 
 // ---------------------------------------------------------------------------
 // makeStraightEdges
-// @see lib/common/routespl.c:975-1042
+// @see lib/common/routespl.c:makeStraightEdges
 // ---------------------------------------------------------------------------
 
 /** GD_nodesep of the root graph. @see lib/common/macros.h:GD_nodesep */
@@ -241,7 +264,11 @@ function nodesepRoot(g: Graph): number {
 /**
  * Spread the two interior control points symmetrically along the perpendicular
  * to the tail→head line and return the per-edge increment `del`. Mutates
- * `dumb[1]`/`dumb[2]` in place. @see lib/common/routespl.c:993-1015
+ * `dumb[1]`/`dumb[2]` in place. `l_perp` is libm `hypot`, exact on Pythagorean
+ * pairs where `Math.hypot` is one ulp off. (The oracle also fuses
+ * `APPROXEQPT`'s `DIST2`; {@link approxEqPt} does not, which differs only for
+ * a squared distance within an ulp of `SQR(MILLIPOINT)`: no input found.)
+ * @see lib/common/routespl.c:makeStraightEdges (the multi-edge spread)
  */
 function spreadControlPoints(dumb: Point[], eCnt: number, g: Graph): Point {
   if (approxEqPt(dumb[0], dumb[3], MILLIPOINT)) {
@@ -254,7 +281,7 @@ function spreadControlPoints(dumb: Point[], eCnt: number, g: Graph): Point {
     x: dumb[0].y - dumb[3].y,
     y: dumb[3].x - dumb[0].x,
   };
-  const lPerp = Math.hypot(perp.x, perp.y);
+  const lPerp = libmHypot(perp.x, perp.y);
   const xstep = Math.trunc(nodesepRoot(g)); // int xstep = GD_nodesep(g->root)
   const dx = Math.trunc((xstep * (eCnt - 1)) / 2); // integer arithmetic
   dumb[1].x = dumb[0].x + (dx * perp.x) / lPerp;
@@ -270,7 +297,7 @@ function spreadControlPoints(dumb: Point[], eCnt: number, g: Graph): Point {
 /**
  * Orient the shared control points for one edge in the group: forward order if
  * its head matches the group head, reversed otherwise.
- * @see lib/common/routespl.c:1019-1028
+ * @see lib/common/routespl.c:makeStraightEdges (`dumber`)
  */
 function orientControlPoints(dumb: Point[], e0: Edge, head: Node): Point[] {
   const dumber: Point[] = [];
@@ -282,12 +309,12 @@ function orientControlPoints(dumb: Point[], e0: Edge, head: Node): Point[] {
   return dumber;
 }
 
-/** Install one straight/polyline edge spline. @see lib/common/routespl.c:1029-1036 */
+/** Install one straight/polyline edge spline. @see lib/common/routespl.c:makeStraightEdges */
 function installStraight(e0: Edge, dumber: Point[], et: number, sinfo: SplineInfo): void {
   if (et === EDGETYPE_PLINE) {
     // C: make_polyline triples the interior corners so the polyline renders
     // as degenerate beziers — reached from neato-family PLINE straight
-    // fallbacks (overlapping obstacles). @see lib/common/routespl.c:1029-1034
+    // fallbacks (overlapping obstacles).
     const pts = makePolyline(dumber);
     clipAndInstall(e0, e0.head, pts, pts.length, sinfo);
     return;
@@ -302,10 +329,12 @@ function installStraight(e0: Edge, dumber: Point[], et: number, sinfo: SplineInf
  * bent toward the cycle centroid when curved. Multiple edges: control points
  * spread symmetrically along the perpendicular by `GD_nodesep` steps.
  *
- * `edgeList[0]` is the main edge (per `dotsplines.c:383`); the head of each
- * subsequent edge is compared to the group head to orient its control points.
+ * `edgeList[0]` is the main edge (per `dotsplines.c:dot_splines_`); the head
+ * of each subsequent edge is compared to the group head to orient its control
+ * points. `et` is compared as C compares it: neato's `makeMultiSpline` passes
+ * its `doPolyline` flag (0 or 1) here, which is neither curved nor polyline.
  *
- * @see lib/common/routespl.c:975-1042
+ * @see lib/common/routespl.c:makeStraightEdges
  */
 export function makeStraightEdges(g: Graph, edgeList: Edge[], eCnt: number, et: number, sinfo: SplineInfo): void {
   const curved = et === EDGETYPE_CURVED;

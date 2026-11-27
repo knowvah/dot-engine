@@ -1,0 +1,1 @@
+digraph { splines=curved; compound=true; subgraph cluster_x { a; b } subgraph cluster_y { c; d } a -> b; b -> c; c -> d; d -> a; a -> c [lhead=cluster_y]; a -> c }

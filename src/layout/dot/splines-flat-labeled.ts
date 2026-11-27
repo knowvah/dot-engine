@@ -231,12 +231,16 @@ export function edgeLblCmp(a: Edge, b: Edge): number {
 }
 
 /** Pshortestpath → (make_polyline | Proutespline) over an 8-point boundary poly.
+ *  Null, with no message, when either fails. C's Proutespline returns -1 on a
+ *  failed fit; the port's signal is routeSpline's `[]`, which route.ts does not
+ *  produce yet (#302). C's `cannot allocate ps` is an allocation failure.
  *  @see lib/common/routespl.c:simpleSplineRoute */
-function simpleSplineRoute(tp: Point, hp: Point, polyPts: Point[], polyline: boolean): Point[] | null {
+export function simpleSplineRoute(tp: Point, hp: Point, polyPts: Point[], polyline: boolean): Point[] | null {
   const route = shortestPath({ ps: polyPts }, [tp, hp]);
   if (route === null) return null;
   if (polyline) return makePolyline(route);
-  return routeSpline(polyBarriers([{ ps: polyPts }]), route, [{ x: 0, y: 0 }, { x: 0, y: 0 }]);
+  const ps = routeSpline(polyBarriers([{ ps: polyPts }]), route, [{ x: 0, y: 0 }, { x: 0, y: 0 }]);
+  return ps.length === 0 ? null : ps;
 }
 
 /** Running bounds + fixed endpoints for the stacked flat-label boxes. */

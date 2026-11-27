@@ -1,0 +1,11 @@
+digraph {
+	splines=curved;
+	node [shape=box, fixedsize=true, height=0.5, width=0.75, label=""];
+	edge [headclip=false, tailclip=false, arrowhead=none];
+	a [pos="0.875,0.25!", width=1.75];
+	b [pos="3.125,10.25!"];
+	c [pos="17,8.625!"];
+	a -> b;
+	b -> c;
+	c -> a;
+}

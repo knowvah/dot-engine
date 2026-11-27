@@ -360,9 +360,9 @@ class EdgeHelper {
 // ---------------------------------------------------------------------------
 
 /**
- * Install a straight-line (two-point) spline on an edge.
- *
- * Used when pathplan routing is unavailable or edgetype == EDGETYPE_LINE.
+ * Install a straight-line (two-point) spline on an edge: the port's fallback
+ * where pathplan routing fails. Not C's makeStraightEdge (routespl.c), which
+ * is {@link RoutingHelper.chainList} plus the makeStraightEdges call.
  *
  * @see lib/neatogen/neatosplines.c (straight-line fallback in spline_edges_)
  */
@@ -713,7 +713,7 @@ class RoutingHelper {
     }
   }
 
-  /** Full ED_to_virt chain from a leader (C makeStraightEdge's walk). */
+  /** The leader's ED_to_virt chain. @see lib/common/routespl.c:makeStraightEdge */
   static chainList(e: Edge): Edge[] {
     const list: Edge[] = [e];
     let e0: Edge = e;
@@ -734,7 +734,7 @@ class RoutingHelper {
         // C makeStraightEdge routes the WHOLE equivalence chain at once —
         // makeStraightEdges fans parallels out perpendicular to the segment
         // and handles the concentrate representative-only case internally.
-        // @see lib/common/routespl.c:956 makeStraightEdge
+        // @see lib/common/routespl.c:makeStraightEdge
         const chain = RoutingHelper.chainList(e);
         makeStraightEdges(g, chain, chain.length, et, SINFO);
       }
