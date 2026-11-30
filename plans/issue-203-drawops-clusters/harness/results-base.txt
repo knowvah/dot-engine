@@ -1,0 +1,25 @@
+c203-clusterattr dot DIFF expected=28 got=24
+c203-clusterattr neato DIFF expected=28 got=24
+c203-clusterattr fdp DIFF expected=28 got=24
+c203-clusterattr osage DIFF expected=28 got=24
+c203-clusterattr circo SAME expected=24 got=24
+c203-clusterattr twopi SAME expected=24 got=24
+c203-filled dot DIFF expected=28 got=22
+c203-filled neato DIFF expected=28 got=22
+c203-filled fdp DIFF expected=28 got=22
+c203-filled osage DIFF expected=28 got=22
+c203-filled circo SAME expected=22 got=22
+c203-filled twopi SAME expected=22 got=22
+c203-issue dot DIFF expected=10 got=8
+c203-issue neato DIFF expected=10 got=8
+c203-issue fdp DIFF expected=10 got=8
+c203-issue osage DIFF expected=10 got=8
+c203-issue circo SAME expected=8 got=8
+c203-issue twopi SAME expected=8 got=8
+c203-nested dot DIFF expected=47 got=32
+c203-nested neato DIFF expected=37 got=32
+c203-nested fdp DIFF expected=47 got=32
+c203-nested osage DIFF expected=47 got=32
+c203-nested circo SAME expected=32 got=32
+c203-nested twopi SAME expected=32 got=32
+SAME 8/24

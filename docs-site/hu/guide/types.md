@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Típusreferencia
@@ -292,11 +292,13 @@ interface Xdot {
 }
 ```
 
-Egy xdot attribútumfolyam értelmezett eredménye: a dekódolt rajzolásiművelet-tömb
-plusz egy értelmezési állapotjelző bitmaszk. A `getDrawOps` csak a gráf minden
-rajzolási attribútumán átívelő, lapított `XdotOp[]`-t adja vissza, festési
-sorrendben (gráf → csúcs → él) — a teljes műveletfajta-táblázatot és a canvas-példát
-lásd: [Egyéni renderelés xdot rajzolási műveletekkel](/hu/guide/xdot-drawops).
+Egy xdot attribútumfolyam értelmezett eredménye: a dekódolt
+rajzolásiművelet-tömb plusz egy értelmezési állapotjelző bitmaszk. A
+`getDrawOps` csak a gráf minden rajzolási attribútumán átívelő, lapított
+`XdotOp[]`-t adja vissza, festési sorrendben (gráf → klaszterek, a külsők a
+belsők előtt → csúcsok → élek) — a teljes műveletfajta-táblázatot és a
+canvas-példát lásd: [Egyéni renderelés xdot rajzolási
+műveletekkel](/hu/guide/xdot-drawops).
 
 ### `XdotOp`
 

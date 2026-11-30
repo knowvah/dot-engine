@@ -1,0 +1,33 @@
+graph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 180 54 180 54 0 ",
+		bb="0,0,54,180",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph cluster_f {
+		graph [color=red,
+			fillcolor=lightblue,
+			label=F,
+			style=filled
+		];
+		a	[_draw_="c 7 -#000000 e 27 90 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 85.8 0 6.21 1 -a ",
+			height=0.5,
+			pos="27,90",
+			width=0.75];
+		b	[_draw_="c 7 -#000000 e 27 162 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 157.8 0 7 1 -b ",
+			height=0.5,
+			pos="27,162",
+			width=0.75];
+		a -- b	[_draw_="c 7 -#000000 B 4 27 108.17 27 119 27 132.71 27 143.59 ",
+			pos="27,108.17 27,119 27,132.71 27,143.59"];
+	}
+	c	[_draw_="c 7 -#000000 e 27 18 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 13.8 0 6.21 1 -c ",
+		height=0.5,
+		pos="27,18",
+		width=0.75];
+	c -- a	[_draw_="c 7 -#000000 B 4 27 36.17 27 47 27 60.71 27 71.59 ",
+		pos="27,36.169 27,47 27,60.712 27,71.587"];
+}

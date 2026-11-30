@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Referință de tipuri
@@ -294,12 +294,13 @@ interface Xdot {
 }
 ```
 
-Rezultatul analizat al unui flux de atribut xdot: tabloul decodat de operații
-de desenare plus o mască de biți cu indicatori de stare a analizei.
-`getDrawOps` returnează doar `XdotOp[]` aplatizat, peste fiecare atribut de
-desenare al grafului, în ordinea de pictare (graf → nod → muchie) —
-consultați [Randare proprie cu operații de desenare xdot](/ro/guide/xdot-drawops)
-pentru tabelul complet al tipurilor de operații și exemplul cu canvas.
+Rezultatul analizat al unui flux de atribut xdot: tabloul decodat de operații de
+desenare plus o mască de biți cu indicatori de stare a analizei. `getDrawOps`
+returnează doar `XdotOp[]` aplatizat, peste fiecare atribut de desenare al
+grafului, în ordinea de pictare (graf → clustere, cele exterioare înaintea celor
+interioare → noduri → muchii) — consultați [Randare proprie cu operații de
+desenare xdot](/ro/guide/xdot-drawops) pentru tabelul complet al tipurilor de
+operații și exemplul cu canvas.
 
 ### `XdotOp`
 

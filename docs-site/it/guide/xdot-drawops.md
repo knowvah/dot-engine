@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Rendering personalizzato con le operazioni di disegno xdot
@@ -103,8 +103,9 @@ il basso:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Le operazioni arrivano nell'ordine di disegno: prima lo sfondo del grafo, poi i
-nodi, poi gli archi.
+Le operazioni arrivano nell'ordine di disegno: prima lo sfondo e l'etichetta
+del grafo, poi la cornice e l'etichetta di ogni cluster (un cluster prima dei
+cluster al suo interno), poi i nodi, poi gli archi.
 
 ## Copertura
 
@@ -118,6 +119,10 @@ grafo, tra cui:
   attributi `color`/`fillcolor` personalizzati dei nodi
 - Operazioni di disegno degli archi (`unfilled_bezier` per la spline, più
   `pen_color` / `fill_color` / `filled_polygon` per la punta della freccia)
+- Operazioni dei cluster (la cornice e il riempimento dal `_draw_` di ogni
+  cluster disegnato, la sua etichetta da `_ldraw_`); i motori che non disegnano
+  un cluster (circo, twopi e neato per ogni cluster che non si trova
+  direttamente nel grafo radice) non ne forniscono nessuna per esso
 
 Per `digraph { a [color=red]; a -> b }`, la geometria `_draw_`/`_hdraw_` e i
 valori dei colori coincidono esattamente con quelli del `dot -Txdot` nativo

@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Vlastné vykresľovanie pomocou kresliacich operácií xdot
@@ -102,8 +102,9 @@ smerujúcou nadol súradnice y preklopte:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operácie prichádzajú v poradí vykresľovania: najprv pozadie grafu, potom uzly
-a nakoniec hrany.
+Operácie prichádzajú v poradí vykresľovania: najprv pozadie a popis grafu,
+potom rámček a popis každého klastra (klaster pred klastrami vnútri neho),
+potom uzly a nakoniec hrany.
 
 ## Pokrytie
 
@@ -117,6 +118,10 @@ vrátane:
   atribútov uzla `color`/`fillcolor`
 - kresliacich operácií pre hrany (`unfilled_bezier` pre spline, plus
   `pen_color` / `fill_color` / `filled_polygon` pre hrot šípky)
+- operácií klastrov (rámček a výplň z `_draw_` každého vykresleného klastra,
+  jeho popis z `_ldraw_`); moduly rozloženia, ktoré klaster nevykresľujú (circo,
+  twopi a neato pri každom klastri, ktorý nie je priamo v koreňovom grafe), preň
+  žiadne neposkytujú
 
 Pre `digraph { a [color=red]; a -> b }` sa geometria `_draw_`/`_hdraw_`
 a hodnoty farieb presne zhodujú s natívnym `dot -Txdot` (elipsa uzla, spline

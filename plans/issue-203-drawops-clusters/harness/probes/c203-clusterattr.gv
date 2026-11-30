@@ -1,0 +1,1 @@
+digraph { subgraph cluster_x { cluster=false; p } subgraph plain { cluster=true; q } r -> p }

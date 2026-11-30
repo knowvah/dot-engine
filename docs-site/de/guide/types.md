@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Typen-Referenz
@@ -299,8 +299,8 @@ interface Xdot {
 Geparstes Ergebnis eines xdot-Attributstroms: das dekodierte Array der
 Zeichenoperationen plus eine Bitmaske mit Parse-Statusflags. `getDrawOps` gibt
 nur das abgeflachte `XdotOp[]` über jedes Zeichenattribut des Graphen zurück, in
-Zeichenreihenfolge (Graph → Knoten → Kante) — die vollständige Tabelle der
-Operationsarten und ein Canvas-Beispiel stehen unter
+Zeichenreihenfolge (Graph → Cluster, äußere vor inneren → Knoten → Kanten) — die
+vollständige Tabelle der Operationsarten und ein Canvas-Beispiel stehen unter
 [Eigenes Rendering mit xdot](/de/guide/xdot-drawops).
 
 ### `XdotOp`

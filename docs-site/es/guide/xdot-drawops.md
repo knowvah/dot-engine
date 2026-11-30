@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Renderizado propio con operaciones de dibujo xdot
@@ -101,8 +101,9 @@ coordenadas y antes de dibujar sobre una superficie con el eje y hacia abajo:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Las operaciones llegan en orden de pintado: primero el fondo del grafo, luego
-los nodos y después las aristas.
+Las operaciones llegan en orden de pintado: primero el fondo y la etiqueta del
+grafo, luego el marco y la etiqueta de cada clúster (un clúster antes que los
+clústeres que contiene), luego los nodos y después las aristas.
 
 ## Cobertura
 
@@ -116,6 +117,10 @@ grafo, incluyendo:
   atributos `color`/`fillcolor` personalizados de los nodos
 - Operaciones de dibujo de aristas (`unfilled_bezier` para el spline, más
   `pen_color` / `fill_color` / `filled_polygon` para la punta de flecha)
+- Operaciones de clúster (el marco y el relleno a partir del `_draw_` de cada
+  clúster dibujado, su etiqueta a partir de `_ldraw_`); los motores que no
+  dibujan un clúster (circo, twopi y neato para cualquier clúster que no esté
+  directamente en el grafo raíz) no aportan ninguna para él
 
 Para `digraph { a [color=red]; a -> b }`, la geometría `_draw_`/`_hdraw_` y los
 valores de color coinciden exactamente con los de `dot -Txdot` nativo (elipse

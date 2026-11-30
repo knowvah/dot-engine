@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Własne renderowanie z operacjami rysowania xdot
@@ -102,8 +102,9 @@ powierzchni z osią y skierowaną w dół odwróć współrzędne y:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operacje przychodzą w kolejności malowania: najpierw tło grafu, potem węzły,
-na końcu krawędzie.
+Operacje przychodzą w kolejności malowania: najpierw tło i etykieta grafu,
+potem ramka i etykieta każdego klastra (klaster przed klastrami wewnątrz
+niego), potem węzły, na końcu krawędzie.
 
 ## Zakres
 
@@ -116,6 +117,10 @@ grafu, w tym:
   atrybuty węzłów `color`/`fillcolor`
 - Operacje rysowania krawędzi (`unfilled_bezier` dla splajnu oraz `pen_color` /
   `fill_color` / `filled_polygon` dla grota strzałki)
+- Operacje klastrów (ramka i wypełnienie z `_draw_` każdego narysowanego
+  klastra, jego etykieta z `_ldraw_`); silniki, które nie rysują klastra (circo,
+  twopi oraz neato dla każdego klastra, który nie leży bezpośrednio w grafie
+  głównym), nie wnoszą dla niego żadnych
 
 Dla `digraph { a [color=red]; a -> b }` geometria `_draw_`/`_hdraw_` i wartości
 kolorów dokładnie odpowiadają natywnemu `dot -Txdot` (elipsa węzła, splajn
