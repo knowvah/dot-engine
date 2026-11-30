@@ -1,0 +1,13 @@
+c202-count-saturate	xdot	out=SAME	stderr=SAME
+c202-count-saturate	json	out=SAME	stderr=SAME
+c202-count-wrap	xdot	out=SAME	stderr=SAME
+c202-count-wrap	json	out=SAME	stderr=SAME
+c202-dash-control	xdot	out=SAME	stderr=SAME
+c202-dash-control	json	out=SAME	stderr=SAME
+c202-no-dash	xdot	out=SAME	stderr=SAME
+c202-no-dash	json	out=SAME	stderr=SAME
+c202-skip-across-op	xdot	out=SAME	stderr=SAME
+c202-skip-across-op	json	out=SAME	stderr=SAME
+c202-skip-junk	xdot	out=SAME	stderr=SAME
+c202-skip-junk	json	out=SAME	stderr=SAME
+12/12 SAME

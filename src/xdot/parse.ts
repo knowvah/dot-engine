@@ -16,6 +16,16 @@ import { isSpace, scanStrtod } from "./strtod.js";
 
 /** ULONG_MAX on an LP64 target: strtoul saturation value. */
 const ULONG_MAX = 0xffff_ffff_ffff_ffffn;
+/** `(unsigned int)ULONG_MAX`: what parseUInt keeps of a saturated strtoul. */
+const UINT_OF_ULONG_MAX = Number(BigInt.asUintN(32, ULONG_MAX));
+/** LONG_MAX on an LP64 target: strtol's saturation value above. */
+const LONG_MAX = 0x7fff_ffff_ffff_ffffn;
+/** LONG_MIN on an LP64 target: strtol's saturation value below. */
+const LONG_MIN = -0x8000_0000_0000_0000n;
+/** Decimal digits in LONG_MAX: a longer run (leading zeros aside) is past long range. */
+const LONG_MAX_DIGITS = 19;
+/** Decimal digits in ULONG_MAX: a longer run (leading zeros aside) is past it. */
+const ULONG_MAX_DIGITS = 20;
 
 type PR<T> = { val: T; pos: number } | null;
 type OpResult = { op: XdotOp; pos: number } | "error";
@@ -46,14 +56,46 @@ class XdotParser {
     return scanStrtod(s, pos);
   }
 
+  /**
+   * The magnitude of the decimal digit run s[start, end), or null when the run
+   * has more than `maxDigits` digits after its leading zeros. Such a value is
+   * past the C type's range whatever its digits are, so the caller saturates
+   * as strtol and strtoul do, and no bigint is built from a run whose length
+   * the input chooses (the conversion costs more than linear time).
+   */
+  static magnitude(s: string, start: number, end: number, maxDigits: number): bigint | null {
+    let i = start;
+    while (i < end && s[i] === "0") i++;
+    return end - i > maxDigits ? null : BigInt(s.slice(start, end));
+  }
+
+  /**
+   * strtol's result for a sign and a magnitude: saturated to
+   * [LONG_MIN, LONG_MAX]. A null magnitude (see `magnitude`) is past both.
+   */
+  static clampLong(mag: bigint | null, negative: boolean): bigint {
+    if (negative) return mag === null || -mag < LONG_MIN ? LONG_MIN : -mag;
+    return mag === null || mag > LONG_MAX ? LONG_MAX : mag;
+  }
+
+  /**
+   * strtol(s, &endp, 10) cast to int: leading white space, an optional sign,
+   * decimal digits. A value past long range saturates to LONG_MAX or
+   * LONG_MIN, and the cast keeps the low 32 bits as a signed int, so
+   * 4294967303 reads 7, LONG_MAX reads -1 and LONG_MIN reads 0. null is C's
+   * `s == endp` (no digit).
+   * @see lib/xdot/xdot.c:parseInt
+   */
   static parseInt_(s: string, pos: number): PR<number> {
-    let i = XdotParser.skipWs(s, pos);
-    const start = i;
-    if (i < s.length && (s[i] === "-" || s[i] === "+")) i++;
-    const digStart = i;
-    i = XdotParser.consumeDigits(s, i);
-    if (i === digStart) return null;
-    return { val: parseInt(s.slice(start, i), 10), pos: i };
+    const i = XdotParser.skipWs(s, pos);
+    let start = i;
+    const negative = i < s.length && s[i] === "-";
+    if (i < s.length && (s[i] === "-" || s[i] === "+")) start++;
+    const end = XdotParser.consumeDigits(s, start);
+    if (end === start) return null;
+    const mag = XdotParser.magnitude(s, start, end, LONG_MAX_DIGITS);
+    const long = XdotParser.clampLong(mag, negative);
+    return { val: Number(BigInt.asIntN(32, long)), pos: end };
   }
 
   /**
@@ -69,9 +111,9 @@ class XdotParser {
     if (i < s.length && (s[i] === "-" || s[i] === "+")) start++;
     const end = XdotParser.consumeDigits(s, start);
     if (end === start) return null;
-    const mag = BigInt(s.slice(start, end));
-    const clamped = mag > ULONG_MAX ? ULONG_MAX : mag;
-    const wrapped = negative && mag <= ULONG_MAX ? BigInt.asUintN(64, -clamped) : clamped;
+    const mag = XdotParser.magnitude(s, start, end, ULONG_MAX_DIGITS);
+    if (mag === null || mag > ULONG_MAX) return { val: UINT_OF_ULONG_MAX, pos: end };
+    const wrapped = negative ? BigInt.asUintN(64, -mag) : mag;
     return { val: Number(BigInt.asUintN(32, wrapped)), pos: end };
   }
 
@@ -109,6 +151,33 @@ class XdotParser {
     return 4;
   }
 
+  /**
+   * parseString's skip loop, `while (*s && *s != '-') s++;` and the step past
+   * the '-': the index after the first '-' at or after `pos`, or -1 when the
+   * input ends first (C's NULL). A helper only to keep parseString inside the
+   * complexity limit; C has it inline.
+   *
+   * Code review: only the end of the JS string stands for C's '\0' here; an
+   * embedded U+0000 is skipped (and, in parseString's copy loop, copied) as
+   * data where C's char* would stop (xdot.c:117, :132-135). Revisit if
+   * attribute strings containing a NUL can reach parseXDot (any caller that
+   * does not truncate at the first NUL).
+   * @see lib/xdot/xdot.c:parseString
+   */
+  static skipPastDash(s: string, pos: number): number {
+    let cur = pos;
+    while (cur < s.length && s[cur] !== "-") cur++;
+    return cur === s.length ? -1 : cur + 1;
+  }
+
+  /**
+   * `<count> <anything>-<count bytes>`: C skips every character between the
+   * count and the first '-' (`while (*s && *s != '-') s++;`), not only white
+   * space, so letters, backslashes, multi-byte characters and text that reads
+   * like another op are all passed over. Running out of input before a '-'
+   * is NULL. End of string stands for C's '\0'.
+   * @see lib/xdot/xdot.c:parseString
+   */
   static parseString(s: string, pos: number): PR<string> {
     const ri = XdotParser.parseInt_(s, pos);
     if (!ri || ri.val <= 0) return null;
@@ -117,11 +186,10 @@ class XdotParser {
     // byte until `accounted == len`, so a multi-byte char (e.g. `ÿ`, 2 bytes)
     // consumes all its bytes. Counting JS chars instead over-reads the op
     // separator (`ÿ` → `ÿ `) — invisible to the xdot track (both sides use this
-    // parser) but caught by -Tjson. @see cgraph/xdot/xdot.c parseString.
+    // parser) but caught by -Tjson.
     const len = ri.val;
-    let cur = XdotParser.skipWs(s, ri.pos);
-    if (s[cur] !== "-") return null;
-    cur++;
+    const cur = XdotParser.skipPastDash(s, ri.pos);
+    if (cur < 0) return null;
     let out = "";
     let accounted = 0;
     let j = 0;
@@ -144,6 +212,12 @@ class XdotParser {
     return { val: out, pos: cur + j };
   }
 
+  /**
+   * C's parseInt stores 0 in `i` when no digit is found and returns NULL;
+   * parseAlign then sets xd_center and returns that NULL, which parseOp's CHK
+   * rejects, discarding the op. The early null gives the same result.
+   * @see lib/xdot/xdot.c:parseAlign
+   */
   static parseAlign(s: string, pos: number): PR<XdotAlign> {
     const ri = XdotParser.parseInt_(s, pos); if (!ri) return null;
     const align: XdotAlign = ri.val < 0 ? "left" : ri.val > 0 ? "right" : "center";
