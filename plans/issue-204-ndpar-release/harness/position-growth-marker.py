@@ -7,11 +7,13 @@
 # tree's node_modules linked in and the generated src/parser/dot.js copied.
 import sys
 p=sys.argv[1]+'/src/layout/dot/position.ts'
-s=open(p).read()
+with open(p) as f:
+    s=f.read()
 M="(globalThis as { __i204?: (n: string) => void }).__i204?.('%s');\n"
 a="  const auxRc = createAuxEdges(g, posClusters, compressGraph);\n"
 b="  removeAuxEdges(g);\n  return 0;\n"
 assert s.count(a)==1 and s.count(b)==1
 s=s.replace(a,"  "+M%'before createAuxEdges'+a)
 s=s.replace(b,"  removeAuxEdges(g);\n  "+M%'after removeAuxEdges'+"  return 0;\n")
-open(p,'w').write(s)
+with open(p,'w') as f:
+    f.write(s)

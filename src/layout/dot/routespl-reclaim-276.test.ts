@@ -29,6 +29,12 @@ const NATIVE_STDERR =
   'Warning: Unable to reclaim box space in spline routing for edge "a" -> "b". ' +
   'Something is probably seriously wrong.\n';
 
+/**
+ * The probe runs all 15 limitBoxes passes, each sample through the software
+ * fma (common/fma.ts); about 2 s under v8 coverage locally, more on CI runners.
+ */
+const SAMPLING_TIMEOUT_MS = 60_000;
+
 describe('reclaim warning on the #276 probe equals native 16.1.2', () => {
   afterEach(() => {
     agseterrf(null);
@@ -48,6 +54,6 @@ describe('reclaim warning on the #276 probe equals native 16.1.2', () => {
       expect(pieces.join('')).toBe(NATIVE_STDERR);
       expect(direct.map((spy) => spy.mock.calls)).toEqual([[], []]);
       expect(out).toBe(fixture(`276-reclaim.native-16.1.2.${format}`));
-    });
+    }, SAMPLING_TIMEOUT_MS);
   }
 });

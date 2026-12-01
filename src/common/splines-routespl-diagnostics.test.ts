@@ -360,6 +360,12 @@ function unlimited(boxes: Box[]): Box[] {
 const xExtent = (b: Box): [number, number] => [b.ll.x, b.ur.x];
 const UNTOUCHED: [number, number] = [Number.MAX_VALUE, -Number.MAX_VALUE];
 
+/**
+ * All 15 limitBoxes passes run here, each sample through the software fma
+ * (common/fma.ts); about 4 s under v8 coverage locally, more on CI runners.
+ */
+const SAMPLING_TIMEOUT_MS = 60_000;
+
 describe('routeSplines warns when the limitBoxes loop cannot bound a box (#276)', () => {
   it('prints the warning once, then bounds the boxes with the shortest path', () => {
     const pp = reclaimPath();
@@ -390,7 +396,7 @@ describe('routeSplines warns when the limitBoxes loop cannot bound a box (#276)'
       expect(xExtent(pp.boxes[bi])).toEqual(xExtent(byPolyline[bi]));
       expect(xExtent(pp.boxes[bi])).not.toEqual(UNTOUCHED);
     }
-  });
+  }, SAMPLING_TIMEOUT_MS);
 
   it('does not warn when the first pass bounds every box', () => {
     const [ps, lines] = captured(() => routeSplines(twoBoxPath(realEdge())));
