@@ -26,7 +26,7 @@ sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
 
 哪些图属于*已接受*（下文第 1 类）的**机器可读**权威来源是
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)。
-工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3 和 A8 已关闭，仅作为历史保留；A10 作为各引擎注册表中的移植版错误接受项仍然有效）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
+工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3、A6b 和 A8 已关闭，仅作为历史保留；A10 作为各引擎注册表中的移植版错误接受项仍然有效）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
 
 ---
 
@@ -98,7 +98,7 @@ twopi arrows family EXONERATED...” 条目）直接证明了其机制：
 
 （第一次扫描，2026-07-11，762 项时，测得 ±0.5pt 以内的分别为 263/311/260——升至当前比率，是因为此后落地的逐 id 修复，主要是 neato 未移植的 `user_pos`/`P_SET` 处理、引擎初始化的整合，以及 `setEdgeType` 宏与函数的修复。）
 
-与第一次扫描时不同，933 项全集中每一个存在差异的行都已针对 graphviz 16.1.2 逐个归因：注入工具（`test/corpus/attribute-divergence.ts`）把原生参照程序路由前的 `ND_pos` 送入移植版并重新比较，而当前每个存在差异的 id，除 sfdp `2556`、fdp `2717`（一项[待处理的 16.1.2 移植](#pending-16-1-2-ports)）、fdp `1436`（[#211](https://github.com/knowvah/dot-engine/issues/211)：它的七个子图共用同一个名字，所以该工具无法放置它们的盒子）和 sfdp `graphs-clustlabel`（[#315](https://github.com/knowvah/dot-engine/issues/315)）之外都是 `drift-exonerated`（一旦消除求解器漂移，移植版的路由和输出就能精确复现参照程序）。fdp 的六行 `2768`、`2768_1`、`2768_2`、`2769`、`2769_1` 和 `2769_2` 显示为 `drift-exonerated`，但它们是确定性缺陷 [#224](https://github.com/knowvah/dot-engine/issues/224)；它们并未在 A1 下被接受。其中两个是单独接受的逐 id 残余：sfdp `241_0` 的宿主 libm `pow` 漂移（由 T28 重新诊断；自 `12dddc48` 起其注入行为 `drift-exonerated`），以及 sfdp `2556` 的 NaN 布局。自 `fix(T9): start swapped cdt faces at the new diagonal as gts does` 起，fdp `241_0` 已通过（参见 A9 下的 fdp 段落）。fdp `2471` 和 sfdp `2371` 此前在注入之后保留的边标签位置（`lp`）仍不同，即 xlabel 放置器选了不同的候选。移植版的 `dotneato_closest` 改为按 clang 融合后的 de Casteljau 求值和 DIST2 方式舍入后，`2471` 已经消除：此前边标签锚点相差 1–2 ULP，使放置器的严格包含判断翻转。移植版的 R 树像 C 一样按值复制矩形之后，`2371` 已经消除。`2471` 的原生 fdp 布局每次运行都会变化，因此其行只记录一次运行。（sfdp 的 `42` 是 A1 漂移，参见 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md)。）下面的类别接受将这个被排除嫌疑的集合形式化；实时计数见各引擎仪表板
+与第一次扫描时不同，933 项全集中每一个存在差异的行都已针对 graphviz 16.1.2 逐个归因：注入工具（`test/corpus/attribute-divergence.ts`）把原生参照程序路由前的 `ND_pos` 送入移植版并重新比较，而当前每个存在差异的 id，除 fdp `2717`（一项[待处理的 16.1.2 移植](#pending-16-1-2-ports)）、fdp `1436`（[#211](https://github.com/knowvah/dot-engine/issues/211)：它的七个子图共用同一个名字，所以该工具无法放置它们的盒子）和 sfdp `graphs-clustlabel`（[#315](https://github.com/knowvah/dot-engine/issues/315)）之外都是 `drift-exonerated`（一旦消除求解器漂移，移植版的路由和输出就能精确复现参照程序）。fdp 的六行 `2768`、`2768_1`、`2768_2`、`2769`、`2769_1` 和 `2769_2` 显示为 `drift-exonerated`，但它们是确定性缺陷 [#224](https://github.com/knowvah/dot-engine/issues/224)；它们并未在 A1 下被接受。其中一个是单独接受的逐 id 残余：sfdp `241_0` 的宿主 libm `pow` 漂移（由 T28 重新诊断；自 `12dddc48` 起其注入行为 `drift-exonerated`）。sfdp `2556` 的 NaN 布局曾是第二个；自 [#208](https://github.com/knowvah/dot-engine/issues/208) 起它与原生一致，其接受已退役（[A6b](#a6b-degenerate-nan-layout)）。自 `fix(T9): start swapped cdt faces at the new diagonal as gts does` 起，fdp `241_0` 已通过（参见 A9 下的 fdp 段落）。fdp `2471` 和 sfdp `2371` 此前在注入之后保留的边标签位置（`lp`）仍不同，即 xlabel 放置器选了不同的候选。移植版的 `dotneato_closest` 改为按 clang 融合后的 de Casteljau 求值和 DIST2 方式舍入后，`2471` 已经消除：此前边标签锚点相差 1–2 ULP，使放置器的严格包含判断翻转。移植版的 R 树像 C 一样按值复制矩形之后，`2371` 已经消除。`2471` 的原生 fdp 布局每次运行都会变化，因此其行只记录一次运行。（sfdp 的 `42` 是 A1 漂移，参见 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md)。）下面的类别接受将这个被排除嫌疑的集合形式化；实时计数见各引擎仪表板
 （[`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md)、
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md)、
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)）。
@@ -323,7 +323,7 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 
 ### A6. 退化输入上的 `unsigned int` 画布溢出 {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**受影响：** sfdp 的 `2556`（一个 NaN 布局；见引擎轨道条目）。`1314`——一个由模糊测试产生的输入（`fontsize="991836031967s8"`），其荒谬的字体大小把绘图撑大到约 2.75e11 pt——在 graphviz 16.1 为 **conformant**，其接受已退役：移植版现在像原生 `ROUND` 转换那样收窄页面尺寸（`47f3165d`），并按 `setup_page` 的顺序构建页面裁剪（`da6c4a53`）。下面的机制段落描述的是最初的差异。
+**受影响：** 无。sfdp 的 `2556`（一个 NaN 布局）自 [#208](https://github.com/knowvah/dot-engine/issues/208) 起与原生一致；见 [A6b](#a6b-degenerate-nan-layout)。`1314`——一个由模糊测试产生的输入（`fontsize="991836031967s8"`），其荒谬的字体大小把绘图撑大到约 2.75e11 pt——在 graphviz 16.1 为 **conformant**，其接受已退役：移植版现在像原生 `ROUND` 转换那样收窄页面尺寸（`47f3165d`），并按 `setup_page` 的顺序构建页面裁剪（`da6c4a53`）。下面的机制段落描述的是最初的差异。
 
 **发生了什么。** C 把 `job->width` / `job->height` 存为 **`unsigned int`**（`gvcjob.h:327-328`）。对巨大点数大小的 `ROUND(...)`（`emit.c:1249-1250`）溢出 32 位并按 2³² 取模回绕，而 SVG 后端通过**有符号**的 `%d` 输出它（`gvrender_core_svg.c:258-259`）——因此 C 打印出 `height="-425618343"`。移植版保留数学上自洽（未回绕）的值。其他每一个值——节点椭圆的 `cx/cy/rx/ry`、根的 `translate`、多边形、文本的 `font-size`——都是逐字节相同的；只有顶层 `<svg>` 的宽度/高度不同。
 
@@ -331,14 +331,15 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. 退化的 NaN 布局（`sfdp`，病态的 `repulsiveforce`） {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. 退化的 NaN 布局（`sfdp`，病态的 `repulsiveforce`） — 已关闭 {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**受影响：** `2556`——`repulsiveforce=100`（⇒ 斥力使用 `pow(dist, 101)`），这会使弹簧-电场求解器在**两个引擎中都**得到 **NaN**。原生参照程序自身输出的所有节点/边位置都是 `nan`，包围盒也是退化的。
+**状态（2026-11-30）：已关闭。** 自 [#208](https://github.com/knowvah/dot-engine/issues/208) 起，`2556` 在 `plain`、`plain-ext`、`dot`、`xdot`、`svg` 和 `json` 中与原生一致，其接受已退役。本节作为历史文档保留。
 
-**发生了什么。** 在每个坐标都是 NaN 的情况下，两个实现对这些垃圾值的序列化方式不同：（1）图的包围盒 / 背景多边形——C 把 `NaN` 舍入为 `int`，在 arm64 上得到 `INT_MIN` 量级的垃圾值（`bb="0,0,-4.295e+09,
--4.295e+09"`）；移植版保留 `0`。（2）边的绘制操作——原生的输出过程会抑制 NaN 样条的 `_draw_`/`_hdraw_`（只输出 `pos`），而移植版则带着 NaN 控制点输出它们。节点绘制是匹配的（双方都抑制）。双方都不存在真正的布局。
+**类别。** `repulsiveforce=100`（⇒ 斥力使用 `pow(dist, 101)`）会使弹簧-电场求解器在**两个引擎中都**得到 **NaN**。原生参照程序自身输出的所有节点和边位置都是 `nan`，包围盒也是退化的。不同的只是双方如何把该布局写出来。
 
-**为何我们不去追逐它。** 移植版已经复现了与原生*相同*的 NaN 崩溃——使其达到这一点的修复是真实的（见下文）；剩下的只是各自如何序列化 NaN 垃圾值。在一个双方布局都已退化的输入上，复现 C 的 `(int)NaN` 未定义行为及其对 NaN 样条的绘制抑制，并不构成有意义的布局保真度。如果上游钳制 `repulsiveforce` 或清理 NaN 位置，再重新考虑。
+**机制。** 本节过去曾说 C 把 `NaN` 舍入为 `int`，这是错误的。`compute_bb` 以 `{INT_MAX, INT_MAX}` / `{-INT_MAX, -INT_MAX}` 作为其包围盒的起点（`lib/common/utils.c:596-597`），并用 `fmin` / `fmax` 扩展它（`expandbp` 和 `expandbbf`，`lib/common/geomprocs.h:45-66`），当其中一个操作数为 NaN 时，它们返回另一个操作数。没有任何节点包围盒和样条点进入该包围盒，所以它保持起始值，再按左下角平移，得到 `bb="0,0,-4.295e+09,-4.295e+09"`。移植版从 ±Infinity 起步，用 `Math.min` / `Math.max`（它们返回 NaN）扩展包围盒，并退回到零包围盒。
+
+**已关闭（[#208](https://github.com/knowvah/dot-engine/issues/208)）。** 移植版中 `compute_bb` 的两份副本使用 C 的起始值和 `fmin` / `fmax`，并像 `addLabelBB` 那样比较标签（`src/common/compute-bb.ts`）；`plain` 像 C 的 `%.5g` 那样输出 `nan`、`inf` 和 `-0`（`lib/common/output.c:71`）。本节还列出的边绘制操作在 #208 开始时已经没有差异：`xdot` 只在 `bb` 和背景多边形上有差异。同一改动也使 neato 的 `mode=sgd` 在某一项的两个节点重合时得到原生的 NaN 布局（`lib/neatogen/sgd.c:223-225` 没有零值检测；移植版过去会跳过该项）。这类布局上还有一处差异尚未解决，也未被接受：当带标签的边的每个点都是 NaN 时，原生程序在 `polylineMidpoint` (`lib/common/splines.c:1224`) 中中止（abort），而移植版会返回输出（[#344](https://github.com/knowvah/dot-engine/issues/344)）。
 
 **使其可达的移植修复（不是被追逐走的——是真实的缺陷）。** 在这些修复之前，移植版甚至无法到达退化状态：（1）`armPow`（`src/common/arm-pow.ts`）遇到任何非快速路径的参数都会抛出异常；现在它移植了 ARM `pow.c` 完整的特殊情况分支，使 `pow(NaN, y) = NaN`，与 libm 一致。（2）`bezierClip`（`src/common/splines-geom.ts`）遇到 NaN 控制点会无限循环，因为它的收敛判断是对 C 的 `while (ABS > .5)` 的朴素取反（对有限值等价，对 NaN 则不然）；现在它精确地镜像 C，并在 NaN 时终止。两者都忠实于 C，且只影响 NaN 输入。
 
@@ -640,7 +641,7 @@ neato 和 sfdp 在每种模式下都按 `dim` 个维度布局，上限为 C 的 
 
 - **`xdot` 与 `dot` 输出中的长字符串（已关闭）。** 原生在 128 列后，或在根图的 `linelength` 为 0 或不小于 60 时在该列后，用行尾反斜杠折行带引号的值（`lib/cgraph/write.c:160-195,670-677`）。移植版现在以同样方式折行 `_draw_` 系列字符串，与原生逐字节一致。
 - **带有指向 cluster 的边的 fdp `json` 和 `json0`（已关闭）。** 原生在写出 json 前撤销 cluster 边代理（`lib/common/output.c:403`）；移植版曾输出 `__0:` 代理，现在先将其撤销。原生 fdp 在 `2717` 上于所有格式下都以 139 退出，因此没有参照。
-- **二维 `mode=sgd`（已接受，A1）。** 移植版用 `src/common/libm-hypot.ts` 对 `lib/neatogen/sgd.c:223` 处的 macOS libm `hypot` 建模。布局与原生的差异仍出自 `exp`（`sgd.c:216`）的最后一位，在所测图上至多 0.01 点。不计划为 macOS 的 `exp` 建模（#133，PR 119）。
+- **二维 `mode=sgd`（已接受，A1）。** 移植版用 `src/common/libm-hypot.ts` 对 `lib/neatogen/sgd.c:223` 处的 macOS libm `hypot` 建模。布局与原生的差异仍出自 `exp`（`sgd.c:216`）的最后一位，在所测图上至多 0.01 点。不计划为 macOS 的 `exp` 建模（#133，PR 119）。当某一项的两个节点重合时，布局与原生一样为 NaN（[#208](https://github.com/knowvah/dot-engine/issues/208)；见 [A6b](#a6b-degenerate-nan-layout)）。
 - **先于根图渲染的子图，fdp 和 osage（已关闭）。** 原生输出已存储的属性值（后一次渲染会保留先前渲染的 `_draw_`、`_ldraw_` 和 `xdotversion`），按 C 的 printf 输出 `inf` 和 `nan`，并将每条边的样条框与页面裁剪区域比对（`edge_in_box`，`lib/common/emit.c:2692`）。移植版现在三者都做到了，并与原生一致，仅有一个 cluster 边界框数值处于 fdp 自身的漂移中（1.6e-11 对 -3.3e-11）。原生 fdp 自身也会随堆地址变化（`lib/fdpgen/layout.c:466,501,637`），包括 `graphs-fdp` 的首次渲染，因此比较使用去掉这些比较的原生版本。附带效果是，`1581` 的 svg 为带标签的自环增加了两个空的 `<g id="edgeN">` 分组，与原生相同。
 
 ---

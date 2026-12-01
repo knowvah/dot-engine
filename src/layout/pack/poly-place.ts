@@ -18,7 +18,7 @@ import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import type { PackInfo } from './types.js';
 import { PackMode } from './types.js';
-import { cround } from '../../common/arith.js';
+import { cround, croundInt } from '../../common/arith.js';
 import { d2i } from '../../util/math.js';
 import { gvQsort } from '../../util/bsd-qsort.js';
 import { PointSet } from '../../common/pointset.js';
@@ -66,6 +66,11 @@ export function computeStep(bbs: Box[], margin: number): number {
   // C `root = (int)l1`: the native arm64 build converts with `fcvtzs w`, which
   // saturates at INT_MAX (objdump of libgvc `_computeStep`). Only graphs with
   // extreme coordinates reach it (1314: l1 = 7.4e10 → step 2147483647).
+  // Code review: computeStep does not turn a NaN quotient into 0 as C's
+  // `(int)l1` does, so a NaN discriminant (all-NaN x axis with a very tall y
+  // extent, or an inf extent) leaves the step NaN where C uses 1. Revisit if
+  // packed components can have mixed NaN/finite or inf extents; poly-pack.ts
+  // computeStep already guards it.
   const root = d2i((-b + r) / (2 * a));
   return root === 0 ? 1 : root;
 }
@@ -100,12 +105,23 @@ function lineYDominant(st: LineState, ps: PointSet): void {
   }
 }
 
-/** Mark cells crossed by the cell-space line p-q (Bresenham). @see pack.c:fillLine */
-function fillLine(p: Point, q: Point, ps: PointSet): void {
-  const x = cround(p.x);
-  const y = cround(p.y);
-  const x2 = cround(q.x);
-  const y2 = cround(q.y);
+/**
+ * Mark cells crossed by the cell-space line p-q (Bresenham). C's end points
+ * are `int x1 = ROUND(p.x)`, so a NaN coordinate is 0 there and the sweep's
+ * `x == x2` / `y == y2` test ends it; kept as NaN the test is never true.
+ * Exported for tests.
+ * @see pack.c:fillLine
+ */
+export function fillLine(p: Point, q: Point, ps: PointSet): void {
+  const x = croundInt(p.x);
+  const y = croundInt(p.y);
+  const x2 = croundInt(q.x);
+  const y2 = croundInt(q.y);
+  // Code review: fillLine keeps dx/dy/ax/ay/d as unwrapped doubles where C
+  // uses 32-bit int, so end points saturated at opposite INT_MIN and INT_MAX
+  // would step about 4.3e9 times where C wraps and ends in 1-2 steps. Revisit
+  // if a packed component can reach cell coordinates of opposite sign beyond
+  // +-INT_MAX (a pinned-node fixed center with huge coordinates).
   const dx = x2 - x;
   const dy = y2 - y;
   const st: LineState = {

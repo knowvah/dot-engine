@@ -83,12 +83,26 @@ function roundHalfEvenDrop(value: bigint, dropCount: number): bigint {
 /**
  * What C's printf prints for a non-finite double under `%f`, `%g` and `%e`:
  * `inf`, `-inf` or `nan`. The reference libc (macOS) prints no sign on a NaN
- * whose sign bit is set.
+ * whose sign bit is set; glibc prints `-nan` for one, so on Linux native can
+ * differ here. JS has a single NaN value and cannot tell the two apart.
  * @see lib/gvc/gvdevice.c:gvprintdouble · lib/common/output.c:71 ("%.5g")
  */
 function printfNonFinite(v: number): string {
   if (Number.isNaN(v)) return 'nan';
   return v > 0 ? 'inf' : '-inf';
+}
+
+/**
+ * What C's printf prints under `%g` for a double with no digits to round: a
+ * zero (`0`, or `-0` for a negative zero, whose sign printf keeps) or a
+ * non-finite value. The caller formats every other value: a finite non-zero
+ * `v` is a caller error and throws.
+ * @see lib/common/output.c:printdouble ("%.5g")
+ */
+export function printfGSpecial(v: number): string {
+  if (v === 0) return Object.is(v, -0) ? '-0' : '0';
+  if (Number.isFinite(v)) throw new RangeError(`printfGSpecial: ${v} has digits to format`);
+  return printfNonFinite(v);
 }
 
 /**

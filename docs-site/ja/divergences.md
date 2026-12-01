@@ -40,7 +40,7 @@ C のソースが仕様であり、一覧にない差異は、受け入れられ
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)
 です。ツールはレポート作成時にこれを結合します。`PARITY-dot.md` は**受け入れ済みの差分**を
 **追跡中**のバックログから分離し、ルールゲートはその許可リストをここから取得します。
-以下の本文の各節は各エントリーを説明しています（A1 は現役、A2・A3・A8 はクローズ済みで
+以下の本文の各節は各エントリーを説明しています（A1 は現役、A2・A3・A6b・A8 はクローズ済みで
 履歴として残されており、A10 はエンジンごとのレジストリにおけるポートエラーの受け入れとして現役です）。
 2 つの CI テストが、この一覧が気づかないうちに陳腐化するのを防ぎます。
 `accepted-divergences.test.ts` は受け入れ済みのすべてのグラフが依然として差異を示すことを強制し、
@@ -203,14 +203,13 @@ neato の未移植だった `user_pos`/`P_SET` の処理、エンジン初期化
 最初のスイープの時点と違い、933 件の母集団の diverged のすべての行が graphviz 16.1.2 に対して
 個別に原因特定されています。注入ハーネス (`test/corpus/attribute-divergence.ts`) が、
 ネイティブオラクルのルーティング前の `ND_pos` をポートに与えて再比較します。現在の
-diverged な ID は、sfdp の `2556`、fdp の `2717`（[保留中の 16.1.2 ポート](#pending-16-1-2-ports)）、fdp の `1436`
+diverged な ID は、fdp の `2717`（[保留中の 16.1.2 ポート](#pending-16-1-2-ports)）、fdp の `1436`
 （[#211](https://github.com/knowvah/dot-engine/issues/211)：7 つのサブグラフが同じ名前を共有しているため、ハーネスはそれらのボックスを配置できません）、
 sfdp の `graphs-clustlabel`（[#315](https://github.com/knowvah/dot-engine/issues/315)）を除いてすべて `drift-exonerated`（ソルバーのずれを取り除けば、
 ポートのルーティングと出力がオラクルを正確に再現する）です。fdp の 6 行 `2768`、
 `2768_1`、`2768_2`、`2769`、`2769_1`、`2769_2` は `drift-exonerated` と表示されますが、
-決定的な欠陥 [#224](https://github.com/knowvah/dot-engine/issues/224) であり、A1 では受け入れていません。そのうち 2 件は個別に
-受け入れられた ID ごとの残差で、sfdp の `241_0` のホスト libm `pow` のずれ（T28 で再診断。`12dddc48` 以降、その注入行は `drift-exonerated` です）と、
-sfdp `2556` の NaN レイアウトです。fdp の `241_0` は
+決定的な欠陥 [#224](https://github.com/knowvah/dot-engine/issues/224) であり、A1 では受け入れていません。そのうち 1 件は個別に
+受け入れられた ID ごとの残差で、sfdp の `241_0` のホスト libm `pow` のずれ（T28 で再診断。`12dddc48` 以降、その注入行は `drift-exonerated` です）。sfdp `2556` の NaN レイアウトは 2 件目でしたが、[#208](https://github.com/knowvah/dot-engine/issues/208) 以降はネイティブと一致し、その受け入れは退役しました（[A6b](#a6b-degenerate-nan-layout)）。fdp の `241_0` は
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` 以降パスしています（A9 の下の fdp の段落を参照）。fdp `2471` と sfdp `2371` は、以前は注入後もエッジラベルの位置 (`lp`) が一致せず、xlabel 配置器が別の候補を選んでいました。`2471` は、ポートの `dotneato_closest` が clang の融合された de Casteljau 評価および DIST2 と同じ丸めをするようになって解消しました。それまではエッジラベルのアンカーが 1〜2 ULP ずれ、配置器の厳密な包含判定が反転していました。`2371` は、ポートの R 木が C と同様に矩形を値としてコピーするようになって解消しました。`2471` のネイティブの fdp レイアウトは実行ごとに変わるため、その行は 1 回の実行を記録したものです。（sfdp の `42` は A1 のずれです。
 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md) を参照。）後述のクラスの受け入れは、この潔白とされた集合を正式化するものです。
 最新の件数はエンジン別のダッシュボードにあります
@@ -661,7 +660,7 @@ ASCII 以外の文字（`é` は `0xC3 0xA9`）では、ネイティブは単独
 
 ### A6. 縮退した入力での `unsigned int` によるキャンバスのオーバーフロー {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**影響を受けるもの：** sfdp の `2556`（NaN レイアウト。エンジントラックのエントリーを参照）。
+**影響を受けるもの：** なし。sfdp の `2556`（NaN レイアウト）は [#208](https://github.com/knowvah/dot-engine/issues/208) 以降ネイティブと一致します。[A6b](#a6b-degenerate-nan-layout) を参照。
 `1314` — ファジングで得られた入力（`fontsize="991836031967s8"`）で、
 その途方もないフォントサイズにより、描画が約 2.75e11 pt に膨れ上がります。この ID は graphviz 16.1 で **conformant** となり、
 その受け入れは退役しました。ポートは、ネイティブの `ROUND` 変換と同じようにページサイズを
@@ -683,27 +682,35 @@ width/height だけが異なります。
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. 縮退した NaN レイアウト（`sfdp`、病的な `repulsiveforce`） {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. 縮退した NaN レイアウト（`sfdp`、病的な `repulsiveforce`） — クローズ済み {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**影響を受けるもの：** `2556` — `repulsiveforce=100`（⇒ 斥力が
-`pow(dist, 101)` を使う）で、ばね-静電ソルバーが**両方のエンジンで NaN** に
-陥ります。ネイティブのオラクル自身が、すべて `nan` のノード／エッジ位置と、
-縮退したバウンディングボックスを出力します。
+**ステータス（2026-11-30）：クローズ済み。** `2556` は、
+[#208](https://github.com/knowvah/dot-engine/issues/208) 以降、`plain`、
+`plain-ext`、`dot`、`xdot`、`svg`、`json` でネイティブと一致しており、その受け入れは退役しました。
+この節は履歴文書として残されています。
 
-**何が起きるか。** すべての座標が NaN の場合、2 つの実装はそのゴミを
-異なる形で直列化します。(1) グラフの bb／背景の多角形 — C は `NaN` を
-`int` に丸め、arm64 では `INT_MIN` 規模のゴミになります（`bb="0,0,-4.295e+09,
--4.295e+09"`）。ポートは `0` を保持します。(2) エッジの描画オペレーション — ネイティブの
-出力パスは、NaN のスプラインの `_draw_`/`_hdraw_` を抑制し（`pos` のみ出力）、
-ポートは NaN の制御点のままそれらを出力します。ノードの描画は一致します（どちらも
-抑制します）。どちらの側にも、実在するレイアウトはありません。
+**クラス。** `repulsiveforce=100`（⇒ 斥力が `pow(dist, 101)` を使う）で、ばね-静電ソルバーが**両方のエンジンで
+NaN** に陥ります。ネイティブのオラクル自身が、すべて `nan` のノード位置とエッジ位置、
+および縮退したバウンディングボックスを出力します。異なっていたのは、各側がそのレイアウトをどう書き出すかだけでした。
 
-**追いかけない理由。** ポートはすでにネイティブと*同じ* NaN の発散を再現しています —
-そこに至らせた修正は本物です（後述）。残っているのは、各々が NaN のゴミを
-どう直列化するかだけです。C の `(int)NaN` の未定義動作と、その NaN スプラインの描画抑制を
-再現することは、どちらのエンジンでもレイアウトが縮退している入力に対しては、意味のある
-レイアウトの忠実さではありません。上流が `repulsiveforce` をクランプするか、
-NaN の位置をサニタイズする場合には再検討します。
+**メカニズム。** この節はかつて、C は `NaN` を `int` に丸める、と述べていましたが、
+それは誤りでした。`compute_bb` はボックスを `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` から始め（`lib/common/utils.c:596-597`）、`fmin` / `fmax`
+で広げます（`expandbp` と `expandbbf`、`lib/common/geomprocs.h:45-66`）。これらは一方が
+NaN のとき、もう一方のオペランドを返します。ノードのボックスもスプラインの点もボックスに入らないため、
+ボックスは開始値のままで、左下隅による平行移動の結果が
+`bb="0,0,-4.295e+09,-4.295e+09"` になります。ポートは ±Infinity から始め、
+`Math.min` / `Math.max`（NaN を返す）でボックスを広げ、ゼロのボックスにフォールバックしていました。
+
+**クローズ（[#208](https://github.com/knowvah/dot-engine/issues/208)）。** ポートの
+2 つの `compute_bb` のコピーは、C の開始値と `fmin` / `fmax` を使い、ラベルについては
+`addLabelBB` と同じように比較します（`src/common/compute-bb.ts`）。`plain` は
+`nan`、`inf`、`-0` を C の `%.5g` と同じように出力します（`lib/common/output.c:71`）。
+この節が挙げていたエッジの描画オペレーションは、#208 の開始時点ではすでに異なっていませんでした。
+`xdot` が異なっていたのは `bb` と背景の多角形だけです。同じ変更により、neato の
+`mode=sgd` で項の 2 つのノードが一致する場合に、ネイティブの NaN レイアウトが得られます（`lib/neatogen/sgd.c:223-225`
+にはゼロ判定がなく、ポートはかつてその項をスキップしていました）。
+このようなレイアウトでの差異が 1 つ未解決のまま残っており、受け入れられてはいません。ラベル付きエッジのすべての点が NaN の場合、ネイティブは `polylineMidpoint` (`lib/common/splines.c:1224`) で異常終了し、ポートは出力を返します（[#344](https://github.com/knowvah/dot-engine/issues/344)）。
 
 **これを到達可能にしたポートの修正（追いかけて済ませたものではない — 本物のバグ）。**
 これらの修正前は、ポートは縮退状態に到達することすらできませんでした。(1) `armPow`
@@ -1371,7 +1378,7 @@ neato と sfdp は、すべてのモードで C の `MAXDIM`（10）を上限と
 
 - **`xdot` と `dot` 出力の長い文字列（解決済み）。** ネイティブは、引用符で囲んだ値を 128 桁で、またはルートグラフの `linelength` が 0 か 60 以上のときはその桁で、末尾のバックスラッシュとともに折り返します（`lib/cgraph/write.c:160-195,670-677`）。ポートも `_draw_` ファミリの文字列を同じように折り返すようになり、ネイティブとバイト単位で一致します。
 - **クラスタへのエッジを持つ fdp の `json` と `json0`（解決済み）。** ネイティブは json を書く前にクラスタエッジのプロキシを元に戻します（`lib/common/output.c:403`）。ポートは `__0:` プロキシを出力していましたが、先に元に戻すようになりました。ネイティブの fdp は `2717` で全形式とも終了コード 139 になるため、参照がありません。
-- **2 次元の `mode=sgd`（受け入れ、A1）。** ポートは `lib/neatogen/sgd.c:223` の macOS libm の `hypot` を `src/common/libm-hypot.ts` でモデル化しています。レイアウトは `exp`（`sgd.c:216`）の最下位ビットで依然としてネイティブと異なり、その差は試したグラフで最大 0.01 ポイントです。macOS の `exp` のモデルは予定していません（#133、PR 119）。
+- **2 次元の `mode=sgd`（受け入れ、A1）。** ポートは `lib/neatogen/sgd.c:223` の macOS libm の `hypot` を `src/common/libm-hypot.ts` でモデル化しています。レイアウトは `exp`（`sgd.c:216`）の最下位ビットで依然としてネイティブと異なり、その差は試したグラフで最大 0.01 ポイントです。macOS の `exp` のモデルは予定していません（#133、PR 119）。項の 2 つのノードが一致する場合、レイアウトはネイティブと同じく NaN になります（[#208](https://github.com/knowvah/dot-engine/issues/208)。[A6b](#a6b-degenerate-nan-layout) を参照）。
 - **ルートより先に描画されたサブグラフ、fdp と osage（解決済み）。** ネイティブは保存された属性値を出力し（後の描画は前の描画の `_draw_`、`_ldraw_`、`xdotversion` を保持します）、`inf` と `nan` を C の printf と同じ形で出力し、各エッジのスプラインボックスをページのクリップと照合します（`edge_in_box`、`lib/common/emit.c:2692`）。ポートはこの 3 点をすべて行うようになり、fdp 自身のドリフトによるクラスタ境界ボックスの 1 値（1.6e-11 と -3.3e-11）を除いてネイティブと一致します。ネイティブの fdp 自体がヒープアドレスによって変動し（`lib/fdpgen/layout.c:466,501,637`）、`graphs-fdp` の最初の描画も例外ではないため、比較にはそれらの比較を取り除いたネイティブを使います。副作用として、`1581` の svg には、ラベル付き自己ループ用の空の `<g id="edgeN">` グループが 2 つ加わり、ネイティブと同じになります。
 
 ---

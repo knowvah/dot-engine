@@ -41,7 +41,7 @@ hér á eftir) er
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Verkfærin tengja hana saman við skýrslugerð: `PARITY-dot.md` aðgreinir **samþykkt frávik** frá
 **rakta** vinnulistanum, og reglnahliðið sækir leyfislista sinn í hana. Textakaflarnir hér á eftir
-útskýra hverja færslu (A1 er virk; A2, A3 og A8 eru lokuð og
+útskýra hverja færslu (A1 er virk; A2, A3, A6b og A8 eru lokuð og
 varðveitt sem saga; A10 er virk sem samþykki á villu í yfirfærslu í skrám hverrar
 vélar). Tvær CI-prófanir koma í veg fyrir að þessi listi úreldist án þess að nokkur
 taki eftir: `accepted-divergences.test.ts` tryggir að hvert samþykkt graf víki enn,
@@ -230,13 +230,13 @@ vélarræsingar og lagfæringunni á `setEdgeType` (fjölvi á móti falli).)
 gagnvart graphviz 16.1.2: innsprautunarverkfærið (`test/corpus/attribute-divergence.ts`)
 matar yfirfærsluna á `ND_pos` véfréttarinnar fyrir leiðingu og ber saman á ný, og
 hvert núverandi fráviksauðkenni er `drift-exonerated` (leiðing og úttak yfirfærslunnar
-endurskapa véfréttina nákvæmlega þegar rek lausnarans er fjarlægt) nema sfdp `2556`, fdp `2717` ([yfirfærsla fyrir 16.1.2 í bið](#pending-16-1-2-ports)), fdp `1436`
+endurskapa véfréttina nákvæmlega þegar rek lausnarans er fjarlægt) nema fdp `2717` ([yfirfærsla fyrir 16.1.2 í bið](#pending-16-1-2-ports)), fdp `1436`
 ([#211](https://github.com/knowvah/dot-engine/issues/211): sjö undirgraf þess bera sama nafn, svo verkfærið getur ekki staðsett
 kassa þeirra) og sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Raðirnar sex í fdp, `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1` og `2769_2`, sýna `drift-exonerated` en
 eru ákvarðandi gallinn [#224](https://github.com/knowvah/dot-engine/issues/224); þær eru ekki samþykktar undir A1.
-Tvö eru sérstaklega samþykktir afgangar fyrir einstök auðkenni: libm-`pow`-rek hýsilsins í sfdp
-`241_0` (endurgreint í T28; inndælingarlína þess er `drift-exonerated` frá `12dddc48`) og NaN-útlit sfdp `2556`. fdp `241_0` stenst síðan
+Eitt er sérstaklega samþykktur afgangur fyrir einstakt auðkenni: libm-`pow`-rek hýsilsins í sfdp
+`241_0` (endurgreint í T28; inndælingarlína þess er `drift-exonerated` frá `12dddc48`). NaN-útlit sfdp `2556` var annar afgangur; það er jafngilt innbyggðu útgáfunni frá [#208](https://github.com/knowvah/dot-engine/issues/208) og samþykki þess er dregið til baka ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` stenst síðan
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` (sjá málsgreinina um
 fdp undir A9). fdp `2471` og sfdp `2371` héldu áður
 staðsetningum jaðarmerkimiða (`lp`) sem voru ólíkar eftir innsprautun, þ.e.
@@ -724,7 +724,7 @@ Samanburðarsíða fyrir [`1367`](https://github.com/knowvah/dot-engine/blob/mai
 
 ### A6. Yfirflæði `unsigned int` á striga við úrkynjað inntak {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Fyrir áhrifum:** sfdp `2556` (NaN-uppsetning; sjá færsluna fyrir vélarferilinn).
+**Fyrir áhrifum:** ekkert. sfdp `2556` (NaN-uppsetning) er jafngilt innbyggðu útgáfunni frá [#208](https://github.com/knowvah/dot-engine/issues/208); sjá [A6b](#a6b-degenerate-nan-layout).
 `1314` — inntak sem er unnið úr fuzzer (`fontsize="991836031967s8"`)
 þar sem fáránleg leturstærð blæs teikninguna upp í ~2.75e11 pt — er **conformant** í graphviz 16.1 og samþykki
 þess er dregið til baka: yfirfærslan þrengir nú síðustærðina eins og innbyggða
@@ -747,27 +747,41 @@ lagar yfirflæðið (t.d. með því að víkka reitinn eða takmarka stærðina
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Úrkynjuð NaN-uppsetning (`sfdp`, sjúklegt `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Úrkynjuð NaN-uppsetning (`sfdp`, sjúklegt `repulsiveforce`) — LOKAÐ {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Fyrir áhrifum:** `2556` — `repulsiveforce=100` (⇒ fráhrindikrafturinn notar
-`pow(dist, 101)`), sem rekur gorma-rafsviðslausnarann í **NaN í báðum
-vélum**. Innbyggða véfréttin sjálf gefur út allar hnúta-/leggjastöður sem `nan` og
-úrkynjaðan umlykjandi kassa.
+**Staða (2026-11-30): lokað.** `2556` er jafngilt innbyggðu útgáfunni í `plain`,
+`plain-ext`, `dot`, `xdot`, `svg` og `json` frá
+[#208](https://github.com/knowvah/dot-engine/issues/208) og samþykki þess er
+dregið til baka. Kaflinn er varðveittur sem söguleg skjölun.
 
-**Hvað gerist.** Þegar hvert hnit er NaN rita útfærslurnar tvær
-ruslið á ólíkan hátt: (1) bb grafsins / bakgrunnsmarghyrningur — C námundar `NaN`
-í `int`, sem á arm64 gefur rusl af stærðargráðu `INT_MIN` (`bb="0,0,-4.295e+09,
--4.295e+09"`); yfirfærslan heldur `0`. (2) Teikniaðgerðir leggja — úttakspassi innbyggðu
-útgáfunnar bælir `_draw_`/`_hdraw_` NaN-splínu (gefur aðeins út `pos`),
-meðan yfirfærslan gefur þær út með NaN-stýripunktum. Teikningar hnúta passa (báðar
-bæla þær). Engin raunveruleg uppsetning er til hvorum megin.
+**Flokkur.** `repulsiveforce=100` (⇒ fráhrindikrafturinn notar `pow(dist, 101)`)
+rekur gorma-rafsviðslausnarann í **NaN í báðum vélum**. Innbyggða véfréttin sjálf
+gefur út allar hnúta- og leggjastöður sem `nan` og úrkynjaðan umlykjandi kassa.
+Það eina sem var ólíkt var hvernig hvor hlið ritaði þessa uppsetningu út.
 
-**Hvers vegna við eltum þetta ekki.** Yfirfærslan endurskapar nú þegar *sömu* NaN-sprengingu og
-innbyggða útgáfan — lagfæringin sem kom henni þangað er ósvikin (sjá hér á eftir); það sem eftir er er aðeins
-hvernig hvor um sig ritar NaN-rusl. Að endurskapa óskilgreinda hegðun `(int)NaN` í C
-og bælingu NaN-splínuteikningar er ekki marktækur uppsetningartrúnaður á inntaki
-þar sem uppsetningin er úrkynjuð í báðum vélum. Endurskoðum ef upprunaverkefnið takmarkar
-`repulsiveforce` eða hreinsar NaN-stöður.
+**Verkun.** Þessi kafli sagði áður að C námundi `NaN` í `int`. Það var rangt.
+`compute_bb` byrjar kassa sinn í `{INT_MAX, INT_MAX}` / `{-INT_MAX, -INT_MAX}`
+(`lib/common/utils.c:596-597`) og stækkar hann með `fmin` / `fmax` (`expandbp` og
+`expandbbf`, `lib/common/geomprocs.h:45-66`), sem skila hinu stakinu þegar annað
+er NaN. Enginn hnútakassi og enginn splínupunktur kemst inn í kassann, svo hann
+heldur upphafsgildum sínum, og tilfærslan um neðra vinstra hornið gefur
+`bb="0,0,-4.295e+09,-4.295e+09"`. Yfirfærslan byrjaði í ±Infinity, stækkaði
+kassann með `Math.min` / `Math.max` (sem skila NaN) og féll aftur á núllkassa.
+
+**Lokað ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Bæði
+eintökin af `compute_bb` í yfirfærslunni nota upphafsgildi C og `fmin` / `fmax` og
+bera saman fyrir merkimiða eins og `addLabelBB` gerir (`src/common/compute-bb.ts`);
+`plain` prentar `nan`, `inf` og `-0` eins og `%.5g` í C gerir
+(`lib/common/output.c:71`). Teikniaðgerðir leggja, sem þessi kafli taldi einnig
+upp, voru ekki lengur ólíkar þegar #208 hófst: `xdot` var aðeins ólíkt í `bb` og
+bakgrunnsmarghyrningnum. Sama breyting gefur NaN-uppsetningu innbyggðu útgáfunnar
+fyrir neato `mode=sgd` þegar tveir hnútar liðar falla saman
+(`lib/neatogen/sgd.c:223-225` hefur ekkert núllpróf; yfirfærslan sleppti liðnum
+áður).
+Einn munur á slíkri uppsetningu er óleystur og ekki samþykktur: þegar allir punktar
+leggs með merkimiða eru NaN hættir innbyggða útgáfan keyrslu í `polylineMidpoint`
+(`lib/common/splines.c:1224`) en yfirfærslan skilar úttaki
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Lagfæringar í yfirfærslunni sem gerðu þetta aðgengilegt (ekki eltar burt — raunverulegir gallar).** Áður en
 þær komu gat yfirfærslan ekki einu sinni náð úrkynjaða ástandinu: (1) `armPow`
@@ -1471,7 +1485,7 @@ Hver liður segir hvað innfædda gerir og hvað portið gerir.
 
 - **Langir strengir í `xdot`- og `dot`-úttaki (lokað).** Upprunalega forritið brýtur gildi í gæsalöppum með öfugu skástriki í lok línu eftir 128 dálka, eða eftir `linelength` rótargrafsins þegar það er 0 eða að minnsta kosti 60 (`lib/cgraph/write.c:160-195,670-677`). Yfirfærslan brýtur nú strengi `_draw_`-fjölskyldunnar eins, bæti fyrir bæti eins og upprunalega forritið.
 - **fdp `json` og `json0` með leggjum til klasa (lokað).** Upprunalega forritið afturkallar milliliði klasaleggja áður en json er skrifað (`lib/common/output.c:403`); yfirfærslan prentaði `__0:` milliliðina og afturkallar þá nú fyrst. Upprunalegt fdp lýkur með 139 á `2717` í öllum sniðum, svo ekkert viðmið er til.
-- **2-D `mode=sgd` (samþykkt, A1).** Yfirfærslan líkir eftir libm `hypot` frá macOS í `lib/neatogen/sgd.c:223` með `src/common/libm-hypot.ts`. Umbrotið víkur enn frá upprunalega forritinu í síðasta biti `exp` (`sgd.c:216`), um í mesta lagi 0,01 punkt á prófaða grafinu. Líkan af `exp` frá macOS er ekki á áætlun (#133, PR 119).
+- **2-D `mode=sgd` (samþykkt, A1).** Yfirfærslan líkir eftir libm `hypot` frá macOS í `lib/neatogen/sgd.c:223` með `src/common/libm-hypot.ts`. Umbrotið víkur enn frá upprunalega forritinu í síðasta biti `exp` (`sgd.c:216`), um í mesta lagi 0,01 punkt á prófaða grafinu. Líkan af `exp` frá macOS er ekki á áætlun (#133, PR 119). Þegar tveir hnútar liðar falla saman er uppsetningin NaN, eins og hjá innbyggðu útgáfunni ([#208](https://github.com/knowvah/dot-engine/issues/208); sjá [A6b](#a6b-degenerate-nan-layout)).
 - **Undirgraf teiknað á undan rót sinni, í fdp og osage (lokað).** Upprunalega forritið prentar geymd eigindagildi (síðari teikning heldur `_draw_`, `_ldraw_` og `xdotversion` fyrri teikningar), prentar `inf` og `nan` eins og printf í C og prófar splínukassa hvers leggjar gegn síðuklippingunni (`edge_in_box`, `lib/common/emit.c:2692`). Yfirfærslan gerir nú allt þrennt og jafnast á við upprunalega forritið, nema eitt jaðarkassagildi klasa við eigin rek fdp (1.6e-11 á móti -3.3e-11). Upprunalegt fdp breytist sjálft eftir hrúguvistföngum (`lib/fdpgen/layout.c:466,501,637`), þar með talin fyrsta teikning `graphs-fdp`, svo samanburðurinn notar upprunalega forritið án þessara samanburða. Aukaverkun er að `1581` sem svg fær tvo tóma `<g id="edgeN">` hópa fyrir merktar sjálflykkjur, eins og upprunalega forritið.
 
 ---

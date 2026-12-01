@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 
 import { describe, expect, it } from 'vitest';
-import { cround, croundNarrow32, RADIANS } from './arith.js';
+import { cround, croundInt, croundNarrow32, RADIANS } from './arith.js';
 
 /**
  * Oracle values below are C's libm `round()` (half away from zero), which is
@@ -59,6 +59,34 @@ describe('RADIANS (C operation order)', () => {
     expect(RADIANS(33)).not.toBe((33 * Math.PI) / 180);
     expect(RADIANS(180)).toBe(Math.PI);
     expect(RADIANS(-90)).toBe(-Math.PI / 2);
+  });
+});
+
+/**
+ * `int x = ROUND(f)` at a scalar site of the native arm64 build: one
+ * `fcvtzs w, d` (objdump of libgvc `_fillLine`: fcmp, fcsel ±0.5, fadd,
+ * fcvtzs w). It saturates at the int range and gives 0 for NaN.
+ * @see lib/pack/pack.c:fillLine
+ */
+describe('croundInt', () => {
+  it('equals cround inside the int range', () => {
+    expect(croundInt(421.5)).toBe(422);
+    expect(croundInt(-2.5)).toBe(-3);
+    expect(croundInt(0.49)).toBe(0);
+    expect(croundInt(2147483647)).toBe(2147483647);
+    expect(croundInt(-2147483648)).toBe(-2147483648);
+  });
+
+  it('gives 0 for NaN, as fcvtzs does', () => {
+    expect(croundInt(Number.NaN)).toBe(0);
+  });
+
+  it('saturates at INT_MAX and INT_MIN', () => {
+    expect(croundInt(2147483648)).toBe(2147483647);
+    expect(croundInt(1e19)).toBe(2147483647);
+    expect(croundInt(Infinity)).toBe(2147483647);
+    expect(croundInt(-2147483649)).toBe(-2147483648);
+    expect(croundInt(-Infinity)).toBe(-2147483648);
   });
 });
 

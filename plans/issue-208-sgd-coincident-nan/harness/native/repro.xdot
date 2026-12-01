@@ -1,0 +1,15 @@
+graph G {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 -4294967294 -4294967294 -4294967294 -4294967294 0 ",
+		bb="0,0,-4.295e+09,-4.295e+09",
+		mode=sgd,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	a	[height=0.5,
+		pos="nan,nan",
+		width=0.75];
+	b	[height=0.5,
+		pos="nan,nan",
+		width=0.75];
+	a -- b	[pos="nan,nan nan,nan nan,nan nan,nan"];
+}

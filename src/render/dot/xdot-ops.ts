@@ -337,6 +337,9 @@ export function xdotId(s: string): string {
  */
 export function gfmt5(v: number): string {
   if (!Number.isFinite(v)) return printfSig(v, 5); // inf, -inf, nan
+  // Code review: gfmt5 prints a negative zero as "0" while C %.5g and printG5
+  // print "-0". Revisit if a dot/xdot/json sweep ever shows a -0 coordinate,
+  // or fold it into printfGSpecial.
   if (v === 0) return '0';
   let s = printfSig(v, 5);
   const e = s.indexOf('e');

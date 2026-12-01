@@ -1,0 +1,13 @@
+graph G {
+	graph [bb="0,0,-4.295e+09,-4.295e+09",
+		mode=sgd
+	];
+	node [label="\N"];
+	a	[height=0.5,
+		pos="nan,nan",
+		width=0.75];
+	b	[height=0.5,
+		pos="nan,nan",
+		width=0.75];
+	a -- b	[pos="nan,nan nan,nan nan,nan nan,nan"];
+}

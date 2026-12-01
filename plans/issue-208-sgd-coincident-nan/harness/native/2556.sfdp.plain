@@ -1,0 +1,46 @@
+graph 1 -5.9652e+07 -5.9652e+07
+node 0 nan nan 0.5 0.5 0 solid circle black lightgrey
+node 3 nan nan 0.5 0.5 3 solid circle black lightgrey
+node 9 nan nan 0.5 0.5 9 solid circle black lightgrey
+node 12 nan nan 0.57482 0.57482 12 solid circle black lightgrey
+node 13 nan nan 0.57482 0.57482 13 solid circle black lightgrey
+node 24 nan nan 0.57482 0.57482 24 solid circle black lightgrey
+node 58 nan nan 0.57482 0.57482 58 solid circle black lightgrey
+node 1 nan nan 0.5 0.5 1 solid circle black lightgrey
+node 5 nan nan 0.5 0.5 5 solid circle black lightgrey
+node 10 nan nan 0.57482 0.57482 10 solid circle black lightgrey
+node 19 nan nan 0.57482 0.57482 19 solid circle black lightgrey
+node 21 nan nan 0.57482 0.57482 21 solid circle black lightgrey
+node 28 nan nan 0.57482 0.57482 28 solid circle black lightgrey
+node 2 nan nan 0.5 0.5 2 solid circle black lightgrey
+node 4 nan nan 0.5 0.5 4 solid circle black lightgrey
+node 6 nan nan 0.5 0.5 6 solid circle black lightgrey
+node 8 nan nan 0.5 0.5 8 solid circle black lightgrey
+node 35 nan nan 0.57482 0.57482 35 solid circle black lightgrey
+node 40 nan nan 0.57482 0.57482 40 solid circle black lightgrey
+node 41 nan nan 0.57482 0.57482 41 solid circle black lightgrey
+edge 0 3 4 nan nan nan nan nan nan nan nan solid black
+edge 0 9 4 nan nan nan nan nan nan nan nan solid black
+edge 0 12 4 nan nan nan nan nan nan nan nan solid black
+edge 0 13 4 nan nan nan nan nan nan nan nan solid black
+edge 0 24 4 nan nan nan nan nan nan nan nan solid black
+edge 0 58 4 nan nan nan nan nan nan nan nan solid black
+edge 1 0 4 nan nan nan nan nan nan nan nan solid black
+edge 1 9 4 nan nan nan nan nan nan nan nan solid black
+edge 1 12 4 nan nan nan nan nan nan nan nan solid black
+edge 1 24 4 nan nan nan nan nan nan nan nan solid black
+edge 1 58 4 nan nan nan nan nan nan nan nan solid black
+edge 1 5 4 nan nan nan nan nan nan nan nan solid black
+edge 1 10 4 nan nan nan nan nan nan nan nan solid black
+edge 1 19 4 nan nan nan nan nan nan nan nan solid black
+edge 1 21 4 nan nan nan nan nan nan nan nan solid black
+edge 1 28 4 nan nan nan nan nan nan nan nan solid black
+edge 2 3 4 nan nan nan nan nan nan nan nan solid black
+edge 2 12 4 nan nan nan nan nan nan nan nan solid black
+edge 2 4 4 nan nan nan nan nan nan nan nan solid black
+edge 2 6 4 nan nan nan nan nan nan nan nan solid black
+edge 2 8 4 nan nan nan nan nan nan nan nan solid black
+edge 2 35 4 nan nan nan nan nan nan nan nan solid black
+edge 2 40 4 nan nan nan nan nan nan nan nan solid black
+edge 2 41 4 nan nan nan nan nan nan nan nan solid black
+stop

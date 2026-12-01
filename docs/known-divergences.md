@@ -41,8 +41,8 @@ below) is
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 The tooling joins it at report time: `PARITY-dot.md` splits **accepted deltas** from
 the **tracked** backlog, and the rules gate sources its allowlist from it. The
-prose sections below explain each entry (A1 is live; A2, A3 and A8 are closed and
-kept as history; A10 is live as a port-error acceptance in the per-engine
+prose sections below explain each entry (A1 is live; A2, A3, A6b and A8 are closed
+and kept as history; A10 is live as a port-error acceptance in the per-engine
 registries). Two CI tests keep this list from silently rotting:
 `accepted-divergences.test.ts` enforces that every accepted graph still diverges,
 and `registry-staleness.test.ts` fails when an entry in a per-engine registry no
@@ -238,16 +238,23 @@ individually attributed against graphviz 16.1.2: the injection harness
 (`test/corpus/attribute-divergence.ts`) feeds the native oracle's
 pre-routing `ND_pos` into the port and re-compares, and every current
 diverged id is `drift-exonerated` (the port's routing and emission
-reproduce the oracle exactly once the solver drift is removed) except sfdp
-`2556`, fdp `2717` (a [pending 16.1.2 port](#pending-16-1-2-ports)), fdp `1436`
-([#211](https://github.com/knowvah/dot-engine/issues/211): seven of its subgraphs share one name, so the harness cannot place
-their boxes) and sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). The six fdp rows `2768`,
-`2768_1`, `2768_2`, `2769`, `2769_1` and `2769_2` read `drift-exonerated` but
-are the deterministic defect [#224](https://github.com/knowvah/dot-engine/issues/224); they are not accepted under A1. Two are separately accepted per-id residuals: sfdp `241_0`'s host-libm `pow`
-drift (re-diagnosed by T28; its injection row reads `drift-exonerated` since
-`12dddc48`) and sfdp `2556`'s NaN layout. fdp `241_0` passes since `fix(T9): start
-swapped cdt faces at the new diagonal as gts does` (see the fdp paragraph
-under A9). fdp `2471` and sfdp `2371`
+reproduce the oracle exactly once the solver drift is removed) except
+fdp `2717` (a [pending 16.1.2 port](#pending-16-1-2-ports)), fdp `1436`
+([#211](https://github.com/knowvah/dot-engine/issues/211): seven of its
+subgraphs share one name, so the harness cannot place their boxes) and sfdp
+`graphs-clustlabel`
+([#315](https://github.com/knowvah/dot-engine/issues/315)). The six fdp rows
+`2768`, `2768_1`, `2768_2`, `2769`, `2769_1` and `2769_2` read
+`drift-exonerated` but are the deterministic defect
+[#224](https://github.com/knowvah/dot-engine/issues/224); they are not accepted
+under A1. One is a separately accepted per-id residual: sfdp `241_0`'s
+host-libm `pow` drift (re-diagnosed by T28; its injection row reads
+`drift-exonerated` since `12dddc48`). sfdp `2556`'s NaN layout was a second
+one; it equals native since
+[#208](https://github.com/knowvah/dot-engine/issues/208) and its acceptance is
+retired ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` passes since
+`fix(T9): start swapped cdt faces at the new diagonal as gts does` (see the fdp
+paragraph under A9). fdp `2471` and sfdp `2371`
 used to keep edge-label positions (`lp`) that differed after injection, i.e.
 the xlabel placer picked a different candidate. `2471` cleared once the
 port's `dotneato_closest` rounded like clang's fused de Casteljau evaluation
@@ -795,7 +802,8 @@ and the 45 oracle probes replayed by `src/common/html-entities.bytes.test.ts`.
 
 ### A6. `unsigned int` canvas overflow on degenerate input
 
-**Affected:** sfdp `2556` (a NaN layout; see the engine-track entry). `1314`
+**Affected:** none. sfdp `2556` (a NaN layout) equals native since
+[#208](https://github.com/knowvah/dot-engine/issues/208); see [A6b](#a6b-degenerate-nan-layout). `1314`
 — a fuzzer-derived input (`fontsize="991836031967s8"`) whose absurd font size
 balloons the drawing to ~2.75e11 pt — is **conformant** at graphviz 16.1 and
 its acceptance is retired: the port now narrows the page size the way the
@@ -818,27 +826,38 @@ fixes the overflow (e.g. widens the field or clamps the size).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Degenerate NaN layout (`sfdp`, pathological `repulsiveforce`)
+#### A6b. Degenerate NaN layout (`sfdp`, pathological `repulsiveforce`) — CLOSED
 
-**Affected:** `2556` — `repulsiveforce=100` (⇒ the repulsive force uses
-`pow(dist, 101)`), which drives the spring-electrical solver to **NaN in both
-engines**. The native oracle itself emits all-`nan` node/edge positions and a
-degenerate bounding box.
+**Status (2026-11-30): closed.** `2556` equals native in `plain`, `plain-ext`,
+`dot`, `xdot`, `svg` and `json` since [#208](https://github.com/knowvah/dot-engine/issues/208), and its acceptance is retired. The
+section is retained as historical documentation.
 
-**What happens.** With every coordinate NaN, the two implementations serialize
-the garbage differently: (1) the graph bb / background polygon — C rounds `NaN`
-to `int`, which on arm64 yields `INT_MIN`-scale garbage (`bb="0,0,-4.295e+09,
--4.295e+09"`); the port keeps `0`. (2) Edge draw ops — native's emit pass
-suppresses the `_draw_`/`_hdraw_` of a NaN spline (emitting only the `pos`),
-while the port emits them with NaN control points. Node draws match (both
-suppress them). No real layout exists on either side.
+**Class.** `repulsiveforce=100` (⇒ the repulsive force uses `pow(dist, 101)`)
+drives the spring-electrical solver to **NaN in both engines**. The native
+oracle itself emits all-`nan` node and edge positions and a degenerate bounding
+box. What differed was only how each side wrote that layout out.
 
-**Why we don't chase it.** The port already reproduces the *same* NaN blow-up as
-native — the fix that got it there is genuine (see below); what remains is only
-how each serializes NaN garbage. Replicating C's `(int)NaN` undefined behavior
-and its NaN-spline draw suppression is not meaningful layout fidelity on an input
-whose layout is degenerate in both engines. Revisit if upstream clamps
-`repulsiveforce` or sanitizes NaN positions.
+**Mechanism.** This section used to say that C rounds `NaN` to `int`. That was
+wrong. `compute_bb` starts its box at `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) and grows it with `fmin` /
+`fmax` (`expandbp` and `expandbbf`, `lib/common/geomprocs.h:45-66`), which
+return the other operand when one is NaN. No node box and no spline point
+enters the box, so it keeps its start values, and the translation by the
+lower-left corner gives `bb="0,0,-4.295e+09,-4.295e+09"`. The port started at
+±Infinity, grew the box with `Math.min` / `Math.max` (which return NaN), and
+fell back to a zero box.
+
+**Closed ([#208](https://github.com/knowvah/dot-engine/issues/208)).** The port's two copies of `compute_bb` use C's start values
+and `fmin` / `fmax`, and compare for labels as `addLabelBB` does
+(`src/common/compute-bb.ts`); `plain` prints `nan`, `inf` and `-0` as C's
+`%.5g` does (`lib/common/output.c:71`). The edge draw ops this section also
+listed no longer differed when #208 started: `xdot` differed in the `bb` and
+the background polygon only. The same change gives native's NaN layout for
+neato `mode=sgd` when a term's two nodes coincide (`lib/neatogen/sgd.c:223-225`
+has no zero test; the port used to skip the term). One difference on such a
+layout is open and not accepted: when every point of a labelled edge is NaN,
+native aborts in `polylineMidpoint` (`lib/common/splines.c:1224`) and the port
+returns output ([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Port fixes that made this reachable (not chased-away — real bugs).** Before
 these, the port could not even reach the degenerate state: (1) `armPow`
@@ -1670,6 +1689,9 @@ Each item states what native does and what the port does.
   `lib/neatogen/sgd.c:223` with `src/common/libm-hypot.ts`. The layout still
   differs from native in the last bit of `exp` (`sgd.c:216`), by at most 0.01
   points on the graph tested. A macOS `exp` model is not planned (#133, PR 119).
+  When a term's two nodes coincide, the layout is NaN as native's is
+  ([#208](https://github.com/knowvah/dot-engine/issues/208); see
+  [A6b](#a6b-degenerate-nan-layout)).
 - **A subgraph rendered before its root, on fdp and osage (closed).** Native
   prints stored attribute values (a later render keeps an earlier one's
   `_draw_`, `_ldraw_` and `xdotversion`), prints `inf` and `nan` as C's printf

@@ -30,7 +30,7 @@ import {
   type MapCtx, computeNodeUrlMap, computeGraphUrlMap, computeClusterUrlMap,
   computeLabelRectMap, computeEdgeSplineMaps,
 } from '../gvc/anchor.js';
-import { printfFixed0 } from '../util/printf-round.js';
+import { printfFixed0, printfGSpecial } from '../util/printf-round.js';
 import {
   jobViewport, parseDrawingSize, setupPageBox, setupPageClip, setupPageSize,
 } from '../gvc/viewport.js';
@@ -95,9 +95,9 @@ function exactDecimalDigits(v: number): { digits: string; exp10: number } {
  * (round-to-nearest-even FP mode) rounds them to even, and integer point
  * coordinates land on exact .x5 inch ties (e.g. 78498pt/72 = 1090.25 →
  * "1090.2", not "1090.3"). Round from the exact expansion instead.
- * @see lib/common/output.c:printdouble */
+ * @see lib/common/output.c:printdouble · printfGSpecial (±0, nan, inf) */
 export function printG5(v: number): string {
-  if (v === 0 || !Number.isFinite(v)) return String(v);
+  if (v === 0 || !Number.isFinite(v)) return printfGSpecial(v);
   const P = 5;
   const { digits, exp10 } = exactDecimalDigits(v);
   let sig = digits.slice(0, P);
