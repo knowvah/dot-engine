@@ -1,0 +1,17 @@
+strict digraph "FTC/BTC" {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 36 176.57 36 176.57 0 ",
+		bb="0,0,176.57,36",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph cluster_Inputs {
+		graph [_draw_="c 7 -#000000 p 4 0 0 0 36 176.57 36 176.57 0 ",
+			bb="0,0,176.57,36"
+		];
+		"Base (FTC) holding"	[_draw_="c 7 -#000000 e 88.29 18 88.29 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 88.29 13.8 0 111.99 18 -Base (FTC) holding ",
+			height=0.5,
+			pos="88.287,18",
+			width=2.4524];
+	}
+}

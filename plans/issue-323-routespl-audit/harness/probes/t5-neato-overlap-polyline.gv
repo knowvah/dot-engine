@@ -1,0 +1,1 @@
+digraph { splines=polyline; overlap=true; node [width=3]; a -> b; a -> b; b -> c; c -> a }

@@ -1,0 +1,1 @@
+graph G { mode=sgd; overlap=scale; a [pos="0,0"]; b [pos="0,0"]; a -- b; }

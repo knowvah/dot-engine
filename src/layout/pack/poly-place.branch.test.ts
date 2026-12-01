@@ -5,7 +5,8 @@
  * the graph/node/edge-aware polyomino packer used by neato/twopi component
  * packing — distinct from poly-pack.ts's rectangle-only polyRects).
  *
- * Only `computeStep` and `polyGraphs` are exported; index.branch.test.ts
+ * `computeStep` and `polyGraphs` are the entry points (`fillLine` is exported
+ * for its own tests below); index.branch.test.ts
  * (T3f) exercises polyGraphs through index.ts's putGraphs dispatcher with a
  * single simple scenario. This file drives it directly with PackMode.Node
  * (genPoly/coverNode/fillEdge — never reached by the T3f test, which used
@@ -16,7 +17,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { computeStep, polyGraphs } from './poly-place.js';
+import { computeStep, fillLine, polyGraphs } from './poly-place.js';
+import { PointSet } from '../../common/pointset.js';
 import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
@@ -115,6 +117,43 @@ describe('computeStep', () => {
     // root: a=99, b=999, c=1000, d=602001, root=trunc((-999+sqrt(d))/198)=-1.
     const bb = box(0, 0, 1001, 0);
     expect(computeStep([bb], -500)).toBeLessThan(0);
+  });
+});
+
+// C: `int x1 = ROUND(p.x)` and so on for the four end-point coordinates, then
+// a Bresenham sweep that ends on `x1 == x2` (x-dominant) or `y1 == y2`. A nan
+// coordinate is 0 as an int (issue #208), so the sweep always ends.
+// @see lib/pack/pack.c:fillLine
+describe('fillLine — end points held as C ints', () => {
+  const cells = (p: [number, number], q: [number, number]): Array<[number, number]> => {
+    const ps = new PointSet();
+    fillLine({ x: p[0], y: p[1] }, { x: q[0], y: q[1] }, ps);
+    return ps.pointsOf().map(c => [c.x, c.y]);
+  };
+
+  it('finite end points: the y-dominant sweep', () => {
+    expect(cells([0, 5], [3, 0])).toEqual([[0, 5], [1, 3], [1, 4], [2, 1], [2, 2], [3, 0]]);
+  });
+
+  it('finite end points: the x-dominant sweep', () => {
+    expect(cells([0, 0], [4, 1])).toEqual([[0, 0], [1, 0], [2, 1], [3, 1], [4, 1]]);
+  });
+
+  // (nan, 5) is (0, 5) and (3, nan) is (3, 0): the same line as the finite one.
+  it('one nan coordinate at each end is 0 there (y-dominant)', () => {
+    expect(cells([NaN, 5], [3, NaN])).toEqual(cells([0, 5], [3, 0]));
+  });
+
+  it('a nan start point is the origin (x-dominant)', () => {
+    expect(cells([NaN, NaN], [4, 1])).toEqual(cells([0, 0], [4, 1]));
+  });
+
+  it('a nan end point is the origin: the sweep runs back to it', () => {
+    expect(cells([2, 0], [NaN, NaN])).toEqual([[0, 0], [1, 0], [2, 0]]);
+  });
+
+  it('two nan end points mark the origin cell alone', () => {
+    expect(cells([NaN, NaN], [NaN, NaN])).toEqual([[0, 0]]);
   });
 });
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Rendu personnalisé avec les opérations de dessin xdot
@@ -102,8 +102,9 @@ vers le bas :
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Les opérations arrivent dans l’ordre de peinture : d’abord l’arrière-plan du
-graphe, puis les nœuds, puis les arêtes.
+Les opérations arrivent dans l’ordre de peinture : d’abord l’arrière-plan et
+l’étiquette du graphe, puis le cadre et l’étiquette de chaque cluster (un
+cluster avant les clusters qu’il contient), puis les nœuds, puis les arêtes.
 
 ## Couverture
 
@@ -116,6 +117,10 @@ un graphe, notamment :
   les attributs personnalisés `color`/`fillcolor` des nœuds
 - Les opérations de dessin des arêtes (`unfilled_bezier` pour la spline, plus
   `pen_color` / `fill_color` / `filled_polygon` pour la pointe de flèche)
+- Les opérations de cluster (le cadre et le remplissage issus du `_draw_` de
+  chaque cluster dessiné, son étiquette issue de `_ldraw_`) ; les moteurs qui ne
+  dessinent pas un cluster (circo, twopi, et neato pour tout cluster qui n’est
+  pas directement dans le graphe racine) n’en fournissent aucune pour celui-ci
 
 Pour `digraph { a [color=red]; a -> b }`, la géométrie `_draw_`/`_hdraw_` et
 les valeurs de couleur correspondent exactement à celles du `dot -Txdot` natif

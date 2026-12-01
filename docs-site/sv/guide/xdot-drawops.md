@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Egen rendering med xdot-ritoperationer
@@ -101,8 +101,9 @@ ritar på en yta där y pekar nedåt:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operationerna kommer i målarordning: först grafens bakgrund, sedan noder och
-därefter kanter.
+Operationerna kommer i målarordning: först grafens bakgrund och etikett, sedan
+varje klusters ram och etikett (ett kluster före klustren inuti det), sedan
+noder och därefter kanter.
 
 ## Täckning
 
@@ -116,6 +117,10 @@ inklusive:
   nodattribut som `color`/`fillcolor`
 - Kantoperationer (`unfilled_bezier` för splinen, plus `pen_color` /
   `fill_color` / `filled_polygon` för pilspetsen)
+- Klusteroperationer (ramen och fyllningen från varje ritat klusters `_draw_`,
+  dess etikett från `_ldraw_`); motorer som inte ritar ett kluster (circo, twopi
+  och neato för varje kluster som inte ligger direkt i rotgrafen) bidrar inte
+  med några för det
 
 För `digraph { a [color=red]; a -> b }` stämmer geometrin i `_draw_`/`_hdraw_`
 och färgvärdena exakt överens med inbyggda `dot -Txdot` (nodens ellips, kantens

@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Renderização própria com operações de desenho xdot
@@ -101,8 +101,9 @@ coordenadas y antes de desenhar em uma superfície com y para baixo:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-As operações chegam na ordem de pintura: primeiro o fundo do grafo, depois os
-nós, depois as arestas.
+As operações chegam na ordem de pintura: primeiro o fundo e o rótulo do grafo,
+depois a moldura e o rótulo de cada cluster (um cluster antes dos clusters
+dentro dele), depois os nós, depois as arestas.
 
 ## Cobertura
 
@@ -116,6 +117,10 @@ grafo, incluindo:
   atributos personalizados de nó `color`/`fillcolor`
 - Operações de desenho de aresta (`unfilled_bezier` para a spline, mais
   `pen_color` / `fill_color` / `filled_polygon` para a ponta da seta)
+- Operações de cluster (a moldura e o preenchimento vindos do `_draw_` de cada
+  cluster desenhado, o rótulo dele vindo do `_ldraw_`); mecanismos que não
+  desenham um cluster (circo, twopi e neato para qualquer cluster que não esteja
+  diretamente no grafo raiz) não contribuem com nenhuma para ele
 
 Para `digraph { a [color=red]; a -> b }`, a geometria de `_draw_`/`_hdraw_` e os
 valores de cor correspondem exatamente a `dot -Txdot` nativo (elipse do nó,

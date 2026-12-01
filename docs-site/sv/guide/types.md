@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Typreferens
@@ -289,12 +289,12 @@ interface Xdot {
 }
 ```
 
-Tolkat resultat av en xdot-attributström: den avkodade arrayen av
-ritoperationer plus en bitmask med tolkningsstatus. `getDrawOps` returnerar
-bara den tillplattade `XdotOp[]` över alla ritattribut på grafen, i
-målarordning (graf → nod → kant) — se
-[Egen rendering med xdot-ritoperationer](/sv/guide/xdot-drawops) för hela
-tabellen över operationstyper och canvas-exemplet.
+Tolkat resultat av en xdot-attributström: den avkodade arrayen av ritoperationer
+plus en bitmask med tolkningsstatus. `getDrawOps` returnerar bara den
+tillplattade `XdotOp[]` över alla ritattribut på grafen, i målarordning (graf →
+kluster, yttre före inre → noder → kanter) — se [Egen rendering med
+xdot-ritoperationer](/sv/guide/xdot-drawops) för hela tabellen över
+operationstyper och canvas-exemplet.
 
 ### `XdotOp`
 

@@ -1,0 +1,347 @@
+[
+ {
+  "key": "graphs-b56|dot|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|dot|plain",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|neato|plain",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|neato|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|fdp|plain",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|fdp|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|sfdp|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": false,
+  "baseEqualsNative": false,
+  "baseDiffLines": 98,
+  "headDiffLines": 84,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|sfdp|plain",
+  "nativeExit": 0,
+  "headEqualsNative": false,
+  "baseEqualsNative": false,
+  "baseDiffLines": 38,
+  "headDiffLines": 34,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|twopi|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|twopi|plain",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|circo|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|circo|plain",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|osage|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|osage|plain",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ },
+ {
+  "key": "graphs-b56|patchwork|xdot",
+  "nativeExit": 0,
+  "headEqualsNative": true,
+  "baseEqualsNative": false,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "outputChanged": true,
+  "stderrChanged": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  }
+ }
+]

@@ -13,23 +13,33 @@
 // Node-only dev/test infra — never imported by src/index.ts.
 
 import { readFileSync } from 'node:fs';
-import { renderSvg } from '../../src/index.js';
+import { encodeBytes, parse, render, renderSvg } from '../../src/index.js';
+import type { EngineName } from '../../src/gvc/context.js';
 
 /**
- * Decode a corpus input file the way native dot reads it. dot scans raw bytes
- * with a default UTF-8 charset and, on invalid UTF-8, falls back to Latin-1 per
- * label (lib/common/utils.c:1218/1249 latin1ToUTF8). renderSvg takes an
- * already-decoded string, so the byte->string decode is the caller's job;
- * reading every file as UTF-8 mangled the Latin-1 corpus inputs (b56, b60,
- * Latin1) into U+FFFD before the parser saw them. Decode strict UTF-8, else
- * Latin-1.
+ * The file's text when it is valid UTF-8, else undefined. `renderSvg` takes a
+ * string, so a valid file keeps the path it always had. A file that is not
+ * valid UTF-8 goes to `parse` as bytes, as native dot reads it, and its svg is
+ * written with `encodeBytes`, so each invalid byte comes back out as that byte
+ * (ADR-0005).
+ *
+ * One difference from the old decode: a leading byte-order mark is kept as
+ * U+FEFF (`ignoreBOM`), as `decodeBytes` keeps it, where the old decoder
+ * dropped it. No corpus input starts with one; the grammar's BOM rule is #341.
  */
-function decodeDotInput(buf: Buffer): string {
+function validUtf8(buf: Buffer): string | undefined {
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(buf);
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf);
   } catch {
-    return buf.toString('latin1');
+    return undefined;
   }
+}
+
+/** The svg bytes for one input file. */
+function renderBytes(buf: Buffer, engine: EngineName): Uint8Array {
+  const text = validUtf8(buf);
+  if (text !== undefined) return encodeBytes(renderSvg(text, engine));
+  return encodeBytes(render(parse(buf), 'svg', { engine }));
 }
 
 const inputPath = process.argv[2];
@@ -41,8 +51,7 @@ if (!inputPath || !engine) {
 }
 
 try {
-  const svg = renderSvg(decodeDotInput(readFileSync(inputPath)), engine);
-  process.stdout.write(svg);
+  process.stdout.write(renderBytes(readFileSync(inputPath), engine));
 } catch (err) {
   // Emit the thrown error on a sentinel line so the survey can distinguish it
   // from incidental warnings the port writes to stderr during rendering.

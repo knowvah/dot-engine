@@ -28,24 +28,17 @@
 // Node-only dev/test infra — never imported by src/index.ts.
 
 import { readFileSync } from 'node:fs';
-import { parse, render } from '../../src/index.js';
+import { encodeBytes, parse, render } from '../../src/index.js';
 import type { OutputFormat, RenderOptions } from '../../src/render/public.js';
 import type { EngineName } from '../../src/gvc/context.js';
 
 export const CMAPX_SENTINEL = '__CMAPX__\n';
 export const IMAP_SENTINEL = '__IMAP__\n';
 
-/**
- * Decode a corpus input file the way native dot reads it — identical to
- * render-one.ts / render-one-xdot.ts (decodeDotInput).
- */
-function decodeDotInput(buf: Buffer): string {
-  try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(buf);
-  } catch {
-    return buf.toString('latin1');
-  }
-}
+// The input goes to `parse` as the file's bytes, as native dot reads it, and
+// the output is written with `encodeBytes`, so a byte that is not valid UTF-8
+// comes back out as that byte (ADR-0005). For valid UTF-8 this is what
+// decoding the file and writing the string as UTF-8 gave before.
 
 // map-walk.ts imports CMAPX_SENTINEL/IMAP_SENTINEL from this module (to keep
 // the sentinel strings defined once) — an `isMain` guard is therefore
@@ -65,12 +58,12 @@ if (isMain) {
   }
 
   try {
-    const src = decodeDotInput(readFileSync(inputPath));
+    const src = readFileSync(inputPath);
     const opts: RenderOptions = { engine };
     // Fresh parse per format — see the relayout-hazard note in the header.
     const cmapx = render(parse(src), 'cmapx' as OutputFormat, opts);
     const imap = render(parse(src), 'imap' as OutputFormat, opts);
-    process.stdout.write(CMAPX_SENTINEL + cmapx + IMAP_SENTINEL + imap);
+    process.stdout.write(encodeBytes(CMAPX_SENTINEL + cmapx + IMAP_SENTINEL + imap));
   } catch (err) {
     // Emit the thrown error on a sentinel line so the walker can distinguish
     // it from incidental warnings the port writes to stderr during rendering.

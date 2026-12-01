@@ -43,7 +43,7 @@ okunabilir** yetkili kaynağı
 dosyasıdır. Araçlar bunu rapor zamanında birleştirir: `PARITY-dot.md`, **kabul edilen
 farkları** **takip edilen** birikimden ayırır ve kural kapısı izin listesini
 buradan alır. Aşağıdaki düzyazı bölümleri her kaydı açıklar (A1 geçerlidir;
-A2, A3 ve A8 kapatılmıştır ve geçmiş olarak saklanır; A10, motor başına kayıtlarda
+A2, A3, A6b ve A8 kapatılmıştır ve geçmiş olarak saklanır; A10, motor başına kayıtlarda
 bir port hatası kabulü olarak geçerlidir). İki CI testi bu listenin fark edilmeden
 çürümesini önler: `accepted-divergences.test.ts` kabul edilen her grafın hâlâ
 farklılaştığını doğrular, `registry-staleness.test.ts` ise motor başına bir kayıttaki
@@ -235,11 +235,11 @@ başlatma birleştirmesi ve `setEdgeType` makro-işlev düzeltmesidir.)
 
 İlk taramanın aksine, 933 öğelik evrenin ayrışan her satırı graphviz 16.1.2'ye karşı tek tek nedene
 bağlanmıştır: enjeksiyon düzeneği (`test/corpus/attribute-divergence.ts`) yerel kâhinin yönlendirme
-öncesi `ND_pos` değerini porta besler ve yeniden karşılaştırır; güncel her ayrışan kimlik, sfdp `2556`, fdp `2717` ([bekleyen bir 16.1.2 portu](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): alt graflarından yedisi aynı adı paylaşır, bu yüzden düzenek kutularını yerleştiremez) ve sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)) dışında, `drift-exonerated`'dır (çözücü sürüklenmesi kaldırılınca portun yönlendirmesi ve
+öncesi `ND_pos` değerini porta besler ve yeniden karşılaştırır; güncel her ayrışan kimlik, fdp `2717` ([bekleyen bir 16.1.2 portu](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): alt graflarından yedisi aynı adı paylaşır, bu yüzden düzenek kutularını yerleştiremez) ve sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)) dışında, `drift-exonerated`'dır (çözücü sürüklenmesi kaldırılınca portun yönlendirmesi ve
 üretimi kâhini tam olarak yeniden üretir). fdp'nin `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1` ve `2769_2` satırları `drift-exonerated` olarak okunur, ancak
-belirlenimci [#224](https://github.com/knowvah/dot-engine/issues/224) hatasıdır; A1 altında kabul edilmemiştir. İkisi ayrıca kabul edilmiş kimlik başına artıklardır:
-sfdp `241_0`'ın ana makine libm `pow` sürüklenmesi (T28 tarafından yeniden teşhis edildi; enjeksiyon satırı `12dddc48`'den beri `drift-exonerated` olarak okunur) ile sfdp `2556`'nın NaN yerleşimi. fdp `241_0`,
+belirlenimci [#224](https://github.com/knowvah/dot-engine/issues/224) hatasıdır; A1 altında kabul edilmemiştir. Biri ayrıca kabul edilmiş kimlik başına artıktır:
+sfdp `241_0`'ın ana makine libm `pow` sürüklenmesi (T28 tarafından yeniden teşhis edildi; enjeksiyon satırı `12dddc48`'den beri `drift-exonerated` olarak okunur). sfdp `2556`'nın NaN yerleşimi ikincisiydi; [#208](https://github.com/knowvah/dot-engine/issues/208)'den beri yerele eşittir ve kabulü emekli edilmiştir ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0`,
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` değişikliğinden beri
 geçer (bkz. A9 altındaki fdp paragrafı). fdp `2471` ve sfdp `2371` önceden enjeksiyondan sonra farklı kalan kenar etiketi
 konumlarını (`lp`) koruyordu, yani xlabel yerleştirici farklı bir aday seçiyordu.
@@ -717,7 +717,7 @@ karşılaştırma sayfası (yan yana işleme + kanıt kaydı).
 
 ### A6. Yozlaşmış girdide `unsigned int` tuval taşması {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Etkilenenler:** sfdp `2556` (bir NaN yerleşimi; motor hattı kaydına bakın). `1314`
+**Etkilenenler:** yok. sfdp `2556` (bir NaN yerleşimi) [#208](https://github.com/knowvah/dot-engine/issues/208)'den beri yerele eşittir; [A6b](#a6b-degenerate-nan-layout) kaydına bakın. `1314`
 — saçma yazı tipi boyutu (`fontsize="991836031967s8"`) çizimi ~2.75e11 pt'ye
 şişiren fuzzer kaynaklı bir girdi — graphviz 16.1'de **conformant**'tır ve kabulü
 emekli edilmiştir: port artık sayfa boyutunu yerel `ROUND` dönüşümünün yaptığı gibi
@@ -738,27 +738,41 @@ düzeltirse (örn. alanı genişletir ya da boyutu kıstırırsa) yeniden değer
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Yozlaşmış NaN yerleşimi (`sfdp`, patolojik `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Yozlaşmış NaN yerleşimi (`sfdp`, patolojik `repulsiveforce`) — KAPATILDI {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Etkilenenler:** `2556` — `repulsiveforce=100` (⇒ itici kuvvet `pow(dist, 101)`
-kullanır); bu, yay-elektrik çözücüsünü **her iki motorda da NaN**'a sürükler. Yerel
-kâhinin kendisi tüm düğüm/kenar konumlarını `nan` ve yozlaşmış bir sınırlayıcı kutu
-olarak yayar.
+**Durum (2026-11-30): kapatıldı.** `2556`,
+[#208](https://github.com/knowvah/dot-engine/issues/208)'den beri `plain`,
+`plain-ext`, `dot`, `xdot`, `svg` ve `json` çıktılarında yerele eşittir ve kabulü
+emekli edilmiştir. Bölüm tarihsel belge olarak saklanır.
 
-**Ne olur.** Her koordinat NaN iken iki uygulama çöpü farklı serileştirir: (1) graf
-bb / arka plan çokgeni — C `NaN`'ı `int`'e yuvarlar; bu arm64'te `INT_MIN`
-ölçeğinde çöp verir (`bb="0,0,-4.295e+09,
--4.295e+09"`); port `0`'ı korur. (2) Kenar çizim işlemleri — yerelin emit geçişi bir
-NaN spline'ının `_draw_`/`_hdraw_`'ını bastırır (yalnızca `pos`'u yayar), port ise
-onları NaN kontrol noktalarıyla yayar. Düğüm çizimleri eşleşir (ikisi de bastırır).
-Her iki tarafta da gerçek bir yerleşim yoktur.
+**Sınıf.** `repulsiveforce=100` (⇒ itici kuvvet `pow(dist, 101)` kullanır),
+yay-elektrik çözücüsünü **her iki motorda da NaN**'a sürükler. Yerel kâhinin
+kendisi tüm düğüm ve kenar konumlarını `nan` ve yozlaşmış bir sınırlayıcı kutu
+olarak yayar. Farklı olan yalnızca her tarafın bu yerleşimi nasıl yazdığıydı.
 
-**Neden peşine düşmüyoruz.** Port zaten yerelle *aynı* NaN patlamasını yeniden
-üretiyor — oraya ulaştıran düzeltme gerçektir (aşağıya bakın); geriye kalan yalnızca
-her birinin NaN çöpünü nasıl serileştirdiğidir. C'nin `(int)NaN` tanımsız
-davranışını ve NaN-spline çizim bastırmasını yinelemek, yerleşimi her iki motorda da
-yozlaşmış bir girdide anlamlı bir yerleşim sadakati değildir. Yukarı akış
-`repulsiveforce`'u kıstırırsa veya NaN konumlarını temizlerse yeniden değerlendirin.
+**Mekanizma.** Bu bölüm eskiden C'nin `NaN`'ı `int`'e yuvarladığını söylüyordu. Bu
+yanlıştı. `compute_bb` kutusunu `{INT_MAX, INT_MAX}` / `{-INT_MAX, -INT_MAX}`
+değerinden başlatır (`lib/common/utils.c:596-597`) ve `fmin` / `fmax` ile büyütür
+(`expandbp` ve `expandbbf`, `lib/common/geomprocs.h:45-66`); bunlar biri NaN
+olduğunda diğer işleneni döndürür. Hiçbir düğüm kutusu ve hiçbir spline noktası
+kutuya girmez, bu yüzden kutu başlangıç değerlerini korur ve sol alt köşe kadar
+öteleme `bb="0,0,-4.295e+09,-4.295e+09"` verir. Port ±Infinity'den başlıyor,
+kutuyu `Math.min` / `Math.max` ile büyütüyordu (bunlar NaN döndürür) ve sıfır
+kutuya geri düşüyordu.
+
+**Kapatıldı ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Portun
+iki `compute_bb` kopyası C'nin başlangıç değerlerini ve `fmin` / `fmax`'ı
+kullanır, etiketler için `addLabelBB`'nin yaptığı gibi karşılaştırır
+(`src/common/compute-bb.ts`); `plain`, `nan`, `inf` ve `-0`'ı C'nin `%.5g`'sinin
+yaptığı gibi yazdırır (`lib/common/output.c:71`). Bu bölümün listelediği kenar
+çizim işlemleri #208 başladığında artık farklı değildi: `xdot` yalnızca `bb`'de ve
+arka plan çokgeninde farklıydı. Aynı değişiklik, bir terimin iki düğümü
+çakıştığında neato `mode=sgd` için yerelin NaN yerleşimini verir
+(`lib/neatogen/sgd.c:223-225` sıfır testi içermez; port terimi eskiden atlıyordu).
+Böyle bir yerleşimde bir fark açık duruyor ve kabul edilmiş değil: etiketli bir
+kenarın her noktası NaN olduğunda yerel sürüm `polylineMidpoint`
+(`lib/common/splines.c:1224`) içinde abort ile sonlanır, port ise çıktı döndürür
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Bunu erişilebilir kılan port düzeltmeleri (savuşturulmadı — gerçek hatalar).**
 Bunlardan önce port yozlaşmış duruma ulaşamıyordu bile: (1) `armPow`
@@ -1456,7 +1470,7 @@ Her madde, yerelin ne yaptığını ve taşımanın ne yaptığını belirtir.
 
 - **`xdot` ve `dot` çıktısında uzun dizgiler (kapandı).** Yerel sürüm, tırnaklı bir değeri 128 sütundan sonra, ya da kök grafın `linelength` değeri 0 veya en az 60 ise ondan sonra, sondaki ters eğik çizgiyle böler (`lib/cgraph/write.c:160-195,670-677`). Port artık `_draw_` ailesinin dizgilerini aynı şekilde bölüyor ve yerel sürümle bayt bayt aynı.
 - **Kümelere kenarı olan fdp `json` ve `json0` (kapandı).** Yerel sürüm, json yazmadan önce küme kenarı vekil düğümlerini geri alır (`lib/common/output.c:403`); port `__0:` vekil düğümlerini yazdırıyordu, artık önce geri alıyor. Yerel fdp, `2717` üzerinde her biçimde 139 ile çıkar, bu yüzden referansı yoktur.
-- **2-D `mode=sgd` (kabul edildi, A1).** Port, `lib/neatogen/sgd.c:223` konumundaki macOS libm `hypot`'unu `src/common/libm-hypot.ts` ile modeller. Yerleşim, `exp`'in (`sgd.c:216`) son bitinde yerel sürümden hâlâ ayrılır; denenen grafta en fazla 0,01 nokta. Bir macOS `exp` modeli planlanmıyor (#133, PR 119).
+- **2-D `mode=sgd` (kabul edildi, A1).** Port, `lib/neatogen/sgd.c:223` konumundaki macOS libm `hypot`'unu `src/common/libm-hypot.ts` ile modeller. Yerleşim, `exp`'in (`sgd.c:216`) son bitinde yerel sürümden hâlâ ayrılır; denenen grafta en fazla 0,01 nokta. Bir macOS `exp` modeli planlanmıyor (#133, PR 119). Bir terimin iki düğümü çakıştığında yerleşim, yereldeki gibi NaN olur ([#208](https://github.com/knowvah/dot-engine/issues/208); bkz. [A6b](#a6b-degenerate-nan-layout)).
 - **Kökünden önce işlenen alt graf, fdp ve osage (kapandı).** Yerel sürüm saklanan öznitelik değerlerini yazdırır (sonraki bir işleme, öncekinin `_draw_`, `_ldraw_` ve `xdotversion` değerlerini korur), `inf` ve `nan` değerlerini C'nin printf'i gibi yazdırır ve her kenarın spline kutusunu sayfa kırpmasına karşı sınar (`edge_in_box`, `lib/common/emit.c:2692`). Port artık üçünü de yapıyor ve fdp'nin kendi kayması dışında (bir küme sınırlayıcı kutusu değeri, 1.6e-11 ve -3.3e-11) yerel sürüme eşit. Yerel fdp'nin kendisi yığın adreslerine göre değişir (`lib/fdpgen/layout.c:466,501,637`), `graphs-fdp`'nin ilk işlemesi de dahil; bu yüzden karşılaştırma bu karşılaştırmaları çıkarılmış yerel sürümü kullanır. Yan etki olarak `1581` svg olarak, etiketli kendi kendine döngüler için yerel sürümdeki gibi iki boş `<g id="edgeN">` grubu kazanır.
 
 ---

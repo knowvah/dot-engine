@@ -40,7 +40,7 @@ Masinloetav tõeallikas selle kohta, millised graafid on *aktsepteeritud* (allol
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Tööriistad ühendavad selle aruande koostamisel: `PARITY-dot.md` eraldab **aktsepteeritud deltad**
 **jälgitavast** mahajäämusest ning reeglite värav võtab sellest oma lubatud loendi. Allolevad
-proosajaotised selgitavad iga kirjet (A1 on elus; A2, A3 ja A8 on suletud ja
+proosajaotised selgitavad iga kirjet (A1 on elus; A2, A3, A6b ja A8 on suletud ja
 säilitatud ajaloona; A10 on elus pordi vea aktsepteerimisena mootoripõhistes
 registrites). Kaks CI-testi hoiavad seda loendit vaikselt vananemast:
 `accepted-divergences.test.ts` tagab, et iga aktsepteeritud graaf ikka erineb, ja
@@ -224,8 +224,7 @@ Erinevalt esimesest pühkimisest on 933-kirjelise universumi iga lahknev rida er
 (`test/corpus/attribute-divergence.ts`) söödab natiivse oraakli marsruutimiseelse
 `ND_pos` porti ja võrdleb uuesti, ning iga praegune lahknev id on
 `drift-exonerated` (pordi marsruutimine ja väljastus reprodutseerivad oraakli
-täpselt, kui lahendaja triiv on eemaldatud), välja arvatud sfdp `2556`, fdp `2717` ([ootel 16.1.2 portimine](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): seitse selle alamgraafi jagavad üht nime, seega ei suuda koormus nende kaste paigutada) ja sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Kuus fdp rida `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` ja `2769_2` on `drift-exonerated`, kuid need on deterministlik viga [#224](https://github.com/knowvah/dot-engine/issues/224); neid ei aktsepteerita A1 all. Kaks on eraldi
-aktsepteeritud id-põhised jäägid: sfdp `241_0` hosti libm-i `pow` triiv (T28 diagnoosis uuesti; selle injektsioonirida on alates `12dddc48` `drift-exonerated`) ning sfdp `2556` NaN-paigutus.
+täpselt, kui lahendaja triiv on eemaldatud), välja arvatud fdp `2717` ([ootel 16.1.2 portimine](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): seitse selle alamgraafi jagavad üht nime, seega ei suuda koormus nende kaste paigutada) ja sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Kuus fdp rida `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` ja `2769_2` on `drift-exonerated`, kuid need on deterministlik viga [#224](https://github.com/knowvah/dot-engine/issues/224); neid ei aktsepteerita A1 all. Üks on eraldi aktsepteeritud id-põhine jääk: sfdp `241_0` hosti libm-i `pow` triiv (T28 diagnoosis uuesti; selle injektsioonirida on alates `12dddc48` `drift-exonerated`). sfdp `2556` NaN-paigutus oli teine; see ühtib natiivsega alates [#208](https://github.com/knowvah/dot-engine/issues/208) ja selle aktsepteerimine on pensionile saadetud ([A6b](#a6b-degenerate-nan-layout)).
 fdp `241_0` läbib alates `fix(T9): start swapped cdt faces at the new diagonal as gts does` (vt fdp lõiku A9 all). fdp `2471` ja sfdp `2371` säilitasid varem pärast süstimist
 erinevad servasiltide asukohad (`lp`), st xlabel-paigutaja valis teise kandidaadi.
 `2471` lahenes, kui pordi `dotneato_closest` hakkas ümardama nagu clangi liidetud de
@@ -706,7 +705,7 @@ võrdlusleht (kõrvuti renderdus + tõenduskirje).
 
 ### A6. `unsigned int` lõuendi ülevool degenereerunud sisendil {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Mõjutatud:** sfdp `2556` (NaN paigutus; vt mootoriraja kirjet). `1314` —
+**Mõjutatud:** puudub. sfdp `2556` (NaN paigutus) ühtib natiivsega alates [#208](https://github.com/knowvah/dot-engine/issues/208); vt [A6b](#a6b-degenerate-nan-layout). `1314` —
 fuzzerist tuletatud sisend (`fontsize="991836031967s8"`), mille absurdne fondisuurus
 paisutab joonise ~2.75e11 pt-ni — on graphviz 16.1-s **conformant** ja selle
 aktsepteerimine on pensionile saadetud: port kitsendab nüüd lehe suuruse samamoodi nagu
@@ -728,27 +727,42 @@ parandab ülevoolu (nt laiendab välja või piirab suurust).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Degenereerunud NaN-paigutus (`sfdp`, patoloogiline `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Degenereerunud NaN-paigutus (`sfdp`, patoloogiline `repulsiveforce`) — SULETUD {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Mõjutatud:** `2556` — `repulsiveforce=100` (⇒ tõukejõud kasutab
-`pow(dist, 101)`), mis viib vedru-elektrilise lahendaja **NaN-ini mõlemas
-mootoris**. Natiivne oraakel ise väljastab kõik sõlme/serva positsioonid `nan`-ina ja
-degenereerunud piirdekasti.
+**Olek (2026-11-30): suletud.** `2556` ühtib alates
+[#208](https://github.com/knowvah/dot-engine/issues/208) natiivsega formaatides
+`plain`, `plain-ext`, `dot`, `xdot`, `svg` ja `json` ning selle aktsepteerimine on
+pensionile saadetud. Jaotis on säilitatud ajaloolise dokumentatsioonina.
 
-**Mis juhtub.** Kui iga koordinaat on NaN, serialiseerivad kaks teostust
-prügi erinevalt: (1) graafi bb / taustahulknurk — C ümardab `NaN`
-`int`-iks, mis arm64-l annab `INT_MIN`-skaala prügi (`bb="0,0,-4.295e+09,
--4.295e+09"`); port hoiab `0`. (2) Serva joonistusoperatsioonid — natiivse
-väljastuspass allasurub NaN-splaini `_draw_`/`_hdraw_` (väljastades ainult `pos`-i),
-samas kui port väljastab need NaN kontrollpunktidega. Sõlmejoonistused ühtivad (mõlemad
-allasurutakse). Kummalgi poolel pole päris paigutust.
+**Klass.** `repulsiveforce=100` (⇒ tõukejõud kasutab `pow(dist, 101)`) viib
+vedru-elektrilise lahendaja **NaN-ini mõlemas mootoris**. Natiivne oraakel ise
+väljastab kõik sõlmede ja servade positsioonid `nan`-ina ja degenereerunud
+piirdekasti. Erinev oli ainult see, kuidas kumbki pool selle paigutuse välja
+kirjutas.
 
-**Miks me seda ei jälita.** Port reprodutseerib juba *sama* NaN-i plahvatuse mis
-natiivne — parandus, mis selleni viis, on tõeline (vt allpool); järele jääb ainult
-see, kuidas kumbki NaN-prügi serialiseerib. C `(int)NaN` määratlemata käitumise
-ja selle NaN-splaini joonistuse allasurumise replitseerimine ei ole tähenduslik paigutusustavus sisendil,
-mille paigutus on degenereerunud mõlemas mootoris. Vaadake uuesti üle, kui ülesvool piirab
-`repulsiveforce`-i või puhastab NaN positsioonid.
+**Mehhanism.** See jaotis väitis varem, et C ümardab `NaN`-i `int`-iks. See oli
+vale. `compute_bb` alustab oma kasti väärtustest `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) ja laiendab seda
+funktsioonidega `fmin` / `fmax` (`expandbp` ja `expandbbf`,
+`lib/common/geomprocs.h:45-66`), mis tagastavad teise operandi, kui üks on NaN.
+Ükski sõlme kast ega splaini punkt ei satu kasti, seega säilitab see algväärtused
+ning nihutamine alumise vasaku nurga võrra annab `bb="0,0,-4.295e+09,-4.295e+09"`.
+Port alustas väärtusest ±Infinity, laiendas kasti funktsioonidega `Math.min` /
+`Math.max` (mis tagastavad NaN-i) ja langes tagasi nullkastile.
+
+**Suletud ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Pordi kaks
+`compute_bb` koopiat kasutavad C algväärtusi ja `fmin` / `fmax` ning võrdlevad
+silte nii, nagu seda teeb `addLabelBB` (`src/common/compute-bb.ts`); `plain`
+prindib `nan`, `inf` ja `-0` nii nagu C `%.5g` (`lib/common/output.c:71`). Serva
+joonistusoperatsioonid, mida see jaotis samuti loetles, ei erinenud enam, kui #208
+algas: `xdot` erines ainult `bb` ja taustahulknurga poolest. Sama muudatus annab
+natiivse NaN-paigutuse neato `mode=sgd` jaoks, kui liikme kaks sõlme langevad
+kokku (`lib/neatogen/sgd.c:223-225` ei sisalda nulltesti; port jättis liikme varem
+vahele).
+Üks erinevus sellise paigutuse puhul on lahtine ega ole aktsepteeritud: kui sildiga
+serva iga punkt on NaN, katkestab natiivne töö funktsioonis `polylineMidpoint`
+(`lib/common/splines.c:1224`) ja port tagastab väljundi
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Pordi parandused, mis selle ligipääsetavaks tegid (mitte ära jälitatud — tõelised vead).** Enne
 neid ei suutnud port degenereerunud olekusse isegi jõuda: (1) `armPow`
@@ -1427,7 +1441,7 @@ Iga punkt ütleb, mida natiivne teeb ja mida port teeb.
 
 - **Pikad stringid `xdot` ja `dot` väljundis (suletud).** Natiivne murrab jutumärkides väärtuse lõpetava kaldkriipsuga pärast 128 veergu või juurgraafi `linelength` järel, kui see on 0 või vähemalt 60 (`lib/cgraph/write.c:160-195,670-677`). Port murrab nüüd `_draw_` perekonna stringid samamoodi, baidi täpsusega nagu natiivne.
 - **fdp `json` ja `json0` servadega klastritesse (suletud).** Natiivne võtab klastri servade vahendussõlmed enne json kirjutamist tagasi (`lib/common/output.c:403`); port trükkis `__0:` vahendussõlmed ja võtab need nüüd esmalt tagasi. Natiivne fdp lõpeb `2717` peal igas vormingus koodiga 139, seega pole sellel võrdlust.
-- **2-D `mode=sgd` (aktsepteeritud, A1).** Port modelleerib macOS-i libm `hypot`-i kohas `lib/neatogen/sgd.c:223` failiga `src/common/libm-hypot.ts`. Paigutus erineb natiivsest endiselt `exp` (`sgd.c:216`) viimases bitis, katsetatud graafil kuni 0,01 punkti võrra. macOS-i `exp` mudelit ei ole kavas (#133, PR 119).
+- **2-D `mode=sgd` (aktsepteeritud, A1).** Port modelleerib macOS-i libm `hypot`-i kohas `lib/neatogen/sgd.c:223` failiga `src/common/libm-hypot.ts`. Paigutus erineb natiivsest endiselt `exp` (`sgd.c:216`) viimases bitis, katsetatud graafil kuni 0,01 punkti võrra. macOS-i `exp` mudelit ei ole kavas (#133, PR 119). Kui liikme kaks sõlme langevad kokku, on paigutus NaN nagu natiivselgi ([#208](https://github.com/knowvah/dot-engine/issues/208); vt [A6b](#a6b-degenerate-nan-layout)).
 - **Alamgraaf renderdatud enne oma juurt, fdp ja osage puhul (suletud).** Natiivne trükib salvestatud atribuudiväärtused (hilisem renderdus säilitab varasema `_draw_`, `_ldraw_` ja `xdotversion`), trükib `inf` ja `nan` nagu C printf ning testib iga serva splaini kasti lehe lõike vastu (`edge_in_box`, `lib/common/emit.c:2692`). Port teeb nüüd kõiki kolme ja võrdub natiivsega, välja arvatud ühe klastri piirkasti väärtuse puhul fdp enda triivi korral (1.6e-11 vs -3.3e-11). Natiivne fdp ise varieerub kuhja aadressidega (`lib/fdpgen/layout.c:466,501,637`), sealhulgas `graphs-fdp` esimene renderdus, seega kasutab võrdlus natiivset ilma nende võrdlusteta. Kõrvalmõjuna saab `1581` svg-na kaks tühja `<g id="edgeN">` gruppi sildistatud enesesilmuste jaoks, nagu natiivsel.
 
 ---

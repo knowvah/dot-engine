@@ -1,0 +1,105 @@
+--- /Users/scottseely/git/sseely/graphviz-carried-1612/lib/dotgen/dotsplines.c	2026-11-23 15:17:05
++++ rs323-t4-native/lib/dotgen/dotsplines.c	2026-11-26 17:19:32
+@@ -1126,6 +1126,31 @@
+  *
+  * @return 0 on success
+  */
++
++static void t4_port(const char *tag, port pt) {
++  fprintf(stderr, "T4 %s p=(%.17g,%.17g) theta=%.17g defined=%d constrained=%d clip=%d dyna=%d side=%d order=%d\n", tag, pt.p.x, pt.p.y, pt.theta, (int)pt.defined, (int)pt.constrained, (int)pt.clip, (int)pt.dyna, (int)pt.side, (int)pt.order);
++}
++static void t4_node(const char *stage, node_t *n) {
++  fprintf(stderr, "T4 %s node %s rank=%d order=%d coord=(%.17g,%.17g) lw=%.17g rw=%.17g ht=%.17g\n", stage, agnameof(n), ND_rank(n), ND_order(n), ND_coord(n).x, ND_coord(n).y, ND_lw(n), ND_rw(n), ND_ht(n));
++}
++static void t4_edge(const char *stage, edge_t *e) {
++  fprintf(stderr, "T4 %s edge %s->%s type=%d tree_index=%d adjacent=%d label=%d\n", stage, agnameof(agtail(e)), agnameof(aghead(e)), (int)ED_edge_type(e), (int)ED_tree_index(e), (int)ED_adjacent(e), ED_label(e)!=NULL);
++  t4_port("  tailport", ED_tail_port(e));
++  t4_port("  headport", ED_head_port(e));
++}
++static void t4_auxg(const char *stage, graph_t *auxg) {
++  for (node_t *n = GD_nlist(auxg); n; n = ND_next(n)) t4_node(stage, n);
++  fprintf(stderr, "T4 %s bb=(%.17g,%.17g,%.17g,%.17g) flip=%d rankdir=%d ranksep=%d nodesep=%d\n", stage, GD_bb(auxg).LL.x, GD_bb(auxg).LL.y, GD_bb(auxg).UR.x, GD_bb(auxg).UR.y, (int)GD_flip(auxg), (int)GD_rankdir(auxg), (int)GD_ranksep(auxg), (int)GD_nodesep(auxg));
++}
++static void t4_spl(const char *stage, edge_t *e) {
++  if (!ED_spl(e)) { fprintf(stderr, "T4 %s spl %s->%s NONE\n", stage, agnameof(agtail(e)), agnameof(aghead(e))); return; }
++  for (size_t k = 0; k < ED_spl(e)->size; k++) {
++    bezier *b = &ED_spl(e)->list[k];
++    fprintf(stderr, "T4 %s spl %s->%s k=%zu sflag=%d eflag=%d sp=(%.17g,%.17g) ep=(%.17g,%.17g) n=%zu:", stage, agnameof(agtail(e)), agnameof(aghead(e)), k, (int)b->sflag, (int)b->eflag, b->sp.x, b->sp.y, b->ep.x, b->ep.y, b->size);
++    for (size_t j = 0; j < b->size; j++) fprintf(stderr, " (%.17g,%.17g)", b->list[j].x, b->list[j].y);
++    fprintf(stderr, "\n");
++  }
++}
+ static int make_flat_adj_edges(graph_t *g, edge_t **edges, unsigned cnt,
+                                edge_t *e0, int et) {
+   node_t *n;
+@@ -1172,8 +1197,15 @@
+     return 0;
+   }
+ 
++  fprintf(stderr, "T4 ENTRY g=%s isroot=%d flip=%d cnt=%u ports=%d labels=%u et=%d rankdir=%d\n", agnameof(g), g == agroot(g), (int)GD_flip(g), cnt, (int)ports, labels, et, (int)GD_rankdir(g));
++  t4_node("ENTRY", tn); t4_node("ENTRY", hn);
++  t4_edge("ENTRY e0", e0);
++  fprintf(stderr, "T4 ENTRY e0 isfwdcopy=%d\n", e0 != edges[0]);
++  for (unsigned i = 0; i < cnt; i++) t4_edge("ENTRY edges[i]", edges[i]);
+   attr_state_t attrs = {0};
+   auxg = cloneGraph(g, &attrs);
++  for (Agsym_t *sym = agnxtattr(auxg, AGRAPH, NULL); sym; sym = agnxtattr(auxg, AGRAPH, sym))
++    fprintf(stderr, "T4 AUXATTR graph %s=%s\n", sym->name, agxget(auxg, sym));
+   subg = agsubg(auxg, "xxx", 1);
+   agbindrec(subg, "Agraphinfo_t", sizeof(Agraphinfo_t), true);
+   agset(subg, "rank", "source");
+@@ -1219,6 +1251,8 @@
+     }
+   }
+ 
++  t4_auxg("AFTER_POSITION", auxg);
++  for (node_t *tn2 = GD_nlist(auxg); tn2; tn2 = ND_next(tn2)) for (edge_t *oe = agfstout(auxg, tn2); oe; oe = agnxtout(auxg, oe)) t4_edge("AUXEDGE", oe);
+   /* reposition */
+   midx = (ND_coord(tn).x - ND_rw(tn) + ND_coord(hn).x + ND_lw(hn)) / 2;
+   midy = (ND_coord(auxt).x + ND_coord(auxh).x) / 2;
+@@ -1232,12 +1266,17 @@
+     } else
+       ND_coord(n).y = midx;
+   }
++  t4_auxg("AFTER_REPOSITION", auxg);
+   dot_sameports(auxg);
+   const int rc = dot_splines_(auxg, 0);
+   if (rc != 0) {
+     return rc;
+   }
++  t4_auxg("AFTER_SPLINES", auxg);
++  for (node_t *tn2 = GD_nlist(auxg); tn2; tn2 = ND_next(tn2)) for (edge_t *oe = agfstout(auxg, tn2); oe; oe = agnxtout(auxg, oe)) t4_spl("AUX_PRE_POST", oe);
+   dotneato_postprocess(auxg);
++  t4_auxg("AFTER_POSTPROCESS", auxg);
++  for (node_t *tn2 = GD_nlist(auxg); tn2; tn2 = ND_next(tn2)) for (edge_t *oe = agfstout(auxg, tn2); oe; oe = agnxtout(auxg, oe)) t4_spl("AUX_POST", oe);
+ 
+   /* copy splines */
+   if (GD_flip(g)) {
+@@ -1247,6 +1286,7 @@
+     del.x = ND_coord(tn).x - ND_coord(auxt).x;
+     del.y = ND_coord(tn).y - ND_coord(auxt).y;
+   }
++  fprintf(stderr, "T4 DEL (%.17g,%.17g) tn=%s auxt=(%.17g,%.17g) flip=%d\n", del.x, del.y, agnameof(tn), ND_coord(auxt).x, ND_coord(auxt).y, (int)GD_flip(g));
+   for (unsigned i = 0; i < cnt; i++) {
+     bezier *auxbz;
+     bezier *bz;
+@@ -1281,6 +1321,7 @@
+       ED_label(e)->set = true;
+       updateBB(g, ED_label(e));
+     }
++    t4_spl("COPIED", e);
+   }
+ 
+   cleanupCloneGraph(auxg, &attrs);
+--- /Users/scottseely/git/sseely/graphviz-carried-1612/lib/common/routespl.c	2026-11-23 15:17:05
++++ rs323-t4-native/lib/common/routespl.c	2026-11-26 17:19:26
+@@ -279,6 +279,9 @@
+   boxes = pp->boxes;
+   const size_t boxn = pp->nbox;
+ 
++  fprintf(stderr, "T4 S1 %s->%s boxn=%zu start p=(%.17g,%.17g) theta=%.17g constrained=%d side=%d end p=(%.17g,%.17g) theta=%.17g constrained=%d side=%d\n", agnameof(agtail(realedge)), agnameof(aghead(realedge)), boxn, pp->start.p.x, pp->start.p.y, pp->start.theta, (int)pp->start.constrained, (int)pp->start.side, pp->end.p.x, pp->end.p.y, pp->end.theta, (int)pp->end.constrained, (int)pp->end.side);
++  for (size_t bi = 0; bi < boxn; bi++) fprintf(stderr, "T4 S1 box %zu (%.17g,%.17g,%.17g,%.17g)\n", bi, boxes[bi].LL.x, boxes[bi].LL.y, boxes[bi].UR.x, boxes[bi].UR.y);
++
+   if (checkpath(boxn, boxes, pp))
+     return NULL;
+ 

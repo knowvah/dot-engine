@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # 类型参考
@@ -223,7 +223,7 @@ interface Xdot {
 }
 ```
 
-一个 xdot 属性流的解析结果：解码后的绘制操作数组，加上一个解析状态标志位掩码。`getDrawOps` 只返回图上所有绘制属性展平后的 `XdotOp[]`，按绘制顺序排列（图 → 节点 → 边）——完整的操作类型表和 canvas 示例参见[用 xdot 自定义渲染](/zh-cn/guide/xdot-drawops)。
+一个 xdot 属性流的解析结果：解码后的绘制操作数组，加上一个解析状态标志位掩码。`getDrawOps` 只返回图上所有绘制属性展平后的 `XdotOp[]`，按绘制顺序排列（图 → 簇，外层先于内层 → 节点 → 边）——完整的操作类型表和 canvas 示例参见[用 xdot 自定义渲染](/zh-cn/guide/xdot-drawops)。
 
 ### `XdotOp`
 

@@ -40,17 +40,6 @@
     },
     {
       "match": {
-        "id": "1367"
-      },
-      "class": "A5",
-      "scope": "parity",
-      "verdict": "diverged",
-      "bound": "maxDelta 0; exactly one structural diff (one <title> byte: raw 0x80 vs UTF-8 U+0080); all element counts and coordinates conformant",
-      "reason": "input contains a naked UTF-8 trail byte in a node name; C passes it through raw (utils.c:1200-1207 'valid characters representing themselves') yielding invalid-UTF-8 SVG output. The port's JS-string I/O cannot represent a raw invalid byte in renderSvg's return value; the latin1 fallback decode (0x80 -> U+0080) matches C's own 'treated as Latin-1' recovery semantics. Irreducible at the representation layer.",
-      "ref": "known-divergences.md#a5-invalid-input-bytes-encoding-representation"
-    },
-    {
-      "match": {
         "id": "graphs-honda-tokoro"
       },
       "class": "A7",

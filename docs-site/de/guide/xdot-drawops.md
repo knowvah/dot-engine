@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Eigenes Rendering mit xdot-Zeichenoperationen
@@ -102,8 +102,9 @@ y-Achse zeichnen:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Die Operationen treffen in Zeichenreihenfolge ein: zuerst der Graphhintergrund,
-dann die Knoten, dann die Kanten.
+Die Operationen treffen in Zeichenreihenfolge ein: zuerst der Graphhintergrund
+und die Graphbeschriftung, dann Rahmen und Beschriftung jedes Clusters (ein
+Cluster vor den in ihm liegenden Clustern), dann die Knoten, dann die Kanten.
 
 ## Abdeckung
 
@@ -117,6 +118,10 @@ Zeichenreihenfolge für einen Graphen, darunter:
   eigener Knotenattribute `color`/`fillcolor`
 - Zeichenoperationen für Kanten (`unfilled_bezier` für den Spline sowie
   `pen_color` / `fill_color` / `filled_polygon` für die Pfeilspitze)
+- Cluster-Operationen (Rahmen und Füllung aus dem `_draw_` jedes gezeichneten
+  Clusters, seine Beschriftung aus `_ldraw_`); Engines, die einen Cluster nicht
+  zeichnen (circo, twopi und neato bei jedem Cluster, der nicht direkt im
+  Wurzelgraphen liegt), steuern für ihn keine bei
 
 Für `digraph { a [color=red]; a -> b }` stimmen die Geometrie von
 `_draw_`/`_hdraw_` und die Farbwerte exakt mit dem nativen `dot -Txdot`

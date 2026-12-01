@@ -49,6 +49,7 @@
 import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { canonColor, canonFont } from './compare-xdot.js';
+import { extractNumbers, numDelta } from './compare-numeric.js';
 
 // ---------------------------------------------------------------------------
 // Loosely-typed JSON tree helpers
@@ -132,7 +133,9 @@ function isDrawAttr(name: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Numeric helpers (shared philosophy with compare-xdot.ts extractNumbers)
+// Numeric helpers: numDelta and extractNumbers live in compare-numeric.ts,
+// shared with compare-xdot.ts and compare.ts (#201). What stays here is the
+// json-only reading of bare non-finite tokens at value positions.
 // ---------------------------------------------------------------------------
 
 /**
@@ -170,34 +173,6 @@ function parseJsonText(text: string): JObj {
       return NON_FINITE.get(v.slice(TOKEN_MARK.length, -TOKEN_MARK.length)) ?? v;
     }) as JObj;
   }
-}
-
-/**
- * |a - b| for the tolerance test, with non-finite values compared exactly: 0
- * when both are NaN or the same infinity, Infinity when only one is
- * non-finite or the infinities differ in sign. A bare `Math.abs(a - b)` is
- * NaN there, and `NaN > tolerance` is false.
- */
-function numDelta(a: number, b: number): number {
-  if (a === b || (Number.isNaN(a) && Number.isNaN(b))) return 0;
-  if (!Number.isFinite(a) || !Number.isFinite(b)) return Infinity;
-  return Math.abs(a - b);
-}
-
-/** The value of one extractNumbers token: a decimal, or a signed `inf` / `nan`. */
-function tokenValue(tok: string): number {
-  const word = tok.replace(/^[-+]/, '');
-  if (word === 'nan') return NaN;
-  if (word === 'inf') return tok.startsWith('-') ? -Infinity : Infinity;
-  return parseFloat(tok);
-}
-
-function extractNumbers(s: string): number[] {
-  const nums: number[] = [];
-  const re = /[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|[-+]?\b(?:inf|nan)\b/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(s)) !== null) nums.push(tokenValue(m[0]));
-  return nums;
 }
 
 // ---------------------------------------------------------------------------

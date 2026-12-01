@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # 用 xdot 自定义渲染
@@ -97,7 +97,7 @@ xdot 坐标以**点（point）**为单位，采用 Graphviz 原生的 y 轴向�
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-操作按绘制顺序到达：先是图背景，然后是节点，最后是边。
+操作按绘制顺序到达：先是图背景和图标签，然后是每个簇的边框和标签（簇先于其内部的簇），然后是节点，最后是边。
 
 ## 覆盖范围
 
@@ -107,6 +107,7 @@ const screenY = canvasHeight - op.ellipse.y;
 - 字体操作（`font`）
 - 颜色设置操作（`fill_color`、`pen_color`），包括自定义的节点 `color`/`fillcolor` 属性
 - 边绘制操作（样条用 `unfilled_bezier`，箭头则用 `pen_color` / `fill_color` / `filled_polygon`）
+- 簇操作（边框和填充来自每个被绘制的簇的 `_draw_`，其标签来自 `_ldraw_`）；不绘制某个簇的引擎（circo、twopi，以及处理不直接位于根图之下的簇时的 neato）不会为该簇提供任何操作
 
 对于 `digraph { a [color=red]; a -> b }`，`_draw_`/`_hdraw_` 的几何数据和颜色值与原生 `dot -Txdot` 完全一致（节点椭圆、边样条、箭头多边形，以及生效的 `color=red`）。请在全新的（尚未渲染的）图上直接调用 `getDrawOps(g)`。再次渲染*同一个*图对象会遵循原生 Graphviz 的循环：`dot`、`xdot` 或 `json` 渲染会把布局写回 `g.attrs`（`pos`、`width`、`height`、`bb` 和绘制属性），任何布局都会写入 `bb`，之后的布局会读取这些值，并且会重放图的 `_draw_` 或 `_background`。因此，第二次 `xdot` 渲染与第一次不同，与原生一致。
 

@@ -9,6 +9,6 @@
     "rule": "js/implicit-operand-conversion",
     "path": "src/xdot/parse.ts",
     "message": "This expression will be implicitly converted from undefined to number or string.",
-    "reason": "Extractor false positive: CodeQL 2.27.4 reads a hex BigInt literal (ULONG_MAX = 0xffff_ffff_ffff_ffffn, line 18) as undefined. A probe flags `m > U` for 0xffff_ffff_ffff_ffffn, 0xffffffffffffffffn and 0xffff_ffffn, but not for 18446744073709551615n or 1n. Covers lines 73 and 74."
+    "reason": "Extractor false positive: CodeQL 2.27.4 reads a hex BigInt literal (ULONG_MAX = 0xffff_ffff_ffff_ffffn, line 18) as undefined. A probe flags `m > U` for 0xffff_ffff_ffff_ffffn, 0xffffffffffffffffn and 0xffff_ffffn, but not for 18446744073709551615n or 1n. Covers the `mag > LONG_MAX` test in clampLong and the `mag > ULONG_MAX` test in parseUInt_ (both constants are hex BigInt literals)."
   }
 ]

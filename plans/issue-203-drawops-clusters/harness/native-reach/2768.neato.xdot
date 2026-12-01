@@ -1,0 +1,36 @@
+graph {
+	graph [0=0,
+		_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 80 165 80 165 0 ",
+		bb="0,0,165,80",
+		packmode=array,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	{
+		0	[0=0,
+			_draw_="c 7 -#000000 e 138 62 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 138 57.8 0 7 1 -0 ",
+			height=0.5,
+			pos="138,62",
+			width=0.75];
+	}
+	{
+		0;
+	}
+	subgraph cluster0b0 {
+		graph [_draw_="c 7 -#000000 p 4 24 0 24 36 78 36 78 0 ",
+			bb="24,0,78,36"
+		];
+		h	[0=0,
+			_draw_="c 7 -#000000 e 51 18 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 51 13.8 0 7 1 -h ",
+			height=0.5,
+			pos="51,18",
+			width=0.75];
+	}
+	cluster0b0	[_draw_="c 7 -#000000 e 51.26 62 51.26 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 51.26 57.8 0 58.32 10 -cluster0b0 ",
+		height=0.5,
+		pos="51.263,62",
+		width=1.424];
+}

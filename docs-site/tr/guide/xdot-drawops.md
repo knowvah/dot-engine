@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # xdot çizim işlemleriyle özel işleme
@@ -101,8 +101,9 @@ bir yüzeye çizmeden önce y koordinatlarını çevirin:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-İşlemler boyama sırasıyla gelir: önce graf arka planı, sonra düğümler, sonra
-kenarlar.
+İşlemler boyama sırasıyla gelir: önce graf arka planı ve etiketi, sonra her
+kümenin çerçevesi ve etiketi (bir küme, içindeki kümelerden önce), sonra
+düğümler, sonra kenarlar.
 
 ## Kapsam
 
@@ -115,6 +116,10 @@ Buna şunlar dahildir:
   `color`/`fillcolor` öznitelikleri de buna dahildir
 - Kenar çizim işlemleri (spline için `unfilled_bezier`, ok ucu için ayrıca
   `pen_color` / `fill_color` / `filled_polygon`)
+- Küme işlemleri (çerçeve ve dolgu çizilen her kümenin `_draw_` özniteliğinden,
+  etiketi `_ldraw_` özniteliğinden); bir kümeyi çizmeyen motorlar (circo, twopi
+  ve doğrudan kök grafın içinde olmayan her küme için neato) o küme için hiç
+  işlem sağlamaz
 
 `digraph { a [color=red]; a -> b }` için `_draw_`/`_hdraw_` geometrisi ve renk
 değerleri, yerel `dot -Txdot` çıktısıyla tamamen eşleşir (düğüm elipsi, kenar

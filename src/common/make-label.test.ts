@@ -14,6 +14,9 @@ import { makeLabel, makeAnyLabel, htmlEntityUTF8 } from './make-label.js';
 import type { GraphObj } from './subst.js';
 import type { PlacedHtml } from './htmltable-pos.js';
 import { parse } from '../parser/index.js';
+import { agseterrf } from './agerr.js';
+import { CHAR_BIG5, CHAR_LATIN1, CHAR_UTF8 } from './graph-init.js';
+import { resetRenderState } from './render-state.js';
 
 const stubMeasurer: TextMeasurer = { measure: () => ({ w: 20, h: 10 }) };
 const ARIAL = { fontname: 'Arial', fontsize: 12, fontcolor: 'black' };
@@ -165,24 +168,27 @@ describe('makeAnyLabel — font attrs', () => {
 // ---------------------------------------------------------------------------
 
 describe('htmlEntityUTF8', () => {
+  const g = parse('digraph G {}');
+  const decodeEntities = (text: string): string => htmlEntityUTF8(text, g);
+
   it('decodes the entities.h basic entities; apos is not one', () => {
-    expect(htmlEntityUTF8('&lt;&gt;&amp;&quot;&apos;')).toBe('<>&"&apos;');
+    expect(decodeEntities('&lt;&gt;&amp;&quot;&apos;')).toBe('<>&"&apos;');
   });
 
   it('decodes decimal and hex numeric entities', () => {
-    expect(htmlEntityUTF8('&#65;&#x42;')).toBe('AB');
+    expect(decodeEntities('&#65;&#x42;')).toBe('AB');
   });
 
   it('decodes HTML 4 named entities (Symbol/Greek, copyright)', () => {
-    expect(htmlEntityUTF8('&alpha;&beta;&omega; &copy;')).toBe('αβω ©');
+    expect(decodeEntities('&alpha;&beta;&omega; &copy;')).toBe('αβω ©');
   });
 
   it('leaves genuinely unknown named entities literal', () => {
-    expect(htmlEntityUTF8('&notarealentity; x')).toBe('&notarealentity; x');
+    expect(decodeEntities('&notarealentity; x')).toBe('&notarealentity; x');
   });
 
   it('returns the input unchanged when there is no &', () => {
-    expect(htmlEntityUTF8('plain text')).toBe('plain text');
+    expect(decodeEntities('plain text')).toBe('plain text');
   });
 });
 
@@ -226,5 +232,44 @@ describe('makeAnyLabel — HTML pen color from declared defaults (894589)', () =
 
   it('a root graph color set after the cluster opens does not apply', () => {
     expect(tableColor(clusterX('digraph { subgraph cluster_x { a }; graph [color=white] }'))).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// makeAnyLabel — charset dispatch of the plain path (ADR-0005)
+// @see lib/common/labels.c:make_label (`switch (rv->charset)`, 170-177)
+// ---------------------------------------------------------------------------
+
+describe('makeAnyLabel — charset dispatch', () => {
+  const INVALID = 'Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. '
+    + 'Perhaps "-Gcharset=latin1" is needed?\n';
+
+  /** The label text of node `a` in a graph of `charset`, and what was printed. */
+  function labelOf(charset: number, content: string): { text: string; stderr: string } {
+    const g = parse('digraph G { a }');
+    g.info.charset = charset;
+    resetRenderState();
+    let stderr = '';
+    const previous = agseterrf((m) => { stderr += m; });
+    try {
+      return { text: makeAnyLabel(content, false, ARIAL, stubMeasurer, g.nodes.get('a')).text, stderr };
+    } finally {
+      agseterrf(previous);
+    }
+  }
+
+  it('CHAR_LATIN1 takes latin1ToUTF8: every escaped byte is its Latin-1 character, silently', () => {
+    expect(labelOf(CHAR_LATIN1, '\uDC80x')).toEqual({ text: '\u0080x', stderr: '' });
+    expect(labelOf(CHAR_LATIN1, '\uDCD2x&amp;')).toEqual({ text: 'Òx&', stderr: '' });
+  });
+
+  it('CHAR_UTF8 takes htmlEntityUTF8: a naked trail byte stays, a stray lead warns', () => {
+    expect(labelOf(CHAR_UTF8, '\uDC80x')).toEqual({ text: '\uDC80x', stderr: '' });
+    expect(labelOf(CHAR_UTF8, '\uDCD2x&amp;')).toEqual({ text: 'Òx&', stderr: INVALID });
+  });
+
+  it('CHAR_BIG5 takes the default branch, htmlEntityUTF8, as C does', () => {
+    expect(labelOf(CHAR_BIG5, '\uDC80x')).toEqual({ text: '\uDC80x', stderr: '' });
+    expect(labelOf(CHAR_BIG5, '\uDCD2x&amp;')).toEqual({ text: 'Òx&', stderr: INVALID });
   });
 });

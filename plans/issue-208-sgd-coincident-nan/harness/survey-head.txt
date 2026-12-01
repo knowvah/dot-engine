@@ -1,0 +1,150 @@
+# Gate 6 targeted survey (issue #208), run 4: after the review fixes
+# head = the tree of the single mission commit (bundle sha256 dae7bfd956153ee6...), base = 274f3d43
+# oracle = graphviz 16.1.2 carried, GVBINDIR=/tmp/ghl1612-carried-all (test/corpus/oracle-paths.mjs)
+
+## 1. compare.mjs on the head: 18 jobs (node harness/compare.mjs <head bundle>)
+repro neato plain SAME
+repro neato plain-ext SAME
+repro neato dot SAME
+repro neato xdot SAME
+repro neato svg SAME
+repro neato json SAME
+probe-apart neato plain SAME
+probe-apart neato plain-ext SAME
+probe-apart neato dot SAME
+probe-apart neato xdot SAME
+probe-apart neato svg SAME
+probe-apart neato json SAME
+2556 sfdp plain SAME
+2556 sfdp plain-ext SAME
+2556 sfdp dot SAME
+2556 sfdp xdot SAME
+2556 sfdp svg SAME
+2556 sfdp json SAME
+18 of 18 jobs SAME
+
+## 2. bytediff base -> head on reach-ids.txt (npx tsx test/tools/bytediff.ts <base> <head> harness/reach-ids.txt <out.json>)
+# 280 jobs (7 ids x 8 engines x 5 formats): 276 identical, 4 changed, 0 capped
+# Per changed job, on the stdout part of <out.json>.d/<n>.{a,b}.txt and the oracle's output for the same job:
+# changed job | toward.mjs raw | diff lines vs native raw (diff | grep -c '^[<>]'): base -> head | toward.mjs on norm.mjs output | diff lines normalized: base -> head
+2556|sfdp|svg | FAIL a=1 b=0 | 12 -> 6 | ok | 6 -> 0
+2556|sfdp|xdot | ok | 4 -> 0 | (byte-equal to native) | -
+2556|sfdp|json | FAIL a=4 b=0 | 110 -> 108 | ok | 10 -> 0
+2556|sfdp|plain | ok | 90 -> 0 | (byte-equal to native) | -
+# svg raw: the 6 remaining lines are the generator comment and the <svg> start-tag wrapping (differ on every graph).
+# json raw: the port's json whitespace and key order differ from native on every graph; by value (norm.mjs) it is equal.
+
+## 3. nan probes on neato (harness/probes/*.gv; node harness/probe-survey.mjs <base bundle> <head bundle>)
+# columns: native's state | base cell | head cell. A number is the diff-line count against native (svg and json as norm.mjs prints them).
+# native ABORT(SIGABRT: ...) = native died in polylineMidpoint on an all-nan labelled edge (issue #344); 'ok' = the port rendered, with no native output to compare
+clust dot | native ok | base 5 | head 0
+clust plain | native ok | base 4 | head 0
+clust xdot | native ok | base 19 | head 0
+clust svg | native ok | base 24 | head 0
+clust json | native ok | base 177 | head 0
+elabel dot | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+elabel plain | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+elabel xdot | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+elabel svg | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+elabel json | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+empty dot | native ok | base 0 | head 0
+empty plain | native ok | base 0 | head 0
+empty xdot | native ok | base 0 | head 0
+empty svg | native ok | base 0 | head 0
+empty json | native ok | base 0 | head 0
+emptyclust dot | native ok | base 0 | head 0
+emptyclust plain | native ok | base 0 | head 0
+emptyclust xdot | native ok | base 0 | head 0
+emptyclust svg | native ok | base 0 | head 0
+emptyclust json | native ok | base 0 | head 0
+flip dot | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+flip plain | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+flip xdot | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+flip svg | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+flip json | native ABORT(SIGABRT: lib/common/splines.c:1224: claimed unreachable code was reached) | base ok | head ok
+glabel dot | native ok | base 5 | head 0
+glabel plain | native ok | base 4 | head 0
+glabel xdot | native ok | base 18 | head 0
+glabel svg | native ok | base 24 | head 0
+glabel json | native ok | base 144 | head 0
+htlabel dot | native ok | base 6 | head 0
+htlabel plain | native ok | base 4 | head 0
+htlabel xdot | native ok | base 22 | head 0
+htlabel svg | native ok | base 25 | head 0
+htlabel json | native ok | base 187 | head 0
+iso dot | native ok | base 5 | head 0
+iso plain | native ok | base 5 | head 0
+iso xdot | native ok | base 21 | head 0
+iso svg | native ok | base 27 | head 0
+iso json | native ok | base 184 | head 0
+loop dot | native ok | base 5 | head 0
+loop plain | native ok | base 5 | head 0
+loop xdot | native ok | base 18 | head 0
+loop svg | native ok | base 28 | head 0
+loop json | native ok | base 185 | head 0
+ortho-nan dot | native ok | base 4 | head 0
+ortho-nan plain | native ok | base 4 | head 0
+ortho-nan xdot | native ok | base 16 | head 0
+ortho-nan svg | native ok | base 23 | head 0
+ortho-nan json | native ok | base 140 | head 0
+ovl-false dot | native ok | base 4 | head 0
+ovl-false plain | native ok | base 4 | head 0
+ovl-false xdot | native ok | base 16 | head 0
+ovl-false svg | native ok | base 23 | head 0
+ovl-false json | native ok | base 140 | head 0
+ovl-scale dot | native ok | base 1 | head 0
+ovl-scale plain | native ok | base 4 | head 0
+ovl-scale xdot | native ok | base 2 | head 0
+ovl-scale svg | native ok | base 3 | head 0
+ovl-scale json | native ok | base 5 | head 0
+packarray dot | native ok | base 4 | head 0
+packarray plain | native ok | base 4 | head 0
+packarray xdot | native ok | base 28 | head 0
+packarray svg | native ok | base 36 | head 0
+packarray json | native ok | base 262 | head 0
+packclust dot | native ok | base 4 | head 0
+packclust plain | native ok | base 4 | head 0
+packclust xdot | native ok | base 28 | head 0
+packclust svg | native ok | base 37 | head 0
+packclust json | native ok | base 264 | head 0
+packfalse dot | native ok | base 4 | head 0
+packfalse plain | native ok | base 4 | head 0
+packfalse xdot | native ok | base 28 | head 0
+packfalse svg | native ok | base 37 | head 0
+packfalse json | native ok | base 264 | head 0
+packgraph dot | native ok | base 4 | head 0
+packgraph plain | native ok | base 4 | head 0
+packgraph xdot | native ok | base 28 | head 0
+packgraph svg | native ok | base 37 | head 0
+packgraph json | native ok | base 264 | head 0
+spl-nan dot | native ok | base 4 | head 0
+spl-nan plain | native ok | base 4 | head 0
+spl-nan xdot | native ok | base 16 | head 0
+spl-nan svg | native ok | base 23 | head 0
+spl-nan json | native ok | base 140 | head 0
+spl dot | native ok | base 0 | head 0
+spl plain | native ok | base 0 | head 0
+spl xdot | native ok | base 0 | head 0
+spl svg | native ok | base 0 | head 0
+spl json | native ok | base 0 | head 0
+two-nan-comps dot | native ok | base 7 | head 0
+two-nan-comps plain | native ok | base 7 | head 0
+two-nan-comps xdot | native ok | base 28 | head 0
+two-nan-comps svg | native ok | base 40 | head 0
+two-nan-comps json | native ok | base 265 | head 0
+twocomp-spl dot | native ok | base 4 | head 0
+twocomp-spl plain | native ok | base 4 | head 0
+twocomp-spl xdot | native ok | base 28 | head 0
+twocomp-spl svg | native ok | base 37 | head 0
+twocomp-spl json | native ok | base 264 | head 0
+twocomp dot | native ok | base 4 | head 0
+twocomp plain | native ok | base 4 | head 0
+twocomp xdot | native ok | base 28 | head 0
+twocomp svg | native ok | base 37 | head 0
+twocomp json | native ok | base 263 | head 0
+xlabel dot | native ok | base 5 | head 0
+xlabel plain | native ok | base 4 | head 0
+xlabel xdot | native ok | base 18 | head 0
+xlabel svg | native ok | base 24 | head 0
+xlabel json | native ok | base 161 | head 0
+head equals native on 100 of 110 probe jobs; native aborted and the head rendered on 10 (issue #344); native failed otherwise on 0; head differs, hangs or errors on 0

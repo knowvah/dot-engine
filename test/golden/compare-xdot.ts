@@ -30,6 +30,9 @@ import { translatePostscriptFontname } from '../../src/common/ps-fontalias.js';
 import type { Graph } from '../../src/model/graph.js';
 import type { Node } from '../../src/model/node.js';
 import type { Edge } from '../../src/model/edge.js';
+// Numbers are read and compared by compare-numeric.ts, shared with compare.ts
+// and compare-json.ts, so a non-finite value is compared exactly (#201).
+import { extractNumbers, numDelta } from './compare-numeric.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -252,21 +255,6 @@ function collectEdges(root: Graph): XdotObject[] {
 }
 
 // ---------------------------------------------------------------------------
-// Numeric helpers (shared philosophy with compare.ts extractNumbers)
-// ---------------------------------------------------------------------------
-
-function extractNumbers(s: string): number[] {
-  const nums: number[] = [];
-  const re = /[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(s)) !== null) {
-    const n = parseFloat(m[0]);
-    if (!isNaN(n)) nums.push(n);
-  }
-  return nums;
-}
-
-// ---------------------------------------------------------------------------
 // Op-stream comparison
 // ---------------------------------------------------------------------------
 
@@ -395,7 +383,7 @@ function compareOps(
       continue;
     }
     for (let j = 0; j < an.length; j++) {
-      const delta = Math.abs(an[j] - bn[j]);
+      const delta = numDelta(an[j], bn[j]);
       if (delta > tolerance) {
         diffs.push({
           object: objKey,
@@ -460,7 +448,7 @@ function comparePositional(
     return;
   }
   for (let i = 0; i < an.length; i++) {
-    const delta = Math.abs(an[i] - bn[i]);
+    const delta = numDelta(an[i], bn[i]);
     if (delta > tolerance) {
       diffs.push({
         object: objKey,

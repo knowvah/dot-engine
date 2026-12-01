@@ -14,6 +14,8 @@
  * @see lib/cgraph/scan.l:aagerror, :118-146 (rules)
  */
 
+import { decodeBytes, encodeBytes } from '../common/byte-string.js';
+
 /** flex start conditions of scan.l (`%x comment qstring hstring`). */
 export type ScanState = 'INITIAL' | 'qstring' | 'hstring' | 'comment';
 
@@ -254,10 +256,14 @@ export function scanAtError(src: string, offset: number): ScanAtError {
 }
 
 /** `%.80s`: the first 80 bytes (UTF-8) of the string buffer. */
+// Code review: a ParseError message can hold unpaired low surrogates
+// (escaped input bytes) when parse() is given bytes that are not valid
+// UTF-8. Revisit if a consumer serialises the message with
+// encodeURIComponent or JSON, or shows it in a UI.
 function firstBytes(s: string): string {
-  const bytes = new TextEncoder().encode(s);
+  const bytes = encodeBytes(s);
   if (bytes.length <= STRING_STARTING_BYTES) return s;
-  return new TextDecoder().decode(bytes.subarray(0, STRING_STARTING_BYTES));
+  return decodeBytes(bytes.subarray(0, STRING_STARTING_BYTES));
 }
 
 /** The tail aagerror adds for an empty `yytext`, by start condition. */

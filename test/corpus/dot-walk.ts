@@ -157,16 +157,21 @@ function spawnCapture(
 }
 
 /**
- * Decode `-Tdot` output the way dot itself reads a DOT file: strict UTF-8, and
- * on invalid UTF-8 fall back to Latin-1 (utils.c:1218 latin1ToUTF8) — the same
- * rule render-one-dot.ts applies to the INPUT.
+ * Decode `-Tdot` output, the oracle's and the port's alike: strict UTF-8, and
+ * for output that is not valid UTF-8 one character per byte.
  *
  * Load-bearing for `charset=latin1` graphs. cgraph stores the raw input bytes
  * in the attribute and agwrite echoes them, so the oracle's own output is
  * Latin-1; decoding it as UTF-8 turned every accented character into U+FFFD and
  * made 5 ids (the Latin1 family, b34, b56, b60) look like label divergences
- * when both sides carry the same TEXT. The port emits the same text as UTF-8,
- * which is valid UTF-8 and so decodes unchanged by the strict branch.
+ * when both sides carry the same TEXT.
+ *
+ * Since #207 (ADR-0005) `render-one-dot.ts` no longer decodes its input: it
+ * gives `parse` the file's bytes and writes `encodeBytes(output)`, so the port
+ * echoes the same raw bytes native does and both sides take the same branch
+ * here. The fallback is the WHATWG `latin1` label, which is windows-1252
+ * (0x80 to 0x9F become U+20AC and so on), not ISO 8859-1; it is still one
+ * character per byte and the same on both sides, so the comparison holds.
  */
 function decodeDotBytes(buf: Buffer): string {
   try {

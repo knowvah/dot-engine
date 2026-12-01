@@ -19,6 +19,7 @@ import { agnode, agsubg, agsubnode } from '../model/cgraph-ops.js';
 import { addEdge as cgraphAddEdge, requireObject } from './edge-ops.js';
 import { InternalError, invalidArgType } from '../errors.js';
 import { HTML_STRING_MARK } from '../common/html-string.js';
+import { toWellFormed } from '../common/byte-string.js';
 
 // ── Public interfaces ──────────────────────────────────────────────────────────
 
@@ -90,6 +91,11 @@ export interface GvGraphBuilder {
 
 // ── Internal handle implementations ──────────────────────────────────────────
 
+// Code review: AD-2's normalization (toWellFormed) is applied only at the
+// builder methods, so a direct write to Graph.attrs or Node.attrs can plant
+// an escaped input byte. Revisit if graph internals are ever exposed for
+// mutation to untrusted callers, or if the model gains a validated setter.
+
 /** Internal node handle — wraps Node ref without leaking the class. */
 class NodeHandle implements GvNode {
   /** @internal */ readonly _node: Node;
@@ -104,17 +110,17 @@ class NodeHandle implements GvNode {
 
   setAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._node.attrs.set(k, v);
+    this._node.attrs.set(toWellFormed(k), toWellFormed(v));
   }
 
   setHtmlAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._node.attrs.set(k, HTML_STRING_MARK + v);
+    this._node.attrs.set(toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
   }
 
   getAttr(k: string): string | undefined {
     requireString('k', k);
-    return this._node.attrs.get(k);
+    return this._node.attrs.get(toWellFormed(k));
   }
 }
 
@@ -136,17 +142,17 @@ class EdgeHandle implements GvEdge {
 
   setAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._edge.attrs.set(k, v);
+    this._edge.attrs.set(toWellFormed(k), toWellFormed(v));
   }
 
   setHtmlAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._edge.attrs.set(k, HTML_STRING_MARK + v);
+    this._edge.attrs.set(toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
   }
 
   getAttr(k: string): string | undefined {
     requireString('k', k);
-    return this._edge.attrs.get(k);
+    return this._edge.attrs.get(toWellFormed(k));
   }
 }
 
@@ -198,10 +204,17 @@ function requireGraphOptions(opts: unknown): void {
 
 // ── Builder implementation ─────────────────────────────────────────────────────
 
-/** Resolve a GvNode handle or a name string to an internal Node. */
+/**
+ * Resolve a GvNode handle or a name string to an internal Node.
+ *
+ * Every string the builder puts in the graph (names, attribute keys and
+ * values) goes through `toWellFormed`: an unpaired surrogate is U+FFFD, as
+ * `TextEncoder` writes it, and never an escaped input byte (ADR-0005). Only
+ * `parse(Uint8Array)` makes those.
+ */
 function resolveNode(g: Graph, ref: GvNode | string): Node {
   if (typeof ref === 'string') {
-    const node = agnode(g, ref, true);
+    const node = agnode(g, toWellFormed(ref), true);
     if (node === null) {
       throw new InternalError(
         `Failed to resolve node '${ref}' in graph '${g.name}'`,
@@ -219,7 +232,7 @@ function applyAttrs(
 ): void {
   if (attrs === undefined) return;
   for (const [k, v] of Object.entries(attrs)) {
-    map.set(k, v);
+    map.set(toWellFormed(k), toWellFormed(v));
   }
 }
 
@@ -263,7 +276,7 @@ class GraphBuilder implements GvGraphBuilder {
   addSubgraph(name: string, attrs?: Record<string, string>): GvGraphBuilder {
     requireString('name', name);
     requireAttrs('attrs', attrs);
-    const sg = agsubg(this._context, name, true);
+    const sg = agsubg(this._context, toWellFormed(name), true);
     if (sg === null) {
       throw new InternalError(`Failed to create subgraph '${name}'`);
     }
@@ -273,17 +286,17 @@ class GraphBuilder implements GvGraphBuilder {
 
   setAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._context.attrs.set(k, v);
+    this._context.attrs.set(toWellFormed(k), toWellFormed(v));
   }
 
   setHtmlAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._context.attrs.set(k, HTML_STRING_MARK + v);
+    this._context.attrs.set(toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
   }
 
   getAttr(k: string): string | undefined {
     requireString('k', k);
-    return this._context.attrs.get(k);
+    return this._context.attrs.get(toWellFormed(k));
   }
 }
 
@@ -299,7 +312,7 @@ function addNodeToContext(
 ): GvNode {
   requireString('name', name);
   requireAttrs('attrs', attrs);
-  const node = agnode(root, name, true);
+  const node = agnode(root, toWellFormed(name), true);
   if (node === null) throw new InternalError(`Failed to create node '${name}'`);
   applyAttrs(node.attrs, attrs);
   if (context !== root) agsubnode(context, node, true);
@@ -346,6 +359,6 @@ function resolveKind(opts: CreateGraphOptions | undefined): GraphKind {
  */
 export function createGraph(opts?: CreateGraphOptions): GvGraphBuilder {
   requireGraphOptions(opts);
-  const g = new Graph(opts?.name ?? '', resolveKind(opts), opts?.name === undefined);
+  const g = new Graph(toWellFormed(opts?.name ?? ''), resolveKind(opts), opts?.name === undefined);
   return new GraphBuilder(g, g);
 }

@@ -117,7 +117,7 @@ for DOT errors; the changes below are the ones that can affect callers.
 
 | Situation | Before | After |
 |-----------|--------|-------|
-| `parse(non-string)` / `renderSvg(non-string, …)` | `ParseError` `GENERIC_ERROR` | `TypeError` `ERR_INVALID_ARG_TYPE` |
+| `parse(neither a string nor a Uint8Array)` / `renderSvg(non-string, …)` | `ParseError` `GENERIC_ERROR` | `TypeError` `ERR_INVALID_ARG_TYPE` |
 | Engine argument not registered | `RenderError` `RENDER_ERROR` | `TypeError` `ERR_INVALID_ARG_VALUE` |
 | `tryRenderSvg` with invalid arguments (non-string source, unregistered engine) | Returned `{ errors: [...] }` (`GENERIC_ERROR` / `RENDER_ERROR`) | Throws `TypeError` (`ERR_INVALID_ARG_TYPE` / `ERR_INVALID_ARG_VALUE`) |
 | Engine argument not registered, but the DOT sets a valid `layout=` | Rendered with the attribute's engine | `TypeError` `ERR_INVALID_ARG_VALUE` (the argument is checked first) |
@@ -399,8 +399,11 @@ class RenderError extends DotEngineError { /* type:'render' | 'semantic' */ }
 class InternalError extends DotEngineError { /* type:'render' */ }
 function isGvError(e: unknown): e is GvError;
 
-// Parse DOT into the in-memory graph model (without laying it out).
-function parse(dotSource: string): Graph;
+// Parse DOT into the in-memory graph model (without laying it out). Bytes are
+// read as graphviz reads a file: see "Byte input" below.
+function parse(dotSource: string | Uint8Array): Graph;
+// The bytes of a render's output; pairs with parse(Uint8Array).
+function encodeBytes(text: string): Uint8Array;
 
 // Supply intrinsic dimensions for external image references (browser/Node).
 function setImageSizer(sizer: ImageSizer | null): void;
@@ -468,6 +471,38 @@ and `getDrawOps` are the graph-building, geometry-readback, multi-format
 render, and structured-draw-op surfaces respectively — see the
 [API guide](https://dot-engine.knowvah.com/guide/api) for full
 walkthroughs of each.
+
+### Byte input
+
+Graphviz reads and writes bytes, and a DOT file need not be valid UTF-8 (an
+old Latin-1 file, for example). Give such a file to `parse` as a `Uint8Array`
+and write the result with `encodeBytes`:
+
+```ts
+import { parse, render, encodeBytes } from '@knowvah/dot-engine';
+
+const g = parse(new Uint8Array(await file.arrayBuffer()));
+const bytes = encodeBytes(render(g, 'svg', { engine: 'dot' }));
+```
+
+A byte that is part of no well-formed UTF-8 sequence is kept, measured and
+written as graphviz does it. In the strings the library returns it appears as
+one unpaired low surrogate (U+DC00 + the byte); `encodeBytes` writes it back
+as that byte, where `TextEncoder` would write U+FFFD. For valid UTF-8 the
+result is the same as for the decoded string, and `encodeBytes` equals
+`TextEncoder`. A string that holds such a surrogate is not well-formed:
+`TextEncoder`, `Blob` and `Response` write U+FFFD for it, `JSON.stringify`
+spells it `\udcXX`, and `encodeURIComponent` throws. Write it with
+`encodeBytes`.
+
+A well-formed string is read as before. An unpaired surrogate in a string is
+read as U+FFFD, the character `TextEncoder` always wrote for it, so names
+that differ only in unpaired surrogates are one name, and two outputs of such
+a string change (the xdot `T` byte count and json; ADR-0005, decision 2).
+`renderSvg`, `tryRenderSvg` and `renderSvgAsync` take strings only. The
+`Uint8Array` must be of the caller's own realm (`instanceof`); copy one from
+an iframe or a `vm` context with `new Uint8Array(other)` first. See
+[ADR-0005](docs/adr/0005-byte-faithful-input.md).
 
 ## Development
 

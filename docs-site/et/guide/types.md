@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Tüüpide teatmik
@@ -290,8 +290,9 @@ interface Xdot {
 Ühe xdot-atribuudivoo parsitud tulemus: dekodeeritud joonistusoperatsioonide
 massiiv pluss parsimise oleku lippude bitimask. `getDrawOps` tagastab ainult
 lamestatud `XdotOp[]` üle iga graafi joonistusatribuudi, joonistusjärjekorras
-(graaf → sõlm → serv) — täieliku operatsiooniliikide tabeli ja canvase näite
-leiate jaotisest [Oma renderdus xdot-iga](/et/guide/xdot-drawops).
+(graaf → klastrid, välimised enne sisemisi → sõlmed → servad) — täieliku
+operatsiooniliikide tabeli ja canvase näite leiate jaotisest [Oma renderdus
+xdot-iga](/et/guide/xdot-drawops).
 
 ### `XdotOp`
 

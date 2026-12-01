@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Referencja typów
@@ -291,11 +291,11 @@ interface Xdot {
 }
 ```
 
-Sparsowany wynik jednego strumienia atrybutu xdot: zdekodowana tablica
-operacji rysowania plus maska bitowa flag statusu parsowania. `getDrawOps`
-zwraca tylko spłaszczoną tablicę `XdotOp[]` ze wszystkich atrybutów rysowania
-grafu, w kolejności malowania (graf → węzeł → krawędź) — pełną tabelę rodzajów
-operacji i przykład z canvas znajdziesz w
+Sparsowany wynik jednego strumienia atrybutu xdot: zdekodowana tablica operacji
+rysowania plus maska bitowa flag statusu parsowania. `getDrawOps` zwraca tylko
+spłaszczoną tablicę `XdotOp[]` ze wszystkich atrybutów rysowania grafu, w
+kolejności malowania (graf → klastry, zewnętrzne przed wewnętrznymi → węzły →
+krawędzie) — pełną tabelę rodzajów operacji i przykład z canvas znajdziesz w
 [Własne renderowanie z xdot](/pl/guide/xdot-drawops).
 
 ### `XdotOp`

@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Riferimento dei tipi
@@ -299,9 +299,10 @@ interface Xdot {
 Risultato analizzato di un flusso di attributo xdot: l'array decodificato delle
 operazioni di disegno più una maschera di bit di flag sullo stato dell'analisi.
 `getDrawOps` restituisce solo l'`XdotOp[]` appiattito attraverso ogni attributo
-di disegno del grafo, nell'ordine di disegno (grafo → nodo → arco); vedi
-[Rendering personalizzato con le operazioni di disegno xdot](/it/guide/xdot-drawops)
-per la tabella completa dei tipi di operazione e l'esempio con canvas.
+di disegno del grafo, nell'ordine di disegno (grafo → cluster, gli esterni prima
+degli interni → nodi → archi); vedi [Rendering personalizzato con le operazioni
+di disegno xdot](/it/guide/xdot-drawops) per la tabella completa dei tipi di
+operazione e l'esempio con canvas.
 
 ### `XdotOp`
 

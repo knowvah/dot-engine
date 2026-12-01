@@ -20,6 +20,7 @@ import type { Point } from '../../model/geom.js';
 import type { SplineInfo, PolygonT, TextlabelT } from '../../common/types.js';
 import { polygonOutlineRing } from '../../common/poly-sizing.js';
 import { fma, fms } from '../../common/fma.js';
+import { expandbbf, expandbp, startBounds } from '../../common/compute-bb.js';
 import { ShapeKind } from '../../common/types.js';
 import { setState, GVSPLINES } from '../../common/layout-state.js';
 import { esepFactor, type ExpandT } from './sep-factor.js';
@@ -360,9 +361,9 @@ class EdgeHelper {
 // ---------------------------------------------------------------------------
 
 /**
- * Install a straight-line (two-point) spline on an edge.
- *
- * Used when pathplan routing is unavailable or edgetype == EDGETYPE_LINE.
+ * Install a straight-line (two-point) spline on an edge: the port's fallback
+ * where pathplan routing fails. Not C's makeStraightEdge (routespl.c), which
+ * is {@link RoutingHelper.chainList} plus the makeStraightEdges call.
  *
  * @see lib/neatogen/neatosplines.c (straight-line fallback in spline_edges_)
  */
@@ -713,7 +714,7 @@ class RoutingHelper {
     }
   }
 
-  /** Full ED_to_virt chain from a leader (C makeStraightEdge's walk). */
+  /** The leader's ED_to_virt chain. @see lib/common/routespl.c:makeStraightEdge */
   static chainList(e: Edge): Edge[] {
     const list: Edge[] = [e];
     let e0: Edge = e;
@@ -734,7 +735,7 @@ class RoutingHelper {
         // C makeStraightEdge routes the WHOLE equivalence chain at once —
         // makeStraightEdges fans parallels out perpendicular to the segment
         // and handles the concentrate representative-only case internally.
-        // @see lib/common/routespl.c:956 makeStraightEdge
+        // @see lib/common/routespl.c:makeStraightEdge
         const chain = RoutingHelper.chainList(e);
         makeStraightEdges(g, chain, chain.length, et, SINFO);
       }
@@ -837,32 +838,27 @@ export function splineEdges(g: Graph): void {
  * Graph bounding box in points from node pos (inches) and sizes, expanded by
  * the beziers on the edges: none on a first layout, the stale ones on a layout
  * with no gvFreeLayout. xlabels are not ported (no engine sets them yet).
+ * The box starts at C's INT_MAX values and skips nan coordinates (issue #208).
  * @see lib/common/utils.c:compute_bb
  */
 export function computeBBFromPos(g: Graph): { ll: Point; ur: Point } {
-  const bb = { ll: { x: Infinity, y: Infinity }, ur: { x: -Infinity, y: -Infinity } };
-  const expandbp = (x: number, y: number): void => {
-    bb.ll = { x: Math.min(bb.ll.x, x), y: Math.min(bb.ll.y, y) };
-    bb.ur = { x: Math.max(bb.ur.x, x), y: Math.max(bb.ur.y, y) };
-  };
+  // C returns before writing GD_bb for no nodes and no clusters (utils.c:590-594);
+  // the port tests the node half only (no cluster arm here) and returns a zero box.
+  if (g.nodes.size === 0) return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
+  const b = startBounds();
   for (const n of g.nodes.values()) {
     const px = (n.info.pos?.[0] ?? 0) * 72;
     const py = (n.info.pos?.[1] ?? 0) * 72;
     const sx = (n.info.lw + n.info.rw) / 2;
     const sy = n.info.ht / 2;
-    expandbp(px - sx, py - sy);
-    expandbp(px + sx, py + sy);
+    expandbbf(b, { llx: px - sx, lly: py - sy, urx: px + sx, ury: py + sy });
   }
   for (const e of g.edges) {
     for (const bz of e.info.spl?.list ?? []) {
-      for (let j = 0; j < bz.size; j++) expandbp(bz.list[j].x, bz.list[j].y);
+      for (let j = 0; j < bz.size; j++) expandbp(b, bz.list[j].x, bz.list[j].y);
     }
   }
-  // C compute_bb: an empty graph keeps bb = {0,0,0,0}. @see utils.c:641
-  if (!Number.isFinite(bb.ll.x)) {
-    return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
-  }
-  return bb;
+  return { ll: { x: b.llx, y: b.lly }, ur: { x: b.urx, y: b.ury } };
 }
 
 /** Shift every node pos (inches) by the given offset. */
@@ -921,6 +917,10 @@ function shiftClusters(g: Graph, dx: number, dy: number): void {
  * @see lib/fdpgen/layout.c:1063 fdp_layout
  */
 export function injectOraclePositions(g: Graph): void {
+  // Code review: library code reads a file named by process.env.GVTS_POS_INJECT
+  // (a test-harness hook). Revisit if this library runs in a Node service where
+  // the environment or the named file can be influenced by untrusted parties,
+  // or if the browser-only rule is enforced by a lint.
   if (typeof process === 'undefined') return;
   const dumpPath = process.env?.['GVTS_POS_INJECT'];
   if (!dumpPath || typeof process.getBuiltinModule !== 'function') return;

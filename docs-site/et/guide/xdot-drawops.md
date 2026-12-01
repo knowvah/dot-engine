@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Oma renderdus xdot-joonistusoperatsioonidega
@@ -101,8 +101,9 @@ suunatud koordinaadistikus (alguspunkt vasakul all). Pöörake y-koordinaadid
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operatsioonid saabuvad joonistusjärjekorras: kõigepealt graafi taust, seejärel
-sõlmed, seejärel servad.
+Operatsioonid saabuvad joonistusjärjekorras: kõigepealt graafi taust ja silt,
+seejärel iga klastri raam ja silt (klaster enne tema sees olevaid klastreid),
+seejärel sõlmed, seejärel servad.
 
 ## Katvus
 
@@ -116,6 +117,10 @@ sealhulgas:
   sõlmede enda `color`/`fillcolor` atribuudid
 - servade joonistusoperatsioonid (`unfilled_bezier` splaini jaoks ning
   `pen_color` / `fill_color` / `filled_polygon` nooleotsa jaoks)
+- klastrite operatsioonid (raam ja täide iga joonistatud klastri `_draw_`-ist,
+  selle silt `_ldraw_`-ist); mootorid, mis klastrit ei joonista (circo, twopi
+  ning neato iga klastri puhul, mis ei asu otse juurgraafis), ei anna selle
+  kohta ühtegi
 
 Graafi `digraph { a [color=red]; a -> b }` puhul langevad `_draw_`/`_hdraw_`
 geomeetria ja värviväärtused täpselt kokku natiivse `dot -Txdot` väljundiga

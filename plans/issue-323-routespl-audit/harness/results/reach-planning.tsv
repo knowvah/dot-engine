@@ -1,0 +1,15 @@
+id	fmt	native	outEqBase	errEqBase
+2723	dot	exit1	DIFF	DIFF
+1332	dot	exit1	DIFF	DIFF
+2470	dot	exit1	DIFF	DIFF
+structs	dot	exit1	DIFF	DIFF
+2773	dot	exit1	DIFF	DIFF
+2773_1	dot	exit1	DIFF	same
+2774	dot	exit1	DIFF	DIFF
+2774_1	dot	exit1	DIFF	DIFF
+2776	dot	exit1	DIFF	DIFF
+2778	dot	exit1	DIFF	DIFF
+2780	dot	exit1	DIFF	DIFF
+2796	dot	exit1	DIFF	DIFF
+1323	dot	exit1	DIFF	same
+1323_1	dot	exit1	DIFF	same

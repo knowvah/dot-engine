@@ -750,6 +750,10 @@ describe('removeSlackNodes', () => {
     removeSlackNodes(g);
     expect(g.info.nlist).toBe(b);
     expect(b.info.prev).toBeUndefined();
+    // #204: C frees the slack node; the port drops its links instead. Only
+    // `next` is observable here: a head node never had a `prev` (the middle
+    // case below pins the `prev` clear).
+    expect(sn.info.next).toBeUndefined();
   });
   it('removes a SLACKNODE in the middle (nprev defined -> restitch nprev.next)', () => {
     const g = new Graph('g', 'directed');
@@ -761,6 +765,8 @@ describe('removeSlackNodes', () => {
     removeSlackNodes(g);
     expect(a.info.next).toBe(c);
     expect(c.info.prev).toBe(a);
+    expect(sn.info.next).toBeUndefined();
+    expect(sn.info.prev).toBeUndefined();
   });
   it('removes a SLACKNODE at the tail (nnext undefined -> skip nnext.prev write)', () => {
     const g = new Graph('g', 'directed');
@@ -770,6 +776,24 @@ describe('removeSlackNodes', () => {
     g.info.nlist = a;
     removeSlackNodes(g);
     expect(a.info.next).toBeUndefined();
+    // Only `prev` is observable here: a tail node never had a `next`.
+    expect(sn.info.prev).toBeUndefined();
+  });
+  it('keeps walking past a removed SLACKNODE (nnext is read before its links drop)', () => {
+    const g = new Graph('g', 'directed');
+    const s1 = new Node(0, 's1', g); s1.info.node_type = SLACKNODE;
+    const s2 = new Node(1, 's2', g); s2.info.node_type = SLACKNODE;
+    const c = new Node(2, 'c', g);
+    s1.info.next = s2; s2.info.prev = s1; s2.info.next = c; c.info.prev = s2;
+    g.info.nlist = s1;
+    removeSlackNodes(g);
+    expect(g.info.nlist).toBe(c);
+    expect(c.info.prev).toBeUndefined();
+    expect(c.info.next).toBeUndefined();
+    for (const sn of [s1, s2]) {
+      expect(sn.info.next).toBeUndefined();
+      expect(sn.info.prev).toBeUndefined();
+    }
   });
 });
 
@@ -787,17 +811,22 @@ describe('removeAuxEdgesNode', () => {
     const savedOut = { list: [], size: 0 };
     const savedIn = { list: [], size: 0 };
     n.info.save_out = savedOut; n.info.save_in = savedIn;
+    n.info.par = outE;
     removeAuxEdgesNode(n);
     expect(outE.info.weight).toBeUndefined();
     expect(n.info.out).toBe(savedOut);
     expect(n.info.in).toBe(savedIn);
+    // #204: C frees the aux edge ND_par points at; the port drops the reference.
+    expect(n.info.par).toBeUndefined();
   });
-  it('is a no-op on out/in when both are undefined', () => {
+  it('leaves out/in undefined when both are undefined, and still clears par', () => {
     const g = new Graph('g', 'directed');
     const n = new Node(0, 'n', g);
-    expect(() => removeAuxEdgesNode(n)).not.toThrow();
+    n.info.par = new Edge(n, n, '');
+    removeAuxEdgesNode(n);
     expect(n.info.out).toBeUndefined();
     expect(n.info.in).toBeUndefined();
+    expect(n.info.par).toBeUndefined();
   });
 });
 
@@ -815,5 +844,28 @@ describe('removeAuxEdges', () => {
     removeAuxEdges(g);
     expect(g.info.nlist).toBe(a);
     expect(a.info.next).toBeUndefined();
+  });
+  it('drops every par and the removed slack node\'s links (a -> sn -> c)', () => {
+    const g = new Graph('g', 'directed');
+    const a = new Node(0, 'a', g);
+    const sn = new Node(1, 'sn', g); sn.info.node_type = SLACKNODE;
+    const c = new Node(2, 'c', g);
+    a.info.next = sn; sn.info.prev = a; sn.info.next = c; c.info.prev = sn;
+    g.info.nlist = a;
+    // The x-pass spanning tree: sn's aux edges to a and c, as make_edge_pairs
+    // builds them. dfs_range_init leaves the root's par unset and every other
+    // node's par on its tree edge; set all three so each clear is observable.
+    const ea = link(sn, a);
+    const ec = link(sn, c);
+    a.info.par = ea; sn.info.par = ea; c.info.par = ec;
+    removeAuxEdges(g);
+    expect(g.info.nlist).toBe(a);
+    expect(a.info.next).toBe(c);
+    expect(c.info.prev).toBe(a);
+    expect(a.info.par).toBeUndefined();
+    expect(c.info.par).toBeUndefined();
+    expect(sn.info.par).toBeUndefined();
+    expect(sn.info.next).toBeUndefined();
+    expect(sn.info.prev).toBeUndefined();
   });
 });

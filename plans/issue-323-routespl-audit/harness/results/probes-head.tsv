@@ -1,0 +1,15 @@
+id	fmt	native	outEqBase	errEqBase	outEqHead	errEqHead	headOutEqBase
+c229-2723	dot	exit1	DIFF	DIFF	DIFF	same	yes
+c229-2723	xdot	exit1	DIFF	DIFF	DIFF	same	yes
+c276-reclaim	dot	ok	same	DIFF	same	same	yes
+c276-reclaim	xdot	ok	same	DIFF	same	same	yes
+c277-pack-small	dot	ok	DIFF	same	DIFF	same	yes
+c277-pack-small	xdot	ok	DIFF	same	DIFF	same	yes
+c277-reversed-invis	dot	ok	same	same	same	same	yes
+c277-reversed-invis	xdot	ok	same	same	same	same	yes
+c277-reversed-nopack	dot	ok	same	same	same	same	yes
+c277-reversed-nopack	xdot	ok	same	same	same	same	yes
+c278-2796-reduced	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+c278-2796-reduced	xdot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2796-flat-labeled-lost	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2796-flat-labeled-lost	xdot	exit1	DIFF	DIFF	DIFF	DIFF	yes

@@ -15,7 +15,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parse, Stripper, ParseError } from './index.js';
+import { parse, parseDecoded, Stripper, ParseError } from './index.js';
 import { DotEngineError } from '../errors.js';
 
 const MULTILINE_DASH = 'digraph{a[label="x -- y\\\nz"]; a->b}';
@@ -144,6 +144,23 @@ describe('parse — error hierarchy', () => {
     expect((thrown as ParseError).name).toBe('ParseError');
   });
 
+  it.each([42, {}, [0x61], new Uint16Array(2), new ArrayBuffer(2)])(
+    'names both accepted types when given %j',
+    (bad) => {
+      let thrown: unknown;
+      try {
+        parse(bad as unknown as string);
+      } catch (e) {
+        thrown = e;
+      }
+      expect(thrown).toBeInstanceOf(TypeError);
+      expect((thrown as { code: string }).code).toBe('ERR_INVALID_ARG_TYPE');
+      expect((thrown as TypeError).message).toContain(
+        'The "dotSource" argument must be of type string or Uint8Array. Received ',
+      );
+    },
+  );
+
   it('throws a usage TypeError (not a DotEngineError) for a non-string', () => {
     let thrown: unknown;
     try {
@@ -167,5 +184,96 @@ describe('parse — error hierarchy', () => {
       { cause },
     );
     expect(e.cause).toBe(cause);
+  });
+});
+
+// ── ADR-0005: byte input ──────────────────────────────────────────────────────
+
+describe('parse — byte input (ADR-0005)', () => {
+  const ascii = (s: string): number[] => Array.from(s, (c) => c.charCodeAt(0));
+  const utf8 = (s: string): Uint8Array => new TextEncoder().encode(s);
+
+  it('keeps a byte that is not valid UTF-8 as one escape in the value', () => {
+    const src = new Uint8Array([...ascii('digraph { a [label="x'), 0x80, ...ascii('y"] }')]);
+    expect(parse(src).nodes.get('a')!.attrs.get('label')).toBe('x\uDC80y');
+  });
+
+  it('takes an invalid byte as a name character, as scan.l LETTER does', () => {
+    const src = new Uint8Array([...ascii('digraph { n'), 0xff, ...ascii(' -> b }')]);
+    expect([...parse(src).nodes.keys()]).toEqual(['n\uDCFF', 'b']);
+  });
+
+  it('gives the same graph for a well-formed string and its UTF-8 bytes', () => {
+    const text = 'digraph G { "é€" -> "😀" [label="ÿ"]; }';
+    const fromBytes = parse(utf8(text));
+    const fromString = parse(text);
+    expect([...fromBytes.nodes.keys()]).toEqual([...fromString.nodes.keys()]);
+    expect(fromBytes.edges[0]!.attrs.get('label')).toBe('ÿ');
+    expect(fromBytes.name).toBe('G');
+  });
+
+  it('reads a view from its own offset and length', () => {
+    const file = new Uint8Array([0xff, 0xff, ...ascii('digraph { a [label="'), 0x80, ...ascii('"] }'), 0xff]);
+    const view = file.subarray(2, file.length - 1);
+    expect(view.byteOffset).toBe(2);
+    expect(parse(view).nodes.get('a')!.attrs.get('label')).toBe('\uDC80');
+  });
+
+  it('reads no bytes as the empty source', () => {
+    const fromBytes = parse(new Uint8Array(0));
+    expect(fromBytes.name).toBe(parse('').name);
+    expect([...fromBytes.nodes.keys()]).toEqual([]);
+  });
+
+  it('keeps a byte-order mark, so bytes and the string U+FEFF fail alike (#341)', () => {
+    // C's scanner skips a BOM (scan.l); the port's grammar has no such rule
+    // yet. decodeBytes must not hide that by dropping the mark.
+    const failure = (src: string | Uint8Array): unknown => {
+      try {
+        parse(src);
+      } catch (e) {
+        const err = e as ParseError;
+        return { code: err.code, message: err.message, location: err.location };
+      }
+      return 'parsed';
+    };
+    const fromBytes = failure(new Uint8Array([0xef, 0xbb, 0xbf, ...ascii('digraph { a }')]));
+    expect(fromBytes).toEqual(failure('\uFEFFdigraph { a }'));
+    expect(fromBytes).toMatchObject({ code: 'SYNTAX_ERROR', location: { line: 1, column: 1, offset: 0 } });
+  });
+
+  it('accepts a Node Buffer, which is a Uint8Array', () => {
+    expect([...parse(Buffer.from('digraph { a }', 'latin1')).nodes.keys()]).toEqual(['a']);
+  });
+
+  it('reports a syntax error location as an offset into the decoded string', () => {
+    // "é" is two bytes and one code unit: the error is at code unit 14, byte 15.
+    const src = utf8('digraph { "é" -> }');
+    let thrown: unknown;
+    try {
+      parse(src);
+    } catch (e) {
+      thrown = e;
+    }
+    expect(thrown).toBeInstanceOf(ParseError);
+    expect((thrown as ParseError).location).toEqual({ line: 1, column: 18, offset: 17 });
+  });
+});
+
+describe('parse — string input holds no escape (ADR-0005)', () => {
+  it('reads an unpaired surrogate in a string as U+FFFD', () => {
+    const g = parse('digraph { a [label="x\uDC80y"]; "n\uD800" }');
+    expect(g.nodes.get('a')!.attrs.get('label')).toBe('x�y');
+    expect([...g.nodes.keys()]).toEqual(['a', 'n�']);
+  });
+
+  it('leaves a well-formed string as it is', () => {
+    const g = parse('digraph { a [label="😀 � é"] }');
+    expect(g.nodes.get('a')!.attrs.get('label')).toBe('😀 � é');
+  });
+
+  it('parseDecoded uses its text as given, so the port can re-read its own output', () => {
+    const g = parseDecoded('digraph { a [label="x\uDC80y"] }');
+    expect(g.nodes.get('a')!.attrs.get('label')).toBe('x\uDC80y');
   });
 });

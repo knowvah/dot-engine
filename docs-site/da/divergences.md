@@ -42,7 +42,7 @@ nedenfor), er
 Værktøjerne forbinder den ved rapporttidspunktet: `PARITY-dot.md` adskiller **accepterede
 afvigelser** fra den **sporede** efterslæbskø, og regel-gaten henter sin
 tilladelsesliste derfra. Prosaafsnittene nedenfor forklarer hver post (A1 er aktiv;
-A2, A3 og A8 er lukkede og bevaret som historik; A10 er aktiv som en accept af en
+A2, A3, A6b og A8 er lukkede og bevaret som historik; A10 er aktiv som en accept af en
 portfejl i registrene pr. motor). To CI-tests forhindrer, at denne liste stille
 rådner op: `accepted-divergences.test.ts` sikrer, at hver accepteret graf stadig
 afviger, og `registry-staleness.test.ts` fejler, når en post i et register pr.
@@ -229,8 +229,7 @@ elementer individuelt tilskrevet mod graphviz 16.1.2: injektionsværktøjet
 (`test/corpus/attribute-divergence.ts`) fodrer det native orakels `ND_pos` før
 føring ind i porten og sammenligner igen, og hvert nuværende afvigende id er
 `drift-exonerated` (portens føring og emission reproducerer oraklet nøjagtigt, når
-solver-driften er fjernet) bortset fra sfdp `2556`, fdp `2717` (en [ventende 16.1.2-portering](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): syv af dens undergrafer deler ét navn, så værktøjet kan ikke placere deres bokse) og sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). De seks fdp-rækker `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` og `2769_2` lyder `drift-exonerated`, men er den deterministiske defekt [#224](https://github.com/knowvah/dot-engine/issues/224); de accepteres ikke under A1. To er separat accepterede rester pr.
-id: sfdp `241_0`'s host-libm-`pow`-drift (gendiagnosticeret af T28; dens injektionsrække lyder `drift-exonerated` siden `12dddc48`) og sfdp `2556`'s NaN-layout. fdp `241_0` består siden
+solver-driften er fjernet) bortset fra fdp `2717` (en [ventende 16.1.2-portering](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): syv af dens undergrafer deler ét navn, så værktøjet kan ikke placere deres bokse) og sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). De seks fdp-rækker `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` og `2769_2` lyder `drift-exonerated`, men er den deterministiske defekt [#224](https://github.com/knowvah/dot-engine/issues/224); de accepteres ikke under A1. Én er en separat accepteret rest pr. id: sfdp `241_0`'s host-libm-`pow`-drift (gendiagnosticeret af T28; dens injektionsrække lyder `drift-exonerated` siden `12dddc48`). sfdp `2556`'s NaN-layout var en anden; det er lig med native siden [#208](https://github.com/knowvah/dot-engine/issues/208), og dets accept er pensioneret ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` består siden
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` (se fdp-afsnittet under A9). fdp
 `2471` og sfdp `2371` beholdt tidligere positioner for kantetiketter (`lp`), der afveg
 efter injektion, dvs. xlabel-placeren valgte en anden kandidat. `2471` blev løst, da
@@ -719,7 +718,7 @@ sammenligningsside (rendering side om side + evidensoptegnelse).
 
 ### A6. Overløb af lærredet i `unsigned int` ved degenereret input {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Berørt:** sfdp `2556` (et NaN-layout; se motorsporets post). `1314` — et
+**Berørt:** ingen. sfdp `2556` (et NaN-layout) er lig med native siden [#208](https://github.com/knowvah/dot-engine/issues/208); se [A6b](#a6b-degenerate-nan-layout). `1314` — et
 fuzzer-afledt input (`fontsize="991836031967s8"`), hvis absurde skriftstørrelse
 puster tegningen op til ~2.75e11 pt — er **conformant** ved graphviz 16.1, og dens
 accept er pensioneret: porten indsnævrer nu sidestørrelsen på samme måde som den
@@ -742,27 +741,42 @@ retter overløbet (fx ved at udvide feltet eller begrænse størrelsen).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Degenereret NaN-layout (`sfdp`, patologisk `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Degenereret NaN-layout (`sfdp`, patologisk `repulsiveforce`) — LUKKET {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Berørt:** `2556` — `repulsiveforce=100` (⇒ den frastødende kraft bruger
-`pow(dist, 101)`), som driver fjeder-elektrisk-solveren til **NaN i begge
-motorer**. Selve det native orakel udsender kun `nan`-positioner for knuder/kanter og en
-degenereret afgrænsningsboks.
+**Status (2026-11-30): lukket.** `2556` er lig med native i `plain`, `plain-ext`,
+`dot`, `xdot`, `svg` og `json` siden
+[#208](https://github.com/knowvah/dot-engine/issues/208), og dens accept er
+pensioneret. Afsnittet bevares som historisk dokumentation.
 
-**Hvad der sker.** Når hver koordinat er NaN, serialiserer de to implementeringer
-affaldet forskelligt: (1) grafens bb / baggrundspolygon — C runder `NaN`
-til `int`, hvilket på arm64 giver affald i størrelsesordenen `INT_MIN` (`bb="0,0,-4.295e+09,
--4.295e+09"`); porten beholder `0`. (2) Draw-ops for kanter — natives emit-pas
-undertrykker `_draw_`/`_hdraw_` for en NaN-spline (udsender kun `pos`),
-mens porten udsender dem med NaN-kontrolpunkter. Knudetegninger matcher (begge
-undertrykker dem). Intet reelt layout findes på nogen af siderne.
+**Klasse.** `repulsiveforce=100` (⇒ den frastødende kraft bruger `pow(dist, 101)`)
+driver fjeder-elektrisk-solveren til **NaN i begge motorer**. Selve det native
+orakel udsender `nan` for alle knude- og kantpositioner og en degenereret
+afgrænsningsboks. Det, der afveg, var kun, hvordan hver side skrev dette layout
+ud.
 
-**Hvorfor vi ikke jager det.** Porten reproducerer allerede den *samme* NaN-opblæsning som
-native — rettelsen, der bragte den dertil, er ægte (se nedenfor); det, der er tilbage, er kun,
-hvordan hver serialiserer NaN-affald. At replikere C's `(int)NaN`-udefinerede adfærd
-og dens undertrykkelse af tegning af NaN-splines er ikke meningsfuld layouttroskab på et input,
-hvis layout er degenereret i begge motorer. Tag det op igen, hvis opstrøms begrænser
-`repulsiveforce` eller renser NaN-positioner.
+**Mekanisme.** Dette afsnit plejede at sige, at C runder `NaN` til `int`. Det var
+forkert. `compute_bb` starter sin boks i `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) og udvider den med `fmin` /
+`fmax` (`expandbp` og `expandbbf`, `lib/common/geomprocs.h:45-66`), som returnerer
+den anden operand, når én er NaN. Ingen knudeboks og intet splinepunkt kommer ind
+i boksen, så den beholder sine startværdier, og translationen med det nederste
+venstre hjørne giver `bb="0,0,-4.295e+09,-4.295e+09"`. Porten startede ved
+±Infinity, udvidede boksen med `Math.min` / `Math.max` (som returnerer NaN) og
+faldt tilbage til en nulboks.
+
+**Lukket ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Portens to
+kopier af `compute_bb` bruger C's startværdier og `fmin` / `fmax` og sammenligner
+for labels, som `addLabelBB` gør (`src/common/compute-bb.ts`); `plain` udskriver
+`nan`, `inf` og `-0`, som C's `%.5g` gør (`lib/common/output.c:71`). De draw-ops
+for kanter, som dette afsnit også oplistede, afveg ikke længere, da #208 begyndte:
+`xdot` afveg kun i `bb` og baggrundspolygonen. Den samme ændring giver natives
+NaN-layout for neato `mode=sgd`, når de to knuder i et led falder sammen
+(`lib/neatogen/sgd.c:223-225` har ingen nultest; porten plejede at springe leddet
+over).
+Én forskel på et sådant layout er åben og ikke accepteret: når hvert punkt på en
+kant med etiket er NaN, afbryder native i `polylineMidpoint`
+(`lib/common/splines.c:1224`), og porten returnerer output
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Portrettelser, der gjorde dette nåeligt (ikke bortjagede — ægte fejl).** Før
 disse kunne porten end ikke nå den degenererede tilstand: (1) `armPow`
@@ -1444,7 +1458,7 @@ Hvert punkt angiver, hvad nativt gør, og hvad porten gør.
 
 - **Lange strenge i `xdot`- og `dot`-output (lukket).** Nativt bryder en citeret værdi med en afsluttende omvendt skråstreg efter 128 kolonner, eller efter rodgrafens `linelength`, når den er 0 eller mindst 60 (`lib/cgraph/write.c:160-195,670-677`). Porten ombryder nu `_draw_`-familiens strenge på samme måde, byte-ens med nativt.
 - **fdp `json` og `json0` med kanter til clusters (lukket).** Nativt fortryder klyngekant-proxyerne, før json skrives (`lib/common/output.c:403`); porten udskrev `__0:`-proxyerne og fortryder dem nu først. Nativ fdp afslutter med 139 på `2717` i alle formater, så den har ingen reference.
-- **2-D `mode=sgd` (accepteret, A1).** Porten modellerer macOS' libm `hypot` ved `lib/neatogen/sgd.c:223` med `src/common/libm-hypot.ts`. Layoutet afviger stadig fra nativt i sidste bit af `exp` (`sgd.c:216`), med højst 0,01 punkter på den testede graf. En macOS-model af `exp` er ikke planlagt (#133, PR 119).
+- **2-D `mode=sgd` (accepteret, A1).** Porten modellerer macOS' libm `hypot` ved `lib/neatogen/sgd.c:223` med `src/common/libm-hypot.ts`. Layoutet afviger stadig fra nativt i sidste bit af `exp` (`sgd.c:216`), med højst 0,01 punkter på den testede graf. En macOS-model af `exp` er ikke planlagt (#133, PR 119). Når de to knuder i et led falder sammen, er layoutet NaN, som natives er ([#208](https://github.com/knowvah/dot-engine/issues/208); se [A6b](#a6b-degenerate-nan-layout)).
 - **En undergraf renderet før sin rod, på fdp og osage (lukket).** Nativt udskriver gemte attributværdier (en senere rendering beholder en tidligere renderings `_draw_`, `_ldraw_` og `xdotversion`), udskriver `inf` og `nan` som Cs printf og tester hver kants spline-boks mod sideklippet (`edge_in_box`, `lib/common/emit.c:2692`). Porten gør nu alle tre og er lig nativt, bortset fra én bounding-box-værdi for en cluster ved fdp's egen drift (1.6e-11 mod -3.3e-11). Nativ fdp varierer selv med heapadresser (`lib/fdpgen/layout.c:466,501,637`), også den første rendering af `graphs-fdp`, så sammenligningen bruger nativt med disse sammenligninger fjernet. Som bivirkning får `1581` som svg to tomme `<g id="edgeN">`-grupper for selvløkker med label, som nativt har dem.
 
 ---

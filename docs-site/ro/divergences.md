@@ -41,7 +41,7 @@ de mai jos) este
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Instrumentele o îmbină în momentul generării raportului: `PARITY-dot.md` separă **diferențele
 acceptate** de restanța **urmărită**, iar poarta de reguli își ia lista de permisiuni din ea.
-Secțiunile în proză de mai jos explică fiecare intrare (A1 este activă; A2, A3 și A8 sunt închise
+Secțiunile în proză de mai jos explică fiecare intrare (A1 este activă; A2, A3, A6b și A8 sunt închise
 și păstrate ca istorie; A10 este activă ca acceptare a unei erori de portare în registrele pe
 motor). Două teste CI împiedică această listă să putrezească pe tăcute:
 `accepted-divergences.test.ts` impune ca fiecare graf acceptat să mai divergă încă,
@@ -233,12 +233,12 @@ Spre deosebire de prima trecere, fiecare rând divergent din universul de 933 de
 atribuit individual față de graphviz 16.1.2: instrumentul de injecție
 (`test/corpus/attribute-divergence.ts`) alimentează portarea cu `ND_pos` dinaintea rutării din
 oracolul nativ și compară din nou, iar fiecare id divergent curent este `drift-exonerated` (rutarea
-și emiterea portării reproduc exact oracolul odată ce deriva solverului este eliminată), cu excepția lui sfdp `2556`, fdp `2717` (o [portare în așteptare pentru 16.1.2](#pending-16-1-2-ports)),
+și emiterea portării reproduc exact oracolul odată ce deriva solverului este eliminată), cu excepția lui fdp `2717` (o [portare în așteptare pentru 16.1.2](#pending-16-1-2-ports)),
 fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): șapte dintre subgrafurile sale au același nume, deci instrumentul nu le poate
 plasa casetele) și sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Cele șase rânduri fdp `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1` și `2769_2` indică `drift-exonerated`, dar
-sunt defectul determinist [#224](https://github.com/knowvah/dot-engine/issues/224); ele nu sunt acceptate la A1. Două sunt reziduuri acceptate separat pe id: deriva `pow` din libm-ul gazdei a lui sfdp `241_0`
-(rediagnosticată de T28; rândul său de injecție indică `drift-exonerated` din `12dddc48`) și aspectul NaN al lui sfdp `2556`. fdp `241_0` trece de la `fix(T9): start
+sunt defectul determinist [#224](https://github.com/knowvah/dot-engine/issues/224); ele nu sunt acceptate la A1. Unul este un rezidu acceptat separat pe id: deriva `pow` din libm-ul gazdei a lui sfdp `241_0`
+(rediagnosticată de T28; rândul său de injecție indică `drift-exonerated` din `12dddc48`). Aspectul NaN al lui sfdp `2556` a fost un al doilea; este egal cu cel nativ din [#208](https://github.com/knowvah/dot-engine/issues/208), iar acceptarea lui este retrasă ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` trece de la `fix(T9): start
 swapped cdt faces at the new diagonal as gts does` (vedeți paragraful despre fdp
 de la A9). fdp `2471` și sfdp `2371`
 păstrau anterior poziții ale etichetelor de muchie (`lp`) care difereau după injecție,
@@ -725,7 +725,7 @@ Pagina de comparare [`1367`](https://github.com/knowvah/dot-engine/blob/main/pla
 
 ### A6. Depășirea pânzei `unsigned int` pe intrare degenerată {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Afectate:** sfdp `2556` (o aranjare NaN; vedeți intrarea fluxului de motor). `1314`
+**Afectate:** niciunul. sfdp `2556` (o aranjare NaN) este egal cu cel nativ din [#208](https://github.com/knowvah/dot-engine/issues/208); vedeți [A6b](#a6b-degenerate-nan-layout). `1314`
 — o intrare derivată dintr-un fuzzer (`fontsize="991836031967s8"`) a cărei dimensiune absurdă
 a fontului umflă desenul la ~2.75e11 pt — este **conformă** la graphviz 16.1, iar
 acceptarea ei este retrasă: portarea îngustează acum dimensiunea paginii așa cum o face
@@ -748,27 +748,43 @@ remediază depășirea (de ex. lărgește câmpul sau limitează dimensiunea).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Aranjare degenerată NaN (`sfdp`, `repulsiveforce` patologic) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Aranjare degenerată NaN (`sfdp`, `repulsiveforce` patologic) — ÎNCHISĂ {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Afectate:** `2556` — `repulsiveforce=100` (⇒ forța de respingere folosește
-`pow(dist, 101)`), ceea ce duce solverul spring-electrical la **NaN în ambele
-motoare**. Oracolul nativ însuși emite toate pozițiile nodurilor/muchiilor ca `nan` și o casetă de
-încadrare degenerată.
+**Stare (2026-11-30): închisă.** `2556` este egal cu cel nativ în `plain`,
+`plain-ext`, `dot`, `xdot`, `svg` și `json` din
+[#208](https://github.com/knowvah/dot-engine/issues/208), iar acceptarea lui este
+retrasă. Secțiunea este păstrată ca documentație istorică.
 
-**Ce se întâmplă.** Cu fiecare coordonată NaN, cele două implementări serializează
-reziduul diferit: (1) bb-ul grafului / poligonul de fundal — C rotunjește `NaN`
-la `int`, ceea ce pe arm64 produce reziduuri la scara `INT_MIN` (`bb="0,0,-4.295e+09,
--4.295e+09"`); portarea păstrează `0`. (2) Operațiile de desenare ale muchiilor — pasul de emitere al
-nativului suprimă `_draw_`/`_hdraw_` pentru un spline NaN (emițând doar `pos`),
-în timp ce portarea le emite cu puncte de control NaN. Desenele nodurilor se potrivesc (ambele
-le suprimă). Pe niciuna dintre părți nu există o aranjare reală.
+**Clasa.** `repulsiveforce=100` (⇒ forța de respingere folosește `pow(dist, 101)`)
+duce solverul spring-electrical la **NaN în ambele motoare**. Oracolul nativ
+însuși emite toate pozițiile nodurilor și ale muchiilor ca `nan` și o casetă de
+încadrare degenerată. Diferea doar felul în care fiecare parte scria acea
+aranjare.
 
-**De ce nu o urmărim.** Portarea reproduce deja *aceeași* explozie NaN ca
-nativul — remedierea care a dus-o acolo este autentică (vedeți mai jos); rămâne doar
-modul în care fiecare serializează reziduul NaN. Replicarea comportamentului nedefinit `(int)NaN` din C
-și a suprimării desenării spline-urilor NaN nu înseamnă fidelitate de aranjare pe o intrare
-a cărei aranjare este degenerată în ambele motoare. Reluați dacă upstream limitează
-`repulsiveforce` sau curăță pozițiile NaN.
+**Mecanism.** Această secțiune spunea înainte că C rotunjește `NaN` la `int`. Era
+greșit. `compute_bb` își începe caseta la `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) și o extinde cu `fmin` /
+`fmax` (`expandbp` și `expandbbf`, `lib/common/geomprocs.h:45-66`), care
+returnează celălalt operand când unul este NaN. Nicio casetă de nod și niciun
+punct de spline nu intră în casetă, deci aceasta își păstrează valorile de
+început, iar translația cu colțul din stânga jos dă
+`bb="0,0,-4.295e+09,-4.295e+09"`. Portarea pornea de la ±Infinity, extindea caseta
+cu `Math.min` / `Math.max` (care returnează NaN) și revenea la o casetă nulă.
+
+**Închisă ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Cele două
+copii ale `compute_bb` din portare folosesc valorile de început din C și `fmin` /
+`fmax`, și compară pentru etichete așa cum o face `addLabelBB`
+(`src/common/compute-bb.ts`); `plain` tipărește `nan`, `inf` și `-0` așa cum o face
+`%.5g` din C (`lib/common/output.c:71`). Operațiile de desenare ale muchiilor, pe
+care această secțiune le enumera de asemenea, nu mai diferiseră când a început
+#208: `xdot` diferea doar în `bb` și în poligonul de fundal. Aceeași modificare dă
+aranjarea NaN a nativului pentru neato `mode=sgd` când cele două noduri ale unui
+termen coincid (`lib/neatogen/sgd.c:223-225` nu are test pentru zero; portarea
+omitea înainte termenul).
+O diferență la o astfel de aranjare rămâne deschisă și nu este acceptată: când
+fiecare punct al unei muchii cu etichetă este NaN, nativul se oprește prin abort în
+`polylineMidpoint` (`lib/common/splines.c:1224`), iar portarea returnează ieșire
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Remedieri ale portării care au făcut acest caz accesibil (nu eludate — defecte reale).** Înainte de
 acestea, portarea nici măcar nu putea ajunge în starea degenerată: (1) `armPow`
@@ -1476,7 +1492,7 @@ Fiecare element spune ce face nativul și ce face portul.
 
 - **Șiruri lungi în ieșirea `xdot` și `dot` (închis).** Nativul rupe o valoare între ghilimele cu o bară inversă finală după 128 de coloane, sau după `linelength` al grafului rădăcină când acesta este 0 sau cel puțin 60 (`lib/cgraph/write.c:160-195,670-677`). Portul rupe acum șirurile familiei `_draw_` la fel, identic octet cu octet cu nativul.
 - **fdp `json` și `json0` cu muchii către clustere (închis).** Nativul anulează proxy-urile muchiilor de cluster înainte de a scrie json (`lib/common/output.c:403`); portul tipărea proxy-urile `__0:` și acum le anulează mai întâi. Fdp nativ se termină cu 139 pe `2717` în orice format, deci nu are referință.
-- **`mode=sgd` în 2-D (acceptat, A1).** Portul modelează `hypot` din libm de pe macOS la `lib/neatogen/sgd.c:223` cu `src/common/libm-hypot.ts`. Layoutul diferă în continuare de nativ în ultimul bit al `exp` (`sgd.c:216`), cu cel mult 0,01 puncte pe graful testat. Un model al `exp` de pe macOS nu este planificat (#133, PR 119).
+- **`mode=sgd` în 2-D (acceptat, A1).** Portul modelează `hypot` din libm de pe macOS la `lib/neatogen/sgd.c:223` cu `src/common/libm-hypot.ts`. Layoutul diferă în continuare de nativ în ultimul bit al `exp` (`sgd.c:216`), cu cel mult 0,01 puncte pe graful testat. Un model al `exp` de pe macOS nu este planificat (#133, PR 119). Când cele două noduri ale unui termen coincid, aranjarea este NaN, ca a nativului ([#208](https://github.com/knowvah/dot-engine/issues/208); vezi [A6b](#a6b-degenerate-nan-layout)).
 - **Un subgraf randat înaintea rădăcinii, la fdp și osage (închis).** Nativul tipărește valorile de atribut stocate (o randare ulterioară păstrează `_draw_`, `_ldraw_` și `xdotversion` ale uneia anterioare), tipărește `inf` și `nan` ca printf din C și testează caseta de spline a fiecărei muchii față de decuparea paginii (`edge_in_box`, `lib/common/emit.c:2692`). Portul face acum toate trei și egalează nativul, cu excepția unei valori a casetei de delimitare a unui cluster la deriva proprie a fdp (1.6e-11 față de -3.3e-11). Fdp nativ însuși variază cu adresele din heap (`lib/fdpgen/layout.c:466,501,637`), inclusiv la prima randare a `graphs-fdp`, deci comparația folosește nativul fără acele comparații. Ca efect secundar, `1581` ca svg primește două grupuri `<g id="edgeN">` goale pentru buclele proprii etichetate, ca nativul.
 
 ---

@@ -1,0 +1,1 @@
+digraph { splines=curved; rankdir=LR; a -> b -> c -> a; a -> b; c -> d }

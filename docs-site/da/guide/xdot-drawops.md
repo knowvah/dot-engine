@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Egen rendering med xdot-tegneoperationer
@@ -101,8 +101,9 @@ hvor y peger nedad:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operationerne ankommer i tegnerækkefølge: først grafens baggrund, derefter
-knuder, derefter kanter.
+Operationerne ankommer i tegnerækkefølge: først grafens baggrund og etiket,
+derefter hvert clusters ramme og etiket (et cluster før de clustre, der ligger
+inden i det), derefter knuder, derefter kanter.
 
 ## Dækning
 
@@ -116,6 +117,10 @@ herunder:
   `color`/`fillcolor`-attributter på knuder
 - Tegneoperationer for kanter (`unfilled_bezier` til splinen, plus `pen_color` /
   `fill_color` / `filled_polygon` til pilespidsen)
+- Clusteroperationer (rammen og udfyldningen fra `_draw_` for hvert tegnet
+  cluster, dets etiket fra `_ldraw_`); motorer, der ikke tegner et cluster
+  (circo, twopi og neato for ethvert cluster, der ikke ligger direkte i
+  rodgrafen), bidrager ikke med nogen for det
 
 For `digraph { a [color=red]; a -> b }` stemmer geometrien i `_draw_`/`_hdraw_`
 og farveværdierne præcist overens med den native `dot -Txdot` (knudeellipsen,

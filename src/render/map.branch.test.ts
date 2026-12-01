@@ -64,14 +64,17 @@ describe('printG5 — special and edge-case values', () => {
     expect(printG5(0)).toBe('0');
   });
 
-  it('formats -0 the same as 0 (v===0 branch, not the sign branch)', () => {
-    expect(printG5(-0)).toBe('0');
+  // C `%.5g` keeps the sign of a negative zero (issue #208).
+  it('formats -0 as "-0", as C %.5g does', () => {
+    expect(printG5(-0)).toBe('-0');
   });
 
-  it('formats +Infinity/-Infinity/NaN via String() fallback', () => {
-    expect(printG5(Infinity)).toBe('Infinity');
-    expect(printG5(-Infinity)).toBe('-Infinity');
-    expect(printG5(NaN)).toBe('NaN');
+  // The reference libc prints inf / -inf / nan. JS has one NaN value, so a
+  // sign-bit NaN is not a separate case. @see lib/common/output.c:printdouble
+  it('formats +Infinity/-Infinity/NaN as C %.5g does', () => {
+    expect(printG5(Infinity)).toBe('inf');
+    expect(printG5(-Infinity)).toBe('-inf');
+    expect(printG5(NaN)).toBe('nan');
   });
 
   it('formats a negative value with a leading minus sign', () => {
@@ -139,6 +142,13 @@ describe('printG5 — special and edge-case values', () => {
 // ---------------------------------------------------------------------------
 
 describe('agstrcanonText — quoting decisions', () => {
+  it('keeps an escaped input byte as one id byte (ADR-0005)', () => {
+    // C's _agstrcanon reads bytes: 0x80 is an id char, so no quotes are needed.
+    expect(agstrcanonText('a\uDC80b')).toBe('a\uDC80b');
+    expect(agstrcanonText('a \uDC80')).toBe(DQ + 'a \uDC80' + DQ);
+    expect(agstrcanonText('node\uDCFF')).toBe('node\uDCFF');
+  });
+
   it('empty string canonicalizes to an empty quoted pair', () => {
     expect(agstrcanonText('')).toBe(DQ + DQ);
   });
@@ -387,6 +397,23 @@ describe('writePlain — clustnode proxies get no node line', () => {
     writePlain(g, job, false);
     const out = job.output.join('');
     expect(out).not.toContain('node A');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// writePlain — a nan layout prints as C's %.5g prints it (issue #208)
+// @see lib/common/output.c:write_plain ; lib/common/output.c:printdouble
+// ---------------------------------------------------------------------------
+
+describe('writePlain — non-finite coordinates', () => {
+  it('prints a node at nan as "nan nan"', () => {
+    const g = makeGraph();
+    const n = makeNode(g, 'A');
+    n.info.coord = { x: NaN, y: NaN };
+    const job = makeJob();
+    writePlain(g, job, false);
+    const nodeLine = job.output.join('').split('\n').find(l => l.startsWith('node A '));
+    expect(nodeLine?.split(' ').slice(0, 4)).toEqual(['node', 'A', 'nan', 'nan']);
   });
 });
 

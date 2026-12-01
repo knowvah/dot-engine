@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Oma renderöinti xdotin piirto-operaatioilla
@@ -101,8 +101,9 @@ piirtämistä y-alas-pinnalle:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operaatiot saapuvat piirtojärjestyksessä: ensin graafin tausta, sitten solmut,
-sitten kaaret.
+Operaatiot saapuvat piirtojärjestyksessä: ensin graafin tausta ja selite,
+sitten kunkin klusterin kehys ja selite (klusteri ennen sen sisällä olevia
+klustereita), sitten solmut, sitten kaaret.
 
 ## Kattavuus
 
@@ -116,6 +117,10 @@ mukaan lukien:
   `color`-/`fillcolor`-attribuutit
 - kaarten piirto-operaatiot (`unfilled_bezier` splinelle sekä `pen_color` /
   `fill_color` / `filled_polygon` nuolenkärjelle)
+- klusterien operaatiot (kehys ja täyttö kunkin piirretyn klusterin
+  `_draw_`:sta, sen selite `_ldraw_`:sta); moottorit, jotka eivät piirrä
+  klusteria (circo, twopi sekä neato jokaisen sellaisen klusterin osalta, joka
+  ei ole suoraan juurigraafissa), eivät tuota sille yhtään
 
 Graafille `digraph { a [color=red]; a -> b }` `_draw_`-/`_hdraw_`-geometria ja
 värien arvot vastaavat täsmälleen natiivia `dot -Txdot` -komentoa (solmun

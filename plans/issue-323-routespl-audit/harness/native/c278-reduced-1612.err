@@ -1,0 +1,4 @@
+lib/pathplan//Users/scottseely/git/sseely/graphviz-carried-1612/lib/pathplan/shortest.c:338: triangulation failed
+lib/pathplan//Users/scottseely/git/sseely/graphviz-carried-1612/lib/pathplan/shortest.c:182: source point not in any triangle
+Error: in routesplines, Pshortestpath failed
+Error: lost 18 25 edge

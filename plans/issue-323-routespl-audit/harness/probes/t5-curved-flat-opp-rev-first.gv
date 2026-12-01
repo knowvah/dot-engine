@@ -1,0 +1,1 @@
+digraph { splines=curved; {rank=same; a; c} c -> a; a -> c }

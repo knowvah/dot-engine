@@ -144,6 +144,9 @@ class Fixture {
   }
 }
 
+/** C `INT_MAX`: compute_bb's start value. @see lib/common/utils.c:compute_bb */
+const INT_MAX = 2147483647;
+
 let g: Graph;
 let n1: Node;
 let n2: Node;
@@ -772,10 +775,56 @@ describe('edgePath / makeSplineEdge — direct unit calls', () => {
 // ---------------------------------------------------------------------------
 
 describe('computeBBFromPos', () => {
-  it('empty graph returns the zero bb (Number.isFinite guard true branch)', () => {
+  it('a graph with no nodes returns the zero bb', () => {
     const empty = Fixture.graph();
     const bb = computeBBFromPos(empty);
     expect(bb).toEqual({ ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } });
+  });
+
+  // C starts bb at {INT_MAX, INT_MAX} / {-INT_MAX, -INT_MAX} and grows it with
+  // fmin / fmax, which return the other operand when one is nan (issue #208).
+  // @see lib/common/utils.c:compute_bb (596-597) ; lib/common/geomprocs.h:expandbbf
+  it('nodes at nan leave the bb at its INT_MAX start values', () => {
+    n1.info.pos = [NaN, NaN];
+    n2.info.pos = [NaN, NaN];
+    const bb = computeBBFromPos(g);
+    expect(bb).toEqual({ ll: { x: INT_MAX, y: INT_MAX }, ur: { x: -INT_MAX, y: -INT_MAX } });
+  });
+
+  it('a node at nan beside a finite node gives the finite node\'s box', () => {
+    n1.info.pos = [NaN, NaN];
+    n2.info.pos = [1, 2]; // inches: centre (72,144), half-extents (36,18)
+    const bb = computeBBFromPos(g);
+    expect(bb).toEqual({ ll: { x: 36, y: 126 }, ur: { x: 108, y: 162 } });
+  });
+
+  // C: `s2.x = ND_xsize(n) / 2; b.LL = ptf - s2; b.UR = ptf + s2; EXPANDBB`.
+  // A nan width makes both x sides nan: the node grows the box in y only.
+  it('a node of nan width grows the bb in y only', () => {
+    n1.info.pos = [1, 2];
+    n1.info.lw = NaN; n1.info.rw = NaN; // ht 36: y 126..162
+    n2.info.pos = [0, 0]; // x -36..36, y -18..18
+    const bb = computeBBFromPos(g);
+    expect(bb).toEqual({ ll: { x: -36, y: -18 }, ur: { x: 36, y: 162 } });
+  });
+
+  // expandbbf takes LL into the minimum only and UR into the maximum only.
+  it('a node box is applied as a box, not as two points', () => {
+    n1.info.pos = [1, 2];
+    n1.info.lw = -36; n1.info.rw = -36; n1.info.ht = -36; // LL (108,162), UR (36,126)
+    n2.info.pos = [0, 0]; // x -36..36, y -18..18
+    const bb = computeBBFromPos(g);
+    expect(bb).toEqual({ ll: { x: -36, y: -18 }, ur: { x: 36, y: 126 } });
+  });
+
+  it('a nan bezier point on an edge is skipped, a finite one grows the bb', () => {
+    n1.info.pos = [0, 0];
+    n2.info.pos = [0, 0];
+    const list = [{ x: NaN, y: NaN }, { x: 50, y: -40 }, { x: NaN, y: 60 }, { x: -90, y: NaN }];
+    const bz = { list, size: 4, sflag: 0, eflag: 0, sp: { x: 0, y: 0 }, ep: { x: 0, y: 0 } };
+    e12.info.spl = { list: [bz], size: 1, bb: { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } } };
+    const bb = computeBBFromPos(g);
+    expect(bb).toEqual({ ll: { x: -90, y: -40 }, ur: { x: 50, y: 60 } });
   });
 
   it('node with pos set contributes to the bb using pos*72', () => {

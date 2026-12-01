@@ -102,7 +102,7 @@ describe('json: a cluster frame with inf/nan points', () => {
 describe('stringifyJsonTree', () => {
   it('prints non-finite numbers as inf, -inf and nan', () => {
     const tree = { pt: [Infinity, -Infinity, NaN, -NaN], width: NaN, size: -Infinity, r: Infinity };
-    expect(stringifyJsonTree(tree)).toBe(`{
+    expect(stringifyJsonTree(tree, false)).toBe(`{
   "pt": [
     inf,
     -inf,
@@ -121,14 +121,58 @@ describe('stringifyJsonTree', () => {
       label: 'inf', other: 'nan', neg: '-inf', quoted: '"inf"', esc: 'a\\u0000inf\\u0000b',
       nested: [{ op: 'T', text: 'inf', width: 7 }, []], empty: {},
     };
-    expect(stringifyJsonTree(tree)).toBe(JSON.stringify(tree, null, JSON_INDENT));
+    expect(stringifyJsonTree(tree, false)).toBe(JSON.stringify(tree, null, JSON_INDENT));
   });
 
   it('keeps strings that spell a token quoted beside real non-finite numbers', () => {
     const tree = { label: 'inf', text: 'nan', neg: '-inf', esc: '\\u0000inf\\u0000', pt: [NaN, 1] };
     const expected = JSON.stringify({ ...tree, pt: ['@', 1] }, null, JSON_INDENT).replace('"@"', 'nan');
-    expect(stringifyJsonTree(tree)).toBe(expected);
-    expect(stringifyJsonTree(tree)).toContain('"label": "inf"');
-    expect(stringifyJsonTree(tree)).toContain('"esc": "\\\\u0000inf\\\\u0000"');
+    expect(stringifyJsonTree(tree, false)).toBe(expected);
+    expect(stringifyJsonTree(tree, false)).toContain('"label": "inf"');
+    expect(stringifyJsonTree(tree, false)).toContain('"esc": "\\\\u0000inf\\\\u0000"');
+  });
+});
+
+// ADR-0005: an escaped input byte (U+DC00 + byte) in a json document.
+describe('stringifyJsonTree — escaped input bytes', () => {
+  it('keeps an escaped byte as one code unit, where JSON.stringify spells \\udcXX', () => {
+    expect(JSON.stringify({ label: 'a\uDC80b' })).toBe('{"label":"a\\udc80b"}');
+    expect(stringifyJsonTree({ label: 'a\uDC80b\uDCFF' }, false)).toBe('{\n  "label": "a\uDC80b\uDCFF"\n}');
+  });
+
+  it("leaves the user's own backslash-u text alone", () => {
+    // The six characters \udc80 in a value: JSON.stringify doubles the backslash.
+    expect(stringifyJsonTree({ label: '\\udc80' }, false)).toBe('{\n  "label": "\\\\udc80"\n}');
+    expect(stringifyJsonTree({ label: '\\\uDC80' }, false)).toBe('{\n  "label": "\\\\\uDC80"\n}');
+    expect(stringifyJsonTree({ label: '\\\\udc80' }, false)).toBe('{\n  "label": "\\\\\\\\udc80"\n}');
+  });
+
+  it('keeps other escapes and a paired surrogate as JSON.stringify writes them', () => {
+    const tree = { a: 'q"\n\t\u0001', b: '💀', c: 'é' };
+    expect(stringifyJsonTree(tree, false)).toBe(JSON.stringify(tree, null, 2));
+  });
+
+  it('with isLatin reads each escaped byte as its Latin-1 character, as stoj does', () => {
+    const tree = { label: 'Torw\uDCE4chter', ops: [{ text: 'Ã¤' }], n: 1 };
+    expect(stringifyJsonTree(tree, true)).toBe(
+      JSON.stringify({ label: 'Torwächter', ops: [{ text: 'Ã¤' }], n: 1 }, null, 2),
+    );
+  });
+
+  it('with isLatin converts values at every depth and leaves non-strings alone', () => {
+    const tree = { objects: [{ label: '\uDCB0', pos: [1, null, true] }, ['\uDCFF']] };
+    expect(stringifyJsonTree(tree, true)).toBe(
+      JSON.stringify({ objects: [{ label: '°', pos: [1, null, true] }, ['ÿ']] }, null, 2),
+    );
+  });
+
+  it('with isLatin writes an escaped byte in a key as its raw byte (not stoj: #340)', () => {
+    // C converts attribute names too; a JSON.stringify replacer never sees a key.
+    expect(stringifyJsonTree({ 'k\uDCE4': 'v\uDCE4' }, true)).toBe('{\n  "k\uDCE4": "vä"\n}');
+  });
+
+  it('with isLatin leaves a string that holds no escape as it is (string input)', () => {
+    const tree = { label: 'Torwächter €' };
+    expect(stringifyJsonTree(tree, true)).toBe(JSON.stringify(tree, null, 2));
   });
 });

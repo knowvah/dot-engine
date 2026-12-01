@@ -1,0 +1,28 @@
+graph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 96 171.43 96 171.43 0 ",
+		bb="0,0,171.43,96",
+		packmode=array,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph cluster_x {
+		graph [_draw_="c 7 -#000000 p 4 101.43 44 101.43 96 171.43 96 171.43 44 ",
+			bb="101.43,44,171.43,96"
+		];
+		a	[_draw_="c 7 -#000000 e 136.43 70 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 136.43 65.8 0 6.21 1 -a ",
+			height=0.5,
+			pos="136.43,70",
+			width=0.75];
+	}
+	cluster_x	[_draw_="c 7 -#000000 e 46.43 70 46.43 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 46.43 65.8 0 51.32 9 -cluster_x ",
+		height=0.5,
+		pos="46.434,70",
+		width=1.2898];
+	b	[_draw_="c 7 -#000000 e 46.43 18 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 46.43 13.8 0 7 1 -b ",
+		height=0.5,
+		pos="46.434,18",
+		width=0.75];
+}

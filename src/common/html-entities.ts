@@ -1,264 +1,19 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * HTML 4 named character entities (name -> Unicode code point), ported verbatim
- * from graphviz lib/common/entities.h (generated from entities.html). Used by
- * make_label htmlEntityUTF8 to decode named entities like `&alpha;` -> U+03B1.
- * @see lib/common/entities.h
+ * Entity and charset conversion of label text: C's htmlEntity,
+ * htmlEntityUTF8 and latin1ToUTF8. The entity table itself (entities.h) is in
+ * `html-entities-table.ts` and re-exported here.
+ * @see lib/common/utils.c:htmlEntityUTF8
+ * @see lib/common/utils.c:latin1ToUTF8
  */
-export const HTML_ENTITIES: Readonly<Record<string, number>> = {
-  "AElig": 198,
-  "Aacute": 193,
-  "Acirc": 194,
-  "Agrave": 192,
-  "Alpha": 913,
-  "Aring": 197,
-  "Atilde": 195,
-  "Auml": 196,
-  "Beta": 914,
-  "Ccedil": 199,
-  "Chi": 935,
-  "Dagger": 8225,
-  "Delta": 916,
-  "ETH": 208,
-  "Eacute": 201,
-  "Ecirc": 202,
-  "Egrave": 200,
-  "Epsilon": 917,
-  "Eta": 919,
-  "Euml": 203,
-  "Gamma": 915,
-  "Iacute": 205,
-  "Icirc": 206,
-  "Igrave": 204,
-  "Iota": 921,
-  "Iuml": 207,
-  "Kappa": 922,
-  "Lambda": 923,
-  "Mu": 924,
-  "Ntilde": 209,
-  "Nu": 925,
-  "OElig": 338,
-  "Oacute": 211,
-  "Ocirc": 212,
-  "Ograve": 210,
-  "Omega": 937,
-  "Omicron": 927,
-  "Oslash": 216,
-  "Otilde": 213,
-  "Ouml": 214,
-  "Phi": 934,
-  "Pi": 928,
-  "Prime": 8243,
-  "Psi": 936,
-  "Rho": 929,
-  "Scaron": 352,
-  "Sigma": 931,
-  "THORN": 222,
-  "Tau": 932,
-  "Theta": 920,
-  "Uacute": 218,
-  "Ucirc": 219,
-  "Ugrave": 217,
-  "Upsilon": 933,
-  "Uuml": 220,
-  "Xi": 926,
-  "Yacute": 221,
-  "Yuml": 376,
-  "Zeta": 918,
-  "aacute": 225,
-  "acirc": 226,
-  "acute": 180,
-  "aelig": 230,
-  "agrave": 224,
-  "alefsym": 8501,
-  "alpha": 945,
-  "amp": 38,
-  "and": 8743,
-  "ang": 8736,
-  "aring": 229,
-  "asymp": 8776,
-  "atilde": 227,
-  "auml": 228,
-  "bdquo": 8222,
-  "beta": 946,
-  "brvbar": 166,
-  "bull": 8226,
-  "cap": 8745,
-  "ccedil": 231,
-  "cedil": 184,
-  "cent": 162,
-  "chi": 967,
-  "circ": 710,
-  "clubs": 9827,
-  "cong": 8773,
-  "copy": 169,
-  "crarr": 8629,
-  "cup": 8746,
-  "curren": 164,
-  "dArr": 8659,
-  "dagger": 8224,
-  "darr": 8595,
-  "deg": 176,
-  "delta": 948,
-  "diams": 9830,
-  "divide": 247,
-  "eacute": 233,
-  "ecirc": 234,
-  "egrave": 232,
-  "empty": 8709,
-  "emsp": 8195,
-  "ensp": 8194,
-  "epsilon": 949,
-  "equiv": 8801,
-  "eta": 951,
-  "eth": 240,
-  "euml": 235,
-  "euro": 8364,
-  "exist": 8707,
-  "fnof": 402,
-  "forall": 8704,
-  "frac12": 189,
-  "frac14": 188,
-  "frac34": 190,
-  "frasl": 8260,
-  "gamma": 947,
-  "ge": 8805,
-  "gt": 62,
-  "hArr": 8660,
-  "harr": 8596,
-  "hearts": 9829,
-  "hellip": 8230,
-  "iacute": 237,
-  "icirc": 238,
-  "iexcl": 161,
-  "igrave": 236,
-  "image": 8465,
-  "infin": 8734,
-  "int": 8747,
-  "iota": 953,
-  "iquest": 191,
-  "isin": 8712,
-  "iuml": 239,
-  "kappa": 954,
-  "lArr": 8656,
-  "lambda": 955,
-  "lang": 9001,
-  "laquo": 171,
-  "larr": 8592,
-  "lceil": 8968,
-  "ldquo": 8220,
-  "le": 8804,
-  "lfloor": 8970,
-  "lowast": 8727,
-  "loz": 9674,
-  "lrm": 8206,
-  "lsaquo": 8249,
-  "lsquo": 8216,
-  "lt": 60,
-  "macr": 175,
-  "mdash": 8212,
-  "micro": 181,
-  "middot": 183,
-  "minus": 8722,
-  "mu": 956,
-  "nabla": 8711,
-  "nbsp": 160,
-  "ndash": 8211,
-  "ne": 8800,
-  "ni": 8715,
-  "not": 172,
-  "notin": 8713,
-  "nsub": 8836,
-  "ntilde": 241,
-  "nu": 957,
-  "oacute": 243,
-  "ocirc": 244,
-  "oelig": 339,
-  "ograve": 242,
-  "oline": 8254,
-  "omega": 969,
-  "omicron": 959,
-  "oplus": 8853,
-  "or": 8744,
-  "ordf": 170,
-  "ordm": 186,
-  "oslash": 248,
-  "otilde": 245,
-  "otimes": 8855,
-  "ouml": 246,
-  "para": 182,
-  "part": 8706,
-  "permil": 8240,
-  "perp": 8869,
-  "phi": 966,
-  "pi": 960,
-  "piv": 982,
-  "plusmn": 177,
-  "pound": 163,
-  "prime": 8242,
-  "prod": 8719,
-  "prop": 8733,
-  "psi": 968,
-  "quot": 34,
-  "rArr": 8658,
-  "radic": 8730,
-  "rang": 9002,
-  "raquo": 187,
-  "rarr": 8594,
-  "rceil": 8969,
-  "rdquo": 8221,
-  "real": 8476,
-  "reg": 174,
-  "rfloor": 8971,
-  "rho": 961,
-  "rlm": 8207,
-  "rsaquo": 8250,
-  "rsquo": 8217,
-  "sbquo": 8218,
-  "scaron": 353,
-  "sdot": 8901,
-  "sect": 167,
-  "shy": 173,
-  "sigma": 963,
-  "sigmaf": 962,
-  "sim": 8764,
-  "spades": 9824,
-  "sub": 8834,
-  "sube": 8838,
-  "sum": 8721,
-  "sup": 8835,
-  "sup1": 185,
-  "sup2": 178,
-  "sup3": 179,
-  "supe": 8839,
-  "szlig": 223,
-  "tau": 964,
-  "there4": 8756,
-  "theta": 952,
-  "thetasym": 977,
-  "thinsp": 8201,
-  "thorn": 254,
-  "tilde": 732,
-  "times": 215,
-  "trade": 8482,
-  "uArr": 8657,
-  "uacute": 250,
-  "uarr": 8593,
-  "ucirc": 251,
-  "ugrave": 249,
-  "uml": 168,
-  "upsih": 978,
-  "upsilon": 965,
-  "uuml": 252,
-  "weierp": 8472,
-  "xi": 958,
-  "yacute": 253,
-  "yen": 165,
-  "yuml": 255,
-  "zeta": 950,
-  "zwj": 8205,
-  "zwnj": 8204,
-};
+import type { Graph } from '../model/graph.js';
+import { agNameOf } from '../model/cgraph-ops.js';
+import { agwarningf } from './agerr.js';
+import { registerRenderState } from './render-state.js';
+import { decodeBytes, encodeBytes, escapesAsLatin1, toWellFormed } from './byte-string.js';
+import { HTML_ENTITIES } from './html-entities-table.js';
+
+export { HTML_ENTITIES };
 
 /**
  * Longest name htmlEntity looks up: its scan for the `;` stops after this
@@ -322,30 +77,230 @@ function htmlEntity(s: string, at: number): EntityScan {
 }
 
 /**
- * Substitute entities like `&#123;` and `&amp;` with their characters: C's
- * make_label UTF-8 branch. An `&` whose entity has no value stays (scanning
- * resumes where htmlEntity left it). Latin-1 inputs are decoded at the
- * byte->string boundary by the caller (the survey's render-one), so this
- * covers them too, as does latin1ToUTF8's identical entity handling.
- *
- * C appends a value's bytes itself: below 0x7F one byte, below 0x7FF two,
- * else three, truncated to `char`. For every value whose bytes are valid
- * UTF-8 that is the character itself. 0x7F, 0x7FF, surrogates and values
- * above 0xFFFF come out as invalid UTF-8, which a JS string cannot hold; the
- * port keeps the character there (documented divergence).
- * @see lib/common/utils.c:htmlEntityUTF8
- * @see lib/common/utils.c:latin1ToUTF8
- * @see lib/common/labels.c:make_label (CHAR_LATIN1 vs default)
+ * The character the port writes for an entity value. C appends a value's
+ * bytes itself: below 0x7F one byte, below 0x7FF two, else three, truncated
+ * to `char`. For every value whose bytes are valid UTF-8 that is the
+ * character itself. 0x7F, 0x7FF, surrogates and values above 0xFFFF come out
+ * of C as invalid UTF-8; the port keeps the character there (documented
+ * divergence, ADR-0005 residual cases). A surrogate value is U+FFFD, the bytes
+ * `TextEncoder` always wrote for it, and never an escaped input byte.
+ * @see lib/common/utils.c:htmlEntityUTF8 (entity needs 1, 2 or 3 bytes)
  */
-export function htmlEntityUTF8(s: string): string {
+function entityChar(value: number): string {
+  return toWellFormed(String.fromCodePoint(value));
+}
+
+/**
+ * Entity substitution over a string: every `&` that starts an entity with a
+ * value becomes the value's character; any other `&` stays, and scanning
+ * resumes where htmlEntity left it. This is all either C conversion does to a
+ * string that holds no escaped input byte, so it also serves a label made
+ * with no owning object (port only), which has no graph to warn about.
+ * @see lib/common/utils.c:htmlEntity
+ */
+export function substituteEntities(s: string): string {
   let amp = s.indexOf('&');
   if (amp < 0) return s;
   let out = '';
   let from = 0;
   for (; amp >= 0; amp = s.indexOf('&', from)) {
     const e = htmlEntity(s, amp + 1);
-    out += s.slice(from, amp) + (e.value ? String.fromCodePoint(e.value) : '&');
+    out += s.slice(from, amp) + (e.value ? entityChar(e.value) : '&');
     from = e.next;
   }
   return out + s.slice(from);
+}
+
+/**
+ * C's `static graph_t *lastg` and `static atomic_flag warned` of
+ * htmlEntityUTF8: one flag serves both Latin-1 fallback warnings, and it is
+ * cleared when the graph changes. Reset per render (one render = one process).
+ *
+ * `lastg` is compared by identity, as C compares the pointer. It is a strong
+ * reference where C's is a bare address: the last root graph converted stays
+ * reachable from here until the next render's reset clears it.
+ * @see lib/common/utils.c:htmlEntityUTF8
+ */
+const utf8Warn: { lastg: Graph | null; warned: boolean } = { lastg: null, warned: false };
+
+registerRenderState(() => {
+  utf8Warn.lastg = null;
+  utf8Warn.warned = false;
+});
+
+/** `!atomic_flag_test_and_set(&warned)`: true the first time, per graph. */
+function firstWarning(): boolean {
+  if (utf8Warn.warned) return false;
+  utf8Warn.warned = true;
+  return true;
+}
+
+const LATIN1_HINT = 'treated as Latin-1. Perhaps "-Gcharset=latin1" is needed?';
+
+/**
+ * Convert one Latin-1 byte to UTF-8: append all but the last byte to `out`
+ * and return the last. Both callers pass a byte ≥ 0x80, for which
+ * latin1ToUTF8 writes two bytes.
+ * @see lib/common/utils.c:cvtAndAppend
+ */
+function cvtAndAppend(c: number, out: number[]): number {
+  out.push((c >> 6) | 0xc0);
+  return (c & 0x3f) | 0x80;
+}
+
+/** True when the byte at `i` is a UTF-8 continuation byte; false at the end (C's `\0`). */
+function isContinuation(b: Uint8Array, i: number): boolean {
+  return i < b.length && (b[i]! & 0xc0) === 0x80;
+}
+
+/**
+ * The number of continuation bytes a byte announces: 0 below 0xC0 (ASCII and
+ * naked trail bytes 0x80 to 0xBF, "valid characters representing themselves"),
+ * 1, 2 or 3 for a lead byte, and -1 from 0xF8 up.
+ * @see lib/common/utils.c:htmlEntityUTF8
+ */
+function continuationCount(c: number): number {
+  if (c < 0xc0) return 0;
+  if (c < 0xe0) return 1;
+  if (c < 0xf0) return 2;
+  return c < 0xf8 ? 3 : -1;
+}
+
+/** htmlEntity over bytes: the scan state `htmlEntityUTF8`'s loop shares. */
+interface ByteScan {
+  /** The input bytes. */
+  b: Uint8Array;
+  /** The same bytes as one code unit each, for the string-based htmlEntity. */
+  text: string;
+  /** Index of the next unread byte (C's `s`). */
+  i: number;
+  out: number[];
+  g: Graph;
+}
+
+/** One code unit per byte (a "binary string"), built in chunks. */
+function binaryString(b: Uint8Array): string {
+  const CHUNK = 0x2000;
+  let out = '';
+  for (let i = 0; i < b.length; i += CHUNK) {
+    out += String.fromCharCode(...b.subarray(i, i + CHUNK));
+  }
+  return out;
+}
+
+/**
+ * The `&` branch: an entity with a value is appended as its character's
+ * bytes and scanning resumes after its `;`; otherwise the `&` itself is
+ * appended and scanning resumes where htmlEntity left it.
+ * @see lib/common/utils.c:htmlEntityUTF8 (`uc == 0 && c == '&'`)
+ */
+function appendEntity(st: ByteScan): void {
+  const e = htmlEntity(st.text, st.i);
+  st.i = e.next;
+  if (e.value) st.out.push(...encodeBytes(entityChar(e.value)));
+  else st.out.push(AMPERSAND);
+}
+
+/**
+ * "copy n byte UTF8 characters": append the lead `c` and its `uc`
+ * continuation bytes. At the first byte that is not a continuation, warn once
+ * per graph and convert the byte held (the lead, or the last continuation
+ * read) as Latin-1.
+ * @see lib/common/utils.c:htmlEntityUTF8
+ */
+function appendSequence(st: ByteScan, lead: number, uc: number): void {
+  let c = lead;
+  for (let ui = 0; ui < uc; ++ui) {
+    if (isContinuation(st.b, st.i)) {
+      st.out.push(c);
+      c = st.b[st.i++]!;
+    } else {
+      if (firstWarning()) {
+        agwarningf(`Invalid ${uc + 1}-byte UTF8 found in input of graph ${agNameOf(st.g)} - ${LATIN1_HINT}`);
+      }
+      c = cvtAndAppend(c, st.out);
+      break;
+    }
+  }
+  st.out.push(c);
+}
+
+/**
+ * A byte from 0xF8 up: warn once per graph and convert it as Latin-1. Its
+ * `uc` is -1, so nothing is copied after it.
+ * @see lib/common/utils.c:htmlEntityUTF8
+ */
+function appendUnsupported(st: ByteScan, c: number): void {
+  if (firstWarning()) {
+    agwarningf(`UTF8 codes > 4 bytes are not currently supported (graph ${agNameOf(st.g)}) - ${LATIN1_HINT}`);
+  }
+  st.out.push(cvtAndAppend(c, st.out));
+}
+
+const AMPERSAND = 0x26;
+
+/**
+ * True when the byte scan can change nothing: no `&` and no escaped input byte.
+ * The class is the escape range of `byte-string.ts` (`ESCAPE_FIRST` to
+ * `ESCAPE_LAST`), tested per code unit: the low half of a surrogate pair that
+ * falls in it (U+10080, say) fails the test too, and that string takes the
+ * byte scan, which returns it unchanged. Slower for such a string, never wrong.
+ */
+const NOTHING_TO_SCAN = /^[^&\uDC80-\uDCFF]*$/;
+
+/**
+ * Substitute entities like `&#123;` and `&amp;` with their UTF-8, and check
+ * for invalid UTF-8: C's make_label UTF-8 branch. C walks bytes, so the port
+ * encodes the string (an escaped input byte, ADR-0005, is its one raw byte),
+ * runs C's loop, and decodes the result.
+ *
+ * Below 0xC0 a byte is copied as itself: ASCII, and a naked trail byte 0x80
+ * to 0xBF. A lead byte copies its continuation bytes; when one is missing,
+ * the byte held is converted as Latin-1 and `Invalid %d-byte UTF8 found in
+ * input of graph %s` is printed. A byte from 0xF8 up is converted with `UTF8
+ * codes > 4 bytes are not currently supported`. One flag serves both
+ * warnings: at most one per graph. `&` starts an entity only where a
+ * character starts.
+ *
+ * A well-formed string never warns and comes back with only its entities
+ * replaced. Entity values: see {@link entityChar}. The loop does not stop at
+ * U+0000 as C's `while ((c = *s++))` would: a C string cannot hold one.
+ * @see lib/common/utils.c:htmlEntityUTF8
+ * @see lib/common/labels.c:make_label (CHAR_LATIN1 vs default)
+ */
+export function htmlEntityUTF8(s: string, g: Graph): string {
+  if (utf8Warn.lastg !== g) {
+    utf8Warn.lastg = g;
+    utf8Warn.warned = false;
+  }
+  if (NOTHING_TO_SCAN.test(s)) return s;
+  const b = encodeBytes(s);
+  const st: ByteScan = { b, text: binaryString(b), i: 0, out: [], g };
+  while (st.i < b.length) {
+    const c = b[st.i++]!;
+    const uc = continuationCount(c);
+    if (uc < 0) appendUnsupported(st, c);
+    else if (uc === 0 && c === AMPERSAND) appendEntity(st);
+    else appendSequence(st, c, uc);
+  }
+  return decodeBytes(Uint8Array.from(st.out));
+}
+
+/**
+ * Convert a string from Latin-1 to UTF-8, and translate entities: C's
+ * make_label `charset=latin1` branch. C turns each input byte into the
+ * character with that value. In the port a character is already a character,
+ * so only an escaped input byte (ADR-0005) is converted: U+DCxx becomes
+ * U+00xx. For string input this is entity substitution alone.
+ *
+ * Not C: a well-formed multi-byte sequence in a `charset=latin1` byte input
+ * stays its character, where C converts it byte by byte (ADR-0005 residual
+ * cases). Entity values: see {@link entityChar}. C's one-byte test is
+ * `v < 0x7F`, so it also writes a raw DEL (0x7F) as `C1 BF`, which is not
+ * valid UTF-8; the port keeps U+007F, as it does for `&#127;` (same residual
+ * case, #339).
+ * @see lib/common/utils.c:latin1ToUTF8
+ */
+export function latin1ToUTF8(s: string): string {
+  return substituteEntities(escapesAsLatin1(s));
 }

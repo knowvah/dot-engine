@@ -17,6 +17,7 @@ import { mapArrowOpPoints } from '../../common/arrows-shapes-util.js';
 import { arrayRects } from './array-pack.js';
 import { polyRects } from './poly-pack.js';
 import { updateBbBz } from '../../common/splines-geom.js';
+import { addLabelBB, expandbbf, expandbp, startBounds, type Bounds } from '../../common/compute-bb.js';
 import { polyGraphs } from './poly-place.js';
 import {
   PackMode, PackInfo,
@@ -80,20 +81,22 @@ export function nodeCoordX(n: Node): number {
 export function nodeCoordY(n: Node): number {
   return n.info.coord !== undefined ? n.info.coord.y : 0;
 }
-/** Expand accumulated bounds by one node. */
-export function expandBounds(
-  b: { llx: number; lly: number; urx: number; ury: number },
-  n: Node, margin: number,
-): void {
+/**
+ * Expand accumulated bounds by one node: C's `EXPANDBB(&bb, b)`, whose `fmin`
+ * / `fmax` leave the bounds as they are for a node at nan (issue #208).
+ * @see lib/common/utils.c:compute_bb
+ * @see lib/common/geomprocs.h:expandbbf
+ */
+export function expandBounds(b: Bounds, n: Node, margin: number): void {
   const x = nodeCoordX(n);
   const y = nodeCoordY(n);
   const lw = n.info.lw !== undefined ? n.info.lw : 18;
   const rw = n.info.rw !== undefined ? n.info.rw : 18;
   const ht = n.info.ht !== undefined ? n.info.ht : 18;
-  b.llx = Math.min(b.llx, x - lw - margin);
-  b.lly = Math.min(b.lly, y - ht / 2 - margin);
-  b.urx = Math.max(b.urx, x + rw + margin);
-  b.ury = Math.max(b.ury, y + ht / 2 + margin);
+  expandbbf(b, {
+    llx: x - lw - margin, lly: y - ht / 2 - margin,
+    urx: x + rw + margin, ury: y + ht / 2 + margin,
+  });
 }
 /**
  * Expand accumulated bounds by one edge's routed spline and its labels.
@@ -112,10 +115,7 @@ export function expandBounds(
  *
  * @see lib/common/utils.c:633 compute_bb (the `for (e = agfstout(g, n); ...)` arm)
  */
-function expandBoundsByEdge(
-  b: { llx: number; lly: number; urx: number; ury: number },
-  e: Edge, flip: boolean, refineSplines: boolean,
-): void {
+function expandBoundsByEdge(b: Bounds, e: Edge, flip: boolean, refineSplines: boolean): void {
   const spl = e.info.spl;
   if (spl !== undefined && refineSplines) {
     // Single-component neato-family final bb: native never re-runs compute_bb
@@ -147,24 +147,12 @@ function expandBoundsByEdge(
       if (bz === undefined) continue;
       for (let j = 0; j < bz.size; j++) {
         const p = bz.list[j];
-        if (p === undefined) continue;
-        b.llx = Math.min(b.llx, p.x);
-        b.lly = Math.min(b.lly, p.y);
-        b.urx = Math.max(b.urx, p.x);
-        b.ury = Math.max(b.ury, p.y);
+        if (p !== undefined) expandbp(b, p.x, p.y);
       }
     }
   }
   for (const l of [e.info.label, e.info.head_label, e.info.tail_label, e.info.xlabel]) {
-    if (l === undefined || l.set !== true) continue;
-    // C addLabelBB: under flip (rankdir=LR/RL) the stored dimen axes swap.
-    // @see lib/common/utils.c:569 addLabelBB
-    const hw = (flip ? l.dimen.y : l.dimen.x) / 2;
-    const hh = (flip ? l.dimen.x : l.dimen.y) / 2;
-    b.llx = Math.min(b.llx, l.pos.x - hw);
-    b.lly = Math.min(b.lly, l.pos.y - hh);
-    b.urx = Math.max(b.urx, l.pos.x + hw);
-    b.ury = Math.max(b.ury, l.pos.y + hh);
+    if (l !== undefined && l.set === true) addLabelBB(b, l, flip);
   }
 }
 
@@ -185,16 +173,26 @@ function expandBoundsByEdge(
  * `g.info.bb`). Folding them in here as well would double-expand rather than
  * match C. The edge arm has no such counterpart pass — it was simply missing.
  *
+ * NaN (issue #208): the box starts at C's INT_MAX values and every arm skips a
+ * nan operand as C's does (`expandbp`, `addLabelBB`, `updateBbBz`), so a layout
+ * whose coordinates are all nan returns the start values. C has no not-finite
+ * fallback, and neither does this.
+ *
  * @see lib/common/utils.c:633 compute_bb
  * @see lib/neatogen/neatoinit.c:1419 (compute_bb called right after spline_edges)
  * @see lib/pack/pack.c:801 computeBB
  */
 export function computeSubgraphBB(g: Graph, margin: number, refineSplines = false): Box {
-  const b = { llx: Infinity, lly: Infinity, urx: -Infinity, ury: -Infinity };
+  // C returns before writing GD_bb when the graph has no nodes and no clusters
+  // (utils.c:590-594); the port's callers assign the result, so they get the
+  // zero box. Only the node half of C's test is here: the cluster arm is not
+  // (see the deviation above), so a node-less graph with clusters also gets
+  // the zero box. C reaches edges through their nodes: no nodes, no edge arm.
+  if (g.nodes.size === 0) return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
+  const b = startBounds();
   for (const n of g.nodes.values()) expandBounds(b, n, margin);
   const flip = g.info.flip === true;
   for (const e of g.edges) expandBoundsByEdge(b, e, flip, refineSplines);
-  if (!isFinite(b.llx)) return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
   return { ll: { x: b.llx, y: b.lly }, ur: { x: b.urx, y: b.ury } };
 }
 

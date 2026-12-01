@@ -38,6 +38,29 @@ export function cround(v: number): number {
   return v >= 0 ? Math.floor(v + 0.5) : Math.ceil(v - 0.5);
 }
 
+/** C `INT_MAX` for the 32-bit `int` of the oracle build. @see <limits.h> */
+export const INT_MAX = 2147483647;
+/** C `INT_MIN` for the 32-bit `int` of the oracle build. @see <limits.h> */
+export const INT_MIN = -2147483648;
+
+/**
+ * `int x = ROUND(f)` as the native arm64 build computes it at a scalar site:
+ * one `fcvtzs w, d`, which saturates at INT_MIN / INT_MAX and gives 0 for NaN.
+ * The `(int)` cast of a NaN or out-of-range double is undefined in C; this is
+ * the oracle binary's behaviour (objdump of libgvc `_fillLine`: fcmp, fcsel
+ * ±0.5, fadd, `fcvtzs w`). Identical to {@link cround} whenever the result
+ * fits in an int. Use it where C's own variable is an `int` and a NaN or huge
+ * value can reach it; {@link croundNarrow32} is the vectorised sites' form.
+ * @see lib/common/arith.h:48 (ROUND)
+ * @see lib/pack/pack.c:fillLine
+ */
+export function croundInt(v: number): number {
+  if (Number.isNaN(v)) return 0;
+  const r = cround(v);
+  if (r > INT_MAX) return INT_MAX;
+  return r < INT_MIN ? INT_MIN : r;
+}
+
 const INT64_MAX = 2n ** 63n - 1n;
 const INT64_MIN = -(2n ** 63n);
 const TWO_POW_63 = 2 ** 63;

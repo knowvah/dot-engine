@@ -295,7 +295,7 @@ function anchorAttr(n: Node, key: string): string | undefined {
 
 /** Resolve tooltip string: explicit attr, or fall back to label text. */
 function resolveTooltip(n: Node, tooltip: string | undefined): string {
-  if (tooltip !== undefined) return substObjAnchor(preprocessTooltip(tooltip), n);
+  if (tooltip !== undefined) return substObjAnchor(preprocessTooltip(tooltip, n), n);
   const label = n.info.label as TextlabelT | undefined;
   return label?.text ?? '';
 }

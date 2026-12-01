@@ -1,0 +1,30 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 180 54 180 54 0 ",
+		bb="0,0,54,180",
+		splines=curved,
+		xdotversion=1.7
+	];
+	node [fixedsize=true,
+		height=0.5,
+		label="",
+		shape=box,
+		width=0.75
+	];
+	edge [arrowhead=none,
+		headclip=false,
+		tailclip=false
+	];
+	a	[_draw_="c 7 -#000000 p 4 45 108 9 108 9 72 45 72 ",
+		pos="27,90",
+		width=0.5];
+	b	[_draw_="c 7 -#000000 p 4 54 180 0 180 0 144 54 144 ",
+		pos="27,162"];
+	c	[_draw_="c 7 -#000000 p 4 54 36 0 36 0 0 54 0 ",
+		pos="27,18"];
+	a -> b	[_draw_="c 7 -#000000 B 4 27 90 27 140.4 27 140.4 27 162 ",
+		pos="27,90 27,140.4 27,140.4 27,162"];
+	b -> c	[_draw_="c 7 -#000000 B 4 27 162 27 162 27 18 27 18 ",
+		pos="27,162 27,162 27,18 27,18"];
+	c -> a	[_draw_="c 7 -#000000 B 4 27 18 27 39.6 27 39.6 27 90 ",
+		pos="27,18 27,39.6 27,39.6 27,90"];
+}

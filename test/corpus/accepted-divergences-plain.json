@@ -2,41 +2,6 @@
   "comment": "Accepted plain/plain-ext divergences (mission: format-parity-matrix, T5, AD-2/AD-4). Each entry records one (id, engine) pair that is a documented, won't-fix difference for the plain/plain-ext track \u2014 e.g. an A1 iterative-drift coordinate tie already accepted for the xdot/json tracks on that same (id, engine). The walker (test/corpus/plain-walk.ts) treats a listed (id, engine) pair as verdict 'accepted' rather than 'diverged' for whichever of plain/plain-ext diverges, and excludes it from the diverged bucket while still counting it separately in the summary. Entry shape: { id, engine, reason }. Empty at initial survey time (T5) \u2014 this is the first triage pass for the plain/plain-ext track; any acceptances are a follow-up mission and MUST be referenced in the decision journal.",
   "divergences": [
     {
-      "id": "graphs-b56",
-      "engine": "dot",
-      "reason": "native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPr\u00e4fix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free."
-    },
-    {
-      "id": "graphs-b56",
-      "engine": "circo",
-      "reason": "native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPr\u00e4fix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free."
-    },
-    {
-      "id": "graphs-b56",
-      "engine": "twopi",
-      "reason": "native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPr\u00e4fix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free."
-    },
-    {
-      "id": "graphs-b56",
-      "engine": "osage",
-      "reason": "native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPr\u00e4fix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free."
-    },
-    {
-      "id": "graphs-b56",
-      "engine": "neato",
-      "reason": "native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPr\u00e4fix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free."
-    },
-    {
-      "id": "graphs-b56",
-      "engine": "fdp",
-      "reason": "native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPr\u00e4fix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free."
-    },
-    {
-      "id": "graphs-b56",
-      "engine": "sfdp",
-      "reason": "native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPr\u00e4fix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free."
-    },
-    {
       "id": "1855",
       "engine": "twopi",
       "reason": "layout geometry inherited from the twopi xdot engine track: id already diverged there with an accepted mechanism (engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-24."

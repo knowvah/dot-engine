@@ -30,13 +30,14 @@ import {
   type MapCtx, computeNodeUrlMap, computeGraphUrlMap, computeClusterUrlMap,
   computeLabelRectMap, computeEdgeSplineMaps,
 } from '../gvc/anchor.js';
-import { printfFixed0 } from '../util/printf-round.js';
+import { printfFixed0, printfGSpecial } from '../util/printf-round.js';
 import {
   jobViewport, parseDrawingSize, setupPageBox, setupPageClip, setupPageSize,
 } from '../gvc/viewport.js';
 import { escapeXml } from './svg-helpers.js';
 import { escapeXmlTitle } from './xml-escape.js';
 import { maxOutputline } from './dot/agwrite-linelength.js';
+import { decodeBytes, encodeBytes } from '../common/byte-string.js';
 
 // ---------------------------------------------------------------------------
 // Avoid Lizard quote-tracker bug: never put " in string literals.
@@ -94,9 +95,9 @@ function exactDecimalDigits(v: number): { digits: string; exp10: number } {
  * (round-to-nearest-even FP mode) rounds them to even, and integer point
  * coordinates land on exact .x5 inch ties (e.g. 78498pt/72 = 1090.25 →
  * "1090.2", not "1090.3"). Round from the exact expansion instead.
- * @see lib/common/output.c:printdouble */
+ * @see lib/common/output.c:printdouble · printfGSpecial (±0, nan, inf) */
 export function printG5(v: number): string {
-  if (v === 0 || !Number.isFinite(v)) return String(v);
+  if (v === 0 || !Number.isFinite(v)) return printfGSpecial(v);
   const P = 5;
   const { digits, exp10 } = exactDecimalDigits(v);
   let sig = digits.slice(0, P);
@@ -186,7 +187,7 @@ export function agstrcanon(arg: string): string {
  * know the value cannot be html. @see lib/cgraph/write.c:_agstrcanon */
 export function agstrcanonText(arg: string): string {
   if (arg.length === 0) return '""';
-  const bytes = new TextEncoder().encode(arg);
+  const bytes = encodeBytes(arg);
   const out: number[] = [0x22];
   let needsQuotes = false;
   let partOfEscape = false;
@@ -245,12 +246,12 @@ export function agstrcanonText(arg: string): string {
   out.push(0x22);
   const first = bytes[0]!;
   if (needsQuotes || (cnt === 1 && (first === 0x2e || first === 0x2d))) {
-    return new TextDecoder().decode(new Uint8Array(out));
+    return decodeBytes(new Uint8Array(out));
   }
   // Quotes protect DOT keywords (e.g. a node named "node"). @see write.c:199-203
   const lower = arg.toLowerCase();
   for (const tok of CANON_KEYWORDS) {
-    if (tok === lower) return new TextDecoder().decode(new Uint8Array(out));
+    if (tok === lower) return decodeBytes(new Uint8Array(out));
   }
   return arg;
 }

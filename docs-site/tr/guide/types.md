@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Türler referansı
@@ -294,9 +294,10 @@ interface Xdot {
 
 Bir xdot öznitelik akışının ayrıştırılmış sonucu: çözülmüş çizim işlemi dizisi
 artı bir ayrıştırma durumu bayrak bit maskesi. `getDrawOps`, grafın her çizim
-özniteliği üzerinden, boyama sırasıyla (graf → düğüm → kenar) yalnızca
-düzleştirilmiş `XdotOp[]` değerini döndürür — tam işlem türü tablosu ve canvas
-örneği için bkz. [xdot çizim işlemleriyle özel işleme](/tr/guide/xdot-drawops).
+özniteliği üzerinden, boyama sırasıyla (graf → kümeler, dıştakiler içtekilerden
+önce → düğümler → kenarlar) yalnızca düzleştirilmiş `XdotOp[]` değerini döndürür
+— tam işlem türü tablosu ve canvas örneği için bkz. [xdot çizim işlemleriyle
+özel işleme](/tr/guide/xdot-drawops).
 
 ### `XdotOp`
 
