@@ -15,6 +15,7 @@
  */
 
 import { HTML_ENTITIES } from './html-entities.js';
+import { byteLength } from './byte-string.js';
 import {
   attValueError, charRefNumber, scanAttValue, XML_ERROR_BAD_CHAR_REF, XML_ERROR_UNDEFINED_ENTITY, type AttValueError,
 } from './htmltable-lex-attvalue.js';
@@ -74,9 +75,6 @@ function skipSpace(text: string, i: number): number {
   while (isSpace(text[j])) j++;
   return j;
 }
-
-/** UTF-8 length: XML_Parse takes bytes. */
-const byteLength = (s: string): number => new TextEncoder().encode(s).length;
 
 /**
  * What C passes to `XML_Parse` for (a piece of) a text unit: the buffer

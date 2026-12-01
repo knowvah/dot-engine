@@ -1,0 +1,24 @@
+{
+ "bundleA": "$TMPDIR//i207-base.mjs",
+ "bundleB": "$TMPDIR//i207-head.mjs",
+ "jobs": 1960,
+ "identical": 1945,
+ "diffs": [
+  "graphs-b56|circo|plain",
+  "graphs-b56|circo|xdot",
+  "graphs-b56|dot|plain",
+  "graphs-b56|dot|xdot",
+  "graphs-b56|fdp|plain",
+  "graphs-b56|fdp|xdot",
+  "graphs-b56|neato|plain",
+  "graphs-b56|neato|xdot",
+  "graphs-b56|osage|plain",
+  "graphs-b56|osage|xdot",
+  "graphs-b56|patchwork|xdot",
+  "graphs-b56|sfdp|plain",
+  "graphs-b56|sfdp|xdot",
+  "graphs-b56|twopi|plain",
+  "graphs-b56|twopi|xdot"
+ ],
+ "capped": []
+}

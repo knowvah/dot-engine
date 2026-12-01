@@ -256,6 +256,13 @@ describe('SIDES', () => {
     ]);
   });
 
+  it('reports an escaped input byte as the one signed char it is', () => {
+    // The lexer rejects such a label as expat does; the handler still reads bytes.
+    expect(checkAttrs('TABLE', [['sides', '\uDC80']]).warnings).toEqual([
+      "Warning: Unrecognized character '\u0080' (-128) in sides attribute\n",
+    ]);
+  });
+
   it('prints no in label of when only SIDES warns', () => {
     expect(stderrOf(label('<table sides="lXr"><tr><td>x</td></tr></table>')))
       .toEqual(["Warning: Unrecognized character 'X' (88) in sides attribute"]);

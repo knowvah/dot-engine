@@ -12,6 +12,7 @@
  */
 
 import { agerrFinished } from './agerr.js';
+import { encodeBytes } from './byte-string.js';
 
 /** An attribute as startElement gets it: name in source case, value decoded by expat. */
 export type AttrEntry = readonly [name: string, value: string];
@@ -110,7 +111,7 @@ const SIDES_LETTERS = 'ltrb';
  */
 const sides: Handler = (v) => {
   const text: string[] = [];
-  for (const b of new TextEncoder().encode(v)) {
+  for (const b of encodeBytes(v)) {
     if (SIDES_LETTERS.includes(lower(String.fromCharCode(b)))) continue;
     const code = b > SCHAR_MAX ? b - 256 : b;
     text.push(warning(`Unrecognized character '${String.fromCharCode(b)}' (${code}) in sides attribute\n`));

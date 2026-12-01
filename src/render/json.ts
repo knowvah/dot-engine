@@ -49,12 +49,13 @@ import { attachBeforeWriteWithClusterEdges as attachFirst, jsonNodes, labelSubgs
 import { attrsWithoutLayoutBb } from '../gvc/layout-bb.js';
 import { agNameOf, localGraphAttrs } from '../model/cgraph-ops.js';
 import { CHAR_LATIN1 } from '../common/graph-init.js';
-import { parse } from '../parser/index.js';
+import { parseDecoded } from '../parser/index.js';
 import { render as deviceRender } from '../gvc/device.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { parseXDot } from '../xdot/index.js';
 import { stringifyJsonTree } from './json-nonfinite.js';
 import { isHtmlValue, htmlValueContent } from '../common/html-string.js';
+import { encodeBytes } from '../common/byte-string.js';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -260,7 +261,7 @@ function collectDrawLookup(g: Graph): DrawLookup | undefined {
     const ctx = createDefaultContext();
     ctx.register(xr);
     const xdotText = deviceRender(ctx, g, 'xdot');
-    xg = parse(xdotText);
+    xg = parseDecoded(xdotText);
   } catch {
     return undefined;
   }
@@ -640,16 +641,15 @@ function buildGraphObject(g: Graph, top: boolean, ctx: BuildCtx): JObj {
  * @see plugin/core/gvrender_core_json.c:82,121 stoj (sp->isLatin branch)
  */
 function latin1Reencode(s: string): string {
-  const bytes = new TextEncoder().encode(s);
   let out = '';
-  for (const b of bytes) out += String.fromCharCode(b);
+  for (const b of encodeBytes(s)) out += String.fromCharCode(b);
   return out;
 }
 
 export function buildJson(g: Graph, doXDot: boolean, preDraws?: DrawLookup): string {
   const draws = doXDot ? (preDraws ?? collectDrawLookup(g)) : undefined;
   const ctx = assignIds(g, doXDot, draws);
-  return stringifyJsonTree(buildGraphObject(g, true, ctx)) + '\n';
+  return stringifyJsonTree(buildGraphObject(g, true, ctx), ctx.isLatin) + '\n';
 }
 
 /** Everything the JSON writers leave to the graph walk: they write once, at the end. */

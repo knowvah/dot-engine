@@ -134,6 +134,14 @@ export function tryRenderSvg(dotSource: string, engine: EngineName): RenderResul
 }
 
 export { parse } from './parser/index.js';
+/**
+ * The bytes of a render's output, as graphviz writes them (ADR-0005). After
+ * `parse(Uint8Array)`, a byte of the input that was not valid UTF-8 is held in
+ * the output string as one unpaired low surrogate; `encodeBytes` writes it
+ * back as that one byte, where `TextEncoder` would write `EF BF BD`. For a
+ * graph from string input it equals `new TextEncoder().encode(text)`.
+ */
+export { encodeBytes } from './common/byte-string.js';
 export { ParseError } from './parser/index.js';
 export { DotEngineError, InternalError, RenderError, isGvError } from './errors.js';
 export type {

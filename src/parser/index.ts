@@ -19,6 +19,7 @@ import type { ParsedGraph } from './ast.js';
 import type { GvErrorCode, GvExpectation } from '../errors.js';
 import { DotEngineError, friendlyMessageFor, invalidArgType } from '../errors.js';
 import { agerrFinished } from '../common/agerr.js';
+import { decodeBytes, toWellFormed } from '../common/byte-string.js';
 
 // ── ParseError ────────────────────────────────────────────────────────────────
 
@@ -219,13 +220,9 @@ export function isPeggyError(err: unknown): err is {
 
 // ── Public parse ──────────────────────────────────────────────────────────────
 
-/**
- * Parse a DOT-language string and return a Graph model.
- * @throws ParseError `SYNTAX_ERROR`, `SYNTAX_UNEXPECTED_EOF`, `EDGE_OP_*` for
- *   syntax errors or edge-direction violations; `GENERIC_ERROR` when nesting
- *   is too deep
- * @throws TypeError `ERR_INVALID_ARG_TYPE` if `src` is not a string
- */
+/** The types `parse` accepts, as its `ERR_INVALID_ARG_TYPE` message names them. */
+const PARSE_SOURCE_TYPES = 'string or Uint8Array';
+
 /**
  * Emit scan.l's chkNum warnings for every badly delimited number the lexer
  * reaches: all of them on success, those at or before a syntax error otherwise
@@ -238,12 +235,43 @@ function warnNumberAmbiguities(src: string, upTo: number): void {
   }
 }
 
-export function parse(src: string): Graph {
-  if (typeof src !== 'string') {
-    // Runtime guard for JS callers (the TS signature already forbids this):
-    // a non-string argument must not surface as an opaque internal TypeError.
-    throw invalidArgType('dotSource', 'string', src);
-  }
+/**
+ * Parse DOT source and return a Graph model.
+ *
+ * `src` is a string, or the bytes of a DOT file as C reads them (ADR-0005).
+ * Bytes are decoded as UTF-8; a byte that is part of no well-formed sequence
+ * is kept (as one unpaired low surrogate, U+DC00 + byte) and is laid out and
+ * written as that one byte, as graphviz does. Write the output of a render of
+ * such a graph with `encodeBytes`. In a string, an unpaired surrogate is read
+ * as U+FFFD, which is what `TextEncoder` writes for it.
+ *
+ * The bytes must be a `Uint8Array` of the caller's own realm (`instanceof`):
+ * one made in another realm (an iframe, a `vm` context) is rejected like any
+ * other type. Copy it first: `parse(new Uint8Array(other))`.
+ *
+ * Error locations (`offset`, `line`, `column`) count UTF-16 code units of the
+ * decoded string, for byte input too.
+ * @throws ParseError `SYNTAX_ERROR`, `SYNTAX_UNEXPECTED_EOF`, `EDGE_OP_*` for
+ *   syntax errors or edge-direction violations; `GENERIC_ERROR` when nesting
+ *   is too deep
+ * @throws TypeError `ERR_INVALID_ARG_TYPE` if `src` is neither a string nor a
+ *   Uint8Array
+ */
+export function parse(src: string | Uint8Array): Graph {
+  if (typeof src === 'string') return parseDecoded(toWellFormed(src));
+  if (src instanceof Uint8Array) return parseDecoded(decodeBytes(src));
+  // Runtime guard for JS callers (the TS signature already forbids this):
+  // any other argument must not surface as an opaque internal TypeError.
+  throw invalidArgType('dotSource', PARSE_SOURCE_TYPES, src);
+}
+
+/**
+ * `parse` for text the port already holds: `src` is used as it is, so an
+ * escaped input byte survives. Internal callers re-parsing the port's own
+ * output (xdot, json) use this; the public `parse` decodes or normalizes first.
+ * @see lib/cgraph/grammar.y:aagparse
+ */
+export function parseDecoded(src: string): Graph {
   let ast: ParsedGraph;
   try {
     ast = peggyParse(src) as ParsedGraph;

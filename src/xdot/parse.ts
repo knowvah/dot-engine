@@ -13,6 +13,7 @@ import type {
 } from "./types.js";
 import { XDOT_PARSE_ERROR } from "./types.js";
 import { isSpace, scanStrtod } from "./strtod.js";
+import { isEscapeCode } from "../common/byte-string.js";
 
 /** ULONG_MAX on an LP64 target: strtoul saturation value. */
 const ULONG_MAX = 0xffff_ffff_ffff_ffffn;
@@ -143,9 +144,12 @@ class XdotParser {
     return { val: { pts }, pos: cur };
   }
 
-  /** UTF-8 byte length of one code point (mirrors dot.ts utf8Len per char). */
+  /**
+   * UTF-8 byte length of one code point (mirrors dot.ts utf8Len per char). An
+   * escape (one input byte that was not valid UTF-8, ADR-0005) is its one byte.
+   */
   static cpByteLen(cp: number): number {
-    if (cp < 0x80) return 1;
+    if (cp < 0x80 || isEscapeCode(cp)) return 1;
     if (cp < 0x800) return 2;
     if (cp < 0x10000) return 3;
     return 4;

@@ -443,3 +443,25 @@ describe("character width fallback warnings", () => {
     expect(warnSpy).not.toHaveBeenCalled();
   });
 });
+
+// ── ADR-0005: an escape (one input byte that was not valid UTF-8) is one byte ──
+
+describe("estimate_text_width_1pt — escaped input bytes", () => {
+  const space = estimate_text_width_1pt("Times", " ", false, false);
+
+  it("charges one space width for an escaped byte, as C does for a raw byte", () => {
+    const base = estimate_text_width_1pt("Times", "x", false, false);
+    expect(estimate_text_width_1pt("Times", "x\uDC80", false, false)).toBeCloseTo(base + space, 12);
+    expect(estimate_text_width_1pt("Times", "x\uDCBF\uDCFF", false, false)).toBeCloseTo(base + 2 * space, 12);
+  });
+
+  it("still charges two widths for the valid two-byte U+0080", () => {
+    expect(estimate_text_width_1pt("Times", "\u0080", false, false)).toBeCloseTo(2 * space, 12);
+  });
+
+  it("freetypeHintedWidth counts an escape as one byte", () => {
+    const one = freetypeHintedWidth("Times", " ", 14);
+    expect(freetypeHintedWidth("Times", "\uDC80", 14)).toBe(one);
+    expect(freetypeHintedWidth("Times", "\u0080", 14)).toBe(2 * one);
+  });
+});

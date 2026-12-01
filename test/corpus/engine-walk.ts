@@ -502,7 +502,12 @@ async function main(): Promise<void> {
         const child = spawn('npx', ['tsx', join(REPO, 'test/corpus/render-one-xdot.ts'), it.path, engine], {
           cwd: REPO, env: process.env, detached: true,
         });
-        let stdout = '';
+        // Decoded once, as the oracle's stdout is (execFileSync, 'utf8').
+        // Both sides turn a byte that is not valid UTF-8 into U+FFFD, so this
+        // walk sees that such a byte is there but not which byte it is. Byte
+        // equality on those inputs is the bytediff's job (test/tools/bd-job.ts
+        // writes and compares raw bytes), not this walk's (ADR-0005, AD-7).
+        const stdoutChunks: Buffer[] = [];
         let stderr = '';
         let timedOut = false;
         const timer = setTimeout(() => {
@@ -511,12 +516,12 @@ async function main(): Promise<void> {
             try { process.kill(-child.pid, 'SIGKILL'); } catch { /* gone */ }
           }
         }, budgetMs);
-        child.stdout.on('data', (d: Buffer) => (stdout += d));
+        child.stdout.on('data', (d: Buffer) => stdoutChunks.push(d));
         child.stderr.on('data', (d: Buffer) => (stderr += d));
         child.on('error', (e) => (stderr += String(e)));
         child.on('close', (status) => {
           clearTimeout(timer);
-          resolve({ stdout, stderr, status, timedOut });
+          resolve({ stdout: Buffer.concat(stdoutChunks).toString('utf8'), stderr, status, timedOut });
         });
       },
     );

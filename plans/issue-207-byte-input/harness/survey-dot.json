@@ -1,0 +1,4773 @@
+[
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 888,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 6,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 188,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1383,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 50,
+  "headDiffLines": 50,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1308_1",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "svg",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7141,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 10,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Error: ~/git/graphviz-16.1.2/tests/1308_1.dot: syntax error in line 1 near '}'"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ],
+   "head": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1308_1",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "dot",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2028,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Error: ~/git/graphviz-16.1.2/tests/1308_1.dot: syntax error in line 1 near '}'"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ],
+   "head": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1308_1",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 5551,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Error: ~/git/graphviz-16.1.2/tests/1308_1.dot: syntax error in line 1 near '}'"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ],
+   "head": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1308_1",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "plain",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1845,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Error: ~/git/graphviz-16.1.2/tests/1308_1.dot: syntax error in line 1 near '}'"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ],
+   "head": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1308_1",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "json",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 19116,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 802,
+  "headDiffLines": 800,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Error: ~/git/graphviz-16.1.2/tests/1308_1.dot: syntax error in line 1 near '}'"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ],
+   "head": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1308_1",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Error: ~/git/graphviz-16.1.2/tests/1308_1.dot: syntax error in line 1 near '}'"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ],
+   "head": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Act_23 was already in a rankset, deleted from cluster G"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near '}'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 33479,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 10,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 12397,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 30325,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 9761,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 87344,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 3776,
+  "headDiffLines": 3774,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 101890,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 876,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 38194,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 576,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 91537,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 1508,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 33112,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 426,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 263819,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 13156,
+  "headDiffLines": 12684,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color.",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color.",
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1474",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "svg",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 585827,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 3770,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: node b, port down unrecognized",
+    "Warning: yzllow is not a known color.",
+    "Error: ~/git/graphviz-16.1.2/tests/1474.dot: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 7,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 5,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1474",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "dot",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 175476,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 323,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: node b, port down unrecognized",
+    "Warning: yzllow is not a known color.",
+    "Error: ~/git/graphviz-16.1.2/tests/1474.dot: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 7,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 5,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1474",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 540726,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 3471,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: node b, port down unrecognized",
+    "Warning: yzllow is not a known color.",
+    "Error: ~/git/graphviz-16.1.2/tests/1474.dot: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 7,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 5,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1474",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "plain",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 166540,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 165,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: node b, port down unrecognized",
+    "Warning: yzllow is not a known color.",
+    "Error: ~/git/graphviz-16.1.2/tests/1474.dot: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 7,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 5,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1474",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "json",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1447383,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 34070,
+  "headDiffLines": 33764,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: node b, port down unrecognized",
+    "Warning: yzllow is not a known color.",
+    "Error: ~/git/graphviz-16.1.2/tests/1474.dot: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 7,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 5,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1474",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [
+   "base",
+   "head"
+  ],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: node b, port down unrecognized",
+    "Warning: yzllow is not a known color.",
+    "Error: ~/git/graphviz-16.1.2/tests/1474.dot: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of ~/git/graphviz-16.1.2/tests/1474.dot splits into two tokens"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color.",
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color.",
+    "Warning: syntax ambiguity - badly delimited number '1d' in line 20 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 8. Falling back to 0",
+    "Warning: yzllow is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 7,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 130. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 5,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: node b, port down unrecognized",
+    "Error: syntax error in line 1 near '\\005'",
+    "Warning: syntax ambiguity - badly delimited number '-2À' in line 1 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '6å' in line 62 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '9v' in line 62 of <input> splits into two tokens"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1489",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "svg",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [
+   "base",
+   "head"
+  ],
+  "nativeBytes": 14555,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 270,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Error: ~/git/graphviz-16.1.2/tests/1489.dot: syntax error in line 1 near 'tadicr1'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1489",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "dot",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 3691,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 134,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Error: ~/git/graphviz-16.1.2/tests/1489.dot: syntax error in line 1 near 'tadicr1'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1489",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 10727,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 302,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Error: ~/git/graphviz-16.1.2/tests/1489.dot: syntax error in line 1 near 'tadicr1'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1489",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "plain",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 3775,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 94,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Error: ~/git/graphviz-16.1.2/tests/1489.dot: syntax error in line 1 near 'tadicr1'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1489",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "json",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 39988,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 1585,
+  "headDiffLines": 1433,
+  "lost": 4,
+  "lostSample": [
+   "      \"rank\": \"same\",",
+   "      \"rank\": \"max\",",
+   "      \"rank\": \"max\",",
+   "      \"rank\": \"same\","
+  ],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Error: ~/git/graphviz-16.1.2/tests/1489.dot: syntax error in line 1 near 'tadicr1'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1489",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "exit 1",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of ~/git/graphviz-16.1.2/tests/1489.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Error: ~/git/graphviz-16.1.2/tests/1489.dot: syntax error in line 1 near 'tadicr1'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 7 of input splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8p' in line 12 of input splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Error: syntax error in line 1 near 'tadicr1'"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1494",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "svg",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 0,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "base": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1494",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "dot",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 0,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "base": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1494",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 0,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "base": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1494",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "plain",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 0,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "base": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1494",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "json",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 0,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "base": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1494",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 0,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "base": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 103,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph %1 - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 170. Falling back to width of space character",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> w",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "... <HTML>yame)TR&lv;sc&#x91;32Òg;40  ...",
+    "in label of edge ¬w_tbdsdressioØws -> ndAs",
+    "Warning: node ¬w_tbdsdressioØws, port  unrecognized",
+    "Warning: node ndAs, port  unrecognized",
+    "Error: undefined entity in line 1 ",
+    "… 91 more lines"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 4 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_0-9\\x80-\\u{FFFF}], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1676",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "svg",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 10255,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 205,
+  "headDiffLines": 205,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: ~/git/graphviz-16.1.2/tests/1676.dot: syntax error in line 1 near 'newrank4W'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1676",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "dot",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 2619,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 76,
+  "headDiffLines": 76,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: ~/git/graphviz-16.1.2/tests/1676.dot: syntax error in line 1 near 'newrank4W'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1676",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 7762,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 143,
+  "headDiffLines": 143,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: ~/git/graphviz-16.1.2/tests/1676.dot: syntax error in line 1 near 'newrank4W'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1676",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "plain",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 2919,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 34,
+  "headDiffLines": 34,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: ~/git/graphviz-16.1.2/tests/1676.dot: syntax error in line 1 near 'newrank4W'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1676",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "json",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 26377,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 1301,
+  "headDiffLines": 1301,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: ~/git/graphviz-16.1.2/tests/1676.dot: syntax error in line 1 near 'newrank4W'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "1676",
+  "status": "quarantined",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "exit 1",
+  "base": "exit 1",
+  "head": "exit 1",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 2,
+  "headDiffLines": 2,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of ~/git/graphviz-16.1.2/tests/1676.dot splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: ~/git/graphviz-16.1.2/tests/1676.dot: syntax error in line 1 near 'newrank4W'"
+   ],
+   "base": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ],
+   "head": [
+    "Warning: syntax ambiguity - badly delimited number '0n' in line 2 of input splits into two tokens",
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 10,
+   "sideOnlyCount": 3,
+   "nativeOnly": [
+    "Warning: syntax ambiguity - badly delimited number '-8q' in line 5 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '.024W' in line 6 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '0p' in line 8 of <input> splits into two tokens",
+    "Warning: syntax ambiguity - badly delimited number '5r' in line 8 of <input> splits into two tokens",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: node n, port ie1 unrecognized",
+    "Warning: node n, port i unrecognized",
+    "Warning: node n, port ie1 unrecognized",
+    "Error: syntax error in line 1 near 'newrank4W'"
+   ],
+   "sideOnly": [
+    "Error: syntax error in line 5 near ','",
+    "__RENDER_ERROR__ Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found.",
+    "ParseError: Expected \"#\", \"-\", \".\", \"/*\", \"//\", \":\", \";\", \"<\", \"[\", \"\\\"\", \"{\", \"}\", [ \\t\\r\\n], [0-9], [A-Za-z_\\x80-\\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but \",\" found."
+   ]
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 888,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 6,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 188,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1383,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 50,
+  "headDiffLines": 50,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 5494,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 6,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1762,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4629,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1302,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 14754,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 758,
+  "headDiffLines": 758,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 37,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 8352,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 6,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 3584,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7386,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 3010,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25110,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 1113,
+  "headDiffLines": 1113,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1165,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 6,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 253,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 653,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 206,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2093,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 72,
+  "headDiffLines": 72,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 888,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 6,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 168,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1279,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 58,
+  "headDiffLines": 58,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "svg",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 888,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 6,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "dot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 168,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "json",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1279,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 58,
+  "headDiffLines": 58,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "dot",
+  "format": "cmapx",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 29,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character",
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ }
+]

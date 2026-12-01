@@ -139,6 +139,13 @@ describe('printG5 — special and edge-case values', () => {
 // ---------------------------------------------------------------------------
 
 describe('agstrcanonText — quoting decisions', () => {
+  it('keeps an escaped input byte as one id byte (ADR-0005)', () => {
+    // C's _agstrcanon reads bytes: 0x80 is an id char, so no quotes are needed.
+    expect(agstrcanonText('a\uDC80b')).toBe('a\uDC80b');
+    expect(agstrcanonText('a \uDC80')).toBe(DQ + 'a \uDC80' + DQ);
+    expect(agstrcanonText('node\uDCFF')).toBe('node\uDCFF');
+  });
+
   it('empty string canonicalizes to an empty quoted pair', () => {
     expect(agstrcanonText('')).toBe(DQ + DQ);
   });

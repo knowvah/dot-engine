@@ -14,7 +14,8 @@ import { Node } from '../model/node.js';
 import { Edge } from '../model/edge.js';
 import { Graph } from '../model/graph.js';
 import type { TextlabelT } from './types.js';
-import { htmlEntityUTF8 } from './html-entities.js';
+import { htmlEntityUTF8, latin1ToUTF8 } from './html-entities.js';
+import { CHAR_LATIN1 } from './graph-init.js';
 
 export type GraphObj = Node | Edge | Graph;
 
@@ -127,12 +128,13 @@ export function interpretCRNL(str: string): string {
 }
 
 /**
- * Tooltip preprocessing: decode HTML entities to UTF-8, then interpret
- * \n \l \r. C picks latin1ToUTF8 or htmlEntityUTF8 by GD_charset; both decode
- * entities via htmlEntity, and the port's Latin-1 bytes are already decoded
- * at input, so one branch serves both (as in make_label).
+ * Tooltip preprocessing: convert to UTF-8 by the charset of `gobj`'s root
+ * graph (latin1ToUTF8 for `charset=latin1`, htmlEntityUTF8 otherwise; both
+ * decode entities), then interpret \n \l \r.
  * @see lib/common/emit.c:preprocessTooltip
  */
-export function preprocessTooltip(s: string): string {
-  return interpretCRNL(htmlEntityUTF8(s));
+export function preprocessTooltip(s: string, gobj: GraphObj): string {
+  const g = gobj instanceof Edge ? gobj.tail.root : gobj.root;
+  const news = g.info.charset === CHAR_LATIN1 ? latin1ToUTF8(s) : htmlEntityUTF8(s, g);
+  return interpretCRNL(news);
 }

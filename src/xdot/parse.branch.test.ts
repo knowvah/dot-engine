@@ -159,6 +159,13 @@ describe("parseString — escape accounting", () => {
 });
 
 describe("parseString — UTF-8 byte-length dispatch (cpByteLen)", () => {
+  it("an escaped input byte counts as its one byte (ADR-0005)", () => {
+    const op = parseXDot("T 0 0 0 50 3-a\uDC80b T 1 1 0 9 1-z")!.ops;
+    if (op[0].kind !== "text" || op[1].kind !== "text") throw new Error("wrong kind");
+    expect(op[0].text.text).toBe("a\uDC80b");
+    expect(op[1].text.text).toBe("z");
+  });
+
   it("2-byte code point ('ÿ'): declared count 2 consumes exactly it", () => {
     const op = parseXDot("T 0 0 0 50 2-ÿ")!.ops[0];
     if (op.kind !== "text") throw new Error("wrong kind");

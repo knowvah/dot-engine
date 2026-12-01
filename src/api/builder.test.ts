@@ -289,3 +289,52 @@ describe('setHtmlAttr drives cluster HTML-table header reservation', () => {
     expect(plainReserve).toBeGreaterThan(htmlReserve);
   });
 });
+
+// ── ADR-0005: the builder holds no escaped input byte ─────────────────────────
+
+describe('builder — unpaired surrogates become U+FFFD (ADR-0005)', () => {
+  it('normalizes names, attribute keys and values at every entry', () => {
+    const b = createGraph({ name: 'g\uDC80' });
+    expect(b.graph.name).toBe('g�');
+    const n = b.addNode('n\uDC80', { 'k\uD800': 'v\uDCFF' });
+    expect(n.name).toBe('n�');
+    expect(n.getAttr('k\uD800')).toBe('v�');
+    n.setAttr('label', 'x\uDC80y');
+    expect(n.getAttr('label')).toBe('x�y');
+    n.setHtmlAttr('xlabel', '<b>\uDC80</b>');
+    expect(n.getAttr('xlabel')!.endsWith('<b>�</b>')).toBe(true);
+    const e = b.addEdge('n\uDC80', 't\uDBFF', { label: '\uDC80' });
+    expect(e.tail).toBe('n�');
+    expect(e.head).toBe('t�');
+    expect(e.getAttr('label')).toBe('�');
+    e.setAttr('a\uDC80', 'b\uDC80');
+    expect(e.getAttr('a�')).toBe('b�');
+    e.setHtmlAttr('h', '\uDC80');
+    expect(e.getAttr('h')!.endsWith('�')).toBe(true);
+    const sg = b.addSubgraph('cluster\uDC80', { label: '\uDC80' });
+    expect(sg.getAttr('label')).toBe('�');
+    sg.setAttr('c\uDC80', 'd\uDC80');
+    expect(sg.getAttr('c\uDC80')).toBe('d�');
+    sg.setHtmlAttr('e', '\uDC80');
+    expect(sg.getAttr('e')!.endsWith('�')).toBe(true);
+    expect(b.graph.nodes.size).toBe(2);
+  });
+
+  it('leaves well-formed strings as they are', () => {
+    const b = createGraph({ name: 'é' });
+    const n = b.addNode('😀', { label: '€ �' });
+    expect(b.graph.name).toBe('é');
+    expect(n.name).toBe('😀');
+    expect(n.getAttr('label')).toBe('€ �');
+  });
+
+  it('measures and writes an unpaired surrogate as the three bytes of U+FFFD', () => {
+    const lone = createGraph();
+    lone.addNode('a', { label: 'x\uDC80y', shape: 'box' });
+    const fffd = createGraph();
+    fffd.addNode('a', { label: 'x�y', shape: 'box' });
+    const out = render(lone.graph, 'xdot', { engine: 'dot' });
+    expect(out).toBe(render(fffd.graph, 'xdot', { engine: 'dot' }));
+    expect(out).toContain(' 5 -x�y ');
+  });
+});

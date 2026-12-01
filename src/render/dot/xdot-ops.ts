@@ -15,6 +15,7 @@ import { EmitState, toFixed2HalfEven } from '../../gvc/job.js';
 import { printfSig, printfFixed } from '../../util/printf-round.js';
 import { isHtmlValue } from '../../common/html-string.js';
 import { agstrcanon } from '../map.js';
+import { byteLength } from '../../common/byte-string.js';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -154,15 +155,7 @@ export function xdotPoints(c: string, pts: Point[]): string {
  * @see plugin/core/gvrender_core_dot.c:83 xdot_str_xbuf (`%zu`, strlen)
  */
 export function utf8Len(s: string): number {
-  let n = 0;
-  for (let i = 0; i < s.length; i++) {
-    const c = s.charCodeAt(i);
-    if (c < 0x80) n += 1;
-    else if (c < 0x800) n += 2;
-    else if (c >= 0xd800 && c <= 0xdbff) { n += 4; i++; } // surrogate pair → 4 bytes
-    else n += 3;
-  }
-  return n;
+  return byteLength(s);
 }
 
 /** Clamp a normalized [0,1] float channel to a 0-255 byte (round-to-nearest). */

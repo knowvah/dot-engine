@@ -22,7 +22,7 @@
 import type { XdotOp } from '../xdot/types.js';
 import { Graph } from '../model/graph.js';
 import { localGraphAttrs } from '../model/cgraph-ops.js';
-import { parse } from '../parser/index.js';
+import { parseDecoded } from '../parser/index.js';
 import { render as gvcRender } from '../gvc/device.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { parseXDot } from '../xdot/index.js';
@@ -193,5 +193,5 @@ export function getDrawOps(g: Graph, opts?: DrawOpsOptions): XdotOp[] {
   checkDrawOpsArgs(g, opts);
   resetRenderState(); // AD-4: one render = one native process
   const engine = opts?.engine ?? DEFAULT_DRAW_ENGINE;
-  return collectGraphOps(parse(layoutAndRenderXdot(g, engine)));
+  return collectGraphOps(parseDecoded(layoutAndRenderXdot(g, engine)));
 }

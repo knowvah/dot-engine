@@ -722,48 +722,74 @@ Diagnosis artifacts: `.agent-notes/2471-stale-cluster-windows-missing-reset.md`,
 
 ### A5. Invalid input bytes (encoding representation)
 
-**Affected:** `1367` (diverged, maxΔ 0 — exactly one structural diff).
+**Affected:** none on the survey since #207. `1367` was the one entry
+(diverged, maxΔ 0, one structural diff); it is **conformant** now and its
+acceptance is retired. What stays under A5 is the string API's own limit and
+the two paragraphs below it.
 
-**What differs.** The input file contains a naked UTF-8 trail byte (`0x80`)
-inside a node name. C treats naked trail bytes 0x80–0xBF as "valid
-characters representing themselves" (`lib/common/utils.c:1200-1207`, no
-warning), and node-name `<title>` text bypasses charset conversion entirely
-(`agnameof` bytes flow straight to `gvputs_xml`). The oracle SVG therefore
-contains the raw byte and is **not valid UTF-8** despite its declared
-encoding. The port decodes invalid-UTF-8 input with the latin1 fallback
-(`0x80 → U+0080`) and emits well-formed UTF-8 (`\xc2\x80`).
+**What differed.** `1367` holds a naked UTF-8 trail byte (`0x80`) inside a
+node name. C treats naked trail bytes 0x80–0xBF as "valid characters
+representing themselves" (`lib/common/utils.c:htmlEntityUTF8`, no warning),
+and node-name `<title>` text bypasses charset conversion entirely (`agnameof`
+bytes flow straight to `gvputs_xml`). The oracle SVG therefore contains the
+raw byte and is **not valid UTF-8** despite its declared encoding. The
+corpus harness used to decode such a file as Latin-1 (`0x80 → U+0080`), so
+the port emitted well-formed UTF-8 (`\xc2\x80`).
 
-**Why accepted.** The port's I/O boundary is JS strings (browser library).
-A raw invalid byte cannot round-trip through `renderSvg`'s string return
-value; byte-matching C would mean corrupting the output encoding for every
-consumer. The latin1 fallback mirrors C's own "treated as Latin-1" recovery
-semantics (`utils.c:1249`). This is a constraint below the code — the
-representation layer — not a portable behavior we declined to port.
-Everything else in 1367 is conformant: element counts (23 polyline /
-103 text / 44 polygon / 24 path) and all coordinates match after the
-decorate (T6) fix.
+**How it was closed.**
+[ADR-0005](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0005-byte-faithful-input.md)
+gives the port C's byte model. `parse` takes the file's bytes as a
+`Uint8Array`; a byte that is part of no well-formed UTF-8 sequence is carried
+as one unpaired low surrogate (U+DC00 + byte), measured as one byte, and
+written back as that byte by `encodeBytes`. The corpus workers now read and
+write bytes, so the same change closed the rest of the family: `1472`
+(label widths, the xdot `T` byte count, both Latin-1 fallback warnings; byte
+equal to native on `-Tdot` and `-Txdot`), the `graphs-b56` `plain` rows on
+seven engines, and the `share-Latin1` and `windows-Latin1` `json` rows.
 
-**The same applies to HTML `SIDES` warnings.** `sidesfn`
+**What a string still cannot do.** `renderSvg`, `tryRenderSvg` and
+`renderSvgAsync` take a string, and so does `parse(string)`. A string has no
+way to say "the byte `0x80`": U+0080 is the valid two-byte sequence
+`C2 80`, and that is what the port measures and writes for it. A caller that
+needs native's result for a file that is not valid UTF-8 gives `parse` the
+bytes. This is the API's contract, not a divergence on any corpus row. The
+other residual cases are listed in ADR-0005: a well-formed multi-byte
+sequence in a `charset=latin1` byte input (C converts it byte by byte, the
+port keeps the character), and HTML-like labels that hold invalid bytes.
+
+**HTML `SIDES` warnings show a byte as a character.** `sidesfn`
 (`lib/common/htmllex.c`) warns once for each byte of the value that is not
 `l`, `t`, `r` or `b`. It prints the byte with `%c` and its signed `char`
 value with `%d`. For a non-ASCII letter (`é` is `0xC3 0xA9`), native writes
 two lone bytes, so its stderr is not valid UTF-8 either. The port prints the
 same two warnings with the same numbers (`-61`, `-87`). Because its warnings
 are JS strings, it shows each byte as the character with that Latin-1 code
-point (`Ã`, `©`).
+point (`Ã`, `©`). #207 left this as it was (out of its scope).
 
-**The same applies to some numeric character references in labels.**
+**Some numeric character references in labels keep their character.**
 `htmlEntityUTF8` (`lib/common/utils.c`) writes a reference's value as one to
 three bytes itself. For `&#127;`, `&#2047;`, a surrogate (`&#55296;` to
 `&#57343;`) and any value above `0xFFFF` (`&#128512;` gives `FF 98 80`),
 those bytes are not valid UTF-8, and native writes them as they are. The
-port writes the character the reference names. Text width is estimated per
-byte, so the label's width can differ as well. HTML labels are not affected:
-expat decodes their references to valid UTF-8.
+port writes the character the reference names (U+FFFD for a surrogate).
+Text width is estimated per byte, so the label's width can differ as well.
+HTML labels are not affected: expat decodes their references to valid UTF-8.
+The byte model could now hold native's bytes, but writing them would change
+the output of string input, which the ruling on #207 excluded; the question
+is [#339](https://github.com/knowvah/dot-engine/issues/339).
 
-**Evidence.**
-[`1367`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
-comparison page (side-by-side render + evidence record).
+**A raw DEL under `charset=latin1` keeps its one byte.** `latin1ToUTF8`
+(`lib/common/utils.c`) writes a value as one byte only when it is below
+`0x7F`, so in a `charset=latin1` graph native writes the byte `7F` as
+`C1 BF`, which is not valid UTF-8. The port keeps U+007F, as it does for
+`&#127;`, on string and byte input alike; it is the same question, #339.
+
+**Evidence.** For `1367`, the pre-#207 state:
+[comparison page](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
+(side-by-side render + evidence record). For the closure: the reach-row
+table in
+[`plans/issue-207-byte-input/harness/survey-head.md`](https://github.com/knowvah/dot-engine/blob/main/plans/issue-207-byte-input/harness/survey-head.md)
+and the 45 oracle probes replayed by `src/common/html-entities.bytes.test.ts`.
 
 ---
 
@@ -1332,9 +1358,10 @@ the `agstrdup`ed reference before it returned the string, so native printed an
 empty or garbage label for text such as `\N` followed by other text. The port
 printed the correct text. The carried oracle prints that text too. Of the 64
 accepted `plain` entries that rested on it, 57 are retired: every id on every
-engine except `graphs-b56`. The 7 `graphs-b56` entries stay, with a new reason:
+engine except `graphs-b56`. The 7 `graphs-b56` entries stayed, with a new reason:
 native writes that label's raw Latin-1 byte under `charset=latin1`, and the port
-prints UTF-8.
+printed UTF-8. #207 retired those 7 as well: with byte input the port writes the
+same raw byte ([A5](#a5-invalid-input-bytes-encoding-representation)).
 
 ## Pending 16.1.1 ports {#pending-16-1-1-ports}
 

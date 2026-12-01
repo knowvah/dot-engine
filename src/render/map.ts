@@ -37,6 +37,7 @@ import {
 import { escapeXml } from './svg-helpers.js';
 import { escapeXmlTitle } from './xml-escape.js';
 import { maxOutputline } from './dot/agwrite-linelength.js';
+import { decodeBytes, encodeBytes } from '../common/byte-string.js';
 
 // ---------------------------------------------------------------------------
 // Avoid Lizard quote-tracker bug: never put " in string literals.
@@ -186,7 +187,7 @@ export function agstrcanon(arg: string): string {
  * know the value cannot be html. @see lib/cgraph/write.c:_agstrcanon */
 export function agstrcanonText(arg: string): string {
   if (arg.length === 0) return '""';
-  const bytes = new TextEncoder().encode(arg);
+  const bytes = encodeBytes(arg);
   const out: number[] = [0x22];
   let needsQuotes = false;
   let partOfEscape = false;
@@ -245,12 +246,12 @@ export function agstrcanonText(arg: string): string {
   out.push(0x22);
   const first = bytes[0]!;
   if (needsQuotes || (cnt === 1 && (first === 0x2e || first === 0x2d))) {
-    return new TextDecoder().decode(new Uint8Array(out));
+    return decodeBytes(new Uint8Array(out));
   }
   // Quotes protect DOT keywords (e.g. a node named "node"). @see write.c:199-203
   const lower = arg.toLowerCase();
   for (const tok of CANON_KEYWORDS) {
-    if (tok === lower) return new TextDecoder().decode(new Uint8Array(out));
+    if (tok === lower) return decodeBytes(new Uint8Array(out));
   }
   return arg;
 }
