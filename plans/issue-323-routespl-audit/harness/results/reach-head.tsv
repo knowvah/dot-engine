@@ -1,0 +1,16 @@
+id	fmt	native	outEqBase	errEqBase	outEqHead	errEqHead	headOutEqBase
+2723	dot	exit1	DIFF	DIFF	DIFF	same	yes
+1332	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2470	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+structs	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2773	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2773_1	dot	exit1	DIFF	same	DIFF	same	yes
+2774	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2774_1	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2776	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2778	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2780	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+2796	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes
+1323	dot	exit1	DIFF	same	DIFF	same	yes
+1323_1	dot	exit1	DIFF	same	DIFF	same	yes
+2746	dot	exit1	DIFF	DIFF	DIFF	DIFF	yes

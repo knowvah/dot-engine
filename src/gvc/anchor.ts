@@ -44,7 +44,7 @@ function subst(s: string, obj: GraphObj): string {
  * @see lib/common/emit.c:preprocessTooltip
  */
 function tip(s: string, obj: GraphObj): string {
-  return substObjAnchor(preprocessTooltip(s), obj);
+  return substObjAnchor(preprocessTooltip(s, obj), obj);
 }
 
 /** Label text of a textlabel, or null. @see device.ts:labelTextOf */

@@ -42,7 +42,7 @@ abaixo) é
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 As ferramentas o cruzam no momento do relatório: o `PARITY-dot.md` separa os **deltas aceitos**
 do backlog **rastreado**, e o portão de regras obtém sua lista de permissões a partir dele. As
-seções em prosa abaixo explicam cada entrada (A1 está ativa; A2, A3 e A8 estão encerradas e
+seções em prosa abaixo explicam cada entrada (A1 está ativa; A2, A3, A6b e A8 estão encerradas e
 mantidas como histórico; A10 está ativa como aceitação de erro do port nos registros por mecanismo). Dois
 testes de CI impedem que esta lista apodreça em silêncio: `accepted-divergences.test.ts` garante que todo grafo
 aceito ainda diverge, e `registry-staleness.test.ts` falha quando uma entrada de um registro por mecanismo
@@ -234,12 +234,12 @@ atribuída individualmente em relação ao graphviz 16.1.2: o harness de injeç�
 (`test/corpus/attribute-divergence.ts`) alimenta o `ND_pos` pré-roteamento do oráculo
 nativo no port e compara de novo, e todo id divergente atual é `drift-exonerated` (o
 roteamento e a emissão do port reproduzem exatamente o oráculo assim que a deriva do
-solver é removida), exceto o `2556` do sfdp, o `2717` do fdp (um [port pendente do 16.1.2](#pending-16-1-2-ports)),
+solver é removida), exceto o o `2717` do fdp (um [port pendente do 16.1.2](#pending-16-1-2-ports)),
 o `1436` do fdp ([#211](https://github.com/knowvah/dot-engine/issues/211): sete de seus subgrafos compartilham um mesmo nome, então o harness não consegue
 posicionar suas caixas) e o `graphs-clustlabel` do sfdp ([#315](https://github.com/knowvah/dot-engine/issues/315)). As seis linhas do fdp `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1` e `2769_2` indicam `drift-exonerated`, mas
-são o defeito determinístico [#224](https://github.com/knowvah/dot-engine/issues/224); elas não são aceitas em A1. Dois são resíduos por id aceitos separadamente: a deriva de `pow` da libm do host
-de `241_0` no sfdp (rediagnosticada pelo T28; sua linha de injeção indica `drift-exonerated` desde `12dddc48`), e o layout NaN do `2556` do sfdp. O `241_0` do fdp passa desde
+são o defeito determinístico [#224](https://github.com/knowvah/dot-engine/issues/224); elas não são aceitas em A1. Um é um resíduo por id aceito separadamente: a deriva de `pow` da libm do host
+de `241_0` no sfdp (rediagnosticada pelo T28; sua linha de injeção indica `drift-exonerated` desde `12dddc48`). O layout NaN do `2556` do sfdp era um segundo; ele é igual ao nativo desde [#208](https://github.com/knowvah/dot-engine/issues/208) e sua aceitação foi aposentada ([A6b](#a6b-degenerate-nan-layout)). O `241_0` do fdp passa desde
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` (veja o parágrafo do
 fdp em A9). `2471` do fdp e `2371` do sfdp mantinham posições de rótulos de aresta (`lp`) que
 diferiam após a injeção, isto é, o posicionador de xlabel escolhia outro candidato. O
@@ -726,7 +726,7 @@ página de comparação do
 
 ### A6. Estouro de canvas em `unsigned int` com entrada degenerada {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Afetados:** sfdp `2556` (um layout NaN; veja a entrada da trilha de mecanismo). `1314`
+**Afetados:** nenhum. sfdp `2556` (um layout NaN) é igual ao nativo desde [#208](https://github.com/knowvah/dot-engine/issues/208); veja [A6b](#a6b-degenerate-nan-layout). `1314`
 — uma entrada derivada de fuzzer (`fontsize="991836031967s8"`) cujo tamanho de fonte absurdo
 infla o desenho para ~2.75e11 pt — é **conformante** no graphviz 16.1 e
 sua aceitação foi aposentada: o port agora estreita o tamanho da página como a
@@ -749,27 +749,41 @@ corrigir o estouro (por exemplo, ampliando o campo ou limitando o tamanho).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Layout NaN degenerado (`sfdp`, `repulsiveforce` patológico) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Layout NaN degenerado (`sfdp`, `repulsiveforce` patológico) — ENCERRADA {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Afetados:** `2556` — `repulsiveforce=100` (⇒ a força repulsiva usa
-`pow(dist, 101)`), o que leva o solver de molas-elétricas a **NaN nos dois
-mecanismos**. O próprio oráculo nativo emite todas as posições de nós/arestas como `nan` e uma
-caixa delimitadora degenerada.
+**Status (2026-11-30): encerrada.** `2556` é igual ao nativo em `plain`,
+`plain-ext`, `dot`, `xdot`, `svg` e `json` desde
+[#208](https://github.com/knowvah/dot-engine/issues/208), e sua aceitação foi
+aposentada. A seção é mantida como documentação histórica.
 
-**O que acontece.** Com todas as coordenadas NaN, as duas implementações serializam
-o lixo de maneiras diferentes: (1) a bb do grafo / polígono de fundo — o C arredonda `NaN`
-para `int`, o que em arm64 produz lixo na escala de `INT_MIN` (`bb="0,0,-4.295e+09,
--4.295e+09"`); o port mantém `0`. (2) Operações de desenho de aresta — o passo de emissão
-nativo suprime o `_draw_`/`_hdraw_` de uma spline NaN (emitindo apenas o `pos`),
-enquanto o port as emite com pontos de controle NaN. Os desenhos de nós correspondem (ambos
-os suprimem). Não existe layout real em nenhum dos lados.
+**Classe.** `repulsiveforce=100` (⇒ a força repulsiva usa `pow(dist, 101)`) leva o
+solver de molas-elétricas a **NaN nos dois mecanismos**. O próprio oráculo nativo
+emite todas as posições de nós e arestas como `nan` e uma caixa delimitadora
+degenerada. O que diferia era apenas como cada lado escrevia esse layout.
 
-**Por que não o perseguimos.** O port já reproduz o *mesmo* colapso em NaN que o
-nativo — a correção que o levou até lá é genuína (veja abaixo); o que resta é apenas
-como cada um serializa o lixo NaN. Replicar o comportamento indefinido de `(int)NaN` do C
-e sua supressão de desenho de spline NaN não é fidelidade de layout significativa em uma entrada
-cujo layout é degenerado nos dois mecanismos. Reveja se o upstream limitar
-`repulsiveforce` ou sanear posições NaN.
+**Mecanismo.** Esta seção costumava dizer que o C arredonda `NaN` para `int`. Isso
+estava errado. `compute_bb` inicia sua caixa em `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) e a amplia com `fmin` /
+`fmax` (`expandbp` e `expandbbf`, `lib/common/geomprocs.h:45-66`), que retornam o
+outro operando quando um deles é NaN. Nenhuma caixa de nó e nenhum ponto de spline
+entra na caixa, então ela mantém seus valores iniciais, e a translação pelo canto
+inferior esquerdo resulta em `bb="0,0,-4.295e+09,-4.295e+09"`. O port começava em
+±Infinity, ampliava a caixa com `Math.min` / `Math.max` (que retornam NaN) e
+recorria a uma caixa zero.
+
+**Encerrada ([#208](https://github.com/knowvah/dot-engine/issues/208)).** As duas
+cópias de `compute_bb` do port usam os valores iniciais do C e `fmin` / `fmax`, e
+comparam rótulos como `addLabelBB` faz (`src/common/compute-bb.ts`); `plain`
+imprime `nan`, `inf` e `-0` como o `%.5g` do C faz (`lib/common/output.c:71`). As
+operações de desenho de aresta que esta seção também listava já não diferiam
+quando #208 começou: `xdot` diferia apenas em `bb` e no polígono de fundo. A mesma
+mudança dá o layout NaN do nativo para neato `mode=sgd` quando os dois nós de um
+termo coincidem (`lib/neatogen/sgd.c:223-225` não tem teste de zero; o port
+costumava pular o termo).
+Uma diferença em um layout assim continua aberta e não é aceita: quando todos os
+pontos de uma aresta com rótulo são NaN, o nativo aborta em `polylineMidpoint`
+(`lib/common/splines.c:1224`) e o port retorna saída
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Correções do port que tornaram isto alcançável (não afastadas por perseguição — bugs reais).** Antes
 delas, o port nem sequer conseguia chegar ao estado degenerado: (1) `armPow`
@@ -1478,7 +1492,7 @@ Cada item diz o que o nativo faz e o que o port faz.
 
 - **Strings longas na saída `xdot` e `dot` (fechado).** O nativo quebra um valor entre aspas com uma barra invertida final após 128 colunas, ou após o `linelength` do grafo raiz quando é 0 ou pelo menos 60 (`lib/cgraph/write.c:160-195,670-677`). O port agora quebra as strings da família `_draw_` do mesmo jeito, idênticas byte a byte ao nativo.
 - **fdp `json` e `json0` com arestas para clusters (fechado).** O nativo desfaz os proxies de arestas de cluster antes de escrever o json (`lib/common/output.c:403`); o port imprimia os proxies `__0:` e agora os desfaz primeiro. O fdp nativo termina com 139 em `2717` em todos os formatos, então não há referência.
-- **`mode=sgd` em 2-D (aceito, A1).** O port modela o `hypot` da libm do macOS em `lib/neatogen/sgd.c:223` com `src/common/libm-hypot.ts`. O layout ainda difere do nativo no último bit de `exp` (`sgd.c:216`), em no máximo 0,01 ponto no grafo testado. Um modelo de `exp` do macOS não está planejado (#133, PR 119).
+- **`mode=sgd` em 2-D (aceito, A1).** O port modela o `hypot` da libm do macOS em `lib/neatogen/sgd.c:223` com `src/common/libm-hypot.ts`. O layout ainda difere do nativo no último bit de `exp` (`sgd.c:216`), em no máximo 0,01 ponto no grafo testado. Um modelo de `exp` do macOS não está planejado (#133, PR 119). Quando os dois nós de um termo coincidem, o layout é NaN, como o do nativo ([#208](https://github.com/knowvah/dot-engine/issues/208); veja [A6b](#a6b-degenerate-nan-layout)).
 - **Um subgrafo renderizado antes de sua raiz, em fdp e osage (fechado).** O nativo imprime os valores de atributo armazenados (uma renderização posterior mantém `_draw_`, `_ldraw_` e `xdotversion` de uma anterior), imprime `inf` e `nan` como o printf do C e testa a caixa de spline de cada aresta contra o recorte da página (`edge_in_box`, `lib/common/emit.c:2692`). O port agora faz as três coisas e iguala o nativo, exceto um valor da caixa delimitadora de um cluster na deriva própria do fdp (1.6e-11 contra -3.3e-11). O próprio fdp nativo varia com os endereços do heap (`lib/fdpgen/layout.c:466,501,637`), inclusive na primeira renderização de `graphs-fdp`, então a comparação usa o nativo sem essas comparações. Como efeito colateral, `1581` em svg ganha dois grupos `<g id="edgeN">` vazios para laços próprios rotulados, como o nativo.
 
 ---

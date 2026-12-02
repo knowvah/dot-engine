@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # xdot 그리기 연산으로 직접 렌더링
@@ -101,8 +101,9 @@ xdot 좌표는 **포인트** 단위이며 graphviz 고유의 y축 위쪽 방향 
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-연산은 그리기 순서대로 도착합니다. 그래프 배경이 먼저, 그다음 노드, 마지막으로
-에지입니다.
+연산은 그리기 순서대로 도착합니다. 그래프 배경과 레이블이 먼저, 그다음 각
+클러스터의 테두리와 레이블(클러스터가 그 안의 클러스터보다 먼저), 그다음 노드,
+마지막으로 에지입니다.
 
 ## 포함 범위
 
@@ -115,6 +116,10 @@ const screenY = canvasHeight - op.ellipse.y;
   `color`/`fillcolor` 속성도 포함합니다
 - 에지 그리기 연산(스플라인에는 `unfilled_bezier`, 화살촉에는 `pen_color` /
   `fill_color` / `filled_polygon`)
+- 클러스터 연산(테두리와 채우기는 그려지는 각 클러스터의 `_draw_`에서, 레이블은
+  `_ldraw_`에서). 클러스터를 그리지 않는 엔진(circo, twopi, 그리고 루트 그래프
+  바로 아래에 있지 않은 클러스터에 대한 neato)은 해당 클러스터에 대해 아무
+  연산도 제공하지 않습니다
 
 `digraph { a [color=red]; a -> b }`의 경우 `_draw_`/`_hdraw_` 지오메트리와 색
 값이 네이티브 `dot -Txdot`과 정확히 일치합니다(노드 타원, 에지 스플라인, 화살촉

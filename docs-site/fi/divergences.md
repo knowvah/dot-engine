@@ -44,7 +44,7 @@ alla), on
 Työkalut yhdistävät sen raportointihetkellä: `PARITY-dot.md` erottaa
 **hyväksytyt erot** **seuratusta** työjonosta, ja sääntöportti ottaa sallittujen
 luettelonsa siitä. Alla olevat proosaosiot selittävät jokaisen merkinnän (A1 on
-voimassa; A2, A3 ja A8 on suljettu ja säilytetty historiana; A10 on voimassa
+voimassa; A2, A3, A6b ja A8 on suljettu ja säilytetty historiana; A10 on voimassa
 porttausvirheen hyväksyntänä moottorikohtaisissa rekistereissä). Kaksi CI-testiä
 estää tätä luetteloa rapistumasta huomaamatta: `accepted-divergences.test.ts`
 valvoo, että jokainen hyväksytty graafi yhä poikkeaa, ja
@@ -242,8 +242,8 @@ Toisin kuin ensimmäisellä ajolla, 933 kohteen joukon jokainen poikkeava rivi o
 (`test/corpus/attribute-divergence.ts`) syöttää natiivin oraakkelin reititystä
 edeltävän `ND_pos`in porttaukseen ja vertaa uudelleen, ja jokainen nykyinen
 poikkeava tunniste on `drift-exonerated` (porttauksen reititys ja emissio
-toistavat oraakkelin täsmälleen, kun ratkaisijan ajelehtiminen poistetaan) sfdp:n `2556`:ta, fdp:n `2717`:ää ([odottava 16.1.2-porttaus](#pending-16-1-2-ports)), fdp:n `1436`:ta ([#211](https://github.com/knowvah/dot-engine/issues/211): seitsemällä sen aligraafilla on sama nimi, joten työkalu ei pysty sijoittamaan niiden laatikoita) ja sfdp:n `graphs-clustlabel`:ia ([#315](https://github.com/knowvah/dot-engine/issues/315)) lukuun ottamatta. Kuusi fdp-riviä `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` ja `2769_2` ovat `drift-exonerated`, mutta ne ovat deterministinen vika [#224](https://github.com/knowvah/dot-engine/issues/224); niitä ei hyväksytä A1:n alla. Kaksi on erikseen hyväksyttyjä tunnistekohtaisia jäännöksiä:
-sfdp:n `241_0`:n isäntä-libm:n `pow`-ajelehtiminen (T28 diagnosoi uudelleen; sen injektiorivi on `12dddc48`:stä lähtien `drift-exonerated`) sekä sfdp:n `2556`:n NaN-asettelu. fdp:n `241_0` läpäisee
+toistavat oraakkelin täsmälleen, kun ratkaisijan ajelehtiminen poistetaan) fdp:n `2717`:ää ([odottava 16.1.2-porttaus](#pending-16-1-2-ports)), fdp:n `1436`:ta ([#211](https://github.com/knowvah/dot-engine/issues/211): seitsemällä sen aligraafilla on sama nimi, joten työkalu ei pysty sijoittamaan niiden laatikoita) ja sfdp:n `graphs-clustlabel`:ia ([#315](https://github.com/knowvah/dot-engine/issues/315)) lukuun ottamatta. Kuusi fdp-riviä `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` ja `2769_2` ovat `drift-exonerated`, mutta ne ovat deterministinen vika [#224](https://github.com/knowvah/dot-engine/issues/224); niitä ei hyväksytä A1:n alla. Yksi on erikseen hyväksytty tunnistekohtainen jäännös:
+sfdp:n `241_0`:n isäntä-libm:n `pow`-ajelehtiminen (T28 diagnosoi uudelleen; sen injektiorivi on `12dddc48`:stä lähtien `drift-exonerated`). sfdp:n `2556`:n NaN-asettelu oli toinen; se vastaa natiivia [#208](https://github.com/knowvah/dot-engine/issues/208):stä lähtien ja sen hyväksyntä on poistettu ([A6b](#a6b-degenerate-nan-layout)). fdp:n `241_0` läpäisee
 testin korjauksesta `fix(T9): start swapped cdt faces at the new diagonal as gts does` lähtien (katso fdp-kappale kohdassa A9). fdp:n `2471` ja sfdp:n `2371` kaarten nimiöiden sijainnit (`lp`)
 poikkesivat aiemmin injektion jälkeen, eli xlabel-sijoittaja valitsi eri ehdokkaan.
 `2471` korjaantui, kun porttauksen `dotneato_closest` alkoi pyöristää kuten clangin
@@ -728,7 +728,7 @@ Latin-1-koodipiste se on (`Ã`, `©`).
 
 ### A6. `unsigned int` -piirtoalueen ylivuoto rappeutuneella syötteellä {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Koskee:** sfdp `2556` (NaN-asettelu; katso moottoriraidan merkintä). `1314` —
+**Koskee:** ei mitään. sfdp `2556` (NaN-asettelu) vastaa natiivia [#208](https://github.com/knowvah/dot-engine/issues/208):stä lähtien; katso [A6b](#a6b-degenerate-nan-layout). `1314` —
 fuzzerilla johdettu syöte (`fontsize="991836031967s8"`), jonka järjetön fonttikoko
 paisuttaa piirroksen noin 2.75e11 pt:n kokoiseksi — on **conformant** graphviz
 16.1:ssä ja sen hyväksyntä on poistettu: porttaus kaventaa nyt sivukoon samoin kuin
@@ -750,27 +750,43 @@ korjaa ylivuodon (esim. levittää kentän tai rajaa koon).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Rappeutunut NaN-asettelu (`sfdp`, patologinen `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Rappeutunut NaN-asettelu (`sfdp`, patologinen `repulsiveforce`) — SULJETTU {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Koskee:** `2556` — `repulsiveforce=100` (⇒ hylkivä voima käyttää
-`pow(dist, 101)`), mikä ajaa jousi-sähköratkaisijan **NaN:iin molemmissa
-moottoreissa**. Natiivi oraakkeli itse emittoi kaikki solmu-/kaarisijainnit arvona `nan` ja
-rappeutuneen rajaavan laatikon.
+**Tila (2026-11-30): suljettu.** `2556` vastaa natiivia muodoissa `plain`,
+`plain-ext`, `dot`, `xdot`, `svg` ja `json`
+[#208](https://github.com/knowvah/dot-engine/issues/208):stä lähtien, ja sen
+hyväksyntä on poistettu. Osio säilytetään historiallisena dokumentaationa.
 
-**Mitä tapahtuu.** Kun jokainen koordinaatti on NaN, kaksi toteutusta serialisoi
-roskan eri tavoin: (1) graafin bb / taustapolygoni — C pyöristää `NaN`in
-`int`iksi, mikä arm64:llä tuottaa `INT_MIN`-luokan roskaa (`bb="0,0,-4.295e+09,
--4.295e+09"`); porttaus säilyttää arvon `0`. (2) Kaaren piirto-operaatiot — natiivin
-emit-vaihe vaimentaa NaN-splinin `_draw_`/`_hdraw_`in (emittoiden vain `pos`in),
-kun taas porttaus emittoi ne NaN-ohjauspisteillä. Solmupiirrot täsmäävät (molemmat
-vaimentavat ne). Kummallakaan puolella ei ole todellista asettelua.
+**Luokka.** `repulsiveforce=100` (⇒ hylkivä voima käyttää `pow(dist, 101)`) ajaa
+jousi-sähköratkaisijan **NaN:iin molemmissa moottoreissa**. Natiivi oraakkeli itse
+emittoi kaikki solmu- ja kaarisijainnit arvona `nan` ja rappeutuneen rajaavan
+laatikon. Eroa oli vain siinä, miten kumpikin puoli kirjoitti tämän asettelun
+ulos.
 
-**Miksi emme jahtaa sitä.** Porttaus toistaa jo *saman* NaN-räjähdyksen kuin
-natiivi — siihen johtanut korjaus on aito (katso alla); jäljellä on vain se,
-miten kumpikin serialisoi NaN-roskaa. C:n `(int)NaN`-määrittelemättömän käyttäytymisen
-ja sen NaN-splinin piirtovaimennuksen toistaminen ei ole mielekästä asetteluuskollisuutta syötteellä,
-jonka asettelu on rappeutunut molemmissa moottoreissa. Palaa asiaan, jos upstream rajaa
-`repulsiveforce`n tai siivoaa NaN-sijainnit.
+**Mekanismi.** Tämä osio sanoi aiemmin, että C pyöristää `NaN`in `int`iksi. Se oli
+väärin. `compute_bb` aloittaa laatikkonsa arvoista `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) ja kasvattaa sitä
+funktioilla `fmin` / `fmax` (`expandbp` ja `expandbbf`,
+`lib/common/geomprocs.h:45-66`), jotka palauttavat toisen operandin, kun toinen on
+NaN. Mikään solmun laatikko eikä mikään splinen piste tule laatikkoon, joten se
+säilyttää alkuarvonsa, ja siirto vasemman alakulman verran antaa
+`bb="0,0,-4.295e+09,-4.295e+09"`. Porttaus aloitti arvosta ±Infinity, kasvatti
+laatikkoa funktioilla `Math.min` / `Math.max` (jotka palauttavat NaN:n) ja palasi
+nollalaatikkoon.
+
+**Suljettu ([#208](https://github.com/knowvah/dot-engine/issues/208)).**
+Porttauksen kaksi `compute_bb`-kopiota käyttävät C:n alkuarvoja ja funktioita
+`fmin` / `fmax` ja vertaavat nimiöitä samoin kuin `addLabelBB`
+(`src/common/compute-bb.ts`); `plain` tulostaa `nan`, `inf` ja `-0` kuten C:n
+`%.5g` (`lib/common/output.c:71`). Kaaren piirto-operaatiot, jotka tämä osio myös
+luetteli, eivät enää eronneet, kun #208 alkoi: `xdot` erosi vain kohdassa `bb` ja
+taustapolygonissa. Sama muutos antaa natiivin NaN-asettelun neaton `mode=sgd`-tilassa,
+kun termin kaksi solmua osuvat yhteen (`lib/neatogen/sgd.c:223-225` ei sisällä
+nollatestiä; porttaus ohitti termin aiemmin).
+Yksi ero tällaisessa asettelussa on avoin eikä sitä ole hyväksytty: kun nimiöllisen
+kaaren jokainen piste on NaN, natiivi keskeytyy funktiossa `polylineMidpoint`
+(`lib/common/splines.c:1224`) ja porttaus palauttaa tulosteen
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Porttauksen korjaukset, jotka tekivät tämän saavutettavaksi (ei pois jahdattu — aitoja vikoja).** Ennen
 näitä porttaus ei päässyt edes rappeutuneeseen tilaan: (1) `armPow`
@@ -1462,7 +1478,7 @@ Jokainen kohta kertoo, mitä natiivi tekee ja mitä portti tekee.
 
 - **Pitkät merkkijonot `xdot`- ja `dot`-tulosteessa (suljettu).** Natiivi katkaisee lainausmerkeissä olevan arvon rivin lopun kenoviivalla 128 sarakkeen jälkeen tai juurikaavion `linelength`-arvon jälkeen, kun se on 0 tai vähintään 60 (`lib/cgraph/write.c:160-195,670-677`). Portti rivittää nyt `_draw_`-perheen merkkijonot samoin, tavutasolla samoin kuin natiivi.
 - **fdp `json` ja `json0` klusteriin johtavilla särmillä (suljettu).** Natiivi kumoaa klusterisärmien välityssolmut ennen jsonin kirjoittamista (`lib/common/output.c:403`); portti tulosti `__0:`-välityssolmut ja kumoaa ne nyt ensin. Natiivi fdp päättyy `2717`:llä koodiin 139 jokaisessa muodossa, joten sille ei ole vertailukohtaa.
-- **2-D `mode=sgd` (hyväksytty, A1).** Portti mallintaa macOS:n libm:n `hypot`-funktion kohdassa `lib/neatogen/sgd.c:223` tiedostolla `src/common/libm-hypot.ts`. Asettelu poikkeaa natiivista yhä `exp`-funktion (`sgd.c:216`) viimeisessä bitissä, testatulla kaaviolla enintään 0,01 pistettä. macOS:n `exp`-mallia ei ole suunnitteilla (#133, PR 119).
+- **2-D `mode=sgd` (hyväksytty, A1).** Portti mallintaa macOS:n libm:n `hypot`-funktion kohdassa `lib/neatogen/sgd.c:223` tiedostolla `src/common/libm-hypot.ts`. Asettelu poikkeaa natiivista yhä `exp`-funktion (`sgd.c:216`) viimeisessä bitissä, testatulla kaaviolla enintään 0,01 pistettä. macOS:n `exp`-mallia ei ole suunnitteilla (#133, PR 119). Kun termin kaksi solmua osuvat yhteen, asettelu on NaN kuten natiivissakin ([#208](https://github.com/knowvah/dot-engine/issues/208); katso [A6b](#a6b-degenerate-nan-layout)).
 - **Ennen juurtaan renderöity alikaavio, fdp ja osage (suljettu).** Natiivi tulostaa tallennetut attribuuttiarvot (myöhempi renderöinti säilyttää aiemman `_draw_`, `_ldraw_` ja `xdotversion`), tulostaa `inf` ja `nan` kuten C:n printf ja testaa jokaisen särmän splinelaatikon sivun leikkausta vasten (`edge_in_box`, `lib/common/emit.c:2692`). Portti tekee nyt kaikki kolme ja vastaa natiivia, lukuun ottamatta yhtä klusterin rajalaatikon arvoa fdp:n oman ajautuman kohdalla (1.6e-11 vs. -3.3e-11). Natiivi fdp itse vaihtelee keon osoitteiden mukaan (`lib/fdpgen/layout.c:466,501,637`), myös `graphs-fdp`:n ensimmäisessä renderöinnissä, joten vertailussa käytetään natiivia ilman näitä vertailuja. Sivuvaikutuksena `1581` svg:nä saa kaksi tyhjää `<g id="edgeN">`-ryhmää nimetyille silmukoille, kuten natiivilla.
 
 ---

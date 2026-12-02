@@ -41,7 +41,7 @@ Annak **géppel olvasható** forrása, hogy mely gráfok *elfogadottak* (az alá
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Az eszközök jelentéskészítéskor összekapcsolják vele a többit: a `PARITY-dot.md` szétválasztja az **elfogadott eltéréseket**
 a **nyomon követett** hátraléktól, a szabálykapu pedig ebből veszi az engedélyezőlistáját. Az
-alábbi prózai szakaszok minden bejegyzést megmagyaráznak (az A1 élő; az A2, az A3 és az A8 lezárt, és
+alábbi prózai szakaszok minden bejegyzést megmagyaráznak (az A1 élő; az A2, az A3, az A6b és az A8 lezárt, és
 történetként maradt meg; az A10 élő, portolási hiba elfogadásaként a motoronkénti
 nyilvántartásokban). Két CI-teszt akadályozza meg, hogy ez a lista észrevétlenül elrohadjon:
 az `accepted-divergences.test.ts` érvényesíti, hogy minden elfogadott gráf továbbra is eltér,
@@ -230,12 +230,12 @@ egyenként tulajdonítva van a graphviz 16.1.2 ellenében: az injektáló eszkö
 `ND_pos` értékét a portolt változatba táplálja, és újra összehasonlít, és minden
 jelenlegi eltérő azonosító `drift-exonerated` (a portolt változat útvonalvezetése
 és kibocsátása pontosan reprodukálja az orákulumot, amint a megoldósodródást
-eltávolítjuk), az sfdp `2556`, az fdp `2717` (egy [függő 16.1.2-portolás](#pending-16-1-2-ports)), az fdp `1436`
+eltávolítjuk), az fdp `2717` (egy [függő 16.1.2-portolás](#pending-16-1-2-ports)), az fdp `1436`
 ([#211](https://github.com/knowvah/dot-engine/issues/211): hét részgráfja ugyanazt a nevet viseli, ezért az eszköz nem tudja elhelyezni
 a dobozaikat) és az sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)) kivételével. A hat fdp sor, a `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1` és `2769_2`, `drift-exonerated`-nek látszik, de
-a [#224](https://github.com/knowvah/dot-engine/issues/224) determinisztikus hiba; ezek nincsenek elfogadva az A1 alatt. Kettő külön elfogadott, azonosítónkénti maradék: az sfdp `241_0`
-hoszt-libm `pow` sodródása (a T28 újradiagnosztizálta; injekciós sora `12dddc48` óta `drift-exonerated`), valamint az sfdp `2556` NaN elrendezése. Az fdp `241_0` átmegy a(z)
+a [#224](https://github.com/knowvah/dot-engine/issues/224) determinisztikus hiba; ezek nincsenek elfogadva az A1 alatt. Egy külön elfogadott, azonosítónkénti maradék: az sfdp `241_0`
+hoszt-libm `pow` sodródása (a T28 újradiagnosztizálta; injekciós sora `12dddc48` óta `drift-exonerated`). Az sfdp `2556` NaN elrendezése a második volt; a [#208](https://github.com/knowvah/dot-engine/issues/208) óta megegyezik a natívval, és az elfogadása kivonásra került ([A6b](#a6b-degenerate-nan-layout)). Az fdp `241_0` átmegy a(z)
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` óta (lásd az fdp bekezdést az A9 alatt). Az fdp `2471` és az sfdp `2371` élfeliratainak pozíciói (`lp`) korábban
 injektálás után is eltértek, vagyis az xlabel-elhelyező másik jelöltet választott. A
 `2471` megszűnt, amint a portolt `dotneato_closest` úgy kerekít, mint a clang összevont
@@ -724,7 +724,7 @@ az [`1367`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-co
 
 ### A6. `unsigned int` vászon-túlcsordulás elfajult bemeneten {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Érintett:** az sfdp `2556` (NaN elrendezés; lásd a motorsáv-bejegyzést). Az `1314` — egy fuzzerből származó bemenet (`fontsize="991836031967s8"`),
+**Érintett:** nincs. Az sfdp `2556` (NaN elrendezés) a [#208](https://github.com/knowvah/dot-engine/issues/208) óta megegyezik a natívval; lásd [A6b](#a6b-degenerate-nan-layout). Az `1314` — egy fuzzerből származó bemenet (`fontsize="991836031967s8"`),
 amelynek abszurd betűmérete a rajzot ~2.75e11 pt-ra fújja fel — a graphviz 16.1-nél **conformant**, és az
 elfogadása kivonásra került: a portolt változat most úgy szűkíti az oldalméretet,
 ahogyan a natív `ROUND` konverzió teszi (`47f3165d`), és az oldalvágást a
@@ -746,27 +746,43 @@ kijavítja a túlcsordulást (pl. kiszélesíti a mezőt, vagy korlátozza a mé
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Elfajult NaN elrendezés (`sfdp`, kóros `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Elfajult NaN elrendezés (`sfdp`, kóros `repulsiveforce`) — LEZÁRVA {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Érintett:** `2556` — `repulsiveforce=100` (⇒ a taszítóerő
-`pow(dist, 101)`-et használ), amely a rugó-elektromos megoldót **mindkét motorban NaN-ra** viszi.
-Maga a natív orákulum is csupa `nan` csúcs-/élpozíciót és elfajult
-befoglaló dobozt bocsát ki.
+**Állapot (2026-11-30): lezárva.** A `2556` a
+[#208](https://github.com/knowvah/dot-engine/issues/208) óta megegyezik a natívval
+a `plain`, `plain-ext`, `dot`, `xdot`, `svg` és `json` kimenetben, és az
+elfogadása kivonásra került. A szakasz történeti dokumentációként maradt meg.
 
-**Mi történik.** Mivel minden koordináta NaN, a két implementáció másképp szerializálja a
-szemetet: (1) a gráf bb-je / háttérsokszöge — a C a `NaN`-t `int`-té
-kerekíti, ami arm64-en `INT_MIN` nagyságrendű szemetet ad (`bb="0,0,-4.295e+09,
--4.295e+09"`); a portolt változat `0`-t tart meg. (2) Az élrajzolási műveletek — a natív kibocsátási menete
-elnyomja a NaN spline `_draw_`/`_hdraw_` kimenetét (csak a `pos`-t bocsátja ki),
-míg a portolt változat NaN vezérlőpontokkal kibocsátja őket. A csúcsrajzok egyeznek (mindkettő
-elnyomja őket). Egyik oldalon sincs valódi elrendezés.
+**Osztály.** A `repulsiveforce=100` (⇒ a taszítóerő `pow(dist, 101)`-et használ) a
+rugó-elektromos megoldót **mindkét motorban NaN-ra** viszi. Maga a natív orákulum
+is csupa `nan` csúcs- és élpozíciót és elfajult befoglaló dobozt bocsát ki. Csak
+az különbözött, hogy az egyes oldalak hogyan írták ki ezt az elrendezést.
 
-**Miért nem hajszoljuk.** A portolt változat már ugyanazt a NaN-robbanást reprodukálja, mint a
-natív — a javítás, amely idáig vezette, valódi (lásd alább); csak az marad, hogy
-az egyes oldalak hogyan szerializálják a NaN-szemetet. A C `(int)NaN` definiálatlan viselkedésének
-és NaN spline-rajzolás-elnyomásának replikálása nem jelent érdemi elrendezési hűséget egy olyan bemeneten,
-amelynek elrendezése mindkét motorban elfajult. Vegye újra elő, ha az upstream korlátozza a
-`repulsiveforce` értékét, vagy megtisztítja a NaN pozíciókat.
+**Mechanizmus.** Ez a szakasz korábban azt állította, hogy a C a `NaN`-t `int`-té
+kerekíti. Ez téves volt. A `compute_bb` a dobozát `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` értékről indítja (`lib/common/utils.c:596-597`), és `fmin`
+/ `fmax` függvényekkel bővíti (`expandbp` és `expandbbf`,
+`lib/common/geomprocs.h:45-66`), amelyek a másik operandust adják vissza, ha az
+egyik NaN. Egyetlen csúcsdoboz és egyetlen spline-pont sem kerül a dobozba, így az
+megtartja a kezdőértékeit, és a bal alsó sarokkal való eltolás
+`bb="0,0,-4.295e+09,-4.295e+09"` értéket ad. A portolt változat ±Infinity értékről
+indult, `Math.min` / `Math.max` függvényekkel bővítette a dobozt (amelyek NaN-t
+adnak vissza), és nulla méretű dobozra esett vissza.
+
+**Lezárva ([#208](https://github.com/knowvah/dot-engine/issues/208)).** A portolt
+változat `compute_bb` két példánya a C kezdőértékeit és az `fmin` / `fmax`
+függvényeket használja, és a címkéknél úgy hasonlít, ahogyan az `addLabelBB`
+(`src/common/compute-bb.ts`); a `plain` a `nan`, `inf` és `-0` értékeket úgy írja
+ki, ahogyan a C `%.5g` formátuma (`lib/common/output.c:71`). Az élrajzolási
+műveletek, amelyeket ez a szakasz szintén felsorolt, a #208 indulásakor már nem
+különböztek: az `xdot` csak a `bb`-ben és a háttérsokszögben tért el. Ugyanez a
+változtatás adja a natív NaN elrendezését a neato `mode=sgd` esetén, ha egy tag
+két csúcsa egybeesik (a `lib/neatogen/sgd.c:223-225` nem tartalmaz nullatesztet; a
+portolt változat korábban kihagyta a tagot).
+Egy eltérés az ilyen elrendezésnél nyitott, és nincs elfogadva: ha egy címkézett él
+minden pontja NaN, a natív megszakad a `polylineMidpoint`
+(`lib/common/splines.c:1224`) függvényben, a portolt változat pedig kimenetet ad
+vissza ([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Portolási javítások, amelyek ezt elérhetővé tették (nem elhajszolt — valódi hibák).** Ezek előtt
 a portolt változat el sem jutott az elfajult állapotig: (1) az `armPow`
@@ -1476,7 +1492,7 @@ Minden pont megmondja, mit csinál a natív és mit a port.
 
 - **Hosszú karakterláncok az `xdot` és `dot` kimenetben (lezárva).** A natív idézőjeles értéket záró fordított perjellel tör 128 oszlop után, vagy a gyökérgráf `linelength` értéke után, ha az 0 vagy legalább 60 (`lib/cgraph/write.c:160-195,670-677`). A port most ugyanígy tördeli a `_draw_` család karakterláncait, bájtra azonosan a natívval.
 - **fdp `json` és `json0` klaszterekhez vezető élekkel (lezárva).** A natív a json írása előtt visszavonja a klaszterél-proxykat (`lib/common/output.c:403`); a port kiírta a `__0:` proxykat, most előbb visszavonja őket. A natív fdp a `2717`-en minden formátumban 139-cel lép ki, így nincs referenciája.
-- **2-D `mode=sgd` (elfogadva, A1).** A port a macOS libm `hypot` függvényét a `lib/neatogen/sgd.c:223` helyen a `src/common/libm-hypot.ts` modellel modellezi. Az elrendezés továbbra is eltér a natívtól az `exp` (`sgd.c:216`) utolsó bitjében, a tesztelt gráfon legfeljebb 0,01 ponttal. A macOS `exp` modellje nincs tervben (#133, PR 119).
+- **2-D `mode=sgd` (elfogadva, A1).** A port a macOS libm `hypot` függvényét a `lib/neatogen/sgd.c:223` helyen a `src/common/libm-hypot.ts` modellel modellezi. Az elrendezés továbbra is eltér a natívtól az `exp` (`sgd.c:216`) utolsó bitjében, a tesztelt gráfon legfeljebb 0,01 ponttal. A macOS `exp` modellje nincs tervben (#133, PR 119). Ha egy tag két csúcsa egybeesik, az elrendezés NaN, ahogyan a natívé is ([#208](https://github.com/knowvah/dot-engine/issues/208); lásd: [A6b](#a6b-degenerate-nan-layout)).
 - **A gyökere előtt renderelt részgráf, fdp és osage esetén (lezárva).** A natív a tárolt attribútumértékeket írja ki (egy későbbi renderelés megtartja egy korábbi `_draw_`, `_ldraw_` és `xdotversion` értékét), az `inf` és `nan` értéket a C printf módján írja ki, és minden él spline-dobozát az oldalvágáshoz teszteli (`edge_in_box`, `lib/common/emit.c:2692`). A port most mindhármat teszi, és egyezik a natívval, kivéve egy klaszter határolódoboz-értékét az fdp saját sodródásánál (1.6e-11 a -3.3e-11 ellen). A natív fdp maga is változik a heap-címekkel (`lib/fdpgen/layout.c:466,501,637`), a `graphs-fdp` első renderelését is beleértve, ezért az összehasonlítás ezen összehasonlítások nélküli natívot használja. Mellékhatásként az `1581` svg-ként két üres `<g id="edgeN">` csoportot kap a címkézett önhurkokhoz, ahogy a natív is.
 
 ---

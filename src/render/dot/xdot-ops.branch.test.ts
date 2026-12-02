@@ -51,6 +51,12 @@ describe('xdotNum', () => {
 });
 
 describe('utf8Len', () => {
+  it('counts an escaped input byte as its one byte (ADR-0005)', () => {
+    expect(utf8Len('\uDC80')).toBe(1);
+    expect(utf8Len('\uDC80pg/jpe/jpeg')).toBe(12);
+    expect(utf8Len('\u0080')).toBe(2);
+  });
+
   it('counts a surrogate-pair character as 4 UTF-8 bytes', () => {
     // L160: c >= 0xd800 && c <= 0xdbff branch (emoji outside the BMP).
     expect(utf8Len('\u{1F600}')).toBe(4); // 😀

@@ -1,0 +1,5894 @@
+[
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 500,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "tree-graphs-directed-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 144,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25433,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7935,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25912,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7926,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25358,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 418,
+  "headDiffLines": 418,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7950,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 94,
+  "headDiffLines": 94,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25151,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7934,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 8,
+  "headDiffLines": 6,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25895,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7904,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25492,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7925,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": false,
+   "nativeOnlyCount": 3,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: no position for edge with label In_QuickStop ||\\nIn_ReadyToSwitchOn ||\\nIn_SwitchedOn ||\\nIn_OperationEnabled\\n\\nServo_Res_Disable = false;",
+    "Warning: no position for edge with label sig_Cmd_Init.isAvailable() || !Cmd_Enable\\nsig_Cmd_Init.get();\\nOut_SwitchOn = false;\\nOut_DisableVoltage = false;\\nOut_QuickStop = false;\\nOut_EnableOperation = false;",
+    "Warning: no position for edge with label !In_Malfunction\\nOut_ResetMalfunction = false;"
+   ],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 11989,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1367",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2513,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [],
+   "base": [],
+   "head": []
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 77483,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 1746,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25463,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 580,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 81818,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 1810,
+  "headDiffLines": 1802,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25430,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 580,
+  "headDiffLines": 580,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 77450,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 1746,
+  "headDiffLines": 1738,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25437,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 580,
+  "headDiffLines": 580,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 77927,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 54,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25462,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 24,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 79963,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 1746,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25440,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 580,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 78302,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 1810,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 25455,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 580,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0",
+    "Warning: blqck is not a known color."
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 43737,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 34,
+  "headDiffLines": 10,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "1472",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 11919,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 10,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of ASCII character 20. Falling back to 0"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 2,
+   "sideOnlyCount": 1,
+   "nativeOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 128. Falling back to width of space character",
+    "Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": [
+    "Warning: Warning: no value for width of non-ASCII character 194. Falling back to width of space character"
+   ]
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 445,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 500,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 144,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4743,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1299,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4712,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1300,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4712,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1298,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4726,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1297,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4690,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1318,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4501,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1328,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2499,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b34",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 775,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7099,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2775,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7158,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2794,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7178,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 98,
+  "headDiffLines": 84,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2789,
+  "baseEqual": false,
+  "headEqual": false,
+  "baseDiffLines": 38,
+  "headDiffLines": 34,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7064,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2768,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 7232,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2772,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 6934,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 2810,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 4,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 4861,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 14,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b56",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 1574,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 656,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 211,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 653,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 211,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 656,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 211,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 656,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 211,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 656,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 211,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 653,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 206,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 730,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "graphs-b60",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 211,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 482,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "share-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 144,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "neato",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "fdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "sfdp",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "twopi",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "circo",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 427,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "osage",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 139,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "xdot",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 482,
+  "baseEqual": false,
+  "headEqual": true,
+  "baseDiffLines": 2,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": false,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ },
+ {
+  "id": "windows-Latin1",
+  "status": "applicable",
+  "engine": "patchwork",
+  "format": "plain",
+  "native": "ok",
+  "base": "ok",
+  "head": "ok",
+  "lateTimers": [],
+  "nativeBytes": 144,
+  "baseEqual": true,
+  "headEqual": true,
+  "baseDiffLines": 0,
+  "headDiffLines": 0,
+  "lost": 0,
+  "lostSample": [],
+  "lostByContent": 0,
+  "baseEqualsHead": true,
+  "stderr": {
+   "native": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "base": [
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ],
+   "head": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?",
+    "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+   ]
+  },
+  "baseStderr": {
+   "equal": false,
+   "nativeOnlyCount": 1,
+   "sideOnlyCount": 0,
+   "nativeOnly": [
+    "Warning: Invalid 3-byte UTF8 found in input of graph G - treated as Latin-1. Perhaps \"-Gcharset=latin1\" is needed?"
+   ],
+   "sideOnly": []
+  },
+  "headStderr": {
+   "equal": true,
+   "nativeOnlyCount": 0,
+   "sideOnlyCount": 0,
+   "nativeOnly": [],
+   "sideOnly": []
+  }
+ }
+]

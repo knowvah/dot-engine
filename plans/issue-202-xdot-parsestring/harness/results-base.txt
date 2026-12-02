@@ -1,0 +1,23 @@
+SAME	c 7 -#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=cnt=1 err=0 c 7 -#ff0000
+DIFF	c 7 junk-#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=NULL
+SAME	c 7 -#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=cnt=1 err=0 c 7 -#ff0000
+DIFF	c 7 x\y-#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=NULL
+DIFF	c 7 abc F 1 -#ff0000 P 3 0 0 10 0 0 10	native=cnt=2 err=0 c 7 -#ff0000 P 3 0 0 10 0 0 10	port=NULL
+SAME	c 7 #ff0000 P 3 0 0 10 0 0 10	native=NULL	port=NULL
+SAME	c 7 #ff0000 P 3 0 0 10 0 0 10 F 1 -X	native=NULL	port=NULL
+DIFF	F 14 5 xx-Times c 7 -#000000 T 10 10 0 20 1 -a	native=cnt=3 err=0 F 14 5 -Times c 7 -#000000 T 10 10 0 20 1 -a	port=NULL
+DIFF	c 4294967303 -#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=NULL
+SAME	c 99999999999999999999 -#ff0000	native=NULL	port=NULL
+DIFF	c -4294967289 -#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=NULL
+SAME	c 2147483648 -#ff0000	native=NULL	port=NULL
+SAME	c 4294967296 -#ff0000	native=NULL	port=NULL
+SAME	c +7 -#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=cnt=1 err=0 c 7 -#ff0000
+DIFF	T 10 10 4294967295 20 1 -a	native=cnt=1 err=0 T 10 10 -1 20 1 -a	port=cnt=1 err=0 T 10 10 1 20 1 -a
+DIFF	T 10 10 4294967296 20 1 -a	native=cnt=1 err=0 T 10 10 0 20 1 -a	port=cnt=1 err=0 T 10 10 1 20 1 -a
+DIFF	T 10 10 2147483648 20 1 -a	native=cnt=1 err=0 T 10 10 -1 20 1 -a	port=cnt=1 err=0 T 10 10 1 20 1 -a
+SAME	T 10 10 -1 20 1 -a	native=cnt=1 err=0 T 10 10 -1 20 1 -a	port=cnt=1 err=0 T 10 10 -1 20 1 -a
+DIFF	T 10 10 99999999999999999999 20 1 -a	native=cnt=1 err=0 T 10 10 -1 20 1 -a	port=cnt=1 err=0 T 10 10 1 20 1 -a
+DIFF	T 10 10 -99999999999999999999 20 1 -a	native=cnt=1 err=0 T 10 10 0 20 1 -a	port=cnt=1 err=0 T 10 10 -1 20 1 -a
+DIFF	c 7 ÿ-#ff0000	native=cnt=1 err=0 c 7 -#ff0000	port=NULL
+SAME	E 1 2 3 4 c 7 x	native=cnt=1 err=1 E 1 2 3 4	port=cnt=1 err=1 E 1 2 3 4
+10/22 SAME

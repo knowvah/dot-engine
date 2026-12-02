@@ -1,21 +1,23 @@
 // SPDX-License-Identifier: EPL-2.0
 //
-// Corpus 2723 (upstream issue 2723). Native graphviz 16.1.1 neither segfaults
-// nor hangs on it: `dot -Tplain tests/2723.dot` exits 1 with a complete
-// drawing and, on stderr,
-//   Error: in routesplines, illegal values of prev 1 and next 1, line 375
+// Corpus 2723 (upstream issue 2723). Native graphviz neither segfaults nor
+// hangs on it: `dot tests/2723.dot` exits 1 and prints, on stderr,
+//   Error: in routesplines, illegal values of prev 1 and next 1, line 340
 //   Error: lost 415 407 edge
-// With 16.1.1's valid_rank in flat_reorder (issue #158) the port no longer
-// throws in flatLabelYpos either, and draws what native draws.
-// NATIVE_2723_PLAIN is native 16.1.1's stdout (`GVBINDIR=/tmp/ghl1611`),
-// captured by issue #158.
+// (graphviz 16.1.2, the carried oracle of ADR-0004; 16.1.1 printed `line
+// 375`, the `__LINE__` of its routespl.c). The port prints the same two
+// lines: its polygon builder reports the illegal prev/next where C calls
+// agerrorf (issue #229), and emit reports the edge left without a spline.
 //
-// The port's stderr has the `lost` line but not the `routesplines` one: its
-// polygon builder returns silently where C calls agerrorf (issue #229). The
-// whole stderr is therefore not pinned here; pin it when #229 lands.
+// The drawing: with 16.1.1's valid_rank in flat_reorder (issue #158) the port
+// no longer throws in flatLabelYpos, and draws what native 16.1.1 drew.
+// NATIVE_2723_PLAIN is native 16.1.1's stdout (`GVBINDIR=/tmp/ghl1611`),
+// captured by issue #158. Native 16.1.2 prints no drawing after a layout
+// error (issue #299), so the 16.1.1 drawing stays the pin for stdout.
 // @see https://gitlab.com/graphviz/graphviz/-/issues/2723
 // @see lib/dotgen/mincross.c:flat_reorder
-import { afterEach, describe, expect, test } from 'vitest';
+// @see lib/common/routespl.c:routesplines_
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { parse } from '../../parser/index.js';
 import { render } from '../../render/index.js';
 import { agseterrf } from '../../common/agerr.js';
@@ -113,19 +115,32 @@ edge 416 415 7 3.5579 4.1659 3.7697 4.3149 4.0748 4.5001 4.3766 4.5806 4.8544 4.
 stop
 `;
 
-/** The edge both native and the port give up, as each reports it at emit. */
-const NATIVE_LOST_EDGE = 'Error: lost 415 407 edge\n';
+/**
+ * Native 16.1.2's whole stderr (`dot tests/2723.dot`, carried oracle,
+ * `GVBINDIR=/tmp/ghl1612-carried`): the routing failure, then the edge both
+ * native and the port give up, as each reports it at emit.
+ */
+const NATIVE_2723_STDERR =
+  'Error: in routesplines, illegal values of prev 1 and next 1, line 340\n' +
+  'Error: lost 415 407 edge\n';
 
-describe('corpus 2723 (renders as native 16.1.1 does)', () => {
+describe('corpus 2723 (draws as native 16.1.1 did, reports as native 16.1.2 does)', () => {
   afterEach(() => {
     agseterrf(null);
+    vi.restoreAllMocks();
   });
 
-  test('-Tplain equals native, and the lost edge is reported', () => {
+  test('-Tplain equals native 16.1.1, and stderr equals native 16.1.2', () => {
     const pieces: string[] = [];
     agseterrf((m) => { pieces.push(m); });
+    // Nothing may bypass agerr either (printpath-style dumps, stray warnings).
+    const direct = [
+      vi.spyOn(console, 'error').mockImplementation(() => undefined),
+      vi.spyOn(console, 'warn').mockImplementation(() => undefined),
+    ];
     const out = render(parse(SRC_2723), 'plain', { engine: 'dot' });
     expect(out).toBe(NATIVE_2723_PLAIN);
-    expect(pieces.join('')).toContain(NATIVE_LOST_EDGE);
+    expect(pieces.join('')).toBe(NATIVE_2723_STDERR);
+    expect(direct.map((spy) => spy.mock.calls)).toEqual([[], []]);
   });
 });

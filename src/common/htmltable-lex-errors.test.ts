@@ -344,6 +344,7 @@ describe('fedBytes: the length C passes to XML_Parse', () => {
 
   it('counts UTF-8 bytes', () => {
     expect(fedBytes('\u00e9', true)).toBe(2);
+    expect(fedBytes('\uDC80', true)).toBe(1);
   });
 });
 

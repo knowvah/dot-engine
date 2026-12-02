@@ -1,0 +1,47 @@
+T4 ENTRY g=_cc_0 isroot=0 flip=0 cnt=1 ports=1 labels=0 et=10 rankdir=0
+T4 ENTRY node b rank=0 order=0 coord=(0,18) lw=27 rw=27 ht=36
+T4 ENTRY node a rank=0 order=1 coord=(72,18) lw=27 rw=27 ht=36
+T4 ENTRY e0 edge b->a type=1 tree_index=162 adjacent=1 label=0
+T4   tailport p=(0,18.320727825164795) theta=1.5707963267948966 defined=1 constrained=1 clip=0 dyna=0 side=4 order=0
+T4   headport p=(0,-18.320727825164795) theta=-1.5707963267948966 defined=1 constrained=1 clip=0 dyna=0 side=1 order=128
+T4 ENTRY e0 isfwdcopy=1
+T4 ENTRY edges[i] edge a->b type=0 tree_index=162 adjacent=1 label=0
+T4   tailport p=(0,-18.320727825164795) theta=-1.5707963267948966 defined=1 constrained=1 clip=0 dyna=0 side=1 order=128
+T4   headport p=(0,18.320727825164795) theta=1.5707963267948966 defined=1 constrained=1 clip=0 dyna=0 side=4 order=0
+T4 AUXATTR graph rank=
+T4 AFTER_POSITION node b rank=0 order=0 coord=(0,117) lw=18 rw=18 ht=54
+T4 AFTER_POSITION node a rank=1 order=0 coord=(0,27) lw=18 rw=18 ht=54
+T4 AFTER_POSITION bb=(-18,0,18,144) flip=1 rankdir=1 ranksep=36 nodesep=18
+T4 AUXEDGE edge b->a type=0 tree_index=0 adjacent=0 label=0
+T4   tailport p=(0,0) theta=-1 defined=0 constrained=0 clip=1 dyna=0 side=0 order=0
+T4   headport p=(0,0) theta=-1 defined=0 constrained=0 clip=1 dyna=0 side=0 order=0
+T4 AUXEDGE edge a->b type=0 tree_index=0 adjacent=0 label=0
+T4   tailport p=(-18.320727825164795,0) theta=-3.1415926535897931 defined=1 constrained=1 clip=0 dyna=0 side=8 order=64
+T4   headport p=(18.320727825164795,0) theta=0 defined=1 constrained=1 clip=0 dyna=0 side=2 order=192
+T4 AFTER_REPOSITION node b rank=0 order=0 coord=(0,72) lw=18 rw=18 ht=54
+T4 AFTER_REPOSITION node a rank=1 order=0 coord=(0,0) lw=18 rw=18 ht=54
+T4 AFTER_REPOSITION bb=(-18,0,18,144) flip=1 rankdir=1 ranksep=36 nodesep=18
+T4 S1 a->b boxn=3 start p=(19.320727825164795,72) theta=0 constrained=1 side=0 end p=(-19.320727825164795,0) theta=-3.1415926535897931 constrained=1 side=0
+T4 S1 box 0 (18.320727825164795,45,50,72)
+T4 S1 box 1 (-50,27,50,45)
+T4 S1 box 2 (-50,0,-18.320727825164795,27)
+T4 S1 b->a boxn=3 start p=(0,71) theta=0 constrained=0 side=0 end p=(0,1) theta=-3.1415926535897931 constrained=0 side=0
+T4 S1 box 0 (-50,45,50,72)
+T4 S1 box 1 (-50,27,50,45)
+T4 S1 box 2 (-50,0,50,27)
+T4 AFTER_SPLINES node b rank=0 order=0 coord=(0,72) lw=18 rw=18 ht=54
+T4 AFTER_SPLINES node a rank=1 order=0 coord=(0,0) lw=18 rw=18 ht=54
+T4 AFTER_SPLINES bb=(-26.241988705457306,-3.6764593832693282e-16,25.817079693252186,144) flip=1 rankdir=1 ranksep=36 nodesep=18
+T4 AUX_PRE_POST spl b->a k=0 sflag=0 eflag=1 sp=(0,0) ep=(0,27.037431887079379) n=4: (0,44.536001443862915) (0,42.566306747554336) (0,40.558199876684412) (0,38.538762182419482)
+T4 AUX_PRE_POST spl a->b k=0 sflag=1 eflag=0 sp=(19.320727825164795,72) ep=(0,0) n=10: (25.817079693252186,62.533939033906961) (24.942665622205194,56.998008647510048) (21.640052423447948,50.115350550645132) (18.320727825164795,45) (8.4442950885603647,29.779609784553706) (-8.4442950885603647,42.220390215446294) (-18.320727825164795,27) (-24.857243957168542,16.926694300268043) (-31.328955457259283,-1.4705837533077313e-15) (-19.320727825164795,0)
+T4 AFTER_POSTPROCESS node b rank=0 order=0 coord=(72,26.241988705457306) lw=27 rw=27 ht=36
+T4 AFTER_POSTPROCESS node a rank=1 order=0 coord=(144,26.241988705457306) lw=27 rw=27 ht=36
+T4 AFTER_POSTPROCESS bb=(0,0,144,52.059068398709492) flip=1 rankdir=1 ranksep=36 nodesep=18
+T4 AUX_POST spl b->a k=0 sflag=0 eflag=1 sp=(0,0) ep=(116.96256811292062,26.241988705457306) n=4: (99.463998556137085,26.241988705457306) (101.43369325244566,26.241988705457306) (103.44180012331559,26.241988705457306) (105.46123781758052,26.241988705457306)
+T4 AUX_POST spl a->b k=0 sflag=1 eflag=0 sp=(72,45.562716530622097) ep=(0,0) n=10: (81.466060966093039,52.059068398709492) (87.001991352489952,51.1846543276625) (93.884649449354868,47.882041128905257) (99,44.562716530622097) (114.22039021544629,34.686283794017669) (101.77960978455371,17.797693616896943) (117,7.9212608802925111) (127.07330569973196,1.3847447482887638) (144,-5.0869667518019774) (144,6.9212608802925111)
+T4 DEL (-72,-8.241988705457306) tn=b auxt=(72,26.241988705457306) flip=0
+T4 COPIED spl a->b k=0 sflag=1 eflag=0 sp=(0,37.320727825164795) ep=(-72,-8.241988705457306) n=10: (9.466060966093039,43.817079693252182) (15.001991352489952,42.942665622205197) (21.884649449354868,39.640052423447955) (27,36.320727825164795) (42.220390215446287,26.444295088560363) (29.779609784553713,9.5557049114396371) (45,-0.32072782516479492) (55.073305699731961,-6.8572439571685422) (72,-13.328955457259283) (72,-1.3207278251647949)
+T4 S1 c->d boxn=3 start p=(0,89) theta=0 constrained=0 side=0 end p=(0,19) theta=0 constrained=0 side=0
+T4 S1 box 0 (-59,72,59,90)
+T4 S1 box 1 (-59,36,59,72)
+T4 S1 box 2 (-59,18,59,36)

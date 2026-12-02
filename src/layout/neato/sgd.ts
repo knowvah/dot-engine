@@ -331,6 +331,10 @@ export function computeSchedule(
 /**
  * Apply one SGD sweep over all terms at step size `eta`.
  *
+ * As in C there is no zero test on `mag`: a term whose two nodes coincide
+ * gives `r = -inf` (for `d > 0`), `r * dx = -inf * 0 = nan`, and the nan
+ * reaches every node a later term joins to either of them (issue #208).
+ *
  * @see lib/neatogen/sgd.c:sgd (inner ij-loop)
  */
 export function sgdIteration(
@@ -345,7 +349,6 @@ export function sgdIteration(
     const dx = pos[2 * t.i] - pos[2 * t.j];
     const dy = pos[2 * t.i + 1] - pos[2 * t.j + 1];
     const mag = libmHypot(dx, dy);
-    if (mag === 0) continue;
     const r = (mu * (mag - t.d)) / (2 * mag);
     const rx = r * dx;
     const ry = r * dy;

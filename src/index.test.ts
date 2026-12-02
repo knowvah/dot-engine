@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: EPL-2.0
 import { describe, it, expect, vi } from 'vitest';
-import { renderSvg, tryRenderSvg, RenderError, ParseError, agseterrf } from './index.js';
+import {
+  renderSvg, tryRenderSvg, RenderError, ParseError, agseterrf, parse, render, encodeBytes,
+} from './index.js';
 
 const VALID = 'digraph { a -> b }';
 
@@ -81,5 +83,75 @@ describe('agseterrf (plantuml-ts 42)', () => {
     }
     expect(got.join('')).toBe(NATIVE_STDERR);
     expect(warn).not.toHaveBeenCalled();
+  });
+});
+
+// ── ADR-0005: byte input through the root entry ───────────────────────────────
+
+describe('parse(Uint8Array) and encodeBytes', () => {
+  const ascii = (s: string): number[] => Array.from(s, (c) => c.charCodeAt(0));
+  const utf8 = (s: string): Uint8Array => new TextEncoder().encode(s);
+  /** Index of `needle` in `hay`, or -1. */
+  const indexOfBytes = (hay: Uint8Array, needle: number[]): number => {
+    for (let i = 0; i + needle.length <= hay.length; i++) {
+      if (needle.every((b, k) => hay[i + k] === b)) return i;
+    }
+    return -1;
+  };
+
+  it('writes an input byte that is not valid UTF-8 back as that one byte', () => {
+    const src = new Uint8Array([...ascii('digraph { a [label="x'), 0x80, ...ascii('y"] }')]);
+    const out = encodeBytes(render(parse(src), 'dot', { engine: 'dot' }));
+    // 0x80 is an id byte to _agstrcanon, so native writes the value unquoted.
+    expect(indexOfBytes(out, [...ascii('label=x'), 0x80, ...ascii('y,')])).toBeGreaterThan(0);
+    expect(indexOfBytes(out, [0xef, 0xbf, 0xbd])).toBe(-1);
+  });
+
+  it('counts the byte once in the xdot text op', () => {
+    const src = new Uint8Array([...ascii('digraph { a [label="x'), 0x80, ...ascii('y"] }')]);
+    const out = encodeBytes(render(parse(src), 'xdot', { engine: 'dot' }));
+    expect(indexOfBytes(out, [...ascii(' 3 -x'), 0x80, ...ascii('y ')])).toBeGreaterThan(0);
+  });
+
+  it('renders a well-formed string and its UTF-8 bytes to the same svg', () => {
+    const text = 'digraph G { "é€" -> "😀" [label="ÿ"]; b [label="plain"] }';
+    const fromString = render(parse(text), 'svg', { engine: 'dot' });
+    expect(render(parse(utf8(text)), 'svg', { engine: 'dot' })).toBe(fromString);
+    expect(renderSvg(text, 'dot')).toBe(fromString);
+    expect(encodeBytes(fromString)).toEqual(utf8(fromString));
+  });
+
+  it('lays out a string holding an unpaired surrogate as it holds U+FFFD', () => {
+    const lone = 'digraph { a [label="x\uDC80y"] }';
+    const fffd = 'digraph { a [label="x�y"] }';
+    for (const format of ['dot', 'xdot', 'svg', 'plain'] as const) {
+      const out = render(parse(lone), format, { engine: 'dot' });
+      expect(utf8(out)).toEqual(utf8(render(parse(fffd), format, { engine: 'dot' })));
+    }
+    expect(utf8(renderSvg(lone, 'dot'))).toEqual(utf8(renderSvg(fffd, 'dot')));
+  });
+
+  it('counts an unpaired high surrogate as the three bytes it is written as (#343)', () => {
+    // Native, given `n` + EF BF BD as a node name, writes `T … 4 -n` + EF BF BD.
+    const out = render(parse('digraph { "n\uD800" }'), 'xdot', { engine: 'dot' });
+    expect(out).toContain(' 4 -n\uFFFD ');
+    expect(out).toBe(render(parse('digraph { "n\uFFFD" }'), 'xdot', { engine: 'dot' }));
+  });
+
+  it('writes an unpaired surrogate in a string as U+FFFD in json (#343)', () => {
+    const out = render(parse('digraph { a [label="x\uDC80y"] }'), 'json', { engine: 'dot' });
+    expect(out).toContain('"label": "x\uFFFDy"');
+    expect(out).toBe(render(parse('digraph { a [label="x\uFFFDy"] }'), 'json', { engine: 'dot' }));
+  });
+
+  it('throws ERR_INVALID_ARG_TYPE for anything else', () => {
+    let thrown: unknown;
+    try {
+      parse(42 as unknown as string);
+    } catch (e) {
+      thrown = e;
+    }
+    expect(thrown).toBeInstanceOf(TypeError);
+    expect((thrown as { code: string }).code).toBe('ERR_INVALID_ARG_TYPE');
   });
 });

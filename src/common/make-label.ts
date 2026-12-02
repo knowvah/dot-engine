@@ -19,7 +19,8 @@ import { Edge } from '../model/edge.js';
 import { Node } from '../model/node.js';
 import { nodeAttr, graphAttrInherited } from './attr-get.js';
 import { Graph } from '../model/graph.js';
-import { htmlEntityUTF8 } from './html-entities.js';
+import { htmlEntityUTF8, latin1ToUTF8, substituteEntities } from './html-entities.js';
+import { CHAR_LATIN1 } from './graph-init.js';
 import { usershapeDpi } from '../gvc/usershape.js';
 import { isHtmlValue, htmlValueContent } from './html-string.js';
 
@@ -249,9 +250,18 @@ export function makeAnyLabel(
   }
   // Plain path: resolve \G \N \E \T \H \L against the owning object
   // BEFORE measuring, as C does (labels.c:169, escBackslash=0; the
-  // formatting escapes \n \l \r are handled separately), then decode HTML
-  // entities (labels.c:174 htmlEntityUTF8, UTF-8 default branch).
-  const subst = obj !== undefined ? substObj(content, obj, false) : content;
-  const text = htmlEntityUTF8(subst);
+  // formatting escapes \n \l \r are handled separately), then convert to
+  // UTF-8 by the graph's charset (labels.c:170-177).
+  if (obj === undefined) return makePlainLabel(substituteEntities(content), font, measurer);
+  const text = charsetToUTF8(substObj(content, obj, false), rootOf(obj));
   return makePlainLabel(text, font, measurer);
+}
+
+/**
+ * make_label's `switch (rv->charset)`: latin1ToUTF8 for `charset=latin1`,
+ * htmlEntityUTF8 otherwise (`default: UTF8`, which Big-5 takes too).
+ * @see lib/common/labels.c:make_label (170-177)
+ */
+function charsetToUTF8(str: string, g: Graph): string {
+  return g.info.charset === CHAR_LATIN1 ? latin1ToUTF8(str) : htmlEntityUTF8(str, g);
 }

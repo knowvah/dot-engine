@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Egyéni renderelés xdot rajzolási műveletekkel
@@ -101,8 +101,9 @@ lefelé növekvő y-tengelyű felületre rajzolna, tükrözze az y koordináták
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-A műveletek festési sorrendben érkeznek: először a gráf háttere, majd a csúcsok,
-végül az élek.
+A műveletek festési sorrendben érkeznek: először a gráf háttere és felirata,
+majd minden klaszter kerete és felirata (egy klaszter a benne lévő klaszterek
+előtt), majd a csúcsok, végül az élek.
 
 ## Lefedettség
 
@@ -116,6 +117,11 @@ beleértve a következőket:
   csúcsattribútumokat is (`color`/`fillcolor`)
 - Élrajzolási műveletek (`unfilled_bezier` a splinehoz, valamint `pen_color` /
   `fill_color` / `filled_polygon` a nyílhegyhez)
+- Klaszterműveletek (a keret és a kitöltés minden megrajzolt klaszter `_draw_`
+  attribútumából, a felirata az `_ldraw_` attribútumból); azok a motorok,
+  amelyek nem rajzolnak meg egy klasztert (circo, twopi, valamint a neato minden
+  olyan klaszter esetén, amely nem közvetlenül a gyökérgráfban van), ahhoz egyet
+  sem adnak
 
 A `digraph { a [color=red]; a -> b }` gráfra a `_draw_`/`_hdraw_` geometriája és
 a színértékek pontosan megegyeznek a natív `dot -Txdot` kimenetével (csúcs-

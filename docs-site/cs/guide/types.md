@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Reference typů
@@ -288,8 +288,9 @@ interface Xdot {
 Zpracovaný výsledek jednoho toku atributů xdot: dekódovaná posloupnost
 kreslicích operací plus bitová maska příznaků stavu zpracování. `getDrawOps`
 vrací jen zploštělé `XdotOp[]` napříč všemi kreslicími atributy grafu, v pořadí
-kreslení (graf → uzel → hrana) — úplnou tabulku druhů operací a příklad s
-canvasem viz [Vlastní vykreslování pomocí xdot](/cs/guide/xdot-drawops).
+kreslení (graf → clustery, vnější před vnitřními → uzly → hrany) — úplnou
+tabulku druhů operací a příklad s canvasem viz [Vlastní vykreslování pomocí
+xdot](/cs/guide/xdot-drawops).
 
 ### `XdotOp`
 

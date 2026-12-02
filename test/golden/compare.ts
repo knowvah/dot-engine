@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { normalizeSvg } from './normalize.js';
 import type { NormalizedNode } from './normalize.js';
+import { extractNumbers, numDelta } from './compare-numeric.js';
 
 // ---------------------------------------------------------------------------
 // Tolerance tables
@@ -57,16 +58,9 @@ function parseNumber(s: string): number | null {
 // Path-data and points comparison helpers
 // ---------------------------------------------------------------------------
 
-function extractNumbers(s: string): number[] {
-  const nums: number[] = [];
-  const re = /[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(s)) !== null) {
-    const n = parseFloat(m[0]);
-    if (!isNaN(n)) nums.push(n);
-  }
-  return nums;
-}
+// extractNumbers and numDelta come from compare-numeric.ts, shared with
+// compare-xdot.ts and compare-json.ts: `inf` / `nan` tokens are read, and a
+// non-finite value is compared exactly (#201).
 
 function extractPathCommands(d: string): string[] {
   return (d.match(/[MmZzLlHhVvCcSsQqTtAa]/g) ?? []);
@@ -158,7 +152,7 @@ function compareNodes(
         const an = parseNumber(av);
         const en = parseNumber(ev);
         if (an !== null && en !== null) {
-          const delta = Math.abs(an - en);
+          const delta = numDelta(an, en);
           if (delta > tolerance) {
             diffs.push({ path: attrPath, actual: av, expected: ev, delta, tolerance });
           }
@@ -182,7 +176,7 @@ function compareNodes(
           continue;
         }
         for (let i = 0; i < actualNums.length; i++) {
-          const delta = Math.abs(actualNums[i] - expectedNums[i]);
+          const delta = numDelta(actualNums[i], expectedNums[i]);
           if (delta > tolerance) {
             diffs.push({
               path: `${attrPath}[${i}]`,
@@ -204,7 +198,7 @@ function compareNodes(
           continue;
         }
         for (let i = 0; i < actualNums.length; i++) {
-          const delta = Math.abs(actualNums[i] - expectedNums[i]);
+          const delta = numDelta(actualNums[i], expectedNums[i]);
           if (delta > tolerance) {
             diffs.push({
               path: `${attrPath}[${i}]`,
@@ -242,7 +236,7 @@ function compareNodes(
             continue;
           }
           for (let j = 0; j < at.params.length; j++) {
-            const delta = Math.abs(at.params[j] - et.params[j]);
+            const delta = numDelta(at.params[j], et.params[j]);
             if (delta > tolerance) {
               diffs.push({
                 path: `${attrPath}[${i}].param[${j}]`,

@@ -1,0 +1,30 @@
+# Gate 6 on the head (T1 233c2356 against base 90033a69), 2026-11-30
+# 233c2356: pre-squash T1 commit, reachable only from the local tag
+# issue-204/pre-squash; same production lines as the squashed mission commit.
+# bundles: esbuild src/index.ts --bundle --format=esm (base from git archive)
+1 reach-ids (40 ids, dot, 5 formats): jobs 200: identical 200, diffs 0, capped 0
+2 c100 (dot; svg, xdot):              jobs 2: identical 2, diffs 0, capped 0
+3 c400 (dot; svg, xdot):              jobs 2: identical 2, diffs 0, capped 0
+4 retained.mts head: c100 nodesWithPar=0 linkedSlackNodes=0 retainedByLayout=8.4
+                     c400 nodesWithPar=0 linkedSlackNodes=0 retainedByLayout=42.9
+                     c800 nodesWithPar=0 linkedSlackNodes=0 retainedByLayout=88.9
+# Gate 5 (smoke list, 49 ids, 8 engines, 5 formats):
+#   jobs 1960: identical 1960, diffs 0, capped 0
+# uptime 1-minute load before each run: 11.46 (gate 5), 11.09 (gate 6).
+# No native run: head output equals base output on every job.
+#
+# Re-run after the code review's fixes (comments, JSDoc and tests changed in
+# src/; working tree against base 90033a69), 2026-11-30. Bundles as above.
+1 reach-ids (40 ids, dot, 5 formats): jobs 200: identical 200, diffs 0, capped 0
+2 c100 (dot; svg, xdot):              jobs 2: identical 2, diffs 0, capped 0
+3 c400 (dot; svg, xdot):              jobs 2: identical 2, diffs 0, capped 0
+4 retained.mts head (extended probe):
+    c100 nodesWithPar=0 linkedSlackNodes=0 lnrnWithPar=0 chainedSlackNodes=0 retainedByLayout=8.4
+    c400 nodesWithPar=0 linkedSlackNodes=0 lnrnWithPar=0 chainedSlackNodes=0 retainedByLayout=42.9
+    c800 nodesWithPar=0 linkedSlackNodes=0 lnrnWithPar=0 chainedSlackNodes=0 retainedByLayout=90.1
+# Gate 5 (smoke list, 49 ids, 8 engines, 5 formats; the list is the
+# maintainer's untracked ~/git/knowvah/dot-engine/.claude/queue-smoke-ids.txt,
+# read in place):
+#   jobs 1960: identical 1960, diffs 0, capped 0
+# uptime 1-minute load before each run: 10.39 (gate 5), 10.79 (gate 6).
+# No native run: head output equals base output on every job.

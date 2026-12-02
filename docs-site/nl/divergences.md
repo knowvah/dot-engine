@@ -41,7 +41,7 @@ hieronder) is
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 De tooling voegt die samen bij het genereren van het rapport: `PARITY-dot.md` scheidt
 **geaccepteerde afwijkingen** van de **gevolgde** backlog, en de regels-gate haalt zijn
-toelatingslijst eruit. De proza-secties hieronder lichten elke vermelding toe (A1 is actueel; A2, A3 en A8 zijn gesloten en
+toelatingslijst eruit. De proza-secties hieronder lichten elke vermelding toe (A1 is actueel; A2, A3, A6b en A8 zijn gesloten en
 bewaard als geschiedenis; A10 is actueel als acceptatie van een port-fout in de registers per engine). Twee
 CI-tests voorkomen dat deze lijst ongemerkt veroudert: `accepted-divergences.test.ts` dwingt af dat elke
 geaccepteerde graaf nog steeds afwijkt, en `registry-staleness.test.ts` faalt wanneer een vermelding in een
@@ -240,13 +240,11 @@ afzonderlijk toegeschreven ten opzichte van graphviz 16.1.2: het injectietesthar
 (`test/corpus/attribute-divergence.ts`) voert de pre-routerings-`ND_pos` van het native
 orakel in de port in en vergelijkt opnieuw, en elk huidig afwijkend id is
 `drift-exonerated` (routering en uitvoer van de port reproduceren het orakel exact zodra
-de solverdrift is weggenomen), op sfdp `2556`, fdp `2717` (een [openstaande 16.1.2-portering](#pending-16-1-2-ports)),
+de solverdrift is weggenomen), op fdp `2717` (een [openstaande 16.1.2-portering](#pending-16-1-2-ports)),
 fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): zeven van zijn subgrafen delen één naam, dus het harnas kan
 hun boxen niet plaatsen) en sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)) na. De zes fdp-rijen `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1` en `2769_2` luiden `drift-exonerated`, maar
-zijn het deterministische defect [#224](https://github.com/knowvah/dot-engine/issues/224); ze worden niet onder A1 geaccepteerd. Twee zijn afzonderlijk geaccepteerde
-restgevallen per id: de host-libm-`pow`-drift van sfdp `241_0` (opnieuw gediagnosticeerd door T28; de injectierij luidt sinds `12dddc48` `drift-exonerated`), en de
-NaN-lay-out van sfdp `2556`. fdp `241_0` slaagt sinds
+zijn het deterministische defect [#224](https://github.com/knowvah/dot-engine/issues/224); ze worden niet onder A1 geaccepteerd. Eén is een afzonderlijk geaccepteerd restgeval per id: de host-libm-`pow`-drift van sfdp `241_0` (opnieuw gediagnosticeerd door T28; de injectierij luidt sinds `12dddc48` `drift-exonerated`). De NaN-lay-out van sfdp `2556` was een tweede; die komt sinds [#208](https://github.com/knowvah/dot-engine/issues/208) overeen met native en de acceptatie ervan is ingetrokken ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` slaagt sinds
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` (zie de fdp-alinea
 onder A9). fdp `2471` en sfdp `2371` hielden na injectie eerder
 afwijkende posities van edge-labels (`lp`), dat wil zeggen dat de xlabel-plaatser een
@@ -732,7 +730,7 @@ vergelijkingspagina (render naast elkaar + bewijsrecord).
 
 ### A6. Overloop van het canvas bij `unsigned int` bij gedegenereerde invoer {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Getroffen:** sfdp `2556` (een NaN-lay-out; zie de vermelding voor het enginespoor). `1314`
+**Getroffen:** geen. sfdp `2556` (een NaN-lay-out) komt sinds [#208](https://github.com/knowvah/dot-engine/issues/208) overeen met native; zie [A6b](#a6b-degenerate-nan-layout). `1314`
 — een van een fuzzer afgeleide invoer (`fontsize="991836031967s8"`) waarvan de absurde
 lettergrootte de tekening opblaast tot ~2.75e11 pt — is bij graphviz 16.1 **conformant** en
 de acceptatie ervan is ingetrokken: de port vernauwt de paginagrootte nu zoals de
@@ -755,27 +753,43 @@ de overloop verhelpt (bijv. door het veld te verbreden of de grootte te begrenze
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Gedegenereerde NaN-lay-out (`sfdp`, pathologische `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Gedegenereerde NaN-lay-out (`sfdp`, pathologische `repulsiveforce`) — GESLOTEN {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Getroffen:** `2556` — `repulsiveforce=100` (⇒ de afstotende kracht gebruikt
-`pow(dist, 101)`), wat de veer-elektrische solver in **beide engines op NaN** laat uitkomen.
-Het native orakel zelf geeft overal `nan` als knoop-/kantposities uit en een
-gedegenereerde bounding box.
+**Status (2026-11-30): gesloten.** `2556` komt sinds
+[#208](https://github.com/knowvah/dot-engine/issues/208) in `plain`, `plain-ext`,
+`dot`, `xdot`, `svg` en `json` overeen met native, en de acceptatie ervan is
+ingetrokken. De sectie blijft bewaard als historische documentatie.
 
-**Wat er gebeurt.** Als elke coördinaat NaN is, serialiseren de twee implementaties
-de rommel verschillend: (1) de graaf-bb / achtergrondpolygoon — C rondt `NaN`
-af naar `int`, wat op arm64 rommel ter grootte van `INT_MIN` oplevert (`bb="0,0,-4.295e+09,
--4.295e+09"`); de port houdt `0`. (2) Kanttekenbewerkingen — de emit-pass van native
-onderdrukt de `_draw_`/`_hdraw_` van een NaN-spline (en geeft alleen de `pos` uit),
-terwijl de port ze met NaN-controlepunten uitgeeft. Knooptekeningen komen overeen (beide
-onderdrukken ze). Aan beide kanten bestaat geen echte lay-out.
+**Klasse.** `repulsiveforce=100` (⇒ de afstotende kracht gebruikt `pow(dist, 101)`)
+laat de veer-elektrische solver in **beide engines op NaN** uitkomen. Het native
+orakel zelf geeft overal `nan` als knoop- en kantposities uit en een
+gedegenereerde bounding box. Wat verschilde, was alleen hoe elke kant die lay-out
+uitschreef.
 
-**Waarom we het niet najagen.** De port reproduceert al dezelfde NaN-uitbarsting als
-native — de correctie die dat mogelijk maakte is echt (zie hieronder); wat overblijft is alleen
-hoe elk de NaN-rommel serialiseert. Het repliceren van het ongedefinieerde gedrag van C bij `(int)NaN`
-en zijn onderdrukking van NaN-splinetekeningen is geen betekenisvolle lay-outgetrouwheid bij een invoer
-waarvan de lay-out in beide engines gedegenereerd is. Heroverweeg als upstream
-`repulsiveforce` begrenst of NaN-posities opschoont.
+**Mechanisme.** Deze sectie zei vroeger dat C `NaN` afrondt naar `int`. Dat was
+onjuist. `compute_bb` begint zijn box bij `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) en laat die groeien met
+`fmin` / `fmax` (`expandbp` en `expandbbf`, `lib/common/geomprocs.h:45-66`), die
+de andere operand teruggeven wanneer er één NaN is. Geen enkele knoopbox en geen
+enkel splinepunt komt in de box, dus die behoudt zijn beginwaarden, en de
+verschuiving met de linkeronderhoek geeft `bb="0,0,-4.295e+09,-4.295e+09"`. De
+port begon bij ±Infinity, liet de box groeien met `Math.min` / `Math.max` (die NaN
+teruggeven) en viel terug op een nulbox.
+
+**Gesloten ([#208](https://github.com/knowvah/dot-engine/issues/208)).** De twee
+kopieën van `compute_bb` in de port gebruiken de beginwaarden van C en `fmin` /
+`fmax`, en vergelijken voor labels zoals `addLabelBB` dat doet
+(`src/common/compute-bb.ts`); `plain` drukt `nan`, `inf` en `-0` af zoals `%.5g`
+van C dat doet (`lib/common/output.c:71`). De kanttekenbewerkingen die deze sectie
+ook noemde, verschilden niet meer toen #208 begon: `xdot` verschilde alleen in
+`bb` en de achtergrondpolygoon. Dezelfde wijziging geeft de NaN-lay-out van native
+voor neato `mode=sgd` wanneer de twee knopen van een term samenvallen
+(`lib/neatogen/sgd.c:223-225` heeft geen nultest; de port sloeg de term vroeger
+over).
+Eén verschil bij zo'n lay-out staat nog open en is niet geaccepteerd: wanneer elk
+punt van een edge met label NaN is, breekt native af in `polylineMidpoint`
+(`lib/common/splines.c:1224`) en geeft de port uitvoer terug
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Portcorrecties die dit bereikbaar maakten (niet weggejaagd — echte bugs).** Daarvoor
 kon de port de gedegenereerde toestand niet eens bereiken: (1) `armPow`
@@ -1485,7 +1499,7 @@ Elk punt zegt wat native doet en wat de port doet.
 
 - **Lange strings in `xdot`- en `dot`-uitvoer (gesloten).** Native breekt een waarde tussen aanhalingstekens af met een afsluitende backslash na 128 kolommen, of na de `linelength` van de hoofdgraaf als die 0 of minstens 60 is (`lib/cgraph/write.c:160-195,670-677`). De port breekt `_draw_`-familiestrings nu op dezelfde manier af, byte-gelijk aan native.
 - **fdp `json` en `json0` met randen naar clusters (gesloten).** Native maakt de clusterrand-proxy's ongedaan voordat json wordt geschreven (`lib/common/output.c:403`); de port drukte de `__0:`-proxy's af en maakt ze nu eerst ongedaan. Native fdp eindigt met 139 op `2717` in elk formaat, dus er is geen referentie.
-- **2-D `mode=sgd` (geaccepteerd, A1).** De port modelleert macOS' libm `hypot` op `lib/neatogen/sgd.c:223` met `src/common/libm-hypot.ts`. De layout wijkt nog steeds van native af in het laatste bit van `exp` (`sgd.c:216`), met maximaal 0,01 punt op de geteste graaf. Een macOS-model van `exp` is niet gepland (#133, PR 119).
+- **2-D `mode=sgd` (geaccepteerd, A1).** De port modelleert macOS' libm `hypot` op `lib/neatogen/sgd.c:223` met `src/common/libm-hypot.ts`. De layout wijkt nog steeds van native af in het laatste bit van `exp` (`sgd.c:216`), met maximaal 0,01 punt op de geteste graaf. Een macOS-model van `exp` is niet gepland (#133, PR 119). Wanneer de twee knopen van een term samenvallen, is de lay-out NaN, net als die van native ([#208](https://github.com/knowvah/dot-engine/issues/208); zie [A6b](#a6b-degenerate-nan-layout)).
 - **Een subgraaf gerenderd vóór zijn wortel, bij fdp en osage (gesloten).** Native drukt opgeslagen attribuutwaarden af (een latere render behoudt `_draw_`, `_ldraw_` en `xdotversion` van een eerdere), drukt `inf` en `nan` af zoals de printf van C en test de splinebox van elke rand tegen de paginaclip (`edge_in_box`, `lib/common/emit.c:2692`). De port doet nu alle drie en evenaart native, behalve één bounding-boxwaarde van een cluster bij fdp's eigen drift (1.6e-11 tegen -3.3e-11). Native fdp varieert zelf met heapadressen (`lib/fdpgen/layout.c:466,501,637`), ook bij de eerste render van `graphs-fdp`, dus de vergelijking gebruikt native zonder die vergelijkingen. Als neveneffect krijgt `1581` als svg twee lege `<g id="edgeN">`-groepen voor gelabelde zelflussen, zoals native.
 
 ---

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { approxEqPt, evalBezier, updateBbBz } from './splines-geom.js';
 import { newSpline, clipAndInstall } from './splines-clip.js';
 import { routeSplines } from './splines-routespl.js';
@@ -208,16 +208,29 @@ describe('clipAndInstall', () => {
 // ---------------------------------------------------------------------------
 
 describe('routeSplines', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('AC6: returns null when the single box is degenerate (ll > ur)', () => {
-    // A degenerate box (ll.x > ur.x) signals hard failure in checkPath
+    // A degenerate box (ll.x > ur.x) signals hard failure in checkPath, which
+    // reports it and dumps the path. @see lib/common/routespl.c:checkpath
     const pp: Path = {
       start: makePort(),
       end: makePort(),
       boxes: [{ ll: { x: 10, y: 0 }, ur: { x: 5, y: 10 } }],
       nbox: 1,
-      data: null,
+      data: { tail: { name: 'a' }, head: { name: 'b' }, info: { edge_type: 0 } },
     };
+    const err = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const result = routeSplines(pp);
     expect(result).toBeNull();
+    expect(err.mock.calls.map((call) => String(call[0]))).toEqual([
+      'Error: in checkpath, box 0 has LL coord > UR coord',
+      '1 boxes:',
+      '0 (10, 0), (5, 10)',
+      'start port: (0, 0), tangent angle: 0, not constrained',
+      'end port: (0, 0), tangent angle: 0, not constrained',
+    ]);
   });
 });

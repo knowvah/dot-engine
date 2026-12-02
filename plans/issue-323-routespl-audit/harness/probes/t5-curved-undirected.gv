@@ -1,0 +1,1 @@
+graph { splines=curved; a -- b; b -- c; c -- a; a -- b }

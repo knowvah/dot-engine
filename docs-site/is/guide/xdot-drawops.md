@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Eigin teiknun með xdot-teikniaðgerðum
@@ -100,7 +100,9 @@ neðst til vinstri). Snúðu y-hnitum við áður en teiknað er á flöt þar s
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Aðgerðir berast í teikniröð: fyrst bakgrunnur grafsins, síðan hnútar, síðan leggir.
+Aðgerðir berast í teikniröð: fyrst bakgrunnur og merkimiði grafsins, síðan
+rammi og merkimiði hvers klasa (klasi á undan klösunum innan í honum), síðan
+hnútar, síðan leggir.
 
 ## Umfang
 
@@ -112,6 +114,10 @@ Aðgerðir berast í teikniröð: fyrst bakgrunnur grafsins, síðan hnútar, s�
   `color`/`fillcolor`-eigindi hnúta
 - Teikniaðgerðir leggja (`unfilled_bezier` fyrir splínuna, auk `pen_color` /
   `fill_color` / `filled_polygon` fyrir örvarhausinn)
+- Klasaaðgerðir (ramminn og fyllingin úr `_draw_` hvers teiknaðs klasa,
+  merkimiði hans úr `_ldraw_`); uppsetningarvélar sem teikna ekki klasa (circo,
+  twopi og neato fyrir hvern klasa sem er ekki beint í rótargrafinu) leggja ekki
+  til neinar fyrir hann
 
 Fyrir `digraph { a [color=red]; a -> b }` samsvara `_draw_`/`_hdraw_`-rúmfræðin
 og litagildin nákvæmlega úttaki upprunalega `dot -Txdot` (sporbaugur hnúts,

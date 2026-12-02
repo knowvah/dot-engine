@@ -1,0 +1,13 @@
+digraph {
+	graph [bb="0,0,54,108",
+		splines=curved
+	];
+	node [label="\N"];
+	a	[height=0.5,
+		pos="27,90",
+		width=0.75];
+	b	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	a -> b	[pos="e,27,36.413 27,71.831 27,64.554 27,55.976 27,47.832"];
+}

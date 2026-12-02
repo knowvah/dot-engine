@@ -1,0 +1,58 @@
+# retained.mts on the head (T1 233c2356, 2026-11-30, load ~8). 233c2356 is the
+# pre-squash T1 commit, reachable only from the local tag issue-204/pre-squash;
+# its three clears in position-aux.ts are the ones in the squashed mission
+# commit (the code review changed comments and tests only).
+# Heap figures are MiB (bytes / 2^20).
+# prefixes from plans/issue-145-2475-heap/harness/prefix.sh, GV_TESTS=~/git/graphviz-16.1.2/tests
+file=c100.dot nodes=928 clusters=100
+heap parse=35.2 layout=43.7 retainedByLayout=8.4
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0
+file=c400.dot nodes=8020 clusters=400
+heap parse=47.9 layout=90.8 retainedByLayout=42.9
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0
+file=c800.dot nodes=17502 clusters=800
+heap parse=66.2 layout=155.1 retainedByLayout=88.9
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0
+# (c800 on the base, measured in the same session: results-base.txt.)
+# position's own net growth on c400 (post-GC heapUsed at a temporary marker just
+# before createAuxEdges and just after removeAuxEdges in dotPosition; renderSvg
+# through tsx, node --expose-gc; marker removed, `git diff --stat src` empty).
+# Each tree measured from a `git archive` copy under $TMPDIR, warm tsx cache.
+# The marker and its driver are kept as position-growth-marker.py and
+# position-growth.mts (saved by the code review from the T2 session's copies):
+#   python3 position-growth-marker.py <tree-copy>
+#   node --expose-gc --import tsx position-growth.mts <tree-copy> $TMPDIR/i204/c400.dot
+# Figures are MiB (bytes / 2^20; the driver printed "MB" in the T2 session):
+#   base 90033a69: before=80.2  after=92.0  net +11.8
+#   head 233c2356: before=80.3  after=77.4  net  -2.9
+# First (cold-cache) runs read 1.2 higher at both markers on either tree
+# (base 81.4 -> 93.2, head 81.5 -> 78.6); the net is the same.
+# Issue #204 measured 79.4 -> 99.5 MB on its base (before #145's fix) and
+# native 20.9 -> 21.1 MB (the issue's units, not re-derived here). SVG:
+# 4,401,795 bytes on both trees.
+#
+# Code-review re-run on the head (2026-11-30, load 5 to 6, node v26.3.1, tsx
+# 4.23.1; production lines as T1, comments and tests changed), with the
+# extended probe (unit, lnrnWithPar, chainedSlackNodes; see results-base.txt):
+file=c100.dot nodes=928 clusters=100
+heap parse=35.4 layout=43.8 retainedByLayout=8.4 unit=MiB
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0 lnrnWithPar=0 chainedSlackNodes=0
+file=c400.dot nodes=8020 clusters=400
+heap parse=48.1 layout=91.0 retainedByLayout=42.9 unit=MiB
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0 lnrnWithPar=0 chainedSlackNodes=0
+file=c800.dot nodes=17502 clusters=800
+heap parse=66.2 layout=156.3 retainedByLayout=90.1 unit=MiB
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0 lnrnWithPar=0 chainedSlackNodes=0
+# Spread over repeated runs (retainedByLayout): c100 8.4, 8.4, 8.4; c400 42.9,
+# 42.9; c800 90.1, 90.1, 90.1, 88.9 (the T2 run read 88.9). c800 reads one of
+# two values 1.2 apart on either tree (base 121.9 or 120.7), so its base - head
+# difference is 30.6 to 33.0; c100 (1.7) and c400 (14.6) repeat exactly.
+# Position's net growth, re-run with the saved marker and driver on the T2
+# session's marked copies: base 81.6 -> 93.5 (+11.9); head 81.7 -> 78.8 (-2.9)
+# and 80.6 -> 77.8 (-2.8).

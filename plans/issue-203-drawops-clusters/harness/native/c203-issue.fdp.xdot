@@ -1,0 +1,17 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 52 70 52 70 0 ",
+		bb="0,0,70,52",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph cluster_1 {
+		graph [_draw_="c 7 -#000000 p 4 0 0 0 52 70 52 70 0 ",
+			bb="-3.9968e-15,0,70,52"
+		];
+		1	[_draw_="c 7 -#000000 e 35 26 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 35 21.8 0 7 1 -1 ",
+			height=0.5,
+			pos="35,26",
+			width=0.75];
+	}
+}

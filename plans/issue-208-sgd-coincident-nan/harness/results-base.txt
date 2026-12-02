@@ -1,0 +1,18 @@
+repro neato plain DIFF 4
+repro neato plain-ext DIFF 4
+repro neato dot DIFF 4
+repro neato xdot DIFF 16
+repro neato svg DIFF 23
+repro neato json DIFF
+probe-apart neato plain SAME
+probe-apart neato plain-ext SAME
+probe-apart neato dot SAME
+probe-apart neato xdot SAME
+probe-apart neato svg SAME
+probe-apart neato json SAME
+2556 sfdp plain DIFF 45
+2556 sfdp plain-ext DIFF 45
+2556 sfdp dot DIFF 1
+2556 sfdp xdot DIFF 2
+2556 sfdp svg DIFF 3
+2556 sfdp json DIFF

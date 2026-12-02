@@ -1,0 +1,56 @@
+cnt=1 err=0 c 7 -#ff0000
+cnt=1 err=0 c 7 -#ff0000
+cnt=1 err=0 c 7 -#ff0000
+cnt=1 err=0 c 7 -#ff0000
+cnt=2 err=0 c 7 -#ff0000 P 3 0 0 10 0 0 10
+NULL
+NULL
+cnt=3 err=0 F 14 5 -Times c 7 -#000000 T 10 10 0 20 1 -a
+cnt=1 err=0 c 7 -#ff0000
+NULL
+cnt=1 err=0 c 7 -#ff0000
+NULL
+NULL
+cnt=1 err=0 c 7 -#ff0000
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 0 20 1 -a
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 0 20 1 -a
+cnt=1 err=0 c 7 -#ff0000
+cnt=1 err=1 E 1 2 3 4
+NULL
+NULL
+NULL
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 0 20 1 -a
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 0 20 1 -a
+cnt=1 err=0 T 10 10 0 20 1 -a
+cnt=1 err=0 T 10 10 1 20 1 -a
+NULL
+NULL
+cnt=1 err=0 c 7 -#ff0000
+NULL
+cnt=1 err=0 c 7 -#ff0000
+NULL
+NULL
+NULL
+cnt=1 err=1 c 3 -b-c
+cnt=1 err=0 T 10 10 1 20 1 -a
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 1 20 1 -a
+NULL
+NULL
+NULL
+cnt=2 err=0 c 3 -b-c P 3 0 0 10 0 0 10
+cnt=1 err=0 c 7 -#ff0000
+cnt=1 err=0 T 10 10 -1 20 1 -a
+NULL
+cnt=1 err=0 T 10 10 0 20 1 -a
+cnt=1 err=0 T 10 10 -1 20 1 -a
+cnt=1 err=0 T 10 10 -1 20 1 -a
+NULL
+cnt=1 err=0 P 2 0 0 1 1
+cnt=1 err=0 P 2 0 0 1 1

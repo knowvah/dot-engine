@@ -284,9 +284,9 @@ interface Xdot {
 
 Parsed result of one xdot attribute stream: the decoded draw-op array plus a
 parse-status flags bitmask. `getDrawOps` returns just the flattened `XdotOp[]`
-across every draw attribute on the graph, in paint order (graph → node →
-edge) — see [Custom rendering with xdot draw-ops](/guide/xdot-drawops) for
-the full op-kind table and canvas example.
+across every draw attribute on the graph, in paint order (graph → clusters,
+outer before inner → nodes → edges) — see [Custom rendering with xdot
+draw-ops](/guide/xdot-drawops) for the full op-kind table and canvas example.
 
 ### `XdotOp`
 

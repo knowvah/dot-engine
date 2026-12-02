@@ -51,3 +51,19 @@ export const LOOP_TRIES = 15;
 
 /** Fudge for box overlap checks on 32-bit. @see lib/common/routespl.c:FUDGE */
 export const ROUTESPL_FUDGE = 0.0001;
+
+/**
+ * C's `__LINE__` in the forward-loop `illegal values of prev %d and next %d,
+ * line %d` error of routesplines_. It is the oracle's source line, so it is
+ * graphviz 16.1.2's (ADR-0004) and moves whenever the oracle's routespl.c
+ * gains or loses a line above it (16.1.1 printed 375).
+ * @see lib/common/routespl.c:routesplines_ (line 340)
+ */
+export const ROUTESPL_ILLEGAL_FWD_LINE = 340;
+
+/**
+ * C's `__LINE__` in the reverse-loop `illegal values` error; as
+ * ROUTESPL_ILLEGAL_FWD_LINE (16.1.1 printed 409).
+ * @see lib/common/routespl.c:routesplines_ (line 374)
+ */
+export const ROUTESPL_ILLEGAL_REV_LINE = 374;

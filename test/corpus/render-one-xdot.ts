@@ -16,25 +16,14 @@
 // Node-only dev/test infra — never imported by src/index.ts.
 
 import { readFileSync } from 'node:fs';
-import { parse, render } from '../../src/index.js';
+import { encodeBytes, parse, render } from '../../src/index.js';
 import type { OutputFormat, RenderOptions } from '../../src/render/public.js';
 import type { EngineName } from '../../src/gvc/context.js';
 
-/**
- * Decode a corpus input file the way native dot reads it — identical to
- * render-one.ts (decodeDotInput). dot scans raw bytes with a default UTF-8
- * charset and, on invalid UTF-8, falls back to Latin-1 per label
- * (lib/common/utils.c:1218/1249 latin1ToUTF8). Reading every file as UTF-8
- * mangles the Latin-1 corpus inputs (b56, b60, Latin1) into U+FFFD before the
- * parser sees them. Decode strict UTF-8, else Latin-1.
- */
-function decodeDotInput(buf: Buffer): string {
-  try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(buf);
-  } catch {
-    return buf.toString('latin1');
-  }
-}
+// The input goes to `parse` as the file's bytes, as native dot reads it, and
+// the output is written with `encodeBytes`, so a byte that is not valid UTF-8
+// comes back out as that byte (ADR-0005). For valid UTF-8 this is what
+// decoding the file and writing the string as UTF-8 gave before.
 
 const inputPath = process.argv[2];
 const engine = (process.argv[3] ?? 'dot') as EngineName;
@@ -45,10 +34,10 @@ if (!inputPath) {
 }
 
 try {
-  const g = parse(decodeDotInput(readFileSync(inputPath)));
+  const g = parse(readFileSync(inputPath));
   const opts: RenderOptions = { engine };
   const xdot = render(g, 'xdot' as OutputFormat, opts);
-  process.stdout.write(xdot);
+  process.stdout.write(encodeBytes(xdot));
 } catch (err) {
   // Emit the thrown error on a sentinel line so the walker can distinguish it
   // from incidental warnings the port writes to stderr during rendering.

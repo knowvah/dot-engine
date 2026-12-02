@@ -1,0 +1,1 @@
+digraph { {rank=same; b; a} a:s -> b:n; c -> d }

@@ -41,7 +41,7 @@ C 소스가 곧 명세이며, 목록에 없는 차이는 수용된 동작이 아
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)입니다.
 도구가 보고서를 만들 때 이 파일을 결합합니다. `PARITY-dot.md`는 **수용된 차이**와
 **추적 중인** 백로그를 나누고, 규칙 게이트는 허용 목록을 여기서 가져옵니다.
-아래 본문 섹션이 각 항목을 설명합니다(A1은 현재 유효하며, A2·A3·A8은 종결되어
+아래 본문 섹션이 각 항목을 설명합니다(A1은 현재 유효하며, A2·A3·A6b·A8은 종결되어
 이력으로 남겨 두었고, A10은 엔진별 레지스트리의 포팅 오류 수용으로서 현재 유효합니다). 두 CI 테스트가
 이 목록이 모르는 사이에 낡지 않도록 지킵니다. `accepted-divergences.test.ts`는 수용된 모든 그래프가
 여전히 어긋나는지 검사하고, `registry-staleness.test.ts`는 엔진별 레지스트리의 항목이 커밋된 조사 행과
@@ -206,14 +206,14 @@ PRISM 풀이에서 나온 명목상 같은 세 x 값의 마지막 ULP 순서에 
 
 첫 조사 때와 달리 933개 항목 전체의 어긋난 행은 모두 graphviz 16.1.2 기준으로 개별
 귀속되었습니다. 주입 도구(`test/corpus/attribute-divergence.ts`)가 네이티브 오라클의
-라우팅 이전 `ND_pos`를 포팅에 넣고 다시 비교하며, 현재 어긋난 모든 id는 sfdp `2556`, fdp `2717`([보류 중인 16.1.2 포팅](#pending-16-1-2-ports)),
+라우팅 이전 `ND_pos`를 포팅에 넣고 다시 비교하며, 현재 어긋난 모든 id는 fdp `2717`([보류 중인 16.1.2 포팅](#pending-16-1-2-ports)),
 fdp `1436`([#211](https://github.com/knowvah/dot-engine/issues/211): 서브그래프 일곱 개가 이름이 같아 도구가 상자를 배치할 수 없음),
 sfdp `graphs-clustlabel`([#315](https://github.com/knowvah/dot-engine/issues/315))을 제외하고
 `drift-exonerated`(솔버 드리프트를 제거하면 포팅의 라우팅과 출력이 오라클을 정확히
 재현함)입니다. fdp의 여섯 행 `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1`, `2769_2`는 `drift-exonerated`로 표시되지만
-결정적 결함 [#224](https://github.com/knowvah/dot-engine/issues/224)이며, A1에서 수용하지 않습니다. 두 건은 별도로 수용된 id별 잔여분으로, sfdp `241_0`의 호스트 libm `pow`
-드리프트(T28이 재진단; `12dddc48` 이후 주입 행은 `drift-exonerated`)와 sfdp `2556`의 NaN 레이아웃입니다. fdp `241_0`은
+결정적 결함 [#224](https://github.com/knowvah/dot-engine/issues/224)이며, A1에서 수용하지 않습니다. 한 건은 별도로 수용된 id별 잔여분으로, sfdp `241_0`의 호스트 libm `pow`
+드리프트(T28이 재진단; `12dddc48` 이후 주입 행은 `drift-exonerated`)입니다. sfdp `2556`의 NaN 레이아웃은 두 번째 건이었으며, [#208](https://github.com/knowvah/dot-engine/issues/208) 이후 네이티브와 일치하고 그 수용은 퇴출되었습니다([A6b](#a6b-degenerate-nan-layout)). fdp `241_0`은
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` 이후 통과합니다(A9의 fdp 문단 참고). fdp `2471`과 sfdp `2371`은 이전에는 주입 후에도 엣지 레이블 위치(`lp`)가 달라져, xlabel 배치기가 다른 후보를 골랐습니다. `2471`은 포팅의 `dotneato_closest`가 clang의 융합된 de Casteljau 계산 및 DIST2와 같은 방식으로 반올림하게 되자 해소되었습니다. 그전에는 엣지 레이블 앵커가 1~2 ULP 달라져 배치기의 엄격한 포함 검사가 뒤집혔습니다. `2371`은 포팅의 R-트리가 C처럼 사각형을 값으로 복사하게 되자 해소되었습니다. `2471`의 네이티브 fdp 레이아웃은 실행마다 달라지므로 해당 행은 한 번의 실행을 기록한 것입니다. (sfdp `42`는
 A1 드리프트이며 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md) 참고.) 아래 클래스 수용은 면책된 집합을 공식화하며, 최신 집계는
 엔진별 대시보드
@@ -633,7 +633,7 @@ Latin-1 코드 포인트의 문자(`Ã`, `©`)로 표시합니다.
 
 ### A6. 퇴화 입력에서 `unsigned int` 캔버스 오버플로 {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**영향받는 대상:** sfdp `2556`(NaN 레이아웃. 엔진 트랙 항목 참고). `1314` — 터무니없는 폰트 크기(`fontsize="991836031967s8"`)가
+**영향받는 대상:** 없음. sfdp `2556`(NaN 레이아웃)은 [#208](https://github.com/knowvah/dot-engine/issues/208) 이후 네이티브와 일치합니다. [A6b](#a6b-degenerate-nan-layout) 참고. `1314` — 터무니없는 폰트 크기(`fontsize="991836031967s8"`)가
 그림을 약 2.75e11 pt로 부풀리는, 퍼저에서 만들어진 입력으로, graphviz 16.1에서
 **conformant**이며 수용은 퇴출되었습니다. 포팅이 이제 네이티브 `ROUND` 변환과 같은 방식으로
 페이지 크기를 좁히고(`47f3165d`) `setup_page` 순서로 페이지 클립을 구성합니다(`da6c4a53`).
@@ -653,24 +653,36 @@ Latin-1 코드 포인트의 문자(`Ã`, `©`)로 표시합니다.
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. 퇴화된 NaN 레이아웃(`sfdp`, 병적인 `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. 퇴화된 NaN 레이아웃(`sfdp`, 병적인 `repulsiveforce`) — 종결 {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**영향받는 대상:** `2556` — `repulsiveforce=100`(⇒ 반발력이 `pow(dist, 101)`을 사용)은
-스프링-전기 솔버를 **두 엔진 모두에서 NaN**으로 몰아갑니다. 네이티브 오라클 자체가
-모든 노드/에지 위치를 `nan`으로, 경계 상자를 퇴화된 값으로 내보냅니다.
+**상태(2026-11-30): 종결.** `2556`은
+[#208](https://github.com/knowvah/dot-engine/issues/208) 이후 `plain`, `plain-ext`,
+`dot`, `xdot`, `svg`, `json`에서 네이티브와 일치하며, 그 수용은 퇴출되었습니다. 이
+섹션은 이력 문서로 남겨 둡니다.
 
-**무슨 일이 일어나는가.** 모든 좌표가 NaN이면 두 구현은 그 쓰레기 값을 다르게 직렬화합니다.
-(1) 그래프 bb / 배경 다각형 — C는 `NaN`을 `int`로 반올림하는데, arm64에서는 `INT_MIN`
-규모의 쓰레기 값이 나옵니다(`bb="0,0,-4.295e+09,
--4.295e+09"`). 포팅은 `0`을 유지합니다. (2) 에지 그리기 연산 — 네이티브의 출력 단계는
-NaN 스플라인의 `_draw_`/`_hdraw_`를 억제하고(`pos`만 내보냄), 포팅은 NaN 제어점으로 이를
-내보냅니다. 노드 그리기는 일치합니다(둘 다 억제). 어느 쪽에도 실제 레이아웃은 없습니다.
+**클래스.** `repulsiveforce=100`(⇒ 반발력이 `pow(dist, 101)`을 사용)은 스프링-전기
+솔버를 **두 엔진 모두에서 NaN**으로 몰아갑니다. 네이티브 오라클 자체가 모든 노드
+및 에지 위치를 `nan`으로, 경계 상자를 퇴화된 값으로 내보냅니다. 달랐던 것은 각 쪽
+이 그 레이아웃을 어떻게 써 내느냐뿐이었습니다.
 
-**쫓지 않는 이유.** 포팅은 이미 네이티브와 *같은* NaN 폭주를 재현합니다 — 거기에 이르게 한
-수정은 진짜입니다(아래 참고). 남은 것은 각자 NaN 쓰레기 값을 어떻게 직렬화하느냐뿐입니다.
-C의 `(int)NaN` 미정의 동작과 NaN 스플라인 그리기 억제를 복제하는 것은, 양쪽 엔진 모두에서
-레이아웃이 퇴화된 입력에 대해 의미 있는 레이아웃 충실도가 아닙니다. 업스트림이
-`repulsiveforce`를 제한하거나 NaN 위치를 정리하면 다시 검토하십시오.
+**메커니즘.** 이 섹션은 예전에 C가 `NaN`을 `int`로 반올림한다고 적었습니다. 그것은
+틀렸습니다. `compute_bb`는 상자를 `{INT_MAX, INT_MAX}` / `{-INT_MAX, -INT_MAX}`에
+서 시작하고(`lib/common/utils.c:596-597`) `fmin` / `fmax`로 키우는데(`expandbp`와
+`expandbbf`, `lib/common/geomprocs.h:45-66`), 이 둘은 한쪽이 NaN이면 다른 피연산자
+를 반환합니다. 노드 상자도 스플라인 점도 상자에 들어오지 않으므로 상자는 시작값을
+유지하고, 왼쪽 아래 모서리만큼 이동하면 `bb="0,0,-4.295e+09,-4.295e+09"`가 됩니다.
+포팅은 ±Infinity에서 시작하여 `Math.min` / `Math.max`(NaN을 반환함)로 상자를 키웠
+고, 0 상자로 대체했습니다.
+
+**종결([#208](https://github.com/knowvah/dot-engine/issues/208)).** 포팅의
+`compute_bb` 사본 두 개는 C의 시작값과 `fmin` / `fmax`를 사용하고, 레이블에 대해서
+는 `addLabelBB`처럼 비교합니다(`src/common/compute-bb.ts`). `plain`은 `nan`, `inf`,
+`-0`을 C의 `%.5g`처럼 출력합니다(`lib/common/output.c:71`). 이 섹션이 함께 나열했
+던 에지 그리기 연산은 #208이 시작될 때 이미 달라지지 않았습니다. `xdot`이 달랐던
+곳은 `bb`와 배경 다각형뿐입니다. 같은 변경으로, 한 항의 두 노드가 일치할 때 neato
+`mode=sgd`에서 네이티브의 NaN 레이아웃이 나옵니다(`lib/neatogen/sgd.c:223-225`에는
+0 검사가 없으며, 포팅은 예전에 그 항을 건너뛰었습니다).
+이런 레이아웃에서 한 가지 차이는 아직 열려 있으며 수용되지 않았습니다. 레이블이 있는 에지의 모든 점이 NaN이면 네이티브는 `polylineMidpoint` (`lib/common/splines.c:1224`)에서 중단(abort)되고 포트는 출력을 반환합니다([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **이를 도달 가능하게 만든 포팅 수정(쫓아낸 것이 아니라 진짜 버그).** 이전에는 포팅이
 퇴화 상태에 도달조차 할 수 없었습니다. (1) `armPow`(`src/common/arm-pow.ts`)는 빠른 경로가
@@ -1288,7 +1300,7 @@ neato와 sfdp는 모든 모드에서 C의 `MAXDIM`(10)으로 제한된 `dim` 차
 
 - **`xdot`과 `dot` 출력의 긴 문자열(종결).** 네이티브는 따옴표로 묶은 값을 128열에서, 또는 루트 그래프의 `linelength`가 0이거나 60 이상이면 그 열에서 끝의 역슬래시로 줄바꿈합니다(`lib/cgraph/write.c:160-195,670-677`). 포트도 이제 `_draw_` 계열 문자열을 같은 방식으로 줄바꿈하며, 네이티브와 바이트 단위로 같습니다.
 - **클러스터로 가는 에지가 있는 fdp `json`과 `json0`(종결).** 네이티브는 json을 쓰기 전에 클러스터 에지 프록시를 되돌립니다(`lib/common/output.c:403`). 포트는 `__0:` 프록시를 출력했으나 이제 먼저 되돌립니다. 네이티브 fdp는 `2717`에서 모든 형식에서 종료 코드 139로 끝나므로 참조가 없습니다.
-- **2차원 `mode=sgd`(허용, A1).** 포트는 `lib/neatogen/sgd.c:223`의 macOS libm `hypot`을 `src/common/libm-hypot.ts`로 모델링합니다. 레이아웃은 `exp`(`sgd.c:216`)의 마지막 비트에서 여전히 네이티브와 다르며, 시험한 그래프에서 그 차이는 최대 0.01포인트입니다. macOS `exp` 모델은 계획하고 있지 않습니다(#133, PR 119).
+- **2차원 `mode=sgd`(허용, A1).** 포트는 `lib/neatogen/sgd.c:223`의 macOS libm `hypot`을 `src/common/libm-hypot.ts`로 모델링합니다. 레이아웃은 `exp`(`sgd.c:216`)의 마지막 비트에서 여전히 네이티브와 다르며, 시험한 그래프에서 그 차이는 최대 0.01포인트입니다. macOS `exp` 모델은 계획하고 있지 않습니다(#133, PR 119). 한 항의 두 노드가 일치하면 레이아웃은 네이티브와 마찬가지로 NaN이 됩니다([#208](https://github.com/knowvah/dot-engine/issues/208), [A6b](#a6b-degenerate-nan-layout) 참조).
 - **루트보다 먼저 렌더링된 서브그래프, fdp와 osage(종결).** 네이티브는 저장된 속성 값을 출력하고(이후 렌더링은 이전 렌더링의 `_draw_`, `_ldraw_`, `xdotversion`을 유지합니다), `inf`와 `nan`을 C의 printf처럼 출력하며, 각 에지의 스플라인 상자를 페이지 클립과 대조합니다(`edge_in_box`, `lib/common/emit.c:2692`). 포트는 이제 세 가지를 모두 수행하여, fdp 자체 드리프트에서 나온 클러스터 경계 상자 값 하나(1.6e-11 대 -3.3e-11)를 제외하면 네이티브와 같습니다. 네이티브 fdp 자체가 힙 주소에 따라 달라지며(`lib/fdpgen/layout.c:466,501,637`) `graphs-fdp`의 첫 렌더링도 마찬가지이므로, 비교에는 그 비교들을 제거한 네이티브를 사용합니다. 부수 효과로 `1581`의 svg에는 레이블이 있는 자기 루프용 빈 `<g id="edgeN">` 그룹 두 개가 추가되어 네이티브와 같아집니다.
 
 ---

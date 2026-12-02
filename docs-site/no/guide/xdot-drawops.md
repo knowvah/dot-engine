@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Egen rendering med xdot-tegneoperasjoner
@@ -101,8 +101,9 @@ med y nedover:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operasjonene kommer i tegnerekkefølge: først grafbakgrunnen, deretter nodene og
-til slutt kantene.
+Operasjonene kommer i tegnerekkefølge: først grafbakgrunnen og grafetiketten,
+deretter rammen og etiketten til hver klynge (en klynge før klyngene inni den),
+deretter nodene og til slutt kantene.
 
 ## Dekning
 
@@ -116,6 +117,10 @@ inkludert:
   nodeattributter som `color`/`fillcolor`
 - Kanttegneoperasjoner (`unfilled_bezier` for splinen, pluss `pen_color` /
   `fill_color` / `filled_polygon` for pilspissen)
+- Klyngeoperasjoner (rammen og fyllet fra `_draw_` til hver tegnet klynge,
+  etiketten dens fra `_ldraw_`); motorer som ikke tegner en klynge (circo, twopi
+  og neato for enhver klynge som ikke ligger direkte i rotgrafen), bidrar ikke
+  med noen for den
 
 For `digraph { a [color=red]; a -> b }` samsvarer geometrien i
 `_draw_`/`_hdraw_` og fargeverdiene nøyaktig med innebygd `dot -Txdot`

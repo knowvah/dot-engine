@@ -1,0 +1,1 @@
+digraph { splines=polyline; a -> b; a -> b; a -> b; b -> c; c -> a }

@@ -60,7 +60,6 @@
       "Bash(command -v:*)",
       "Bash(~/.claude/hooks/quality-gate.sh:*)",
       "Read(./**)",
-      "Write(./**)",
       "Edit(./**)",
       "WebFetch",
       "mcp__serena__list_dir",
@@ -116,7 +115,29 @@
       "Bash(XDG_CACHE_HOME=:*)",
       "Bash(ORACLE_CACHE=:*)",
       "Bash(ENGINE_ORACLE_CACHE=:*)",
-      "Bash(GVBINDIR=:*)"
+      "Bash(GVBINDIR=:*)",
+      "Bash(~/git/graphviz-16.1.1/build/cmd/dot/dot:*)",
+      "Bash(caffeinate:*)",
+      "Bash(gh issue comment:*)",
+      "Bash(gh issue create:*)",
+      "Bash(shasum:*)",
+      "Bash(git archive:*)",
+      "Bash(glab mr view:*)",
+      "Bash(glab mr list:*)",
+      "Bash(glab issue list:*)",
+      "Bash(glab issue view:*)",
+      "Bash(glab issue create -R sseely/graphviz:*)",
+      "Bash(git -C /Users/scottseely/git/sseely/:*)",
+      "Bash(git -C /Users/scottseely/git/knowvah/dot-engine -c commit.gpgsign=false commit:*)",
+      "Bash(git am:*)",
+      "Bash(git format-patch:*)",
+      "Bash(bash test/corpus/build-carried-oracle.sh:*)",
+      "Bash(sh test/corpus/gen-headless-gvbindir.sh:*)",
+      "Bash(/Users/scottseely/git/sseely/graphviz-carried/build/cmd/dot/dot:*)",
+      "Bash(/Users/scottseely/git/graphviz-16.1.1/build/cmd/dot/dot:*)",
+      "Bash(gh issue close:*)",
+      "Bash(gh label list:*)",
+      "Bash(jq:*)"
     ],
     "deny": [
       "Bash(git push:*)",
@@ -126,7 +147,11 @@
       "Bash(npm publish:*)",
       "Bash(git rebase:*)",
       "Bash(git commit --no-verify:*)",
-      "Bash(git reset --hard:*)"
+      "Bash(git reset --hard:*)",
+      "Bash(glab mr create:*)",
+      "Bash(glab mr merge:*)",
+      "Bash(glab api:*)",
+      "Bash(glab issue create -R graphviz/graphviz:*)"
     ]
   },
   "hooks": {

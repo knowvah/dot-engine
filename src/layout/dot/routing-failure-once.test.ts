@@ -11,10 +11,19 @@
  * record-port edge routed by the side-port router.
  *
  * Expected counts and lost-edge sets are native stderr (`dot -Tsvg`) for the
- * same inputs. The first four cases are graphviz 16.1.0 values
- * (GVBINDIR=/tmp/ghl; #278 tracks the fourth, which takes another path under
- * 16.1.1). The side-port case is the carried 16.1.1 oracle's
- * (GVBINDIR=/tmp/ghl1611-carried), captured 2026-11-21.
+ * same inputs. The first three cases are graphviz 16.1.0 values
+ * (GVBINDIR=/tmp/ghl). The labeled flat edge case is the carried 16.1.2
+ * oracle's (GVBINDIR=/tmp/ghl1612-carried), captured 2026-11-26 (#278): its
+ * fixture is re-reduced from tests/2796.dot under predicate (a) of
+ * plans/issue-323-routespl-audit/decisions.md AD-7 (native and port each
+ * report one failure and the same single lost edge, native prints no
+ * `trouble in init_rank`, and the port loses the edge at makeFlatLabeledEdge's
+ * pn == 0 return); native stderr is
+ * plans/issue-323-routespl-audit/harness/native/c278-reduced-1612.err. The
+ * side-port case is the carried 16.1.1 oracle's
+ * (GVBINDIR=/tmp/ghl1611-carried), captured 2026-11-21. The carried 16.1.2
+ * oracle gives the same counts and lost edges for all five (checked
+ * 2026-11-26).
  *
  * @see lib/dotgen/dotsplines.c:dot_splines_ (one make_regular_edge per group)
  * @see lib/dotgen/dotsplines.c:make_regular_edge (pn == 0 return)
@@ -62,7 +71,7 @@ const CASES: Case[] = [
       'utf8',
     ),
     failures: 1,
-    lost: ['39 43'],
+    lost: ['18 25'],
   },
   {
     name: 'lost side-port edge (routeFaithfulSidePort)',

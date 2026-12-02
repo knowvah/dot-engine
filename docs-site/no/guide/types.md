@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Typereferanse
@@ -287,11 +287,11 @@ interface Xdot {
 ```
 
 Parset resultat av én xdot-attributtstrøm: den dekodede tabellen med
-tegneoperasjoner pluss en bitmaske med parse-statusflagg. `getDrawOps` returnerer
-bare den flatede `XdotOp[]` på tvers av hver tegneattributt i grafen, i
-tegnerekkefølge (graf → node → kant) — se
-[Egen rendering med xdot](/no/guide/xdot-drawops) for den fullstendige tabellen
-over operasjonstyper og et canvas-eksempel.
+tegneoperasjoner pluss en bitmaske med parse-statusflagg. `getDrawOps`
+returnerer bare den flatede `XdotOp[]` på tvers av hver tegneattributt i grafen,
+i tegnerekkefølge (graf → klynger, ytre før indre → noder → kanter) — se [Egen
+rendering med xdot](/no/guide/xdot-drawops) for den fullstendige tabellen over
+operasjonstyper og et canvas-eksempel.
 
 ### `XdotOp`
 

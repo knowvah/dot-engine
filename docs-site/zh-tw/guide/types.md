@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # 型別參考
@@ -223,7 +223,7 @@ interface Xdot {
 }
 ```
 
-一個 xdot 屬性串流的剖析結果：解碼後的繪製操作陣列，加上剖析狀態旗標位元遮罩。`getDrawOps` 只回傳橫跨圖上每個繪製屬性、依繪製順序（圖 → 節點 → 邊）攤平後的 `XdotOp[]`——完整的操作種類表與 canvas 範例，請見[以 xdot 繪製操作自訂轉譯](/zh-tw/guide/xdot-drawops)。
+一個 xdot 屬性串流的剖析結果：解碼後的繪製操作陣列，加上剖析狀態旗標位元遮罩。`getDrawOps` 只回傳橫跨圖上每個繪製屬性、依繪製順序（圖 → 叢集，外層先於內層 → 節點 → 邊）攤平後的 `XdotOp[]`——完整的操作種類表與 canvas 範例，請見[以 xdot 繪製操作自訂轉譯](/zh-tw/guide/xdot-drawops)。
 
 ### `XdotOp`
 

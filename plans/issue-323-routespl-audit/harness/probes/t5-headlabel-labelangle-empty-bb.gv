@@ -1,0 +1,1 @@
+digraph { edge [labelangle=""]; a -> b [headlabel=h]; b -> c; c -> a }

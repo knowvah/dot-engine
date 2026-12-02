@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0
 import { describe, it, expect } from 'vitest';
-import { printfFixed, printfSig } from './printf-round.js';
+import { printfFixed, printfGSpecial, printfSig } from './printf-round.js';
 
 // ---------------------------------------------------------------------------
 // Proven divergence cases (from .agent-notes/circo-edge-tail-rca.md and
@@ -93,6 +93,28 @@ describe('printf-round — non-finite inputs print as C printf does', () => {
     [NaN, 5, 'nan'],
   ])('printfSig(%f, %i) => %s', (v, sig, expected) => {
     expect(printfSig(v, sig)).toBe(expected);
+  });
+});
+
+describe('printfGSpecial — %g of a zero or a non-finite double', () => {
+  // Checked natively (macOS libc): printf("%.5g") of -0.0, 0.0, nan, -nan,
+  // inf, -inf prints -0, 0, nan, nan, inf, -inf (issue #208). There is no row
+  // for -nan: JS has one NaN value, so `-NaN` would only repeat the nan row.
+  // @see lib/common/output.c:printdouble
+  it.each<[number, string]>([
+    [0, '0'],
+    [-0, '-0'],
+    [NaN, 'nan'],
+    [Infinity, 'inf'],
+    [-Infinity, '-inf'],
+  ])('printfGSpecial(%f) => %s', (v, expected) => {
+    expect(printfGSpecial(v)).toBe(expected);
+  });
+
+  // Every other value has digits, which the caller rounds and prints.
+  it.each<[number]>([[1.5], [-2], [Number.MIN_VALUE]])('throws for the finite non-zero %f', (v) => {
+    expect(() => printfGSpecial(v)).toThrow(RangeError);
+    expect(() => printfGSpecial(v)).toThrow(`printfGSpecial: ${v} has digits to format`);
   });
 });
 

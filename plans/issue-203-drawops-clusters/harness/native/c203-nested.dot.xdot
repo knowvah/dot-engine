@@ -1,0 +1,65 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 243.2 238 243.2 238 0 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 119 8.2 0 10.11 1 -G ",
+		bb="0,0,238,243.2",
+		label=G,
+		lheight=0.23,
+		lp="119,12.4",
+		lwidth=0.14,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph s {
+		subgraph cluster_a {
+			graph [_draw_="c 7 -#000000 p 4 8 32.8 8 150.4 158 150.4 158 32.8 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 83 133.8 0 10.11 1 -A ",
+				bb="8,32.8,158,150.4",
+				label=A,
+				lheight=0.23,
+				lp="83,138",
+				lwidth=0.14
+			];
+			subgraph cluster_b {
+				graph [_draw_="c 7 -#000000 p 4 16 40.8 16 117.6 86 117.6 86 40.8 ",
+					_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 51 101 0 10.11 1 -A ",
+					bb="16,40.8,86,117.6",
+					lheight=0.23,
+					lp="51,105.2",
+					lwidth=0.14
+				];
+				b	[_draw_="c 7 -#000000 e 51 66.8 27 18 ",
+					_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 51 62.6 0 7 1 -b ",
+					height=0.5,
+					pos="51,66.8",
+					width=0.75];
+			}
+			a	[_draw_="c 7 -#000000 e 123 66.8 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 123 62.6 0 6.21 1 -a ",
+				height=0.5,
+				pos="123,66.8",
+				width=0.75];
+		}
+	}
+	subgraph cluster_c {
+		graph [_draw_="c 7 -#000000 p 4 160 158.4 160 235.2 230 235.2 230 158.4 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 195 218.6 0 10.11 1 -G ",
+			bb="160,158.4,230,235.2",
+			lheight=0.23,
+			lp="195,222.8",
+			lwidth=0.14
+		];
+		c	[_draw_="c 7 -#000000 e 195 184.4 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 195 180.2 0 6.21 1 -c ",
+			height=0.5,
+			pos="195,184.4",
+			width=0.75];
+	}
+	x	[_draw_="c 7 -#000000 e 123 184.4 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 123 180.2 0 7 1 -x ",
+		height=0.5,
+		pos="123,184.4",
+		width=0.75];
+	x -> a	[_draw_="c 7 -#000000 B 4 123 166.34 123 147.9 123 118.2 123 96.22 ",
+		_hdraw_="S 5 -solid c 7 -#000000 C 7 -#000000 P 3 126.5 96.44 123 86.44 119.5 96.44 ",
+		pos="e,123,84.927 123,166.34 123,147.9 123,118.2 123,96.223"];
+}

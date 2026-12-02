@@ -41,7 +41,7 @@ níže), je
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Nástroje jej připojují při tvorbě reportu: `PARITY-dot.md` odděluje **akceptované
 odchylky** od **sledovaného** backlogu a brána pravidel z něj čerpá svůj seznam
-povolených. Textové sekce níže vysvětlují každý záznam (A1 je živá; A2, A3 a A8 jsou
+povolených. Textové sekce níže vysvětlují každý záznam (A1 je živá; A2, A3, A6b a A8 jsou
 uzavřeny a ponechány jako historie; A10 je živá jako akceptace chyby portace
 v registrech jednotlivých modulů). Dva testy v CI brání tomu, aby tento seznam
 nepozorovaně zetlel: `accepted-divergences.test.ts` vynucuje, že každý akceptovaný
@@ -227,8 +227,7 @@ Na rozdíl od prvního průchodu je každý rozcházející se řádek univerza 
 (`test/corpus/attribute-divergence.ts`) vkládá `ND_pos` nativního orákula před
 vedením hran do portace a znovu porovnává, a každé aktuální rozcházející se id je
 `drift-exonerated` (vedení a emise portace přesně reprodukují orákulum, jakmile se
-drift řešiče odstraní), kromě sfdp `2556`, fdp `2717` ([čekající port pro 16.1.2](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): sedm jeho podgrafů sdílí jeden název, takže harness nedokáže přiřadit jejich rámečky) a sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Šest řádků fdp `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` a `2769_2` zní `drift-exonerated`, ale jde o deterministickou vadu [#224](https://github.com/knowvah/dot-engine/issues/224); podle A1 se neakceptují. Dva jsou samostatně akceptované zbytky po
-jednotlivých id: drift `pow` z libm hostitele u sfdp `241_0` (znovu diagnostikovaný v T28; jeho injekční řádek zní `drift-exonerated` od `12dddc48`) a layout s NaN u sfdp `2556`. fdp `241_0`
+drift řešiče odstraní), kromě fdp `2717` ([čekající port pro 16.1.2](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): sedm jeho podgrafů sdílí jeden název, takže harness nedokáže přiřadit jejich rámečky) a sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Šest řádků fdp `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` a `2769_2` zní `drift-exonerated`, ale jde o deterministickou vadu [#224](https://github.com/knowvah/dot-engine/issues/224); podle A1 se neakceptují. Jeden je samostatně akceptovaný zbytek po jednotlivém id: drift `pow` z libm hostitele u sfdp `241_0` (znovu diagnostikovaný v T28; jeho injekční řádek zní `drift-exonerated` od `12dddc48`). Layout s NaN u sfdp `2556` byl druhým z nich; od [#208](https://github.com/knowvah/dot-engine/issues/208) se shoduje s nativním a jeho akceptace je vyřazena ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0`
 projde od `fix(T9): start swapped cdt faces at the new diagonal as gts does` (viz odstavec o fdp v A9). fdp `2471` a sfdp `2371` si dříve po vstřiknutí ponechávaly odlišné pozice
 popisků hran (`lp`), tj. umísťovač xlabel vybíral jiného kandidáta. `2471` se vyřešil,
 jakmile `dotneato_closest` v portaci začal zaokrouhlovat jako fúzované vyhodnocení de
@@ -709,7 +708,7 @@ stránka srovnání [`1367`](https://github.com/knowvah/dot-engine/blob/main/pla
 
 ### A6. Přetečení plátna `unsigned int` u degenerovaného vstupu {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Dotčeno:** sfdp `2556` (rozvržení NaN; viz záznam stopy modulu). `1314` — vstup
+**Dotčeno:** žádné. sfdp `2556` (rozvržení NaN) se od [#208](https://github.com/knowvah/dot-engine/issues/208) shoduje s nativním; viz [A6b](#a6b-degenerate-nan-layout). `1314` — vstup
 odvozený fuzzerem (`fontsize="991836031967s8"`), jehož absurdní velikost písma
 nafoukne výkres na ~2.75e11 pt — je s graphviz 16.1 **conformant** a jeho
 akceptace je vyřazena: portace nyní zužuje velikost stránky tak, jako nativní
@@ -731,27 +730,40 @@ tomu, pokud upstream přetečení opraví (např. rozšíří pole nebo velikost
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Degenerované rozvržení s NaN (`sfdp`, patologické `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Degenerované rozvržení s NaN (`sfdp`, patologické `repulsiveforce`) — UZAVŘENO {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Dotčeno:** `2556` — `repulsiveforce=100` (⇒ odpudivá síla používá
-`pow(dist, 101)`), což žene řešič spring-electrical k **NaN v obou
-modulech**. Samotné nativní orákulum vydává všechny pozice uzlů/hran jako `nan` a
-degenerovaný ohraničující obdélník.
+**Stav (2026-11-30): uzavřeno.** `2556` se od
+[#208](https://github.com/knowvah/dot-engine/issues/208) shoduje s nativním v
+`plain`, `plain-ext`, `dot`, `xdot`, `svg` i `json` a jeho akceptace je vyřazena.
+Sekce je ponechána jako historická dokumentace.
 
-**Co se děje.** Když je každá souřadnice NaN, obě implementace serializují
-zmetek odlišně: (1) bb grafu / polygon pozadí — C zaokrouhlí `NaN`
-na `int`, což na arm64 dává zmetek v řádu `INT_MIN` (`bb="0,0,-4.295e+09,
--4.295e+09"`); portace ponechá `0`. (2) Kreslicí operace hran — emitační průchod
-nativního potlačí `_draw_`/`_hdraw_` NaN splinu (vydá jen `pos`),
-zatímco portace je vydá s NaN řídicími body. Kresby uzlů se shodují (obě je
-potlačují). Žádné skutečné rozvržení na žádné straně neexistuje.
+**Třída.** `repulsiveforce=100` (⇒ odpudivá síla používá `pow(dist, 101)`) žene
+řešič spring-electrical k **NaN v obou modulech**. Samotné nativní orákulum vydává
+všechny pozice uzlů a hran jako `nan` a degenerovaný ohraničující obdélník. Lišilo
+se jen to, jak každá strana toto rozvržení zapsala.
 
-**Proč se tím nezabýváme.** Portace již reprodukuje *tentýž* NaN výbuch jako
-nativní — oprava, která ji tam dostala, je skutečná (viz níže); zbývá jen
-to, jak každá serializuje NaN zmetek. Replikace nedefinovaného chování `(int)NaN` v C
-a jeho potlačení kreslení NaN splinu není smysluplná věrnost rozvržení u vstupu,
-jehož rozvržení je degenerované v obou modulech. Vraťte se k tomu, pokud upstream omezí
-`repulsiveforce` nebo ošetří pozice NaN.
+**Mechanismus.** Tato sekce dříve tvrdila, že C zaokrouhluje `NaN` na `int`. To
+byl omyl. `compute_bb` začíná svůj obdélník na `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) a rozšiřuje jej pomocí
+`fmin` / `fmax` (`expandbp` a `expandbbf`, `lib/common/geomprocs.h:45-66`), které
+při jednom operandu NaN vrátí druhý operand. Do obdélníku nevstoupí žádný obdélník
+uzlu ani bod splinu, takže si ponechá počáteční hodnoty a posun o levý dolní roh
+dává `bb="0,0,-4.295e+09,-4.295e+09"`. Portace začínala na ±Infinity, rozšiřovala
+obdélník pomocí `Math.min` / `Math.max` (které vracejí NaN) a nakonec přešla na
+nulový obdélník.
+
+**Uzavřeno ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Obě kopie
+`compute_bb` v portaci používají počáteční hodnoty z C a `fmin` / `fmax` a pro
+popisky porovnávají tak, jako to dělá `addLabelBB` (`src/common/compute-bb.ts`);
+`plain` tiskne `nan`, `inf` a `-0` tak, jako `%.5g` v C (`lib/common/output.c:71`).
+Kreslicí operace hran, které tato sekce rovněž uváděla, se v okamžiku zahájení
+#208 už nelišily: `xdot` se lišil jen v `bb` a v polygonu pozadí. Stejná změna
+dává nativní rozvržení NaN pro neato `mode=sgd`, když dva uzly členu splývají
+(`lib/neatogen/sgd.c:223-225` nemá test na nulu; portace člen dříve přeskakovala).
+Jeden rozdíl u takového rozvržení zůstává otevřený a není přijat: když je každý bod
+hrany s popiskem NaN, nativ se přeruší v `polylineMidpoint`
+(`lib/common/splines.c:1224`) a portace vrátí výstup
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Opravy portace, které to zpřístupnily (nejde o odbytí — skutečné chyby).** Před
 nimi se portace do degenerovaného stavu ani nedostala: (1) `armPow`
@@ -1432,7 +1444,7 @@ Každá položka říká, co dělá nativ a co dělá port.
 
 - **Dlouhé řetězce ve výstupu `xdot` a `dot` (uzavřeno).** Nativ zalomí řetězec v uvozovkách zpětným lomítkem na konci řádku po 128 sloupcích, nebo po `linelength` kořenového grafu, je-li 0 nebo alespoň 60 (`lib/cgraph/write.c:160-195,670-677`). Port nyní řetězce rodiny `_draw_` zalamuje stejně, bajtově shodně s nativem.
 - **fdp `json` a `json0` s hranami ke clusterům (uzavřeno).** Nativ před zápisem json vrací proxy hran clusterů (`lib/common/output.c:403`); port tiskl proxy `__0:` a nyní je nejprve vrací. Nativní fdp na `2717` končí kódem 139 v každém formátu, takže pro něj neexistuje reference.
-- **2-D `mode=sgd` (přijato, A1).** Port modeluje `hypot` z libm na macOS v `lib/neatogen/sgd.c:223` pomocí `src/common/libm-hypot.ts`. Rozvržení se od nativu stále liší v posledním bitu `exp` (`sgd.c:216`), nejvýše o 0,01 bodu na testovaném grafu. Model `exp` pro macOS se neplánuje (#133, PR 119).
+- **2-D `mode=sgd` (přijato, A1).** Port modeluje `hypot` z libm na macOS v `lib/neatogen/sgd.c:223` pomocí `src/common/libm-hypot.ts`. Rozvržení se od nativu stále liší v posledním bitu `exp` (`sgd.c:216`), nejvýše o 0,01 bodu na testovaném grafu. Model `exp` pro macOS se neplánuje (#133, PR 119). Když dva uzly členu splývají, je rozvržení NaN stejně jako u nativu ([#208](https://github.com/knowvah/dot-engine/issues/208); viz [A6b](#a6b-degenerate-nan-layout)).
 - **Podgraf vykreslený před kořenem, u fdp a osage (uzavřeno).** Nativ tiskne uložené hodnoty atributů (pozdější vykreslení si ponechá `_draw_`, `_ldraw_` a `xdotversion` dřívějšího), tiskne `inf` a `nan` jako printf v C a testuje box splinu každé hrany vůči ořezu stránky (`edge_in_box`, `lib/common/emit.c:2692`). Port nyní dělá všechny tři a rovná se nativu, kromě jedné hodnoty bounding boxu clusteru při vlastním driftu fdp (1.6e-11 proti -3.3e-11). Nativní fdp samo kolísá podle adres na haldě (`lib/fdpgen/layout.c:466,501,637`), včetně prvního vykreslení `graphs-fdp`, takže srovnání používá nativ s těmito porovnáními odstraněnými. Vedlejším účinkem je, že `1581` jako svg získá dvě prázdné skupiny `<g id="edgeN">` pro popisené smyčky, jak je má nativ.
 
 ---

@@ -1,0 +1,22 @@
+digraph {
+	graph [bb="0,0,231.81,199.74",
+		splines=curved
+	];
+	node [fixedsize=true,
+		height=0.5,
+		label="",
+		shape=box,
+		width=0.75
+	];
+	edge [arrowhead=none,
+		headclip=false,
+		tailclip=false
+	];
+	a	[pos="63,18",
+		width=1.75];
+	b	[pos="63,181.74"];
+	c	[pos="204.81,99.872"];
+	a -> b	[pos="63,18 30.251,99.872 30.251,99.872 63,181.74"];
+	b -> c	[pos="63,181.74 150.28,169.17 150.28,169.17 204.81,99.872"];
+	c -> a	[pos="204.81,99.872 150.28,30.575 150.28,30.575 63,18"];
+}

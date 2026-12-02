@@ -45,7 +45,7 @@ Die **maschinenlesbare** maßgebliche Quelle dafür, welche Graphen *akzeptiert*
 Die Werkzeuge verknüpfen sie zur Berichtszeit: `PARITY-dot.md` trennt **akzeptierte
 Abweichungen** vom **nachverfolgten** Rückstand, und das Regel-Gate bezieht seine
 Allowlist daraus. Die folgenden Prosa-Abschnitte erklären jeden Eintrag (A1 ist
-aktiv; A2, A3 und A8 sind geschlossen und als Historie aufbewahrt; A10 ist als
+aktiv; A2, A3, A6b und A8 sind geschlossen und als Historie aufbewahrt; A10 ist als
 Akzeptanz eines Portierungsfehlers in den Registern je Engine aktiv). Zwei CI-Tests
 verhindern, dass diese Liste unbemerkt veraltet: `accepted-divergences.test.ts`
 stellt sicher, dass jeder akzeptierte Graph weiterhin abweicht, und
@@ -255,9 +255,9 @@ Anders als beim ersten Durchlauf ist jede abweichende Zeile des
 Injection-Harness (`test/corpus/attribute-divergence.ts`) gibt das `ND_pos` des
 nativen Orakels vor dem Routing in die Portierung und vergleicht neu, und jede
 aktuelle abweichende ID ist `drift-exonerated` (Routing und Ausgabe der Portierung
-reproduzieren das Orakel exakt, sobald die Solver-Drift entfernt ist), außer sfdp `2556`, fdp `2717` (eine [ausstehende Portierung für 16.1.2](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): sieben seiner Subgraphen tragen denselben Namen, daher kann das Harness ihre Boxen nicht zuordnen) und sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Die sechs fdp-Zeilen `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` und `2769_2` lauten `drift-exonerated`, sind aber der deterministische Defekt [#224](https://github.com/knowvah/dot-engine/issues/224); sie werden nicht unter A1 akzeptiert.
-Zwei sind gesondert akzeptierte Einzel-Restfälle: die Host-libm-`pow`-Drift von sfdp `241_0`
-(von T28 neu diagnostiziert; seine Injektionszeile lautet seit `12dddc48` `drift-exonerated`) sowie das NaN-Layout von sfdp `2556`. fdp `241_0` besteht seit `fix(T9): start swapped cdt faces at the new diagonal as gts does` (siehe den fdp-Absatz unter A9). fdp `2471` und sfdp
+reproduzieren das Orakel exakt, sobald die Solver-Drift entfernt ist), außer fdp `2717` (eine [ausstehende Portierung für 16.1.2](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): sieben seiner Subgraphen tragen denselben Namen, daher kann das Harness ihre Boxen nicht zuordnen) und sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Die sechs fdp-Zeilen `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` und `2769_2` lauten `drift-exonerated`, sind aber der deterministische Defekt [#224](https://github.com/knowvah/dot-engine/issues/224); sie werden nicht unter A1 akzeptiert.
+Einer ist ein gesondert akzeptierter Einzel-Restfall: die Host-libm-`pow`-Drift von sfdp `241_0`
+(von T28 neu diagnostiziert; seine Injektionszeile lautet seit `12dddc48` `drift-exonerated`). Das NaN-Layout von sfdp `2556` war ein zweiter Restfall; es entspricht seit [#208](https://github.com/knowvah/dot-engine/issues/208) dem nativen Binary, und seine Akzeptanz ist entfernt ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` besteht seit `fix(T9): start swapped cdt faces at the new diagonal as gts does` (siehe den fdp-Absatz unter A9). fdp `2471` und sfdp
 `2371` behielten früher nach der Injection abweichende Kantenlabel-Positionen (`lp`), d.
 h. der xlabel-Platzierer wählte einen anderen Kandidaten. `2471` ist behoben, seit
 `dotneato_closest` der Portierung wie die fusionierte De-Casteljau-Auswertung und DIST2
@@ -766,7 +766,7 @@ Vergleichsseite zu [`1367`](https://github.com/knowvah/dot-engine/blob/main/plan
 
 ### A6. Überlauf der Zeichenfläche bei `unsigned int` bei degenerierter Eingabe {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Betroffen:** sfdp `2556` (ein NaN-Layout; siehe den Engine-Track-Eintrag). `1314` —
+**Betroffen:** keine. sfdp `2556` (ein NaN-Layout) entspricht seit [#208](https://github.com/knowvah/dot-engine/issues/208) dem nativen Binary; siehe [A6b](#a6b-degenerate-nan-layout). `1314` —
 eine aus einem Fuzzer stammende Eingabe (`fontsize="991836031967s8"`), deren absurde
 Schriftgröße die Zeichnung auf ~2.75e11 pt aufbläht — ist mit graphviz 16.1
 **conformant**, und ihre Akzeptanz ist entfernt: Die Portierung verengt die Seitengröße
@@ -790,29 +790,43 @@ Größe begrenzt).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Degeneriertes NaN-Layout (`sfdp`, pathologisches `repulsiveforce`) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Degeneriertes NaN-Layout (`sfdp`, pathologisches `repulsiveforce`) — GESCHLOSSEN {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Betroffen:** `2556` — `repulsiveforce=100` (⇒ die abstoßende Kraft verwendet
-`pow(dist, 101)`), was den Spring-Electrical-Solver in **beiden Engines** zu **NaN**
-treibt. Das native Orakel selbst gibt durchgehend `nan` als Knoten-/Kantenpositionen
-und eine degenerierte Bounding Box aus.
+**Status (2026-11-30): geschlossen.** `2556` entspricht seit
+[#208](https://github.com/knowvah/dot-engine/issues/208) in `plain`, `plain-ext`,
+`dot`, `xdot`, `svg` und `json` dem nativen Binary, und seine Akzeptanz ist
+entfernt. Der Abschnitt bleibt als historische Dokumentation erhalten.
 
-**Was geschieht.** Bei durchgehend NaN-Koordinaten serialisieren die beiden
-Implementierungen den Müll unterschiedlich: (1) die Graph-bb / das
-Hintergrundpolygon — C rundet `NaN` auf `int`, was auf arm64 Müll in der Größenordnung
-von `INT_MIN` ergibt (`bb="0,0,-4.295e+09,-4.295e+09"`); die Portierung behält `0`.
-(2) Kanten-Draw-Ops — der Emit-Durchlauf des nativen Binarys unterdrückt `_draw_`/`_hdraw_`
-eines NaN-Splines (und gibt nur die `pos` aus), während die Portierung sie mit
-NaN-Kontrollpunkten ausgibt. Knotenzeichnungen stimmen überein (beide unterdrücken
-sie). Auf keiner Seite existiert ein echtes Layout.
+**Klasse.** `repulsiveforce=100` (⇒ die abstoßende Kraft verwendet
+`pow(dist, 101)`) treibt den Spring-Electrical-Solver **in beiden Engines zu
+NaN**. Das native Orakel selbst gibt durchgehend `nan` als Knoten- und
+Kantenpositionen und eine degenerierte Bounding Box aus. Unterschiedlich war nur,
+wie jede Seite dieses Layout ausgab.
 
-**Warum wir dem nicht nachjagen.** Die Portierung reproduziert bereits dieselbe
-NaN-Explosion wie das native Binary — die Korrektur, die sie dorthin gebracht hat, ist
-echt (siehe unten); übrig bleibt nur, wie jede Seite NaN-Müll serialisiert. Das
-undefinierte Verhalten von C bei `(int)NaN` und dessen Unterdrückung von NaN-Splines
-nachzubilden ist keine sinnvolle Layout-Treue bei einer Eingabe, deren Layout in beiden
-Engines degeneriert ist. Neu zu bewerten, falls Upstream `repulsiveforce` begrenzt oder
-NaN-Positionen bereinigt.
+**Mechanismus.** Dieser Abschnitt behauptete früher, C runde `NaN` auf `int`. Das
+war falsch. `compute_bb` startet seine Box bei `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) und erweitert sie mit `fmin`
+/ `fmax` (`expandbp` und `expandbbf`, `lib/common/geomprocs.h:45-66`), die den
+anderen Operanden zurückgeben, wenn einer NaN ist. Keine Knotenbox und kein
+Spline-Punkt geht in die Box ein, sodass sie ihre Startwerte behält, und die
+Verschiebung um die linke untere Ecke ergibt `bb="0,0,-4.295e+09,-4.295e+09"`. Die
+Portierung startete bei ±Infinity, erweiterte die Box mit `Math.min` / `Math.max`
+(die NaN zurückgeben) und fiel auf eine Nullbox zurück.
+
+**Geschlossen ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Die
+beiden Kopien von `compute_bb` in der Portierung verwenden die Startwerte von C
+und `fmin` / `fmax` und vergleichen bei Labels so, wie es `addLabelBB` tut
+(`src/common/compute-bb.ts`); `plain` gibt `nan`, `inf` und `-0` so aus wie `%.5g`
+in C (`lib/common/output.c:71`). Die Kanten-Draw-Ops, die dieser Abschnitt
+ebenfalls aufführte, wichen zu Beginn von #208 nicht mehr ab: `xdot` wich nur in
+`bb` und im Hintergrundpolygon ab. Dieselbe Änderung liefert das NaN-Layout des
+nativen Binarys für neato `mode=sgd`, wenn die beiden Knoten eines Terms
+zusammenfallen (`lib/neatogen/sgd.c:223-225` hat keinen Nulltest; die Portierung
+übersprang den Term früher).
+Ein Unterschied bei einem solchen Layout ist offen und nicht akzeptiert: Ist jeder
+Punkt einer beschrifteten Kante NaN, bricht das native Binary in `polylineMidpoint`
+(`lib/common/splines.c:1224`) ab, und die Portierung liefert eine Ausgabe
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Korrekturen an der Portierung, die dies erreichbar gemacht haben (nicht
 weggejagt — echte Fehler).** Davor konnte die Portierung den degenerierten Zustand gar
@@ -1522,7 +1536,7 @@ Jeder Punkt nennt, was nativ geschieht und was die Portierung tut.
 
 - **Lange Zeichenketten in `xdot`- und `dot`-Ausgabe (geschlossen).** Nativ bricht einen Wert in Anführungszeichen mit einem abschließenden Backslash nach 128 Spalten um, oder nach der `linelength` des Wurzelgraphen, wenn diese 0 oder mindestens 60 ist (`lib/cgraph/write.c:160-195,670-677`). Die Portierung bricht Zeichenketten der `_draw_`-Familie jetzt genauso um, byte-gleich zu nativ.
 - **fdp `json` und `json0` mit Kanten zu Clustern (geschlossen).** Nativ macht die Cluster-Kanten-Proxies vor dem Schreiben von json rückgängig (`lib/common/output.c:403`); die Portierung gab die `__0:`-Proxies aus und macht sie jetzt zuerst rückgängig. Natives fdp endet bei `2717` in jedem Format mit 139, also gibt es keine Referenz.
-- **2-D `mode=sgd` (akzeptiert, A1).** Die Portierung modelliert macOS-libm-`hypot` an `lib/neatogen/sgd.c:223` mit `src/common/libm-hypot.ts`. Das Layout weicht weiterhin vom nativen im letzten Bit von `exp` (`sgd.c:216`) ab, beim getesteten Graphen um höchstens 0,01 Punkte. Ein macOS-Modell für `exp` ist nicht geplant (#133, PR 119).
+- **2-D `mode=sgd` (akzeptiert, A1).** Die Portierung modelliert macOS-libm-`hypot` an `lib/neatogen/sgd.c:223` mit `src/common/libm-hypot.ts`. Das Layout weicht weiterhin vom nativen im letzten Bit von `exp` (`sgd.c:216`) ab, beim getesteten Graphen um höchstens 0,01 Punkte. Ein macOS-Modell für `exp` ist nicht geplant (#133, PR 119). Fallen die beiden Knoten eines Terms zusammen, ist das Layout NaN wie beim nativen Binary ([#208](https://github.com/knowvah/dot-engine/issues/208); siehe [A6b](#a6b-degenerate-nan-layout)).
 - **Ein vor seiner Wurzel gerenderter Untergraph, bei fdp und osage (geschlossen).** Nativ gibt gespeicherte Attributwerte aus (ein späteres Rendern behält `_draw_`, `_ldraw_` und `xdotversion` eines früheren), gibt `inf` und `nan` wie das printf von C aus und prüft die Spline-Box jeder Kante gegen den Seitenausschnitt (`edge_in_box`, `lib/common/emit.c:2692`). Die Portierung tut jetzt alle drei und gleicht nativ, bis auf einen Bounding-Box-Wert eines Clusters bei fdps eigener Drift (1.6e-11 gegen -3.3e-11). Natives fdp variiert selbst mit Heap-Adressen (`lib/fdpgen/layout.c:466,501,637`), auch beim ersten Rendern von `graphs-fdp`; der Vergleich nutzt daher natives fdp ohne diese Vergleiche. Als Nebeneffekt erhält `1581` als svg zwei leere `<g id="edgeN">`-Gruppen für beschriftete Selbstschleifen, wie nativ.
 
 ---

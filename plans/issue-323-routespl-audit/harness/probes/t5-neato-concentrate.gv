@@ -1,0 +1,1 @@
+digraph { splines=line; concentrate=true; a -> b; a -> b; b -> a; b -> c; c -> a }

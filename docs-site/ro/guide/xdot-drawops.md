@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Randare proprie cu operații de desenare xdot
@@ -101,8 +101,9 @@ coordonatele y înainte de a desena pe o suprafață cu axa y orientată în jos
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operațiile sosesc în ordinea de pictare: mai întâi fundalul grafului, apoi
-nodurile, apoi muchiile.
+Operațiile sosesc în ordinea de pictare: mai întâi fundalul și eticheta
+grafului, apoi chenarul și eticheta fiecărui cluster (un cluster înaintea
+clusterelor din interiorul său), apoi nodurile, apoi muchiile.
 
 ## Acoperire
 
@@ -116,6 +117,10 @@ graf, inclusiv:
   personalizate `color`/`fillcolor` ale nodurilor
 - Operații de desenare a muchiilor (`unfilled_bezier` pentru spline, plus
   `pen_color` / `fill_color` / `filled_polygon` pentru vârful de săgeată)
+- Operații pentru clustere (chenarul și umplerea din `_draw_` al fiecărui
+  cluster desenat, eticheta sa din `_ldraw_`); motoarele care nu desenează un
+  cluster (circo, twopi și neato pentru orice cluster care nu se află direct în
+  graful rădăcină) nu contribuie cu niciuna pentru el
 
 Pentru `digraph { a [color=red]; a -> b }`, geometria `_draw_`/`_hdraw_` și
 valorile de culoare coincid exact cu cele din `dot -Txdot` nativ (elipsa

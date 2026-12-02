@@ -9,7 +9,12 @@
 
 import { describe, it, expect } from 'vitest';
 import { renderSvg } from '../index.js';
-import { substObj, interpretCRNL } from './subst.js';
+import { substObj, interpretCRNL, preprocessTooltip } from './subst.js';
+import type { GraphObj } from './subst.js';
+import { parse } from '../parser/index.js';
+import { agseterrf } from './agerr.js';
+import { CHAR_BIG5, CHAR_LATIN1, CHAR_UTF8 } from './graph-init.js';
+import { resetRenderState } from './render-state.js';
 import { Graph } from '../model/graph.js';
 import { Node } from '../model/node.js';
 
@@ -65,5 +70,49 @@ describe('node label/anchor substitution end-to-end (C-verified)', () => {
 
   it('target alone opens no anchor', () => {
     expect(renderSvg('digraph { A [target="_blank" label="hi"] }', 'dot')).not.toContain('<a ');
+  });
+});
+
+// ADR-0005: the tooltip is converted by the charset of the object's root graph.
+// @see lib/common/emit.c:preprocessTooltip (`switch (GD_charset(agroot(gobj)))`)
+describe('preprocessTooltip — charset dispatch', () => {
+  const INVALID = 'Warning: Invalid 2-byte UTF8 found in input of graph G - treated as Latin-1. '
+    + 'Perhaps "-Gcharset=latin1" is needed?\n';
+  type Owner = 'graph' | 'cluster' | 'node' | 'edge';
+
+  /** The tooltip of one object of a graph of `charset`, and what was printed. */
+  function tooltipOf(charset: number, owner: Owner, s: string): { text: string; stderr: string } {
+    const g = parse('digraph G { subgraph cluster_c { a } a -> b }');
+    g.info.charset = charset;
+    const objects: Record<Owner, GraphObj> = {
+      graph: g, cluster: g.subgraphs.get('cluster_c')!, node: g.nodes.get('a')!, edge: g.edges[0]!,
+    };
+    resetRenderState();
+    let stderr = '';
+    const previous = agseterrf((m) => { stderr += m; });
+    try {
+      return { text: preprocessTooltip(s, objects[owner]), stderr };
+    } finally {
+      agseterrf(previous);
+    }
+  }
+
+  it.each(['graph', 'cluster', 'node', 'edge'] as const)(
+    'CHAR_LATIN1 on a %s takes latin1ToUTF8, silently, then interprets \\n',
+    (owner) => {
+      expect(tooltipOf(CHAR_LATIN1, owner, '\uDCD2\\n\uDC80&amp;')).toEqual({ text: 'Ò\n\u0080&', stderr: '' });
+    },
+  );
+
+  it.each(['graph', 'cluster', 'node', 'edge'] as const)(
+    'CHAR_UTF8 on a %s takes htmlEntityUTF8 and names the root graph in its warning',
+    (owner) => {
+      expect(tooltipOf(CHAR_UTF8, owner, '\uDCD2\\n\uDC80&amp;')).toEqual({ text: 'Ò\n\uDC80&', stderr: INVALID });
+    },
+  );
+
+  it('CHAR_BIG5 takes the default branch, htmlEntityUTF8, as C does', () => {
+    expect(tooltipOf(CHAR_BIG5, 'node', '\uDC80x')).toEqual({ text: '\uDC80x', stderr: '' });
+    expect(tooltipOf(CHAR_BIG5, 'node', '\uDCD2x')).toEqual({ text: 'Òx', stderr: INVALID });
   });
 });

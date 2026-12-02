@@ -421,7 +421,11 @@ export function createAuxEdges(
   return 0;
 }
 
-/** @see lib/dotgen/position.c:remove_aux_edges (SLACKNODE removal loop) */
+/**
+ * Port-only: also clears a removed slack node's own `next` and `prev`, where C
+ * frees the node (see the note in the loop).
+ * @see lib/dotgen/position.c:remove_aux_edges (SLACKNODE removal loop)
+ */
 export function removeSlackNodes(g: Graph): void {
   let nprev: Node | undefined;
   let n = g.info.nlist;
@@ -431,6 +435,13 @@ export function removeSlackNodes(g: Graph): void {
       if (nprev !== undefined) nprev.info.next = nnext;
       else g.info.nlist = nnext;
       if (nnext !== undefined) nnext.info.prev = nprev;
+      // Port-only: C frees the slack node here (`free(n)`), so its ND_next and
+      // ND_prev vanish with it. In JS the node lives on (a cluster's GD_ln/GD_rn
+      // still point at theirs) and its stale links would keep the whole chain
+      // of removed slack nodes reachable. `nnext` was read above, so the walk
+      // is unchanged, and nothing walks from a node that left the nlist.
+      n.info.next = undefined;
+      n.info.prev = undefined;
     } else {
       nprev = n;
     }
@@ -438,7 +449,11 @@ export function removeSlackNodes(g: Graph): void {
   }
 }
 
-/** @see lib/dotgen/position.c:remove_aux_edges (per-node cleanup) */
+/**
+ * Port-only: also clears `par` (C's ND_par), where C frees the aux edges and
+ * leaves the pointer dangling (see the note at the end).
+ * @see lib/dotgen/position.c:remove_aux_edges (per-node cleanup)
+ */
 export function removeAuxEdgesNode(n: Node): void {
   const out = n.info.out;
   if (out) {
@@ -451,6 +466,18 @@ export function removeAuxEdgesNode(n: Node): void {
   if (inn) { inn.list.length = 0; inn.size = 0; }
   n.info.out = n.info.save_out;
   n.info.in = n.info.save_in;
+  // Port-only: C frees every aux edge above (`free(e)`), which leaves ND_par
+  // dangling at the x-pass tree edge. In JS that reference would keep the edge
+  // alive through splines and render. No reader sees the clear, on one
+  // precondition: every reader of par runs after initCutvalues in the same
+  // rank2 run, and initCutvalues' dfsRangeInit writes par for every tree node
+  // first (ns.c:dfs_range_init). A rank2 that returns before initCutvalues
+  // (feasibleTree failed) reads no par. C has a second guard the port lacks:
+  // feasible_tree zeroes ND_par for every node through ND_subtree_set
+  // (ns.c:669), where the port keeps subtrees in a Map and never zeroes par in
+  // feasibleTree. A par reader placed before initCutvalues would break this:
+  // port that zeroing with it.
+  n.info.par = undefined;
 }
 
 /** @see lib/dotgen/position.c:remove_aux_edges */

@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # xdot による独自レンダリング
@@ -97,7 +97,7 @@ xdot の座標の単位は**ポイント**で、graphviz 本来の y 軸上向�
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-オペレーションは描画順に届きます。最初にグラフの背景、次にノード、最後にエッジです。
+オペレーションは描画順に届きます。最初にグラフの背景とラベル、次に各クラスターの枠とラベル（クラスターは、その内側にあるクラスターより先）、次にノード、最後にエッジです。
 
 ## カバー範囲
 
@@ -108,6 +108,7 @@ const screenY = canvasHeight - op.ellipse.y;
 - フォントのオペレーション（`font`）
 - 色設定のオペレーション（`fill_color`、`pen_color`）。ノードのカスタム `color` / `fillcolor` 属性も含む
 - エッジの描画オペレーション（スプラインには `unfilled_bezier`、矢印の先端には `pen_color` / `fill_color` / `filled_polygon`）
+- クラスターのオペレーション（枠と塗りつぶしは描画される各クラスターの `_draw_` から、ラベルは `_ldraw_` から）。クラスターを描画しないエンジン（circo、twopi、およびルートグラフの直下にないクラスターに対する neato）は、そのクラスターについては何も提供しない
 
 `digraph { a [color=red]; a -> b }` では、`_draw_` / `_hdraw_` のジオメトリと色の値が、ネイティブの `dot -Txdot` と完全に一致します（ノードの楕円、エッジのスプライン、矢印の先端の多角形、適用された `color=red`）。`getDrawOps(g)` は、まだレンダリングしていない新しいグラフに対して直接呼び出してください。*同じ*グラフオブジェクトを再度レンダリングすると、ネイティブの Graphviz と同じサイクルをたどります。`dot`、`xdot`、`json` のレンダリングはレイアウトを `g.attrs` に書き戻し（`pos`、`width`、`height`、`bb` と描画属性）、どのレイアウトも `bb` を書き込み、後続のレイアウトはそれらの値を読み取り、グラフの `_draw_` または `_background` が再生されます。そのため、2 回目の `xdot` レンダリングは、ネイティブと同様に 1 回目と異なります。
 

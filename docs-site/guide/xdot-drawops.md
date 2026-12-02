@@ -96,7 +96,9 @@ at the lower-left). Flip y coordinates before drawing on a y-down surface:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Ops arrive in paint order: graph background first, then nodes, then edges.
+Ops arrive in paint order: the graph background and label first, then each
+cluster's frame and label (a cluster before the clusters inside it), then
+nodes, then edges.
 
 ## Coverage
 
@@ -108,6 +110,10 @@ Ops arrive in paint order: graph background first, then nodes, then edges.
   `color`/`fillcolor` attributes
 - Edge draw ops (`unfilled_bezier` for the spline, plus `pen_color` /
   `fill_color` / `filled_polygon` for the arrowhead)
+- Cluster ops (the frame and fill from each drawn cluster's `_draw_`, its label
+  from `_ldraw_`); engines that do not draw a cluster (circo, twopi, and neato
+  for any cluster that is not directly under the root graph) contribute none for
+  it
 
 For `digraph { a [color=red]; a -> b }`, the `_draw_`/`_hdraw_` geometry and
 color values match native `dot -Txdot` exactly (node ellipse, edge spline,

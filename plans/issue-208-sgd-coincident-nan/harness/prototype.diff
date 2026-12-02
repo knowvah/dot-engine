@@ -1,0 +1,114 @@
+--- /Users/scottseely/git/knowvah/dot-engine-queue/src/layout/pack/index.ts	2026-11-10 09:08:48
++++ srccopy/layout/pack/index.ts	2026-11-30 21:40:15
+@@ -1,3 +1,4 @@
++import { fmin as __fmin, fmax as __fmax } from '../../common/libm-fminmax.js';
+ // SPDX-License-Identifier: EPL-2.0
+ 
+ /**
+@@ -90,10 +91,10 @@
+   const lw = n.info.lw !== undefined ? n.info.lw : 18;
+   const rw = n.info.rw !== undefined ? n.info.rw : 18;
+   const ht = n.info.ht !== undefined ? n.info.ht : 18;
+-  b.llx = Math.min(b.llx, x - lw - margin);
+-  b.lly = Math.min(b.lly, y - ht / 2 - margin);
+-  b.urx = Math.max(b.urx, x + rw + margin);
+-  b.ury = Math.max(b.ury, y + ht / 2 + margin);
++  b.llx = __fmin(b.llx, x - lw - margin);
++  b.lly = __fmin(b.lly, y - ht / 2 - margin);
++  b.urx = __fmax(b.urx, x + rw + margin);
++  b.ury = __fmax(b.ury, y + ht / 2 + margin);
+ }
+ /**
+  * Expand accumulated bounds by one edge's routed spline and its labels.
+@@ -148,10 +149,10 @@
+       for (let j = 0; j < bz.size; j++) {
+         const p = bz.list[j];
+         if (p === undefined) continue;
+-        b.llx = Math.min(b.llx, p.x);
+-        b.lly = Math.min(b.lly, p.y);
+-        b.urx = Math.max(b.urx, p.x);
+-        b.ury = Math.max(b.ury, p.y);
++        b.llx = __fmin(b.llx, p.x);
++        b.lly = __fmin(b.lly, p.y);
++        b.urx = __fmax(b.urx, p.x);
++        b.ury = __fmax(b.ury, p.y);
+       }
+     }
+   }
+@@ -190,11 +191,11 @@
+  * @see lib/pack/pack.c:801 computeBB
+  */
+ export function computeSubgraphBB(g: Graph, margin: number, refineSplines = false): Box {
+-  const b = { llx: Infinity, lly: Infinity, urx: -Infinity, ury: -Infinity };
++  if (g.nodes.size === 0) return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
++  const b = { llx: 2147483647, lly: 2147483647, urx: -2147483647, ury: -2147483647 };
+   for (const n of g.nodes.values()) expandBounds(b, n, margin);
+   const flip = g.info.flip === true;
+   for (const e of g.edges) expandBoundsByEdge(b, e, flip, refineSplines);
+-  if (!isFinite(b.llx)) return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
+   return { ll: { x: b.llx, y: b.lly }, ur: { x: b.urx, y: b.ury } };
+ }
+ 
+--- /Users/scottseely/git/knowvah/dot-engine-queue/src/layout/neato/splines.ts	2026-11-30 09:37:22
++++ srccopy/layout/neato/splines.ts	2026-11-30 21:40:15
+@@ -1,3 +1,4 @@
++import { fmin as __fmin, fmax as __fmax } from '../../common/libm-fminmax.js';
+ // SPDX-License-Identifier: EPL-2.0
+ 
+ /**
+@@ -278,7 +279,8 @@
+ 
+ /** bb of a polygon's vertex array. @see lib/common/utils.c:polyBB */
+ function polyVertexBB(vertices: Point[]): { ll: Point; ur: Point } {
+-  const bb = { ll: { x: Infinity, y: Infinity }, ur: { x: -Infinity, y: -Infinity } };
++  if (g.nodes.size === 0 && (g.info.n_cluster ?? 0) === 0) return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
++  const bb = { ll: { x: 2147483647, y: 2147483647 }, ur: { x: -2147483647, y: -2147483647 } };
+   for (const v of vertices) {
+     bb.ll.x = Math.min(bb.ll.x, v.x);
+     bb.ll.y = Math.min(bb.ll.y, v.y);
+@@ -840,10 +842,11 @@
+  * @see lib/common/utils.c:compute_bb
+  */
+ export function computeBBFromPos(g: Graph): { ll: Point; ur: Point } {
+-  const bb = { ll: { x: Infinity, y: Infinity }, ur: { x: -Infinity, y: -Infinity } };
++  if (g.nodes.size === 0 && (g.info.n_cluster ?? 0) === 0) return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
++  const bb = { ll: { x: 2147483647, y: 2147483647 }, ur: { x: -2147483647, y: -2147483647 } };
+   const expandbp = (x: number, y: number): void => {
+-    bb.ll = { x: Math.min(bb.ll.x, x), y: Math.min(bb.ll.y, y) };
+-    bb.ur = { x: Math.max(bb.ur.x, x), y: Math.max(bb.ur.y, y) };
++    bb.ll = { x: __fmin(bb.ll.x, x), y: __fmin(bb.ll.y, y) };
++    bb.ur = { x: __fmax(bb.ur.x, x), y: __fmax(bb.ur.y, y) };
+   };
+   for (const n of g.nodes.values()) {
+     const px = (n.info.pos?.[0] ?? 0) * 72;
+@@ -859,9 +862,6 @@
+     }
+   }
+   // C compute_bb: an empty graph keeps bb = {0,0,0,0}. @see utils.c:641
+-  if (!Number.isFinite(bb.ll.x)) {
+-    return { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
+-  }
+   return bb;
+ }
+ 
+--- /Users/scottseely/git/knowvah/dot-engine-queue/src/render/map.ts	2026-11-30 19:34:17
++++ srccopy/render/map.ts	2026-11-30 21:39:30
+@@ -97,7 +97,7 @@
+  * "1090.2", not "1090.3"). Round from the exact expansion instead.
+  * @see lib/common/output.c:printdouble */
+ export function printG5(v: number): string {
+-  if (v === 0 || !Number.isFinite(v)) return String(v);
++  if (Number.isNaN(v)) return 'nan'; if (!Number.isFinite(v)) return v > 0 ? 'inf' : '-inf'; if (v === 0) return Object.is(v, -0) ? '-0' : '0';
+   const P = 5;
+   const { digits, exp10 } = exactDecimalDigits(v);
+   let sig = digits.slice(0, P);
+--- /Users/scottseely/git/knowvah/dot-engine-queue/src/layout/neato/sgd.ts	2026-11-12 09:42:06
++++ srccopy/layout/neato/sgd.ts	2026-11-30 21:36:55
+@@ -345,7 +345,6 @@
+     const dx = pos[2 * t.i] - pos[2 * t.j];
+     const dy = pos[2 * t.i + 1] - pos[2 * t.j + 1];
+     const mag = libmHypot(dx, dy);
+-    if (mag === 0) continue;
+     const r = (mu * (mag - t.d)) / (2 * mag);
+     const rx = r * dx;
+     const ry = r * dy;

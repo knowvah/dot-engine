@@ -1,5 +1,5 @@
 ---
-sourceHash: fbc44c99fe2224223b24b72e6c1bd3543aded187b4dc2394c64efecab072937b
+sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
 ---
 
 # Eigen rendering met xdot-tekenbewerkingen
@@ -102,8 +102,9 @@ y-omlaag-vlak tekent:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Bewerkingen komen aan in tekenvolgorde: eerst de grafachtergrond, dan de
-knopen, dan de kanten.
+Bewerkingen komen aan in tekenvolgorde: eerst de grafachtergrond en het label
+van de graaf, dan het kader en het label van elk cluster (een cluster vóór de
+clusters die erin liggen), dan de knopen, dan de kanten.
 
 ## Dekking
 
@@ -117,6 +118,10 @@ graaf, onder andere:
   eigen knoopattributen `color`/`fillcolor`
 - Tekenbewerkingen voor kanten (`unfilled_bezier` voor de spline, plus
   `pen_color` / `fill_color` / `filled_polygon` voor de pijlpunt)
+- Clusterbewerkingen (het kader en de vulling uit de `_draw_` van elk getekend
+  cluster, het label ervan uit `_ldraw_`); engines die een cluster niet tekenen
+  (circo, twopi en neato voor elk cluster dat niet direct in de rootgraaf staat)
+  dragen daarvoor geen bij
 
 Voor `digraph { a [color=red]; a -> b }` komen de `_draw_`-/`_hdraw_`-geometrie
 en de kleurwaarden exact overeen met die van de native `dot -Txdot` (knoopellips,

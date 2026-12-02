@@ -12,6 +12,7 @@ import { getFamilyMetrics, normalizeFontName } from "./textmeasure-lookup.js";
 import { canvasFont } from "./css-font.js";
 import { agwarningf } from "./agerr.js";
 import { registerRenderState } from "./render-state.js";
+import { encodeBytes } from "./byte-string.js";
 
 /** Number of hard-coded font families in the LUT. */
 export const LUT_FAMILY_COUNT = 11;
@@ -123,22 +124,17 @@ function charWidthUnits(widths: readonly number[], charCode: number): number {
   return w;
 }
 
-/**
- * UTF-8 byte encoding of `text`, used to iterate text width per byte.
- *
- * C's estimate measures one canonical width per UTF-8 byte (it loops over
- * `(unsigned char)*c`), mapping every byte ≥128 to the space-width fallback. A
- * JS string is UTF-16, so iterating `text.charCodeAt(i)` under-counts non-ASCII
- * glyphs (a 3-byte CJK glyph would measure as 1 space, not 3). Re-encoding to
- * UTF-8 and iterating the bytes mirrors C exactly. `TextEncoder` is used instead
- * of Node `Buffer` to remain browser-safe. ASCII is unchanged (byte == charCode
- * for values <128).
- * @see lib/common/textspan_lut.c:estimate_text_width_1pt
- */
-const utf8Encoder = new TextEncoder();
-function utf8Bytes(text: string): Uint8Array {
-  return utf8Encoder.encode(text);
-}
+// Text width is iterated per byte of `encodeBytes(text)`.
+//
+// C's estimate measures one canonical width per UTF-8 byte (it loops over
+// `(unsigned char)*c`), mapping every byte ≥128 to the space-width fallback. A
+// JS string is UTF-16, so iterating `text.charCodeAt(i)` under-counts non-ASCII
+// glyphs (a 3-byte CJK glyph would measure as 1 space, not 3). Re-encoding to
+// UTF-8 and iterating the bytes mirrors C exactly. `encodeBytes` writes an
+// input byte that was not valid UTF-8 (an escape, ADR-0005) as its one raw
+// byte, so it measures one width as in C. ASCII is unchanged (byte == charCode
+// for values <128).
+// @see lib/common/textspan_lut.c:estimate_text_width_1pt
 
 // ── Public API ────────────────────────────────────────────────────────────────
 
@@ -157,7 +153,7 @@ export function estimate_text_width_1pt(
   const widths = getVariantWidths(family, bold, italic);
   let total = 0;
   // Iterate UTF-8 bytes, not UTF-16 units, to mirror C's per-byte loop.
-  for (const byte of utf8Bytes(text)) {
+  for (const byte of encodeBytes(text)) {
     total += charWidthUnits(widths, byte);
   }
   return total / family.unitsPerEm;
@@ -198,7 +194,7 @@ export function freetypeHintedWidth(
   const widths = getVariantWidths(family, bold, italic);
   let total = 0;
   // Iterate UTF-8 bytes, not UTF-16 units, to mirror C's per-byte loop (AD-2).
-  for (const byte of utf8Bytes(text)) {
+  for (const byte of encodeBytes(text)) {
     const units = charWidthUnits(widths, byte);
     const px = Math.round((units / family.unitsPerEm) * fontsize * FREETYPE_PX_PER_PT);
     total += px * PT_PER_FREETYPE_PX;

@@ -323,7 +323,8 @@ function routeMember(
   }
 }
 
-/** Full ED_to_virt chain from the leader (C makeStraightEdge's walk). */
+/** Full ED_to_virt chain from the leader (C makeStraightEdge's walk).
+ *  @see lib/common/routespl.c:makeStraightEdge */
 function chainOf(e: Edge): Edge[] {
   const list: Edge[] = [e];
   let e0: Edge = e;

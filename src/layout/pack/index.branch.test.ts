@@ -27,6 +27,7 @@ import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import type { Box, Point } from '../../model/geom.js';
 import type { TextlabelT } from '../../common/types.js';
+import { INT_MAX } from '../../common/arith.js';
 import {
   putRects, packRects, computeSubgraphBB, subgraphBBs, expandBounds,
   putGraphs, packGraphs, packSubgraphs,
@@ -240,17 +241,176 @@ describe('computeSubgraphBB — a sparse bz.list point hole is skipped (pack pat
   });
 });
 
+/** A graph of two zero-size nodes at `at`, joined by one edge. */
+function graphWithEdgeAt(at: Point): { g: Graph; e: Edge } {
+  const g = makeGraph();
+  const a = new Node(0, 'a', g);
+  const bnode = new Node(1, 'b', g);
+  for (const n of [a, bnode]) {
+    n.info.coord = { x: at.x, y: at.y }; n.info.lw = 0; n.info.rw = 0; n.info.ht = 0;
+    g.nodes.set(n.name, n);
+  }
+  const e = new Edge(a, bnode, '');
+  g.edges.push(e);
+  return { g, e };
+}
+
 describe('computeSubgraphBB — edge label bbox honors rankdir flip (dimen axis swap)', () => {
   it('flip=true swaps dimen.x/dimen.y for the half-width/half-height', () => {
-    const g = makeGraph();
+    // Both nodes are points at the label's centre: the label alone sets the box.
+    const { g, e } = graphWithEdgeAt({ x: 50, y: 0 });
     g.info.flip = true;
-    const a = new Node(0, 'a', g); // not added to g.nodes: isolates the label contribution
-    const bnode = new Node(1, 'b', g);
-    const e = new Edge(a, bnode, '');
     e.info.label = { set: true, pos: { x: 50, y: 0 }, dimen: { x: 6, y: 20 } } as unknown as TextlabelT;
-    g.edges.push(e);
     // flip=true: hw = dimen.y/2 = 10, hh = dimen.x/2 = 3
     expect(computeSubgraphBB(g, 0)).toEqual(box(40, -3, 60, 3));
+  });
+});
+
+// C: `if (ED_label(e) && ED_label(e)->set) bb = addLabelBB(...)`, then the
+// same for ED_head_label, ED_tail_label and ED_xlabel.
+// @see lib/common/utils.c:compute_bb
+describe('computeSubgraphBB — each of the four edge label slots', () => {
+  const SLOTS = ['label', 'head_label', 'tail_label', 'xlabel'] as const;
+  const labelAt = (set: boolean): TextlabelT =>
+    ({ set, pos: { x: 50, y: 0 }, dimen: { x: 6, y: 20 } } as unknown as TextlabelT);
+
+  it.each(SLOTS)('a set %s grows the box', (slot) => {
+    const { g, e } = graphWithEdgeAt({ x: 50, y: 0 });
+    e.info[slot] = labelAt(true);
+    expect(computeSubgraphBB(g, 0)).toEqual(box(47, -10, 53, 10));
+  });
+
+  it.each(SLOTS)('a %s that is not set leaves the box unchanged', (slot) => {
+    const { g, e } = graphWithEdgeAt({ x: 50, y: 0 });
+    e.info[slot] = labelAt(false);
+    expect(computeSubgraphBB(g, 0)).toEqual(box(50, 0, 50, 0));
+  });
+
+  it('the four slots together give the union of their boxes', () => {
+    const { g, e } = graphWithEdgeAt({ x: 0, y: 0 });
+    const at = (x: number, y: number): TextlabelT =>
+      ({ set: true, pos: { x, y }, dimen: { x: 2, y: 2 } } as unknown as TextlabelT);
+    e.info.label = at(-30, 0);
+    e.info.head_label = at(40, 0);
+    e.info.tail_label = at(0, -50);
+    e.info.xlabel = at(0, 60);
+    expect(computeSubgraphBB(g, 0)).toEqual(box(-31, -51, 41, 61));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// computeSubgraphBB — C's nan semantics (issue #208). compute_bb starts at
+// {INT_MAX, INT_MAX} / {-INT_MAX, -INT_MAX}; EXPANDBB and expandbp grow the box
+// with fmin / fmax, which return the other operand when one is nan; addLabelBB
+// compares, and a comparison with nan is false.
+// @see lib/common/utils.c:compute_bb (590-643) ; lib/common/utils.c:addLabelBB
+// @see lib/common/geomprocs.h:expandbp ; lib/common/geomprocs.h:expandbbf
+// ---------------------------------------------------------------------------
+
+/** compute_bb's start box. */
+const INT_MAX_BOX = box(INT_MAX, INT_MAX, -INT_MAX, -INT_MAX);
+
+describe('computeSubgraphBB — nan coordinates do not move the box', () => {
+  it('a graph with no nodes still gives the zero box', () => {
+    expect(computeSubgraphBB(makeGraph(), 0)).toEqual(box(0, 0, 0, 0));
+  });
+
+  it('a single node at nan leaves the box at its INT_MAX start values', () => {
+    expect(computeSubgraphBB(makeGraphWithNode('g', NaN, NaN), 0)).toEqual(INT_MAX_BOX);
+  });
+
+  it('a node at nan beside a finite node gives the finite node\'s box', () => {
+    const g = makeGraphWithNode('g', NaN, NaN);
+    const n = new Node(1, 'finite', g);
+    n.info.coord = { x: 100, y: 50 };
+    n.info.lw = 10; n.info.rw = 20; n.info.ht = 10;
+    g.nodes.set(n.name, n);
+    expect(computeSubgraphBB(g, 2)).toEqual(box(88, 43, 122, 57));
+  });
+
+  // C: `b.LL = ptf - s2; b.UR = ptf + s2; EXPANDBB(&bb, b)`. A nan half-width
+  // makes both x sides nan, so only y grows; the finite centre does not enter x.
+  it('a node of nan width grows the box in y only', () => {
+    const g = makeGraphWithNode('g', 100, 50);
+    const wide = g.nodes.get('gn')!;
+    wide.info.lw = NaN; wide.info.rw = NaN;
+    const n = new Node(1, 'finite', g);
+    n.info.coord = { x: 0, y: 0 };
+    n.info.lw = 1; n.info.rw = 1; n.info.ht = 2;
+    g.nodes.set(n.name, n);
+    expect(computeSubgraphBB(g, 0)).toEqual(box(-1, -1, 1, 55));
+  });
+
+  // expandbbf takes LL into the minimum only and UR into the maximum only: a
+  // node of negative size (LL right of and above UR) reaches the box through
+  // its UR corner alone.
+  it('a node box is applied as a box, not as two points', () => {
+    const g = makeGraphWithNode('g', 100, 50);
+    const inverted = g.nodes.get('gn')!;
+    inverted.info.lw = -5; inverted.info.rw = -5; inverted.info.ht = -10;
+    const n = new Node(1, 'finite', g);
+    n.info.coord = { x: 0, y: 0 };
+    n.info.lw = 1; n.info.rw = 1; n.info.ht = 2;
+    g.nodes.set(n.name, n);
+    expect(computeSubgraphBB(g, 0)).toEqual(box(-1, -1, 95, 45));
+  });
+
+  it('a nan raw spline point is skipped per coordinate (pack path)', () => {
+    const { g, e } = graphWithEdgeAt({ x: 0, y: 0 });
+    const list = [{ x: NaN, y: NaN }, { x: 50, y: NaN }, { x: NaN, y: -40 }];
+    const bez = { list, size: 3, sflag: 0, eflag: 0, sp: { x: 0, y: 0 }, ep: { x: 0, y: 0 } };
+    e.info.spl = { list: [bez], size: 1, bb: box(0, 0, 0, 0) };
+    expect(computeSubgraphBB(g, 0)).toEqual(box(0, -40, 50, 0));
+  });
+
+  it('a nan cubic is skipped by update_bb_bz (refineSplines path)', () => {
+    const { g, e } = graphWithEdgeAt({ x: NaN, y: NaN });
+    const p = { x: NaN, y: NaN };
+    const bez = { list: [p, p, p, p], size: 4, sflag: 0, eflag: 0, sp: p, ep: p };
+    e.info.spl = { list: [bez], size: 1, bb: box(0, 0, 0, 0) };
+    expect(computeSubgraphBB(g, 0, true)).toEqual(INT_MAX_BOX);
+  });
+
+  // update_bb_bz_core grows UR with `if`, LL with `else if`: from the start
+  // box every point of this rising line is above UR.x, so LL.x is never
+  // reached and stays at INT_MAX; y takes UR from the first point, LL from
+  // the second. @see lib/common/emit.c:update_bb_bz_core
+  it('a finite cubic on nan nodes grows the start box as update_bb_bz does', () => {
+    const { g, e } = graphWithEdgeAt({ x: NaN, y: NaN });
+    const list = [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 20, y: 0 }, { x: 30, y: 0 }];
+    const bez = { list, size: 4, sflag: 0, eflag: 0, sp: list[0]!, ep: list[3]! };
+    e.info.spl = { list: [bez], size: 1, bb: box(0, 0, 0, 0) };
+    expect(computeSubgraphBB(g, 0, true)).toEqual(box(INT_MAX, 0, 30, 0));
+  });
+
+  // A nan control point makes check_control_points false at every level (its
+  // distance is nan, and `nan < HW * HW` is false), so the cubic is halved
+  // until the attempts run out and never expands the box, finite points
+  // included. @see lib/common/emit.c:update_bb_bz (ATTEMPTS)
+  it('a cubic with one nan control point never refines and adds nothing', () => {
+    const { g, e } = graphWithEdgeAt({ x: 0, y: 0 });
+    const list = [{ x: 0, y: 0 }, { x: NaN, y: NaN }, { x: 40, y: -5 }, { x: 50, y: 0 }];
+    const bez = { list, size: 4, sflag: 0, eflag: 0, sp: list[0]!, ep: list[3]! };
+    e.info.spl = { list: [bez], size: 1, bb: box(0, 0, 0, 0) };
+    expect(computeSubgraphBB(g, 0, true)).toEqual(box(0, 0, 0, 0));
+  });
+
+  it('an edge label at nan leaves the box unchanged', () => {
+    const { g, e } = graphWithEdgeAt({ x: 5, y: 7 });
+    e.info.label = { set: true, pos: { x: NaN, y: NaN }, dimen: { x: 6, y: 20 } } as unknown as TextlabelT;
+    expect(computeSubgraphBB(g, 0)).toEqual(box(5, 7, 5, 7));
+  });
+
+  it('an edge label of nan size leaves the box unchanged', () => {
+    const { g, e } = graphWithEdgeAt({ x: 5, y: 7 });
+    e.info.label = { set: true, pos: { x: 50, y: 0 }, dimen: { x: NaN, y: NaN } } as unknown as TextlabelT;
+    expect(computeSubgraphBB(g, 0)).toEqual(box(5, 7, 5, 7));
+  });
+
+  it('a finite edge label on nan nodes grows the box from the INT_MAX start', () => {
+    const { g, e } = graphWithEdgeAt({ x: NaN, y: NaN });
+    e.info.label = { set: true, pos: { x: 50, y: 0 }, dimen: { x: 6, y: 20 } } as unknown as TextlabelT;
+    expect(computeSubgraphBB(g, 0)).toEqual(box(47, -10, 53, 10));
   });
 });
 

@@ -1,0 +1,14 @@
+# retained.mts with the throwaway AD-1 + AD-2 prototype (planning; reverted)
+# two lines added to src/layout/dot/position-aux.ts:
+#   removeAuxEdgesNode: n.info.par = undefined;
+#   removeSlackNodes (slack branch): n.info.next = undefined; n.info.prev = undefined;
+file=c100.dot nodes=928 clusters=100
+heap parse=35.2 layout=43.7 retainedByLayout=8.4
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0
+file=c400.dot nodes=8020 clusters=400
+heap parse=47.9 layout=90.8 retainedByLayout=42.9
+par nodesWithPar=0 distinctParEdges=0
+lnrn linkedSlackNodes=0
+# render-one.ts dot SVG, prototype vs base: c100 (519,452 B) and c400
+# (4,401,795 B) byte-identical (cmp).

@@ -220,3 +220,39 @@ describe('sgdIteration takes the magnitude from the libm-hypot model', () => {
     expect(pos[3]).toBe(0);
   });
 });
+
+// ---------------------------------------------------------------------------
+// Test 7: a term whose two nodes coincide divides by zero, as C does (#208)
+// ---------------------------------------------------------------------------
+
+describe('sgdIteration has no zero test on the magnitude', () => {
+  /**
+   * C computes `r = (mu * (mag - d)) / (2 * mag)` with no test on `mag`. With
+   * mag == 0 and d > 0 that is -inf, and `r * dx` is -inf * 0 = nan.
+   * @see lib/neatogen/sgd.c:223-225
+   */
+  it('gives nan to both nodes of a coincident term', () => {
+    const pos = Float64Array.of(0, 0, 0, 0);
+
+    sgdIteration(pos, [{ i: 0, j: 1, d: 1, w: 1 }], [true, true], 1);
+
+    expect(Array.from(pos)).toEqual([NaN, NaN, NaN, NaN]);
+  });
+
+  it('carries the nan to a node a later term joins to one of them', () => {
+    const pos = Float64Array.of(0, 0, 0, 0, 3, 4);
+    const terms = [{ i: 0, j: 1, d: 1, w: 1 }, { i: 1, j: 2, d: 1, w: 1 }];
+
+    sgdIteration(pos, terms, [true, true, true], 1);
+
+    expect(Array.from(pos)).toEqual([NaN, NaN, NaN, NaN, NaN, NaN]);
+  });
+
+  it('leaves a fixed node of the coincident term where it is', () => {
+    const pos = Float64Array.of(0, 0, 0, 0);
+
+    sgdIteration(pos, [{ i: 0, j: 1, d: 1, w: 1 }], [false, true], 1);
+
+    expect(Array.from(pos)).toEqual([0, 0, NaN, NaN]);
+  });
+});

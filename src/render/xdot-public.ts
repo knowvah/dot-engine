@@ -11,17 +11,9 @@
  * This wrapper is a thin, faithful exposure of whatever the xdot renderer
  * emits — it adds no draw ops of its own.
  *
- * KNOWN LIMITATION (xdot renderer, not this wrapper): the underlying xdot
- * renderer (`createXdotRenderer` in `render/dot.ts`) is currently
- * integration-incomplete relative to native `dot -Txdot`:
- *   - edges emit no `_draw_` ops (no spline/arrowhead draw ops surface here);
- *   - custom node pen/fill colors are not applied to the emitted ops;
- *   - node draw-op coordinates can be mismatched between nodes.
- * Node shape ops (ellipse/polygon), text/label ops, and font ops are
- * emitted and surface correctly. The geometry itself is fully computed
- * (the SVG renderer draws the same graph correctly); only the xdot
- * emission path is incomplete. A faithful fix is tracked as a follow-on
- * mission (see plans/expose-library-api/decision-journal.md, 2026-06-21).
+ * The stream is in paint order: the graph's background and label, then each
+ * drawn cluster's frame and label (a cluster before the clusters inside it),
+ * then nodes, then edges.
  *
  * @see lib/xdot/xdot.h
  * @see plugin/core/gvrender_core_dot.c (FORMAT_XDOT)
@@ -29,7 +21,8 @@
 
 import type { XdotOp } from '../xdot/types.js';
 import { Graph } from '../model/graph.js';
-import { parse } from '../parser/index.js';
+import { localGraphAttrs } from '../model/cgraph-ops.js';
+import { parseDecoded } from '../parser/index.js';
 import { render as gvcRender } from '../gvc/device.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { parseXDot } from '../xdot/index.js';
@@ -76,8 +69,6 @@ const XDOT_DRAW_ATTRS = [
   '_draw_', '_ldraw_', '_hdraw_', '_tdraw_', '_hldraw_', '_tldraw_',
 ] as const;
 
-
-
 /** Reject a bad `g` / `opts` before any work starts. */
 function checkDrawOpsArgs(g: unknown, opts: unknown): void {
   if (typeof g !== 'object' || g === null) {
@@ -88,7 +79,11 @@ function checkDrawOpsArgs(g: unknown, opts: unknown): void {
   }
 }
 
-/** Append XdotOps found in `attrs` for each xdot draw key into `out`. */
+/**
+ * Append XdotOps found in `attrs` for each xdot draw key into `out`. A draw
+ * stream that does not parse (`parseXDot` gives null: no op in it) is left
+ * out; it is not an error.
+ */
 function appendAttrsOps(attrs: Map<string, string>, out: XdotOp[]): void {
   for (const key of XDOT_DRAW_ATTRS) {
     const val = attrs.get(key);
@@ -98,9 +93,42 @@ function appendAttrsOps(attrs: Map<string, string>, out: XdotOp[]): void {
   }
 }
 
+/**
+ * Append the ops of the draw attributes `sg` declares itself, then those of
+ * its subgraphs, depth-first in text order.
+ *
+ * Order: C draws a cluster, then the clusters inside it. The xdot text writes
+ * subgraphs in creation order, which is the order `GD_clust` holds them in.
+ * A subgraph that is not drawn (a non-cluster, or a cluster the engine does
+ * not draw) is still walked, since a cluster inside it may be drawn.
+ *
+ * Own attributes only: the re-parsed subgraph also holds every graph
+ * attribute it inherits, the root's `_draw_` and `_ldraw_` among them (the
+ * root's `graph [...]` statement is a declaration default). The renderer
+ * wrote a draw attribute into a subgraph's own `graph [...]` statement only
+ * for a cluster it drew, and `write_dict` prints only local symbols, so an
+ * inherited value (one with no local symbol, which `localGraphAttrs` leaves
+ * out) is the parent's value seen again, not this subgraph's.
+ *
+ * @see lib/common/emit.c:emit_clusters
+ * @see lib/cgraph/write.c:write_dict
+ */
+function appendSubgraphOps(sg: Graph, out: XdotOp[]): void {
+  appendAttrsOps(localGraphAttrs(sg), out);
+  for (const child of sg.subgraphs.values()) appendSubgraphOps(child, out);
+}
+
+/**
+ * All draw ops of the re-parsed xdot graph, in paint order: the root's
+ * background (`_draw_`) and label (`_ldraw_`), the clusters, the nodes, the
+ * edges.
+ * @see lib/common/emit.c:emit_page (background, then graph label)
+ * @see lib/common/emit.c:emit_view (clusters before nodes and edges)
+ */
 function collectGraphOps(xdotGraph: Graph): XdotOp[] {
   const ops: XdotOp[] = [];
   appendAttrsOps(xdotGraph.attrs, ops);
+  for (const sg of xdotGraph.subgraphs.values()) appendSubgraphOps(sg, ops);
   for (const n of xdotGraph.nodes.values()) appendAttrsOps(n.attrs, ops);
   for (const e of xdotGraph.edges) appendAttrsOps(e.attrs, ops);
   return ops;
@@ -120,10 +148,12 @@ function layoutAndRenderXdot(g: Graph, engine: EngineName): string {
 
 /**
  * Lay out `g`, render to xdot, parse every draw-attribute stream, and
- * return all ops as a flat `XdotOp[]` in paint order (graph → node → edge).
+ * return all ops as a flat `XdotOp[]` in paint order (graph → clusters, outer
+ * before inner → nodes → edges).
  *
  * Consumers discriminate on the `kind` field of the `XdotOp` union —
- * no string parsing required.
+ * no string parsing required. A draw attribute whose stream holds no op the
+ * xdot parser recognises is left out of the result; it is not an error.
  *
  * @param g    - A Graph from `parse()` or the builder API.
  * @param opts - Optional: `{ engine }` overrides the default `'dot'`.
@@ -163,5 +193,5 @@ export function getDrawOps(g: Graph, opts?: DrawOpsOptions): XdotOp[] {
   checkDrawOpsArgs(g, opts);
   resetRenderState(); // AD-4: one render = one native process
   const engine = opts?.engine ?? DEFAULT_DRAW_ENGINE;
-  return collectGraphOps(parse(layoutAndRenderXdot(g, engine)));
+  return collectGraphOps(parseDecoded(layoutAndRenderXdot(g, engine)));
 }

@@ -46,7 +46,7 @@ La source de vérité **lisible par machine** qui indique quels graphes sont
 L’outillage la joint au moment de produire les rapports : `PARITY-dot.md`
 sépare les **écarts acceptés** du retard **suivi**, et la porte de contrôle des
 règles en tire sa liste d’autorisations. Les sections en prose ci-dessous
-expliquent chaque entrée (A1 est active ; A2, A3 et A8 sont closes et conservées à
+expliquent chaque entrée (A1 est active ; A2, A3, A6b et A8 sont closes et conservées à
 titre d’historique ; A10 est active en tant qu’acceptation d’erreur du portage
 dans les registres par moteur). Deux tests d’intégration continue empêchent cette
 liste de se périmer en silence : `accepted-divergences.test.ts` vérifie que chaque
@@ -265,13 +265,12 @@ Contrairement au premier balayage, chaque ligne divergente de l’univers de 933
 d’injection (`test/corpus/attribute-divergence.ts`) fournit au portage le `ND_pos`
 pré-routage de l’oracle natif et recompare, et chaque identifiant divergent actuel
 est `drift-exonerated` (le routage et l’émission du portage reproduisent
-exactement l’oracle dès que la dérive du solveur est supprimée), sauf `2556` pour sfdp, `2717` pour fdp (un [portage 16.1.2 en attente](#pending-16-1-2-ports)), `1436` pour fdp
+exactement l’oracle dès que la dérive du solveur est supprimée), sauf `2717` pour fdp (un [portage 16.1.2 en attente](#pending-16-1-2-ports)), `1436` pour fdp
 ([#211](https://github.com/knowvah/dot-engine/issues/211) : sept de ses sous-graphes portent le même nom, le banc ne peut donc pas placer
 leurs boîtes) et `graphs-clustlabel` pour sfdp ([#315](https://github.com/knowvah/dot-engine/issues/315)). Les six lignes fdp `2768`,
 `2768_1`, `2768_2`, `2769`, `2769_1` et `2769_2` indiquent `drift-exonerated` mais
-relèvent du défaut déterministe [#224](https://github.com/knowvah/dot-engine/issues/224) ; elles ne sont pas acceptées sous A1. Deux
-sont des résidus par identifiant acceptés séparément : la dérive de `pow` de la libm de l’hôte pour `241_0` sur
-sfdp (rediagnostiquée par T28 ; sa ligne d’injection indique `drift-exonerated` depuis `12dddc48`) et la disposition NaN de `2556` pour sfdp. `241_0` pour fdp passe depuis
+relèvent du défaut déterministe [#224](https://github.com/knowvah/dot-engine/issues/224) ; elles ne sont pas acceptées sous A1. Un est un résidu par identifiant accepté séparément : la dérive de `pow` de la libm de l’hôte pour `241_0` sur
+sfdp (rediagnostiquée par T28 ; sa ligne d’injection indique `drift-exonerated` depuis `12dddc48`). La disposition NaN de `2556` pour sfdp en était un second ; elle est égale au natif depuis [#208](https://github.com/knowvah/dot-engine/issues/208) et son acceptation est retirée ([A6b](#a6b-degenerate-nan-layout)). `241_0` pour fdp passe depuis
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` (voir le paragraphe fdp sous A9). `2471` pour fdp et
 `2371` pour sfdp conservaient des positions d’étiquettes d’arête (`lp`) qui différaient
 après injection, c’est-à-dire que le placeur de xlabels choisissait un autre candidat.
@@ -806,8 +805,7 @@ caractère ayant ce point de code Latin-1 (`Ã`, `©`).
 
 ### A6. Dépassement de capacité de `unsigned int` du canevas sur une entrée dégénérée {#a6-unsigned-int-canvas-overflow-on-degenerate-input}
 
-**Concernés :** sfdp `2556` (une disposition NaN ; voir l’entrée de la piste du
-moteur). `1314` — une entrée issue de fuzzing (`fontsize="991836031967s8"`)
+**Concernés :** aucun. sfdp `2556` (une disposition NaN) est égal au natif depuis [#208](https://github.com/knowvah/dot-engine/issues/208) ; voir [A6b](#a6b-degenerate-nan-layout). `1314` — une entrée issue de fuzzing (`fontsize="991836031967s8"`)
 dont la taille de police absurde fait gonfler le dessin à environ 2.75e11 pt — est **conforme** avec graphviz 16.1 et son
 acceptation est retirée : le portage réduit désormais la taille de page comme le
 fait la conversion `ROUND` native (`47f3165d`) et construit le cadrage de page
@@ -831,30 +829,43 @@ exemple en élargissant le champ ou en plafonnant la taille).
 
 <a id="a6b-degenerate-nan-layout"></a>
 
-#### A6b. Disposition dégénérée en NaN (`sfdp`, `repulsiveforce` pathologique) {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
+#### A6b. Disposition dégénérée en NaN (`sfdp`, `repulsiveforce` pathologique) — CLOS {#a6b-degenerate-nan-layout-sfdp-pathological-repulsiveforce}
 
-**Concerné :** `2556` — `repulsiveforce=100` (⇒ la force répulsive utilise
-`pow(dist, 101)`), ce qui conduit le solveur à ressorts-électrique à **NaN dans
-les deux moteurs**. L’oracle natif lui-même émet des positions de nœuds/arêtes
-toutes `nan` et une boîte englobante dégénérée.
+**Statut (2026-11-30) : clos.** `2556` est égal au natif en `plain`, `plain-ext`,
+`dot`, `xdot`, `svg` et `json` depuis
+[#208](https://github.com/knowvah/dot-engine/issues/208), et son acceptation est
+retirée. La section est conservée comme documentation historique.
 
-**Ce qui se passe.** Toutes les coordonnées étant NaN, les deux implémentations
-sérialisent ce déchet différemment : (1) la bb du graphe / le polygone d’arrière-plan
-— C arrondit `NaN` en `int`, ce qui donne sur arm64 un déchet à l’échelle de
-`INT_MIN` (`bb="0,0,-4.295e+09,
--4.295e+09"`) ; le portage conserve `0`. (2) Les opérations de dessin des arêtes
-— la passe d’émission native supprime les `_draw_`/`_hdraw_` d’une spline NaN
-(n’émettant que le `pos`), tandis que le portage les émet avec des points de
-contrôle NaN. Les dessins de nœuds concordent (les deux les suppriment).
-Aucune véritable disposition n’existe d’aucun côté.
+**Classe.** `repulsiveforce=100` (⇒ la force répulsive utilise `pow(dist, 101)`)
+conduit le solveur à ressorts-électrique à **NaN dans les deux moteurs**. L’oracle
+natif lui-même émet des positions de nœuds et d’arêtes toutes `nan` et une boîte
+englobante dégénérée. Seule différait la manière dont chaque côté écrivait cette
+disposition.
 
-**Pourquoi nous ne le poursuivons pas.** Le portage reproduit déjà la *même*
-explosion en NaN que le natif — le correctif qui y a conduit est authentique
-(voir ci-dessous) ; il ne reste que la manière dont chacun sérialise le déchet
-NaN. Répliquer le comportement indéfini de `(int)NaN` de C et sa suppression
-du dessin des splines NaN n’est pas une fidélité de disposition significative
-sur une entrée dont la disposition est dégénérée dans les deux moteurs. À
-réexaminer si l’amont plafonne `repulsiveforce` ou assainit les positions NaN.
+**Mécanisme.** Cette section disait auparavant que C arrondit `NaN` en `int`.
+C’était faux. `compute_bb` démarre sa boîte à `{INT_MAX, INT_MAX}` /
+`{-INT_MAX, -INT_MAX}` (`lib/common/utils.c:596-597`) et l’agrandit avec `fmin` /
+`fmax` (`expandbp` et `expandbbf`, `lib/common/geomprocs.h:45-66`), qui renvoient
+l’autre opérande lorsque l’un est NaN. Aucune boîte de nœud et aucun point de
+spline n’entre dans la boîte, qui garde donc ses valeurs de départ, et la
+translation par le coin inférieur gauche donne `bb="0,0,-4.295e+09,-4.295e+09"`.
+Le portage démarrait à ±Infinity, agrandissait la boîte avec `Math.min` /
+`Math.max` (qui renvoient NaN) et retombait sur une boîte nulle.
+
+**Clos ([#208](https://github.com/knowvah/dot-engine/issues/208)).** Les deux
+copies de `compute_bb` du portage utilisent les valeurs de départ de C et `fmin` /
+`fmax`, et comparent les étiquettes comme le fait `addLabelBB`
+(`src/common/compute-bb.ts`) ; `plain` imprime `nan`, `inf` et `-0` comme le fait
+`%.5g` de C (`lib/common/output.c:71`). Les opérations de dessin des arêtes que
+cette section énumérait aussi ne différaient plus au début de #208 : `xdot` ne
+différait que par `bb` et le polygone d’arrière-plan. Le même changement donne la
+disposition NaN du natif pour neato `mode=sgd` lorsque les deux nœuds d’un terme
+coïncident (`lib/neatogen/sgd.c:223-225` n’a aucun test de zéro ; le portage
+sautait auparavant le terme).
+Une différence sur une telle disposition reste ouverte et n’est pas acceptée :
+lorsque tous les points d’une arête étiquetée sont NaN, le natif abandonne dans
+`polylineMidpoint` (`lib/common/splines.c:1224`) et le portage renvoie une sortie
+([#344](https://github.com/knowvah/dot-engine/issues/344)).
 
 **Correctifs du portage qui ont rendu cet état atteignable (non écartés :
 de vrais bogues).** Auparavant, le portage ne pouvait même pas atteindre l’état
@@ -1634,7 +1645,7 @@ Chaque élément dit ce que fait le natif et ce que fait le portage.
 
 - **Longues chaînes dans la sortie `xdot` et `dot` (clos).** Le natif coupe une valeur entre guillemets par une barre oblique inverse finale après 128 colonnes, ou après le `linelength` du graphe racine lorsqu’il vaut 0 ou au moins 60 (`lib/cgraph/write.c:160-195,670-677`). Le portage coupe désormais de même les chaînes de la famille `_draw_`, à l’identique octet pour octet du natif.
 - **fdp `json` et `json0` avec des arêtes vers des clusters (clos).** Le natif annule les proxys d’arêtes de cluster avant d’écrire le json (`lib/common/output.c:403`) ; le portage imprimait les proxys `__0:` et les annule maintenant d’abord. Le fdp natif se termine par 139 sur `2717` dans tous les formats, il n’a donc pas de référence.
-- **`mode=sgd` en 2-D (accepté, A1).** Le portage modélise le `hypot` de la libm de macOS à `lib/neatogen/sgd.c:223` avec `src/common/libm-hypot.ts`. Le layout diffère encore du natif au dernier bit de `exp` (`sgd.c:216`), d’au plus 0,01 point sur le graphe testé. Aucun modèle de `exp` de macOS n’est prévu (#133, PR 119).
+- **`mode=sgd` en 2-D (accepté, A1).** Le portage modélise le `hypot` de la libm de macOS à `lib/neatogen/sgd.c:223` avec `src/common/libm-hypot.ts`. Le layout diffère encore du natif au dernier bit de `exp` (`sgd.c:216`), d’au plus 0,01 point sur le graphe testé. Aucun modèle de `exp` de macOS n’est prévu (#133, PR 119). Lorsque les deux nœuds d’un terme coïncident, la disposition est NaN, comme celle du natif ([#208](https://github.com/knowvah/dot-engine/issues/208) ; voir [A6b](#a6b-degenerate-nan-layout)).
 - **Un sous-graphe rendu avant sa racine, sur fdp et osage (clos).** Le natif imprime les valeurs d’attributs stockées (un rendu ultérieur conserve les `_draw_`, `_ldraw_` et `xdotversion` d’un rendu antérieur), imprime `inf` et `nan` comme le printf de C, et teste la boîte de spline de chaque arête contre le découpage de page (`edge_in_box`, `lib/common/emit.c:2692`). Le portage fait désormais les trois et égale le natif, sauf une valeur de boîte englobante de cluster à la dérive propre de fdp (1.6e-11 contre -3.3e-11). Le fdp natif varie lui-même avec les adresses du tas (`lib/fdpgen/layout.c:466,501,637`), y compris au premier rendu de `graphs-fdp` ; la comparaison utilise donc le natif sans ces comparaisons. En effet de bord, `1581` en svg gagne deux groupes `<g id="edgeN">` vides pour les boucles étiquetées, comme le natif.
 
 ---

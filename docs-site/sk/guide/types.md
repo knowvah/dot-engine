@@ -1,5 +1,5 @@
 ---
-sourceHash: 2496c665d29755bbd40f6415d260c413833791db741e7d79150276822a0e29ef
+sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
 ---
 
 # Referencia typov
@@ -288,11 +288,11 @@ interface Xdot {
 ```
 
 Spracovaný výsledok jedného prúdu atribútu xdot: dekódované pole kresliacich
-operácií plus bitová maska príznakov stavu spracovania. `getDrawOps` vracia
-iba zploštené `XdotOp[]` naprieč všetkými kresliacimi atribútmi grafu
-v poradí vykresľovania (graf → uzol → hrana) — úplnú tabuľku druhov operácií
-a príklad pre canvas nájdete v časti
-[Vlastné vykresľovanie pomocou kresliacich operácií xdot](/sk/guide/xdot-drawops).
+operácií plus bitová maska príznakov stavu spracovania. `getDrawOps` vracia iba
+zploštené `XdotOp[]` naprieč všetkými kresliacimi atribútmi grafu v poradí
+vykresľovania (graf → klastre, vonkajšie pred vnútornými → uzly → hrany) — úplnú
+tabuľku druhov operácií a príklad pre canvas nájdete v časti [Vlastné
+vykresľovanie pomocou kresliacich operácií xdot](/sk/guide/xdot-drawops).
 
 ### `XdotOp`
 
