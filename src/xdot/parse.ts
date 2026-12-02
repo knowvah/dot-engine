@@ -16,13 +16,13 @@ import { isSpace, scanStrtod } from "./strtod.js";
 import { isEscapeCode } from "../common/byte-string.js";
 
 /** ULONG_MAX on an LP64 target: strtoul saturation value. */
-const ULONG_MAX = 0xffff_ffff_ffff_ffffn;
+const ULONG_MAX = BigInt("0xffffffffffffffff");
 /** `(unsigned int)ULONG_MAX`: what parseUInt keeps of a saturated strtoul. */
 const UINT_OF_ULONG_MAX = Number(BigInt.asUintN(32, ULONG_MAX));
 /** LONG_MAX on an LP64 target: strtol's saturation value above. */
-const LONG_MAX = 0x7fff_ffff_ffff_ffffn;
+const LONG_MAX = BigInt("0x7fffffffffffffff");
 /** LONG_MIN on an LP64 target: strtol's saturation value below. */
-const LONG_MIN = -0x8000_0000_0000_0000n;
+const LONG_MIN = -BigInt("0x8000000000000000");
 /** Decimal digits in LONG_MAX: a longer run (leading zeros aside) is past long range. */
 const LONG_MAX_DIGITS = 19;
 /** Decimal digits in ULONG_MAX: a longer run (leading zeros aside) is past it. */
