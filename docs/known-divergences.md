@@ -1425,14 +1425,19 @@ accepted deltas: each is open work on its issue.
 |---|---|---|---|
 | [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc` decides whether a subgraph is a cluster with `is_a_cluster`, not by the `cluster` name prefix | 1: `2717`. Native crashed at 16.1.1 and renders at 16.1.2; the port still adds a node `domestic_cats` and diverges on the xdot, `json` and `plain` walks (the imagemap is conformant) | `fdp` |
 | [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` skips rendering when layout reports an error | 41 survey ids (34 that moved at 16.1.2 and 7 that [#298](https://github.com/knowvah/dot-engine/issues/298) admitted), 5 engine ids and 3 goldens: see [16.1.2 render skip](#render-skip-16-1-2) | all |
-| [#301](https://github.com/knowvah/dot-engine/issues/301) | `conc_slope` falls back when a node has no in or out edges | none in the walked corpus | `dot` |
 | [#302](https://github.com/knowvah/dot-engine/issues/302) | `reallyroutespline` fails when no split point is found | 1: `2746`, admitted by [#298](https://github.com/knowvah/dot-engine/issues/298). Native crashed at 16.1.1; at 16.1.2 it reports `in routesplines, Proutespline failed` and is a [render skip](#render-skip-16-1-2). The port throws at `src/pathplan/route.ts:45` (from `reallyRoute`) where it should report the same error and render | all |
 
 Graphviz 16.1.2 adds seven inputs. [#298](https://github.com/knowvah/dot-engine/issues/298)
 admitted six of them to the corpus: `2745`, `2762`, `2762_1`, `2764`, `2764_1`
 and `2870_3`. `2762`, `2762_1`, `2764` and `2764_1` are conformant on svg, xdot,
-`-Tdot`, `plain`, `json` and the imagemap; `2745` is a render skip. `2870_3`
-threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
+`-Tdot`, `plain`, `json` and the imagemap; `2745` is a render skip. `2764` and
+`2764_1` are upstream's inputs for `conc_slope`'s fallback when a node has no
+in or out edges, which [#301](https://github.com/knowvah/dot-engine/issues/301)
+ported: on those two inputs the port now constrains the end slope of one edge
+as 16.1.2 does, and the drawing is the same, because the piece of the route
+that slope shapes lies inside the head node. No output moves on the corpus's
+21 `concentrate=true` inputs (126 id and format rows on `dot`), theirs
+included. `2870_3` threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
 ported the change that fixed it natively (`flat_edges` skips self loops in the
 `other` scan, so a labeled rank-0 loop no longer adds an empty rank); it is
 now conformant on the same six formats. The seventh, `2760`,
