@@ -1,0 +1,1 @@
+digraph { pack=8; a [shape=box fixedsize=true width=0.9722222222 height=0.7222222222]; subgraph cluster_x { b } }

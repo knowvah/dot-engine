@@ -41,8 +41,9 @@ export type QuarantineReason =
   /** The native oracle itself aborts, so there is no reference to compare. */
   | 'oracle-crash'
   /**
-   * An input upstream added in a newer oracle, waiting for its port issue:
-   * 16.1.2's seven are #298.
+   * An input upstream added in a newer oracle, set aside until the issue that
+   * admits it runs (ADR-0004 decision 4). No entry carries it today: #298
+   * admitted 16.1.2's.
    */
   | 'pending-input';
 
@@ -196,6 +197,10 @@ function slug(relPath: string): string {
  *   graphs (2646/2371/2343/2108/2095_1, all <6 min) stay in the survey.
  */
 const MANUAL_QUARANTINE: Record<string, QuarantineReason> = {
+  // Code review: no oracle-free test exercises buildManifest on a fixture
+  // tree, so MANUAL_QUARANTINE edits are checked only against the committed
+  // manifest. Revisit if MANUAL_QUARANTINE changes again without the oracle
+  // checkout present.
   '2782.dot': 'malformed',
   '1308_1.dot': 'malformed',
   '1474.dot': 'malformed',
@@ -204,15 +209,21 @@ const MANUAL_QUARANTINE: Record<string, QuarantineReason> = {
   '1676.dot': 'malformed',
   '2854.dot': 'perf',
 
-  // --- added by graphviz 16.1.2's tests/, quarantined until #298 admits them
-  // (ADR-0004 decision 4). #298 removes these seven lines.
-  '2745.dot': 'pending-input',
-  '2760.dot': 'pending-input',
-  '2762.dot': 'pending-input',
-  '2762_1.dot': 'pending-input',
-  '2764.dot': 'pending-input',
-  '2764_1.dot': 'pending-input',
-  '2870_3.dot': 'pending-input',
+  // --- graphviz 16.1.2 inputs (issue #298), added 2026-12-02 -------------
+  // The ORACLE (native 16.1.2 carried, `dot -Tsvg`) dies on SIGSEGV (exit 139)
+  // on this one, so there is no reference to compare against. Upstream knows:
+  // tests/test_regression.py marks test_2760 `xfail` against graphviz issue
+  // 2760. The other six inputs 16.1.2 added (2745, 2762, 2762_1, 2764, 2764_1,
+  // 2870_3) are applicable.
+  //
+  // Re-test every `oracle-crash` entry on an oracle bump, with the names
+  // oracle-paths.mjs exports:
+  //   GVBINDIR=<ORACLE_GVBINDIR> <ORACLE_DOT_BIN> -Tsvg \
+  //     <ORACLE_CORPUS_ROOT>/2760.dot >/dev/null; echo $?
+  // An exit on a signal (139) keeps the entry. Exit 0 is a render, and exit 1
+  // with no output is a render skip, which the survey holds as an applicable
+  // `oracle-error` row: for either, remove the entry and re-run this script.
+  '2760.dot': 'oracle-crash',
 
   // --- sibling root (outside tests/), added 2026-07-27 -------------------
   // smyrna GUI settings files: DOT used as a CONFIG format (check_box_*,
@@ -220,22 +231,15 @@ const MANUAL_QUARANTINE: Record<string, QuarantineReason> = {
   // parity verdict on them measures nothing.
   '../share/gui/attr_widgets.dot': 'not-a-layout-test',
   '../share/gui/template.dot': 'not-a-layout-test',
-  // The ORACLE aborts on these three with
-  //   lib/pathplan/shortest.c:193: destination point not in any triangle
-  // — an upstream bug, reproducible on the native binary alone, so there is no
-  // reference to compare against. Re-test when upstream fixes pathplan.
-  '../doc/infosrc/record.dot': 'oracle-crash',
-  '../doc/dotguide/structs.dot': 'oracle-crash',
-  '../graphs/directed/structs.gv': 'oracle-crash',
 
-  // --- graphviz 16.1.1 inputs (issue #148), added 2026-11-16 -------------
-  // The ORACLE (native 16.1.1, `dot -Tsvg`) dies on SIGSEGV (exit 139) on
-  // these three, so there is no reference to compare against. Upstream knows:
-  // tests/test_regression.py marks test_2746 and test_2761 (both variants)
-  // `xfail` against graphviz issues 2746 and 2761. Re-test on an oracle bump.
-  '2746.dot': 'oracle-crash',
-  '2761.dot': 'oracle-crash',
-  '2761_1.dot': 'oracle-crash',
+  // --- admitted by issue #298: a render skip is not a crash -------------
+  // Six inputs stood here as `oracle-crash` and are applicable now, because
+  // the oracle exits 1 with no output on them instead of dying on a signal:
+  //   2746.dot, 2761.dot, 2761_1.dot (issue #148; native 16.1.1 died on
+  //     SIGSEGV, native 16.1.2 reports a layout error);
+  //   ../doc/infosrc/record.dot, ../doc/dotguide/structs.dot,
+  //     ../graphs/directed/structs.gv (`lib/pathplan/shortest.c:194:
+  //     destination point not in any triangle`, as on `graphs-structs`).
 };
 
 /** Build the manifest from the corpus root, ensuring unique ids. */

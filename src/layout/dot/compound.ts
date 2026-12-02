@@ -86,7 +86,13 @@ export function clipHeadDegenerate(state: ClipState, bb: Box, ep: Point): void {
   state.endi = endp + 3;
 }
 
-/** Normal head clip: scan forward for first segment exiting cluster bb. */
+/**
+ * Normal head clip: scan forward for first segment exiting cluster bb. When
+ * none crosses it, `bez.ep` is clipped only if the edge has a head arrow;
+ * without one the spline end is left as it is (graphviz 16.1.2, upstream
+ * 2ffee4000, gitlab 2874: C asserted `bez->eflag` here before).
+ * @see lib/dotgen/compound.c:makeCompoundEdge
+ */
 export function clipHeadNormal(state: ClipState, bb: Box): void {
   const { bez, size } = state;
   for (state.endi = 0; state.endi < size - 1; state.endi += 3) {
@@ -105,7 +111,13 @@ export function clipHeadNormal(state: ClipState, bb: Box): void {
   }
 }
 
-/** Apply head clip when head node coord is inside cluster bb. */
+/**
+ * Apply head clip when head node coord is inside cluster bb. A spline that
+ * starts inside the box is clipped against `bez.sp` only if the edge has a
+ * tail arrow; without one the head is left unclipped (graphviz 16.1.2,
+ * upstream 2ffee4000, gitlab 2874: C asserted `bez->sflag` here before).
+ * @see lib/dotgen/compound.c:makeCompoundEdge
+ */
 export function applyHeadClip(state: ClipState, bb: Box): boolean {
   if (inBoxf(state.bez.list[0], bb)) {
     if (state.bez.sflag && !inBoxf(state.bez.sp, bb)) {

@@ -89,9 +89,9 @@ Env: `BENCH_POOL`, `BENCH_CAP_MS`, `BENCH_IDS`, `BENCH_LIMIT`, `BENCH_HEAVY_MS`,
 
 | Variable | Default | Meaning |
 |----------|---------|---------|
-| `CORPUS_ROOT` (or `enumerate.ts` argv[1]) | `~/git/graphviz-16.1.1/tests` | Corpus input tree to walk: the oracle checkout's own `tests/` (`ORACLE_CORPUS_ROOT` in `oracle-paths.mjs`). |
-| `DOT_BIN` | `~/git/graphviz-16.1.1/build/cmd/dot/dot` | Native oracle binary (16.1.1). |
-| `GVBINDIR` | `/tmp/ghl1611` for `dot`, `/tmp/ghl1611-all` for other engines | Oracle plugin dir (`oracle-paths.mjs`; build with `gen-headless-gvbindir.sh [all]`). |
+| `CORPUS_ROOT` (or `enumerate.ts` argv[1]) | `~/git/graphviz-16.1.2/tests` | Corpus input tree to walk: the pristine oracle checkout's own `tests/` (`ORACLE_CORPUS_ROOT` in `oracle-paths.mjs`). |
+| `DOT_BIN` | `~/git/sseely/graphviz-carried-1612/build/cmd/dot/dot` | Native oracle binary: the carried 16.1.2 build (`ORACLE_DOT_BIN` in `oracle-paths.mjs`; ADR-0004, ADR-0003). |
+| `GVBINDIR` | `/tmp/ghl1612-carried` for `dot`, `/tmp/ghl1612-carried-all` for other engines | Oracle plugin dir (`ORACLE_GVBINDIR`, `ORACLE_GVBINDIR_ALL` in `oracle-paths.mjs`; built by `build-carried-oracle.sh`, regenerated with `gen-headless-gvbindir.sh [all]`). |
 | `ORACLE_CACHE` | a `/tmp` dir | Gitignored cache of oracle SVGs (AD-3). |
 | `RENDER_TIMEOUT_MULT` | 3 | Port budget = `max(MULT × native, FLOOR)`. |
 | `RENDER_TIMEOUT_FLOOR_MS` | 180000 | Lower bound on the port budget (3 min). |
@@ -124,15 +124,21 @@ classifies each with cheap structural checks (no rendering — that is T2):
 | `raster-only-ref` | only meaningful against a raster format the port does not emit. |
 | `parse-unsupported` | the parser legitimately rejects the input (usually surfaced by T2 as `errored`; feeds the parser-gap backlog). |
 | `malformed` | adversarial / fuzzer-corrupted input (random bytes, HTML-injection, invalid UTF-8). Native dot only renders it via permissive lex/yacc error-recovery (badly-delimited-number splitting + mid-graph syntax-error recovery) producing degenerate output. The port's PEG grammar is authoritative and rejects out-of-grammar input; we do not replicate yacc's recovery to match garbage. Hand-triaged in `enumerate.ts` `MANUAL_QUARANTINE`. |
+| `perf` | the port renders the input, but so slowly that it alone dominates the survey's wall clock. Temporary, not a correctness exclusion. Hand-triaged in `MANUAL_QUARANTINE`. |
+| `not-a-layout-test` | DOT used as a settings format, not as a layout input (the smyrna GUI files under `share/gui/`). It renders, but a verdict on it measures nothing. Hand-triaged in `MANUAL_QUARANTINE`. |
+| `oracle-crash` | the native oracle dies on a signal (for example exit 139, SIGSEGV), so there is no reference to compare. Hand-triaged in `MANUAL_QUARANTINE`. An oracle that exits 1 with no output on a layout error is **not** a crash: that is a render skip, and the input stays applicable with the verdict `oracle-error`. Re-test every `oracle-crash` entry on an oracle bump (the command is beside the entry in `MANUAL_QUARANTINE`). |
+| `pending-input` | an input a newer oracle's `tests/` adds, set aside until the issue that admits it runs (ADR-0004 decision 4). No entry carries it today. |
 
 ### Current totals
 
 Run `npx tsx test/corpus/enumerate.ts` to regenerate. As of the last run over
-`~/git/graphviz-16.1.1/tests` and its sibling roots (corpus 1007 files):
+`~/git/graphviz-16.1.2/tests` and its sibling roots (corpus 1014 files):
 
-- **applicable: 982**
-- quarantined: `engine-deferred` 7, `malformed` 6, `oracle-crash` 6,
-  `multi-graph` 3, `not-a-layout-test` 2, `perf` 1
+- **applicable: 994**
+- quarantined: `engine-deferred` 7, `malformed` 6, `multi-graph` 3,
+  `not-a-layout-test` 2, `oracle-crash` 1, `perf` 1
+
+`corpus-manifest.test.ts` pins these totals (`TOTALS`): update both together.
 
 ## Verdicts (T2)
 
