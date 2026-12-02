@@ -404,12 +404,14 @@ export function markAdjacent(g: Graph): void {
   }
 }
 
-/** True when `edges` holds a labeled edge that is not flat-adjacent.
- *  @see lib/dotgen/flat.c:flat_edges (16.1.1, 4e50c9abd) 277-289 */
-function hasNonAdjacentLabel(edges: EdgeList | undefined): boolean {
+/** True when `edges` holds a labeled edge that is not flat-adjacent; with
+ *  `skipLoops`, a loop does not count (`aghead(e) != agtail(e)`).
+ *  @see lib/dotgen/flat.c:flat_edges (16.1.2, 33bead027) 280-292 */
+function hasNonAdjacentLabel(edges: EdgeList | undefined, skipLoops: boolean): boolean {
   if (!edges) return false;
   for (let j = 0; j < edges.size; j++) {
-    if (isLabeledFlat(edges.list[j]) && !edges.list[j].info.adjacent) return true;
+    const e = edges.list[j];
+    if (isLabeledFlat(e) && !e.info.adjacent && !(skipLoops && e.head === e.tail)) return true;
   }
   return false;
 }
@@ -417,15 +419,14 @@ function hasNonAdjacentLabel(edges: EdgeList | undefined): boolean {
 /**
  * Per node of the rank, C scans `ND_flat_in` and then `ND_other` (the scan
  * upstream 4e50c9abd added for gitlab #2756) for a labeled non-adjacent edge.
- * The `ND_other` scan has no rank filter and no loop filter, so a labeled
- * self-loop counts: checkFlatAdjacent never marks one.
- * @see lib/dotgen/flat.c:flat_edges (16.1.1, 4e50c9abd) 276-290
+ * The `ND_other` scan has no rank filter; since 16.1.2 it skips loops.
+ * @see lib/dotgen/flat.c:flat_edges (16.1.2, 33bead027) 276-293
  */
 export function rankHasNonAdjacentLabel(rk: RankEntry): boolean {
   for (let i = 0; i < rk.n; i++) {
     const n = rk.v[i];
-    if (hasNonAdjacentLabel(n.info.flat_in)) return true;
-    if (hasNonAdjacentLabel(n.info.other)) return true;
+    if (hasNonAdjacentLabel(n.info.flat_in, false)) return true;
+    if (hasNonAdjacentLabel(n.info.other, true)) return true;
   }
   return false;
 }
@@ -433,13 +434,12 @@ export function rankHasNonAdjacentLabel(rk: RankEntry): boolean {
 /**
  * C's gate, `GD_rank(g)[0].flat || GD_n_cluster(g) > 0`, then the scan of the
  * lowest rank. The matrix field is read as a flag: cleanup2 calls
- * `free_matrix(GD_rank(g)[r].flat)` (mincross.c:864) and free_matrix
- * (mincross.c:415-420) frees without nulling it, so here it is non-null
+ * `free_matrix(GD_rank(g)[r].flat)` (mincross.c:853) and free_matrix
+ * (mincross.c:413-418) frees without nulling it, so here it is non-null
  * exactly when some flat_breakcycles run on the root saw a node of the rank
  * with a flat out-edge (FLATORDER edges included). `cleanup2Ranks` keeps the
- * field for this read. Without the gate the `ND_other` scan would add a rank
- * for a labeled rank-0 self-loop in a graph where C adds none.
- * @see lib/dotgen/flat.c:flat_edges (16.1.1, 4e50c9abd) 274-291
+ * field for this read.
+ * @see lib/dotgen/flat.c:flat_edges (16.1.2, 33bead027) 276-293
  */
 export function needsAbomination(g: Graph): boolean {
   const mn = graphMinrank(g);

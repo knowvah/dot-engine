@@ -1425,20 +1425,23 @@ accepted deltas: each is open work on its issue.
 |---|---|---|---|
 | [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc` decides whether a subgraph is a cluster with `is_a_cluster`, not by the `cluster` name prefix | 1: `2717`. Native crashed at 16.1.1 and renders at 16.1.2; the port still adds a node `domestic_cats` and diverges on the xdot, `json` and `plain` walks (the imagemap is conformant) | `fdp` |
 | [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` skips rendering when layout reports an error | 41 survey ids (34 that moved at 16.1.2 and 7 that [#298](https://github.com/knowvah/dot-engine/issues/298) admitted), 5 engine ids and 3 goldens: see [16.1.2 render skip](#render-skip-16-1-2) | all |
-| [#300](https://github.com/knowvah/dot-engine/issues/300) | `flat_edges` skips self loops in the `other` scan | 1: `2870_3`, an input 16.1.2 added. Native crashed at 16.1.1 and renders at 16.1.2; the port still adds the empty rank and throws at `src/layout/dot/position-ycoords.ts:142` (`recomputeMaxht`), on every format | `dot` |
 | [#301](https://github.com/knowvah/dot-engine/issues/301) | `conc_slope` falls back when a node has no in or out edges | none in the walked corpus | `dot` |
 | [#302](https://github.com/knowvah/dot-engine/issues/302) | `reallyroutespline` fails when no split point is found | 1: `2746`, admitted by [#298](https://github.com/knowvah/dot-engine/issues/298). Native crashed at 16.1.1; at 16.1.2 it reports `in routesplines, Proutespline failed` and is a [render skip](#render-skip-16-1-2). The port throws at `src/pathplan/route.ts:45` (from `reallyRoute`) where it should report the same error and render | all |
 
 Graphviz 16.1.2 adds seven inputs. [#298](https://github.com/knowvah/dot-engine/issues/298)
 admitted six of them to the corpus: `2745`, `2762`, `2762_1`, `2764`, `2764_1`
 and `2870_3`. `2762`, `2762_1`, `2764` and `2764_1` are conformant on svg, xdot,
-`-Tdot`, `plain`, `json` and the imagemap; `2745` is a render skip; `2870_3` is
-the [#300](https://github.com/knowvah/dot-engine/issues/300) row above. The seventh, `2760`,
+`-Tdot`, `plain`, `json` and the imagemap; `2745` is a render skip. `2870_3`
+threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
+ported the change that fixed it natively (`flat_edges` skips self loops in the
+`other` scan, so a labeled rank-0 loop no longer adds an empty rank); it is
+now conformant on the same six formats. The seventh, `2760`,
 is quarantined as `oracle-crash`: native 16.1.2 still dies on a segmentation
 fault on it, and upstream marks its test as an expected failure.
 
-The same issue admitted six inputs that were quarantined as `oracle-crash` but
-do not crash the oracle: `2746`, `2761`, `2761_1`, and three files outside
+[#298](https://github.com/knowvah/dot-engine/issues/298) also admitted six
+inputs that were quarantined as `oracle-crash` but do not crash the oracle:
+`2746`, `2761`, `2761_1`, and three files outside
 `tests/`, `tree-doc-infosrc-record`, `tree-doc-dotguide-structs` and
 `tree-graphs-directed-structs`. Native 16.1.2 exits 1 on each with a layout
 error, so all six are render skips.

@@ -1,0 +1,1518 @@
+[
+  {
+    "id": "2759",
+    "engine": "dot",
+    "fmt": "svg",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3042
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3042
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3030
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759",
+    "engine": "dot",
+    "fmt": "xdot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2221
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2221
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2221
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759",
+    "engine": "dot",
+    "fmt": "dot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 845
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 845
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 845
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759",
+    "engine": "dot",
+    "fmt": "plain",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 709
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 709
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 709
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759",
+    "engine": "dot",
+    "fmt": "json",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 8158
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 8158
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 9712
+    },
+    "portVs1612": {
+      "verdict": "diverged",
+      "diffCount": 2,
+      "firstDiff": "cluster:cluster/_draw_[missing]",
+      "bytesEqual": false
+    },
+    "portVs1611": {
+      "verdict": "diverged",
+      "diffCount": 2,
+      "firstDiff": "cluster:cluster/_draw_[missing]",
+      "bytesEqual": false
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759",
+    "engine": "dot",
+    "fmt": "cmapx",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster ",
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759_1",
+    "engine": "dot",
+    "fmt": "svg",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3045
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3045
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3033
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759_1",
+    "engine": "dot",
+    "fmt": "xdot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2151
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2151
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2151
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759_1",
+    "engine": "dot",
+    "fmt": "dot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 785
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 785
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 785
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759_1",
+    "engine": "dot",
+    "fmt": "plain",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 688
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 688
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 688
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759_1",
+    "engine": "dot",
+    "fmt": "json",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 7891
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 7891
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 9407
+    },
+    "portVs1612": {
+      "verdict": "diverged",
+      "diffCount": 2,
+      "firstDiff": "cluster:cluster/_draw_[missing]",
+      "bytesEqual": false
+    },
+    "portVs1611": {
+      "verdict": "diverged",
+      "diffCount": 2,
+      "firstDiff": "cluster:cluster/_draw_[missing]",
+      "bytesEqual": false
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2759_1",
+    "engine": "dot",
+    "fmt": "cmapx",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": false,
+    "stderr1612": [
+      "Warning: Act000 was already in a rankset, deleted from cluster %1",
+      "Warning: Act004 was already in a rankset, deleted from cluster %1"
+    ],
+    "stderrPort": [
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster ",
+      "Warning: Act000 was already in a rankset, deleted from cluster ",
+      "Warning: Act004 was already in a rankset, deleted from cluster "
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_0",
+    "engine": "dot",
+    "fmt": "svg",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1356
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1356
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1344
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_0",
+    "engine": "dot",
+    "fmt": "xdot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 828
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 828
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 828
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_0",
+    "engine": "dot",
+    "fmt": "dot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 308
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 308
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 308
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_0",
+    "engine": "dot",
+    "fmt": "plain",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 239
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 239
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 239
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_0",
+    "engine": "dot",
+    "fmt": "json",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2920
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2920
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3855
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": false
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": false
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_0",
+    "engine": "dot",
+    "fmt": "cmapx",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_1",
+    "engine": "dot",
+    "fmt": "svg",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1724
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1724
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1712
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_1",
+    "engine": "dot",
+    "fmt": "xdot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1124
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1124
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1124
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_1",
+    "engine": "dot",
+    "fmt": "dot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 399
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 399
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 399
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_1",
+    "engine": "dot",
+    "fmt": "plain",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 346
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 346
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 346
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_1",
+    "engine": "dot",
+    "fmt": "json",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 4179
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 4179
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 5351
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": false
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": false
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_1",
+    "engine": "dot",
+    "fmt": "cmapx",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_3",
+    "engine": "dot",
+    "fmt": "svg",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3605
+    },
+    "native1611": {
+      "status": "signal SIGSEGV",
+      "code": null,
+      "signal": "SIGSEGV",
+      "bytes": 0
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 3593
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": null,
+    "n1611Vs1612": null,
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_3",
+    "engine": "dot",
+    "fmt": "xdot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2896
+    },
+    "native1611": {
+      "status": "signal SIGSEGV",
+      "code": null,
+      "signal": "SIGSEGV",
+      "bytes": 0
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2896
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": null,
+    "n1611Vs1612": null,
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_3",
+    "engine": "dot",
+    "fmt": "dot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1074
+    },
+    "native1611": {
+      "status": "signal SIGSEGV",
+      "code": null,
+      "signal": "SIGSEGV",
+      "bytes": 0
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1074
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": null,
+    "n1611Vs1612": null,
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_3",
+    "engine": "dot",
+    "fmt": "plain",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 844
+    },
+    "native1611": {
+      "status": "signal SIGSEGV",
+      "code": null,
+      "signal": "SIGSEGV",
+      "bytes": 0
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 844
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": null,
+    "n1611Vs1612": null,
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_3",
+    "engine": "dot",
+    "fmt": "json",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 9926
+    },
+    "native1611": {
+      "status": "signal SIGSEGV",
+      "code": null,
+      "signal": "SIGSEGV",
+      "bytes": 0
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 12975
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": false
+    },
+    "portVs1611": null,
+    "n1611Vs1612": null,
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_3",
+    "engine": "dot",
+    "fmt": "cmapx",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "native1611": {
+      "status": "signal SIGSEGV",
+      "code": null,
+      "signal": "SIGSEGV",
+      "bytes": 0
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": null,
+    "n1611Vs1612": null,
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_2",
+    "engine": "dot",
+    "fmt": "svg",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2064
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2064
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 2052
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_2",
+    "engine": "dot",
+    "fmt": "xdot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1406
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1406
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 1406
+    },
+    "portVs1612": {
+      "verdict": "conformant"
+    },
+    "portVs1611": {
+      "verdict": "conformant"
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant"
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_2",
+    "engine": "dot",
+    "fmt": "dot",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 519
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 519
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 519
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_2",
+    "engine": "dot",
+    "fmt": "plain",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 392
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 392
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 392
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_2",
+    "engine": "dot",
+    "fmt": "json",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 4867
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 4867
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 6467
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": false
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": false
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  },
+  {
+    "id": "2870_2",
+    "engine": "dot",
+    "fmt": "cmapx",
+    "native1612": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "native1611": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "port": {
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "bytes": 31
+    },
+    "portVs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "portVs1611": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "n1611Vs1612": {
+      "verdict": "conformant",
+      "bytesEqual": true
+    },
+    "stderrEqual": true,
+    "stderr1612": [
+      ""
+    ],
+    "stderrPort": [
+      ""
+    ],
+    "stderr1611Equal1612": true
+  }
+]

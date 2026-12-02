@@ -1,0 +1,20 @@
+diff --git a/src/layout/dot/flat.ts b/src/layout/dot/flat.ts
+index f8bfdec2..c4c40414 100644
+--- a/src/layout/dot/flat.ts
++++ b/src/layout/dot/flat.ts
+@@ -446,7 +446,14 @@ export function needsAbomination(g: Graph): boolean {
+   const rank = g.info.rank;
+   if (!rank || rank[mn] === undefined) return false;
+   if (rank[mn].flat === undefined && (g.info.n_cluster ?? 0) <= 0) return false;
+-  return rankHasNonAdjacentLabel(rank[mn]);
++  const filtered = rankHasNonAdjacentLabel(rank[mn]);
++  let unfiltered = false; // P300REACH: 16.1.1's scan, no loop filter on ND_other
++  for (let i = 0; i < rank[mn].n; i++) {
++    const n = rank[mn].v[i];
++    if (hasNonAdjacentLabel(n.info.flat_in, false) || hasNonAdjacentLabel(n.info.other, false)) unfiltered = true;
++  }
++  if (filtered !== unfiltered) console.error(`P300REACH filtered=${String(filtered)} unfiltered=${String(unfiltered)}`);
++  return filtered;
+ }
+ 
+ /** Label width contribution (flip-aware), or 0 if no label dimen. */
