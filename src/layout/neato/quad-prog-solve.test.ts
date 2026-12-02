@@ -267,7 +267,71 @@ describe('fmaf (float fused multiply-add, arm64 fmadd s)', () => {
     expect(fmaf(NaN, 1, 1)).toBeNaN();
     expect(fmaf(2 ** 64, 2 ** 64, -Infinity)).toBe(-Infinity);
   });
+
+  it('breaks a double-created tie at the overflow threshold toward the exact value (#346)', () => {
+    // 18631 * (1801 * 2^103) = 2^128 - 2^103, FLT_MAX + ulp/2; a c of +-1 vanishes in the sum
+    const b = 1801 * 2 ** 103;
+    expect(fmaf(18631, b, -1)).toBe(3.4028234663852886e38);
+    expect(fmaf(18631, b, 1)).toBe(Infinity);
+    expect(fmaf(-18631, b, 1)).toBe(-3.4028234663852886e38);
+    expect(fmaf(-18631, b, -1)).toBe(-Infinity);
+  });
+
+  it('chooses the exact side only at a double-created float midpoint (#346)', () => {
+    // 2 - 2^-24 is the midpoint of 2 - 2^-23 and 2; a vanishing c decides the tie
+    expect(fmaf(2 - 2 ** -24, 1, -(2 ** -60))).toBe(2 - 2 ** -23);
+    expect(fmaf(2 - 2 ** -24, 1, 2 ** -60)).toBe(2);
+  });
+
+  it('matches the DataView round-to-odd reference bit for bit (#346)', () => {
+    let seed = 0x346;
+    const rnd = (): number => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 2 ** 32;
+    const randFloat = (): number => fr((rnd() - 0.5) * 2 ** Math.floor(rnd() * 40 - 20));
+    const triples: [number, number, number][] = [];
+    for (let i = 0; i < 100_000; i++) triples.push([randFloat(), randFloat(), randFloat()]);
+    for (let i = 0; i < 20_000; i++) {
+      // a*b lands on a float midpoint (odd 25-bit significand); a tiny c breaks the tie
+      const a = fr((2 ** 24 + 2 * Math.floor(rnd() * 2 ** 23) + 1) * 2 ** -24);
+      const sign = rnd() < 0.5 ? -1 : 1;
+      const tiny = fr(sign * 2 ** -(40 + Math.floor(rnd() * 20)));
+      triples.push([a, 0.5, tiny], [-a, 0.5, tiny], [a, 0.5, 0]);
+    }
+    for (const c of [-1, 1, 0, -(2 ** 103), 2 ** 103]) {
+      for (const s of [-1, 1]) triples.push([s * 18631, 1801 * 2 ** 103, c], [s * 2 ** 64, 2 ** 64, c]);
+    }
+    triples.push([NaN, 1, 1], [Infinity, 2, 1], [2 ** 64, 2 ** 64, -Infinity], [0, Infinity, 1]);
+    const mismatches = triples.filter(([a, b, c]) => !Object.is(fmaf(a, b, c), fmafReference(a, b, c)));
+    expect(mismatches).toEqual([]);
+  });
 });
+
+/** Big-endian view for {@link fmafReference}. */
+const REF_BITS = new DataView(new ArrayBuffer(8));
+
+/**
+ * The round-to-odd fmaf as it stood before #346: every inexact double sum is
+ * made odd through a DataView before the float rounding.
+ */
+function fmafReference(a: number, b: number, c: number): number {
+  const p = a * b;
+  const s = p + c;
+  const bv = s - p;
+  const err = (p - (s - bv)) + (c - bv);
+  if (err === 0 || !Number.isFinite(s)) return fr(s);
+  REF_BITS.setFloat64(0, s);
+  if ((REF_BITS.getUint32(4) & 1) !== 0) return fr(s);
+  const hi = REF_BITS.getUint32(0);
+  const lo = REF_BITS.getUint32(4);
+  if ((err > 0) === (s > 0)) {
+    REF_BITS.setUint32(4, lo + 1);
+  } else if (lo === 0) {
+    REF_BITS.setUint32(0, hi - 1);
+    REF_BITS.setUint32(4, 0xffffffff);
+  } else {
+    REF_BITS.setUint32(4, lo - 1);
+  }
+  return fr(REF_BITS.getFloat64(0));
+}
 
 describe('fminf / fmaxf NaN handling', () => {
   it('returns the non-NaN operand, as C fminf/fmaxf do', () => {
