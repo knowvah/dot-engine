@@ -19,6 +19,7 @@
  */
 
 import { quicksortPlacef } from './kkutils.js';
+import { FLT_MAX } from './dijkstra.js';
 import { orthog1f } from './matrix-ops.js';
 
 const fr = Math.fround;
@@ -63,41 +64,31 @@ interface SolveCtx {
   converged: boolean;
 }
 
-/** Big-endian view used to step a double by one ulp (high word at 0, low at 4). */
-const BITS = new DataView(new ArrayBuffer(8));
-
-/** The double adjacent to `s`, one ulp away from or toward zero (`s`'s low bit is 0). */
-function oddNeighbour(s: number, awayFromZero: boolean): number {
-  BITS.setFloat64(0, s);
-  const hi = BITS.getUint32(0);
-  const lo = BITS.getUint32(4);
-  if (awayFromZero) {
-    BITS.setUint32(4, lo + 1);
-  } else if (lo === 0) {
-    BITS.setUint32(0, hi - 1);
-    BITS.setUint32(4, 0xffffffff);
-  } else {
-    BITS.setUint32(4, lo - 1);
-  }
-  return BITS.getFloat64(0);
-}
+/** Where an exact sum rounds to float infinity: FLT_MAX plus half its ulp. */
+const FLT_OVERFLOW_TIE = 2 ** 128 - 2 ** 103;
 
 /**
  * Float fused multiply-add, round(a*b + c) with a single rounding to float, as the
  * arm64 `fmadd s` the 16.1 oracle build emits. The product of two floats is exact
- * in a double; the double sum is made round-to-odd so the final rounding to float
- * cannot double-round.
+ * in a double, and the double sum `s` is off the exact `s + err` (Knuth two-sum)
+ * by at most half a double ulp, so `fround(s)` is exact unless `s` lands on a
+ * float midpoint: there the tie goes to the float neighbour on `err`'s side,
+ * which is what rounding `s` to odd and then to float gives. The midpoint test
+ * (with `s - f` exact by Sterbenz, `s` is a midpoint when `2s - f` is another
+ * float) and the choice are selects, not early returns: a taken midpoint branch
+ * made V8 spill the fast path's registers in every inlined call (#346).
  */
 export function fmaf(a: number, b: number, c: number): number {
   const p = a * b;
   const s = p + c;
+  const f = fr(s);
   const bv = s - p;
   const err = (p - (s - bv)) + (c - bv); /* Knuth two-sum: s + err == p + c */
-  if (err === 0 || !Number.isFinite(s)) return fr(s);
-  BITS.setFloat64(0, s);
-  if ((BITS.getUint32(4) & 1) !== 0) return fr(s);
-  /* even: step one ulp toward the exact value to land on the odd neighbour */
-  return fr(oddNeighbour(s, (err > 0) === (s > 0)));
+  const g = s + (s - f); /* NaN for a non-finite s */
+  const overflow = f === Infinity || f === -Infinity;
+  const other = overflow ? (s > 0 ? FLT_MAX : -FLT_MAX) : g;
+  const midpoint = overflow ? Math.abs(s) === FLT_OVERFLOW_TIE : g !== f && fr(g) === g;
+  return midpoint && err !== 0 && (err > 0) === (other > s) ? other : f;
 }
 
 /**
