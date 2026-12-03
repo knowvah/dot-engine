@@ -1,0 +1,27 @@
+T Proutespline nb=8 pn=3 s0=(0x0p+0,0x0p+0) s1=(0x0p+0,0x0p+0)
+T  bar[0]=(0x0p+0,0x1.3008bb88e481p+89)-(0x0p+0,0x1.5bd956dcp+42)
+T  bar[1]=(0x0p+0,0x1.5bd956dcp+42)-(0x1.2a9440cf1bd43p+88,0x1.5bd956dcp+42)
+T  bar[2]=(0x1.2a9440cf1bd43p+88,0x1.5bd956dcp+42)-(0x1.2a9440cf1bd43p+88,0x1.5bd956dcp+41)
+T  bar[3]=(0x1.2a9440cf1bd43p+88,0x1.5bd956dcp+41)-(-0x1.5bd956dc078p+41,0x1.5bd956dcp+41)
+T  bar[4]=(-0x1.5bd956dc078p+41,0x1.5bd956dcp+41)-(-0x1.5bd956dc078p+41,0x1.5bd956dcp+42)
+T  bar[5]=(-0x1.5bd956dc078p+41,0x1.5bd956dcp+42)-(-0x1.5bd956dc078p+41,0x1.5bd956dcp+42)
+T  bar[6]=(-0x1.5bd956dc078p+41,0x1.5bd956dcp+42)-(-0x1.5bd956dc078p+41,0x1.3008bb88e481p+89)
+T  bar[7]=(-0x1.5bd956dc078p+41,0x1.3008bb88e481p+89)-(0x0p+0,0x1.3008bb88e481p+89)
+T  in[0]=(0x0p+0,0x1.3008bb88e481p+89)
+T  in[1]=(0x0p+0,0x1.5bd956dcp+42)
+T  in[2]=(0x1p+0,0x1.5bd956dc008p+41)
+T rrs inpn=3 ev0=(0x0p+0,0x0p+0) ev1=(0x0p+0,0x0p+0)
+T   inps[0]=(0x0p+0,0x1.3008bb88e481p+89)
+T   inps[1]=(0x0p+0,0x1.5bd956dcp+42)
+T   inps[2]=(0x1p+0,0x1.5bd956dc008p+41)
+T  sf first dsps=0x1.3008bb88e47fap+89 dinps=0x1.3008bb88e47fbp+89
+T  fit=0
+T  maxi=1
+T rrs inpn=2 ev0=(0x0p+0,0x0p+0) ev1=(0x1.78cea482d0c8cp-43,-0x1p+0)
+T   inps[0]=(0x0p+0,0x1.3008bb88e481p+89)
+T   inps[1]=(0x0p+0,0x1.5bd956dcp+42)
+T  sf first dsps=0x1.3008bb88e47e4p+89 dinps=0x1.3008bb88e47e5p+89
+T  fit=0
+T  maxi=-1
+RESULT {"errors":[{"type":"render","code":"INTERNAL_ERROR","message":"Cannot read properties of undefined (reading 'x')","friendlyMessage":"dot-engine hit an internal bug while processing the graph. Please r
+STDERR ["Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of input splits into two tokens"]

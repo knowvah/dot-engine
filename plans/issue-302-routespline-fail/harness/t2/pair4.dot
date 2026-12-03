@@ -1,0 +1,8 @@
+graph G {
+  layout=neato
+  splines=true
+  node [shape=ellipse width=0.5 height=0.35]
+  a [pos="0,0!"] b [pos="3,3!"] c [pos="1.4,1.6!"] d [pos="4,0!"] e [pos="-1,3!"]
+  a -- b
+  a -- b
+}

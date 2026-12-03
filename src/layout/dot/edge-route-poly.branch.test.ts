@@ -12,15 +12,13 @@
  * verified against the actual function output and independently traced
  * against the prev/next formulas by hand before being pinned here.
  *
- * Residue: tryRouteSpline's `raw.length < 4` defensive null branch (and
- * computeSpline's paired `?? linearBezier` fallback at the same call site)
- * could not be triggered. `routeSpline`'s ops array starts at length 1
- * (route[0]) and every successful `splineFits` leaf call appends exactly 3
- * points (appendSps), and splineFits always succeeds once recursion
- * bisects an input down to a 2-point segment (forceflag). So ops.length is
- * always of the form 1 + 3k with k >= 1 for every wpts/barrier combination
- * tried (including 0-, 1- and 2-point wpts with real and degenerate
- * barriers) — never < 4. Left uncovered; see report.
+ * tryRouteSpline's `raw.length < 4` null branch is `routeSpline`'s `[]`,
+ * C's `Proutespline < 0` (issue #302): a two-point part whose first
+ * `splinefits` pass is rejected has no split point, so the forced fit is
+ * never tried. It is covered below with the route of tests/2746.dot.
+ * Residue: computeSpline's paired `?? linearBezier` fallback at the same
+ * call site, which needs a box corridor whose shortest path fails that way;
+ * none is known.
  *
  * @see lib/common/routespl.c:routesplines_
  */
@@ -31,6 +29,7 @@ import {
   addForwardPolyPts, addReversePolyPts, boxesToPolygon, polyEdgesFromPts,
   linearBezier, tryRouteSpline, computeSpline,
 } from './edge-route-poly.js';
+import { ROUTE_2746 } from '../../../test/helpers/route-2746.js';
 
 function box(llx: number, lly: number, urx: number, ury: number): Box {
   return { ll: { x: llx, y: lly }, ur: { x: urx, y: ury } };
@@ -154,6 +153,14 @@ describe('tryRouteSpline', () => {
     expect(result).toEqual([
       { x: 5, y: 2 }, { x: 5, y: 2 }, { x: 5, y: 12 }, { x: 5, y: 12 },
     ]);
+  });
+});
+
+describe('tryRouteSpline — a failed fit', () => {
+  it('returns null where routeSpline returns [] (the 2746 route, #302)', () => {
+    // route.branch.test.ts pins routeSpline's [] for this route against
+    // native Proutespline (-1 with or without barriers).
+    expect(tryRouteSpline([], [...ROUTE_2746])).toBeNull();
   });
 });
 

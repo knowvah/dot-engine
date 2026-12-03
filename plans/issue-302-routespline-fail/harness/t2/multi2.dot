@@ -1,0 +1,17 @@
+graph G {
+      layout=neato
+      splines=true
+      node [shape=ellipse width=0.5 height=0.35]
+      n0 [pos="4.0,4.5!"]
+      n1 [pos="1.5,3.0!"]
+      n2 [pos="2.0,1.5!"]
+      n3 [pos="6.0,4.5!"]
+      n4 [pos="0.0,0.0!"]
+      n5 [pos="4.0,2.0!"]
+      n2 -- n5
+      n2 -- n5
+
+
+      n4 -- n1
+      n4 -- n1
+    }

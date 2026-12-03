@@ -379,7 +379,7 @@ function boxesToPolygon(boxes: Box[], boxn: number, realedge: Edge): Point[] | n
  * The route through the polygon along the shortest path `pl`: make_polyline,
  * or Proutespline with the ports' tangents. Null after C's `Proutespline
  * failed` error. C's Proutespline returns -1 on a failed fit; the port's
- * signal is routeSpline's `[]`, which route.ts does not produce yet (#302).
+ * signal is routeSpline's `[]` (#302; tests/2746.dot reaches it).
  * @see lib/common/routespl.c:routesplines_ (425-456)
  */
 function routeThroughPolygon(

@@ -1425,7 +1425,6 @@ accepted deltas: each is open work on its issue.
 |---|---|---|---|
 | [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc` decides whether a subgraph is a cluster with `is_a_cluster`, not by the `cluster` name prefix | 1: `2717`. Native crashed at 16.1.1 and renders at 16.1.2; the port still adds a node `domestic_cats` and diverges on the xdot, `json` and `plain` walks (the imagemap is conformant) | `fdp` |
 | [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` skips rendering when layout reports an error | 41 survey ids (34 that moved at 16.1.2 and 7 that [#298](https://github.com/knowvah/dot-engine/issues/298) admitted), 5 engine ids and 3 goldens: see [16.1.2 render skip](#render-skip-16-1-2) | all |
-| [#302](https://github.com/knowvah/dot-engine/issues/302) | `reallyroutespline` fails when no split point is found | 1: `2746`, admitted by [#298](https://github.com/knowvah/dot-engine/issues/298). Native crashed at 16.1.1; at 16.1.2 it reports `in routesplines, Proutespline failed` and is a [render skip](#render-skip-16-1-2). The port throws at `src/pathplan/route.ts:45` (from `reallyRoute`) where it should report the same error and render | all |
 
 Graphviz 16.1.2 adds seven inputs. [#298](https://github.com/knowvah/dot-engine/issues/298)
 admitted six of them to the corpus: `2745`, `2762`, `2762_1`, `2764`, `2764_1`
@@ -1456,7 +1455,7 @@ error, so all six are render skips.
 Since graphviz 16.1.2 the `dot` command does not render when layout reported an
 error (upstream commit `19b33b581`, `cmd/dot/dot.c:main`): it exits 1 and writes
 nothing. Graphviz 16.1.1 exited 1 too, but wrote the half-laid-out document. The
-port still renders these inputs, as 16.1.1 did, except three that
+port still renders these inputs, as 16.1.1 did, except two that
 [#298](https://github.com/knowvah/dot-engine/issues/298) admitted: on those it throws (they are named under the table
 below).
 Whether the port follows is [#299](https://github.com/knowvah/dot-engine/issues/299), which waits on a maintainer ruling; until
@@ -1486,11 +1485,16 @@ survey as oracle errors at its next full run.
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
 | `No or improper image file` | `2619_1`, `2619_2`, and `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
 
-On three of the admitted ids the port does not render either: it throws, on
-`2746` ([#302](https://github.com/knowvah/dot-engine/issues/302)) and on `2761` and `2761_1`
+On two of the admitted ids the port does not render either: it throws, on
+`2761` and `2761_1`
 ([#235](https://github.com/knowvah/dot-engine/issues/235), the layout of a packed
-component ignores a failed crossing-minimisation step). Those are port defects,
-open on their issues, not part of the render skip.
+component ignores a failed crossing-minimisation step). That is a port defect,
+open on its issue, not part of the render skip. Since
+[#302](https://github.com/knowvah/dot-engine/issues/302) the port reports `2746`'s
+`in routesplines, Proutespline failed` and `lost 00 1 edge` as native does, and
+still writes a document where native writes none (the render skip,
+[#299](https://github.com/knowvah/dot-engine/issues/299)); the
+test is `src/layout/dot/proutespline-fail-2746.test.ts`.
 
 The last five of the image row (`1879` to `2821_2`) fail only because the
 walks run native from the repository root, where the image files their labels

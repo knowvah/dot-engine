@@ -1,0 +1,3 @@
+Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of /Users/scottseely/git/graphviz-16.1.2/tests/2746.dot splits into two tokens
+Error: in routesplines, Proutespline failed
+Error: lost 00 1 edge

@@ -36,13 +36,11 @@ import {
   makeObstacle,
   makeOrthoObstacle,
   makeSelfArcs,
-  makeStraightEdge,
   coalesceEdges,
   edgePath,
   makeSplineEdge,
   computeBBFromPos,
   injectOraclePositions,
-  SINFO,
   EDGETYPE_LINE,
   EDGETYPE_SPLINE,
   EDGETYPE_ORTHO,
@@ -1037,22 +1035,6 @@ describe('injectOraclePositions', () => {
     expect(() => injectOraclePositions(g)).not.toThrow();
     expect(g.info.bb).toEqual({ ll: { x: 1, y: 1 }, ur: { x: 2, y: 2 } });
     fs.unlinkSync(dumpPath);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 13. makeStraightEdge / SINFO — sanity (already-covered function, kept for
-//     regression on the exported symbol used throughout this file)
-// ---------------------------------------------------------------------------
-
-describe('makeStraightEdge — direct call sanity', () => {
-  it('installs a two-point spline honoring the tail/head ports', () => {
-    const e = Fixture.edge(g, n1, n2);
-    e.info.tail_port.p = { x: 0, y: 5 };
-    e.info.head_port.p = { x: 0, y: -5 };
-    makeStraightEdge(e, SINFO);
-    const pts = e.info.spl!.list[0]!.list;
-    expect(pts[0]).toEqual({ x: n1.info.coord.x, y: n1.info.coord.y + 5 });
   });
 });
 

@@ -27,7 +27,8 @@ import { makePolyline } from '../pathplan/index.js';
 
 // C's Proutespline and make_polyline, switchable per test: `failFit` makes
 // the port's routeSpline give the `[]` that stands for C's `Proutespline < 0`
-// (issue #302: route.ts cannot fail on its own yet), `emptyPolyline` makes
+// (issue #302; the one native input known to fail there, tests/2746.dot, is
+// pinned in layout/dot/proutespline-fail-2746.test.ts), `emptyPolyline` makes
 // make_polyline give no points (the `spl.pn == 0` C guards against).
 const pathplanStub = vi.hoisted(() => ({ failFit: false, emptyPolyline: false }));
 vi.mock('../pathplan/index.js', async (importOriginal) => {

@@ -1,0 +1,45 @@
+--- /Users/scottseely/git/sseely/graphviz-carried-1612/lib/pathplan/route.c	2026-11-23 15:17:05
++++ route.c	2026-12-02 17:14:23
+@@ -75,6 +75,9 @@
+   assert(input_route.pn <= INT_MAX);
+   inpn = (int)input_route.pn;
+ 
++  fprintf(stderr, "T Proutespline nb=%zu pn=%d s0=(%a,%a) s1=(%a,%a)\n", n_barriers, inpn, endpoint_slopes[0].x, endpoint_slopes[0].y, endpoint_slopes[1].x, endpoint_slopes[1].y);
++  for (size_t bi = 0; bi < n_barriers; bi++) fprintf(stderr, "T  bar[%zu]=(%a,%a)-(%a,%a)\n", bi, barriers[bi].a.x, barriers[bi].a.y, barriers[bi].b.x, barriers[bi].b.y);
++  for (int ii = 0; ii < inpn; ii++) fprintf(stderr, "T  in[%d]=(%a,%a)\n", ii, inps[ii].x, inps[ii].y);
+   /* generate the splines */
+   endpoint_slopes[0] = normv(endpoint_slopes[0]);
+   endpoint_slopes[1] = normv(endpoint_slopes[1]);
+@@ -98,6 +101,8 @@
+   double d;
+ 
+   assert(inpn > 0);
++  fprintf(stderr, "T rrs inpn=%d ev0=(%a,%a) ev1=(%a,%a)\n", inpn, ev0.x, ev0.y, ev1.x, ev1.y);
++  for (int ii = 0; ii < inpn; ii++) fprintf(stderr, "T   inps[%d]=(%a,%a)\n", ii, inps[ii].x, inps[ii].y);
+   tna_t *const tnas = calloc((size_t)inpn, sizeof(tna_t));
+   if (tnas == NULL) {
+     return -1;
+@@ -116,6 +121,7 @@
+     return -1;
+   }
+   int fit = splinefits(edges, edgen, p1, v1, p2, v2, inps, inpn);
++  fprintf(stderr, "T  fit=%d\n", fit);
+   if (fit > 0) {
+     free(tnas);
+     return 0;
+@@ -139,6 +145,7 @@
+     }
+   }
+   free(tnas);
++  fprintf(stderr, "T  maxi=%d\n", maxi);
+   if (maxi < 0) {
+     return -1;
+   }
+@@ -236,6 +243,7 @@
+      * constraint polygon, or computing the candidate spline more carefully,
+      * for example using the path. SCN */
+ 
++    if (first) fprintf(stderr, "T  sf first dsps=%a dinps=%a\n", dist_n(sps, 4), dist_n(inps, inpn));
+     if (first && (dist_n(sps, 4) < (dist_n(inps, inpn) - EPSILON1)))
+       return 0;
+     first = 0;
