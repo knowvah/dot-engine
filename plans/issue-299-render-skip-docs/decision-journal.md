@@ -1,0 +1,25 @@
+# Decision journal: issue #299
+
+| Date | Task | Decision / result | Why | Evidence |
+|---|---|---|---|---|
+| 2026-12-03 | start | Base `dec817f0` (tip unchanged since planning); planning check not re-run beyond T1's test, which re-checks it | README "Base sha" | `git log -1` |
+| 2026-12-03 | brief | `docs(mission): add issue-299 brief` committed (`995dd057`) | README "Branch and commits" | git log |
+| 2026-12-03 | T1 | Added `16.1.2 render skip (#299) ↔ registries` with 5 cases; green on base registries | AD-2 | vitest 7/7 |
+| 2026-12-03 | T1 | Field names differ from planning: `parity-<engine>.json` uses `status` (`oracle-error`); json/map use `verdict` (`oracle-error`); `plain-parity-<engine>.json` uses `verdict` (`oracleError`). The test reads those | T1 spec: "check the field names against the files" | node dump of each file |
+| 2026-12-03 | T1 | `accepted-divergences.json` id-rules (`1435`, `2168_2`, `graphs-honda-tokoro`, `tree-graphs-directed-honda-tokoro`) carry no engine, so they count as dot; `accepted-divergences-dot/xdot.json` are empty; engines registry is id-keyed objects per engine | T1 case 4 | node dump |
+| 2026-12-03 | T1 | Bite check: `1332` set `conformant` in `parity.json` → case 1 fails naming `parity.json:1332 (conformant)`; `` `2758` `` un-backticked in the section → case 5 fails naming `2758`. Both reverted with `git checkout`; status showed only the test file | T1 acceptance | vitest output |
+| 2026-12-03 | T1 | Committed `71130a65` | | |
+| 2026-12-03 | T2 | Ruling case written first; red on the unchanged doc (heading lacks `not ported`) | TDD | vitest 1 failed / 7 passed |
+| 2026-12-03 | T2 | Probe re-run before writing it: native 16.1.2 carried rc 1, 0 bytes; 16.1.1 carried rc 1, 1306 bytes; port 1294 bytes, 2 nodes, same `console.error` line, `agseterrf` 3 pieces. Equals planning (no stop 3). C facts re-read: `agreseterrors` callers `cmd/dot/dot.c:71,75`, `cmd/gvedit/csettings.cpp:405`; defined `lib/cgraph/agerror.c:185` (returns `agmaxerr`, the max level seen, and clears it; `AGWARN` is 0 so warnings do not skip) | T2 context | commands in session |
+| 2026-12-03 | T2 | Push-forward: probe table shows the 16.1.1 row; non-goals bullet placed before "Native-only mechanics"; "pending" wording also fixed in the `2746` sentence ("the render skip, not ported, #299") | README push-forward | doc diff |
+| 2026-12-03 | T2 | ADR-0004 point 5 decision text keeps the quoted label "16.1.2 render skip, pending #299" and "waits on a maintainer / ruling" (split across lines, so the literal phrase does not occur); the Outcome line follows it. AD-3 ("the decision text above it stays") outranks T2's grep acceptance for the ADR | AD-3 | `grep -n` |
+| 2026-12-03 | T2 | Commented on #311 | T2 bounds | issuecomment-7388069609 |
+| 2026-12-03 | T2 | Committed `210a9d15`; T1+T2 cases 8/8; `test/docs` 7 files / 2621 green | | vitest |
+| 2026-12-03 | T3 | Gate 1 `npm run typecheck`: exit 0 | | |
+| 2026-12-03 | T3 | Gate 2 `npm test`: exit 0, 637 files, 16445 tests (planning 16439, +6) | | |
+| 2026-12-03 | T3 | Gate 3 `bash test/golden/gates.sh`: 5 passed, 0 failed | | |
+| 2026-12-03 | T3 | Gate 4 `npx vitest run test/corpus test/docs`: exit 0, 27 files / 2902 tests | | |
+| 2026-12-03 | T3 | Gate 5 not run: `git diff --stat dec817f0..HEAD -- src/` printed nothing | no `src/` change | |
+| 2026-12-03 | T3 | Gate 6: probe + 11 dot ids + twopi `2095` + fdp `1221` on native carried: all rc 1, 0 bytes, first `Error:` line equal to the doc table. Survey ids chosen as T3 lists: one per first-error row and one per engine row. The brief expected the first stderr line to be the error; on 7 ids a warning comes first, so the first `Error:` line is compared (the table is "by the first error layout reports"). Not a fact difference | T3 gate 6 | `harness/survey.md` |
+| 2026-12-03 | review | `/code-review dec817f0..HEAD`: APPROVE (0 Critical, 0 Warning), 14 Suggestions and 3 Notes, all fixed, none refuted. Test: anchor guard throws a named error; the section's `ids`-column tables equal the rosters both ways; roster sizes are bound to the doc's counts and checked for duplicates; ruling check also asserts `#299`, `libgvc` and forbids `pending #299`; literals named; two review Notes added as comments; a probe test checks the `console.error` line, the `agseterrf` pieces and 2 nodes. Doc: `-P` branch (`dot.c:61-63`) renders unconditionally, loop cited 70-77 at 16.1.2; `2761`/`2761_1` throw qualified in the ruling and the non-goals bullet; partial-drawing caution; consumer recipe via `agseterrf`; goldens no longer called oracle errors; a review Note comment above A1's scope note. `harness/port.mts` restores `console.error` and the previous handler in `finally`; T1 brief gained a dated field-name correction | review task file | bite checks: an extra table id and a renamed anchor each fail |
+| 2026-12-03 | review | Gates: typecheck 0; `npm test` 637 files / 16448 (+3); golden gates 5/5; `test/corpus test/docs` 27 files / 2905; `src/` untouched, so no bytediff | | |

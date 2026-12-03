@@ -17,10 +17,16 @@
 // CONVENTION: when you cite a specific corpus graph in known-divergences.md as
 // EITHER "now conformant / collapsed" OR "an active accepted divergence", add its
 // id to the appropriate list below. Keep these lists in sync with the doc.
+//
+// The second guard binds the 16.1.2 render-skip rosters (#299) to the
+// registries and to the id tables of the doc's render-skip section, both ways,
+// and checks the section's probe against the port. Keep the rosters in sync
+// with those tables.
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { agseterrf, renderSvg } from '../../src/index.js';
 
 interface Row { id: string; verdict: string }
 const parityRows: Row[] = JSON.parse(
@@ -75,5 +81,225 @@ describe('known-divergences.md prose ↔ parity verdicts', () => {
       stale,
       'doc cites these as accepted divergences, but they now conform (or are absent) — remove the stale example from known-divergences.md',
     ).toEqual([]);
+  });
+});
+
+// ── 16.1.2 render skip (#299): the rows stay oracle errors ───────────────────
+//
+// The maintainer ruled #299 not ported: graphviz 16.1.2's `dot` command skips
+// rendering after a layout error, libgvc does not, and the port follows libgvc.
+// Ruling step 2: these rows must stay classified as native oracle errors, never
+// as divergences, so no survey verdict or accepted registry moves for them.
+// The rosters mirror the id tables in docs/known-divergences.md#render-skip-16-1-2.
+
+const readJson = <T>(name: string): T =>
+  JSON.parse(readFileSync(fileURLToPath(new URL(`./${name}`, import.meta.url)), 'utf8')) as T;
+
+/** Dot survey ids native 16.1.2 no longer renders (in `parity.json`). */
+const RENDER_SKIP_SURVEYED = [
+  '1213-1', '1213-2', '1328', '1939', '2471', '2796', '2773', '2773_1',
+  '2774', '2774_1', '2776', '2778', '2780', '1314', '2758', '2776_1', '2781',
+  '2781_1', '1332', '2470', 'graphs-structs', '2723', '1323', '1323_1', '1581',
+  '2825', '2516', '2619_1', '2619_2', '1879', '2619', '2821_0', '2821_1',
+  '2821_2',
+];
+/** Dot ids #298 admitted; the maintainer's pre-merge survey adds their rows. */
+const RENDER_SKIP_ADMITTED = [
+  '2745', '2746', '2761', '2761_1', 'tree-doc-infosrc-record',
+  'tree-doc-dotguide-structs', 'tree-graphs-directed-structs',
+];
+/** Ids that are render-skip oracle errors only on their own engine. */
+const RENDER_SKIP_ENGINE: Record<string, string[]> = {
+  twopi: ['2095'],
+  fdp: ['1221', '1767', '2721', 'graphs-b53'],
+};
+const RENDER_SKIP_DOT = [...RENDER_SKIP_SURVEYED, ...RENDER_SKIP_ADMITTED];
+const RENDER_SKIP_ENGINE_IDS = Object.values(RENDER_SKIP_ENGINE).flat();
+const ORACLE_ERROR = 'oracle-error';
+/** The plain walk spells the class in camelCase. */
+const PLAIN_ORACLE_ERROR = 'oracleError';
+/** An accepted entry or manifest row with no `engine` is a dot row. */
+const DEFAULT_ENGINE = 'dot';
+const APPLICABLE = 'applicable';
+/** The per-format accepted registries, `accepted-divergences-<format>.json`. */
+const ACCEPTED_FORMATS = ['dot', 'xdot', 'json', 'map', 'plain'] as const;
+const RENDER_SKIP_ANCHOR = '{#render-skip-16-1-2}';
+/** The section's id-table column; other tables (the probe) have none. */
+const IDS_COLUMN = 'ids';
+/** Wording of the pending state the ruling ended. */
+const STALE_RULING_TEXT = ['waits on a maintainer ruling', 'pending #299'];
+
+interface ResultsFile<R> { results: R[] }
+interface ManifestEntry { id: string; engine: string; status: string }
+interface IdEntry { id?: string; engine?: string }
+
+/** Ids in `ids` whose row in `file` does not carry `want` in `field`. */
+function rowsNot(file: string, field: 'verdict' | 'status', want: string, ids: string[]): string[] {
+  const rows = readJson<ResultsFile<Record<string, string>>>(file).results;
+  const byId = new Map(rows.map((r) => [r.id, r[field]]));
+  return ids.filter((id) => byId.get(id) !== want).map((id) => `${file}:${id} (${byId.get(id) ?? 'absent'})`);
+}
+
+/** The text of the render-skip section, up to the next `## ` heading. */
+function renderSkipSection(): string {
+  const doc = readFileSync(
+    fileURLToPath(new URL('../../docs/known-divergences.md', import.meta.url)),
+    'utf8',
+  );
+  const lines = doc.split('\n');
+  const start = lines.findIndex((l) => l.includes(RENDER_SKIP_ANCHOR));
+  if (start < 0) throw new Error(`docs/known-divergences.md: anchor ${RENDER_SKIP_ANCHOR} not found`);
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((l) => l.startsWith('## '));
+  return [lines[start], ...(end < 0 ? rest : rest.slice(0, end))].join('\n');
+}
+
+/** Backticked ids in the `ids` column of every table in `section`. */
+function tableIds(section: string): string[] {
+  const cells = (line: string): string[] => line.split('|').slice(1, -1).map((c) => c.trim());
+  const ids: string[] = [];
+  let idsColumn = -1;
+  let prevIsRow = false;
+  for (const line of section.split('\n')) {
+    const isRow = line.startsWith('|');
+    if (isRow && !prevIsRow) idsColumn = cells(line).indexOf(IDS_COLUMN);
+    else if (isRow && idsColumn >= 0 && !line.startsWith('|---')) {
+      for (const m of (cells(line)[idsColumn] ?? '').matchAll(/`([^`]+)`/g)) ids.push(m[1]);
+    }
+    prevIsRow = isRow;
+  }
+  return ids;
+}
+
+// Code review: namesRenderSkipRow only recognises `match.id`/`engine`; an
+// accepted rule keyed by idPattern or engineIn plus an id would not be seen by
+// this guard. Revisit if accepted-divergences.json gains a match selector other
+// than a bare id or class-wide engineIn.
+/** True when an accepted entry keys on a render-skip (id, engine) pair. */
+function namesRenderSkipRow(e: IdEntry): boolean {
+  if (e.id === undefined) return false;
+  const engine = e.engine ?? DEFAULT_ENGINE;
+  if (engine === DEFAULT_ENGINE) return RENDER_SKIP_DOT.includes(e.id);
+  return RENDER_SKIP_ENGINE[engine]?.includes(e.id) ?? false;
+}
+
+describe('16.1.2 render skip (#299) ↔ registries', () => {
+  it('every surveyed render-skip id is an oracle error in parity.json', () => {
+    expect(rowsNot('parity.json', 'verdict', ORACLE_ERROR, RENDER_SKIP_SURVEYED)).toEqual([]);
+  });
+
+  // Code review: an absent parity.json row is tolerated for RENDER_SKIP_ADMITTED
+  // until the pre-merge survey adds them, and docs/known-divergences.md says "No
+  // registry holds those 7 yet". Revisit if the survey has run: require the
+  // oracle-error rows and update that doc sentence.
+  it('every admitted render-skip id is applicable and an oracle error or not yet surveyed', () => {
+    const manifest = new Map(readJson<ManifestEntry[]>('corpus-manifest.json').map((m) => [m.id, m]));
+    const notApplicable = RENDER_SKIP_ADMITTED.filter((id) => {
+      const m = manifest.get(id);
+      return m?.engine !== DEFAULT_ENGINE || m.status !== APPLICABLE;
+    });
+    expect(notApplicable).toEqual([]);
+    const surveyed = readJson<ResultsFile<Row>>('parity.json').results;
+    const moved = surveyed
+      .filter((r) => RENDER_SKIP_ADMITTED.includes(r.id) && r.verdict !== ORACLE_ERROR)
+      .map((r) => `${r.id} (${r.verdict})`);
+    expect(moved).toEqual([]);
+  });
+
+  it('every engine render-skip id is an oracle error in each walk of its engine', () => {
+    const bad = Object.entries(RENDER_SKIP_ENGINE).flatMap(([engine, ids]) => {
+      const listed = new Set(
+        readJson<ResultsFile<{ id: string }>>(`oracle-errors-${engine}.json`).results.map((r) => r.id),
+      );
+      return [
+        ...ids.filter((id) => !listed.has(id)).map((id) => `oracle-errors-${engine}.json:${id} (absent)`),
+        ...rowsNot(`parity-${engine}.json`, 'status', ORACLE_ERROR, ids),
+        ...rowsNot(`json-parity-${engine}.json`, 'verdict', ORACLE_ERROR, ids),
+        ...rowsNot(`map-parity-${engine}.json`, 'verdict', ORACLE_ERROR, ids),
+        ...rowsNot(`plain-parity-${engine}.json`, 'verdict', PLAIN_ORACLE_ERROR, ids),
+      ];
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it('no accepted registry entry keys on a render-skip row', () => {
+    const perFormat = ACCEPTED_FORMATS.flatMap((fmt) =>
+      readJson<{ divergences: IdEntry[] }>(`accepted-divergences-${fmt}.json`).divergences
+        .filter(namesRenderSkipRow)
+        .map((e) => `accepted-divergences-${fmt}.json:${e.id}/${e.engine ?? DEFAULT_ENGINE}`),
+    );
+    const engines = readJson<Record<string, unknown>>('accepted-divergences-engines.json');
+    const perEngine = Object.entries(RENDER_SKIP_ENGINE).flatMap(([engine, ids]) => {
+      const keyed = (engines[engine] ?? {}) as Record<string, unknown>;
+      return ids.filter((id) => id in keyed).map((id) => `accepted-divergences-engines.json:${engine}/${id}`);
+    });
+    // accepted-divergences.json holds class-wide `match` rules; only a rule
+    // whose `match` names an id can key on a row (its engine is dot unless named).
+    const rules = readJson<{ entries: { match: IdEntry }[] }>('accepted-divergences.json').entries
+      .filter((e) => namesRenderSkipRow(e.match))
+      .map((e) => `accepted-divergences.json:${e.match.id}`);
+    expect([...perFormat, ...perEngine, ...rules]).toEqual([]);
+  });
+
+  it('the doc section records the ruling: not ported, no longer pending', () => {
+    const section = renderSkipSection();
+    const heading = section.split('\n')[0];
+    expect(heading).toContain('not ported');
+    expect(heading).toContain('#299');
+    expect(section).toContain('libgvc');
+    expect(STALE_RULING_TEXT.filter((text) => section.includes(text))).toEqual([]);
+  });
+
+  it('the rosters hold no duplicate and the doc states their sizes', () => {
+    const all = [...RENDER_SKIP_DOT, ...RENDER_SKIP_ENGINE_IDS];
+    expect(new Set(all).size).toBe(all.length);
+    // Prose wraps, so compare with whitespace runs folded to one space.
+    const section = renderSkipSection().replace(/\s+/g, ' ');
+    expect(section).toContain(`**\`dot\` survey, ${RENDER_SKIP_DOT.length} ids**`);
+    expect(section).toContain(`${RENDER_SKIP_SURVEYED.length} were in the survey at 16.1.1`);
+    expect(section).toContain(`The other ${RENDER_SKIP_ADMITTED.length} were admitted`);
+    expect(section).toContain(`**On the engine itself, ${RENDER_SKIP_ENGINE_IDS.length} ids**`);
+  });
+
+  it('the doc section\'s id tables list exactly the rosters', () => {
+    const sorted = (ids: string[]): string[] => [...ids].sort();
+    expect(sorted(tableIds(renderSkipSection()))).toEqual(
+      sorted([...RENDER_SKIP_DOT, ...RENDER_SKIP_ENGINE_IDS]),
+    );
+  });
+});
+
+// ── 16.1.2 render skip (#299): the port renders the probe and reports ────────
+//
+// The section's probe table: the port renders after the layout error, and the
+// error reaches `console.error`, or a handler set with `agseterrf` in pieces.
+
+describe('16.1.2 render skip (#299): the port renders the probe', () => {
+  const PROBE = 'digraph { ordering=bogus; a -> b }\n';
+  const PROBE_MESSAGE = "ordering 'bogus' not recognized.";
+  const nodeCount = (svg: string): number => svg.split('class="node"').length - 1;
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('with no handler set, reports through console.error and draws both nodes', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const svg = renderSvg(PROBE, 'dot');
+    expect(errors.mock.calls).toEqual([[`Error: ${PROBE_MESSAGE}`]]);
+    expect(nodeCount(svg)).toBe(2);
+  });
+
+  it('hands a handler set with agseterrf the pieces and draws both nodes', () => {
+    const pieces: string[] = [];
+    const prev = agseterrf((m) => { pieces.push(m); });
+    let svg: string;
+    try {
+      svg = renderSvg(PROBE, 'dot');
+    } finally {
+      agseterrf(prev);
+    }
+    expect(pieces).toEqual(['Error', ': ', `${PROBE_MESSAGE}\n`]);
+    expect(nodeCount(svg)).toBe(2);
   });
 });

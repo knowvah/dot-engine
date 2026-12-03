@@ -57,6 +57,9 @@ so a queue run could keep reading 16.1.1 until this move.
    ruling. Until then such rows are recorded as measured (an oracle error),
    classified "16.1.2 render skip, pending #299" and listed on #299 and in
    `docs/known-divergences.md`. Nothing in `src/` changes for it.
+   Outcome (#299, 2026-12-03): not ported. No library function skips the
+   render, so the port keeps libgvc's behaviour; the rows stay oracle errors
+   (`docs/known-divergences.md#render-skip-16-1-2`).
 6. **Registries are committed as measured** (AD-3). A failure 16.1.2 causes is
    listed on its port issue (#300 to #303, or a new `upstream-16.1.2` issue)
    and in a "Pending 16.1.2 ports" section of `docs/known-divergences.md`. It

@@ -74,6 +74,8 @@ spring-model engines). The `dot` engine's *layout* is **not** affected by this
 iterative-model determinism; the former `dot` spline-routing floating-point
 deltas (A3, A8) are closed and kept below as history.
 
+<!-- Code review: GVBINDIR=/tmp/ghl1612-carried (and the sibling /tmp/ghl* dirs) sit in world-writable /tmp, so on a shared host another user could pre-create the directory and plant plugin libraries the native oracle would dlopen. Revisit if the oracle runs on a shared or multi-user machine or in CI with untrusted co-tenants. -->
+
 > **Scope, historically an unmeasured caveat — now partially measured.** The
 > **main dot-engine SVG survey** (`test/corpus/survey.ts`) is still
 > **dot-only**: the native oracle runs under `GVBINDIR=/tmp/ghl1612-carried`, which
@@ -1434,12 +1436,11 @@ cluster becomes a cluster edge, as in native. Its one corpus id, fdp `2717`
 `plain` and `json`, and the imagemap was already conformant. Native's `2717` is
 nondeterministic: over 20 draws per format it gives one of two layouts, the
 majority in 13 (`plain`) to 18 (`json`) of them
-(`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). The render skip remains
-open work on its issue:
-
-| issue | upstream change | ids affected at 16.1.2 | engines |
-|---|---|---|---|
-| [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` skips rendering when layout reports an error | 41 survey ids (34 that moved at 16.1.2 and 7 that [#298](https://github.com/knowvah/dot-engine/issues/298) admitted), 5 engine ids and 3 goldens: see [16.1.2 render skip](#render-skip-16-1-2) | all |
+(`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). The render skip is
+not ported ([#299](https://github.com/knowvah/dot-engine/issues/299)): the port
+keeps libgvc's behaviour and renders after a layout error. Its 41 survey ids
+and 5 engine ids are oracle errors, and its 3 goldens keep their 16.1.1
+reference; see [16.1.2 render skip](#render-skip-16-1-2).
 
 Graphviz 16.1.2 adds seven inputs. [#298](https://github.com/knowvah/dot-engine/issues/298)
 admitted six of them to the corpus: `2745`, `2762`, `2762_1`, `2764`, `2764_1`
@@ -1465,7 +1466,7 @@ inputs that were quarantined as `oracle-crash` but do not crash the oracle:
 `tree-graphs-directed-structs`. Native 16.1.2 exits 1 on each with a layout
 error, so all six are render skips.
 
-## 16.1.2 render skip (pending #299) {#render-skip-16-1-2}
+## 16.1.2 render skip (not ported, #299) {#render-skip-16-1-2}
 
 Since graphviz 16.1.2 the `dot` command does not render when layout reported an
 error (upstream commit `19b33b581`, `cmd/dot/dot.c:main`): it exits 1 and writes
@@ -1473,8 +1474,48 @@ nothing. Graphviz 16.1.1 exited 1 too, but wrote the half-laid-out document. The
 port still renders these inputs, as 16.1.1 did, except two that
 [#298](https://github.com/knowvah/dot-engine/issues/298) admitted: on those it throws (they are named under the table
 below).
-Whether the port follows is [#299](https://github.com/knowvah/dot-engine/issues/299), which waits on a maintainer ruling; until
-then nothing in the library changes for it.
+
+The maintainer ruled on [#299](https://github.com/knowvah/dot-engine/issues/299):
+not ported. On a layout error (`agerr` at error level) native `dot` 16.1.2
+writes nothing and exits 1. The port renders the drawing and reports the error
+through `console.error`, or to a handler set with `agseterrf`, as libgvc's
+`gvLayout` followed by `gvRender` does. The exceptions are `2761` and
+`2761_1`, where the port throws instead (a port defect, named under the table
+below). A drawing rendered after a reported error comes from a layout that
+failed part way, so it can be incomplete.
+
+A program that wants `dot`'s skip can build it from the error report:
+install a handler with `agseterrf`, render, restore the previous handler (the
+call returns it), and drop the drawing when the handler received the piece
+`"Error"`. Each message reaches the handler in pieces: the level (`"Error"`
+or `"Warning"`), then `": "`, then the text. The handler is process-wide,
+not per render, and replaces the console: with no handler, errors go to
+`console.error` and warnings to `console.warn`.
+
+- The upstream change is in the command, not the library. In
+  `cmd/dot/dot.c:main` (lines 70-77 at 16.1.2), the loop over input graphs
+  calls `agreseterrors()` after `gvLayoutJobs` and calls `gvRenderJobs` only
+  when it returns 0. The `-P` branch (`gvPluginsGraph`, lines 61-63) still
+  lays out and renders without the check.
+  `agreseterrors` (`lib/cgraph/agerror.c:185`) returns the highest error level
+  `agerr` saw since the last reset and clears it, so a warning does not skip
+  the render and an error does.
+- No library function calls `agreseterrors`. At 16.1.2 its callers are `dot`
+  (`cmd/dot/dot.c:71` and `:75`) and the Qt GUI `gvedit`
+  (`cmd/gvedit/csettings.cpp:405`), two programs.
+- So a program that links libgvc and calls `gvLayout` then `gvRender` still
+  gets the drawing after a layout error. The port is a library and does what
+  libgvc does.
+
+The probe is `digraph { ordering=bogus; a -> b }`
+(`plans/issue-299-render-skip-docs/harness/`):
+
+| build | exit | output | error report |
+|---|---|---|---|
+| native `dot` 16.1.2 carried, `-Tsvg` | 1 | 0 bytes | stderr `Error: ordering 'bogus' not recognized.` |
+| native `dot` 16.1.1 carried, `-Tsvg` | 1 | 1306 bytes | the same line |
+| port, `renderSvg(src, 'dot')` | n/a | 1294 bytes, 2 nodes | `console.error`: `Error: ordering 'bogus' not recognized.` |
+| port, with a handler set by `agseterrf` | n/a | the drawing | the handler receives `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` |
 
 With no native document there is nothing to compare, so each row below is an
 oracle error, not a divergence and not an accepted delta.
@@ -1507,8 +1548,8 @@ component ignores a failed crossing-minimisation step). That is a port defect,
 open on its issue, not part of the render skip. Since
 [#302](https://github.com/knowvah/dot-engine/issues/302) the port reports `2746`'s
 `in routesplines, Proutespline failed` and `lost 00 1 edge` as native does, and
-still writes a document where native writes none (the render skip,
-[#299](https://github.com/knowvah/dot-engine/issues/299)); the
+still writes a document where native writes none (the render skip, not
+ported, [#299](https://github.com/knowvah/dot-engine/issues/299)); the
 test is `src/layout/dot/proutespline-fail-2746.test.ts`.
 
 The last five of the image row (`1879` to `2821_2`) fail only because the
@@ -1799,6 +1840,13 @@ These are deliberate scope boundaries, not bugs. The library targets **SVG**
   empty or comment-only input `agmemread` returns `NULL` and the CLI prints
   nothing; `parse` returns an empty undirected graph instead and `renderSvg`
   renders it, because the API returns one `Graph` and one SVG per call.
+- **Skipping the render after a layout error.** Graphviz 16.1.2's `dot`
+  command writes nothing and exits 1 when layout reports an error. No library
+  function does this, so the port renders as libgvc's `gvLayout` and
+  `gvRender` do and reports the error through `console.error` or `agseterrf`
+  (except on `2761` and `2761_1`, where the port throws, #235)
+  ([16.1.2 render skip](#render-skip-16-1-2),
+  [#299](https://github.com/knowvah/dot-engine/issues/299)).
 - **Native-only mechanics** replaced by browser-safe equivalents: dynamic
   plugin loading (`dlopen`) is replaced by static engine/renderer registration;
   filesystem reads (fonts, images, config) are replaced by caller-supplied
