@@ -3,11 +3,13 @@
 // Unit tests for the pure classification/formatting logic in
 // oracle-error-classifier.ts (D6: 3-rerun native-crash vs timeout-flake).
 // The impure CLI shell (child_process reruns, file I/O) is not unit-tested,
-// matching engine-walk.ts's convention in this corpus harness.
+// matching engine-walk.ts's convention in this corpus harness, except the
+// spawn-failure path of classifyId, which needs no oracle.
 
 import { describe, it, expect } from 'vitest';
 import {
   classifyAttempts,
+  classifyId,
   formatOracleErrorsSidecar,
   renderOracleErrorsSidecar,
 } from './oracle-error-classifier.js';
@@ -46,6 +48,13 @@ describe('classifyAttempts', () => {
 
   it('throws on an empty outcome list (caller bug, not a valid state)', () => {
     expect(() => classifyAttempts([])).toThrow();
+  });
+});
+
+describe('classifyId', () => {
+  it('fails fast, naming the binary, when native cannot be spawned', () => {
+    expect(() => classifyId('/nonexistent/dot', 'dot', 'x.gv', '/nonexistent/gvbindir'))
+      .toThrow('harness fault: cannot spawn /nonexistent/dot with cwd ');
   });
 });
 

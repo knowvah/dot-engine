@@ -33,6 +33,8 @@ const parityRows: Row[] = JSON.parse(
   readFileSync(fileURLToPath(new URL('./parity.json', import.meta.url)), 'utf8'),
 ).results as Row[];
 const verdictById = new Map(parityRows.map((r) => [r.id, r.verdict]));
+/** How a message names an id with no row. */
+const ABSENT = 'absent';
 
 // Graphs the doc now presents as CONFORMANT (former divergence examples that
 // collapsed). If one of these regresses to non-conformant, the doc's "collapsed"
@@ -65,7 +67,7 @@ describe('known-divergences.md prose ↔ parity verdicts', () => {
   it('every graph the doc calls conformant is actually conformant', () => {
     const stale = DOC_CLAIMS_CONFORMANT.filter(
       (id) => verdictById.get(id) !== 'conformant',
-    ).map((id) => `${id} (${verdictById.get(id) ?? 'absent'})`);
+    ).map((id) => `${id} (${verdictById.get(id) ?? ABSENT})`);
     expect(
       stale,
       'doc claims these collapsed to conformant, but parity disagrees — reconcile known-divergences.md',
@@ -76,7 +78,7 @@ describe('known-divergences.md prose ↔ parity verdicts', () => {
     const stale = DOC_CLAIMS_DIVERGENT.filter((id) => {
       const v = verdictById.get(id);
       return v === undefined || v === 'conformant';
-    }).map((id) => `${id} (${verdictById.get(id) ?? 'absent'})`);
+    }).map((id) => `${id} (${verdictById.get(id) ?? ABSENT})`);
     expect(
       stale,
       'doc cites these as accepted divergences, but they now conform (or are absent) — remove the stale example from known-divergences.md',
@@ -100,9 +102,14 @@ const RENDER_SKIP_SURVEYED = [
   '1213-1', '1213-2', '1328', '1939', '2471', '2796', '2773', '2773_1',
   '2774', '2774_1', '2776', '2778', '2780', '1314', '2758', '2776_1', '2781',
   '2781_1', '1332', '2470', 'graphs-structs', '2723', '1323', '1323_1', '1581',
-  '2825', '2516', '2619_1', '2619_2', '1879', '2619', '2821_0', '2821_1',
-  '2821_2',
+  '2825', '2516', '2619_1', '2619_2',
 ];
+/** #314: native ran from the repository root and did not find these ids'
+ * images, so they were oracle errors. Native now runs from the corpus root;
+ * their `parity.json` rows stay `oracle-error` until the maintainer's next full
+ * survey, which moves them to `conformant`. */
+const HARNESS_IMAGE_IDS = ['1879', '2619', '2821_0', '2821_1', '2821_2'];
+const HARNESS_IMAGE_ISSUE = '#314';
 /** Dot ids #298 admitted; the maintainer's pre-merge survey adds their rows. */
 const RENDER_SKIP_ADMITTED = [
   '2745', '2746', '2761', '2761_1', 'tree-doc-infosrc-record',
@@ -116,6 +123,9 @@ const RENDER_SKIP_ENGINE: Record<string, string[]> = {
 const RENDER_SKIP_DOT = [...RENDER_SKIP_SURVEYED, ...RENDER_SKIP_ADMITTED];
 const RENDER_SKIP_ENGINE_IDS = Object.values(RENDER_SKIP_ENGINE).flat();
 const ORACLE_ERROR = 'oracle-error';
+const CONFORMANT = 'conformant';
+/** The verdicts a #314 row may carry: before the survey, and after it. */
+const HARNESS_IMAGE_VERDICTS: readonly string[] = [ORACLE_ERROR, CONFORMANT];
 /** The plain walk spells the class in camelCase. */
 const PLAIN_ORACLE_ERROR = 'oracleError';
 /** An accepted entry or manifest row with no `engine` is a dot row. */
@@ -133,11 +143,20 @@ interface ResultsFile<R> { results: R[] }
 interface ManifestEntry { id: string; engine: string; status: string }
 interface IdEntry { id?: string; engine?: string }
 
+/** `id (verdict)` for each id in `ids` whose row in `rows` carries a verdict
+ * outside HARNESS_IMAGE_VERDICTS (an absent row is ABSENT). */
+function harnessImageRowsOff(rows: readonly { id: string; verdict: string }[], ids: readonly string[]): string[] {
+  const byId = new Map(rows.map((r) => [r.id, r.verdict]));
+  return ids
+    .filter((id) => !HARNESS_IMAGE_VERDICTS.includes(byId.get(id) ?? ABSENT))
+    .map((id) => `${id} (${byId.get(id) ?? ABSENT})`);
+}
+
 /** Ids in `ids` whose row in `file` does not carry `want` in `field`. */
 function rowsNot(file: string, field: 'verdict' | 'status', want: string, ids: string[]): string[] {
   const rows = readJson<ResultsFile<Record<string, string>>>(file).results;
   const byId = new Map(rows.map((r) => [r.id, r[field]]));
-  return ids.filter((id) => byId.get(id) !== want).map((id) => `${file}:${id} (${byId.get(id) ?? 'absent'})`);
+  return ids.filter((id) => byId.get(id) !== want).map((id) => `${file}:${id} (${byId.get(id) ?? ABSENT})`);
 }
 
 /** The text of the render-skip section, up to the next `## ` heading. */
@@ -212,7 +231,7 @@ describe('16.1.2 render skip (#299) ↔ registries', () => {
         readJson<ResultsFile<{ id: string }>>(`oracle-errors-${engine}.json`).results.map((r) => r.id),
       );
       return [
-        ...ids.filter((id) => !listed.has(id)).map((id) => `oracle-errors-${engine}.json:${id} (absent)`),
+        ...ids.filter((id) => !listed.has(id)).map((id) => `oracle-errors-${engine}.json:${id} (${ABSENT})`),
         ...rowsNot(`parity-${engine}.json`, 'status', ORACLE_ERROR, ids),
         ...rowsNot(`json-parity-${engine}.json`, 'verdict', ORACLE_ERROR, ids),
         ...rowsNot(`map-parity-${engine}.json`, 'verdict', ORACLE_ERROR, ids),
@@ -259,6 +278,28 @@ describe('16.1.2 render skip (#299) ↔ registries', () => {
     expect(section).toContain(`${RENDER_SKIP_SURVEYED.length} were in the survey at 16.1.1`);
     expect(section).toContain(`The other ${RENDER_SKIP_ADMITTED.length} were admitted`);
     expect(section).toContain(`**On the engine itself, ${RENDER_SKIP_ENGINE_IDS.length} ids**`);
+  });
+
+  it('every #314 id is oracle-error (before the next survey) or conformant (after it)', () => {
+    const rows = readJson<ResultsFile<{ id: string; verdict: string }>>('parity.json').results;
+    expect(harnessImageRowsOff(rows, HARNESS_IMAGE_IDS)).toEqual([]);
+  });
+
+  it('the #314 verdict check accepts conformant and names any other verdict', () => {
+    const rows = (verdict: string): { id: string; verdict: string }[] =>
+      HARNESS_IMAGE_IDS.map((id) => ({ id, verdict }));
+    expect(harnessImageRowsOff(rows(CONFORMANT), HARNESS_IMAGE_IDS)).toEqual([]);
+    expect(harnessImageRowsOff(rows(ORACLE_ERROR), HARNESS_IMAGE_IDS)).toEqual([]);
+    expect(harnessImageRowsOff(rows('diverged'), ['1879'])).toEqual(['1879 (diverged)']);
+    expect(harnessImageRowsOff([], ['2619'])).toEqual([`2619 (${ABSENT})`]);
+  });
+
+  it('the doc section names the #314 ids in prose, not in its tables', () => {
+    const section = renderSkipSection();
+    const tabled = tableIds(section);
+    expect(HARNESS_IMAGE_IDS.filter((id) => tabled.includes(id))).toEqual([]);
+    expect(section).toContain(HARNESS_IMAGE_ISSUE);
+    expect(HARNESS_IMAGE_IDS.filter((id) => !section.includes(`\`${id}\``))).toEqual([]);
   });
 
   it('the doc section\'s id tables list exactly the rosters', () => {

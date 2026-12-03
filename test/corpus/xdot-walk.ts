@@ -36,6 +36,7 @@ import { fileURLToPath } from 'node:url';
 import { compareXdot, type XdotDiff } from '../golden/compare-xdot.js';
 import {
   oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
+  type SpawnOpts,
 } from './oracle-env.js';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
@@ -110,9 +111,10 @@ function spawnCapture(
   args: string[],
   env: NodeJS.ProcessEnv,
   timeoutMs: number,
+  opts: SpawnOpts = {},
 ): Promise<SpawnResult> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { env, detached: true });
+    const child = spawn(cmd, args, { env, detached: true, cwd: opts.cwd });
     // Accumulate raw BYTES, decode once at close: `stdout += d` decodes each
     // Buffer chunk independently, mangling a multi-byte UTF-8 char split across
     // a chunk boundary into two U+FFFD (buffering-dependent). @see json-walk.ts
@@ -191,7 +193,7 @@ async function oracleXdot(absInput: string, id: string): Promise<{ xdot?: string
   if (failed !== null) return { err: failed.err };
   const env = { ...process.env, GVBINDIR };
   const t = Date.now();
-  const r = await spawnCapture(DOT_BIN, ['-Txdot', absInput], env, ORACLE_TIMEOUT_MS);
+  const r = await spawnCapture(DOT_BIN, ['-Txdot', absInput], env, ORACLE_TIMEOUT_MS, { cwd: ROOT });
   const ms = Date.now() - t;
   // Native dot exits nonzero on recoverable warnings while still emitting a
   // COMPLETE xdot file. Completeness (a closing `}`) is the validity signal, not

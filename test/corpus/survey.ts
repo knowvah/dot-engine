@@ -25,6 +25,7 @@ import { normalizeSvg } from '../golden/normalize.js';
 import { preventIdleSleep, startClock } from './keep-awake.js';
 import {
   oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
+  type SpawnOpts,
 } from './oracle-env.js';
 import type { CorpusEntry } from './enumerate.js';
 
@@ -315,9 +316,10 @@ function spawnCapture(
   args: string[],
   env: NodeJS.ProcessEnv,
   timeoutMs: number,
+  opts: SpawnOpts = {},
 ): Promise<SpawnResult> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { env, detached: true });
+    const child = spawn(cmd, args, { env, detached: true, cwd: opts.cwd });
     // Accumulate raw BYTES, decode once at close: `stdout += d` decodes each
     // Buffer chunk independently, mangling a multi-byte UTF-8 char split across
     // a chunk boundary into two U+FFFD (buffering-dependent). @see json-walk.ts
@@ -392,7 +394,7 @@ async function oracleSvg(absInput: string, id: string): Promise<{ svg?: string; 
   if (failed !== null) return { err: failed.err };
   const env = { ...process.env, GVBINDIR };
   const readClock = startClock();
-  const r = await spawnCapture(DOT_BIN, ['-Tsvg', absInput], env, ORACLE_TIMEOUT_MS);
+  const r = await spawnCapture(DOT_BIN, ['-Tsvg', absInput], env, ORACLE_TIMEOUT_MS, { cwd: ROOT });
   const ms = readClock().activeMs;
   // The native `dot` exits nonzero on warnings AND on recoverable errors (e.g.
   // "trouble in init_rank") while still emitting a COMPLETE SVG. Exit code is

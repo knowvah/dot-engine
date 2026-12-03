@@ -35,12 +35,17 @@ const FORCE = process.env.CAPTURE_FORCE === '1';
 function timeNative(absInput) {
   return new Promise((resolve) => {
     const t = performance.now();
-    const child = spawn(DOT_BIN, ['-Tsvg', absInput], { env: { ...process.env, GVBINDIR } });
+    const child = spawn(DOT_BIN, ['-Tsvg', absInput], { env: { ...process.env, GVBINDIR }, cwd: ROOT });
     let tail = '';
+    let spawnErr = '';
     const timer = setTimeout(() => { try { child.kill('SIGKILL'); } catch { /* gone */ } }, CAP_MS);
     child.stdout.on('data', (d) => { tail = (tail + d).slice(-256); });
-    child.on('error', () => {});
-    child.on('close', () => { clearTimeout(timer); resolve({ ms: performance.now() - t, ok: tail.includes('</svg>') }); });
+    // A spawn that never started (bad DOT_BIN or CORPUS_ROOT) has no output.
+    child.on('error', (e) => { spawnErr = e.message; });
+    child.on('close', () => {
+      clearTimeout(timer);
+      resolve({ ms: performance.now() - t, ok: tail.includes('</svg>'), err: spawnErr });
+    });
   });
 }
 
@@ -49,7 +54,10 @@ async function nativeMs(absInput) {
   let best = Infinity;
   for (let i = 0; i < 3; i++) {
     const r = await timeNative(absInput);
-    if (!r.ok) return null;
+    if (!r.ok) {
+      if (r.err) console.error(`native spawn failed for ${absInput}: ${r.err}`);
+      return null;
+    }
     best = Math.min(best, r.ms);
     if (r.ms > 2_000) break;
   }

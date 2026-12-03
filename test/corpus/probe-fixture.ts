@@ -18,9 +18,12 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { compareXdot, XDOT_TOLERANCE } from '../golden/compare-xdot.js';
-import { ORACLE_DOT_BIN, ORACLE_GVBINDIR } from './oracle-paths.mjs';
+import { ORACLE_CORPUS_ROOT, ORACLE_DOT_BIN, ORACLE_GVBINDIR } from './oracle-paths.mjs';
 
 const DOT_BIN = ORACLE_DOT_BIN;
+/** Native runs in the corpus root, as the walks run it (#314): a relative
+ * image name then resolves as it does for the workers' sizer. */
+const CORPUS = process.env.CORPUS_ROOT ?? ORACLE_CORPUS_ROOT;
 
 const input = process.argv[2];
 const engine = process.argv[3] ?? 'dot';
@@ -34,6 +37,7 @@ function oracleXdot(): string {
     encoding: 'utf8',
     env: { ...process.env, GVBINDIR: process.env.GVBINDIR ?? ORACLE_GVBINDIR },
     maxBuffer: 64 * 1024 * 1024,
+    cwd: CORPUS,
   });
 }
 

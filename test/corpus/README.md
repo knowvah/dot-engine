@@ -92,7 +92,7 @@ Env: `BENCH_POOL`, `BENCH_CAP_MS`, `BENCH_IDS`, `BENCH_LIMIT`, `BENCH_HEAVY_MS`,
 | `CORPUS_ROOT` (or `enumerate.ts` argv[1]) | `~/git/graphviz-16.1.2/tests` | Corpus input tree to walk: the pristine oracle checkout's own `tests/` (`ORACLE_CORPUS_ROOT` in `oracle-paths.mjs`). |
 | `DOT_BIN` | `~/git/sseely/graphviz-carried-1612/build/cmd/dot/dot` | Native oracle binary: the carried 16.1.2 build (`ORACLE_DOT_BIN` in `oracle-paths.mjs`; ADR-0004, ADR-0003). |
 | `GVBINDIR` | `/tmp/ghl1612-carried` for `dot`, `/tmp/ghl1612-carried-all` for other engines | Oracle plugin dir (`ORACLE_GVBINDIR`, `ORACLE_GVBINDIR_ALL` in `oracle-paths.mjs`; built by `build-carried-oracle.sh`, regenerated with `gen-headless-gvbindir.sh [all]`). |
-| `ORACLE_CACHE` | a `/tmp` dir | Gitignored cache of oracle SVGs (AD-3). |
+| `ORACLE_CACHE` | `~/.cache/dot-engine/oracle/<NATIVE_INVOCATION>/oracle/<sig>` | Cache of oracle SVGs (AD-3; `oracle-env.ts:oracleCacheRoot`). |
 | `RENDER_TIMEOUT_MULT` | 3 | Port budget = `max(MULT × native, FLOOR)`. |
 | `RENDER_TIMEOUT_FLOOR_MS` | 180000 | Lower bound on the port budget (3 min). |
 | `ORACLE_TIMEOUT_MS` | 300000 | Oracle cap — generous so slow-but-valid natives finish. |
@@ -105,6 +105,33 @@ timeout. Native time is read from the canonical `native-timings.json` when prese
 Oracle reference SVGs are generated on demand by the local native binary into a
 **gitignored** cache and reused across runs. They are **never committed** — only
 the manifest, `parity.json`, `PARITY-dot.md`, and the harness code are (AD-3).
+
+### Native working directory
+
+Every native render of a corpus input runs with the corpus root (`CORPUS_ROOT`,
+default `ORACLE_CORPUS_ROOT`) as its working directory, as upstream's own test
+suite runs it; the input path stays absolute. Native resolves a relative image
+name (`image=`, `shapefile=`, `imagepath=`) against its working directory, and
+the corpus names its images relative to `tests/` (`graphs/user_shapes.gv` names
+`graphs/jcr.gif`). Run from the repository root, those inputs rendered without
+their images, or failed outright on 16.1.2 (#314). `native-cwd.test.ts` fails on
+any native spawn under `test/corpus/` that passes no `cwd`.
+
+Native caches live under `<cache>/dot-engine/oracle/<NATIVE_INVOCATION>/`
+(`oracle-env.ts`). The segment names the invocation (`cwd-corpus-root`), so
+renders and failure records written under the old working directory are never
+reused; delete the old `<cache>/dot-engine/oracle/<kind>` directories at will.
+
+### Images
+
+The port takes image sizes from a caller-registered sizer and reads no files.
+Every `render-one*.ts` worker registers
+[`corpus-image-sizer.ts`](corpus-image-sizer.ts) before it renders: it finds a
+name as native's `safefile` does (the corpus root, then the root graph's
+`imagepath` directories) and reads png, gif, jpeg and svg sizes with ports of
+`gvusershape.c`'s readers. A name it cannot find gives no size, so the port
+prints the same open warning native does; an image of any other type throws,
+so the row is a loud port error rather than a silent wrong verdict (#314).
 
 ## Classification (T1)
 

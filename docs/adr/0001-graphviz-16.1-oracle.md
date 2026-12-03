@@ -83,6 +83,12 @@ together, native `dot` then printed `Format: "svg" not recognized`, and a
 survey recorded 946/950 `oracle-error` rows. Each script's own env override
 (`ORACLE_CACHE`, `ENGINE_ORACLE_CACHE`, `JSON_ORACLE_CACHE`, ...) still wins.
 
+Amended by #314: native now runs from the corpus root, and the default path
+carries the invocation as a segment,
+`$XDG_CACHE_HOME/dot-engine/oracle/<NATIVE_INVOCATION>/<kind>/<sig>`
+(`test/corpus/oracle-env.ts`, `test/corpus/README.md`). The env overrides stay
+verbatim and are not salted.
+
 Every oracle script runs `oraclePreflight` (`test/corpus/oracle-env.ts`)
 before its first render. It requires `<dot> -V` to report 16.1.0 and
 `digraph{a->b}` to render with `-K<engine> -Tsvg` under the script's

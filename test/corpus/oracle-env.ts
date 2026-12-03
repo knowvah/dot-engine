@@ -21,8 +21,30 @@ const PREFLIGHT_INPUT = 'digraph{a->b}';
 const VERSION_RE = /version (\d+\.\d+\.\d+)/;
 const FAILURE_STDERR_RE = /not recognized|no layout engine support/;
 
-/** `$XDG_CACHE_HOME/dot-engine/oracle/<kind>/<sig>` (default `~/.cache`).
- * `env` / `home` are injectable for tests; callers normally pass two args. */
+/** Options of a corpus script's spawn helper. A native render of a corpus
+ * input passes `cwd` = the corpus root (#314; test/corpus/native-cwd.test.ts);
+ * a port worker spawn leaves it unset. */
+export interface SpawnOpts {
+  readonly cwd?: string;
+}
+
+/** How native is invoked, as a cache path segment. Native output depends on
+ * the working directory: a relative image name resolves against it. #314 moved
+ * every native render of a corpus input from the repository root to the corpus
+ * root, so caches written before that (renders without their images, failure
+ * records for missing images) must not be reused. Change this value whenever
+ * the invocation changes again; old cache directories are then ignored. */
+// Code review: reverting NATIVE_INVOCATION to an earlier value re-exposes
+// caches written under that invocation. Revisit if this value is ever rolled
+// back; pick a new value instead.
+export const NATIVE_INVOCATION = 'cwd-corpus-root';
+
+/** `$XDG_CACHE_HOME/dot-engine/oracle/<NATIVE_INVOCATION>/<kind>/<sig>`
+ * (default `~/.cache`). `env` / `home` are injectable for tests; callers
+ * normally pass two args. */
+// Code review: *_ORACLE_CACHE / ORACLE_CACHE overrides bypass
+// NATIVE_INVOCATION, so a pre-#314 override dir is reused unsalted. Revisit if
+// a stale override dir yields image-less native renders.
 export function oracleCacheRoot(
   kind: string,
   sig: string,
@@ -31,7 +53,7 @@ export function oracleCacheRoot(
 ): string {
   const xdg = env['XDG_CACHE_HOME'];
   const base = xdg !== undefined && xdg !== '' ? xdg : join(home, '.cache');
-  return join(base, 'dot-engine', 'oracle', kind, sig);
+  return join(base, 'dot-engine', 'oracle', NATIVE_INVOCATION, kind, sig);
 }
 
 /** One native render: output format and engine as passed to `dot`, corpus id. */
@@ -65,7 +87,8 @@ const EXTERNAL_KILL_SIGNALS: ReadonlySet<string> = new Set(['SIGKILL', 'SIGTERM'
  * binary's path, mtime or GVBINDIR as the output caches are: a rebuild of the
  * same release fails the same way, and only a new graphviz release re-renders
  * it. Before this, every survey re-ran its 9 native timeouts to the cap (~2 h).
- * Delete `<cache>/dot-engine/oracle/failures` to force a re-render. */
+ * Delete `<cache>/dot-engine/oracle/<NATIVE_INVOCATION>/failures` to force a
+ * re-render. */
 export function oracleFailureFile(
   key: OracleFailureKey,
   env: Readonly<Record<string, string | undefined>> = process.env,

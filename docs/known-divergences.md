@@ -212,10 +212,13 @@ native output varies from run to run, per [Conformance](./conformance.md)):
 `fdp`'s 8 nondeterministic inputs, where native output varies from run to run,
 are left out of its pass %. The one port error on each engine is `2783`
 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).
-`1879`, formerly `fdp`'s port error, is no longer walked: it is one of the ids
-graphviz 16.1.2's `dot` no longer renders
-([16.1.2 render skip](#render-skip-16-1-2)), and every engine walk takes its ids
-from the `dot` survey's conformant set. Four of `fdp`'s seven oracle errors are
+`1879`, formerly `fdp`'s port error, is not in these walks: every engine walk
+takes its ids from the `dot` survey's conformant set, and the committed survey
+has `1879` as an oracle error, because the harness ran native from the
+repository root, where its image is not found
+([#314](https://github.com/knowvah/dot-engine/issues/314), see
+[16.1.2 render skip](#render-skip-16-1-2)). It rejoins the walks when the
+survey re-runs. Four of `fdp`'s seven oracle errors are
 that render skip on `fdp` itself.
 
 (The universe grew from 898 to 933 at graphviz 16.1.2 without a port change:
@@ -1520,7 +1523,7 @@ The probe is `digraph { ordering=bogus; a -> b }`
 With no native document there is nothing to compare, so each row below is an
 oracle error, not a divergence and not an accepted delta.
 
-**`dot` survey, 41 ids**, by the first error layout reports. 34 were in the
+**`dot` survey, 36 ids**, by the first error layout reports. 29 were in the
 survey at 16.1.1 (all conformant except `2781` and `2781_1`, which were
 structural matches). The other 7 were admitted by
 [#298](https://github.com/knowvah/dot-engine/issues/298): `2745`, `2746`, `2761`, `2761_1`
@@ -1539,7 +1542,7 @@ survey as oracle errors at its next full run.
 | `install_in_rank` | `1581`, and `2761`, `2761_1` |
 | `rebuild_vlists: lead is null for rank 1` | `2825` |
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
-| `No or improper image file` | `2619_1`, `2619_2`, and `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
+| `No or improper image file` | `2619_1`, `2619_2` |
 
 On two of the admitted ids the port does not render either: it throws, on
 `2761` and `2761_1`
@@ -1552,19 +1555,25 @@ still writes a document where native writes none (the render skip, not
 ported, [#299](https://github.com/knowvah/dot-engine/issues/299)); the
 test is `src/layout/dot/proutespline-fail-2746.test.ts`.
 
-The last five of the image row (`1879` to `2821_2`) fail only because the
-walks run native from the repository root, where the image files their labels
-name are not found
-([#314](https://github.com/knowvah/dot-engine/issues/314)); run from their own directory, both graphviz versions render them.
+Five more ids, `1879`, `2619`, `2821_0`, `2821_1` and `2821_2`, were listed in
+the image row until
+[#314](https://github.com/knowvah/dot-engine/issues/314): the harness ran native
+from the repository root, where the images their inputs name are not found.
+Native now runs from the corpus root, as upstream's test suite does, and the
+port workers size images as native does
+(`test/corpus/corpus-image-sizer.ts`). Their `parity.json` rows stay
+`oracle-error` until the next full survey.
 
 **Every other walk.** The `-Tdot`, xdot, `json`, imagemap and `plain` walks and
 all seven engine walks take their ids from the survey's conformant set. Of the
-34 ids that were in the survey at 16.1.1, 18 were in that set, so those 18 are
-no longer walked on any engine or format: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`,
-`1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` and
+29 ids that were in the survey at 16.1.1, 16 were in that set, so those 16 are
+no longer walked on any engine or format: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`,
+`1939`, `2470`, `2471`, `2516`, `2619_1`, `2619_2`, `2796`, `2825` and
 `graphs-structs`. Their accepted entries in the per-engine registries are
 retired. Most of them still render natively on the other engines (89 of the
-126 id and engine pairs), so the engines lose coverage they could keep.
+112 id and engine pairs), so the engines lose coverage they could keep.
+`1879` and `2619` were also off the walks until #314, and rejoin them when the
+survey re-runs.
 
 **On the engine itself, 5 ids** (xdot, `json`, imagemap and `plain` rows, all
 passing at 16.1.1):

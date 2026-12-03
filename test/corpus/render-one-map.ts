@@ -31,6 +31,7 @@ import { readFileSync } from 'node:fs';
 import { encodeBytes, parse, render } from '../../src/index.js';
 import type { OutputFormat, RenderOptions } from '../../src/render/public.js';
 import type { EngineName } from '../../src/gvc/context.js';
+import { registerCorpusImageSizer } from './corpus-image-sizer.js';
 
 export const CMAPX_SENTINEL = '__CMAPX__\n';
 export const IMAP_SENTINEL = '__IMAP__\n';
@@ -59,6 +60,7 @@ if (isMain) {
 
   try {
     const src = readFileSync(inputPath);
+    registerCorpusImageSizer(src); // #314: size images as native does
     const opts: RenderOptions = { engine };
     // Fresh parse per format — see the relayout-hazard note in the header.
     const cmapx = render(parse(src), 'cmapx' as OutputFormat, opts);

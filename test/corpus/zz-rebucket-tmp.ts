@@ -31,6 +31,7 @@ for (const [i, r] of diverged.entries()) {
   try {
     oracle = execFileSync(DOT_BIN, ['-K', engine, '-Txdot', p], {
       encoding: 'utf8', timeout: 120000, env: { ...process.env, GVBINDIR: ORACLE_GVBINDIR },
+      cwd: CORPUS,
     });
   } catch { continue; }
   const res = spawnSync('npx', ['tsx', join(REPO, 'test/corpus/render-one-xdot.ts'), p, engine], {

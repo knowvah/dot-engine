@@ -346,7 +346,7 @@ function oracleXdot(path: string, id: string, engine: string, cacheDir: string):
   try {
     out = execFileSync(DOT_BIN, ['-K', engine, '-Txdot', path], {
       env: { ...process.env, GVBINDIR }, encoding: 'utf8', timeout: CONFIG.oracleMs,
-      maxBuffer: 512 * 1024 * 1024,
+      maxBuffer: 512 * 1024 * 1024, cwd: CORPUS,
     });
   } catch (err) {
     const so = (err as { stdout?: unknown }).stdout;
@@ -385,7 +385,7 @@ function drawOracleXdot(path: string, engine: string): string | undefined {
   try {
     const out = execFileSync(DOT_BIN, ['-K', engine, '-Txdot', path], {
       env: { ...process.env, GVBINDIR }, encoding: 'utf8', timeout: CONFIG.oracleMs,
-      maxBuffer: 512 * 1024 * 1024,
+      maxBuffer: 512 * 1024 * 1024, cwd: CORPUS,
     });
     return out.trimEnd().endsWith('}') ? out : undefined;
   } catch (err) {

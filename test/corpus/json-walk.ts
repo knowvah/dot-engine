@@ -73,6 +73,7 @@ import { classifyDivergence, ORACLE_NONDETERMINISTIC } from './oracle-nondetermi
 import { preventIdleSleep, startClock } from './keep-awake.js';
 import {
   oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
+  type SpawnOpts,
 } from './oracle-env.js';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
@@ -176,9 +177,10 @@ function spawnCapture(
   args: string[],
   env: NodeJS.ProcessEnv,
   timeoutMs: number,
+  opts: SpawnOpts = {},
 ): Promise<SpawnResult> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { env, detached: true });
+    const child = spawn(cmd, args, { env, detached: true, cwd: opts.cwd });
     // Accumulate raw BYTES and decode once at close. `stdout += d` decodes each
     // Buffer chunk independently, so a multi-byte UTF-8 char split across a chunk
     // boundary (c3 b6 = ö) becomes two U+FFFD — a random, buffering-dependent
@@ -262,7 +264,7 @@ async function oracleJson(
   if (failed !== null) return { err: failed.err };
   const env = { ...process.env, GVBINDIR };
   const readClock = startClock();
-  const r = await spawnCapture(DOT_BIN, ['-K', engine, '-Tjson', absInput], env, ORACLE_TIMEOUT_MS);
+  const r = await spawnCapture(DOT_BIN, ['-K', engine, '-Tjson', absInput], env, ORACLE_TIMEOUT_MS, { cwd: ROOT });
   const ms = readClock().activeMs;
   // Native dot exits nonzero on recoverable warnings while still emitting a
   // COMPLETE json document. Completeness (a closing `}`) is the validity
@@ -283,7 +285,7 @@ async function oracleJson(
 function drawOracleJson(absInput: string, engine: string): string | undefined {
   const r = spawnSync(DOT_BIN, ['-K', engine, '-Tjson', absInput], {
     env: { ...process.env, GVBINDIR }, encoding: 'utf8', timeout: ORACLE_TIMEOUT_MS,
-    maxBuffer: 512 * 1024 * 1024,
+    maxBuffer: 512 * 1024 * 1024, cwd: ROOT,
   });
   return r.stdout.trimEnd().endsWith('}') ? r.stdout : undefined;
 }
