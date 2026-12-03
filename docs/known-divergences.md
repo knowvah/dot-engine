@@ -239,12 +239,17 @@ individually attributed against graphviz 16.1.2: the injection harness
 pre-routing `ND_pos` into the port and re-compares, and every current
 diverged id is `drift-exonerated` (the port's routing and emission
 reproduce the oracle exactly once the solver drift is removed) except
-fdp `2717` (a [pending 16.1.2 port](#pending-16-1-2-ports)), fdp `1436`
+fdp `1436`
 ([#211](https://github.com/knowvah/dot-engine/issues/211): seven of its
 subgraphs share one name, so the harness cannot place their boxes) and sfdp
 `graphs-clustlabel`
-([#315](https://github.com/knowvah/dot-engine/issues/315)). The six fdp rows
-`2768`, `2768_1`, `2768_2`, `2769`, `2769_1` and `2769_2` read
+([#315](https://github.com/knowvah/dot-engine/issues/315)). fdp `2717` was a
+third exception until [#303](https://github.com/knowvah/dot-engine/issues/303)
+ported 16.1.2's `mapc` (see [16.1.2 ports](#pending-16-1-2-ports)): the port
+now gives native's majority layout, but native's own output for `2717` varies
+between two layouts (the majority in 13 to 18 of 20 draws, by format), so a
+walk may read it `oracle-nondeterministic`. The six fdp rows `2768`, `2768_1`,
+`2768_2`, `2769`, `2769_1` and `2769_2` read
 `drift-exonerated` but are the deterministic defect
 [#224](https://github.com/knowvah/dot-engine/issues/224); they are not accepted
 under A1. One is a separately accepted per-id residual: sfdp `241_0`'s
@@ -1411,19 +1416,29 @@ change is ported. The table is kept as history. The 34 ids of #158, the 4 of
 #160, `2783` (#164) and 14 inputs that 16.1.1 added are conformant on `dot`
 again and back in every walk.
 
-## Pending 16.1.2 ports {#pending-16-1-2-ports}
+## 16.1.2 ports {#pending-16-1-2-ports}
 
 The oracle moved from graphviz 16.1.1 to 16.1.2
 ([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
 The re-baseline's classification
 (`plans/graphviz-16-1-2-rebaseline/classification/`) traced every result that
 changed to a cause. Only two upstream changes move a corpus result: the render
-skip, described in the next section, and the `mapc` change below. These are not
-accepted deltas: each is open work on its issue.
+skip, described in the next section, and the `mapc` change. Neither is an
+accepted delta. The `mapc` change is ported
+([#303](https://github.com/knowvah/dot-engine/issues/303)): `mapc` now looks an
+edge endpoint's name up in the cluster map and keeps the cluster when
+`is_a_cluster` holds, so an endpoint naming a `cluster=true` or case-variant
+cluster becomes a cluster edge, as in native. Its one corpus id, fdp `2717`
+(native crashed at 16.1.1 and renders at 16.1.2), had an extra node
+`domestic_cats`; it now equals native's majority layout on svg, xdot, `-Tdot`,
+`plain` and `json`, and the imagemap was already conformant. Native's `2717` is
+nondeterministic: over 20 draws per format it gives one of two layouts, the
+majority in 13 (`plain`) to 18 (`json`) of them
+(`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). The render skip remains
+open work on its issue:
 
 | issue | upstream change | ids affected at 16.1.2 | engines |
 |---|---|---|---|
-| [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc` decides whether a subgraph is a cluster with `is_a_cluster`, not by the `cluster` name prefix | 1: `2717`. Native crashed at 16.1.1 and renders at 16.1.2; the port still adds a node `domestic_cats` and diverges on the xdot, `json` and `plain` walks (the imagemap is conformant) | `fdp` |
 | [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` skips rendering when layout reports an error | 41 survey ids (34 that moved at 16.1.2 and 7 that [#298](https://github.com/knowvah/dot-engine/issues/298) admitted), 5 engine ids and 3 goldens: see [16.1.2 render skip](#render-skip-16-1-2) | all |
 
 Graphviz 16.1.2 adds seven inputs. [#298](https://github.com/knowvah/dot-engine/issues/298)
@@ -1719,8 +1734,10 @@ Each item states what native does and what the port does.
   The port now wraps `_draw_`-family strings the same way, byte-equal to native.
 - **fdp `json` and `json0` with edges to clusters (closed).** Native undoes the
   cluster-edge proxies before writing json (`lib/common/output.c:403`); the port
-  printed the `__0:` proxies and now undoes them first. Native fdp exits 139 on
-  `2717` in every format, so it has no reference.
+  printed the `__0:` proxies and now undoes them first. Native 16.1.1 fdp
+  exited 139 on `2717` in every format; 16.1.2 renders it, and since
+  [#303](https://github.com/knowvah/dot-engine/issues/303) the port's `json`
+  equals native's majority layout (native's `2717` varies between two).
 - **2-D `mode=sgd` (accepted, A1).** The port models macOS libm `hypot` at
   `lib/neatogen/sgd.c:223` with `src/common/libm-hypot.ts`. The layout still
   differs from native in the last bit of `exp` (`sgd.c:216`), by at most 0.01

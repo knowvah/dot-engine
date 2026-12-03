@@ -10,11 +10,14 @@
  * @see lib/common/utils.c:processClusterEdges / checkCompound
  */
 
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, it, expect } from 'vitest';
+import type { Graph } from '../../model/graph.js';
 import { parse } from '../../parser/index.js';
 import { fdpInitGraph } from './index.js';
 import { processClusterEdges } from './cluster-edges.js';
 import { agseterrf } from '../../common/agerr.js';
+import { render } from '../../render/index.js';
 
 describe('processClusterEdges — no clusters', () => {
   it('is a no-op when the graph has zero clusters (n_cluster ?? 0 fallback)', () => {
@@ -112,9 +115,9 @@ describe('processClusterEdges — parallel edge reuse (mapEdge/insertEdge)', () 
 
 describe('processClusterEdges — a cluster-named node with no matching cluster', () => {
   it('is treated as an ordinary node (mapc\'s cmap.get ?? null fallback)', () => {
-    // "clusterZZZ" starts with "cluster" but no subgraph of that name
-    // exists anywhere in the graph -> mapc returns null via the ?? null
-    // fallback, not via the startsWith guard.
+    // No subgraph named "clusterZZZ" exists anywhere in the graph, so
+    // mapc's cluster-map lookup misses and it returns null before
+    // is_a_cluster is consulted.
     const g = parse(`graph G {
       subgraph clusterX { a }
       clusterZZZ -- n1
@@ -174,5 +177,108 @@ describe('processClusterEdges — deleteNodeAndEdges recursion', () => {
     fdpInitGraph(g);
     expect(g.nodes.get('clusterX')).toBeUndefined();
     expect(() => fdpInitGraph(g)).not.toThrow();
+  });
+});
+
+/**
+ * 16.1.2's mapc (51fe00a1a) maps an endpoint whenever its name names a cluster
+ * in the map and is_a_cluster holds, not only for a lowercase `cluster…` name.
+ * Inputs and expectations are the harness probes: `<probe>.gv` and native
+ * carried 16.1.2's own `-Kfdp -Tplain` (`<probe>.fdp.plain`, identical over
+ * five native draws) and stderr (`<probe>.fdp.err`); native is never run here.
+ * @see lib/common/utils.c:mapc
+ */
+describe('mapc — is_a_cluster (16.1.2 51fe00a1a)', () => {
+  const PROBES = new URL('../../../plans/issue-303-mapc-is-a-cluster/harness/probes/', import.meta.url);
+  const probe = (name: string, ext: string): string => readFileSync(new URL(`${name}.${ext}`, PROBES), 'utf8');
+  const initProbe = (name: string): Graph => {
+    const g = parse(probe(name, 'gv'));
+    fdpInitGraph(g);
+    return g;
+  };
+  /** clustNode's `*idx++` advances the pointer, not the count: every proxy is __0. */
+  const proxyName = (cluster: string): string => `__0:${cluster}`;
+  const proxyNames = (g: Graph): string[] =>
+    [...g.nodes.values()].filter((n) => n.info.clustnode).map((n) => n.name).sort();
+
+  afterEach(() => { agseterrf(null); });
+
+  it.each([
+    'cluster-true', 'case-prefix', 'root-default', 'both-ends', 'cluster-false', 'plain-subgraph', 'reuse-true',
+  ])('%s: -Tplain and stderr equal native', (name) => {
+    const err: string[] = [];
+    agseterrf((m) => { err.push(m); return 0; });
+    const out = render(parse(probe(name, 'gv')), 'plain', { engine: 'fdp' });
+    expect(out).toBe(probe(name, 'fdp.plain'));
+    expect(err.join('')).toBe(probe(name, 'fdp.err'));
+  });
+
+  it.each([
+    ['cluster-true', 'g'],
+    ['case-prefix', 'Cluster_A'],
+    ['root-default', 'g'],
+  ])('%s: the node %s is replaced by its cluster proxy', (name, cluster) => {
+    const g = initProbe(name);
+    expect(g.nodes.get(cluster)).toBeUndefined();
+    expect(proxyNames(g)).toEqual([proxyName(cluster)]);
+    expect(g.info.n_cluster_edges).toBe(1);
+  });
+
+  it('both-ends: both cluster-named endpoints become proxies', () => {
+    const g = initProbe('both-ends');
+    expect(g.nodes.get('g')).toBeUndefined();
+    expect(g.nodes.get('CLUSTER_h')).toBeUndefined();
+    expect(proxyNames(g)).toEqual([proxyName('CLUSTER_h'), proxyName('g')]);
+    expect(g.info.n_cluster_edges).toBe(1);
+  });
+
+  it('reuse-true: b -> g twice reuses one pairing, g -> b maps the tail to the same proxy', () => {
+    const g = initProbe('reuse-true');
+    expect(g.nodes.get('g')).toBeUndefined();
+    expect(proxyNames(g)).toEqual([proxyName('g')]);
+    expect(g.info.n_cluster_edges).toBe(3);
+  });
+
+  it.each(['cluster-false', 'plain-subgraph'])('%s: g is no cluster, so the node g stays', (name) => {
+    const g = initProbe(name);
+    expect(g.nodes.get('g')?.name).toBe('g');
+    expect(proxyNames(g)).toEqual([]);
+    expect(g.info.n_cluster_edges).toBeUndefined();
+  });
+
+  /**
+   * checkCompound's rejections for clusters mapc now finds by `cluster=true`.
+   * Native keeps the cluster-named node and the edge (`node g`, `edge a g` in
+   * `<probe>.fdp.plain`), as pinned here. Not pinned: native's warning
+   * (`<probe>.fdp.err`), which the port does not emit yet (#255), and native's
+   * coordinates, which differ wherever a node and a cluster share a name, with
+   * `cluster_` names too (#224).
+   * `nested-true` has no native layout: native segfaults after its warning, as
+   * it does for `cluster_`-named nested clusters.
+   */
+  it.each([
+    ['cycle-true', 'g', 'g'],
+    ['tail-member-true', 'a', 'g'],
+    ['head-member-true', 'g', 'a'],
+    ['nested-true', 'g', 'h'],
+  ])('%s: checkCompound rejects %s -> %s and the node stays', (name, tail, head) => {
+    const g = initProbe(name);
+    expect(proxyNames(g)).toEqual([]);
+    expect(g.info.n_cluster_edges).toBeUndefined();
+    expect(g.edges.map((e) => `${e.tail.name} -> ${e.head.name}`)).toEqual([`${tail} -> ${head}`]);
+  });
+
+  it('returns NULL when the map holds a subgraph is_a_cluster rejects', () => {
+    // fdp's mkClusters only lists is_a_cluster subgraphs, so list a plain one
+    // by hand to reach mapc's second test.
+    const g = parse(probe('plain-subgraph', 'gv'));
+    const sub = g.subgraphs.get('g');
+    if (sub === undefined) throw new Error('plain-subgraph has no subgraph g');
+    g.info.clust = [sub];
+    g.info.n_cluster = 1;
+    processClusterEdges(g);
+    expect(g.nodes.get('g')?.name).toBe('g');
+    expect(proxyNames(g)).toEqual([]);
+    expect(g.info.n_cluster_edges).toBeUndefined();
   });
 });

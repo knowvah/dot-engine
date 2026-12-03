@@ -1,0 +1,19 @@
+digraph G {
+	graph [bb="0,0,153.41,64.461"];
+	node [label="\N"];
+	subgraph g {
+		graph [bb="-1.199e-14,12.461,70,64.461",
+			cluster=yes
+		];
+		a	[height=0.5,
+			pos="35,38.461",
+			width=0.75];
+	}
+	subgraph CLUSTER_h {
+		graph [bb="83.407,3.9968e-15,153.41,52"];
+		c	[height=0.5,
+			pos="118.41,26",
+			width=0.75];
+	}
+	g -> CLUSTER_h	[pos="e,82.98,31.293 70.372,33.177 70.894,33.099 71.417,33.021 71.941,32.942"];
+}

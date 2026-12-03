@@ -1,0 +1,16 @@
+digraph G {
+	graph [bb="0,0,70,52"];
+	node [label="\N"];
+	subgraph g {
+		graph [bb="-3.9968e-15,0,70,52",
+			cluster=true
+		];
+		a	[height=0.5,
+			pos="35,26",
+			width=0.75];
+	}
+	g	[height=0.5,
+		pos="0,0",
+		width=0.75];
+	a -> g	[pos="e,16.283,12.096 16.68,12.391 16.614,12.342 16.548,12.293 16.482,12.243"];
+}

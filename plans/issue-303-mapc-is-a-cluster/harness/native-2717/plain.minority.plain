@@ -1,0 +1,10 @@
+graph 1 5.1173 3.8839
+node Lion 2.0226 2.9374 0.8132 0.5 Lion solid ellipse black lightgrey
+node "Snow Leopard" 1.0503 2.104 1.8785 0.5 "Snow Leopard" solid ellipse black lightgrey
+node Siamese 3.4025 2.7589 1.2005 0.5 Siamese solid ellipse black lightgrey
+node Persian 4.458 3.5228 1.0963 0.5 Persian solid ellipse black lightgrey
+node SiameseA 1.2585 0.36111 1.3942 0.5 SiameseA solid ellipse black lightgrey
+node PersianA 2.453 1.1944 1.29 0.5 PersianA solid ellipse black lightgrey
+edge cluster_big_cats domestic_cats 4 2.5447 2.8208 2.5462 2.8211 2.5477 2.8215 2.5492 2.8218 solid black
+edge cluster_big_cats cluster_domestic_cats 4 1.5205 1.741 1.5235 1.7317 1.5265 1.7223 1.5295 1.7129 solid black
+stop

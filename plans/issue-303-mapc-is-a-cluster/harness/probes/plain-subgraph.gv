@@ -1,0 +1,4 @@
+digraph G {
+  subgraph g { a }
+  b -> g
+}
