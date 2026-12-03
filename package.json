@@ -131,7 +131,8 @@
     "vitepress": {
       "vite": "^6.4.4"
     },
-    "@knowvah/dot-engine": "https://registry.npmjs.org/@knowvah/dot-engine/-/dot-engine-1.7.0.tgz"
+    "@knowvah/dot-engine": "https://registry.npmjs.org/@knowvah/dot-engine/-/dot-engine-1.7.0.tgz",
+    "cross-spawn@<7.1.0": "^7.1.2"
   },
   "volta": {
     "node": "26.3.1"
