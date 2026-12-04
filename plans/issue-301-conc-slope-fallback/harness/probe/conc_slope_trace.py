@@ -12,7 +12,6 @@
 # otherwise. Revisit if the oracle is rebuilt or run on x86-64: re-derive the
 # offset with `disassemble -n conc_slope` (the address of the `ret` minus the
 # address `breakpoint set -n conc_slope` reports).
-import lldb
 
 RET_OFFSET = 396
 made = [False]

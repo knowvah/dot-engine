@@ -10,6 +10,6 @@ const src = fs.readFileSync(process.argv[2], 'utf8');
 const errs: string[] = [];
 const orig = console.error; console.error = (...a: unknown[]) => errs.push(a.join(' '));
 const ow = console.warn; console.warn = (...a: unknown[]) => errs.push(a.join(' '));
-const r = tryRenderSvg(src, 'dot'); console.error = orig;
+const r = tryRenderSvg(src, 'dot'); console.error = orig; console.warn = ow;
 console.log('RESULT keys', Object.keys(r), 'svg?', JSON.stringify(r).includes('<svg'), JSON.stringify(r).slice(0,300));
 console.log('STDERR:', errs);
