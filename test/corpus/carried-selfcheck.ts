@@ -95,6 +95,7 @@ function render(o: Oracle, s: Sample, inputPath: string): Capture {
     encoding: 'latin1',
     timeout: RENDER_TIMEOUT_MS,
     maxBuffer: 1 << 28,
+    cwd: ORACLE_CORPUS_ROOT,
   });
   if (r.error) throw new Error(`cannot run ${o.dotBin} for ${s.id} ${s.engine} ${s.format}: ${r.error.message}`);
   return { stdout: r.stdout, stderr: r.stderr, status: String(r.status ?? r.signal) };

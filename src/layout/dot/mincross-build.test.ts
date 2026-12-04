@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * Tests for fillRanks / realFillRanks — the NEW_RANK placeholder-rank pass.
- * @see lib/dotgen/mincross.c:fillRanks (1013), realFillRanks (976)
+ * Tests for fillRanks / realFillRanks — the NEW_RANK placeholder-rank pass —
+ * and for the node build_ranks starts its source scan from.
+ * @see lib/dotgen/mincross.c:fillRanks (1013), realFillRanks (976), build_ranks
  */
 
-import { it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { Graph } from '../../model/graph.js';
+import { Node } from '../../model/node.js';
 import { agnode, agsubg, agsubnode } from '../../model/cgraph-ops.js';
-import { fillRanks } from './mincross-build.js';
+import type { MincrossContext } from './mincross-utils.js';
+import { buildRanks, buildRanksFindStart, fillRanks, makeEmptyRank } from './mincross-build.js';
 
 /** Add a cluster to `root` whose member nodes occupy `clusterRanks`. */
 function addCluster(root: Graph, name: string, clusterRanks: number[]): Graph {
@@ -97,4 +100,84 @@ it('creates two distinct placeholders for two clusters sharing a gap rank', () =
   expect(inA).toHaveLength(1);
   expect(inB).toHaveLength(1);
   expect(inA[0]).not.toBe(inB[0]);
+});
+
+// ---------------------------------------------------------------------------
+// buildRanksFindStart  @see lib/dotgen/mincross.c:build_ranks (start node)
+// ---------------------------------------------------------------------------
+
+describe('buildRanksFindStart', () => {
+  /** Link new nodes named `names` into one nlist (ND_next / ND_prev), in order. */
+  function chain(g: Graph, names: string[]): Node[] {
+    const nodes = names.map((name, i) => new Node(i, name, g));
+    for (let i = 1; i < nodes.length; i++) {
+      nodes[i - 1].info.next = nodes[i];
+      nodes[i].info.prev = nodes[i - 1];
+    }
+    return nodes;
+  }
+
+  interface RootAndCluster { root: Graph; rootList: Node[]; sub: Graph; subList: Node[] }
+
+  /**
+   * A root whose nlist is r0 -> r1, and a cluster of it whose own nlist holds
+   * `members`. As in C, the cluster's list is its own chain: a node is on one
+   * nlist at a time, so nothing links it to the root's.
+   */
+  function rootAndCluster(members: string[]): RootAndCluster {
+    const root = new Graph('root', 'directed');
+    const rootList = chain(root, ['r0', 'r1']);
+    root.info.nlist = rootList[0];
+    const sub = new Graph('cluster_0', 'directed');
+    sub.root = root;
+    const subList = chain(sub, members);
+    sub.info.nlist = subList[0];
+    return { root, rootList, sub, subList };
+  }
+
+  it('starts the root at the head of its nlist', () => {
+    const { root, rootList } = rootAndCluster(['c0', 'c1', 'c2']);
+    expect(buildRanksFindStart(root)).toBe(rootList[0]);
+  });
+
+  it('returns undefined for a root whose nlist is empty', () => {
+    expect(buildRanksFindStart(new Graph('root', 'directed'))).toBeUndefined();
+  });
+
+  it('starts a cluster at the tail of its own nlist (C walks it backward)', () => {
+    const { sub, subList } = rootAndCluster(['c0', 'c1', 'c2']);
+    expect(buildRanksFindStart(sub)).toBe(subList[2]);
+  });
+
+  it('starts a one-node cluster at that node (head and tail are the same)', () => {
+    const { sub, subList } = rootAndCluster(['c0']);
+    expect(buildRanksFindStart(sub)).toBe(subList[0]);
+  });
+
+  // Upstream d4bffbb00 (16.1.2, gitlab 2762): `ns != NULL && ND_next(ns)`.
+  // 16.1.1 read ND_next(NULL) here and crashed (corpus 2762, 2762_1).
+  it('returns undefined for a cluster whose nlist is empty', () => {
+    const { sub } = rootAndCluster([]);
+    expect(sub.info.nlist).toBeUndefined();
+    expect(buildRanksFindStart(sub)).toBeUndefined();
+  });
+
+  // The same case one level up: with no start node build_ranks' source scan
+  // does not run, so the cluster's ranks are emptied and nothing is installed.
+  it('buildRanks on a cluster with an empty nlist installs nothing and succeeds', () => {
+    const { root, sub } = rootAndCluster([]);
+    root.info.rank = [makeEmptyRank()];
+    const rk = makeEmptyRank();
+    rk.n = 3; // a count left by an earlier pass
+    sub.info.rank = [rk];
+    sub.info.minrank = 0;
+    sub.info.maxrank = 0;
+    const ctx: MincrossContext = {
+      root, globalMinRank: 0, globalMaxRank: 0, teList: [], tiList: [],
+      reMincross: false, minQuit: 0, maxIter: 0,
+    };
+    expect(buildRanks(ctx, sub, 0)).toBe(0);
+    expect(rk.n).toBe(0);
+    expect(rk.v).toEqual([]);
+  });
 });

@@ -7,9 +7,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
+  NATIVE_INVOCATION,
   ORACLE_VERSION,
   isStickyOracleFailure,
   oracleCacheRoot,
+  oracleDrawFile,
   oracleFailureFile,
   oraclePreflight,
   readOracleFailure,
@@ -35,18 +37,25 @@ function fakeDot(vBody: string, renderBody: string): string {
 describe('oracleCacheRoot', () => {
   it('uses $XDG_CACHE_HOME when set', () => {
     expect(oracleCacheRoot('xdot-oracle', 'abc123', { XDG_CACHE_HOME: '/x/cache' }, '/home/u')).toBe(
-      '/x/cache/dot-engine/oracle/xdot-oracle/abc123',
+      '/x/cache/dot-engine/oracle/cwd-corpus-root/xdot-oracle/abc123',
     );
   });
 
   it('defaults to ~/.cache when XDG_CACHE_HOME is unset or empty', () => {
-    const want = '/home/u/.cache/dot-engine/oracle/oracle/s1';
+    const want = '/home/u/.cache/dot-engine/oracle/cwd-corpus-root/oracle/s1';
     expect(oracleCacheRoot('oracle', 's1', {}, '/home/u')).toBe(want);
     expect(oracleCacheRoot('oracle', 's1', { XDG_CACHE_HOME: '' }, '/home/u')).toBe(want);
   });
 
+  it('salts every root with the native invocation (#314: native output depends on its cwd)', () => {
+    expect(NATIVE_INVOCATION).toBe('cwd-corpus-root');
+    const seg = `/dot-engine/oracle/${NATIVE_INVOCATION}/`;
+    expect(oracleFailureFile({ engine: 'dot', format: 'svg', id: '1879' }, {}, '/h')).toContain(seg);
+    expect(oracleDrawFile({ engine: 'dot', format: 'svg', id: '1879' }, {}, '/h')).toContain(seg);
+  });
+
   it('keeps a nested sig (engine/sig) under the kind', () => {
-    expect(oracleCacheRoot('xdot-oracle', 'neato/abc', {}, '/h')).toBe('/h/.cache/dot-engine/oracle/xdot-oracle/neato/abc');
+    expect(oracleCacheRoot('xdot-oracle', 'neato/abc', {}, '/h')).toBe('/h/.cache/dot-engine/oracle/cwd-corpus-root/xdot-oracle/neato/abc');
   });
 });
 
@@ -108,7 +117,7 @@ function freshEnv(): { XDG_CACHE_HOME: string } {
 describe('oracleFailureFile', () => {
   it('keys by ORACLE_VERSION, engine, format and id only (no binary path, mtime or GVBINDIR)', () => {
     expect(oracleFailureFile(KEY, { XDG_CACHE_HOME: '/x' }, '/h')).toBe(
-      `/x/dot-engine/oracle/failures/${ORACLE_VERSION}/neato/xdot/2593.json`,
+      `/x/dot-engine/oracle/cwd-corpus-root/failures/${ORACLE_VERSION}/neato/xdot/2593.json`,
     );
   });
 });

@@ -24,7 +24,8 @@ import { Graph } from '../model/graph.js';
 import { parse } from '../parser/index.js';
 import { render } from '../render/index.js';
 import { agseterrf } from './agerr.js';
-import { mkClustMap } from './clust-map.js';
+import { isACluster, mkClustMap } from './clust-map.js';
+import { mapbool } from './map-bool.js';
 
 const HARNESS_182 = new URL('../../plans/issue-182-dup-cluster-warn/harness/', import.meta.url);
 const read = (name: string): string => readFileSync(new URL(name, HARNESS_182), 'utf8');
@@ -178,5 +179,60 @@ describe('mkClustMap', () => {
     const err = stderrOf(() => { map = mkClustMap(g); });
     expect(err).toBe('');
     expect([...map.entries()]).toEqual([['%3', anon], ['cluster_a', named]]);
+  });
+});
+
+describe('isACluster', () => {
+  /** The subgraph `name` of the parsed graph `src`. */
+  const sub = (src: string, name: string): Graph => {
+    const g = parse(src).subgraphs.get(name);
+    if (g === undefined) throw new Error(`no subgraph ${name} in ${src}`);
+    return g;
+  };
+
+  it('is true for the root graph', () => {
+    const g = parse('graph G { a }');
+    expect(isACluster(g)).toBe(true);
+  });
+
+  it.each(['cluster_x', 'Cluster_x', 'CLUSTERx'])('is true for the name %s (strncasecmp, 7)', (name) => {
+    expect(isACluster(sub(`graph G { subgraph ${name} { a } }`, name))).toBe(true);
+  });
+
+  it.each(['true', 'yes', '1'])('is true for cluster=%s', (v) => {
+    expect(isACluster(sub(`graph G { subgraph g { cluster=${v}; a } }`, 'g'))).toBe(true);
+  });
+
+  it.each([
+    ['a plain subgraph', 'graph G { subgraph g { a } }', 'g'],
+    ['cluster=false', 'graph G { subgraph g { cluster=false; a } }', 'g'],
+    ['cluster=0', 'graph G { subgraph g { cluster=0; a } }', 'g'],
+    ['cluster=none (mapbool default)', 'graph G { subgraph g { cluster=none; a } }', 'g'],
+    ['a name shorter than the prefix', 'graph G { subgraph clust { a } }', 'clust'],
+  ])('is false for %s', (_label, src, name) => {
+    expect(isACluster(sub(src, name))).toBe(false);
+  });
+
+  it('is true for a subgraph that inherits graph [cluster=true] from the root', () => {
+    expect(isACluster(sub('graph G { graph [cluster=true]; subgraph g { a } }', 'g'))).toBe(true);
+  });
+});
+
+describe('mapbool', () => {
+  it.each([
+    [undefined, false],
+    ['', false],
+    ['false', false],
+    ['NO', false],
+    ['true', true],
+    ['Yes', true],
+    ['0', false],
+    ['7', true],
+    ['none', false],
+    ['7abc', true], // gv_isdigit(*p), then atoi stops at the first non-digit
+    ['-1', false], // '-' is no digit: the default
+    [' 1', false], // nor is a leading space
+  ] as const)('mapbool(%j) is %s', (s, want) => {
+    expect(mapbool(s)).toBe(want);
   });
 });

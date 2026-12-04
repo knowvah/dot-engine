@@ -21,11 +21,11 @@
  * branch requires BOTH axes degenerate simultaneously, which for a real
  * spline means a zero-length route (start === end), a configuration that
  * hits division-by-zero elsewhere (initTnas's total-distance normalization,
- * normv) before reaching this code path. reallyRoute's recursive-failure
- * branches (route.ts ~231, 247-248) require a spline-fit failure deep
- * enough to force a second level of recursive splitting, which no
- * available fixture reliably reproduces without also changing the fit
- * tolerance.
+ * normv) before reaching this code path.
+ *
+ * The first describe after the helpers pins reallyRoute's failure return
+ * (16.1.2 fbd49b34f, `if (maxi < 0) return -1;`) and both recursive-failure
+ * branches with inputs taken from tests/2746.dot (#302).
  *
  * @see lib/pathplan/route.c
  */
@@ -34,11 +34,99 @@ import { describe, it, expect } from 'vitest';
 import { routeSpline, polyBarriers } from './index.js';
 import { RouteHelper } from './route.js';
 import type { Point, Edge } from './index.js';
+import { ROUTE_2746, Y_FAR_2746, Y_MID_2746, Y_NEAR_2746 } from '../../test/helpers/route-2746.js';
 
 function pt(x: number, y: number): Point { return { x, y }; }
 
 /** Proutespline's "no slope constraint" end vectors, as dot passes them. */
 const FREE_SLOPES: [Point, Point] = [pt(0, 0), pt(0, 0)];
+
+/**
+ * `reallyroutespline` returns -1 when its max-deviation scan finds no split
+ * point (16.1.2 `fbd49b34f`, upstream #2746, route.c:142), and `Proutespline`
+ * passes the -1 on without setting `output_route` (route.c:85-87). The port
+ * reports that as `[]`. A two-point leaf has no interior point to split at,
+ * so it fails whenever its first `splinefits` pass returns 0; that needs the
+ * shortcut test `dist_n(sps) < dist_n(inps) - EPSILON1` (route.c:239) to
+ * hold, which for two points is a rounding effect at magnitudes where one
+ * ulp exceeds EPSILON1 (here 2^89, ulp 2^37).
+ *
+ * Every input was run through carried 16.1.2's `Proutespline` directly (a C
+ * harness linked against `build/lib/pathplan/libpathplan.4.dylib`,
+ * 2026-12-02): the three failures gave rv = -1, and the controls gave rv = 0
+ * with the points pinned here. Trace of the 2746 call, native against port:
+ * plans/issue-302-routespline-fail/harness/t1/.
+ * @see lib/pathplan/route.c:reallyroutespline
+ * @see lib/pathplan/route.c:Proutespline
+ */
+describe('routeSpline — no split point fails the route (16.1.2 fbd49b34f, #302)', () => {
+  const Y_FAR = Y_FAR_2746;
+  const Y_MID = Y_MID_2746;
+  const Y_NEAR = Y_NEAR_2746;
+  const X_LEFT = -2988000000015;
+  const X_RIGHT = 3.6096e+26;
+  /** The split vector 2746's top-level call hands its first half as `ev1`. */
+  const SPLIT_2746: Point = pt(1.673360107095607e-13, -1);
+
+  /** The eight barriers of 2746's only `Proutespline` call (its routing polygon). */
+  const BARRIERS_2746: Edge[] = [
+    { a: pt(0, Y_FAR), b: pt(0, Y_MID) },
+    { a: pt(0, Y_MID), b: pt(X_RIGHT, Y_MID) },
+    { a: pt(X_RIGHT, Y_MID), b: pt(X_RIGHT, 2988000000000) },
+    { a: pt(X_RIGHT, 2988000000000), b: pt(X_LEFT, 2988000000000) },
+    { a: pt(X_LEFT, 2988000000000), b: pt(X_LEFT, Y_MID) },
+    { a: pt(X_LEFT, Y_MID), b: pt(X_LEFT, Y_MID) },
+    { a: pt(X_LEFT, Y_MID), b: pt(X_LEFT, Y_FAR) },
+    { a: pt(X_LEFT, Y_FAR), b: pt(0, Y_FAR) },
+  ];
+
+  it('(a) 2746 top-level call: the first half of the split fails, nothing is returned', () => {
+    // Native: fit=0, maxi=1; then the leaf [in0, in1]: fit=0, maxi=-1 -> -1.
+    expect(routeSpline(BARRIERS_2746, [...ROUTE_2746], FREE_SLOPES)).toEqual([]);
+  });
+
+  it('(b) the failing two-point leaf alone: no interior point, so maxi stays -1', () => {
+    const leaf = [pt(0, Y_FAR), pt(0, Y_MID)];
+    expect(routeSpline([], leaf, [pt(0, 0), SPLIT_2746])).toEqual([]);
+    // findMaxDev's loop 1 .. n-2 is empty for two points.
+    const tnas = RouteHelper.initTnas(leaf, pt(0, 0), SPLIT_2746);
+    const ends = RouteHelper.mkspline(leaf, tnas, pt(0, 0), SPLIT_2746);
+    expect(RouteHelper.findMaxDev(leaf, tnas, ends)).toBe(-1);
+  });
+
+  it('(c) the first half fits and the second fails: the partial route is dropped', () => {
+    // 2746's route reversed. The split is at route[1]; [route0, route1] fits
+    // (three points appended), then [route1, route2] is the failing leaf.
+    const route = [pt(1, Y_NEAR), pt(0, Y_MID), pt(0, Y_FAR)];
+    const state = { ops: [route[0]], barriers: [] as Edge[] };
+    expect(RouteHelper.reallyRoute(state, route, pt(0, 0), pt(0, 0))).toBe(false);
+    expect(state.ops).toEqual([
+      pt(1, Y_NEAR),
+      pt(1, Y_NEAR),
+      pt(0.2222222222222222, 4648000000000.444),
+      pt(0, Y_MID),
+    ]);
+    expect(routeSpline([], route, FREE_SLOPES)).toEqual([]);
+  });
+
+  it('control: the same leaf shape at ordinary magnitude is a forced fit', () => {
+    expect(routeSpline([], [pt(0, 735), pt(0, 5)], [pt(0, 0), SPLIT_2746])).toEqual([
+      pt(0, 735),
+      pt(0, 735),
+      pt(-5.429123903021303e-11, 329.44444444444446),
+      pt(0, 5),
+    ]);
+  });
+
+  it('control: the first half of (c) alone succeeds', () => {
+    expect(routeSpline([], [pt(1, Y_NEAR), pt(0, Y_MID)], FREE_SLOPES)).toEqual([
+      pt(1, Y_NEAR),
+      pt(1, Y_NEAR),
+      pt(0, Y_MID),
+      pt(0, Y_MID),
+    ]);
+  });
+});
 
 // ---------------------------------------------------------------------------
 // reallyroutespline max-deviation split on a one-ulp tie (route.c:130-143).

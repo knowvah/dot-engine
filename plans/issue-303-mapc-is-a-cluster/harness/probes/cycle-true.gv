@@ -1,0 +1,4 @@
+digraph G {
+  subgraph g { cluster=true; a }
+  g -> g
+}

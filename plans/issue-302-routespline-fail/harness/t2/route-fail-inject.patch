@@ -1,0 +1,11 @@
+--- /Users/scottseely/git/sseely/graphviz-carried-1612/lib/pathplan/route.c	2026-11-23 15:17:05
++++ route.c	2026-12-02 17:21:32
+@@ -70,6 +70,8 @@
+   Ppoint_t *inps;
+   int inpn;
+ 
++  /* #302 fault injection: fail as reallyroutespline's maxi < 0 return does */
++  if (getenv("M302_FAIL_PROUTESPLINE") != NULL) return -1;
+   /* unpack into previous format rather than modify legacy code */
+   inps = input_route.ps;
+   assert(input_route.pn <= INT_MAX);

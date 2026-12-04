@@ -59,6 +59,10 @@ export interface OracleErrorsReport {
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 const CORPUS_DEFAULT = ORACLE_CORPUS_ROOT;
+/** The corpus root: input paths join to it, and native runs in it (#314). */
+const CORPUS = process.env.CORPUS_ROOT ?? CORPUS_DEFAULT;
+/** The error code of a spawn that could not start. */
+const SPAWN_ENOENT = 'ENOENT';
 const DOT_BIN_DEFAULT = ORACLE_DOT_BIN;
 const GVBINDIR_DEFAULT = ORACLE_GVBINDIR;
 
@@ -140,10 +144,16 @@ function runOracleAttempt(
       encoding: 'utf8',
       timeout: timeoutMs,
       maxBuffer: 512 * 1024 * 1024,
+      cwd: CORPUS,
     });
     if (!oracle.trimEnd().endsWith('}')) throw new Error('incomplete oracle output');
     return { success: true, err: '' };
   } catch (err) {
+    // A spawn that never started (missing binary or corpus root) is the
+    // harness's fault, not a native crash or timeout: retrying cannot help.
+    if ((err as NodeJS.ErrnoException).code === SPAWN_ENOENT) {
+      throw new Error(`harness fault: cannot spawn ${dotBin} with cwd ${CORPUS}`, { cause: err });
+    }
     return {
       success: false,
       err: String((err as Error).message).split('\n')[0]!.slice(0, 200),
@@ -179,7 +189,6 @@ function main(): void {
     process.exit(2);
   }
 
-  const CORPUS = process.env.CORPUS_ROOT ?? CORPUS_DEFAULT;
   const DOT_BIN = process.env.DOT_BIN ?? DOT_BIN_DEFAULT;
   const GVBINDIR = process.env.GVBINDIR ?? GVBINDIR_DEFAULT;
 

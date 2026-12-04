@@ -4,8 +4,9 @@
  * fdp compound / cluster-edge preprocessing (processClusterEdges).
  *
  * When an edge endpoint names a cluster (a node whose name matches a cluster
- * subgraph — e.g. `e -- clusterB` where `subgraph clusterB {…}` exists), fdp
- * does NOT draw that node. Instead it replaces the cluster-named endpoint with
+ * subgraph — e.g. `e -- clusterB` where `subgraph clusterB {…}` exists, or
+ * `e -- g` where `subgraph g { cluster=true }` exists), fdp does NOT draw
+ * that node. Instead it replaces the cluster-named endpoint with
  * an invisible box "cluster node" sized to the cluster (setClustNodes) and
  * clones the edge onto it, then DELETES the original visible node. dot/neato
  * keep drawing such a node; only fdp performs this substitution, via
@@ -16,29 +17,36 @@
  * dot serializer suppresses its declaration and writes its name as the cluster
  * name (the part after the synthetic `__i:` prefix).
  *
- * Spec read at the 15.0.0 tag.
+ * Spec read at the 15.0.0 tag, except mapc, which follows 16.1.2 (51fe00a1a):
+ * an endpoint maps when its name names any cluster (the `cluster` prefix in
+ * any case, or `cluster=true`), not only a lowercase `cluster…` name.
  *
  * @see lib/fdpgen/fdpinit.c:fdp_init_node_edge (processClusterEdges call)
  * @see lib/common/utils.c:processClusterEdges, checkCompound, clustNode
  * @see lib/common/utils.c:undoClusterEdges, undoCompound, mapN
+ * @see lib/common/utils.c:mapc (16.1.2 51fe00a1a)
  */
 
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import { agnode, agsubnode } from '../../model/cgraph-ops.js';
-import { mkClustMap } from '../../common/clust-map.js';
+import { isACluster, mkClustMap } from '../../common/clust-map.js';
 
 // ---------------------------------------------------------------------------
 // Cluster name lookup (mapc); the map is common/clust-map.ts
 // ---------------------------------------------------------------------------
 
 /**
- * A node maps to a cluster iff its name starts with "cluster" AND a cluster of
- * that exact name exists. @see lib/common/utils.c:mapc
+ * A node maps to a cluster iff a cluster of that exact name is in the map and
+ * is_a_cluster holds for it. In fdp the isACluster check cannot fail (the map
+ * holds only subgraphs mkClusters took as clusters), but it is C's, so it
+ * stays.
+ * @see lib/common/utils.c:mapc (16.1.2 51fe00a1a)
  */
 function mapc(cmap: Map<string, Graph>, n: Node): Graph | null {
-  if (n.name.startsWith('cluster')) return cmap.get(n.name) ?? null;
+  const g = cmap.get(n.name) ?? null;
+  if (g !== null && isACluster(g)) return g;
   return null;
 }
 
@@ -126,6 +134,10 @@ function cloneEdge(root: Graph, e: Edge, ct: Node, ch: Node): Edge {
 // checkCompound
 // ---------------------------------------------------------------------------
 
+// Code review: checkCompound returns early where C also calls agwarningf
+// (utils.c:806-809 and four more); the port emits no warning, so "exactly
+// as C" holds only for the return values (#255). Revisit if #255 is picked
+// up or a consumer needs the stderr warnings.
 /**
  * If either endpoint of e names a cluster, replace it with a cluster node and
  * clone the edge; return 1 if a cluster edge was created, else 0. Containment

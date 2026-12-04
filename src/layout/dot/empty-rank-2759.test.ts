@@ -17,6 +17,12 @@
 // The port prints the same two warnings with an empty graph name where native
 // has `%1` (issue #225), so only the part before the name is checked here; pin
 // the whole line when #225 lands.
+//
+// Code review: 2759/2759_1 are pinned to native 16.1.1; 16.1.2's flat_edges
+// loop filter (issue #300) reaches both and leaves their output unchanged:
+// native 16.1.2 carried's `-Tplain` equals both constants byte for byte
+// (2026-12-02). Revisit if either pin diverges or the oracle moves, and
+// re-capture on the oracle then.
 // @see https://gitlab.com/graphviz/graphviz/-/issues/2759
 // @see lib/dotgen/position.c:set_ycoords, dot_compute_bb, make_LR_constraints
 // @see lib/dotgen/dotsplines.c:dot_splines_

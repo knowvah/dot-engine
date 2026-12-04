@@ -53,6 +53,7 @@ import type { Router } from './multispline.js';
 import { updateBB } from '../dot/splines-label.js';
 import { resolvePort } from '../../common/splines-path-shared.js';
 import { cround } from '../../common/arith.js';
+import { agerrorf } from '../../common/agerr.js';
 
 // ---------------------------------------------------------------------------
 // Re-export EDGETYPE constants for consumers of this module
@@ -356,24 +357,6 @@ class EdgeHelper {
   }
 }
 
-// ---------------------------------------------------------------------------
-// makeStraightEdge
-// ---------------------------------------------------------------------------
-
-/**
- * Install a straight-line (two-point) spline on an edge: the port's fallback
- * where pathplan routing fails. Not C's makeStraightEdge (routespl.c), which
- * is {@link RoutingHelper.chainList} plus the makeStraightEdges call.
- *
- * @see lib/neatogen/neatosplines.c (straight-line fallback in spline_edges_)
- */
-export function makeStraightEdge(e: Edge, sinfo: SplineInfo): void {
-  const tp = EdgeHelper.endpoint(e.tail.info.coord, e.info.tail_port.p);
-  const hp = EdgeHelper.endpoint(e.head.info.coord, e.info.head_port.p);
-  clipAndInstall(e, e.head, [tp, tp, hp, hp], 4, sinfo);
-}
-
-
 /**
  * GD_nodesep for the neato-family routing sites. C parses nodesep
  * engine-neutrally at graph_init (input.c:665-667: POINTS(late_double(g,
@@ -498,6 +481,13 @@ class SplineHelper {
     return out;
   }
 
+  /**
+   * Proutespline with no end slopes; null where C's returns < 0 (#302).
+   * Code review: the port-only catch turns any pathplan throw into C's failure
+   * and drops the edge (C has none; no scanned render reaches it, #302 AD-4).
+   * Revisit if a render ever counts caught > 0 or routeSpline gains a throw.
+   * @see lib/neatogen/neatosplines.c:makeSpline
+   */
   static tryRouteSpline(
     barriers: ReturnType<typeof polyBarriers>,
     route: ReturnType<typeof obsPath>,
@@ -505,7 +495,7 @@ class SplineHelper {
     const slopes: [Point, Point] = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
     try {
       const pts = routeSpline(barriers, route, slopes);
-      return pts.length >= 4 ? pts : null;
+      return pts.length === 0 ? null : pts;
     } catch {
       return null;
     }
@@ -517,6 +507,12 @@ class SplineHelper {
     addEdgeLabels(e); // C makePolyline. @see neatosplines.c:526
   }
 
+  /**
+   * The spline half of C's makeSpline. Where Proutespline fails
+   * (`routeSpline` returns `[]`, issue #302) C prints its error and returns:
+   * no clip_and_install, no addEdgeLabels, and the edge keeps no spline.
+   * @see lib/neatogen/neatosplines.c:makeSpline
+   */
   static installSpline(e: Edge, obstacles: Poly[], route: Point[]): void {
     // C makeSpline re-derives the endpoint-containing polys from the PATH
     // endpoints via in_poly (neatosplines.c:554-562) rather than reusing
@@ -533,7 +529,11 @@ class SplineHelper {
     }
     const barrierPolys = obstacles.filter((_, i) => i !== pp && i !== qp);
     const splinePts = SplineHelper.tryRouteSpline(polyBarriers(barrierPolys), route);
-    if (splinePts === null) { makeStraightEdge(e, SINFO); return; }
+    if (splinePts === null) {
+      // C: Proutespline(...) < 0. @see neatosplines.c:560-563
+      agerrorf(`makeSpline: failed to make spline edge (${e.tail.name},${e.head.name})`);
+      return;
+    }
     clipAndInstall(e, e.head, splinePts, splinePts.length, SINFO);
     addEdgeLabels(e); // C makeSpline. @see neatosplines.c:585
   }

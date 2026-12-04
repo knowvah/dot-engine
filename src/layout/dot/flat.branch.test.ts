@@ -715,10 +715,10 @@ describe('checkFlatAdjacent: marks the full to_virt chain (flat.c:checkFlatAdjac
 });
 
 // ---------------------------------------------------------------------------
-// rankHasNonAdjacentLabel / needsAbomination  @see lib/dotgen/flat.c:flat_edges 274-291
+// rankHasNonAdjacentLabel / needsAbomination  @see lib/dotgen/flat.c:flat_edges 276-293
 // ---------------------------------------------------------------------------
 
-describe('rankHasNonAdjacentLabel (flat.c:flat_edges 276-289, 16.1.1)', () => {
+describe('rankHasNonAdjacentLabel (flat.c:flat_edges 276-293, 16.1.2)', () => {
   const labelled = (info: Record<string, unknown> = {}): Edge =>
     fakeEdge(fakeNode({}), fakeNode({}), { label: {}, ...info });
 
@@ -744,18 +744,35 @@ describe('rankHasNonAdjacentLabel (flat.c:flat_edges 276-289, 16.1.1)', () => {
     expect(rankHasNonAdjacentLabel(rk)).toBe(true);
   });
 
-  // C reads ND_flat_in, never ND_flat_out, at this point (flat.c:277).
+  // C reads ND_flat_in, never ND_flat_out, at this point (flat.c:280).
   it('returns false when the only labeled non-adjacent edge is in flat_out', () => {
     const rk = emptyRank([fakeNode({ flat_out: { size: 1, list: [labelled()] } })]);
     expect(rankHasNonAdjacentLabel(rk)).toBe(false);
   });
 
-  // The ND_other scan upstream 4e50c9abd added (flat.c:283-289). It has no
-  // rank filter and no loop filter.
-  it('returns true for a labeled self-loop in other', () => {
+  // The ND_other scan upstream 4e50c9abd added has no rank filter. Since
+  // 16.1.2 (33bead027, gitlab #2870) it skips loops: `aghead(e) != agtail(e)`
+  // (flat.c:286-292).
+  it('returns false for a labeled, non-adjacent self-loop in other', () => {
     const n = fakeNode({ rank: 0 });
     const loop = fakeEdge(n, n, { label: {} });
     n.info.other = { size: 1, list: [loop] };
+    expect(rankHasNonAdjacentLabel(emptyRank([n]))).toBe(false);
+  });
+
+  // The loop filter is on the ND_other scan only; the ND_flat_in scan
+  // (flat.c:280-285) is as it was at 16.1.1.
+  it('returns true for a labeled, non-adjacent self-loop in flat_in', () => {
+    const n = fakeNode({ rank: 0 });
+    const loop = fakeEdge(n, n, { label: {} });
+    n.info.flat_in = { size: 1, list: [loop] };
+    expect(rankHasNonAdjacentLabel(emptyRank([n]))).toBe(true);
+  });
+
+  it('skips a loop in other and finds the labeled edge after it', () => {
+    const n = fakeNode({ rank: 0 });
+    const loop = fakeEdge(n, n, { label: {} });
+    n.info.other = { size: 2, list: [loop, labelled()] };
     expect(rankHasNonAdjacentLabel(emptyRank([n]))).toBe(true);
   });
 
@@ -771,6 +788,26 @@ describe('rankHasNonAdjacentLabel (flat.c:flat_edges 276-289, 16.1.1)', () => {
     expect(rankHasNonAdjacentLabel(rk)).toBe(false);
   });
 
+  // The ND_other test's first two conjuncts, `ED_label(e) && !ED_adjacent(e)`
+  // (flat.c:288), each false on its own, on a loop and off one.
+  it('returns false for an unlabeled edge in other', () => {
+    const e = fakeEdge(fakeNode({}), fakeNode({}), { label: undefined });
+    const rk = emptyRank([fakeNode({ other: { size: 1, list: [e] } })]);
+    expect(rankHasNonAdjacentLabel(rk)).toBe(false);
+  });
+
+  it('returns false for an unlabeled self-loop in other', () => {
+    const n = fakeNode({ rank: 0 });
+    n.info.other = { size: 1, list: [fakeEdge(n, n, { label: undefined })] };
+    expect(rankHasNonAdjacentLabel(emptyRank([n]))).toBe(false);
+  });
+
+  it('returns false for an adjacent labeled self-loop in other', () => {
+    const n = fakeNode({ rank: 0 });
+    n.info.other = { size: 1, list: [fakeEdge(n, n, { label: {}, adjacent: 1 })] };
+    expect(rankHasNonAdjacentLabel(emptyRank([n]))).toBe(false);
+  });
+
   it('finds an other edge on a later node of the rank', () => {
     const rk = emptyRank([
       fakeNode({ flat_in: { size: 1, list: [labelled({ adjacent: 1 })] } }),
@@ -780,7 +817,7 @@ describe('rankHasNonAdjacentLabel (flat.c:flat_edges 276-289, 16.1.1)', () => {
   });
 });
 
-describe('needsAbomination (flat.c:flat_edges 274-291, 16.1.1)', () => {
+describe('needsAbomination (flat.c:flat_edges 276-293, 16.1.2)', () => {
   /** Rank 0 with one labeled non-adjacent edge in a node's ND_other. */
   function rankWithOtherLabel(): RankEntry {
     const e = fakeEdge(fakeNode({}), fakeNode({}), { label: {}, adjacent: undefined });
@@ -808,7 +845,7 @@ describe('needsAbomination (flat.c:flat_edges 274-291, 16.1.1)', () => {
     expect(needsAbomination(g)).toBe(false);
   });
 
-  // C's gate: `GD_rank(g)[0].flat || GD_n_cluster(g) > 0` (flat.c:274).
+  // C's gate: `GD_rank(g)[0].flat || GD_n_cluster(g) > 0` (flat.c:276).
   it('returns false with the gate closed: no matrix, n_cluster absent', () => {
     const g = { info: { minrank: 0, rank: [rankWithFlatLabel()] } } as unknown as Graph;
     expect(needsAbomination(g)).toBe(false);
@@ -836,6 +873,15 @@ describe('needsAbomination (flat.c:flat_edges 274-291, 16.1.1)', () => {
   it('returns true with a cluster and no matrix', () => {
     const g = { info: { minrank: 0, n_cluster: 1, rank: [rankWithOtherLabel()] } } as unknown as Graph;
     expect(needsAbomination(g)).toBe(true);
+  });
+
+  // The 2870_3 shape: a cluster opens the gate and rank 0's only labeled
+  // edge is a loop in ND_other, which the scan skips (flat.c:288, 16.1.2).
+  it('returns false with a cluster when the only labeled edge is a self-loop in other', () => {
+    const n = fakeNode({});
+    n.info.other = { size: 1, list: [fakeEdge(n, n, { label: {}, adjacent: undefined })] };
+    const g = { info: { minrank: 0, n_cluster: 1, rank: [emptyRank([n])] } } as unknown as Graph;
+    expect(needsAbomination(g)).toBe(false);
   });
 
   it('returns false with the gate open and no labeled non-adjacent edge', () => {

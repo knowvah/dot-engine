@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: EPL-2.0
+# Issue #301: print conc_slope's returns, in call order, on a native graphviz
+# build that has symbols (callbacks: conc_slope_trace.py, imported by a path
+# relative to the repository root). Run from the repository root, with the
+# binary and its arguments after `--`:
+#
+#   GVBINDIR=/tmp/ghl1612-carried lldb -b \
+#     -s plans/issue-301-conc-slope-fallback/harness/probe/conc-slope-trace.lldb \
+#     -- ~/git/sseely/graphviz-carried-1612/build/cmd/dot/dot \
+#     -Txdot -o /dev/null ~/git/graphviz-16.1.2/tests/2764_1.dot
+#
+# The binary and GVBINDIR are the oracle's (test/corpus/oracle-paths.mjs); a
+# missing /tmp/ghl1612-carried/config8 is rebuilt with
+# `GVBINDIR=/tmp/ghl1612-carried <dot> -c`. Each call prints `IN conc_slope
+# call <n>` and `RET conc_slope call <n> d0=<double>`; an `ERROR:` line means
+# the return offset no longer fits the build (see conc_slope_trace.py).
+command script import plans/issue-301-conc-slope-fallback/harness/probe/conc_slope_trace.py
+breakpoint set -n conc_slope
+breakpoint command add -F conc_slope_trace.bp 1
+run
+quit

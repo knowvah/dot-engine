@@ -1279,13 +1279,15 @@
       },
       "port": {
         "file": "src/common/splines-routespl.ts",
-        "symbol": "illegalPrevNext",
+        "symbol": "routeThroughPolygon",
         "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
-      "links": {},
-      "note": "agerr, return NULL: C leaves the edge unrouted; internal geometry/box-chain failure; no known input."
+      "links": {
+        "dotEngineIssue": "https://github.com/knowvah/dot-engine/issues/302"
+      },
+      "note": "agerr, return NULL: C leaves the edge unrouted. Reached by corpus 2746: since #302 routeSpline returns [] where reallyroutespline finds no split point (src/layout/dot/proutespline-fail-2746.test.ts)."
     },
     {
       "id": "lib/common/routespl.c#routesplines_#agerrorf#7",
@@ -2844,13 +2846,15 @@
       },
       "port": {
         "file": "src/layout/neato/splines.ts",
-        "symbol": "makeSplineEdge",
-        "behaviour": "renders"
+        "symbol": "SplineHelper.installSpline",
+        "behaviour": "agerr"
       },
       "class": "mirror",
       "status": "none",
-      "links": {},
-      "note": "agerr+recover in C when Proutespline fails; no known input."
+      "links": {
+        "dotEngineIssue": "https://github.com/knowvah/dot-engine/issues/302"
+      },
+      "note": "agerr, return: the edge keeps no spline (no clip_and_install, no addEdgeLabels), as C does since #302. No natural input; covered under fault injection by src/layout/neato/splines-makespline-fail.test.ts."
     },
     {
       "id": "lib/neatogen/overlap.c#remove_overlap#agerrorf#1",

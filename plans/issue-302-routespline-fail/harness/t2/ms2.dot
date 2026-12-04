@@ -1,0 +1,8 @@
+graph G {
+  splines=true
+  label="L"
+  a [pos="0,0!"]
+  b [pos="2,0!"]
+  c [pos="1,1.5!"]
+  a -- b
+}

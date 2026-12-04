@@ -5,7 +5,7 @@
  *
  * Acceptance criteria:
  * 1. EDGETYPE_ORTHO + non-overlapping obstacles → dispatches orthoEdges
- * 2. EDGETYPE_SPLINE → edge gets info.spl set (or straight-line fallback)
+ * 2. EDGETYPE_SPLINE → edge gets info.spl set
  * 3. Self-loop: makeSelfArcs called, produces geometry or does not throw
  * 4. Straight-line fallback: EDGETYPE_LINE → edge.info.spl set
  */
@@ -20,8 +20,6 @@ import {
   splineEdges,
   makeObstacle,
   makeSelfArcs,
-  makeStraightEdge,
-  SINFO,
   EDGETYPE_NONE,
   EDGETYPE_LINE,
   EDGETYPE_SPLINE,
@@ -138,29 +136,12 @@ describe('splineEdges with EDGETYPE_LINE', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 4. makeStraightEdge — unit test
-// ---------------------------------------------------------------------------
-
-describe('makeStraightEdge', () => {
-  it('installs an spl on the edge', () => {
-    const e = Fixture.edge(g, n1, n2);
-    makeStraightEdge(e, SINFO);
-    expect(e.info.spl).toBeDefined();
-  });
-
-  it('spl has exactly one bezier segment', () => {
-    const e = Fixture.edge(g, n1, n2);
-    makeStraightEdge(e, SINFO);
-    expect(e.info.spl!.list).toHaveLength(1);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 5. EDGETYPE_SPLINE — pathplan routing or straight fallback
+// 5. EDGETYPE_SPLINE — pathplan routing (a failed fit installs nothing:
+//    splines-makespline-fail.test.ts)
 // ---------------------------------------------------------------------------
 
 describe('splineEdges with EDGETYPE_SPLINE', () => {
-  it('installs a spline on the edge (or straight fallback)', () => {
+  it('installs a spline on the edge', () => {
     Fixture.setEdgetype(g, EDGETYPE_SPLINE);
     splineEdges(g);
     expect(e12.info.spl).toBeDefined();

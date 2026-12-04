@@ -306,7 +306,11 @@ function polyEdges(ps: Point[]): PEdge[] {
   return ps.map((p, j) => ({ a: p, b: ps[(j + 1) % ps.length]! }));
 }
 
-/** Route one member through `poly`, spline or polyline. Null on failure. */
+/** Route one member through `poly`, spline or polyline. Null where C's
+ *  Proutespline returns < 0 (`routeSpline`'s `[]`, issue #302), and on the
+ *  port-only catch of a throw (C has none; no scanned corpus render reaches
+ *  it, 24 unscanned: plans/issue-302-routespline-fail/harness/survey.md).
+ *  @see lib/neatogen/multispline.c:genroute */
 function routeMember(
   poly: Point[], t: number, pl: Point[], doPolyline: boolean,
 ): Point[] | null {
@@ -317,8 +321,11 @@ function routeMember(
   try {
     const spl = routeSpline(
       polyEdges(poly), pl, [{ x: 0, y: 0 }, { x: 0, y: 0 }]);
-    return spl.length >= 4 ? spl : null;
+    return spl.length === 0 ? null : spl;
   } catch {
+    // Code review: port-only catch turns any pathplan throw into C's failure
+    // diagnostic and drops the edge (C has no catch). Revisit if a corpus
+    // render ever counts caught > 0, or if routeSpline gains a throwing path.
     return null;
   }
 }

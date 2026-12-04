@@ -37,25 +37,53 @@ export function addBox(P: Path, b: Box): void {
 // ---------------------------------------------------------------------------
 
 /**
- * Computes the concentrated slope at node n (mean of in/out angles). Reads the
- * node's own in/out fast-edge lists directly, as C conc_slope reads
- * ND_in(n)/ND_out(n) — only called for spline-merge (concentrator) nodes, which
- * always carry both lists. @see lib/common/splines.c:conc_slope
+ * Computes the concentrated slope at node n: the mean of its in angle and its
+ * out angle. Reads the node's own in/out fast-edge lists directly, as C
+ * conc_slope reads ND_in(n)/ND_out(n). An empty list takes the fallback
+ * graphviz 16.1.2 added: with no in edges m_in is atan2(y, x), with no out
+ * edges m_out is atan2(-y, -x), of the node's own coordinates. An absent list
+ * counts as empty (C's lists are always allocated).
+ *
+ * The caller is not always a merge node: make_regular_edge tests the merge on
+ * the chain walk's edge head but hands endpath the hackflag view, so n can be
+ * the real head of the edge, which may have no out edges (upstream #2764;
+ * 16.1.1 read list[0] of the empty list there and crashed).
+ * @see lib/common/splines.c:conc_slope (16.1.2, 154365525, fe5ff99a6)
  */
 export function concSlope(n: Node): number {
+  // Code review: concSlope sits just under the complexity hook's limits
+  // (28 NLOC of 30, CCN 9 of 10). Revisit if C's conc_slope gains a branch:
+  // extract the in-angle and the out-angle computations then.
   const inE = n.info.in;
   const outE = n.info.out;
+  // Code review: absent info.in/info.out is treated as empty (C always
+  // allocates the lists), which would hide a missing list instead of throwing.
+  // Revisit if a node can reach concSlope before its fast-edge lists exist.
+  // cnt is 0 for an absent list, and every `inE!`/`outE!` below sits in a loop
+  // bounded by its cnt or under `cnt > 0`, so none reads an absent list.
   const cntIn = inE?.size ?? 0;
   const cntOut = outE?.size ?? 0;
   let sIn = 0;
   let sOut = 0;
+  let mIn: number;
+  let mOut: number;
   for (let i = 0; i < cntIn; i++) sIn += inE!.list[i].tail.info.coord.x;
   for (let i = 0; i < cntOut; i++) sOut += outE!.list[i].head.info.coord.x;
-  const x1 = n.info.coord.x - sIn / cntIn;
-  const y1 = n.info.coord.y - inE!.list[0].tail.info.coord.y;
-  const x2 = sOut / cntOut - n.info.coord.x;
-  const y2 = outE!.list[0].head.info.coord.y - n.info.coord.y;
-  return (Math.atan2(y1, x1) + Math.atan2(y2, x2)) / 2.0;
+  if (cntIn > 0) {
+    const x1 = n.info.coord.x - sIn / cntIn;
+    const y1 = n.info.coord.y - inE!.list[0].tail.info.coord.y;
+    mIn = Math.atan2(y1, x1);
+  } else {
+    mIn = Math.atan2(n.info.coord.y, n.info.coord.x);
+  }
+  if (cntOut > 0) {
+    const x2 = sOut / cntOut - n.info.coord.x;
+    const y2 = outE!.list[0].head.info.coord.y - n.info.coord.y;
+    mOut = Math.atan2(y2, x2);
+  } else {
+    mOut = Math.atan2(-n.info.coord.y, -n.info.coord.x);
+  }
+  return (mIn + mOut) / 2.0;
 }
 
 // ---------------------------------------------------------------------------
@@ -242,6 +270,9 @@ export function setStartTheta(P: Path, e: Edge, merge: boolean): void {
 /** Configure P.end constrained/theta for the head endpoint. */
 export function setEndTheta(P: Path, e: Edge, merge: boolean): void {
   if (merge) {
+    // Code review: C's assert(P->end.theta < 2 * M_PI) (splines.c:559) is not
+    // ported here. Revisit if a theta of 2*pi or more is ever seen on the merge
+    // path.
     P.end.theta = concSlope(e.head) + Math.PI;
     P.end.constrained = true;
   } else if (e.info.head_port.constrained) {

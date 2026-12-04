@@ -15,6 +15,7 @@
 import { readFileSync } from 'node:fs';
 import { encodeBytes, parse, render, renderSvg } from '../../src/index.js';
 import type { EngineName } from '../../src/gvc/context.js';
+import { registerCorpusImageSizer } from './corpus-image-sizer.js';
 
 /**
  * The file's text when it is valid UTF-8, else undefined. `renderSvg` takes a
@@ -51,7 +52,9 @@ if (!inputPath || !engine) {
 }
 
 try {
-  process.stdout.write(renderBytes(readFileSync(inputPath), engine));
+  const src = readFileSync(inputPath);
+  registerCorpusImageSizer(src); // #314: size images as native does
+  process.stdout.write(renderBytes(src, engine));
 } catch (err) {
   // Emit the thrown error on a sentinel line so the survey can distinguish it
   // from incidental warnings the port writes to stderr during rendering.

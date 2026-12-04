@@ -5,8 +5,9 @@
  * (both loops of makeSimpleFlatLabels) stop routing the group on NULL.
  *
  * No native input is known to make Proutespline fail here; the port's signal
- * for C's `Proutespline(...) < 0` is routeSpline's `[]` (issue #302), which a
- * stub stands for.
+ * for C's `Proutespline(...) < 0` is routeSpline's `[]` (issue #302: route.ts
+ * returns it where reallyroutespline finds no split point), which a stub
+ * stands for.
  *
  * @see lib/common/routespl.c:simpleSplineRoute
  * @see lib/dotgen/dotsplines.c:makeSimpleFlatLabels

@@ -30,7 +30,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { ORACLE_CORPUS_ROOT, ORACLE_DOT_BIN, ORACLE_GVBINDIR } from './oracle-paths.mjs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { preflightOrExit } from './oracle-env.js';
+import { preflightOrExit, type SpawnOpts } from './oracle-env.js';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 const ROOT = process.env.CORPUS_ROOT ?? ORACLE_CORPUS_ROOT;
@@ -83,9 +83,10 @@ function sample<T>(items: T[], n: number, full: boolean): T[] {
 
 function spawnCapture(
   cmd: string, args: string[], env: NodeJS.ProcessEnv, budgetMs: number,
+  opts: SpawnOpts = {},
 ): Promise<{ stdout: string; stderr: string; code: number | null; timedOut: boolean }> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { env, detached: true });
+    const child = spawn(cmd, args, { env, detached: true, cwd: opts.cwd });
     // Buffer raw bytes, decode once: `stdout += d` mangles a multi-byte UTF-8
     // char split across a chunk boundary. @see json-walk.ts
     const stdoutChunks: Buffer[] = []; let stderr = ''; let timedOut = false;
@@ -134,6 +135,7 @@ async function walkItem(
   if (!existsSync(abs)) return 'oracle-error';
   const oracle = await spawnCapture(
     DOT_BIN, [`-K${engine}`, `-T${format}`, abs], { ...process.env, GVBINDIR }, BUDGET_MS,
+    { cwd: ROOT },
   );
   const oCounts = format === 'svg' ? svgCounts(oracle.stdout) : jsonCounts(oracle.stdout);
   if (oracle.timedOut || !oCounts) return 'oracle-error';

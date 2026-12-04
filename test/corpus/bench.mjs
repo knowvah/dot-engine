@@ -115,15 +115,21 @@ function timeNative(absInput, capMs) {
   const env = { ...process.env, GVBINDIR };
   return new Promise((resolve) => {
     const t = performance.now();
-    const child = spawn(DOT_BIN, ['-Tsvg', absInput], { env });
+    // Code review: native bench runs now resolve images (cwd = corpus root) but
+    // the port side registers no image sizer, so image ids compare unequal
+    // work. Revisit if bench results for image-bearing ids are used for
+    // comparisons.
+    const child = spawn(DOT_BIN, ['-Tsvg', absInput], { env, cwd: ROOT });
+    let spawnErr = '';
     let tail = '';
     const timer = setTimeout(() => { try { child.kill('SIGKILL'); } catch { /* gone */ } }, capMs);
     // Keep only a rolling tail so a 22 MB SVG doesn't accumulate in memory.
     child.stdout.on('data', (d) => { tail = (tail + d).slice(-256); });
-    child.on('error', () => {});
+    // A spawn that never started (bad DOT_BIN or CORPUS_ROOT) has no output.
+    child.on('error', (e) => { spawnErr = e.message; });
     child.on('close', () => {
       clearTimeout(timer);
-      resolve({ ms: performance.now() - t, ok: tail.includes('</svg>') });
+      resolve({ ms: performance.now() - t, ok: tail.includes('</svg>'), err: spawnErr });
     });
   });
 }
@@ -133,7 +139,10 @@ async function nativeMs(absInput) {
   let best = Infinity;
   for (let i = 0; i < 3; i++) {
     const r = await timeNative(absInput, NATIVE_CAP_MS);
-    if (!r.ok) return { err: 'oracle-error' };
+    if (!r.ok) {
+      if (r.err) process.stderr.write(`  native spawn failed for ${absInput}: ${r.err}\n`);
+      return { err: 'oracle-error' };
+    }
     best = Math.min(best, r.ms);
     if (r.ms > 2_000) break; // stable + costly; one sample is enough
   }

@@ -1,0 +1,52 @@
+Historical: planning's scratch candidate for issue #301 (AD-1 + AD-2), kept
+as the record of what planning-smoke.md measured. It was cut against the base
+62434299 and applies there only. The commit carries the same two changes with
+their comments, so `git apply --check` fails on the committed source, in both
+files.
+
+diff --git a/src/common/splines-path-shared.ts b/src/common/splines-path-shared.ts
+index ff167bf1..9d78bcfe 100644
+--- a/src/common/splines-path-shared.ts
++++ b/src/common/splines-path-shared.ts
+@@ -51,11 +51,23 @@ export function concSlope(n: Node): number {
+   let sOut = 0;
+   for (let i = 0; i < cntIn; i++) sIn += inE!.list[i].tail.info.coord.x;
+   for (let i = 0; i < cntOut; i++) sOut += outE!.list[i].head.info.coord.x;
+-  const x1 = n.info.coord.x - sIn / cntIn;
+-  const y1 = n.info.coord.y - inE!.list[0].tail.info.coord.y;
+-  const x2 = sOut / cntOut - n.info.coord.x;
+-  const y2 = outE!.list[0].head.info.coord.y - n.info.coord.y;
+-  return (Math.atan2(y1, x1) + Math.atan2(y2, x2)) / 2.0;
++  let mIn: number;
++  let mOut: number;
++  if (cntIn > 0) {
++    const x1 = n.info.coord.x - sIn / cntIn;
++    const y1 = n.info.coord.y - inE!.list[0].tail.info.coord.y;
++    mIn = Math.atan2(y1, x1);
++  } else {
++    mIn = Math.atan2(n.info.coord.y, n.info.coord.x);
++  }
++  if (cntOut > 0) {
++    const x2 = sOut / cntOut - n.info.coord.x;
++    const y2 = outE!.list[0].head.info.coord.y - n.info.coord.y;
++    mOut = Math.atan2(y2, x2);
++  } else {
++    mOut = Math.atan2(-n.info.coord.y, -n.info.coord.x);
++  }
++  return (mIn + mOut) / 2.0;
+ }
+ 
+ // ---------------------------------------------------------------------------
+diff --git a/src/layout/dot/edge-route-chain.ts b/src/layout/dot/edge-route-chain.ts
+index 3d23d4ed..1098b7d1 100644
+--- a/src/layout/dot/edge-route-chain.ts
++++ b/src/layout/dot/edge-route-chain.ts
+@@ -183,7 +183,7 @@ function endSeg(
+   // at a concentrator merge node while portEdge carries the real (normal) head;
+   // testing the merge node there would call concSlope on the normal sink (0
+   // in/out edges) and crash. @see lib/dotgen/dotsplines.c:make_regular_edge
+-  endPath(chainPathArgs(w.P, portEdge, hend, splineMerge(portEdge.head), w.ranksep));
++  endPath(chainPathArgs(w.P, portEdge, hend, splineMerge(chainEdge.head), w.ranksep));
+   appendRegularEnd(hend.nb, hend, TOP, hn.info.coord.y + rankHt(w.ranks[hn.info.rank!].ht2, hn.info.ht));
+   if (constrain) { w.P.end.theta = Math.PI / 2; w.P.end.constrained = true; }
+   if (!completeRegularPath({ P: w.P, first: w.segfirst, last: chainEdge, tend: w.tend, hend, boxes: w.boxes })) {

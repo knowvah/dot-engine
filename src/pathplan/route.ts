@@ -291,11 +291,30 @@ export class RouteHelper {
     return 0;
   }
 
+  /**
+   * Fit `inps` with one bezier, or split it at the max-deviation point and
+   * fit each half. Returns `false` where C returns -1 and `true` where C
+   * returns 0.
+   *
+   * C's -1 returns, each with its verdict here:
+   * - route.c:142 `if (maxi < 0)` (16.1.2 `fbd49b34f`, upstream #2746): the
+   *   scan found no split point. Ported. It is the two-point leaf whose first
+   *   `splinefits` pass returned 0: the scan's loop `1 .. inpn-2` is empty.
+   * - route.c:149-155: a recursive call failed. Ported.
+   * - route.c:101-104 `calloc` of `tnas`; route.c:114-117 `mkspline == -1`
+   *   (16.1.2's `mkspline` only returns 0, route.c:196); route.c:123-126
+   *   `fit < 0`, which `splinefits` produces only from a failed
+   *   `LIST_TRY_APPEND` (route.c:245, :259). All three are allocation
+   *   failures, which a garbage-collected runtime does not have: not ported.
+   * @see lib/pathplan/route.c:reallyroutespline
+   */
   static reallyRoute(state: RouteState, inps: Point[], ev0: Point, ev1: Point): boolean {
     const tnas = RouteHelper.initTnas(inps, ev0, ev1);
     const ends = RouteHelper.mkspline(inps, tnas, ev0, ev1);
     if (RouteHelper.splineFits(state, ends, inps)) return true;
     const maxi = RouteHelper.findMaxDev(inps, tnas, ends);
+    // route.c:142 (16.1.2 fbd49b34f): no split point, so the fit has failed.
+    if (maxi < 0) return false;
     const sv1 = RouteHelper.normv(RouteHelper.ptSub(inps[maxi], inps[maxi - 1]));
     const sv2 = RouteHelper.normv(RouteHelper.ptSub(inps[maxi + 1], inps[maxi]));
     const splitv = RouteHelper.normv(RouteHelper.ptAdd(sv1, sv2));
@@ -304,17 +323,30 @@ export class RouteHelper {
     return true;
   }
 
+  /**
+   * A failed fit returns `[]`, never the points appended before the failure:
+   * C returns -1 at route.c:85-87 without setting `output_route`. The
+   * `LIST_TRY_APPEND` failure at route.c:82-84 is an allocation failure and
+   * is not ported.
+   * @see lib/pathplan/route.c:Proutespline
+   */
   static run(barriers: Edge[], route: Point[], slopes: [Point, Point]): Point[] {
     const state: RouteState = { ops: [], barriers };
     const ev0 = RouteHelper.normv(slopes[0]);
     const ev1 = RouteHelper.normv(slopes[1]);
     state.ops.push(route[0]);
-    RouteHelper.reallyRoute(state, route, ev0, ev1);
+    if (!RouteHelper.reallyRoute(state, route, ev0, ev1)) return [];
     return state.ops;
   }
 }
 
-/** @see lib/pathplan/route.c:Proutespline */
+/**
+ * Fits a piecewise bezier to `route` inside `barriers`. Returns `[]` exactly
+ * where C's `Proutespline` returns -1 (allocation failures aside): when
+ * `reallyroutespline` finds no split point for a part it could not fit.
+ * Otherwise the result has `3k + 1` points, `k >= 1`.
+ * @see lib/pathplan/route.c:Proutespline
+ */
 export function routeSpline(barriers: Edge[], route: Point[], slopes: [Point, Point]): Point[] {
   return RouteHelper.run(barriers, route, slopes);
 }

@@ -1,0 +1,13 @@
+digraph G {
+	graph [bb="0,0,70,52"];
+	node [label="\N"];
+	subgraph cluster_g {
+		graph [bb="-3.9968e-15,0,70,52"];
+		a	[height=0.5,
+			pos="35,26",
+			width=0.75];
+	}
+	cluster_g	[height=0.5,
+		pos="0,0",
+		width=1.2898];
+}

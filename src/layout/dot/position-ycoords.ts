@@ -132,6 +132,10 @@ export function clustHt(g: Graph): boolean {
 // set_ycoords — @see lib/dotgen/position.c:set_ycoords
 // ---------------------------------------------------------------------------
 
+// Code review: recomputeMaxht reads rank[r].v[0] with no empty-rank guard, as
+// position.c:813-823 does; the #300 filter removes only the labeled-loop route
+// to an empty rank. Revisit if an input adds an empty rank by another route
+// (flat_edges' ND_other scan still counts a labeled non-loop edge).
 /** @internal — recompute maxht after adjustRanks (exact_ranksep path) */
 export function recomputeMaxht(g: Graph): number {
   const rankArr = g.info.rank!;

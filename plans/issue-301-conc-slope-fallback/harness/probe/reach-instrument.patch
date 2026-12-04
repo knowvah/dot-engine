@@ -1,0 +1,46 @@
+Scratch instrumentation for probe/reach.mts (issue #301). Never commit it to
+src/. It applies to the source this commit leaves (`git apply --check` from the
+repository root passes), not to the base 62434299: the two source edits moved
+both hunks' context. On the base, where planning ran the first scan, the
+counters went into the same two places by hand, and `reach` there counts the
+calls the fix was about to change.
+
+  concSlope: counts every call, and lists those with a zero in or out count.
+  endSeg:    counts every call by caller (constrain and oe tell the three
+             apart), the calls whose merge test is true, and those whose merge
+             test differs between chainEdge.head and portEdge.head.
+  The last line of each file marks the module as instrumented, so reach.mts
+  can tell a tree without this patch from an input that reaches nothing.
+
+diff --git a/src/common/splines-path-shared.ts b/src/common/splines-path-shared.ts
+--- a/src/common/splines-path-shared.ts
++++ b/src/common/splines-path-shared.ts
+@@ -63,6 +63,7 @@
+   // bounded by its cnt or under `cnt > 0`, so none reads an absent list.
+   const cntIn = inE?.size ?? 0;
+   const cntOut = outE?.size ?? 0;
++  { const r = (globalThis as any).__r301; if (r) { r.concSlope++; if (cntIn === 0 || cntOut === 0) r.zero.push({ n: n.name, cntIn, cntOut }); } }
+   let sIn = 0;
+   let sOut = 0;
+   let mIn: number;
+@@ -287,3 +288,4 @@
+ // REGULAREDGE constant re-export (avoid importing from two places)
+ // ---------------------------------------------------------------------------
+ export { REGULAREDGE };
++(globalThis as any).__r301Instrumented = ((globalThis as any).__r301Instrumented ?? 0) + 1;
+diff --git a/src/layout/dot/edge-route-chain.ts b/src/layout/dot/edge-route-chain.ts
+--- a/src/layout/dot/edge-route-chain.ts
++++ b/src/layout/dot/edge-route-chain.ts
+@@ -185,6 +185,7 @@
+   // hackflag chain ends at a concentrator merge vnode: concSlope then runs on
+   // the real head, which may have no out edges and takes 16.1.2's fallback
+   // (upstream #2764). @see lib/dotgen/dotsplines.c:1797, 1851-1852
++  { const r = (globalThis as any).__r301; if (r) { const k = constrain ? (oe ? 'smode' : 'deadEnd') : 'finish'; r.endSeg[k]++; if (splineMerge(chainEdge.head)) r.merge[k]++; if (splineMerge(chainEdge.head) !== splineMerge(portEdge.head)) r.reach++; } }
+   endPath(chainPathArgs(w.P, portEdge, hend, splineMerge(chainEdge.head), w.ranksep));
+   appendRegularEnd(hend.nb, hend, TOP, hn.info.coord.y + rankHt(w.ranks[hn.info.rank!].ht2, hn.info.ht));
+   if (constrain) { w.P.end.theta = Math.PI / 2; w.P.end.constrained = true; }
+@@ -482,3 +483,4 @@
+   clipAndInstall(fwdEdge, fwdEdge.head, fwd, fwd.length, buildDotSinfo());
+   if (swapEndsP(e)) swapEdgeSpline(e);
+ }
++(globalThis as any).__r301Instrumented = ((globalThis as any).__r301Instrumented ?? 0) + 1;

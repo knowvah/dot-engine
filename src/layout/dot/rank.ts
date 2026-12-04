@@ -11,6 +11,8 @@ import { reverseEdge, virtualEdge, zapinlist } from './fastgr.js';
 import { rank } from './ns.js';
 import { dot2Rank } from './rank-dot2.js';
 import { class1 } from './classify.js';
+import { mapbool } from '../../common/map-bool.js';
+import { isACluster } from '../../common/clust-map.js';
 import { pruneForeignClusterNodes } from './cluster.js';
 import { registerRenderState } from '../../common/render-state.js';
 
@@ -61,23 +63,6 @@ registerRenderState(() => { clType = LOCAL; });
 // Utility helpers
 // ---------------------------------------------------------------------------
 
-/**
- * @see lib/common/utils.c:mapBool — mapbool(p) === mapBool(p, false).
- * Only a leading-digit value is parsed numerically (`gv_isdigit(*p)` →
- * `atoi(p) != 0`); any other unrecognized string (e.g. "none") returns the
- * default `false`. The previous `parseInt(s) !== 0` returned `true` for such
- * strings because `NaN !== 0` is true — so `constraint=none` was treated as a
- * rank constraint, mis-ranking clusters joined only by constraint=none edges.
- */
-export function mapbool(s: string | undefined): boolean {
-  if (!s || s === '') return false;
-  const l = s.toLowerCase();
-  if (l === 'false' || l === 'no') return false;
-  if (l === 'true' || l === 'yes') return true;
-  if (s[0] >= '0' && s[0] <= '9') return parseInt(s, 10) !== 0;
-  return false;
-}
-
 /** @see lib/util/gv_math.h:scale_clamp */
 export function scaleClamp(nnodes: number, scale: number): number {
   if (scale < 0) return 0;
@@ -85,14 +70,7 @@ export function scaleClamp(nnodes: number, scale: number): number {
   return Math.floor(nnodes * scale);
 }
 
-/** @see lib/common/utils.c:is_a_cluster */
-export function isACluster(g: Graph): boolean {
-  if (g === g.root) return true;
-  if (g.name.toLowerCase().startsWith('cluster')) return true;
-  return mapbool(g.attrs.get('cluster'));
-}
-
-export { class1 };
+export { class1, mapbool, isACluster };
 
 // ---------------------------------------------------------------------------
 // cleanup1 — clear fast graph, remove SLACKNODE nodes from comp lists

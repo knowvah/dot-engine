@@ -177,6 +177,10 @@ export function routeBezier(from: Point, to: Point): Point[] {
   const noBarriers: BarrierEdge[] = [];
   const zero: Point = { x: 0, y: 0 };
   const raw = routeSpline(noBarriers, [from, to], [zero, zero]);
+  // Code review: port-only fitter. Since #302 routeSpline returns [] where
+  // C's Proutespline returns -1 (routespl.c:443-448 prints "in routesplines,
+  // Proutespline failed"); here [] falls back silently to a straight bezier.
+  // Revisit if a corpus input reaches this path.
   if (!isUsableSpline(raw)) return linearBezier(from, to);
   return [raw[0] as Point, raw[1] as Point, raw[2] as Point, raw[3] as Point];
 }

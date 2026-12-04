@@ -53,6 +53,7 @@ import { compareDot, type DotDiff } from '../golden/compare-dot.js';
 import type { EngineName } from '../../src/gvc/context.js';
 import {
   oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
+  type SpawnOpts,
 } from './oracle-env.js';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
@@ -152,8 +153,9 @@ function spawnCapture(
   args: string[],
   env: NodeJS.ProcessEnv,
   timeoutMs: number,
+  opts: SpawnOpts = {},
 ): Promise<SpawnResult> {
-  return decodeSpawn(cmd, args, env, timeoutMs);
+  return decodeSpawn(cmd, args, env, timeoutMs, opts);
 }
 
 /**
@@ -186,9 +188,10 @@ function decodeSpawn(
   args: string[],
   env: NodeJS.ProcessEnv,
   timeoutMs: number,
+  opts: SpawnOpts = {},
 ): Promise<SpawnResult> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { env, detached: true });
+    const child = spawn(cmd, args, { env, detached: true, cwd: opts.cwd });
     // Accumulate raw BYTES, decode once at close: `stdout += d` decodes each
     // Buffer chunk independently, mangling a multi-byte UTF-8 char split
     // across a chunk boundary into two U+FFFD (buffering-dependent). @see
@@ -202,6 +205,9 @@ function decodeSpawn(
     }, timeoutMs);
     child.stdout.on('data', (d: Buffer) => stdoutChunks.push(d));
     child.stderr.on('data', (d) => (stderr += d));
+    // Code review: a nonexistent CORPUS_ROOT makes native spawn fail with
+    // ENOENT, which is cached as a sticky oracle failure. Revisit if
+    // CORPUS_ROOT is ever set to a path that may not exist at run time.
     child.on('error', (e) => (stderr += e.message));
     child.on('close', (code, signal) => {
       clearTimeout(timer);
@@ -279,7 +285,7 @@ async function oracleFormat(
   const env = { ...process.env, GVBINDIR };
   const args = ['-K', String(engine), `-T${format}`, absInput];
   const t = Date.now();
-  const r = await spawnCapture(DOT_BIN, args, env, ORACLE_TIMEOUT_MS);
+  const r = await spawnCapture(DOT_BIN, args, env, ORACLE_TIMEOUT_MS, { cwd: ROOT });
   const ms = Date.now() - t;
   const lines = r.stdout.trimEnd().split('\n');
   // COMPLETENESS, not exit code: native dot exits nonzero on recoverable

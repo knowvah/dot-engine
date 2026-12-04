@@ -274,6 +274,14 @@ export function buildRanksBfs(ctx: MincrossContext, g: Graph, pass: number, star
   return 0;
 }
 
+/**
+ * The node build_ranks starts its source scan from: the head of the root's
+ * nlist, or the tail of a cluster's (C walks a cluster's nlist backward to
+ * keep input node order). A cluster with an empty nlist has no start node;
+ * graphviz 16.1.2 added that test (upstream d4bffbb00, gitlab 2762), where
+ * 16.1.1 read ND_next(NULL).
+ * @see lib/dotgen/mincross.c:build_ranks
+ */
 export function buildRanksFindStart(g: Graph): Node | undefined {
   if (g === g.root) return g.info.nlist;
   let ns: Node | undefined = g.info.nlist;

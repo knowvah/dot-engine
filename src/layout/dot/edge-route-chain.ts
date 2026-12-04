@@ -155,10 +155,10 @@ function beginSeg(
 ): void {
   const tn = chainEdge.tail;
   w.tend = freshEndp(maximalBbox(w.ctx, tn, ie, chainEdge));
-  // merge tested on the node beginPath/concSlope uses (portEdge.tail), not the
-  // chain segment's tail — they differ when a concentrate-merged chain starts at
-  // a merge node while portEdge carries the real (normal) tail. Symmetric to
-  // endSeg. @see lib/dotgen/dotsplines.c:make_regular_edge (spline_merge(agtail(e)))
+  // merge tested on portEdge.tail: C's `tn = agtail(e)` for the edge beginpath
+  // gets, so the node tested is the node concSlope runs on. (endSeg differs:
+  // C tests its merge on the walk's edge, not on the edge endpath gets.)
+  // @see lib/dotgen/dotsplines.c:make_regular_edge (spline_merge(tn))
   beginPath(chainPathArgs(w.P, portEdge, w.tend, splineMerge(portEdge.tail), w.ranksep));
   appendRegularEnd(w.tend.nb, w.tend, BOTTOM, tn.info.coord.y - rankHt(w.ranks[tn.info.rank!].ht1, tn.info.ht));
   if (constrain) { w.P.start.theta = -Math.PI / 2; w.P.start.constrained = true; }
@@ -169,6 +169,9 @@ function beginSeg(
  * (the real head port for the final segment; the virtual segment edge for an
  * smode top), append the TOP regular end, optionally constrain the entry slope
  * (smode top), then complete + route the path and append the control points.
+ * The merge flag endPath gets is tested on `chainEdge.head`, not on
+ * `portEdge.head`: the two differ only at the last endpath of a hackflag
+ * chain (beginSeg tests `portEdge.tail`, as C does for beginpath).
  * Returns false when the path cannot be assembled.
  * @see lib/dotgen/dotsplines.c:make_regular_edge (endpath + completeregularpath + routesplines)
  */
@@ -177,13 +180,12 @@ function endSeg(
 ): boolean {
   const hn = chainEdge.head;
   const hend = freshEndp(maximalBbox(w.ctx, hn, chainEdge, oe));
-  // merge must be tested on the node endPath/concSlope actually uses (the path
-  // edge's head = portEdge.head), as C does (spline_merge(aghead(e))) — NOT the
-  // chain segment's head. They differ in the final segment when the chain ends
-  // at a concentrator merge node while portEdge carries the real (normal) head;
-  // testing the merge node there would call concSlope on the normal sink (0
-  // in/out edges) and crash. @see lib/dotgen/dotsplines.c:make_regular_edge
-  endPath(chainPathArgs(w.P, portEdge, hend, splineMerge(portEdge.head), w.ranksep));
+  // merge tested on the walk's edge head (chainEdge, C's `e`), while endPath
+  // runs on portEdge (C's `hackflag ? &fwdedgeb.out : e`). They differ when a
+  // hackflag chain ends at a concentrator merge vnode: concSlope then runs on
+  // the real head, which may have no out edges and takes 16.1.2's fallback
+  // (upstream #2764). @see lib/dotgen/dotsplines.c:1797, 1851-1852
+  endPath(chainPathArgs(w.P, portEdge, hend, splineMerge(chainEdge.head), w.ranksep));
   appendRegularEnd(hend.nb, hend, TOP, hn.info.coord.y + rankHt(w.ranks[hn.info.rank!].ht2, hn.info.ht));
   if (constrain) { w.P.end.theta = Math.PI / 2; w.P.end.constrained = true; }
   if (!completeRegularPath({ P: w.P, first: w.segfirst, last: chainEdge, tend: w.tend, hend, boxes: w.boxes })) {

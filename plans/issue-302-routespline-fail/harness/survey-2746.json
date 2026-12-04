@@ -1,0 +1,227 @@
+[
+  {
+    "fmt": "svg",
+    "who": "native",
+    "exit": 1,
+    "bytes": 0,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": null
+  },
+  {
+    "fmt": "svg",
+    "who": "base",
+    "exit": 1,
+    "bytes": 0,
+    "threw": "Cannot read properties of undefined (reading 'x')",
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens"
+    ],
+    "stderrEqualsNative": false
+  },
+  {
+    "fmt": "svg",
+    "who": "head",
+    "exit": 0,
+    "bytes": 1525,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": true
+  },
+  {
+    "fmt": "xdot",
+    "who": "native",
+    "exit": 1,
+    "bytes": 0,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": null
+  },
+  {
+    "fmt": "xdot",
+    "who": "base",
+    "exit": 1,
+    "bytes": 0,
+    "threw": "Cannot read properties of undefined (reading 'x')",
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens"
+    ],
+    "stderrEqualsNative": false
+  },
+  {
+    "fmt": "xdot",
+    "who": "head",
+    "exit": 0,
+    "bytes": 1022,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": true
+  },
+  {
+    "fmt": "dot",
+    "who": "native",
+    "exit": 1,
+    "bytes": 0,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": null
+  },
+  {
+    "fmt": "dot",
+    "who": "base",
+    "exit": 1,
+    "bytes": 0,
+    "threw": "Cannot read properties of undefined (reading 'x')",
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens"
+    ],
+    "stderrEqualsNative": false
+  },
+  {
+    "fmt": "dot",
+    "who": "head",
+    "exit": 0,
+    "bytes": 359,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": true
+  },
+  {
+    "fmt": "plain",
+    "who": "native",
+    "exit": 1,
+    "bytes": 0,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": null
+  },
+  {
+    "fmt": "plain",
+    "who": "base",
+    "exit": 1,
+    "bytes": 0,
+    "threw": "Cannot read properties of undefined (reading 'x')",
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens"
+    ],
+    "stderrEqualsNative": false
+  },
+  {
+    "fmt": "plain",
+    "who": "head",
+    "exit": 0,
+    "bytes": 266,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": true
+  },
+  {
+    "fmt": "json",
+    "who": "native",
+    "exit": 1,
+    "bytes": 0,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": null
+  },
+  {
+    "fmt": "json",
+    "who": "base",
+    "exit": 1,
+    "bytes": 0,
+    "threw": "Cannot read properties of undefined (reading 'x')",
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens"
+    ],
+    "stderrEqualsNative": false
+  },
+  {
+    "fmt": "json",
+    "who": "head",
+    "exit": 0,
+    "bytes": 3224,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": true
+  },
+  {
+    "fmt": "cmapx",
+    "who": "native",
+    "exit": 1,
+    "bytes": 0,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": null
+  },
+  {
+    "fmt": "cmapx",
+    "who": "base",
+    "exit": 1,
+    "bytes": 0,
+    "threw": "Cannot read properties of undefined (reading 'x')",
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens"
+    ],
+    "stderrEqualsNative": false
+  },
+  {
+    "fmt": "cmapx",
+    "who": "head",
+    "exit": 0,
+    "bytes": 63,
+    "threw": null,
+    "stderr": [
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge",
+      "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of <input> splits into two tokens",
+      "Error: in routesplines, Proutespline failed",
+      "Error: lost 00 1 edge"
+    ],
+    "stderrEqualsNative": true
+  }
+]

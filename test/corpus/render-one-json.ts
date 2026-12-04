@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs';
 import { encodeBytes, parse, render } from '../../src/index.js';
 import type { OutputFormat, RenderOptions } from '../../src/render/public.js';
 import type { EngineName } from '../../src/gvc/context.js';
+import { registerCorpusImageSizer } from './corpus-image-sizer.js';
 
 // The input goes to `parse` as the file's bytes, as native dot reads it, and
 // the output is written with `encodeBytes`, so a byte that is not valid UTF-8
@@ -33,7 +34,9 @@ if (!inputPath) {
 }
 
 try {
-  const g = parse(readFileSync(inputPath));
+  const src = readFileSync(inputPath);
+  registerCorpusImageSizer(src); // #314: size images as native does
+  const g = parse(src);
   const opts: RenderOptions = { engine };
   const json = render(g, 'json' as OutputFormat, opts);
   process.stdout.write(encodeBytes(json));

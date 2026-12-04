@@ -48,12 +48,18 @@ so a queue run could keep reading 16.1.1 until this move.
    existing input and adds seven: `2745`, `2760`, `2762`, `2762_1`, `2764`,
    `2764_1` and `2870_3`. They enter `corpus-manifest.json` quarantined with
    reason `pending-input`, so no walk reads them; #298 admits them.
+   Outcome (#298, 2026-12-02): six are admitted. `2760` stays quarantined, as
+   `oracle-crash`: native 16.1.2 dies on a segmentation fault on it. No entry
+   carries `pending-input` now; the reason stays for the next oracle's inputs.
 5. **Render skip** (AD-2). In 16.1.2 `dot` no longer renders when layout
    reports an error: it exits 1 with empty output where 16.1.1 exited 1 with a
    document. Whether the port follows is #299, which waits on a maintainer
    ruling. Until then such rows are recorded as measured (an oracle error),
    classified "16.1.2 render skip, pending #299" and listed on #299 and in
    `docs/known-divergences.md`. Nothing in `src/` changes for it.
+   Outcome (#299, 2026-12-03): not ported. No library function skips the
+   render, so the port keeps libgvc's behaviour; the rows stay oracle errors
+   (`docs/known-divergences.md#render-skip-16-1-2`).
 6. **Registries are committed as measured** (AD-3). A failure 16.1.2 causes is
    listed on its port issue (#300 to #303, or a new `upstream-16.1.2` issue)
    and in a "Pending 16.1.2 ports" section of `docs/known-divergences.md`. It

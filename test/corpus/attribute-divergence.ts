@@ -308,6 +308,7 @@ function runOracleWithDump(engine: string, path: string, timeoutMs: number): Ora
     encoding: 'utf8',
     timeout: timeoutMs,
     maxBuffer: 512 * 1024 * 1024,
+    cwd: CORPUS,
   });
   if (r.error) {
     return { ok: false, err: String(r.error.message).split('\n')[0]!.slice(0, 200) };
@@ -504,6 +505,9 @@ async function sweep(engine: string, args: string[]): Promise<void> {
 
   // D4 oracle-hash guard: a resumed run must match the sha1 the cached dump
   // set was captured with, or refuse outright (no partial output written).
+  // Code review: attribution resume guard keys only on the oracle binary sha1,
+  // not on how native is invoked (cwd). Revisit if native invocation changes
+  // again, or run with --fresh.
   if (!fresh && existsSync(OUT) && statSync(OUT).size > 0) {
     const meta = readMeta(OUT);
     if (!meta) {

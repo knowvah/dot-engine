@@ -65,7 +65,10 @@ let usererrf: AgUserErrF | null = null;
 
 /**
  * Set the function that receives engine messages in place of the console;
- * null restores the console. Returns the previous function.
+ * null restores the console. Returns the previous function. Messages reach
+ * the function unescaped, as C's do: they carry user strings such as node
+ * names (`makeSpline: failed to make spline edge (a,b)`), so a caller that
+ * shows them as HTML must escape them first.
  * @see lib/cgraph/agerror.c:agseterrf
  */
 export function agseterrf(newf: AgUserErrF | null): AgUserErrF | null {
