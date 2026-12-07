@@ -55,7 +55,8 @@ function scanSrcThrows(): PortSite[] {
     .flatMap((f) => scanPort(path.relative(REPO, f).split(path.sep).join('/'), readFileSync(f, 'utf8')));
 }
 
-const registry = parseRegistry(JSON.parse(readFileSync(REGISTRY_PATH, 'utf8')) as unknown);
+const rawRegistry = JSON.parse(readFileSync(REGISTRY_PATH, 'utf8')) as unknown;
+const registry = parseRegistry(rawRegistry);
 const rows = registry.rows;
 const ordinalOf = (id: string): number => Number(id.slice(id.lastIndexOf('#') + 1));
 
@@ -86,6 +87,10 @@ describe('unregisteredThrows', () => {
 describe('failure-sites.json', () => {
   it('is accepted by parseRegistry', () => {
     expect(registry.generatedFrom.oracle).toBe(ORACLE_VERSION);
+    // parseRegistry stamps ORACLE_VERSION itself, so also read what the file on disk records.
+    expect(rawRegistry).toMatchObject({
+      generatedFrom: { oracle: ORACLE_VERSION, cRoot: `graphviz-${ORACLE_VERSION}/lib` },
+    });
     expect(rows.length).toBeGreaterThan(SEEDED.length);
   });
 

@@ -1,7 +1,7 @@
 {
   "generatedFrom": {
-    "cRoot": "graphviz-16.1.2/lib",
-    "oracle": "16.1.2"
+    "cRoot": "graphviz-16.1.3/lib",
+    "oracle": "16.1.3"
   },
   "rows": [
     {
@@ -372,7 +372,7 @@
         "file": "lib/common/emit.c",
         "function": "emit_edge_label",
         "kind": "UNREACHABLE",
-        "line": 2874,
+        "line": 2878,
         "message": null
       },
       "port": {
@@ -391,7 +391,7 @@
         "file": "lib/common/emit.c",
         "function": "emit_xdot",
         "kind": "UNREACHABLE",
-        "line": 1442,
+        "line": 1443,
         "message": null
       },
       "port": {
@@ -428,12 +428,31 @@
       "note": "A T op in a graph _draw_ or _background: op->span is NULL outside neato -n (only xdotBB, emit.c:3106, builds it), and emit_xdot passes it to gvrender_textspan (emit.c:1386); native segfaults (exit 139). Doc cites neatoinit.c:560 (the xdotBB call site in init_nop); the dereference site is emit_xdot. Port draws no text. Site proven by source read."
     },
     {
+      "id": "lib/common/emit.c#getObjId#UNREACHABLE#1",
+      "c": {
+        "file": "lib/common/emit.c",
+        "function": "getObjId",
+        "kind": "UNREACHABLE",
+        "line": 239,
+        "message": null
+      },
+      "port": {
+        "file": "src/gvc/job.ts",
+        "symbol": "RenderJob.objId",
+        "behaviour": "renders"
+      },
+      "class": "unclassified",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
       "id": "lib/common/emit.c#gvRenderJobs#agerrorf#1",
       "c": {
         "file": "lib/common/emit.c",
         "function": "gvRenderJobs",
         "kind": "agerrorf",
-        "line": 4131,
+        "line": 4132,
         "message": "Layout was not done.  Missing layout plugins? \\n"
       },
       "port": null,
@@ -448,7 +467,7 @@
         "file": "lib/common/emit.c",
         "function": "gvRenderJobs",
         "kind": "agerrorf",
-        "line": 4154,
+        "line": 4155,
         "message": "layout was not done\\n"
       },
       "port": null,
@@ -463,7 +482,7 @@
         "file": "lib/common/emit.c",
         "function": "gvRenderJobs",
         "kind": "agerrorf",
-        "line": 4162,
+        "line": 4163,
         "message": "renderer for %s is unavailable\\n"
       },
       "port": null,
@@ -478,7 +497,7 @@
         "file": "lib/common/emit.c",
         "function": "parseSegs",
         "kind": "agerrorf",
-        "line": 479,
+        "line": 480,
         "message": "Illegal value in \\\"%s\\\" color attribute; float expected "
       },
       "port": {
@@ -497,7 +516,7 @@
         "file": "lib/common/emit.c",
         "function": "parse_style",
         "kind": "agerrorf",
-        "line": 3966,
+        "line": 3967,
         "message": "nesting not allowed in style: %s\\n"
       },
       "port": null,
@@ -512,7 +531,7 @@
         "file": "lib/common/emit.c",
         "function": "parse_style",
         "kind": "agerrorf",
-        "line": 3975,
+        "line": 3976,
         "message": "unmatched ')' in style: %s\\n"
       },
       "port": null,
@@ -527,7 +546,7 @@
         "file": "lib/common/emit.c",
         "function": "parse_style",
         "kind": "agerrorf",
-        "line": 3998,
+        "line": 3999,
         "message": "unmatched '(' in style: %s\\n"
       },
       "port": null,
@@ -542,7 +561,7 @@
         "file": "lib/common/emit.c",
         "function": "textBB",
         "kind": "UNREACHABLE",
-        "line": 3093,
+        "line": 3097,
         "message": null
       },
       "port": null,
@@ -705,7 +724,7 @@
         "file": "lib/common/input.c",
         "function": "charsetToStr",
         "kind": "agerrorf",
-        "line": 822,
+        "line": 820,
         "message": "Unsupported charset value %d\\n"
       },
       "port": null,
@@ -720,7 +739,7 @@
         "file": "lib/common/input.c",
         "function": "dotneato_args_initialize",
         "kind": "agerrorf",
-        "line": 419,
+        "line": 426,
         "message": "%s: option -%c unrecognized\\n\\n"
       },
       "port": null,
@@ -735,7 +754,7 @@
         "file": "lib/common/input.c",
         "function": "dotneato_args_initialize",
         "kind": "graphviz_exit",
-        "line": 235,
+        "line": 236,
         "message": null
       },
       "port": null,
@@ -780,7 +799,7 @@
         "file": "lib/common/input.c",
         "function": "dotneato_args_initialize",
         "kind": "graphviz_exit",
-        "line": 330,
+        "line": 334,
         "message": null
       },
       "port": null,
@@ -795,7 +814,7 @@
         "file": "lib/common/input.c",
         "function": "dotneato_args_initialize",
         "kind": "graphviz_exit",
-        "line": 356,
+        "line": 367,
         "message": null
       },
       "port": null,
@@ -810,7 +829,7 @@
         "file": "lib/common/input.c",
         "function": "dotneato_args_initialize",
         "kind": "graphviz_exit",
-        "line": 452,
+        "line": 461,
         "message": null
       },
       "port": null,
@@ -840,7 +859,7 @@
         "file": "lib/common/input.c",
         "function": "gvNextInputGraph",
         "kind": "agerrorf",
-        "line": 529,
+        "line": 538,
         "message": "%s: can't open %s: %s\\n"
       },
       "port": null,
@@ -1084,7 +1103,7 @@
         "file": "lib/common/postproc.c",
         "function": "gv_postprocess",
         "kind": "UNREACHABLE",
-        "line": 637,
+        "line": 632,
         "message": null
       },
       "port": {
@@ -1279,7 +1298,7 @@
       },
       "port": {
         "file": "src/common/splines-routespl.ts",
-        "symbol": "routeThroughPolygon",
+        "symbol": "illegalPrevNext",
         "behaviour": "agerr"
       },
       "class": "mirror",
@@ -1483,7 +1502,7 @@
         "file": "lib/dotgen/compound.c",
         "function": "boxIntersectf",
         "kind": "agerrorf",
-        "line": 65,
+        "line": 63,
         "message": "segment [(%.5g, %.5g),(%.5g,%.5g)] does not intersect box "
       },
       "port": {
@@ -1502,7 +1521,7 @@
         "file": "lib/dotgen/conc.c",
         "function": "rebuild_vlists",
         "kind": "agerrorf",
-        "line": 160,
+        "line": 153,
         "message": "rebuild_vlists: lead is null for rank %d\\n"
       },
       "port": {
@@ -1521,7 +1540,7 @@
         "file": "lib/dotgen/conc.c",
         "function": "rebuild_vlists",
         "kind": "agerrorf",
-        "line": 164,
+        "line": 156,
         "message": "rebuild_vlists: rank lead %s not in order %d of rank %d\\n"
       },
       "port": {
@@ -2433,7 +2452,7 @@
         "file": "lib/gvc/gvrender.c",
         "function": "gvrender_resolve_color",
         "kind": "agerrorf",
-        "line": 209,
+        "line": 195,
         "message": "error in colorxlate()\\n"
       },
       "port": null,
@@ -2591,7 +2610,7 @@
         "file": "lib/label/xlabels.c",
         "function": "xlnew",
         "kind": "graphviz_exit",
-        "line": 56,
+        "line": 52,
         "message": null
       },
       "port": {
@@ -2845,9 +2864,9 @@
         "message": "makeSpline: failed to make spline edge (%s,%s)\\n"
       },
       "port": {
-        "file": "src/layout/neato/splines.ts",
-        "symbol": "SplineHelper.installSpline",
-        "behaviour": "agerr"
+        "file": "src/layout/neato/multispline.warn.test.ts",
+        "symbol": "<module>",
+        "behaviour": "throws-error"
       },
       "class": "mirror",
       "status": "none",
@@ -2984,7 +3003,7 @@
         "file": "lib/ortho/fPQ.c",
         "function": "PQ_insert",
         "kind": "agerrorf",
-        "line": 68,
+        "line": 69,
         "message": "Heap overflow\\n"
       },
       "port": {
@@ -3003,7 +3022,7 @@
         "file": "lib/ortho/ortho.c",
         "function": "coordOf",
         "kind": "agerrorf",
-        "line": 1341,
+        "line": 1316,
         "message": "Node not adjacent to cell -- Aborting\\n"
       },
       "port": null,
@@ -3018,7 +3037,7 @@
         "file": "lib/ortho/ortho.c",
         "function": "coordOf",
         "kind": "graphviz_exit",
-        "line": 1342,
+        "line": 1317,
         "message": null
       },
       "port": null,
@@ -3033,7 +3052,7 @@
         "file": "lib/ortho/ortho.c",
         "function": "seg_cmp",
         "kind": "agerrorf",
-        "line": 648,
+        "line": 647,
         "message": "incomparable segments !! -- Aborting\\n"
       },
       "port": {
@@ -3663,7 +3682,7 @@
         "file": "lib/xdot/xdot.c",
         "function": "printAlign",
         "kind": "UNREACHABLE",
-        "line": 455,
+        "line": 459,
         "message": null
       },
       "port": null,
@@ -4725,6 +4744,19 @@
       "note": ""
     },
     {
+      "id": "port#src/common/clust-map.test.ts#<module>#1",
+      "c": null,
+      "port": {
+        "file": "src/common/clust-map.test.ts",
+        "symbol": "<module>",
+        "behaviour": "throws-error"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
       "id": "port#src/common/color.test.ts#<module>#1",
       "c": null,
       "port": {
@@ -4860,6 +4892,19 @@
       "port": {
         "file": "src/common/css-font.test.ts",
         "symbol": "parse",
+        "behaviour": "throws-error"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
+      "id": "port#src/common/html-entities.bytes.test.ts#comparable#1",
+      "c": null,
+      "port": {
+        "file": "src/common/html-entities.bytes.test.ts",
+        "symbol": "comparable",
         "behaviour": "throws-error"
       },
       "class": "port-only",
@@ -5817,6 +5862,19 @@
       "note": ""
     },
     {
+      "id": "port#src/layout/fdp/cluster-edges.branch.test.ts#<module>#1",
+      "c": null,
+      "port": {
+        "file": "src/layout/fdp/cluster-edges.branch.test.ts",
+        "symbol": "<module>",
+        "behaviour": "throws-error"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
       "id": "port#src/layout/fdp/index.ts#fdpSplines#1",
       "c": null,
       "port": {
@@ -6142,32 +6200,6 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/neato/multispline.warn.test.ts#<module>#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/multispline.warn.test.ts",
-        "symbol": "<module>",
-        "behaviour": "throws-error"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
-      "id": "port#src/layout/neato/multispline.warn.test.ts#<module>#2",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/multispline.warn.test.ts",
-        "symbol": "<module>",
-        "behaviour": "throws-error"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
       "id": "port#src/layout/neato/poly.test.ts#poly#1",
       "c": null,
       "port": {
@@ -6239,6 +6271,19 @@
         "file": "src/layout/neato/quad-prog-vpsc.ts",
         "symbol": "digcolaConstraints",
         "behaviour": "throws-internal"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
+      "id": "port#src/layout/neato/splines.ts#SplineHelper.installSpline#1",
+      "c": null,
+      "port": {
+        "file": "src/layout/neato/splines.ts",
+        "symbol": "SplineHelper.installSpline",
+        "behaviour": "agerr"
       },
       "class": "port-only",
       "status": "none",
@@ -6441,11 +6486,11 @@
       "note": ""
     },
     {
-      "id": "port#src/parser/index.ts#parse#1",
+      "id": "port#src/parser/index.ts#parseDecoded#1",
       "c": null,
       "port": {
         "file": "src/parser/index.ts",
-        "symbol": "parse",
+        "symbol": "parseDecoded",
         "behaviour": "agerr"
       },
       "class": "port-only",
@@ -6454,11 +6499,11 @@
       "note": ""
     },
     {
-      "id": "port#src/parser/index.ts#parse#2",
+      "id": "port#src/parser/index.ts#parseDecoded#2",
       "c": null,
       "port": {
         "file": "src/parser/index.ts",
-        "symbol": "parse",
+        "symbol": "parseDecoded",
         "behaviour": "agerr"
       },
       "class": "port-only",
@@ -6858,6 +6903,19 @@
     },
     {
       "id": "port#src/xdot/parse.branch.test.ts#<module>#7",
+      "c": null,
+      "port": {
+        "file": "src/xdot/parse.branch.test.ts",
+        "symbol": "<module>",
+        "behaviour": "throws-error"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
+      "id": "port#src/xdot/parse.branch.test.ts#<module>#8",
       "c": null,
       "port": {
         "file": "src/xdot/parse.branch.test.ts",
