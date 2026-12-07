@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 //
 // Fitness test (issue #147, docs/adr/0002-graphviz-16.1.1-oracle.md,
-// docs/adr/0003-upstream-fix-forward.md, docs/adr/0004-graphviz-16.1.2-oracle.md): the oracle location lives in ONE
+// docs/adr/0003-upstream-fix-forward.md, docs/adr/0006-graphviz-16.1.3-oracle.md): the oracle location lives in ONE
 // module, test/corpus/oracle-paths.mjs. No other file under test/ may hardcode
 // the oracle binary or a plugin dir as a code default. The two shell scripts
 // that cannot import the module (gen-headless-gvbindir.sh: pristine defaults;
@@ -67,6 +67,8 @@ const SH_TAG_RE = /^LIVE_TAG="([^"]*)"/m;
 const FOREIGN_TAG = '99.0.0';
 /** The previous live tag: with no overrides it must not overwrite the new live dirs. */
 const RETIRED_LIVE_TAG = '16.1.1';
+/** The tag live before 16.1.3: with no overrides it must not overwrite the new live dirs either. */
+const PREVIOUS_LIVE_TAG = '16.1.2';
 const PACKAGE_JSON = 'package.json';
 
 function sourcesUnder(dir: string): string[] {
@@ -155,11 +157,11 @@ function withRootInputs<T>(argvRoot: string | undefined, envRoot: string | undef
 describe('defaultGvbindir', () => {
   it('uses the dot-only dir for dot and the all-engines dir otherwise', () => {
     withGvbindir(undefined, () => {
-      expect(defaultGvbindir('dot')).toBe('/tmp/ghl1612-carried');
-      expect(defaultGvbindir('neato')).toBe('/tmp/ghl1612-carried-all');
+      expect(defaultGvbindir('dot')).toBe('/tmp/ghl1613-carried');
+      expect(defaultGvbindir('neato')).toBe('/tmp/ghl1613-carried-all');
       expect(defaultGvbindir('circo')).toBe(ORACLE_GVBINDIR_ALL);
       expect(defaultGvbindir('dot')).toBe(ORACLE_GVBINDIR);
-      expect(ORACLE_VERSION).toBe('16.1.2');
+      expect(ORACLE_VERSION).toBe('16.1.3');
     });
   });
 
@@ -227,16 +229,17 @@ describe('oracle location', () => {
   // empty temp dir, so even a builder without the guard dies on a missing
   // CARRIED_SRC and never reaches the real worktree.
   it.each([
-    ['no overrides', {}],
-    ['only CARRIED_DIR', { CARRIED_DIR: 'next-carried' }],
-    ['GVBINDIRs but not CARRIED_DIR', { CARRIED_GVBINDIR_DOT: 'next-dot', CARRIED_GVBINDIR_ALL: 'next-all' }],
-  ])('the carried builder refuses a non-default tag aimed at the live oracle (%s)', (_name, extra) => {
+    ['no overrides', FOREIGN_TAG, {}],
+    ['only CARRIED_DIR', FOREIGN_TAG, { CARRIED_DIR: 'next-carried' }],
+    ['GVBINDIRs but not CARRIED_DIR', FOREIGN_TAG, { CARRIED_GVBINDIR_DOT: 'next-dot', CARRIED_GVBINDIR_ALL: 'next-all' }],
+    ['the previous live tag, no overrides', PREVIOUS_LIVE_TAG, {}],
+  ])('the carried builder refuses a non-default tag aimed at the live oracle (%s)', (_name, tag, extra) => {
     const home = mkdtempSync(join(tmpdir(), 'carried-guard-'));
     try {
       const rel = Object.fromEntries(Object.entries(extra).map(([k, v]) => [k, join(home, v)]));
-      const env = { PATH: process.env.PATH, HOME: home, ORACLE_TAG: FOREIGN_TAG, ...rel };
+      const env = { PATH: process.env.PATH, HOME: home, ORACLE_TAG: tag, ...rel };
       const r = spawnSync('bash', [join(TEST_DIR, '..', CARRIED_BUILDER)], { env, encoding: 'utf8' });
-      expect(r.stderr).toContain(`error: ORACLE_TAG=${FOREIGN_TAG} would overwrite the live ${ORACLE_VERSION} oracle`);
+      expect(r.stderr).toContain(`error: ORACLE_TAG=${tag} would overwrite the live ${ORACLE_VERSION} oracle`);
       expect(r.status).toBe(1);
     } finally {
       rmSync(home, { recursive: true, force: true });

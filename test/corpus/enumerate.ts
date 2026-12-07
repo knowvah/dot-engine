@@ -42,8 +42,8 @@ export type QuarantineReason =
   | 'oracle-crash'
   /**
    * An input upstream added in a newer oracle, set aside until the issue that
-   * admits it runs (ADR-0004 decision 4). No entry carries it today: #298
-   * admitted 16.1.2's.
+   * admits it runs (ADR-0004 decision 4). 16.1.3's seven are #357;
+   * #298 admitted 16.1.2's.
    */
   | 'pending-input';
 
@@ -224,6 +224,17 @@ const MANUAL_QUARANTINE: Record<string, QuarantineReason> = {
   // with no output is a render skip, which the survey holds as an applicable
   // `oracle-error` row: for either, remove the entry and re-run this script.
   '2760.dot': 'oracle-crash',
+
+  // --- graphviz 16.1.3 inputs (issue #356), added 2026-12-07 ---------------
+  // 16.1.3's tests/ adds these seven and changes no other input. They are set
+  // aside until #357 admits them (ADR-0006, AD-1); #357 removes these lines.
+  '2750.dot': 'pending-input',
+  '2753.dot': 'pending-input',
+  '2754.dot': 'pending-input',
+  '2879.dot': 'pending-input',
+  '2880.dot': 'pending-input',
+  'xdot_span.dot': 'pending-input',
+  'xdot_slash_span.dot': 'pending-input',
 
   // --- sibling root (outside tests/), added 2026-07-27 -------------------
   // smyrna GUI settings files: DOT used as a CONFIG format (check_box_*,

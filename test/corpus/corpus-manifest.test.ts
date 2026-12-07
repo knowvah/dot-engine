@@ -2,7 +2,7 @@
 //
 // Guard for the committed corpus manifest (issues #148, #298): it is enumerated
 // from the oracle checkout's tests/ tree (ORACLE_CORPUS_ROOT), so it must hold
-// the inputs graphviz 16.1.1 and 16.1.2 added. An input the oracle itself
+// the inputs graphviz 16.1.1, 16.1.2 and 16.1.3 added. An input the oracle itself
 // crashes on has no reference and is quarantined rather than scored; an input
 // the oracle refuses with a layout error (a render skip) is scored.
 //
@@ -43,6 +43,9 @@ const ADDED_AT_16_1_2 = ['2745', '2760', '2762', '2762_1', '2764', '2764_1', '28
 /** Native 16.1.2 still dies on SIGSEGV (exit 139) on this one; upstream marks test_2760 xfail. */
 const ORACLE_CRASH_AT_16_1_2 = ['2760'];
 
+/** Inputs graphviz 16.1.3's tests/ adds over 16.1.2's (all `<id>.dot`); #357 admits them. */
+const ADDED_AT_16_1_3 = ['2750', '2753', '2754', '2879', '2880', 'xdot_span', 'xdot_slash_span'];
+
 /**
  * Sibling-root inputs once quarantined as `oracle-crash`. Native exits 1 on a
  * pathplan error (`destination point not in any triangle`): a render skip.
@@ -62,7 +65,7 @@ const SIBLING_ROOT_RENDER_SKIPS: Record<string, string> = {
  * and the README together.
  */
 const TOTALS = {
-  total: 1014,
+  total: 1021,
   applicable: 994,
   quarantined: {
     'engine-deferred': 7,
@@ -71,6 +74,7 @@ const TOTALS = {
     'not-a-layout-test': 2,
     'oracle-crash': 1,
     perf: 1,
+    'pending-input': 7,
   },
 };
 
@@ -106,6 +110,18 @@ describe('corpus-manifest.json', () => {
         engine: 'dot',
         status: 'quarantined',
         reason: 'oracle-crash',
+      });
+    }
+  });
+
+  it('sets aside every input graphviz 16.1.3 added, as pending-input', () => {
+    for (const id of ADDED_AT_16_1_3) {
+      expect(byId.get(id), id).toEqual({
+        id,
+        path: `${id}.dot`,
+        engine: 'dot',
+        status: 'quarantined',
+        reason: 'pending-input',
       });
     }
   });

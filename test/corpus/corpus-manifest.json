@@ -1952,6 +1952,27 @@
     "status": "applicable"
   },
   {
+    "id": "2750",
+    "path": "2750.dot",
+    "engine": "dot",
+    "status": "quarantined",
+    "reason": "pending-input"
+  },
+  {
+    "id": "2753",
+    "path": "2753.dot",
+    "engine": "dot",
+    "status": "quarantined",
+    "reason": "pending-input"
+  },
+  {
+    "id": "2754",
+    "path": "2754.dot",
+    "engine": "dot",
+    "status": "quarantined",
+    "reason": "pending-input"
+  },
+  {
     "id": "2756",
     "path": "2756.dot",
     "engine": "dot",
@@ -2285,6 +2306,20 @@
     "path": "2870_3.dot",
     "engine": "dot",
     "status": "applicable"
+  },
+  {
+    "id": "2879",
+    "path": "2879.dot",
+    "engine": "dot",
+    "status": "quarantined",
+    "reason": "pending-input"
+  },
+  {
+    "id": "2880",
+    "path": "2880.dot",
+    "engine": "dot",
+    "status": "quarantined",
+    "reason": "pending-input"
   },
   {
     "id": "358",
@@ -6102,5 +6137,19 @@
     "path": "windows/world.gv",
     "engine": "dot",
     "status": "applicable"
+  },
+  {
+    "id": "xdot_slash_span",
+    "path": "xdot_slash_span.dot",
+    "engine": "dot",
+    "status": "quarantined",
+    "reason": "pending-input"
+  },
+  {
+    "id": "xdot_span",
+    "path": "xdot_span.dot",
+    "engine": "dot",
+    "status": "quarantined",
+    "reason": "pending-input"
   }
 ]
