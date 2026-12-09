@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-26T05:02:52.310Z",
+  "generatedAt": "2026-12-08T20:53:07.585Z",
   "generatedWith": "test/corpus/json-walk.ts --survey",
   "engine": "neato",
-  "oracleVersion": "dot 16.1.2",
-  "corpusRoot": "~/git/graphviz-16.1.2/tests",
-  "total": 933,
+  "oracleVersion": "dot 16.1.3",
+  "corpusRoot": "~/git/graphviz-16.1.3/tests",
+  "total": 942,
   "counts": {
-    "conformant": 925,
+    "conformant": 937,
     "diverged": 1,
-    "accepted": 2,
-    "port-error": 2,
+    "accepted": 0,
+    "port-error": 0,
     "oracle-error": 3,
     "timeout": 0,
-    "oracle-nondeterministic": 0
+    "oracle-nondeterministic": 1
   },
   "results": [
     {
@@ -226,13 +226,6 @@
       "verdict": "conformant"
     },
     {
-      "id": "2783",
-      "path": "2783.dot",
-      "size": 59,
-      "verdict": "port-error",
-      "errMsg": "Map maximum size exceeded"
-    },
-    {
       "id": "graphs-b123",
       "path": "graphs/b123.gv",
       "size": 59,
@@ -401,13 +394,6 @@
       "verdict": "conformant"
     },
     {
-      "id": "2784",
-      "path": "2784.dot",
-      "size": 78,
-      "verdict": "port-error",
-      "errMsg": "Map maximum size exceeded"
-    },
-    {
       "id": "graphs-clustlabel",
       "path": "graphs/clustlabel.gv",
       "size": 78,
@@ -446,6 +432,12 @@
     {
       "id": "1865",
       "path": "1865.dot",
+      "size": 79,
+      "verdict": "conformant"
+    },
+    {
+      "id": "2619",
+      "path": "2619.dot",
       "size": 79,
       "verdict": "conformant"
     },
@@ -669,6 +661,12 @@
       "id": "tree-doc-dotguide-point",
       "path": "../doc/dotguide/point.dot",
       "size": 95,
+      "verdict": "conformant"
+    },
+    {
+      "id": "2762",
+      "path": "2762.dot",
+      "size": 96,
       "verdict": "conformant"
     },
     {
@@ -921,6 +919,12 @@
       "id": "graphs-b73",
       "path": "graphs/b73.gv",
       "size": 124,
+      "verdict": "conformant"
+    },
+    {
+      "id": "2762_1",
+      "path": "2762_1.dot",
+      "size": 125,
       "verdict": "conformant"
     },
     {
@@ -1316,6 +1320,12 @@
       "verdict": "conformant"
     },
     {
+      "id": "2821_2",
+      "path": "2821_2.dot",
+      "size": 142,
+      "verdict": "conformant"
+    },
+    {
       "id": "regression_tests-shapes-reference-doublecircle",
       "path": "regression_tests/shapes/reference/doublecircle.gv",
       "size": 144,
@@ -1376,6 +1386,12 @@
       "verdict": "conformant"
     },
     {
+      "id": "2821_1",
+      "path": "2821_1.dot",
+      "size": 147,
+      "verdict": "conformant"
+    },
+    {
       "id": "tree-doc-infosrc-fill",
       "path": "../doc/infosrc/fill.dot",
       "size": 147,
@@ -1394,6 +1410,12 @@
       "verdict": "conformant"
     },
     {
+      "id": "2821_0",
+      "path": "2821_0.dot",
+      "size": 154,
+      "verdict": "conformant"
+    },
+    {
       "id": "705",
       "path": "705.dot",
       "size": 155,
@@ -1409,9 +1431,7 @@
       "id": "share-Latin1",
       "path": "share/Latin1.gv",
       "size": 155,
-      "verdict": "accepted",
-      "diffCount": 1,
-      "firstDiff": "node:a/label"
+      "verdict": "conformant"
     },
     {
       "id": "tree-graphs-directed-record2",
@@ -1423,9 +1443,7 @@
       "id": "windows-Latin1",
       "path": "windows/Latin1.gv",
       "size": 155,
-      "verdict": "accepted",
-      "diffCount": 1,
-      "firstDiff": "node:a/label"
+      "verdict": "conformant"
     },
     {
       "id": "graphs-ordering",
@@ -1520,6 +1538,12 @@
     {
       "id": "2866",
       "path": "2866.dot",
+      "size": 207,
+      "verdict": "conformant"
+    },
+    {
+      "id": "2870_3",
+      "path": "2870_3.dot",
       "size": 207,
       "verdict": "conformant"
     },
@@ -1737,6 +1761,12 @@
       "id": "graphs-labelroot-fdd",
       "path": "graphs/labelroot-fdd.gv",
       "size": 243,
+      "verdict": "conformant"
+    },
+    {
+      "id": "2764",
+      "path": "2764.dot",
+      "size": 244,
       "verdict": "conformant"
     },
     {
@@ -2127,6 +2157,12 @@
       "id": "2769",
       "path": "2769.dot",
       "size": 320,
+      "verdict": "conformant"
+    },
+    {
+      "id": "2764_1",
+      "path": "2764_1.dot",
+      "size": 321,
       "verdict": "conformant"
     },
     {
@@ -4041,7 +4077,12 @@
       "id": "tree-graphs-undirected-ngk10_4",
       "path": "../graphs/undirected/ngk10_4.gv",
       "size": 1754,
-      "verdict": "conformant"
+      "verdict": "oracle-nondeterministic",
+      "nDraws": 3,
+      "diffCount": 44,
+      "firstDiff": "edge:13->24#0/_draw_/op[1].b[0]",
+      "maxDelta": 12.059999999999945,
+      "maxDeltaPath": "edge:24->13#0/_draw_/op[1].b[8]"
     },
     {
       "id": "linux.i386-hashtable",
@@ -4866,6 +4907,12 @@
       "verdict": "conformant"
     },
     {
+      "id": "1367",
+      "path": "1367.dot",
+      "size": 6847,
+      "verdict": "conformant"
+    },
+    {
       "id": "graphs-grdradial_angle",
       "path": "graphs/grdradial_angle.gv",
       "size": 6918,
@@ -5535,6 +5582,12 @@
       "id": "1652",
       "path": "1652.dot",
       "size": 240391,
+      "verdict": "conformant"
+    },
+    {
+      "id": "1879",
+      "path": "1879.dot",
+      "size": 287816,
       "verdict": "conformant"
     },
     {
