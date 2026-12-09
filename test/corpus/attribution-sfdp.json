@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-26T02:55:27.122Z",
-  "oracleSha1": "1834aa729b0d51f3bea9e33b9bcb2fdf24da4b29",
+  "generatedAt": "2026-12-09T14:37:39.807Z",
+  "oracleSha1": "c8fe558f62cec55390f60e7c92cff3370dc3bdc2",
   "tolerance": 0.5,
   "results": [
     {
@@ -485,17 +485,6 @@
         "shape": "edge/_draw_/unknown",
         "kind": "position",
         "signature": "none"
-      }
-    },
-    {
-      "id": "2556",
-      "verdict": "not-cleared",
-      "baseDiffs": 6,
-      "injectedDiffs": 6,
-      "bucket": {
-        "shape": "graph/_draw_/numeric",
-        "kind": "position",
-        "signature": "graph/_draw_/numeric+graph/bb/numeric"
       }
     },
     {
@@ -2127,6 +2116,17 @@
       }
     },
     {
+      "id": "1367",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 852,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "graph/_draw_/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
       "id": "linux.x86-arrows_dot",
       "verdict": "drift-exonerated",
       "baseDiffs": 1148,
@@ -3043,6 +3043,17 @@
       "id": "1652",
       "verdict": "drift-exonerated",
       "baseDiffs": 114202,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "graph/_draw_/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
+      "id": "1879",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 19728,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
