@@ -11,21 +11,20 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 934
-- **Oracle:** dot 16.1.2
-- **pass:** 928 (99.4%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 6
+- **Surveyed:** 943
+- **Oracle:** dot 16.1.3
+- **pass:** 938 (99.5%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 5
 - **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 0
 
 ## Diverged (0)
 
 _(none)_
 
-## Accepted (6) — documented, not chased
+## Accepted (5) — documented, not chased
 
 | id | #diffs | firstDiff | reason |
 |---|---:|---|---|
 | [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 24 | `[edge] 16->1#0/point[0].x: port=5.6781 native=5.5283; [edge] 16->1#0/point[0].y: port=3.8014 native=3.6839; [edge] 16->1#0/point[1].x: port=5.4247 native=5.1143; [edge] 16->1#0/point[1].y: port=4.0731 native=3.8148; [edge] 16->1#0/point[2].x: port=4.9612 native=4.4104` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-24. |
-| [`graphs-b56`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b56.gv) | 2 | `[node] creation/label: port=<f0>genPräfix\|<f1>legennStamm\|<f2>heitnSuffix native=<f0>genPr�fix\|<f1>legennStamm\|<f2>heitnSuffix; [node] creation1/label: port=<f0>genPräfix\|<f1>DiebnStamm\|<f2>heitnSuffix native=<f0>genPr�fix\|<f1>DiebnStamm\|<f2>heitnSuffix` | native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPräfix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free. |
 | [`graphs-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/polypoly.gv) | 4 | `[node] 9000/x: port=43.29 native=2.8872; [node] 9000/y: port=2.0521 native=1.1077; [node] 9004/x: port=2.8872 native=43.29; [node] 9004/y: port=1.1077 native=2.0521` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-24. |
 | [`share-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/polypoly.gv) | 2 | `[node] 9002/x: port=2.805 native=8.2217; [node] 9004/x: port=8.2252 native=2.7947` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-24. |
 | [`tree-graphs-directed-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/polypoly.gv) | 20 | `[node] 9000/x: port=40.929 native=36.901; [node] 9001/x: port=36.893 native=31.824; [node] 9002/x: port=2.8854 native=40.927; [node] 9002/y: port=2.512 native=4.9555; [node] 9003/x: port=31.824 native=40.935` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (A9, same node-9004 cos(pi+theta) 1-ULP as graphs-polypoly, propagated via arrayRects acmpf raw width+height tie; engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-28. |
@@ -35,5 +34,5 @@ _(none)_
 
 _(none)_
 
-_Passing ids (928) are omitted for brevity — the full roster is in
+_Passing ids (938) are omitted for brevity — the full roster is in
 `plain-parity-osage.json`._

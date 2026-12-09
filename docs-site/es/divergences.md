@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -42,8 +42,7 @@ de arriba) es
 Las herramientas lo combinan en el momento de generar el informe: `PARITY-dot.md` separa los
 **deltas aceptados** del *backlog* con seguimiento, y la puerta de reglas obtiene de él su
 lista de permitidos. Las secciones en prosa de abajo explican cada entrada (A1 está
-vigente; A2, A3, A6b y A8 están cerradas y se conservan como historia; A10 está vigente
-como aceptación de un error del port en los registros por motor). Dos pruebas de CI
+vigente; A2, A3, A6b y A8 están cerradas y se conservan como historia; A10 no tiene ninguna entrada vigente desde que graphviz 16.1.3 sacó sus ids de los recorridos, y se conserva como historia). Dos pruebas de CI
 impiden que esta lista se pudra en silencio: `accepted-divergences.test.ts` exige que
 todo grafo aceptado siga divergiendo, y `registry-staleness.test.ts` falla cuando una
 entrada de un registro por motor ya no coincide con su fila de recorrido confirmada.
@@ -76,7 +75,7 @@ enrutamiento de splines de `dot` (A3, A8) están cerrados y se conservan abajo c
 
 > **Alcance: históricamente una salvedad sin medir, ahora medida en parte.** El
 > **sondeo SVG principal del motor dot** (`test/corpus/survey.ts`) sigue siendo
-> **solo de dot**: el oráculo nativo se ejecuta con `GVBINDIR=/tmp/ghl1612-carried`, que enlaza
+> **solo de dot**: el oráculo nativo se ejecuta con `GVBINDIR=/tmp/ghl1613-carried`, que enlaza
 > simbólicamente **solo** los complementos `core` + `dot_layout`
 > (`test/corpus/gen-headless-gvbindir.sh` recorre exactamente `core dot_layout`:
 > no hay ningún complemento de diseño `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp`), y
@@ -116,9 +115,9 @@ trabajo es **acotar** A1 a «ninguna divergencia activa en la plataforma de refe
 nunca eliminar la salvedad entre plataformas; los resultados hasta ahora (más abajo) se
 mantienen dentro de ese techo: `circo`/`twopi`/`osage` han hecho aflorar y han
 causa-raizado cada uno un puñado de casos genuinos de A1/A9, y `neato`/`fdp`/`sfdp` están
-ahora en 99.7/97.2/68.6% dentro de 0.5pt del nativo sobre el universo de 933 elementos (graphviz 16.1.2), lo que significa que la aritmética portada (`fma.ts`, `arm-pow.ts`,
+ahora en 99.9/97.3/69.0% dentro de 0.5pt del nativo sobre el universo de 942 elementos (graphviz 16.1.3), lo que significa que la aritmética portada (`fma.ts`, `arm-pow.ts`,
 PRNG equivalente) se sostiene en la mayoría de los grafos, y cada id divergente de la
-universo de 933 elementos se atribuye individualmente por inyección (deriva del
+universo de 942 elementos se atribuye individualmente por inyección (deriva del
 solucionador frente a defecto del port) en lugar de quedar como deriva sin triar. Véase la caracterización de
 los motores iterativos más abajo.
 
@@ -200,17 +199,19 @@ para estos tres y `parity-report.ts` los muestra en una sección aparte,
 «Iterative engines (±0.5 characterization)», de
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 explícitamente **no** comparable con los porcentajes de acierto deterministas de ±0.01 del
-resto de este documento. Recuentos actuales frente a graphviz 16.1.2 (universo de 933 elementos; el % de aciertos deja fuera las entradas que el oráculo en C no puede
+resto de este documento. Recuentos actuales frente a graphviz 16.1.3 (universo de 942 elementos; el % de aciertos deja fuera las entradas que el oráculo en C no puede
 renderizar y las entradas cuya salida nativa varía de una ejecución a otra, según
 [Conformidad](./conformance.md)):
 
 | motor | sondeados | dentro de ±0.5pt | no conformes | error del port / timeout | error del oráculo | oráculo no determinista |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-Las 8 entradas no deterministas de `fdp`, en las que la salida nativa varía de una ejecución a otra, quedan fuera de su porcentaje de aciertos. El único error del port de cada motor es `2783` ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)). `1879`, antes el error del port de `fdp`, ya no se recorre: es uno de los ids que el `dot` de graphviz 16.1.2 ya no renderiza ([omisión del renderizado en 16.1.2](#render-skip-16-1-2)), y cada recorrido de motor toma sus ids del conjunto conformant del sondeo de `dot`. Cuatro de los siete errores del oráculo de `fdp` son esa omisión del renderizado en el propio `fdp`.
+Las entradas no deterministas, en las que la salida nativa varía de una ejecución a otra, quedan fuera de cada porcentaje de aciertos: 3 en `fdp`, 1 en `neato` y 1 en `sfdp`. Graphviz 16.1.3 ordena los nodos de fdp por creación ([#362](https://github.com/knowvah/dot-engine/issues/362)), lo que volvió deterministas cinco de los ocho de `fdp` en 16.1.2. Cuatro de ellos ahora pasan, y `2475_1` diverge por deriva del solver. El error del port de `fdp` es `1879` (`splines=compound`: el enrutado de aristas que evita clusters no está portado, [#354](https://github.com/knowvah/dot-engine/issues/354)). Volvió a los recorridos cuando el sondeo se repitió en 16.1.3: desde [#314](https://github.com/knowvah/dot-engine/issues/314), el nativo se ejecuta desde la raíz del corpus, donde se encuentra su imagen. `neato` y `sfdp` no tienen error del port. `2783`, el error del port de cada motor en 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), salió de todos los recorridos en 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358)). Cuatro de los siete errores del oráculo de `fdp` son la [omisión del renderizado](#render-skip-16-1-2) en el propio `fdp`.
+
+(El universo creció de 933 a 942 en graphviz 16.1.3 sin ningún cambio en el port. 11 ids entraron en el conjunto conformant del sondeo de `dot`: `1367` (entrada fiel byte a byte, `678646ad`), los cinco ids de #314 cuyas imágenes el nativo ahora encuentra, y cinco entradas que admitió #298. `2783` y `2784` salieron de él (#358).)
 
 (El universo creció de 898 a 933 en graphviz 16.1.2 sin ningún cambio en el port: 53 ids que correcciones anteriores del port ya habían vuelto conformant entraron en los recorridos cuando se volvió a ejecutar el sondeo de `dot`, y los 18 ids con omisión del renderizado salieron.)
 
@@ -220,7 +221,7 @@ La tasa de aciertos de `neato` subió desde el 90.5% cuando los kernels de stres
 fusionados del desensamblado de 16.1 llegaron a la ruta kD de producción (seguimientos
 posteriores a 16.1, parte 5, T15): 83 ids que divergían por deriva del solucionador
 ahora pasan, entre ellos el residuo por id aceptado anteriormente `2619_2`, cuya
-aceptación se retira; los dos ids de `neato` fuera de ±0.5pt son `2784` (A10) y `2371` (deriva A1).)
+aceptación se retira; en graphviz 16.1.2 los dos ids de `neato` fuera de ±0.5pt eran `2784` (A10) y `2371` (deriva A1); en 16.1.3 `2784` está fuera de los recorridos y `2371` es el único.)
 
 (El primer barrido, el 2026-07-11 con 762 elementos, midió 263/311/260 dentro de
 ±0.5pt; el salto a las tasas actuales vino de correcciones por id aplicadas desde entonces,
@@ -228,7 +229,7 @@ principalmente el manejo de `user_pos`/`P_SET` de neato que no estaba portado, l
 consolidación de la inicialización de motores y la corrección de `setEdgeType` entre macro y
 función.)
 
-A diferencia del primer barrido, cada fila divergente del universo de 933 elementos está atribuida individualmente frente a graphviz 16.1.2: el arnés de
+A diferencia del primer barrido, cada fila divergente del universo de 942 elementos está atribuida individualmente frente a graphviz 16.1.3: el arnés de
 inyección (`test/corpus/attribute-divergence.ts`) alimenta el `ND_pos` previo al
 enrutamiento del oráculo nativo al port y vuelve a comparar, y cada id divergente
 actual es `drift-exonerated` (el enrutamiento y la emisión del port reproducen
@@ -318,7 +319,7 @@ cerró `42`, `clust2`, `ngk10_4` (structural-match → conformant) y movió
 
 **Ambos lados del sondeo ejecutan el mismo estimador: la medición queda neutralizada.**
 El oráculo `dot` nativo se ejecuta con un `GVBINDIR` sin interfaz gráfica
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`) que enlaza simbólicamente solo los
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`) que enlaza simbólicamente solo los
 complementos `core` y `dot_layout`: ningún complemento de maquetación de texto
 `gd`/`pango`/`quartz`.
 Con esa ranura vacía, graphviz recurre a su `estimate_textspan_size` incorporado.
@@ -537,7 +538,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Oráculo en un estado reconocidamente roto (la familia init_rank / pathplan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **En graphviz 16.1.2 el oráculo no escribe nada para esta familia.** `dot`
+> **Desde graphviz 16.1.2 el oráculo no escribe nada para esta familia.** `dot`
 > omite ahora el renderizado cuando el layout informa de un error, así que
 > `1581`, `1939`, `2470`, `2471`, `2796`, `2825` y `graphs-structs` son errores
 > del oráculo en el sondeo, no filas conformant ni diverged; `1435` no se ve
@@ -1200,6 +1201,8 @@ nota `2095 reclassified` de arriba).
 
 ### A10. Límite de tamaño de `Map` de V8 en el empaquetado de poliominós (`2784`, cinco motores basados en empaquetado) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**Estado en graphviz 16.1.3: sin entrada vigente.** El cambio de paginación de 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) hace de `2783` y `2784` structural-match en el sondeo de `dot`, así que salieron de su conjunto conformant y de todos los recorridos, y sus entradas de registro están retiradas. El límite en sí no cambia y vuelve a aplicarse si regresan a los recorridos. El resto de esta sección describe graphviz 16.1.2.
+
 **Afectados:** `2784` y `2783` en `circo`, `twopi`, `neato`, `fdp` y `sfdp`. El port
 lanza un error en los recorridos xdot, `json` e imagemap de los cinco motores. En los
 recorridos `plain`, el propio oráculo nativo no termina dentro del presupuesto de 300 s
@@ -1311,7 +1314,23 @@ Las siete entradas que añade 16.1.2 (`2745`, `2760`, `2762`, `2762_1`, `2764`, 
 `2870_3`) están en cuarentena como `pending-input` y no se recorren hasta que
 [#298](https://github.com/knowvah/dot-engine/issues/298) las admita.
 
+**Estado en graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) y [#314](https://github.com/knowvah/dot-engine/issues/314) están cerrados y portados, y [#299](https://github.com/knowvah/dot-engine/issues/299) está cerrado como no portado (la omisión del renderizado, siguiente sección).
+
+## Ports de 16.1.3 {#pending-16-1-3-ports}
+
+El oráculo pasó de graphviz 16.1.2 a 16.1.3 ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). La clasificación de la rebase (`plans/graphviz-16-1-3-rebaseline/classification/`) rastreó cada resultado que cambió hasta una causa: un cambio de 16.1.3, un commit del port en main, un registro obsoleto o varianza nativa. Dos cambios upstream mueven un resultado del corpus. Ninguno es una divergencia aceptada; cada uno es trabajo abierto en su issue, seguido desde [#363](https://github.com/knowvah/dot-engine/issues/363).
+
+| issue | cambio upstream | ids que se movieron en 16.1.3 | motores |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` e `init_job_pagination` saturan (`f9c0849b3`, `9602a6669`) | 2: `2783` y `2784`, conformant → structural-match en el sondeo de `dot`. Ambos salen de todos los recorridos (56 filas) | `dot`; todos los recorridos de motor los pierden |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` y `genPorts` de fdp ordenan los nodos por `ND_id` (`eb0eda57c`, upstream 2879) | 10 filas en 7 ids, todos no deterministas en el oráculo en 16.1.2 y deterministas ahora. `1652`, `2108`, `2371` y `2475_2` pasan; `2475_1` diverge por deriva del solver; en `json`, `share-b124` es conformant y `tree-doc-infosrc-plugins` está aceptado. El port ya ordena por creación, como 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | saturación de pesos en `basic_merge`; operaciones de texto `_background`; `parseString` con barras invertidas escapadas; `pack` lee `sortv` sin signo | ninguno en los recorridos del corpus ni en los goldens | `dot`; xdot; xdot; `pack` |
+
+Graphviz 16.1.3 añade siete entradas. Están en cuarentena como `pending-input` hasta que [#357](https://github.com/knowvah/dot-engine/issues/357) las admita.
+
 ## Omisión del renderizado en 16.1.2 (pendiente #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 mantiene la omisión.
 
 Desde graphviz 16.1.2 el comando `dot` no renderiza cuando el layout informó de un error
 (commit upstream `19b33b581`, `cmd/dot/dot.c:main`): termina con 1 y no escribe nada.
@@ -1338,6 +1357,8 @@ Sin documento nativo no hay nada que comparar, así que cada fila de abajo es un
 
 Los últimos cinco (`1879` a `2821_2`) fallan solo porque los recorridos ejecutan el nativo desde la raíz del repositorio, donde no se encuentran los archivos de imagen que nombran sus etiquetas ([#314](https://github.com/knowvah/dot-engine/issues/314)); ejecutados desde su propio directorio, ambas versiones de graphviz los renderizan.
 
+La repetición del sondeo en 16.1.3 encontró conformant los cinco, y volvieron a todos los recorridos.
+
 **Todos los demás recorridos.** Los recorridos `-Tdot`, xdot, `json`, imagemap y `plain` y los siete recorridos de motor toman sus ids del conjunto conformant del sondeo, así que los 18 de estos ids que estaban en ese conjunto ya no se recorren en ningún motor ni formato: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`, `1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` y `graphs-structs`. Sus entradas aceptadas en los registros de cada motor están retiradas. La mayoría de ellos aún se renderiza en nativo en los demás motores (89 de los 126 pares de id y motor), así que los motores pierden cobertura que podrían conservar.
 
 **En el propio motor, 5 ids** (filas xdot, `json`, imagemap y `plain`, todas aprobadas en 16.1.1):
@@ -1349,7 +1370,7 @@ Los últimos cinco (`1879` a `2821_2`) fallan solo porque los recorridos ejecuta
 
 Los registros de errores del oráculo etiquetan estos cinco como `native-crash`, porque el clasificador no tiene otra clase para «todos los intentos fallaron»; el nativo termina con 1 sin salida y no se cae.
 
-**Goldens, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` y `pt-issue-31-zuduxu` conservan su referencia de graphviz 16.1.1, porque 16.1.2 no escribe ninguna (`test/golden/inputs/PROVENANCE.md`).
+**Goldens, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` y `pt-issue-31-zuduxu` conservan su referencia de graphviz 16.1.1, porque 16.1.2 y 16.1.3 no escriben ninguna (`test/golden/inputs/PROVENANCE.md`).
 
 
 ## Cola larga con seguimiento (atributos y casos límite de `dot`) {#tracked-long-tail-dot-attribute-edge-case}

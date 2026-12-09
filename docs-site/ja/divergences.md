@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -41,7 +41,7 @@ C のソースが仕様であり、一覧にない差異は、受け入れられ
 です。ツールはレポート作成時にこれを結合します。`PARITY-dot.md` は**受け入れ済みの差分**を
 **追跡中**のバックログから分離し、ルールゲートはその許可リストをここから取得します。
 以下の本文の各節は各エントリーを説明しています（A1 は現役、A2・A3・A6b・A8 はクローズ済みで
-履歴として残されており、A10 はエンジンごとのレジストリにおけるポートエラーの受け入れとして現役です）。
+履歴として残されており、A10 は graphviz 16.1.3 でその id がスイープから外れて以降、現役のエントリーはなく、履歴として残されています）。
 2 つの CI テストが、この一覧が気づかないうちに陳腐化するのを防ぎます。
 `accepted-divergences.test.ts` は受け入れ済みのすべてのグラフが依然として差異を示すことを強制し、
 `registry-staleness.test.ts` はエンジンごとのレジストリのエントリーが、コミットされたスイープの
@@ -73,7 +73,7 @@ C のソースが仕様であり、一覧にない差異は、受け入れられ
 
 > **スコープ。以前は未測定の注意書きだったが、現在は部分的に測定済み。**
 > **dot エンジンのメイン SVG 調査** (`test/corpus/survey.ts`) は依然として
-> **dot のみ**です。ネイティブオラクルは `GVBINDIR=/tmp/ghl1612-carried` の下で動作し、これは
+> **dot のみ**です。ネイティブオラクルは `GVBINDIR=/tmp/ghl1613-carried` の下で動作し、これは
 > `core` と `dot_layout` のプラグイン**のみ**をシンボリックリンクします
 > （`test/corpus/gen-headless-gvbindir.sh` はちょうど `core dot_layout` をループします
 > — `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` のレイアウトプラグインは存在しません）。
@@ -110,9 +110,9 @@ C のソースが仕様であり、一覧にない差異は、受け入れられ
 現役の差異なし」まで**狭める**ことであり、プラットフォーム間の注意書きを取り除くことでは決してありません。
 これまでの結果（後述）はその上限を守っています。`circo`/`twopi`/`osage` は、それぞれ
 少数の本物の A1/A9 の事例を発見して根本原因を特定しました。また `neato`/`fdp`/`sfdp` は
-933 件の母集団（graphviz 16.1.2）でネイティブの 0.5pt 以内にそれぞれ 99.7/97.2/68.6% が入っており、
+942 件の母集団（graphviz 16.1.3）でネイティブの 0.5pt 以内にそれぞれ 99.9/97.3/69.0% が入っており、
 これは移植された演算（`fma.ts`、`arm-pow.ts`、一致させた PRNG）がほとんどのグラフで
-成り立っていることを意味します。そして 933 件の母集団に含まれる残るすべての diverged ID は、未分類のずれとして放置されるのではなく、
+成り立っていることを意味します。そして 942 件の母集団に含まれる残るすべての diverged ID は、未分類のずれとして放置されるのではなく、
 （ソルバーのずれかポートの欠陥かを）注入によって個別に原因が特定されています。
 後述の反復型エンジンの特性評価を参照してください。
 
@@ -177,30 +177,32 @@ pathplan の `directVis` の `intersect()` は、障害物の頂点が線分の�
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)
 の別の「Iterative engines (±0.5 characterization)」セクションに表示します。これは
 この文書の他の箇所の ±0.01 の決定的な合格率とは、明示的に**比較できません**。
-graphviz 16.1.2 に対する現在の件数（933 件の母集団。合格率は、[適合性](./conformance.md)に従い、
+graphviz 16.1.3 に対する現在の件数（942 件の母集団。合格率は、[適合性](./conformance.md)に従い、
 C のオラクルがレンダリングできない入力と、ネイティブの出力が実行ごとに変わる入力を除く）：
 
 | エンジン | 調査数 | ±0.5pt 以内 | 非適合 | ポートエラー / タイムアウト | オラクルエラー | オラクル非決定的 |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-`fdp` の非決定的な 8 件の入力は、ネイティブの出力が実行ごとに変わるもので、合格率から除外しています。各エンジンで 1 件のポートエラーは `2783` です（[A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)）。以前は `fdp` のポートエラーだった `1879` は、もうスイープされません。graphviz 16.1.2 の `dot` がレンダリングしなくなった id の 1 つであり（[16.1.2 のレンダリングスキップ](#render-skip-16-1-2)）、すべてのエンジンのスイープは `dot` の調査で conformant だった集合から id を取るためです。`fdp` の 7 件のオラクルエラーのうち 4 件は、`fdp` 自体でのこのレンダリングスキップです。
+ネイティブの出力が実行ごとに変わる非決定的な入力は、各合格率から除外しています。`fdp` で 3 件、`neato` と `sfdp` で 1 件ずつです。graphviz 16.1.3 は fdp のノードを作成順に並べるため（[#362](https://github.com/knowvah/dot-engine/issues/362)）、16.1.2 で `fdp` の 8 件のうち 5 件が決定的になりました。そのうち 4 件は今は合格し、`2475_1` はソルバーのずれで diverge します。`fdp` のポートエラーは `1879` です（`splines=compound`：クラスターを避けるエッジのルーティングは未移植、[#354](https://github.com/knowvah/dot-engine/issues/354)）。これは 16.1.3 で調査を再実行したときにスイープへ戻りました。[#314](https://github.com/knowvah/dot-engine/issues/314) 以降、ネイティブはコーパスのルートから実行され、そこで画像が見つかるためです。`neato` と `sfdp` にポートエラーはありません。16.1.2 で各エンジンのポートエラーだった `2783`（[A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)）は、16.1.3 ですべてのスイープから外れました（[#358](https://github.com/knowvah/dot-engine/issues/358)）。`fdp` の 7 件のオラクルエラーのうち 4 件は、`fdp` 自体での[レンダリングスキップ](#render-skip-16-1-2)です。
+
+（graphviz 16.1.3 では、ポートを変更しないまま母集団が 933 件から 942 件に増えました。11 件の id が `dot` の調査の conformant 集合に加わりました。`1367`（バイト忠実な入力、`678646ad`）、ネイティブが画像を見つけられるようになった #314 の 5 件の id、そして #298 が受け入れた 5 件の入力です。`2783` と `2784` はそこから外れました（#358）。）
 
 （graphviz 16.1.2 では、ポートを変更しないまま母集団が 898 件から 933 件に増えました。以前のポート修正ですでに conformant になっていた 53 件の id が、`dot` の調査を再実行したときにスイープへ加わり、レンダリングスキップの 18 件の id が外れました。）
 
 （`fdp` の合格率が
 77.5% から上がったのは、以前にコミットされたスイープが、前回のミッション時点のポートの状態より
 前のものだったためです。
-`neato` の合格率が 90.5% から上がったのは、16.1 の逆アセンブルから得た融合済みストレスカーネルが本番の kD パスに入ったためです（16.1 後のフォローアップ第 5 部、T15）。ソルバー・ドリフトで乖離していた 83 件の ID が合格するようになり、その中には以前に受け入れていた ID 単位の残差 `2619_2` も含まれ、その受け入れは撤回されました。±0.5pt の外にある `neato` の ID は `2784`（A10）と `2371`（A1 ドリフト）の 2 件です。）
+`neato` の合格率が 90.5% から上がったのは、16.1 の逆アセンブルから得た融合済みストレスカーネルが本番の kD パスに入ったためです（16.1 後のフォローアップ第 5 部、T15）。ソルバー・ドリフトで乖離していた 83 件の ID が合格するようになり、その中には以前に受け入れていた ID 単位の残差 `2619_2` も含まれ、その受け入れは撤回されました。graphviz 16.1.2 では ±0.5pt の外にある `neato` の ID は `2784`（A10）と `2371`（A1 ドリフト）の 2 件でしたが、16.1.3 では `2784` がスイープから外れ、`2371` だけです。）
 
 （2026-07-11、762 件での最初のスイープでは、±0.5pt 以内は 263/311/260 でした —
 現在の率への跳ね上がりは、その後に入った ID ごとの修正によるもので、主なものは
 neato の未移植だった `user_pos`/`P_SET` の処理、エンジン初期化の統合、
 そして `setEdgeType` のマクロと関数の修正です。）
 
-最初のスイープの時点と違い、933 件の母集団の diverged のすべての行が graphviz 16.1.2 に対して
+最初のスイープの時点と違い、942 件の母集団の diverged のすべての行が graphviz 16.1.3 に対して
 個別に原因特定されています。注入ハーネス (`test/corpus/attribute-divergence.ts`) が、
 ネイティブオラクルのルーティング前の `ND_pos` をポートに与えて再比較します。現在の
 diverged な ID は、fdp の `2717`（[保留中の 16.1.2 ポート](#pending-16-1-2-ports)）、fdp の `1436`
@@ -217,7 +219,7 @@ sfdp の `graphs-clustlabel`（[#315](https://github.com/knowvah/dot-engine/issu
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md)、
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md))。
 
-**sfdp ソルバーのずれが始まる場所（パート 10、T2）。** 計装したネイティブの sfdp を小さな id でポートと突き合わせて追跡すると、反発力の `pow(dist, 1-p)` の最下位ビットで初めて食い違います（`lib/sfdpgen/spring_electrical.c:625,617`、ポートは `spring-electrical.ts:260`）。`flatedge` では、`pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` はネイティブで `...8811p+2`、ポートで `...8812p+2` になり、`graphs-p` と `1767` も同じ形で始まります。適応冷却がこのビットを増幅します。反復 5 で `x[0]` に達し、`max|dx|` は反復 100 で 2.4e-9、200 で 3.9e-5 となり、ステップは反復 244 で反転します。2 つの制御実験がこれを裏付けます。ちょうどこの 8 回の呼び出しにネイティブのビットを与えると `flatedge` の 62090 行のトレースが一致し、Node-API アドオン越しに macOS の本物の `pow` を使うと、通らなかった 292 件の id のうち 288 件でトレースがビット単位で一致します（残り 4 件はすべて `overlap=false` で、`xfinal` でのみ異なります）。ソルバー、マルチレベル、クアッドツリー、疎コードの演算順序と融合は除外されました。これはホストの libm であり、A1 の下で受け入れられます（下の既知の欠落の一覧の `pow` の項を参照）。`src/` は変更されていないので、件数は 929 件中 632 件のままです。macOS のみの実験は 929 件中約 923 件に達しましたが、これはオラクルの `pow` を測ったものであり、ライブラリがあらゆるホストでできることではありません。反発力に `Math.pow` を使うと 292 件中 153 件が通りますが、現在通っている 6 件の id が退行するため、適用しませんでした。表の sfdp 行は [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) の行と一致します。graphviz 16.1.2 では乖離 1 件と受容 291 件で 292 件になり、オラクル非決定として同ファイルに載っている id は 1 件（`linux.x86-neatosplines_neato`）です。
+**sfdp ソルバーのずれが始まる場所（パート 10、T2）。** 計装したネイティブの sfdp を小さな id でポートと突き合わせて追跡すると、反発力の `pow(dist, 1-p)` の最下位ビットで初めて食い違います（`lib/sfdpgen/spring_electrical.c:625,617`、ポートは `spring-electrical.ts:260`）。`flatedge` では、`pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` はネイティブで `...8811p+2`、ポートで `...8812p+2` になり、`graphs-p` と `1767` も同じ形で始まります。適応冷却がこのビットを増幅します。反復 5 で `x[0]` に達し、`max|dx|` は反復 100 で 2.4e-9、200 で 3.9e-5 となり、ステップは反復 244 で反転します。2 つの制御実験がこれを裏付けます。ちょうどこの 8 回の呼び出しにネイティブのビットを与えると `flatedge` の 62090 行のトレースが一致し、Node-API アドオン越しに macOS の本物の `pow` を使うと、通らなかった 292 件の id のうち 288 件でトレースがビット単位で一致します（残り 4 件はすべて `overlap=false` で、`xfinal` でのみ異なります）。ソルバー、マルチレベル、クアッドツリー、疎コードの演算順序と融合は除外されました。これはホストの libm であり、A1 の下で受け入れられます（下の既知の欠落の一覧の `pow` の項を参照）。`src/` は変更されていないので、件数は 929 件中 632 件のままです。macOS のみの実験は 929 件中約 923 件に達しましたが、これはオラクルの `pow` を測ったものであり、ライブラリがあらゆるホストでできることではありません。反発力に `Math.pow` を使うと 292 件中 153 件が通りますが、現在通っている 6 件の id が退行するため、適用しませんでした。表の sfdp 行は [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) の行と一致します。graphviz 16.1.3 では乖離 1 件と受容 291 件で 292 件になり、オラクル非決定として同ファイルに載っている id は 1 件（`linux.x86-neatosplines_neato`）です。
 
 **A1-drift クラスの受け入れ（反復型エンジン、メンバーシップは算出）。**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json` は、
@@ -283,7 +285,7 @@ bbox は一致し、パスデータの差分はゼロ、ラベルアンカーの
 
 **調査の両側が同じ推定器を実行する — 計測は無力化されている。**
 ネイティブの `dot` オラクルは、ヘッドレスの `GVBINDIR`
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`) の下で動作し、これは
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`) の下で動作し、これは
 `core` と `dot_layout` のプラグインのみをシンボリックリンクします — `gd`/`pango`/`quartz` の
 テキストレイアウトプラグインはありません。そのスロットが空だと、graphviz は組み込みの
 `estimate_textspan_size` にフォールバックします。TypeScript ポートの `EstimateTextMeasurer`
@@ -486,7 +488,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. 既知の壊れた状態にあるオラクル（init_rank / pathplan ファミリー） {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **graphviz 16.1.2 では、このファミリーについてオラクルは何も書き出しません。**
+> **graphviz 16.1.2 以降、このファミリーについてオラクルは何も書き出しません。**
 > `dot` は、レイアウトがエラーを報告するとレンダリングをスキップするようになったため、
 > `1581`、`1939`、`2470`、`2471`、`2796`、`2825`、`graphs-structs` は調査ではオラクルエラーであり、
 > conformant や diverged の行ではありません。`1435` は影響を受けません。ポートは以下に述べるとおり、
@@ -1087,6 +1089,8 @@ plain と stderr は一致）、`accepted-divergences-engines.json` と
 
 ### A10. ポリオミノパッキングにおける V8 の `Map` サイズ上限（`2784`、パックベースの 5 エンジン） {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**graphviz 16.1.3 時点の状況：現役のエントリーなし。** 16.1.3 のページ分割の変更（[#358](https://github.com/knowvah/dot-engine/issues/358)、`lib/common/emit.c:init_job_pagination`）により、`2783` と `2784` は `dot` の調査で structural match になり、conformant の集合とすべてのスイープから外れ、レジストリのエントリーは撤回されました。上限そのものは変わらず、これらがスイープに戻れば再び適用されます。この節の残りは graphviz 16.1.2 について述べています。
+
 **影響を受けるもの：** `circo`、`twopi`、`neato`、`fdp`、`sfdp` での `2784` と `2783`。
 ポートは、5 つのエンジンすべての xdot、`json`、imagemap のスイープでエラーを投げます。
 `plain` スイープでは、ネイティブオラクル自体がスイープの制限時間 300 秒以内に完了しないため、
@@ -1200,7 +1204,26 @@ plain と stderr は一致）、`accepted-divergences-engines.json` と
 `2870_3`）は `pending-input` として隔離されており、
 [#298](https://github.com/knowvah/dot-engine/issues/298) が受け入れるまでスイープされません。
 
+**graphviz 16.1.3 時点の状況：** [#298](https://github.com/knowvah/dot-engine/issues/298)、[#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) と [#314](https://github.com/knowvah/dot-engine/issues/314) はクローズされポート済みで、[#299](https://github.com/knowvah/dot-engine/issues/299) はポートせずにクローズされました（レンダリングスキップ、次の節）。
+
+## 16.1.3 のポート {#pending-16-1-3-ports}
+
+オラクルは graphviz 16.1.2 から 16.1.3 に移りました
+（[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)）。
+再ベースラインの分類（`plans/graphviz-16-1-3-rebaseline/classification/`）は、変わったすべての結果を原因までたどりました。原因は、16.1.3 の変更、main 上のポートのコミット、古いレジストリ、またはネイティブのばらつきのいずれかです。コーパスの結果を動かす上流の変更は 2 つあります。どちらも受容済みの差分ではなく、それぞれの issue で進める作業で、[#363](https://github.com/knowvah/dot-engine/issues/363) から追跡します。
+
+| issue | 上流の変更 | 16.1.3 で動いた id | エンジン |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` と `init_job_pagination` が飽和する（`f9c0849b3`、`9602a6669`） | 2 件：`2783` と `2784`、`dot` の調査で conformant → structural-match。どちらもすべてのスイープから外れる（56 行） | `dot`、すべてのエンジンのスイープがこれらを失う |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp の `deriveGraph` と `genPorts` がノードを `ND_id` 順に並べる（`eb0eda57c`、upstream 2879） | 7 件の id の 10 行。16.1.2 ではすべてオラクル非決定的で、現在は決定的。`1652`、`2108`、`2371`、`2475_2` は合格、`2475_1` はソルバーのずれで diverge、`json` では `share-b124` が conformant、`tree-doc-infosrc-plugins` は accepted。ポートは 16.1.3 と同じく、すでに作成順に並べている | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` の重みの飽和、`_background` のテキスト演算、`parseString` のエスケープされたバックスラッシュ、`pack` が `sortv` を符号なしとして読む | コーパスのスイープにもゴールデンにもなし | `dot`、xdot、xdot、`pack` |
+
+graphviz 16.1.3 は 7 件の入力を追加します。[#357](https://github.com/knowvah/dot-engine/issues/357) が受け入れるまで
+`pending-input` として隔離されています。
+
 ## 16.1.2 のレンダリングスキップ（#299 待ち） {#render-skip-16-1-2}
+
+graphviz 16.1.3 でもスキップは維持されます。
 
 graphviz 16.1.2 以降、`dot` コマンドはレイアウトがエラーを報告するとレンダリングを行いません
 （上流のコミット `19b33b581`、`cmd/dot/dot.c:main`）。終了コード 1 で終了し、何も書き出しません。
@@ -1254,7 +1277,7 @@ graphviz 16.1.1 も 1 で終了しましたが、レイアウトが途中まで�
 クラッシュはしません。
 
 **ゴールデン 3 件：** `pt-issue-31-inline`、`pt-issue-31-rubebe`、
-`pt-issue-31-zuduxu` は graphviz 16.1.1 の参照を保持します。16.1.2 は
+`pt-issue-31-zuduxu` は graphviz 16.1.1 の参照を保持します。16.1.2 と 16.1.3 は
 参照を書き出さないためです（`test/golden/inputs/PROVENANCE.md`）。
 
 ## 追跡中のロングテール（`dot` の属性とエッジケース） {#tracked-long-tail-dot-attribute-edge-case}

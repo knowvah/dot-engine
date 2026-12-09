@@ -12,21 +12,19 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 933 (generated 2026-11-25T19:40:18.124Z)
-- **Oracle:** dot 16.1.2
-- **pass:** 892 (97.2%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 1 · **accepted (A1-drift class):** 22
-- **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 7 (excluded from pass %) · **oracle-nondeterministic:** 8 (native output varies run to run; excluded from pass %, not a regression)
+- **Surveyed:** 942 (generated 2026-12-09T04:01:42.460Z)
+- **Oracle:** dot 16.1.3
+- **pass:** 907 (97.3%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 0 · **accepted (A1-drift class):** 23
+- **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 7 (excluded from pass %) · **oracle-nondeterministic:** 3 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (1) — documented, not chased
+## Accepted deltas (0) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
 [Known divergences](../../docs/known-divergences.md). Excluded from the diverged
 table below.
 
-| id | #diffs | class | bound | ref |
-|---|---:|---|---|---|
-| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) |  | A10 | port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
+_(none in this corpus)_
 
 ## Accepted class: A1-drift — computed, not enumerated
 
@@ -36,14 +34,13 @@ exonerates it (`verdict: drift-exonerated`) is subtracted from the
 Diverged table below and counted in Summary; an id that starts passing
 outright leaves the class silently on the next report regen.
 
-- **A1-drift**: **22** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
+- **A1-drift**: **23** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
 
-## Diverged (2)
+## Diverged (1)
 
 | id | size | #diffs | firstDiff |
 |---|---:|---:|---|
 | [`1436`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1436.dot) | 2599 | 528 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 684.09 vs 637.69` |
-| [`2717`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2717.dot) | 325 | 119 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 251.27 vs 290.12` |
 
 ## Errors and timeouts (8)
 
@@ -56,8 +53,8 @@ outright leaves the class silently on the next report regen.
 | [`2721`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot |
 | [`graphs-b53`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv |
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle-error | spawnSync dot ETIMEDOUT |
-| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | port-error | Map maximum size exceeded |
+| [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | port-error | splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet |
 
 **oracle errors:** 7 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
-_Passing ids (892) are omitted for brevity — the full roster is in
+_Passing ids (907) are omitted for brevity — the full roster is in
 `parity-fdp.json`._

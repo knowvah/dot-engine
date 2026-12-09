@@ -4,6 +4,8 @@
 
 ## Status
 
+Superseded by ADR-0006 (graphviz 16.1.3).
+
 Accepted 2026-11-24 (issue #297, tracker #295; mission
 `plans/graphviz-16-1-2-rebaseline/`, decisions AD-1 to AD-10 in its
 `decisions.md`, approved by the maintainer). Supersedes the version clause of
