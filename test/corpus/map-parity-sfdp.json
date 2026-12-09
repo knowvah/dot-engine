@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:37:41.653Z",
+  "generatedAt": "2026-12-09T14:38:03.167Z",
   "generatedWith": "test/corpus/map-walk.ts <engine>",
   "engine": "sfdp",
   "oracleVersion": "dot 16.1.3",
@@ -7,8 +7,8 @@
   "total": 942,
   "counts": {
     "conformant": 910,
-    "diverged": 1,
-    "accepted": 30,
+    "diverged": 0,
+    "accepted": 31,
     "port-error": 0,
     "oracle-error": 1,
     "timeout": 0
@@ -12216,27 +12216,6 @@
       "hasHref": true
     },
     {
-      "id": "1879",
-      "path": "1879.dot",
-      "size": 287816,
-      "verdict": "diverged",
-      "cmapx": {
-        "verdict": "diverged",
-        "diffCount": 2118,
-        "firstDiff": "area[0].coords[0]",
-        "maxDelta": 10044,
-        "maxDeltaPath": "area[329].coords[1]"
-      },
-      "imap": {
-        "verdict": "diverged",
-        "diffCount": 2118,
-        "firstDiff": "imap/line[1].coords[0]",
-        "maxDelta": 10044,
-        "maxDeltaPath": "imap/line[330].coords[1]"
-      },
-      "hasHref": true
-    },
-    {
       "id": "2095_1",
       "path": "2095_1.dot",
       "size": 105083,
@@ -12509,6 +12488,27 @@
         "verdict": "conformant"
       },
       "hasHref": false
+    },
+    {
+      "id": "1879",
+      "path": "1879.dot",
+      "size": 287816,
+      "verdict": "accepted",
+      "cmapx": {
+        "verdict": "accepted",
+        "diffCount": 2118,
+        "firstDiff": "area[0].coords[0]",
+        "maxDelta": 10044,
+        "maxDeltaPath": "area[329].coords[1]"
+      },
+      "imap": {
+        "verdict": "accepted",
+        "diffCount": 2118,
+        "firstDiff": "imap/line[1].coords[0]",
+        "maxDelta": 10044,
+        "maxDeltaPath": "imap/line[330].coords[1]"
+      },
+      "hasHref": true
     }
   ]
 }

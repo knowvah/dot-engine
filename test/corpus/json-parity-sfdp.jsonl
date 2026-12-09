@@ -812,7 +812,6 @@
 {"id":"windows-unix","path":"windows/unix.gv","size":6603,"verdict":"accepted","diffCount":1191,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":17.079999999999984,"maxDeltaPath":"edge:USG 1.0->USG 2.0#0/_hdraw_/op[3].P[5]"}
 {"id":"graphs-polypoly","path":"graphs/polypoly.gv","size":6617,"verdict":"conformant"}
 {"id":"graphs-grdradial_angle","path":"graphs/grdradial_angle.gv","size":6918,"verdict":"conformant"}
-{"id":"1367","path":"1367.dot","size":6847,"verdict":"diverged","diffCount":840,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":3.759999999999991,"maxDeltaPath":"edge:Se3ffa83711d69e3db000538bf02fa1d0->Se3ffa81011d69e3db000538bf02fa1d0#0/_draw_/op[1].b[0]"}
 {"id":"1447","path":"1447.dot","size":6707,"verdict":"accepted","diffCount":1462,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":6.3300000000000125,"maxDeltaPath":"edge:0x00400ca0->0x00400cc5#0/pos[0]"}
 {"id":"windows-trapeziumlr","path":"windows/trapeziumlr.gv","size":7229,"verdict":"conformant"}
 {"id":"share-trapeziumlr","path":"share/trapeziumlr.gv","size":7233,"verdict":"conformant"}
@@ -924,7 +923,6 @@
 {"id":"graphs-b81","path":"graphs/b81.gv","size":191024,"verdict":"conformant"}
 {"id":"windows-b102","path":"windows/b102.gv","size":184125,"verdict":"accepted","diffCount":17934,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":383.73,"maxDeltaPath":"node:Node374/_draw_/op[1].p[1]"}
 {"id":"2095_1","path":"2095_1.dot","size":105083,"verdict":"accepted","diffCount":55818,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":3068.05,"maxDeltaPath":"node:1594/pos[0]"}
-{"id":"1879","path":"1879.dot","size":287816,"verdict":"diverged","diffCount":17606,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":7596.32,"maxDeltaPath":"node:node_53_53/pos[1]"}
 {"id":"linux.x86-root_twopi","path":"linux.x86/root_twopi.gv","size":287907,"verdict":"accepted","diffCount":35484,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":134.95000000000002,"maxDeltaPath":"node:279/_draw_/op[1].p[3]"}
 {"id":"nshare-root_twopi","path":"nshare/root_twopi.gv","size":287916,"verdict":"accepted","diffCount":35463,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":135.07000000000002,"maxDeltaPath":"node:279/_draw_/op[1].p[3]"}
 {"id":"nshare-root_circo","path":"nshare/root_circo.gv","size":313126,"verdict":"accepted","diffCount":35463,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":135.07000000000002,"maxDeltaPath":"node:279/_draw_/op[1].p[3]"}
@@ -940,3 +938,5 @@
 {"id":"2108","path":"2108.dot","size":3136769,"verdict":"accepted","diffCount":1044748,"firstDiff":"[graph]/_draw_/op[2].P[4]","maxDelta":67424.47,"maxDeltaPath":"edge:RT_35563-at-SITE_18-29986->ITEM_2317-at-SITE_18#0/pos[0]"}
 {"id":"2475_1","path":"2475_1.dot","size":9735186,"verdict":"accepted","diffCount":4502193,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":43029.5,"maxDeltaPath":"edge:1659_1927535->1659_1927533#0/pos[0]"}
 {"id":"tree-share-examples-world","path":"../share/examples/world.gv","size":16326502,"verdict":"accepted","diffCount":3198828,"firstDiff":"[graph]/_draw_/op[2].P[4]","maxDelta":205,"maxDeltaPath":"node:34980/_ldraw_/op[2].T[1]"}
+{"id":"1367","path":"1367.dot","size":6847,"verdict":"accepted","diffCount":840,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":3.759999999999991,"maxDeltaPath":"edge:Se3ffa83711d69e3db000538bf02fa1d0->Se3ffa81011d69e3db000538bf02fa1d0#0/_draw_/op[1].b[0]"}
+{"id":"1879","path":"1879.dot","size":287816,"verdict":"accepted","diffCount":17606,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":7596.32,"maxDeltaPath":"node:node_53_53/pos[1]"}
