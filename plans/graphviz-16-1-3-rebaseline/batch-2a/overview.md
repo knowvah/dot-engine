@@ -8,11 +8,11 @@ commits only its own files when its run finishes; stage by path, never while a w
 
 | ID | Description | Writes | Depends On | Done |
 |---|---|---|---|---|
-| T7 | [Native timings](T7-native-timings.md) | `test/corpus/native-timings.json` | T6 | [ ] |
-| T8 | [Dot survey](T8-dot-survey.md) | `test/corpus/parity.json`, `PARITY-dot.md` | T7 | [ ] |
-| T9 | [Dot formats](T9-dot-formats.md) | `dot-parity-dot.*`, `xdot-parity.*`, `json-parity.*`, `map-parity*.*`, `plain-parity-dot.*`, `PARITY-{XDOT,JSON,MAP}.md` | T8 | [ ] |
-| T10 | [Engine walks](T10-engine-walks.md) | `parity-{circo,fdp,neato,osage,patchwork,sfdp,twopi}.*` | T8 | [ ] |
-| T11 | [Engine formats](T11-engine-formats.md) | `{json,map,plain}-parity-<engine>.*` (7 engines) | T8 | [ ] |
+| T7 | [Native timings](T7-native-timings.md) | `test/corpus/native-timings.json` | T6 | [x] |
+| T8 | [Dot survey](T8-dot-survey.md) | `test/corpus/parity.json`, `PARITY-dot.md` | T7 | [x] |
+| T9 | [Dot formats](T9-dot-formats.md) | `dot-parity-dot.*`, `xdot-parity.*`, `json-parity.*`, `map-parity*.*`, `plain-parity-dot.*`, `PARITY-{XDOT,JSON,MAP}.md` | T8 | [x] |
+| T10 | [Engine walks](T10-engine-walks.md) | `parity-{circo,fdp,neato,osage,patchwork,sfdp,twopi}.*` | T8 | [x] |
+| T11 | [Engine formats](T11-engine-formats.md) | `{json,map,plain}-parity-<engine>.*` (7 engines) | T8 | [x] |
 
 ## Every task's acceptance criteria (plus its own)
 - Given the regenerated summary, then its oracle version field reads 16.1.3.

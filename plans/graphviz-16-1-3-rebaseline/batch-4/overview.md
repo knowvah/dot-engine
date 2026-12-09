@@ -6,6 +6,6 @@ registries.
 
 | ID | Description | Agent | Writes | Depends On | Done |
 |---|---|---|---|---|---|
-| T14 | [Hand registries](T14-registries.md) | typescript-pro | `test/corpus/accepted-divergences*.json`, `test/corpus/engine-exclusions.json` | T13a, T13b | [ ] |
-| T15 | [Goldens](T15-goldens.md) | typescript-pro | `test/golden/{refs/,refs-xdot/,known-failing.json,inputs/PROVENANCE.md}` | T13a, T13b | [ ] |
-| T16 | [Docs](T16-docs.md) | orchestrator + documentation-engineer | `test/corpus/PARITY*.md`, `docs/known-divergences.md`, `docs-site/**/divergences*.md`, `docs/adr/000{3,4}-*.md`, `CLAUDE.md` | T14 | [ ] |
+| T14 | [Hand registries](T14-registries.md) | typescript-pro | `test/corpus/accepted-divergences*.json`, `test/corpus/engine-exclusions.json` | T13a, T13b | [x] |
+| T15 | [Goldens](T15-goldens.md) | typescript-pro | `test/golden/{refs/,refs-xdot/,known-failing.json,inputs/PROVENANCE.md}` | T13a, T13b | [x] |
+| T16 | [Docs](T16-docs.md) | orchestrator + documentation-engineer | `test/corpus/PARITY*.md`, `docs/known-divergences.md`, `docs-site/**/divergences*.md`, `docs/adr/000{3,4}-*.md`, `CLAUDE.md` | T14 | [x] |

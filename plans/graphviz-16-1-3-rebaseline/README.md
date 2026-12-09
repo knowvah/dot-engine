@@ -97,12 +97,12 @@ earlier `plans/`; the main checkout's `.claude/` (after merge, AD-9). Nothing is
 
 | Batch | Tasks | Mode | Done |
 |---|---|---|---|
-| [1](batch-1/overview.md) | T1 ADR-0006 · T2 carried patch · T3+T4 oracle defaults and pending inputs · T5 failure sites · T6 preflight | sequential | [ ] |
-| [2a](batch-2a/overview.md) | T7 native timings (alone, first) · T8 dot survey · T9 dot formats · T10 engine walks · T11 engine formats | ≤2 runs at once | [ ] |
-| [2b](batch-2b/overview.md) | T12 attribution + oracle errors | after T10 | [ ] |
-| [3](batch-3/overview.md) | T13a classify dot · T13b classify engines | parallel, read-only | [ ] |
-| [4](batch-4/overview.md) | T14 hand registries · T15 goldens · T16 docs | T14 ∥ T15, then T16 | [ ] |
-| [5](batch-5/overview.md) | T17 close-out, issue comments, planned stop | orchestrator | [ ] |
+| [1](batch-1/overview.md) | T1 ADR-0006 · T2 carried patch · T3+T4 oracle defaults and pending inputs · T5 failure sites · T6 preflight | sequential | [x] |
+| [2a](batch-2a/overview.md) | T7 native timings (alone, first) · T8 dot survey · T9 dot formats · T10 engine walks · T11 engine formats | ≤2 runs at once | [x] |
+| [2b](batch-2b/overview.md) | T12 attribution + oracle errors | after T10 | [x] |
+| [3](batch-3/overview.md) | T13a classify dot · T13b classify engines | parallel, read-only | [x] |
+| [4](batch-4/overview.md) | T14 hand registries · T15 goldens · T16 docs | T14 ∥ T15, then T16 | [x] |
+| [5](batch-5/overview.md) | T17 close-out, issue comments, planned stop | orchestrator | [x] |
 
 ## Documents
 
@@ -122,3 +122,42 @@ earlier `plans/`; the main checkout's `.claude/` (after merge, AD-9). Nothing is
   deletes **its own** JSONL immediately before its run; T6 copies the old ones to `$BASE/old/`.
 - Model routing: T3+T4, T5, T14, T15 `typescript-pro` (sonnet); T13a, T13b `debugger` (opus); T16 locales
   `documentation-engineer`; T1, T2, T6–T12 and T17 the orchestrator.
+
+## Mission summary (2026-12-09)
+
+**Tasks:** T0–T17 complete (18 planned; T3+T4 one commit; T11 has a second, write-set-preserving commit `02cc354c`;
+T13a+T13b one `docs(mission)` commit). Stopped at the planned stop (stop 10). No other stop condition fired.
+
+**Port unchanged (AD-5):** `git diff e08b9daf HEAD -- src` is empty. The head bundle, built from a clean `git archive`
+export, is byte-identical to `e08b9daf`'s: `index.js` `a4de31ca…`, `api.js` `3dea0b19…`, `render.js` `b7aee0af…`.
+
+**Gates on head:** typecheck clean; `npm test` 639 files / 16 523 tests; goldens 5/5; corpus+docs 29 files / 2980;
+`docs:i18n-status` 0 stale × 23; coverage 97.43 % statements, 93.53 % branches, 98.75 % functions, 98.36 % lines.
+`npm run codeql:gate` is the user's, before the PR.
+
+**Survey (dot, 994 ids):** conformant 934 → 943, structural-match 3 → 5 (`2783`, `2784`, #358), diverged 1 → 0,
+oracle-error 44 → 46 (registry staleness: #298's 7 admits enter, #314's 5 leave). Every format and engine walk now
+covers 942–943 ids (was 933–934).
+
+**Registries (entries before → after):** `accepted-divergences-json` 242 → 238; `-map` 31 → 26; `-engines` per-engine
+keys 28 → 23 (2784 ×5); `-plain` 16 → 16; `accepted-divergences.json` 4 → 4; `-dot`, `-xdot` 0 → 0;
+`engine-exclusions` 1 → 1. Attribution: twopi exonerated 7 → 9, fdp 22 → 23 (not-cleared 2 → 1), sfdp 289 → 291
+(not-cleared 2 → 1), neato 1 → 1. Oracle-error registries: circo 5 → 6 (`graphs-b103`, cap edge), fdp 7, neato 1,
+twopi 1 unchanged. Goldens: 313 svg refs change only the version stamp; `known-failing.json` empty.
+
+**Groups per issue (T13: dot 103 rows in 5 groups, engines 450 rows in 11):** #358 pagination saturation (2 ids,
+the only worsening group); #362 fdp `ND_id` order (10 rows, 7 ids, improvement); port commits on main `678646ad`,
+`dafe3e59` (#303), `f4cc4c1e` (#208); registry staleness #297, #298, #314; native variance; cap edge. #359, #360,
+#361 and #365 move no corpus result. No NEW group, no new `upstream-16.1.3` issue, no new fork crash.
+
+**Decisions:** 23 task rows in the journal. Two are flagged for review: the T7 AD-8 load deviation, and the T12
+instrumented oracle copy (user-approved). Load casualties were re-measured, and cap-edge ids kept their caps: map fdp
+`1652`, circo `graphs-b103`.
+
+**Issues:** comments on #358 (adds `2783`), #362, #359, #360, #361, #365, #357, #266, #356, #363. New follow-ups:
+#366 (classifier labels long renders `native-crash`), #367 (locale divergences pages lag English while marked
+fresh), #368 (failure-sites scanner prefers test files; classify `getObjId`), #369 (stale `gen-xdot-refs.ts`
+header).
+
+**Next (user):** re-sign and PR; after merge, AD-9 local `.claude/` updates; then #357–#362 and #365 drop
+"Blocked by #356".

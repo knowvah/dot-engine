@@ -7,8 +7,8 @@ no shared writes, each hours of native re-rendering.
 
 | ID | Description | Agent | Writes | Depends On | Done |
 |---|---|---|---|---|---|
-| T13a | [Classify dot](T13a-classify-dot.md) | debugger | `plans/graphviz-16-1-3-rebaseline/classification/dot.md` | T8, T9 | [ ] |
-| T13b | [Classify engines](T13b-classify-engines.md) | debugger | `plans/graphviz-16-1-3-rebaseline/classification/engines.md` | T10, T11, T12 | [ ] |
+| T13a | [Classify dot](T13a-classify-dot.md) | debugger | `plans/graphviz-16-1-3-rebaseline/classification/dot.md` | T8, T9 | [x] |
+| T13b | [Classify engines](T13b-classify-engines.md) | debugger | `plans/graphviz-16-1-3-rebaseline/classification/engines.md` | T10, T11, T12 | [x] |
 
 ## Method (both, AD-4, AD-5)
 1. Input: `$BASE/diff/*.tsv` (every id whose result changed, either direction).
