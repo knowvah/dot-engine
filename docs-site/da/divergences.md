@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1449,14 +1449,24 @@ afviger fra native Graphviz. Fundet af missionen `v2-silent-gaps`
   det tiltrækkende led (bit-identiske). Eksempel: en enkelt trekant `a--b; a--c; b--c`
   ved standard-seed.
 - **fdp kan afvige fra native gennem værtens libm-`cos`/`sin`.** fdp følger
-  Graphviz efter 15.0.0 (hypot-afstandsfrastødning, `Mlimit`), med værtens
-  libm-`hypot` gengivet bit for bit (`src/common/libm-hypot.ts`, 0
-  uoverensstemmelser på 400k stikprøver). 251 af de 252 fdp-renderbare golden-inputs
-  matcher det native build nøjagtigt; den ene tilbageværende
-  (`parallel-cluster-ldbxtried`) placerer klyngeportknuder med
-  `T_Wd * cos(alpha)`, og macOS libm `cos(-2.3840764867756761)` er 1 ulp fra
-  V8's `Math.cos`; fdp's kraftløkke forstærker det til omkring 3 tommer. Apples
-  `cos` kan ikke reproduceres ud fra en kort model, sådan som `hypot` kan.
+  Graphviz efter 15.0.0 (frastødning efter hypot-afstand, `Mlimit`), med værtens
+  libm-`hypot` gengivet bit for bit (`src/common/libm-hypot.ts`, 0 afvigelser på
+  400k stikprøver). `atan2` på klyngeportstederne (`layout.c:getEdgeList`,
+  `tlayout.c:initPositions`) beregnes korrekt afrundet
+  (`src/common/libm-atan2.ts`, 0 fejl på 100k stikprøver), hvilket svarer til
+  macOS' libm undtagen på de sjældne input, hvor macOS ikke afrunder korrekt
+  (omkring 0,4 % af tilfældige input; `windows-KW91` og `share-b106` rammer et).
+  `cos`/`sin` ved portplaceringen (`T_Wd * cos(alpha)`) modelleres ikke
+  (afgørelse på #209), og en forskel på 1 ulp dér mellem macOS' libm og V8's
+  `Math.cos`/`Math.sin` flytter stadig layoutet: på macOS ligger
+  `cos(-2.3840764867756761)` 1 ulp fra V8's værdi, og fdp's kraftløkke
+  forstærker det til omkring 3 tommer. Golden-inputtet
+  `parallel-cluster-ldbxtried` og korpusrækkerne `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `tree-doc-infosrc-plugins` og `tree-doc-dotguide-compound` (én klynge-`bb`
+  forskudt 1.6e-14) afviger alene af den grund: med macOS' værdier indsat er de
+  lig native. `graphs-b15` og `graphs-b51` når først et sådant kald, men
+  beholder under 16.1.2 en forskel, der ikke stammer fra libm.
 - **Native nedbrud, som porten definerer.** Native Graphviz afslutter med 139 ved neato `mode=KK` med `model=mds` og en kant med `len` i næsten hver kørsel (1 overlevende af ca. 1500; `mds_model` indekserer `GD_dist` med et 1-baseret sekvensnummer: heap-overløb). Porten dropper celler uden for intervallet, og dens resultat stemmer med den overlevende inden for 0,01. `circuit_model` indekserer med det 1-baserede `AGSEQ` (`circuit.c:46`), så række 0 i dens matrix aldrig skrives, og matricen er singulær for enhver graf, sammenhængende eller ej: native `mode=KK` med `model=circuit` frembringer aldrig et circuit-layout. Når processen overlever, udskriver den `Warning: graph <name> is disconnected. Hence, the circuit model` og falder tilbage til korteste veje; den samme fejl læser forbi rækkepegerarrayet, når den sidst oprettede knude har en kant, så native afslutter normalt med 139 (ca. 3 kørsler ud af 4 på prøvegrafen). Porten tager altid den overlevende vej: advarslen og derefter korteste veje, sammenhængende graf eller ej. Med `pack=true` styrtede native ved hver kørsel (0 overlevende af over 3000 på hver af to grafer); efter beslutning advarer porten pr. komponent under sit eget navn (`_neato_cc0`, `_neato_cc1`, ...), bruger korteste veje og pakker. Der findes intet native output for den kombination; layoutet svarer til natives `model=shortpath` for samme graf.
 - **VPSC-uafgjorte følger oprettelsesrækkefølge, ikke heap-adresse.** Native `IncVPSC::splitBlocks` gennemløber et `std::set<Block*>` sorteret efter heap-adresse, mens der indsættes i det, og `CmpNodePos` afgør uafgjorte positioner efter adresse, så native output for `overlap=vpsc|ipsep` og begrænset `mode=ipsep` varierer fra kørsel til kørsel ved lige positioner (ét tilfælde gav 21 forskellige resultater i 300 kørsler). Porten ordner uafgjorte efter oprettelsesrækkefølge og besøger altid nye blokke, så dens output er deterministisk. Uafgjorte sweep-hændelser følger libc++: porten indeholder en port af dens `std::sort`, så rækkefølgen ved uafgjorte svarer til native. Den svarer til en udtrukket native kørsel i de undersøgte tilfælde med uafgjorte. Tilfældet med 40 knuder (`dir1 n40`), der tidligere ikke matchede nogen af 29 udtrukne native resultater, er forklaret: i 332 native kørsler gav oraklets `libvpsc.a` 17 forskellige output, mens en native kopi, der kun ordnede `Blocks` efter oprettelsesindeks, gav 1 i 332, og porten er bit for bit lig med det. Blokkenes adresserækkefølge er hele forskellen i det tilfælde; påstanden er kun målt på `dir1 n40` (opfølgning 110).
 

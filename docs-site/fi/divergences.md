@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1470,14 +1470,24 @@ eroaa natiivista Graphvizista. Löydetty `v2-silent-gaps`-missionilla
   vetävä termi (bitti bitiltä identtiset). Esimerkki: yksinäinen kolmio `a--b; a--c; b--c`
   oletussiemenellä.
 - **fdp voi erota natiivista isäntä-libm:n `cos`/`sin`in kautta.** fdp seuraa
-  Graphvizia version 15.0.0 jälkeen (hypot-etäisyyshylkintä, `Mlimit`), ja isäntä-
-  libm:n `hypot` on toistettu bitti bitiltä (`src/common/libm-hypot.ts`, 0
-  eroa 400 000 otoksella). 251 / 252 fdp-renderöitävästä golden-syötteestä
-  täsmää natiiviin käännökseen täsmälleen; jäljelle jäävä yksi
-  (`parallel-cluster-ldbxtried`) sijoittaa klusteriportin solmut kaavalla
-  `T_Wd * cos(alpha)`, ja macOS:n libm `cos(-2.3840764867756761)` on 1 ulp:n päässä
-  V8:n `Math.cos`ista; fdp:n voimasilmukka vahvistaa sen noin 3 tuumaksi. Applen
-  `cos` ei ole toistettavissa lyhyellä mallilla niin kuin `hypot`.
+  15.0.0:n jälkeistä Graphvizia (hylkiminen hypot-etäisyyden mukaan, `Mlimit`),
+  ja isäntä-libm:n `hypot` toistetaan bitilleen (`src/common/libm-hypot.ts`, 0
+  poikkeamaa 400k näytteessä). `atan2` klusteriporttien kohdissa
+  (`layout.c:getEdgeList`, `tlayout.c:initPositions`) lasketaan oikein
+  pyöristettynä (`src/common/libm-atan2.ts`, 0 virhettä 100k näytteessä), mikä
+  vastaa macOS:n libm:ää paitsi niillä harvoilla syötteillä, joilla macOS ei
+  pyöristä oikein (noin 0,4 % satunnaisista syötteistä; `windows-KW91` ja
+  `share-b106` osuvat yhteen). Porttien sijoittelun `cos`/`sin`
+  (`T_Wd * cos(alpha)`) ei mallinneta (ratkaisu #209:ssä), ja siellä 1 ulp:n ero
+  macOS:n libm:n ja V8:n `Math.cos`/`Math.sin`:n välillä siirtää yhä asettelua:
+  macOS:llä `cos(-2.3840764867756761)` on 1 ulp:n päässä V8:n arvosta, ja fdp:n
+  voimasilmukka vahvistaa sen noin 3 tuumaan. Golden-syöte
+  `parallel-cluster-ldbxtried` sekä korpusrivit `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `tree-doc-infosrc-plugins` ja `tree-doc-dotguide-compound` (yhden klusterin
+  `bb` 1.6e-14 sivussa) eroavat vain tästä syystä: kun macOS:n arvot syötetään,
+  ne vastaavat natiivia. `graphs-b15` ja `graphs-b51` kohtaavat ensin tällaisen
+  kutsun, mutta niihin jää 16.1.2:ssa ero, joka ei johdu libm:stä.
 - **Natiivit kaatumiset, jotka porttaus määrittelee.** Natiivi Graphviz päättyy koodiin 139 neatossa `mode=KK` ja `model=mds` sekä `len`-reunalla lähes joka ajolla (1 selviytyjä noin 1500:sta; `mds_model` indeksoi `GD_dist`-taulukon 1-pohjaisella järjestysnumerolla: kasan ylivuoto). Portti pudottaa alueen ulkopuoliset solut, ja sen tulos vastaa tuota selviytyjää 0,01:n tarkkuudella. `circuit_model` indeksoi 1-pohjaisella `AGSEQ`-arvolla (`circuit.c:46`), joten sen matriisin riviä 0 ei koskaan kirjoiteta ja matriisi on singulaarinen jokaisella graafilla, yhtenäisellä tai ei: natiivi `mode=KK` ja `model=circuit` ei koskaan tuota circuit-asettelua. Kun prosessi selviää, se tulostaa `Warning: graph <name> is disconnected. Hence, the circuit model` ja palaa lyhimpiin polkuihin; sama virhe lukee riviosoitintaulukon yli, kun viimeksi luodulla solmulla on reuna, joten natiivi päättyy yleensä koodiin 139 (noin 3 ajoa 4:stä koegraafilla). Portti valitsee aina selviytymispolun: varoituksen ja sitten lyhimmät polut, yhtenäinen graafi tai ei. Valinnalla `pack=true` natiivi kaatui jokaisella ajolla (0 selviytyjää yli 3000:sta kummallakin kahdesta graafista); päätöksen mukaan portti varoittaa komponenteittain omalla nimellään (`_neato_cc0`, `_neato_cc1`, ...), käyttää lyhimpiä polkuja ja pakkaa. Tälle yhdistelmälle ei ole natiivia tulostetta; asettelu vastaa natiivia `model=shortpath` -asettelua samalle graafille.
 - **VPSC:n tasatilanteet seuraavat luontijärjestystä, eivät kasan osoitetta.** Natiivi `IncVPSC::splitBlocks` käy läpi kasan osoitteen mukaan järjestettyä `std::set<Block*>`-joukkoa lisäten siihen samalla alkioita, ja `CmpNodePos` ratkaisee sijaintien tasatilanteet osoitteella, joten natiivin tuloste valinnoille `overlap=vpsc|ipsep` ja rajoitetulle `mode=ipsep` vaihtelee ajosta toiseen, kun sijainnit ovat samat (yhdessä tapauksessa 300 ajosta tuli 21 eri tulosta). Portti järjestää tasatilanteet luontijärjestyksen mukaan ja käy aina uusissa lohkoissa, joten sen tuloste on deterministinen. Pyyhkäisytapahtumien tasatilanteet seuraavat libc++:aa: portti sisältää sen `std::sort`-funktion portin, joten tasatilanteiden järjestys vastaa natiivia. Se vastaa otosta natiiviajoa tarkistetuissa tasatilannetapauksissa. 40 solmun tapaus (`dir1 n40`), joka ei aiemmin vastannut yhtäkään 29 otoksen natiivitulosta, on selitetty: 332 natiiviajossa oraakkelin `libvpsc.a` antoi 17 eri tulostetta, kun taas natiivikopio, joka järjesti vain `Blocks`-joukon luontiindeksin mukaan, antoi 1 tulosteen 332 ajossa, ja portti on bitilleen sama. Lohkojen osoitejärjestys on tämän tapauksen koko ero; väite on mitattu vain tapauksesta `dir1 n40` (jatkotoimi 110).
 

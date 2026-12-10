@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1487,14 +1487,24 @@ farklıdır. `v2-silent-gaps` görevi tarafından bulundu
   eşleşir), `pcp_rotate` (aynı girdi aynı çıktıyı verir), konumlar ve çekici terim
   (bit düzeyinde özdeş). Örnek: varsayılan tohumda tek bir üçgen `a--b; a--c; b--c`.
 - **fdp ana makine libm `cos`/`sin` üzerinden yerelden farklı olabilir.** fdp,
-  15.0.0 sonrası Graphviz'i izler (hypot-uzaklığı itme, `Mlimit`); ana makine libm'in
-  `hypot`'u bit bit yeniden üretilir (`src/common/libm-hypot.ts`, 400 bin örnekte 0
-  uyuşmazlık). fdp ile işlenebilen 252 golden girdisinden 251'i yerel derlemeyle tam
-  eşleşir; kalan biri (`parallel-cluster-ldbxtried`) küme port düğümlerini
-  `T_Wd * cos(alpha)` ile yerleştirir ve macOS libm `cos(-2.3840764867756761)`,
-  V8'in `Math.cos`'undan 1 ulp farklıdır; fdp'nin kuvvet döngüsü bunu yaklaşık 3
-  inç'e yükseltir. Apple'ın `cos`'u, `hypot`'un olduğu gibi kısa bir modelden yeniden
-  üretilemez.
+  15.0.0 sonrası Graphviz'i izler (hypot uzaklığına göre itme, `Mlimit`); ana
+  makine libm'inin `hypot`'u bit bit yeniden üretilir
+  (`src/common/libm-hypot.ts`, 400k örnekte 0 uyumsuzluk). Küme port
+  noktalarındaki `atan2` (`layout.c:getEdgeList`, `tlayout.c:initPositions`)
+  doğru yuvarlanmış olarak hesaplanır (`src/common/libm-atan2.ts`, 100k örnekte
+  0 ıska); bu, macOS'un doğru yuvarlamadığı nadir girdiler dışında macOS libm'i
+  ile eşleşir (rastgele girdilerin yaklaşık %0,4'ü; `windows-KW91` ve
+  `share-b106` birine denk gelir). Port yerleşimindeki `cos`/`sin`
+  (`T_Wd * cos(alpha)`) modellenmez (#209 kararı) ve orada macOS libm'i ile
+  V8'in `Math.cos`/`Math.sin` arasındaki 1 ulp'lik fark yerleşimi hâlâ kaydırır:
+  macOS'ta `cos(-2.3840764867756761)`, V8'in değerinden 1 ulp uzaktadır ve
+  fdp'nin kuvvet döngüsü bunu yaklaşık 3 inçe büyütür. Golden girdi
+  `parallel-cluster-ldbxtried` ile derlem satırları `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `tree-doc-infosrc-plugins` ve `tree-doc-dotguide-compound` (bir küme `bb`
+  değeri 1.6e-14 kaymış) yalnızca bu nedenle farklıdır: macOS değerleri enjekte
+  edildiğinde yerelle eşit olurlar. `graphs-b15` ve `graphs-b51` önce böyle bir
+  çağrıya ulaşır, ancak 16.1.2 altında libm'den kaynaklanmayan bir farkı korur.
 - **Portun tanımladığı yerel çökmeler.** Yerel Graphviz, neato `mode=KK` ile `model=mds` ve `len` taşıyan bir kenar durumunda neredeyse her çalıştırmada 139 koduyla çıkar (yaklaşık 1500 çalıştırmada 1 hayatta kalan; `mds_model`, `GD_dist` dizisini 1 tabanlı bir sıra numarasıyla indeksler: yığın taşması). Port aralık dışı hücreleri atar ve sonucu o hayatta kalanla 0,01 toleransla eşleşir. `circuit_model` 1 tabanlı `AGSEQ` ile indeksler (`circuit.c:46`); bu yüzden matrisinin 0. satırı hiç yazılmaz ve matris, bağlantılı olsun olmasın her grafikte tekildir: yerel `mode=KK` ile `model=circuit` hiçbir zaman circuit yerleşimi üretmez. İşlem hayatta kalırsa `Warning: graph <name> is disconnected. Hence, the circuit model` yazdırır ve en kısa yollara geri döner; son oluşturulan düğümün kenarı olduğunda aynı hata satır işaretçisi dizisinin ötesini okur, bu yüzden yerel sürüm çoğunlukla 139 ile çıkar (deneme grafiğinde 4 çalıştırmanın yaklaşık 3'ü). Port her zaman hayatta kalan yolu izler: uyarı, ardından en kısa yollar; graf bağlantılı olsun olmasın. `pack=true` ile yerel sürüm her çalıştırmada çöktü (iki grafın her birinde 3000'den fazla çalıştırmada 0 hayatta kalan); karar gereği port, her bileşen için kendi adı altında (`_neato_cc0`, `_neato_cc1`, ...) uyarır, en kısa yolları kullanır ve paketler. Bu birleşim için yerel çıktı yoktur; yerleşim, aynı graf için yerel `model=shortpath` ile aynıdır.
 - **VPSC eşitlik sırası, yığın adresini değil oluşturulma sırasını izler.** Yerel `IncVPSC::splitBlocks`, yığın adresine göre sıralı bir `std::set<Block*>` içine eleman eklerken onu dolaşır ve `CmpNodePos` konum eşitliklerini adresle bozar; bu yüzden `overlap=vpsc|ipsep` ve kısıtlı `mode=ipsep` için yerel çıktı, konumlar eşit olduğunda çalıştırmadan çalıştırmaya değişir (bir durumda 300 çalıştırmada 21 farklı sonuç çıktı). Port eşitlikleri oluşturulma sırasına göre sıralar ve yeni blokları her zaman ziyaret eder; bu yüzden çıktısı belirlenimcidir. Süpürme olaylarındaki eşitlikler libc++'ı izler: port, onun `std::sort` işlevinin bir portunu içerir; bu yüzden eşitlik sırası yerelle aynıdır. Denetlenen eşitlik durumlarında örneklenmiş bir yerel çalıştırmaya eşittir. Daha önce örneklenen 29 yerel sonucun hiçbiriyle eşleşmeyen 40 düğümlü durum (`dir1 n40`) açıklanmıştır: 332 yerel çalıştırmada kahinin `libvpsc.a` kütüphanesi 17 farklı çıktı verdi; yalnızca `Blocks` kümesini oluşturulma dizinine göre sıralayan yerel bir kopya ise 332 çalıştırmada 1 çıktı verdi ve port bununla bit düzeyinde aynıdır. Bu durumda farkın tamamı blokların adres sırasıdır; iddia yalnızca `dir1 n40` üzerinde ölçülmüştür (takip maddesi 110).
 

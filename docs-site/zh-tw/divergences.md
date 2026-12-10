@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1220,15 +1220,7 @@ Graphviz 16.1.3 保留了這項略過。
   macOS 參照程式才是特例。已排除：種子（明確的 `start=` 值
   相符）、`pcp_rotate`（相同輸入得到相同輸出）、位置與
   吸引項（位元相同）。範例：在預設種子下的單一三角形 `a--b; a--c; b--c`。
-- **fdp 可能因宿主 libm 的 `cos`/`sin` 而與原生不同。** fdp 遵循
-  15.0.0 之後的 Graphviz（hypot 距離斥力、`Mlimit`），
-  宿主 libm 的 `hypot` 已被逐位元重現（`src/common/libm-hypot.ts`，在 40 萬個樣本上 0
-  不符）。252 個可用 fdp 轉譯的黃金輸入中，有 251 個
-  與原生建置完全相符；其餘一個
-  （`parallel-cluster-ldbxtried`）以
-  `T_Wd * cos(alpha)` 擺放叢集連接埠節點，而 macOS libm 的 `cos(-2.3840764867756761)` 與
-  V8 的 `Math.cos` 相差 1 ulp；fdp 的力迴圈將它放大到約 3 英寸。Apple 的
-  `cos` 無法像 `hypot` 那樣，以簡短的模型重現。
+- **fdp 可能因宿主 libm 的 `cos`/`sin` 而與原生不同。** fdp 遵循 15.0.0 之後的 Graphviz（hypot 距離斥力、`Mlimit`），並逐位元重現宿主 libm 的 `hypot`（`src/common/libm-hypot.ts`，在 40 萬個樣本上 0 不符）。叢集連接埠位置（`layout.c:getEdgeList`、`tlayout.c:initPositions`）的 `atan2` 以正確捨入計算（`src/common/libm-atan2.ts`，在 10 萬個樣本上 0 偏差），除了 macOS 本身未正確捨入的少數輸入外（約占隨機輸入的 0.4%；`windows-KW91` 與 `share-b106` 各遇到一個），都與 macOS libm 一致。連接埠擺放處的 `cos`/`sin`（`T_Wd * cos(alpha)`）不做建模（#209 的裁定），因此該處 macOS libm 與 V8 的 `Math.cos`/`Math.sin` 之間 1 ulp 的差距仍會移動版面：macOS 的 `cos(-2.3840764867756761)` 與 V8 的值相差 1 ulp，fdp 的力迴圈將它放大到約 3 英寸。黃金輸入 `parallel-cluster-ldbxtried` 以及語料列 `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `tree-doc-infosrc-plugins` 與 `tree-doc-dotguide-compound`（一個叢集的 `bb` 偏差 1.6e-14）僅因此而不同：注入 macOS 的值後即與原生一致。`graphs-b15` 與 `graphs-b51` 會先遇到這樣的呼叫，但在 16.1.2 下仍保留一處並非來自 libm 的差異。
 - **移植版所定義的原生當機。** 原生 Graphviz 在 neato 的 `mode=KK` 搭配 `model=mds` 且邊帶有 `len` 時，幾乎每次執行都以結束碼 139 結束（約 1500 次中僅 1 次存活；`mds_model` 以從 1 開始的序號索引 `GD_dist`：堆積溢位）。移植版會捨棄超出範圍的儲存格，其結果與那次存活的執行在 0.01 容差內一致。`circuit_model` 以從 1 開始的 `AGSEQ` 索引（`circuit.c:46`），因此其矩陣的第 0 列從不被寫入，無論圖是否連通，該矩陣在每個圖上都是奇異的：原生 `mode=KK` 搭配 `model=circuit` 從不產生 circuit 版面配置。行程存活時，會輸出 `Warning: graph <name> is disconnected. Hence, the circuit model` 並退回最短路徑；同一個缺陷在最後建立的節點帶有邊時會讀越列指標陣列，所以原生通常以 139 結束（在探測圖上約 4 次中有 3 次）。移植版一律走存活路徑：先輸出該警告，再使用最短路徑，無論圖是否連通。使用 `pack=true` 時，原生每次執行都當機（兩個圖上各超過 3000 次，存活 0 次）；依決定，移植版以自己的名稱（`_neato_cc0`、`_neato_cc1`、...）逐個連通分量發出警告，使用最短路徑並打包。這個組合沒有原生輸出；版面配置與同一個圖的原生 `model=shortpath` 相同。
 - **VPSC 的並列次序依循建立順序，而非堆積位址。** 原生 `IncVPSC::splitBlocks` 一邊對依堆積位址排序的 `std::set<Block*>` 插入，一邊走訪它，而 `CmpNodePos` 以位址決定位置並列，因此 `overlap=vpsc|ipsep` 與帶限制的 `mode=ipsep` 的原生輸出在位置並列時每次執行都可能不同（一個案例在 300 次執行中得到 21 種不同結果）。移植版依建立順序排列並列項，並一律走訪新區塊，因此其輸出是確定的。掃描事件的並列項依循 libc++：移植版包含其 `std::sort` 的移植，因此並列次序與原生一致。在已檢查的並列案例中，它與某次抽樣的原生執行一致。先前與 29 個抽樣的原生結果均不一致的 40 節點案例（`dir1 n40`）已得到解釋：在 332 次原生執行中，預言機的 `libvpsc.a` 給出 17 種不同輸出，而僅依建立索引排序 `Blocks` 的原生副本在 332 次中只給出 1 種輸出，移植版與它逐位元相同。在該案例中，區塊的位址順序就是全部差異；這項結論僅在 `dir1 n40` 上測得（後續事項 110）。
 

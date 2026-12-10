@@ -27,6 +27,8 @@
 - **Impact**: a correctly rounded `atan2` is a candidate exact model of Apple's on
   this sample; `sin`/`cos` would need Apple's algorithm.
 - **Confidence**: Medium (a sample, not a proof).
+- **Qualified (issue #209)**: Apple `atan2` is not correctly rounded on about 0.4% of
+  random inputs and on 132 of 12,087 port-site calls; see `.agent-notes/issue-209.md`.
 
 ## Observation: the oracle contracts two statements in fdp's port code
 - **Context**: the counterfactual left one differing trace line (`dist2`); reading

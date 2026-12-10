@@ -13,6 +13,7 @@
 
 import { InternalError } from '../../errors.js';
 import { fma } from '../../common/fma.js';
+import { libmAtan2 } from '../../common/libm-atan2.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -77,8 +78,9 @@ export function getEdgeList(n: Node, g: Graph): Erec[] {
     const m = e.head === n ? e.tail : e.head;
     const dx = m.info.pos![0]! - n.info.pos![0]!;
     const dy = m.info.pos![1]! - n.info.pos![1]!;
-    // contracted (-ffp-contract=on): fmadd of the first product
-    erecs.push({ e, alpha: Math.atan2(dy, dx), dist2: fma(dx, dx, dy * dy) });
+    // contracted (-ffp-contract=on): fmadd of the first product; libm atan2
+    // modelled correctly rounded (issue #209)
+    erecs.push({ e, alpha: libmAtan2(dy, dx), dist2: fma(dx, dx, dy * dy) });
   }
   if (erecs.length !== deg) {
     throw new InternalError(`fdp getEdgeList: ${erecs.length} edges vs deg ${deg}`);

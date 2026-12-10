@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1481,15 +1481,26 @@ eltér a natív Graphviz-től. A `v2-silent-gaps` küldetés találta meg
   egyeznek), a `pcp_rotate` (ugyanaz a bemenet ugyanazt a kimenetet adja), a pozíciók és
   a vonzó tag (bitre azonos). Példa: egy magányos háromszög `a--b; a--c; b--c`
   az alapértelmezett maggal.
-- **Az fdp eltérhet a natívtól a gazda libm `cos`/`sin` függvényei miatt.** Az fdp a
-  Graphviz 15.0.0 utáni viselkedést követi (hypot-távolságú taszítás, `Mlimit`), a gazda
-  libm `hypot` függvényét bitre pontosan reprodukálva (`src/common/libm-hypot.ts`, 0
-  eltérés 400k mintán). Az fdp-vel renderelhető 252 golden bemenetből 251
-  pontosan egyezik a natív builddel; a megmaradt egy
-  (`parallel-cluster-ldbxtried`) a klaszterportcsúcsokat a
-  `T_Wd * cos(alpha)` kifejezéssel helyezi el, és a macOS libm `cos(-2.3840764867756761)` értéke 1 ulp-ra van a
-  V8 `Math.cos` értékétől; az fdp erőciklusa ezt kb. 3 hüvelykre erősíti. Az Apple
-  `cos` függvénye nem reprodukálható rövid modellből úgy, ahogy a `hypot`.
+- **Az fdp eltérhet a natívtól a gazda libm `cos`/`sin` függvényei miatt.** Az
+  fdp a 15.0.0 utáni Graphvizt követi (taszítás hypot-távolság szerint,
+  `Mlimit`), a gazda libm `hypot` függvényét bitre pontosan reprodukálva
+  (`src/common/libm-hypot.ts`, 0 eltérés 400k mintán). Az `atan2` a
+  klaszterportok helyein (`layout.c:getEdgeList`, `tlayout.c:initPositions`)
+  helyesen kerekítve számolódik (`src/common/libm-atan2.ts`, 0 tévesztés 100k
+  mintán), ami megegyezik a macOS libm-mel, kivéve azokat a ritka bemeneteket,
+  ahol a macOS nem kerekít helyesen (a véletlen bemenetek kb. 0,4%-a; a
+  `windows-KW91` és a `share-b106` egybe beleütközik). A portok elhelyezésénél a
+  `cos`/`sin` (`T_Wd * cos(alpha)`) nincs modellezve (döntés a #209-ben), és ott
+  a macOS libm és a V8 `Math.cos`/`Math.sin` közti 1 ulp eltérés továbbra is
+  elmozdítja az elrendezést: macOS-en a `cos(-2.3840764867756761)` 1 ulp-re van
+  a V8 értékétől, és az fdp erőciklusa ezt kb. 3 hüvelykre erősíti. A
+  `parallel-cluster-ldbxtried` golden bemenet, valamint a korpusz
+  `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `tree-doc-infosrc-plugins` és `tree-doc-dotguide-compound` sorai (egy klaszter
+  `bb` értéke 1.6e-14-gyel eltolva) kizárólag emiatt térnek el: a macOS értékeit
+  beinjektálva megegyeznek a natívval. A `graphs-b15` és a `graphs-b51` előbb ér
+  el egy ilyen hívást, de 16.1.2 alatt megmarad egy nem a libm-ből eredő
+  eltérésük.
 - **Natív összeomlások, amelyeket a portolt változat definiál.** A natív Graphviz neato `mode=KK` és `model=mds` mellett, `len` értékű éllel szinte minden futtatáskor 139-es kóddal lép ki (kb. 1500 futtatásból 1 éli túl; a `mds_model` a `GD_dist` tömböt 1-alapú sorszámmal indexeli: heap-túlcsordulás). A port eldobja a tartományon kívüli cellákat, és az eredménye 0,01 pontossággal megegyezik azzal a túlélővel. A `circuit_model` az 1-alapú `AGSEQ` szerint indexel (`circuit.c:46`), ezért a mátrixának 0. sora soha nem íródik, és a mátrix minden gráfon szinguláris, összefüggőn és nem összefüggőn is: a natív `mode=KK` `model=circuit` mellett sosem ad circuit elrendezést. Ha a folyamat túléli, kiírja a következőt: `Warning: graph <name> is disconnected. Hence, the circuit model`, és a legrövidebb utakra tér vissza; ugyanez a hiba a sorutató-tömbön túl olvas, ha az utoljára létrehozott csomópontnak van éle, ezért a natív program többnyire 139-cel lép ki (a próbagráfon a futtatások kb. 3/4-ében). A port mindig a túlélő utat választja: a figyelmeztetést, majd a legrövidebb utakat, összefüggő gráfon és nem összefüggőn is. `pack=true` mellett a natív program minden futtatáskor összeomlott (két gráf mindegyikén 3000 feletti futtatásból 0 túlélő); döntés alapján a port komponensenként, saját név alatt (`_neato_cc0`, `_neato_cc1`, ...) figyelmeztet, a legrövidebb utakat használja, és csomagol. Erre a kombinációra nincs natív kimenet; az elrendezés megegyezik a natív `model=shortpath` eredményével ugyanarra a gráfra.
 - **A VPSC egyenlőségi sorrendje a létrehozás sorrendjét követi, nem a heapcímet.** A natív `IncVPSC::splitBlocks` egy heapcím szerint rendezett `std::set<Block*>` halmazt jár be, miközben elemeket szúr be, a `CmpNodePos` pedig a pozíciók egyenlőségét a cím alapján dönti el, így az `overlap=vpsc|ipsep` és a kényszerített `mode=ipsep` natív kimenete egyenlő pozíciók esetén futtatásról futtatásra változik (egy esetben 300 futtatás 21 különböző eredményt adott). A port az egyenlőségeket létrehozási sorrend szerint rendezi, és mindig meglátogatja az új blokkokat, így a kimenete determinisztikus. A pásztázóvonal-események egyenlőségei a libc++-t követik: a port tartalmazza a `std::sort` portját, így az egyenlőségi sorrend megegyezik a natívval. A vizsgált egyenlőségi eseteken megegyezik egy mintavételezett natív futtatással. A 40 csomópontos eset (`dir1 n40`), amely korábban a 29 mintavételezett natív eredmény egyikével sem egyezett, magyarázatot kapott: 332 natív futtatásban az orákulum `libvpsc.a` könyvtára 17 különböző kimenetet adott, míg egy natív másolat, amely csak a `Blocks` halmazt rendezi létrehozási index szerint, 332-ből 1 kimenetet adott, és a port ezzel bitre pontosan megegyezik. A blokkok címsorrendje ennek az esetnek a teljes különbsége; az állítás csak a `dir1 n40` esetre van mérve (110. követő elem).
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1468,15 +1468,26 @@ difiere de Graphviz nativo. Descubiertas por la misión `v2-silent-gaps`
   coinciden), `pcp_rotate` (la misma entrada da la misma salida), las posiciones y el
   término atractivo (idénticos al bit). Ejemplo: un triángulo solitario `a--b; a--c; b--c`
   con la semilla predeterminada.
-- **fdp puede diferir del nativo por el `cos`/`sin` de libm del host.** fdp sigue a
-  Graphviz posterior a 15.0.0 (repulsión por distancia hypot, `Mlimit`), con el `hypot` de la
-  libm del host reproducido bit a bit (`src/common/libm-hypot.ts`, 0
-  discrepancias en 400k muestras). 251 de las 252 entradas golden renderizables con fdp
-  coinciden exactamente con la compilación nativa; la que queda
-  (`parallel-cluster-ldbxtried`) coloca los nodos de puerto de clúster con
-  `T_Wd * cos(alpha)`, y el `cos(-2.3840764867756761)` de la libm de macOS está a 1 ulp del
-  `Math.cos` de V8; el bucle de fuerzas de fdp lo amplifica hasta unas 3 pulgadas. El `cos`
-  de Apple no es reproducible con un modelo corto como sí lo es `hypot`.
+- **fdp puede diferir del nativo por el `cos`/`sin` de libm del host.** fdp
+  sigue a Graphviz posterior a 15.0.0 (repulsión por distancia hypot, `Mlimit`),
+  con el `hypot` de la libm anfitriona reproducido bit a bit
+  (`src/common/libm-hypot.ts`, 0 discrepancias en 400k muestras). `atan2` en los
+  puntos de puerto de clúster (`layout.c:getEdgeList`,
+  `tlayout.c:initPositions`) se calcula con redondeo correcto
+  (`src/common/libm-atan2.ts`, 0 fallos en 100k muestras), lo que coincide con
+  la libm de macOS salvo en las raras entradas donde macOS no redondea
+  correctamente (cerca del 0,4 % de las entradas aleatorias; `windows-KW91` y
+  `share-b106` dan con una). `cos`/`sin` en la colocación de puertos
+  (`T_Wd * cos(alpha)`) no se modelan (decisión sobre #209), y una diferencia de
+  1 ulp allí entre la libm de macOS y `Math.cos`/`Math.sin` de V8 sigue moviendo
+  el diseño: en macOS, `cos(-2.3840764867756761)` está a 1 ulp del valor de V8,
+  y el bucle de fuerzas de fdp lo amplifica a unas 3 pulgadas. La entrada golden
+  `parallel-cluster-ldbxtried` y las filas del corpus `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `tree-doc-infosrc-plugins` y `tree-doc-dotguide-compound` (un `bb` de clúster
+  desplazado 1.6e-14) difieren solo por eso: con los valores de macOS inyectados
+  igualan al nativo. `graphs-b15` y `graphs-b51` llegan antes a una llamada así,
+  pero conservan en 16.1.2 una diferencia ajena a libm.
 - **Cuelgues nativos que el port define.** El Graphviz nativo termina con 139 en neato `mode=KK` con `model=mds` y una arista con `len` en casi todas las ejecuciones (1 superviviente de unas 1500; `mds_model` indexa `GD_dist` con un número de secuencia de base 1: desbordamiento de heap). El port descarta las celdas fuera de rango, y su resultado coincide con ese superviviente a 0,01. `circuit_model` indexa con el `AGSEQ` de base 1 (`circuit.c:46`), así que la fila 0 de su matriz nunca se escribe y la matriz es singular en todo grafo, conexo o no: el `mode=KK` nativo con `model=circuit` nunca produce un diseño circuit. Cuando el proceso sobrevive, imprime `Warning: graph <name> is disconnected. Hence, the circuit model` y recurre a caminos más cortos; el mismo error lee más allá del array de punteros de fila cuando el último nodo creado tiene una arista, por lo que el nativo suele terminar con 139 (unas 3 de cada 4 ejecuciones en el grafo de prueba). El port siempre toma el camino superviviente: la advertencia y después caminos más cortos, conexo o no. Con `pack=true` el nativo se cayó en todas las ejecuciones (0 supervivientes en más de 3000 en cada uno de dos grafos); por decisión, el port advierte por componente con su propio nombre (`_neato_cc0`, `_neato_cc1`, ...), usa caminos más cortos y empaqueta. No hay salida nativa para esa combinación; el diseño equivale al `model=shortpath` nativo para el mismo grafo.
 - **El orden de empates de VPSC sigue el orden de creación, no la dirección de heap.** El `IncVPSC::splitBlocks` nativo recorre un `std::set<Block*>` ordenado por dirección de heap mientras inserta en él, y `CmpNodePos` desempata posiciones por dirección, así que la salida nativa de `overlap=vpsc|ipsep` y de `mode=ipsep` con restricciones varía de una ejecución a otra cuando hay empates de posición (un caso dio 21 resultados distintos en 300 ejecuciones). El port ordena los empates por orden de creación y siempre visita los bloques nuevos, por lo que su salida es determinista. Los empates de eventos de barrido siguen a libc++: el port incluye un port de su `std::sort`, por lo que el orden de empates coincide con el nativo. Coincide con una ejecución nativa muestreada en los casos de empate comprobados. El caso de 40 nodos (`dir1 n40`), que antes no coincidía con ninguno de 29 resultados nativos muestreados, queda explicado: en 332 ejecuciones nativas, la `libvpsc.a` del oráculo dio 17 salidas distintas, mientras que una copia nativa que ordena solo `Blocks` por índice de creación dio 1 en 332, y el port es igual a esa salida bit a bit. El orden por dirección de los bloques es toda la diferencia en ese caso; la afirmación está medida solo en `dir1 n40` (seguimiento 110).
 

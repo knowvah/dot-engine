@@ -19,6 +19,7 @@ import type { Edge } from '../../model/edge.js';
 import type { Point } from '../../model/geom.js';
 import { srand48, drand48 } from '../../common/random.js';
 import { fma } from '../../common/fma.js';
+import { libmAtan2 } from '../../common/libm-atan2.js';
 import {
   type Bport,
   dndata,
@@ -125,7 +126,8 @@ function boundaryFromBB(bb: PinBB): Point {
   sizeBoundary(width, height);
 
   /* Construct enclosing ellipse */
-  const alpha = Math.atan2(parms.Ht, parms.Wd);
+  // libm atan2 modelled correctly rounded (issue #209); cos/sin are not
+  const alpha = libmAtan2(parms.Ht, parms.Wd);
   parms.Wd = parms.Wd / Math.cos(alpha);
   parms.Ht = parms.Ht / Math.sin(alpha);
   return ctr;

@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1479,15 +1479,25 @@ er ólík innbyggðu Graphviz. Fundið af verkefninu `v2-silent-gaps`
   passa), `pcp_rotate` (sama inntak gefur sama úttak), stöður og
   aðdráttarliðurinn (bita-eins). Dæmi: stakur þríhyrningur `a--b; a--c; b--c`
   við sjálfgefið sáðgildi.
-- **fdp getur verið ólíkt innbyggðu vegna `cos`/`sin` í libm hýsilsins.** fdp fylgir
-  Graphviz eftir 15.0.0 (fráhrinding með hypot-fjarlægð, `Mlimit`), með `hypot`
-  í libm hýsilsins endurskapað bita fyrir bita (`src/common/libm-hypot.ts`, 0
-  frávik á 400 þúsund sýnum). 251 af 252 golden-inntökum sem fdp getur teiknað
-  passa nákvæmlega við innbyggðu smíðina; hið eina sem eftir er
-  (`parallel-cluster-ldbxtried`) setur klasahafnarhnúta með
-  `T_Wd * cos(alpha)`, og `cos(-2.3840764867756761)` í libm á macOS er 1 ulp frá
-  `Math.cos` í V8; kraftalykkja fdp magnar það upp í um 3 tommur. `cos` frá Apple
-  er ekki endurskapanlegt úr stuttu líkani eins og `hypot` er.
+- **fdp getur verið ólíkt innbyggðu vegna `cos`/`sin` í libm hýsilsins.** fdp
+  fylgir Graphviz eftir 15.0.0 (fráhrinding eftir hypot-fjarlægð, `Mlimit`), þar
+  sem `hypot` í libm hýsilsins er endurgert bita fyrir bita
+  (`src/common/libm-hypot.ts`, 0 frávik á 400k sýnum). `atan2` á stöðum
+  klasahafna (`layout.c:getEdgeList`, `tlayout.c:initPositions`) er reiknað rétt
+  námundað (`src/common/libm-atan2.ts`, 0 skekkjur á 100k sýnum), sem fellur
+  saman við libm macOS nema á þeim fátíðu inntökum þar sem macOS námundar ekki
+  rétt (um 0,4% slembiinntaka; `windows-KW91` og `share-b106` rekast á eitt).
+  `cos`/`sin` við staðsetningu hafna (`T_Wd * cos(alpha)`) eru ekki líkönuð
+  (úrskurður í #209), og 1 ulp munur þar milli libm macOS og
+  `Math.cos`/`Math.sin` í V8 færir enn uppsetninguna: á macOS er
+  `cos(-2.3840764867756761)` 1 ulp frá gildi V8, og kraftalykkja fdp magnar það
+  upp í um 3 tommur. Golden-inntakið `parallel-cluster-ldbxtried` og
+  safnlínurnar `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
+  `share-ldbxtried`, `tree-doc-infosrc-plugins` og `tree-doc-dotguide-compound`
+  (eitt `bb` klasa hliðrað um 1.6e-14) víkja frá af þeirri ástæðu einni: með
+  gildum macOS sprautuðum inn jafngilda þær innbyggðu. `graphs-b15` og
+  `graphs-b51` ná fyrst slíku kalli en halda undir 16.1.2 mun sem kemur ekki frá
+  libm.
 - **Innbyggð hrun sem yfirfærslan skilgreinir.** Innbyggða Graphviz lýkur með 139 í neato `mode=KK` með `model=mds` og legg með `len` í næstum hverri keyrslu (1 lifði af um 1500; `mds_model` vísar í `GD_dist` með raðnúmeri sem byrjar á 1: yfirflæði á hrúgu). Gáttin sleppir hólfum utan marka og niðurstaða hennar samsvarar þeirri keyrslu innan 0,01. `circuit_model` vísar með `AGSEQ` sem byrjar á 1 (`circuit.c:46`), svo lína 0 í fylki þess er aldrei skrifuð og fylkið er sérstætt fyrir hvert netrit, samhangandi eða ekki: innbyggt `mode=KK` með `model=circuit` skilar aldrei circuit-uppsetningu. Þegar ferlið lifir af skrifar það `Warning: graph <name> is disconnected. Hence, the circuit model` og fellur aftur á stystu leiðir; sama villa les út fyrir línubendafylkið þegar síðast búni hnúturinn hefur legg, svo innbyggða útgáfan lýkur oftast með 139 (um 3 keyrslur af 4 á prófunarnetritinu). Gáttin tekur alltaf leiðina sem lifir af: viðvörunina og síðan stystu leiðir, samhangandi netrit eða ekki. Með `pack=true` hrundi innbyggða útgáfan í hverri keyrslu (0 lifðu af úr yfir 3000 á hvoru tveggja netritanna); samkvæmt ákvörðun varar gáttin við fyrir hvern hluta undir eigin nafni (`_neato_cc0`, `_neato_cc1`, ...), notar stystu leiðir og pakkar. Ekkert innbyggt úttak er til fyrir þá samsetningu; uppsetningin jafngildir innbyggðu `model=shortpath` fyrir sama netrit.
 - **Jafntefli í VPSC fylgja sköpunarröð, ekki hrúguvistfangi.** Innbyggða `IncVPSC::splitBlocks` gengur í gegnum `std::set<Block*>` sem er raðað eftir hrúguvistfangi á meðan það setur inn í það, og `CmpNodePos` sker úr um jafnar staðsetningar eftir vistfangi, svo innbyggt úttak fyrir `overlap=vpsc|ipsep` og takmarkað `mode=ipsep` er breytilegt milli keyrslna þegar staðsetningar eru jafnar (eitt tilvik gaf 21 mismunandi niðurstöðu í 300 keyrslum). Gáttin raðar jafnteflum eftir sköpunarröð og heimsækir alltaf nýja kubba, svo úttak hennar er ákvarðandi. Jafntefli sópunarviðburða fylgja libc++: gáttin inniheldur gátt á `std::sort` þess, svo jafnteflisröðin samsvarar innbyggðu. Hún jafngildir sýnatekinni innbyggðri keyrslu í jafnteflistilvikunum sem voru athuguð. Tilvikið með 40 hnútum (`dir1 n40`), sem áður samsvaraði engri af 29 sýnatekinni innbyggðum niðurstöðum, er skýrt: í 332 innbyggðum keyrslum gaf `libvpsc.a` véfréttarinnar 17 mismunandi úttök, en innbyggt afrit sem raðar aðeins `Blocks` eftir sköpunarvísi gaf 1 í 332, og gáttin er bita fyrir bita eins og það. Vistfangaröð kubba er allur munurinn í því tilviki; fullyrðingin er mæld aðeins á `dir1 n40` (eftirfylgni 110).
 

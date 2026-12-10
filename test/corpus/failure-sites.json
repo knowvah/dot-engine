@@ -5316,6 +5316,19 @@
       "note": ""
     },
     {
+      "id": "port#src/common/libm-atan2.ts#checkZivPrecision#1",
+      "c": null,
+      "port": {
+        "file": "src/common/libm-atan2.ts",
+        "symbol": "checkZivPrecision",
+        "behaviour": "throws-internal"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
       "id": "port#src/common/multicolor.ts#parseSegs#1",
       "c": null,
       "port": {

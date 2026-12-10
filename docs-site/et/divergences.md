@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1433,14 +1433,24 @@ erineb natiivsest Graphvizist. Leitud missiooniga `v2-silent-gaps`
   tõmbeliige (bitiliselt identsed). Näide: üksik kolmnurk `a--b; a--c; b--c`
   vaikimisi seemnega.
 - **fdp võib natiivsest erineda hosti libm `cos`/`sin` kaudu.** fdp järgib
-  Graphvizi pärast 15.0.0 (hypot-kauguse tõuge, `Mlimit`), hosti
-  libm-i `hypot` reprodutseeritud bitthaaval (`src/common/libm-hypot.ts`, 0
-  mittevastavust 400k valimil). 251 252-st fdp-ga renderdatavast golden-sisendist
-  ühtib natiivse ehitusega täpselt; ülejäänu
-  (`parallel-cluster-ldbxtried`) paigutab klastri pordisõlmed
-  `T_Wd * cos(alpha)` abil, ja macOS-i libm `cos(-2.3840764867756761)` on 1 ulp
-  V8 `Math.cos`-ist; fdp jõutsükkel võimendab selle umbes 3 tollini. Apple'i
-  `cos` ei ole lühikesest mudelist reprodutseeritav nii nagu `hypot`.
+  Graphvizi pärast versiooni 15.0.0 (tõukumine hypot-kauguse järgi, `Mlimit`),
+  kusjuures hosti libm-i `hypot` on bitt-biti haaval taasesitatud
+  (`src/common/libm-hypot.ts`, 0 erinevust 400k valimil). `atan2` klastri
+  pordikohtades (`layout.c:getEdgeList`, `tlayout.c:initPositions`) arvutatakse
+  korrektselt ümardatuna (`src/common/libm-atan2.ts`, 0 möödalasku 100k
+  valimil), mis ühtib macOS-i libm-iga, välja arvatud harvadel sisenditel, kus
+  macOS ei ümarda korrektselt (umbes 0,4% juhuslikest sisenditest;
+  `windows-KW91` ja `share-b106` satuvad ühele). Pordipaigutuse `cos`/`sin`
+  (`T_Wd * cos(alpha)`) ei modelleerita (otsus #209 kohta) ning seal nihutab
+  macOS-i libm-i ja V8 `Math.cos`/`Math.sin` vaheline 1 ulp-i erinevus endiselt
+  paigutust: macOS-is on `cos(-2.3840764867756761)` V8 väärtusest 1 ulp kaugusel
+  ja fdp jõutsükkel võimendab selle umbes 3 tollini. Golden-sisend
+  `parallel-cluster-ldbxtried` ning korpuse read `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `tree-doc-infosrc-plugins` ja `tree-doc-dotguide-compound` (ühe klastri `bb`
+  nihkes 1.6e-14) erinevad ainult sel põhjusel: macOS-i väärtustega asendatuna
+  võrduvad need natiivsega. `graphs-b15` ja `graphs-b51` jõuavad esmalt sellise
+  kutseni, kuid neisse jääb 16.1.2 all libm-ist sõltumatu erinevus.
 - **Natiivsed krahhid, mille port määratleb.** Natiivne Graphviz lõpetab neato `mode=KK` korral koos `model=mds` ja `len`-iga servaga peaaegu igal käivitusel koodiga 139 (1 ellujääja umbes 1500-st; `mds_model` indekseerib `GD_dist` 1-põhise järjenumbriga: kuhja ületäitumine). Port jätab vahemikust väljas olevad lahtrid ära ja tema tulemus ühtib selle ellujääjaga täpsusega 0,01. `circuit_model` indekseerib 1-põhise `AGSEQ` järgi (`circuit.c:46`), seega maatriksi rida 0 ei kirjutata kunagi ja maatriks on singulaarne igal graafil, sidusal või mitte: natiivne `mode=KK` koos `model=circuit` ei anna kunagi circuit-paigutust. Kui protsess jääb ellu, trükib see `Warning: graph <name> is disconnected. Hence, the circuit model` ja langeb tagasi lühimatele teedele; sama viga loeb ridade viitade massiivist kaugemale, kui viimati loodud sõlmel on serv, mistõttu natiivne lõpetab tavaliselt koodiga 139 (umbes 3 käivitust 4-st proovigraafil). Port valib alati ellujäämistee: hoiatus, seejärel lühimad teed, sidusal graafil või mitte. Valikuga `pack=true` jooksis natiivne iga kord kokku (0 ellujääjat üle 3000 käivituse kummalgi kahest graafist); otsuse kohaselt hoiatab port komponendi kaupa oma nime all (`_neato_cc0`, `_neato_cc1`, ...), kasutab lühimaid teid ja pakib. Selle kombinatsiooni jaoks natiivset väljundit ei ole; paigutus võrdub natiivse `model=shortpath` tulemusega sama graafi puhul.
 - **VPSC viigijärjestus järgib loomisjärjestust, mitte kuhja aadressi.** Natiivne `IncVPSC::splitBlocks` käib läbi kuhja aadressi järgi järjestatud `std::set<Block*>`, lisades samal ajal sellesse elemente, ja `CmpNodePos` lahendab asukohaviigid aadressi järgi, mistõttu natiivne väljund valikute `overlap=vpsc|ipsep` ja piiratud `mode=ipsep` korral muutub võrdsete asukohtade puhul käivituselt käivitusele (üks juhtum andis 300 käivitusel 21 erinevat tulemust). Port järjestab viigid loomisjärjestuse järgi ja külastab alati uusi blokke, mistõttu tema väljund on deterministlik. Pühkimissündmuste viigid järgivad libc++-i: port sisaldab selle `std::sort`-i porti, mistõttu viigijärjestus ühtib natiivsega. See ühtib valimi natiivse käivitusega kontrollitud viigijuhtudel. 40 sõlmega juhtum (`dir1 n40`), mis varem ei ühtinud ühegi 29 valimi natiivse tulemusega, on selgitatud: 332 natiivsel käivitusel andis oraakli `libvpsc.a` 17 erinevat väljundit, samas kui natiivne koopia, mis järjestab ainult `Blocks` loomisindeksi järgi, andis 332-st 1 ja port on sellega bitthaaval võrdne. Plokkide aadressijärjestus on selle juhtumi kogu erinevus; väide on mõõdetud ainult juhtumil `dir1 n40` (järeltöö 110).
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1458,15 +1458,26 @@ różni się od natywnego Graphviz. Znalezione przez misję `v2-silent-gaps`
   się zgadzają), `pcp_rotate` (to samo wejście daje to samo wyjście), pozycje i
   człon przyciągający (identyczne bitowo). Przykład: samotny trójkąt `a--b; a--c; b--c`
   przy domyślnym ziarnie.
-- **fdp może różnić się od natywnego przez `cos`/`sin` z libm hosta.** fdp podąża za
-  Graphviz po wersji 15.0.0 (odpychanie z odległością hypot, `Mlimit`), z
-  `hypot` z libm hosta odtworzonym bit w bit (`src/common/libm-hypot.ts`, 0
-  niezgodności na 400k próbek). 251 z 252 wejść golden renderowalnych przez fdp
-  zgadza się z kompilacją natywną dokładnie; pozostałe jedno
-  (`parallel-cluster-ldbxtried`) umieszcza węzły portów klastra przez
-  `T_Wd * cos(alpha)`, a `cos(-2.3840764867756761)` z libm macOS jest o 1 ulp od
-  `Math.cos` z V8; pętla sił fdp wzmacnia to do około 3 cali. `cos` Apple
-  nie daje się odtworzyć z krótkiego modelu tak jak `hypot`.
+- **fdp może różnić się od natywnego przez `cos`/`sin` z libm hosta.** fdp
+  podąża za Graphviz po wersji 15.0.0 (odpychanie według odległości hypot,
+  `Mlimit`), a `hypot` z libm hosta jest odtworzony bit w bit
+  (`src/common/libm-hypot.ts`, 0 niezgodności na 400k próbek). `atan2` w
+  miejscach portów klastrów (`layout.c:getEdgeList`, `tlayout.c:initPositions`)
+  jest liczony z poprawnym zaokrągleniem (`src/common/libm-atan2.ts`, 0 chybień
+  na 100k próbek), co zgadza się z libm macOS poza rzadkimi wejściami, na
+  których macOS nie zaokrągla poprawnie (około 0,4% losowych wejść;
+  `windows-KW91` i `share-b106` trafiają na jedno). `cos`/`sin` przy
+  rozmieszczaniu portów (`T_Wd * cos(alpha)`) nie są modelowane (rozstrzygnięcie
+  w #209), a różnica 1 ulp między libm macOS a `Math.cos`/`Math.sin` w V8 nadal
+  przesuwa tam układ: w macOS `cos(-2.3840764867756761)` jest o 1 ulp od
+  wartości V8, a pętla sił fdp wzmacnia to do około 3 cali. Wejście golden
+  `parallel-cluster-ldbxtried` oraz wiersze korpusu `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `tree-doc-infosrc-plugins` i `tree-doc-dotguide-compound` (jeden `bb` klastra
+  przesunięty o 1.6e-14) różnią się wyłącznie z tego powodu: po wstrzyknięciu
+  wartości z macOS są równe natywnemu. `graphs-b15` i `graphs-b51` najpierw
+  trafiają na takie wywołanie, ale pod 16.1.2 zachowują różnicę niepochodzącą z
+  libm.
 - **Awarie natywne, które port definiuje.** Natywny Graphviz kończy działanie kodem 139 w neato `mode=KK` z `model=mds` i krawędzią z `len` w niemal każdym uruchomieniu (1 ocalały na około 1500; `mds_model` indeksuje `GD_dist` numerem sekwencyjnym liczonym od 1: przepełnienie sterty). Port odrzuca komórki spoza zakresu, a jego wynik zgadza się z tym ocalałym z dokładnością 0,01. `circuit_model` indeksuje `AGSEQ` liczonym od 1 (`circuit.c:46`), więc wiersz 0 jego macierzy nigdy nie jest zapisywany, a macierz jest osobliwa dla każdego grafu, spójnego i niespójnego: natywny `mode=KK` z `model=circuit` nigdy nie tworzy układu circuit. Gdy proces przeżyje, wypisuje `Warning: graph <name> is disconnected. Hence, the circuit model` i wraca do najkrótszych ścieżek; ten sam błąd czyta poza tablicą wskaźników wierszy, gdy ostatnio utworzony węzeł ma krawędź, więc natywny program zwykle kończy się kodem 139 (około 3 uruchomień na 4 na grafie próbnym). Port zawsze wybiera ścieżkę ocalałego: ostrzeżenie, potem najkrótsze ścieżki, dla grafu spójnego i niespójnego. Z `pack=true` natywny program zawiesił się w każdym uruchomieniu (0 ocalałych na ponad 3000 dla każdego z dwóch grafów); decyzją port ostrzega dla każdej składowej pod własną nazwą (`_neato_cc0`, `_neato_cc1`, ...), używa najkrótszych ścieżek i pakuje. Dla tej kombinacji nie ma natywnego wyniku; układ jest równy natywnemu `model=shortpath` dla tego samego grafu.
 - **Kolejność remisów w VPSC wynika z kolejności utworzenia, nie z adresu sterty.** Natywny `IncVPSC::splitBlocks` przegląda `std::set<Block*>` uporządkowany według adresu sterty, wstawiając do niego elementy, a `CmpNodePos` rozstrzyga remisy pozycji adresem, więc natywny wynik dla `overlap=vpsc|ipsep` i ograniczonego `mode=ipsep` zmienia się między uruchomieniami przy równych pozycjach (jeden przypadek dał 21 różnych wyników w 300 uruchomieniach). Port porządkuje remisy według kolejności utworzenia i zawsze odwiedza nowe bloki, więc jego wynik jest deterministyczny. Remisy zdarzeń przemiatania wynikają z libc++: port zawiera port jego `std::sort`, więc kolejność remisów jest zgodna z natywną. W sprawdzonych przypadkach remisów jest równy próbkowanemu uruchomieniu natywnemu. Przypadek z 40 węzłami (`dir1 n40`), który wcześniej nie zgadzał się z żadnym z 29 próbkowanych wyników natywnych, został wyjaśniony: w 332 uruchomieniach natywnych `libvpsc.a` wyroczni dała 17 różnych wyników, a natywna kopia porządkująca tylko `Blocks` według indeksu utworzenia dała 1 w 332, i port jest z nią równy co do bitu. Kolejność adresów bloków to cała różnica w tym przypadku; twierdzenie jest zmierzone tylko na `dir1 n40` (zadanie następcze 110).
 

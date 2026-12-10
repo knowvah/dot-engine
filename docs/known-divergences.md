@@ -1738,12 +1738,22 @@ differs from native Graphviz. Found by the `v2-silent-gaps` mission
 - **fdp can differ from native through host libm `cos`/`sin`.** fdp follows
   Graphviz after 15.0.0 (hypot-distance repulsion, `Mlimit`), with the host
   libm's `hypot` reproduced bit-for-bit (`src/common/libm-hypot.ts`, 0
-  mismatches on 400k samples). 251 of the 252 fdp-renderable golden inputs
-  match the native build exactly; the remaining one
-  (`parallel-cluster-ldbxtried`) places cluster port nodes with
-  `T_Wd * cos(alpha)`, and macOS libm `cos(-2.3840764867756761)` is 1 ulp from
-  V8's `Math.cos`; fdp's force loop amplifies that to about 3 in. Apple's
-  `cos` is not reproducible from a short model the way `hypot` is.
+  mismatches on 400k samples). `atan2` at the cluster-port sites
+  (`layout.c:getEdgeList`, `tlayout.c:initPositions`) is computed correctly
+  rounded (`src/common/libm-atan2.ts`, 0 misses on 100k samples), which
+  matches macOS libm except on the rare inputs where macOS is not correctly
+  rounded (about 0.4% of random inputs; `windows-KW91` and `share-b106` meet
+  one). `cos`/`sin` at the port placement (`T_Wd * cos(alpha)`) are not
+  modelled (ruling on #209), and a 1-ulp gap there between macOS libm and
+  V8's `Math.cos`/`Math.sin` still moves the layout: macOS
+  `cos(-2.3840764867756761)` is 1 ulp from V8's, and fdp's force loop
+  amplifies that to about 3 in. The golden `parallel-cluster-ldbxtried`, the
+  corpus rows `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
+  `share-ldbxtried`, `tree-doc-infosrc-plugins` and
+  `tree-doc-dotguide-compound` (one cluster `bb` off by 1.6e-14) differ for
+  that reason alone: with macOS's values injected they equal native.
+  `graphs-b15` and `graphs-b51` reach such a call first but keep a non-libm
+  difference on 16.1.2.
 - **Native crashes the port defines.** Native Graphviz exits 139 on neato
   `mode=KK` with `model=mds` and an edge `len` in nearly every run (1 survivor
   in about 1500; `mds_model` indexes `GD_dist` by a 1-based sequence number:
