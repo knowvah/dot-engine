@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1159,6 +1159,14 @@ plain と stderr は一致）、`accepted-divergences-engines.json` と
 | `2475_1` | 16,304,905 | 8.41 GB, 1,412 s | `JavaScript heap out of memory` | 10.15 GB, 4,197 s, `conformant` |
 
 証拠：[issue #145](https://github.com/knowvah/dot-engine/issues/145)。
+
+### A15. svg の `fill=` と `stroke=` でエスケープされる色文字列 {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**影響を受けるもの：** 最初の項目が既知の色名で、後続の項目に `"`、`&`、`<`、`>` を含む色リストを、点ノードの塗りつぶしまたは矢印の塗りつぶしで svg に出力する場合。例：`fillcolor="red:\" onclick=\"x"`。
+
+**何が異なるか。** svg では、既知の色名はリスト文字列全体を保持し、ネイティブはそれを属性にそのまま書き出します（`svg_print_paint`、`plugin/core/gvrender_core_svg.c:126`）。そのため `"` が属性を終わらせ、`onclick="x"` が独立した属性になります：`<ellipse fill="red:" onclick="x" …>`。ポートは文字列を XML エスケープします：`<ellipse fill="red:&quot; onclick=&quot;x" …>`。テキストの塗りつぶし（`svg_textspan`）も同じようにエスケープされます。これら 4 文字を含まない色文字列は、ネイティブと同じくバイト単位でそのまま書き出されます。
+
+**受け入れる理由。** これはセキュリティ修正で、持ち込んだ upstream の修正だけがポートの挙動を変えてよいとする ADR-0003 の規則の代わりに、メンテナーの裁定（#319、2026-12-11）で行いました。ネイティブの出力では、信頼できない DOT がイベントハンドラーなどの属性を SVG に追加できてしまいます。upstream の issue：https://gitlab.com/sseely/graphviz/-/work_items/20。`src/render/svg-color-sink.test.ts` は、プローブ `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` についてエスケープ後の出力を固定します。
 
 ---
 

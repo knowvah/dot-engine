@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1353,6 +1353,14 @@ obsoleta. Evidenza:
 | `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
 
 Evidenza: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Stringhe di colore con escape in `fill=` e `stroke=` di svg {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Interessato:** Output svg per un elenco di colori il cui primo elemento è un nome di colore noto e i cui elementi successivi contengono `"`, `&`, `<` o `>`, sul riempimento di un nodo punto o sul riempimento di una punta di freccia, per esempio `fillcolor="red:\" onclick=\"x"`.
+
+**Che cosa differisce.** Per svg, un nome di colore noto mantiene l’intera stringa dell’elenco e il nativo la scrive grezza nell’attributo (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), per cui `"` chiude l’attributo e `onclick="x"` diventa un attributo a sé: `<ellipse fill="red:" onclick="x" …>`. Il port esegue l’escape XML della stringa: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Il riempimento del testo (`svg_textspan`) subisce lo stesso escape. Una stringa di colore senza quei quattro caratteri viene scritta byte per byte come la scrive il nativo.
+
+**Perché è accettato.** È una correzione di sicurezza, presa per decisione del maintainer (#319, 2026-12-11) al posto della regola di ADR-0003 per cui solo una correzione upstream portata può cambiare il comportamento del port: l’output del nativo consente a DOT non attendibile di aggiungere attributi, come gestori di eventi, all’SVG. Issue upstream: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fissa l’output con escape per la sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

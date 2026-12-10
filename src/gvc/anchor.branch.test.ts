@@ -32,6 +32,7 @@ import {
   resolveObjAnchor, openAnchorWith, beginAnchorIf,
   computeNodeUrlMap, computeEdgeSplineMaps, type MapCtx,
 } from './anchor.js';
+import { resolveNodeMapData } from './node-map-data.js';
 
 const measurer: TextMeasurer = { measure: () => ({ w: 0, h: 0 }) };
 
@@ -44,7 +45,7 @@ const measurer: TextMeasurer = { measure: () => ({ w: 0, h: 0 }) };
 function unitCtx(overrides: Partial<MapCtx> = {}): MapCtx {
   return {
     pageBox: { ll: { x: 0, y: 0 }, ur: { x: 144, y: 72 } },
-    translation: { x: 0, y: -72 }, scale: { x: 1, y: -1 }, mapPolygon: true,
+    translation: { x: 0, y: -72 }, scale: { x: 1, y: -1 }, mapPolygon: true, rotation: 0,
     ...overrides,
   };
 }
@@ -61,6 +62,13 @@ function hotNode(overrides: {
   n.info.rw = overrides.rw ?? 10;
   n.info.ht = overrides.ht ?? 10;
   return n;
+}
+
+/** The node's obj after renderNode's initObjMapData (url from href). */
+function mappedObj(n: Node): ReturnType<typeof createObjState> {
+  const obj = createObjState();
+  resolveNodeMapData(n, 'node1', obj);
+  return obj;
 }
 
 /** Minimal PolygonT — only the fields anchor.ts's shape dispatch reads. */
@@ -202,7 +210,7 @@ describe('computeNodeUrlMap — regular polygon (circle)', () => {
       regular: true, sides: 1, peripheries: 1,
       vertices: [{ x: 0, y: 0 }, { x: 20, y: 15 }],
     });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapShape).toBe(MapShape.Circle);
     // pts = [coord, coord+ur] = [(50,50),(70,65)] -> y flips as 72-y
@@ -218,7 +226,7 @@ describe('computeNodeUrlMap — non-regular ellipse (pEllipse sampling)', () => 
       regular: false, sides: 0, peripheries: 1,
       vertices: [{ x: 0, y: 0 }, { x: 30, y: 20 }],
     });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapShape).toBe(MapShape.Polygon);
     expect(obj.urlMapPts).toHaveLength(6);
@@ -235,7 +243,7 @@ describe('computeNodeUrlMap — samplepoints clamping', () => {
       regular: false, sides: 0, peripheries: 1,
       vertices: [{ x: 0, y: 0 }, { x: 10, y: 10 }],
     });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapPts).toHaveLength(20);
   });
@@ -247,7 +255,7 @@ describe('computeNodeUrlMap — samplepoints clamping', () => {
       regular: false, sides: 0, peripheries: 1,
       vertices: [{ x: 0, y: 0 }, { x: 10, y: 10 }],
     });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapPts).toHaveLength(20);
   });
@@ -259,7 +267,7 @@ describe('computeNodeUrlMap — no-periphery unfilled node maps to a text-bbox r
     // isRectPoly(poly) is true (sides=4, axis-aligned, no distortion/skew),
     // but peripheries===0 && !filled forces isRect=false so nodePolyMap runs.
     n.info.shape_info = poly({ peripheries: 0, sides: 4 });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapShape).toBe(MapShape.Rectangle);
     // nodePolyMap's rect uses info.lw on BOTH sides (not rw): (40-10,30-4)..(40+10,30+4)
@@ -274,7 +282,7 @@ describe('computeNodeUrlMap — peripheries=0 but filled skips the bbox branch',
     n.attrs.set('samplepoints', '4');
     const vertices: Point[] = Array.from({ length: 8 }, (_, i) => ({ x: i, y: i }));
     n.info.shape_info = poly({ peripheries: 0, sides: 8, vertices });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapShape).toBe(MapShape.Polygon);
     // delta = trunc(8/4) = 2 -> vertices[0,2,4,6], y flips as 72-y
@@ -289,7 +297,7 @@ describe('computeNodeUrlMap — general n-gon, sides < samplepoints', () => {
     const n = hotNode({ coord: { x: 0, y: 0 } });
     const vertices: Point[] = [{ x: 0, y: 0 }, { x: 1, y: 1 }, { x: 2, y: 2 }];
     n.info.shape_info = poly({ peripheries: 1, sides: 3, vertices });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapShape).toBe(MapShape.Polygon);
     expect(obj.urlMapPts).toEqual([
@@ -302,7 +310,7 @@ describe('computeNodeUrlMap — general n-gon, sides < samplepoints', () => {
     // offset = (peripheries-1)*sides = (3-1)*3 = 6 -> reads vertices[6..8]
     const vertices: Point[] = Array.from({ length: 9 }, (_, i) => ({ x: i, y: i }));
     n.info.shape_info = poly({ peripheries: 3, sides: 3, vertices });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapPts).toEqual([
       { x: 6, y: 66 }, { x: 7, y: 65 }, { x: 8, y: 64 },
@@ -317,7 +325,7 @@ describe('computeNodeUrlMap — isRect true skips nodePolyMap entirely', () => {
       peripheries: 1, sides: 4, orientation: 0, distortion: 0, skew: 0,
       vertices: [{ x: 0, y: 0 }, { x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 3 }],
     });
-    const obj = createObjState();
+    const obj = mappedObj(n);
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapShape).toBe(MapShape.Rectangle);
     // Asymmetric lw(10)/rw(25) proves this is computeNodeUrlMap's own bbox

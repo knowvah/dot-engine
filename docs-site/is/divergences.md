@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1262,6 +1262,14 @@ og `registry-staleness.test.ts` myndi merkja færsluna sem úrelta. Sönnunargö
 | `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
 
 Sönnunargögn: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Litastrengir escape-aðir í svg `fill=` og `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Fyrir áhrifum:** svg-úttak fyrir litalista þar sem fyrsta stak er þekkt litaheiti og síðari stök innihalda `"`, `&`, `<` eða `>`, á fyllingu punktahnúts eða fyllingu örvaroddar, til dæmis `fillcolor="red:\" onclick=\"x"`.
+
+**Hvað er ólíkt.** Fyrir svg heldur þekkt litaheiti öllum listastrengnum og upprunalega útgáfan skrifar hann óunninn í eigindina (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), svo `"` lýkur eigindinni og `onclick="x"` verður sjálfstæð eigind: `<ellipse fill="red:" onclick="x" …>`. Gáttin XML-escape-ar strenginn: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Textafylling (`svg_textspan`) er escape-uð á sama hátt. Litastrengur án þessara fjögurra stafa er skrifaður bæti fyrir bæti eins og upprunalega útgáfan skrifar hann.
+
+**Hvers vegna samþykkt.** Þetta er öryggisleiðrétting, gerð með úrskurði umsjónarmanns (#319, 2026-12-11) í stað reglu ADR-0003 um að aðeins flutt upstream-leiðrétting megi breyta hegðun gáttarinnar: úttak upprunalegu útgáfunnar leyfir ótraustu DOT að bæta eigindum, svo sem atburðameðhöndlurum, við SVG. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` festir escape-aða úttakið fyrir könnunina `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

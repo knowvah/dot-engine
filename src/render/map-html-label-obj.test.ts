@@ -18,10 +18,9 @@
 // fdp, captured 2026-11-17 by harness/rowcheck.mjs (NATIVE_DIR). They are not
 // inlined because the area lines run past 100 columns.
 //
-// One probe is compared on the lines this change owns only:
-//   edge     without the cell areas of an HTML edge label (`edge1_0`,
-//            `edge2_1`), which the map renderer does not write yet (#252).
-// The `cluster` probe was compared without line order until #179 moved the
+// The `edge` probe was compared without the cell areas of its HTML edge
+// labels until #252 (issue #319) routed edge labels through the map renderer;
+// it is byte-equal now. The `cluster` probe was compared without line order until #179 moved the
 // cluster's area after its label's cell areas; it is byte-equal now.
 // @see lib/common/htmltable.c:emit_html_label
 // @see lib/common/htmltable.c:allocObj
@@ -52,11 +51,8 @@ const FORMATS = ['cmapx', 'cmapx-np'] as const;
  * graph area of a root URL or tooltip and the node hot spot. */
 const EQUAL_PROBES = [
   'repro', 'tblhref', 'nested', 'paint', 'cluster',
-  'rooturl', 'roottip', 'node', 'text',
+  'rooturl', 'roottip', 'node', 'text', 'edge',
 ] as const;
-
-/** The cell area of an HTML edge label, native's `edge<n>_<k>` (#252). */
-const EDGE_CELL_AREA = / id="edge\d+_\d+" /;
 
 /** The area of the root graph itself: the bare root id, no `_<n>` suffix. */
 const GRAPH_AREA = / id="graph0" /;
@@ -84,17 +80,6 @@ describe('an html label emits in its own obj state, as allocObj/freeObj do', () 
           expect(portOf(probe, engine, fmt)).toBe(nativeOf(probe, engine, fmt));
         });
       }
-    }
-  }
-
-  for (const engine of ENGINES) {
-    for (const fmt of FORMATS) {
-      it(`edge -K${engine} -T${fmt} equals native outside the #252 lines`, () => {
-        const native = nativeOf('edge', engine, fmt).split('\n');
-        const owned = native.filter((l) => !EDGE_CELL_AREA.test(l));
-        expect(native.length - owned.length).toBe(2);
-        expect(portOf('edge', engine, fmt).split('\n')).toEqual(owned);
-      });
     }
   }
 });

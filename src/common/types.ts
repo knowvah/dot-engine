@@ -293,7 +293,10 @@ export interface ShapeFunctions {
         kptr: number[],
       ) => number)
     | null;
-  /** Emits graphics code for node. @see lib/common/types.h:shape_functions.codefn */
+  /** Emits graphics code for node. Precondition: renderNode pushed the node's
+   * obj and resolved its map data (initObjMapData: url, tooltip, target, id)
+   * into job.obj; the doMap anchor reads them from there.
+   * @see lib/common/types.h:shape_functions.codefn ; lib/common/emit.c:emit_begin_node */
   codefn: ((job: unknown, n: unknown) => void) | null;
 }
 

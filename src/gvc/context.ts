@@ -21,6 +21,7 @@ import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
 import type { Point, Box } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
+import type { TextlabelT } from '../common/types.js';
 import type { TextMeasurer } from '../common/textmeasure.js';
 import type { DebugOptions } from '../debug.js';
 import type { ImageSizer } from '../common/htmltable-types.js';
@@ -74,6 +75,13 @@ export interface RendererPlugin {
    */
   readonly defaultPad?: number;
 
+  /**
+   * Lifecycle (emit_graph): renderGraph pushes the root obj and resolves its
+   * map data (url, tooltip, target, id) before beginGraph; then per layer
+   * beginPage..endPage (the map device writes its header and root area
+   * there). Each node, edge and cluster obj is resolved before its begin hook.
+   * @see lib/common/emit.c:emit_graph ; emit_begin_graph ; emit_page
+   */
   beginGraph(g: Graph, job: RenderJob): void;
   endGraph(g: Graph, job: RenderJob): void;
   /** Per-layer group (only called when numLayers > 1). @see svg_begin_layer */
@@ -89,6 +97,9 @@ export interface RendererPlugin {
   beginNode(n: Node, job: RenderJob): void;
   endNode(n: Node, job: RenderJob): void;
   beginEdge(e: Edge, job: RenderJob): void;
+  /** Must call renderEdgeLabels (src/gvc/edge-labels.ts): C's emit_end_edge
+   * emits the edge's labels for every renderer, and the html-cell anchor id
+   * counter advances there. @see lib/common/emit.c:emit_end_edge */
   endEdge(e: Edge, job: RenderJob): void;
   textspan(pos: Point, span: TextSpan, job: RenderJob): void;
   ellipse(center: Point, rx: number, ry: number, filled: boolean, job: RenderJob): void;
@@ -99,7 +110,10 @@ export interface RendererPlugin {
    *  label fontcolor — NOT the edge's style. @see lib/common/emit.c:emit_attachment */
   attachmentPolyline?(pts: Point[], pencolor: string, job: RenderJob): void;
   comment?(text: string, job: RenderJob): void;
+  /** Called as `renderer.beginAnchor?.(…)`: a missing method is C's NULL engine slot.
+   * @see lib/gvc/gvrender.c:gvrender_begin_anchor */
   beginAnchor?(href: string, tooltip: string, target: string, id: string, job: RenderJob): void;
+  /** @see lib/gvc/gvrender.c:gvrender_end_anchor (same dispatch) */
   endAnchor?(job: RenderJob): void;
   /**
    * Set the pending hot-spot rectangle (graph-coordinate box) for the anchor
@@ -108,6 +122,13 @@ export interface RendererPlugin {
    * renderers no-op. @see lib/common/emit.c:640 emit_map_rect
    */
   emitMapRect?(box: Box, job: RenderJob): void;
+  /**
+   * Set the pending hot spot to a placed label's rectangle (pos ± dimen/2)
+   * before an edge label's anchor opens, mirroring C's `map_label`. The map
+   * renderer records it as `obj.urlMapPts`; other renderers no-op.
+   * @see lib/common/emit.c:map_label
+   */
+  mapLabel?(lab: TextlabelT, job: RenderJob): void;
   beginLabel?(type: LabelType, job: RenderJob): void;
   endLabel?(job: RenderJob): void;
   beginCluster?(sg: Graph, job: RenderJob): void;

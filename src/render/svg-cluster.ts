@@ -6,15 +6,15 @@
  */
 
 import type { Graph } from '../model/graph.js';
-import type { RenderJob } from '../gvc/job.js';
+import { objIdOr, type RenderJob } from '../gvc/job.js';
 import { escapeXmlTitle } from './svg-helpers.js';
 import { svgClusterId, svgClusterClass } from './svg-id.js';
 
 export function svgBeginCluster(sg: Graph, job: RenderJob): void {
-  // Id from getObjId (layer prefix / DOT `id` attr / gid prefix / clust<seq>);
+  // Id = obj->id: getObjId's text \-substituted by initMapData (issue #249);
   // no per-object suffix for graph/cluster ids. DOT `class` is appended.
   // @see lib/common/emit.c:getObjId; plugin/core/gvrender_core_svg.c:svg_print_id_class
-  job.write('<g id="' + escapeXmlTitle(svgClusterId(sg, job))
+  job.write('<g id="' + escapeXmlTitle(objIdOr(job, () => svgClusterId(sg, job)))
     + '" ' + svgClusterClass(sg) + '>\n');
   job.write('<title>' + escapeXmlTitle(sg.name) + '</title>\n');
 }

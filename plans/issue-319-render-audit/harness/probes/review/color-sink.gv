@@ -1,0 +1,1 @@
+digraph { a [shape=point fillcolor="red:\" onclick=\"x"]; b -> c [fillcolor="red:\" onclick=\"y"] }

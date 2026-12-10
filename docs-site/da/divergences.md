@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1255,6 +1255,14 @@ fejl, og `registry-staleness.test.ts` ville markere posten som forældet. Eviden
 | `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
 
 Evidens: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Farvestrenge escapet i svg `fill=` og `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Berørt:** svg-output for en farveliste, hvis første element er et kendt farvenavn, og hvis senere elementer indeholder `"`, `&`, `<` eller `>`, på et punktknudes udfyldning eller en pilespids' udfyldning, for eksempel `fillcolor="red:\" onclick=\"x"`.
+
+**Hvad der adskiller sig.** For svg beholder et kendt farvenavn hele listestrengen, og native skriver den rå ind i attributten (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), så `"` afslutter attributten, og `onclick="x"` bliver en attribut for sig: `<ellipse fill="red:" onclick="x" …>`. Porten XML-escaper strengen: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Tekstudfyldningen (`svg_textspan`) escapes på samme måde. En farvestreng uden disse fire tegn skrives byte for byte, som native skriver den.
+
+**Hvorfor accepteret.** Dette er en sikkerhedsrettelse, foretaget ved vedligeholderens afgørelse (#319, 2026-12-11) i stedet for ADR-0003-reglen om, at kun en medført upstream-rettelse må ændre portens adfærd: nativs output lader ubetroet DOT tilføje attributter, såsom hændelseshandlere, til SVG'en. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fastlåser det escapede output for proben `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

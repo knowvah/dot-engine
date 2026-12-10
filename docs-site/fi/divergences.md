@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1276,6 +1276,14 @@ vanhentuneeksi. Todiste:
 | `2475_1` | 16 304 905 | 8.41 GB, 1 412 s | `JavaScript heap out of memory` | 10.15 GB, 4 197 s, `conformant` |
 
 Todiste: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Värimerkkijonojen escapointi svg:n `fill=`- ja `stroke=`-attribuuteissa {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Koskee:** svg-tuloste värilistalle, jonka ensimmäinen alkio on tunnettu värinimi ja jonka myöhemmät alkiot sisältävät merkin `"`, `&`, `<` tai `>`, pistesolmun täytössä tai nuolenkärjen täytössä, esimerkiksi `fillcolor="red:\" onclick=\"x"`.
+
+**Mikä eroaa.** svg:ssä tunnettu värinimi säilyttää koko listamerkkijonon, ja natiivi kirjoittaa sen raakana attribuuttiin (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), joten `"` päättää attribuutin ja `onclick="x"` muuttuu omaksi attribuutikseen: `<ellipse fill="red:" onclick="x" …>`. Portti XML-escapaa merkkijonon: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Tekstin täyttö (`svg_textspan`) escapataan samoin. Värimerkkijono ilman näitä neljää merkkiä kirjoitetaan tavu tavulta samoin kuin natiivi sen kirjoittaa.
+
+**Miksi hyväksytty.** Tämä on tietoturvakorjaus, joka tehtiin ylläpitäjän ratkaisulla (#319, 2026-12-11) säännön ADR-0003 sijaan, jonka mukaan vain mukana kannettu upstream-korjaus saa muuttaa portin käyttäytymistä: natiivin tuloste antaa epäluotettavan DOT:n lisätä SVG:hen attribuutteja, kuten tapahtumankäsittelijöitä. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` lukitsee escapatun tulosteen koettimelle `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

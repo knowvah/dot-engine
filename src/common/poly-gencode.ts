@@ -17,13 +17,12 @@ import type { TextSpan } from './emit-types.js';
 import { STAR } from './shapeData.js';
 import type { PlacedHtml } from './htmltable-pos.js';
 import type { ObjState } from '../gvc/job.js';
-import { EMIT_CLUSTERS_LAST } from '../gvc/job.js';
+import { emitInNodeAnchor } from '../gvc/node-map-data.js';
 import { FillType } from '../gvc/context.js';
 import { emitHtmlLabel } from './htmltable-emit.js';
 import { transformPoint } from '../gvc/device.js';
 import { nodeAttr } from './poly-init.js';
 import { gvrenderSetStyle, checkStyleTokens } from '../gvc/gvrender-set-style.js';
-import { substObjAnchor, preprocessTooltip } from './subst.js';
 import type { ResolvedFill, PolyStyleFlags } from './style-resolve.js';
 import {
   parseStyleFlags,
@@ -284,43 +283,6 @@ function renderNodeLabel(
 }
 
 // ---------------------------------------------------------------------------
-// Anchor helpers
-// ---------------------------------------------------------------------------
-
-/** Non-empty node attr (root-default inheritance), or undefined. */
-function anchorAttr(n: Node, key: string): string | undefined {
-  const v = nodeAttr(n, n.root, key);
-  return v !== undefined && v !== '' ? v : undefined;
-}
-
-/** Resolve tooltip string: explicit attr, or fall back to label text. */
-function resolveTooltip(n: Node, tooltip: string | undefined): string {
-  if (tooltip !== undefined) return substObjAnchor(preprocessTooltip(tooltip, n), n);
-  const label = n.info.label as TextlabelT | undefined;
-  return label?.text ?? '';
-}
-
-/**
- * Open the whole-node anchor when the node has a URL or tooltip.
- * Returns true when the caller must close the anchor after the label.
- * @see lib/common/shapes.c:poly_gencode (doMap)
- * @see lib/common/emit.c:initObjMapData / initMapData
- */
-function beginNodeAnchor(n: Node, renderer: RendererPlugin, job: RenderJob): boolean {
-  const url = anchorAttr(n, 'href') ?? anchorAttr(n, 'URL');
-  const tooltip = anchorAttr(n, 'tooltip');
-  if (url === undefined && tooltip === undefined) return false;
-  renderer.beginAnchor?.(
-    url !== undefined ? substObjAnchor(url, n) : '',
-    resolveTooltip(n, tooltip),
-    anchorAttr(n, 'target') ?? '',
-    svgNodeId(n, job),
-    job,
-  );
-  return true;
-}
-
-// ---------------------------------------------------------------------------
 // Style resolution — populates job.obj from node attrs
 // ---------------------------------------------------------------------------
 
@@ -359,16 +321,14 @@ function findFillDflt(n: Node): string {
 
 /**
  * Apply fill state to obj using the discriminated resolveNodeFillEx.
- * Sets obj.id to the node's SVG id (nodeN) so emitGradientDefs can
- * prefix the gradient id correctly.
+ * The gradient id prefix is obj.id, which renderNode resolved
+ * (initObjMapData); a bare harness obj falls back to getObjId's text.
  * Returns true when the node should render as filled (truthy fill kind).
  * @see lib/common/shapes.c:2981-2999 GRADIENT/RGRADIENT/FILL/0 block
  * @see plugin/core/gvrender_core_svg.c:572 svg_gradstyle (id prefix from obj->id)
  */
 function applyFillState(obj: ObjState, n: Node, job: RenderJob): boolean {
-  // Set obj.id so gradient prefix matches C's getObjId result (DOT `id` attr,
-  // or "<gid>_node<seq>"). @see lib/common/emit.c:209 getObjId (AGNODE case)
-  obj.id = svgNodeId(n, job);
+  obj.id ??= svgNodeId(n, job);
   // point_gencode always fills, defaulting to black (AD-4).
   if (isPointNode(n)) {
     obj.fill = FillType.Solid;
@@ -534,18 +494,15 @@ export function polyGencode(rawJob: unknown, rawNode: unknown): void {
   if (!renderer) return;
   const ctx = resolveNodeDrawCtx(job, n);
   if (ctx === null) return;
-  // EMIT_CLUSTERS_LAST (map device): the node's own anchor <area> is emitted
-  // AFTER its shape and label, so an inner HTML cell's area precedes the
-  // node's. The hot spot is still emit_begin_node's: the label's cells write
+  // The node anchor reads job.obj, which renderNode filled (initObjMapData).
+  // On the map device (EMIT_CLUSTERS_LAST) it opens after the shape and label,
+  // so an inner HTML cell's area precedes the node's; the label's cells write
   // their map rects on the label's own obj (allocObj), not on the node's.
-  // @see lib/common/shapes.c:poly_gencode (2936, 3087-3092)
-  const clustersLast = (job.flags & EMIT_CLUSTERS_LAST) !== 0;
-  let inAnchor = clustersLast ? false : beginNodeAnchor(n, renderer, job);
-  renderPeripheries(ctx.poly, ctx.coord, ctx.filled, ctx.ringCtx);
-  // point_gencode has no usershape branch.
-  if (!isPointNode(n)) renderUsershape(n, ctx);
-  // point_gencode never emits a label (AD-3).
-  if (!isPointNode(n)) renderNodeLabel(n, ctx.coord, renderer, job);
-  if (clustersLast) inAnchor = beginNodeAnchor(n, renderer, job);
-  if (inAnchor) renderer.endAnchor?.(job);
+  emitInNodeAnchor(renderer, job, () => {
+    renderPeripheries(ctx.poly, ctx.coord, ctx.filled, ctx.ringCtx);
+    // point_gencode has no usershape branch.
+    if (!isPointNode(n)) renderUsershape(n, ctx);
+    // point_gencode never emits a label (AD-3).
+    if (!isPointNode(n)) renderNodeLabel(n, ctx.coord, renderer, job);
+  });
 }

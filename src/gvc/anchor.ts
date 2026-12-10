@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: EPL-2.0
 //
-// Anchor (<a xlink:href>) resolution + emission guard — the SVG-relevant half
-// of lib/common/emit.c's hot-spot machinery. SVG output contains no <area>/map
-// elements, so the imagemap half (map_label / map_point / url_map_p) is out of
-// scope; only the gvrender_begin_anchor / gvrender_end_anchor `<a>` wraps are
-// ported here. A resolver populates job.obj url/tooltip/target/id fields (which
-// already exist on ObjState, mirroring obj_state_t); the emit sites read them
-// and wrap the object's own graphics.
+// Anchor resolution and emission guard: lib/common/emit.c's hot-spot
+// machinery. A resolver populates job.obj url/tooltip/target/id fields (which
+// mirror obj_state_t); the emit sites read them and wrap the object's own
+// graphics in gvrender_begin_anchor / gvrender_end_anchor. The imagemap half
+// (the url_map_p areas, emit_map_rect, map_output_bspline and gvrender_ptf_A's
+// transform, rotation included) lives below and feeds the map renderers in
+// src/render/map.ts.
 //
 // @see lib/common/emit.c:emit_begin_edge (edge url/tooltip/target resolution)
 // @see lib/common/emit.c:initMapData (node/graph/cluster resolution)
@@ -24,7 +24,7 @@ import { bezier } from '../common/bezier.js';
 import { ptToLine2 } from '../common/splines-geom.js';
 import type { RendererPlugin } from './context.js';
 import { MapShape, type ObjState, type RenderJob } from './job.js';
-import { applyScale } from './device-transform.js';
+import { applyRotation, applyScale } from './device-transform.js';
 
 /** Non-empty attr value, or undefined. C: `(s = agget(o, k)) && s[0]`. */
 function attr(attrs: Map<string, string>, key: string): string | undefined {
@@ -236,39 +236,30 @@ const MAP_HW = 2.0;
 
 /**
  * Coordinate-transform context for the imagemap device. `pageBox` is
- * job->pageBox (the root graph's area). `translation` and `scale` are
- * gvrender_ptf_A's: job->translation, and zoom * devscale with `scale.y`
- * negative, because the map device is GVRENDER_Y_GOES_DOWN.
+ * job->pageBox (the root graph's area). `translation`, `scale` and `rotation`
+ * are gvrender_ptf_A's: job->translation, zoom * devscale with `scale.y`
+ * negative (the map device is GVRENDER_Y_GOES_DOWN), and job->rotation.
+ * Internal: not re-exported from the package entry points (src/index.ts,
+ * src/api, src/render), so `rotation` being required breaks no consumer.
  */
-export interface MapCtx { pageBox: Box; translation: Point; scale: Point; mapPolygon: boolean; }
+export interface MapCtx {
+  pageBox: Box; translation: Point; scale: Point; mapPolygon: boolean; rotation: number;
+}
 
 /**
- * gvrender_ptf_A's no-rotation branch: (p + translation) * scale. The negative
- * y scale makes the page top -0.0, which "%.0f" prints as `-0` (issue #175).
- * buildMapCtx fills the context; rotate=90 is not ported for maps (#247).
- * @see lib/gvc/gvrender.c:gvrender_ptf_A ; lib/common/emit.c:setup_page (1548-1555)
+ * gvrender_ptf_A: (p + translation) * scale, with the axes swapped when the
+ * job is rotated (rotate=90 / landscape, #247). The negative y scale makes
+ * the page top -0.0, which "%.0f" prints as `-0` (issue #175).
+ * @see lib/gvc/gvrender.c:gvrender_ptf_A ; lib/common/emit.c:setup_page (1542-1555)
  */
 export function mapTransform(p: Point, ctx: MapCtx): Point {
-  return applyScale(p, ctx.translation.x, ctx.translation.y, ctx.scale.x, ctx.scale.y);
+  const { translation: t, scale: s } = ctx;
+  return ctx.rotation !== 0 ? applyRotation(p, t.x, t.y, s.x, s.y) : applyScale(p, t.x, t.y, s.x, s.y);
 }
 
 /** isFilled: node style contains "filled". @see lib/common/emit.c:705 */
 function nodeIsFilled(n: Node): boolean {
   return parseStyleFlags(nodeAttr(n, n.root, 'style')).filled;
-}
-
-/** Non-empty node attr (with root-default inheritance). */
-function nodeAttrSet(n: Node, key: string): boolean {
-  const v = nodeAttr(n, n.root, key);
-  return v !== undefined && v !== '';
-}
-
-/** A node has a hot spot when it carries href/URL/tooltip — the gate
- * emit_begin_node applies before computing url_map_p (`obj->url ||
- * obj->explicit_tooltip`). Skipping unanchored nodes avoids O(N) map work.
- * @see lib/common/emit.c:emit_begin_node (1666) */
-function nodeHasHotspot(n: Node): boolean {
-  return nodeAttrSet(n, 'href') || nodeAttrSet(n, 'URL') || nodeAttrSet(n, 'tooltip');
 }
 
 /** isRect: right-angle rectangle (not skewed/distorted). @see emit.c:isRect */
@@ -358,7 +349,8 @@ function nodePolyMap(n: Node, poly: PolygonT, coord: Point, filled: boolean): No
  * @see lib/common/emit.c:emit_begin_node (1665-1778)
  */
 export function computeNodeUrlMap(n: Node, obj: ObjState, ctx: MapCtx): void {
-  if (!nodeHasHotspot(n)) return;
+  // emit_begin_node's gate, on the map data renderNode resolved. @see emit.c:1634
+  if (obj.url === null && !obj.explicitTooltip) return;
   const info = n.info;
   const coord = info.coord;
   const poly = info.shape_info as PolygonT | undefined;
@@ -432,7 +424,8 @@ function bezierHalf(v: Point[]): { left: Point[]; right: Point[] } {
   return { left, right };
 }
 
-/** approx_bezier: flatten a cubic to a polyline. @see lib/common/emit.c */
+/** approx_bezier: flatten a cubic to a polyline. As in C the recursion is unbounded
+ * (non-finite control points overflow the stack); kept per ADR-0003. @see lib/common/emit.c:approx_bezier */
 function approxBezier(cp: Point[], out: Point[]): void {
   if (checkControlPoints(cp)) {
     if (out.length === 0) out.push(cp[0]!);

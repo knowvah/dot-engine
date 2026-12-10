@@ -493,7 +493,7 @@
       "class": "unclassified",
       "status": "none",
       "links": {},
-      "note": "deferred: #319 (printed by src/gvc/emit-xdot.ts; no test pins it)"
+      "note": "deferred: #319 group attributes (printed by src/gvc/emit-xdot.ts; no test pins it)"
     },
     {
       "id": "lib/common/emit.c#emit_xdot#agwarningf#2",
@@ -626,7 +626,7 @@
       "class": "not-ported",
       "status": "none",
       "links": {},
-      "note": "deferred: #319"
+      "note": "not needed: reachable in C only for a LAYOUT_NOT_REQUIRED device (canon, dot_json, xdot_json; gvrender_core_dot.c, gvrender_core_json.c), which the port does not register; every port format meets gvRender's own LAYOUT_DONE check first (lib/gvc/gvc.c:99, the gvRender#agerrorf#2 row)"
     },
     {
       "id": "lib/common/emit.c#gvRenderJobs#agerrorf#2",
@@ -641,7 +641,7 @@
       "class": "not-ported",
       "status": "none",
       "links": {},
-      "note": "deferred: #319"
+      "note": "not needed: the same GD_drawing test as agerrorf#1 (LAYOUT_DONE, gvc.h:52) runs first, so no graph reaches it"
     },
     {
       "id": "lib/common/emit.c#gvRenderJobs#agerrorf#3",
@@ -656,7 +656,7 @@
       "class": "not-ported",
       "status": "none",
       "links": {},
-      "note": "deferred: #319"
+      "note": "not needed: a port RendererPlugin is device and renderer in one, so a format bestRenderer accepts always has its renderer (src/gvc/context.ts:GvcContext.bestRenderer); an unknown format throws there (the gvRender#agerrorf#1 row)"
     },
     {
       "id": "lib/common/emit.c#init_job_pagination#agwarningf#1",
@@ -675,7 +675,7 @@
       "class": "unclassified",
       "status": "none",
       "links": {},
-      "note": "deferred: #319 (native warns on pagedir=XX; the port is silent)"
+      "note": "deferred: #319 group pagination (native warns on pagedir=XX; the port is silent)"
     },
     {
       "id": "lib/common/emit.c#init_xdot#agerr-prev#1",
@@ -705,7 +705,7 @@
       "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "test: src/gvc/rerender.test.ts"
+      "note": "test: src/gvc/rerender.test.ts, src/gvc/init-xdot-name.test.ts"
     },
     {
       "id": "lib/common/emit.c#multicolor#agerr-prev#1",
@@ -773,7 +773,7 @@
       "class": "not-ported",
       "status": "none",
       "links": {},
-      "note": "deferred: #319 (native warns when layersep and layerlistsep share a character; the port is silent)"
+      "note": "deferred: #319 group pagination (native warns when layersep and layerlistsep share a character; the port is silent)"
     },
     {
       "id": "lib/common/emit.c#parse_layerselect#agwarningf#1",
@@ -6890,8 +6890,12 @@
         "line": 136,
         "message": null
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/render/color-resolve.ts",
+        "symbol": "escapePaint",
+        "behaviour": "renders"
+      },
+      "class": "unclassified",
       "status": "none",
       "links": {},
       "note": ""
@@ -6906,8 +6910,8 @@
         "message": null
       },
       "port": {
-        "file": "src/render/svg-helpers.ts",
-        "symbol": "textDecorationValue",
+        "file": "src/render/color-resolve.ts",
+        "symbol": "escapePaint",
         "behaviour": "renders"
       },
       "class": "mirror",

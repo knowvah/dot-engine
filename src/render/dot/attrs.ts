@@ -13,7 +13,7 @@ import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import { IGNORED } from '../../layout/dot/rank.js';
-import { agstrcanon } from '../map.js';
+import { agstrcanon } from '../agstrcanon.js';
 import { POINTS_PER_INCH } from '../../model/geom.js';
 import type { TextlabelT, FieldT } from '../../common/types.js';
 import { gfmt2, gfmt5, lpStr } from './xdot-ops.js';

@@ -14,7 +14,7 @@ import { getGradientPoints } from '../svg-gradient.js';
 import { EmitState, toFixed2HalfEven } from '../../gvc/job.js';
 import { printfSig, printfFixed } from '../../util/printf-round.js';
 import { isHtmlValue } from '../../common/html-string.js';
-import { agstrcanon } from '../map.js';
+import { agstrcanon } from '../agstrcanon.js';
 import { byteLength } from '../../common/byte-string.js';
 
 // ---------------------------------------------------------------------------

@@ -22,7 +22,6 @@ import { lateDouble } from '../common/nodeinit.js';
 import { nodeAttr } from '../common/poly-init.js';
 import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
 import { nodesInSeq } from '../layout/dot/decomp.js';
-import { substObjAnchor } from '../common/subst.js';
 import type { RendererPlugin } from '../gvc/context.js';
 import type { ObjState, RenderJob } from '../gvc/job.js';
 import { MapShape, EMIT_CLUSTERS_LAST } from '../gvc/job.js';
@@ -35,9 +34,9 @@ import {
   jobViewport, parseDrawingSize, setupPageBox, setupPageClip, setupPageSize,
 } from '../gvc/viewport.js';
 import { escapeXml } from './svg-helpers.js';
+import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import { escapeXmlTitle } from './xml-escape.js';
-import { maxOutputline } from './dot/agwrite-linelength.js';
-import { decodeBytes, encodeBytes } from '../common/byte-string.js';
+import { agstrcanonText } from './agstrcanon.js';
 
 // ---------------------------------------------------------------------------
 // Avoid Lizard quote-tracker bug: never put " in string literals.
@@ -67,123 +66,6 @@ export function plainCoord(v: number): string {
   return printG5(v / 72);
 }
 
-// ---------------------------------------------------------------------------
-// agstrcanon — DOT-canonical string form for plain names/labels/ports.
-// @see lib/cgraph/write.c:_agstrcanon / agstrcanon / agcanonhtmlstr
-// ---------------------------------------------------------------------------
-
-/** must agree with scan.l @see lib/cgraph/write.c:120 tokenlist */
-const CANON_KEYWORDS = ['node', 'edge', 'strict', 'graph', 'digraph', 'subgraph'];
-
-function isDigitByte(b: number): boolean { return b >= 0x30 && b <= 0x39; }
-
-function isAlnumByte(b: number): boolean {
-  return isDigitByte(b) || (b >= 0x41 && b <= 0x5a) || (b >= 0x61 && b <= 0x7a);
-}
-
-/** alphanumeric, '.', '-', or non-ascii byte. @see lib/cgraph/write.c:is_id_char */
-function isIdCharByte(b: number): boolean {
-  return isAlnumByte(b) || b === 0x2e || b === 0x2d || b >= 0x80;
-}
-
-/** Recognized escString escape starting at bytes[i]. @see lib/cgraph/write.c:is_escape */
-function isEscapeAt(bytes: Uint8Array, i: number): boolean {
-  if (bytes[i] !== 0x5c) return false;
-  const c = bytes[i + 1];
-  return c !== undefined && 'EGHLNTlnr\\"'.includes(String.fromCharCode(c));
-}
-
-/**
- * Canonicalize an attribute value for printing — cgraph's `agstrcanon`, which
- * DISPATCHES on the html flag before falling back to the plain-string scan.
- *
- * An HTML-like value (`label=<<table…>>`) is emitted angle-bracket delimited
- * and VERBATIM: no quoting, and no escaping of the `"` inside its markup.
- * Routing it through `agstrcanonText` instead produces a quoted string with
- * every attribute quote backslash-escaped, and leaks the port's marker byte.
- *
- * @see lib/cgraph/write.c:219 agstrcanon · :209 agcanonhtmlstr
- */
-export function agstrcanon(arg: string): string {
-  if (isHtmlValue(arg)) return '<' + htmlValueContent(arg) + '>';
-  return agstrcanonText(arg);
-}
-
-/** The needs-quotes / numeral / escape state scan of `_agstrcanon`, over UTF-8
- * BYTES (C iterates bytes: cnt counts bytes for line breaking, and non-ascii
- * bytes are id chars). Returns the quoted buffer or the untouched input.
- * NOTE: this is `_agstrcanon`, the non-html half — call `agstrcanon` unless you
- * know the value cannot be html. @see lib/cgraph/write.c:_agstrcanon */
-export function agstrcanonText(arg: string): string {
-  if (arg.length === 0) return '""';
-  const bytes = encodeBytes(arg);
-  const out: number[] = [0x22];
-  let needsQuotes = false;
-  let partOfEscape = false;
-  let backslashPending = false;
-  let cnt = 0;
-  let dotcnt = 0;
-  let maybeNum = isDigitByte(bytes[0]!) || bytes[0] === 0x2e || bytes[0] === 0x2d;
-  for (let i = 0; i < bytes.length; i++) {
-    const uc = bytes[i]!;
-    if (uc === 0x22 && !partOfEscape) { // '"' not already part of an escape
-      out.push(0x5c);
-      needsQuotes = true;
-    } else if (!partOfEscape && isEscapeAt(bytes, i)) {
-      needsQuotes = true;
-      partOfEscape = true;
-    } else if (maybeNum) {
-      if (uc === 0x2d) { // '-' legal only as the first char of a numeral
-        if (cnt) { maybeNum = false; needsQuotes = true; }
-      } else if (uc === 0x2e) { // one '.' allowed
-        if (dotcnt++) { maybeNum = false; needsQuotes = true; }
-      } else if (!isDigitByte(uc)) {
-        maybeNum = false;
-        needsQuotes = true;
-      }
-      partOfEscape = false;
-    } else if (!(isAlnumByte(uc) || uc === 0x5f || uc >= 0x80)) {
-      needsQuotes = true;
-      partOfEscape = false;
-    } else {
-      partOfEscape = false;
-    }
-    out.push(uc);
-    cnt++;
-    const next = bytes[i + 1];
-    // Long-string line breaking: only after a non-id, non-backslash output
-    // char where the next input char is an id char. @see write.c:170-190
-    if (next !== undefined && maxOutputline()) {
-      const last = out[out.length - 1]!;
-      const canBreak = !(isIdCharByte(last) || last === 0x5c) && isIdCharByte(next);
-      if (backslashPending && canBreak) {
-        out.push(0x5c, 0x0a);
-        needsQuotes = true;
-        backslashPending = false;
-        cnt = 0;
-      } else if (cnt >= maxOutputline()) {
-        if (canBreak) {
-          out.push(0x5c, 0x0a);
-          needsQuotes = true;
-          cnt = 0;
-        } else {
-          backslashPending = true;
-        }
-      }
-    }
-  }
-  out.push(0x22);
-  const first = bytes[0]!;
-  if (needsQuotes || (cnt === 1 && (first === 0x2e || first === 0x2d))) {
-    return decodeBytes(new Uint8Array(out));
-  }
-  // Quotes protect DOT keywords (e.g. a node named "node"). @see write.c:199-203
-  const lower = arg.toLowerCase();
-  for (const tok of CANON_KEYWORDS) {
-    if (tok === lower) return decodeBytes(new Uint8Array(out));
-  }
-  return arg;
-}
 
 /** late_nnstring: default when the attr is missing OR empty.
  * @see lib/common/utils.c:late_nnstring */
@@ -420,12 +302,16 @@ export function cmapxCoords(shape: MapShape, pts: Point[]): string {
   return cmapxCoordsPoly(pts);
 }
 
-/** Append optional id/href/target/title attributes to out. */
+/** id/href/target/title attributes; id, href via xml_url_puts (flags {0}).
+ * @see plugin/core/gvrender_core_map.c:xml_url_puts ; map_output_shape */
 export function mapCmapxAttrs(a: AnchorCtx, out: string[]): void {
+  // Code review: href/URL values pass through unfiltered (scheme not
+  // validated; imap lines raw) to match C map_output_shape. Revisit if
+  // cmapx output is ever embedded in a page for untrusted DOT input, or if
+  // upstream adds scheme filtering.
   if (a.id) out.push(' id=' + DQ + escapeXml(a.id) + DQ);
   if (a.url) out.push(' href=' + DQ + escapeXml(a.url) + DQ);
-  // C uses gvputs_xml (dash+nbsp flags) for target/title — runs of spaces
-  // become &#160;. @see gvrender_core_map.c:map_output_shape
+  // target/title: gvputs_xml ({dash, nbsp}: space runs become &#160;).
   if (a.target) out.push(' target=' + DQ + escapeXmlTitle(a.target) + DQ);
   if (a.tooltip) out.push(' title=' + DQ + escapeXmlTitle(a.tooltip) + DQ);
 }
@@ -473,7 +359,8 @@ export class PlainRenderer implements RendererPlugin {
   beginNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
-  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
+  /** emit_end_edge's labels run for every renderer (#280). */
+  endEdge(e: Edge, job: RenderJob): void { renderEdgeLabels(e, this, job); }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }
   polygon(_pts: Point[], _filled: boolean, _job: RenderJob): void { /* no-op */ }
@@ -496,7 +383,8 @@ export class PlainExtRenderer implements RendererPlugin {
   beginNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
-  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
+  /** emit_end_edge's labels run for every renderer (#280). */
+  endEdge(e: Edge, job: RenderJob): void { renderEdgeLabels(e, this, job); }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }
   polygon(_pts: Point[], _filled: boolean, _job: RenderJob): void { /* no-op */ }
@@ -515,28 +403,11 @@ export function mapGraphName(g: Graph): string {
   return agNameOf(g);
 }
 
-/** First non-empty attr walking parent scopes (agget inheritance). */
-function graphAttr(g: Graph, key: string): string | undefined {
-  for (let s: Graph | null = g; s !== null; s = s.parent) {
-    const v = s.attrs.get(key);
-    if (v !== undefined && v !== '') return v;
-  }
-  return undefined;
-}
-
-/** Root graph URL (href, then URL) with \-substitution, for the imap `default`
- * line. Resolved from attrs because obj.url is populated after beginGraph.
- * @see lib/common/emit.c:initObjMapData ; gvrender_core_map.c:map_begin_page */
-export function graphMapUrl(g: Graph): string | null {
-  const raw = graphAttr(g, 'href') ?? graphAttr(g, 'URL');
-  return raw === undefined ? null : substObjAnchor(raw, g);
-}
-
-/** Build the imagemap coordinate context: setup_page's pageBox and translation
- * (non-rotated, GVRENDER_Y_GOES_DOWN; canvasBox.LL is the graph `margin=`, the
- * map device having no default page size to centre in) and emit_graph's
- * devscale, negated on y. The map device's default dpi is 96 (dpi/resolution
- * attrs override); zoom fits the drawing into `size=`, or is viewport='s Z.
+/** The imagemap coordinate context: setup_page's pageBox and translation
+ * (both rotation branches, GVRENDER_Y_GOES_DOWN arm; canvasBox.LL is `margin=`
+ * in page orientation, no default page to centre in), job->rotation, and
+ * emit_graph's devscale, negated on y. Default dpi 96 (dpi/resolution
+ * override); zoom fits `size=`, or is viewport='s Z.
  * @see lib/common/emit.c:setup_page (1515-1555) ; emit_graph (3631-3633) */
 export function buildMapCtx(g: Graph, job: RenderJob, mapPolygon: boolean): MapCtx {
   const drawingDpi = lateDouble(g.attrs.get('dpi'), lateDouble(g.attrs.get('resolution'), 0, 0), 0);
@@ -545,13 +416,10 @@ export function buildMapCtx(g: Graph, job: RenderJob, mapPolygon: boolean): MapC
   const z = vp.zoom;
   const clip = setupPageClip(vp);
   const pageBox = setupPageBox(setupPageSize(vp), job.pad);
-  const translation = { x: -clip.ll.x + job.margin.x / z, y: -clip.ur.y - job.margin.y / z };
-  return { pageBox, translation, scale: { x: z * devscale, y: z * -devscale }, mapPolygon };
+  const tx = job.rotation !== 0 ? -clip.ur.x - job.margin.x / z : -clip.ll.x + job.margin.x / z;
+  const translation = { x: tx, y: -clip.ur.y - job.margin.y / z };
+  return { pageBox, translation, scale: { x: z * devscale, y: z * -devscale }, mapPolygon, rotation: job.rotation };
 }
-
-/** Head/tail/center label anchor bundle; `suffix` is emit_edge_label's `type` (from lkind). */
-interface EdgeLabelAnchor { url: string | null; tooltip: string | null; target: string | null; explicit: boolean;
-  suffix: 'label' | 'headlabel' | 'taillabel'; }
 
 /** Coalesce nullable anchor fields to '' (gvrender_begin_anchor passes ""). */
 function anchorOf(url: string | null, tooltip: string | null, target: string | null, id: string | null): AnchorCtx {
@@ -581,17 +449,32 @@ abstract class MapRendererBase implements RendererPlugin {
     // an inner cell's area precedes the enclosing table's. @see gvrender_core_map.c
     job.flags |= EMIT_CLUSTERS_LAST;
     this.mapCtx = buildMapCtx(g, job, this.mapPolygon);
+  }
+
+  /** @see plugin/core/gvrender_core_map.c:map_begin_page */
+  beginPage(g: Graph, job: RenderJob): void {
+    // Code review: the map header (<map …> / base referer) is written per page
+    // here, with no layered cmapx/imap test pinning the repeated header.
+    // Revisit if layers/pagination output for map formats is audited or a
+    // layered map diverges from native.
+    // agnameof and obj->url go through gvputs_xml ({dash, nbsp}).
     if (this.isCmapx) {
-      const name = escapeXml(mapGraphName(g));
+      const name = escapeXmlTitle(mapGraphName(g));
       job.write('<map id=' + DQ + name + DQ + ' name=' + DQ + name + DQ + '>\n');
       return;
     }
     job.write('base referer\n');
-    const url = graphMapUrl(g);
-    if (url) job.write('default ' + url + '\n');
+    // obj->url: renderGraph resolved the root obj (initObjMapData) before beginGraph.
+    const url = job.obj?.url;
+    if (url) job.write('default ' + escapeXmlTitle(url) + '\n');
   }
 
-  endGraph(_g: Graph, job: RenderJob): void {
+  endGraph(_g: Graph, _job: RenderJob): void { /* no-op */ }
+
+  /** Root hot spot and `</map>`, inside the page: the area takes the page's
+   * id (layer prefix), which emit_page restores after gvrender_end_page.
+   * @see plugin/core/gvrender_core_map.c:map_end_page */
+  endPage(_g: Graph, job: RenderJob): void {
     if (!this.isCmapx) return;
     const obj = job.obj;
     // Root graph hot spot (map_end_page). @see gvrender_core_map.c:map_end_page
@@ -608,8 +491,13 @@ abstract class MapRendererBase implements RendererPlugin {
     if (this.mapCtx !== null && job.obj !== null) computeNodeUrlMap(n, job.obj, this.mapCtx);
   }
 
+  /** The whole-edge outline, then the label hot spots through the shared
+   * renderEdgeLabels, which runs for every edge as emit_end_edge's
+   * emit_edge_label calls do (the RendererPlugin.endEdge contract).
+   * @see lib/common/emit.c:emit_end_edge */
   endEdge(e: Edge, job: RenderJob): void {
-    if (this.mapCtx !== null && job.obj !== null) this.emitEdge(e, job.obj, job);
+    if (this.mapCtx !== null && job.obj !== null) this.emitEdgeOutline(e, job.obj, this.mapCtx, job);
+    renderEdgeLabels(e, this, job);
   }
 
   /** C emit_map_rect: record the HTML table/cell box as the pending hot spot,
@@ -620,6 +508,20 @@ abstract class MapRendererBase implements RendererPlugin {
     }
   }
 
+  /** C map_label: the placed label's rectangle as the pending hot spot. */
+  mapLabel(lab: TextlabelT, job: RenderJob): void {
+    // Invariant: renderGraph calls beginGraph (which sets mapCtx) before any
+    // label is emitted, so mapCtx === null only when a caller drives the hooks
+    // by hand; C has no such state. Not a throw: every throw needs a C
+    // failure-site row (test/corpus/failure-sites.test.ts), and C has none.
+    // Code review: mapLabel returns silently when mapCtx or job.obj is null,
+    // leaving any previous obj.urlMapPts in place for the next beginAnchor.
+    // Revisit if a caller can reach map hooks without renderGraph's
+    // beginGraph/initObjMapData.
+    if (this.mapCtx === null || job.obj === null) return;
+    computeLabelRectMap(lab, job.obj, this.mapCtx);
+  }
+  /** @see plugin/core/gvrender_core_map.c:map_begin_anchor */
   beginAnchor(url: string, tip: string, target: string, id: string, job: RenderJob): void {
     const obj = job.obj;
     if (obj === null || obj.urlMapPts.length === 0) return;
@@ -643,36 +545,17 @@ abstract class MapRendererBase implements RendererPlugin {
     job.write(buf.join(''));
   }
 
-  /** Whole-edge spline outline(s) then center/head/tail label hot spots.
+  /** Whole-edge spline outline(s).
    * @see lib/common/emit.c:emit_begin_edge (2851-2872) / emit_end_edge */
-  private emitEdge(e: Edge, obj: ObjState, job: RenderJob): void {
+  private emitEdgeOutline(e: Edge, obj: ObjState, ctx: MapCtx, job: RenderJob): void {
     const spl = e.info.spl;
     const wholeEdge = obj.url !== null || obj.explicitTooltip;
-    if (spl !== undefined && this.mapPolygon && wholeEdge) {
-      const w2 = Math.max(obj.penWidth / 2, 2);
-      const anchor = anchorOf(obj.url, obj.tooltip, obj.target, obj.id);
-      for (const poly of computeEdgeSplineMaps(spl, w2, this.mapCtx!)) {
-        this.emitShape(MapShape.Polygon, poly, anchor, job);
-      }
+    if (spl === undefined || !this.mapPolygon || !wholeEdge) return;
+    const w2 = Math.max(obj.penWidth / 2, 2);
+    const anchor = anchorOf(obj.url, obj.tooltip, obj.target, obj.id);
+    for (const poly of computeEdgeSplineMaps(spl, w2, ctx)) {
+      this.emitShape(MapShape.Polygon, poly, anchor, job);
     }
-    const centerA: EdgeLabelAnchor = { url: obj.labelUrl, tooltip: obj.labelTooltip,
-      target: obj.labelTarget, explicit: obj.explicitLabelTooltip, suffix: 'label' };
-    this.emitEdgeLabel(e.info.label, centerA, obj, job);
-    this.emitEdgeLabel(e.info.xlabel, centerA, obj, job);
-    this.emitEdgeLabel(e.info.head_label, { url: obj.headUrl, tooltip: obj.headTooltip,
-      target: obj.headTarget, explicit: obj.explicitHeadTooltip, suffix: 'headlabel' }, obj, job);
-    this.emitEdgeLabel(e.info.tail_label, { url: obj.tailUrl, tooltip: obj.tailTooltip,
-      target: obj.tailTarget, explicit: obj.explicitTailTooltip, suffix: 'taillabel' }, obj, job);
-  }
-
-  /** One edge label hot spot (map_label rect), if placed and url/explicit-tip; its id is
-   * `<obj.id>-<suffix>` (C: `if (id)`, else NULL). @see lib/common/emit.c:emit_edge_label (2851-2876) */
-  private emitEdgeLabel(lab: TextlabelT | undefined, la: EdgeLabelAnchor, obj: ObjState, job: RenderJob): void {
-    const placed = lab !== undefined && lab.set && this.mapCtx !== null;
-    if (!placed || (la.url === null && !la.explicit)) return;
-    computeLabelRectMap(lab, obj, this.mapCtx!);
-    const id = obj.id === null ? null : `${obj.id}-${la.suffix}`;
-    this.emitShape(MapShape.Rectangle, obj.urlMapPts, anchorOf(la.url, la.tooltip, la.target, id), job);
   }
 }
 

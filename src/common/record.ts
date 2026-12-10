@@ -27,6 +27,7 @@ import { emitRoundedBezier } from './poly-shapes.js';
 import { parseStyleFlags } from './style-resolve.js';
 import { mapbool } from '../layout/dot/rank.js';
 import { agerrorf } from './agerr.js';
+import { emitInNodeAnchor } from '../gvc/node-map-data.js';
 
 // Parse-mode bits. @see lib/common/shapes.c
 const HASTEXT = 1;
@@ -482,10 +483,9 @@ export function genFieldSeparator(job: RenderJob, coord: Point, f: FieldT, child
 }
 
 /**
- * Shape codefn for record nodes: outer box then fields.
+ * Shape codefn for record nodes: outer box then fields, in the node anchor.
  * Box corner order matches gvrender_box: LL, (LL.x,UR.y), UR, (UR.x,LL.y).
- * @see lib/common/shapes.c:record_gencode
- * @see lib/gvc/gvrender.c:gvrender_box
+ * @see lib/common/shapes.c:record_gencode ; lib/gvc/gvrender.c:gvrender_box
  */
 export function recordGencode(rawJob: unknown, rawNode: unknown): void {
   const job = rawJob as RenderJob;
@@ -496,12 +496,12 @@ export function recordGencode(rawJob: unknown, rawNode: unknown): void {
   const coord = n.info.coord ?? { x: 0, y: 0 };
   const ll = { x: f.b.ll.x + coord.x, y: f.b.ll.y + coord.y };
   const ur = { x: f.b.ur.x + coord.x, y: f.b.ur.y + coord.y };
-  // C resolves node style for records exactly as for poly nodes: stylenode +
-  // penColor + (style.filled ? findFill). This sets obj fill/pen so the box
-  // and the field dividers stroke/fill correctly. @see shapes.c:record_gencode
-  const filled = job.obj !== null && applyNodeStyle(job.obj, n, job);
-  drawRecordBox(job, n, ll, ur, filled);
-  genFields(job, n, f);
+  // doMap anchor (job.obj, initObjMapData) around box + fields; stylenode/penColor/findFill as poly.
+  emitInNodeAnchor(job.renderer, job, () => {
+    const filled = job.obj !== null && applyNodeStyle(job.obj, n, job);
+    drawRecordBox(job, n, ll, ur, filled);
+    genFields(job, n, f);
+  });
 }
 
 /**

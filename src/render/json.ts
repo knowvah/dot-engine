@@ -40,6 +40,7 @@ import type { Edge } from '../model/edge.js';
 import type { Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import type { RendererPlugin } from '../gvc/context.js';
+import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { XdotOp, XdotColor } from '../xdot/types.js';
 import type { TextlabelT, FieldT } from '../common/types.js';
@@ -653,7 +654,10 @@ export function buildJson(g: Graph, doXDot: boolean, preDraws?: DrawLookup): str
 }
 
 /** Everything the JSON writers leave to the graph walk: they write once, at the end. */
-abstract class JsonRendererBase {
+abstract class JsonRendererBase implements RendererPlugin {
+  abstract readonly type: string;
+  abstract beginGraph(g: Graph, job: RenderJob): void;
+  abstract endGraph(g: Graph, job: RenderJob): void;
   /** @see plugin/core/gvplugin_core.c registration table */
   readonly quality = 0;
   /** @see plugin/core/gvrender_core_json.c:745 render_features_json (default pad) */
@@ -661,7 +665,9 @@ abstract class JsonRendererBase {
   beginNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
-  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
+  /** emit_end_edge's labels run here too: their html cells take the anchor
+   * counter (json: a second time, after the inner xdot pass). (#280) */
+  endEdge(e: Edge, job: RenderJob): void { renderEdgeLabels(e, this, job); }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }
   polygon(_pts: Point[], _filled: boolean, _job: RenderJob): void { /* no-op */ }
@@ -673,16 +679,12 @@ abstract class JsonRendererBase {
 // Json0Renderer
 // ---------------------------------------------------------------------------
 
-/**
- * JSON0 renderer — position data only, no xdot draw operations.
- *
- * @see plugin/core/gvrender_core_json.c FORMAT_JSON0
- */
+/** JSON0 renderer — position data only, no xdot draw operations.
+ * @see plugin/core/gvrender_core_json.c FORMAT_JSON0 */
 export class Json0Renderer extends JsonRendererBase implements RendererPlugin {
   readonly type = 'json0';
 
   beginGraph(_g: Graph, _job: RenderJob): void { /* no-op */ }
-
   /**
    * Attach, then write: C's json_begin_graph runs attach_attrs (which ends by
    * undoing cluster edges) before json_end_graph writes, and json0 prints what
@@ -700,11 +702,8 @@ export class Json0Renderer extends JsonRendererBase implements RendererPlugin {
 // JsonRenderer
 // ---------------------------------------------------------------------------
 
-/**
- * JSON renderer — position data plus _draw_ arrays.
- *
- * @see plugin/core/gvrender_core_json.c FORMAT_JSON
- */
+/** JSON renderer — position data plus _draw_ arrays.
+ * @see plugin/core/gvrender_core_json.c FORMAT_JSON */
 export class JsonRenderer extends JsonRendererBase implements RendererPlugin {
   readonly type = 'json';
 

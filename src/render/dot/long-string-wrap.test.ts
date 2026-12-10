@@ -12,7 +12,7 @@ import { parse } from '../../parser/index.js';
 import { parseXDot } from '../../xdot/index.js';
 import { createDefaultContext } from '../../gvc/default-context.js';
 import { render as deviceRender } from '../../gvc/device.js';
-import { agstrcanonText } from '../map.js';
+import { agstrcanonText } from '../agstrcanon.js';
 import { linelengthOf } from './agwrite-linelength.js';
 
 const HARNESS = new URL('../../../plans/post-16-1-followups-11/harness/T0/', import.meta.url);

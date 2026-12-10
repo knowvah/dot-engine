@@ -131,6 +131,27 @@ describe('stringifyJsonTree', () => {
     expect(stringifyJsonTree(tree, false)).toContain('"label": "inf"');
     expect(stringifyJsonTree(tree, false)).toContain('"esc": "\\\\u0000inf\\\\u0000"');
   });
+
+  it('keeps a value holding a real NUL-bracketed token quoted (#319 review)', () => {
+    const tree = { label: '\u0000inf\u0000', k: '\u0000\u0000nan\u0000\u0000', pt: [NaN] };
+    expect(stringifyJsonTree(tree, false)).toBe('{\n'
+      + '  "label": "\\u0000inf\\u0000",\n'
+      + '  "k": "\\u0000\\u0000nan\\u0000\\u0000",\n'
+      + '  "pt": [\n    nan\n  ]\n}');
+  });
+
+  it('keeps a key holding a NUL-bracketed token quoted', () => {
+    expect(stringifyJsonTree({ '\u0000inf\u0000': -Infinity }, false))
+      .toBe('{\n  "\\u0000inf\\u0000": -inf\n}');
+  });
+});
+
+// Native: carried 16.1.2 -Tjson0 of `a [label="x/y" URL="http://u/v"]`.
+describe('stringifyJsonTree — stoj escapes / (#319 review)', () => {
+  it('writes every / in keys and values as \\/', () => {
+    expect(stringifyJsonTree({ URL: 'http://u/v', 'a/b': 'x\\/y' }, false))
+      .toBe('{\n  "URL": "http:\\/\\/u\\/v",\n  "a\\/b": "x\\\\\\/y"\n}');
+  });
 });
 
 // ADR-0005: an escaped input byte (U+DC00 + byte) in a json document.

@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1266,6 +1266,14 @@ Egy másféle hiba a `2784` esetén el nem fogadott hibaként jelenne meg, és a
 | `2475_1` | 16 304 905 | 8.41 GB, 1 412 s | `JavaScript heap out of memory` | 10.15 GB, 4 197 s, `conformant` |
 
 Bizonyíték: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Az svg `fill=` és `stroke=` attribútumában escape-elt színláncok {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Érintett:** svg-kimenet olyan színlistára, amelynek első eleme ismert színnév, a későbbi elemei pedig `"`, `&`, `<` vagy `>` karaktert tartalmaznak, egy pontcsomópont kitöltésén vagy egy nyílhegy kitöltésén, például `fillcolor="red:\" onclick=\"x"`.
+
+**Mi tér el.** Az svg esetében az ismert színnév megtartja a teljes listaláncot, a natív pedig nyersen írja az attribútumba (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), így a `"` lezárja az attribútumot, és `onclick="x"` önálló attribútummá válik: `<ellipse fill="red:" onclick="x" …>`. A port XML-escape-eli a láncot: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. A szöveg kitöltése (`svg_textspan`) ugyanígy escape-elt. Az a színlánc, amely nem tartalmazza ezt a négy karaktert, bájtról bájtra úgy íródik ki, ahogy a natív kiírja.
+
+**Miért elfogadott.** Ez biztonsági javítás, karbantartói döntéssel hozták (#319, 2026-12-11) az ADR-0003 szabálya helyett, amely szerint csak egy átvitt upstream-javítás változtathatja meg a port viselkedését: a natív kimenet lehetővé teszi, hogy a nem megbízható DOT attribútumokat, például eseménykezelőket adjon az SVG-hez. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. A `src/render/svg-color-sink.test.ts` rögzíti az escape-elt kimenetet a `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` próbához.
 
 ---
 

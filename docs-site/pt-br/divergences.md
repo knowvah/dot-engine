@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1262,6 +1262,14 @@ aceita, e o `registry-staleness.test.ts` marcaria a entrada como obsoleta. Evid�
 | `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
 
 Evidência: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Strings de cor escapadas em `fill=` e `stroke=` do svg {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Afetados:** Saída svg para uma lista de cores cujo primeiro item é um nome de cor conhecido e cujos itens seguintes contêm `"`, `&`, `<` ou `>`, no preenchimento de um nó de ponto ou no preenchimento de uma ponta de seta, por exemplo `fillcolor="red:\" onclick=\"x"`.
+
+**O que difere.** Para svg, um nome de cor conhecido mantém a string inteira da lista, e o nativo a grava bruta no atributo (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), de modo que `"` encerra o atributo e `onclick="x"` vira um atributo à parte: `<ellipse fill="red:" onclick="x" …>`. O port escapa a string como XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. O preenchimento do texto (`svg_textspan`) é escapado da mesma forma. Uma string de cor sem esses quatro caracteres é gravada byte a byte como o nativo a grava.
+
+**Por que aceito.** É uma correção de segurança, feita por decisão do mantenedor (#319, 2026-12-11) no lugar da regra do ADR-0003 de que só uma correção upstream carregada pode mudar o comportamento do port: a saída do nativo permite que um DOT não confiável adicione atributos, como manipuladores de eventos, ao SVG. Issue upstream: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fixa a saída escapada para a sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1261,6 +1261,14 @@ bildirir: bir port hatasını yalnızca bu mesajı taşıdığında kabul ederle
 | `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
 
 Kanıt: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. svg `fill=` ve `stroke=` içinde kaçışlanan renk dizgeleri {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Etkilenenler:** İlk öğesi bilinen bir renk adı olan ve sonraki öğeleri `"`, `&`, `<` veya `>` içeren bir renk listesi için, bir nokta düğümünün dolgusunda veya bir ok ucunun dolgusunda svg çıktısı, örneğin `fillcolor="red:\" onclick=\"x"`.
+
+**Ne farklı.** svg için bilinen bir renk adı listenin tüm dizgesini korur ve yerel, onu ham olarak özniteliğe yazar (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`); böylece `"` özniteliği sonlandırır ve `onclick="x"` ayrı bir öznitelik olur: `<ellipse fill="red:" onclick="x" …>`. Port dizgeyi XML olarak kaçışlar: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Metin dolgusu (`svg_textspan`) da aynı şekilde kaçışlanır. Bu dört karakteri içermeyen bir renk dizgesi, yerelin yazdığı gibi bayt bayt yazılır.
+
+**Neden kabul edildi.** Bu bir güvenlik düzeltmesidir; yalnızca taşınan bir upstream düzeltmesinin portun davranışını değiştirebileceğini söyleyen ADR-0003 kuralı yerine bakımcı kararıyla (#319, 2026-12-11) yapılmıştır: yerelin çıktısı güvenilmeyen DOT'un SVG'ye olay işleyicileri gibi öznitelikler eklemesine izin verir. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`, `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` probu için kaçışlanmış çıktıyı sabitler.
 
 ---
 

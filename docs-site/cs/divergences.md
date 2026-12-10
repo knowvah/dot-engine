@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1242,6 +1242,14 @@ zastaralý. Důkaz:
 | `2475_1` | 16 304 905 | 8.41 GB, 1 412 s | `JavaScript heap out of memory` | 10.15 GB, 4 197 s, `conformant` |
 
 Důkaz: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Barevné řetězce escapované v svg `fill=` a `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Dotčeno:** Výstup svg pro seznam barev, jehož první položka je známý název barvy a jehož další položky obsahují `"`, `&`, `<` nebo `>`, u výplně bodového uzlu nebo výplně šipky, například `fillcolor="red:\" onclick=\"x"`.
+
+**Co se liší.** V svg si známý název barvy ponechá celý řetězec seznamu a nativní výstup ho zapíše surový do atributu (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), takže `"` atribut ukončí a `onclick="x"` se stane samostatným atributem: `<ellipse fill="red:" onclick="x" …>`. Portace řetězec escapuje jako XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Výplň textu (`svg_textspan`) se escapuje stejně. Řetězec barvy bez těchto čtyř znaků se zapíše bajt po bajtu stejně jako v nativním výstupu.
+
+**Proč akceptováno.** Jde o bezpečnostní opravu, provedenou rozhodnutím správce (#319, 2026-12-11) namísto pravidla ADR-0003, podle něhož smí chování portace změnit jen převzatá oprava z upstreamu: nativní výstup umožňuje nedůvěryhodnému DOT přidávat do SVG atributy, například obslužné rutiny událostí. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` zafixuje escapovaný výstup pro sondu `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

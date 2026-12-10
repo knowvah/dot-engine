@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1284,6 +1284,14 @@ iar `registry-staleness.test.ts` ar semnala intrarea ca perimată. Dovezi:
 | `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
 
 Dovezi: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Șiruri de culoare cu escape în `fill=` și `stroke=` din svg {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Afectate:** Ieșirea svg pentru o listă de culori al cărei prim element este un nume de culoare cunoscut și ale cărei elemente ulterioare conțin `"`, `&`, `<` sau `>`, pe umplerea unui nod punct sau pe umplerea unui vârf de săgeată, de exemplu `fillcolor="red:\" onclick=\"x"`.
+
+**Ce diferă.** Pentru svg, un nume de culoare cunoscut păstrează întregul șir al listei, iar nativul îl scrie brut în atribut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), astfel că `"` încheie atributul și `onclick="x"` devine un atribut de sine stătător: `<ellipse fill="red:" onclick="x" …>`. Portul aplică șirului escape XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Umplerea textului (`svg_textspan`) primește același escape. Un șir de culoare fără aceste patru caractere este scris octet cu octet așa cum îl scrie nativul.
+
+**De ce este acceptată.** Aceasta este o remediere de securitate, făcută prin decizia mentenanței (#319, 2026-12-11) în locul regulii ADR-0003 potrivit căreia doar o remediere upstream preluată poate schimba comportamentul portului: ieșirea nativului lasă un DOT nesigur să adauge atribute, precum gestionari de evenimente, la SVG. Issue upstream: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fixează ieșirea cu escape pentru sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

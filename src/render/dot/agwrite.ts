@@ -19,7 +19,7 @@ import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import { LOCALNAMEPREFIX, agNameOf } from '../../model/cgraph-ops.js';
 import type { TextlabelT, FieldT, ShapeDesc } from '../../common/types.js';
-import { agstrcanon, agstrcanonText } from '../map.js';
+import { agstrcanon, agstrcanonText } from '../agstrcanon.js';
 import { isHtmlValue } from '../../common/html-string.js';
 import { XDOT_VERSION, gfmt5, lpStr, xdotId } from './xdot-ops.js';
 import {

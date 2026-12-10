@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1401,6 +1401,14 @@ n’acceptent une erreur du portage que si elle porte ce message. Un autre éche
 | `2475_1` | 16 304 905 | 8.41 Go, 1 412 s | `JavaScript heap out of memory` | 10.15 Go, 4 197 s, `conformant` |
 
 Preuve : [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Chaînes de couleur échappées dans `fill=` et `stroke=` de svg {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Concerné :** Sortie svg pour une liste de couleurs dont le premier élément est un nom de couleur connu et dont les éléments suivants contiennent `"`, `&`, `<` ou `>`, sur le remplissage d’un nœud point ou d’une pointe de flèche, par exemple `fillcolor="red:\" onclick=\"x"`.
+
+**Ce qui diffère.** Pour svg, un nom de couleur connu conserve toute la chaîne de la liste, et le natif l’écrit brute dans l’attribut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`) ; le `"` termine donc l’attribut et `onclick="x"` devient un attribut à part entière : `<ellipse fill="red:" onclick="x" …>`. Le port échappe la chaîne en XML : `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Le remplissage du texte (`svg_textspan`) est échappé de la même façon. Une chaîne de couleur sans ces quatre caractères est écrite octet pour octet comme le natif l’écrit.
+
+**Pourquoi c’est accepté.** C’est un correctif de sécurité, décidé par arbitrage du mainteneur (#319, 2026-12-11) à la place de la règle de ADR-0003 selon laquelle seul un correctif upstream porté peut modifier le comportement du port : la sortie du natif permet à un DOT non fiable d’ajouter des attributs, tels que des gestionnaires d’événements, au SVG. Issue upstream : https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fige la sortie échappée pour la sonde `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

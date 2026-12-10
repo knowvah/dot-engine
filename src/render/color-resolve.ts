@@ -29,6 +29,7 @@ import { agerrorf, agwarningf } from '../common/agerr.js';
 import { parseSegsSilent } from '../common/multicolor.js';
 import { findStopColor, styleTokensQuiet } from '../common/style-resolve.js';
 import { emitOnce } from '../common/emit-once.js';
+import { escapeXml } from './xml-escape.js';
 
 /**
  * The SVG renderer's known color names, ported verbatim from
@@ -139,6 +140,9 @@ export function resolveFillColorName(raw: string, report = true): GVColor {
   const name = colon < 0 ? raw : raw.slice(0, colon);
   if (name === 'none') return { type: 'none' };
   const color = resolveColorName(name, report);
+  // The kept list string reaches svg fill="…" (point node and arrowhead
+  // fills); colorPaint escapes it there, where native's svg_print_paint writes
+  // the raw bytes (docs/known-divergences.md A15).
   return color.type === 'string' && rendererColors.hasKnownList ? { type: 'string', s: raw } : color;
 }
 
@@ -224,13 +228,29 @@ export function rgbaStr(r: number, g: number, b: number): string {
 export function colorPaint(color: GVColor): string {
   if (color.type === 'none') return 'none';
   if (color.type === 'string') {
-    return color.s === 'transparent' ? 'none' : color.s;
+    return color.s === 'transparent' ? 'none' : escapePaint(color.s);
   }
   if (color.type === 'rgba') {
     if (color.a === 0) return 'none';
     return rgbaStr(color.r, color.g, color.b);
   }
   return 'black';
+}
+
+/** The characters that let a colour string leave its svg attribute. */
+const PAINT_UNSAFE = /["&<>]/;
+
+/**
+ * A colour string written into an svg `fill=`/`stroke=` attribute, XML-escaped
+ * when it holds `"`, `&`, `<` or `>` and unchanged otherwise. A deliberate
+ * divergence by maintainer ruling (#319, 2026-12-11; docs/known-divergences.md
+ * A15): C writes the raw bytes, so a colour list such as
+ * `fillcolor="red:\" onclick=\"x"` adds an attribute. Upstream:
+ * https://gitlab.com/sseely/graphviz/-/work_items/20.
+ * @see plugin/core/gvrender_core_svg.c:svg_print_paint, svg_textspan
+ */
+function escapePaint(s: string): string {
+  return PAINT_UNSAFE.test(s) ? escapeXml(s) : s;
 }
 
 /**
@@ -257,7 +277,7 @@ export function textFillAttrs(fontColor: string | null): string {
   const c = resolveRenderColor(fontColor);
   if (c.type === 'none') return '';
   if (c.type === 'string') {
-    return c.s.toLowerCase() === 'black' ? '' : ' fill="' + c.s + '"';
+    return c.s.toLowerCase() === 'black' ? '' : ' fill="' + escapePaint(c.s) + '"';
   }
   if (c.type !== 'rgba') return '';
   let out = ' fill="' + rgbaStr(c.r, c.g, c.b) + '"';

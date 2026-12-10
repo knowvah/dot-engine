@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1086,6 +1086,14 @@ fdp `241_0`은 모든 트랙에서 네이티브와 일치하며(xdot 통과, jso
 | `2475_1` | 16,304,905 | 8.41 GB, 1,412 s | `JavaScript heap out of memory` | 10.15 GB, 4,197 s, `conformant` |
 
 증거: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. svg의 `fill=`와 `stroke=`에서 이스케이프되는 색 문자열 {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**영향받는 대상:** 첫 항목이 알려진 색 이름이고 이후 항목에 `"`, `&`, `<` 또는 `>`가 들어 있는 색 목록을, 점 노드의 채우기나 화살촉의 채우기에서 svg로 출력하는 경우. 예: `fillcolor="red:\" onclick=\"x"`.
+
+**무엇이 다른가.** svg에서 알려진 색 이름은 목록 문자열 전체를 유지하며, 네이티브는 이를 속성에 가공 없이 그대로 씁니다(`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`). 그래서 `"`가 속성을 끝내고 `onclick="x"`가 별도의 속성이 됩니다: `<ellipse fill="red:" onclick="x" …>`. 포트는 문자열을 XML 이스케이프합니다: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. 텍스트 채우기(`svg_textspan`)도 같은 방식으로 이스케이프됩니다. 이 네 문자가 없는 색 문자열은 네이티브가 쓰는 것과 바이트 단위로 똑같이 출력됩니다.
+
+**수용하는 이유.** 이는 보안 수정으로, 반입한 upstream 수정만 포트의 동작을 바꿀 수 있다는 ADR-0003의 규칙 대신 메인테이너의 결정(#319, 2026-12-11)으로 이루어졌습니다. 네이티브의 출력은 신뢰할 수 없는 DOT가 이벤트 핸들러 같은 속성을 SVG에 추가하게 합니다. upstream 이슈: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`는 프로브 `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`에 대한 이스케이프된 출력을 고정합니다.
 
 ---
 

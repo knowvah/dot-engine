@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ORACLE_VERSION } from './oracle-paths.mjs';
+import { createDefaultContext } from '../../src/gvc/default-context.js';
 import {
   parseRegistry,
   scanPort,
@@ -32,6 +33,8 @@ const TEST_NOTE_PATH = /(?:^|; )test: ([^;(]+)/g;
  * names them; a `deferred: #318 group <G>` note must name one.
  */
 const REMAINING_GROUPS_318: ReadonlySet<string> = new Set(['engines', 'htmllex', 'images', 'plugins']);
+/** #319's remaining groups (plans/issue-319-render-audit/README.md#remaining-groups). */
+const REMAINING_GROUPS_319: ReadonlySet<string> = new Set(['pagination', 'attributes']);
 const DIVERGENCES_DOC = 'docs/known-divergences.md';
 const PART10 = `${DIVERGENCES_DOC}#native-crashes-and-heap-address-variation-part-10`;
 
@@ -143,6 +146,13 @@ describe('failure-sites.json', () => {
     expect(groups.filter((g) => !REMAINING_GROUPS_318.has(g))).toEqual([]);
   });
 
+  it('names one of #319\'s remaining groups on every #319 deferral', () => {
+    const groups = rows
+      .filter((r) => r.note.startsWith('deferred: #319'))
+      .map((r) => /^deferred: #319 group (\w+)/.exec(r.note)?.[1] ?? r.note);
+    expect(groups.filter((g) => !REMAINING_GROUPS_319.has(g))).toEqual([]);
+  });
+
   it('names only test files that exist in every `test:` note', () => {
     const missing = rows.flatMap((r) =>
       [...r.note.matchAll(TEST_NOTE_PATH)]
@@ -168,5 +178,24 @@ describe('failure-sites.json', () => {
     expect(row?.status).toBe('none');
     expect(row?.port?.behaviour).toBe('renders');
     expect(row?.note.trim()).not.toBe('');
+  });
+});
+
+/** C's LAYOUT_NOT_REQUIRED devices (gvrender_core_dot.c:device_features_canon,
+ * gvrender_core_json.c:device_features_json_nop). */
+const LAYOUT_NOT_REQUIRED_FORMATS = ['canon', 'dot_json', 'xdot_json'] as const;
+
+// The three emit.c#gvRenderJobs rows are "not needed" because the port has no
+// LAYOUT_NOT_REQUIRED device and bestRenderer rejects an unknown format; this
+// fails when either premise stops holding, so the rows get revisited.
+describe('emit.c#gvRenderJobs not-needed premises (#319)', () => {
+  const ctx = createDefaultContext();
+
+  it.each(LAYOUT_NOT_REQUIRED_FORMATS)('registers no %s device (agerrorf#1, #2)', (format) => {
+    expect(() => ctx.bestRenderer(format)).toThrow(TypeError);
+  });
+
+  it('rejects an unknown format before any render job (agerrorf#3)', () => {
+    expect(() => ctx.bestRenderer('no-such-format')).toThrow(TypeError);
   });
 });

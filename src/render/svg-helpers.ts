@@ -27,7 +27,7 @@ import type { Point, Bezier } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { HTML_BF, HTML_IF, HTML_UL, HTML_SUP, HTML_SUB, HTML_S, HTML_OL } from '../common/emit-types.js';
 import { fontFamilyAttrs } from '../common/ps-fontalias.js';
-import type { RenderJob, ObjState } from '../gvc/job.js';
+import { objIdOr, type RenderJob, type ObjState } from '../gvc/job.js';
 import { colorPaint, colorOpacity, textFillAttrs } from './color-resolve.js';
 import { PenType, FillType } from '../gvc/context.js';
 import { emitLinearGradient, emitRadialGradient, gradientId } from './svg-gradient.js';
@@ -180,13 +180,13 @@ export {
 // ---------------------------------------------------------------------------
 
 export function svgBeginNode(n: Node, job: RenderJob): void {
-  // Id from getObjId (layer prefix / DOT `id` attr / gid prefix / node<seq>);
-  // the prefix and the suffix are empty unless layerNum>1. The DOT
+  // Id = obj->id: getObjId (layer prefix / `id` attr / gid prefix / node<seq>)
+  // \-substituted by initMapData; the suffix is empty unless layerNum>1. The DOT
   // `class` attr is appended to the SVG class string (svg_print_id_class).
   // @see lib/common/emit.c:getObjId; plugin/core/gvrender_core_svg.c:svg_begin_node
   // C's svg_print_id_class prints the assembled id through gvputs_xml, so the
   // DOT `id` attr (and user-controlled layer names) are XML-escaped at emission.
-  job.write('<g id="' + escapeXmlTitle(svgNodeId(n, job) + job.idLayerSuffix())
+  job.write('<g id="' + escapeXmlTitle(objIdOr(job, () => svgNodeId(n, job)) + job.idLayerSuffix())
     + '" ' + svgNodeClass(n) + '>\n');
   job.write('<title>' + escapeXmlTitle(n.name) + '</title>\n');
 }
@@ -225,7 +225,7 @@ export function svgBeginEdge(e: Edge, job: RenderJob): void {
     + sep + e.head.name + (hp ? ':' + hp : '');
   // Edges get the layer prefix with the id (objId) — no per-object suffix
   // (svg_begin_edge passes idx=NULL, unlike svg_begin_node). `class` applies.
-  job.write('<g id="' + escapeXmlTitle(svgEdgeId(e, job))
+  job.write('<g id="' + escapeXmlTitle(objIdOr(job, () => svgEdgeId(e, job)))
     + '" ' + svgEdgeClass(e) + '>\n');
   job.write('<title>' + escapeEdgeTitle(raw) + '</title>\n');
 }

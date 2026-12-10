@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -517,6 +517,14 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 | `2475_1` | 16,304,905 | 8.41 GB, 1,412 s | `JavaScript heap out of memory` | 10.15 GB, 4,197 s, `conformant` |
 
 证据：[issue #145](https://github.com/knowvah/dot-engine/issues/145)。
+
+### A15. svg 的 `fill=` 和 `stroke=` 中被转义的颜色字符串 {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**受影响：** svg 输出：颜色列表的第一项是已知颜色名，后面的项含有 `"`、`&`、`<` 或 `>`，出现在点节点的填充或箭头的填充上，例如 `fillcolor="red:\" onclick=\"x"`。
+
+**有何不同。** 对 svg 而言，已知颜色名会保留整个列表字符串，原生把它原样写入属性（`svg_print_paint`，`plugin/core/gvrender_core_svg.c:126`），于是 `"` 结束了该属性，`onclick="x"` 成为独立的属性：`<ellipse fill="red:" onclick="x" …>`。移植版对该字符串做 XML 转义：`<ellipse fill="red:&quot; onclick=&quot;x" …>`。文本填充（`svg_textspan`）以同样方式转义。不含这四个字符的颜色字符串，按字节与原生写出的完全一致。
+
+**为何接受。** 这是一项安全修复，由维护者裁定（#319，2026-12-11）做出，取代了“只有已携带的上游修复才可改变移植版行为”的 ADR-0003 规则：原生的输出会让不受信任的 DOT 向 SVG 添加属性，例如事件处理程序。上游 issue：https://gitlab.com/sseely/graphviz/-/work_items/20。`src/render/svg-color-sink.test.ts` 固定了探针 `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` 的转义后输出。
 
 ---
 

@@ -1379,6 +1379,14 @@ Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/2 (branch `fix/backg
 
 Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Colour strings escaped in svg `fill=` and `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Affected:** svg output for a colour list whose first item is a known colour name and whose later items contain `"`, `&`, `<` or `>`, on a point node's fill or an arrowhead's fill, for example `fillcolor="red:\" onclick=\"x"`.
+
+**What differs.** For svg, a known colour name keeps the whole list string, and native writes it raw into the attribute (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), so the `"` ends the attribute and `onclick="x"` becomes an attribute of its own: `<ellipse fill="red:" onclick="x" …>`. The port XML-escapes the string: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. The text fill (`svg_textspan`) is escaped the same way. A colour string without those four characters is written byte-for-byte as native writes it.
+
+**Why accepted.** This is a security fix, made by maintainer ruling (#319, 2026-12-11) in place of the ADR-0003 rule that only a carried upstream fix may change port behaviour: native's output lets untrusted DOT add attributes, such as event handlers, to the SVG. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` pins the escaped output for the probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+
 ---
 
 ## Upstream fixes carried (U-series) {#u-series}

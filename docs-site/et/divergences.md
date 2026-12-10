@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1239,6 +1239,14 @@ Tõendid: [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engi
 | `2475_1` | 16 304 905 | 8.41 GB, 1 412 s | `JavaScript heap out of memory` | 10.15 GB, 4 197 s, `conformant` |
 
 Tõendid: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Värvistringide paendamine svg `fill=` ja `stroke=` puhul {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Mõjutatud:** svg-väljund värvinimekirjale, mille esimene element on tuntud värvinimi ja mille hilisemad elemendid sisaldavad märke `"`, `&`, `<` või `>`, punktsõlme täitel või noolepea täitel, näiteks `fillcolor="red:\" onclick=\"x"`.
+
+**Mis erineb.** svg puhul säilitab tuntud värvinimi kogu nimekirja stringi ja natiivne kirjutab selle toorelt atribuuti (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), nii et `"` lõpetab atribuudi ja `onclick="x"` muutub omaette atribuudiks: `<ellipse fill="red:" onclick="x" …>`. Port paendab stringi XML-i reeglite järgi: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Teksti täide (`svg_textspan`) paendatakse samamoodi. Värvistring ilma nende nelja märgita kirjutatakse bait baidi haaval nii, nagu natiivne selle kirjutab.
+
+**Miks aktsepteeritud.** See on turvaparandus, tehtud hooldaja otsusega (#319, 2026-12-11) ADR-0003 reegli asemel, mille järgi tohib pordi käitumist muuta ainult kaasas kantud upstream-parandus: natiivse väljund laseb mitteusaldusväärsel DOT-il lisada SVG-le atribuute, näiteks sündmusekäitlejaid. Upstreami issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fikseerib paendatud väljundi sondi `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` jaoks.
 
 ---
 

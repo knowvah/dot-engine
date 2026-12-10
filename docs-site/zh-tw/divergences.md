@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1030,6 +1030,14 @@ conformant，plain 與 stderr 相同），其在 `accepted-divergences-engines.j
 | `2475_1` | 16,304,905 | 8.41 GB, 1,412 s | `JavaScript heap out of memory` | 10.15 GB, 4,197 s, `conformant` |
 
 證據：[issue #145](https://github.com/knowvah/dot-engine/issues/145)。
+
+### A15. svg 的 `fill=` 和 `stroke=` 中被跳脫的顏色字串 {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**受影響：** svg 輸出：顏色清單的第一項是已知顏色名稱，後面的項含有 `"`、`&`、`<` 或 `>`，出現在點節點的填色或箭頭的填色上，例如 `fillcolor="red:\" onclick=\"x"`。
+
+**有何不同。** 對 svg 而言，已知顏色名稱會保留整個清單字串，原生把它原樣寫入屬性（`svg_print_paint`，`plugin/core/gvrender_core_svg.c:126`），於是 `"` 結束了該屬性，`onclick="x"` 成為獨立的屬性：`<ellipse fill="red:" onclick="x" …>`。移植版對該字串做 XML 跳脫：`<ellipse fill="red:&quot; onclick=&quot;x" …>`。文字填色（`svg_textspan`）以同樣方式跳脫。不含這四個字元的顏色字串，按位元組與原生寫出的完全一致。
+
+**為何接受。** 這是一項安全修復，由維護者裁定（#319，2026-12-11）做出，取代了「只有已攜帶的上游修復才可改變移植版行為」的 ADR-0003 規則：原生的輸出會讓不受信任的 DOT 向 SVG 新增屬性，例如事件處理常式。上游 issue：https://gitlab.com/sseely/graphviz/-/work_items/20。`src/render/svg-color-sink.test.ts` 固定了探針 `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` 的跳脫後輸出。
 
 ---
 

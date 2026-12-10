@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: EPL-2.0
 
 import { describe, it, expect } from 'vitest';
+import { parse, render } from '../index.js';
+import { Edge } from '../model/edge.js';
+import { stubTextlabel } from '../../test/helpers/render-stubs.js';
 import {
   PlainRenderer,
   PlainExtRenderer,
@@ -19,6 +22,7 @@ import {
 } from './map.js';
 import { makeJob, makeObjState, makeGraph, makeNode } from './map-test-helpers.js';
 import { MapShape } from '../gvc/job.js';
+import { resolveNodeMapData } from '../gvc/node-map-data.js';
 import { Graph } from '../model/graph.js';
 import type { Point, Spline } from '../model/geom.js';
 import type { TextlabelT } from '../common/types.js';
@@ -110,7 +114,9 @@ export function testPlainExtEndGraph(): void {
 export function testImapBeginGraph(): void {
   const r = new ImapRenderer();
   const job = makeJob();
-  r.beginGraph(makeGraph(), job);
+  const g = makeGraph();
+  r.beginGraph(g, job);
+  r.beginPage(g, job); // map_begin_page writes the header
   expect(job.output.join('')).toContain('base referer');
 }
 
@@ -125,7 +131,9 @@ export function testImapBeginAnchorNoMap(): void {
 export function testImapNpBeginGraph(): void {
   const r = new ImapNpRenderer();
   const job = makeJob();
-  r.beginGraph(makeGraph(), job);
+  const g = makeGraph();
+  r.beginGraph(g, job);
+  r.beginPage(g, job); // map_begin_page writes the header
   expect(job.output.join('')).toContain('base referer');
 }
 
@@ -144,7 +152,9 @@ export function testImapNpBeginAnchorNoMap(): void {
 export function testCmapxBeginGraph(): void {
   const r = new CmapxRenderer();
   const job = makeJob();
-  r.beginGraph(makeGraph(), job);
+  const g = makeGraph();
+  r.beginGraph(g, job);
+  r.beginPage(g, job); // map_begin_page writes the header
   const out = job.output.join('');
   expect(out).toContain('<map id=' + DQ + 'G' + DQ);
   expect(out).toContain('name=' + DQ + 'G' + DQ);
@@ -153,7 +163,7 @@ export function testCmapxBeginGraph(): void {
 export function testCmapxEndGraph(): void {
   const r = new CmapxRenderer();
   const job = makeJob();
-  r.endGraph(makeGraph(), job);
+  r.endPage(makeGraph(), job); // map_end_page writes </map>
   expect(job.output.join('')).toContain('</map>');
 }
 
@@ -185,14 +195,16 @@ export function testCmapxBeginAnchorWithMap(): void {
 export function testCmapxNpBeginGraph(): void {
   const r = new CmapxNpRenderer();
   const job = makeJob();
-  r.beginGraph(makeGraph(), job);
+  const g = makeGraph();
+  r.beginGraph(g, job);
+  r.beginPage(g, job); // map_begin_page writes the header
   expect(job.output.join('')).toContain('<map id=' + DQ + 'G' + DQ);
 }
 
 export function testCmapxNpEndGraph(): void {
   const r = new CmapxNpRenderer();
   const job = makeJob();
-  r.endGraph(makeGraph(), job);
+  r.endPage(makeGraph(), job); // map_end_page writes </map>
   expect(job.output.join('')).toContain('</map>');
 }
 
@@ -212,28 +224,28 @@ describe('PlainExtRenderer', () => {
 
 describe('ImapRenderer', () => {
   it('factory returns type=imap quality=0', testImapFactory);
-  it('beginGraph writes base referer', testImapBeginGraph);
+  it('beginPage writes base referer', testImapBeginGraph);
   it('beginAnchor no-op without map pts', testImapBeginAnchorNoMap);
 });
 
 describe('ImapNpRenderer', () => {
   it('factory returns type=imap-np quality=0', testImapNpFactory);
-  it('beginGraph writes base referer', testImapNpBeginGraph);
+  it('beginPage writes base referer', testImapNpBeginGraph);
   it('beginAnchor no-op without map pts', testImapNpBeginAnchorNoMap);
 });
 
 describe('CmapxRenderer', () => {
   it('factory returns type=cmapx quality=0', testCmapxFactory);
-  it('beginGraph emits map open tag', testCmapxBeginGraph);
-  it('endGraph emits map close tag', testCmapxEndGraph);
+  it('beginPage emits map open tag', testCmapxBeginGraph);
+  it('endPage emits map close tag', testCmapxEndGraph);
   it('beginAnchor no-op without map pts', testCmapxBeginAnchorNoMap);
   it('beginAnchor emits area when map pts present', testCmapxBeginAnchorWithMap);
 });
 
 describe('CmapxNpRenderer', () => {
   it('factory returns type=cmapx-np quality=0', testCmapxNpFactory);
-  it('beginGraph emits map open tag', testCmapxNpBeginGraph);
-  it('endGraph emits map close tag', testCmapxNpEndGraph);
+  it('beginPage emits map open tag', testCmapxNpBeginGraph);
+  it('endPage emits map close tag', testCmapxNpEndGraph);
 });
 
 // ---------------------------------------------------------------------------
@@ -246,7 +258,7 @@ describe('CmapxNpRenderer', () => {
 function unitCtx(overrides: Partial<MapCtx> = {}): MapCtx {
   return {
     pageBox: { ll: { x: -4, y: -4 }, ur: { x: 148, y: 76 } },
-    translation: { x: 4, y: -76 }, scale: { x: 1, y: -1 }, mapPolygon: true,
+    translation: { x: 4, y: -76 }, scale: { x: 1, y: -1 }, mapPolygon: true, rotation: 0,
     ...overrides,
   };
 }
@@ -267,6 +279,7 @@ describe('mapGraphName', () => {
     const g = new Graph('', 'directed', true);
     g.info.bb = { ll: { x: 0, y: 0 }, ur: { x: 144, y: 72 } };
     r.beginGraph(g, job);
+    r.beginPage(g, job);
     expect(job.output.join('')).toContain('<map id=' + DQ + '%1' + DQ);
   });
 });
@@ -300,6 +313,7 @@ describe('computeNodeUrlMap', () => {
     n.attrs.set('href', 'x');
     n.info.lw = 36; n.info.rw = 36; n.info.ht = 36;
     const obj = makeObjState();
+    resolveNodeMapData(n, 'node1', obj); // renderNode's initObjMapData
     computeNodeUrlMap(n, obj, unitCtx());
     expect(obj.urlMapShape).toBe(MapShape.Rectangle);
     // coord (72,36) ± (36, 18) → (36,18),(108,54) → transform → (40,58),(112,22)
@@ -346,5 +360,45 @@ describe('computeEdgeSplineMaps', () => {
     expect(polys).toHaveLength(1);
     // 2 flattened points → 2 offset pairs → a 4-point outline
     expect(polys[0]).toHaveLength(4);
+  });
+});
+
+// Expected lines: carried 16.1.2 oracle (-Tcmapx, -Tsvg) for a node whose url,
+// tooltip and id hold `"`, `&`, `<`, `>` and `'`.
+describe('anchor attribute escaping (cmapx and svg, native-pinned)', () => {
+  const ESC = 'digraph G { a [URL="u?x=1&y=\\"q\\"" tooltip="it\'s <b>" id="i\\"d"] }';
+
+  it('escapes id, href and title in the cmapx area', () => {
+    const out = render(parse(ESC), 'cmapx');
+    expect(out).toContain('<area shape="poly" id="i&quot;d" href="u?x=1&amp;y=&quot;q&quot;" '
+      + 'title="it&#39;s &lt;b&gt;" alt="" coords="');
+  });
+
+  it('escapes the svg node id, anchor id, href and title', () => {
+    const out = render(parse(ESC), 'svg');
+    expect(out).toContain('<g id="i&quot;d" class="node">');
+    expect(out).toContain('<g id="a_i&quot;d"><a xlink:href="u?x=1&amp;y=&quot;q&quot;" '
+      + 'xlink:title="it&#39;s &lt;b&gt;">');
+  });
+});
+
+// emit_end_edge calls emit_edge_label for every edge, so the map renderers'
+// endEdge reaches renderEdgeLabels even when no map context is set (a hook
+// driven by hand), as the RendererPlugin.endEdge contract requires.
+describe('MapRendererBase.endEdge reaches the label emit without beginGraph', () => {
+  it('opens the label hot spot through mapLabel', () => {
+    const calls: string[] = [];
+    class SpyCmapx extends CmapxRenderer {
+      override mapLabel(lab: TextlabelT): void { calls.push(lab.text); }
+    }
+    const g = makeGraph();
+    const e = new Edge(makeNode(g, 'a'), makeNode(g, 'b'), '');
+    e.info.label = { ...stubTextlabel('L'), set: true };
+    const job = makeJob();
+    const obj = makeObjState();
+    Object.assign(obj, { id: 'edge1', labelUrl: 'u' });
+    job.pushObj(obj);
+    new SpyCmapx().endEdge(e, job);
+    expect(calls).toEqual(['L']);
   });
 });

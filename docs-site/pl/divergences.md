@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1243,6 +1243,14 @@ błąd, a `registry-staleness.test.ts` oznaczyłby wpis jako nieaktualny. Dowody
 | `2475_1` | 16 304 905 | 8,41 GB, 1 412 s | `JavaScript heap out of memory` | 10,15 GB, 4 197 s, `conformant` |
 
 Dowody: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Ciągi kolorów escapowane w svg `fill=` i `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Dotyczy:** Wyjście svg dla listy kolorów, której pierwszy element jest znaną nazwą koloru, a dalsze elementy zawierają `"`, `&`, `<` lub `>`, na wypełnieniu węzła-punktu albo wypełnieniu grotu strzałki, na przykład `fillcolor="red:\" onclick=\"x"`.
+
+**Czym się różni.** W svg znana nazwa koloru zachowuje cały ciąg listy, a natywny zapisuje go surowo w atrybucie (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), więc `"` kończy atrybut, a `onclick="x"` staje się osobnym atrybutem: `<ellipse fill="red:" onclick="x" …>`. Port escapuje ciąg jako XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Wypełnienie tekstu (`svg_textspan`) jest escapowane tak samo. Ciąg koloru bez tych czterech znaków jest zapisywany bajt po bajcie tak, jak zapisuje go natywny.
+
+**Dlaczego zaakceptowane.** To poprawka bezpieczeństwa, wprowadzona decyzją opiekuna (#319, 2026-12-11) zamiast reguły ADR-0003, według której tylko przeniesiona poprawka upstreamu może zmienić zachowanie portu: wyjście natywnego pozwala niezaufanemu DOT dodawać do SVG atrybuty, takie jak procedury obsługi zdarzeń. Issue upstreamu: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` utrwala wyjście z escapowaniem dla sondy `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

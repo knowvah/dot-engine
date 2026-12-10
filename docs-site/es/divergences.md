@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1275,6 +1275,14 @@ ese mensaje. Un fallo distinto en `2784` aparecería como un fallo no aceptado, 
 | `2475_1` | 16 304 905 | 8.41 GB, 1 412 s | `JavaScript heap out of memory` | 10.15 GB, 4 197 s, `conformant` |
 
 Evidencia: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Cadenas de color escapadas en svg `fill=` y `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Afectados:** Salida svg para una lista de colores cuyo primer elemento es un nombre de color conocido y cuyos elementos posteriores contienen `"`, `&`, `<` o `>`, en el relleno de un nodo de punto o en el relleno de una punta de flecha, por ejemplo `fillcolor="red:\" onclick=\"x"`.
+
+**Qué difiere.** En svg, un nombre de color conocido conserva la cadena completa de la lista, y el nativo la escribe sin procesar en el atributo (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), de modo que `"` cierra el atributo y `onclick="x"` pasa a ser un atributo propio: `<ellipse fill="red:" onclick="x" …>`. El port escapa la cadena como XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. El relleno del texto (`svg_textspan`) se escapa igual. Una cadena de color sin esos cuatro caracteres se escribe byte a byte como la escribe el nativo.
+
+**Por qué se acepta.** Es una corrección de seguridad, tomada por decisión del mantenedor (#319, 2026-12-11) en lugar de la regla de ADR-0003 según la cual solo una corrección upstream incorporada puede cambiar el comportamiento del port: la salida del nativo permite que DOT no confiable añada atributos, como manejadores de eventos, al SVG. Issue upstream: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fija la salida escapada para la sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

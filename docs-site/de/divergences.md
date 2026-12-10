@@ -1,5 +1,5 @@
 ---
-sourceHash: 636f018fa21a10bc99d8f02cf1654c8373ee459c1a4d275d86a3527b2a5f393f
+sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1330,6 +1330,14 @@ Fehlschlag bei `2784` würde als nicht akzeptierter Fehler auftauchen, und
 | `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
 
 Belege: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
+
+### A15. Farbzeichenketten in svg `fill=` und `stroke=` maskiert {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Betroffen:** svg-Ausgabe für eine Farbliste, deren erstes Element ein bekannter Farbname ist und deren spätere Elemente `"`, `&`, `<` oder `>` enthalten, an der Füllung eines Punktknotens oder der Füllung einer Pfeilspitze, zum Beispiel `fillcolor="red:\" onclick=\"x"`.
+
+**Was abweicht.** Für svg behält ein bekannter Farbname die ganze Listenzeichenkette, und das native Graphviz schreibt sie roh in das Attribut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`); das `"` beendet also das Attribut, und `onclick="x"` wird zu einem eigenen Attribut: `<ellipse fill="red:" onclick="x" …>`. Die Portierung maskiert die Zeichenkette als XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Die Textfüllung (`svg_textspan`) wird genauso maskiert. Eine Farbzeichenkette ohne diese vier Zeichen wird byteweise so geschrieben wie vom nativen Graphviz.
+
+**Warum akzeptiert.** Das ist eine Sicherheitskorrektur, getroffen per Maintainer-Entscheid (#319, 2026-12-11) anstelle der ADR-0003-Regel, dass nur eine mitgeführte Upstream-Korrektur das Verhalten der Portierung ändern darf: Die native Ausgabe lässt nicht vertrauenswürdiges DOT Attribute, etwa Ereignishandler, zum SVG hinzufügen. Upstream-Issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` hält die maskierte Ausgabe für die Sonde `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` fest.
 
 ---
 
