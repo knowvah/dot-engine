@@ -10,6 +10,8 @@
 import type { Point, Box } from '../../model/geom.js';
 import { cround } from '../../common/arith.js';
 import { bezier } from '../../common/bezier.js';
+import { agerrorf } from '../../common/agerr.js';
+import { printG5 } from '../../util/printf-round.js';
 
 /** Sign comparison matching C fcmp(). @see lib/util/gv_math.h:fcmp */
 export function fcmp(a: number, b: number): number {
@@ -206,9 +208,22 @@ export function tryTopSide(pp: Point, cp: Point, bb: Box): Point | null {
  * @see lib/dotgen/compound.c:boxIntersectf
  */
 export function boxIntersectf(pp: Point, cp: Point, bb: Box): Point {
-  return tryLeftSide(pp, cp, bb)
+  const ipp = tryLeftSide(pp, cp, bb)
     ?? tryRightSide(pp, cp, bb)
     ?? tryBottomSide(pp, cp, bb)
-    ?? tryTopSide(pp, cp, bb)
-    ?? { x: pp.x, y: pp.y };
+    ?? tryTopSide(pp, cp, bb);
+  if (ipp !== null) return ipp;
+  // C prints this, then `assert(0)`; a release build (NDEBUG) returns `ipp`,
+  // whose last assignment is a side test that failed. The port keeps
+  // returning pp, as it did before the message was ported.
+  // Code review: boxIntersectf's no-intersection path returns pp, whereas C
+  // (NDEBUG oracle build) returns the stale ipp of the last failed side test
+  // after the warning. Revisit if a corpus case prints "does not intersect
+  // box" and the clipped spline coordinates differ from the oracle.
+  const g = printG5;
+  agerrorf(
+    `segment [(${g(pp.x)}, ${g(pp.y)}),(${g(cp.x)},${g(cp.y)})] does not intersect box `
+      + `ll=(${g(bb.ll.x)},${g(bb.ll.y)}),ur=(${g(bb.ur.x)},${g(bb.ur.y)})`,
+  );
+  return { x: pp.x, y: pp.y };
 }

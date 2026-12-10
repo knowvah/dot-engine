@@ -28,6 +28,7 @@ import { makeSlots, safeOtherEdge, makeInterclustChain } from './cluster-path.js
 // mergeChain lives in classify.ts (circular: classify ↔ cluster — safe for function refs)
 import { mergeChain, portsEq } from './classify.js';
 import { agwarningf } from '../../common/agerr.js';
+import { agNameOf } from '../../model/cgraph-ops.js';
 
 export { CLUSTER_EDGE } from './cluster-path.js';
 export { mapInterclustNode } from './cluster-path.js';
@@ -296,9 +297,10 @@ export function pruneForeignClusterNodes(par: Graph, clust: Graph): void {
  */
 export function markClusterNode(clust: Graph, n: Node, g: Graph): void {
   if ((n.info.ranktype ?? 0) !== 0) {
-    // C warns with the ENCLOSING graph's name, not the cluster's.
+    // C warns with the ENCLOSING graph's name, not the cluster's, as
+    // `agnameof` gives it (`%1` for an anonymous root, #225).
     // @see lib/dotgen/cluster.c:317-320
-    agwarningf(`${n.name} was already in a rankset, deleted from cluster ${g.name}`);
+    agwarningf(`${n.name} was already in a rankset, deleted from cluster ${agNameOf(g)}`);
     agDeleteFromCluster(clust, n);
     return;
   }

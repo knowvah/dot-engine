@@ -346,6 +346,18 @@ export function removeFromRank(g: Graph, n: Node): void {
 }
 
 /**
+ * `agnameof` of a dot node: a node that is not NORMAL (a VIRTUAL node from
+ * `fastgr.c:virtual_node`, a SLACKNODE from `position.c:make_lrvn` or
+ * `make_aux_node`) is never in the graph's id map (AGID 0, no name), so
+ * cgraph prints it as `%0` (`ns.c:init_rank`, `mincross.c:install_in_rank`
+ * messages).
+ * @see lib/cgraph/id.c:agnameof
+ */
+export function dotNodeName(n: Node): string {
+  return (n.info.node_type ?? NORMAL) !== NORMAL ? '%0' : n.name;
+}
+
+/**
  * Allocate a virtual (VIRTUAL node_type) node, add it to `g`'s fast graph
  * with pre-allocated in/out edge lists of capacity 4.
  *

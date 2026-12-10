@@ -1,0 +1,1 @@
+digraph { a [shape=plaintext label=<<table><tr><td port="p">x</td></tr></table>>]; a:p:zz -> b }

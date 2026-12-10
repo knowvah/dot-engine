@@ -1,0 +1,1 @@
+digraph G { a [shape=box fixedsize=true width=0.1 height=0.1 label="long label here"] }

@@ -1,0 +1,1 @@
+digraph { a [shape=record label="<p>x|y"]; a:p:zz -> b }

@@ -37,6 +37,11 @@ function buildTree(n: number, edges: readonly [number, number][]): Node[] {
   const ctx = mkCtx();
   for (const [t, h] of edges) {
     const e = { tail: nodes[t], head: nodes[h], info: {} } as unknown as Edge;
+    // A tree edge is one of its endpoints' fast edges (add_tree_edge checks).
+    for (const [n, k] of [[nodes[t]!, 'out'], [nodes[h]!, 'in']] as const) {
+      const list = (n.info[k] ??= { list: [], size: 0 });
+      list.list[list.size++] = e;
+    }
     addTreeEdge(ctx, e);
   }
   return nodes;
@@ -229,7 +234,7 @@ describe('treeAdjust — deep tight tree does not overflow the stack', () => {
     for (let i = 0; i + 1 < n; i++) edges.push([i, i + 1]);
     const nodes = buildTree(n, edges);
     nodes.forEach((nd) => { nd.info.rank = 0; });
-    expect(() => treeAdjust(nodes[0], undefined, 3)).not.toThrow();
+    treeAdjust(nodes[0], undefined, 3);
     expect(nodes[0].info.rank).toBe(3);
     expect(nodes[n - 1].info.rank).toBe(3);
   });

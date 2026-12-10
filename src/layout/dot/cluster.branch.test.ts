@@ -279,7 +279,7 @@ describe('installClusterRanks — propagates a non-zero rc from installInRank', 
     const leader = new Node(0, 'leader', g);
     leader.info.rank = 0;
     clust.info.rankleader = [leader];
-    const rk = makeEmptyRank(); // an=0 -> placeInRankSlot fails
+    const rk = makeEmptyRank(); // an=0 -> installInRank's first check fails
     g.info.rank = [rk];
     const ctx = makeClusterCtx(g, 0, 0);
     const rc = installClusterRanks(ctx, g, clust, 0, 0);

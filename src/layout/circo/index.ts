@@ -22,7 +22,7 @@ import type { LayoutEngine } from '../../gvc/context.js';
 import { circoInitGraph, freeNData } from './init.js';
 import { circoLayout } from './circular.js';
 import { commonInitNodeEdge, layoutMeasurer } from '../../common/nodeinit.js';
-import { initEdgeLabels } from '../../common/edge-label-init.js';
+import { edgesInInitOrder, initEdgeLabels } from '../../common/edge-label-init.js';
 import { splineEdgesShifted } from '../neato/splines.js';
 import { placeGraphLabel } from '../dot/position-bbox.js';
 import { graphInit } from '../../common/graph-init.js';
@@ -51,7 +51,7 @@ export function circoLayoutFull(g: Graph): void {
   // (in gvPostprocess below) places it at the edge midpoint. @see circularinit.c:27
   const measurer = layoutMeasurer(g);
   if (measurer !== undefined) {
-    for (const e of g.edges) initEdgeLabels(e, g, measurer);
+    for (const e of edgesInInitOrder(g)) initEdgeLabels(e, g, measurer);
   }
   circoInitGraph(g);
   circoLayout(g);

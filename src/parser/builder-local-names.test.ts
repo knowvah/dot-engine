@@ -105,14 +105,12 @@ describe('messages name a local graph by its anonymous id', () => {
     expect(renderWithMessages('neato-warn', 'dot', 'neato').err).toBe(want);
   });
 
-  // getCluster's `cluster named %c2 not found` is never printed by the port,
-  // for any name: issue #285 owns that line.
+  // getCluster's `cluster named %c2 not found` is printed since #285 (#318 T2).
   it('clusters: the alias warning names the second cluster by its id', () => {
-    const NOT_FOUND = 'Warning: cluster named %c2 not found\n';
-    const all = native('clusters', 'dot.err');
-    expect(all).toContain(NOT_FOUND);
-    const want = all.replace(NOT_FOUND, '');
-    expect(want).toBe('Warning: Two clusters named %5 - the second will be ignored\n');
+    const want = native('clusters', 'dot.err');
+    expect(want).toBe(
+      'Warning: Two clusters named %5 - the second will be ignored\nWarning: cluster named %c2 not found\n',
+    );
     expect(renderWithMessages('clusters', 'dot', 'dot').err).toBe(want);
   });
 });

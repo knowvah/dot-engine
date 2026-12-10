@@ -1,0 +1,4 @@
+graph G {
+  subgraph cluster_a { n; a }
+  subgraph cluster_b { n; b }
+}

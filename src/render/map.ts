@@ -30,7 +30,7 @@ import {
   type MapCtx, computeNodeUrlMap, computeGraphUrlMap, computeClusterUrlMap,
   computeLabelRectMap, computeEdgeSplineMaps,
 } from '../gvc/anchor.js';
-import { printfFixed0, printfGSpecial } from '../util/printf-round.js';
+import { printfFixed0, printG5 } from '../util/printf-round.js';
 import {
   jobViewport, parseDrawingSize, setupPageBox, setupPageClip, setupPageSize,
 } from '../gvc/viewport.js';
@@ -59,79 +59,8 @@ export interface AnchorCtx {
   url: string; tooltip: string; target: string; id: string;
 }
 
-// ---------------------------------------------------------------------------
-// printG5 — @see lib/common/output.c:printdouble (%.5g)
-// ---------------------------------------------------------------------------
-
-/** Exact decimal digits of a finite double: doubles are binary rationals, so
- * the expansion terminates. Returns significant digits and the base-10
- * exponent of the first digit (value = 0.d₁d₂… × 10^(exp10+1)). */
-function exactDecimalDigits(v: number): { digits: string; exp10: number } {
-  const dv = new DataView(new ArrayBuffer(8));
-  dv.setFloat64(0, Math.abs(v));
-  const bits = dv.getBigUint64(0);
-  const expBits = Number((bits >> 52n) & 0x7ffn);
-  const mant = bits & 0xfffffffffffffn;
-  const m = expBits === 0 ? mant : mant | (1n << 52n);
-  const e = (expBits === 0 ? 1 : expBits) - 1075;
-  let intDigits: string;
-  let fracLen = 0;
-  if (e >= 0) {
-    intDigits = (m << BigInt(e)).toString();
-  } else {
-    intDigits = (m * 5n ** BigInt(-e)).toString();
-    fracLen = -e;
-  }
-  if (intDigits.length <= fracLen) {
-    intDigits = '0'.repeat(fracLen - intDigits.length + 1) + intDigits;
-  }
-  const pointPos = intDigits.length - fracLen; // digits before the decimal point
-  const firstSig = intDigits.search(/[1-9]/);
-  return { digits: intDigits.slice(firstSig), exp10: pointPos - firstSig - 1 };
-}
-
-/** Format with 5 significant figures, trailing zeros stripped — C snprintf
- * `%.5g`. JS toPrecision rounds exact decimal ties away from zero, but C
- * (round-to-nearest-even FP mode) rounds them to even, and integer point
- * coordinates land on exact .x5 inch ties (e.g. 78498pt/72 = 1090.25 →
- * "1090.2", not "1090.3"). Round from the exact expansion instead.
- * @see lib/common/output.c:printdouble · printfGSpecial (±0, nan, inf) */
-export function printG5(v: number): string {
-  if (v === 0 || !Number.isFinite(v)) return printfGSpecial(v);
-  const P = 5;
-  const { digits, exp10 } = exactDecimalDigits(v);
-  let sig = digits.slice(0, P);
-  if (sig.length < P) sig += '0'.repeat(P - sig.length);
-  const rest = digits.slice(P);
-  const restNonzeroAfterFirst = /[1-9]/.test(rest.slice(1));
-  const roundUp = rest.length > 0 && (
-    rest[0]! > '5'
-    || (rest[0] === '5' && restNonzeroAfterFirst)
-    || (rest[0] === '5' && !restNonzeroAfterFirst
-        && (sig.charCodeAt(P - 1) - 0x30) % 2 === 1));
-  let exp = exp10;
-  if (roundUp) {
-    const n = String(BigInt(sig) + 1n);
-    sig = n.length > P ? (exp++, n.slice(0, P)) : n;
-  }
-  const sign = v < 0 ? '-' : '';
-  // %g style selection: exponential when exp < -4 or exp >= precision.
-  if (exp < -4 || exp >= P) {
-    const mant = (sig[0]! + '.' + sig.slice(1)).replace(/\.?0+$/, '');
-    const as = Math.abs(exp);
-    return sign + mant + 'e' + (exp < 0 ? '-' : '+') + (as < 10 ? '0' : '') + String(as);
-  }
-  let s: string;
-  if (exp >= sig.length - 1) {
-    s = sig + '0'.repeat(exp - sig.length + 1);
-  } else if (exp >= 0) {
-    s = sig.slice(0, exp + 1) + '.' + sig.slice(exp + 1);
-  } else {
-    s = '0.' + '0'.repeat(-exp - 1) + sig;
-  }
-  if (s.includes('.')) s = s.replace(/\.?0+$/, '');
-  return sign + s;
-}
+// printG5 (%.5g) lives in util/printf-round.ts; re-exported for map's callers.
+export { printG5 };
 
 /** Convert points → inches (PS2INCH = 1/72) and format as %.5g. */
 export function plainCoord(v: number): string {

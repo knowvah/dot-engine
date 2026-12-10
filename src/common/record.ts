@@ -26,6 +26,7 @@ import { transformPoint, renderOneLabel } from '../gvc/device.js';
 import { emitRoundedBezier } from './poly-shapes.js';
 import { parseStyleFlags } from './style-resolve.js';
 import { mapbool } from '../layout/dot/rank.js';
+import { agerrorf } from './agerr.js';
 
 // Parse-mode bits. @see lib/common/shapes.c
 const HASTEXT = 1;
@@ -359,13 +360,17 @@ function recAttrSize(n: Node, g: Graph): Point {
   };
 }
 
-/** Parse the record label, falling back to "\\N" on bad syntax. */
+/**
+ * Parse the record label, falling back to "\\N" on bad syntax.
+ * @see lib/common/shapes.c:record_init
+ */
 export function recParseOrFallback(
   lbl: TextlabelT, measurer: TextMeasurer, flip: number, obj?: Node,
 ): FieldT {
   const p: RecScan = { s: lbl.text, i: 0, lbl, measurer, obj };
   const info = parseReclbl(p, flip, true);
   if (info !== null) return info;
+  agerrorf(`bad label format ${lbl.text}`);
   const fb: RecScan = { s: '\\N', i: 0, lbl, measurer, obj };
   return parseReclbl(fb, flip, true)!;
 }

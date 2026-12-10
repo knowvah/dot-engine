@@ -13,6 +13,7 @@
  * @see lib/common/ns.c
  */
 
+import { agseterrf } from '../../common/agerr.js';
 import { describe, it, expect } from 'vitest';
 import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
@@ -93,11 +94,65 @@ describe('addTreeEdge', () => {
     const tail = makeNode(g);
     const head = makeNode(g);
     const e = makeEdge(tail, head);
+    tail.info.out = { list: [e], size: 1 };
+    head.info.in = { list: [e], size: 1 };
     expect(isTreeEdge(e)).toBe(false);
     expect(addTreeEdge(ctx, e)).toBe(0);
     expect(e.info.tree_index).toBe(0);
     expect(tail.info.tree_out?.list[0]).toBe(e);
     expect(head.info.tree_in?.list[0]).toBe(e);
+  });
+});
+
+describe('addTreeEdge: C\'s three invariant errors', () => {
+  const errs: string[] = [];
+  const capture = (run: () => number): number => {
+    errs.length = 0;
+    const prev = agseterrf((m) => { errs.push(m); });
+    try { return run(); } finally { agseterrf(prev); }
+  };
+  const setup = () => {
+    const g = new Graph('g', 'directed');
+    const tail = makeNode(g);
+    const head = makeNode(g);
+    return { ctx: ctxOf(g), tail, head, e: makeEdge(tail, head) };
+  };
+
+  it('a tree edge again: missing tree edge, -1', () => {
+    const { ctx, e } = setup();
+    e.info.tree_index = 0;
+    expect(capture(() => addTreeEdge(ctx, e))).toBe(-1);
+    expect(errs.join('')).toBe('Error: add_tree_edge: missing tree edge\n');
+  });
+
+  it('more tree out-edges than out-edges: empty outedge list, -1', () => {
+    const { ctx, e } = setup();
+    expect(capture(() => addTreeEdge(ctx, e))).toBe(-1);
+    expect(errs.join('')).toBe('Error: add_tree_edge: empty outedge list\n');
+  });
+
+  it('more tree in-edges than in-edges: empty inedge list, -1', () => {
+    const { ctx, tail, e } = setup();
+    tail.info.out = { list: [e], size: 1 };
+    expect(capture(() => addTreeEdge(ctx, e))).toBe(-1);
+    expect(errs.join('')).toBe('Error: add_tree_edge: empty inedge list\n');
+  });
+});
+
+describe('invalidatePath: skipped over LCA', () => {
+  it('prints C\'s error when the walk passes lim(lca) on another node', () => {
+    const g = new Graph('g', 'directed');
+    const lca = makeNode(g);
+    const toNode = makeNode(g);
+    const other = makeNode(g);
+    lca.info.lim = 3;
+    toNode.info.lim = 5;
+    toNode.info.par = makeEdge(toNode, other);
+    const errs: string[] = [];
+    const prev = agseterrf((m) => { errs.push(m); });
+    try { invalidatePath(lca, toNode); } finally { agseterrf(prev); }
+    expect(errs.join('')).toBe('Error: invalidate_path: skipped over LCA\n');
+    expect(toNode.info.low).toBe(-1);
   });
 });
 

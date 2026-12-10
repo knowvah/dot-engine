@@ -54,6 +54,7 @@ import { updateBB } from '../dot/splines-label.js';
 import { resolvePort } from '../../common/splines-path-shared.js';
 import { cround } from '../../common/arith.js';
 import { agerrorf } from '../../common/agerr.js';
+import { warnIllegal } from './splines-warn.js';
 
 // ---------------------------------------------------------------------------
 // Re-export EDGETYPE constants for consumers of this module
@@ -482,10 +483,9 @@ class SplineHelper {
   }
 
   /**
-   * Proutespline with no end slopes; null where C's returns < 0 (#302).
-   * Code review: the port-only catch turns any pathplan throw into C's failure
-   * and drops the edge (C has none; no scanned render reaches it, #302 AD-4).
-   * Revisit if a render ever counts caught > 0 or routeSpline gains a throw.
+   * Proutespline with no end slopes; null where C's returns < 0 (#302). C has
+   * no catch: a throw under routeSpline is a port fault and propagates (#318
+   * AD-4; `render` turns it into InternalError).
    * @see lib/neatogen/neatosplines.c:makeSpline
    */
   static tryRouteSpline(
@@ -493,12 +493,8 @@ class SplineHelper {
     route: ReturnType<typeof obsPath>,
   ): Point[] | null {
     const slopes: [Point, Point] = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
-    try {
-      const pts = routeSpline(barriers, route, slopes);
-      return pts.length === 0 ? null : pts;
-    } catch {
-      return null;
-    }
+    const pts = routeSpline(barriers, route, slopes);
+    return pts.length === 0 ? null : pts;
   }
 
   static installPline(e: Edge, route: Point[]): void {
@@ -786,6 +782,9 @@ export function splineEdgesImpl(g: Graph, sep: ExpandT, edgetype: number): void 
   // intersection + nesting, NOT a bbox test: circo octagon obstacles
   // routinely overlap in bbox while the polygons are disjoint.
   const legal = legalArrangement(obstacles);
+  // C: `if (obs)`: an obstacle array exists for every edgetype >= PLINE,
+  // even when no node yields an obstacle.
+  if (edgetype >= EDGETYPE_PLINE && !legal) warnIllegal(sep, edgetype === EDGETYPE_ORTHO);
   if (legal && edgetype === EDGETYPE_ORTHO) { RoutingHelper.ortho(g, edgetype); return; }
   if (obstacles.length > 0 && legal) { RoutingHelper.routed(g, obstacles, edgetype); return; }
   RoutingHelper.straight(g, edgetype);

@@ -30,7 +30,8 @@
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
-import { agnode, agsubnode } from '../../model/cgraph-ops.js';
+import { agnode, agNameOf, agsubnode } from '../../model/cgraph-ops.js';
+import { agwarningf } from '../../common/agerr.js';
 import { isACluster, mkClustMap } from '../../common/clust-map.js';
 
 // ---------------------------------------------------------------------------
@@ -134,10 +135,6 @@ function cloneEdge(root: Graph, e: Edge, ct: Node, ch: Node): Edge {
 // checkCompound
 // ---------------------------------------------------------------------------
 
-// Code review: checkCompound returns early where C also calls agwarningf
-// (utils.c:806-809 and four more); the port emits no warning, so "exactly
-// as C" holds only for the return values (#255). Revisit if #255 is picked
-// up or a consumer needs the stderr warnings.
 /**
  * If either endpoint of e names a cluster, replace it with a cluster node and
  * clone the edge; return 1 if a cluster edge was created, else 0. Containment
@@ -145,46 +142,100 @@ function cloneEdge(root: Graph, e: Edge, ct: Node, ch: Node): Edge {
  * warnings that create nothing, exactly as C.
  * @see lib/common/utils.c:checkCompound
  */
-function checkCompound(
-  e: Edge, root: Graph, cmap: Map<string, Graph>, map: Map<string, MapItem>,
-  delSet: Set<Node>, idx: { v: number },
-): number {
+function checkCompound(e: Edge, cmap: Map<string, Graph>, cx: CompoundCtx): number {
   const t = e.tail;
   const h = e.head;
   if (h.info.clustnode) return 0; // IS_CLUST_NODE(h)
   const tg = mapc(cmap, t);
   const hg = mapc(cmap, h);
   if (!tg && !hg) return 0;
-  if (tg === hg) return 0; // cluster cycle t--t not supported (warn)
+  if (tg === hg) {
+    // C names the tail twice. @see lib/common/utils.c:checkCompound
+    agwarningf(`cluster cycle ${t.name} -- ${t.name} not supported`);
+    return 0;
+  }
 
-  const ip = mapEdge(map, t, h);
+  const ip = mapEdge(cx.map, t, h);
   if (ip) {
-    cloneEdge(root, e, ip.t, ip.h);
+    cloneEdge(cx.root, e, ip.t, ip.h);
     return 1;
   }
 
-  let cn: Node;
-  let ce: Edge;
-  if (hg) {
-    if (tg) {
-      if (agContains(hg, tg) || agContains(tg, hg)) return 0; // nested clusters
-      cn = clustNode(t, tg, root, delSet, idx);
-      const cn1 = clustNode(h, hg, root, delSet, idx);
-      ce = cloneEdge(root, e, cn, cn1);
-      insertEdge(map, t, h, ce);
-    } else {
-      if (agContainsNode(hg, t)) return 0; // tail node inside head cluster
-      cn = clustNode(h, hg, root, delSet, idx);
-      ce = cloneEdge(root, e, t, cn);
-      insertEdge(map, t, h, ce);
-    }
-  } else {
-    if (agContainsNode(tg!, h)) return 0; // head node inside tail cluster
-    cn = clustNode(t, tg!, root, delSet, idx);
-    ce = cloneEdge(root, e, cn, h);
-    insertEdge(map, t, h, ce);
-  }
+  if (hg) return tg ? bothClustersEdge(e, tg, hg, cx) : headClusterEdge(e, hg, cx);
+  // Code review: tg! relies on the (!tg && !hg) early return above for
+  // non-nullness. Revisit if the early return or the hg/tg branch order
+  // changes.
+  return tailClusterEdge(e, tg!, cx);
+}
+
+/** The state checkCompound's arms share (C's root graph, map, delete list, index). */
+interface CompoundCtx {
+  root: Graph;
+  map: Map<string, MapItem>;
+  delSet: Set<Node>;
+  idx: { v: number };
+}
+
+/**
+ * checkCompound's arm for an edge between two clusters: refuse nested
+ * clusters, else join the two cluster nodes.
+ * @see lib/common/utils.c:checkCompound
+ */
+function bothClustersEdge(e: Edge, tg: Graph, hg: Graph, cx: CompoundCtx): number {
+  if (nestedClusters(tg, hg)) return 0;
+  const cn = clustNode(e.tail, tg, cx.root, cx.delSet, cx.idx);
+  const cn1 = clustNode(e.head, hg, cx.root, cx.delSet, cx.idx);
+  insertEdge(cx.map, e.tail, e.head, cloneEdge(cx.root, e, cn, cn1));
   return 1;
+}
+
+/**
+ * checkCompound's arm for a head cluster only: refuse a tail inside it, else
+ * join the tail to the cluster node.
+ * @see lib/common/utils.c:checkCompound
+ */
+function headClusterEdge(e: Edge, hg: Graph, cx: CompoundCtx): number {
+  const t = e.tail;
+  if (agContainsNode(hg, t)) {
+    agwarningf(`tail node ${t.name} inside head cluster ${agNameOf(hg)}`);
+    return 0;
+  }
+  const cn = clustNode(e.head, hg, cx.root, cx.delSet, cx.idx);
+  insertEdge(cx.map, t, e.head, cloneEdge(cx.root, e, t, cn));
+  return 1;
+}
+
+/**
+ * checkCompound's arm for a tail cluster only: refuse a head inside it, else
+ * join the cluster node to the head.
+ * @see lib/common/utils.c:checkCompound
+ */
+function tailClusterEdge(e: Edge, tg: Graph, cx: CompoundCtx): number {
+  const h = e.head;
+  if (agContainsNode(tg, h)) {
+    agwarningf(`head node ${h.name} inside tail cluster ${agNameOf(tg)}`);
+    return 0;
+  }
+  const cn = clustNode(e.tail, tg, cx.root, cx.delSet, cx.idx);
+  insertEdge(cx.map, e.tail, h, cloneEdge(cx.root, e, cn, h));
+  return 1;
+}
+
+/**
+ * C's two nested-cluster tests of checkCompound, in C's order, each with its
+ * warning; true when the edge is refused.
+ * @see lib/common/utils.c:checkCompound
+ */
+function nestedClusters(tg: Graph, hg: Graph): boolean {
+  if (agContains(hg, tg)) {
+    agwarningf(`tail cluster ${agNameOf(tg)} inside head cluster ${agNameOf(hg)}`);
+    return true;
+  }
+  if (agContains(tg, hg)) {
+    agwarningf(`head cluster ${agNameOf(hg)} inside tail cluster ${agNameOf(tg)}`);
+    return true;
+  }
+  return false;
 }
 
 /** agcontains(a, b): is cluster b a descendant cluster of a? */
@@ -228,19 +279,17 @@ export function processClusterEdges(g: Graph): void {
   const root = g.root;
   const cmap = mkClustMap(g);
   if (cmap.size === 0) return; // no clusters ⇒ no cluster edges
-  const map = new Map<string, MapItem>();
-  const delSet = new Set<Node>();
-  const idx = { v: 0 };
+  const cx: CompoundCtx = { root, map: new Map<string, MapItem>(), delSet: new Set<Node>(), idx: { v: 0 } };
   let numClEdges = 0;
 
   for (const n of [...g.nodes.values()]) {
     if (n.info.clustnode) continue;
     for (const e of n.outEdges(g)) {
-      numClEdges += checkCompound(e, root, cmap, map, delSet, idx);
+      numClEdges += checkCompound(e, cmap, cx);
     }
   }
 
-  for (const n of delSet) deleteNodeAndEdges(root, n);
+  for (const n of cx.delSet) deleteNodeAndEdges(root, n);
 
   if (numClEdges > 0) g.info.n_cluster_edges = numClEdges;
 }

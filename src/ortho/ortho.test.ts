@@ -42,7 +42,7 @@ describe("ortho acceptance", () => {
     orthoEdges(makeTwoNodeGraph(), false, capture(paths1));
     orthoEdges(makeTwoNodeGraph(), false, capture(paths2));
 
-    expect(paths1.length).toBeGreaterThan(0);
+    expect(paths1.length).toBe(1);
     expect(paths1).toEqual(paths2);
   });
 
@@ -65,7 +65,9 @@ describe("ortho acceptance", () => {
 
     expect(routedPaths.length).toBe(1);
     const pts = routedPaths[0];
-    expect(pts.length).toBeGreaterThan(0);
+    // One straight horizontal segment between the centres, as a 4-point
+    // cubic (C's attachOrthoEdges doubles the end points).
+    expect(pts).toEqual([{ x: 10, y: 10 }, { x: 10, y: 10 }, { x: 110, y: 10 }, { x: 110, y: 10 }]);
 
     const centre = (n: typeof nodeA) => ({
       x: (n.bb.LL.x + n.bb.UR.x) / 2,
@@ -168,8 +170,13 @@ describe("ortho acceptance", () => {
 
       expect(warnSpy).toHaveBeenCalledOnce();
       expect(warnSpy).toHaveBeenCalledWith(
-        "Warning: Orthogonal edges do not currently handle edge labels. Try using xlabels.\n",
+        "Warning: Orthogonal edges do not currently handle edge labels. Try using xlabels.",
       );
+    });
+
+    it("useLbls=false prints nothing", () => {
+      orthoEdges(makeTwoNodeGraph(), false);
+      expect(warnSpy).not.toHaveBeenCalled();
     });
   });
 });

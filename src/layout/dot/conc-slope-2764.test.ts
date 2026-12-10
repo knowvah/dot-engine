@@ -45,10 +45,10 @@
 //   Warning: node Ho0er0est, port 0 unrecognized
 //   Warning: node Ho0er0est, port 0 unrecognized
 //   Warning: node Ho0er0est, port 0 unrecognized
-// The port names its input `input`, not a file path, in the first warning, and
-// does not print the `port … unrecognized` lines (issue #216), so its stderr
-// cannot equal native's on either input. What the port does print is pinned
-// (PORT_0H_WARNING), and any other diagnostic fails the test that printed it.
+// The port names its input `input`, not a file path, in the first warning, so
+// its stderr cannot equal native's on 2764. The `port … unrecognized` lines
+// equal native's since issue #216 (#318 T3; PORT_0_LINES). What the port
+// prints is pinned, and any other diagnostic fails the test that printed it.
 //
 // Which rows fail without the two changes: with endSeg's merge tested on the
 // real head, the slope rows record three merges and miss `Ho0er0est`; with
@@ -245,6 +245,16 @@ const PORT_0H_WARNING =
   'splits into two tokens\n';
 const PORT_0H_WARNINGS = { '2764': 3, '2764_1': 0 } as const satisfies Record<CaseId, number>;
 
+/** shapes.c:unrecognized on both inputs, as native prints them (header). */
+const PORT_0_LINES = [
+  'Warning: node Ho0er0est, port 0 unrecognized\n',
+  'Warning: node Ho0er0tra0e0o0top, port 0 unrecognized\n',
+  'Warning: node Ho0er0est, port 0 unrecognized\n',
+  'Warning: node Ho0er0est, port 0 unrecognized\n',
+  'Warning: node Ho0er0est, port 0 unrecognized\n',
+].join('');
+const PORT_0_LINE = /^Warning: node \S+, port 0 unrecognized$/;
+
 /** What the port printed during the current test, a message per element. */
 const diagnostics: string[] = [];
 let previousErrf: ReturnType<typeof agseterrf> = null;
@@ -265,7 +275,8 @@ function collectDiagnostics(): void {
 
   afterEach(() => {
     agseterrf(previousErrf);
-    expect(diagnostics.filter((message) => message !== PORT_0H_WARNING)).toEqual([]);
+    const rest = diagnostics.join('').replaceAll(PORT_0H_WARNING, '').split('\n');
+    expect(rest.filter((line) => line !== '' && !PORT_0_LINE.test(line))).toEqual([]);
   });
 }
 
@@ -317,10 +328,10 @@ describe('test_2764 (conc_slope falls back on an empty edge list, issue #301)', 
     expect(render(parse(src), 'plain', { engine: 'dot' })).toBe(native);
   });
 
-  test.each(CASES)('%s: the port prints its one known warning and nothing else', (id, src) => {
+  test.each(CASES)('%s: the port prints its known warnings and nothing else', (id, src) => {
     render(parse(src), 'plain', { engine: 'dot' });
-    const expected = Array.from({ length: PORT_0H_WARNINGS[id] }, () => PORT_0H_WARNING);
-    expect(diagnostics).toEqual(expected);
+    const expected = PORT_0H_WARNING.repeat(PORT_0H_WARNINGS[id]) + PORT_0_LINES;
+    expect(diagnostics.join('')).toBe(expected);
   });
 
   // The other formats the corpus walks. A failure names the format whose

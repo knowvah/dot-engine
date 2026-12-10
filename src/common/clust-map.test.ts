@@ -39,17 +39,6 @@ const ENGINES: readonly EngineName[] = [
 const TWO_CLUSTERS = (name: string): string =>
   `Warning: Two clusters named ${name} - the second will be ignored\n`;
 
-/**
- * Native lines the port does not print yet, by `<probe>.<engine>`; each is
- * another warning's own issue, and goes from this table when that issue lands.
- */
-const NOT_YET_PORTED: Readonly<Record<string, string>> = {
-  // dot's makeCompoundEdge warnings: issue #217.
-  'dup3c.dot': 'Warning: a -> b: head not inside head cluster cluster_x\n',
-  // fdp's checkCompound warnings: issue #255.
-  'edgec.fdp': 'Warning: tail node a inside head cluster cluster_x\n',
-};
-
 /** Everything written through agerr while `fn` runs, as stderr text. */
 function stderrOf(fn: () => void): string {
   const pieces: string[] = [];
@@ -85,10 +74,8 @@ describe('fillMap warning: port stderr equals native 16.1.1 (-Tdot)', () => {
 
   it.each(cases)('%s -K%s', (probe, engine) => {
     const key = `${probe}.${engine}`;
-    const native = read(`native/${key}.err`);
-    const skipped = NOT_YET_PORTED[key];
-    if (skipped !== undefined) expect(native).toContain(skipped);
-    const expected = skipped === undefined ? native : native.replace(skipped, '');
+    // #217 and #255 (#318) ported the last native lines this table skipped.
+    const expected = read(`native/${key}.err`);
     const con = watchConsole();
     const g = parse(read(`probes/${probe}.gv`));
     const err = stderrOf(() => { render(g, 'dot', { engine }); });

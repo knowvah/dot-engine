@@ -145,7 +145,7 @@ export function orthoEdges(
 ): number {
   if (useLbls) {
     agwarningf(
-      "Orthogonal edges do not currently handle edge labels. Try using xlabels.\n",
+      "Orthogonal edges do not currently handle edge labels. Try using xlabels.",
     );
     useLbls = false; // eslint-disable-line no-param-reassign
   }

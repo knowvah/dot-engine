@@ -259,7 +259,7 @@ export function makeAddPoly(n: Node, xmargin: number, ymargin: number): Poly | n
     case ShapeKind.SH_POINT:
       return finishPoly(genRound(n, xmargin, ymargin), POLY_CIRCLE);
     default:
-      agerrorf(`makeAddPoly: unknown shape type ${shapeName(n)}\n`);
+      agerrorf(`makeAddPoly: unknown shape type ${shapeName(n)}`);
       return null;
   }
 }
@@ -297,7 +297,7 @@ function baseShape(n: Node): { verts: Point[]; kind: number } | null {
     case ShapeKind.SH_POINT:
       return { verts: genRound(n, 0, 0), kind: POLY_CIRCLE };
     default:
-      agerrorf(`makePoly: unknown shape type ${shapeName(n)}\n`);
+      agerrorf(`makePoly: unknown shape type ${shapeName(n)}`);
       return null;
   }
 }

@@ -211,8 +211,8 @@ describe('failure and special cases', () => {
     const n = fake({ name: 'epsf', kind: ShapeKind.SH_EPSF });
     expect(makePoly(n, 1, 1)).toBeNull();
     expect(makeAddPoly(n, 1, 1)).toBeNull();
-    expect(err).toHaveBeenCalledWith('Error: makePoly: unknown shape type epsf\n');
-    expect(err).toHaveBeenCalledWith('Error: makeAddPoly: unknown shape type epsf\n');
+    expect(err).toHaveBeenCalledWith('Error: makePoly: unknown shape type epsf');
+    expect(err).toHaveBeenCalledWith('Error: makeAddPoly: unknown shape type epsf');
   });
 
   it('builds a BOX of the node size for a cluster node, ignoring the shape', () => {

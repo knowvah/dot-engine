@@ -128,10 +128,12 @@ describe('upstream 2874: lhead without arrowheads renders as native 16.1.2 does'
 
   test('no tail arrow, starts inside: takes the 16.1.2 branch of applyHeadClip', () => {
     renderPlain(SRC_STARTS_INSIDE);
-    // The head is in its cluster box and so is the spline's first point. With
-    // `sflag` false, `bez->sp` is never tested against the box (that would be
-    // a third inBoxf call) and the head is left unclipped.
-    expect(results(inBoxf)).toEqual([true, true]);
+    // The head is in its cluster box and so is the spline's first point. C
+    // then tests the tail node (outside: no `tail is inside head cluster`
+    // warning, #318). With `sflag` false, `bez->sp` is never tested against
+    // the box (that would be a fourth inBoxf call) and the head is left
+    // unclipped.
+    expect(results(inBoxf)).toEqual([true, true, false]);
     expect(splineIntersectf).not.toHaveBeenCalled();
     expect(boxIntersectf).not.toHaveBeenCalled();
   });

@@ -1,0 +1,1 @@
+graph G { subgraph cluster_a { a } cluster_a -- cluster_a }

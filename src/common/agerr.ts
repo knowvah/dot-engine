@@ -72,6 +72,9 @@ let usererrf: AgUserErrF | null = null;
  * @see lib/cgraph/agerror.c:agseterrf
  */
 export function agseterrf(newf: AgUserErrF | null): AgUserErrF | null {
+  // Code review: agseterrf callback receives unescaped user strings (node
+  // names etc.) by design, as C's does. Revisit if a built-in consumer
+  // (playground/docs-site) renders these messages as HTML.
   const oldf = usererrf;
   usererrf = newf;
   return oldf;

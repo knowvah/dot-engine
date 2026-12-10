@@ -19,6 +19,7 @@ import { insertEdge, edgeExists, removeRedge, topSort } from "./rawgraph.js";
 import { updateWts } from "./maze.js";
 import { addPEdgesAll } from "./ortho-parallel.js";
 import { cround } from "../common/arith.js";
+import { agerrorf } from "../common/agerr.js";
 
 // ─── weight constants ─────────────────────────────────────────────────────────
 
@@ -285,7 +286,10 @@ function segCmpInner(s1: OrthoSegment, s2: OrthoSegment, t1: Bend, t2: Bend): nu
 
 /** @see lib/ortho/ortho.c:seg_cmp */
 export function segCmp(s1: OrthoSegment, s2: OrthoSegment): number {
-  if (s1.isVert !== s2.isVert || s1.commCoord !== s2.commCoord) return -2;
+  if (s1.isVert !== s2.isVert || s1.commCoord !== s2.commCoord) {
+    agerrorf('incomparable segments !! -- Aborting');
+    return -2;
+  }
   return s1.isVert
     ? segCmpInner(s1, s2, Bend.B_RIGHT, Bend.B_LEFT)
     : segCmpInner(s1, s2, Bend.B_DOWN, Bend.B_UP);

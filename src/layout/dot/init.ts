@@ -16,7 +16,7 @@ import { nonconstraintEdge } from './classify.js';
 import { nodeAttr } from '../../common/poly-init.js';
 import { NORMAL, deleteFastNode, removeFromRank } from './fastgr.js';
 import { mapbool } from './rank.js';
-import { initEdgeLabels } from '../../common/edge-label-init.js';
+import { edgesInInitOrder, initEdgeLabels } from '../../common/edge-label-init.js';
 import { graphInit } from '../../common/graph-init.js';
 import { agsubg, agdelnode, agdelsubg } from '../../model/cgraph-ops.js';
 import { nodesInSeq } from './decomp.js';
@@ -315,7 +315,7 @@ export function dotInitNodeEdge(g: Graph, syms: InitEdgeSyms = DOT_INIT_SYMS): v
     dotInitNode(n);
   }
   const measurer = g.root.info.gvc?.textMeasurer;
-  for (const e of g.edges) {
+  for (const e of edgesInInitOrder(g)) {
     dotInitEdge(e, syms);
     if (measurer) initEdgeLabels(e, g, measurer, syms);
   }

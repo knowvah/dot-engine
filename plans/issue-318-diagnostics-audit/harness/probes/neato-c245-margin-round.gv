@@ -1,0 +1,1 @@
+graph { esep="+3.125,7"; overlap=true; splines=true; a [pos="0,0!"]; b [pos="0.2,0!"]; a -- b }

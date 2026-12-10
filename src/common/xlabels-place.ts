@@ -315,35 +315,44 @@ function countEdgeSlots(
   return { nElbls, nSetLbls };
 }
 
-/** Fill one label slot into ctx; advance oi (and xi if unset). */
+/**
+ * Fill one label slot into ctx; advance oi (and xi if unset). An unset label
+ * on an edge with no spline is C's warning and `continue`: returns false, and
+ * the edge's later slots are skipped. `what` names the slot in the warning.
+ * @see lib/common/postproc.c:addXLabels
+ */
 function fillOne(
   lp: TextlabelT | undefined,
   ep: { info: { spl?: unknown } },
   et: number,
   ctx: XLabelCtx,
   posFn: () => Point,
-): void {
-  if (!lp) return;
+  what: string,
+): boolean {
+  if (!lp) return true;
   if (lp.set) {
     ctx.bb = addLabelObj(lp, ctx.objs[ctx.oi], ctx.bb, ctx.flip);
-    ctx.oi++;
   } else if (haveEdge(et, ep)) {
     addXLabel(lp, ctx, true, posFn());
-    ctx.oi++;
+  } else {
+    agwarningf(`no position for edge with ${what} ${lp.text}`);
+    return false;
   }
+  ctx.oi++;
+  return true;
 }
 
-/** Fill objs/lbls for one edge's four label slots. */
+/** Fill objs/lbls for one edge's four label slots, in C's order. */
 function fillEdge(
   gp: Graph,
   ep: ELike,
   et: number,
   ctx: XLabelCtx,
 ): void {
-  fillOne(ep.info.label,      ep, et, ctx, () => edgeMidpoint(gp, ep));
-  fillOne(ep.info.tail_label, ep, et, ctx, () => edgeTailpoint(ep));
-  fillOne(ep.info.head_label, ep, et, ctx, () => edgeHeadpoint(ep));
-  fillOne(ep.info.xlabel,     ep, et, ctx, () => edgeMidpoint(gp, ep));
+  if (!fillOne(ep.info.label,      ep, et, ctx, () => edgeMidpoint(gp, ep), 'label')) return;
+  if (!fillOne(ep.info.tail_label, ep, et, ctx, () => edgeTailpoint(ep), 'tail label')) return;
+  if (!fillOne(ep.info.head_label, ep, et, ctx, () => edgeHeadpoint(ep), 'head label')) return;
+  fillOne(ep.info.xlabel,          ep, et, ctx, () => edgeMidpoint(gp, ep), 'xlabel');
 }
 
 /** Count label slots across all nodes and edges; return totals. */

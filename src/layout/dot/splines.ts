@@ -66,26 +66,6 @@ export function edgeType(g: Graph): number {
   return g.info.flags & 0xf;
 }
 
-/** Named string → edge type, for the `splines` attribute. @see lib/common/utils.c:edgeType */
-const SPLINES_TYPE_MAP: Record<string, number> = {
-  curved: EDGETYPE_CURVED, compound: EDGETYPE_COMPOUND, false: EDGETYPE_LINE,
-  line: EDGETYPE_LINE, none: EDGETYPE_NONE, no: EDGETYPE_LINE, ortho: EDGETYPE_ORTHO,
-  polyline: EDGETYPE_PLINE, spline: EDGETYPE_SPLINE, true: EDGETYPE_SPLINE, yes: EDGETYPE_SPLINE,
-};
-
-/**
- * Map a `splines` attribute value to an edge type. `0`/`false`/`line`/`no` →
- * LINE; a leading digit 1-9 / `true`/`yes`/`spline` → SPLINE; named values per
- * the map; anything else → defaultValue. @see lib/common/utils.c:edgeType
- */
-export function edgeTypeFromString(s: string, defaultValue: number): number {
-  if (s === '') return defaultValue;
-  if (s[0] === '0') return EDGETYPE_LINE;
-  if (s[0] >= '1' && s[0] <= '9') return EDGETYPE_SPLINE;
-  const mapped = SPLINES_TYPE_MAP[s.toLowerCase()];
-  return mapped !== undefined ? mapped : defaultValue;
-}
-
 // ---------------------------------------------------------------------------
 // Node/edge rank & order accessors (each ?? is its own CCN=2 function)
 // ---------------------------------------------------------------------------

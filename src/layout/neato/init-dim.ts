@@ -19,6 +19,10 @@ import { lateInt } from '../../common/nodeinit.js';
 import { drand48 } from '../../common/random.js';
 import { inputscaleDivisor } from '../../common/utils-inputscale.js';
 import { mapbool } from '../dot/rank.js';
+import { agerrorf } from '../../common/agerr.js';
+import { nodeAttr } from '../../common/attr-get.js';
+import { scanCommaDoubles } from '../../common/scan-doubles.js';
+import { scanStrtod } from '../../xdot/strtod.js';
 
 /** Default layout dimension. @see lib/neatogen/neatoinit.c:neato_init_graph */
 export const DFLT_DIM = 2;
@@ -26,11 +30,25 @@ export const DFLT_DIM = 2;
 export const MAXDIM = 10;
 
 const POINTS_PER_INCH = 72;
-const NUM = '(-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)';
-/** `%lf,%lf,%lf%c` and `%lf,%lf%c`, the `%c` capturing the next character. */
-const POS3 = new RegExp(`^\\s*${NUM}\\s*,\\s*${NUM}\\s*,\\s*${NUM}(.?)`);
-const POS2 = new RegExp(`^\\s*${NUM}\\s*,\\s*${NUM}(.?)`);
-const Z_NUM = new RegExp(`^\\s*${NUM}`);
+
+/**
+ * `sscanf(p, "%lf,%lf[,%lf]%c")` read into C's `pvec` and `c`.
+ * @see lib/neatogen/neatoinit.c:user_pos
+ */
+interface PosScan {
+  vals: number[];
+  /** The `%c` character, or '' where C's `c` keeps its `'\0'`. */
+  c: string;
+}
+
+/**
+ * `sscanf(p, "%lf,…%c") >= n`: the values and the `%c`, or null.
+ * @see lib/neatogen/neatoinit.c:user_pos
+ */
+function scanPos(p: string, n: number): PosScan | null {
+  const r = scanCommaDoubles(p, n);
+  return r.vals.length < n ? null : { vals: r.vals, c: p[r.pos] ?? '' };
+}
 
 /**
  * Read `dimen`, then `dim`, and clamp at MAXDIM, into the root's `ndim` and
@@ -90,29 +108,32 @@ function scalePos(pvec: number[], ndim: number, div: number): void {
 }
 
 /** The 3-D branch of user_pos. @see lib/neatogen/neatoinit.c:user_pos */
-function userPos3(np: Node, m: RegExpExecArray, nG: number, ndim: number): void {
+function userPos3(np: Node, m: PosScan, nG: number, ndim: number): void {
   const pvec = np.info.pos!;
-  pvec[0] = Number(m[1]);
-  pvec[1] = Number(m[2]);
-  pvec[2] = Number(m[3]);
+  pvec[0] = m.vals[0]!;
+  pvec[1] = m.vals[1]!;
+  pvec[2] = m.vals[2]!;
   scalePos(pvec, ndim, inputscaleDivisor(np.root));
   if (ndim > 3) jitterD(np, nG, 3, ndim);
 }
 
-/** The 2-D branch of user_pos, with `z` or jitter for the third coordinate. */
-function userPos2(np: Node, m: RegExpExecArray, nG: number, ndim: number): void {
+/**
+ * The 2-D branch of user_pos, with `z` or jitter for the third coordinate.
+ * @see lib/neatogen/neatoinit.c:user_pos
+ */
+function userPos2(np: Node, m: PosScan, nG: number, ndim: number): void {
   const pvec = np.info.pos!;
   const div = inputscaleDivisor(np.root);
-  pvec[0] = Number(m[1]);
-  pvec[1] = Number(m[2]);
+  pvec[0] = m.vals[0]!;
+  pvec[1] = m.vals[1]!;
   scalePos(pvec, ndim, div);
   if (ndim <= 2) return;
-  const zm = zDeclared(np.root) ? Z_NUM.exec(zValue(np)) : null;
+  const zm = zDeclared(np.root) ? scanStrtod(zValue(np), 0) : null; // sscanf(p, "%lf", &z) == 1
   if (zm === null) {
     jitter3d(np, nG, ndim);
     return;
   }
-  pvec[2] = Number(zm[1]) / div;
+  pvec[2] = zm.val / div;
   jitterD(np, nG, 3, ndim);
 }
 
@@ -123,7 +144,7 @@ function ensurePos(n: Node, ndim: number): void {
 
 /** `c == '!' || (pinptr && mapbool(agxget(np, pinptr)))`. @see lib/neatogen/neatoinit.c:user_pos */
 function pinRequested(n: Node, c: string | undefined): boolean {
-  const pin = n.attrs.get('pin');
+  const pin = nodeAttr(n, n.root, 'pin');
   return c === '!' || (pin !== undefined && mapbool(pin));
 }
 
@@ -140,16 +161,19 @@ function pinRequested(n: Node, c: string | undefined): boolean {
  * @see lib/neatogen/neatoinit.c:user_pos
  */
 export function userPos(n: Node, ndim: number = DFLT_DIM, nG: number = n.root.nodes.size): boolean {
-  const p = n.attrs.get('pos');
+  const p = nodeAttr(n, n.root, 'pos'); // agxget: a node [pos=...] default counts
   if (p === undefined || p.length === 0) return false;
-  const m3 = ndim >= 3 ? POS3.exec(p) : null;
-  const m = m3 ?? POS2.exec(p);
-  if (m === null) return false; // C agerrorf: malformed pos, non-fatal
+  const m3 = ndim >= 3 ? scanPos(p, 3) : null;
+  const m = m3 ?? scanPos(p, 2);
+  if (m === null) {
+    agerrorf(`node ${n.name}, position ${p}, expected two doubles`);
+    return false;
+  }
   n.info.posSet = true;
   ensurePos(n, ndim);
   if (m3 !== null) userPos3(n, m3, nG, ndim);
   else userPos2(n, m, nG, ndim);
-  if (pinRequested(n, m[m.length - 1])) n.info.pinned = true;
+  if (pinRequested(n, m.c)) n.info.pinned = true;
   return true;
 }
 

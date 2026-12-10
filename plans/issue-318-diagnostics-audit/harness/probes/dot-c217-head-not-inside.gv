@@ -1,0 +1,1 @@
+digraph { compound=true; subgraph cluster_x { a; } a -> b [lhead=cluster_x]; }

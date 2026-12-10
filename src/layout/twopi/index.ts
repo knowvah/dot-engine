@@ -13,7 +13,7 @@ import { agdelsubg } from '../../model/cgraph-ops.js';
 import { ccomps, normalizeGraphBB } from '../pack/index.js';
 import { layoutSingle, layoutMulti, buildPackInfo } from './pipeline.js';
 import { commonInitNodeEdge, layoutMeasurer } from '../../common/nodeinit.js';
-import { initEdgeLabels } from '../../common/edge-label-init.js';
+import { edgesInInitOrder, initEdgeLabels } from '../../common/edge-label-init.js';
 import { placeGraphLabel } from '../dot/position-bbox.js';
 import { graphInit } from '../../common/graph-init.js';
 import { gvPostprocess } from '../../common/postproc.js';
@@ -45,7 +45,7 @@ export function twopiLayout(g: Graph): void {
   // (in gvPostprocess below) places it at the edge midpoint. @see twopiinit.c:28
   const measurer = layoutMeasurer(g);
   if (measurer !== undefined) {
-    for (const e of g.edges) initEdgeLabels(e, g, measurer);
+    for (const e of edgesInInitOrder(g)) initEdgeLabels(e, g, measurer);
   }
   twopiInitGraph(g);
   const rootAttr = g.attrs.get('root');

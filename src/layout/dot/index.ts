@@ -25,7 +25,8 @@ import { dotSameports } from './sameport.js';
 import { dotSplines } from './splines.js';
 import { dotCompoundEdges } from './compound.js';
 import { mapbool } from './rank.js';
-import { EDGETYPE_SPLINE, EDGETYPE_NONE, edgeTypeFromString } from './splines.js';
+import { EDGETYPE_SPLINE, EDGETYPE_NONE } from './splines.js';
+import { edgeTypeFromString } from './splines-type.js';
 import {
   dotInitSubg,
   dotInitNodeEdge,

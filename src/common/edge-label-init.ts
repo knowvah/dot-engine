@@ -15,6 +15,7 @@
 import type { Edge } from '../model/edge.js';
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
+import { buildOutEdgeIndex } from '../model/node.js';
 import type { Port } from '../model/geom.js';
 import { makePort } from '../model/edgeInfo.js';
 import type { TextMeasurer } from './textmeasure.js';
@@ -22,6 +23,7 @@ import { makeAnyLabel, DEFAULT_FONTNAME, DEFAULT_COLOR, DEFAULT_FONTSIZE } from 
 import { isHtmlValue, htmlValueContent } from './html-string.js';
 import { lateDouble } from '../common/nodeinit.js';
 import { EDGE_LABEL, EDGE_XLABEL, HEAD_LABEL, TAIL_LABEL } from '../layout/dot/rank.js';
+import { nodesInSeq } from '../layout/dot/decomp.js';
 
 // ---------------------------------------------------------------------------
 // Constants — @see lib/common/const.h
@@ -321,6 +323,24 @@ export function initEdgePorts(e: Edge): void {
   if (headStr.length > 0) e.head.info.has_port = true;
   e.info.head_port = chkPort(portfnOf(e.head), e.head, headStr);
   if (isClipDisabled(e.attrs.get('headclip'))) e.info.head_port.clip = false;
+}
+
+/**
+ * The edges of `g` in the order C's engine init loops visit them:
+ * `for (n = agfstnode(g); …) for (e = agfstout(g, n); …)`, nodes by sequence
+ * and each node's out-edges by (head sequence, edge sequence) as
+ * `Node.outEdges` / `buildOutEdgeIndex` order them. Edge init prints port warnings
+ * (`shapes.c:unrecognized`), so the order is visible on stderr (#318).
+ * @see lib/dotgen/dotinit.c:dot_init_node_edge
+ * @see lib/cgraph/edge.c:agfstout
+ */
+export function edgesInInitOrder(g: Graph): Edge[] {
+  const byTail = buildOutEdgeIndex(g);
+  const out: Edge[] = [];
+  for (const n of nodesInSeq(g)) {
+    for (const e of byTail.get(n) ?? []) out.push(e);
+  }
+  return out;
 }
 
 /**
