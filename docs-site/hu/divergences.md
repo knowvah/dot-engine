@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -42,8 +42,7 @@ Annak **géppel olvasható** forrása, hogy mely gráfok *elfogadottak* (az alá
 Az eszközök jelentéskészítéskor összekapcsolják vele a többit: a `PARITY-dot.md` szétválasztja az **elfogadott eltéréseket**
 a **nyomon követett** hátraléktól, a szabálykapu pedig ebből veszi az engedélyezőlistáját. Az
 alábbi prózai szakaszok minden bejegyzést megmagyaráznak (az A1 élő; az A2, az A3, az A6b és az A8 lezárt, és
-történetként maradt meg; az A10 élő, portolási hiba elfogadásaként a motoronkénti
-nyilvántartásokban). Két CI-teszt akadályozza meg, hogy ez a lista észrevétlenül elrohadjon:
+történetként maradt meg; az A10-nek nincs élő bejegyzése, mióta a graphviz 16.1.3 kivette az id-it a végigfuttatásokból, és történetként maradt meg). Két CI-teszt akadályozza meg, hogy ez a lista észrevétlenül elrohadjon:
 az `accepted-divergences.test.ts` érvényesíti, hogy minden elfogadott gráf továbbra is eltér,
 a `registry-staleness.test.ts` pedig elbukik, ha egy motoronkénti nyilvántartás bejegyzése
 már nem egyezik a rögzített végigfuttatási sorával.
@@ -76,7 +75,7 @@ lebegőpontos eltérések (A3, A8) lezártak, és alább történetként maradta
 
 > **Hatókör, történetileg meg nem mért fenntartás — mára részben megmérve.** A
 > **fő dot-motoros SVG-felmérés** (`test/corpus/survey.ts`) továbbra is
-> **csak dot**: a natív orákulum a `GVBINDIR=/tmp/ghl1612-carried` alatt fut, amely
+> **csak dot**: a natív orákulum a `GVBINDIR=/tmp/ghl1613-carried` alatt fut, amely
 > **csak** a `core` + `dot_layout` bővítményeket linkeli
 > (a `test/corpus/gen-headless-gvbindir.sh` pontosan a `core dot_layout`-on
 > megy végig — nincs jelen `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` elrendezés-bővítmény),
@@ -115,10 +114,10 @@ minden bemenetet a saját motorjával mér fel a `dot` helyett. A munka őszinte
 hogy az A1-et „nincs aktív eltérés a referenciaplatformon” szintre **szűkítsük**, és a
 platformok közötti fenntartást soha ne szüntessük meg; az eddigi eredmények (alább) tartják ezt a
 plafont: a `circo`/`twopi`/`osage` mindegyike felszínre hozott és gyökérokig elemzett néhány
-valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 933 elemes univerzumon (graphviz 16.1.2) 99.7/97.2/68.6%-ban
+valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 942 elemes univerzumon (graphviz 16.1.3) 99.9/97.3/69.0%-ban
 van 0.5 pt-on belül a natívtól, vagyis a portolt
 aritmetika (`fma.ts`, `arm-pow.ts`, összehangolt PRNG) a legtöbb gráfnál tartja magát — és
-a 933 elemes univerzum minden eltérő azonosítója egyenként injektálással van tulajdonítva (megoldó-
+a 942 elemes univerzum minden eltérő azonosítója egyenként injektálással van tulajdonítva (megoldó-
 sodródás vs. portolási hiba), nem pedig osztályozatlan sodródásként hagyva. Lásd az alábbi iteratív motorok jellemzését.
 
 **Motorsáv-elfogadás: a twopi nyílcsalád.** <a id="a1-twopi-arrows-family"></a>
@@ -197,17 +196,19 @@ tulajdonítva van, ahogy alább olvasható — az `engine-walk.ts` ezekhez a há
 „Iteratív motorok (±0.5 jellemzés)” szakaszban jeleníti meg őket a
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) fájlban,
 kifejezetten **nem** összevethetően a dokumentum többi részében szereplő ±0.01-es determinisztikus
-átmenési arányokkal. Jelenlegi számok a graphviz 16.1.2 ellen (933 elemes univerzum; az átmenési arány kihagyja
+átmenési arányokkal. Jelenlegi számok a graphviz 16.1.3 ellen (942 elemes univerzum; az átmenési arány kihagyja
 azokat a bemeneteket, amelyeket a C orákulum nem tud renderelni, és azokat, amelyeknél a natív kimenet
 futásról futásra változik, a [Megfelelőség](./conformance.md) szerint):
 
 | motor | felmért | ±0.5 pt-on belül | nem megfelelő | portolási hiba / időtúllépés | orákulumhiba | orákulum nem determinisztikus |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-Az `fdp` 8 nem determinisztikus bemenete, amelyeknél a natív kimenet futásról futásra változik, kimarad az átmenési arányából. Minden motor egyetlen portolási hibája a `2783` ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)). Az `1879`, korábban az `fdp` portolási hibája, már nincs végigfuttatva: ez azon id-k egyike, amelyeket a graphviz 16.1.2 `dot`-ja már nem renderel ([16.1.2 renderelési kihagyás](#render-skip-16-1-2)), és minden motor-végigfuttatás a `dot` felmérés conformant halmazából veszi az id-it. Az `fdp` hét orákulumhibájából négy ez a renderelési kihagyás magán az `fdp`-n.
+Azok a nem determinisztikus bemenetek, amelyeknél a natív kimenet futásról futásra változik, minden átmenési arányból kimaradnak: 3 az `fdp`-nél, 1-1 a `neato`-nál és az `sfdp`-nél. A graphviz 16.1.3 az fdp csomópontjait létrehozási sorrendbe rendezi ([#362](https://github.com/knowvah/dot-engine/issues/362)), ami az `fdp` nyolcából ötöt determinisztikussá tett a 16.1.2-nél. Közülük négy most átmegy, a `2475_1` pedig megoldó-sodródás miatt tér el. Az `fdp` portolási hibája az `1879` (`splines=compound`: a klasztereket kerülő élirányítás nincs portolva, [#354](https://github.com/knowvah/dot-engine/issues/354)). Visszakerült a végigfuttatásokba, amikor a felmérést újrafuttatták a 16.1.3-nál: a [#314](https://github.com/knowvah/dot-engine/issues/314) óta a natív a korpusz gyökeréből fut, ahol a képét megtalálja. A `neato`-nak és az `sfdp`-nek nincs portolási hibája. A `2783`, minden motor portolási hibája a 16.1.2-nél ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), a 16.1.3-nál kikerült minden végigfuttatásból ([#358](https://github.com/knowvah/dot-engine/issues/358)). Az `fdp` hét orákulumhibájából négy a [renderelési kihagyás](#render-skip-16-1-2) magán az `fdp`-n.
+
+(Az univerzum 933-ról 942-re nőtt a graphviz 16.1.3-nál portolási változás nélkül. 11 id került a `dot` felmérés conformant-halmazába: az `1367` (bájthű bemenet, `678646ad`), az öt #314-es id, amelyek képeit a natív most megtalálja, és öt bemenet, amelyet a #298 beengedett. A `2783` és a `2784` kikerült belőle (#358).)
 
 (Az univerzum 898-ról 933-ra nőtt a graphviz 16.1.2-nél portolási változás nélkül: 53 id, amelyet korábbi portolási javítások már conformant-tá tettek, akkor került a végigfuttatásokba, amikor a `dot` felmérést újrafuttatták, a 18 renderelési kihagyásos id pedig kikerült.)
 
@@ -217,15 +218,14 @@ Az `fdp` 8 nem determinisztikus bemenete, amelyeknél a natív kimenet futásró
 A `neato` átmenési aránya 90.5%-ról nőtt, amikor a 16.1 diszasszemblyjének összevont
 stresszmagjai elérték az éles kD-utat (16.1 utáni folytatások, 5. rész, T15): 83
 azonosító, amely megoldó-sodródás miatt tért el, most átmegy, köztük a korábban
-elfogadott azonosítónkénti maradék `2619_2`, amelynek elfogadását visszavonták; a két ±0.5 pt-on kívüli `neato` azonosító a `2784` (A10) és a `2371` (A1-sodródás).)
+elfogadott azonosítónkénti maradék `2619_2`, amelynek elfogadását visszavonták; a graphviz 16.1.2-nél a két ±0.5 pt-on kívüli `neato` azonosító a `2784` (A10) és a `2371` (A1-sodródás) volt; a 16.1.3-nál a `2784` kikerült a végigfuttatásokból, és a `2371` az egyetlen.)
 
 (Az első végigfuttatás, 2026-07-11-én 762 elemnél, 263/311/260 elemet mért
 ±0.5 pt-on belül — a mostani arányokra ugrást azóta beérkezett azonosítónkénti
 javítások hozták, főként a neato portolatlan `user_pos`/`P_SET` kezelése, a motorinicializálás
 összevonása és a `setEdgeType` makró-vs-függvény javítás.)
 
-Az első végigfuttatással ellentétben a 933 elemes univerzum minden eltérő sora
-egyenként tulajdonítva van a graphviz 16.1.2 ellenében: az injektáló eszköz
+Az első végigfuttatással ellentétben a 942 elemes univerzum minden eltérő sora egyenként tulajdonítva van a graphviz 16.1.3 ellenében: az injektáló eszköz
 (`test/corpus/attribute-divergence.ts`) a natív orákulum útvonalvezetés előtti
 `ND_pos` értékét a portolt változatba táplálja, és újra összehasonlít, és minden
 jelenlegi eltérő azonosító `drift-exonerated` (a portolt változat útvonalvezetése
@@ -317,7 +317,7 @@ lezárta a `42`, `clust2`, `ngk10_4` eseteket (structural-match → conformant),
 
 **A felmérés mindkét oldala ugyanazt a becslőt futtatja — a mérés semlegesítve van.**
 A natív `dot` orákulum fej nélküli `GVBINDIR` alatt fut
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`), amely csak a
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`), amely csak a
 `core` és a `dot_layout` bővítményeket linkeli — nincs `gd`/`pango`/`quartz` szövegelrendezési bővítmény.
 Ha ez a hely üres, a graphviz a beépített
 `estimate_textspan_size` függvényre esik vissza. A TypeScript portolás `EstimateTextMeasurer`
@@ -535,7 +535,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Elismerten hibás állapotú orákulum (az init_rank / pathplan család) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **A graphviz 16.1.2-nél az orákulum semmit sem ír ehhez a családhoz.** A `dot`
+> **A graphviz 16.1.2 óta az orákulum semmit sem ír ehhez a családhoz.** A `dot`
 > már nem renderel, ha az elrendezés hibát jelez, ezért az `1581`, `1939`, `2470`,
 > `2471`, `2796`, `2825` és `graphs-structs` orákulumhibák a felmérésben, nem
 > conformant vagy diverged sorok; az `1435` érintetlen. A portolt változat ezeket
@@ -1193,6 +1193,8 @@ fenti `2095 reclassified` megjegyzést).
 
 ### A10. V8 `Map` méretkorlát a poliominó-pakolásban (`2784`, öt pakoláson alapuló motor) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**Állapot a graphviz 16.1.3-nál: nincs élő bejegyzés.** A 16.1.3 lapozási változása ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) a `2783`-at és a `2784`-et structural-match-csé teszi a `dot` felmérésben, így kikerültek annak conformant-halmazából és minden végigfuttatásból, nyilvántartási bejegyzéseiket pedig visszavonták. Maga a korlát változatlan, és újra érvényes, ha visszakerülnek a végigfuttatásokba. A szakasz többi része a graphviz 16.1.2-t írja le.
+
 **Érintett:** a `2784` és a `2783` a `circo`, `twopi`, `neato`, `fdp` és `sfdp` motoron.
 A portolt változat hibát dob mind az öt motor xdot, `json` és imagemap végigfuttatásán.
 A `plain` végigfuttatásokon maga a natív orákulum sem fut le a végigfuttatás 300 s-os
@@ -1311,7 +1313,23 @@ A 16.1.2 által hozzáadott hét bemenet (`2745`, `2760`, `2762`, `2762_1`, `276
 `2870_3`) `pending-input`-ként karanténban van, és nincs végigfuttatva, amíg a
 [#298](https://github.com/knowvah/dot-engine/issues/298) be nem engedi őket.
 
+**Állapot a graphviz 16.1.3-nál:** a [#298](https://github.com/knowvah/dot-engine/issues/298), a [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) és a [#314](https://github.com/knowvah/dot-engine/issues/314) lezárva és portolva, a [#299](https://github.com/knowvah/dot-engine/issues/299) pedig portolatlanként lezárva (a renderelési kihagyás, következő szakasz).
+
+## 16.1.3-portolások {#pending-16-1-3-ports}
+
+Az orákulum a graphviz 16.1.2-ről a 16.1.3-ra váltott ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). Az újraalapozás osztályozása (`plans/graphviz-16-1-3-rebaseline/classification/`) minden megváltozott eredményt egy okra vezetett vissza: egy 16.1.3-as változásra, egy portolási commitra a main-en, elavult nyilvántartásra vagy natív szórásra. Két upstream-változás mozdít el korpuszeredményt. Egyik sem elfogadott eltérés: mindegyik nyitott munka a saját issue-jában, a [#363](https://github.com/knowvah/dot-engine/issues/363)-ból követve.
+
+| issue | upstream-változás | a 16.1.3-nál elmozdult id-k | motorok |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | a `ranksep` és az `init_job_pagination` telítődik (`f9c0849b3`, `9602a6669`) | 2: `2783` és `2784`, conformant → structural-match a `dot` felmérésben. Mindkettő kikerül minden végigfuttatásból (56 sor) | `dot`; minden motor-végigfuttatás elveszti őket |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | az fdp `deriveGraph` és `genPorts` függvénye a csomópontokat `ND_id` szerint rendezi (`eb0eda57c`, upstream 2879) | 10 sor 7 id-n, mind orákulum-nem determinisztikus volt a 16.1.2-nél, és most determinisztikus. Az `1652`, `2108`, `2371` és `2475_2` átmegy; a `2475_1` megoldó-sodródás miatt tér el; `json`-nál a `share-b124` conformant, a `tree-doc-infosrc-plugins` pedig elfogadott. A portolás már létrehozási sorrendben rendez, ahogy a 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | súlytelítődés a `basic_merge`-ben; `_background` szövegműveletek; `parseString` escape-elt visszaperjelekkel; a `pack` előjel nélkülként olvassa a `sortv`-t | nincs a korpusz végigfuttatásaiban vagy a golden fájlokban | `dot`; xdot; xdot; `pack` |
+
+A graphviz 16.1.3 hét bemenetet ad hozzá. `pending-input`-ként karanténban vannak, amíg a [#357](https://github.com/knowvah/dot-engine/issues/357) be nem engedi őket.
+
 ## 16.1.2 renderelési kihagyás (a #299-re vár) {#render-skip-16-1-2}
+
+A graphviz 16.1.3 megtartja a kihagyást.
 
 A graphviz 16.1.2 óta a `dot` parancs nem renderel, ha az elrendezés hibát jelzett
 (upstream commit `19b33b581`, `cmd/dot/dot.c:main`): 1-es kóddal kilép, és semmit
@@ -1343,6 +1361,8 @@ Az utolsó öt (`1879`-től `2821_2`-ig) csak azért hibázik, mert a végigfutt
 a tároló gyökeréből indítják, ahol a címkéik által megnevezett képfájlok nem találhatók
 ([#314](https://github.com/knowvah/dot-engine/issues/314)); a saját könyvtárukból indítva a graphviz mindkét verziója rendereli őket.
 
+A felmérés újrafuttatása a 16.1.3-nál mind az ötöt conformant-nak találta, és visszakerültek minden végigfuttatásba.
+
 **Minden más végigfuttatás.** A `-Tdot`, xdot, `json`, imagemap és `plain` végigfuttatások, valamint
 mind a hét motor-végigfuttatás az id-iket a felmérés conformant halmazából veszik, így ezek közül a
 18 id, amely ebben a halmazban volt, többé egyetlen motoron vagy formátumon sincs végigfuttatva:
@@ -1365,8 +1385,7 @@ osztályozónak nincs más osztálya a „minden kísérlet meghiúsult" esetre;
 kimenet nélkül, és nem omlik össze.
 
 **Golden, 3:** a `pt-issue-31-inline`, `pt-issue-31-rubebe` és
-`pt-issue-31-zuduxu` megtartja a graphviz 16.1.1-es referenciáját, mert a 16.1.2
-nem ír ilyet (`test/golden/inputs/PROVENANCE.md`).
+`pt-issue-31-zuduxu` megtartja a graphviz 16.1.1-es referenciáját, mert a 16.1.2 és a 16.1.3 nem ír ilyet (`test/golden/inputs/PROVENANCE.md`).
 
 ## Nyomon követett hosszú farok (`dot` attribútumok és szélső esetek) {#tracked-long-tail-dot-attribute-edge-case}
 

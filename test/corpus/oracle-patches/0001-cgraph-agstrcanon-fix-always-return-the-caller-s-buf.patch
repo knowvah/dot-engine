@@ -1,0 +1,128 @@
+From e02b3696371daca4e8fa1d33f8319a64f6c3e2b6 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Sat, 28 Nov 2026 10:25:48 -0600
+Subject: [PATCH] cgraph agstrcanon: fix: always return the caller's buffer
+
+`agstrcanon` returned its argument unchanged when the string needed no
+quoting, and a string literal when it was empty. A caller that released its
+reference to the argument before using the result then read freed memory.
+`canon` in lib/common/output.c did this: it `agstrdup`ed a label, called
+`agstrcanon` and `agstrfree`d the label before returning. When nothing else
+referenced the same text, for example a label built from `\N` followed by other
+text, `write_plain` printed freed memory. AddressSanitizer reports this as a
+heap-use-after-free in `write_plain`, reading the label freed in `canon`.
+
+`agstrcanon` is an API function, so other callers can make the same mistake.
+It now always writes the result into the buffer and returns the buffer. The
+buffer size callers already need, `2 * strlen(s) + 3`, covers both new cases.
+
+Co-Authored-By: Claude Opus 5.5
+Gitlab: fixes #2876
+---
+ doc/libgraph/Agraph.tex  |  7 +++----
+ lib/cgraph/cgraph.3      |  4 ++--
+ lib/cgraph/write.c       | 17 +++++++++++++----
+ tests/test_regression.py |  5 -----
+ 4 files changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/doc/libgraph/Agraph.tex b/doc/libgraph/Agraph.tex
+index 86c7bb331..1e901d68e 100644
+--- a/doc/libgraph/Agraph.tex
++++ b/doc/libgraph/Agraph.tex
+@@ -686,10 +686,9 @@ Cgraph provides three functions to handle this. The simplest is \verb"agcanonStr
+ It returns a pointer to a canonical version of the input string. It uses an internal 
+ buffer, so the returned string should be written or copied before another call to 
+ \verb"agcanonStr". \verb"agstrcanon(s,buf)" is identical, except the calling function
+-also supplies a buffer where the canonical version may be written. An application should only use
+-the returned pointer, as it is possible the buffer will not be used at all. The buffer
+-needs to be large enough to hold the canonical version. Normally, an expansion of 
+-\verb"2*strlen(s)+2" is sufficient.
++also supplies a buffer where the canonical version is written. The returned pointer is
++this buffer. The buffer needs to be large enough to hold the canonical version. An expansion of 
++\verb"2*strlen(s)+3" is sufficient.
+ 
+ Both \verb"agcanonStr" and \verb"agstrcanon" assume that string argument is a
+ shared string. For convenience, the library also provides the function \verb"agcanon(s,h)".
+diff --git a/lib/cgraph/cgraph.3 b/lib/cgraph/cgraph.3
+index 9cf87712b..4a7a44c57 100644
+--- a/lib/cgraph/cgraph.3
++++ b/lib/cgraph/cgraph.3
+@@ -338,8 +338,8 @@ an HTML-like string.
+ \fBagstrcanon\fP returns a pointer to a version of the input string
+ canonicalized for output for later re-parsing. This includes quoting
+ special characters and keywords. The application passes in a buffer as the
+-second argument. Note that the buffer may not be used; if the input string is in
+-canonical form, the function will just return a pointer to it.
++second argument, of at least \fB2*strlen(s)+3\fP bytes. The canonical version is
++always written to this buffer, and the returned pointer is the buffer.
+ The input string must have been created using
+ \fBagstrdup\fP or \fBagstrdup_html\fP.
+ .SH "RECORDS"
+diff --git a/lib/cgraph/write.c b/lib/cgraph/write.c
+index 1818c246c..50fc8336e 100644
+--- a/lib/cgraph/write.c
++++ b/lib/cgraph/write.c
+@@ -29,6 +29,7 @@
+ #include <stddef.h>
+ #include <stdio.h> /* need sprintf() */
+ #include <stdlib.h>
++#include <string.h>
+ #include <util/alloc.h>
+ #include <util/bitarray.h>
+ #include <util/gv_ctype.h>
+@@ -121,7 +122,8 @@ static bool is_escape(const char *str) {
+ }
+ 
+ /* Canonicalize ordinary strings.
+- * Assumes buf is large enough to hold output.
++ * Assumes buf is large enough to hold output. The result is always written to
++ * and returned as buf, so it remains valid if the caller releases arg.
+  */
+ static char *agstrcanon_(char *arg, char *buf) {
+   char *s, *p;
+@@ -135,8 +137,11 @@ static char *agstrcanon_(char *arg, char *buf) {
+       = {"node", "edge", "strict", "graph", "digraph", "subgraph", NULL};
+   const char **tok;
+ 
+-  if (EMPTY(arg))
+-    return "\"\"";
++  if (EMPTY(arg)) {
++    static const char QUOTED_EMPTY[] = "\"\"";
++    memcpy(buf, QUOTED_EMPTY, sizeof(QUOTED_EMPTY));
++    return buf;
++  }
+   s = arg;
+   p = buf;
+   *p++ = '\"';
+@@ -208,7 +213,11 @@ static char *agstrcanon_(char *arg, char *buf) {
+   for (tok = tokenlist; *tok; tok++)
+     if (!strcasecmp(*tok, arg))
+       return buf;
+-  return arg;
++
++  // No quoting is needed. Return a copy of `arg`, so the result stays valid
++  // if the caller releases `arg`.
++  memcpy(buf, arg, strlen(arg) + 1);
++  return buf;
+ }
+ 
+ /**
+diff --git a/tests/test_regression.py b/tests/test_regression.py
+index ebefff728..9656aa4b3 100644
+--- a/tests/test_regression.py
++++ b/tests/test_regression.py
+@@ -7450,11 +7450,6 @@ def test_2875(attribute: str):
+     dot("svg", source=f"digraph {{ {attribute}; a -> b }}")
+ 
+ 
+-@pytest.mark.xfail(
+-    raises=subprocess.CalledProcessError,
+-    reason="https://gitlab.com/graphviz/graphviz/-/issues/2876",
+-    strict=which("dot") is not None and is_asan_instrumented(which("dot")),
+-)
+ def test_2876():
+     """
+     `-Tplain` should not read a label after it has been freed
+-- 
+2.54.0 (Apple Git-157)
+

@@ -14,19 +14,19 @@ numeric-tolerant — see `test/golden/compare-json.ts`). Regenerate:
 
 ## Summary
 
-- **Oracle:** dot 16.1.2 (`-Tjson`) · **corpus:** `~/git/graphviz-16.1.2/tests`
-- **Walked (conformant SVG set):** 934
-- **json-conformant:** 926 (99.6%)
-- **diverged (tracked, will-fix):** 2 · **accepted (documented, won't-fix):** 2
+- **Oracle:** dot 16.1.3 (`-Tjson`) · **corpus:** `~/git/graphviz-16.1.3/tests`
+- **Walked (conformant SVG set):** 943
+- **json-conformant:** 937 (99.8%)
+- **diverged (tracked, will-fix):** 2 · **accepted (documented, won't-fix):** 0
 - **port-error:** 0 · **timeout:** 0 · **oracle-error:** 4 (excluded from pass %) · **oracle-nondeterministic:** 0 (excluded from pass %, not a regression)
 
-## json-conformant (926)
+## json-conformant (937)
 
 Port json is *conformant* with the oracle: every object/attr/draw-op
 matches, numeric payloads within ±0.01 and canonicalized
 colors/fonts/text equal.
 
-_Conformant ids (926) are omitted for brevity — the full roster is in
+_Conformant ids (937) are omitted for brevity — the full roster is in
 [json-parity.json](json-parity.json)._
 
 ## Tracked diverged (2) — worst-first
@@ -42,7 +42,7 @@ _Conformant ids (926) are omitted for brevity — the full roster is in
 |---|---:|---|---|
 | `cluster · _draw_ · missing-attr` | 2 | `2759`, `2759_1` | an attribute is present on one side only (graph attrs, xdotversion, ...) |
 
-## Accepted divergences (2) — documented, not chased
+## Accepted divergences (0) — documented, not chased
 
 Irreducible C quirks (font-metric ULP, platform libm) recorded in
 `test/corpus/accepted-divergences-json.json`. Each is referenced in the
@@ -50,8 +50,6 @@ mission decision journal with its mechanism.
 
 | id | opClass | delta | rationale |
 |---|---|---:|---|
-| `share-Latin1` | node:label / _ldraw_ T.text [mixed-encoding] | 0 | Input is Latin-1 with NO `charset` declaration, so the bytes are invalid UTF-8. Native dot's -Tjson then emits a MIXED-ENCODING document: attribute values (e.g. node `label`) are echoed as RAW Latin-1 bytes (0xe1 0xe2 ... unconverted), while the DRAWN label text (_ldraw_ T op, via make_label) is UTF-8 (0xc3 0xa1 ...). No single decode reads both halves correctly: Latin-1 recovers the attribute but mojibakes the text, UTF-8 does the reverse (and the attribute bytes are not valid UTF-8). The port decodes the input once (utils.c latin1ToUTF8 fallback) and is internally consistent valid UTF-8 on BOTH surfaces, so it cannot reproduce the oracle's split encoding. A4 class: the oracle output is an encoding bug; the port declines to emit invalid/mixed-encoding JSON. The DECLARED charset=latin1 case (graphs-Latin1/b60) IS handled via the stoj double-encode fix; only the UNDECLARED-charset case is irreducible. |
-| `windows-Latin1` | node:label / _ldraw_ T.text [mixed-encoding] | 0 | Identical mechanism to share-Latin1: undeclared-charset Latin-1 input makes native -Tjson emit raw-Latin-1 attribute bytes alongside UTF-8 drawn text (mixed, invalid). The port's consistent-UTF-8 output cannot match both halves. A4 class. |
 | `2183` | edge:a-&gt;b#0/_draw_/op[1].b[ptCount] | 55.450000000000045 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `1436` | [graph]/_draw_/op[2].P[3] | 912.23 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `56` | edge:kinect2_bridge_launch-&gt;ramcip_some_other_ros_node#0/_draw_/op[1].b[ptCount] | 445.8599999999999 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
@@ -64,10 +62,7 @@ mission decision journal with its mechanism.
 | `graphs-viewport` | [graph]/_draw_/op[2].P[3] | 8500.029999999999 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `nshare-root_circo` | [graph]/_draw_/op[2].P[3] | 76396429.32 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `linux.x86-root_circo` | [graph]/_draw_/op[2].P[3] | 75388750.42999999 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| `2475_2` | [graph]/_draw_/op[2].P[3] | 18275.62 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-b103` | [graph]/_draw_/op[2].P[3] | 2659.61 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| `2108` | [graph]/_draw_/op[2].P[3] | 60118.06 | A1 drift, chaos-proven 2026-07-24: fdp's spring layout on this graph is chaotically input-sensitive — port self-perturbation experiments (2620: node width +0.001in -&gt; median 1120pt/max 3390pt movement of the port's OWN layout; badvoro: ONE edge len +0.0001 -&gt; median 322pt/max 1322pt across all 1235 nodes) move the layout by the same magnitude as the port-vs-native divergence. Sub-ULP V8-vs-libm FP dust separates basins; no port stage is implicated. Same class as the fdp engine track's documented 149-id drift tail. (2108/1652: layout additionally exceeds the xdot-track port time budget; perf class, see 2621.) |
-| `1652` | [graph]/_draw_/op[2].P[3] | 6880.22 | A1 drift, chaos-proven 2026-07-24: fdp's spring layout on this graph is chaotically input-sensitive — port self-perturbation experiments (2620: node width +0.001in -&gt; median 1120pt/max 3390pt movement of the port's OWN layout; badvoro: ONE edge len +0.0001 -&gt; median 322pt/max 1322pt across all 1235 nodes) move the layout by the same magnitude as the port-vs-native divergence. Sub-ULP V8-vs-libm FP dust separates basins; no port stage is implicated. Same class as the fdp engine track's documented 149-id drift tail. (2108/1652: layout additionally exceeds the xdot-track port time budget; perf class, see 2621.) |
 | `1585_1` | [graph]/_draw_/op[2].P[3] | 314.73 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-rowcolsep` | [graph]/_draw_/op[2].P[3] | 153.92000000000002 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `167` | [graph]/_draw_/op[2].P[3] | 217.46 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
@@ -95,7 +90,6 @@ mission decision journal with its mechanism.
 | `graphs-mike` | edge:C-&gt;Z#0/pos[1] | 1.3400000000000034 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `241_0` | edge:1-&gt;2#0/_draw_/op[1].b[ptCount] | 21.269999999999982 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-b68` | [graph]/_draw_/op[2].P[3] | 3.9399999999999977 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| `2556` | edge:0-&gt;12#0/_draw_[missing] | 4295000000 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `linux.x86-edgeclip_dot` | [graph]/_draw_/op[2].P[3] | 153.91999999999996 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `nshare-edgeclip_dot` | [graph]/_draw_/op[2].P[3] | 153.91999999999996 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `macosx-edgeclip_dot` | [graph]/_draw_/op[2].P[3] | 153.91999999999996 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
@@ -293,7 +287,6 @@ mission decision journal with its mechanism.
 | `graphs-polypoly` | node:9000/_draw_/op[1].p[0] | 2909.02 | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `tree-graphs-directed-polypoly` | node:9002/pos[0] | 2739.05 | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (A9, same node-9004 cos(pi+theta) 1-ULP as graphs-polypoly, propagated via arrayRects acmpf raw width+height tie; engine registry + decision journal); json re-emits the same layout. Journal 2026-07-28. |
 | `1855` | edge:16-&gt;1#0/_draw_/op[1].b[0] | 62.629999999999995 | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
 | `1855` | edge:10-&gt;1#0/_draw_/op[1].b[3] | 0.72 | layout drift inherited from the circo xdot engine track: 1855 is accepted there as an A1 libm cos/sin divergence (forcing-proved, post-16.1 follow-ups mission T12); json re-emits the same layout (599 diffs, max 0.711). Journal 2026-10-18. |
 
 ## port-error (0)

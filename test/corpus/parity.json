@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T23:40:42.259Z",
+  "generatedAt": "2026-12-08T08:16:45.262Z",
   "generatedWith": "test/corpus/survey.ts",
-  "oracleVersion": "dot 16.1.2",
-  "corpusRoot": "~/git/graphviz-16.1.2/tests",
-  "total": 982,
+  "oracleVersion": "dot 16.1.3",
+  "corpusRoot": "~/git/graphviz-16.1.3/tests",
+  "total": 994,
   "counts": {
-    "conformant": 934,
-    "structural-match": 3,
-    "diverged": 1,
+    "conformant": 943,
+    "structural-match": 5,
+    "diverged": 0,
     "errored": 0,
     "timeout": 0,
-    "oracle-error": 44
+    "oracle-error": 46
   },
   "results": [
     {
@@ -299,6 +299,12 @@
       "verdict": "conformant"
     },
     {
+      "id": "tree-doc-dotguide-structs",
+      "path": "../doc/dotguide/structs.dot",
+      "verdict": "oracle-error",
+      "errMsg": "lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle"
+    },
+    {
       "id": "tree-doc-dotguide-tee",
       "path": "../doc/dotguide/tee.dot",
       "verdict": "conformant"
@@ -377,6 +383,12 @@
       "id": "tree-doc-infosrc-plugins",
       "path": "../doc/infosrc/plugins.gv",
       "verdict": "conformant"
+    },
+    {
+      "id": "tree-doc-infosrc-record",
+      "path": "../doc/infosrc/record.dot",
+      "verdict": "oracle-error",
+      "errMsg": "lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle"
     },
     {
       "id": "tree-doc-infosrc-round",
@@ -661,6 +673,12 @@
       "verdict": "conformant"
     },
     {
+      "id": "tree-graphs-directed-structs",
+      "path": "../graphs/directed/structs.gv",
+      "verdict": "oracle-error",
+      "errMsg": "lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle"
+    },
+    {
       "id": "tree-graphs-directed-switch",
       "path": "../graphs/directed/switch.gv",
       "verdict": "conformant"
@@ -826,9 +844,7 @@
     {
       "id": "1367",
       "path": "1367.dot",
-      "verdict": "diverged",
-      "maxDelta": 0,
-      "firstDiffPath": "svg/g[1]/g[17]/title[1]/text()[1]"
+      "verdict": "conformant"
     },
     {
       "id": "1408",
@@ -839,7 +855,7 @@
       "id": "1411",
       "path": "1411.dot",
       "verdict": "oracle-error",
-      "errMsg": "Error: ~/git/graphviz-16.1.2/tests/1411.dot: syntax error in line 17 near '\\'"
+      "errMsg": "Error: ~/git/graphviz-16.1.3/tests/1411.dot: syntax error in line 17 near '\\'"
     },
     {
       "id": "1425",
@@ -1045,8 +1061,7 @@
     {
       "id": "1879",
       "path": "1879.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character"
+      "verdict": "conformant"
     },
     {
       "id": "1880",
@@ -1457,8 +1472,7 @@
     {
       "id": "2619",
       "path": "2619.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: No such file or directory while opening 2619.jpg"
+      "verdict": "conformant"
     },
     {
       "id": "2619_1",
@@ -1564,6 +1578,18 @@
       "verdict": "conformant"
     },
     {
+      "id": "2745",
+      "path": "2745.dot",
+      "verdict": "oracle-error",
+      "errMsg": "Error: trouble in init_rank"
+    },
+    {
+      "id": "2746",
+      "path": "2746.dot",
+      "verdict": "oracle-error",
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of ~/git/graphviz-16.1.3/tests/2746.dot splits into two tokens"
+    },
+    {
       "id": "2756",
       "path": "2756.dot",
       "verdict": "conformant"
@@ -1577,7 +1603,7 @@
       "id": "2758",
       "path": "2758.dot",
       "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '40000000d' in line 1 of ~/git/graphviz-16.1.2/tests/2758.dot splits into two tokens"
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '40000000d' in line 1 of ~/git/graphviz-16.1.3/tests/2758.dot splits into two tokens"
     },
     {
       "id": "2759",
@@ -1587,6 +1613,38 @@
     {
       "id": "2759_1",
       "path": "2759_1.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2761",
+      "path": "2761.dot",
+      "verdict": "oracle-error",
+      "errMsg": "Warning: Act000 was already in a rankset, deleted from cluster _cc_0"
+    },
+    {
+      "id": "2761_1",
+      "path": "2761_1.dot",
+      "verdict": "oracle-error",
+      "errMsg": "Warning: Act000 was already in a rankset, deleted from cluster _cc_0"
+    },
+    {
+      "id": "2762",
+      "path": "2762.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2762_1",
+      "path": "2762_1.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2764",
+      "path": "2764.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2764_1",
+      "path": "2764_1.dot",
       "verdict": "conformant"
     },
     {
@@ -1633,7 +1691,7 @@
       "id": "2773",
       "path": "2773.dot",
       "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '1d' in line 9 of ~/git/graphviz-16.1.2/tests/2773.dot splits into two tokens"
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '1d' in line 9 of ~/git/graphviz-16.1.3/tests/2773.dot splits into two tokens"
     },
     {
       "id": "2773_1",
@@ -1645,19 +1703,19 @@
       "id": "2774",
       "path": "2774.dot",
       "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '600000000000000000e' in line 1 of ~/git/graphviz-16.1.2/tests/2774.dot splits into two tokens"
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '600000000000000000e' in line 1 of ~/git/graphviz-16.1.3/tests/2774.dot splits into two tokens"
     },
     {
       "id": "2774_1",
       "path": "2774_1.dot",
       "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '600000000000000000e' in line 9 of ~/git/graphviz-16.1.2/tests/2774_1.dot splits into two tokens"
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '600000000000000000e' in line 9 of ~/git/graphviz-16.1.3/tests/2774_1.dot splits into two tokens"
     },
     {
       "id": "2776",
       "path": "2776.dot",
       "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '0f' in line 1 of ~/git/graphviz-16.1.2/tests/2776.dot splits into two tokens"
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '0f' in line 1 of ~/git/graphviz-16.1.3/tests/2776.dot splits into two tokens"
     },
     {
       "id": "2776_1",
@@ -1675,13 +1733,13 @@
       "id": "2780",
       "path": "2780.dot",
       "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '1d' in line 5 of ~/git/graphviz-16.1.2/tests/2780.dot splits into two tokens"
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '1d' in line 5 of ~/git/graphviz-16.1.3/tests/2780.dot splits into two tokens"
     },
     {
       "id": "2781",
       "path": "2781.dot",
       "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '0h' in line 1 of ~/git/graphviz-16.1.2/tests/2781.dot splits into two tokens"
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '0h' in line 1 of ~/git/graphviz-16.1.3/tests/2781.dot splits into two tokens"
     },
     {
       "id": "2781_1",
@@ -1692,12 +1750,18 @@
     {
       "id": "2783",
       "path": "2783.dot",
-      "verdict": "conformant"
+      "verdict": "structural-match",
+      "maxDelta": 1255670001,
+      "maxDeltaPath": "svg/@height",
+      "clipOverflow": 891813888
     },
     {
       "id": "2784",
       "path": "2784.dot",
-      "verdict": "conformant"
+      "verdict": "structural-match",
+      "maxDelta": 1255670001,
+      "maxDeltaPath": "svg/@height",
+      "clipOverflow": 891813888
     },
     {
       "id": "2796",
@@ -1713,20 +1777,17 @@
     {
       "id": "2821_0",
       "path": "2821_0.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: No such file or directory while opening 2821.png"
+      "verdict": "conformant"
     },
     {
       "id": "2821_1",
       "path": "2821_1.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: No such file or directory while opening 2821.png"
+      "verdict": "conformant"
     },
     {
       "id": "2821_2",
       "path": "2821_2.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: No such file or directory while opening 2821.png"
+      "verdict": "conformant"
     },
     {
       "id": "2825",
@@ -1793,6 +1854,11 @@
     {
       "id": "2870_2",
       "path": "2870_2.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2870_3",
+      "path": "2870_3.dot",
       "verdict": "conformant"
     },
     {
@@ -3031,7 +3097,7 @@
       "id": "graphs-structs",
       "path": "graphs/structs.gv",
       "verdict": "oracle-error",
-      "errMsg": "lib/pathplan/~/git/sseely/graphviz-carried-1612/lib/pathplan/shortest.c:194: destination point not in any triangle"
+      "errMsg": "lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle"
     },
     {
       "id": "graphs-style",
@@ -3142,7 +3208,7 @@
       "id": "imagepath_test-base",
       "path": "imagepath_test/base.gv",
       "verdict": "oracle-error",
-      "errMsg": "Error: ~/git/graphviz-16.1.2/tests/imagepath_test/base.gv: syntax error in line 8 near ']'"
+      "errMsg": "Error: ~/git/graphviz-16.1.3/tests/imagepath_test/base.gv: syntax error in line 8 near ']'"
     },
     {
       "id": "linux.i386-ER",
@@ -3953,7 +4019,7 @@
       "id": "share-b545",
       "path": "share/b545.gv",
       "verdict": "oracle-error",
-      "errMsg": "Error: ~/git/graphviz-16.1.2/tests/share/b545.gv: syntax error in line 1 near '3.583'"
+      "errMsg": "Error: ~/git/graphviz-16.1.3/tests/share/b545.gv: syntax error in line 1 near '3.583'"
     },
     {
       "id": "share-b786",

@@ -11,20 +11,18 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 934
-- **Oracle:** dot 16.1.2
-- **pass:** 929 (99.9%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 1
+- **Surveyed:** 943
+- **Oracle:** dot 16.1.3
+- **pass:** 939 (100.0%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
 - **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 4
 
 ## Diverged (0)
 
 _(none)_
 
-## Accepted (1) — documented, not chased
+## Accepted (0) — documented, not chased
 
-| id | #diffs | firstDiff | reason |
-|---|---:|---|---|
-| [`graphs-b56`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b56.gv) | 2 | `[node] creation/label: port=<f0>genPräfix\|<f1>legennStamm\|<f2>heitnSuffix native=<f0>genPr�fix\|<f1>legennStamm\|<f2>heitnSuffix; [node] creation1/label: port=<f0>genPräfix\|<f1>DiebnStamm\|<f2>heitnSuffix native=<f0>genPr�fix\|<f1>DiebnStamm\|<f2>heitnSuffix` | native writes the label's raw Latin-1 byte (0xE4 for the a-umlaut in 'genPräfix') under charset=latin1, so the oracle text is not valid UTF-8 and decodes to U+FFFD; the port prints the UTF-8 character. Not the canon() use-after-free: the carried oracle (graphviz-16.1.1 plus patch 0001, U1) prints the label intact and this label still differs. Re-measured 2026-11-19 on the fresh walk. Previously accepted as oracle bug (A4) canon() use-after-free. |
+_(none)_
 
 ## Errors and timeouts (4)
 
@@ -35,5 +33,5 @@ _(none)_
 | [`2621`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2621.dot) | oracle exit null |
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle exit null |
 
-_Passing ids (929) are omitted for brevity — the full roster is in
+_Passing ids (939) are omitted for brevity — the full roster is in
 `plain-parity-dot.json`._

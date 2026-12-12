@@ -1,5 +1,5 @@
 ---
-sourceHash: d8cad6b446eeaef59797097e9905f579ed5de5d9317562bd50552d98c504fde2
+sourceHash: 10c502e57f53e43090c285e54cf3bc6c0f730a496449886e094dde3a99286147
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -88,7 +88,7 @@ mecanismo, no como comparación en vivo.
 
 ## Reproducir {#reproduce}
 
-El oráculo nativo se ejecuta con el `GVBINDIR` sin interfaz gráfica (`/tmp/ghl1612-carried`, generado por
+El oráculo nativo se ejecuta con el `GVBINDIR` sin interfaz gráfica (`/tmp/ghl1613-carried`, generado por
 `test/corpus/gen-headless-gvbindir.sh`), de modo que ambos lados usan el mismo medidor
 `estimate_textspan_size`; véase
 [§A2 «Isolating the algorithm from the font backend»](/es/divergences#a2-text-measurement-font-metrics-label-driven-layout).
@@ -99,8 +99,8 @@ GV_TEXT_MEASURER=estimate \
   npx tsx test/corpus/render-one.ts ~/git/graphviz/tests/graphs/proc3d.gv dot
 
 # native C oracle (headless, estimate measurer)
-GVBINDIR=/tmp/ghl1612-carried \
-  ~/git/sseely/graphviz-carried-1612/build/cmd/dot/dot -Tsvg ~/git/graphviz/tests/graphs/proc3d.gv
+GVBINDIR=/tmp/ghl1613-carried \
+  ~/git/sseely/graphviz-carried-1613/build/cmd/dot/dot -Tsvg ~/git/graphviz/tests/graphs/proc3d.gv
 ```
 
 Ejecutarlo hoy produce SVG coincidentes (0 diferencias con la tolerancia `deterministic`

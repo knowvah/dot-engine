@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -45,8 +45,7 @@ Die **maschinenlesbare** maßgebliche Quelle dafür, welche Graphen *akzeptiert*
 Die Werkzeuge verknüpfen sie zur Berichtszeit: `PARITY-dot.md` trennt **akzeptierte
 Abweichungen** vom **nachverfolgten** Rückstand, und das Regel-Gate bezieht seine
 Allowlist daraus. Die folgenden Prosa-Abschnitte erklären jeden Eintrag (A1 ist
-aktiv; A2, A3, A6b und A8 sind geschlossen und als Historie aufbewahrt; A10 ist als
-Akzeptanz eines Portierungsfehlers in den Registern je Engine aktiv). Zwei CI-Tests
+aktiv; A2, A3, A6b und A8 sind geschlossen und als Historie aufbewahrt; A10 hat keinen aktiven Eintrag mehr, seit graphviz 16.1.3 seine Ids aus den Durchläufen genommen hat, und ist als Historie aufbewahrt). Zwei CI-Tests
 verhindern, dass diese Liste unbemerkt veraltet: `accepted-divergences.test.ts`
 stellt sicher, dass jeder akzeptierte Graph weiterhin abweicht, und
 `registry-staleness.test.ts` schlägt fehl, wenn ein Eintrag in einem Register je
@@ -84,7 +83,7 @@ iterativer Modelle **nicht** betroffen; die früheren Gleitkomma-Abweichungen de
 > **Geltungsbereich, historisch eine unvermessene Einschränkung — jetzt teilweise
 > vermessen.** Der **Haupt-SVG-Survey der dot-Engine** (`test/corpus/survey.ts`) ist
 > weiterhin **ausschließlich dot**: Das native Orakel läuft unter
-> `GVBINDIR=/tmp/ghl1612-carried`, das **nur** die Plugins `core` + `dot_layout` verlinkt
+> `GVBINDIR=/tmp/ghl1613-carried`, das **nur** die Plugins `core` + `dot_layout` verlinkt
 > (`test/corpus/gen-headless-gvbindir.sh` durchläuft genau `core dot_layout` —
 > es ist kein Layout-Plugin für `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp`
 > vorhanden), und sowohl Orakel als auch Portierung werden mit der `dot`-Engine
@@ -129,10 +128,10 @@ der Referenzplattform“ **einzugrenzen**, niemals den plattformübergreifenden
 Vorbehalt zu beseitigen; die bisherigen Ergebnisse (unten) halten diese Grenze
 ein: `circo`/`twopi`/`osage` haben jeweils eine Handvoll echter A1/A9-Fälle zutage
 gefördert und ihre Ursachen geklärt, und `neato`/`fdp`/`sfdp` liegen jetzt bei
-99.7/97.2/68.6 % innerhalb von 0.5pt gegenüber dem nativen Binary über das
-933-Item-Universum (graphviz 16.1.2) — die portierte Arithmetik (`fma.ts`,
+99.9/97.3/69.0 % innerhalb von 0.5pt gegenüber dem nativen Binary über das
+942-Item-Universum (graphviz 16.1.3) — die portierte Arithmetik (`fma.ts`,
 `arm-pow.ts`, passender PRNG) trägt also für die meisten Graphen —, und jede
-abweichende ID des 933-Item-Universums wird einzeln per Injection zugeordnet
+abweichende ID des 942-Item-Universums wird einzeln per Injection zugeordnet
 (Solver-Drift vs. Portierungsfehler), statt als nicht triagierte Drift zu verbleiben. Siehe die Charakterisierung der
 iterativen Engines unten.
 
@@ -222,17 +221,19 @@ eigenen Abschnitt „Iterative engines (±0.5 characterization)“ von
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)
 dar, ausdrücklich **nicht** vergleichbar mit den deterministischen
 ±0.01-Bestehensquoten an anderer Stelle in diesem Dokument. Aktuelle Zählwerte
-gegenüber graphviz 16.1.2 (933-Item-Universum; die Bestehensquote lässt Eingaben aus,
+gegenüber graphviz 16.1.3 (942-Item-Universum; die Bestehensquote lässt Eingaben aus,
 die das C-Orakel nicht rendern kann, und Eingaben, bei denen die native Ausgabe von
 Lauf zu Lauf variiert, siehe [Konformität](./conformance.md)):
 
 | Engine | untersucht | innerhalb ±0.5pt | nicht konform | Portierungsfehler / Timeout | Orakelfehler | Orakel nichtdeterministisch |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-Die 8 nichtdeterministischen Eingaben von `fdp`, bei denen die native Ausgabe von Lauf zu Lauf variiert, sind aus seiner Bestehensquote ausgenommen. Der eine Portierungsfehler jeder Engine ist `2783` ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)). `1879`, früher der Portierungsfehler von `fdp`, wird nicht mehr durchlaufen: Es ist eine der Ids, die das `dot` von graphviz 16.1.2 nicht mehr rendert ([Überspringen des Renderns bei 16.1.2](#render-skip-16-1-2)), und jeder Engine-Durchlauf nimmt seine Ids aus der conformant-Menge des `dot`-Surveys. Vier der sieben Orakelfehler von `fdp` sind dieses Überspringen des Renderns auf `fdp` selbst.
+Die nichtdeterministischen Eingaben, bei denen die native Ausgabe von Lauf zu Lauf variiert, sind aus jeder Bestehensquote ausgenommen: 3 bei `fdp`, je 1 bei `neato` und `sfdp`. Graphviz 16.1.3 ordnet die Knoten von fdp nach ihrer Erzeugung ([#362](https://github.com/knowvah/dot-engine/issues/362)), was fünf der acht von `fdp` bei 16.1.2 deterministisch machte. Vier davon bestehen jetzt, und `2475_1` weicht durch Solver-Drift ab. Der Portierungsfehler von `fdp` ist `1879` (`splines=compound`: das Cluster umgehende Kanten-Routing ist nicht portiert, [#354](https://github.com/knowvah/dot-engine/issues/354)). Es ist in die Durchläufe zurückgekehrt, als der Survey bei 16.1.3 neu lief: Seit [#314](https://github.com/knowvah/dot-engine/issues/314) startet nativ aus dem Korpus-Wurzelverzeichnis, wo sein Bild gefunden wird. `neato` und `sfdp` haben keinen Portierungsfehler. `2783`, der Portierungsfehler jeder Engine bei 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), hat bei 16.1.3 jeden Durchlauf verlassen ([#358](https://github.com/knowvah/dot-engine/issues/358)). Vier der sieben Orakelfehler von `fdp` sind das [Überspringen des Renderns](#render-skip-16-1-2) auf `fdp` selbst.
+
+(Das Universum wuchs bei graphviz 16.1.3 von 933 auf 942, ohne dass sich die Portierung änderte. 11 Ids kamen in die conformant-Menge des `dot`-Surveys: `1367` (byte-getreue Eingabe, `678646ad`), die fünf #314-Ids, deren Bilder nativ jetzt gefunden werden, und fünf Eingaben, die #298 zugelassen hat. `2783` und `2784` schieden aus (#358).)
 
 (Das Universum wuchs bei graphviz 16.1.2 von 898 auf 933, ohne dass sich die Portierung änderte: 53 Ids, die frühere Portierungskorrekturen bereits conformant gemacht hatten, kamen in die Durchläufe, als der `dot`-Survey neu lief, und die 18 Ids mit übersprungenem Rendern schieden aus.)
 
@@ -242,7 +243,7 @@ vorherigen Mission vorausging.
 Die Bestehensquote von `neato` stieg von 90.5 %, als die fusionierten Stress-Kernels der
 16.1-Disassemblierung den Produktions-kD-Pfad erreichten (Nachfolgearbeiten zu 16.1,
 Teil 5, T15): 83 IDs, die wegen Solver-Drift abwichen, bestehen jetzt, darunter der
-zuvor akzeptierte Einzel-ID-Rest `2619_2`, dessen Akzeptanz aufgehoben ist; die beiden `neato`-IDs außerhalb von ±0.5pt sind `2784` (A10) und `2371` (A1-Drift).)
+zuvor akzeptierte Einzel-ID-Rest `2619_2`, dessen Akzeptanz aufgehoben ist; bei graphviz 16.1.2 waren die beiden `neato`-IDs außerhalb von ±0.5pt `2784` (A10) und `2371` (A1-Drift); bei 16.1.3 ist `2784` aus den Durchläufen, und `2371` ist die einzige.)
 
 (Der erste Durchlauf am 2026-07-11 mit 762 Items maß 263/311/260 innerhalb von
 ±0.5pt — der Sprung auf die aktuellen Quoten kam von seither eingespielten
@@ -251,7 +252,7 @@ in neato, der Konsolidierung der Engine-Initialisierung und der
 `setEdgeType`-Korrektur Makro vs. Funktion.)
 
 Anders als beim ersten Durchlauf ist jede abweichende Zeile des
-933-Item-Universums gegen graphviz 16.1.2 einzeln zugeordnet: Das
+942-Item-Universums gegen graphviz 16.1.3 einzeln zugeordnet: Das
 Injection-Harness (`test/corpus/attribute-divergence.ts`) gibt das `ND_pos` des
 nativen Orakels vor dem Routing in die Portierung und vergleicht neu, und jede
 aktuelle abweichende ID ist `drift-exonerated` (Routing und Ausgabe der Portierung
@@ -346,7 +347,7 @@ geschlossen und `b124` von diverged auf structural-match gebracht — alle an
 
 **Beide Survey-Seiten verwenden denselben Schätzer — die Vermessung ist
 neutralisiert.** Das native `dot`-Orakel läuft unter einem Headless-`GVBINDIR`
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`), das nur die Plugins `core` und
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`), das nur die Plugins `core` und
 `dot_layout` verlinkt — kein Textlayout-Plugin `gd`/`pango`/`quartz`. Bei leerem Slot
 fällt Graphviz auf das eingebaute `estimate_textspan_size` zurück. Der
 `EstimateTextMeasurer` der TypeScript-Portierung (`src/common/textmeasure.ts`) ist
@@ -573,7 +574,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Orakel in einem anerkannt defekten Zustand (die Familie init_rank / pathplan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **Bei graphviz 16.1.2 schreibt das Orakel für diese Familie nichts.** `dot`
+> **Seit graphviz 16.1.2 schreibt das Orakel für diese Familie nichts.** `dot`
 > überspringt jetzt das Rendern, wenn das Layout einen Fehler meldet; daher sind
 > `1581`, `1939`, `2470`, `2471`, `2796`, `2825` und `graphs-structs` im Survey
 > Orakelfehler und keine conformant- oder diverged-Zeilen; `1435` ist nicht
@@ -1254,6 +1255,8 @@ wurde entfernt (siehe den Hinweis `2095 reclassified` oben).
 
 ### A10. Größenlimit der V8-`Map` beim Polyomino-Packing (`2784`, fünf Pack-basierte Engines) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**Stand bei graphviz 16.1.3: kein aktiver Eintrag.** Die Pagination-Änderung von 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) macht `2783` und `2784` im `dot`-Survey zu structural-match, daher haben sie dessen conformant-Menge und jeden Durchlauf verlassen, und ihre Registereinträge sind zurückgezogen. Das Limit selbst ist unverändert und gilt wieder, wenn sie in die Durchläufe zurückkehren. Der Rest dieses Abschnitts beschreibt graphviz 16.1.2.
+
 **Betroffen:** `2784` und `2783` auf `circo`, `twopi`, `neato`, `fdp` und `sfdp`.
 Die Portierung wirft in den xdot-, `json`- und Imagemap-Durchläufen aller fünf
 Engines. In den `plain`-Durchläufen wird das native Orakel selbst nicht innerhalb
@@ -1365,7 +1368,23 @@ Die sieben Eingaben, die 16.1.2 hinzufügt (`2745`, `2760`, `2762`, `2762_1`, `2
 `2870_3`), sind als `pending-input` in Quarantäne gestellt und werden nicht durchlaufen, bis
 [#298](https://github.com/knowvah/dot-engine/issues/298) sie zulässt.
 
+**Stand bei graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) und [#314](https://github.com/knowvah/dot-engine/issues/314) sind geschlossen und portiert, und [#299](https://github.com/knowvah/dot-engine/issues/299) ist als nicht portiert geschlossen (das Überspringen des Renderns, nächster Abschnitt).
+
+## Portierungen für 16.1.3 {#pending-16-1-3-ports}
+
+Das Orakel ist von graphviz 16.1.2 auf 16.1.3 gewechselt ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). Die Klassifikation der Neubasierung (`plans/graphviz-16-1-3-rebaseline/classification/`) führte jedes Ergebnis, das sich geändert hat, auf eine Ursache zurück: eine Änderung in 16.1.3, einen Portierungs-Commit auf main, ein veraltetes Register oder native Varianz. Zwei Upstream-Änderungen verschieben ein Korpus-Ergebnis. Keine ist eine akzeptierte Abweichung; jede ist offene Arbeit im zugehörigen Issue, verfolgt von [#363](https://github.com/knowvah/dot-engine/issues/363).
+
+| Issue | Upstream-Änderung | Ids, die sich bei 16.1.3 verschoben haben | Engines |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` und `init_job_pagination` sättigen (`f9c0849b3`, `9602a6669`) | 2: `2783` und `2784`, conformant → structural-match im `dot`-Survey. Beide verlassen jeden Durchlauf (56 Zeilen) | `dot`; jeder Engine-Durchlauf verliert sie |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` und `genPorts` von fdp ordnen Knoten nach `ND_id` (`eb0eda57c`, Upstream 2879) | 10 Zeilen auf 7 Ids, alle bei 16.1.2 orakel-nichtdeterministisch und jetzt deterministisch. `1652`, `2108`, `2371` und `2475_2` bestehen; `2475_1` weicht durch Solver-Drift ab; bei `json` ist `share-b124` conformant und `tree-doc-infosrc-plugins` akzeptiert. Die Portierung ordnet bereits nach Erzeugung, wie 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | Gewichtssättigung in `basic_merge`; `_background`-Textoperationen; `parseString` mit maskierten Backslashes; `pack` liest `sortv` als vorzeichenlos | keine in den Korpus-Durchläufen oder den Goldens | `dot`; xdot; xdot; `pack` |
+
+Graphviz 16.1.3 fügt sieben Eingaben hinzu. Sie sind als `pending-input` in Quarantäne gestellt, bis [#357](https://github.com/knowvah/dot-engine/issues/357) sie zulässt.
+
 ## Überspringen des Renderns bei 16.1.2 (ausstehend #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 behält das Überspringen bei.
 
 Seit graphviz 16.1.2 rendert der Befehl `dot` nicht, wenn das Layout einen Fehler gemeldet hat
 (Upstream-Commit `19b33b581`, `cmd/dot/dot.c:main`): Er beendet sich mit 1 und schreibt nichts.
@@ -1392,6 +1411,8 @@ Ohne natives Dokument gibt es nichts zu vergleichen, daher ist jede Zeile unten 
 
 Die letzten fünf (`1879` bis `2821_2`) scheitern nur, weil die Durchläufe das native Binary aus dem Repository-Wurzelverzeichnis starten, wo die Bilddateien, die ihre Labels nennen, nicht gefunden werden ([#314](https://github.com/knowvah/dot-engine/issues/314)); aus ihrem eigenen Verzeichnis gestartet, rendern sie beide Graphviz-Versionen.
 
+Der Survey-Neulauf bei 16.1.3 fand alle fünf conformant, und sie sind in jeden Durchlauf zurückgekehrt.
+
 **Jeder andere Durchlauf.** Die Durchläufe `-Tdot`, xdot, `json`, Imagemap und `plain` sowie alle sieben Engine-Durchläufe nehmen ihre Ids aus der conformant-Menge des Surveys, daher werden die 18 dieser Ids, die in dieser Menge waren, auf keiner Engine und in keinem Format mehr durchlaufen: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`, `1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` und `graphs-structs`. Ihre akzeptierten Einträge in den Registries der einzelnen Engines sind zurückgezogen. Die meisten von ihnen rendern nativ auf den anderen Engines weiterhin (89 von 126 Paaren aus Id und Engine), daher verlieren die Engines Abdeckung, die sie behalten könnten.
 
 **Auf der Engine selbst, 5 Ids** (xdot-, `json`-, Imagemap- und `plain`-Zeilen, alle bei 16.1.1 bestanden):
@@ -1403,7 +1424,7 @@ Die letzten fünf (`1879` bis `2821_2`) scheitern nur, weil die Durchläufe das 
 
 Die Orakelfehler-Registries bezeichnen diese fünf als `native-crash`, weil der Klassifikator keine andere Klasse für „jeder Versuch scheiterte“ hat; nativ beendet sich mit 1 ohne Ausgabe und stürzt nicht ab.
 
-**Goldens, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` und `pt-issue-31-zuduxu` behalten ihre Referenz von graphviz 16.1.1, weil 16.1.2 keine schreibt (`test/golden/inputs/PROVENANCE.md`).
+**Goldens, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` und `pt-issue-31-zuduxu` behalten ihre Referenz von graphviz 16.1.1, weil 16.1.2 und 16.1.3 keine schreiben (`test/golden/inputs/PROVENANCE.md`).
 
 ## Nachverfolgter Long Tail (`dot`-Attribute & Randfälle) {#tracked-long-tail-dot-attribute-edge-case}
 

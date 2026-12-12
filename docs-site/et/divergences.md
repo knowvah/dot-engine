@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -41,8 +41,7 @@ Masinloetav tõeallikas selle kohta, millised graafid on *aktsepteeritud* (allol
 Tööriistad ühendavad selle aruande koostamisel: `PARITY-dot.md` eraldab **aktsepteeritud deltad**
 **jälgitavast** mahajäämusest ning reeglite värav võtab sellest oma lubatud loendi. Allolevad
 proosajaotised selgitavad iga kirjet (A1 on elus; A2, A3, A6b ja A8 on suletud ja
-säilitatud ajaloona; A10 on elus pordi vea aktsepteerimisena mootoripõhistes
-registrites). Kaks CI-testi hoiavad seda loendit vaikselt vananemast:
+säilitatud ajaloona; A10-l pole elavat kirjet, sest graphviz 16.1.3 võttis selle id-d läbimistest välja, ja see on säilitatud ajaloona). Kaks CI-testi hoiavad seda loendit vaikselt vananemast:
 `accepted-divergences.test.ts` tagab, et iga aktsepteeritud graaf ikka erineb, ja
 `registry-staleness.test.ts` kukub läbi, kui mootoripõhise registri kirje ei vasta
 enam oma sisseviidud läbimise reale.
@@ -75,7 +74,7 @@ determinism **ei** mõjuta; endised `dot` splaini marsruutimise ujukomadeltad
 
 > **Ulatus, ajalooliselt mõõtmata reservatsioon — nüüd osaliselt mõõdetud.**
 > **Põhiline dot-mootori SVG-uuring** (`test/corpus/survey.ts`) on endiselt
-> **ainult dot**: natiivne oraakel töötab keskkonnas `GVBINDIR=/tmp/ghl1612-carried`, mis
+> **ainult dot**: natiivne oraakel töötab keskkonnas `GVBINDIR=/tmp/ghl1613-carried`, mis
 > lingib sümboolselt **ainult** `core` + `dot_layout` pluginad
 > (`test/corpus/gen-headless-gvbindir.sh` käib läbi täpselt `core dot_layout`
 > — ühtegi `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` paigutuspluginat ei ole),
@@ -114,10 +113,10 @@ sisendit selle enda mootoriga `dot`-i asemel. Selle töö aus lagi on
 A1 **kitsendamine** tasemele „aktiivset erinevust pole võrdlusplatvormil“, mitte kunagi
 platvormideülese reservatsiooni kõrvaldamine; senised tulemused (allpool) jäävad sellesse
 lakke: `circo`/`twopi`/`osage` on igaüks toonud päevavalgele ja algpõhjuseni
-jälitanud käputäie tõelisi A1/A9 eksemplare, ja `neato`/`fdp`/`sfdp` on nüüd tasemel 99.7/97.2/68.6%
-natiivsest 0.5pt piires 933-kirjelise universumi ulatuses (graphviz 16.1.2), mis tähendab, et portitud
+jälitanud käputäie tõelisi A1/A9 eksemplare, ja `neato`/`fdp`/`sfdp` on nüüd tasemel 99.9/97.3/69.0%
+natiivsest 0.5pt piires 942-kirjelise universumi ulatuses (graphviz 16.1.3), mis tähendab, et portitud
 aritmeetika (`fma.ts`, `arm-pow.ts`, sobitatud PRNG) peab enamiku graafide puhul vastu —
-ning iga 933-kirjelise universumi lahknev id on eraldi omistatud süstimise teel (lahendaja
+ning iga 942-kirjelise universumi lahknev id on eraldi omistatud süstimise teel (lahendaja
 triiv vs pordi viga), mitte jäetud sorteerimata triiviks. Vt iteratiivsete mootorite iseloomustust allpool.
 
 **Mootoriraja aktsepteerimine: twopi nooltepere.** <a id="a1-twopi-arrows-family"></a>
@@ -194,17 +193,19 @@ ja `parity-report.ts` kuvab need eraldi
 jaotises „Iteratiivsed mootorid (±0.5 iseloomustus)“ failis
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 sõnaselgelt **mitte** võrreldavana ±0.01 deterministlike läbimismääradega mujal
-selles dokumendis. Praegused arvud graphviz 16.1.2 vastu (933-kirjeline universum;
+selles dokumendis. Praegused arvud graphviz 16.1.3 vastu (942-kirjeline universum;
 läbimise % jätab välja sisendid, mida C-oraakel ei suuda renderdada, ja sisendid,
 mille natiivne väljund erineb jooksult jooksule, vt [Vastavus](./conformance.md)):
 
 | mootor | uuritud | ±0.5pt piires | mittevastav | pordi viga / ajalõpp | oraakli viga | oraakel mittedeterministlik |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-`fdp` 8 mittedeterministlikku sisendit, mille natiivne väljund erineb jooksult jooksule, on selle läbimisprotsendist välja jäetud. Iga mootori ainus pordi viga on `2783` ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)). `1879`, varem `fdp` pordi viga, ei ole enam läbimisel: see on üks neist id-dest, mida graphviz 16.1.2 `dot` enam ei renderda ([renderdamise vahelejätmine versioonis 16.1.2](#render-skip-16-1-2)), ja iga mootori läbimine võtab oma id-d `dot` uuringu conformant-hulgast. Neli `fdp` seitsmest oraakli veast on see renderdamise vahelejätmine `fdp` enda peal.
+Mittedeterministlikud sisendid, mille natiivne väljund erineb jooksust jooksuni, on igast läbimise %-st välja jäetud: 3 `fdp` puhul, 1 `neato` ja 1 `sfdp` puhul. Graphviz 16.1.3 järjestab fdp sõlmed loomise järgi ([#362](https://github.com/knowvah/dot-engine/issues/362)), mis tegi viis `fdp` kaheksast versioonis 16.1.2 deterministlikuks. Neli neist läbivad nüüd, ja `2475_1` erineb lahendaja triivi tõttu. `fdp` pordi viga on `1879` (`splines=compound`: klastreid vältiv servade marsruutimine ei ole portitud, [#354](https://github.com/knowvah/dot-engine/issues/354)). See naasis läbimistesse, kui uuring uuesti käivitati versioonil 16.1.3: alates [#314](https://github.com/knowvah/dot-engine/issues/314) käivitub natiivne versioon korpuse juurkataloogist, kus selle pilt leitakse. `neato` ja `sfdp` puhul pordi viga pole. `2783`, iga mootori pordi viga versioonis 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), lahkus kõigist läbimistest versioonil 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358)). Neli `fdp` seitsmest oraakli veast on [renderdamise vahelejätmine](#render-skip-16-1-2) `fdp` enda peal.
+
+(Universum kasvas graphviz 16.1.3 puhul 933-lt 942-le ilma pordi muudatuseta. 11 id-d liitus `dot` uuringu conformant-hulgaga: `1367` (baidiuskne sisend, `678646ad`), viis #314 id-d, mille pilte natiivne versioon nüüd leiab, ja viis sisendit, mille #298 lubas. `2783` ja `2784` lahkusid sellest (#358).)
 
 (Universum kasvas graphviz 16.1.2 puhul 898-lt 933-le ilma pordi muudatuseta: 53 id-d, mille varasemad pordi parandused olid juba conformant'iks teinud, jõudsid läbimistesse, kui `dot` uuring uuesti käivitati, ning 18 renderdamise vahelejätmise id-d lahkusid.)
 
@@ -213,14 +214,14 @@ eelnes eelmise missiooni pordi seisule.
 `neato` läbimismäär tõusis 90.5%-st, kui 16.1 disassembleeringu sulatatud stress-tuumad
 jõudsid tootmise kD-rajale (16.1-järgsed järeltööd, 5. osa, T15): 83 id-d, mis erinesid
 lahendi triivi tõttu, läbivad nüüd, nende hulgas varem aktsepteeritud id-põhine jääk
-`2619_2`, mille aktsepteerimine on tühistatud; kaks `neato` id-d väljaspool ±0.5pt on `2784` (A10) ja `2371` (A1 triiv).)
+`2619_2`, mille aktsepteerimine on tühistatud; graphviz 16.1.2 puhul olid kaks `neato` id-d väljaspool ±0.5pt `2784` (A10) ja `2371` (A1 triiv); versioonil 16.1.3 on `2784` läbimistest väljas ja `2371` on ainus.)
 
 (Esimene pühkimine, 2026-07-11 762 kirjega, mõõtis 263/311/260 piires
 ±0.5pt — hüpe praegustele määradele tuli sellest ajast maandunud id-põhistest parandustest,
 peamiselt neato portimata `user_pos`/`P_SET` käsitlusest, mootori init-i
 konsolideerimisest ja `setEdgeType` makro-vs-funktsiooni parandusest.)
 
-Erinevalt esimesest pühkimisest on 933-kirjelise universumi iga lahknev rida eraldi omistatud graphviz 16.1.2 vastu: süstimiskoormus
+Erinevalt esimesest pühkimisest on 942-kirjelise universumi iga lahknev rida eraldi omistatud graphviz 16.1.3 vastu: süstimiskoormus
 (`test/corpus/attribute-divergence.ts`) söödab natiivse oraakli marsruutimiseelse
 `ND_pos` porti ja võrdleb uuesti, ning iga praegune lahknev id on
 `drift-exonerated` (pordi marsruutimine ja väljastus reprodutseerivad oraakli
@@ -306,7 +307,7 @@ sulges `42`, `clust2`, `ngk10_4` (structural-match → conformant) ja viis
 
 **Mõlemad uuringupooled kasutavad sama hindajat — mõõtmine on neutraliseeritud.**
 Natiivne `dot` oraakel töötab peata `GVBINDIR` all
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`), mis lingib sümboolselt ainult
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`), mis lingib sümboolselt ainult
 `core` ja `dot_layout` pluginad — ühtegi `gd`/`pango`/`quartz` teksti paigutuse pluginat pole.
 Kui see pesa on tühi, langeb graphviz tagasi oma sisseehitatud
 `estimate_textspan_size`-ile. TypeScripti pordi `EstimateTextMeasurer`
@@ -519,7 +520,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Oraakel tunnistatult rikutud olekus (init_rank / pathplani pere) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **Graphviz 16.1.2 puhul ei kirjuta oraakel selle pere kohta midagi.** `dot`
+> **Alates graphviz 16.1.2-st ei kirjuta oraakel selle pere kohta midagi.** `dot`
 > jätab nüüd renderdamise vahele, kui paigutus teatab veast, seega on `1581`,
 > `1939`, `2470`, `2471`, `2796`, `2825` ja `graphs-structs` uuringus oraakli
 > vead, mitte conformant- ega diverged-read; `1435` seda ei puuduta. Port
@@ -1166,6 +1167,8 @@ süstijaga kinnitas, et ka see süstib 0 jäägini, ja selle aktsepteerimine eem
 
 ### A10. V8 `Map` suuruspiirang polüomino pakkimisel (`2784`, viis pakkimispõhist mootorit) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**Seis graphviz 16.1.3 puhul: elavat kirjet pole.** Versiooni 16.1.3 paginatsioonimuudatus ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) teeb `2783` ja `2784` `dot` uuringus structural-match'iks, seega lahkusid need selle conformant-hulgast ja kõigist läbimistest ning nende registrikirjed on tühistatud. Piirang ise on muutumatu ja kehtib uuesti, kui need läbimistesse naasevad. Selle jaotise ülejäänud osa kirjeldab graphviz 16.1.2.
+
 **Mõjutatud:** `2784` ja `2783` mootoritel `circo`, `twopi`, `neato`, `fdp` ja `sfdp`.
 Port viskab vea kõigi viie mootori xdot-, `json`- ja imagemap-läbimistel. `plain`
 läbimistel ei jõua natiivne oraakel ise läbimise 300 s eelarve piires lõpuni, seega on
@@ -1275,7 +1278,23 @@ Seitse sisendit, mille 16.1.2 lisab (`2745`, `2760`, `2762`, `2762_1`, `2764`, `
 `2870_3`), on karantiinis kui `pending-input` ja neid ei läbita, kuni
 [#298](https://github.com/knowvah/dot-engine/issues/298) need lubab.
 
+**Seis graphviz 16.1.3 puhul:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) ja [#314](https://github.com/knowvah/dot-engine/issues/314) on suletud ja portitud, ning [#299](https://github.com/knowvah/dot-engine/issues/299) on suletud portimata (renderdamise vahelejätmine, järgmine jaotis).
+
+## Portimised versioonile 16.1.3 {#pending-16-1-3-ports}
+
+Oraakel liikus graphviz 16.1.2-lt versioonile 16.1.3 ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). Uuesti baseerimise klassifikatsioon (`plans/graphviz-16-1-3-rebaseline/classification/`) jälgis iga muutunud tulemuse põhjuseni: muudatus versioonis 16.1.3, pordi commit main'is, vananenud register või natiivne varieeruvus. Kaks upstreami muudatust nihutavad korpuse tulemust. Kumbki ei ole aktsepteeritud lahknevus; kumbki on lahtine töö oma issues, jälgitud kirjest [#363](https://github.com/knowvah/dot-engine/issues/363).
+
+| issue | upstreami muudatus | id-d, mis 16.1.3 puhul nihkusid | mootorid |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` ja `init_job_pagination` küllastuvad (`f9c0849b3`, `9602a6669`) | 2: `2783` ja `2784`, conformant → structural-match `dot` uuringus. Mõlemad lahkuvad kõigist läbimistest (56 rida) | `dot`; iga mootori läbimine kaotab need |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp `deriveGraph` ja `genPorts` järjestavad sõlmed `ND_id` järgi (`eb0eda57c`, upstream 2879) | 10 rida 7 id peal, kõik versioonil 16.1.2 oraakli mittedeterministlikud ja nüüd deterministlikud. `1652`, `2108`, `2371` ja `2475_2` läbivad; `2475_1` erineb lahendaja triivi tõttu; `json` puhul on `share-b124` conformant ja `tree-doc-infosrc-plugins` aktsepteeritud. Port järjestab juba loomise järgi, nagu 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | kaalu küllastumine `basic_merge`'is; `_background` tekstitoimingud; `parseString` koos paomärgitud kaldkriipsudega; `pack` loeb `sortv` märgita | ühtegi korpuse läbimistes ega golden'ites | `dot`; xdot; xdot; `pack` |
+
+Graphviz 16.1.3 lisab seitse sisendit. Need on karantiinis kui `pending-input`, kuni [#357](https://github.com/knowvah/dot-engine/issues/357) need lubab.
+
 ## Renderdamise vahelejätmine versioonis 16.1.2 (ootel #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 säilitab vahelejätmise.
 
 Alates graphviz 16.1.2-st ei renderda käsk `dot`, kui paigutus on veast teatanud
 (upstreami commit `19b33b581`, `cmd/dot/dot.c:main`): see lõpeb koodiga 1 ja ei kirjuta
@@ -1302,6 +1321,8 @@ Natiivse dokumendita pole midagi võrrelda, seega on iga allolev rida oraakli vi
 
 Viimased viis (`1879` kuni `2821_2`) ebaõnnestuvad ainult seetõttu, et läbimised käivitavad natiivse versiooni repositooriumi juurkataloogist, kus nende siltides nimetatud pildifaile ei leita ([#314](https://github.com/knowvah/dot-engine/issues/314)); oma kataloogist käivitatuna renderdavad need mõlemad graphvizi versioonid.
 
+Uuringu kordus versioonil 16.1.3 leidis kõik viis conformant ja need naasesid kõigisse läbimistesse.
+
 **Kõik teised läbimised.** Läbimised `-Tdot`, xdot, `json`, imagemap ja `plain` ning kõik seitse mootoriläbimist võtavad oma id-d uuringu conformant-hulgast, seega ei läbita neist id-dest 18, mis selles hulgas olid, enam ühelgi mootoril ega formaadis: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`, `1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` ja `graphs-structs`. Nende aktsepteeritud kirjed iga mootori registrites on kõrvaldatud. Enamik neist renderdub natiivselt teistel mootoritel endiselt (89 paarist 126-st id ja mootor), seega kaotavad mootorid kattuvuse, mida nad võiksid säilitada.
 
 **Mootoril endal, 5 id-d** (xdot-, `json`-, imagemap- ja `plain`-read, kõik 16.1.1 puhul edukad):
@@ -1313,7 +1334,7 @@ Viimased viis (`1879` kuni `2821_2`) ebaõnnestuvad ainult seetõttu, et läbimi
 
 Oraakli vigade registrid märgivad need viis kui `native-crash`, sest klassifikaatoril pole muud klassi sõnastusele „iga katse ebaõnnestus“; natiivne lõpeb koodiga 1 ilma väljundita ega jookse kokku.
 
-**Golden'id, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` ja `pt-issue-31-zuduxu` säilitavad oma graphviz 16.1.1 viite, kuna 16.1.2 ei kirjuta ühtegi (`test/golden/inputs/PROVENANCE.md`).
+**Golden'id, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` ja `pt-issue-31-zuduxu` säilitavad oma graphviz 16.1.1 viite, kuna 16.1.2 ja 16.1.3 ei kirjuta ühtegi (`test/golden/inputs/PROVENANCE.md`).
 
 
 ## Jälgitav pikk saba (`dot` atribuudid ja äärejuhtumid) {#tracked-long-tail-dot-attribute-edge-case}

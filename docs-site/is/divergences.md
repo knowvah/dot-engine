@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -42,8 +42,8 @@ hér á eftir) er
 Verkfærin tengja hana saman við skýrslugerð: `PARITY-dot.md` aðgreinir **samþykkt frávik** frá
 **rakta** vinnulistanum, og reglnahliðið sækir leyfislista sinn í hana. Textakaflarnir hér á eftir
 útskýra hverja færslu (A1 er virk; A2, A3, A6b og A8 eru lokuð og
-varðveitt sem saga; A10 er virk sem samþykki á villu í yfirfærslu í skrám hverrar
-vélar). Tvær CI-prófanir koma í veg fyrir að þessi listi úreldist án þess að nokkur
+varðveitt sem saga; A10 hefur enga virka færslu síðan graphviz 16.1.3 tók id hennar út úr
+yfirferðunum og er varðveitt sem saga). Tvær CI-prófanir koma í veg fyrir að þessi listi úreldist án þess að nokkur
 taki eftir: `accepted-divergences.test.ts` tryggir að hvert samþykkt graf víki enn,
 og `registry-staleness.test.ts` fellur þegar færsla í skrá vélar passar ekki lengur
 við innsettu yfirferðarlínuna sína.
@@ -77,7 +77,7 @@ gormalíkansvélarnar). *Uppsetning* `dot`-vélarinnar verður **ekki** fyrir á
 
 > **Umfang, sögulega óunnin fyrirvari — nú að hluta mældur.** **Aðal-SVG-könnunin fyrir dot-vélina**
 > (`test/corpus/survey.ts`) er enn
-> **eingöngu dot**: innbyggða véfréttin keyrir undir `GVBINDIR=/tmp/ghl1612-carried`, sem
+> **eingöngu dot**: innbyggða véfréttin keyrir undir `GVBINDIR=/tmp/ghl1613-carried`, sem
 > tengir með táknrænum tenglum **aðeins** íbótirnar `core` + `dot_layout`
 > (`test/corpus/gen-headless-gvbindir.sh` fer í gegnum nákvæmlega `core dot_layout`
 > — engin uppsetningaríbót fyrir `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` er til staðar),
@@ -116,10 +116,10 @@ inntak undir sinni eigin vél í stað `dot`. Hreinskilið þak þeirrar vinnu e
 að **þrengja** A1 í „ekkert virkt frávik á viðmiðunarkerfinu“, aldrei að
 útrýma fyrirvaranum um mismunandi kerfi; niðurstöðurnar hingað til (hér á eftir) standast það
 þak: `circo`/`twopi`/`osage` hafa hver um sig afhjúpað og rótargreint nokkur
-raunveruleg A1/A9-tilvik, og `neato`/`fdp`/`sfdp` eru nú í 99.7/97.2/68.6%
-innan 0.5pt frá innbyggðu á 933 atriða heildinni (graphviz 16.1.2), sem þýðir að yfirfærða
+raunveruleg A1/A9-tilvik, og `neato`/`fdp`/`sfdp` eru nú í 99.9/97.3/69.0%
+innan 0.5pt frá innbyggðu á 942 atriða heildinni (graphviz 16.1.3), sem þýðir að yfirfærða
 reikningsaðferðin (`fma.ts`, `arm-pow.ts`, samstilltur slembitölugjafi) heldur fyrir flest graf —
-og hvert eitt afgangsfráviksauðkenni á 933 atriða heildinni er rakið sérstaklega með innsprautun (rek lausnara
+og hvert eitt afgangsfráviksauðkenni á 942 atriða heildinni er rakið sérstaklega með innsprautun (rek lausnara
 á móti galla í yfirfærslu) í stað þess að vera skilið eftir sem óflokkað rek. Sjá einkenni ítrekandi véla hér á eftir.
 
 **Samþykki ferils vélar: twopi-örvafjölskyldan.** <a id="a1-twopi-arrows-family"></a>
@@ -198,17 +198,19 @@ fyrir þessar þrjár og `parity-report.ts` birtir þær í sérstökum kafla
 „Iterative engines (±0.5 characterization)“ í
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 sem er beinlínis **ekki** sambærilegur við ±0.01 ákvarðandi árangurshlutföll annars staðar
-í þessu skjali. Núverandi talningar gegn graphviz 16.1.2 (933 atriða heild; árangurshlutfall sleppir
+í þessu skjali. Núverandi talningar gegn graphviz 16.1.3 (942 atriða heild; árangurshlutfall sleppir
 inntaki sem C-véfréttin getur ekki teiknað og inntaki þar sem úttak upprunalega forritsins
 breytist milli keyrslna, samkvæmt [Samræmi](./conformance.md)):
 
 | vél | könnuð | innan ±0.5pt | ósamræmd | villa í yfirfærslu / tímamörk | villa í véfrétt | véfrétt ekki ákvörðuð |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-8 óákvörðuðu inntök `fdp`, þar sem úttak upprunalega forritsins breytist milli keyrslna, eru ekki talin með í árangurshlutfalli þess. Eina yfirfærsluvillan á hverri vél er `2783` ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)). `1879`, áður yfirfærsluvilla `fdp`, er ekki lengur yfirfarið: það er eitt þeirra id sem `dot` í graphviz 16.1.2 teiknar ekki lengur ([teiknunarsleppa í 16.1.2](#render-skip-16-1-2)), og hver yfirferð vélar sækir id sín í conformant-mengi `dot`-könnunarinnar. Fjórar af sjö villum `fdp` í véfrétt eru þessi teiknunarsleppa á `fdp` sjálfu.
+Óákvörðuð inntök, þar sem úttak upprunalega forritsins breytist milli keyrslna, eru ekki talin með í hverju árangurshlutfalli: 3 hjá `fdp`, 1 hjá hvorri `neato` og `sfdp`. Graphviz 16.1.3 raðar hnútum `fdp` eftir stofnun ([#362](https://github.com/knowvah/dot-engine/issues/362)), sem gerði fimm af átta hjá `fdp` í 16.1.2 ákvarðandi. Fjögur þeirra standast nú og `2475_1` víkur vegna reks lausnarans. Yfirfærsluvilla `fdp` er `1879` (`splines=compound`: leiðing leggja sem forðast klasa er ekki yfirfærð, [#354](https://github.com/knowvah/dot-engine/issues/354)). Það gekk aftur inn í yfirferðirnar þegar könnunin var keyrð aftur í 16.1.3: frá [#314](https://github.com/knowvah/dot-engine/issues/314) keyrir innbyggða forritið úr rót safnsins, þar sem það finnur myndina. `neato` og `sfdp` hafa enga yfirfærsluvillu. `2783`, yfirfærsluvillan á hverri vél í 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), fór úr öllum yfirferðum í 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358)). Fjórar af sjö villum `fdp` í véfrétt eru [teiknunarsleppan](#render-skip-16-1-2) á `fdp` sjálfu.
+
+(Heildin stækkaði úr 933 í 942 í graphviz 16.1.3 án breytingar á yfirfærslunni. 11 id komu inn í conformant-mengi `dot`-könnunarinnar: `1367` (bætanákvæmt inntak, `678646ad`), fimm id úr #314 sem innbyggða forritið finnur nú myndir fyrir, og fimm inntök sem #298 tók inn. `2783` og `2784` fóru út (#358).)
 
 (Heildin stækkaði úr 898 í 933 í graphviz 16.1.2 án breytingar á yfirfærslunni: 53 id sem fyrri lagfæringar á yfirfærslunni höfðu þegar gert conformant komu inn í yfirferðirnar þegar `dot`-könnunin var keyrð aftur, og 18 id teiknunarsleppunnar fóru út.)
 
@@ -219,15 +221,16 @@ verkefni.
 sundurliðun 16.1 náðu til kD-slóðar framleiðslu (eftirfylgni eftir 16.1, hluti 5, T15):
 83 auðkenni sem höfðu vikið vegna reks lausnarans standast nú, þar á meðal áður
 samþykktur afgangur fyrir einstakt auðkenni `2619_2`, en samþykkt hans er afturkölluð;
-auðkennin tvö í `neato` utan ±0.5pt eru `2784` (A10) og `2371` (A1-rek).)
+í graphviz 16.1.2 voru auðkennin tvö í `neato` utan ±0.5pt `2784` (A10) og `2371` (A1-rek);
+í 16.1.3 er `2784` farið úr yfirferðunum og `2371` er eina auðkennið.)
 
 (Fyrsta yfirferðin, 2026-07-11 við 762 atriði, mældi 263/311/260 innan
 ±0.5pt — stökkið í núverandi hlutföll kom frá lagfæringum fyrir einstök auðkenni sem hafa lent síðan,
 einkum óyfirfærðri meðhöndlun `user_pos`/`P_SET` í neato, sameiningu
 vélarræsingar og lagfæringunni á `setEdgeType` (fjölvi á móti falli).)
 
-Ólíkt fyrstu yfirferð er hver fráviksröð á 933 atriða heildinni rakin sérstaklega
-gagnvart graphviz 16.1.2: innsprautunarverkfærið (`test/corpus/attribute-divergence.ts`)
+Ólíkt fyrstu yfirferð er hver fráviksröð á 942 atriða heildinni rakin sérstaklega
+gagnvart graphviz 16.1.3: innsprautunarverkfærið (`test/corpus/attribute-divergence.ts`)
 matar yfirfærsluna á `ND_pos` véfréttarinnar fyrir leiðingu og ber saman á ný, og
 hvert núverandi fráviksauðkenni er `drift-exonerated` (leiðing og úttak yfirfærslunnar
 endurskapa véfréttina nákvæmlega þegar rek lausnarans er fjarlægt) nema fdp `2717` ([yfirfærsla fyrir 16.1.2 í bið](#pending-16-1-2-ports)), fdp `1436`
@@ -253,7 +256,7 @@ mælaborðum hverrar vélar
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Hvar rek sfdp-lausnarans byrjar (hluti 10, T2).** Tækjabúin innfædd útgáfa af sfdp, rakin á móti portinu á litlum id-um, víkur fyrst í síðasta bita `pow(dist, 1-p)` í fráhrindikraftinum (`lib/sfdpgen/spring_electrical.c:625,617`; portið `spring-electrical.ts:260`). Í `flatedge` gefur `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` í innfædda og `...8812p+2` í portinu; `graphs-p` og `1767` byrja eins. Aðlögunarkæling magnar bitann: hann nær `x[0]` í ítrun 5, `max|dx|` er 2.4e-9 í ítrun 100 og 3.9e-5 í 200, og skrefið snýst í ítrun 244. Tvær stýrðar keyrslur staðfesta þetta. Með bitum innfædda nákvæmlega í þessum 8 köllum er 62090 lína rakning `flatedge` eins, og með raunverulegu `pow` macOS á bak við Node-API viðbót hafa 288 af 292 id-um sem stóðust ekki bita-eins rakningar (hin 4, öll `overlap=false`, eru aðeins ólík við `xfinal`). Röð aðgerða og samruni í lausnaranum, margþrepa hlutanum, quadtree og gisnum kóða voru útilokuð. Þetta er libm gestgjafans, samþykkt undir A1 (sjá `pow`-liðinn í lista yfir þekktar eyður hér á eftir); `src/` breyttist ekki, svo tölurnar haldast 632 af 929. Tilraunin sem aðeins keyrði á macOS náði um 923 af 929; hún mælir `pow` véfréttarinnar og er ekki eitthvað sem bókasafnið getur gert á hverjum gestgjafa. `Math.pow` í fráhrindikraftinum stenst 153 af þessum 292 en lætur 6 id sem standast í dag versna, svo hún var ekki tekin í notkun. Sfdp-röð töflunnar er jöfn röðinni í [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 1 frábrugðið plús 291 samþykkt gefur 292 hjá graphviz 16.1.2, og eitt id (`linux.x86-neatosplines_neato`) er þar skráð sem óákvarðandi hjá véfréttinni.
+**Hvar rek sfdp-lausnarans byrjar (hluti 10, T2).** Tækjabúin innfædd útgáfa af sfdp, rakin á móti portinu á litlum id-um, víkur fyrst í síðasta bita `pow(dist, 1-p)` í fráhrindikraftinum (`lib/sfdpgen/spring_electrical.c:625,617`; portið `spring-electrical.ts:260`). Í `flatedge` gefur `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` í innfædda og `...8812p+2` í portinu; `graphs-p` og `1767` byrja eins. Aðlögunarkæling magnar bitann: hann nær `x[0]` í ítrun 5, `max|dx|` er 2.4e-9 í ítrun 100 og 3.9e-5 í 200, og skrefið snýst í ítrun 244. Tvær stýrðar keyrslur staðfesta þetta. Með bitum innfædda nákvæmlega í þessum 8 köllum er 62090 lína rakning `flatedge` eins, og með raunverulegu `pow` macOS á bak við Node-API viðbót hafa 288 af 292 id-um sem stóðust ekki bita-eins rakningar (hin 4, öll `overlap=false`, eru aðeins ólík við `xfinal`). Röð aðgerða og samruni í lausnaranum, margþrepa hlutanum, quadtree og gisnum kóða voru útilokuð. Þetta er libm gestgjafans, samþykkt undir A1 (sjá `pow`-liðinn í lista yfir þekktar eyður hér á eftir); `src/` breyttist ekki, svo tölurnar haldast 632 af 929. Tilraunin sem aðeins keyrði á macOS náði um 923 af 929; hún mælir `pow` véfréttarinnar og er ekki eitthvað sem bókasafnið getur gert á hverjum gestgjafa. `Math.pow` í fráhrindikraftinum stenst 153 af þessum 292 en lætur 6 id sem standast í dag versna, svo hún var ekki tekin í notkun. Sfdp-röð töflunnar er jöfn röðinni í [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 1 frábrugðið plús 291 samþykkt gefur 292 hjá graphviz 16.1.3, og eitt id (`linux.x86-neatosplines_neato`) er þar skráð sem óákvarðandi hjá véfréttinni.
 
 **Flokkssamþykki A1-rek (ítrekandi vélar, reiknuð aðild).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -320,7 +323,7 @@ lokaði `42`, `clust2`, `ngk10_4` (structural-match → conformant) og færði
 
 **Báðar hliðar könnunarinnar keyra sama matskerfið — mælingin er gerð óvirk.**
 Innbyggða `dot`-véfréttin keyrir undir ósýnilegu (headless) `GVBINDIR`
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`) sem tengir aðeins
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`) sem tengir aðeins
 íbæturnar `core` og `dot_layout` — engin textauppsetningaríbót `gd`/`pango`/`quartz`.
 Þegar það hólf er tómt hverfur graphviz aftur í innbyggða
 `estimate_textspan_size`. `EstimateTextMeasurer` í TypeScript-yfirfærslunni
@@ -536,7 +539,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Véfrétt í viðurkenndu biluðu ástandi (init_rank-/pathplan-fjölskyldan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **Í graphviz 16.1.2 skrifar véfréttin ekkert fyrir þessa fjölskyldu.** `dot`
+> **Frá og með graphviz 16.1.2 skrifar véfréttin ekkert fyrir þessa fjölskyldu.** `dot`
 > sleppir nú teiknun þegar umbrotið tilkynnir villu, svo `1581`, `1939`, `2470`,
 > `2471`, `2796`, `2825` og `graphs-structs` eru villur í véfrétt í könnuninni,
 > ekki conformant- eða diverged-raðir; `1435` er óbreytt. Yfirfærslan teiknar þau
@@ -1185,6 +1188,8 @@ athugasemdina um `2095` endurflokkað hér að ofan).
 
 ### A10. Stærðarmörk V8 `Map` í pökkun marghyrningasamsetninga (`2784`, fimm vélar sem byggja á pökkun) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**Staða í graphviz 16.1.3: engin virk færsla.** Breyting 16.1.3 á blaðsíðuskiptingu ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) gerir `2783` og `2784` að structural-match í `dot`-könnuninni, svo þau fóru úr conformant-menginu og öllum yfirferðum, og skráarfærslur þeirra eru afturkallaðar. Mörkin sjálf eru óbreytt og gilda aftur ef þau snúa aftur í yfirferðirnar. Afgangur þessa kafla lýsir graphviz 16.1.2.
+
 **Fyrir áhrifum:** `2784` og `2783` á `circo`, `twopi`, `neato`, `fdp` og `sfdp`.
 Yfirfærslan kastar villu í xdot-, `json`- og imagemap-yfirferðum allra fimm vélanna.
 Í `plain`-yfirferðunum lýkur innbyggða véfréttin sjálf ekki innan 300 s tímaramma
@@ -1303,7 +1308,26 @@ Inntökin sjö sem 16.1.2 bætir við (`2745`, `2760`, `2762`, `2762_1`, `2764`,
 `2870_3`) eru í sóttkví sem `pending-input` og eru ekki yfirfarin fyrr en
 [#298](https://github.com/knowvah/dot-engine/issues/298) tekur þau inn.
 
+**Staða í graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) og [#314](https://github.com/knowvah/dot-engine/issues/314) eru lokuð og yfirfærð, og [#299](https://github.com/knowvah/dot-engine/issues/299) er lokað án yfirfærslu (teiknunarsleppan, næsti kafli).
+
+## Yfirfærslur í 16.1.3 {#pending-16-1-3-ports}
+
+Véfréttin færðist úr graphviz 16.1.2 í 16.1.3
+([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+Flokkun endurgrunnlínunnar (`plans/graphviz-16-1-3-rebaseline/classification/`) rakti hverja niðurstöðu sem breyttist til orsakar: breytingar í 16.1.3, yfirfærsluinnleggs á main, úreltrar skrár eða breytileika í innbyggða forritinu. Tvær upstream-breytingar færa niðurstöðu í safninu. Hvorug er samþykkt frávik; hvor um sig er opin vinna á sínu issue, rakin frá [#363](https://github.com/knowvah/dot-engine/issues/363).
+
+| issue | upstream-breyting | id sem færðust í 16.1.3 | vélar |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` og `init_job_pagination` mettast (`f9c0849b3`, `9602a6669`) | 2: `2783` og `2784`, conformant → structural-match í `dot`-könnuninni. Bæði fara úr öllum yfirferðum (56 raðir) | `dot`; allar yfirferðir véla missa þau |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` og `genPorts` í fdp raða hnútum eftir `ND_id` (`eb0eda57c`, upstream 2879) | 10 raðir á 7 id, öll óákvörðuð í véfrétt í 16.1.2 og ákvarðandi nú. `1652`, `2108`, `2371` og `2475_2` standast; `2475_1` víkur vegna reks lausnarans; á `json` er `share-b124` conformant og `tree-doc-infosrc-plugins` samþykkt. Yfirfærslan raðar nú þegar eftir stofnun, eins og 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | mettun þyngdar í `basic_merge`; textaaðgerðir `_background`; `parseString` og undanskilin bakstrik; `pack` les `sortv` sem óundirritað | ekkert í könnunum safnsins eða golden-skrám | `dot`; xdot; xdot; `pack` |
+
+Graphviz 16.1.3 bætir við sjö inntökum. Þau eru í sóttkví sem `pending-input`
+þar til [#357](https://github.com/knowvah/dot-engine/issues/357) tekur þau inn.
+
 ## Teiknunarsleppa í 16.1.2 (bíður #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 heldur sleppunni.
 
 Frá og með graphviz 16.1.2 teiknar skipunin `dot` ekki þegar umbrotið tilkynnti
 villu (upstream-commit `19b33b581`, `cmd/dot/dot.c:main`): hún hættir með kóðann 1 og skrifar
@@ -1357,8 +1381,8 @@ flokkarinn hefur engan annan flokk fyrir „allar tilraunir mistókust"; innbygg
 úttaks og hrynur ekki.
 
 **Golden, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` og
-`pt-issue-31-zuduxu` halda tilvísun sinni úr graphviz 16.1.1, því 16.1.2
-skrifar enga (`test/golden/inputs/PROVENANCE.md`).
+`pt-issue-31-zuduxu` halda tilvísun sinni úr graphviz 16.1.1, því 16.1.2 og 16.1.3
+skrifa enga (`test/golden/inputs/PROVENANCE.md`).
 
 ## Rakinn langur hali (eigindir og jaðartilvik í `dot`) {#tracked-long-tail-dot-attribute-edge-case}
 

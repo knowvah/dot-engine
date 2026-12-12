@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -42,7 +42,7 @@ C 소스가 곧 명세이며, 목록에 없는 차이는 수용된 동작이 아
 도구가 보고서를 만들 때 이 파일을 결합합니다. `PARITY-dot.md`는 **수용된 차이**와
 **추적 중인** 백로그를 나누고, 규칙 게이트는 허용 목록을 여기서 가져옵니다.
 아래 본문 섹션이 각 항목을 설명합니다(A1은 현재 유효하며, A2·A3·A6b·A8은 종결되어
-이력으로 남겨 두었고, A10은 엔진별 레지스트리의 포팅 오류 수용으로서 현재 유효합니다). 두 CI 테스트가
+이력으로 남겨 두었고, A10은 graphviz 16.1.3이 그 id를 조사에서 뺀 뒤로 유효한 항목이 없어 이력으로 남아 있습니다). 두 CI 테스트가
 이 목록이 모르는 사이에 낡지 않도록 지킵니다. `accepted-divergences.test.ts`는 수용된 모든 그래프가
 여전히 어긋나는지 검사하고, `registry-staleness.test.ts`는 엔진별 레지스트리의 항목이 커밋된 조사 행과
 더 이상 일치하지 않으면 실패합니다.
@@ -75,7 +75,7 @@ C 소스가 곧 명세이며, 목록에 없는 차이는 수용된 동작이 아
 > **범위 — 과거에는 측정되지 않은 단서였으나 지금은 부분적으로 측정됨.**
 > **주 dot 엔진 SVG 조사**(`test/corpus/survey.ts`)는 여전히
 > **dot 전용**입니다. 네이티브 오라클은 `core`와 `dot_layout` 플러그인**만**
-> 심볼릭 링크한 `GVBINDIR=/tmp/ghl1612-carried`에서 실행되며
+> 심볼릭 링크한 `GVBINDIR=/tmp/ghl1613-carried`에서 실행되며
 > (`test/corpus/gen-headless-gvbindir.sh`는 정확히 `core dot_layout`만 순회하므로
 > `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` 레이아웃 플러그인은 없습니다),
 > 오라클과 포팅 모두 `dot` 엔진으로 호출됩니다. 따라서 `*_neato` / `*_circo` /
@@ -111,9 +111,9 @@ C 소스가 곧 명세이며, 목록에 없는 차이는 수용된 동작이 아
 '기준 플랫폼에서는 활성 차이 없음'으로 **좁히는** 것이지, 플랫폼 간 단서를 없애는
 것이 아닙니다. 지금까지의 결과(아래)는 그 한계 안에 있습니다. `circo`/`twopi`/`osage`는
 각각 실제 A1/A9 사례 몇 건을 찾아 근본 원인을 규명했고, `neato`/`fdp`/`sfdp`는
-933개 항목 전체(graphviz 16.1.2)에서 네이티브와 0.5pt 이내인 비율이 각각 99.7/97.2/68.6%입니다. 이는
+942개 항목 전체(graphviz 16.1.3)에서 네이티브와 0.5pt 이내인 비율이 각각 99.9/97.3/69.0%입니다. 이는
 포팅된 산술(`fma.ts`, `arm-pow.ts`, 일치시킨 PRNG)이 대부분의 그래프에서 유지된다는
-뜻이며, 933개 항목 전체에서 남은 어긋난 id도 모두 분류되지 않은 드리프트로 방치되지 않고 주입(솔버
+뜻이며, 942개 항목 전체에서 남은 어긋난 id도 모두 분류되지 않은 드리프트로 방치되지 않고 주입(솔버
 드리프트 대 포팅 결함)으로 개별 귀속되어 있습니다. 아래 반복형 엔진 특성화를
 참고하십시오.
 
@@ -181,30 +181,32 @@ PRISM 풀이에서 나온 명목상 같은 세 x 값의 마지막 ULP 순서에 
 필드를 기록하고, `parity-report.ts`는 이를
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)의
 별도 '반복형 엔진(±0.5 특성화)' 섹션에 표시하며, 이는 이 문서 다른 곳의 ±0.01
-결정적 통과율과 명시적으로 비교할 수 **없습니다**. graphviz 16.1.2 기준 현재 집계(933개 항목 전체; 통과
+결정적 통과율과 명시적으로 비교할 수 **없습니다**. graphviz 16.1.3 기준 현재 집계(942개 항목 전체; 통과
 %는 [적합성](./conformance.md)에 따라 C 오라클이 렌더링할 수 없는 입력과 네이티브 출력이
 실행마다 달라지는 입력을 제외):
 
 | 엔진 | 조사 | ±0.5pt 이내 | 부적합 | 포팅 오류 / 타임아웃 | 오라클 오류 | 오라클 비결정적 |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-`fdp`의 비결정적 입력 8개는 네이티브 출력이 실행마다 달라지므로 통과율에서 제외합니다. 각 엔진의 포팅 오류 1개는 `2783`입니다([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)). 예전 `fdp`의 포팅 오류였던 `1879`는 더 이상 조사하지 않습니다. graphviz 16.1.2의 `dot`이 더는 렌더링하지 않는 id 중 하나이며([16.1.2 렌더링 건너뜀](#render-skip-16-1-2)), 모든 엔진 조사는 `dot` 조사에서 conformant였던 집합에서 id를 가져오기 때문입니다. `fdp`의 오라클 오류 7개 중 4개는 `fdp` 자체에서의 이 렌더링 건너뜀입니다.
+네이티브 출력이 실행마다 달라지는 비결정적 입력은 각 통과율에서 제외합니다. `fdp`에서 3개, `neato`와 `sfdp`에서 각각 1개입니다. graphviz 16.1.3은 fdp의 노드를 생성 순서로 정렬하므로([#362](https://github.com/knowvah/dot-engine/issues/362)), 16.1.2에서 `fdp`의 8개 중 5개가 결정적이 되었습니다. 그중 4개는 이제 통과하고, `2475_1`은 솔버 드리프트로 어긋납니다. `fdp`의 포팅 오류는 `1879`입니다(`splines=compound`: 클러스터를 피하는 에지 라우팅은 포팅되지 않았습니다, [#354](https://github.com/knowvah/dot-engine/issues/354)). 16.1.3에서 조사를 다시 실행하면서 조사에 다시 들어왔습니다. [#314](https://github.com/knowvah/dot-engine/issues/314) 이후 네이티브가 코퍼스 루트에서 실행되어 이미지를 찾기 때문입니다. `neato`와 `sfdp`에는 포팅 오류가 없습니다. 16.1.2에서 각 엔진의 포팅 오류였던 `2783`([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines))은 16.1.3에서 모든 조사에서 빠졌습니다([#358](https://github.com/knowvah/dot-engine/issues/358)). `fdp`의 오라클 오류 7개 중 4개는 `fdp` 자체에서의 [렌더링 건너뜀](#render-skip-16-1-2)입니다.
+
+(graphviz 16.1.3에서 포팅 변경 없이 전체 항목이 933개에서 942개로 늘었습니다. id 11개가 `dot` 조사의 conformant 집합에 들어왔습니다. `1367`(바이트 충실한 입력, `678646ad`), 네이티브가 이제 이미지를 찾는 #314의 id 5개, #298이 받아들인 입력 5개입니다. `2783`과 `2784`는 그 집합에서 빠졌습니다(#358).)
 
 (graphviz 16.1.2에서 포팅 변경 없이 전체 항목이 898개에서 933개로 늘었습니다. 앞선 포팅 수정으로 이미 conformant가 된 id 53개가 `dot` 조사를 다시 실행하면서 조사에 들어왔고, 렌더링 건너뜀 id 18개는 빠졌습니다.)
 
 (`fdp` 통과율이 77.5%에서
 오른 것은 이전에 커밋된 조사가 직전 미션의 포팅 상태보다 앞선 것이었기 때문입니다.
-`neato` 통과율이 90.5%에서 오른 것은 16.1 디스어셈블리의 융합된 스트레스 커널이 프로덕션 kD 경로에 반영되었기 때문입니다(16.1 이후 후속 작업 5부, T15). 솔버 드리프트로 어긋나 있던 83개 id가 이제 통과하며, 여기에는 이전에 허용되던 id별 잔차 `2619_2`도 포함되어 그 허용은 철회되었습니다. ±0.5pt 밖에 있는 `neato` id는 `2784`(A10)와 `2371`(A1 드리프트) 두 개입니다.)
+`neato` 통과율이 90.5%에서 오른 것은 16.1 디스어셈블리의 융합된 스트레스 커널이 프로덕션 kD 경로에 반영되었기 때문입니다(16.1 이후 후속 작업 5부, T15). 솔버 드리프트로 어긋나 있던 83개 id가 이제 통과하며, 여기에는 이전에 허용되던 id별 잔차 `2619_2`도 포함되어 그 허용은 철회되었습니다. graphviz 16.1.2에서 ±0.5pt 밖에 있던 `neato` id는 `2784`(A10)와 `2371`(A1 드리프트) 두 개였고, 16.1.3에서는 `2784`가 조사에서 빠져 `2371`만 남습니다.)
 
 (첫 조사인 2026-07-11, 762개 항목에서는 ±0.5pt 이내가 263/311/260건이었습니다 —
 현재 수치로의 도약은 그 이후 반영한 id별 수정, 주로 neato의 포팅되지 않았던
 `user_pos`/`P_SET` 처리, 엔진 초기화 통합, `setEdgeType` 매크로 대 함수 수정에서
 나왔습니다.)
 
-첫 조사 때와 달리 933개 항목 전체의 어긋난 행은 모두 graphviz 16.1.2 기준으로 개별
+첫 조사 때와 달리 942개 항목 전체의 어긋난 행은 모두 graphviz 16.1.3 기준으로 개별
 귀속되었습니다. 주입 도구(`test/corpus/attribute-divergence.ts`)가 네이티브 오라클의
 라우팅 이전 `ND_pos`를 포팅에 넣고 다시 비교하며, 현재 어긋난 모든 id는 fdp `2717`([보류 중인 16.1.2 포팅](#pending-16-1-2-ports)),
 fdp `1436`([#211](https://github.com/knowvah/dot-engine/issues/211): 서브그래프 일곱 개가 이름이 같아 도구가 상자를 배치할 수 없음),
@@ -222,7 +224,7 @@ A1 드리프트이며 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md))에
 있습니다.
 
-**sfdp 솔버 드리프트가 시작되는 곳(파트 10, T2).** 계측한 네이티브 sfdp를 작은 id에서 포트와 맞대어 추적하면, 반발력의 `pow(dist, 1-p)`의 마지막 비트에서 처음으로 달라집니다(`lib/sfdpgen/spring_electrical.c:625,617`, 포트는 `spring-electrical.ts:260`). `flatedge`에서 `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)`은 네이티브에서 `...8811p+2`, 포트에서 `...8812p+2`가 되며, `graphs-p`와 `1767`도 같은 방식으로 시작합니다. 적응형 냉각이 이 비트를 증폭합니다. 반복 5에서 `x[0]`에 도달하고, `max|dx|`는 반복 100에서 2.4e-9, 200에서 3.9e-5이며, 스텝은 반복 244에서 뒤집힙니다. 통제된 실행 두 가지가 이를 확인합니다. 정확히 이 8번의 호출에 네이티브의 비트를 주면 `flatedge`의 62090줄 트레이스가 동일해지고, Node-API 애드온 뒤의 macOS 실제 `pow`로는 통과하지 못한 292개 id 중 288개의 트레이스가 비트 단위로 같습니다(나머지 4개는 모두 `overlap=false`이며 `xfinal`에서만 다릅니다). 솔버, 멀티레벨, 쿼드트리, 희소 코드의 연산 순서와 융합은 배제되었습니다. 이는 호스트 libm이며 A1 아래에서 수용됩니다(아래 알려진 공백 목록의 `pow` 항목 참조). `src/`는 바뀌지 않았으므로 개수는 929개 중 632개로 유지됩니다. macOS 전용 실험은 929개 중 약 923개에 도달했지만, 이는 오라클의 `pow`를 측정한 것이지 라이브러리가 모든 호스트에서 할 수 있는 일이 아닙니다. 반발력에 `Math.pow`를 쓰면 292개 중 153개가 통과하지만 현재 통과하는 6개 id가 퇴행하므로 적용하지 않았습니다. 표의 sfdp 행은 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)의 행과 같습니다. graphviz 16.1.2에서는 이탈 1개와 수용 291개가 292가 되며, 오라클 비결정으로 그곳에 기재된 id는 1개(`linux.x86-neatosplines_neato`)입니다.
+**sfdp 솔버 드리프트가 시작되는 곳(파트 10, T2).** 계측한 네이티브 sfdp를 작은 id에서 포트와 맞대어 추적하면, 반발력의 `pow(dist, 1-p)`의 마지막 비트에서 처음으로 달라집니다(`lib/sfdpgen/spring_electrical.c:625,617`, 포트는 `spring-electrical.ts:260`). `flatedge`에서 `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)`은 네이티브에서 `...8811p+2`, 포트에서 `...8812p+2`가 되며, `graphs-p`와 `1767`도 같은 방식으로 시작합니다. 적응형 냉각이 이 비트를 증폭합니다. 반복 5에서 `x[0]`에 도달하고, `max|dx|`는 반복 100에서 2.4e-9, 200에서 3.9e-5이며, 스텝은 반복 244에서 뒤집힙니다. 통제된 실행 두 가지가 이를 확인합니다. 정확히 이 8번의 호출에 네이티브의 비트를 주면 `flatedge`의 62090줄 트레이스가 동일해지고, Node-API 애드온 뒤의 macOS 실제 `pow`로는 통과하지 못한 292개 id 중 288개의 트레이스가 비트 단위로 같습니다(나머지 4개는 모두 `overlap=false`이며 `xfinal`에서만 다릅니다). 솔버, 멀티레벨, 쿼드트리, 희소 코드의 연산 순서와 융합은 배제되었습니다. 이는 호스트 libm이며 A1 아래에서 수용됩니다(아래 알려진 공백 목록의 `pow` 항목 참조). `src/`는 바뀌지 않았으므로 개수는 929개 중 632개로 유지됩니다. macOS 전용 실험은 929개 중 약 923개에 도달했지만, 이는 오라클의 `pow`를 측정한 것이지 라이브러리가 모든 호스트에서 할 수 있는 일이 아닙니다. 반발력에 `Math.pow`를 쓰면 292개 중 153개가 통과하지만 현재 통과하는 6개 id가 퇴행하므로 적용하지 않았습니다. 표의 sfdp 행은 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)의 행과 같습니다. graphviz 16.1.3에서는 이탈 1개와 수용 291개가 292가 되며, 오라클 비결정으로 그곳에 기재된 id는 1개(`linux.x86-neatosplines_neato`)입니다.
 
 **A1-drift 클래스 수용(반복형 엔진, 계산된 멤버십).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`은
@@ -279,7 +281,7 @@ id는 그 파일에서 `verdict: 'drift-exonerated'`를 받습니다. 이는 두
 
 **조사의 양쪽이 같은 추정기를 실행합니다 — 측정은 무력화되었습니다.**
 네이티브 `dot` 오라클은 `core`와 `dot_layout` 플러그인만 심볼릭 링크한 헤드리스
-`GVBINDIR`(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`)에서 실행되며,
+`GVBINDIR`(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`)에서 실행되며,
 `gd`/`pango`/`quartz` 텍스트 레이아웃 플러그인은 없습니다. 그 자리가 비어 있으면
 graphviz는 내장된 `estimate_textspan_size`로 되돌아갑니다. TypeScript 포팅의
 `EstimateTextMeasurer`(`src/common/textmeasure.ts`)는 같은 루틴을 충실히 포팅한 것이며
@@ -469,7 +471,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. 오라클이 알려진 고장 상태에 있음(init_rank / pathplan 계열) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **graphviz 16.1.2에서 오라클은 이 계열에 대해 아무것도 쓰지 않습니다.** `dot`은
+> **graphviz 16.1.2부터 오라클은 이 계열에 대해 아무것도 쓰지 않습니다.** `dot`은
 > 레이아웃이 오류를 보고하면 렌더링을 건너뛰므로, `1581`, `1939`, `2470`, `2471`,
 > `2796`, `2825`, `graphs-structs`는 조사에서 오라클 오류이며 conformant나 diverged
 > 행이 아닙니다. `1435`는 영향이 없습니다. 포팅은 아래 설명대로 이들을 여전히
@@ -1016,6 +1018,8 @@ fdp `241_0`은 모든 트랙에서 네이티브와 일치하며(xdot 통과, jso
 
 ### A10. 폴리오미노 패킹에서의 V8 `Map` 크기 한계(`2784`, 패킹 기반 다섯 엔진) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**graphviz 16.1.3 기준 상태: 유효한 항목 없음.** 16.1.3의 페이지 분할 변경([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`)으로 `2783`과 `2784`는 `dot` 조사에서 structural match가 되어 conformant 집합과 모든 조사에서 빠졌고, 레지스트리 항목은 철회되었습니다. 한계 자체는 그대로이며 이들이 조사에 다시 들어오면 다시 적용됩니다. 이 섹션의 나머지는 graphviz 16.1.2를 설명합니다.
+
 **영향받는 대상:** `circo`, `twopi`, `neato`, `fdp`, `sfdp`에서의 `2784`와 `2783`.
 포팅은 다섯 엔진 모두의 xdot, `json`, imagemap 조사에서 오류를 던집니다.
 `plain` 조사에서는 네이티브 오라클 자체가 조사의 시간 예산 300초 안에 끝나지 않으므로
@@ -1127,7 +1131,26 @@ fdp `241_0`은 모든 트랙에서 네이티브와 일치하며(xdot 통과, jso
 `2870_3`)는 `pending-input`으로 격리되어 있으며,
 [#298](https://github.com/knowvah/dot-engine/issues/298)이 받아들이기 전까지는 조사하지 않습니다.
 
+**graphviz 16.1.3 기준 상태:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303), [#314](https://github.com/knowvah/dot-engine/issues/314)은 닫혔고 포팅되었으며, [#299](https://github.com/knowvah/dot-engine/issues/299)은 포팅하지 않고 닫혔습니다(렌더링 건너뜀, 다음 섹션).
+
+## 16.1.3 포팅 {#pending-16-1-3-ports}
+
+오라클은 graphviz 16.1.2에서 16.1.3으로 옮겨 갔습니다
+([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+재기준선의 분류(`plans/graphviz-16-1-3-rebaseline/classification/`)는 바뀐 모든 결과를 원인까지 추적했습니다. 원인은 16.1.3의 변경, main의 포팅 커밋, 낡은 레지스트리, 또는 네이티브의 변동 중 하나입니다. 코퍼스 결과를 움직이는 업스트림 변경은 두 가지입니다. 어느 쪽도 수용된 델타가 아니며, 각각 해당 issue에서 진행할 작업으로 [#363](https://github.com/knowvah/dot-engine/issues/363)에서 추적합니다.
+
+| issue | 업스트림 변경 | 16.1.3에서 움직인 id | 엔진 |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep`과 `init_job_pagination`이 포화됨(`f9c0849b3`, `9602a6669`) | 2개: `2783`과 `2784`, `dot` 조사에서 conformant → structural-match. 둘 다 모든 조사에서 빠짐(56행) | `dot`; 모든 엔진 조사가 이들을 잃음 |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp의 `deriveGraph`와 `genPorts`가 노드를 `ND_id` 순으로 정렬함(`eb0eda57c`, upstream 2879) | id 7개의 10행. 16.1.2에서는 모두 오라클 비결정적이었고 지금은 결정적. `1652`, `2108`, `2371`, `2475_2`는 통과, `2475_1`은 솔버 드리프트로 어긋남, `json`에서 `share-b124`는 conformant, `tree-doc-infosrc-plugins`는 accepted. 포팅은 16.1.3과 같이 이미 생성 순서로 정렬함 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` 가중치 포화, `_background` 텍스트 연산, `parseString`의 이스케이프된 백슬래시, `pack`이 `sortv`를 부호 없는 값으로 읽음 | 코퍼스 조사와 골든 어디에도 없음 | `dot`; xdot; xdot; `pack` |
+
+graphviz 16.1.3은 입력 7개를 추가합니다. [#357](https://github.com/knowvah/dot-engine/issues/357)이 받아들이기 전까지
+`pending-input`으로 격리되어 있습니다.
+
 ## 16.1.2 렌더링 건너뜀(#299 대기 중) {#render-skip-16-1-2}
+
+graphviz 16.1.3도 건너뜀을 유지합니다.
 
 graphviz 16.1.2부터 `dot` 명령은 레이아웃이 오류를 보고하면 렌더링하지 않습니다
 (업스트림 커밋 `19b33b581`, `cmd/dot/dot.c:main`). 종료 코드 1로 끝나며 아무것도 쓰지 않습니다.
@@ -1181,7 +1204,7 @@ graphviz 16.1.1도 1로 끝났지만 레이아웃이 반쯤 된 문서는 썼습
 충돌하지 않습니다.
 
 **골든 3개:** `pt-issue-31-inline`, `pt-issue-31-rubebe`,
-`pt-issue-31-zuduxu`는 graphviz 16.1.1 참조를 유지합니다. 16.1.2는
+`pt-issue-31-zuduxu`는 graphviz 16.1.1 참조를 유지합니다. 16.1.2와 16.1.3은
 참조를 쓰지 않기 때문입니다(`test/golden/inputs/PROVENANCE.md`).
 
 ## 추적 중인 롱테일(`dot` 속성 및 예외 사례) {#tracked-long-tail-dot-attribute-edge-case}

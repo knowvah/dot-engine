@@ -17,34 +17,34 @@ failed, so there is no reference to compare against; out of scope.
 **pass %** = pass / (surveyed − oracle error). **accepted** = documented
 won't-fix deltas (0 for engines without an acceptance list).
 
-**Oracle:** dot 16.1.2 (all 34 tracks)
+**Oracle:** dot 16.1.3 (all 34 tracks)
 
 ## Tracks
 
 | track | surveyed | conformant / pass | diverged | accepted | port error / timeout | oracle error | oracle nondeterministic | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [dot (SVG)](./PARITY-dot.md) | 982 | 934 | 0 | 4 | 0 | 44 | 0 | 99.6% |
-| [dot (xdot)](./PARITY-XDOT.md) | 934 | 930 | 0 | 0 | 0 | 4 | 0 | 100.0% |
-| [dot (json)](./PARITY-JSON.md) | 934 | 926 | 2 | 2 | 0 | 4 | 0 | 99.6% |
-| [circo (xdot)](./PARITY-circo.md) | 933 | 922 | 3 | 2 | 1 | 5 | 0 | 99.4% |
-| [twopi (xdot)](./PARITY-twopi.md) | 933 | 916 | 3 | 6 | 1 | 1 | 6 | 98.9% |
-| [osage (xdot)](./PARITY-osage.md) | 934 | 929 | 0 | 5 | 0 | 0 | 0 | 99.5% |
-| [patchwork (xdot)](./PARITY-patchwork.md) | 934 | 934 | 0 | 0 | 0 | 0 | 0 | 100.0% |
-| [dot (imagemap)](./PARITY-MAP.md) | 934 | 930 | 0 | 0 | 0 | 4 | 0 | 100.0% |
-| [dot (plain)](./PARITY-dot-plain.md) | 934 | 929 | 0 | 1 | 0 | 4 | 0 | 99.9% |
-| [circo (plain)](./PARITY-circo-plain.md) | 933 | 922 | 0 | 1 | 0 | 10 | 0 | 99.9% |
-| [twopi (plain)](./PARITY-twopi-plain.md) | 933 | 916 | 2 | 11 | 0 | 4 | 0 | 98.6% |
-| [osage (plain)](./PARITY-osage-plain.md) | 934 | 928 | 0 | 6 | 0 | 0 | 0 | 99.4% |
-| [patchwork (plain)](./PARITY-patchwork-plain.md) | 934 | 934 | 0 | 0 | 0 | 0 | 0 | 100.0% |
-| [dot (dot)](./PARITY-dot-dot.md) | 934 | 930 | 0 | 0 | 0 | 4 | 0 | 100.0% |
-| [circo (json)](./PARITY-circo-json.md) | 933 | 918 | 3 | 4 | 1 | 7 | 0 | 99.1% |
-| [twopi (json)](./PARITY-twopi-json.md) | 933 | 913 | 4 | 7 | 2 | 2 | 5 | 98.6% |
-| [osage (json)](./PARITY-osage-json.md) | 934 | 925 | 2 | 7 | 0 | 0 | 0 | 99.0% |
-| [patchwork (json)](./PARITY-patchwork-json.md) | 934 | 930 | 2 | 2 | 0 | 0 | 0 | 99.6% |
-| [circo (imagemap)](./PARITY-circo-map.md) | 933 | 924 | 0 | 1 | 1 | 7 | 0 | 99.8% |
-| [twopi (imagemap)](./PARITY-twopi-map.md) | 933 | 928 | 0 | 1 | 2 | 2 | 0 | 99.7% |
-| [osage (imagemap)](./PARITY-osage-map.md) | 934 | 934 | 0 | 0 | 0 | 0 | 0 | 100.0% |
-| [patchwork (imagemap)](./PARITY-patchwork-map.md) | 934 | 934 | 0 | 0 | 0 | 0 | 0 | 100.0% |
+| [dot (SVG)](./PARITY-dot.md) | 994 | 943 | 2 | 3 | 0 | 46 | 0 | 99.5% |
+| [dot (xdot)](./PARITY-XDOT.md) | 943 | 939 | 0 | 0 | 0 | 4 | 0 | 100.0% |
+| [dot (json)](./PARITY-JSON.md) | 943 | 937 | 2 | 0 | 0 | 4 | 0 | 99.8% |
+| [circo (xdot)](./PARITY-circo.md) | 942 | 932 | 3 | 1 | 0 | 6 | 0 | 99.6% |
+| [twopi (xdot)](./PARITY-twopi.md) | 942 | 927 | 3 | 7 | 0 | 1 | 4 | 98.9% |
+| [osage (xdot)](./PARITY-osage.md) | 943 | 938 | 0 | 5 | 0 | 0 | 0 | 99.5% |
+| [patchwork (xdot)](./PARITY-patchwork.md) | 943 | 943 | 0 | 0 | 0 | 0 | 0 | 100.0% |
+| [dot (imagemap)](./PARITY-MAP.md) | 943 | 939 | 0 | 0 | 0 | 4 | 0 | 100.0% |
+| [dot (plain)](./PARITY-dot-plain.md) | 943 | 939 | 0 | 0 | 0 | 4 | 0 | 100.0% |
+| [circo (plain)](./PARITY-circo-plain.md) | 942 | 934 | 0 | 0 | 0 | 8 | 0 | 100.0% |
+| [twopi (plain)](./PARITY-twopi-plain.md) | 942 | 928 | 2 | 10 | 0 | 2 | 0 | 98.7% |
+| [osage (plain)](./PARITY-osage-plain.md) | 943 | 938 | 0 | 5 | 0 | 0 | 0 | 99.5% |
+| [patchwork (plain)](./PARITY-patchwork-plain.md) | 943 | 943 | 0 | 0 | 0 | 0 | 0 | 100.0% |
+| [dot (dot)](./PARITY-dot-dot.md) | 943 | 939 | 0 | 0 | 0 | 4 | 0 | 100.0% |
+| [circo (json)](./PARITY-circo-json.md) | 942 | 931 | 3 | 1 | 0 | 7 | 0 | 99.6% |
+| [twopi (json)](./PARITY-twopi-json.md) | 942 | 926 | 4 | 3 | 0 | 2 | 7 | 99.2% |
+| [osage (json)](./PARITY-osage-json.md) | 943 | 936 | 2 | 5 | 0 | 0 | 0 | 99.3% |
+| [patchwork (json)](./PARITY-patchwork-json.md) | 943 | 941 | 2 | 0 | 0 | 0 | 0 | 99.8% |
+| [circo (imagemap)](./PARITY-circo-map.md) | 942 | 935 | 0 | 0 | 0 | 7 | 0 | 100.0% |
+| [twopi (imagemap)](./PARITY-twopi-map.md) | 942 | 939 | 0 | 0 | 1 | 2 | 0 | 99.9% |
+| [osage (imagemap)](./PARITY-osage-map.md) | 943 | 943 | 0 | 0 | 0 | 0 | 0 | 100.0% |
+| [patchwork (imagemap)](./PARITY-patchwork-map.md) | 943 | 943 | 0 | 0 | 0 | 0 | 0 | 100.0% |
 
 
 ### Iterative engines (±0.5 characterization)
@@ -59,18 +59,18 @@ bar above.
 
 | track | surveyed | conformant / pass | diverged | accepted | port error / timeout | oracle error | oracle nondeterministic | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [neato (xdot)](./PARITY-neato.md) | 933 | 929 | 0 | 2 | 1 | 1 | 0 | 99.7% |
-| [fdp (xdot)](./PARITY-fdp.md) | 933 | 892 | 2 | 23 | 1 | 7 | 8 | 97.2% |
-| [sfdp (xdot)](./PARITY-sfdp.md) | 933 | 639 | 1 | 291 | 1 | 0 | 1 | 68.6% |
-| [neato (plain)](./PARITY-neato-plain.md) | 933 | 927 | 0 | 1 | 0 | 5 | 0 | 99.9% |
-| [fdp (plain)](./PARITY-fdp-plain.md) | 933 | 919 | 1 | 1 | 0 | 12 | 0 | 99.8% |
-| [sfdp (plain)](./PARITY-sfdp-plain.md) | 933 | 929 | 0 | 1 | 0 | 3 | 0 | 99.9% |
-| [neato (json)](./PARITY-neato-json.md) | 933 | 925 | 1 | 2 | 2 | 3 | 0 | 99.5% |
-| [fdp (json)](./PARITY-fdp-json.md) | 933 | 888 | 10 | 17 | 2 | 9 | 7 | 96.8% |
-| [sfdp (json)](./PARITY-sfdp-json.md) | 933 | 638 | 14 | 278 | 2 | 1 | 0 | 68.5% |
-| [neato (imagemap)](./PARITY-neato-map.md) | 933 | 928 | 0 | 1 | 1 | 3 | 0 | 99.8% |
-| [fdp (imagemap)](./PARITY-fdp-map.md) | 933 | 919 | 1 | 4 | 1 | 8 | 0 | 99.4% |
-| [sfdp (imagemap)](./PARITY-sfdp-map.md) | 933 | 900 | 2 | 29 | 1 | 1 | 0 | 96.6% |
+| [neato (xdot)](./PARITY-neato.md) | 942 | 939 | 0 | 1 | 0 | 1 | 1 | 99.9% |
+| [fdp (xdot)](./PARITY-fdp.md) | 942 | 907 | 1 | 23 | 1 | 7 | 3 | 97.3% |
+| [sfdp (xdot)](./PARITY-sfdp.md) | 942 | 649 | 1 | 291 | 0 | 0 | 1 | 69.0% |
+| [neato (plain)](./PARITY-neato-plain.md) | 942 | 939 | 0 | 0 | 0 | 3 | 0 | 100.0% |
+| [fdp (plain)](./PARITY-fdp-plain.md) | 942 | 931 | 0 | 0 | 1 | 10 | 0 | 99.9% |
+| [sfdp (plain)](./PARITY-sfdp-plain.md) | 942 | 941 | 0 | 0 | 0 | 1 | 0 | 100.0% |
+| [neato (json)](./PARITY-neato-json.md) | 942 | 937 | 1 | 0 | 0 | 3 | 1 | 99.9% |
+| [fdp (json)](./PARITY-fdp-json.md) | 942 | 905 | 2 | 23 | 1 | 8 | 3 | 97.2% |
+| [sfdp (json)](./PARITY-sfdp-json.md) | 942 | 649 | 1 | 290 | 0 | 1 | 1 | 69.0% |
+| [neato (imagemap)](./PARITY-neato-map.md) | 942 | 939 | 0 | 0 | 0 | 3 | 0 | 100.0% |
+| [fdp (imagemap)](./PARITY-fdp-map.md) | 942 | 928 | 0 | 4 | 1 | 9 | 0 | 99.5% |
+| [sfdp (imagemap)](./PARITY-sfdp-map.md) | 942 | 910 | 0 | 31 | 0 | 1 | 0 | 96.7% |
 
 
 
@@ -79,13 +79,13 @@ bar above.
 
 How faithfully the port renders each input across all three deterministic
 dot outputs, joined by id. xdot and json survey the SVG-conformant roster,
-so this is the intersection (934 inputs); an input is *conformant in all
+so this is the intersection (943 inputs); an input is *conformant in all
 three* only when every format agrees with the oracle within tolerance.
 
 | status across SVG · xdot · json | count | % |
 |---|---:|---:|
-| conformant in all three | 926 | 99.1% |
-| accepted (won't-fix) in ≥1, diverged in none | 2 | 0.2% |
+| conformant in all three | 937 | 99.4% |
+| accepted (won't-fix) in ≥1, diverged in none | 0 | 0.0% |
 | diverged / errored in ≥1 | 6 | 0.6% |
 | oracle nondeterministic in ≥1, diverged in none (not scored) | 0 | 0.0% |
 
@@ -99,8 +99,6 @@ Per-format status of the ids not conformant in all three:
 | `tree-share-examples-world` | conformant | error | error |
 | `2759` | conformant | conformant | diverged |
 | `2759_1` | conformant | conformant | diverged |
-| `share-Latin1` | conformant | conformant | accepted |
-| `windows-Latin1` | conformant | conformant | accepted |
 
 
 ## Engine exclusions

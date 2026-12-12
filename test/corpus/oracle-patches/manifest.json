@@ -1,12 +1,12 @@
 {
   "patches": [
     {
-      "patch": "0001-common-canon-fix-copy-out-an-unquoted-string-before-.patch",
+      "patch": "0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch",
       "slug": "plain-canon-use-after-free",
       "forkBranch": "carried/plain-canon-use-after-free",
       "upstreamMr": 5152,
       "upstreamIssue": 2876,
-      "status": "filed",
+      "status": "merged",
       "dotEngineIssue": 266
     }
   ]

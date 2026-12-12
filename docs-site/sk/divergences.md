@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -42,8 +42,7 @@ nižšie), je
 Nástroje ho pripájajú v čase generovania reportu: `PARITY-dot.md` oddeľuje **akceptované
 odchýlky** od **sledovaného** nevybavenia a brána pravidiel z neho preberá svoj
 zoznam povolených. Prózové oddiely nižšie vysvetľujú každý záznam (A1 je živý;
-A2, A3, A6b a A8 sú uzavreté a ponechané ako história; A10 je živý ako akceptácia chyby portu
-v registroch jednotlivých modulov). Dva testy v CI bránia tomu, aby tento zoznam nepozorovane
+A2, A3, A6b a A8 sú uzavreté a ponechané ako história; A10 nemá žiadny živý záznam, odkedy graphviz 16.1.3 vyradil jeho id z prechodov, a je ponechaný ako história). Dva testy v CI bránia tomu, aby tento zoznam nepozorovane
 zastaral: `accepted-divergences.test.ts` zaisťuje, že každý akceptovaný graf sa stále líši,
 a `registry-staleness.test.ts` zlyhá, keď záznam v registri niektorého modulu už
 nezodpovedá svojmu commitnutému riadku prechodu.
@@ -75,7 +74,7 @@ desatinnej čiarky pri vedení splinov v `dot` (A3, A8) sú uzavreté a ponechan
 
 > **Rozsah, historicky nezmeraná výhrada — teraz čiastočne zmeraná.**
 > **Hlavný prieskum SVG pre modul dot** (`test/corpus/survey.ts`) je stále
-> **iba pre dot**: natívne orákulum beží pod `GVBINDIR=/tmp/ghl1612-carried`, ktorý
+> **iba pre dot**: natívne orákulum beží pod `GVBINDIR=/tmp/ghl1613-carried`, ktorý
 > symbolicky prepája **iba** pluginy `core` + `dot_layout`
 > (`test/corpus/gen-headless-gvbindir.sh` prechádza presne `core dot_layout`
 > — nie je prítomný žiadny plugin rozloženia `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp`),
@@ -114,10 +113,10 @@ vstup pod jeho vlastným modulom namiesto `dot`. Úprimným stropom tejto práce
 **zúžiť** A1 na „žiadna aktívna odchýlka na referenčnej platforme“, nikdy neodstrániť
 medziplatformovú výhradu; doterajšie výsledky (nižšie) tento
 strop spĺňajú: `circo`/`twopi`/`osage` odhalili a vyriešili po koreňovú príčinu niekoľko
-skutočných prípadov A1/A9 a `neato`/`fdp`/`sfdp` sú teraz na 99.7/97.2/68.6 %
-v rámci 0.5pt od natívneho na univerze 933 položiek (graphviz 16.1.2), čo znamená, že
+skutočných prípadov A1/A9 a `neato`/`fdp`/`sfdp` sú teraz na 99.9/97.3/69.0 %
+v rámci 0.5pt od natívneho na univerze 942 položiek (graphviz 16.1.3), čo znamená, že
 portovaná aritmetika (`fma.ts`, `arm-pow.ts`, zhodný PRNG) pre väčšinu grafov drží —
-a každé odchýlené id z univerza 933 položiek je individuálne priradené injekciou (drift
+a každé odchýlené id z univerza 942 položiek je individuálne priradené injekciou (drift
 solvera vs. chyba portu), a nie ponechané ako netriedený drift. Pozri charakterizáciu iteratívnych modulov nižšie.
 
 **Akceptácia na úrovni stopy modulu: rodina šípok twopi.** <a id="a1-twopi-arrows-family"></a>
@@ -195,23 +194,37 @@ ako je opísané nižšie — `engine-walk.ts` zaznamenáva pre tieto tri pole
 sekcii „Iterative engines (±0.5 characterization)“ súboru
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 výslovne **nie je porovnateľná** s deterministickou mierou úspešnosti ±0.01 inde
-v tomto dokumente. Aktuálne počty voči graphviz 16.1.2 (univerzum 933 položiek; percento úspešnosti vynecháva
+v tomto dokumente. Aktuálne počty voči graphviz 16.1.3 (univerzum 942 položiek; percento úspešnosti vynecháva
 vstupy, ktoré orákulum v C nedokáže vykresliť, a vstupy, pri ktorých sa natívny výstup medzi behmi
 mení, podľa [Zhody](./conformance.md)):
 
 | modul | preskúmané | v rámci ±0.5pt | nezhodné | chyba portu / timeout | chyba orákula | orákulum nedeterministické |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-8 nedeterministických vstupov `fdp`, pri ktorých sa natívny výstup medzi behmi mení, je vynechaných z jeho percenta úspešnosti. Jedinou chybou portu pri každom module je `2783`
-([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).
-`1879`, predtým chyba portu `fdp`, sa už neprechádza: je jedným z id, ktoré `dot`
-z graphviz 16.1.2 už nevykresľuje
-([preskočenie vykreslenia v 16.1.2](#render-skip-16-1-2)), a každý prechod modulov
-berie svoje id z conformant množiny prieskumu `dot`. Štyri zo siedmich chýb orákula `fdp` sú
-toto preskočenie vykreslenia pri samotnom `fdp`.
+Nedeterministické vstupy, pri ktorých sa natívny výstup medzi behmi mení, sú vynechané
+z percenta úspešnosti každého modulu: 3 pri `fdp`, po jednom pri `neato` a `sfdp`. Graphviz
+16.1.3 radí uzly fdp podľa vzniku
+([#362](https://github.com/knowvah/dot-engine/issues/362)), čo urobilo päť z ôsmich
+vstupov `fdp` v 16.1.2 deterministickými. Štyri z nich teraz prechádzajú a `2475_1`
+sa odchyľuje kvôli driftu riešiča. Chyba portu `fdp` je `1879` (`splines=compound`:
+vedenie hrán obchádzajúce klastre nie je naportované,
+[#354](https://github.com/knowvah/dot-engine/issues/354)). Do prechodov sa
+vrátilo, keď sa prieskum znova spustil v 16.1.3: od
+[#314](https://github.com/knowvah/dot-engine/issues/314) sa natívna verzia spúšťa z
+koreňa korpusu, kde sa jej obrázok nájde. `neato` a `sfdp` nemajú chybu portu.
+`2783`, chyba portu pri každom module v 16.1.2
+([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)),
+opustilo každý prechod v 16.1.3
+([#358](https://github.com/knowvah/dot-engine/issues/358)). Štyri zo siedmich chýb orákula
+`fdp` sú [preskočenie vykreslenia](#render-skip-16-1-2) pri samotnom `fdp`.
+
+(Univerzum vzrástlo z 933 na 942 pri graphviz 16.1.3 bez zmeny portu.
+11 id vstúpilo do conformant množiny prieskumu `dot`: `1367` (vstup verný po bajtoch,
+`678646ad`), päť id z #314, ktorých obrázky natívna verzia už nájde, a päť vstupov,
+ktoré pripustilo #298. `2783` a `2784` z nej odišli (#358).)
 
 (Univerzum vzrástlo z 898 na 933 pri graphviz 16.1.2 bez zmeny portu:
 53 id, ktoré skoršie opravy portu už urobili conformant, vstúpilo do prechodov,
@@ -222,15 +235,15 @@ predchádzal stavu portu z predchádzajúcej misie.
 Miera úspešnosti `neato` vzrástla z 90.5 %, keď zlúčené stress jadrá z disassembly 16.1
 dosiahli produkčnú cestu kD (nadväzujúce práce po 16.1, časť 5, T15): 83 id, ktoré sa
 líšili kvôli driftu riešiča, teraz prechádza, medzi nimi predtým akceptovaný zvyšok pre
-jednotlivé id `2619_2`, ktorého akceptácia je zrušená; dve id `neato` mimo ±0.5pt sú `2784` (A10) a `2371` (drift A1).)
+jednotlivé id `2619_2`, ktorého akceptácia je zrušená; pri graphviz 16.1.2 boli dve id `neato` mimo ±0.5pt `2784` (A10) a `2371` (drift A1); pri 16.1.3 je `2784` mimo prechodov a `2371` je jediné.)
 
 (Prvý prieskum, 2026-07-11 pri 762 položkách, nameral 263/311/260 v rámci
 ±0.5pt — skok na súčasné miery spôsobili opravy po jednotlivých id pristáté odvtedy,
 najmä neportované spracovanie `user_pos`/`P_SET` v neato, konsolidácia
 inicializácie modulov a oprava `setEdgeType` makro-vs-funkcia.)
 
-Na rozdiel od prvého prieskumu je každý odchýlený riadok univerza 933 položiek individuálne
-priradený voči graphviz 16.1.2: injekčný nástroj (`test/corpus/attribute-divergence.ts`) vkladá
+Na rozdiel od prvého prieskumu je každý odchýlený riadok univerza 942 položiek individuálne
+priradený voči graphviz 16.1.3: injekčný nástroj (`test/corpus/attribute-divergence.ts`) vkladá
 `ND_pos` z natívneho orákula pred vedením hrán do portu a znovu porovnáva, a každé súčasné odchýlené
 id je `drift-exonerated` (vedenie a emisia portu reprodukujú orákulum presne, keď sa drift solvera
 odstráni), okrem fdp `2717` ([čakajúci port z 16.1.2](#pending-16-1-2-ports)), fdp `1436`
@@ -323,7 +336,7 @@ uzavrel `42`, `clust2`, `ngk10_4` (structural-match → conformant) a posunul
 
 **Obe strany prieskumu používajú ten istý odhadca — meranie je neutralizované.**
 Natívne orákulum `dot` beží pod bezhlavým `GVBINDIR`
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`), ktorý symbolicky prepája iba
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`), ktorý symbolicky prepája iba
 pluginy `core` a `dot_layout` — žiadny textový plugin `gd`/`pango`/`quartz`.
 Keď je tento slot prázdny, graphviz sa vráti k svojmu vstavanému
 `estimate_textspan_size`. `EstimateTextMeasurer` v porte v TypeScripte
@@ -538,7 +551,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Orákulum v uznanom pokazenom stave (rodina init_rank / pathplan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **V graphviz 16.1.2 orákulum pre túto rodinu nezapíše nič.** `dot` teraz
+> **Od graphviz 16.1.2 orákulum pre túto rodinu nezapíše nič.** `dot` teraz
 > preskočí vykreslenie, keď rozloženie hlási chybu, takže `1581`, `1939`, `2470`,
 > `2471`, `2796`, `2825` a `graphs-structs` sú v prieskume chyby orákula,
 > nie riadky conformant ani diverged; `1435` sa to netýka. Port ich stále vykresľuje
@@ -1187,6 +1200,12 @@ poznámku o preklasifikovaní `2095` vyššie).
 
 ### A10. Limit veľkosti `Map` vo V8 pri balení polyomín (`2784`, päť modulov založených na balení) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**Stav pri graphviz 16.1.3: žiadny živý záznam.** Zmena stránkovania v 16.1.3
+([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) robí z `2783` a
+`2784` structural matches v prieskume `dot`, takže opustili jeho conformant množinu
+a každý prechod a ich záznamy v registroch sú zrušené. Samotný limit sa nezmenil a platí
+znova, ak sa do prechodov vrátia. Zvyšok tohto oddielu opisuje graphviz 16.1.2.
+
 **Dotknuté:** `2784` a `2783` pri `circo`, `twopi`, `neato`, `fdp` a `sfdp`.
 Port vyhodí chybu pri prechodoch xdot, `json` a imagemap všetkých piatich modulov. Pri
 prechodoch `plain` samotné natívne orákulum neskončí v rámci 300 s rozpočtu prechodu,
@@ -1304,7 +1323,33 @@ Sedem vstupov, ktoré pridáva 16.1.2 (`2745`, `2760`, `2762`, `2762_1`, `2764`,
 `2870_3`), je v karanténe ako `pending-input` a neprechádzajú sa, kým ich
 [#298](https://github.com/knowvah/dot-engine/issues/298) nepripustí.
 
+**Stav pri graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
+a [#314](https://github.com/knowvah/dot-engine/issues/314) sú uzavreté a naportované a [#299](https://github.com/knowvah/dot-engine/issues/299) je uzavreté ako
+nenaportované (preskočenie vykreslenia, nasledujúca časť).
+
+## Porty 16.1.3 {#pending-16-1-3-ports}
+
+Orákulum sa presunulo z graphviz 16.1.2 na 16.1.3
+([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+Klasifikácia nového základu
+(`plans/graphviz-16-1-3-rebaseline/classification/`) vysledovala k príčine každý výsledok, ktorý
+sa zmenil: zmena v 16.1.3, commit portu na main, zastaraný register
+alebo variabilita natívnej verzie. Výsledok korpusu posúvajú dve zmeny upstreamu. Ani jedna nie je
+akceptovaná odchýlka; každá je otvorenou prácou v príslušnom issue, sledovanou z
+[#363](https://github.com/knowvah/dot-engine/issues/363).
+
+| issue | zmena upstreamu | id, ktoré sa posunuli v 16.1.3 | enginy |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` a `init_job_pagination` saturujú (`f9c0849b3`, `9602a6669`) | 2: `2783` a `2784`, conformant → structural-match v prieskume `dot`. Obe opúšťajú každý prechod (56 riadkov) | `dot`; každý prechod modulu ich stráca |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` a `genPorts` v fdp radia uzly podľa `ND_id` (`eb0eda57c`, upstream 2879) | 10 riadkov na 7 id, všetky oracle-nondeterministic v 16.1.2 a teraz deterministické. `1652`, `2108`, `2371` a `2475_2` prechádzajú; `2475_1` sa odchyľuje kvôli driftu riešiča; pri `json` je `share-b124` conformant a `tree-doc-infosrc-plugins` akceptované. Port už radí podľa vzniku, ako 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | saturácia váhy v `basic_merge`; textové operácie `_background`; escapované spätné lomky v `parseString`; `pack` číta `sortv` ako bezznamienkové | žiadne v prechodoch korpusu ani v golden súboroch | `dot`; xdot; xdot; `pack` |
+
+Graphviz 16.1.3 pridáva sedem vstupov. Sú v karanténe ako `pending-input`,
+kým ich [#357](https://github.com/knowvah/dot-engine/issues/357) nepripustí.
+
 ## Preskočenie vykreslenia v 16.1.2 (čaká #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 preskočenie ponecháva.
 
 Od graphviz 16.1.2 príkaz `dot` nevykresľuje, keď rozloženie hlásilo chybu
 (upstreamový commit `19b33b581`, `cmd/dot/dot.c:main`): skončí s kódom 1 a nezapíše nič.
@@ -1335,6 +1380,7 @@ orákula, nie odchýlka ani akceptovaná odchýlka.
 Posledných päť (`1879` až `2821_2`) zlyháva iba preto, že prechody spúšťajú natívnu verziu
 z koreňa repozitára, kde sa súbory obrázkov pomenované v ich popiskách nenájdu
 ([#314](https://github.com/knowvah/dot-engine/issues/314)); spustené z vlastného adresára ich vykreslia obe verzie graphviz.
+Prieskum znova spustený v 16.1.3 našiel všetkých päť conformant a vrátili sa do každého prechodu.
 
 **Každý ďalší prechod.** Prechody `-Tdot`, xdot, `json`, imagemap a `plain` a
 všetkých sedem prechodov modulov berie svoje id z conformant množiny prieskumu, takže
@@ -1358,8 +1404,8 @@ nemá inú triedu pre „zlyhal každý pokus“; natívna verzia skončí s kó
 výstupu a nespadne.
 
 **Golden súbory, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` a
-`pt-issue-31-zuduxu` si ponechávajú svoju referenciu z graphviz 16.1.1, pretože 16.1.2
-žiadnu nezapisuje (`test/golden/inputs/PROVENANCE.md`).
+`pt-issue-31-zuduxu` si ponechávajú svoju referenciu z graphviz 16.1.1, pretože 16.1.2 a
+16.1.3 žiadnu nezapisujú (`test/golden/inputs/PROVENANCE.md`).
 
 ## Sledovaný dlhý chvost (atribúty a hraničné prípady v `dot`) {#tracked-long-tail-dot-attribute-edge-case}
 
@@ -1485,7 +1531,7 @@ Každá položka hovorí, čo robí natív a čo robí port.
 ### Výsledky časti 11
 
 - **Dlhé reťazce vo výstupe `xdot` a `dot` (uzavreté).** Natív zalomí hodnotu v úvodzovkách koncovým spätným lomítkom po 128 stĺpcoch alebo po `linelength` koreňového grafu, ak je 0 alebo aspoň 60 (`lib/cgraph/write.c:160-195,670-677`). Port teraz reťazce rodiny `_draw_` zalamuje rovnako, bajt po bajte zhodne s natívom.
-- **fdp `json` a `json0` s hranami ku clusterom (uzavreté).** Natív pred zápisom json vráti proxy hrán clustera späť (`lib/common/output.c:403`); port tlačil proxy `__0:` a teraz ich najprv vracia. Natívny fdp na `2717` končí kódom 139 v každom formáte, takže nemá referenciu.
+- **fdp `json` a `json0` s hranami ku clusterom (uzavreté).** Natív pred zápisom json vráti proxy hrán clustera späť (`lib/common/output.c:403`); port tlačil proxy `__0:` a teraz ich najprv vracia. Natívny fdp 16.1.1 na `2717` končil kódom 139 v každom formáte; 16.1.2 ho vykreslí a od [#303](https://github.com/knowvah/dot-engine/issues/303) sa `json` portu rovná väčšinovému rozloženiu natívnej verzie (natívne `2717` sa v 16.1.2 menilo medzi dvoma; 16.1.3 dáva iba toto).
 - **2-D `mode=sgd` (akceptované, A1).** Port modeluje `hypot` z libm na macOS v `lib/neatogen/sgd.c:223` pomocou `src/common/libm-hypot.ts`. Rozloženie sa od natívu stále líši v poslednom bite `exp` (`sgd.c:216`), najviac o 0,01 bodu na testovanom grafe. Model `exp` pre macOS sa neplánuje (#133, PR 119). Keď dva uzly člena splývajú, rozloženie je NaN rovnako ako pri natíve ([#208](https://github.com/knowvah/dot-engine/issues/208); pozri [A6b](#a6b-degenerate-nan-layout)).
 - **Podgraf vykreslený pred koreňom, pri fdp a osage (uzavreté).** Natív tlačí uložené hodnoty atribútov (neskoršie vykreslenie si ponechá `_draw_`, `_ldraw_` a `xdotversion` skoršieho), tlačí `inf` a `nan` ako printf v C a testuje box splinu každej hrany voči orezaniu strany (`edge_in_box`, `lib/common/emit.c:2692`). Port teraz robí všetky tri veci a rovná sa natívu, okrem jednej hodnoty ohraničujúceho boxu clustera pri vlastnom drifte fdp (1.6e-11 oproti -3.3e-11). Natívny fdp sám kolíše podľa adries haldy (`lib/fdpgen/layout.c:466,501,637`), vrátane prvého vykreslenia `graphs-fdp`, takže porovnanie používa natív bez týchto porovnaní. Vedľajším účinkom je, že `1581` ako svg získa dve prázdne skupiny `<g id="edgeN">` pre popísané slučky, ako ich má natív.
 

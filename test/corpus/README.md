@@ -89,9 +89,9 @@ Env: `BENCH_POOL`, `BENCH_CAP_MS`, `BENCH_IDS`, `BENCH_LIMIT`, `BENCH_HEAVY_MS`,
 
 | Variable | Default | Meaning |
 |----------|---------|---------|
-| `CORPUS_ROOT` (or `enumerate.ts` argv[1]) | `~/git/graphviz-16.1.2/tests` | Corpus input tree to walk: the pristine oracle checkout's own `tests/` (`ORACLE_CORPUS_ROOT` in `oracle-paths.mjs`). |
-| `DOT_BIN` | `~/git/sseely/graphviz-carried-1612/build/cmd/dot/dot` | Native oracle binary: the carried 16.1.2 build (`ORACLE_DOT_BIN` in `oracle-paths.mjs`; ADR-0004, ADR-0003). |
-| `GVBINDIR` | `/tmp/ghl1612-carried` for `dot`, `/tmp/ghl1612-carried-all` for other engines | Oracle plugin dir (`ORACLE_GVBINDIR`, `ORACLE_GVBINDIR_ALL` in `oracle-paths.mjs`; built by `build-carried-oracle.sh`, regenerated with `gen-headless-gvbindir.sh [all]`). |
+| `CORPUS_ROOT` (or `enumerate.ts` argv[1]) | `~/git/graphviz-16.1.3/tests` | Corpus input tree to walk: the pristine oracle checkout's own `tests/` (`ORACLE_CORPUS_ROOT` in `oracle-paths.mjs`). |
+| `DOT_BIN` | `~/git/sseely/graphviz-carried-1613/build/cmd/dot/dot` | Native oracle binary: the carried 16.1.3 build (`ORACLE_DOT_BIN` in `oracle-paths.mjs`; ADR-0006, ADR-0003). |
+| `GVBINDIR` | `/tmp/ghl1613-carried` for `dot`, `/tmp/ghl1613-carried-all` for other engines | Oracle plugin dir (`ORACLE_GVBINDIR`, `ORACLE_GVBINDIR_ALL` in `oracle-paths.mjs`; built by `build-carried-oracle.sh`, regenerated with `gen-headless-gvbindir.sh [all]`). |
 | `ORACLE_CACHE` | `~/.cache/dot-engine/oracle/<NATIVE_INVOCATION>/oracle/<sig>` | Cache of oracle SVGs (AD-3; `oracle-env.ts:oracleCacheRoot`). |
 | `RENDER_TIMEOUT_MULT` | 3 | Port budget = `max(MULT × native, FLOOR)`. |
 | `RENDER_TIMEOUT_FLOOR_MS` | 180000 | Lower bound on the port budget (3 min). |
@@ -159,11 +159,12 @@ classifies each with cheap structural checks (no rendering — that is T2):
 ### Current totals
 
 Run `npx tsx test/corpus/enumerate.ts` to regenerate. As of the last run over
-`~/git/graphviz-16.1.2/tests` and its sibling roots (corpus 1014 files):
+`~/git/graphviz-16.1.3/tests` and its sibling roots (corpus 1021 files):
 
 - **applicable: 994**
 - quarantined: `engine-deferred` 7, `malformed` 6, `multi-graph` 3,
-  `not-a-layout-test` 2, `oracle-crash` 1, `perf` 1
+  `not-a-layout-test` 2, `oracle-crash` 1, `perf` 1, `pending-input` 7 (the
+  inputs graphviz 16.1.3 added, set aside until #357 admits them)
 
 `corpus-manifest.test.ts` pins these totals (`TOTALS`): update both together.
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -26,7 +26,7 @@ sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
 
 哪些图属于*已接受*（下文第 1 类）的**机器可读**权威来源是
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)。
-工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3、A6b 和 A8 已关闭，仅作为历史保留；A10 作为各引擎注册表中的移植版错误接受项仍然有效）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
+工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3、A6b 和 A8 已关闭，仅作为历史保留；自 graphviz 16.1.3 把它的 id 移出扫描起，A10 已没有有效条目，仅作为历史保留）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
 
 ---
 
@@ -45,7 +45,7 @@ sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
 **受影响：** `neato`、`fdp`、`sfdp`、`circo`、`twopi`、`osage`（迭代式的弹簧模型引擎）。`dot` 引擎的*布局*不受这种迭代模型确定性的影响；`dot` 样条路由中先前的浮点差值（A3、A8）已经关闭，并在下面作为历史保留。
 
 > **范围，历史上是一个未经测量的前提 — 现已部分测量。**
-> **dot 引擎的主 SVG 调查**（`test/corpus/survey.ts`）仍然**仅限 dot**：原生参照程序在 `GVBINDIR=/tmp/ghl1612-carried` 下运行，该目录**只**符号链接了 `core` + `dot_layout` 插件（`test/corpus/gen-headless-gvbindir.sh` 恰好只遍历 `core dot_layout`——不存在 `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` 布局插件），并且参照程序和移植版调用的都是 `dot` 引擎。因此，像 `*_neato` / `*_circo` / `root_twopi` 这样的语料库 id 在该调查中只是用 `dot` 布局的*文件名*，而不是它们各自的原生引擎，A1 在那里匹配**零个**图——并不是因为这些引擎被证明一致，而是因为该调查根本没有运行过它们。
+> **dot 引擎的主 SVG 调查**（`test/corpus/survey.ts`）仍然**仅限 dot**：原生参照程序在 `GVBINDIR=/tmp/ghl1613-carried` 下运行，该目录**只**符号链接了 `core` + `dot_layout` 插件（`test/corpus/gen-headless-gvbindir.sh` 恰好只遍历 `core dot_layout`——不存在 `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` 布局插件），并且参照程序和移植版调用的都是 `dot` 引擎。因此，像 `*_neato` / `*_circo` / `root_twopi` 这样的语料库 id 在该调查中只是用 `dot` 布局的*文件名*，而不是它们各自的原生引擎，A1 在那里匹配**零个**图——并不是因为这些引擎被证明一致，而是因为该调查根本没有运行过它们。
 >
 > **但是，现在全部六个 A1 引擎都有各自的原生引擎调查**，通过
 > `test/corpus/engine-walk.ts` + `parity-report.ts`（不依赖 `GVBINDIR`——每个都直接启动 `dot -K <engine> -Txdot`），分为两种不同的严格程度，下文分别说明：`circo`/`twopi`/`osage` 以与 dot 调查相同的 **±0.01 确定性**容差运行，并对每个 id 做根因分诊（下文“引擎轨道接受”）；`neato`/`fdp`/`sfdp` 以更宽松的 **±0.5 特征描述**容差运行，并逐 id 归因（下文“迭代式引擎特征描述”）。当前的跨引擎数据：
@@ -76,29 +76,42 @@ twopi arrows family EXONERATED...” 条目）直接证明了其机制：
 
 **迭代式引擎特征描述：neato/fdp/sfdp。** <a id="a1-iterative-characterization"></a>
 与上面以 ±0.01 为标准的 `circo`/`twopi`/`osage` 引擎轨道不同，`neato`/`fdp`/`sfdp` 按 ±0.5pt 比较，其每个存在差异的 id 均已归因（见下文）——`engine-walk.ts` 为这三个引擎记录了 `tolerance: 0.5` 字段，`parity-report.ts` 将它们渲染在
-[`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) 中单独的“Iterative engines (±0.5 characterization)”一节里，明确**不能**与本文档其他位置的 ±0.01 确定性通过率相比较。针对 graphviz 16.1.2 的当前计数（933 项全集；通过率不计入 C 参照程序无法渲染的输入以及原生输出每次运行都会变化的输入，依据[一致性](./conformance.md)）：
+[`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) 中单独的“Iterative engines (±0.5 characterization)”一节里，明确**不能**与本文档其他位置的 ±0.01 确定性通过率相比较。针对 graphviz 16.1.3 的当前计数（942 项全集；通过率不计入 C 参照程序无法渲染的输入以及原生输出每次运行都会变化的输入，依据[一致性](./conformance.md)）：
 
 | 引擎 | 已调查 | ±0.5pt 以内 | 不一致 | 移植版错误 / 超时 | 参照程序错误 | 参照程序非确定 |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-`fdp` 的 8 个非确定输入（原生输出每次运行都会变化）不计入其通过率。每个引擎唯一的移植版错误都是 `2783`
-（[A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)）。
-`1879` 原本是 `fdp` 的移植版错误，现在不再被扫描：它是 graphviz 16.1.2 的 `dot` 不再渲染的 id 之一
-（[16.1.2 渲染跳过](#render-skip-16-1-2)），而每个引擎扫描的 id 都取自 `dot` 调查的 conformant 集合。
-`fdp` 的七个参照程序错误中，有四个就是 `fdp` 自身上的这一渲染跳过。
+原生输出每次运行都会变化的非确定输入不计入各自的通过率：`fdp` 3 个，`neato` 和 `sfdp` 各 1 个。Graphviz
+16.1.3 按创建顺序给 fdp 的节点排序
+（[#362](https://github.com/knowvah/dot-engine/issues/362)），这使 `fdp` 在 16.1.2 中的八个非确定输入里有五个变为确定。
+其中四个现在通过，`2475_1` 则因求解器漂移而存在差异。`fdp` 的移植版错误是 `1879`（`splines=compound`：
+避开 cluster 的边路由尚未移植，
+[#354](https://github.com/knowvah/dot-engine/issues/354)）。它在 16.1.3 重新运行调查时回到了扫描中：
+自 [#314](https://github.com/knowvah/dot-engine/issues/314) 起，原生版从语料库根目录运行，
+能在那里找到它的图像。`neato` 和 `sfdp` 没有移植版错误。
+`2783` 是 16.1.2 中每个引擎的移植版错误
+（[A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)），
+它在 16.1.3 中离开了每个扫描
+（[#358](https://github.com/knowvah/dot-engine/issues/358)）。`fdp` 的七个参照程序错误中，有四个就是
+`fdp` 自身上的[渲染跳过](#render-skip-16-1-2)。
+
+（全集在 graphviz 16.1.3 中从 933 增至 942，移植版并无改动。
+11 个 id 进入了 `dot` 调查的 conformant 集合：`1367`（逐字节一致的输入，
+`678646ad`）、原生版现在能找到图像的五个 #314 id，以及 #298 接纳的五个输入。
+`2783` 和 `2784` 离开了该集合（#358）。）
 
 （全集在 graphviz 16.1.2 中从 898 增至 933，移植版并无改动：
 先前的移植修复已使 53 个 id 变为 conformant，它们在重新运行 `dot` 调查时进入了扫描，
 而 18 个渲染跳过的 id 则离开了。）
 
-（`fdp` 的通过率自 77.5% 上升，是因为先前提交的那次扫描早于上一个任务的移植状态。`neato` 的通过率自 90.5% 上升，是因为 16.1 反汇编得到的融合 stress 内核进入了生产环境的 kD 路径（16.1 后续跟进第 5 部分，T15）：此前因求解器漂移而存在差异的 83 个 id 现已通过，其中包括先前被接受的逐 id 残余 `2619_2`，该接受已撤销；±0.5pt 之外的两个 `neato` id 是 `2784`（A10）和 `2371`（A1 漂移）。）
+（`fdp` 的通过率自 77.5% 上升，是因为先前提交的那次扫描早于上一个任务的移植状态。`neato` 的通过率自 90.5% 上升，是因为 16.1 反汇编得到的融合 stress 内核进入了生产环境的 kD 路径（16.1 后续跟进第 5 部分，T15）：此前因求解器漂移而存在差异的 83 个 id 现已通过，其中包括先前被接受的逐 id 残余 `2619_2`，该接受已撤销；在 graphviz 16.1.2 中，±0.5pt 之外的两个 `neato` id 是 `2784`（A10）和 `2371`（A1 漂移）；在 16.1.3 中 `2784` 已不在扫描中，`2371` 是唯一的一个。）
 
 （第一次扫描，2026-07-11，762 项时，测得 ±0.5pt 以内的分别为 263/311/260——升至当前比率，是因为此后落地的逐 id 修复，主要是 neato 未移植的 `user_pos`/`P_SET` 处理、引擎初始化的整合，以及 `setEdgeType` 宏与函数的修复。）
 
-与第一次扫描时不同，933 项全集中每一个存在差异的行都已针对 graphviz 16.1.2 逐个归因：注入工具（`test/corpus/attribute-divergence.ts`）把原生参照程序路由前的 `ND_pos` 送入移植版并重新比较，而当前每个存在差异的 id，除 fdp `2717`（一项[待处理的 16.1.2 移植](#pending-16-1-2-ports)）、fdp `1436`（[#211](https://github.com/knowvah/dot-engine/issues/211)：它的七个子图共用同一个名字，所以该工具无法放置它们的盒子）和 sfdp `graphs-clustlabel`（[#315](https://github.com/knowvah/dot-engine/issues/315)）之外都是 `drift-exonerated`（一旦消除求解器漂移，移植版的路由和输出就能精确复现参照程序）。fdp 的六行 `2768`、`2768_1`、`2768_2`、`2769`、`2769_1` 和 `2769_2` 显示为 `drift-exonerated`，但它们是确定性缺陷 [#224](https://github.com/knowvah/dot-engine/issues/224)；它们并未在 A1 下被接受。其中一个是单独接受的逐 id 残余：sfdp `241_0` 的宿主 libm `pow` 漂移（由 T28 重新诊断；自 `12dddc48` 起其注入行为 `drift-exonerated`）。sfdp `2556` 的 NaN 布局曾是第二个；自 [#208](https://github.com/knowvah/dot-engine/issues/208) 起它与原生一致，其接受已退役（[A6b](#a6b-degenerate-nan-layout)）。自 `fix(T9): start swapped cdt faces at the new diagonal as gts does` 起，fdp `241_0` 已通过（参见 A9 下的 fdp 段落）。fdp `2471` 和 sfdp `2371` 此前在注入之后保留的边标签位置（`lp`）仍不同，即 xlabel 放置器选了不同的候选。移植版的 `dotneato_closest` 改为按 clang 融合后的 de Casteljau 求值和 DIST2 方式舍入后，`2471` 已经消除：此前边标签锚点相差 1–2 ULP，使放置器的严格包含判断翻转。移植版的 R 树像 C 一样按值复制矩形之后，`2371` 已经消除。`2471` 的原生 fdp 布局每次运行都会变化，因此其行只记录一次运行。（sfdp 的 `42` 是 A1 漂移，参见 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md)。）下面的类别接受将这个被排除嫌疑的集合形式化；实时计数见各引擎仪表板
+与第一次扫描时不同，942 项全集中每一个存在差异的行都已针对 graphviz 16.1.3 逐个归因：注入工具（`test/corpus/attribute-divergence.ts`）把原生参照程序路由前的 `ND_pos` 送入移植版并重新比较，而当前每个存在差异的 id，除 fdp `2717`（一项[待处理的 16.1.2 移植](#pending-16-1-2-ports)）、fdp `1436`（[#211](https://github.com/knowvah/dot-engine/issues/211)：它的七个子图共用同一个名字，所以该工具无法放置它们的盒子）和 sfdp `graphs-clustlabel`（[#315](https://github.com/knowvah/dot-engine/issues/315)）之外都是 `drift-exonerated`（一旦消除求解器漂移，移植版的路由和输出就能精确复现参照程序）。fdp 的六行 `2768`、`2768_1`、`2768_2`、`2769`、`2769_1` 和 `2769_2` 显示为 `drift-exonerated`，但它们是确定性缺陷 [#224](https://github.com/knowvah/dot-engine/issues/224)；它们并未在 A1 下被接受。其中一个是单独接受的逐 id 残余：sfdp `241_0` 的宿主 libm `pow` 漂移（由 T28 重新诊断；自 `12dddc48` 起其注入行为 `drift-exonerated`）。sfdp `2556` 的 NaN 布局曾是第二个；自 [#208](https://github.com/knowvah/dot-engine/issues/208) 起它与原生一致，其接受已退役（[A6b](#a6b-degenerate-nan-layout)）。自 `fix(T9): start swapped cdt faces at the new diagonal as gts does` 起，fdp `241_0` 已通过（参见 A9 下的 fdp 段落）。fdp `2471` 和 sfdp `2371` 此前在注入之后保留的边标签位置（`lp`）仍不同，即 xlabel 放置器选了不同的候选。移植版的 `dotneato_closest` 改为按 clang 融合后的 de Casteljau 求值和 DIST2 方式舍入后，`2471` 已经消除：此前边标签锚点相差 1–2 ULP，使放置器的严格包含判断翻转。移植版的 R 树像 C 一样按值复制矩形之后，`2371` 已经消除。`2471` 的原生 fdp 布局每次运行都会变化，因此其行只记录一次运行。（sfdp 的 `42` 是 A1 漂移，参见 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md)。）下面的类别接受将这个被排除嫌疑的集合形式化；实时计数见各引擎仪表板
 （[`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md)、
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md)、
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)）。
@@ -128,7 +141,7 @@ twopi arrows family EXONERATED...” 条目）直接证明了其机制：
 
 **调查的双方运行同一个估算器 — 测量被化解。**
 原生 `dot` 参照程序在无头的 `GVBINDIR`
-（`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`）下运行，该目录只符号链接 `core` 和 `dot_layout` 插件——没有 `gd`/`pango`/`quartz` 文本布局插件。
+（`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`）下运行，该目录只符号链接 `core` 和 `dot_layout` 插件——没有 `gd`/`pango`/`quartz` 文本布局插件。
 该位置为空时，graphviz 回退到其内置的
 `estimate_textspan_size`。TypeScript 移植版的 `EstimateTextMeasurer`
 （`src/common/textmeasure.ts`）是同一例程的忠实移植，是 Node 下的默认值，由 `createMeasurer()`
@@ -239,7 +252,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. 参照程序处于公认的损坏状态（init_rank / pathplan 族） {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **在 graphviz 16.1.2 中，参照程序对这一族不写出任何内容。** 布局报告错误时，`dot` 现在会跳过渲染，
+> **自 graphviz 16.1.2 起，参照程序对这一族不写出任何内容。** 布局报告错误时，`dot` 现在会跳过渲染，
 > 所以 `1581`、`1939`、`2470`、`2471`、`2796`、`2825` 和 `graphs-structs` 在调查中是参照程序错误，
 > 而不是 conformant 或 diverged 行；`1435` 不受影响。移植版仍按下文所述渲染它们。
 > 参见 [16.1.2 渲染跳过](#render-skip-16-1-2)。下文描述的是直到 graphviz 16.1.1 的状态。
@@ -450,6 +463,12 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 
 ### A10. 多米诺块打包中的 V8 `Map` 大小限制（`2784`，五个基于打包的引擎） {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**graphviz 16.1.3 中的状态：没有有效条目。** 16.1.3 的分页变更
+（[#358](https://github.com/knowvah/dot-engine/issues/358)，`lib/common/emit.c:init_job_pagination`）使 `2783` 和
+`2784` 在 `dot` 调查中成为 structural match，因此它们离开了调查的 conformant 集合
+和每个扫描，它们的注册表条目也已退役。该限制本身没有变化，如果它们重新进入扫描，
+仍然适用。本节其余部分描述的是 graphviz 16.1.2。
+
 **受影响：** `circo`、`twopi`、`neato`、`fdp` 和 `sfdp` 上的 `2784` 和 `2783`。移植版在全部五个引擎的 xdot、`json` 和 imagemap 扫描中抛出错误。在 `plain` 扫描中，原生参照程序本身无法在扫描 300 秒的预算内完成，所以这些行是参照程序错误（`sfdp` `plain-ext` 上的 `2783` 是例外：原生版完成，而移植版抛出错误）。原生版在这些输入上需要 180 到 410 秒，所以机器负载较高时，`json` 或 imagemap 行也可能表现为参照程序错误。在 `dot`、`osage` 和 `patchwork` 上两者都通过。
 
 `2783` 与 `2784` 形态相同，在 graphviz 16.1.2 中进入扫描。它的 15 个移植版错误行尚无注册表条目，所以仪表板把它们显示为未被接受的移植版错误；`2784` 在 `twopi`、`neato`、`fdp` 和 `sfdp` 上的 `json` 行也是如此。
@@ -535,7 +554,33 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 
 16.1.2 新增的七个输入（`2745`、`2760`、`2762`、`2762_1`、`2764`、`2764_1`、`2870_3`）作为 `pending-input` 被隔离，在 [#298](https://github.com/knowvah/dot-engine/issues/298) 接纳它们之前不会被扫描。
 
+**graphviz 16.1.3 中的状态：** [#298](https://github.com/knowvah/dot-engine/issues/298)、[#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
+和 [#314](https://github.com/knowvah/dot-engine/issues/314) 已关闭并已移植，[#299](https://github.com/knowvah/dot-engine/issues/299) 则以未移植关闭
+（渲染跳过，见下一节）。
+
+## 16.1.3 移植 {#pending-16-1-3-ports}
+
+参照程序已从 graphviz 16.1.2 迁移到 16.1.3
+（[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)）。
+重新建立基线时的分类
+（`plans/graphviz-16-1-3-rebaseline/classification/`）把每个发生变化的结果都追溯到了原因：
+16.1.3 的一项变更、main 上的一次移植提交、一个过时的注册表，
+或原生版的波动。两项上游变更会改变语料库结果。两者都不是已接受的差异；
+每一项都是其 issue 上尚未完成的工作，由
+[#363](https://github.com/knowvah/dot-engine/issues/363) 跟踪。
+
+| issue | 上游变更 | 在 16.1.3 中发生变动的 id | 引擎 |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` 和 `init_job_pagination` 饱和（`f9c0849b3`、`9602a6669`） | 2: `2783` 和 `2784`，在 `dot` 调查中 conformant → structural-match。两者都离开每个扫描（56 行） | `dot`；每个引擎扫描都失去它们 |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp 的 `deriveGraph` 和 `genPorts` 按 `ND_id` 给节点排序（`eb0eda57c`，upstream 2879） | 7 个 id 上的 10 行，在 16.1.2 中全部为 oracle-nondeterministic，现在为确定。`1652`、`2108`、`2371` 和 `2475_2` 通过；`2475_1` 因求解器漂移而存在差异；在 `json` 上，`share-b124` 为 conformant，`tree-doc-infosrc-plugins` 为已接受。移植版已像 16.1.3 一样按创建顺序排序 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359)、[#360](https://github.com/knowvah/dot-engine/issues/360)、[#361](https://github.com/knowvah/dot-engine/issues/361)、[#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` 权重饱和；`_background` 文本操作；`parseString` 转义反斜杠；`pack` 把 `sortv` 读作无符号数 | 语料库扫描和 golden 中都没有 | `dot`；xdot；xdot；`pack` |
+
+Graphviz 16.1.3 新增七个输入。在 [#357](https://github.com/knowvah/dot-engine/issues/357) 接纳它们之前，
+它们作为 `pending-input` 被隔离。
+
 ## 16.1.2 渲染跳过（待 #299） {#render-skip-16-1-2}
+
+Graphviz 16.1.3 保留了这一跳过。
 
 自 graphviz 16.1.2 起，布局报告错误时 `dot` 命令不再渲染（上游提交 `19b33b581`，`cmd/dot/dot.c:main`）：它以退出码 1 退出，且不写出任何内容。Graphviz 16.1.1 同样以 1 退出，但会写出布局到一半的文档。移植版仍像 16.1.1 那样渲染这些输入。
 移植版是否跟进由 [#299](https://github.com/knowvah/dot-engine/issues/299) 决定，它在等待维护者裁决；在此之前，库中不会为此改动任何内容。
@@ -557,7 +602,7 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
 | `No or improper image file` | `2619_1`, `2619_2`，以及 `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
 
-最后五个（`1879` 到 `2821_2`）失败仅仅是因为扫描从仓库根目录运行原生版，而它们的标签所指的图像文件在那里找不到（[#314](https://github.com/knowvah/dot-engine/issues/314)）；从它们自己的目录运行时，两个 graphviz 版本都能渲染它们。
+最后五个（`1879` 到 `2821_2`）失败仅仅是因为扫描从仓库根目录运行原生版，而它们的标签所指的图像文件在那里找不到（[#314](https://github.com/knowvah/dot-engine/issues/314)）；从它们自己的目录运行时，两个 graphviz 版本都能渲染它们。在 16.1.3 重新运行的调查发现这五个全部为 conformant，它们已回到每个扫描中。
 
 **其他所有扫描。** `-Tdot`、xdot、`json`、imagemap 和 `plain` 扫描，以及全部七个引擎扫描，都从调查的 conformant 集合中取 id，所以其中属于该集合的 18 个 id 不再在任何引擎或格式上被扫描：`1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`, `1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` 和 `graphs-structs`。它们在各引擎注册表中的已接受条目已退役。其中大多数在其他引擎上仍能原生渲染（126 个 id 与引擎的组合中有 89 个），所以引擎失去了本可保留的覆盖。
 
@@ -570,7 +615,7 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 
 参照程序错误注册表把这五个标为 `native-crash`，因为分类器对“每次尝试都失败”没有别的类别；原生版以 1 退出且没有输出，并不崩溃。
 
-**Golden，3 个：** `pt-issue-31-inline`、`pt-issue-31-rubebe` 和 `pt-issue-31-zuduxu` 保留其 graphviz 16.1.1 的参考，因为 16.1.2 没有写出任何内容（`test/golden/inputs/PROVENANCE.md`）。
+**Golden，3 个：** `pt-issue-31-inline`、`pt-issue-31-rubebe` 和 `pt-issue-31-zuduxu` 保留其 graphviz 16.1.1 的参考，因为 16.1.2 和 16.1.3 都没有写出任何内容（`test/golden/inputs/PROVENANCE.md`）。
 
 ## 已跟踪的长尾（`dot` 属性与边界情形） {#tracked-long-tail-dot-attribute-edge-case}
 
@@ -640,7 +685,7 @@ neato 和 sfdp 在每种模式下都按 `dim` 个维度布局，上限为 C 的 
 ### 第 11 部分的结果
 
 - **`xdot` 与 `dot` 输出中的长字符串（已关闭）。** 原生在 128 列后，或在根图的 `linelength` 为 0 或不小于 60 时在该列后，用行尾反斜杠折行带引号的值（`lib/cgraph/write.c:160-195,670-677`）。移植版现在以同样方式折行 `_draw_` 系列字符串，与原生逐字节一致。
-- **带有指向 cluster 的边的 fdp `json` 和 `json0`（已关闭）。** 原生在写出 json 前撤销 cluster 边代理（`lib/common/output.c:403`）；移植版曾输出 `__0:` 代理，现在先将其撤销。原生 fdp 在 `2717` 上于所有格式下都以 139 退出，因此没有参照。
+- **带有指向 cluster 的边的 fdp `json` 和 `json0`（已关闭）。** 原生在写出 json 前撤销 cluster 边代理（`lib/common/output.c:403`）；移植版曾输出 `__0:` 代理，现在先将其撤销。原生 fdp 16.1.1 在 `2717` 上于所有格式下都以 139 退出；16.1.2 能渲染它，自 [#303](https://github.com/knowvah/dot-engine/issues/303) 起，移植版的 `json` 等于原生的多数布局（原生的 `2717` 在 16.1.2 中会在两种布局之间变化；16.1.3 只给出这一种）。
 - **二维 `mode=sgd`（已接受，A1）。** 移植版用 `src/common/libm-hypot.ts` 对 `lib/neatogen/sgd.c:223` 处的 macOS libm `hypot` 建模。布局与原生的差异仍出自 `exp`（`sgd.c:216`）的最后一位，在所测图上至多 0.01 点。不计划为 macOS 的 `exp` 建模（#133，PR 119）。当某一项的两个节点重合时，布局与原生一样为 NaN（[#208](https://github.com/knowvah/dot-engine/issues/208)；见 [A6b](#a6b-degenerate-nan-layout)）。
 - **先于根图渲染的子图，fdp 和 osage（已关闭）。** 原生输出已存储的属性值（后一次渲染会保留先前渲染的 `_draw_`、`_ldraw_` 和 `xdotversion`），按 C 的 printf 输出 `inf` 和 `nan`，并将每条边的样条框与页面裁剪区域比对（`edge_in_box`，`lib/common/emit.c:2692`）。移植版现在三者都做到了，并与原生一致，仅有一个 cluster 边界框数值处于 fdp 自身的漂移中（1.6e-11 对 -3.3e-11）。原生 fdp 自身也会随堆地址变化（`lib/fdpgen/layout.c:466,501,637`），包括 `graphs-fdp` 的首次渲染，因此比较使用去掉这些比较的原生版本。附带效果是，`1581` 的 svg 为带标签的自环增加了两个空的 `<g id="edgeN">` 分组，与原生相同。
 

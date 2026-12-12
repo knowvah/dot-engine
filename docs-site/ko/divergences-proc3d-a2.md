@@ -1,5 +1,5 @@
 ---
-sourceHash: d8cad6b446eeaef59797097e9905f579ed5de5d9317562bd50552d98c504fde2
+sourceHash: 10c502e57f53e43090c285e54cf3bc6c0f730a496449886e094dde3a99286147
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -82,7 +82,7 @@ y 좌표는 동일했습니다. 해결책은 proc3d 전용 패치가 아니었�
 
 ## 재현 {#reproduce}
 
-네이티브 오라클은 헤드리스 `GVBINDIR`(`/tmp/ghl1612-carried`, `test/corpus/gen-headless-gvbindir.sh`로
+네이티브 오라클은 헤드리스 `GVBINDIR`(`/tmp/ghl1613-carried`, `test/corpus/gen-headless-gvbindir.sh`로
 생성)에서 실행되므로 양쪽이 같은 `estimate_textspan_size` 측정기를 사용합니다 —
 [§A2 “Isolating the algorithm from the font backend”](/ko/divergences#a2-text-measurement-font-metrics-label-driven-layout)를
 참고하십시오.
@@ -93,8 +93,8 @@ GV_TEXT_MEASURER=estimate \
   npx tsx test/corpus/render-one.ts ~/git/graphviz/tests/graphs/proc3d.gv dot
 
 # native C oracle (headless, estimate measurer)
-GVBINDIR=/tmp/ghl1612-carried \
-  ~/git/sseely/graphviz-carried-1612/build/cmd/dot/dot -Tsvg ~/git/graphviz/tests/graphs/proc3d.gv
+GVBINDIR=/tmp/ghl1613-carried \
+  ~/git/sseely/graphviz-carried-1613/build/cmd/dot/dot -Tsvg ~/git/graphviz/tests/graphs/proc3d.gv
 ```
 
 오늘 이것을 실행하면 위에서 설명한 3.55pt 델타가 아니라 일치하는 SVG(`deterministic`

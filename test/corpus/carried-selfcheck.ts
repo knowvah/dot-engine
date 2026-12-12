@@ -2,7 +2,7 @@
 //
 // Carried-oracle self-check (ADR-0003, stop condition 5). With an empty patch
 // series the carried build must be byte-identical to the pristine build of
-// ORACLE_VERSION (16.1.2). Renders every entry of carried-selfcheck-sample.json
+// ORACLE_VERSION. Renders every entry of carried-selfcheck-sample.json
 // with both and compares stdout, stderr and exit status. Two normalizations, both build
 // artifacts the port never emits: the build date token in the version string,
 // `16.1.2 (YYYYMMDD.HHMM)` (the builds were compiled at different times), and

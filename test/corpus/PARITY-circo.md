@@ -12,12 +12,12 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 933 (generated 2026-11-25T06:49:02.451Z)
-- **Oracle:** dot 16.1.2
-- **pass:** 922 (99.4%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 2
-- **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 5 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
+- **Surveyed:** 942 (generated 2026-12-09T12:08:04.539Z)
+- **Oracle:** dot 16.1.3
+- **pass:** 932 (99.6%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 1
+- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 6 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (2) — documented, not chased
+## Accepted deltas (1) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
@@ -27,7 +27,6 @@ table below.
 | id | #diffs | class | bound | ref |
 |---|---:|---|---|---|
 | [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 599 | A1 | 599 xdot draw-op diffs; the 31-leaf star settles in the mirror basin of the oracle's layout (node draw ops within 0.12pt, routed splines within 0.71pt; all 599 numeric). Mechanism: with circpos.c's fma contraction and evaluation order mirrored, 31/32 pre-adjust positions are bit-exact; node 22 differs by 1 ULP because V8 and Apple libm round cos/sin differently at 3 positionChildren angles (cos 0x1.c7bd892b3aa91p+1, sin 0x1.fd5b5d123280bp+1, cos 0x1.0c152382d7364p+2). PRISM's Delaunay then flips one near-cocircular diagonal on the mirror axis (prism iteration 1: edge 15-17 vs 16-18). Injection A/B: native cos/sin fed to the port -&gt; every pre-adjust position bit-exact, 0 diffs; V8 cos/sin fed to the native build -&gt; the oracle's layout in 22/30 runs, the port's in 8/30 (GTS edge order depends on allocation addresses). | known-divergences.md#a1-twopi-arrows-family |
-| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) |  | A10 | port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
 
 ## Diverged (3)
 
@@ -45,9 +44,9 @@ table below.
 | [`1652`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1652.dot) | oracle-error | spawnSync dot ETIMEDOUT |
 | [`1658`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1658.dot) | oracle-error | Command failed: dot -K circo -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1658.dot |
 | [`graphs-b100`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b100.gv) | oracle-error | spawnSync dot ETIMEDOUT |
+| [`graphs-b103`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b103.gv) | oracle-error | spawnSync dot ETIMEDOUT |
 | [`graphs-b104`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b104.gv) | oracle-error | spawnSync dot ETIMEDOUT |
-| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | port-error | Map maximum size exceeded |
 
-**oracle errors:** 5 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
-_Passing ids (922) are omitted for brevity — the full roster is in
+**oracle errors:** 6 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
+_Passing ids (932) are omitted for brevity — the full roster is in
 `parity-circo.json`._

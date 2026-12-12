@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -47,8 +47,7 @@ L’outillage la joint au moment de produire les rapports : `PARITY-dot.md`
 sépare les **écarts acceptés** du retard **suivi**, et la porte de contrôle des
 règles en tire sa liste d’autorisations. Les sections en prose ci-dessous
 expliquent chaque entrée (A1 est active ; A2, A3, A6b et A8 sont closes et conservées à
-titre d’historique ; A10 est active en tant qu’acceptation d’erreur du portage
-dans les registres par moteur). Deux tests d’intégration continue empêchent cette
+titre d’historique ; A10 n’a plus d’entrée active depuis que graphviz 16.1.3 a sorti ses identifiants des balayages, et est conservée à titre d’historique). Deux tests d’intégration continue empêchent cette
 liste de se périmer en silence : `accepted-divergences.test.ts` vérifie que chaque
 graphe accepté diverge toujours, et `registry-staleness.test.ts` échoue lorsqu’une
 entrée d’un registre par moteur ne correspond plus à sa ligne de balayage validée.
@@ -84,7 +83,7 @@ touchée par ce déterminisme du modèle itératif ; les anciens écarts en virg
 > **Périmètre : longtemps une réserve non mesurée, désormais en partie
 > mesurée.** Le **relevé SVG principal du moteur dot** (`test/corpus/survey.ts`)
 > reste **limité à dot** : l’oracle natif s’exécute sous
-> `GVBINDIR=/tmp/ghl1612-carried`, qui ne lie symboliquement **que** les greffons `core` +
+> `GVBINDIR=/tmp/ghl1613-carried`, qui ne lie symboliquement **que** les greffons `core` +
 > `dot_layout` (`test/corpus/gen-headless-gvbindir.sh` ne parcourt que
 > `core dot_layout` — aucun greffon de disposition `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp`
 > n’est présent), et l’oracle comme le portage sont invoqués avec le moteur
@@ -133,10 +132,10 @@ divergence active sur la plateforme de référence », jamais d’éliminer la r
 inter-plateformes ; les résultats obtenus jusqu’ici (ci-dessous) respectent ce
 plafond : `circo`/`twopi`/`osage` ont chacun fait apparaître et expliqué par
 leur cause racine une poignée d’instances authentiques de A1/A9, et
-`neato`/`fdp`/`sfdp` se situent désormais à 99.7/97.2/68.6 % à moins de 0.5pt du
-natif sur l’univers de 933 éléments (graphviz 16.1.2), ce qui signifie que l’arithmétique
+`neato`/`fdp`/`sfdp` se situent désormais à 99.9/97.3/69.0 % à moins de 0.5pt du
+natif sur l’univers de 942 éléments (graphviz 16.1.3), ce qui signifie que l’arithmétique
 portée (`fma.ts`, `arm-pow.ts`, PRNG concordant) tient pour la plupart des
-graphes — et chaque identifiant divergent de l’univers de 933 éléments est attribué individuellement
+graphes — et chaque identifiant divergent de l’univers de 942 éléments est attribué individuellement
 par injection (dérive du solveur ou défaut du portage) au lieu d’être laissé en
 dérive non triée. Voir la caractérisation des moteurs itératifs ci-dessous.
 
@@ -230,18 +229,20 @@ divergents est attribué, comme décrit plus bas —
 (±0.5 characterization) », de
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 explicitement **non comparable** aux taux de réussite déterministes à ±0.01
-donnés ailleurs dans ce document. Compteurs actuels face à graphviz 16.1.2 (univers de 933 éléments ;
+donnés ailleurs dans ce document. Compteurs actuels face à graphviz 16.1.3 (univers de 942 éléments ;
 le pourcentage de réussite laisse de côté les entrées que l’oracle C ne peut pas
 rendre et les entrées dont la sortie native varie d’une exécution à l’autre,
 conformément à [Conformité](./conformance.md)) :
 
 | moteur | relevées | à ±0.5pt | non conformes | erreur du portage / délai dépassé | erreur de l’oracle | oracle non déterministe |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7%) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2%) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6%) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
 
-Les 8 entrées non déterministes de `fdp`, dont la sortie native varie d’une exécution à l’autre, sont exclues de son taux de réussite. La seule erreur de portage de chaque moteur est `2783` ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)). `1879`, naguère l’erreur de portage de `fdp`, n’est plus balayé : c’est l’un des identifiants que le `dot` de graphviz 16.1.2 ne rend plus ([saut de rendu 16.1.2](#render-skip-16-1-2)), et chaque balayage de moteur prend ses identifiants dans l’ensemble conformant du relevé `dot`. Quatre des sept erreurs de l’oracle de `fdp` sont ce saut de rendu sur `fdp` lui-même.
+Les entrées non déterministes, dont la sortie native varie d’une exécution à l’autre, sont exclues de chaque taux de réussite : 3 pour `fdp`, 1 chacun pour `neato` et `sfdp`. Graphviz 16.1.3 ordonne les nœuds de fdp par création ([#362](https://github.com/knowvah/dot-engine/issues/362)), ce qui a rendu déterministes cinq des huit de `fdp` en 16.1.2. Quatre d’entre eux réussissent désormais, et `2475_1` diverge par dérive du solveur. L’erreur de portage de `fdp` est `1879` (`splines=compound` : le routage d’arêtes évitant les clusters n’est pas porté, [#354](https://github.com/knowvah/dot-engine/issues/354)). Il a rejoint les balayages quand le relevé a été relancé en 16.1.3 : depuis [#314](https://github.com/knowvah/dot-engine/issues/314), le natif s’exécute depuis la racine du corpus, où son image est trouvée. `neato` et `sfdp` n’ont aucune erreur de portage. `2783`, l’erreur de portage de chaque moteur en 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), a quitté tous les balayages en 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358)). Quatre des sept erreurs de l’oracle de `fdp` sont le [saut de rendu](#render-skip-16-1-2) sur `fdp` lui-même.
+
+(L’univers est passé de 933 à 942 éléments avec graphviz 16.1.3 sans changement du portage. 11 identifiants sont entrés dans l’ensemble conformant du relevé `dot` : `1367` (entrée fidèle à l’octet, `678646ad`), les cinq identifiants de #314 dont le natif trouve désormais les images, et cinq entrées admises par #298. `2783` et `2784` l’ont quitté (#358).)
 
 (L’univers est passé de 898 à 933 éléments avec graphviz 16.1.2 sans changement du portage : 53 identifiants que des correctifs antérieurs du portage avaient déjà rendus conformant sont entrés dans les balayages quand le relevé `dot` a été relancé, et les 18 identifiants du saut de rendu en sont sortis.)
 
@@ -252,7 +253,7 @@ Le taux de réussite de `neato` a augmenté depuis 90.5 % lorsque les noyaux de 
 fusionnés du désassemblage de 16.1 ont atteint le chemin kD de production (suites
 post-16.1, partie 5, T15) : 83 identifiants qui divergeaient par dérive du solveur
 réussissent désormais, parmi eux le résidu par identifiant précédemment accepté
-`2619_2`, dont l’acceptation est retirée ; les deux identifiants `neato` hors de ±0.5pt sont `2784` (A10) et `2371` (dérive A1).)
+`2619_2`, dont l’acceptation est retirée ; en graphviz 16.1.2, les deux identifiants `neato` hors de ±0.5pt étaient `2784` (A10) et `2371` (dérive A1) ; en 16.1.3, `2784` est sorti des balayages et `2371` est le seul.)
 
 (Le premier balayage, le 2026-07-11 à 762 éléments, mesurait 263/311/260 à
 ±0.5pt — le bond vers les taux actuels vient de correctifs par identifiant
@@ -260,8 +261,7 @@ intégrés depuis, principalement la gestion non portée de `user_pos`/`P_SET` d
 neato, la consolidation de l’initialisation des moteurs et la correction
 macro-contre-fonction de `setEdgeType`.)
 
-Contrairement au premier balayage, chaque ligne divergente de l’univers de 933
-éléments est attribuée individuellement par rapport à graphviz 16.1.2 : le banc
+Contrairement au premier balayage, chaque ligne divergente de l’univers de 942 éléments est attribuée individuellement par rapport à graphviz 16.1.3 : le banc
 d’injection (`test/corpus/attribute-divergence.ts`) fournit au portage le `ND_pos`
 pré-routage de l’oracle natif et recompare, et chaque identifiant divergent actuel
 est `drift-exonerated` (le routage et l’émission du portage reproduisent
@@ -362,7 +362,7 @@ fait passer `b124` de diverged à structural-match — le tout sur des paires de
 
 **Les deux côtés du relevé exécutent le même estimateur — la mesure est
 neutralisée.** L’oracle `dot` natif s’exécute sous un `GVBINDIR` sans interface
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`) qui ne lie
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`) qui ne lie
 symboliquement que les greffons `core` et `dot_layout` — aucun greffon de mise
 en page de texte `gd`/`pango`/`quartz`. Cet emplacement étant vide, graphviz
 retombe sur son `estimate_textspan_size` intégré. Le `EstimateTextMeasurer` du
@@ -599,7 +599,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Oracle dans un état reconnu comme défaillant (la famille init_rank / pathplan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **Avec graphviz 16.1.2, l’oracle n’écrit rien pour cette famille.** `dot`
+> **Depuis graphviz 16.1.2, l’oracle n’écrit rien pour cette famille.** `dot`
 > ne rend plus rien lorsque la disposition signale une erreur : `1581`, `1939`,
 > `2470`, `2471`, `2796`, `2825` et `graphs-structs` sont donc des erreurs de
 > l’oracle dans le relevé, et non des lignes conformant ou diverged ; `1435` n’est
@@ -1325,6 +1325,8 @@ sfdp (2026-07-22) avec l’injecteur corrigé a confirmé qu’il s’injecte lu
 
 ### A10. Limite de taille de `Map` de V8 dans l’empaquetage de polyominos (`2784`, cinq moteurs à empaquetage) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**État avec graphviz 16.1.3 : aucune entrée active.** Le changement de pagination de 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) fait de `2783` et `2784` des structural-match dans le relevé `dot` ; ils ont donc quitté son ensemble conformant et tous les balayages, et leurs entrées de registre sont retirées. La limite elle-même est inchangée et s’applique de nouveau s’ils rejoignent les balayages. Le reste de cette section décrit graphviz 16.1.2.
+
 **Concernés :** `2784` et `2783` sur `circo`, `twopi`, `neato`, `fdp` et `sfdp`.
 Le portage lève une erreur sur les balayages xdot, `json` et imagemap des cinq
 moteurs. Sur les balayages `plain`, l’oracle natif lui-même ne termine pas dans
@@ -1447,7 +1449,23 @@ Les sept entrées qu’ajoute 16.1.2 (`2745`, `2760`, `2762`, `2762_1`, `2764`, 
 `2870_3`) sont en quarantaine comme `pending-input` et ne sont pas balayées tant que
 [#298](https://github.com/knowvah/dot-engine/issues/298) ne les admet pas.
 
+**État avec graphviz 16.1.3 :** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) et [#314](https://github.com/knowvah/dot-engine/issues/314) sont clos et portés, et [#299](https://github.com/knowvah/dot-engine/issues/299) est clos comme non porté (le saut de rendu, section suivante).
+
+## Portages 16.1.3 {#pending-16-1-3-ports}
+
+L’oracle est passé de graphviz 16.1.2 à 16.1.3 ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). La classification de la remise à niveau de référence (`plans/graphviz-16-1-3-rebaseline/classification/`) a ramené à une cause chaque résultat qui a changé : un changement de 16.1.3, un commit du portage sur main, un registre périmé ou une variance native. Deux changements amont déplacent un résultat du corpus. Aucun n’est un écart accepté : chacun est un travail ouvert sur son ticket, suivi depuis [#363](https://github.com/knowvah/dot-engine/issues/363).
+
+| ticket | changement amont | identifiants déplacés en 16.1.3 | moteurs |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` et `init_job_pagination` saturent (`f9c0849b3`, `9602a6669`) | 2 : `2783` et `2784`, conformant → structural-match dans le relevé `dot`. Les deux quittent tous les balayages (56 lignes) | `dot` ; chaque balayage de moteur les perd |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` et `genPorts` de fdp ordonnent les nœuds par `ND_id` (`eb0eda57c`, amont 2879) | 10 lignes sur 7 identifiants, tous non déterministes côté oracle en 16.1.2 et déterministes désormais. `1652`, `2108`, `2371` et `2475_2` réussissent ; `2475_1` diverge par dérive du solveur ; en `json`, `share-b124` est conformant et `tree-doc-infosrc-plugins` accepté. Le portage ordonne déjà par création, comme 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | saturation des poids dans `basic_merge` ; opérations de texte `_background` ; `parseString` avec barres obliques inverses échappées ; `pack` lit `sortv` comme non signé | aucun dans les balayages du corpus ni dans les goldens | `dot` ; xdot ; xdot ; `pack` |
+
+Graphviz 16.1.3 ajoute sept entrées. Elles sont en quarantaine comme `pending-input` tant que [#357](https://github.com/knowvah/dot-engine/issues/357) ne les admet pas.
+
 ## Saut de rendu 16.1.2 (en attente de #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 conserve le saut.
 
 Depuis graphviz 16.1.2, la commande `dot` ne rend rien lorsque la disposition a
 signalé une erreur (commit amont `19b33b581`, `cmd/dot/dot.c:main`) : elle sort
@@ -1480,6 +1498,8 @@ lancent le natif depuis la racine du dépôt, où les fichiers image que nomment
 étiquettes sont introuvables
 ([#314](https://github.com/knowvah/dot-engine/issues/314)) ; lancés depuis leur propre répertoire, les deux versions de graphviz les rendent.
 
+La relance du relevé en 16.1.3 les a trouvés tous les cinq conformant, et ils ont rejoint tous les balayages.
+
 **Tous les autres balayages.** Les balayages `-Tdot`, xdot, `json`, imagemap et `plain` et
 les sept balayages de moteur prennent leurs identifiants dans l’ensemble conformant du
 relevé ; les 18 de ces identifiants qui figuraient dans cet ensemble ne sont donc plus balayés sur aucun moteur ni
@@ -1502,8 +1522,7 @@ classifieur n’a pas d’autre classe pour « toutes les tentatives ont échou�
 rien écrire et ne plante pas.
 
 **Goldens, 3 :** `pt-issue-31-inline`, `pt-issue-31-rubebe` et
-`pt-issue-31-zuduxu` gardent leur référence graphviz 16.1.1, car 16.1.2
-n’en écrit aucune (`test/golden/inputs/PROVENANCE.md`).
+`pt-issue-31-zuduxu` gardent leur référence graphviz 16.1.1, car 16.1.2 et 16.1.3 n’en écrivent aucune (`test/golden/inputs/PROVENANCE.md`).
 
 ## Longue traîne suivie (attributs de `dot` et cas limites) {#tracked-long-tail-dot-attribute-edge-case}
 

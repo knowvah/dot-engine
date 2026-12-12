@@ -11,25 +11,25 @@ PARITY-dot.md; the cross-engine [PARITY.md](./PARITY.md) summary comes from
 
 ## Summary
 
-- **Oracle:** dot 16.1.2 · **corpus:** [graphviz `tests/`](https://gitlab.com/graphviz/graphviz/-/tree/main/tests) (local clone `~/git/graphviz-16.1.2/tests`)
-- **Surveyed (applicable):** 982
-- **conformant\*:** 934 (99.6%) · structural-match: 3 → 937/938 structurally equal (99.9%)
-- **Accepted deltas (documented, won't-fix):** 4 · **Tracked gaps (unaccepted, will-fix):** 0 → of 4 non-conformant graphs
-- **errored:** 0 · **timeout:** 0 · **oracle-error:** 44 (excluded from pass %)
-- **Quarantined (not surveyed, from corpus-manifest.json):** oracle-crash 6, not-a-layout-test 2, malformed 6, engine-deferred 7, multi-graph 3, pending-input 7, perf 1
+- **Oracle:** dot 16.1.3 · **corpus:** [graphviz `tests/`](https://gitlab.com/graphviz/graphviz/-/tree/main/tests) (local clone `~/git/graphviz-16.1.3/tests`)
+- **Surveyed (applicable):** 994
+- **conformant\*:** 943 (99.5%) · structural-match: 5 → 948/948 structurally equal (100.0%)
+- **Accepted deltas (documented, won't-fix):** 3 · **Tracked gaps (unaccepted, will-fix):** 2 → of 5 non-conformant graphs
+- **errored:** 0 · **timeout:** 0 · **oracle-error:** 46 (excluded from pass %)
+- **Quarantined (not surveyed, from corpus-manifest.json):** not-a-layout-test 2, malformed 6, engine-deferred 7, multi-graph 3, pending-input 7, oracle-crash 1, perf 1
 
 \* **conformant** is a *deterministic-tolerance* verdict, not literal byte equality: numeric coordinates/paths agree within ±0.01 and all non-numeric content (tags, colors, text) is exactly equal (`compareSvg(…, 'deterministic')`). Full definition: [docs/conformance.md](../../docs/conformance.md).
 
 Accepted deltas are deliberate, root-caused, won't-fix differences (`test/corpus/accepted-divergences.json` → [Known divergences](../../docs/known-divergences.md)). Everything else non-conformant is a tracked gap we intend to close.
 
-## conformant (934)
+## conformant (943)
 
 Port SVG is *conformant* with the oracle: numeric coordinates/paths agree within the `deterministic` tolerance (±0.01) and all non-numeric content is exactly equal — not literal byte equality. See [docs/conformance.md](../../docs/conformance.md).
 
-_Conformant ids (934) are omitted for brevity — the full roster is in
+_Conformant ids (943) are omitted for brevity — the full roster is in
 [parity.json](parity.json)._
 
-## Accepted deltas (4) — documented, not chased
+## Accepted deltas (3) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant (a
 portability constraint, sub-perceptual and bounded). Source of truth:
@@ -40,11 +40,10 @@ the diverged table and the backlog below.
 | id | verdict | maxΔ | class | bound | ref |
 |---|---|---:|---|---|---|
 | [`1435`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1435.dot) | structural-match | 0.39 | A4 | maxΔ 503 on pathplan-fallback spline debris; 11/11 edges on both sides; nodes/clusters conformant | known-divergences.md#a4-oracle-in-an-acknowledged-broken-state-the-init_rank--pathplan-family |
-| [`1367`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1367.dot) | diverged | 0.00 | A5 | maxDelta 0; exactly one structural diff (one &lt;title&gt; byte: raw 0x80 vs UTF-8 U+0080); all element counts and coordinates conformant | known-divergences.md#a5-invalid-input-bytes-encoding-representation |
 | [`graphs-honda-tokoro`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/honda-tokoro.gv) | structural-match | 1.06 | A7 | maxΔ ~1pt on one edge (n012-&gt;n011); every node/label/bbox conformant | known-divergences.md#a7-round-box-wall-rounding-boundary-dot |
 | [`tree-graphs-directed-honda-tokoro`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/honda-tokoro.gv) | structural-match | 1.06 | A7 | maxΔ 1.06pt on the n012-&gt;n011 parallel pair; every node/label/bbox conformant | known-divergences.md#a7-round-box-wall-rounding-boundary-dot |
 
-## Tracked structural-match (0)
+## Tracked structural-match (2)
 
 Same element tree; only numeric coordinate diffs above tolerance (no missing
 or extra elements). Near-misses — sub-pixel-to-modest position drift — that we
@@ -55,9 +54,16 @@ diff (`maxDeltaPath`) crossed with a magnitude band — an equivalence-class map
 for driving groups to conformance. Mechanism-family attribution: see
 [analysis](../../plans/structural-match-buckets/analysis/README.md).
 
+### tracked structural-match — by worst-diff signature
+
+| bucket | count | examples | hypothesis |
+|---|---:|---|---|
+| `canvas-extent · Δ>1000` | 2 | `2783`, `2784` | overall canvas size — bbox / margin accumulation |
 
 | id | maxΔ | kind | worst-diff path |
 |---|---:|---|---|
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | 1255670001.00 | `canvas-extent` | `svg/@height` |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | 1255670001.00 | `canvas-extent` | `svg/@height` |
 
 ## Tracked diverged (0) — worst-first
 
@@ -74,7 +80,7 @@ for driving groups to conformance. Mechanism-family attribution: see
 | id | path | message |
 |---|---|---|
 
-## oracle-error (44) — excluded from port scoring
+## oracle-error (46) — excluded from port scoring
 
 The native oracle did not emit a complete SVG (usually a hard syntax error
 it rejects entirely); there is no reference to compare against.
@@ -93,18 +99,20 @@ it rejects entirely); there is no reference to compare against.
 | [`1581`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1581.dot) | `1581.dot` | Warning: Act_23 was already in a rankset, deleted from cluster G |
 | [`1783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1783.dot) | `1783.dot` | Error: overflow when calculating virtual weight of edge |
 | [`1864`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1864.dot) | `1864.dot` | Warning: Warning: no hard-coded metrics for 'monospace'.  Falling back to 'Times' metrics |
-| [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | `1879.dot` | Warning: Warning: no value for width of non-ASCII character 195. Falling back to width of space character |
 | [`1939`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1939.dot) | `1939.dot` | Error: trouble in init_rank |
 | [`2064`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2064.dot) | `2064.dot` | oracle exit null |
 | [`2470`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2470.dot) | `2470.dot` | Warning: Warning: no hard-coded metrics for 'Menlo'.  Falling back to 'Times' metrics |
 | [`2471`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2471.dot) | `2471.dot` | Warning: Warning: no hard-coded metrics for 'Menlo'.  Falling back to 'Times' metrics |
 | [`2516`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2516.dot) | `2516.dot` | Error: Syntax error: non-space string used before &lt;TABLE&gt; in line 1 |
 | [`2593`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2593.dot) | `2593.dot` | oracle exit null |
-| [`2619`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2619.dot) | `2619.dot` | Warning: No such file or directory while opening 2619.jpg |
 | [`2619_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2619_1.dot) | `2619_1.dot` | Warning: cell size too small for content |
 | [`2619_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2619_2.dot) | `2619_2.dot` | Warning: cell size too small for content |
 | [`2723`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2723.dot) | `2723.dot` | Error: in routesplines, illegal values of prev 1 and next 1, line 340 |
+| [`2745`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2745.dot) | `2745.dot` | Error: trouble in init_rank |
+| [`2746`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2746.dot) | `2746.dot` | Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2746.dot splits into two tokens |
 | [`2758`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2758.dot) | `2758.dot` | Warning: syntax ambiguity - badly delimited number '40000000d' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2758.dot splits into two tokens |
+| [`2761`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2761.dot) | `2761.dot` | Warning: Act000 was already in a rankset, deleted from cluster _cc_0 |
+| [`2761_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2761_1.dot) | `2761_1.dot` | Warning: Act000 was already in a rankset, deleted from cluster _cc_0 |
 | [`2773`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2773.dot) | `2773.dot` | Warning: syntax ambiguity - badly delimited number '1d' in line 9 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2773.dot splits into two tokens |
 | [`2773_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2773_1.dot) | `2773_1.dot` | Error: in checkpath, all bounding boxes are below threshold |
 | [`2774`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2774.dot) | `2774.dot` | Warning: syntax ambiguity - badly delimited number '600000000000000000e' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2774.dot splits into two tokens |
@@ -116,14 +124,14 @@ it rejects entirely); there is no reference to compare against.
 | [`2781`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2781.dot) | `2781.dot` | Warning: syntax ambiguity - badly delimited number '0h' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2781.dot splits into two tokens |
 | [`2781_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2781_1.dot) | `2781_1.dot` | Error: Edge length 71999999999999994497073152.000000 larger than maximum 2147483647 allowed. |
 | [`2796`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2796.dot) | `2796.dot` | Error: trouble in init_rank |
-| [`2821_0`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2821_0.dot) | `2821_0.dot` | Warning: No such file or directory while opening 2821.png |
-| [`2821_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2821_1.dot) | `2821_1.dot` | Warning: No such file or directory while opening 2821.png |
-| [`2821_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2821_2.dot) | `2821_2.dot` | Warning: No such file or directory while opening 2821.png |
 | [`2825`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2825.dot) | `2825.dot` | Warning: B was already in a rankset, deleted from cluster cluster_outer |
 | [`2834`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2834.dot) | `2834.dot` | oracle exit null |
-| [`graphs-structs`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/structs.gv) | `graphs/structs.gv` | lib/pathplan/~/git/sseely/graphviz-carried-1612/lib/pathplan/shortest.c:194: destination point not in any triangle |
+| [`graphs-structs`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/structs.gv) | `graphs/structs.gv` | lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle |
 | [`imagepath_test-base`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/imagepath_test/base.gv) | `imagepath_test/base.gv` | Error: https://gitlab.com/graphviz/graphviz/-/blob/main/tests/imagepath_test/base.gv: syntax error in line 8 near ']' |
 | [`share-b545`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/b545.gv) | `share/b545.gv` | Error: https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/b545.gv: syntax error in line 1 near '3.583' |
+| [`tree-doc-dotguide-structs`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../doc/dotguide/structs.dot) | `../doc/dotguide/structs.dot` | lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle |
+| [`tree-doc-infosrc-record`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../doc/infosrc/record.dot) | `../doc/infosrc/record.dot` | lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle |
+| [`tree-graphs-directed-structs`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/structs.gv) | `../graphs/directed/structs.gv` | lib/pathplan/~/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:194: destination point not in any triangle |
 | [`tree-share-examples-4elt`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/4elt.gv) | `../share/examples/4elt.gv` | oracle exit null |
 
 ## Divergence backlog (next missions)

@@ -2,7 +2,7 @@
 //
 // Validates test/corpus/oracle-patches/manifest.json against the *.patch files
 // beside it (ADR-0003, docs/adr/0003-upstream-fix-forward.md): the carried
-// oracle is graphviz 16.1.1 plus these patches, and a patch is carried only
+// oracle is graphviz 16.1.3 plus these patches, and a patch is carried only
 // once its upstream MR is filed.
 
 import { readdirSync, readFileSync } from 'node:fs';

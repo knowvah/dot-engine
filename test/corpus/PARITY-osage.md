@@ -12,9 +12,9 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 934 (generated 2026-11-25T07:27:13.477Z)
-- **Oracle:** dot 16.1.2
-- **pass:** 929 (99.5%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 5
+- **Surveyed:** 943 (generated 2026-12-08T17:35:38.086Z)
+- **Oracle:** dot 16.1.3
+- **pass:** 938 (99.5%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 5
 - **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 0 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
 ## Accepted deltas (5) — documented, not chased
@@ -40,5 +40,5 @@ _(none)_
 
 _(none)_
 
-_Passing ids (929) are omitted for brevity — the full roster is in
+_Passing ids (938) are omitted for brevity — the full roster is in
 `parity-osage.json`._

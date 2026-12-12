@@ -1,5 +1,5 @@
 ---
-sourceHash: d827d054bdac6941f96afae64ef619ea803c176351dad86fe94bf16454bf3777
+sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -42,7 +42,7 @@ nedenfor) er
 Verktøyene kobler den inn ved rapporteringstidspunktet: `PARITY-dot.md` skiller **godkjente deltaer** fra
 den **sporede** restansen, og regelporten henter sin tillatelsesliste derfra. Prosaseksjonene
 nedenfor forklarer hver oppføring (A1 er aktiv; A2, A3, A6b og A8 er lukket og
-beholdt som historikk; A10 er aktiv som en godkjenning av en portfeil i registrene per motor). To CI-tester
+beholdt som historikk; A10 har ingen aktiv oppføring siden graphviz 16.1.3 tok id-ene ut av kjøringene, og er beholdt som historikk). To CI-tester
 hindrer at denne listen stille råtner: `accepted-divergences.test.ts` sørger for at hver godkjent graf
 fortsatt avviker, og `registry-staleness.test.ts` feiler når en oppføring i et register per motor ikke
 lenger samsvarer med sin innsjekkede kjøringsrad.
@@ -75,7 +75,7 @@ spline-ruting (A3, A8) er lukket og beholdt nedenfor som historikk.
 
 > **Omfang, historisk et uttestet forbehold — nå delvis målt.** Den
 > **viktigste SVG-undersøkelsen for dot-motoren** (`test/corpus/survey.ts`) er fortsatt
-> **kun for dot**: det innebygde orakelet kjøres under `GVBINDIR=/tmp/ghl1612-carried`, som
+> **kun for dot**: det innebygde orakelet kjøres under `GVBINDIR=/tmp/ghl1613-carried`, som
 > lenker **bare** pluginene `core` + `dot_layout`
 > (`test/corpus/gen-headless-gvbindir.sh` går gjennom nøyaktig `core dot_layout`
 > — ingen layoutplugin for `neato`/`fdp`/`circo`/`twopi`/`osage`/`sfdp` er til stede),
@@ -114,10 +114,10 @@ inndata under sin egen motor i stedet for `dot`. Det ærlige taket for dette arb
 å **innsnevre** A1 til «ingen aktivt avvik på referanseplattformen», aldri å
 fjerne forbeholdet om tvers av plattformer; resultatene så langt (nedenfor) holder seg til
 det taket: `circo`/`twopi`/`osage` har hver avdekket og rotårsaksanalysert en håndfull
-ekte A1/A9-tilfeller, og `neato`/`fdp`/`sfdp` ligger nå på 99.7/97.2/68.6 %
-innenfor 0.5pt av innebygd over universet på 933 elementer (graphviz 16.1.2), noe som betyr at den portede
+ekte A1/A9-tilfeller, og `neato`/`fdp`/`sfdp` ligger nå på 99.9/97.3/69.0 %
+innenfor 0.5pt av innebygd over universet på 942 elementer (graphviz 16.1.3), noe som betyr at den portede
 aritmetikken (`fma.ts`, `arm-pow.ts`, samsvarende PRNG) holder for de fleste grafer — og
-hver avvikende id i universet på 933 elementer er individuelt tilskrevet ved injeksjon (løserdrift
+hver avvikende id i universet på 942 elementer er individuelt tilskrevet ved injeksjon (løserdrift
 mot portfeil) i stedet for å bli stående som uanalysert drift. Se karakteriseringen av iterative motorer nedenfor.
 
 **Godkjenning på motorsporet: twopi-pilfamilien.** <a id="a1-twopi-arrows-family"></a>
@@ -195,24 +195,19 @@ for disse tre, og `parity-report.ts` viser dem i en egen seksjon,
 «Iterative engines (±0.5 characterization)», i
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 uttrykkelig **ikke** sammenlignbar med de deterministiske ±0.01-beståttandelene ellers
-i dette dokumentet. Gjeldende tall mot graphviz 16.1.2 (univers på 933 elementer; beståttprosenten utelater
+i dette dokumentet. Gjeldende tall mot graphviz 16.1.3 (univers på 942 elementer; beståttprosenten utelater
 inndata C-orakelet ikke kan rendere, og inndata der nativ utdata varierer fra kjøring til
 kjøring, jf. [Samsvar](./conformance.md)):
 
 | motor | undersøkt | innenfor ±0.5pt | ikke samsvarende | portfeil / tidsavbrudd | orakelfeil | orakel ikke-deterministisk |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 933 | 929 (99.7 %) | 2 | 1 | 1 | 0 |
-| `fdp`   | 933 | 892 (97.2 %) | 25 | 1 | 7 | 8 |
-| `sfdp`  | 933 | 639 (68.6 %) | 292 | 1 | 0 | 1 |
+| `neato` | 942 | 939 (99.9 %) | 1 | 0 | 1 | 1 |
+| `fdp`   | 942 | 907 (97.3 %) | 24 | 1 | 7 | 3 |
+| `sfdp`  | 942 | 649 (69.0 %) | 292 | 0 | 0 | 1 |
 
-De 8 ikke-deterministiske inndataene til `fdp`, der nativ utdata varierer fra kjøring til kjøring,
-er utelatt fra beståttprosenten. Den ene portfeilen på hver motor er `2783`
-([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).
-`1879`, tidligere portfeilen til `fdp`, kjøres ikke lenger: det er en av id-ene som
-`dot` i graphviz 16.1.2 ikke lenger renderer
-([renderhopp i 16.1.2](#render-skip-16-1-2)), og hver motorgjennomgang tar id-ene sine fra
-conformant-mengden i `dot`-undersøkelsen. Fire av de sju orakelfeilene til `fdp` er
-dette renderhoppet på `fdp` selv.
+De ikke-deterministiske inndataene, der nativ utdata varierer fra kjøring til kjøring, er utelatt fra hver beståttprosent: 3 på `fdp`, 1 hver på `neato` og `sfdp`. Graphviz 16.1.3 ordner nodene i fdp etter opprettelse ([#362](https://github.com/knowvah/dot-engine/issues/362)), noe som gjorde fem av de åtte til `fdp` deterministiske ved 16.1.2. Fire av dem består nå, og `2475_1` avviker på grunn av løserdrift. Portfeilen til `fdp` er `1879` (`splines=compound`: kantruting som unngår klynger er ikke portet, [#354](https://github.com/knowvah/dot-engine/issues/354)). Den kom tilbake i kjøringene da undersøkelsen ble kjørt på nytt ved 16.1.3: siden [#314](https://github.com/knowvah/dot-engine/issues/314) kjører nativ fra korpusroten, der den finner bildet sitt. `neato` og `sfdp` har ingen portfeil. `2783`, portfeilen på hver motor ved 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), gikk ut av alle kjøringer ved 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358)). Fire av de sju orakelfeilene til `fdp` er [renderhoppet](#render-skip-16-1-2) på `fdp` selv.
+
+(Universet vokste fra 933 til 942 ved graphviz 16.1.3 uten portendring. 11 id-er kom med i conformant-mengden i `dot`-undersøkelsen: `1367` (byte-tro inndata, `678646ad`), de fem id-ene fra #314 der nativ nå finner bildene, og fem inndata som #298 slapp inn. `2783` og `2784` gikk ut av den (#358).)
 
 (Universet vokste fra 898 til 933 ved graphviz 16.1.2 uten portendring:
 53 id-er som tidligere portrettinger allerede hadde gjort conformant, kom med i
@@ -223,15 +218,15 @@ var eldre enn portstatusen fra det forrige oppdraget.
 Beståttprosenten for `neato` økte fra 90.5 % da de sammenslåtte stress-kjernene fra
 16.1-disassemblyen nådde produksjonens kD-sti (oppfølginger etter 16.1, del 5, T15): 83
 id-er som hadde avveket på grunn av solver-drift, består nå, blant dem den tidligere
-godtatte resten per id `2619_2`, hvis godkjenning er trukket tilbake; de to `neato`-id-ene utenfor ±0.5pt er `2784` (A10) og `2371` (A1-drift).)
+godtatte resten per id `2619_2`, hvis godkjenning er trukket tilbake; ved graphviz 16.1.2 var de to `neato`-id-ene utenfor ±0.5pt `2784` (A10) og `2371` (A1-drift); ved 16.1.3 er `2784` ute av kjøringene og `2371` den eneste.)
 
 (Den første kjøringen, 2026-07-11 med 762 elementer, målte 263/311/260 innenfor
 ±0.5pt — hoppet til dagens tall kom av rettelser per id som er landet siden,
 først og fremst neatos uportede håndtering av `user_pos`/`P_SET`, konsolideringen av motorinitialisering,
 og rettelsen av `setEdgeType` (makro mot funksjon).)
 
-I motsetning til ved første kjøring ble hver avvikende rad i universet på 933 elementer
-individuelt tilskrevet mot graphviz 16.1.2: injeksjonsverktøyet
+I motsetning til ved første kjøring ble hver avvikende rad i universet på 942 elementer
+individuelt tilskrevet mot graphviz 16.1.3: injeksjonsverktøyet
 (`test/corpus/attribute-divergence.ts`) mater det innebygde orakelets `ND_pos` før ruting
 inn i porten og sammenligner på nytt, og hver gjeldende avvikende id er `drift-exonerated`
 (portens ruting og emisjon reproduserer orakelet nøyaktig så snart løserdriften er
@@ -256,7 +251,7 @@ dashbordene per motor
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Hvor sfdps solverdrift begynner (del 10, T2).** En instrumentert nativ sfdp, sporet mot porten på små id-er, avviker først i siste bit av `pow(dist, 1-p)` i frastøtingskraften (`lib/sfdpgen/spring_electrical.c:625,617`; porten `spring-electrical.ts:260`). På `flatedge` gir `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` nativt og `...8812p+2` i porten; `graphs-p` og `1767` begynner på samme måte. Adaptiv kjøling forsterker biten: den når `x[0]` i iterasjon 5, `max|dx|` er 2.4e-9 i iterasjon 100 og 3.9e-5 i 200, og steget snur i iterasjon 244. To kontrollerte kjøringer bekrefter det. Med nativets biter ved nøyaktig disse 8 kallene blir `flatedge`s spor på 62090 linjer identisk, og med macOS' ekte `pow` bak et Node-API-tillegg har 288 av de 292 id-ene som ikke besto, bitidentiske spor (de øvrige 4, alle `overlap=false`, skiller seg bare ved `xfinal`). Rekkefølgen på operasjoner og fusjon i solveren, multilevel, quadtree og sparse-kode er utelukket. Dette er vertens libm, akseptert under A1 (se `pow`-punktet i listen over kjente hull nedenfor); `src/` ble ikke endret, så tallene forblir 632 av 929. Eksperimentet som bare kjørte på macOS nådde omtrent 923 av 929; det måler orakelets `pow` og er ikke noe biblioteket kan gjøre på enhver vert. `Math.pow` i frastøtingskraften består 153 av de 292, men får 6 id-er som består i dag til å gå tilbake, så den ble ikke tatt i bruk. Tabellens sfdp-rad er lik den i [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 1 avvikende pluss 291 akseptert gir de 292 ved graphviz 16.1.2, og én id (`linux.x86-neatosplines_neato`) står der som ikke-deterministisk hos oraklet.
+**Hvor sfdps solverdrift begynner (del 10, T2).** En instrumentert nativ sfdp, sporet mot porten på små id-er, avviker først i siste bit av `pow(dist, 1-p)` i frastøtingskraften (`lib/sfdpgen/spring_electrical.c:625,617`; porten `spring-electrical.ts:260`). På `flatedge` gir `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` nativt og `...8812p+2` i porten; `graphs-p` og `1767` begynner på samme måte. Adaptiv kjøling forsterker biten: den når `x[0]` i iterasjon 5, `max|dx|` er 2.4e-9 i iterasjon 100 og 3.9e-5 i 200, og steget snur i iterasjon 244. To kontrollerte kjøringer bekrefter det. Med nativets biter ved nøyaktig disse 8 kallene blir `flatedge`s spor på 62090 linjer identisk, og med macOS' ekte `pow` bak et Node-API-tillegg har 288 av de 292 id-ene som ikke besto, bitidentiske spor (de øvrige 4, alle `overlap=false`, skiller seg bare ved `xfinal`). Rekkefølgen på operasjoner og fusjon i solveren, multilevel, quadtree og sparse-kode er utelukket. Dette er vertens libm, akseptert under A1 (se `pow`-punktet i listen over kjente hull nedenfor); `src/` ble ikke endret, så tallene forblir 632 av 929. Eksperimentet som bare kjørte på macOS nådde omtrent 923 av 929; det måler orakelets `pow` og er ikke noe biblioteket kan gjøre på enhver vert. `Math.pow` i frastøtingskraften består 153 av de 292, men får 6 id-er som består i dag til å gå tilbake, så den ble ikke tatt i bruk. Tabellens sfdp-rad er lik den i [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 1 avvikende pluss 291 akseptert gir de 292 ved graphviz 16.1.3, og én id (`linux.x86-neatosplines_neato`) står der som ikke-deterministisk hos oraklet.
 
 **Klassegodkjenning av A1-drift (iterative motorer, beregnet medlemskap).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -323,7 +318,7 @@ lukket `42`, `clust2`, `ngk10_4` (structural-match → conformant) og flyttet
 
 **Begge undersøkelsessider kjører den samme estimatoren — målingen er nøytralisert.**
 Det innebygde `dot`-orakelet kjøres under en hodeløs `GVBINDIR`
-(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1612-carried`) som bare lenker
+(`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`) som bare lenker
 pluginene `core` og `dot_layout` — ingen tekstlayoutplugin for `gd`/`pango`/`quartz`.
 Når den plassen er tom, faller graphviz tilbake på sin innebygde
 `estimate_textspan_size`. TypeScript-portens `EstimateTextMeasurer`
@@ -541,7 +536,7 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Orakel i en erkjent ødelagt tilstand (init_rank-/pathplan-familien) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **Ved graphviz 16.1.2 skriver oraklet ingenting for denne familien.** `dot` hopper nå
+> **Fra og med graphviz 16.1.2 skriver oraklet ingenting for denne familien.** `dot` hopper nå
 > over renderingen når layouten melder en feil, så `1581`, `1939`, `2470`, `2471`, `2796`,
 > `2825` og `graphs-structs` er orakelfeil i undersøkelsen, ikke conformant- eller
 > diverged-rader; `1435` er upåvirket. Porten renderer dem fortsatt som beskrevet
@@ -1191,6 +1186,8 @@ merknaden om `2095` omklassifisert ovenfor).
 
 ### A10. V8 `Map`-størrelsesgrense i polyomino-pakking (`2784`, fem pakkebaserte motorer) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
+**Status ved graphviz 16.1.3: ingen aktiv oppføring.** Endringen i 16.1.3 av sideinndelingen ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) gjør `2783` og `2784` til structural match i `dot`-undersøkelsen, så de falt ut av conformant-mengden og alle kjøringer, og registeroppføringene deres er trukket tilbake. Selve grensen er uendret og gjelder igjen hvis de kommer tilbake i kjøringene. Resten av denne seksjonen beskriver graphviz 16.1.2.
+
 **Berørt:** `2784` og `2783` på `circo`, `twopi`, `neato`, `fdp` og `sfdp`. Porten
 kaster feil i xdot-, `json`- og imagemap-kjøringene for alle fem motorene. I
 `plain`-kjøringene blir det innebygde orakelet selv ikke ferdig innenfor kjøringens
@@ -1307,7 +1304,26 @@ De sju inndataene som 16.1.2 legger til (`2745`, `2760`, `2762`, `2762_1`, `2764
 `2870_3`) er satt i karantene som `pending-input` og kjøres ikke før
 [#298](https://github.com/knowvah/dot-engine/issues/298) slipper dem inn.
 
+**Status ved graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) og [#314](https://github.com/knowvah/dot-engine/issues/314) er lukket og portet, og [#299](https://github.com/knowvah/dot-engine/issues/299) er lukket som ikke portet (renderhoppet, neste seksjon).
+
+## Porteringer i 16.1.3 {#pending-16-1-3-ports}
+
+Oraklet gikk fra graphviz 16.1.2 til 16.1.3
+([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+Klassifiseringen fra ombaselinjen (`plans/graphviz-16-1-3-rebaseline/classification/`) sporet hvert resultat som endret seg til en årsak: en endring i 16.1.3, en portcommit på main, et utdatert register eller nativ variasjon. To upstream-endringer flytter et korpusresultat. Ingen av dem er en godkjent delta; hver er åpent arbeid på sin issue, sporet fra [#363](https://github.com/knowvah/dot-engine/issues/363).
+
+| issue | upstream-endring | id-er som flyttet seg ved 16.1.3 | motorer |
+|---|---|---|---|
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` og `init_job_pagination` metter (`f9c0849b3`, `9602a6669`) | 2: `2783` og `2784`, conformant → structural-match i `dot`-undersøkelsen. Begge faller ut av alle kjøringer (56 rader) | `dot`; alle motorkjøringer mister dem |
+| [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` og `genPorts` i fdp ordner noder etter `ND_id` (`eb0eda57c`, upstream 2879) | 10 rader på 7 id-er, alle orakel-ikke-deterministiske ved 16.1.2 og deterministiske nå. `1652`, `2108`, `2371` og `2475_2` består; `2475_1` avviker på grunn av løserdrift; på `json` er `share-b124` conformant og `tree-doc-infosrc-plugins` godkjent. Porten ordner allerede etter opprettelse, som 16.1.3 | `fdp` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | metning av vekt i `basic_merge`; tekstoperasjoner i `_background`; escapede omvendte skråstreker i `parseString`; `pack` leser `sortv` som uten fortegn | ingen i korpuskjøringene eller goldens | `dot`; xdot; xdot; `pack` |
+
+Graphviz 16.1.3 legger til sju inndata. De er satt i karantene som `pending-input`
+inntil [#357](https://github.com/knowvah/dot-engine/issues/357) slipper dem inn.
+
 ## Renderhopp i 16.1.2 (venter på #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 beholder hoppet.
 
 Siden graphviz 16.1.2 renderer ikke `dot`-kommandoen når layouten meldte en feil
 (upstream-commit `19b33b581`, `cmd/dot/dot.c:main`): den avslutter med 1 og skriver
@@ -1360,7 +1376,7 @@ Orakelfeilregistrene merker disse fem `native-crash`, fordi klassifisereren ikke
 annen klasse for «hvert forsøk feilet»; nativ avslutter med 1 uten utdata og krasjer ikke.
 
 **Goldens, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` og
-`pt-issue-31-zuduxu` beholder graphviz 16.1.1-referansen sin, fordi 16.1.2
+`pt-issue-31-zuduxu` beholder graphviz 16.1.1-referansen sin, fordi 16.1.2 og 16.1.3
 ikke skriver noen (`test/golden/inputs/PROVENANCE.md`).
 
 ## Sporet lang hale (`dot`-attributter og kanttilfeller) {#tracked-long-tail-dot-attribute-edge-case}

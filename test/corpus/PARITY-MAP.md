@@ -14,17 +14,17 @@ EXACTLY, coords compared exact-after-round — both sides are already
 
 ## Summary
 
-- **Oracle:** dot 16.1.2 · **corpus:** `~/git/graphviz-16.1.2/tests`
-- **Walked (conformant SVG set):** 934
-- **map-conformant (overall, worst-of-both-formats):** 930 (100.0%)
-- **cmapx-conformant:** 930 (100.0%) · **imap-conformant:** 930 (100.0%)
+- **Oracle:** dot 16.1.3 · **corpus:** `~/git/graphviz-16.1.3/tests`
+- **Walked (conformant SVG set):** 943
+- **map-conformant (overall, worst-of-both-formats):** 939 (100.0%)
+- **cmapx-conformant:** 939 (100.0%) · **imap-conformant:** 939 (100.0%)
 - **diverged (tracked, will-fix, either format):** 0 · **accepted (documented, won't-fix):** 0
 - **port-error:** 0 · **timeout:** 0 · **oracle-error:** 4 (excluded from pass %)
-- **href-bearing ids in the surveyed set:** 37 — the substantive
+- **href-bearing ids in the surveyed set:** 38 — the substantive
   coverage (ids whose ORACLE output actually emits ≥1 real href, not an
   empty or tooltip-only map); see the dedicated table below.
 
-## href-bearing ids (37) — the substantive coverage
+## href-bearing ids (38) — the substantive coverage
 
 Every id in the surveyed (conformant-SVG) set whose oracle cmapx/imap
 output contains a real `href` — i.e. actually exercises anchor emission,
@@ -36,6 +36,7 @@ reader does not have to cross-reference `map-parity.json`.
 | [`1425_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1425_1.dot) | `1425_1.dot` | conformant | conformant | conformant |
 | [`1447`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1447.dot) | `1447.dot` | conformant | conformant | conformant |
 | [`1447_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1447_1.dot) | `1447_1.dot` | conformant | conformant | conformant |
+| [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | `1879.dot` | conformant | conformant | conformant |
 | [`2258`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2258.dot) | `2258.dot` | conformant | conformant | conformant |
 | [`2295`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2295.dot) | `2295.dot` | conformant | conformant | conformant |
 | [`2413_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2413_1.dot) | `2413_1.dot` | conformant | conformant | conformant |
@@ -71,13 +72,13 @@ reader does not have to cross-reference `map-parity.json`.
 | [`windows-b106`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/b106.gv) | `windows/b106.gv` | conformant | conformant | conformant |
 | [`windows-b29`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/b29.gv) | `windows/b29.gv` | conformant | conformant | conformant |
 
-## map-conformant (930)
+## map-conformant (939)
 
 Port output is *conformant* with the oracle in BOTH cmapx and imap: every
 area/line matches exactly (shape/href/title/alt/target) with coords equal
 after rounding.
 
-_Conformant ids (930) are omitted for brevity — the full roster is in
+_Conformant ids (939) are omitted for brevity — the full roster is in
 [map-parity.json](map-parity.json)._
 
 ## Tracked diverged (0 format-rows) — worst-first
@@ -122,11 +123,6 @@ Each is referenced in the mission decision journal with its mechanism.
 | `nshare-root_circo` | area[0].coords[0] | 5 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
 | `linux.x86-root_circo` | area[0].coords[1] | 4 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
 | `graphs-b103` | area[0].coords[0] | 92 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
-| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
-| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
-| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
-| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
-| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
 
 ## port-error (0)
 
