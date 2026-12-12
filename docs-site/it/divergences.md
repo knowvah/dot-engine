@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1603,11 +1603,10 @@ differisce da Graphviz nativo. Individuate dalla missione `v2-silent-gaps`
   dal valore di V8, e il ciclo delle forze di fdp lo amplifica a circa 3
   pollici. L'input golden `parallel-cluster-ldbxtried` e le righe del corpus
   `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
-  `tree-doc-infosrc-plugins` e `tree-doc-dotguide-compound` (un `bb` di cluster
-  spostato di 1.6e-14) differiscono solo per questo: con i valori di macOS
-  iniettati coincidono con il nativo. `graphs-b15` e `graphs-b51` raggiungono
-  prima una chiamata del genere, ma su 16.1.2 conservano una differenza estranea
-  alla libm.
+  `graphs-b15`, `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` e
+  `tree-doc-dotguide-compound` (un `bb` di cluster spostato di 1.6e-14)
+  differiscono solo per questo: con i valori di macOS iniettati coincidono con
+  il nativo (graphviz 16.1.3).
 - **Crash nativi che il porting definisce.** Il Graphviz nativo termina con 139 su neato `mode=KK` con `model=mds` e un arco con `len` in quasi ogni esecuzione (1 sopravvissuta su circa 1500; `mds_model` indicizza `GD_dist` con un numero di sequenza a base 1: overflow dell'heap). Il port scarta le celle fuori intervallo e il suo risultato coincide con quella sopravvissuta a 0,01. `circuit_model` indicizza con l'`AGSEQ` a base 1 (`circuit.c:46`), quindi la riga 0 della sua matrice non viene mai scritta e la matrice è singolare su ogni grafo, connesso o no: il `mode=KK` nativo con `model=circuit` non produce mai un layout circuit. Quando il processo sopravvive, stampa `Warning: graph <name> is disconnected. Hence, the circuit model` e ripiega sui cammini minimi; lo stesso difetto legge oltre l'array di puntatori di riga quando l'ultimo nodo creato ha un arco, quindi il nativo di solito termina con 139 (circa 3 esecuzioni su 4 sul grafo di prova). Il port prende sempre il percorso sopravvissuto: l'avviso, poi i cammini minimi, grafo connesso o no. Con `pack=true` il nativo è andato in crash a ogni esecuzione (0 sopravvissute su oltre 3000 per ciascuno di due grafi); per decisione, il port avvisa per componente con un proprio nome (`_neato_cc0`, `_neato_cc1`, ...), usa i cammini minimi e impacchetta. Per quella combinazione non esiste output nativo; il layout coincide con il `model=shortpath` nativo per lo stesso grafo.
 - **L'ordine dei pareggi di VPSC segue l'ordine di creazione, non l'indirizzo dell'heap.** Il `IncVPSC::splitBlocks` nativo scorre un `std::set<Block*>` ordinato per indirizzo dell'heap mentre vi inserisce, e `CmpNodePos` risolve i pareggi di posizione per indirizzo, quindi l'output nativo per `overlap=vpsc|ipsep` e `mode=ipsep` vincolato varia da un'esecuzione all'altra quando le posizioni sono pari (un caso ha dato 21 risultati distinti in 300 esecuzioni). Il port ordina i pareggi per ordine di creazione e visita sempre i nuovi blocchi, quindi il suo output è deterministico. I pareggi degli eventi di sweep seguono libc++: il port contiene un port del suo `std::sort`, quindi l'ordine dei pareggi coincide con quello nativo. Coincide con un'esecuzione nativa campionata nei casi di pareggio verificati. Il caso da 40 nodi (`dir1 n40`), che prima non coincideva con nessuno dei 29 risultati nativi campionati, è spiegato: in 332 esecuzioni native la `libvpsc.a` dell'oracolo ha dato 17 output distinti, mentre una copia nativa che ordina solo `Blocks` per indice di creazione ne ha dato 1 su 332, e il port è uguale a quell'output bit per bit. L'ordine per indirizzo dei blocchi è l'intera differenza per quel caso; l'affermazione è misurata solo su `dir1 n40` (follow-up 110).
 

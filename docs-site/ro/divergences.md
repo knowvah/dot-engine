@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1530,11 +1530,11 @@ diferă de Graphviz nativ. Găsite de misiunea `v2-silent-gaps`
   aranjarea: pe macOS, `cos(-2.3840764867756761)` este la 1 ulp de valoarea din
   V8, iar bucla de forțe a fdp o amplifică la circa 3 inci. Intrarea golden
   `parallel-cluster-ldbxtried` și rândurile din corpus `graphs-ldbxtried`,
-  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
-  `tree-doc-infosrc-plugins` și `tree-doc-dotguide-compound` (un `bb` de cluster
-  deplasat cu 1.6e-14) diferă doar din acest motiv: cu valorile macOS injectate
-  sunt egale cu nativul. `graphs-b15` și `graphs-b51` ajung mai întâi la un
-  asemenea apel, dar păstrează sub 16.1.2 o diferență care nu vine din libm.
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` și
+  `tree-doc-dotguide-compound` (un `bb` de cluster deplasat cu 1.6e-14) diferă
+  doar din acest motiv: cu valorile macOS injectate sunt egale cu nativul
+  (graphviz 16.1.3).
 - **Prăbușiri native pe care portarea le definește.** Graphviz nativ se încheie cu 139 la neato `mode=KK` cu `model=mds` și o muchie cu `len` în aproape fiecare rulare (1 supraviețuitor din aproximativ 1500; `mds_model` indexează `GD_dist` cu un număr de secvență în bază 1: depășire de heap). Portul elimină celulele din afara intervalului, iar rezultatul său coincide cu acel supraviețuitor la 0,01. `circuit_model` indexează cu `AGSEQ` în bază 1 (`circuit.c:46`), deci rândul 0 al matricei sale nu este scris niciodată, iar matricea este singulară pe orice graf, conex sau nu: `mode=KK` nativ cu `model=circuit` nu produce niciodată un aranjament circuit. Când procesul supraviețuiește, afișează `Warning: graph <name> is disconnected. Hence, the circuit model` și revine la drumurile cele mai scurte; aceeași eroare citește dincolo de tabloul de pointeri de rând când ultimul nod creat are o muchie, deci nativul se încheie de obicei cu 139 (aproximativ 3 rulări din 4 pe graful de probă). Portul alege întotdeauna calea supraviețuitoare: avertismentul, apoi drumurile cele mai scurte, graf conex sau nu. Cu `pack=true`, nativul s-a prăbușit la fiecare rulare (0 supraviețuitori din peste 3000 pe fiecare din două grafuri); prin decizie, portul avertizează pe componentă sub un nume propriu (`_neato_cc0`, `_neato_cc1`, ...), folosește drumurile cele mai scurte și împachetează. Nu există ieșire nativă pentru această combinație; aranjamentul este egal cu `model=shortpath` nativ pentru același graf.
 - **Ordinea egalităților din VPSC urmează ordinea creării, nu adresa de heap.** `IncVPSC::splitBlocks` nativ parcurge un `std::set<Block*>` ordonat după adresa de heap în timp ce inserează în el, iar `CmpNodePos` departajează egalitățile de poziție după adresă, deci ieșirea nativă pentru `overlap=vpsc|ipsep` și `mode=ipsep` constrâns variază de la o rulare la alta când pozițiile sunt egale (un caz a dat 21 de rezultate distincte în 300 de rulări). Portul ordonează egalitățile după ordinea creării și vizitează mereu blocurile noi, deci ieșirea sa este deterministă. Egalitățile evenimentelor de baleiaj urmează libc++: portul conține un port al `std::sort`-ului său, deci ordinea egalităților coincide cu cea nativă. Este egală cu o rulare nativă eșantionată în cazurile de egalitate verificate. Cazul cu 40 de noduri (`dir1 n40`), care înainte nu coincidea cu niciunul din 29 de rezultate native eșantionate, este explicat: în 332 de rulări native, `libvpsc.a` al oracolului a dat 17 ieșiri distincte, în timp ce o copie nativă care ordonează doar `Blocks` după indexul de creare a dat 1 în 332, iar portul îi este egal bit cu bit. Ordinea adreselor blocurilor este întreaga diferență în acel caz; afirmația este măsurată doar pe `dir1 n40` (urmărire 110).
 

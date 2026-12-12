@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1524,11 +1524,10 @@ líši sa od natívneho Graphviz. Nájdené misiou `v2-silent-gaps`
   macOS je `cos(-2.3840764867756761)` 1 ulp od hodnoty V8 a silová slučka fdp to
   zosilní asi na 3 palce. Golden vstup `parallel-cluster-ldbxtried` a riadky
   korpusu `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
-  `share-ldbxtried`, `tree-doc-infosrc-plugins` a `tree-doc-dotguide-compound`
-  (jeden `bb` klastra posunutý o 1.6e-14) sa líšia len z tohto dôvodu: s
-  dosadenými hodnotami z macOS sa rovnajú natívnemu. `graphs-b15` a `graphs-b51`
-  narazia na také volanie najskôr, ale pod 16.1.2 im zostáva rozdiel, ktorý
-  nepochádza z libm.
+  `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,
+  `tree-doc-infosrc-plugins` a `tree-doc-dotguide-compound` (jeden `bb` klastra
+  posunutý o 1.6e-14) sa líšia len z tohto dôvodu: s dosadenými hodnotami z
+  macOS sa rovnajú natívnemu (graphviz 16.1.3).
 - **Natívne pády, ktoré port definuje.** Natívny Graphviz končí s kódom 139 pri neato `mode=KK` s `model=mds` a hranou s `len` takmer pri každom spustení (1 prežívajúci z približne 1500; `mds_model` indexuje `GD_dist` poradovým číslom od 1: pretečenie haldy). Port zahadzuje bunky mimo rozsahu a jeho výsledok sa s týmto prežívajúcim zhoduje s toleranciou 0,01. `circuit_model` indexuje podľa `AGSEQ` od 1 (`circuit.c:46`), takže riadok 0 jeho matice sa nikdy nezapíše a matica je singulárna pri každom grafe, súvislom aj nesúvislom: natívny `mode=KK` s `model=circuit` nikdy nevytvorí rozloženie circuit. Ak proces prežije, vypíše `Warning: graph <name> is disconnected. Hence, the circuit model` a vráti sa k najkratším cestám; tá istá chyba číta za poľom ukazovateľov riadkov, keď má naposledy vytvorený uzol hranu, takže natívny program zvyčajne končí s kódom 139 (asi 3 spustenia zo 4 na skúšobnom grafe). Port vždy volí cestu, ktorá prežije: varovanie, potom najkratšie cesty, pri súvislom aj nesúvislom grafe. S `pack=true` natívny program spadol pri každom spustení (0 prežívajúcich z viac ako 3000 na každom z dvoch grafov); podľa rozhodnutia port varuje pre každú komponentu pod vlastným menom (`_neato_cc0`, `_neato_cc1`, ...), použije najkratšie cesty a zbalí ich. Pre túto kombináciu neexistuje natívny výstup; rozloženie sa rovná natívnemu `model=shortpath` pre ten istý graf.
 - **Poradie zhôd vo VPSC sleduje poradie vzniku, nie adresu na halde.** Natívny `IncVPSC::splitBlocks` prechádza `std::set<Block*>` zoradenú podľa adresy na halde a zároveň do nej vkladá, a `CmpNodePos` rozhoduje zhody pozícií podľa adresy, takže natívny výstup pre `overlap=vpsc|ipsep` a viazaný `mode=ipsep` sa pri zhode pozícií medzi spusteniami líši (jeden prípad dal 21 rôznych výsledkov v 300 spusteniach). Port zoraďuje zhody podľa poradia vzniku a vždy navštívi nové bloky, takže jeho výstup je deterministický. Zhody udalostí zametacej priamky sledujú libc++: port obsahuje port jeho `std::sort`, takže poradie zhôd zodpovedá natívnemu. V skúmaných prípadoch zhôd sa rovná vzorkovanému natívnemu behu. Prípad so 40 uzlami (`dir1 n40`), ktorý sa predtým nezhodoval so žiadnym z 29 vzorkovaných natívnych výsledkov, je vysvetlený: v 332 natívnych behoch dala `libvpsc.a` orákula 17 rôznych výstupov, zatiaľ čo natívna kópia zoraďujúca iba `Blocks` podľa indexu vzniku dala 1 v 332 a port sa jej rovná bit po bite. Poradie adries blokov je v tom prípade celým rozdielom; tvrdenie je zmerané iba na `dir1 n40` (následná položka 110).
 

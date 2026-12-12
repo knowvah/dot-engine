@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1550,12 +1550,11 @@ weicht vom nativen Graphviz ab. Gefunden von der Mission `v2-silent-gaps`
   `cos(-2.3840764867756761)` 1 ulp neben dem Wert von V8, und die Kraftschleife
   von fdp verstärkt das auf etwa 3 Zoll. Die Golden-Eingabe
   `parallel-cluster-ldbxtried` sowie die Korpuszeilen `graphs-ldbxtried`,
-  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
-  `tree-doc-infosrc-plugins` und `tree-doc-dotguide-compound` (ein Cluster-`bb`
-  um 1.6e-14 verschoben) weichen allein deshalb ab: mit den eingespeisten
-  macOS-Werten stimmen sie mit dem nativen Build überein. `graphs-b15` und
-  `graphs-b51` erreichen zuerst einen solchen Aufruf, behalten unter 16.1.2 aber
-  eine Abweichung, die nicht von der libm stammt.
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` und
+  `tree-doc-dotguide-compound` (ein Cluster-`bb` um 1.6e-14 verschoben) weichen
+  allein deshalb ab: mit den eingespeisten macOS-Werten stimmen sie mit dem
+  nativen Build überein (graphviz 16.1.3).
 - **Native Abstürze, die die Portierung definiert.** Das native Graphviz beendet sich bei neato `mode=KK` mit `model=mds` und einer Kante mit `len` in nahezu jedem Lauf mit 139 (1 Überlebender bei etwa 1500 Läufen; `mds_model` indiziert `GD_dist` mit einer 1-basierten Sequenznummer: Heap-Überlauf). Die Portierung verwirft Zellen außerhalb des Bereichs, und ihr Ergebnis stimmt mit diesem Überlebenden auf 0,01 überein. `circuit_model` indiziert mit der 1-basierten `AGSEQ` (`circuit.c:46`); Zeile 0 seiner Matrix wird daher nie beschrieben, und die Matrix ist bei jedem Graphen singulär, ob zusammenhängend oder nicht: Das native `mode=KK` mit `model=circuit` erzeugt nie ein Circuit-Layout. Überlebt der Prozess, gibt er `Warning: graph <name> is disconnected. Hence, the circuit model` aus und fällt auf kürzeste Wege zurück; derselbe Fehler liest hinter das Zeilenzeiger-Array, wenn der zuletzt angelegte Knoten eine Kante hat, sodass das native Programm meist mit 139 endet (etwa 3 von 4 Läufen beim Testgraphen). Die Portierung nimmt immer den überlebenden Pfad: die Warnung, dann kürzeste Wege, ob zusammenhängend oder nicht. Mit `pack=true` stürzte das native Programm in jedem Lauf ab (0 Überlebende bei über 3000 Läufen auf jedem von zwei Graphen); per Entscheidung warnt die Portierung je Komponente unter einem eigenen Namen (`_neato_cc0`, `_neato_cc1`, ...), nutzt kürzeste Wege und packt. Für diese Kombination gibt es keine native Ausgabe; das Layout entspricht dem nativen `model=shortpath` für denselben Graphen.
 - **VPSC-Gleichstände folgen der Erzeugungsreihenfolge, nicht der Heap-Adresse.** Das native `IncVPSC::splitBlocks` durchläuft ein nach Heap-Adresse geordnetes `std::set<Block*>`, während es darin einfügt, und `CmpNodePos` entscheidet Positionsgleichstände nach der Adresse; die native Ausgabe für `overlap=vpsc|ipsep` und beschränktes `mode=ipsep` schwankt daher bei gleichen Positionen von Lauf zu Lauf (ein Fall ergab 21 verschiedene Ergebnisse in 300 Läufen). Die Portierung ordnet Gleichstände nach Erzeugungsreihenfolge und besucht neue Blöcke immer, ihre Ausgabe ist also deterministisch. Gleichstände bei Sweep-Ereignissen folgen libc++: Die Portierung enthält eine Portierung von dessen `std::sort`, sodass die Gleichstandsreihenfolge der nativen entspricht. Sie entspricht in den geprüften Gleichstandsfällen einem gesampelten nativen Lauf. Der Fall mit 40 Knoten (`dir1 n40`), der früher keinem von 29 gesampelten nativen Ergebnissen entsprach, ist erklärt: In 332 nativen Läufen lieferte die `libvpsc.a` des Orakels 17 verschiedene Ausgaben, während eine native Kopie, die nur `Blocks` nach Erzeugungsindex ordnet, in 332 Läufen 1 Ausgabe lieferte; die Portierung ist bitgenau gleich dazu. Die Adressreihenfolge der Blöcke ist in diesem Fall der gesamte Unterschied; die Aussage ist nur an `dir1 n40` gemessen (Folgepunkt 110).
 

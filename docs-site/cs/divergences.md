@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1456,11 +1456,11 @@ liší se od nativního Graphviz. Nalezeno misí `v2-silent-gaps`
   ve V8 tam stále posouvá rozvržení: v macOS je `cos(-2.3840764867756761)` 1 ulp
   od hodnoty V8 a silová smyčka fdp to zesílí asi na 3 palce. Golden vstup
   `parallel-cluster-ldbxtried` a řádky korpusu `graphs-ldbxtried`,
-  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
-  `tree-doc-infosrc-plugins` a `tree-doc-dotguide-compound` (jeden `bb` clusteru
-  posunutý o 1.6e-14) se liší jen z tohoto důvodu: s dosazenými hodnotami z
-  macOS se rovnají nativnímu. `graphs-b15` a `graphs-b51` na takové volání
-  narazí nejdřív, ale pod 16.1.2 jim zůstává rozdíl, který nepochází z libm.
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` a
+  `tree-doc-dotguide-compound` (jeden `bb` clusteru posunutý o 1.6e-14) se liší
+  jen z tohoto důvodu: s dosazenými hodnotami z macOS se rovnají nativnímu
+  (graphviz 16.1.3).
 - **Nativní pády, které portace definuje.** Nativní Graphviz končí s kódem 139 u neato `mode=KK` s `model=mds` a hranou `len` téměř při každém spuštění (1 přeživší z asi 1500; `mds_model` indexuje `GD_dist` jednobázovým pořadovým číslem: přetečení haldy). Portace zahazuje buňky mimo rozsah a její výsledek se s tímto přeživším shoduje v toleranci 0,01. `circuit_model` indexuje jednobázovým `AGSEQ` (`circuit.c:46`), takže řádek 0 jeho matice se nikdy nezapíše a matice je singulární u každého grafu, souvislého i nesouvislého: nativní `mode=KK` s `model=circuit` nikdy nevytvoří rozložení circuit. Když proces přežije, vypíše `Warning: graph <name> is disconnected. Hence, the circuit model` a vrátí se k nejkratším cestám; táž chyba čte za polem ukazatelů řádků, když má naposledy vytvořený uzel hranu, takže nativní program obvykle končí s kódem 139 (asi 3 spuštění ze 4 na zkušebním grafu). Portace vždy volí cestu, která přežije: varování, pak nejkratší cesty, u souvislého i nesouvislého grafu. S `pack=true` nativní program spadl při každém spuštění (0 přeživších z více než 3000 na každém ze dvou grafů); portace se podle rozhodnutí varuje pro každou komponentu pod vlastním jménem (`_neato_cc0`, `_neato_cc1`, ...), použije nejkratší cesty a komponenty sbalí. Pro tuto kombinaci neexistuje nativní výstup; rozložení se rovná nativnímu `model=shortpath` pro tentýž graf.
 - **Pořadí shod ve VPSC podle pořadí vzniku, ne podle adresy na haldě.** Nativní `IncVPSC::splitBlocks` prochází `std::set<Block*>` seřazenou podle adresy na haldě a zároveň do ní vkládá, a `CmpNodePos` rozhoduje shody pozic podle adresy, takže nativní výstup pro `overlap=vpsc|ipsep` a vázaný `mode=ipsep` se při shodě pozic mezi spuštěními liší (jeden případ dal 21 různých výsledků ve 300 spuštěních). Portace řadí shody podle pořadí vzniku a vždy navštíví nové bloky, takže její výstup je deterministický. Pořadí shod u událostí zametací přímky se řídí libc++: portace obsahuje portaci jeho `std::sort`, takže pořadí shod odpovídá nativnímu. Shoduje se s vzorkovaným nativním během u zkoumaných případů shod. Případ se 40 uzly (`dir1 n40`), který se dříve neshodoval s žádným z 29 vzorkovaných nativních výsledků, je vysvětlen: ve 332 nativních během dala `libvpsc.a` orákula 17 různých výstupů, zatímco nativní kopie řadící pouze `Blocks` podle pořadí vzniku dala 1 výstup ve 332 během a portace se mu rovná bit po bitu. Pořadí adres bloků je celým rozdílem v tomto případě; tvrzení je změřeno pouze na `dir1 n40` (následná položka 110).
 

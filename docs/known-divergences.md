@@ -1757,11 +1757,10 @@ differs from native Graphviz. Found by the `v2-silent-gaps` mission
   `cos(-2.3840764867756761)` is 1 ulp from V8's, and fdp's force loop
   amplifies that to about 3 in. The golden `parallel-cluster-ldbxtried`, the
   corpus rows `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
-  `share-ldbxtried`, `tree-doc-infosrc-plugins` and
-  `tree-doc-dotguide-compound` (one cluster `bb` off by 1.6e-14) differ for
-  that reason alone: with macOS's values injected they equal native.
-  `graphs-b15` and `graphs-b51` reach such a call first but keep a non-libm
-  difference on 16.1.2.
+  `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,
+  `tree-doc-infosrc-plugins` and `tree-doc-dotguide-compound` (one cluster `bb`
+  off by 1.6e-14) differ for that reason alone: with macOS's values injected
+  they equal native (graphviz 16.1.3).
 - **Native crashes the port defines.** Native Graphviz exits 139 on neato
   `mode=KK` with `model=mds` and an edge `len` in nearly every run (1 survivor
   in about 1500; `mds_model` indexes `GD_dist` by a 1-based sequence number:

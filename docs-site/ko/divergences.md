@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1313,10 +1313,10 @@ graphviz 16.1.1도 1로 끝났지만 레이아웃이 반쯤 된 문서는 썼습
   macOS libm과 V8의 `Math.cos`/`Math.sin` 사이의 1 ulp 차이는 여전히 레이아웃을 움직입니다. macOS의
   `cos(-2.3840764867756761)`는 V8의 값과 1 ulp 다르고, fdp의 힘 루프가 이를 약 3인치로 증폭합니다. 골든
   입력 `parallel-cluster-ldbxtried`와 코퍼스 행 `graphs-ldbxtried`,
-  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
-  `tree-doc-infosrc-plugins`, `tree-doc-dotguide-compound`(클러스터 하나의 `bb`가
-  1.6e-14 어긋남)는 오직 이 이유로 다릅니다. macOS의 값을 주입하면 네이티브와 같아집니다. `graphs-b15`와
-  `graphs-b51`은 먼저 그런 호출에 도달하지만, 16.1.2에서는 libm에서 비롯되지 않은 차이가 남습니다.
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins`,
+  `tree-doc-dotguide-compound`(클러스터 하나의 `bb`가 1.6e-14 어긋남)는 오직 이 이유로 다릅니다.
+  macOS의 값을 주입하면 네이티브와 같아집니다 (graphviz 16.1.3).
 - **포팅이 정의하는 네이티브 크래시.** 네이티브 Graphviz는 `mode=KK`에 `model=mds`이고 간선에 `len`이 있는 neato에서 거의 매 실행마다 종료 코드 139로 종료됩니다(약 1500회 중 1회만 생존. `mds_model`이 `GD_dist`를 1부터 시작하는 순번으로 인덱싱하기 때문: 힙 오버플로). 포트는 범위를 벗어난 셀을 버리며, 그 결과는 생존한 실행과 0.01 허용 오차로 일치합니다. `circuit_model`은 1부터 시작하는 `AGSEQ`로 인덱싱하므로(`circuit.c:46`) 행렬의 0번 행은 기록되지 않으며, 행렬은 연결 여부와 관계없이 모든 그래프에서 특이 행렬이 됩니다. 따라서 네이티브 `mode=KK`와 `model=circuit`은 circuit 레이아웃을 한 번도 만들어 내지 못합니다. 프로세스가 생존하면 `Warning: graph <name> is disconnected. Hence, the circuit model`를 출력하고 최단 경로로 되돌아갑니다. 같은 버그는 마지막에 생성된 노드에 간선이 있을 때 행 포인터 배열 너머를 읽으므로 네이티브는 보통 139로 종료합니다(테스트 그래프에서 4회 중 약 3회). 포트는 항상 생존 경로를 따릅니다. 즉 연결 여부와 관계없이 경고를 출력한 뒤 최단 경로를 사용합니다. `pack=true`에서는 네이티브가 매 실행마다 충돌했습니다(두 그래프 각각에서 3000회 이상 중 생존 0). 결정에 따라 포트는 컴포넌트별로 자체 이름(`_neato_cc0`, `_neato_cc1`, ...)으로 경고하고, 최단 경로를 사용하며 패킹합니다. 이 조합에는 네이티브 출력이 없으며, 레이아웃은 같은 그래프에 대한 네이티브 `model=shortpath`와 같습니다.
 - **VPSC 동순위는 힙 주소가 아니라 생성 순서를 따른다.** 네이티브 `IncVPSC::splitBlocks`는 힙 주소 순으로 정렬된 `std::set<Block*>`에 삽입하면서 그것을 순회하고, `CmpNodePos`는 위치 동순위를 주소로 결정합니다. 그래서 `overlap=vpsc|ipsep`와 제약이 있는 `mode=ipsep`의 네이티브 출력은 위치가 같을 때 실행마다 달라집니다(한 경우는 300회 실행에서 서로 다른 결과 21개). 포트는 동순위를 생성 순서로 정렬하고 새 블록을 항상 방문하므로 출력이 결정적입니다. 스윕 이벤트의 동순위는 libc++를 따릅니다. 포트는 그 `std::sort`의 포트를 포함하므로 동순위 순서가 네이티브와 일치합니다. 확인한 동순위 사례에서는 샘플링한 네이티브 실행 중 하나와 일치합니다. 이전에는 샘플링한 네이티브 결과 29개 중 어느 것과도 일치하지 않았던 40개 노드 사례(`dir1 n40`)는 원인이 밝혀졌습니다. 네이티브 332회 실행에서 오라클의 `libvpsc.a`는 서로 다른 출력 17개를 냈지만, `Blocks`만 생성 인덱스 순으로 정렬한 네이티브 복사본은 332회 중 1개의 출력을 냈고, 포트는 그것과 비트 단위로 일치합니다. 이 사례에서는 블록 주소 순서가 차이의 전부입니다. 이 주장은 `dir1 n40`에서만 측정한 것입니다(후속 작업 110).
 

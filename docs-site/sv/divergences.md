@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1526,11 +1526,10 @@ skiljer sig från inbyggd Graphviz. Funna av uppdraget `v2-silent-gaps`
   `cos(-2.3840764867756761)` 1 ulp från V8:s värde, och fdp:s kraftslinga
   förstärker det till omkring 3 tum. Golden-indatat `parallel-cluster-ldbxtried`
   och korpusraderna `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
-  `share-ldbxtried`, `tree-doc-infosrc-plugins` och `tree-doc-dotguide-compound`
-  (en kluster-`bb` förskjuten 1.6e-14) skiljer sig enbart av det skälet: med
-  macOS värden injicerade är de lika med inbyggd. `graphs-b15` och `graphs-b51`
-  når först ett sådant anrop men behåller under 16.1.2 en skillnad som inte
-  kommer från libm.
+  `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,
+  `tree-doc-infosrc-plugins` och `tree-doc-dotguide-compound` (en kluster-`bb`
+  förskjuten 1.6e-14) skiljer sig enbart av det skälet: med macOS värden
+  injicerade är de lika med inbyggd (graphviz 16.1.3).
 - **Inbyggda krascher som porteringen definierar.** Native Graphviz avslutas med 139 vid neato `mode=KK` med `model=mds` och en kant med `len` i nästan varje körning (1 överlevande av cirka 1500; `mds_model` indexerar `GD_dist` med ett 1-baserat sekvensnummer: heap-överskridning). Porten släpper celler utanför intervallet, och dess resultat stämmer med den överlevande inom 0,01. `circuit_model` indexerar med det 1-baserade `AGSEQ` (`circuit.c:46`), så rad 0 i dess matris skrivs aldrig och matrisen är singulär för varje graf, sammanhängande eller inte: native `mode=KK` med `model=circuit` ger aldrig en circuit-layout. När processen överlever skriver den ut `Warning: graph <name> is disconnected. Hence, the circuit model` och faller tillbaka på kortaste vägar; samma fel läser förbi radpekararrayen när den senast skapade noden har en kant, så native avslutas oftast med 139 (cirka 3 körningar av 4 på provgrafen). Porten tar alltid den överlevande vägen: varningen och sedan kortaste vägar, sammanhängande graf eller inte. Med `pack=true` kraschade native vid varje körning (0 överlevande av över 3000 på var och en av två grafer); enligt beslut varnar porten per komponent under eget namn (`_neato_cc0`, `_neato_cc1`, ...), använder kortaste vägar och packar. Det finns ingen native utdata för den kombinationen; layouten motsvarar natives `model=shortpath` för samma graf.
 - **VPSC-lika följer skapandeordning, inte heap-adress.** Native `IncVPSC::splitBlocks` går igenom en `std::set<Block*>` ordnad efter heap-adress medan den infogar i den, och `CmpNodePos` avgör lika positioner efter adress, så native utdata för `overlap=vpsc|ipsep` och begränsad `mode=ipsep` varierar från körning till körning vid lika positioner (ett fall gav 21 olika resultat på 300 körningar). Porten ordnar lika positioner efter skapandeordning och besöker alltid nya block, så dess utdata är deterministisk. Lika händelser i svepet följer libc++: porten innehåller en port av dess `std::sort`, så ordningen vid lika motsvarar native. Den motsvarar en provtagen native körning i de kontrollerade fallen med lika positioner. Fallet med 40 noder (`dir1 n40`), som tidigare inte matchade något av 29 provtagna native resultat, är förklarat: i 332 native körningar gav orakelets `libvpsc.a` 17 olika utdata, medan en native kopia som bara ordnar `Blocks` efter skapandeindex gav 1 på 332, och porten är bit för bit lika med den. Blockens adressordning är hela skillnaden i det fallet; påståendet är bara uppmätt på `dir1 n40` (uppföljning 110).
 

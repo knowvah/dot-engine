@@ -1,5 +1,5 @@
 ---
-sourceHash: 9914770c1b7db4b6d82b3d26192d3469b558852553937f154b9628aa91353c17
+sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1480,12 +1480,11 @@ różni się od natywnego Graphviz. Znalezione przez misję `v2-silent-gaps`
   przesuwa tam układ: w macOS `cos(-2.3840764867756761)` jest o 1 ulp od
   wartości V8, a pętla sił fdp wzmacnia to do około 3 cali. Wejście golden
   `parallel-cluster-ldbxtried` oraz wiersze korpusu `graphs-ldbxtried`,
-  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
-  `tree-doc-infosrc-plugins` i `tree-doc-dotguide-compound` (jeden `bb` klastra
-  przesunięty o 1.6e-14) różnią się wyłącznie z tego powodu: po wstrzyknięciu
-  wartości z macOS są równe natywnemu. `graphs-b15` i `graphs-b51` najpierw
-  trafiają na takie wywołanie, ale pod 16.1.2 zachowują różnicę niepochodzącą z
-  libm.
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` i
+  `tree-doc-dotguide-compound` (jeden `bb` klastra przesunięty o 1.6e-14) różnią
+  się wyłącznie z tego powodu: po wstrzyknięciu wartości z macOS są równe
+  natywnemu (graphviz 16.1.3).
 - **Awarie natywne, które port definiuje.** Natywny Graphviz kończy działanie kodem 139 w neato `mode=KK` z `model=mds` i krawędzią z `len` w niemal każdym uruchomieniu (1 ocalały na około 1500; `mds_model` indeksuje `GD_dist` numerem sekwencyjnym liczonym od 1: przepełnienie sterty). Port odrzuca komórki spoza zakresu, a jego wynik zgadza się z tym ocalałym z dokładnością 0,01. `circuit_model` indeksuje `AGSEQ` liczonym od 1 (`circuit.c:46`), więc wiersz 0 jego macierzy nigdy nie jest zapisywany, a macierz jest osobliwa dla każdego grafu, spójnego i niespójnego: natywny `mode=KK` z `model=circuit` nigdy nie tworzy układu circuit. Gdy proces przeżyje, wypisuje `Warning: graph <name> is disconnected. Hence, the circuit model` i wraca do najkrótszych ścieżek; ten sam błąd czyta poza tablicą wskaźników wierszy, gdy ostatnio utworzony węzeł ma krawędź, więc natywny program zwykle kończy się kodem 139 (około 3 uruchomień na 4 na grafie próbnym). Port zawsze wybiera ścieżkę ocalałego: ostrzeżenie, potem najkrótsze ścieżki, dla grafu spójnego i niespójnego. Z `pack=true` natywny program zawiesił się w każdym uruchomieniu (0 ocalałych na ponad 3000 dla każdego z dwóch grafów); decyzją port ostrzega dla każdej składowej pod własną nazwą (`_neato_cc0`, `_neato_cc1`, ...), używa najkrótszych ścieżek i pakuje. Dla tej kombinacji nie ma natywnego wyniku; układ jest równy natywnemu `model=shortpath` dla tego samego grafu.
 - **Kolejność remisów w VPSC wynika z kolejności utworzenia, nie z adresu sterty.** Natywny `IncVPSC::splitBlocks` przegląda `std::set<Block*>` uporządkowany według adresu sterty, wstawiając do niego elementy, a `CmpNodePos` rozstrzyga remisy pozycji adresem, więc natywny wynik dla `overlap=vpsc|ipsep` i ograniczonego `mode=ipsep` zmienia się między uruchomieniami przy równych pozycjach (jeden przypadek dał 21 różnych wyników w 300 uruchomieniach). Port porządkuje remisy według kolejności utworzenia i zawsze odwiedza nowe bloki, więc jego wynik jest deterministyczny. Remisy zdarzeń przemiatania wynikają z libc++: port zawiera port jego `std::sort`, więc kolejność remisów jest zgodna z natywną. W sprawdzonych przypadkach remisów jest równy próbkowanemu uruchomieniu natywnemu. Przypadek z 40 węzłami (`dir1 n40`), który wcześniej nie zgadzał się z żadnym z 29 próbkowanych wyników natywnych, został wyjaśniony: w 332 uruchomieniach natywnych `libvpsc.a` wyroczni dała 17 różnych wyników, a natywna kopia porządkująca tylko `Blocks` według indeksu utworzenia dała 1 w 332, i port jest z nią równy co do bitu. Kolejność adresów bloków to cała różnica w tym przypadku; twierdzenie jest zmierzone tylko na `dir1 n40` (zadanie następcze 110).
 
