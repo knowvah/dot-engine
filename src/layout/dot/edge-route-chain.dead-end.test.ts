@@ -2,16 +2,15 @@
 
 /**
  * A chain that ends at a virtual node with no out edge (graphviz 16.1.1,
- * upstream issue 2765). `concentrate` can leave an edge's `ED_to_virt` chain
- * ending at a vnode it orphaned: no in edge, no out edge, outside its rank's
- * `v[0..n)`. 16.1.0 read `ND_out(hn).list[0]` there and crashed. 16.1.1's
- * `make_regular_edge` routes to that node, `recover_slack` resizes it and
- * stops, and the edge gets no spline (upstream 4f9ef1d9e, a79e42588,
+ * upstream issue 2765). 16.1.0 read `ND_out(hn).list[0]` there and crashed.
+ * 16.1.1's `make_regular_edge` routes to that node, `recover_slack` resizes it
+ * and stops, and the edge gets no spline (upstream 4f9ef1d9e, a79e42588,
  * f3da7c569).
  *
- * The orphan's values are native 16.1.1's, printed at `%.17g` from an
- * instrumented `dotsplines.c` at the `recover_slack` exit (issue #161,
- * `plans/issue-161-no-out-edge-guards/harness/dead-end-values.txt`).
+ * Until graphviz!5212 `concentrate` left such a chain on corpus 2765: it
+ * orphaned the first vnode of a repeated cluster edge's chain. That edge is now
+ * IGNORED (issue #378), and no known input reaches the guards. C keeps them, so
+ * they are tested here on chains cut by hand after position.
  *
  * @see lib/dotgen/dotsplines.c:make_regular_edge, recover_slack
  * @see https://gitlab.com/graphviz/graphviz/-/issues/2765
@@ -26,8 +25,10 @@ import type { Edge } from '../../model/edge.js';
 import type { Box } from '../../model/geom.js';
 import type { Path } from '../../common/types.js';
 import { makePort } from '../../model/edgeInfo.js';
-import { layoutToPosition } from '../../../test/helpers/dot-position.js';
-import { NORMAL, VIRTUAL } from './fastgr.js';
+import { cutChainAfter, layoutToPosition, SRC_LONG_EDGE } from '../../../test/helpers/dot-position.js';
+import { VIRTUAL } from './fastgr.js';
+import { IGNORED } from './rank.js';
+import { dotSplines } from './splines.js';
 import { recoverSlack, routeEntryRun, routeMultiRankEdgeFaithful } from './edge-route-chain.js';
 
 // ---------------------------------------------------------------------------
@@ -89,7 +90,7 @@ describe('recover_slack stops at a vnode with no out edge (16.1.1)', () => {
 });
 
 // ---------------------------------------------------------------------------
-// make_regular_edge's dead-end close, on corpus 2765
+// Corpus 2765 leaves no dead end since graphviz!5212
 // ---------------------------------------------------------------------------
 
 /** Verbatim copy of graphviz tests/2765.dot. */
@@ -99,67 +100,64 @@ const SRC_2765 = 'digraph{concentrate=true;node[shape=record]{0[0=""]}[0=""][0="
   + 'Ho0er0tra0eTo0top:0->Ho0erTo0light:0Ho0er0tra0eTo0top:Target->Ho0er0est:0'
   + 'Ho0erTo0light->Ho0er0est}\n';
 
-/** Native 16.1.1's orphan after `recover_slack` (`P161RS b`, %.17g). */
-const NATIVE_ORPHAN = { x: 5.3425925925925908, lw: 3.3425925925925908, rw: 3.3425925925925908 };
-/** The orphan as position leaves it, before any route reaches it. */
-const POSITIONED_ORPHAN = { x: 2, lw: 19, rw: 19 };
-/** Digits for toBeCloseTo: |delta| < 5e-10. */
-const DIGITS = 9;
-
-/** The last fast edge an edge's `to_virt` redirects lead to. */
-function virtTip(e: Edge): Edge | undefined {
+/** The node at which an edge's chain of fast edges stops. */
+function chainTip(e: Edge): Node | undefined {
   let cur = e.info.to_virt;
-  while (cur?.info.to_virt !== undefined) cur = cur.info.to_virt;
-  return cur;
+  let tip: Node | undefined;
+  while (cur !== undefined) {
+    while (cur.info.to_virt !== undefined) cur = cur.info.to_virt;
+    tip = cur.head;
+    cur = tip.info.node_type === VIRTUAL ? tip.info.out?.list[0] : undefined;
+  }
+  return tip;
 }
 
-/**
- * The two `:Target` edges, in input order. The first owns the virtual chain;
- * class2 merged the second into it (`merge_chain`) and put it in `ND_other`.
- * Concentrate then cut the chain's first vnode out of the fast graph, so
- * `dot_splines_` collects only the second, and `make_regular_edge` takes the
- * hackflag branch for it. Nothing ever routes the first.
- * @see lib/dotgen/class2.c:class2 (merge_chain, other_edge)
- */
-function targetEdges(g: Graph): Edge[] {
-  return g.edges.filter(e => e.attrs.get('tailport') === 'Target');
-}
-
-/** True for a chain vnode with no out edge. */
-function isOrphan(n: Node): boolean {
-  return (n.info.node_type ?? NORMAL) === VIRTUAL && (n.info.out?.size ?? 0) === 0;
-}
-
-describe('corpus 2765: a chain that ends at a vnode with no out edge', () => {
-  it('position leaves the two Target edges on a chain to one orphan vnode', () => {
+describe('corpus 2765: concentrate leaves no chain at a vnode with no out edge', () => {
+  it('each chain reaches its head, and the repeated Target edge is IGNORED', () => {
     const g = layoutToPosition(SRC_2765);
-    const dead = g.edges.filter(e => isOrphan(virtTip(e)!.head));
-    expect(dead).toEqual(targetEdges(g));
-    expect(dead.map(e => `${e.tail.name}->${e.head.name}`)).toEqual([
-      'Ho0er0tra0eTo0top->Ho0er0est', 'Ho0er0tra0eTo0top->Ho0er0est',
-    ]);
-    const orphan = virtTip(dead[0])!.head;
-    expect(virtTip(dead[1])!.head).toBe(orphan);
-    expect(dead[1].info.to_virt!.info.to_orig).toBe(dead[0]);
-    expect(orphan.info.in?.size ?? 0).toBe(0);
-    expect(geometry(orphan)).toEqual(POSITIONED_ORPHAN);
+    const ignored = g.edges.filter(e => e.info.edge_type === IGNORED);
+    const targets = g.edges.filter(e => e.attrs.get('tailport') === 'Target');
+    expect(targets).toHaveLength(2);
+    expect(ignored).toEqual([targets[1]]);
+    expect(targets[1]!.info.to_virt).toBeUndefined();
+    const routed = g.edges.filter(e => !ignored.includes(e));
+    expect(routed.map(e => chainTip(e)?.name)).toEqual(routed.map(e => e.head.name));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// make_regular_edge's dead-end close, on a chain cut by hand
+// ---------------------------------------------------------------------------
+
+/** A plain chain vnode as position leaves it. */
+const POSITIONED_WIDTH = { lw: 10, rw: 10 };
+/** The route of SRC_LONG_EDGE is a vertical line, so its boxes have no width. */
+const ON_THE_LINE = { x: 0, lw: 0, rw: 0 };
+
+describe('a forward edge whose chain ends at a vnode with no out edge', () => {
+  /** SRC_LONG_EDGE after position, its chain `a -> v1 -> v2 -> z` cut after v1. */
+  function cutForward(): { g: Graph; e: Edge; v1: Node; v2: Node } {
+    const g = layoutToPosition(SRC_LONG_EDGE);
+    const e = g.edges[0]!;
+    const v1 = e.info.to_virt!.head;
+    const v2 = v1.info.out!.list[0]!.head;
+    expect([v1, v2].map(geometry)).toEqual(Array(2).fill({ x: 0, ...POSITIONED_WIDTH }));
+    cutChainAfter(v1);
+    return { g, e, v1, v2 };
+  }
+
+  it('is routed to the dead end and lost; only the vnode at the cut is resized', () => {
+    const { g, e, v1, v2 } = cutForward();
+    expect(routeMultiRankEdgeFaithful(g, e)).toBe('lost');
+    expect(geometry(v1)).toEqual(ON_THE_LINE);
+    expect(geometry(v2)).toEqual({ x: 0, ...POSITIONED_WIDTH });
   });
 
-  it('routing the merged edge reaches the dead end and drops it as lost', () => {
-    const g = layoutToPosition(SRC_2765);
-    expect(routeMultiRankEdgeFaithful(g, targetEdges(g)[1])).toBe('lost');
-  });
-
-  it('the splines pass resizes the orphan to native\'s values and draws neither edge', () => {
-    const g = parse(SRC_2765);
-    render(g, 'plain', { engine: 'dot' });
-    const dead = targetEdges(g);
-    expect(dead).toHaveLength(2);
-    const orphan = virtTip(dead[0])!.head;
-    expect(orphan.info.coord.x).toBeCloseTo(NATIVE_ORPHAN.x, DIGITS);
-    expect(orphan.info.lw).toBeCloseTo(NATIVE_ORPHAN.lw, DIGITS);
-    expect(orphan.info.rw).toBeCloseTo(NATIVE_ORPHAN.rw, DIGITS);
-    expect(dead.map(e => e.info.spl)).toEqual([undefined, undefined]);
+  it('gets no spline from the splines pass', () => {
+    const { g, e, v1 } = cutForward();
+    expect(dotSplines(g)).toBe(0);
+    expect(e.info.spl).toBeUndefined();
+    expect(geometry(v1)).toEqual(ON_THE_LINE);
   });
 });
 
@@ -167,12 +165,36 @@ describe('corpus 2765: a chain that ends at a vnode with no out edge', () => {
 // The same dead end on a back edge
 // ---------------------------------------------------------------------------
 
+/** `c -> a` is a back edge; its chain is `a -> v -> c`. */
+const SRC_LONG_BACK = 'digraph { a -> b -> c; c -> a; }';
+/**
+ * The vnode at the cut, centred in the last box of the route to it. These are
+ * the port's values: no native run reaches this state.
+ */
+const CUT_BACK_VNODE = { x: 26.962962962962962, width: 1.037037037037036 };
+/** Digits for toBeCloseTo: |delta| < 5e-10. */
+const DIGITS = 9;
+
+describe('a back edge whose chain ends at a vnode with no out edge', () => {
+  it('is routed to the dead end and lost', () => {
+    const g = layoutToPosition(SRC_LONG_BACK);
+    const back = g.edges[2]!;
+    const v = back.info.to_virt!.head;
+    expect([back.tail.name, back.info.to_virt!.tail.name]).toEqual(['c', 'a']);
+    expect(geometry(v)).toEqual({ x: 28, ...POSITIONED_WIDTH });
+    cutChainAfter(v);
+    expect(dotSplines(g)).toBe(0);
+    expect(g.edges.map(e => e.info.spl?.size)).toEqual([1, 1, undefined]);
+    expect(v.info.coord.x).toBeCloseTo(CUT_BACK_VNODE.x, DIGITS);
+    expect(v.info.lw).toBeCloseTo(CUT_BACK_VNODE.width, DIGITS);
+    expect(v.info.rw).toBeCloseTo(CUT_BACK_VNODE.width, DIGITS);
+  });
+});
+
 /**
  * 2765_1 with its port edges turned round and a weighted `Top -> Light -> Est`
- * spine, so the two `:Target` edges are back edges across two ranks. Their
- * chain runs from `Top` to one orphan vnode: a one-segment chain that never
- * reaches the edge's tail. Hand-built for issue #161; no corpus input reaches
- * the dead end on a back edge.
+ * spine, so the two `:Target` edges are back edges across two ranks. Hand-built
+ * for issue #161, when the second one reached the dead end; it is now IGNORED.
  */
 const SRC_BACK = `digraph {
   concentrate=true;
@@ -191,34 +213,28 @@ const SRC_BACK = `digraph {
 `;
 
 /**
- * Native 16.1.1 `dot -Tplain` stdout for SRC_BACK (`GVBINDIR=/tmp/ghl1611`,
- * exit 0, empty stderr), captured by issue #161. An instrumented 16.1.1 takes
- * the dead-end close once on it, for the second `:Target` edge.
+ * Native `dot -Tplain` stdout for SRC_BACK: the carried 16.1.3 build
+ * (`GVBINDIR=/tmp/ghl1613-carried`, exit 0, empty stderr), captured 2026-12-13.
  */
-const NATIVE_BACK_PLAIN = `graph 1 1.1944 2.7639
+const NATIVE_BACK_PLAIN = `graph 1 1.3657 2.7639
 node Top 0.59722 2.2847 0.75 0.51389 "|<Target>" solid record black lightgrey
 node Light 0.59722 1.2708 0.75 0.51389 "\\N" solid record black lightgrey
 node Est 0.59722 0.25694 0.75 0.51389 "\\N" solid record black lightgrey
 edge Top Light 4 0.59722 2.0321 0.59722 1.9267 0.59722 1.8 0.59722 1.6811 solid black
 edge Light Top 10 0.59722 1.5278 0.59722 1.8056 0.88438 1.7643 0.97222 2.0278 1.0435 2.2415 1.1286 2.3725 0.97222 2.5347 0.90893 2.6004 0.80271 2.6483 0.71945 2.6509 solid black
 edge Light Est 4 0.59722 1.0182 0.59722 0.91285 0.59722 0.78613 0.59722 0.66721 solid black
-edge Est Top 13 0.59722 0.51389 0.59722 0.82816 0.97696 0.72354 1.0972 1.0139 1.1846 1.2249 1.1113 1.2998 1.0972 1.5278 1.0694 1.9779 1.3046 2.2299 0.97222 2.5347 0.90596 2.5955 0.80217 2.6432 0.72056 2.6482 solid black
- solid black
+edge Est Top 11 1.3611 1.2847 1.3611 1.8665 1.4343 2.1812 0.97222 2.5347 0.83976 2.6361 0.59722 2.7154 0.59722 2.5486 0.59722 0.51389 0.59722 0.92647 1.1769 0.8247 1.3263 1.1047 solid black
+edge Est Top 4 1.3611 1.2847 1.3611 1.7012 0.78125 1.6044 0.78125 2.0208 solid black
  solid black
 stop
 `;
 
-/** The `Est:n -> Top:Target` edges, in input order. */
-function backTargetEdges(g: Graph): Edge[] {
-  return g.edges.filter(e => e.attrs.get('headport') === 'Target');
-}
-
-describe('a back edge whose chain ends at a vnode with no out edge', () => {
-  it('is routed to the dead end and lost, and the drawing equals native', () => {
+describe('a repeated back edge into a cluster under concentrate', () => {
+  it('is drawn once, as native draws it', () => {
     const g = parse(SRC_BACK);
     expect(render(g, 'plain', { engine: 'dot' })).toBe(NATIVE_BACK_PLAIN);
-    const dead = backTargetEdges(g);
-    expect(dead.map(e => e.info.spl)).toEqual([undefined, undefined]);
+    const targets = g.edges.filter(e => e.attrs.get('headport') === 'Target');
+    expect(targets.map(e => e.info.spl?.size)).toEqual([1, undefined]);
   });
 });
 

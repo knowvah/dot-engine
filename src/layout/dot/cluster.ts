@@ -23,7 +23,7 @@ import {
   class2, allocateRanks, buildRanks,
   installInRank, enqueueNeighbors,
 } from './mincross-build.js';
-import { CLUSTER } from './rank.js';
+import { CLUSTER, IGNORED } from './rank.js';
 import { makeSlots, safeOtherEdge, makeInterclustChain } from './cluster-path.js';
 // mergeChain lives in classify.ts (circular: classify ↔ cluster — safe for function refs)
 import { mergeChain, portsEq } from './classify.js';
@@ -112,6 +112,8 @@ export function interclexp(subg: Graph): void {
     // within-rank order → node-X cascade. @see lib/cgraph/edge.c:agfstedge
     for (const e of [...n.outEdges(g), ...n.inEdges(g)]) {
       if (agContainsEdge(subg, e)) continue;
+      // class2 has already concentrated this edge into an identical one
+      if (e.info.edge_type === IGNORED) continue;
       prev = interclexpOneEdge(subg, g, e, prev);
     }
   }

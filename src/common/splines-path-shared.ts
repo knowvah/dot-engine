@@ -47,7 +47,8 @@ export function addBox(P: Path, b: Box): void {
  * The caller is not always a merge node: make_regular_edge tests the merge on
  * the chain walk's edge head but hands endpath the hackflag view, so n can be
  * the real head of the edge, which may have no out edges (upstream #2764;
- * 16.1.1 read list[0] of the empty list there and crashed).
+ * 16.1.1 read list[0] of the empty list there and crashed). No known input
+ * reaches an empty list since graphviz!5212 (issue #378); C keeps the fallback.
  * @see lib/common/splines.c:conc_slope (16.1.2, 154365525, fe5ff99a6)
  */
 export function concSlope(n: Node): number {

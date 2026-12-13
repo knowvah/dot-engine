@@ -91,7 +91,7 @@ function isLabeledVirtual(n: Node): boolean {
 }
 
 /** Tail/head clusters behind node n: its own cluster when NORMAL or when it
- *  has no out edge (a virtual node concentrate orphaned, upstream issue 2765),
+ *  has no out edge (a virtual node cut from its chain, upstream issue 2765),
  *  else the original edge's endpoint clusters.
  *  @see lib/dotgen/dotsplines.c:cl_bound (16.1.1, f8e3f2100) */
 function endpointClusters(n: Node): [Graph | undefined, Graph | undefined] {

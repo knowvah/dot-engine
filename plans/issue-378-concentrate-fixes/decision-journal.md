@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: EPL-2.0 -->
+
+# Decision journal: issue #378
+
+| Date | Task | Decision / result | Evidence | Flag |
+|---|---|---|---|---|
+| 2026-12-13 | T1 | The three fixes are written from the C. `getPortConfig` returns the two ports, chosen once, so `splines-clip.ts` goes from 507 to 506 lines | `git diff`; typecheck 0 |  |
+| 2026-12-13 | T1 | Red first: 17 cases of `concentrate-5212.test.ts` and the new unit cases failed on the base code; after the port only the 13 tests that T2 names were red | `npm test` 17281 of 17294 |  |
+| 2026-12-13 | T1 | `mr-732-sink` has 2 arrow tips, not 3: native writes none on `other -> sink`, which ends in the piece it shares with `problem:p2 -> sink`. The test counts native's number | carried `-Tjson` |  |
+| 2026-12-13 | T2 | 2764 and 2764_1 references re-captured; `conc_slope` read with lldb on the carried 16.1.3: three calls, each `-1.2256343628802466`. The svg draws 4 edges and the json lists 5, so the shape rows got a `drawn` count | `conc-slope-trace.lldb` |  |
+| 2026-12-13 | T2 | The dead-end tests cut a laid-out chain by hand (`cutChainAfter` in `test/helpers/dot-position.ts`, outside the write-set because two files use it). The back-edge values are the port's own: no native run reaches that state | AD-4 |  |
+| 2026-12-13 | T2 | `SRC_BACK` stays, as a plain reference for a repeated back edge into a cluster under `concentrate` | carried 16.1.3 |  |
+| 2026-12-13 | T2 | Mutations: without the dead-end test in `chainEndsAt` 3 tests fail; without it in `isRoutableBackChain` 1 fails; without `recoverSlack` in `closeDeadEnd` 3 fail. File restored each time | `vitest run`, two files |  |
+| 2026-12-13 | T2 | Comments that said `concentrate` still leaves an orphan were corrected in `edge-route-chain.ts`, `edge-route-faithful.ts` and two tests, outside the write-set. No code change | `git diff` |  |
+| 2026-12-13 | T3 | Docs as planned. `docs/newrank-c-trace.md` cited lines that were already stale on the base; both now name the current ones | `vitest run test/corpus test/docs` |  |
+| 2026-12-13 | T4 | Gates: 1 typecheck 0; 2 `npm test` 667 files, 17295 tests; 3 goldens 5/5; 4 corpus and docs 2998 tests; 5 smoke 1960 identical, 0 capped | load 11 at the start |  |
+| 2026-12-13 | T4 | Gate 6: `probes.mjs` 90 of 90 equal native, stderr included; targeted `dot` 525 jobs, 20 diffs, all of the five rows; other engines 1435 identical; fuzz with `concentrate` 683 differing to 107, without it 59 to 58, `REGRESS` 0 in both. The same numbers as at planning | `harness/` |  |
+| 2026-12-13 | T4 | Per patch, plain lines against native: 0004 alone fixes the two 732 graphs and the two `line-*` probes; 0005 alone the three 695 graphs, 2764 and 2764_1; 2765, 2765_1, graphs-b15, the 449 graphs and #234's graph need more than one | `probes.mjs` on one bundle per patch |  |
+| 2026-12-13 | T4 | One fuzz graph fails on the carried oracle (exit 1, `Pshortestpath failed`) but not on pristine 16.1.3, and the port fails on it in the same way. Not a fault of graphviz!5212: 0005 routes the repeated edge once, and pristine 16.1.3 fails the same way on that drawing without `concentrate` and without the repeat | reduced graph in `.agent-notes/issue-378.md` | maintainer: may matter to the MR |
+| 2026-12-13 | T4 | The same fuzz shows a port throw, on the base too: `computeMaxi` tests `undefined` where the slot holds `null`. `rebuild_vlists` is not one of this mission's functions: filed as #383 | reduced graph in #383 |  |
+| 2026-12-13 | T4 | Filed #382 (`map_path`, AD-6); commented on #234, #333 and #334. #234 stays open | `gh issue` |  |
+| 2026-12-13 | T4 | Accepted-row changes: none. Toward-native changes: none (every changed output equals native) | gates 5 and 6 |  |
+| 2026-12-13 | review | `clipAndInstall` gives `arrowClip` the head after the swap (`effHn`), as C's own `SWAP(&hn, &tn)` does before `arrow_clip` (splines.c:233, 286). Older than this mission but in the function it ports. It matters only where a reversed flat edge ends at a merge node; no output moved | `splines-clip.test.ts`, red first |  |
+| 2026-12-13 | review | Added a self-loop test: the only case that needs `tn !== orig.tail` in `getPortConfig`. Pinned the stderr of 2765 and 2765_1. `isConcentrate` in `classify.ts` replaces three copies of the read | mutation: without the operand that test fails |  |
+| 2026-12-13 | review | Harness: the fuzz renders each bundle in a worker with a time cap and exits 2 when native fails on more than 5% of the graphs (5 of 1400 and 7 of 1000 here); `probes.mjs` names an unknown row id; `reach.mjs` counts throws | the same counts as at T4: 683 to 107, 59 to 58 |  |
+| 2026-12-13 | review | Refuted: a clause in U4 for reversed flat edges without `concentrate` (pristine and carried 16.1.3 print the same on both `line-*` probes, so the carried patches do not change them; AD-2 has the port's side), and dropping the #732, #695 and #449 tests (they are the MR's own assertions) | `dot -Tplain`, both builds |  |
+| 2026-12-13 | review | Gates after the review fixes: 1 typecheck 0; 2 `npm test` 667 files, 17298 tests; 3 goldens 5/5; 4 corpus and docs 2998 tests; 5 smoke 1960 identical, 0 capped; 6 `probes.mjs` 90 of 90, targeted `dot` 525 jobs, 20 diffs, all of the five rows, other engines 1435 identical, fuzz `REGRESS` 0 in both. The commit before the review and after it give the same output on the 525 targeted jobs | run above the load limit of 12 (other projects), with `BD_CAP_MS=300000` |  |

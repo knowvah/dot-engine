@@ -93,9 +93,9 @@ function isChainVirtual(n: Node): boolean {
 
 /**
  * True when n is a chain vnode with no out edge: where graphviz 16.1.1's
- * make_regular_edge closes the path and drops the edge. `concentrate` leaves
- * such a node at the end of an edge's `ED_to_virt` chain when it orphans the
- * chain's first vnode (upstream issue 2765).
+ * make_regular_edge closes the path and drops the edge. `concentrate` left
+ * such a node at the end of a repeated cluster edge's `ED_to_virt` chain
+ * (upstream issue 2765) until graphviz!5212 (issue #378). C keeps the guard.
  * @see lib/dotgen/dotsplines.c:make_regular_edge (16.1.1, 4f9ef1d9e)
  */
 function isChainDeadEnd(n: Node): boolean {
@@ -183,8 +183,8 @@ function endSeg(
   // merge tested on the walk's edge head (chainEdge, C's `e`), while endPath
   // runs on portEdge (C's `hackflag ? &fwdedgeb.out : e`). They differ when a
   // hackflag chain ends at a concentrator merge vnode: concSlope then runs on
-  // the real head, which may have no out edges and takes 16.1.2's fallback
-  // (upstream #2764). @see lib/dotgen/dotsplines.c:1797, 1851-1852
+  // the real head; if that has no out edges it takes 16.1.2's fallback (upstream
+  // #2764). @see lib/dotgen/dotsplines.c:1797, 1851-1852
   endPath(chainPathArgs(w.P, portEdge, hend, splineMerge(chainEdge.head), w.ranksep));
   appendRegularEnd(hend.nb, hend, TOP, hn.info.coord.y + rankHt(w.ranks[hn.info.rank!].ht2, hn.info.ht));
   if (constrain) { w.P.end.theta = Math.PI / 2; w.P.end.constrained = true; }

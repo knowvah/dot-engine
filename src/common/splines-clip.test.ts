@@ -13,7 +13,10 @@ import { Graph } from '../model/graph.js';
 import { Node } from '../model/node.js';
 import { Edge } from '../model/edge.js';
 import { makePort } from '../model/edgeInfo.js';
+import type { Box, Point } from '../model/geom.js';
+import type { InsideContext } from './splines-geom.js';
 import { clipAndInstall, dist } from './splines-clip.js';
+import { VIRTUAL } from '../layout/dot/fastgr.js';
 import { SINFO } from '../layout/neato/splines.js';
 import { renderSvg } from '../index.js';
 
@@ -126,6 +129,117 @@ describe('clipAndInstall — bb expansion', () => {
 
     expect(g.info.bb.ur.x).toBe(100);
     expect(g.info.bb.ur.y).toBe(100);
+  });
+});
+
+/**
+ * Which port of the original edge clips each end of the installed piece
+ * (graphviz#732, issue #378). The original edge is `a -> b`; `v` is a virtual
+ * node of its chain and has no shape, so nothing is clipped there.
+ * @see lib/common/splines.c:clip_and_install
+ */
+describe('clipAndInstall: the ports of the original edge', () => {
+  const TAIL_BOX: Box = { ll: { x: -1, y: -1 }, ur: { x: 1, y: 1 } };
+  const HEAD_BOX: Box = { ll: { x: -2, y: -2 }, ur: { x: 2, y: 2 } };
+  type End = 'a' | 'b' | 'v';
+
+  /** Install the piece `ends` of a -> b; return the box each node was clipped with. */
+  function clippedWith(ends: [End, End], clip = { tail: true, head: true }): Record<string, Box | null> {
+    const seen: Record<string, Box | null> = {};
+    const shape = {
+      fns: {
+        insidefn: (ctx: InsideContext, p: Point) => {
+          seen[(ctx.node as Node).name] = ctx.bp;
+          return Math.hypot(p.x, p.y) < 10;
+        },
+      },
+    };
+    const g = makeGraph('ports');
+    g.info.bb = { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
+    // `a` is to the right of `b` on their rank, so a piece that joins them is
+    // a reversed flat edge; `v` is on a rank of its own.
+    const nodes = { a: makeNode(g, 'a', 300, 0), b: makeNode(g, 'b', 0, 0), v: makeNode(g, 'v', 150, 90) };
+    Object.assign(nodes.a.info, { rank: 0, order: 1, shape });
+    Object.assign(nodes.b.info, { rank: 0, order: 0, shape });
+    Object.assign(nodes.v.info, { rank: 1, order: 0 });
+    const orig = makeEdge(g, nodes.a, nodes.b);
+    orig.info.tail_port = { ...makePort(), clip: clip.tail, bp: TAIL_BOX };
+    orig.info.head_port = { ...makePort(), clip: clip.head, bp: HEAD_BOX };
+    const [tail, head] = [nodes[ends[0]], nodes[ends[1]]];
+    let fe = orig;
+    if (tail !== nodes.a || head !== nodes.b) {
+      fe = new Edge(tail, head, '');
+      fe.info.edge_type = VIRTUAL;
+      fe.info.to_orig = orig;
+    }
+    const [p, q] = tail === nodes.a && head === nodes.b ? [head, tail] : [tail, head];
+    const at = (t: number): Point => ({
+      x: p.info.coord.x + (q.info.coord.x - p.info.coord.x) * t,
+      y: p.info.coord.y + (q.info.coord.y - p.info.coord.y) * t,
+    });
+    clipAndInstall(fe, head, [at(0), at(1 / 3), at(2 / 3), at(1)], 4, SINFO);
+    return seen;
+  }
+
+  it.each<[string, [End, End], Record<string, Box>]>([
+    ['a piece from the tail to a virtual node takes the tail port', ['a', 'v'], { a: TAIL_BOX }],
+    ['a piece from a virtual node to the head takes the head port', ['v', 'b'], { b: HEAD_BOX }],
+    ['a piece reversed by its tail takes the head port there', ['b', 'v'], { b: HEAD_BOX }],
+    ['a piece reversed by its head takes the tail port there', ['v', 'a'], { a: TAIL_BOX }],
+    ['a reversed flat edge takes its ports after the ends are swapped', ['a', 'b'], { a: TAIL_BOX, b: HEAD_BOX }],
+  ])('%s', (_name, ends, expected) => {
+    expect(clippedWith(ends)).toEqual(expected);
+  });
+
+  it.each<[string, [End, End], { tail: boolean; head: boolean }, Record<string, Box>]>([
+    ['virtual tail, only the head clips', ['v', 'b'], { tail: false, head: true }, { b: HEAD_BOX }],
+    ['virtual tail, only the tail clips', ['v', 'b'], { tail: true, head: false }, {}],
+    ['reversed by its head, only the tail clips', ['v', 'a'], { tail: true, head: false }, { a: TAIL_BOX }],
+    ['reversed flat edge, only the head clips', ['a', 'b'], { tail: false, head: true }, { b: HEAD_BOX }],
+  ])('the clip flag follows the same port: %s', (_name, ends, clip, expected) => {
+    expect(clippedWith(ends, clip)).toEqual(expected);
+  });
+
+  // Both ends of a loop are the tail and the head of the original edge, so only
+  // the test of the tail itself keeps it from counting as reversed.
+  it('a self-loop is not reversed: it leaves by the tail port and enters by the head port', () => {
+    const seen: (Box | null)[] = [];
+    const { e, n } = makeTestFixture();
+    const insidefn = (ctx: InsideContext, p: Point): boolean => {
+      if (seen.at(-1) !== ctx.bp) seen.push(ctx.bp);
+      return Math.hypot(p.x, p.y) < 10;
+    };
+    Object.assign(n.info, { shape: { fns: { insidefn } } });
+    e.info.tail_port = { ...makePort(), bp: TAIL_BOX };
+    e.info.head_port = { ...makePort(), bp: HEAD_BOX };
+    const { x, y } = n.info.coord;
+    const loop = [{ x, y }, { x: x + 60, y: y + 40 }, { x: x + 60, y: y - 40 }, { x, y }];
+    clipAndInstall(e, n, loop, loop.length, SINFO);
+    expect(seen).toEqual([TAIL_BOX, HEAD_BOX]);
+  });
+});
+
+/**
+ * C swaps its own `hn` for a reversed flat edge, so arrow_clip tests the merge
+ * on the node at the head of the drawn piece, not on clip_and_install's `hn`.
+ * @see lib/common/splines.c:clip_and_install, arrow_clip
+ */
+describe('clipAndInstall: arrow_clip gets the head after the swap', () => {
+  it.each([
+    ['the piece ends at a merge node: no arrowhead', 'a', 0],
+    ['the piece starts at a merge node: the arrowhead stays', 'b', 1],
+  ])('%s', (_name, merge, eflag) => {
+    const g = new Graph('flat', 'directed');
+    g.info.bb = { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
+    // `a` is to the right of `b`, so a -> b is drawn from b to a.
+    const [a, b] = [makeNode(g, 'a', 300, 0), makeNode(g, 'b', 0, 0)];
+    Object.assign(a.info, { rank: 0, order: 1 });
+    Object.assign(b.info, { rank: 0, order: 0 });
+    const e = makeEdge(g, a, b);
+    const ps = [0, 100, 200, 300].map((x) => ({ x, y: 0 }));
+    const info = { ...SINFO, swapEnds: () => false, splineMerge: (n: unknown) => (n as Node).name === merge };
+    clipAndInstall(e, b, ps, ps.length, info);
+    expect(e.info.spl!.list[0].eflag).toBe(eflag);
   });
 });
 

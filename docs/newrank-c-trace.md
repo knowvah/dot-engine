@@ -222,7 +222,7 @@ In C, cluster0's `build_ranks` never sees `c`. The TS step that wrongly puts
 | `dot2_rank` constraint graph | rank.c:1071 | `dot2Rank` (`rank-dot2.ts:489`) |
 | `init_mincross → class2` | mincross.c:1038 | `initMincross` (`mincross.ts:153`) |
 | `mark_clusters` | cluster.c:299 | `markClusters` (`cluster.ts:226`) |
-| `class2` root-nlist guard `ND_clust(n)==NULL` | class2.c:175 | `class2ProcessNodes` (`classify.ts:425-430`) |
+| `class2` root-nlist guard `ND_clust(n)==NULL` | class2.c:175 | `class2ProcessNodes` (`classify.ts:474-483`) |
 | `build_ranks` / `install_cluster` | mincross.c:1212 / cluster.c:380 | `buildRanksBfs` (`mincross-build.ts:248`) / `installCluster` (`cluster.ts:380`) |
 
 The TS ports of `compileSamerank`, `class2ProcessNodes`, `nodeInduce`, and
@@ -256,7 +256,7 @@ Downstream consequence (confirmed by instrumentation):
 
 - All five nodes reach `class2ProcessNodes` with `clust === undefined`, so
   the class2.c:175-equivalent guard adds **all of them** (including `c`) to
-  the **root** nlist via `fastNode` (`classify.ts:427`).
+  the **root** nlist via `fastNode` (`classify.ts:480`).
 - The root `build_ranks` then installs `c` directly (`gName=""`), and
   `cluster0`'s `expand_cluster → build_ranks` *also* installs `c` (because
   cluster0's nlist was likewise mis-populated). → **double install → hang.**

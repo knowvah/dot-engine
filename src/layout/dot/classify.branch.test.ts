@@ -224,6 +224,63 @@ describe('class2 — handleClusterMergeable/leaderOf/nodeRank ?? defaults on an 
 });
 
 // ---------------------------------------------------------------------------
+// handleClusterMergeable under concentrate (graphviz#695, issue #378)
+// @see lib/dotgen/class2.c:class2
+// ---------------------------------------------------------------------------
+
+describe('class2: a repeated cluster edge', () => {
+  /** Two t -> h edges into a cluster that holds h, which sits on `headRank`. */
+  function repeatedClusterEdge(concentrate: boolean, headRank: number): { t: Node; e1: Edge; e2: Edge } {
+    const g = new Graph('g', 'directed');
+    g.info.concentrate = concentrate;
+    const t = new Node(0, 't', g);
+    const h = new Node(1, 'h', g);
+    g.nodes.set('t', t);
+    g.nodes.set('h', h);
+    t.info.rank = 0;
+    h.info.rank = headRank;
+    const clust = new Graph('cg', 'directed');
+    clust.info.leader = h;
+    clust.info.minrank = headRank;
+    clust.info.maxrank = headRank;
+    clust.nodes.set('h', h);
+    g.info.n_cluster = 1;
+    g.info.clust = [clust];
+    const e1 = new Edge(t, h, '');
+    const e2 = new Edge(t, h, '');
+    e1.info.weight = 2;
+    e2.info.weight = 3;
+    g.edges.push(e1, e2);
+    class2(g);
+    return { t, e1, e2 };
+  }
+
+  it('is IGNORED under concentrate when the first edge has a chain', () => {
+    const { t, e1, e2 } = repeatedClusterEdge(true, 1);
+    expect(e1.info.to_virt).toBeInstanceOf(Edge);
+    expect(e1.info.to_virt!.info.weight).toBe(2);
+    expect(e2.info.edge_type).toBe(IGNORED);
+    expect(e2.info.to_virt).toBeUndefined();
+    expect(t.info.other?.list ?? []).not.toContain(e2);
+  });
+
+  it('is merged into the chain without concentrate', () => {
+    const { t, e1, e2 } = repeatedClusterEdge(false, 1);
+    expect(e2.info.to_virt).toBe(e1.info.to_virt);
+    expect(e1.info.to_virt!.info.weight).toBe(5);
+    expect(e2.info.edge_type).not.toBe(IGNORED);
+    expect(t.info.other!.list).toContain(e2);
+  });
+
+  it('is still merged when it is flat, under concentrate too', () => {
+    const { t, e1, e2 } = repeatedClusterEdge(true, 0);
+    expect(e2.info.to_virt).toBe(e1);
+    expect(e2.info.edge_type).not.toBe(IGNORED);
+    expect(t.info.other!.list).toContain(e2);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // concentrateOrMerge falls to the merge branch when concentrate is unset
 // @see classify.ts:328
 // ---------------------------------------------------------------------------

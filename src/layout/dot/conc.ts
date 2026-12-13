@@ -118,10 +118,15 @@ export function bothupcandidates(u: Node, v: Node): boolean {
 // @see lib/dotgen/conc.c:mergevirtual
 // ---------------------------------------------------------------------------
 
-/** Find or create the left-side representative edge in the DOWN merge. */
+/**
+ * Find or create the left-side representative edge in the DOWN merge. An edge
+ * to the same node at another port is kept apart.
+ * @see lib/dotgen/conc.c:mergevirtual
+ */
 export function resolveDownRep(left: Node, headNode: Node, e: Edge): Edge {
   for (let k = 0; k < (left.info.out?.size ?? 0); k++) {
-    if (left.info.out!.list[k].head === headNode) return left.info.out!.list[k];
+    const f = left.info.out!.list[k];
+    if (f.head === headNode && portcmp(f.info.head_port, e.info.head_port) === 0) return f;
   }
   return virtualEdge(left, headNode, e);
 }
@@ -143,10 +148,15 @@ export function mergeOneOutEdge(left: Node, right: Node): void {
   drainIntoDown(right, f, e);
 }
 
-/** Find or create the left-side representative edge in the UP merge. */
+/**
+ * Find or create the left-side representative edge in the UP merge. An edge
+ * from the same node at another port is kept apart.
+ * @see lib/dotgen/conc.c:mergevirtual
+ */
 export function resolveUpRep(left: Node, tailNode: Node, e: Edge): Edge {
   for (let k = 0; k < (left.info.in?.size ?? 0); k++) {
-    if (left.info.in!.list[k].tail === tailNode) return left.info.in!.list[k];
+    const f = left.info.in!.list[k];
+    if (f.tail === tailNode && portcmp(f.info.tail_port, e.info.tail_port) === 0) return f;
   }
   return virtualEdge(tailNode, left, e);
 }
@@ -278,8 +288,8 @@ export function fillRankVlist(g: Graph, r: number, root: Graph): number {
   // C: GD_rank(g)[r].v = GD_rank(dot_root(g))[r].v + ND_order(lead) — a LIVE
   // POINTER into the root's array, so writes through either view stay mutually
   // visible. The port models that pointer-plus-offset as (shared array, vStart),
-  // exactly as merge_ranks does (cluster.ts:149-150, whose comment spells out
-  // that a `.slice` copy detaches the cluster view).
+  // exactly as merge_ranks does (cluster.ts:mergeRanksInstall, whose comment
+  // spells out that a `.slice` copy detaches the cluster view).
   //
   // This site used to `.slice()` — a COPY, with vStart reset to 0. It was the
   // only one of the three rank-alias sites modelled as a copy, and it silently

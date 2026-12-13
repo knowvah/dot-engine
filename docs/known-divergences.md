@@ -1415,17 +1415,16 @@ reaches a release we pin.
 
 U2 to U4 were carried on 2026-12-12, ahead of the port
 ([#374](https://github.com/knowvah/dot-engine/issues/374)). The port follows U2
-since [#376](https://github.com/knowvah/dot-engine/issues/376) and U3 since
-[#377](https://github.com/knowvah/dot-engine/issues/377). It follows U4 in the issue
-its row names; until that lands, the port and the oracle differ on the corpus
-graphs the row lists.
+since [#376](https://github.com/knowvah/dot-engine/issues/376), U3 since
+[#377](https://github.com/knowvah/dot-engine/issues/377) and U4 since
+[#378](https://github.com/knowvah/dot-engine/issues/378).
 
 | U# | Fix | Upstream (MR/issue) | Patch | Status | Drop when |
 |---|---|---|---|---|---|
 | U1 {#u1} | `canon` in `-Tplain` and `-Tplain-ext` no longer reads freed memory when it prints a label that needs no quoting ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | merged upstream (17.0.0), carried onto 16.1.3 | at the pin move to a release that contains `e0c59b69a` |
 | U2 {#u2} | A node in both a cluster and a rank set leaves the cluster whichever of the two comes first in the input, so clusters and rank sets are no longer joined: `rank.c:collapse_sets` runs the rank sets before the clusters. Changes 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 and 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (`7bc51aef8`) | filed, carried onto 16.1.3; the port follows it since [#376](https://github.com/knowvah/dot-engine/issues/376) | at the pin move to a release that contains the merged fix |
 | U3 {#u3} | A set that is constrained to both the first and the last rank stays on the first, with a warning, instead of making a cycle (`trouble in init_rank`): `rank.c:minmax_edges`. A set is on the first rank as `min` or `source`, and on the last as `max` or `sink`. Changes 1328 and 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (`c984e7c83`) | filed, carried onto 16.1.3; the port follows it since [#377](https://github.com/knowvah/dot-engine/issues/377) | at the pin move to a release that contains the merged fix |
-| U4 {#u4} | `concentrate=true`: heads of merged edges are clipped to their own node, repeated edges to and from clusters are drawn once, and edges to different ports of a node are no longer dropped. Changes 2764, 2764_1, 2765, 2765_1 and graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (head `1aa6a9722`) | filed, carried onto 16.1.3; the port follows in [#378](https://github.com/knowvah/dot-engine/issues/378) | at the pin move to a release that contains the merged fix |
+| U4 {#u4} | `concentrate=true`: heads of merged edges are clipped to their own node, repeated edges to and from clusters are drawn once, and edges to different ports of a node are no longer dropped. Changes 2764, 2764_1, 2765, 2765_1 and graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (head `1aa6a9722`) | filed, carried onto 16.1.3; the port follows it since [#378](https://github.com/knowvah/dot-engine/issues/378) | at the pin move to a release that contains the merged fix |
 
 **U1 history.** Until patch 0001 the freed label was an accepted oracle bug
 (class A4, "canon() use-after-free"). `canon` (`lib/common/output.c`) released
@@ -1501,11 +1500,13 @@ and `2870_3`. `2762`, `2762_1`, `2764` and `2764_1` are conformant on svg, xdot,
 carried oracle took graphviz!5211 ([U3](#u3)). `2764` and
 `2764_1` are upstream's inputs for `conc_slope`'s fallback when a node has no
 in or out edges, which [#301](https://github.com/knowvah/dot-engine/issues/301)
-ported: on those two inputs the port now constrains the end slope of one edge
-as 16.1.2 does, and the drawing is the same, because the piece of the route
-that slope shapes lies inside the head node. No output moves on the corpus's
+ported: on those two inputs the port then constrained the end slope of one edge
+as 16.1.2 does, and the drawing was the same, because the piece of the route
+that slope shapes lies inside the head node. No output moved then on the corpus's
 21 `concentrate=true` inputs (126 id and format rows on `dot`), theirs
-included. `2870_3` threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
+included. Since graphviz!5212 ([U4](#u4)) the repeated edge that reached the
+fallback is not routed, so neither input reaches it any more.
+`2870_3` threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
 ported the change that fixed it natively (`flat_edges` skips self loops in the
 `other` scan, so a labeled rank-0 loop no longer adds an empty rank); it is
 now conformant on the same six formats. The seventh, `2760`,

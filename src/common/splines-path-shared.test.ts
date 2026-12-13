@@ -166,8 +166,9 @@ describe('concSlope (16.1.2 fallbacks)', () => {
 
   it("2764's hackflag head (2 in, 0 out) gets native's slope", () => {
     // Ho0er0est at (135, 18.5), with in edges from the merge vnode (108, 91.5)
-    // and from t (163, 91.5), as the port lays tests/2764_1.dot out. lldb on
-    // native 16.1.2 carried reads conc_slope's first return on that input as
+    // and from t (163, 91.5): tests/2764_1.dot as laid out before graphviz!5212
+    // (issue #378), since when it no longer reaches the fallback. lldb on native
+    // 16.1.2 carried read conc_slope's first return on that input as
     // -2.2915247133493564.
     const n = withEdges(node(135, 18.5), [node(108, 91.5), node(163, 91.5)], []);
     expect(concSlope(n)).toBe(-2.2915247133493564);

@@ -1,0 +1,1 @@
+digraph G { splines=line; R [shape=record, label="<p0>x|<p1>yy|<p2>z"]; d -> R; d -> R:p2; R -> c; R -> c; c -> d; subgraph cluster_2 { R; e } { rank=sink; b } }

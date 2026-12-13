@@ -1,1 +1,3 @@
 test/fonts/*.ttf binary
+# A stored patch keeps its blank context lines; a whitespace fix would corrupt it.
+*.patch -whitespace

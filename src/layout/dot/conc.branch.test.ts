@@ -322,6 +322,16 @@ describe('bothupcandidates', () => {
 // ---------------------------------------------------------------------------
 
 describe('resolveDownRep', () => {
+  const portAt = (x: number): Port => ({ ...makePort(), defined: true, p: { x, y: 0 } });
+  /** `left` has the edge `existing` to `head`; `orig` joins another node and `head`. */
+  function portFixture(): { left: Node; head: Node; existing: Edge; orig: Edge } {
+    const g = new Graph('g', 'directed');
+    const left = new Node(0, 'left', g);
+    const head = new Node(1, 'head', g);
+    const existing = new Edge(left, head, ''); fastEdge(existing);
+    return { left, head, existing, orig: new Edge(new Node(2, 'x', g), head, '') };
+  }
+
   it('creates a virtual edge when left has no out-list at all', () => {
     const g = new Graph('g', 'directed');
     const left = new Node(0, 'left', g);
@@ -353,6 +363,26 @@ describe('resolveDownRep', () => {
     const e = resolveDownRep(left, head, orig);
     expect(e).toBe(existing);
     expect(left.info.out?.size).toBe(1);
+  });
+  it('creates a virtual edge when the kept node reaches the same node at another port', () => {
+    const { left, head, existing, orig } = portFixture();
+    existing.info.head_port = portAt(-30);
+    orig.info.head_port = portAt(30);
+    const e = resolveDownRep(left, head, orig);
+    expect(e).not.toBe(existing);
+    expect(e.info.edge_type).toBe(VIRTUAL);
+    expect(e.info.head_port.p.x).toBe(30);
+    expect(left.info.out!.list).toEqual([existing, e]);
+  });
+  it('returns the edge whose port is equal, past one whose port differs', () => {
+    const { left, head, existing, orig } = portFixture();
+    existing.info.head_port = portAt(-30);
+    const same = new Edge(left, head, '');
+    same.info.head_port = portAt(30);
+    fastEdge(same);
+    orig.info.head_port = portAt(30);
+    expect(resolveDownRep(left, head, orig)).toBe(same);
+    expect(left.info.out!.size).toBe(2);
   });
 });
 
@@ -404,6 +434,16 @@ describe('mergeOneOutEdge', () => {
 // ---------------------------------------------------------------------------
 
 describe('resolveUpRep', () => {
+  const portAt = (x: number): Port => ({ ...makePort(), defined: true, p: { x, y: 0 } });
+  /** `left` has the edge `existing` to `tail`; `orig` joins another node and `tail`. */
+  function portFixture(): { left: Node; tail: Node; existing: Edge; orig: Edge } {
+    const g = new Graph('g', 'directed');
+    const left = new Node(0, 'left', g);
+    const tail = new Node(1, 'tail', g);
+    const existing = new Edge(tail, left, ''); fastEdge(existing);
+    return { left, tail, existing, orig: new Edge(tail, new Node(2, 'x', g), '') };
+  }
+
   it('creates a virtual edge when left has no in-list at all', () => {
     const g = new Graph('g', 'directed');
     const left = new Node(0, 'left', g);
@@ -434,6 +474,26 @@ describe('resolveUpRep', () => {
     const e = resolveUpRep(left, tail, orig);
     expect(e).toBe(existing);
     expect(left.info.in?.size).toBe(1);
+  });
+  it('creates a virtual edge when the kept node reaches the same node at another port', () => {
+    const { left, tail, existing, orig } = portFixture();
+    existing.info.tail_port = portAt(-30);
+    orig.info.tail_port = portAt(30);
+    const e = resolveUpRep(left, tail, orig);
+    expect(e).not.toBe(existing);
+    expect(e.info.edge_type).toBe(VIRTUAL);
+    expect(e.info.tail_port.p.x).toBe(30);
+    expect(left.info.in!.list).toEqual([existing, e]);
+  });
+  it('returns the edge whose port is equal, past one whose port differs', () => {
+    const { left, tail, existing, orig } = portFixture();
+    existing.info.tail_port = portAt(-30);
+    const same = new Edge(tail, left, '');
+    same.info.tail_port = portAt(30);
+    fastEdge(same);
+    orig.info.tail_port = portAt(30);
+    expect(resolveUpRep(left, tail, orig)).toBe(same);
+    expect(left.info.in!.size).toBe(2);
   });
 });
 
