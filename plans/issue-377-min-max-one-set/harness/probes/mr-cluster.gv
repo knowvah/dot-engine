@@ -1,0 +1,1 @@
+digraph { subgraph cluster { {rank=min; b} {rank=max; b} b -> d -> e } }

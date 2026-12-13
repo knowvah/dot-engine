@@ -99,7 +99,7 @@ const readJson = <T>(name: string): T =>
 
 /** Dot survey ids native 16.1.2 no longer renders (in `parity.json`). */
 const RENDER_SKIP_SURVEYED = [
-  '1213-1', '1213-2', '1328', '1939', '2471', '2796', '2773', '2773_1',
+  '1213-1', '1213-2', '1939', '2471', '2796', '2773', '2773_1',
   '2774', '2774_1', '2776', '2778', '2780', '1314', '2758', '2776_1', '2781',
   '2781_1', '1332', '2470', 'graphs-structs', '2723', '1323', '1323_1', '2516',
   '2619_1', '2619_2',
@@ -115,14 +115,21 @@ const HARNESS_IMAGE_ISSUE = '#314';
  * their `parity.json` rows stay `oracle-error` until the next full survey. */
 const RANKSET_ORDER_IDS = ['1581', '2761', '2761_1', '2825'];
 const RANKSET_ORDER_ISSUE = '#376';
+/** #377: `trouble in init_rank` on these until the carried oracle took
+ * graphviz!5211 (one set on both the first and the last rank stays on the
+ * first). Native and the port render them now; their `parity.json` rows stay
+ * `oracle-error` until the next full survey. */
+const MIN_MAX_SET_IDS = ['1328', '2745'];
+const MIN_MAX_SET_ISSUE = '#377';
 /** Issue → the ids it took out of the render skip. */
 const RENDERS_AGAIN: ReadonlyArray<readonly [string, readonly string[]]> = [
   [HARNESS_IMAGE_ISSUE, HARNESS_IMAGE_IDS],
   [RANKSET_ORDER_ISSUE, RANKSET_ORDER_IDS],
+  [MIN_MAX_SET_ISSUE, MIN_MAX_SET_IDS],
 ];
 /** Dot ids #298 admitted; the maintainer's pre-merge survey adds their rows. */
 const RENDER_SKIP_ADMITTED = [
-  '2745', '2746', 'tree-doc-infosrc-record', 'tree-doc-dotguide-structs',
+  '2746', 'tree-doc-infosrc-record', 'tree-doc-dotguide-structs',
   'tree-graphs-directed-structs',
 ];
 /** Ids that are render-skip oracle errors only on their own engine. */

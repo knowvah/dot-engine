@@ -60,6 +60,11 @@ export function renderStderr(
   return { stderr, stdout, error };
 }
 
+/** Native's warning for a set on both the first and the last rank, led by `leader`. */
+export function minmaxWarning(leader: string): string {
+  return `Warning: ${leader} is constrained to both the first and last rank, using the first\n`;
+}
+
 /** The #318 mission harness: probes and their native stderr. */
 const HARNESS_318 = new URL('../../plans/issue-318-diagnostics-audit/harness/', import.meta.url);
 

@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * Diagnostics of ns.c:init_rank and mincross.c (issue #318 group T6), each
- * pinned to the stderr of the carried 16.1.2 oracle on the same input.
+ * Diagnostics of rank.c:minmax_edges, ns.c:init_rank and mincross.c (issue #318
+ * group T6), each pinned to the stderr of the carried oracle on the same input:
+ * 16.1.3 for 2745 (issue #377), 16.1.2 for the others.
  */
 import { describe, expect, it } from 'vitest';
-import { renderStderr } from '../../../test/helpers/stderr.js';
+import { minmaxWarning, renderStderr } from '../../../test/helpers/stderr.js';
 
-/** tests/2745.dot: a rank=min and a rank=max set share node 00. */
+/**
+ * tests/2745.dot: a rank=min and a rank=max set share node 00. Its stderr is the
+ * carried 16.1.3 oracle's, which has graphviz!5211 (issue #377).
+ */
 const GRAPH_2745 = 'digraph{{rank=min 00}{rank=max 00}->1->0}';
 
 /** tests/1221.dot: node 1 is claimed by two clusters; cluster_2 ends empty. */
@@ -44,12 +48,15 @@ V0 -> V11 [constraint=false]
 V0 -> V10
 }`;
 
-describe('ns.c:init_rank trouble report', () => {
-  it('lists every node with in-edges left, by name (2745)', () => {
+describe('rank.c:minmax_edges one set on the first and last rank', () => {
+  it('warns, and init_rank reports no trouble (2745)', () => {
     const run = renderStderr(GRAPH_2745);
-    expect(run.stderr).toBe('Error: trouble in init_rank\n\t00 1\n\t1 1\n\t0 1\n');
+    expect(run.stderr).toBe(minmaxWarning('00'));
+    expect(run.error).toBeNull();
   });
+});
 
+describe('ns.c:init_rank trouble report', () => {
   it('prints virtual and slack nodes as %0, as agnameof does (1213-1)', () => {
     const run = renderStderr(GRAPH_1213_1);
     expect(run.stderr).toBe(

@@ -19,12 +19,16 @@ import { Edge } from '../../model/edge.js';
 import {
   mapbool, scaleClamp, cleanup1, cleanup1CompSlot, edgelabelRanks, rankSetClass,
   collapseRanksetMinMax, collapseRankset, nodeInduce, clusterLeaderScan,
-  clusterLeader, collapseCluster, findClusters, minmaxEdgesReverse,
-  minmaxEdges, mmEdges2CheckMax, mmEdges2CheckMin, minmaxEdges2,
+  clusterLeader, collapseCluster, findClusters,
   dot1Rank, dotRank, setClType,
   MINRANK, SOURCERANK, MAXRANK, SINKRANK, SAMERANK, SLACKNODE, CLUSTER,
   NEW_RANK, LOCAL, GLOBAL,
 } from './rank.js';
+import {
+  minmaxEdgesReverse, minmaxEdges, mmEdges2CheckMax, mmEdges2CheckMin,
+  minmaxEdges2,
+} from './rank-minmax.js';
+import { ufFind } from './decomp.js';
 
 // ---------------------------------------------------------------------------
 // Test helpers
@@ -212,6 +216,39 @@ describe('collapseRankset', () => {
     expect(root.info.maxset).toBeUndefined();
     expect(a.info.ranktype).toBe(SAMERANK);
     expect(b.info.ranktype).toBe(SAMERANK);
+  });
+  it('joins the set after its own unions, so the earlier set leads', () => {
+    const root = new Graph('root', 'directed');
+    const [a, b, c] = ['a', 'b', 'c'].map((name, id) => new Node(id, name, root));
+    // {a; b} leads with a; {c}, then {b; c}, join through b's leader.
+    const sub = (name: string, nodes: Node[]): Graph => {
+      const s = makeSubg(root, name);
+      for (const n of nodes) s.nodes.set(n.name, n);
+      return s;
+    };
+    collapseRankset(root, sub('s1', [a, b]), SAMERANK);
+    collapseRankset(root, sub('s2', [c]), SINKRANK);
+    collapseRankset(root, sub('s3', [b, c]), SINKRANK);
+    expect([a, b, c].map((n) => ufFind(n).name)).toEqual(['a', 'a', 'a']);
+    expect(root.info.maxset).toBe(a);
+  });
+  it.each([
+    ['minset', MINRANK, SOURCERANK],
+    ['maxset', MAXRANK, SINKRANK],
+  ] as const)('%s: kind %i takes the later kind %i, not the reverse', (key, plain, strict) => {
+    const kindAfter = (first: number, second: number): number | undefined => {
+      const root = new Graph('root', 'directed');
+      for (const [i, kind] of [first, second].entries()) {
+        const s = makeSubg(root, `s${i}`);
+        const n = new Node(i, `n${i}`, root);
+        s.nodes.set(n.name, n);
+        collapseRankset(root, s, kind);
+      }
+      expect(root.info[key]?.name).toBe('n0');
+      return root.info[key]?.info.ranktype;
+    };
+    expect(kindAfter(plain, strict)).toBe(strict);
+    expect(kindAfter(strict, plain)).toBe(strict);
   });
 });
 
@@ -431,6 +468,17 @@ describe('mmEdges2CheckMax', () => {
     g.info.maxset = new Node(1, 'maxset', g);
     expect(mmEdges2CheckMax(g, n, 1)).toBe(true); // size===0 counts as "no out"
   });
+  it('links a node without edges to maxset with the NULL-original defaults of C', () => {
+    const g = new Graph('g', 'directed');
+    const n = new Node(0, 'n', g);
+    const maxset = new Node(1, 'maxset', g);
+    g.info.maxset = maxset;
+    expect(mmEdges2CheckMax(g, n, 1)).toBe(true);
+    const e = n.info.out?.list[0];
+    expect([e?.tail, e?.head]).toEqual([n, maxset]);
+    expect(e?.info).toMatchObject({ minlen: 1, weight: 0, count: 1, xpenalty: 1 });
+    expect(e?.info.to_orig).toBeUndefined();
+  });
   it('returns false when n already has an out edge', () => {
     const g = new Graph('g', 'directed');
     const n = new Node(0, 'n', g);
@@ -462,6 +510,17 @@ describe('mmEdges2CheckMin', () => {
     expect(mmEdges2CheckMin(g, n, 3)).toBe(true);
     expect(n.info.in?.size).toBe(1);
     expect(n.info.in?.list[0].info.minlen).toBe(3);
+  });
+  it('links a node without edges to minset with the NULL-original defaults of C', () => {
+    const g = new Graph('g', 'directed');
+    const n = new Node(0, 'n', g);
+    const minset = new Node(1, 'minset', g);
+    g.info.minset = minset;
+    expect(mmEdges2CheckMin(g, n, 0)).toBe(true);
+    const e = n.info.in?.list[0];
+    expect([e?.tail, e?.head]).toEqual([minset, n]);
+    expect(e?.info).toMatchObject({ minlen: 0, weight: 0, count: 1, xpenalty: 1 });
+    expect(e?.info.to_orig).toBeUndefined();
   });
   it('returns false when n already has an in edge', () => {
     const g = new Graph('g', 'directed');

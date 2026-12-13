@@ -1415,15 +1415,16 @@ reaches a release we pin.
 
 U2 to U4 were carried on 2026-12-12, ahead of the port
 ([#374](https://github.com/knowvah/dot-engine/issues/374)). The port follows U2
-since [#376](https://github.com/knowvah/dot-engine/issues/376). It follows U3 and U4 in the
-issues their rows name; until those land, the port and the oracle differ on the
-corpus graphs the rows list.
+since [#376](https://github.com/knowvah/dot-engine/issues/376) and U3 since
+[#377](https://github.com/knowvah/dot-engine/issues/377). It follows U4 in the issue
+its row names; until that lands, the port and the oracle differ on the corpus
+graphs the row lists.
 
 | U# | Fix | Upstream (MR/issue) | Patch | Status | Drop when |
 |---|---|---|---|---|---|
 | U1 {#u1} | `canon` in `-Tplain` and `-Tplain-ext` no longer reads freed memory when it prints a label that needs no quoting ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | merged upstream (17.0.0), carried onto 16.1.3 | at the pin move to a release that contains `e0c59b69a` |
 | U2 {#u2} | A node in both a cluster and a rank set leaves the cluster whichever of the two comes first in the input, so clusters and rank sets are no longer joined: `rank.c:collapse_sets` runs the rank sets before the clusters. Changes 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 and 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (`7bc51aef8`) | filed, carried onto 16.1.3; the port follows it since [#376](https://github.com/knowvah/dot-engine/issues/376) | at the pin move to a release that contains the merged fix |
-| U3 {#u3} | A set that is constrained to both the first and the last rank stays on the first, with a warning, instead of making a cycle (`trouble in init_rank`): `rank.c:minmax_edges`. Until the port follows, a graph with a node in both a first-rank (`min`, `source`) and a last-rank (`max`, `sink`) set can make the port's ranking run without end and without an error. Changes 1328 and 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (`c984e7c83`) | filed, carried onto 16.1.3; the port follows in [#377](https://github.com/knowvah/dot-engine/issues/377) | at the pin move to a release that contains the merged fix |
+| U3 {#u3} | A set that is constrained to both the first and the last rank stays on the first, with a warning, instead of making a cycle (`trouble in init_rank`): `rank.c:minmax_edges`. A set is on the first rank as `min` or `source`, and on the last as `max` or `sink`. Changes 1328 and 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (`c984e7c83`) | filed, carried onto 16.1.3; the port follows it since [#377](https://github.com/knowvah/dot-engine/issues/377) | at the pin move to a release that contains the merged fix |
 | U4 {#u4} | `concentrate=true`: heads of merged edges are clipped to their own node, repeated edges to and from clusters are drawn once, and edges to different ports of a node are no longer dropped. Changes 2764, 2764_1, 2765, 2765_1 and graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (head `1aa6a9722`) | filed, carried onto 16.1.3; the port follows in [#378](https://github.com/knowvah/dot-engine/issues/378) | at the pin move to a release that contains the merged fix |
 
 **U1 history.** Until patch 0001 the freed label was an accepted oracle bug
@@ -1489,14 +1490,15 @@ nondeterministic: over 20 draws per format it gives one of two layouts, the
 majority in 13 (`plain`) to 18 (`json`) of them
 (`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). The render skip is
 not ported ([#299](https://github.com/knowvah/dot-engine/issues/299)): the port
-keeps libgvc's behaviour and renders after a layout error. Its 32 `dot`
+keeps libgvc's behaviour and renders after a layout error. Its 30 `dot`
 survey ids and 5 engine ids are oracle errors, and its 3 goldens keep their
 16.1.1 reference; see [16.1.2 render skip](#render-skip-16-1-2).
 
 Graphviz 16.1.2 adds seven inputs. [#298](https://github.com/knowvah/dot-engine/issues/298)
 admitted six of them to the corpus: `2745`, `2762`, `2762_1`, `2764`, `2764_1`
 and `2870_3`. `2762`, `2762_1`, `2764` and `2764_1` are conformant on svg, xdot,
-`-Tdot`, `plain`, `json` and the imagemap; `2745` is a render skip. `2764` and
+`-Tdot`, `plain`, `json` and the imagemap; `2745` was a render skip until the
+carried oracle took graphviz!5211 ([U3](#u3)). `2764` and
 `2764_1` are upstream's inputs for `conc_slope`'s fallback when a node has no
 in or out edges, which [#301](https://github.com/knowvah/dot-engine/issues/301)
 ported: on those two inputs the port now constrains the end slope of one edge
@@ -1597,16 +1599,15 @@ The probe is `digraph { ordering=bogus; a -> b }`
 With no native document there is nothing to compare, so each row below is an
 oracle error, not a divergence and not an accepted delta.
 
-**`dot` survey, 32 ids**, by the first error layout reports. 27 were in the
+**`dot` survey, 30 ids**, by the first error layout reports. 26 were in the
 survey at 16.1.1 (all conformant except `2781` and `2781_1`, which were
-structural matches). The other 5 were admitted by
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2745`, `2746`
-and the three `tree-*` ids. The survey re-run at 16.1.3 records all 5 as
-oracle errors.
+structural matches). The other 4 were admitted by
+[#298](https://github.com/knowvah/dot-engine/issues/298): `2746` and the
+three `tree-*` ids. The survey re-run at 16.1.3 records all 4 as oracle errors.
 
 | first error | ids |
 |---|---|
-| `trouble in init_rank` | `1213-1`, `1213-2`, `1328`, `1939`, `2471`, `2796`, and `2745` |
+| `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
 | `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs`, and `tree-doc-infosrc-record`, `tree-doc-dotguide-structs`, `tree-graphs-directed-structs` |
@@ -1624,6 +1625,12 @@ rows stay oracle errors until the next full survey. On `2761` and `2761_1` the
 port used to throw, because the layout of a packed component ignores a failed
 crossing-minimisation step ([#235](https://github.com/knowvah/dot-engine/issues/235)). That
 gap is still open in the code, but no known input reaches it any more.
+
+Two more ids, `1328` and `2745`, were in the `trouble in init_rank` row until
+the carried oracle took graphviz!5211 ([U3](#u3)). Native renders both now, with
+a warning, and the port equals it since
+[#377](https://github.com/knowvah/dot-engine/issues/377). Their survey rows stay
+oracle errors until the next full survey.
 
 Since
 [#302](https://github.com/knowvah/dot-engine/issues/302) the port reports `2746`'s
@@ -1643,15 +1650,17 @@ five conformant, and they rejoined every walk.
 
 **Every other walk.** The `-Tdot`, xdot, `json`, imagemap and `plain` walks and
 all seven engine walks take their ids from the survey's conformant set. Of the
-29 surveyed ids that stopped rendering at 16.1.2 (the 27 above, and `1581` and
-`2825`, which render again), 16 were in that set, so those 16 are
+29 surveyed ids that stopped rendering at 16.1.2 (the 26 above, and `1328`,
+`1581` and `2825`, which render again), 16 were in that set, so those 16 are
 no longer walked on any engine or format: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`,
 `1939`, `2470`, `2471`, `2516`, `2619_1`, `2619_2`, `2796`, `2825` and
 `graphs-structs`. Their accepted entries in the per-engine registries are
 retired. Most of them still render natively on the other engines (89 of the
 112 id and engine pairs), so the engines lose coverage they could keep.
+<!-- Code review: the "89 of the 112" count was taken before #377 made 1328
+render on dot. Revisit if the other-engine pair counts are re-derived. -->
 `1879` and `2619` were also off the walks until #314, and rejoined them at the
-16.1.3 re-run; `1581` and `2825` rejoin them at the next full survey.
+16.1.3 re-run; `1328`, `1581` and `2825` rejoin them at the next full survey.
 
 **On the engine itself, 5 ids** (xdot, `json`, imagemap and `plain` rows, all
 passing at 16.1.1):

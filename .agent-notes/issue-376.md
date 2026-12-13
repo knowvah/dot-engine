@@ -22,6 +22,7 @@
 - **Confidence**: High
 
 ## Observation: one set on both the first and last rank makes the port hang
+- **Superseded**: fixed in #377 (`.agent-notes/issue-377.md`).
 - **Context**: random graphs with clusters and rank sets, port against native.
 - **Finding**: when a `min`/`source` set and a `max`/`sink` set share a node,
   `minmaxEdges2` makes a cycle and the render may not end. Native keeps the set
@@ -35,10 +36,11 @@
   With #377's check added in a scratch copy, the four graphs end and equal
   native's `-Tplain`.
 - **Use**: the four files are probes for #377.
-- **Impact**: do not release #376 without #377.
+- **Impact**: do not release #376 without #377. Lifted: #377 has landed.
 - **Confidence**: High
 
 ## Observation: collapse_rankset does not update the merged set's kind
+- **Superseded**: fixed in #377 (`.agent-notes/issue-377.md`).
 - **Context**: the same random graphs.
 - **Finding**: C ends `collapse_rankset` with
   `ND_ranktype(GD_minset(g)) = SOURCERANK` (or `GD_maxset`, `SINKRANK`), after

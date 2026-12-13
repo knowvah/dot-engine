@@ -129,6 +129,7 @@ green on `78c28b5f` (663 files, 17209 tests).
   [decision-journal.md](decision-journal.md).
 - **For review:** `pipeline-abort.test.ts` was added, because 1581 and 2825 were the
   only cover for two failure paths. #377 must land before a release: without it two
-  generated graphs hang that used to end with a wrong layout.
+  generated graphs hang that used to end with a wrong layout. **Lifted 2026-12-12:** #377 landed
+  ([its brief](../issue-377-min-max-one-set/README.md)) and the four hanging graphs equal native.
 - **Follow-ups:** #357 (admit 2760), #333 (`collapse_rankset`), #231 (1581's json),
   13 generated graphs that differ from native on the base too (`.agent-notes/issue-376.md`).
