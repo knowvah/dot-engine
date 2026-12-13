@@ -458,6 +458,10 @@ function createGraph(opts?: CreateGraphOptions): GvGraphBuilder;
 function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
 
+// Read a parsed graph's nodes, edges, attributes and stored positions, without
+// laying it out (same two entries).
+function readGraph(g: Graph): GraphReader;
+
 // Lower-level orchestration, for callers that need engine/render control.
 class GvcContext { /* register engines/renderers, layout, render */ }
 function renderWithContext(ctx: GvcContext, graph: Graph, format: string): string;
@@ -471,6 +475,46 @@ and `getDrawOps` are the graph-building, geometry-readback, multi-format
 render, and structured-draw-op surfaces respectively — see the
 [API guide](https://dot-engine.knowvah.com/guide/api) for full
 walkthroughs of each.
+
+### Reading a parsed graph
+
+`readGraph` gives a read-only view of what a DOT file says, without laying it
+out. The time it takes grows in step with the size of the graph, so it suits
+very large files.
+
+```ts
+import { parse, readGraph } from '@knowvah/dot-engine';
+
+const reader = readGraph(parse(`digraph {
+  node [color=red]
+  a [pos="10,20"]
+  a -> b [label="first"]
+}`));
+
+for (const node of reader.nodes()) {
+  const attributes = [...node.attributes()].map(({ key, value }) => `${key}=${value}`);
+  console.log(node.index, node.name, node.position(), attributes);
+}
+for (const edge of reader.edges()) {
+  console.log(edge.tail, '->', edge.head);
+}
+// 0 a { x: 10, y: 20 } [ 'pos=10,20', 'color=red' ]
+// 1 b null [ 'color=red' ]
+// 0 -> 1
+```
+
+- **Tell nodes apart by `index`, not `name`.** `"b"` and `<b>` are two nodes
+  that are both named `b`; `htmlName` says which one was written as `<...>`.
+- **Attributes** are the item's own and the defaults in force when it was
+  created. One that was never set is absent; one set to `""` is returned as
+  `""`.
+- **A value with `html: true`** was written as `<...>` in the file. Show it as
+  text; do not insert it into a page as markup.
+- **`position()`** is the start of the node's `pos`, in points with y pointing
+  up, or `null` if there is none or it is malformed.
+- **The view is live.** `render(g, 'dot')` stores its layout in the graph, so a
+  read after it returns the new `pos`, `width` and `height`. Do not change the
+  graph while iterating over it.
 
 ### Byte input
 

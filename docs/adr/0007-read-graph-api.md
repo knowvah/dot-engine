@@ -1,0 +1,88 @@
+<!-- SPDX-License-Identifier: EPL-2.0 -->
+
+# ADR-0007: A read-only view of a parsed graph
+
+## Status
+
+Accepted 2026-12-13 by the maintainer, as proposed on 2026-12-12 (mission
+`plans/read-graph-api/`, decisions 1 to 8 in its `decisions.md`). It names no
+oracle: ADR-0006 stays the one that does.
+
+## Context
+
+`parse()` returns a `Graph` whose type is public but opaque. A caller that
+wants the data in a DOT file, not a drawing of it, has no supported way to get
+it: `getLayout` returns geometry after a layout, and the other outputs are
+text.
+
+The first such caller is a viewer for graphs too large for SVG. It needs every
+node, edge, attribute and stored position of a graph with hundreds of
+thousands of nodes, without a layout. Going through the internal classes would
+not serve it well either: `Node.outEdges()` scans all edges on each call, so a
+loop over all nodes takes time proportional to nodes times edges.
+
+## Decision
+
+`@knowvah/dot-engine/api`, and so the root entry, exports
+`readGraph(graph: Graph): GraphReader` and the types `GraphReader`, `NodeView`,
+`EdgeView` and `AttributeView`.
+
+1. **It reads; it does not write.** The model classes stay private.
+2. **It covers nodes and edges.** Clusters and graph attributes are left out
+   until a caller needs them. Adding them later breaks nothing.
+3. **A node's identity is its `index`,** its place in creation order, which is
+   also the order of `nodes()`. Edges name their ends by index. The name is
+   not an identity: `"b"` and `<b>` are two nodes, both named `b`.
+4. **HTML strings are plain text plus a flag** (`NodeView.htmlName`,
+   `AttributeView.html`). The marker the parser puts in front of them never
+   leaves the API.
+5. **`attributes()` gives what the file set:** the item's own value, else the
+   default in force when the item was created, which is cgraph's rule. An
+   attribute that was never set for the item is absent. One set to `""`, on
+   the item or by a default, is returned as `""`.
+6. **`position()` gives the start of `pos`,** y up, in points, or `null`. It
+   accepts what `sscanf("%lf,%lf")` accepts, as `user_pos` in
+   `lib/neatogen/neatoinit.c` does, for finite decimal numbers.
+7. **The view is live.** Nothing is copied when the reader is made, so nodes
+   and edges added between two reads appear in the second. `render(graph, 'dot')` stores its layout in
+   `pos`, `width` and `height`, and a later read returns those. Changing the
+   graph while reading it is not supported.
+8. **Reading everything takes time proportional to the graph's size.** A test
+   in CI fails if that stops being true.
+
+An argument that is not an object throws `ERR_INVALID_ARG_TYPE`, as the other
+functions of this entry do. A malformed `pos` is data, not an error.
+
+## Differences from C
+
+- `agxget` returns `""` for an attribute that is declared somewhere in the
+  graph but was never set for this item. The reader leaves it out, because a
+  caller that shows attributes wants the ones that were set.
+- `%lf` also reads `inf`, `nan` and hexadecimal numbers. `position()` returns
+  `null` for those.
+- `key` on an edge is an ordinary attribute here. In C it names the edge, so
+  `a -> b [key=k]` written twice is one edge. That is how this port's parser
+  works today; the reader reports what the parser built.
+
+## Alternatives considered
+
+- **Publish `Graph`, `Node` and `Edge`.** Rejected: they mirror cgraph and
+  carry layout state. Publishing them would freeze the port's internals.
+- **Emit JSON and let the caller parse it.** Rejected: it needs the whole
+  graph as one string and then a second copy as objects, which is what a
+  caller with a very large graph cannot afford. `-Tjson` also drops empty
+  values and adds layout results.
+- **Return arrays instead of iterables.** Rejected: a caller that fills its
+  own arrays would hold every view in memory at once.
+
+## Consequences
+
+- The release is a minor version; nothing that exists changes.
+- A caller must keep nodes apart by index. The README says so.
+- Strings from `parse(Uint8Array)` can hold lone surrogates (ADR-0005). The
+  reader passes them on unchanged.
+
+## Rollback
+
+Reversible until a release carries it. After that, removing `readGraph` or
+changing its types is a breaking change and needs a major version.

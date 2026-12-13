@@ -26,9 +26,39 @@ import {
   getDrawOps,
 } from './index.js';
 
-// Subpath entries.
+// Whole entries, for the export lists and the subpaths.
+import * as rootEntry from './index.js';
 import * as apiEntry from './api/index.js';
 import * as renderEntry from './render/index.js';
+
+/**
+ * Every value each entry exports. Removing a name is a breaking change; a new export
+ * is added here on purpose.
+ */
+const API_EXPORTS = ['addEdge', 'createGraph', 'getLayout', 'readGraph'];
+const RENDER_EXPORTS = ['DEFAULT_DRAW_ENGINE', 'getDrawOps', 'render', 'renderAsync'];
+const ROOT_EXPORTS = [
+  ...API_EXPORTS, ...RENDER_EXPORTS,
+  'CanvasTextMeasurer', 'DotEngineError', 'EstimateTextMeasurer', 'GvcContext', 'InternalError',
+  'LutTextMeasurer', 'ParseError', 'RenderError', 'agseterrf', 'encodeBytes', 'getTextMeasurer',
+  'isGvError', 'parse', 'renderSvg', 'renderSvgAsync', 'renderSvgInto', 'renderWithContext',
+  'setImageResolver', 'setImageSizer', 'setTextMeasurer', 'tryRenderSvg',
+];
+
+describe('export lists', () => {
+  it.each([
+    ['root', rootEntry, ROOT_EXPORTS],
+    ['/api', apiEntry, API_EXPORTS],
+    ['/render', renderEntry, RENDER_EXPORTS],
+  ])('%s exports exactly the listed names', (_entry, module, names) => {
+    expect(Object.keys(module).sort()).toEqual([...names].sort());
+  });
+
+  it('readGraph is the same function from the root and from /api', () => {
+    expect(rootEntry.readGraph).toBe(apiEntry.readGraph);
+    expect(apiEntry.readGraph(parse('digraph { a -> b }')).nodeCount).toBe(2);
+  });
+});
 
 describe('root entry (dot-engine)', () => {
   it('keeps the existing public render surface', () => {
