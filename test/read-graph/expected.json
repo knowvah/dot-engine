@@ -1,0 +1,1359 @@
+{
+ "graphviz": "16.1.3",
+ "cases": [
+  {
+   "id": "node default around nodes",
+   "dot": "digraph { a; node [x=1]; b; node [x=2]; c }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "node default in a subgraph",
+   "dot": "digraph { node [x=1]; subgraph s { node [x=2]; a } b; a }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "node default first declared in a subgraph",
+   "dot": "digraph { subgraph s { node [x=2]; a } b; node [x=3]; c }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "3",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "attribute first set on a node",
+   "dot": "digraph { a [x=9]; node [x=2]; b }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "9",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "node created before its subgraph",
+   "dot": "digraph { a; subgraph s { node [x=2]; a; b } }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "node sets an empty value",
+   "dot": "digraph { node [x=1]; a [x=\"\"]; b }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "default reset to empty",
+   "dot": "digraph { node [x=1]; a; node [x=\"\"]; b }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "subgraph opened twice",
+   "dot": "digraph { subgraph s { node [y=1]; a } node [x=1]; subgraph s { b } subgraph t { c } }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "",
+       "html": false
+      },
+      {
+       "key": "y",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      },
+      {
+       "key": "y",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      },
+      {
+       "key": "y",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "root default changed between openings",
+   "dot": "digraph { node [x=1]; subgraph s { node [x=2]; a } node [x=5]; subgraph s { b } subgraph t { c } }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "5",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "nodes created by an edge",
+   "dot": "digraph { node [x=1]; a -> b; subgraph s { node [x=2]; b -> c } }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": []
+    },
+    {
+     "tail": 1,
+     "head": 2,
+     "attributes": []
+    }
+   ]
+  },
+  {
+   "id": "edge defaults",
+   "dot": "digraph { a -> b; edge [w=1]; b -> c; edge [w=2]; c -> d; subgraph s { edge [w=3]; d -> e } a -> e [w=9]; a -> d [w=\"\"] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "d",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "e",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 1,
+     "head": 2,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 2,
+     "head": 3,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "2",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 3,
+     "head": 4,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "3",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 0,
+     "head": 4,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "9",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 0,
+     "head": 3,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "edge ports",
+   "dot": "digraph { edge [headport=n]; a:e -> b:sw; c -> d; e:w -> f [tailport=s] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "d",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "e",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "f",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "headport",
+       "value": "sw",
+       "html": false
+      },
+      {
+       "key": "tailport",
+       "value": "e",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 2,
+     "head": 3,
+     "attributes": [
+      {
+       "key": "headport",
+       "value": "n",
+       "html": false
+      },
+      {
+       "key": "tailport",
+       "value": "",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 4,
+     "head": 5,
+     "attributes": [
+      {
+       "key": "headport",
+       "value": "n",
+       "html": false
+      },
+      {
+       "key": "tailport",
+       "value": "s",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strict graph repeats an edge",
+   "dot": "strict digraph { edge [w=1]; a -> b; edge [w=2]; a -> b [z=5]; b -> a }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "1",
+       "html": false
+      },
+      {
+       "key": "z",
+       "value": "5",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 1,
+     "head": 0,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "2",
+       "html": false
+      },
+      {
+       "key": "z",
+       "value": "",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strict undirected graph repeats an edge",
+   "dot": "strict graph { a -- b [w=1]; b -- a [z=2] }",
+   "directed": false,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "1",
+       "html": false
+      },
+      {
+       "key": "z",
+       "value": "2",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parallel edges and a self-loop",
+   "dot": "digraph { a -> b [n=1]; b -> b [n=2]; a -> b [n=3]; b -> a [n=4] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "n",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 1,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "n",
+       "value": "2",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "n",
+       "value": "3",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 1,
+     "head": 0,
+     "attributes": [
+      {
+       "key": "n",
+       "value": "4",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "undirected",
+   "dot": "graph { b -- a; a -- c }",
+   "directed": false,
+   "nodes": [
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": []
+    },
+    {
+     "tail": 1,
+     "head": 2,
+     "attributes": []
+    }
+   ]
+  },
+  {
+   "id": "edges to and from subgraphs",
+   "dot": "digraph { a -> { c; b } -> d [w=1] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "d",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 0,
+     "head": 2,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 1,
+     "head": 3,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 2,
+     "head": 3,
+     "attributes": [
+      {
+       "key": "w",
+       "value": "1",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empty graph",
+   "dot": "digraph { }",
+   "directed": true,
+   "nodes": [],
+   "edges": []
+  },
+  {
+   "id": "html names and values",
+   "dot": "digraph { node [label=<<i>x</i>>]; <b>; \"b\"; c [label=\"<i>x</i>\"]; <b> -> \"b\" [label=<t>]; \"b\" -> c [label=\"t\"] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "b",
+     "htmlName": true,
+     "attributes": [
+      {
+       "key": "label",
+       "value": "<i>x</i>",
+       "html": true
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "label",
+       "value": "<i>x</i>",
+       "html": true
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "label",
+       "value": "<i>x</i>",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "label",
+       "value": "t",
+       "html": true
+      }
+     ]
+    },
+    {
+     "tail": 1,
+     "head": 2,
+     "attributes": [
+      {
+       "key": "label",
+       "value": "t",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text that is not ascii",
+   "dot": "digraph { \"é\" [t=\"日本語\"]; \"🙂\" -> \"é\" [t=\"ß\"] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "é",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "t",
+       "value": "日本語",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "🙂",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "t",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 1,
+     "head": 0,
+     "attributes": [
+      {
+       "key": "t",
+       "value": "ß",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quotes and line breaks",
+   "dot": "digraph { a [q=\"say \\\"hi\\\"\", n=\"one\ntwo\", j=\"one\\\ntwo\", e=\"a\\nb\", c=\"x\" + \"y\"] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "c",
+       "value": "xy",
+       "html": false
+      },
+      {
+       "key": "e",
+       "value": "a\\nb",
+       "html": false
+      },
+      {
+       "key": "j",
+       "value": "onetwo",
+       "html": false
+      },
+      {
+       "key": "n",
+       "value": "one\ntwo",
+       "html": false
+      },
+      {
+       "key": "q",
+       "value": "say \"hi\"",
+       "html": false
+      }
+     ],
+     "position": null
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "positions",
+   "dot": "digraph { p0 [pos=\"1,2\"]; p1 [pos=\"1,2!\"]; p2 [pos=\"1,2,3\"]; p3 [pos=\".5,+1\"]; p4 [pos=\"-1e2,3\"]; p5 [pos=\" 1 , 2\"]; p6 [pos=\"1 2\"]; p7 [pos=\"abc\"]; p8 [pos=\"\"]; p9; p10 [pos=\"1, 2\"]; p11 [pos=\"1.,2.\"]; p12 [pos=\"1,\"]; p13 [pos=\"1,2 text\"]; p14 [pos=\"1e,2\"]; p15 [pos=\"1,2e\"]; p16 [pos=\"27.5,-18.25\"] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "p0",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1,2",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 1,
+      "y": 2
+     }
+    },
+    {
+     "name": "p1",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1,2!",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 1,
+      "y": 2
+     }
+    },
+    {
+     "name": "p2",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1,2,3",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 1,
+      "y": 2
+     }
+    },
+    {
+     "name": "p3",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": ".5,+1",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 0.5,
+      "y": 1
+     }
+    },
+    {
+     "name": "p4",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "-1e2,3",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": -100,
+      "y": 3
+     }
+    },
+    {
+     "name": "p5",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": " 1 , 2",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "p6",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1 2",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "p7",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "abc",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "p8",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "p9",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "p10",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1, 2",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 1,
+      "y": 2
+     }
+    },
+    {
+     "name": "p11",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1.,2.",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 1,
+      "y": 2
+     }
+    },
+    {
+     "name": "p12",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1,",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "p13",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1,2 text",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 1,
+      "y": 2
+     }
+    },
+    {
+     "name": "p14",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1e,2",
+       "html": false
+      }
+     ],
+     "position": null
+    },
+    {
+     "name": "p15",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "1,2e",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 1,
+      "y": 2
+     }
+    },
+    {
+     "name": "p16",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "27.5,-18.25",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 27.5,
+      "y": -18.25
+     }
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "position from a default",
+   "dot": "digraph { node [pos=\"3,4\"]; a; b [pos=\"5,6\"] }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "3,4",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 3,
+      "y": 4
+     }
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [
+      {
+       "key": "pos",
+       "value": "5,6",
+       "html": false
+      }
+     ],
+     "position": {
+      "x": 5,
+      "y": 6
+     }
+    }
+   ],
+   "edges": []
+  },
+  {
+   "id": "repeated edge key",
+   "dot": "digraph { a -> b [key=k]; a -> b [key=k, z=2]; a -> b }",
+   "directed": true,
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "z",
+       "value": "2",
+       "html": false
+      }
+     ]
+    },
+    {
+     "tail": 0,
+     "head": 1,
+     "attributes": [
+      {
+       "key": "z",
+       "value": "",
+       "html": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
