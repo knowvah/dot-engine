@@ -105,18 +105,18 @@ describe('newrank repro — oracle parity (cross-cluster rank=same)', () => {
 });
 
 describe('newrank — the flag drives the reconciliation', () => {
-  // REPRO_PLAIN (no newrank=true) SEGFAULTS the native C oracle (exit 139,
-  // reproducible: `GVBINDIR=/tmp/ghl dot -Tsvg` on this exact cross-cluster
-  // rank=same topology without newrank). There is no defined C behavior to
-  // match — F4's ufUnion faithfulness fix (decomp.ts) made the port's
-  // union-find topology hit the same degenerate cluster/rankset state C's
-  // native binary crashes on; the port throws a RenderError instead of
-  // segfaulting, which is the correct browser-safe outcome. See
-  // .agent-notes/decomp-ufunion-id-faithfulness.md.
-  it('newrank moves c onto b (with flag); plain graph is a C-crash input', () => {
+  // REPRO_PLAIN (no newrank=true) has its rank set after the clusters it
+  // shares b and c with. Native crashed on it, and the port threw, until
+  // graphviz!5195 made collapse_sets take the rank sets first (issue #376).
+  // Now b and c leave their clusters, cluster0 ranks a and e alone, and both
+  // end on the first rank. The centres are the carried 16.1.3 oracle's
+  // (`GVBINDIR=/tmp/ghl1613-carried dot -Tsvg`).
+  it('newrank moves c onto b inside the clusters; without it both leave them', () => {
     const withFlag = nodeCenters(renderSvg(REPRO_NEWRANK, 'dot'));
     expect(withFlag.c).toBeCloseTo(withFlag.b, 1);
-    expect(() => renderSvg(REPRO_PLAIN, 'dot')).toThrow();
+    expect(withFlag.e).not.toBeCloseTo(withFlag.a, 1);
+    expect(nodeCenters(renderSvg(REPRO_PLAIN, 'dot')))
+      .toEqual({ a: -178, b: -106, c: -106, e: -178, d: -34 });
   });
 });
 

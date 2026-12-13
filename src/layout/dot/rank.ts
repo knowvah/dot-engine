@@ -10,6 +10,7 @@ import { acyclic } from './acyclic.js';
 import { reverseEdge, virtualEdge, zapinlist } from './fastgr.js';
 import { rank } from './ns.js';
 import { dot2Rank } from './rank-dot2.js';
+import { collapseSets } from './rank-collapse.js';
 import { class1 } from './classify.js';
 import { mapbool } from '../../common/map-bool.js';
 import { isACluster } from '../../common/clust-map.js';
@@ -314,7 +315,7 @@ export function clusterLeader(clust: Graph): void {
 }
 
 // ---------------------------------------------------------------------------
-// collapseCluster / collapseSets / findClusters
+// collapseCluster / findClusters (collapseSets is in rank-collapse.ts)
 // ---------------------------------------------------------------------------
 
 /** @see lib/dotgen/rank.c:collapse_cluster */
@@ -326,19 +327,6 @@ export function collapseCluster(g: Graph, subg: Graph): void {
   makeNewCluster(g, subg);
   if (clType === LOCAL) { dot1Rank(subg); clusterLeader(subg); }
   else dotScanRanks(subg);
-}
-
-/** @see lib/dotgen/rank.c:collapse_sets */
-export function collapseSets(rg: Graph, g: Graph): void {
-  for (const subg of g.subgraphs.values()) {
-    const c = rankSetClass(subg);
-    if (c !== 0) {
-      if (c === CLUSTER && clType === LOCAL) collapseCluster(rg, subg);
-      else collapseRankset(rg, subg, c);
-    } else {
-      collapseSets(rg, subg);
-    }
-  }
 }
 
 /** @see lib/dotgen/rank.c:find_clusters */

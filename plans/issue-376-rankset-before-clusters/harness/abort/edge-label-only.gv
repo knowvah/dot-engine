@@ -1,0 +1,1 @@
+digraph G { nodesep=100000000; a; b; a -> a [label=x]; b -> b [label=y]; a -> c }

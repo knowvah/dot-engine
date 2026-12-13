@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * Issues #216, #269 and #225 (#318 T3): shapes.c's port, record and size
- * diagnostics, and cluster.c's rankset warning, at C's sites with C's text.
+ * Issues #216 and #269 (#318 T3): shapes.c's port, record and size
+ * diagnostics, at C's sites with C's text; and that #225's probe no longer
+ * reaches cluster.c's rankset warning.
  *
  * Provenance: each `PROBES` name is a probe of
  * `plans/issue-318-diagnostics-audit/harness/probes/`, read with its native
@@ -19,7 +20,7 @@
  * @see lib/common/shapes.c:record_port
  * @see lib/common/shapes.c:record_init
  * @see lib/common/shapes.c:poly_init
- * @see lib/dotgen/cluster.c:mark_clusters
+ * @see lib/dotgen/rank.c:collapse_sets
  */
 import { describe, expect, it } from 'vitest';
 import { probe318, renderStderr } from '../../test/helpers/stderr.js';
@@ -35,7 +36,6 @@ const PROBES: readonly string[] = [
   'dot-s2117-too-small',
   'dot-s2117-too-small-named',
   'dot-c269-bad-record',
-  'dot-c225-anon-rankset',
 ];
 
 const SRC_2765 =
@@ -50,12 +50,22 @@ const NATIVE_2765 = [
 ];
 const ENGINES_2765: readonly EngineName[] = ['dot', 'neato', 'osage', 'circo', 'twopi'];
 
-describe('shapes.c and cluster.c diagnostics on the probes', () => {
+describe('shapes.c diagnostics on the probes', () => {
   it.each(PROBES)('%s: stderr equals native', (name) => {
     const { src, native } = probe318(name);
     const run = renderStderr(src);
     expect(run.error).toBeNull();
     expect(run.stderr).toBe(native);
+  });
+});
+
+describe('a node in a cluster and a later rank set (#225)', () => {
+  // The warning's text is tested on markClusterNode, in cluster.test.ts: since
+  // graphviz!5195 (#376) the node leaves the cluster before mark_clusters.
+  it('dot-c225-anon-rankset prints nothing, as the carried 16.1.3 oracle', () => {
+    const run = renderStderr(probe318('dot-c225-anon-rankset').src);
+    expect(run.error).toBeNull();
+    expect(run.stderr).toBe('');
   });
 });
 

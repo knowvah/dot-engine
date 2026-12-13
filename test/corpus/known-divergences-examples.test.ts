@@ -101,8 +101,8 @@ const readJson = <T>(name: string): T =>
 const RENDER_SKIP_SURVEYED = [
   '1213-1', '1213-2', '1328', '1939', '2471', '2796', '2773', '2773_1',
   '2774', '2774_1', '2776', '2778', '2780', '1314', '2758', '2776_1', '2781',
-  '2781_1', '1332', '2470', 'graphs-structs', '2723', '1323', '1323_1', '1581',
-  '2825', '2516', '2619_1', '2619_2',
+  '2781_1', '1332', '2470', 'graphs-structs', '2723', '1323', '1323_1', '2516',
+  '2619_1', '2619_2',
 ];
 /** #314: native ran from the repository root and did not find these ids'
  * images, so they were oracle errors. Native now runs from the corpus root;
@@ -110,10 +110,20 @@ const RENDER_SKIP_SURVEYED = [
  * survey, which moves them to `conformant`. */
 const HARNESS_IMAGE_IDS = ['1879', '2619', '2821_0', '2821_1', '2821_2'];
 const HARNESS_IMAGE_ISSUE = '#314';
+/** #376: layout failed on these until the carried oracle took graphviz!5195
+ * (collapse rank sets before clusters). Native and the port render them now;
+ * their `parity.json` rows stay `oracle-error` until the next full survey. */
+const RANKSET_ORDER_IDS = ['1581', '2761', '2761_1', '2825'];
+const RANKSET_ORDER_ISSUE = '#376';
+/** Issue → the ids it took out of the render skip. */
+const RENDERS_AGAIN: ReadonlyArray<readonly [string, readonly string[]]> = [
+  [HARNESS_IMAGE_ISSUE, HARNESS_IMAGE_IDS],
+  [RANKSET_ORDER_ISSUE, RANKSET_ORDER_IDS],
+];
 /** Dot ids #298 admitted; the maintainer's pre-merge survey adds their rows. */
 const RENDER_SKIP_ADMITTED = [
-  '2745', '2746', '2761', '2761_1', 'tree-doc-infosrc-record',
-  'tree-doc-dotguide-structs', 'tree-graphs-directed-structs',
+  '2745', '2746', 'tree-doc-infosrc-record', 'tree-doc-dotguide-structs',
+  'tree-graphs-directed-structs',
 ];
 /** Ids that are render-skip oracle errors only on their own engine. */
 const RENDER_SKIP_ENGINE: Record<string, string[]> = {
@@ -124,8 +134,8 @@ const RENDER_SKIP_DOT = [...RENDER_SKIP_SURVEYED, ...RENDER_SKIP_ADMITTED];
 const RENDER_SKIP_ENGINE_IDS = Object.values(RENDER_SKIP_ENGINE).flat();
 const ORACLE_ERROR = 'oracle-error';
 const CONFORMANT = 'conformant';
-/** The verdicts a #314 row may carry: before the survey, and after it. */
-const HARNESS_IMAGE_VERDICTS: readonly string[] = [ORACLE_ERROR, CONFORMANT];
+/** The verdicts a RENDERS_AGAIN row may carry: before the survey, and after it. */
+const RENDERS_AGAIN_VERDICTS: readonly string[] = [ORACLE_ERROR, CONFORMANT];
 /** The plain walk spells the class in camelCase. */
 const PLAIN_ORACLE_ERROR = 'oracleError';
 /** An accepted entry or manifest row with no `engine` is a dot row. */
@@ -144,11 +154,11 @@ interface ManifestEntry { id: string; engine: string; status: string }
 interface IdEntry { id?: string; engine?: string }
 
 /** `id (verdict)` for each id in `ids` whose row in `rows` carries a verdict
- * outside HARNESS_IMAGE_VERDICTS (an absent row is ABSENT). */
-function harnessImageRowsOff(rows: readonly { id: string; verdict: string }[], ids: readonly string[]): string[] {
+ * outside RENDERS_AGAIN_VERDICTS (an absent row is ABSENT). */
+function rendersAgainRowsOff(rows: readonly { id: string; verdict: string }[], ids: readonly string[]): string[] {
   const byId = new Map(rows.map((r) => [r.id, r.verdict]));
   return ids
-    .filter((id) => !HARNESS_IMAGE_VERDICTS.includes(byId.get(id) ?? ABSENT))
+    .filter((id) => !RENDERS_AGAIN_VERDICTS.includes(byId.get(id) ?? ABSENT))
     .map((id) => `${id} (${byId.get(id) ?? ABSENT})`);
 }
 
@@ -159,13 +169,12 @@ function rowsNot(file: string, field: 'verdict' | 'status', want: string, ids: s
   return ids.filter((id) => byId.get(id) !== want).map((id) => `${file}:${id} (${byId.get(id) ?? ABSENT})`);
 }
 
+const knownDivergences = (): string =>
+  readFileSync(fileURLToPath(new URL('../../docs/known-divergences.md', import.meta.url)), 'utf8');
+
 /** The text of the render-skip section, up to the next `## ` heading. */
 function renderSkipSection(): string {
-  const doc = readFileSync(
-    fileURLToPath(new URL('../../docs/known-divergences.md', import.meta.url)),
-    'utf8',
-  );
-  const lines = doc.split('\n');
+  const lines = knownDivergences().split('\n');
   const start = lines.findIndex((l) => l.includes(RENDER_SKIP_ANCHOR));
   if (start < 0) throw new Error(`docs/known-divergences.md: anchor ${RENDER_SKIP_ANCHOR} not found`);
   const rest = lines.slice(start + 1);
@@ -207,10 +216,8 @@ describe('16.1.2 render skip (#299) ↔ registries', () => {
     expect(rowsNot('parity.json', 'verdict', ORACLE_ERROR, RENDER_SKIP_SURVEYED)).toEqual([]);
   });
 
-  // Code review: an absent parity.json row is tolerated for RENDER_SKIP_ADMITTED
-  // until the pre-merge survey adds them, and docs/known-divergences.md says "No
-  // registry holds those 7 yet". Revisit if the survey has run: require the
-  // oracle-error rows and update that doc sentence.
+  // Code review: an absent parity.json row is tolerated for RENDER_SKIP_ADMITTED.
+  // Revisit if every one of them has its row: require oracle-error then.
   it('every admitted render-skip id is applicable and an oracle error or not yet surveyed', () => {
     const manifest = new Map(readJson<ManifestEntry[]>('corpus-manifest.json').map((m) => [m.id, m]));
     const notApplicable = RENDER_SKIP_ADMITTED.filter((id) => {
@@ -278,28 +285,29 @@ describe('16.1.2 render skip (#299) ↔ registries', () => {
     expect(section).toContain(`${RENDER_SKIP_SURVEYED.length} were in the survey at 16.1.1`);
     expect(section).toContain(`The other ${RENDER_SKIP_ADMITTED.length} were admitted`);
     expect(section).toContain(`**On the engine itself, ${RENDER_SKIP_ENGINE_IDS.length} ids**`);
+    expect(knownDivergences().replace(/\s+/g, ' ')).toContain(
+      `Its ${RENDER_SKIP_DOT.length} \`dot\` survey ids and ${RENDER_SKIP_ENGINE_IDS.length} engine ids are oracle errors`);
   });
 
-  it('every #314 id is oracle-error (before the next survey) or conformant (after it)', () => {
+  it.each(RENDERS_AGAIN)('every %s id is oracle-error (before the next survey) or conformant (after it)', (_issue, ids) => {
     const rows = readJson<ResultsFile<{ id: string; verdict: string }>>('parity.json').results;
-    expect(harnessImageRowsOff(rows, HARNESS_IMAGE_IDS)).toEqual([]);
+    expect(rendersAgainRowsOff(rows, ids)).toEqual([]);
   });
 
-  it('the #314 verdict check accepts conformant and names any other verdict', () => {
-    const rows = (verdict: string): { id: string; verdict: string }[] =>
-      HARNESS_IMAGE_IDS.map((id) => ({ id, verdict }));
-    expect(harnessImageRowsOff(rows(CONFORMANT), HARNESS_IMAGE_IDS)).toEqual([]);
-    expect(harnessImageRowsOff(rows(ORACLE_ERROR), HARNESS_IMAGE_IDS)).toEqual([]);
-    expect(harnessImageRowsOff(rows('diverged'), ['1879'])).toEqual(['1879 (diverged)']);
-    expect(harnessImageRowsOff([], ['2619'])).toEqual([`2619 (${ABSENT})`]);
+  it.each(RENDERS_AGAIN)('the %s verdict check accepts conformant and names any other verdict', (_issue, ids) => {
+    const rows = (verdict: string): { id: string; verdict: string }[] => ids.map((id) => ({ id, verdict }));
+    expect(rendersAgainRowsOff(rows(CONFORMANT), ids)).toEqual([]);
+    expect(rendersAgainRowsOff(rows(ORACLE_ERROR), ids)).toEqual([]);
+    expect(rendersAgainRowsOff(rows('diverged'), [ids[0]])).toEqual([`${ids[0]} (diverged)`]);
+    expect(rendersAgainRowsOff([], [ids[0]])).toEqual([`${ids[0]} (${ABSENT})`]);
   });
 
-  it('the doc section names the #314 ids in prose, not in its tables', () => {
+  it.each(RENDERS_AGAIN)('the doc section names the %s ids in prose, not in its tables', (issue, ids) => {
     const section = renderSkipSection();
     const tabled = tableIds(section);
-    expect(HARNESS_IMAGE_IDS.filter((id) => tabled.includes(id))).toEqual([]);
-    expect(section).toContain(HARNESS_IMAGE_ISSUE);
-    expect(HARNESS_IMAGE_IDS.filter((id) => !section.includes(`\`${id}\``))).toEqual([]);
+    expect(ids.filter((id) => tabled.includes(id))).toEqual([]);
+    expect(section).toContain(issue);
+    expect(ids.filter((id) => !section.includes(`\`${id}\``))).toEqual([]);
   });
 
   it('the doc section\'s id tables list exactly the rosters', () => {

@@ -1,0 +1,1 @@
+digraph G{subgraph cluster_2{{rank=sink;c;a}f->g;}{rank=max;a;c}subgraph s3{g->a;subgraph s2{a->a;d->a;e->e;}g->e;e;}subgraph s0{f->b;}c->g[label=x];f;d->f[label=x];{rank=source;c;c}}

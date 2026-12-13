@@ -7,15 +7,16 @@
 // node_in_box(n, job->clip).
 //
 // A node lies outside GD_bb only where a layout stops before it sets the bb.
-// The `abort-*` inputs are corpus 2825 with a URL on every node: dot_concentrate
-// fails, dot_position returns before set_aspect, GD_bb stays 0,0,0,0, and each
-// node keeps its rank y and its mincross order as x. Node G is on the lowest
-// rank at x 0; the cluster margins put its box 2 pt above the bb (near), on it
-// (touch) or 16 pt above it (far). The refs under
-// plans/issue-141-nodeinbox-pad/harness are native 16.1.0's (regen.sh).
-// out/abort-*.xdot are native 16.1.1's (edges after nodes, in creation order),
-// re-captured by #149
-// (plans/issue-149-agwrite-edge-order/harness/recapture.sh).
+// The `abort-*` inputs are corpus 2825 without its rank set and concentrate,
+// with a URL on every node and `nodesep=100000000`: create_aux_edges reports
+// `Edge length ... larger than maximum`, dot_position returns before
+// set_aspect, GD_bb stays 0,0,0,0, and each node keeps its rank y and its
+// mincross order as x. (2825 itself lays out since graphviz!5195, issue #376.)
+// Node G is on the lowest rank at x 0; the cluster margins put its box 2 pt
+// above the bb (near), on it (touch) or 16 pt above it (far).
+// The refs under plans/issue-376-rankset-before-clusters/harness/abort are
+// native 16.1.1's (regen.sh): it is the last version whose `dot` still renders
+// after a layout error (the render skip, #299).
 // @see lib/common/emit.c:3290-3304 init_job_pad
 // @see lib/common/emit.c:1550-1564 setup_page
 // @see lib/common/emit.c:1808 emit_node (node_in_box)
@@ -23,6 +24,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { compareJson } from '../../test/golden/compare-json.js';
+import { captureAgerr } from '../../test/helpers/stderr.js';
 import { parse } from '../parser/index.js';
 import { Graph as GraphClass } from '../model/graph.js';
 import { Node } from '../model/node.js';
@@ -220,8 +222,8 @@ describe('render: a node outside GD_bb by less than the svg pad', () => {
   });
 });
 
-const HARNESS_141 = new URL('../../plans/issue-141-nodeinbox-pad/harness/', import.meta.url);
-const read = (name: string): string => readFileSync(new URL(name, HARNESS_141), 'utf8');
+const HARNESS = new URL('../../plans/issue-376-rankset-before-clusters/harness/abort/', import.meta.url);
+const read = (name: string): string => readFileSync(new URL(name, HARNESS), 'utf8');
 
 type Fmt = 'svg' | 'cmapx' | 'xdot' | 'json';
 const FORMATS: readonly Fmt[] = ['svg', 'cmapx', 'xdot', 'json'];
@@ -240,12 +242,17 @@ const NATIVE_DRAWS: ReadonlyArray<readonly [string, readonly Fmt[]]> = [
   ['abort-near-pad0', []], // pad=0 on every device, svg and cmapx included
 ];
 
-/** Lay the harness source `name` out with dot and render it in `fmt`. */
+/** Lay the harness source `name` out with dot and render it in `fmt`; the layout must stop
+ * with the error native printed for the same render. */
 function renderAbort(name: string, fmt: Fmt): string {
   const ctx = createDefaultContext();
   const g = parse(read(`${name}.gv`));
-  ctx.layout(g, 'dot');
-  return render(ctx, g, fmt);
+  const { result, stderr } = captureAgerr(() => {
+    ctx.layout(g, 'dot');
+    return render(ctx, g, fmt);
+  });
+  expect(stderr).toBe(read(`out/${name}.${fmt}.stderr`));
+  return result;
 }
 
 interface JsonObject { readonly name: string; readonly _draw_?: unknown }

@@ -12,7 +12,8 @@ import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import { markClusters, markClusterNode, pruneForeignClusterNodes } from './cluster.js';
-import { CLUSTER } from './rank.js';
+import { CLUSTER, SAMERANK } from './rank.js';
+import { captureAgerr } from '../../../test/helpers/stderr.js';
 import { parse } from '../../parser/index.js';
 import { renderSvg } from '../../index.js';
 import { dotLayoutEntry } from './index.js';
@@ -117,6 +118,29 @@ describe('markClusterNode — agdelete also drops incident edges (1332 defect C)
     expect(clust.nodes.has('a')).toBe(false);
     expect(clust.edges.includes(crossing)).toBe(false); // edge dropped with node
     expect(clust.nodes.has('b')).toBe(true);            // owned node untouched
+  });
+});
+
+describe('markClusterNode: the warning names the enclosing graph (#225)', () => {
+  // No known input reaches this since collapse_sets takes the rank sets first
+  // (graphviz!5195, #376), so the function is called directly. The second line
+  // is the text native 16.1.2 printed for dot-c225-anon-rankset.gv.
+  // Code review: markClusters' own call is not covered for this warning.
+  // Revisit if an input is found that reaches it.
+  it.each([
+    ['a named graph', 'digraph G { subgraph cluster_a { x; y } }', 'G'],
+    ['an anonymous graph', 'digraph { subgraph cluster_a { x; y } }', '%1'],
+  ])('%s', (_name, src, graphName) => {
+    const g = parse(src);
+    const clust = g.subgraphs.get('cluster_a')!;
+    const x = g.nodes.get('x')!;
+    x.info.ranktype = SAMERANK;
+
+    const { stderr } = captureAgerr(() => markClusterNode(clust, x, g));
+
+    expect(stderr).toBe(`Warning: x was already in a rankset, deleted from cluster ${graphName}\n`);
+    expect([...clust.nodes.keys()]).toEqual(['y']);
+    expect(x.info.ranktype).toBe(SAMERANK);
   });
 });
 

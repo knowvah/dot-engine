@@ -441,10 +441,11 @@ export function render(ctx: GvcContext, g: Graph, format: string, inlineImages =
   initBb(g); // spl->bb for edge_in_box, before init_gvc. @see lib/common/emit.c:4216
   // gvc->bb = GD_bb(g) verbatim -- no recompute fallback. Every layout engine
   // sets g.info.bb itself before render() runs; when a layout phase aborts
-  // before that point (2825: dot_position fails before set_aspect), C leaves
-  // GD_bb at its zero default and the degenerate box propagates into the clip
-  // below, excluding every node via node_in_box -- do not paper over that with
-  // a recompute, it is the mechanism that produces C's near-empty output.
+  // before that point (an overlong aux edge: dot_position returns before
+  // set_aspect), C leaves GD_bb at its zero default and the degenerate box
+  // propagates into the clip below, excluding every node via node_in_box -- do
+  // not paper over that with a recompute, it is the mechanism that produces C's
+  // near-empty output.
   // @see lib/common/emit.c:3272 init_gvc (gvc->bb = GD_bb(g))
   job.bb = g.info.bb;
   // init_job_pad: job.pad from `pad=`, else the render device's default pad,

@@ -1,0 +1,1 @@
+digraph G{concentrate=true;f->c;subgraph s1{{rank=max;d;e}subgraph cluster_2{b->e[label=x];}}b->e;{rank=source;g;d}a->c;b->f;}

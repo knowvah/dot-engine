@@ -3,7 +3,8 @@
 // edge_in_box tests spl->bb, which init_bb computes before every render, and the
 // label boxes against job->clip. Native refs: plans/post-16-1-followups-11/
 // harness/T7b (regen.sh): the subg-after-free renders under fdp's settled
-// (noaddr) class, and corpus 1581 under dot.
+// (noaddr) class. The label case is native 16.1.1's
+// plans/issue-376-rankset-before-clusters/harness/abort (regen.sh).
 // noaddr/subg-<e>.<s>.{root,nofree}.xdot are native 16.1.1's (edges after
 // nodes, in creation order), re-captured by #149
 // (plans/issue-149-agwrite-edge-order/harness/recapture.sh).
@@ -11,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { compareXdot, XDOT_TOLERANCE } from '../../test/golden/compare-xdot.js';
+import { renderStderr } from '../../test/helpers/stderr.js';
 import { parse } from '../parser/index.js';
 import { render } from '../index.js';
 import type { EngineName } from '../gvc/context.js';
@@ -21,7 +23,7 @@ import {
   nativeSubgRenders, portSubgRenders, svgBody, type SubgFmt, type SubgMode,
 } from '../gvc/__fixtures__/subg-renders/subg-renders.js';
 
-const HARNESS = new URL('../../plans/post-16-1-followups-11/harness/T7b/', import.meta.url);
+const HARNESS = new URL('../../plans/issue-376-rankset-before-clusters/harness/abort/', import.meta.url);
 
 const CASES = (['fdp', 'osage'] as EngineName[]).flatMap((e) =>
   ['s', 'cluster_k'].flatMap((s) =>
@@ -47,12 +49,16 @@ describe('every subgraph render equals native', () => {
 });
 
 describe('an edge drawn only by its label', () => {
-  // 1581's graph is 0x0; its labelled self-loops have no spline and an unplaced
-  // label at the origin, which overlaps the clip, so C opens an empty edge group.
-  it('corpus 1581 under dot draws native\'s two empty edge groups', () => {
-    const src = readFileSync(new URL('1581.dot', HARNESS), 'latin1');
-    const native = readFileSync(new URL('1581.dot.svg', HARNESS), 'utf8');
-    expect(svgBody(render(parse(src), 'svg', { engine: 'dot' }))).toBe(svgBody(native));
+  // The overlong aux edge stops dot_position, so the graph is 0x0 and its
+  // labelled self-loops have no spline and an unplaced label at the origin,
+  // which overlaps the clip: C opens an empty edge group for each.
+  it('a stopped dot layout draws native\'s two empty edge groups', () => {
+    const src = readFileSync(new URL('edge-label-only.gv', HARNESS), 'latin1');
+    const native = readFileSync(new URL('out/edge-label-only.svg', HARNESS), 'utf8');
+    expect(native.match(/class="edge"/g)).toHaveLength(2);
+    const run = renderStderr(src, 'dot', 'svg');
+    expect(svgBody(run.stdout)).toBe(svgBody(native));
+    expect(run.stderr).toBe(readFileSync(new URL('out/edge-label-only.svg.stderr', HARNESS), 'utf8'));
   });
 });
 
