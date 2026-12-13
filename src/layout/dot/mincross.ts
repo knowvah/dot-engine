@@ -4,8 +4,8 @@
  * TypeScript port of lib/dotgen/mincross.c — entry point, init, merge,
  * cleanup, vlist helpers, virtualWeight, and mincrossOptions.
  * Shared utilities live in mincross-utils.ts; crossing computations in
- * mincross-cross.ts; ordering in mincross-order.ts; rank building in
- * mincross-build.ts.
+ * mincross-cross.ts; ordering in mincross-order.ts; reorder in
+ * mincross-reorder.ts; rank building in mincross-build.ts.
  *
  * @see lib/dotgen/mincross.c
  */

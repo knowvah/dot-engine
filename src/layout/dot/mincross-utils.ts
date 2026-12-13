@@ -3,8 +3,8 @@
 /**
  * Shared utilities for the mincross family: context type, AdjMatrix helpers,
  * graph helpers, and node cluster helpers.
- * Imported by mincross.ts, mincross-build.ts, mincross-cross.ts, and
- * mincross-order.ts to avoid circular dependencies.
+ * Imported by mincross.ts, mincross-build.ts, mincross-cross.ts,
+ * mincross-order.ts, and mincross-reorder.ts to avoid circular dependencies.
  *
  * @see lib/dotgen/mincross.c
  */
@@ -27,6 +27,23 @@ export const CONVERGENCE = 0.995;
 // ---------------------------------------------------------------------------
 
 /**
+ * Scratch space of the chain sort, reused across ranks. The C's `items`, an
+ * array of (node, mval) pairs, is two parallel arrays here, so that a pass
+ * allocates nothing.
+ * @see lib/dotgen/mincross.c:chain_scratch_t (in the fork's `ef7eb456d`)
+ */
+export interface ChainScratch {
+  capacity: number;
+  /** Indexes into the rank's `v`. */
+  slots: Int32Array;
+  nodes: Node[];
+  mvals: Float64Array;
+  orders: Int32Array;
+  /** Whether a pass over the current chain exchanged a pair. */
+  exchanged: boolean;
+}
+
+/**
  * Replaces C module-level statics (Root, GlobalMinRank/MaxRank, TE_list,
  * TI_list, ReMincross, MinQuit, MaxIter) for reentrancy.
  * @see lib/dotgen/mincross.c (module statics)
@@ -40,6 +57,8 @@ export interface MincrossContext {
   reMincross: boolean;
   minQuit: number;
   maxIter: number;
+  /** The C passes this through mincross_step and reorder instead. */
+  chainScratch?: ChainScratch;
 }
 
 // ---------------------------------------------------------------------------

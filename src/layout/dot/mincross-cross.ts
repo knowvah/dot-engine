@@ -55,7 +55,7 @@ export function crossContrib(aVal: number, aPen: number, bVal: number, bPen: num
 // ---------------------------------------------------------------------------
 
 /** Skeleton cluster vnodes may still be swapped. @see mincross.c:left2right */
-function isClusterSkeletonVnode(n: Node): boolean {
+export function isClusterSkeletonVnode(n: Node): boolean {
   return n.info.ranktype === CLUSTER && n.info.node_type === VIRTUAL;
 }
 

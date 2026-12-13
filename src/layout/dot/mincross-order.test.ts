@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
  * Tests for mincross-order.ts: flat_mval, median, medians, save/restore_best,
- * reorder helpers, and mincross_step bounds.
+ * and mincross_step bounds; and for the reorder helpers of mincross-reorder.ts.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -14,9 +14,9 @@ import {
   computeMedian,
   mediansCollectDir, mediansProcessNode, medians,
   saveBest, restoreRank, restoreBest,
-  reorderFindLp, reorderFindRp, reorderInner,
   mincrossStepBounds,
 } from './mincross-order.js';
+import { reorderFindLp, findComparable, reorderInner } from './mincross-reorder.js';
 import type { MincrossContext } from './mincross-utils.js';
 import type { RankEntry } from '../../model/rankEntry.js';
 
@@ -397,10 +397,10 @@ describe('reorderFindLp', () => {
 });
 
 // ---------------------------------------------------------------------------
-// reorderFindRp
+// findComparable
 // ---------------------------------------------------------------------------
 
-describe('reorderFindRp', () => {
+describe('findComparable', () => {
   it('returns next node with mval>=0 as non-muststay', () => {
     const g = new Graph('g', 'directed');
     g.info.rank = [makeRankEntry([])];
@@ -412,7 +412,7 @@ describe('reorderFindRp', () => {
     a.info.mval = 0;
     b.info.mval = -1;
     c.info.mval = 1;
-    const result = reorderFindRp(g, [a, b, c], 0, 3);
+    const result = findComparable(g, [a, b, c], 0, 3);
     expect(result.muststay).toBe(false);
     expect(result.rp).toBe(2);
   });
@@ -425,7 +425,7 @@ describe('reorderFindRp', () => {
     a.info.rank = 0; b.info.rank = 0;
     a.info.order = 0; b.info.order = 1;
     a.info.mval = 0; b.info.mval = -1;
-    const result = reorderFindRp(g, [a, b], 0, 2);
+    const result = findComparable(g, [a, b], 0, 2);
     expect(result.rp).toBe(2);
   });
 });

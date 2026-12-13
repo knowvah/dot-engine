@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * T4a — branch-coverage tests for layout/dot/mincross-order.ts.
+ * T4a — branch-coverage tests for layout/dot/mincross-order.ts, and for reorder,
+ * reorderInner and findComparable of layout/dot/mincross-reorder.ts.
  *
  * Extends mincross-order.test.ts (do not duplicate its cases). Focused on:
  * (1) default-value ternary branches (order/mval/minrank/maxrank undefined),
@@ -22,10 +23,10 @@ import {
   flatMvalIn, flatMvalOut,
   computeMedian, medians,
   saveBest, restoreBest,
-  reorderFindRp, reorderInner, reorder,
   mincrossStepBounds, mincrossStep, mincrossIter, mincrossPassSetup, mincrossMain,
   setMincrossTrace,
 } from './mincross-order.js';
+import { findComparable, reorderInner, reorder } from './mincross-reorder.js';
 import type { MincrossContext } from './mincross-utils.js';
 import type { RankEntry } from '../../model/rankEntry.js';
 
@@ -269,11 +270,11 @@ describe('restoreBest: minrank/maxrank default to 0 when unset', () => {
 });
 
 // ---------------------------------------------------------------------------
-// reorderFindRp — sawclust `continue` branch (second clustered node after a
+// findComparable — sawclust `continue` branch (second clustered node after a
 // non-returning clustered node is skipped without re-checking left2right)
 // ---------------------------------------------------------------------------
 
-describe('reorderFindRp: sawclust + clustered w continues past a second cluster node', () => {
+describe('findComparable: sawclust + clustered w continues past a second cluster node', () => {
   it('skips w2 (clust set, sawclust already true) and exhausts to ep', () => {
     const g = new Graph('g', 'directed'); // g.info.rank left undefined -> left2right always 0
     const lp = makeNode(g, 0, 'lp');
@@ -281,7 +282,7 @@ describe('reorderFindRp: sawclust + clustered w continues past a second cluster 
     const w1 = makeNode(g, 1, 'w1'); w1.info.clust = clustA; // mval unset -> sawclust=true
     const clustB = new Graph('clustB', 'directed');
     const w2 = makeNode(g, 2, 'w2'); w2.info.clust = clustB; // skipped via `continue`
-    const result = reorderFindRp(g, [lp, w1, w2], 0, 3);
+    const result = findComparable(g, [lp, w1, w2], 0, 3);
     expect(result.rp).toBe(3); // ep: loop exhausted, w2 never matched
     expect(result.muststay).toBe(false);
   });
@@ -330,15 +331,15 @@ describe('reorderInner: reverse mode swaps on a tie (p1===p2)', () => {
 });
 
 // ---------------------------------------------------------------------------
-// reorderInner — m1/m2 undefined defaults: UNREACHABLE BY DESIGN.
+// reorderInner — an undefined median at the comparison: UNREACHABLE BY DESIGN.
 // reorderInner only ever reaches the p1/p2 comparison after internally
 // calling reorderFindLp (which advances lp past any node whose mval is
-// undefined or negative before returning) and reorderFindRp (which only
+// undefined or negative before returning) and findComparable (which only
 // returns muststay=false with rp<ep when the candidate's mval is defined
 // and >=0). Both invariants are enforced by reorderInner's OWN call sites
-// (lines 270, 272 in mincross-order.ts) on every path that reaches the
+// (in mincross-reorder.ts) on every path that reaches the
 // comparison, so lpNode.info.mval and rpNode.info.mval are always defined
-// there; the `!== undefined` false arm cannot be reached via reorderInner.
+// there, and reorderInner reads them without a default.
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------

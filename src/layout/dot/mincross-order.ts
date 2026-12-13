@@ -2,7 +2,8 @@
 
 /**
  * Ordering/median pass and mincross main loop for the mincross algorithm.
- * Build-phase helpers live in mincross-build.ts.
+ * Build-phase helpers live in mincross-build.ts; reorder lives in
+ * mincross-reorder.ts.
  *
  * @see lib/dotgen/mincross.c
  */
@@ -12,12 +13,12 @@ import type { Node } from '../../model/node.js';
 import type { RankEntry } from '../../model/rankEntry.js';
 import type { EdgeList } from '../../model/nodeInfo.js';
 import { MincrossContext, CONVERGENCE, dotRoot, rankGet } from './mincross-utils.js';
-import { exchange, left2right, transpose, ncross, val, xpen } from './mincross-cross.js';
+import { transpose, ncross, val, xpen } from './mincross-cross.js';
+import { reorder } from './mincross-reorder.js';
 import { buildRanks, flatBreakcycles, flatReorder } from './mincross-build.js';
 
 type StepBounds = { first: number; last: number; dir: number };
 type CrossState = { cur: number; best: number };
-type ReorderResult = { rp: number; muststay: boolean };
 
 /**
  * Diagnostic trace hook mirroring C's `if (Verbose) fprintf(...)` in
@@ -213,106 +214,6 @@ export function restoreBest(ctx: MincrossContext, g: Graph): void {
   const mn = g.info.minrank !== undefined ? g.info.minrank : 0;
   const mx = g.info.maxrank !== undefined ? g.info.maxrank : 0;
   for (let r = mn; r <= mx; r++) restoreRank(rank[r], rootRank[r]);
-}
-
-// ---------------------------------------------------------------------------
-// reorder — @see lib/dotgen/mincross.c:reorder
-// ---------------------------------------------------------------------------
-
-export function reorderFindLp(vlist: Node[], lp: number, ep: number): number {
-  // Advance past nodes that cannot be compared, i.e. while (mval ?? -1) < 0.
-  // Perf: read node.info.mval once per step (the original ternary read the
-  // property chain twice). Behaviour-identical — this is the hottest loop in
-  // the port (~1.6e9 iters on 2108); the read count, not the logic, changed.
-  while (lp < ep) {
-    const mv = vlist[lp]!.info.mval;
-    if (mv !== undefined && mv >= 0) break;
-    lp++;
-  }
-  return lp;
-}
-
-/**
- * Reused output for reorderFindRp. The result is consumed synchronously by the
- * single caller (and by tests) before the next call, so a shared scratch object
- * is safe and removes ~1.6e9 short-lived allocations on large ranks (2108).
- * @see lib/dotgen/mincross.c:reorder (C returns `rp`/`muststay` via locals)
- */
-const REORDER_RP: ReorderResult = { rp: 0, muststay: false };
-
-export function reorderFindRp(g: Graph, vlist: Node[], lp: number, ep: number): ReorderResult {
-  const lpNode = vlist[lp]!; // loop-invariant across the rp scan — hoisted
-  let sawclust = false;
-  for (let rp = lp + 1; rp < ep; rp++) {
-    const w = vlist[rp]!;
-    const wInfo = w.info;
-    if (sawclust && wInfo.clust) continue;
-    if (left2right(g, lpNode, w) !== 0) { REORDER_RP.rp = rp; REORDER_RP.muststay = true; return REORDER_RP; }
-    const wm = wInfo.mval;
-    if (wm !== undefined && wm >= 0) { REORDER_RP.rp = rp; REORDER_RP.muststay = false; return REORDER_RP; }
-    if (wInfo.clust) sawclust = true;
-  }
-  REORDER_RP.rp = ep; REORDER_RP.muststay = false;
-  return REORDER_RP;
-}
-
-export function reorderInner(
-  ctx: MincrossContext,
-  g: Graph,
-  vlist: Node[],
-  win: { start: number; ep: number },
-  reverse: boolean,
-): boolean {
-  let changed = false;
-  const ep = win.ep;
-  let lp = win.start;
-  while (lp < ep) {
-    lp = reorderFindLp(vlist, lp, ep);
-    if (lp >= ep) break;
-    const res = reorderFindRp(g, vlist, lp, ep);
-    const rp = res.rp; // capture before any later call mutates the shared scratch
-    if (rp >= ep) break;
-    if (!res.muststay) {
-      // Perf: read each node and its mval once (was four property-chain reads).
-      const lpNode = vlist[lp]!;
-      const rpNode = vlist[rp]!;
-      const m1 = lpNode.info.mval;
-      const m2 = rpNode.info.mval;
-      const p1 = m1 !== undefined ? m1 : -1;
-      const p2 = m2 !== undefined ? m2 : -1;
-      if (p1 > p2 || (p1 >= p2 && reverse)) { exchange(ctx, lpNode, rpNode); changed = true; }
-    }
-    lp = rp;
-  }
-  return changed;
-}
-
-/**
- * Absolute window [start, start+n) for a rank — faithful to C reading the
- * already-offset GD_rank(g)[r].v window pointer. @see mincross.c:reorder
- */
-function reorderWindow(re: RankEntry): { start: number; n: number } {
-  return { start: re.vStart ?? 0, n: re.n };
-}
-
-/** @see lib/dotgen/mincross.c:reorder */
-export function reorder(ctx: MincrossContext, g: Graph, r: number, reverse: boolean, hasfixed: boolean): void {
-  const rootRank = ctx.root.info.rank;
-  if (!rootRank) return;
-  const rk = g.info.rank;
-  if (!rk) return;
-  const vlist = rk[r].v;
-  const { start, n } = reorderWindow(rk[r]);
-  let ep = start + n;
-  let changed = false;
-  for (let nelt = n - 1; nelt >= 0; nelt--) {
-    if (reorderInner(ctx, g, vlist, { start, ep }, reverse)) changed = true;
-    if (!hasfixed && !reverse) ep--;
-  }
-  if (changed) {
-    rootRank[r].valid = false;
-    if (r > 0) rootRank[r - 1].valid = false;
-  }
 }
 
 // ---------------------------------------------------------------------------
