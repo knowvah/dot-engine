@@ -1,0 +1,28 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 68 164 68 164 0 ",
+		bb="0,0,164,68",
+		label="",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph cluster_a {
+		graph [_draw_="c 7 -#000000 p 4 8 8 8 60 78 60 78 8 ",
+			bb="8,8,78,60"
+		];
+		a	[_draw_="c 7 -#000000 e 43 34 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 43 29.8 0 6.21 1 -a ",
+			height=0.5,
+			pos="43,34",
+			width=0.75];
+	}
+	subgraph cluster_b {
+		graph [_draw_="c 7 -#000000 p 4 86 8 86 60 156 60 156 8 ",
+			bb="86,8,156,60"
+		];
+		b	[_draw_="c 7 -#000000 e 121 34 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 121 29.8 0 7 1 -b ",
+			height=0.5,
+			pos="121,34",
+			width=0.75];
+	}
+}

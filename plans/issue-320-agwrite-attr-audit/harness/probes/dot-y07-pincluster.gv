@@ -1,0 +1,1 @@
+digraph { subgraph cluster_a { a } subgraph s { b } cluster=true; rank=same; _draw_="c 7 -#000000 "; lheight=2; lwidth=3 }

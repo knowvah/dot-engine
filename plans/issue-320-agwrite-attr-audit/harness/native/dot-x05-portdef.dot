@@ -1,0 +1,28 @@
+digraph {
+	graph [bb="0,0,198,108"];
+	node [label="\N"];
+	edge [headport=n,
+		tailport=s
+	];
+	a	[height=0.5,
+		pos="27,90",
+		width=0.75];
+	b	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	c	[height=0.5,
+		pos="99,90",
+		width=0.75];
+	d	[height=0.5,
+		pos="99,18",
+		width=0.75];
+	e	[height=0.5,
+		pos="171,90",
+		width=0.75];
+	f	[height=0.5,
+		pos="171,18",
+		width=0.75];
+	a -> b	[pos="e,27,36.104 27,71.697 27,64.407 27,55.726 27,47.536"];
+	c:s -> d:n	[pos="e,99,36 99,72 99,60.625 99,55.315 99,47.447"];
+	e:s -> f	[pos="e,171,36.186 171,72 171,64.057 171,55.444 171,47.516"];
+}

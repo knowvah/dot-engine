@@ -1,0 +1,23 @@
+strict graph {
+	graph [bb="0,0,198,108"];
+	node [label="\N"];
+	subgraph "" {
+		c	[height=0.5,
+			pos="99,90",
+			width=0.75];
+	}
+	{
+		graph [color=red];
+		d	[height=0.5,
+			pos="171,90",
+			width=0.75];
+	}
+	a	[height=0.5,
+		pos="27,90",
+		width=0.75];
+	b	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	a -- b	[color=red,
+		pos="27,71.697 27,60.846 27,46.917 27,36.104"];
+}

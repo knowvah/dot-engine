@@ -1,0 +1,28 @@
+digraph {
+	graph [""=4,
+		"a b"=q,
+		"a.b"=r,
+		bb="0,0,54,108",
+		"graph"=3,
+		"z-1"=1,
+		é=2
+	];
+	node [label="\N"];
+	subgraph s {
+		graph ["a b"="",
+			"a.b"="",
+			"my attr"=1
+		];
+		node ["n k"=2];
+		edge ["e k"=5];
+		a	[height=0.5,
+			pos="27,90",
+			width=0.75,
+			"x y"=3];
+		b	[height=0.5,
+			pos="27,18",
+			width=0.75];
+		a -> b	["e k"=4,
+			pos="e,27,36.104 27,71.697 27,64.407 27,55.726 27,47.536"];
+	}
+}

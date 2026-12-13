@@ -58,15 +58,11 @@
         "line": 300,
         "message": null
       },
-      "port": {
-        "file": "src/layout/dot/index.ts",
-        "symbol": "declareEmptyNodeAttr",
-        "behaviour": "renders"
-      },
-      "class": "unclassified",
+      "port": null,
+      "class": "not-ported",
       "status": "none",
       "links": {},
-      "note": ""
+      "note": "not needed: switch default after a closed enum: AttrKind has no fourth kind"
     },
     {
       "id": "lib/cgraph/attr.c#setattr#agwarningf#1",
@@ -78,14 +74,14 @@
         "message": "layout attribute is invalid except on the root graph\\n"
       },
       "port": {
-        "file": "src/layout/dot/index.ts",
-        "symbol": "declareEmptyNodeAttr",
-        "behaviour": "renders"
+        "file": "src/parser/graph-attr-syms.ts",
+        "symbol": "warnLayoutUpdate",
+        "behaviour": "agerr"
       },
-      "class": "unclassified",
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "deferred: #318 group engines"
+      "note": "test: src/parser/layout-attr-warning.test.ts"
     },
     {
       "id": "lib/cgraph/node.c#node_set_add#UNREACHABLE#1",

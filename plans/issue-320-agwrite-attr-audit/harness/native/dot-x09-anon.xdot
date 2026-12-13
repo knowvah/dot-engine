@@ -1,0 +1,60 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 108 414 108 414 0 ",
+		bb="0,0,414,108",
+		color=red,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	{
+		a	[_draw_="c 7 -#000000 e 27 90 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 85.8 0 6.21 1 -a ",
+			height=0.5,
+			pos="27,90",
+			width=0.75];
+		b	[_draw_="c 7 -#000000 e 99 90 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 99 85.8 0 7 1 -b ",
+			height=0.5,
+			pos="99,90",
+			width=0.75];
+	}
+	{
+		graph [color=red];
+		c	[_draw_="c 7 -#000000 e 171 90 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 171 85.8 0 6.21 1 -c ",
+			height=0.5,
+			pos="171,90",
+			width=0.75];
+	}
+	{
+		graph [color=blue];
+		d	[_draw_="c 7 -#000000 e 243 90 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 243 85.8 0 7 1 -d ",
+			height=0.5,
+			pos="243,90",
+			width=0.75];
+	}
+	{
+		node [shape=box];
+		e	[_draw_="c 7 -#000000 p 4 342 108 288 108 288 72 342 72 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 315 85.8 0 6.21 1 -e ",
+			height=0.5,
+			pos="315,90",
+			width=0.75];
+	}
+	{
+		edge [color=red];
+		f	[_draw_="c 7 -#000000 e 387 90 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 387 85.8 0 4.66 1 -f ",
+			height=0.5,
+			pos="387,90",
+			width=0.75];
+		g	[_draw_="c 7 -#000000 e 387 18 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 387 13.8 0 7 1 -g ",
+			height=0.5,
+			pos="387,18",
+			width=0.75];
+		f -> g	[_draw_="c 7 -#ff0000 B 4 387 71.7 387 64.41 387 55.73 387 47.54 ",
+			_hdraw_="S 5 -solid c 7 -#ff0000 C 7 -#ff0000 P 3 390.5 47.62 387 37.62 383.5 47.62 ",
+			pos="e,387,36.104 387,71.697 387,64.407 387,55.726 387,47.536"];
+	}
+}

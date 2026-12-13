@@ -44,6 +44,7 @@ export interface GvNode {
    * label). Equivalent to `label=<...>` in DOT text: the value is tagged as
    * HTML so the layout engine measures it as markup, not as literal text.
    * @see lib/cgraph/refstr.c:aghtmlstr
+   * @see lib/cgraph/attr.c:agset_html, agxset_html, agattr_html
    */
   setHtmlAttr(k: string, v: string): void;
   getAttr(k: string): string | undefined;
@@ -284,6 +285,8 @@ class GraphBuilder implements GvGraphBuilder {
     return new GraphBuilder(this._graph, sg);
   }
 
+  // Code review: an empty root attribute set here is not written, because only a DOT statement sets
+  // `print`, as in C. Revisit if builder users expect empty attributes to round-trip.
   setAttr(k: string, v: string): void {
     requireKeyValue(k, v);
     this._context.attrs.set(toWellFormed(k), toWellFormed(v));

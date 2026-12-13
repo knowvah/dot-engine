@@ -27,6 +27,19 @@ import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
  */
 export const LOCALNAMEPREFIX = '%';
 
+/** The edge attribute that is the edge's name. @see lib/cgraph/grammar.y:Key */
+export const EDGE_KEY = 'key';
+
+/** dot's synthesized AGNODE `label` default. @see lib/common/const.h:NODENAME_ESC */
+export const NODENAME_ESC = '\\N';
+
+/**
+ * ProtoGraph's `node` dictionary, which every new root copies: `label="\N"` and
+ * nothing else. So `label` is declared, under its plain name, before any input.
+ * @see lib/cgraph/attr.c:agcopydict ; lib/gvc/gvc.c:gvContext ; lib/common/input.c:graph_init
+ */
+export const PROTO_NODE_DEFAULTS: ReadonlyMap<string, string> = new Map([['label', NODENAME_ESC]]);
+
 /**
  * True when cgraph maps `name` as a local (anonymous) name: its text, html or
  * not, starts with LOCALNAMEPREFIX.
@@ -55,6 +68,16 @@ const ANONYMOUS_ROOT_ID = 1;
  */
 export function agNameOf(g: Graph): string {
   return g.anonymous ? `${LOCALNAMEPREFIX}${ANONYMOUS_ROOT_ID}` : g.name;
+}
+
+/**
+ * Whether `agnameof` gives a `%` local name: a nameless root (`%1`), a nameless
+ * subgraph (the parser names it `%N`), or a name that itself starts with `%`. A
+ * graph named `""` is named.
+ * @see lib/cgraph/write.c:is_anonymous ; lib/cgraph/id.c:idmap
+ */
+export function isAnonymous(g: Graph): boolean {
+  return agNameOf(g).startsWith(LOCALNAMEPREFIX);
 }
 
 /**
@@ -197,7 +220,7 @@ export function agdelsubg(parent: Graph, sg: Graph): void {
  * treats a non-NULL (incl. empty) value as "graph ordering present, do not
  * recurse into subgraphs". A subgraph-scoped `ordering=out` therefore yields
  * `""` at the root, so the root no-ops it exactly as C does.
- * @see lib/cgraph/attr.c:agxget, lib/common/utils.c:late_string
+ * @see lib/cgraph/attr.c:agxget, agattrsym, getattr ; lib/common/utils.c:late_string
  */
 export function agGraphAttr(g: Graph, name: string): string | undefined {
   const own = g.attrs.get(name);
@@ -206,13 +229,37 @@ export function agGraphAttr(g: Graph, name: string): string | undefined {
 }
 
 /**
- * The graph attributes of `g` that have a local dict symbol: `attrs` without
- * the keys the builder seeded from the parent. Writers that copy a subgraph's
- * own attributes use it, as `write_dict` prints local symbols only.
+ * `agxset` on a graph: set the value, and give the graph a local symbol for it,
+ * so a value the parser copied from the parent stops being an inherited one.
+ * @see lib/cgraph/attr.c:agxset_ (`hdr->tag.objtype == AGRAPH`), agsafeset
+ */
+export function agxsetGraph(g: Graph, name: string, value: string): void {
+  g.attrs.set(name, value);
+  g.seededAttrs?.delete(name);
+}
+
+/**
+ * Whether `g` holds a local dict symbol for graph attribute `key`. The root
+ * holds every declared key (a global definition goes into its dict); a
+ * subgraph holds the keys it declared and the ones it was pinned with. A
+ * seeded value is inherited through the dict view and has no symbol.
  * @see lib/cgraph/attr.c:aglocaldictsym
+ */
+export function hasLocalGraphSym(g: Graph, key: string): boolean {
+  if (g.parent === null) return g.declaredGraphAttrs.has(key);
+  if (g.pinnedAttrs?.has(key) === true) return true;
+  return g.attrs.has(key) && g.seededAttrs?.has(key) !== true;
+}
+
+/**
+ * The graph attributes of `g` that have a local dict symbol: `attrs` without
+ * the keys the builder seeded from the parent, unless the parent's later update
+ * pinned them here. Writers that copy a subgraph's own attributes use it, as
+ * `write_dict` prints local symbols only.
+ * @see lib/cgraph/attr.c:aglocaldictsym, unviewsubgraphsattr
  */
 export function localGraphAttrs(g: Graph): Map<string, string> {
   const local = new Map(g.attrs);
-  for (const key of g.seededAttrs ?? []) local.delete(key);
+  for (const key of g.seededAttrs ?? []) if (g.pinnedAttrs?.has(key) !== true) local.delete(key);
   return local;
 }

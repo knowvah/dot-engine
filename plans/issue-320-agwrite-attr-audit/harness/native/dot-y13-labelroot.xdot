@@ -1,0 +1,37 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 92.8 214 92.8 214 0 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 107 8.2 0 8.55 1 -L ",
+		bb="0,0,214,92.8",
+		label=L,
+		lheight=0.23,
+		lp="107,12.4",
+		lwidth=0.12,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	{
+		a	[_draw_="c 7 -#000000 e 27 58.8 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 54.6 0 6.21 1 -a ",
+			height=0.5,
+			pos="27,58.8",
+			width=0.75];
+	}
+	subgraph s {
+		b	[_draw_="c 7 -#000000 e 99 58.8 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 99 54.6 0 7 1 -b ",
+			height=0.5,
+			pos="99,58.8",
+			width=0.75];
+	}
+	subgraph cluster_c {
+		graph [_draw_="c 7 -#000000 p 4 136 32.8 136 84.8 206 84.8 206 32.8 ",
+			bb="136,32.8,206,84.8",
+			label=""
+		];
+		c	[_draw_="c 7 -#000000 e 171 58.8 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 171 54.6 0 6.21 1 -c ",
+			height=0.5,
+			pos="171,58.8",
+			width=0.75];
+	}
+}

@@ -1,0 +1,38 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 164.8 158 164.8 158 0 ",
+		bb="0,0,158,164.8",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph cluster0 {
+		graph [_draw_="c 7 -#000000 p 4 8 8 8 156.8 150 156.8 150 8 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 79 140.2 0 44.32 8 -cluster0 ",
+			bb="8,8,150,156.8",
+			label=cluster0,
+			lheight=0.23,
+			lp="79,144.4",
+			lwidth=0.62
+		];
+		{
+			graph [label=""];
+			b	[_draw_="c 7 -#000000 e 115 34 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 115 29.8 0 7 1 -b ",
+				height=0.5,
+				pos="115,34",
+				width=0.75];
+			c	[_draw_="c 7 -#000000 e 43 106 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 43 101.8 0 6.21 1 -c ",
+				height=0.5,
+				pos="43,106",
+				width=0.75];
+		}
+		a	[_draw_="c 7 -#000000 e 115 106 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 115 101.8 0 6.21 1 -a ",
+			height=0.5,
+			pos="115,106",
+			width=0.75];
+		a -> b	[_draw_="c 7 -#000000 B 4 115 87.7 115 80.41 115 71.73 115 63.54 ",
+			_hdraw_="S 5 -solid c 7 -#000000 C 7 -#000000 P 3 118.5 63.62 115 53.62 111.5 63.62 ",
+			pos="e,115,52.104 115,87.697 115,80.407 115,71.726 115,63.536"];
+	}
+}

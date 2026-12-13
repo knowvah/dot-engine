@@ -1,0 +1,1 @@
+digraph { foo=<a>; subgraph s { foo="a"; x } { foo="a"; y } {foo=<a>; z} node [bar=<b>]; p; node [bar="b"]; q }

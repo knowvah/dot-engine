@@ -1,0 +1,1 @@
+digraph { a [label=<<table><tr><td port="p">x</td></tr></table>>]; a:p:e -> b; a:"p q" -> b; a -> b [tailport="x:y:z"]; a -> b [headport=<p>] }

@@ -1,22 +1,102 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * The builder's model of cgraph's graph-attribute symbols: which graphs hold
- * a local dict symbol for a key, and what a subgraph copies when it opens.
+ * The builder's model of cgraph's attribute symbols: which graphs hold a local
+ * dict symbol for a key, which symbols carry `print`, and what a subgraph
+ * copies when it opens.
  * @see lib/cgraph/attr.c
  */
-import type { Graph } from '../model/graph.js';
+import type { AttrKind, Graph } from '../model/graph.js';
+import { agwarningf } from '../common/agerr.js';
+import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
+import { EDGE_KEY, hasLocalGraphSym, PROTO_NODE_DEFAULTS } from '../model/cgraph-ops.js';
+import type { AttrPair } from './ast.js';
+
+/** The attribute only a root graph may hold. @see lib/cgraph/attr.c:setattr */
+const LAYOUT = 'layout';
 
 /**
- * Whether `g` holds a local dict symbol for graph attribute `key`. The root
- * holds every declared key (a global definition goes into its dict); a
- * subgraph holds the keys it declared and the ones it was pinned with. A
- * seeded value is inherited through the dict view and has no symbol.
- * @see lib/cgraph/attr.c:aglocaldictsym
+ * The names the parse has declared, per kind. C looks a symbol up by the text
+ * of its name (`strcmp`), so `<b>` and `b` are one attribute; the symbol keeps
+ * the string of the statement that declared it, and write.c prints that one. The
+ * root's copy of ProtoGraph declared a node's `label` before any statement.
+ * @see lib/cgraph/attr.c:agdictsym, agnewsym
+ * @see lib/cgraph/grammar.y:bindattrs
  */
-export function hasLocalGraphSym(g: Graph, key: string): boolean {
-  if (g.parent === null) return g.declaredGraphAttrs.has(key);
-  if (g.pinnedAttrs?.has(key) === true) return true;
-  return g.attrs.has(key) && g.seededAttrs?.has(key) !== true;
+export class SymNames {
+  private readonly seen: Record<AttrKind, Set<string>> = {
+    graph: new Set(), node: new Set(PROTO_NODE_DEFAULTS.keys()), edge: new Set(),
+  };
+
+  /** `pairs` keyed by the text of each name, declaring the new ones on `root`. */
+  bind(pairs: readonly AttrPair[], kind: AttrKind, root: Graph): AttrPair[] {
+    return pairs.map((pair) => {
+      const html = isHtmlValue(pair.key);
+      const key = html ? htmlValueContent(pair.key) : pair.key;
+      // Code review: an html `<key>` of an edge is recorded here although bindattrs skips Key.
+      // Revisit if an edge attribute named key can print through entryList.
+      if (!this.seen[kind].has(key)) {
+        this.seen[kind].add(key);
+        if (html) ((root.htmlAttrNames ??= {})[kind] ??= new Set()).add(key);
+      }
+      return html ? { ...pair, key } : pair;
+    });
+  }
+}
+
+/**
+ * `setattr`'s complaint when a subgraph updates a local `layout` symbol, of any
+ * kind. `quiet` is for the port's own second parse of text it wrote, which C
+ * does not do.
+ * @see lib/cgraph/attr.c:setattr
+ */
+function warnLayoutUpdate(g: Graph, key: string, quiet: boolean): void {
+  if (quiet || g.parent === null || key !== LAYOUT) return;
+  agwarningf('layout attribute is invalid except on the root graph');
+}
+
+/**
+ * Record a graph-attribute declaration in `g`, before its value is stored.
+ *
+ * `setattr` has three branches. A scope that already holds a symbol for the key
+ * updates it, which first pins its direct subgraphs: the root does for any
+ * declared key, and so does the first declarer, because bindattrs declares an
+ * unknown key empty before attrstmt sets the value. A key another graph
+ * declared gives this scope a new local symbol and pins nothing. Either way the
+ * scope holds its own symbol afterwards, so the key is no longer a seeded one.
+ * In the root's own body the symbol also gets `print`.
+ * @see lib/cgraph/attr.c:setattr (AGRAPH)
+ * @see lib/cgraph/grammar.y:attrstmt
+ */
+export function declareGraphAttr(g: Graph, key: string, quiet: boolean): void {
+  if (g.parent === null) (g.printGraphAttrs ??= new Set()).add(key);
+  const first = !g.root.declaredGraphAttrs.has(key);
+  if (first) g.root.declaredGraphAttrs.add(key);
+  if (first || hasLocalGraphSym(g, key)) {
+    warnLayoutUpdate(g, key, quiet);
+    pinSubgraphsAttr(g, key);
+  }
+  g.seededAttrs?.delete(key);
+}
+
+/**
+ * Record a `node [...]` or `edge [...]` default in `g`, before its value is
+ * stored. Only the update branch has an effect here: a first declaration puts
+ * its empty symbol in the root's dictionary, not in the subgraph's. An edge
+ * `key` is not bound, so it never carries `print`.
+ * @see lib/cgraph/attr.c:setattr (AGNODE, AGEDGE)
+ * @see lib/cgraph/grammar.y:attrstmt, bindattrs
+ */
+export function declareObjDefault(g: Graph, kind: 'node' | 'edge', key: string, quiet: boolean): void {
+  if (kind === 'edge' && key === EDGE_KEY) return;
+  const defaults = kind === 'node' ? g.nodeDefaults : g.edgeDefaults;
+  if (defaults.has(key)) warnLayoutUpdate(g, key, quiet);
+  if (g.parent === null) markPrinted(g, kind, key);
+}
+
+/** Give the root's symbol `print`. @see lib/cgraph/grammar.y:attrstmt */
+function markPrinted(root: Graph, kind: 'node' | 'edge', key: string): void {
+  if (kind === 'node') (root.printNodeAttrs ??= new Set()).add(key);
+  else (root.printEdgeAttrs ??= new Set()).add(key);
 }
 
 /**
@@ -25,7 +105,7 @@ export function hasLocalGraphSym(g: Graph, key: string): boolean {
  * The value stays in the subgraph's `attrs` (absent for the empty default).
  * @see lib/cgraph/attr.c:unviewsubgraphsattr
  */
-export function pinSubgraphsAttr(parent: Graph, key: string): void {
+function pinSubgraphsAttr(parent: Graph, key: string): void {
   for (const sub of parent.subgraphs.values()) {
     if (!hasLocalGraphSym(sub, key)) (sub.pinnedAttrs ??= new Set()).add(key);
   }
@@ -43,7 +123,7 @@ export function pinSubgraphsAttr(parent: Graph, key: string): void {
  * statement order does not retroactively apply (DOT's order-sensitive defaults).
  * @see lib/cgraph/attr.c:agmakeattrs
  */
-export function effectiveGraphDefaults(scope: Graph): Map<string, string> {
+function effectiveGraphDefaults(scope: Graph): Map<string, string> {
   const eff = new Map<string, string>();
   const found = new Set<string>();
   const take = (g: Graph, key: string): void => {
@@ -59,4 +139,31 @@ export function effectiveGraphDefaults(scope: Graph): Map<string, string> {
     for (const key of g.pinnedAttrs ?? []) take(g, key);
   }
   return eff;
+}
+
+/**
+ * What a new subgraph's attribute record copies. C's `agmakeattrs` runs when
+ * the subgraph opens and fills the whole record from the parent's dictionary
+ * view; here the values are snapshotted at that point, `body` runs, and each
+ * key the body did not set is then seeded into the subgraph's own `attrs`.
+ *
+ * The snapshot keeps a later ancestor `graph [label=...]` from applying to this
+ * subgraph. Seeding, unlike a read of the snapshot, survives every copy that
+ * takes `attrs` alone (the layout's cluster rebuilds, dot's pack projection),
+ * and every `agget(subg, ...)` reads it: the label family (do_graph_label),
+ * `cluster` (is_a_cluster), `ordering`, `rank` and the rest. `seededAttrs`
+ * records the keys, because a copied value has no local symbol: write_dict
+ * must not print it, while a local declaration prints even when it equals the
+ * inherited value.
+ * @see lib/cgraph/attr.c:agraphattr_init, agmakeattrs
+ */
+export function agmakeattrs(parent: Graph, sg: Graph, body: () => void): void {
+  const snapshot = effectiveGraphDefaults(parent);
+  sg.graphDefaultsSnapshot = snapshot;
+  body();
+  for (const [key, v] of snapshot) {
+    if (sg.attrs.has(key)) continue;
+    sg.attrs.set(key, v);
+    (sg.seededAttrs ??= new Set()).add(key);
+  }
 }

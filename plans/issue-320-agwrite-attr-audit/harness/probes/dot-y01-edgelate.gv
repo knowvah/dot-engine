@@ -1,0 +1,1 @@
+digraph { a -> b; edge [lp="1,1", head_lp="2,2", pos="3,3"]; b -> c [style=invis]; d -> e [headport=""]; node [xlp="4,4", rects="5"]; f }

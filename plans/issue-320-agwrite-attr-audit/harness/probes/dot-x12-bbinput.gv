@@ -1,0 +1,1 @@
+digraph { bb="1,2,3,4"; lp="9,9"; lwidth=1; subgraph s { a } subgraph s2 { bb=""; lp="1,1"; b } subgraph cluster_c { lp="2,2"; c } }

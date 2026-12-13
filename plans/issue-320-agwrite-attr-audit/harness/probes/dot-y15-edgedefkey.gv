@@ -1,0 +1,1 @@
+digraph { edge [key=k]; a -> b; a -> c [key=j] }

@@ -1,0 +1,21 @@
+digraph {
+	graph [bb="0,0,270,36"];
+	node [label="\N"];
+	subgraph s {
+		node [foo=3];
+		a	[foo=1,
+			height=0.5,
+			pos="27,18",
+			width=0.75];
+		b	[foo="",
+			height=0.5,
+			pos="99,18",
+			width=0.75];
+		c	[height=0.5,
+			pos="171,18",
+			width=0.75];
+	}
+	d	[height=0.5,
+		pos="243,18",
+		width=0.75];
+}

@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: EPL-2.0
 //
 // Branch coverage for agwrite.ts (T4d): DotWriterBase is an abstract class
-// whose serialization helpers (irrelevantSubgraph, the sort-tie-break in
-// writeDict/objAttrBlock, clustnode endpoint naming, portSuffix's HTML-value
-// branch, clusterAttrs' emitDraws=false path) are private. Most are exercised
-// through the concrete XdotRenderer/DotRenderer's public endGraph (which
-// calls the protected `serialize`); a few structurally-private-only branches
-// (irrelevantSubgraph's rare arms, the sort tie-break) are reached via a
-// direct cast to the instance — a standard technique for unit-testing class
-// internals that have no other public seam, matching the pattern already
-// used elsewhere in this port's branch-test suite.
+// whose serialization helpers (the sort-tie-break in writeDict/objAttrBlock,
+// clustnode endpoint naming, portSuffix's HTML-value branch, a cluster without
+// draw strings) are private. Most are exercised through the concrete
+// XdotRenderer/DotRenderer's public endGraph (which calls the protected
+// `serialize`); the sort tie-break is reached via a direct cast to the instance
+// — a standard technique for unit-testing class internals that have no other
+// public seam, matching the pattern already used elsewhere in this port's
+// branch-test suite.
 
 import { describe, it, expect } from "vitest";
 import { XdotRenderer, DotRenderer } from "../dot.js";
@@ -32,48 +31,6 @@ function makeJob(): RenderJob {
 type Priv = any;
 
 // ---------------------------------------------------------------------------
-// irrelevantSubgraph — direct private-method access
-// ---------------------------------------------------------------------------
-
-describe("irrelevantSubgraph", () => {
-  it("an anonymous subgraph registered as a cluster is never irrelevant", () => {
-    const g = new Graph("G", "directed");
-    const sg = new Graph("", "directed", true);
-    sg.parent = g; sg.root = g;
-    const r = new XdotRenderer() as Priv;
-    r.clusters = [sg];
-    expect(r.irrelevantSubgraph(sg)).toBe(false);
-  });
-
-  it("an anonymous subgraph whose own attr differs from its parent's is not irrelevant", () => {
-    const root = new Graph("G", "directed");
-    const mid = new Graph("", "directed", true);
-    mid.parent = root; mid.root = root;
-    const sg = new Graph("", "directed", true);
-    sg.parent = mid; sg.root = root;
-    sg.attrs.set("rank", "same"); // mid.attrs has no 'rank' -> mismatch
-    const r = new XdotRenderer() as Priv;
-    r.clusters = [];
-    expect(r.irrelevantSubgraph(sg)).toBe(false);
-  });
-
-  it("a root-like graph (parent=null) with attrs is not irrelevant", () => {
-    const root = new Graph("", "directed", true); // parent stays null (constructor default)
-    root.attrs.set("foo", "bar");
-    const r = new XdotRenderer() as Priv;
-    r.clusters = [];
-    expect(r.irrelevantSubgraph(root)).toBe(false);
-  });
-
-  it("a root-like graph (parent=null) with no attrs IS irrelevant", () => {
-    const root = new Graph("", "directed", true);
-    const r = new XdotRenderer() as Priv;
-    r.clusters = [];
-    expect(r.irrelevantSubgraph(root)).toBe(true);
-  });
-});
-
-// ---------------------------------------------------------------------------
 // writeDict / objAttrBlock — sort comparator tie-break (equal keys)
 // ---------------------------------------------------------------------------
 
@@ -81,16 +38,16 @@ describe("writeDict / objAttrBlock — sort tie-break on equal keys", () => {
   it("writeDict's comparator returns 0 for two parts sharing the same key", () => {
     const r = new XdotRenderer() as Priv;
     const ctx: Priv = { level: 0, out: [] };
-    r.writeDict("graph", ['a="1"', 'a="2"'], ctx);
+    r.writeDict("graph", [{ name: "a", value: "1 " }, { name: "a", value: "2 " }], ctx);
     // Stable sort with a 0 comparator preserves input order.
-    expect(ctx.out.join("")).toBe('graph [a="1",\n\ta="2"\n];\n');
+    expect(ctx.out.join("")).toBe('graph [a="1 ",\n\ta="2 "\n];\n');
   });
 
   it("objAttrBlock's comparator returns 0 for two parts sharing the same key", () => {
     const r = new XdotRenderer() as Priv;
     const ctx: Priv = { level: 0 };
-    const block = r.objAttrBlock(['a="1"', 'a="2"'], ctx) as string;
-    expect(block).toBe('\t[a="1",\n\ta="2"]');
+    const block = r.objAttrBlock('node', [{ name: "a", value: "1 " }, { name: "a", value: "2 " }], ctx) as string;
+    expect(block).toBe('\t[a="1 ",\n\ta="2 "]');
   });
 });
 
@@ -101,17 +58,14 @@ describe("writeDict / objAttrBlock — sort tie-break on equal keys", () => {
 
 describe("writeSubgs — irrelevant subgraph inlines its children", () => {
   it("the irrelevant anonymous grandchild is inlined; its own nested cluster still gets a header", () => {
-    // irrelevantSubgraph's hasBb check requires the candidate's hasBb to MATCH
-    // its parent's. A direct child of the literal root can never match (the
-    // root's hasBb is always true), so the irrelevant subgraph must be nested
-    // one level deeper, under a plain NAMED (non-cluster) subgraph — which is
-    // never itself inlined (isAnonymous short-circuits first) and has
-    // hasBb=false, same as its anonymous child.
+    // A direct child of the root always differs from it by the root's `bb`, so
+    // the irrelevant subgraph is nested one level deeper, under a plain NAMED
+    // subgraph: that one is never left out and has no `bb`, as its child.
     const g = new Graph("G", "directed");
     const outer = new Graph("sub1", "directed"); // named, non-cluster -> always written
     outer.parent = g; outer.root = g;
     g.subgraphs.set("sub1", outer);
-    const mid = new Graph("", "directed", true); // anonymous, no attrs -> irrelevant (matches outer's hasBb=false)
+    const mid = new Graph("", "directed", true); // anonymous, no attrs -> irrelevant (no bb, as outer)
     mid.parent = outer; mid.root = g;
     outer.subgraphs.set("%1", mid);
     const inner = new Graph("cluster_x", "directed");
@@ -199,10 +153,10 @@ describe("portSuffix — HTML-like port value", () => {
 });
 
 // ---------------------------------------------------------------------------
-// clusterAttrs — emitDraws=false (DotRenderer / -Tdot)
+// A cluster under DotRenderer / -Tdot
 // ---------------------------------------------------------------------------
 
-describe("clusterAttrs — emitDraws=false (DotRenderer) omits _draw_", () => {
+describe("a cluster under DotRenderer omits _draw_", () => {
   it("a cluster written under DotRenderer carries no _draw_ attribute", () => {
     const g = new Graph("G", "directed");
     const cl = new Graph("cluster_0", "directed");

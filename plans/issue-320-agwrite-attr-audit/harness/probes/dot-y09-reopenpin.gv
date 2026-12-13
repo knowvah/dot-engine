@@ -1,0 +1,1 @@
+digraph { foo=1; subgraph p { subgraph q { a } } foo=2; subgraph p { foo=3; subgraph q { b } foo=4; subgraph r { c } } foo=5 }

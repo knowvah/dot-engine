@@ -1,0 +1,16 @@
+digraph {
+	graph [B=1,
+		Z=6,
+		_=3,
+		_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 0 0 0 0 0 ",
+		a=2,
+		"a b"=7,
+		"a-"=9,
+		"a="=8,
+		bb="0,0,0,0",
+		xdotversion=1.7,
+		zz=5,
+		é=4
+	];
+	node [label="\N"];
+}

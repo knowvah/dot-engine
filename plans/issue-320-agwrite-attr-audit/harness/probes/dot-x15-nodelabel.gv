@@ -1,0 +1,1 @@
+digraph { a; node [label="\N"]; b; subgraph s { node [label="\N"]; c; node [label=""] ; d } e [label=""] }

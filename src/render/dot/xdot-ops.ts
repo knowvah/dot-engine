@@ -302,7 +302,7 @@ export function xdotStrOp(prefix: string, s: string): string {
  * @see lib/cgraph/write.c:write_hdr
  * @see lib/cgraph/write.c:write_canonstr
  *
- * ONE DELIBERATE DIVERGENCE from _agstrcanon: an ODD trailing backslash run on
+ * ONE DELIBERATE DIVERGENCE from agstrcanon_: an ODD trailing backslash run on
  * a non-html name is padded to even. C copies it verbatim and appends the
  * closing quote, so a name ending in a single `\` serializes as `"a\"` — the
  * backslash escapes the quote and the output does not reparse. The DOT lexer

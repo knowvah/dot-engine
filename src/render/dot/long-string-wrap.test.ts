@@ -13,6 +13,7 @@ import { parseXDot } from '../../xdot/index.js';
 import { createDefaultContext } from '../../gvc/default-context.js';
 import { render as deviceRender } from '../../gvc/device.js';
 import { agstrcanonText } from '../agstrcanon.js';
+import { HTML_STRING_MARK } from '../../common/html-string.js';
 import { linelengthOf } from './agwrite-linelength.js';
 
 const HARNESS = new URL('../../../plans/post-16-1-followups-11/harness/T0/', import.meta.url);
@@ -70,6 +71,7 @@ describe('linelength', () => {
     ['60', 60],
     ['0', 0],
     ['80abc', 80],
+    [`${HTML_STRING_MARK}80`, 80],
     ['2147483647', 2147483647],
     ['2147483648', undefined],
   ] as const)('linelengthOf(%s) is %s', (s, expected) => {

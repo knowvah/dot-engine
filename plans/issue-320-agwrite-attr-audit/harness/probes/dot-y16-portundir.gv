@@ -1,0 +1,1 @@
+graph { a:n -- b:s; edge [tailport=e]; b -- a; c:w:x -- d }

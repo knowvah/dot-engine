@@ -1,0 +1,1 @@
+strict graph { a -- b; b -- a [color=red]; subgraph "" { c } subgraph "%x" { color=red; d } }

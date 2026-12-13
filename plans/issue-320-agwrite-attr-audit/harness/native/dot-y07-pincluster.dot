@@ -1,0 +1,33 @@
+digraph {
+	graph [_draw_="c 7 -#000000 ",
+		bb="0,0,142,68",
+		cluster=true,
+		lheight=2,
+		lwidth=3,
+		rank=same
+	];
+	node [label="\N"];
+	subgraph cluster_a {
+		graph [_draw_="",
+			bb="8,8,78,60",
+			cluster="",
+			lheight="",
+			lwidth="",
+			rank=""
+		];
+		a	[height=0.5,
+			pos="43,34",
+			width=0.75];
+	}
+	subgraph s {
+		graph [_draw_="",
+			cluster="",
+			lheight="",
+			lwidth="",
+			rank=""
+		];
+		b	[height=0.5,
+			pos="115,34",
+			width=0.75];
+	}
+}

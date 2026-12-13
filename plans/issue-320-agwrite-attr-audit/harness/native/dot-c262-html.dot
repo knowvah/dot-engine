@@ -1,0 +1,20 @@
+graph G {
+	graph [bb="0,0,86,117.6",
+		label=M,
+		lheight=0.23,
+		lp="43,12.4",
+		lwidth=0.17
+	];
+	node [label="\N"];
+	subgraph cluster_p {
+		graph [bb="8,32.8,78,109.6",
+			label=<<b>L</b>>,
+			lheight=0.23,
+			lp="43,97.2",
+			lwidth=0.13
+		];
+		a	[height=0.5,
+			pos="43,58.8",
+			width=0.75];
+	}
+}

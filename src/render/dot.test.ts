@@ -8,7 +8,7 @@ import {
   xdotFont,
   xdotPenColor,
   xdotFillColor,
-  formatEdgePos,
+  edgePosRaw,
   edgeConnector,
   isDirected,
   DotRenderer,
@@ -119,13 +119,13 @@ export function testXdotColors(): void {
 }
 
 // ---------------------------------------------------------------------------
-// formatEdgePos test body
+// edgePosRaw test body
 // ---------------------------------------------------------------------------
 
-export function testFormatEdgePosEmpty(): void {
+export function testEdgePosRawEmpty(): void {
   const g = makeGraph();
   const e = new Edge(makeNode(g), makeNode(g), '');
-  expect(formatEdgePos(e)).toBe('');
+  expect(edgePosRaw(e)).toBeNull();
 }
 
 // ---------------------------------------------------------------------------
@@ -261,8 +261,8 @@ describe('xdot helpers', () => {
   it('color ops format correctly', testXdotColors);
 });
 
-describe('formatEdgePos', () => {
-  it('returns empty string when no spline', testFormatEdgePosEmpty);
+describe('edgePosRaw', () => {
+  it('returns null when there is no spline', testEdgePosRawEmpty);
 });
 
 describe('edgeConnector / isDirected', () => {

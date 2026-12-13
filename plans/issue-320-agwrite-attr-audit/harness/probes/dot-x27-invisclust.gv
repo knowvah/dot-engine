@@ -1,0 +1,1 @@
+digraph { subgraph cluster_a { _draw_=""; style=invis; a { b } } { c {} } }

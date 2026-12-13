@@ -1,0 +1,32 @@
+digraph {
+	graph [bb="0,0,270,108"];
+	node [label="\N"];
+	subgraph s {
+		graph [foo=a];
+		subgraph t {
+			graph [foo=c];
+			w	[height=0.5,
+				pos="99,90",
+				width=0.75];
+		}
+		{
+			graph [foo=b];
+			z	[height=0.5,
+				pos="171,90",
+				width=0.75];
+		}
+		{
+			graph [foo=d];
+			v	[height=0.5,
+				pos="243,90",
+				width=0.75];
+		}
+		x	[height=0.5,
+			pos="27,90",
+			width=0.75];
+		y	[height=0.5,
+			pos="27,18",
+			width=0.75];
+		x -> y	[pos="e,27,36.104 27,71.697 27,64.407 27,55.726 27,47.536"];
+	}
+}

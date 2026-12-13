@@ -15,6 +15,7 @@
 import type { Graph } from '../model/graph.js';
 import { cround } from '../common/arith.js';
 import { printfFixed } from '../util/printf-round.js';
+import { agxsetGraph } from '../model/cgraph-ops.js';
 import { parseLandscape } from './landscape.js';
 
 /** What `writeLayoutBb` wrote on each graph, and the value it replaced. */
@@ -29,7 +30,7 @@ export function writeLayoutBb(g: Graph): void {
     : [bb.ll.x, bb.ll.y, bb.ur.x, bb.ur.y];
   const written = parts.map((v) => printfFixed(cround(v), 0)).join(' ');
   layoutBbByGraph.set(g, { written, replaced: g.attrs.get('bb') });
-  g.attrs.set('bb', written);
+  agxsetGraph(g, 'bb', written);
 }
 
 /** `g.attrs` as it was before the layout's own `bb`, if nothing has replaced that since. */

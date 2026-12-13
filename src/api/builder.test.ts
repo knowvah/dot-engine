@@ -8,6 +8,7 @@ import { createMeasurer } from '../common/textmeasure-factory.js';
 import { DOT_LAYOUT_ENGINE } from '../layout/dot/index.js';
 import { getLayout } from './geometry.js';
 import { render } from '../render/public.js';
+import { nativeProbe, TEXT_FORMATS } from '../../test/helpers/audit-320.js';
 import type { GvGraphBuilder } from './builder.js';
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -336,5 +337,56 @@ describe('builder — unpaired surrogates become U+FFFD (ADR-0005)', () => {
     const out = render(lone.graph, 'xdot', { engine: 'dot' });
     expect(out).toBe(render(fffd.graph, 'xdot', { engine: 'dot' }));
     expect(out).toContain(' 5 -x�y ');
+  });
+});
+
+// A builder graph has none of the parser's records of which statement set what.
+// The graph lists are cgraph's for agattr and agxset calls, which set no `print`.
+// @see lib/cgraph/write.c:write_dict, write_edge_name
+describe('a builder graph as dot, xdot and json', () => {
+  function built(): GvGraphBuilder {
+    const b = createGraph({ name: 'G' });
+    b.setAttr('label', '');
+    b.setAttr('rankdir', 'LR');
+    const c = b.addSubgraph('cluster_c', { label: 'C' });
+    c.setAttr('color', 'red');
+    c.addNode('a');
+    b.addEdge('a', 'b', { key: 'k1', color: 'blue' });
+    return b;
+  }
+  /** The text with each layout value left out. */
+  const shape = (text: string): string => text.replace(/="[-\d., e]*"/g, '=N');
+
+  it.each(TEXT_FORMATS)('-T%s is native\'s text for the same graph, whose empty root label does not print', (fmt) => {
+    expect(render(built().graph, fmt, { engine: 'dot' })).toBe(nativeProbe('dot-v05-builder', fmt));
+  });
+
+  it('writes a root attribute, but not an empty one', () => {
+    const out = render(built().graph, 'dot', { engine: 'dot' });
+    expect(shape(out)).toContain('digraph G {\n\tgraph [bb=N,\n\t\trankdir=LR\n\t];\n');
+    expect(out).not.toContain('label=""');
+  });
+
+  it('writes a cluster’s own attributes, and the key of an edge first', () => {
+    const out = shape(render(built().graph, 'dot', { engine: 'dot' }));
+    expect(out).toContain('\tsubgraph cluster_c {\n\t\tgraph [bb=N,\n\t\t\tcolor=red,\n\t\t\tlabel=C,\n');
+    expect(out).toContain('\ta -> b\t[key=k1,\n\t\tcolor=blue,\n\t\tpos=N];\n');
+  });
+
+  it('gives json the attributes of every object', () => {
+    const json = JSON.parse(render(built().graph, 'json', { engine: 'dot' })) as {
+      rankdir: string; objects: { name: string; color?: string; _draw_?: unknown[] }[];
+      edges: { key: string; color: string }[];
+    };
+    expect(json.rankdir).toBe('LR');
+    expect(json.objects.map((o) => [o.name, o.color, o._draw_?.length])).toEqual([
+      ['cluster_c', 'red', 2], ['a', undefined, 2], ['b', undefined, 2],
+    ]);
+    expect(json.edges.map((e) => [e.key, e.color])).toEqual([['k1', 'blue']]);
+  });
+
+  it('writes the cluster’s draw strings as xdot', () => {
+    const out = render(built().graph, 'xdot', { engine: 'dot' });
+    expect(out).toMatch(/subgraph cluster_c \{\n\t\tgraph \[_draw_="c 7 -#ff0000 p 4 /);
   });
 });

@@ -1,0 +1,1 @@
+digraph { node [pos="27,18", width=0.75, height=0.5]; subgraph s { a } a -> a; subgraph t { node [width=2]; a } }

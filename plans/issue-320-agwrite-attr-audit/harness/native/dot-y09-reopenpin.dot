@@ -1,0 +1,23 @@
+digraph {
+	graph [bb="0,0,198,36",
+		foo=5
+	];
+	node [label="\N"];
+	subgraph p {
+		graph [foo=4];
+		subgraph q {
+			graph [foo=1];
+			a	[height=0.5,
+				pos="27,18",
+				width=0.75];
+			b	[height=0.5,
+				pos="99,18",
+				width=0.75];
+		}
+		subgraph r {
+			c	[height=0.5,
+				pos="171,18",
+				width=0.75];
+		}
+	}
+}

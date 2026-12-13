@@ -1,0 +1,45 @@
+digraph {
+	graph [bb="0,0,198,180"];
+	node [label="\N",
+		rects=5,
+		xlp="4,4"
+	];
+	edge [head_lp="2,2",
+		lp="1,1",
+		pos="3,3"
+	];
+	a	[height=0.5,
+		pos="27,162",
+		rects="",
+		width=0.75,
+		xlp=""];
+	b	[height=0.5,
+		pos="27,90",
+		rects="",
+		width=0.75,
+		xlp=""];
+	c	[height=0.5,
+		pos="27,18",
+		rects="",
+		width=0.75,
+		xlp=""];
+	d	[height=0.5,
+		pos="99,162",
+		rects="",
+		width=0.75,
+		xlp=""];
+	e	[height=0.5,
+		pos="99,90",
+		rects="",
+		width=0.75,
+		xlp=""];
+	f	[height=0.5,
+		pos="171,162",
+		width=0.75];
+	a -> b	[head_lp="",
+		lp="",
+		pos="e,27,108.1 27,143.7 27,136.41 27,127.73 27,119.54"];
+	b -> c	[pos="e,27,36.104 27,71.697 27,64.407 27,55.726 27,47.536",
+		style=invis];
+	d -> e	[pos="e,99,108.1 99,143.7 99,136.41 99,127.73 99,119.54"];
+}

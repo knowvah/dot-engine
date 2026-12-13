@@ -1,0 +1,11 @@
+digraph {
+	graph [bb="0,0,818.74,36",
+		linelength=<60>
+	];
+	node [label="\N"];
+	a	[height=0.5,
+		label="aaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, cccccccccccccccccccccccc, \
+dddddd",
+		pos="409.37,18",
+		width=11.371];
+}

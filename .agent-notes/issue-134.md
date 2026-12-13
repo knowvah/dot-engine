@@ -1,5 +1,9 @@
 # issue-134 mission — observations (2026-11-10)
 
+> **Superseded in part by issue #320 (2026-12-13):** `echoAttr`, `echoGraphAttr`
+> and `graphInputParts` are gone. The writer compares records and symbols
+> (`obj-record.ts`, `graph-dict.ts`), so an input value needs no echo.
+
 ## Observation: the issue's label premise already held; the gap was the echoed keys
 - **Context**: #134 says long cluster and graph labels skip `agstrcanon` in `echoAttr`/`echoGraphAttr`.
 - **Finding**: `label` never reaches those helpers (`graphInputParts` -> `agstrcanon`); long graph

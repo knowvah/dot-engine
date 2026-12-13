@@ -1,0 +1,1 @@
+digraph { "z-1"=1; "é"=2; "graph"=3; ""=4; subgraph s { "my attr"=1; node ["n k"=2]; edge ["e k"=5]; a ["x y"=3]; a -> b ["e k"=4]; } "a b"=q; "a.b"=r }

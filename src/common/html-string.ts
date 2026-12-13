@@ -3,7 +3,11 @@
 /**
  * HTML-string marking. cgraph tags strings created from `label=<...>` via
  * a flag on the refstr (aghtmlstr); this port marks the attribute value
- * with a leading control character that cannot appear in DOT input.
+ * with a leading control character.
+ *
+ * The mark is not out of band: scan.l accepts the byte 0x01, so a quoted string
+ * that starts with it is read as an html one here and written without quotes,
+ * where C quotes it.
  *
  * @see lib/cgraph/refstr.c:aghtmlstr
  */
@@ -19,4 +23,9 @@ export function isHtmlValue(s: string): boolean {
 /** Strip the HTML marker, returning the markup content. */
 export function htmlValueContent(s: string): string {
   return s.slice(HTML_STRING_MARK.length);
+}
+
+/** The C string behind an attribute value: its text without the html marker. */
+export function textOf(s: string): string {
+  return isHtmlValue(s) ? htmlValueContent(s) : s;
 }

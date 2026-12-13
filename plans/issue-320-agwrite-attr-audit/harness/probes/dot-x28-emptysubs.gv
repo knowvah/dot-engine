@@ -1,0 +1,1 @@
+digraph { {} subgraph s {} { {} { x } } {rank=same} }

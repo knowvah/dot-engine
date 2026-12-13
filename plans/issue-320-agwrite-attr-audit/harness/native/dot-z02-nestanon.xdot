@@ -1,0 +1,65 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 108 414 108 414 0 ",
+		bb="0,0,414,108",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph s {
+		graph [foo=3];
+		{
+			graph [foo=1];
+			x	[_draw_="c 7 -#000000 e 27 90 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 85.8 0 7 1 -x ",
+				height=0.5,
+				pos="27,90",
+				width=0.75];
+		}
+		{
+			graph [foo=1];
+			node [bar=1];
+			y	[_draw_="c 7 -#000000 e 99 90 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 99 85.8 0 7 1 -y ",
+				height=0.5,
+				pos="99,90",
+				width=0.75];
+		}
+		{
+			graph [foo=1];
+			edge [bar=1];
+			u	[_draw_="c 7 -#000000 e 171 90 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 171 85.8 0 7 1 -u ",
+				height=0.5,
+				pos="171,90",
+				width=0.75];
+			v	[_draw_="c 7 -#000000 e 171 18 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 171 13.8 0 7 1 -v ",
+				height=0.5,
+				pos="171,18",
+				width=0.75];
+			u -> v	[_draw_="c 7 -#000000 B 4 171 71.7 171 64.41 171 55.73 171 47.54 ",
+				_hdraw_="S 5 -solid c 7 -#000000 C 7 -#000000 P 3 174.5 47.62 171 37.62 167.5 47.62 ",
+				pos="e,171,36.104 171,71.697 171,64.407 171,55.726 171,47.536"];
+		}
+		{
+			graph [foo=1];
+			w	[_draw_="c 7 -#000000 e 243 90 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 243 85.8 0 10.11 1 -w ",
+				height=0.5,
+				pos="243,90",
+				width=0.75];
+		}
+		{
+			graph [foo=2];
+			q	[_draw_="c 7 -#000000 e 315 90 27 18 ",
+				_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 315 85.8 0 7 1 -q ",
+				height=0.5,
+				pos="315,90",
+				width=0.75];
+		}
+		t	[_draw_="c 7 -#000000 e 387 90 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 387 85.8 0 3.89 1 -t ",
+			height=0.5,
+			pos="387,90",
+			width=0.75];
+	}
+}

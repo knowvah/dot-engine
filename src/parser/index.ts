@@ -267,11 +267,11 @@ export function parse(src: string | Uint8Array): Graph {
 
 /**
  * `parse` for text the port already holds: `src` is used as it is, so an
- * escaped input byte survives. Internal callers re-parsing the port's own
- * output (xdot, json) use this; the public `parse` decodes or normalizes first.
+ * escaped input byte survives. The public `parse` decodes or normalizes first.
+ * `quiet` drops the warning about a subgraph's `layout`.
  * @see lib/cgraph/grammar.y:aagparse
  */
-export function parseDecoded(src: string): Graph {
+export function parseDecoded(src: string, quiet = false): Graph {
   let ast: ParsedGraph;
   try {
     ast = peggyParse(src) as ParsedGraph;
@@ -316,7 +316,20 @@ export function parseDecoded(src: string): Graph {
     throw err;
   }
   warnNumberAmbiguities(lexed, lexed.length);
-  return buildFromAst(ast);
+  // Code review: the layout warning is raised after the whole parse, so a later syntax error
+  // suppresses it and it follows the number warnings; C prints in source order. Revisit if stderr
+  // order becomes part of the oracle comparison.
+  return buildFromAst(ast, quiet);
+}
+
+/**
+ * Parse text the port itself wrote (the xdot behind json and the draw-op API).
+ * C does not parse a second time, so the `layout` warning the input already
+ * caused is not repeated. The other messages are about text the writer does not
+ * produce: a syntax error, or a number that runs into a name.
+ */
+export function parseRendered(src: string): Graph {
+  return parseDecoded(src, true);
 }
 
 // ── Serializer ────────────────────────────────────────────────────────────────

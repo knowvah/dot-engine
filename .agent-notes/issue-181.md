@@ -1,5 +1,9 @@
 # issue #181: clusters drawn only in their layers
 
+> **Superseded in part by issue #320 (2026-12-13):** `inClusterTree` is gone.
+> `storedGraphAttrs` (`src/render/dot/write-back.ts`) walks `GD_clust`, and
+> `XdotRun.clusters` is the set of drawn clusters. The two facts still differ.
+
 ## Observation: a writer set filled by a render callback changes meaning once an emit can be skipped
 - **Context**: porting `clust_in_layer` into `renderClusters` (`src/gvc/device.ts`); with only that change, `-Txdot` and `-Tjson` of a graph with `layerselect` lost the skipped cluster's `bb`.
 - **Finding**: the dot/xdot writer (`src/render/dot/agwrite.ts`) decided "is this subgraph a cluster" from `this.clusters`, which `XdotRenderer.endCluster` fills (`src/render/dot.ts`). C keeps two separate facts: `GD_clust` (walked by `rec_attach_bb`, gives `bb` and the label triple) and "`xdot_end_cluster` ran" (gives `_draw_`). They were the same set until a cluster could be skipped. The writer now reads `GD_clust` through `inClusterTree` (`src/render/dot/attrs.ts`), and `clusters` means only "drawn". A skipped cluster prints `bb`, no fresh `_draw_`, and keeps a `_draw_` the input stored.

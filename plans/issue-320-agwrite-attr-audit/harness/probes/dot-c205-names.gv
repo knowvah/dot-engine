@@ -1,0 +1,1 @@
+digraph { "my attr"=1; node [label=x, "n k"=2]; a ["x y"=3]; a -> b ["e k"=4]; }

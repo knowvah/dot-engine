@@ -1,0 +1,1 @@
+digraph { subgraph s { a b; a -> b } subgraph t { node [color=red]; a; edge [color=blue]; a -> b } a -> c }

@@ -45,12 +45,13 @@ import type { RenderJob } from '../gvc/job.js';
 import type { XdotOp, XdotColor } from '../xdot/types.js';
 import type { TextlabelT, FieldT } from '../common/types.js';
 import { gfmt5, XdotRenderer, type XdotDraws } from './dot.js';
-import { attachAttrs, nodeLayoutAttrs } from './dot/write-back.js';
+import { attachAttrs, DRAW_ATTRS, nodeLayoutAttrs } from './dot/write-back.js';
+import { pairWrittenSubgraphs } from './json-written-subgraphs.js';
 import { attachBeforeWriteWithClusterEdges as attachFirst, jsonNodes, labelSubgs, lookupCluster, nodesInSeq } from './json-cluster-edge.js';
 import { attrsWithoutLayoutBb } from '../gvc/layout-bb.js';
-import { agNameOf, localGraphAttrs } from '../model/cgraph-ops.js';
+import { agNameOf, localGraphAttrs, NODENAME_ESC } from '../model/cgraph-ops.js';
 import { CHAR_LATIN1 } from '../common/graph-init.js';
-import { parseDecoded } from '../parser/index.js';
+import { parseRendered } from '../parser/index.js';
 import { render as deviceRender } from '../gvc/device.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { parseXDot } from '../xdot/index.js';
@@ -66,9 +67,6 @@ import { encodeBytes } from '../common/byte-string.js';
 const XDOT_ATTR_NAMES: ReadonlySet<string> = new Set([
   '_draw_', '_ldraw_', '_hdraw_', '_tdraw_', '_hldraw_', '_tldraw_',
 ]);
-
-/** Graphviz's built-in node label default (`\N`). @see lib/common/input.c NODENAME */
-const DEFAULT_NODE_LABEL = '\\N';
 
 /** Loosely-typed JSON value tree, serialized with JSON.stringify. */
 type JVal = string | number | boolean | JVal[] | JObj;
@@ -216,6 +214,8 @@ interface DrawLookup {
 class HeldXdotRenderer extends XdotRenderer {
   protected override writeBack(): void { /* see attach */ }
   attach(g: Graph): void { super.writeBack(g); }
+  /** The subgraphs the rendered text leaves out. */
+  omittedSubgraphs(): ReadonlySet<Graph> { return this.omitted; }
 }
 
 /** Root edges in agfstnode/agfstout order, each tagged with its canonical
@@ -234,17 +234,11 @@ function canonicalRootEdges(g: Graph): Array<{ e: Edge; key: string }> {
   return out;
 }
 
-/** XdotDraws field → xdot draw-attribute name. */
-const DRAW_FIELDS: ReadonlyArray<readonly [keyof XdotDraws, string]> = [
-  ['draw', '_draw_'], ['ldraw', '_ldraw_'], ['hdraw', '_hdraw_'],
-  ['tdraw', '_tdraw_'], ['hldraw', '_hldraw_'], ['tldraw', '_tldraw_'],
-];
-
 /** Overlay an object's pre-serialization draw strings onto its attr map,
  *  replacing the DOT-round-trip values (which drop a `\` before a `"`). */
 function applyDraws(attrs: Map<string, string> | undefined, d: XdotDraws | undefined): void {
   if (attrs === undefined || d === undefined) return;
-  for (const [field, attr] of DRAW_FIELDS) {
+  for (const [attr, field] of DRAW_ATTRS) {
     const v = d[field];
     if (v !== undefined) attrs.set(attr, v);
   }
@@ -262,31 +256,16 @@ function collectDrawLookup(g: Graph): DrawLookup | undefined {
     const ctx = createDefaultContext();
     ctx.register(xr);
     const xdotText = deviceRender(ctx, g, 'xdot');
-    xg = parseDecoded(xdotText);
+    xg = parseRendered(xdotText);
   } catch {
     return undefined;
   }
   const draws = xr.drawStringsByObject();
   const node = new Map<string, Map<string, string>>();
   for (const [nm, xn] of xg.nodes) node.set(nm, new Map(xn.attrs));
-  // Correlate each cluster with its xdot-re-render attrs by a PARALLEL walk
-  // keyed on the cluster OBJECT, not its name: a bare-name Map collides when two
-  // clusters share a name at different depths (graphs-b7). xg holds only the
-  // drawable clusters, so a g-child with no same-named xg-child here is a
-  // filtered non-cluster (or nested under one): descend g, hold xg (1436).
+  // Keyed by the subgraph OBJECT, not its name: names repeat at different depths (graphs-b7).
   const cluster = new Map<Graph, Map<string, string>>();
-  const correlate = (gSub: Graph, xgSub: Graph): void => {
-    for (const [nm, gChild] of gSub.subgraphs) {
-      const xgChild = xgSub.subgraphs.get(nm);
-      if (xgChild !== undefined) {
-        cluster.set(gChild, localGraphAttrs(xgChild));
-        correlate(gChild, xgChild);
-      } else {
-        correlate(gChild, xgSub);
-      }
-    }
-  };
-  correlate(g, xg);
+  pairWrittenSubgraphs(g, xg, xr.omittedSubgraphs(), (sub, written) => cluster.set(sub, localGraphAttrs(written)));
   // Edge draw attrs: match g-edges to xg-edges by the shared canonical key.
   const xByKey = new Map<string, Map<string, string>>();
   for (const { e, key } of canonicalRootEdges(xg)) xByKey.set(key, new Map(e.attrs));
@@ -507,11 +486,11 @@ function attachNodeRects(o: JObj, n: Node): void {
 // ---------------------------------------------------------------------------
 
 /** Effective node attributes: inherited defaults, explicit overrides, and the
- *  built-in `\N` label default. Mirrors agnxtattr/agxget resolution. */
+ *  built-in `\N` label default. @see lib/cgraph/attr.c:agnxtattr, agxget */
 function nodeEffectiveAttrs(n: Node): Map<string, string> {
   const m = new Map<string, string>(n.nodeDefaultsSnapshot ?? []);
   for (const [k, v] of n.attrs) m.set(k, v);
-  if (!m.has('label')) m.set('label', DEFAULT_NODE_LABEL);
+  if (!m.has('label')) m.set('label', NODENAME_ESC);
   return m;
 }
 

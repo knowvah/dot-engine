@@ -1,0 +1,17 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 36 818.74 36 818.74 0 ",
+		bb="0,0,818.74,36",
+		linelength=<60>,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	a	[_draw_="c 7 -#000000 e 409.37 18 409.37 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 409.37 13.8 0 577.48 91 \
+-aaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, \
+cccccccccccccccccccccccc, dddddd ",
+		height=0.5,
+		label="aaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, cccccccccccccccccccccccc, \
+dddddd",
+		pos="409.37,18",
+		width=11.371];
+}

@@ -11,7 +11,7 @@ import { Node } from '../model/node.js';
 import { Edge } from '../model/edge.js';
 import { assignSubgSeq, isLocalName, LOCALNAMEPREFIX } from '../model/cgraph-ops.js';
 import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
-import { effectiveGraphDefaults, hasLocalGraphSym, pinSubgraphsAttr } from './graph-attr-syms.js';
+import { agmakeattrs, declareGraphAttr, declareObjDefault, SymNames } from './graph-attr-syms.js';
 import type {
   AttrPair,
   NodeId,
@@ -64,6 +64,7 @@ function portStringOf(item: NodeId | SubgraphStmt): string {
  * inner overriding outer (first-found wins). Returns a fresh map so later
  * node[...] statements that mutate a graph's nodeDefaults do not change an
  * already-created node's snapshot.
+ * @see lib/cgraph/attr.c:agnodeattr_init, agmakeattrs
  */
 function effectiveNodeDefaults(scope: Graph): Map<string, string> {
   const eff = new Map<string, string>();
@@ -125,7 +126,11 @@ export class StmtProcessor {
    */
   private readonly strictEdges = new Map<string, Edge>();
 
-  constructor(private readonly registry: NodeRegistry) {}
+  /** The attribute names declared so far. */
+  private readonly symNames = new SymNames();
+
+  /** `quiet`: the port is parsing text it wrote itself (`parseRendered`), so it repeats no warning. */
+  constructor(private readonly registry: NodeRegistry, private readonly quiet = false) {}
 
   /**
    * Canonical key for a strict-graph endpoint pair. C probes (t,h) and then,
@@ -201,46 +206,25 @@ export class StmtProcessor {
   processAssign(stmt: AssignStmt, graph: Graph): void {
     // cgraph: assigning a graph attr on any (sub)graph declares it graph-wide
     // with an empty default → the root sees "" for it. @see agattr declaration.
-    this.declareGraphAttr(graph, stmt.key);
-    graph.attrs.set(stmt.key, normaliseAttrValue(stmt.value));
-  }
-
-  /** Record a graph-attribute declaration, BEFORE its value is stored, noting
-   *  whether THIS scope was the first to declare the key anywhere — the branch
-   *  selector in cgraph's setattr. @see model/graph.ts firstGraphDecl
-   *  A scope that already holds a symbol for the key (the root always; the
-   *  first declarer, through bindattrs' empty declaration) updates it, which
-   *  first pins its direct subgraphs; a new local definition pins nothing.
-   *  A key declared in a re-opened subgraph's later body gets a local symbol,
-   *  so it is no longer a seeded one. @see lib/cgraph/attr.c:setattr
-   *  In the root's own body the symbol also gets `print`. @see grammar.y:388 attrstmt */
-  private declareGraphAttr(graph: Graph, key: string): void {
-    if (graph.parent === null) (graph.printGraphAttrs ??= new Set()).add(key);
-    const first = !graph.root.declaredGraphAttrs.has(key);
-    if (first) {
-      (graph.firstGraphDecl ??= new Set()).add(key);
-      graph.root.declaredGraphAttrs.add(key);
-    }
-    if (first || hasLocalGraphSym(graph, key)) pinSubgraphsAttr(graph, key);
-    graph.seededAttrs?.delete(key);
+    this.processAttr({ type: 'attr', target: 'graph', attrs: [{ key: stmt.key, value: stmt.value }] }, graph);
   }
 
   processAttr(stmt: AttrStmt, graph: Graph): void {
-    if (stmt.target === 'graph') {
-      for (const a of stmt.attrs) {
-        this.declareGraphAttr(graph, a.key);
+    const { target } = stmt;
+    for (const a of this.symNames.bind(stmt.attrs, target, graph.root)) {
+      if (target === 'graph') {
+        declareGraphAttr(graph, a.key, this.quiet);
         applyAttrs([a], graph.attrs);
+      } else {
+        declareObjDefault(graph, target, a.key, this.quiet);
+        applyAttrs([a], target === 'node' ? graph.nodeDefaults : graph.edgeDefaults);
       }
-    } else if (stmt.target === 'node') {
-      applyAttrs(stmt.attrs, graph.nodeDefaults);
-    } else {
-      applyAttrs(stmt.attrs, graph.edgeDefaults);
     }
   }
 
   processNodeStmt(stmt: NodeStmt, graph: Graph, root: Graph): void {
     const node = this.registry.ensure(stmt.id.id, root, graph);
-    applyAttrs(stmt.attrs, node.attrs);
+    applyAttrs(this.symNames.bind(stmt.attrs, 'node', root), node.attrs);
     // cgraph: a node in a subgraph is a member of every enclosing graph.
     // @see lib/cgraph/node.c:agnode
     for (let g: Graph | null = graph; g !== null && g !== root; g = g.parent) {
@@ -269,8 +253,9 @@ export class StmtProcessor {
       nodes: ref instanceof Graph ? [...ref.nodes.values()].sort((a, b) => a.id - b.id) : ref,
       port,
     }));
+    const attrs = this.symNames.bind(stmt.attrs, 'edge', root);
     for (let i = 0; i < ends.length - 1; i++) {
-      this.connectEndpoints(ends[i], ends[i + 1], stmt.attrs, graph, root);
+      this.connectEndpoints(ends[i], ends[i + 1], attrs, graph, root);
     }
   }
 
@@ -311,33 +296,7 @@ export class StmtProcessor {
     // AGSEQ is assigned when the subgraph opens, before its body — matching C's
     // agopen, which calls agnextseq before processing the subgraph contents.
     assignSubgSeq(graph, sg);
-    // Snapshot the enclosing graph-attribute defaults at OPEN time (before the
-    // body) so a later ancestor `graph [label=…]` does not apply to this
-    // subgraph — matching cgraph's parse-time defval copy (order-sensitive).
-    sg.graphDefaultsSnapshot = effectiveGraphDefaults(graph);
-    buildGraph(stmt.stmts, sg, root, directed, this);
-    // Seed every inherited value into the subgraph's OWN attrs (body wins):
-    // agmakeattrs copies each graph attribute in effect in the parent into a
-    // new subgraph's record, and every agget(subg, …) reads that copy — the
-    // label family (do_graph_label; labelloc/labeljust too, input.c:858-877),
-    // `cluster` (is_a_cluster), `ordering`, `rank`, and the rest. Seeding,
-    // unlike a read of the snapshot, survives every copy that takes `attrs`
-    // alone: the layout's cluster rebuilds and dot's pack projection (C's
-    // agcopyattr copies the effective values there).
-    // @see lib/cgraph/attr.c:agmakeattrs
-    // @see lib/common/input.c:do_graph_label
-    // @see lib/common/utils.c:is_a_cluster
-    // The seeded keys are recorded so the writers can tell them from a local
-    // declaration: cgraph gives a local declaration its own dict symbol
-    // (printed by write_dict) even when the value equals the inherited one,
-    // whereas a seeded value has none and must stay invisible.
-    // @see src/render/dot/attrs.ts, src/model/cgraph-ops.ts:localGraphAttrs
-    for (const [key, v] of sg.graphDefaultsSnapshot) {
-      if (!sg.attrs.has(key)) {
-        sg.attrs.set(key, v);
-        (sg.seededAttrs ??= new Set()).add(key);
-      }
-    }
+    agmakeattrs(graph, sg, () => buildGraph(stmt.stmts, sg, root, directed, this));
     graph.subgraphs.set(sgName, sg);
     return sg;
   }
@@ -363,6 +322,7 @@ export class StmtProcessor {
    * does not set explicitly. Edges read attrs from their own map only, and
    * DOT's edge[...] defaults apply to edges created after the statement in that
    * scope, so the snapshot must happen at creation, in statement order.
+   * @see lib/cgraph/attr.c:agedgeattr_init, agmakeattrs
    */
   private snapshotEdgeDefaults(edge: Edge, scope: Graph): void {
     for (let g: Graph | null = scope; g !== null; g = g.parent) {
@@ -462,10 +422,10 @@ export function buildGraph(
   }
 }
 
-/** Build a Graph model from a fully-parsed AST. */
-export function buildFromAst(ast: ParsedGraph): Graph {
+/** Build a Graph model from a fully-parsed AST. `quiet` drops attribute warnings. */
+export function buildFromAst(ast: ParsedGraph, quiet = false): Graph {
   const registry = new NodeRegistry();
-  const processor = new StmtProcessor(registry);
+  const processor = new StmtProcessor(registry, quiet);
   let kind: GraphKind;
   if (ast.directed && ast.strict) kind = 'strict-directed';
   else if (ast.directed) kind = 'directed';

@@ -1,0 +1,9 @@
+digraph {
+	graph [bb="0,0,54,36"];
+	node [height=0.5,
+		label="\N",
+		pos="27,18",
+		width=0.75
+	];
+	a;
+}
