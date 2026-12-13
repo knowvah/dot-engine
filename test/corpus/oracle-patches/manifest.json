@@ -8,6 +8,51 @@
       "upstreamIssue": 2876,
       "status": "merged",
       "dotEngineIssue": 266
+    },
+    {
+      "patch": "0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch",
+      "slug": "rank-sets-before-clusters",
+      "forkBranch": "carried/rank-sets-before-clusters",
+      "upstreamMr": 5195,
+      "upstreamIssue": 2760,
+      "status": "filed",
+      "dotEngineIssue": 376
+    },
+    {
+      "patch": "0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch",
+      "slug": "min-max-one-set",
+      "forkBranch": "carried/min-max-one-set",
+      "upstreamMr": 5211,
+      "upstreamIssue": 2745,
+      "status": "filed",
+      "dotEngineIssue": 377
+    },
+    {
+      "patch": "0004-common-clip_and_install-fix-detect-reversed-edges-by.patch",
+      "slug": "concentrate-clip-heads",
+      "forkBranch": "carried/concentrate-clip-heads",
+      "upstreamMr": 5212,
+      "upstreamIssue": 732,
+      "status": "filed",
+      "dotEngineIssue": 378
+    },
+    {
+      "patch": "0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch",
+      "slug": "concentrate-repeated-cluster-edges",
+      "forkBranch": "carried/concentrate-repeated-cluster-edges",
+      "upstreamMr": 5212,
+      "upstreamIssue": 695,
+      "status": "filed",
+      "dotEngineIssue": 378
+    },
+    {
+      "patch": "0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch",
+      "slug": "concentrate-mergevirtual-ports",
+      "forkBranch": "carried/concentrate-mergevirtual-ports",
+      "upstreamMr": 5212,
+      "upstreamIssue": 449,
+      "status": "filed",
+      "dotEngineIssue": 378
     }
   ]
 }

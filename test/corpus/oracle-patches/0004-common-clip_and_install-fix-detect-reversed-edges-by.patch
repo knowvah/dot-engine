@@ -1,0 +1,49 @@
+From d26606ac4019d7e5bbcade6be351a2c2aa3f937d Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 9 Dec 2026 13:12:36 -0600
+Subject: [PATCH 4/6] common clip_and_install: fix: detect reversed edges by
+ both ends
+
+`clip_and_install` takes the clipping flags and port boxes for each end of
+a spline piece `fe` from the original edge `orig`. It treated `fe` as
+reversed whenever its tail was not `orig`'s tail. With `concentrate=true`,
+a concentrated edge is drawn in pieces that start or end at the virtual
+node where it merges, so the piece from that node to the head has a
+virtual tail and was taken as reversed. Its head was then clipped with
+`orig`'s tail port: not at all if that port has `clip` unset, as a record
+field or compass port does, or against the port's box rather than the head
+node. The arrowhead ended up at the head node's centre.
+
+Treat `fe` as reversed only when its tail is `orig`'s head or its head is
+`orig`'s tail. A piece with a virtual tail and `orig`'s head as its head is
+now clipped with `orig`'s head port. Virtual nodes have no shape, so the
+flags chosen for a virtual end are not used.
+
+The check was added in c6c1cd0ad (pre-GitLab).
+
+Gitlab: fixes #732
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/common/splines.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/lib/common/splines.c b/lib/common/splines.c
+index 901db7424..73237ef57 100644
+--- a/lib/common/splines.c
++++ b/lib/common/splines.c
+@@ -238,7 +238,11 @@ void clip_and_install(edge_t *fe, node_t *hn, pointf *ps, size_t pn,
+       ND_order(tn) > ND_order(hn)) {
+     SWAP(&hn, &tn);
+   }
+-  if (tn == agtail(orig)) {
++  // A piece of a concentrated edge can start or end at a virtual node, so fe
++  // and orig are reversed only if an end of fe is the other end of orig.
++  const bool reversed =
++      tn != agtail(orig) && (tn == aghead(orig) || hn == agtail(orig));
++  if (!reversed) {
+     clipTail = ED_tail_port(orig).clip;
+     clipHead = ED_head_port(orig).clip;
+     tbox = ED_tail_port(orig).bp;
+-- 
+2.54.0 (Apple Git-157)
+

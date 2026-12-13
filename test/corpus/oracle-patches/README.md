@@ -37,6 +37,17 @@ manifest entry (`patch`, `slug`, `forkBranch: "carried/<slug>"`, `upstreamMr`,
 `upstreamIssue`, `status`, `dotEngineIssue`), then rebuild with
 `sh test/corpus/build-carried-oracle.sh`.
 
+## Filed MR recipe
+
+For an MR that is filed but not merged, carry the MR's own commits. As for a
+merged fix, no fork branch is created or moved: in a detached worktree at
+`<tag>`, `git cherry-pick -n` each commit, restore `CHANGELOG.md` and `tests/`
+(the corpus is the pristine checkout's, so a test hunk has no use here), commit
+with `-C <commit>`, and run `format-patch` once over the whole series so the
+patches number on from the last one. An MR of several commits gives several
+patches with the same `upstreamMr`. If the MR changes before it merges, export
+it again. Current cases: graphviz!5195, !5211 and !5212 (#374).
+
 ## Merged upstream fix recipe
 
 When upstream has merged the fix after the live tag, carry upstream's commit,
@@ -58,6 +69,18 @@ Copy the patch here and set the entry's `status` to `merged`; `slug` and
 `forkBranch` keep their pairing. Current case: `e0c59b69a` ("cgraph
 agstrcanon: fix: always return the caller's buffer", upstream MR 5152,
 graphviz#2876, #266), merged after the 16.1.3 tag and expected in 17.0.0.
+
+## After the patch series changes
+
+The native render caches are keyed by the `dot` binary's mtime, so a rebuild
+drops them. The records of native failures and of repeated draws are keyed by
+the graphviz version only (`../oracle-env.ts`), so a patch that makes a failing
+graph render would go unseen. After the rebuild, delete the records of every id
+whose native result changed:
+
+```sh
+find ~/.cache/dot-engine/oracle/*/{failures,draws}/<version> -name '<id>.json' -delete
+```
 
 ## Rule
 
