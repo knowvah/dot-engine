@@ -21,11 +21,16 @@ COMPILERS = {}  # 'C' / 'CXX' -> the build's own compiler
 CALL = re.compile(r'call [^@]*@(llvm\.(?:fmuladd|fma|minnum|maxnum)\.\w+|f(?:min|max)f?|fma)\(.*?!dbg !(\d+)')
 
 
+def read(path, **options):
+    with open(path, **options) as f:
+        return f.read()
+
+
 def jobs():
     makes = glob.glob(B + '/lib/**/flags.make', recursive=True)
     for fm in makes + glob.glob(B + '/plugin/**/flags.make', recursive=True):
-        flags = dict(re.findall(r'^(C(?:XX)?_\w+) = (.*)$', open(fm).read(), re.M))
-        mk = open(os.path.join(os.path.dirname(fm), 'build.make')).read()
+        flags = dict(re.findall(r'^(C(?:XX)?_\w+) = (.*)$', read(fm), re.M))
+        mk = read(os.path.join(os.path.dirname(fm), 'build.make'))
         for src in sorted(set(re.findall(r'-c (\S+\.(?:c|cpp))$', mk, re.M))):
             yield os.path.join(R, src), flags
 
@@ -45,7 +50,7 @@ def read_compilers():
     for x in ('C', 'CXX'):
         found = glob.glob(f'{B}/CMakeFiles/*/CMake{x}Compiler.cmake')
         if not found: fail(f'no CMake{x}Compiler.cmake under {B}')
-        info = dict(re.findall(r'^set\((\w+) "([^"]*)"\)', open(found[0]).read(), re.M))
+        info = dict(re.findall(r'^set\((\w+) "([^"]*)"\)', read(found[0]), re.M))
         COMPILERS[x] = cc = info[f'CMAKE_{x}_COMPILER']
         now = subprocess.run([cc, '-dumpfullversion', '-dumpversion'], capture_output=True, text=True).stdout.split()
         built = info.get(f'CMAKE_{x}_COMPILER_VERSION', '?')
@@ -71,7 +76,7 @@ def kind_of(name):
 
 
 def sites_of(ll):
-    text = open(ll, errors='replace').read()
+    text = read(ll, errors='replace')
     md = dict(re.findall(r'^!(\d+) = (.*)$', text, re.M))
 
     def field(d, k):
@@ -113,7 +118,7 @@ def main():
     sources = {}
     print('c_file\tc_function\tline\tcol\tkind\ttype\ttext')
     for r in rows:
-        if r[0] not in sources: sources[r[0]] = open(os.path.join(R, r[0])).read().split('\n')
+        if r[0] not in sources: sources[r[0]] = read(os.path.join(R, r[0])).split('\n')
         line = sources[r[0]][r[2] - 1].strip().replace('\t', ' ')
         print('\t'.join(map(str, r)) + '\t' + line)
 

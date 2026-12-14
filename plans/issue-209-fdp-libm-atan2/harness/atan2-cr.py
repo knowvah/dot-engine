@@ -6,7 +6,7 @@
 #   python3 atan2-cr.py cmp <in.txt> <a.txt> <b.txt> [...]  mismatch counts per pair of files
 # Rounding: the mpf is converted through an exact Fraction, so subnormal results are
 # rounded once; a Ziv interval test at doubling precision proves each result.
-import random, struct, sys
+import math, random, struct, sys
 from fractions import Fraction
 import mpmath
 
@@ -47,10 +47,11 @@ def rnd(rng):
     if k < 0.5: return rng.uniform(-2000, 2000)
     if k < 0.8: return rng.choice([-1, 1]) * 2 ** rng.uniform(-60, 60)
     v = struct.unpack('<d', struct.pack('<Q', rng.getrandbits(64)))[0]
-    return v if v == v and abs(v) != float('inf') and v != 0 else 1.5
+    return v if math.isfinite(v) and v != 0 else 1.5
 
 def read(path):
-    return [l.split() for l in open(path) if l.strip()]
+    with open(path) as f:
+        return [l.split() for l in f if l.strip()]
 
 cmd = sys.argv[1]
 if cmd == 'gen':

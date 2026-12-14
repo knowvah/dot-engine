@@ -14,7 +14,6 @@ import { describe, expect, it } from 'vitest';
 import { compareXdot, XDOT_TOLERANCE } from '../../test/golden/compare-xdot.js';
 import { renderStderr } from '../../test/helpers/stderr.js';
 import { parse } from '../parser/index.js';
-import { render } from '../index.js';
 import type { EngineName } from '../gvc/context.js';
 import type { Edge } from '../model/edge.js';
 import type { TextlabelT } from './types.js';

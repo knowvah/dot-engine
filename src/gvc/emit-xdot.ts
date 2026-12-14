@@ -12,7 +12,7 @@ import { lateInt } from '../common/nodeinit.js';
 import { findStopColor, parseStyleFlags, resolvePenWidth, styleName, styleTokens } from '../common/style-resolve.js';
 import type { Box, Point } from '../model/geom.js';
 import type { Graph } from '../model/graph.js';
-import { backgroundColors, resolveFillColorName, resolveRenderColor } from '../render/color-resolve.js';
+import { resolveFillColorName, resolveRenderColor } from '../render/color-resolve.js';
 import type { XdotColor, XdotOp, XdotPoint } from '../xdot/types.js';
 import { FillType, PenType, type RendererPlugin } from './context.js';
 import { transformPoint } from './device-transform.js';

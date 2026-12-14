@@ -50,7 +50,9 @@ for k in (1, 3, 7, 1e5):
     add('next to pi/2', (1.0, k * 1e-17), (1.0, -k * 1e-17), (-1.0, k * 1e-17), (-1.0, -k * 1e-17))
 add('conc_slope (#301)', (-72.0, -3.956822370393837), (-44.4, -72.0))
 
-def lines(p): return [l.split() for l in open(p) if l.strip()]
+def lines(p):
+    with open(p) as f:
+        return [l.split() for l in f if l.strip()]
 inp, nat, v8 = lines(sample), lines(sample_native), lines(sample_v8)
 v8_rows = 0
 for (ys, xs), (n,), (v,) in zip(inp, nat, v8):

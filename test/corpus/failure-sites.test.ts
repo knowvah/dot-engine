@@ -125,7 +125,7 @@ describe('failure-sites.json', () => {
     const gone = rows.filter((r) => {
       if (r.port === null || r.port.symbol === MODULE_SCOPE) return false;
       const name = r.port.symbol.split('.').at(-1)!;
-      return !new RegExp(`(?<![\\w$])${name.replace(/\$/g, '\\$&')}(?![\\w$])`).test(text(r.port.file));
+      return !new RegExp(`(?<![\\w$])${name.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}(?![\\w$])`).test(text(r.port.file));
     });
     expect(gone.map((r) => `${r.id}: ${r.port!.file} ${r.port!.symbol}`)).toEqual([]);
   });
