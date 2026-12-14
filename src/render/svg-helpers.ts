@@ -27,6 +27,7 @@ import type { Point, Bezier } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { HTML_BF, HTML_IF, HTML_UL, HTML_SUP, HTML_SUB, HTML_S, HTML_OL } from '../common/emit-types.js';
 import { fontFamilyAttrs } from '../common/ps-fontalias.js';
+import { substObjAnchor } from '../common/subst.js';
 import { objIdOr, type RenderJob, type ObjState } from '../gvc/job.js';
 import { colorPaint, colorOpacity, textFillAttrs } from './color-resolve.js';
 import { PenType, FillType } from '../gvc/context.js';
@@ -209,25 +210,20 @@ function escapeEdgeTitle(s: string): string {
 }
 
 /**
- * Begin an edge group + `<title>`. The title is `tail[:tport]<sep>head[:hport]`
- * built raw, then escaped — mirroring C's `\E` substitution (`labels.c`) fed
- * through `gvputs_xml`. The port string is the resolved port name
+ * Begin an edge group + `<title>`. The title is what `\E` stands for,
+ * `tail[:tport]<sep>head[:hport]`, fed through `gvputs_xml` as in C.
+ * The port string is the resolved port name
  * (`ED_*_port(e).name`): a compass replaces a record field when both are given
  * (`A:f0:n` → `A:n`), and the dash escapes to `&#45;`.
  * @see lib/common/labels.c:strdup_and_subst_obj (case 'E')
  * @see plugin/core/gvrender_core_svg.c:svg_begin_edge
  */
 export function svgBeginEdge(e: Edge, job: RenderJob): void {
-  const sep = job.directed ? '->' : '--';
-  const tp = e.info.tail_port?.name;
-  const hp = e.info.head_port?.name;
-  const raw = e.tail.name + (tp ? ':' + tp : '')
-    + sep + e.head.name + (hp ? ':' + hp : '');
   // Edges get the layer prefix with the id (objId) — no per-object suffix
   // (svg_begin_edge passes idx=NULL, unlike svg_begin_node). `class` applies.
   job.write('<g id="' + escapeXmlTitle(objIdOr(job, () => svgEdgeId(e, job)))
     + '" ' + svgEdgeClass(e) + '>\n');
-  job.write('<title>' + escapeEdgeTitle(raw) + '</title>\n');
+  job.write('<title>' + escapeEdgeTitle(substObjAnchor('\\E', e)) + '</title>\n');
 }
 
 export function svgEndEdge(job: RenderJob): void {

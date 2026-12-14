@@ -1,0 +1,17 @@
+graph G {
+	graph [bb="0,0,180,108"];
+	node [label="\N"];
+	{
+		c	[height=0.5,
+			pos="153,90",
+			width=0.75];
+	}
+	a	[height=0.5,
+		pos="81,90",
+		width=0.75];
+	b	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	a:w -- b:e	[key=k,
+		pos="52.747,90 20.728,90 87.272,18 55.253,18"];
+}

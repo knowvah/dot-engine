@@ -1,0 +1,1 @@
+strict graph { a:s -- x:n; { a -- x [key=k] } x:s -- a; { c; a -- x [color=red] } }

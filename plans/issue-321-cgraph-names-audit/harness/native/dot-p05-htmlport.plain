@@ -1,0 +1,10 @@
+graph 1 2.3056 2.5139
+node a 0.375 1.25 0.75 0.5 a solid ellipse black lightgrey
+node b 0.375 0.25 0.75 0.5 b solid ellipse black lightgrey
+node c 1.5556 2.2569 0.75 0.5 c solid ellipse black lightgrey
+node d 1.9306 1.25 0.75 0.5 d solid ellipse black lightgrey
+node r 0.55556 2.2569 0.75 0.51389 "<p>x|y" solid record black lightgrey
+edge a b 4 0.375 1 0.375 0.84201 0.375 0.76827 0.375 0.65898 solid black
+edge c d 4 1.5556 2 1.5556 1.7525 1.3623 1.4593 1.399 1.3245 solid black
+edge r a 4 0.36806 2 0.36806 1.8897 0.36885 1.77 0.36989 1.6599 solid black
+stop

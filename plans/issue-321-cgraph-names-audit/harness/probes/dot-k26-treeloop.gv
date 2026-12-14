@@ -1,0 +1,1 @@
+strict graph { a -- "%x"; { a -- "%x" [key=<k>] } -- "%x":e -- a }

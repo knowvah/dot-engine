@@ -8,17 +8,19 @@
  */
 
 import { parse as peggyParse } from './dot.js';
-import { Graph } from '../model/graph.js';
-import type { GraphKind } from '../model/graph.js';
+import { isDirectedKind } from '../model/graph.js';
+import type { Graph, GraphKind } from '../model/graph.js';
 import type { Edge } from '../model/edge.js';
 import { isHtmlValue, htmlValueContent } from '../common/html-string.js';
 import { buildFromAst } from './builder.js';
-import { scanNumberAmbiguities, numberAmbiguityMessage } from './number-scan.js';
 import { syntaxErrorMessage } from './scan-token.js';
 import type { ParsedGraph } from './ast.js';
+import { EDGE_KEY } from './graph-attr-syms.js';
+import type { LexedText } from './lex-diagnostics.js';
+import { warnLexed } from './lex-diagnostics.js';
 import type { GvErrorCode, GvExpectation } from '../errors.js';
 import { DotEngineError, friendlyMessageFor, invalidArgType } from '../errors.js';
-import { agerrFinished } from '../common/agerr.js';
+import { agerrorf, flushPending } from '../common/agerr.js';
 import { decodeBytes, toWellFormed } from '../common/byte-string.js';
 
 // ── ParseError ────────────────────────────────────────────────────────────────
@@ -224,18 +226,6 @@ export function isPeggyError(err: unknown): err is {
 const PARSE_SOURCE_TYPES = 'string or Uint8Array';
 
 /**
- * Emit scan.l's chkNum warnings for every badly delimited number the lexer
- * reaches: all of them on success, those at or before a syntax error otherwise
- * (C's lexer stops there). @see lib/cgraph/scan.l:chkNum
- */
-function warnNumberAmbiguities(src: string, upTo: number): void {
-  for (const a of scanNumberAmbiguities(src, Stripper.strip(src))) {
-    if (a.offset > upTo) break;
-    agerrFinished(numberAmbiguityMessage(a));
-  }
-}
-
-/**
  * Parse DOT source and return a Graph model.
  *
  * `src` is a string, or the bytes of a DOT file as C reads them (ADR-0005).
@@ -256,6 +246,7 @@ function warnNumberAmbiguities(src: string, upTo: number): void {
  *   is too deep
  * @throws TypeError `ERR_INVALID_ARG_TYPE` if `src` is neither a string nor a
  *   Uint8Array
+ * @see lib/cgraph/grammar.y:agread
  */
 export function parse(src: string | Uint8Array): Graph {
   if (typeof src === 'string') return parseDecoded(toWellFormed(src));
@@ -265,68 +256,125 @@ export function parse(src: string | Uint8Array): Graph {
   throw invalidArgType('dotSource', PARSE_SOURCE_TYPES, src);
 }
 
+/** The `ParseError` for a stack overflow, which it keeps as its `cause`. */
+function tooDeeplyNested(cause: unknown): ParseError {
+  return new ParseError(
+    'DOT source is too deeply nested to parse',
+    'GENERIC_ERROR',
+    { line: 1, column: 1, offset: 0 },
+    undefined,
+    { cause },
+  );
+}
+
 /**
- * `parse` for text the port already holds: `src` is used as it is, so an
- * escaped input byte survives. The public `parse` decodes or normalizes first.
- * `quiet` drops the warning about a subgraph's `layout`.
- * @see lib/cgraph/grammar.y:aagparse
+ * What V8 and JavaScriptCore (a RangeError) and SpiderMonkey (an InternalError)
+ * say when the stack runs out. Any other RangeError is not about nesting.
  */
-export function parseDecoded(src: string, quiet = false): Graph {
-  let ast: ParsedGraph;
+const STACK_OVERFLOW = /^(Maximum call stack size exceeded|too much recursion)/;
+
+/**
+ * Run one stage of a parse. Both the recursive-descent parser and the builder's
+ * walk over its tree recurse per nested block, and the builder runs out first;
+ * neither may leak a raw stack overflow. C accepts about 2500 levels, then
+ * bison's own stack ends.
+ * @see lib/cgraph/grammar.y:opensubg (YYMAXDEPTH)
+ */
+function guardNesting<T>(stage: () => T): T {
   try {
-    ast = peggyParse(src) as ParsedGraph;
+    return stage();
   } catch (err: unknown) {
-    if (isPeggyError(err)) {
-      const start = err.location.start;
-      warnNumberAmbiguities(src, start.offset);
-      agerrFinished(syntaxErrorMessage(src, start.offset));
-      const code: GvErrorCode =
-        err.found === null ? 'SYNTAX_UNEXPECTED_EOF' : 'SYNTAX_ERROR';
-      throw new ParseError(
-        err instanceof Error ? err.message : String(err),
-        code,
-        { line: start.line, column: start.column, offset: start.offset },
-        err.expected,
-      );
-    }
-    // Deeply-nested input overflows the recursive-descent parser's call stack;
-    // honor the documented ParseError contract instead of leaking a raw
-    // RangeError. @see ~/.claude/rules/security.md (bound untrusted input)
-    if (err instanceof RangeError) {
-      throw new ParseError(
-        'DOT source is too deeply nested to parse',
-        'GENERIC_ERROR',
-        { line: 1, column: 1, offset: 0 },
-      );
-    }
-    throw err;
+    throw err instanceof Error && STACK_OVERFLOW.test(err.message) ? tooDeeplyNested(err) : err;
   }
-  // Only the graph's own text was lexed; what follows its closing brace is
-  // never read (grammar.y:endgraph -> scan.l:aglexeof).
-  const lexed = src.slice(0, ast.end);
+}
+
+/**
+ * Report a syntax error at `offset` as C does: first what the scanner and the
+ * parser had warned about by then, then `aagerror`'s line.
+ * @see lib/cgraph/scan.l:aagerror
+ */
+// Code review: a throwing agseterrf sink replaces the ParseError, because these messages run
+// the sink before the ParseError is thrown, and flushPending runs it in parseDecoded's
+// `finally`. Revisit if the sink is supplied by third-party code.
+function reportSyntaxError(lexed: LexedText, offset: number): void {
+  warnLexed(lexed, offset);
+  agerrorf(syntaxErrorMessage(lexed.src, offset));
+}
+
+/**
+ * Run the grammar over `src`. The end of each attribute statement with a macro
+ * name goes into `macroEnds`.
+ * @see lib/cgraph/grammar.y:graph_error, aagparse
+ */
+function parseToAst(src: string, macroEnds: Set<number>): ParsedGraph {
   try {
-    validateEdgeOperators(lexed, ast.directed);
+    return guardNesting(() => peggyParse(src, { macroEnds }));
+  } catch (err: unknown) {
+    if (!isPeggyError(err)) throw err;
+    const start = err.location.start;
+    reportSyntaxError({ src, stripped: Stripper.strip(src), macroEnds }, start.offset);
+    const code: GvErrorCode = err.found === null ? 'SYNTAX_UNEXPECTED_EOF' : 'SYNTAX_ERROR';
+    throw new ParseError(
+      err instanceof Error ? err.message : String(err),
+      code,
+      { line: start.line, column: start.column, offset: start.offset },
+      err.expected,
+    );
+  }
+}
+
+/** {@link validateEdgeOperators}, with the syntax error C reports for a wrong operator. */
+function checkEdgeOperators(lexed: LexedText, graphText: string, directed: boolean): void {
+  try {
+    validateEdgeOperators(graphText, directed);
   } catch (err: unknown) {
     // C's lexer hands the wrong operator to bison as '-': a syntax error there.
     const offset = err instanceof ParseError ? err.location.offset : undefined;
-    if (offset !== undefined) {
-      warnNumberAmbiguities(src, offset);
-      agerrFinished(syntaxErrorMessage(src, offset));
-    }
+    if (offset !== undefined) reportSyntaxError(lexed, offset);
     throw err;
   }
-  warnNumberAmbiguities(lexed, lexed.length);
-  // Code review: the layout warning is raised after the whole parse, so a later syntax error
-  // suppresses it and it follows the number warnings; C prints in source order. Revisit if stderr
-  // order becomes part of the oracle comparison.
-  return buildFromAst(ast, quiet);
+}
+
+/**
+ * `parse` for text the port already holds: `src` is used as it is, so an
+ * escaped input byte survives. The public `parse` decodes or normalizes first.
+ * `rendered` marks text the port wrote: see {@link parseRendered}.
+ * Every error is thrown, so no graph is returned, as `graph_error` closes it.
+ * @see lib/cgraph/grammar.y:graph_error, aagparse
+ */
+export function parseDecoded(src: string, rendered = false): Graph {
+  const macroEnds = new Set<number>();
+  try {
+    const ast = parseToAst(src, macroEnds);
+    // Only the graph's own text was lexed; what follows its closing brace is
+    // never read (grammar.y:endgraph -> scan.l:aglexeof).
+    const graphText = src.slice(0, ast.end);
+    const lexed = { src, stripped: Stripper.strip(graphText), macroEnds };
+    checkEdgeOperators(lexed, graphText, ast.directed);
+    warnLexed(lexed, graphText.length);
+    // Code review: the layout warning is raised after the whole parse, so a later syntax error
+    // suppresses it and it follows the number warnings; C prints in source order. Revisit if
+    // stderr order becomes part of the oracle comparison.
+    return guardNesting(() => buildFromAst(ast, rendered));
+  } finally {
+    // Code review: flushPending() ends the nomacros line with a newline at the end of every
+    // parse, whereas C leaves it open so a message of the layout or the render joins it. Without
+    // it, a parse that no render follows would never show the warning. Revisit if stderr text is
+    // compared byte for byte.
+    // Code review: it drains the one process-global partial-line slot (agerr.ts), so a partial
+    // held by an earlier agerrPartial prints early instead of joining the next message as in C.
+    // Revisit if a parse can run while another caller's partial line is open.
+    flushPending();
+  }
 }
 
 /**
  * Parse text the port itself wrote (the xdot behind json and the draw-op API).
  * C does not parse a second time, so the `layout` warning the input already
- * caused is not repeated. The other messages are about text the writer does not
- * produce: a syntax error, or a number that runs into a name.
+ * caused is not repeated, a node printed as `%3` keeps that name rather than
+ * take the next id, and each edge statement makes one edge of `edges`, in
+ * order. The other messages are about text the writer does not produce: a
+ * syntax error, or a number that runs into a name.
  */
 export function parseRendered(src: string): Graph {
   return parseDecoded(src, true);
@@ -391,12 +439,27 @@ export function serializeNodes(g: Graph): string[] {
   return lines;
 }
 
+/**
+ * An edge's attributes with its name as `key`, last: `key` in an edge statement
+ * names the edge, so an API caller's attribute of that name must not rename it.
+ * On an edge without a name that attribute is written as it is, and is the
+ * edge's name when the text is read again; C's writer does the same.
+ * @see lib/cgraph/write.c:write_edge_name
+ */
+function serializedEdgeAttrs(edge: Edge): Map<string, string> {
+  if (edge.name === '') return edge.attrs;
+  const attrs = new Map(edge.attrs);
+  attrs.delete(EDGE_KEY);
+  return attrs.set(EDGE_KEY, edge.name);
+}
+
 export function serializeEdges(g: Graph): string[] {
-  const op = (g.kind === 'directed' || g.kind === 'strict-directed') ? '->' : '--';
+  const op = isDirectedKind(g.kind) ? '->' : '--';
   const lines: string[] = [];
   for (const edge of g.edges) {
     if (edgeInChildSubgraph(g, edge)) continue;
-    const attr = edge.attrs.size > 0 ? ` [${attrMapStr(edge.attrs)}]` : '';
+    const attrs = serializedEdgeAttrs(edge);
+    const attr = attrs.size > 0 ? ` [${attrMapStr(attrs)}]` : '';
     lines.push(`  ${quoteId(edge.tail.name)} ${op} ${quoteId(edge.head.name)}${attr};`);
   }
   return lines;
@@ -412,7 +475,9 @@ export function serializeSubgraphs(g: Graph): string[] {
 
 /**
  * Serialize a Graph to DOT syntax for round-trip verification.
- * Node/edge counts and attribute values are preserved.
+ * Node/edge counts and attribute values are preserved. The names of nameless
+ * objects are not: `parse` gives `%3` the next id, as C does for any name that
+ * starts with `%`. Only `parseRendered` keeps it.
  */
 export function serialize(g: Graph): string {
   return [

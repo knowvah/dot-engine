@@ -1,0 +1,1 @@
+digraph G { a [label="x" + "y"]; "b" + "c" -> "d" [label="p"+"q" + "r"] }

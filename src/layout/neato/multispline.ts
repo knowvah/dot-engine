@@ -26,6 +26,7 @@ import { makeStraightEdges, addEdgeLabels } from '../dot/straight-edges.js';
 import type { Router, Ipair } from './multispline-router.js';
 import { addEndpoint, edgeToSeg, triPath } from './multispline-router.js';
 import { agwarningf } from '../../common/agerr.js';
+import { agNamesOf } from '../../model/cgraph-ops.js';
 
 export type { Router } from './multispline-router.js';
 export { mkRouter } from './multispline-router.js';
@@ -341,9 +342,8 @@ function chainOf(e: Edge): Edge[] {
  * @see multispline.c:genroute
  */
 function warnNoControlPoints(e: Edge): number {
-  agwarningf(
-    `Could not create control points for multiple spline for edge (${e.tail.name},${e.head.name})`,
-  );
+  const [tail, head] = agNamesOf(e.tail, e.head);
+  agwarningf(`Could not create control points for multiple spline for edge (${tail},${head})`);
   return 1;
 }
 

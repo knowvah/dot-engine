@@ -1,0 +1,1 @@
+digraph G { node m = [color=red]; graph m=[a=b]; edge "e"=[]; a -> b }

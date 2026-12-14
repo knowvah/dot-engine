@@ -30,7 +30,7 @@
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
-import { agnode, agNameOf, agsubnode } from '../../model/cgraph-ops.js';
+import { agNameOf, agnode, agNamesOf, agsubnode } from '../../model/cgraph-ops.js';
 import { agwarningf } from '../../common/agerr.js';
 import { isACluster, mkClustMap } from '../../common/clust-map.js';
 
@@ -151,7 +151,7 @@ function checkCompound(e: Edge, cmap: Map<string, Graph>, cx: CompoundCtx): numb
   if (!tg && !hg) return 0;
   if (tg === hg) {
     // C names the tail twice. @see lib/common/utils.c:checkCompound
-    agwarningf(`cluster cycle ${t.name} -- ${t.name} not supported`);
+    agwarningf(`cluster cycle ${agNameOf(t)} -- ${agNameOf(t)} not supported`);
     return 0;
   }
 
@@ -197,7 +197,8 @@ function bothClustersEdge(e: Edge, tg: Graph, hg: Graph, cx: CompoundCtx): numbe
 function headClusterEdge(e: Edge, hg: Graph, cx: CompoundCtx): number {
   const t = e.tail;
   if (agContainsNode(hg, t)) {
-    agwarningf(`tail node ${t.name} inside head cluster ${agNameOf(hg)}`);
+    const [tail, cluster] = agNamesOf(t, hg);
+    agwarningf(`tail node ${tail} inside head cluster ${cluster}`);
     return 0;
   }
   const cn = clustNode(e.head, hg, cx.root, cx.delSet, cx.idx);
@@ -213,7 +214,8 @@ function headClusterEdge(e: Edge, hg: Graph, cx: CompoundCtx): number {
 function tailClusterEdge(e: Edge, tg: Graph, cx: CompoundCtx): number {
   const h = e.head;
   if (agContainsNode(tg, h)) {
-    agwarningf(`head node ${h.name} inside tail cluster ${agNameOf(tg)}`);
+    const [head, cluster] = agNamesOf(h, tg);
+    agwarningf(`head node ${head} inside tail cluster ${cluster}`);
     return 0;
   }
   const cn = clustNode(e.tail, tg, cx.root, cx.delSet, cx.idx);
@@ -228,11 +230,13 @@ function tailClusterEdge(e: Edge, tg: Graph, cx: CompoundCtx): number {
  */
 function nestedClusters(tg: Graph, hg: Graph): boolean {
   if (agContains(hg, tg)) {
-    agwarningf(`tail cluster ${agNameOf(tg)} inside head cluster ${agNameOf(hg)}`);
+    const [tail, head] = agNamesOf(tg, hg);
+    agwarningf(`tail cluster ${tail} inside head cluster ${head}`);
     return true;
   }
   if (agContains(tg, hg)) {
-    agwarningf(`head cluster ${agNameOf(hg)} inside tail cluster ${agNameOf(tg)}`);
+    const [head, tail] = agNamesOf(hg, tg);
+    agwarningf(`head cluster ${head} inside tail cluster ${tail}`);
     return true;
   }
   return false;

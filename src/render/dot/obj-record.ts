@@ -14,7 +14,7 @@
  */
 
 import { textOf } from '../../common/html-string.js';
-import { EDGE_KEY, LOCALNAMEPREFIX, PROTO_NODE_DEFAULTS } from '../../model/cgraph-ops.js';
+import { PROTO_NODE_DEFAULTS } from '../../model/cgraph-ops.js';
 import type { Edge } from '../../model/edge.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
@@ -104,32 +104,20 @@ export function notDefaultAttrs(record: Values, rootDefaults: Values): boolean {
 }
 
 /**
- * The key an edge prints before its other attributes, or `''`. It is the edge's
- * name. The parser still stores a parsed `key` as an attribute (#379), so for a
- * nameless edge that value stands in for it unless the scope's default gave it.
- * An empty name (`<>` too) is not printed, and one that starts with `%` is none:
- * idmap gives it a number, and agnameof has no text for a numbered edge.
+ * The key an edge prints before its other attributes, or `''`: its name, with
+ * the html mark. An empty name (`<>` too) is not printed. One that starts with
+ * `%` prints in a built graph, where the id map still holds it; the parser
+ * leaves such an edge nameless.
  * @see lib/cgraph/write.c:write_edge_name ; lib/cgraph/id.c:agnameof
  */
-export function edgeKey(e: Edge, defaults: Values): string {
-  const key = e.name === '' ? nonDefaultKey(e, defaults) : e.name;
-  const text = textOf(key);
-  return text === '' || text.startsWith(LOCALNAMEPREFIX) ? '' : key;
-}
-
-// Code review: a key equal to the scope's default is dropped only because the
-// parser stores `key` as an attribute. Revisit if #379 lands.
-function nonDefaultKey(e: Edge, defaults: Values): string {
-  const key = e.attrs.get(EDGE_KEY) ?? '';
-  return key === defaults.get(EDGE_KEY) ? '' : key;
+export function edgeKey(e: Edge): string {
+  return textOf(e.name) === '' ? '' : e.name;
 }
 
 /**
- * An edge's entries after its key. The ports are not among them, and neither is
- * the `key` attribute of a nameless edge, which {@link edgeKey} answers for.
+ * An edge's entries after its key. The ports are not among them.
  * @see lib/cgraph/write.c:write_nondefault_attrs
  */
 export function edgeEntries(e: Edge, run: XdotRun | undefined, defaults: Values): DictEntry[] {
-  return nondefaultEntries(edgeRecord(e, run), defaults)
-    .filter(({ name }) => !PORT_ATTRS.has(name) && (name !== EDGE_KEY || e.name !== ''));
+  return nondefaultEntries(edgeRecord(e, run), defaults).filter(({ name }) => !PORT_ATTRS.has(name));
 }

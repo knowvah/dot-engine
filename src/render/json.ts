@@ -34,7 +34,7 @@
  * @see plugin/core/gvrender_core_json.c
  */
 
-import type { Graph } from '../model/graph.js';
+import { isDirectedKind, type Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
 import type { Point } from '../model/geom.js';
@@ -44,6 +44,7 @@ import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { XdotOp, XdotColor } from '../xdot/types.js';
 import type { TextlabelT, FieldT } from '../common/types.js';
+import { HEADPORT, TAILPORT } from './dot/obj-record.js';
 import { gfmt5, XdotRenderer, type XdotDraws } from './dot.js';
 import { attachAttrs, DRAW_ATTRS, nodeLayoutAttrs } from './dot/write-back.js';
 import { pairWrittenSubgraphs } from './json-written-subgraphs.js';
@@ -216,22 +217,13 @@ class HeldXdotRenderer extends XdotRenderer {
   attach(g: Graph): void { super.writeBack(g); }
   /** The subgraphs the rendered text leaves out. */
   omittedSubgraphs(): ReadonlySet<Graph> { return this.omitted; }
+  /** The edges of the rendered text, in its order. */
+  writtenEdges(): readonly Edge[] { return this.edgesWritten; }
 }
 
-/** Root edges in agfstnode/agfstout order, each tagged with its canonical
- *  `tail head occurrence` key (stable across the port/xdot re-parse). */
-function canonicalRootEdges(g: Graph): Array<{ e: Edge; key: string }> {
-  const out: Array<{ e: Edge; key: string }> = [];
-  const counter = new Map<string, number>();
-  for (const n of nodesInSeq(g)) {
-    for (const e of n.outEdges(g)) {
-      const base = e.tail.name + '\0' + e.head.name;
-      const occ = counter.get(base) ?? 0;
-      counter.set(base, occ + 1);
-      out.push({ e, key: base + '\0' + occ });
-    }
-  }
-  return out;
+/** Root edges in agfstnode/agfstout order. */
+function canonicalRootEdges(g: Graph): Edge[] {
+  return nodesInSeq(g).flatMap((n) => n.outEdges(g));
 }
 
 /** Overlay an object's pre-serialization draw strings onto its attr map,
@@ -266,14 +258,21 @@ function collectDrawLookup(g: Graph): DrawLookup | undefined {
   // Keyed by the subgraph OBJECT, not its name: names repeat at different depths (graphs-b7).
   const cluster = new Map<Graph, Map<string, string>>();
   pairWrittenSubgraphs(g, xg, xr.omittedSubgraphs(), (sub, written) => cluster.set(sub, localGraphAttrs(written)));
-  // Edge draw attrs: match g-edges to xg-edges by the shared canonical key.
-  const xByKey = new Map<string, Map<string, string>>();
-  for (const { e, key } of canonicalRootEdges(xg)) xByKey.set(key, new Map(e.attrs));
+  // Each edge statement of the text made one edge, in order (parseRendered), so
+  // the nth edge read back is the nth one written.
+  // Code review: edges are paired by position, assuming the re-read xdot text yields exactly
+  // one edge per written statement. Revisit if the writer or parseRendered can merge or split
+  // edge statements.
   const edge = new Map<Edge, Map<string, string>>();
-  for (const { e, key } of canonicalRootEdges(g)) {
-    const a = xByKey.get(key);
-    if (a !== undefined) edge.set(e, a);
-  }
+  xr.writtenEdges().forEach((e, i) => {
+    const a = new Map(xg.edges[i]!.attrs);
+    // DOT has no `:port` for an empty port, so an edge older than an `edge
+    // [tailport=...]` default got that default when the text was read back.
+    // Layout sets no port: the graph's own value stands.
+    a.delete(TAILPORT);
+    a.delete(HEADPORT);
+    edge.set(e, a);
+  });
   const graphAttrs = new Map(xg.attrs);
   // Overlay the lossless per-object draw strings, keyed by the ORIGINAL object,
   // over the (coordinate-faithful but draw-text-lossy) re-parsed attrs.
@@ -358,7 +357,7 @@ function assignIds(g: Graph, doXDot: boolean, draws?: DrawLookup): BuildCtx {
   for (const n of nodesInSeq(g)) nodeGid.set(n, n.info.clustnode ? lookupCluster(clusters, n.name) : sgcnt + ncnt++);
   const edgeGid = new Map<Edge, number>();
   let ecnt = 0;
-  for (const { e } of canonicalRootEdges(g)) edgeGid.set(e, ecnt++);
+  for (const e of canonicalRootEdges(g)) edgeGid.set(e, ecnt++);
   return {
     doXDot, draws, sgcnt, subgGid, nodeGid, edgeGid, dfsSubs,
     edgeLabelDeclared: isEdgeLabelDeclared(g),
@@ -552,7 +551,7 @@ function memberEdgeGids(g: Graph, ctx: BuildCtx): number[] {
 
 /** Full edge objects for the top graph, AGSEQ-ordered. @see write_edges (top) */
 function buildEdgesArray(g: Graph, ctx: BuildCtx): JObj[] {
-  const edges = canonicalRootEdges(g).map(({ e }) => e);
+  const edges = canonicalRootEdges(g);
   edges.sort((a, b) => a.seq - b.seq);
   return edges.map((e) => buildEdgeObject(e, ctx));
 }
@@ -562,7 +561,7 @@ function buildGraphObject(g: Graph, top: boolean, ctx: BuildCtx): JObj {
   const o: JObj = {};
   o.name = agNameOf(g); // write_hdr: agnameof (%1 for a nameless root)
   if (top) {
-    o.directed = g.kind === 'directed' || g.kind === 'strict-directed';
+    o.directed = isDirectedKind(g.kind);
     o.strict = g.kind === 'strict-directed' || g.kind === 'strict-undirected';
   }
   // write_attrs (subgraphs inherit enclosing graph attrs via agxget)

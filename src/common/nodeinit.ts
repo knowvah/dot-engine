@@ -15,7 +15,7 @@ import type { TextMeasurer } from './textmeasure.js';
 import type { PolygonT, ShapeDesc, TextlabelT } from './types.js';
 import { ShapeKind } from './types.js';
 import { agwarningf } from './agerr.js';
-import { agNameOf } from '../model/cgraph-ops.js';
+import { agNamesOf } from '../model/cgraph-ops.js';
 import { bindShape } from './shapes.js';
 import { assignShapeInfo, makeNodeLabel, nodeAttr, nodeImageSize, readFontAttrs, warnPolyInitImages } from './poly-init.js';
 import { makeAnyLabel } from './make-label.js';
@@ -289,7 +289,8 @@ function initPolySize(n: Node, g: Graph, shape: ShapeDesc & { polygon: PolygonT 
   // Unflipped size first so width/height (inches) match C's ND_width/ND_height.
   const sz = polySize({ ...params, flip: false });
   if (labelTooSmall(params)) {
-    agwarningf(`node '${n.name}', graph '${agNameOf(n.root)}' size too small for label`);
+    const [node, graph] = agNamesOf(n, n.root);
+    agwarningf(`node '${node}', graph '${graph}' size too small for label`);
   }
   // Install the label's justification borders + valign, as C's poly_init mutates
   // ND_label(n)->space / ->valign in place — consumed by emit_label/renderLabel

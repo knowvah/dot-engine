@@ -1,0 +1,1 @@
+digraph { a -> b [key=k]; a -> b [key=k, z=2]; a -> b }

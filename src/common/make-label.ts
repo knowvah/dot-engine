@@ -18,11 +18,12 @@ import { substObj, type GraphObj } from './subst.js';
 import { Edge } from '../model/edge.js';
 import { Node } from '../model/node.js';
 import { nodeAttr, graphAttrInherited } from './attr-get.js';
-import { Graph } from '../model/graph.js';
+import { Graph, isDirectedKind } from '../model/graph.js';
 import { htmlEntityUTF8, latin1ToUTF8, substituteEntities } from './html-entities.js';
 import { CHAR_LATIN1 } from './graph-init.js';
 import { usershapeDpi } from '../gvc/usershape.js';
 import { isHtmlValue, htmlValueContent } from './html-string.js';
+import { agNameOf, agNamesOf } from '../model/cgraph-ops.js';
 
 export const DEFAULT_FONTSIZE = 14.0;
 /** C's default fontname (non-Windows); renderers alias it, e.g. SVG
@@ -71,11 +72,11 @@ function rootOf(obj: GraphObj): Graph {
  */
 function inLabelOf(obj: GraphObj): string {
   if (obj instanceof Edge) {
-    const sep = obj.head.root.kind.endsWith('undirected') ? '--' : '->';
-    return `in label of edge ${obj.tail.name} ${sep} ${obj.head.name}`;
+    const sep = isDirectedKind(obj.head.root.kind) ? '->' : '--';
+    const [tail, head] = agNamesOf(obj.tail, obj.head);
+    return `in label of edge ${tail} ${sep} ${head}`;
   }
-  if (obj instanceof Graph) return `in label of graph ${obj.name}`;
-  return `in label of node ${obj.name}`;
+  return `in label of ${obj instanceof Graph ? 'graph' : 'node'} ${agNameOf(obj)}`;
 }
 
 /** Font attributes bundle — mirrors C fontinfo_t fields used in label init. */

@@ -1,0 +1,1 @@
+digraph G { a:n -> b; edge [<headport>=w, <tailport>=e]; b -> c }

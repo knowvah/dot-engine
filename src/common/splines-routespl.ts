@@ -22,6 +22,7 @@ import {
 import { fma } from './fma.js';
 import { agerrorf, agwarningf } from './agerr.js';
 import { checkPath } from './splines-routespl-check.js';
+import { agNamesOf } from '../model/cgraph-ops.js';
 
 export { checkPath };
 
@@ -343,9 +344,10 @@ function reclaimBoxSpace(pp: Path, ps: Point[], pl: Point[], realedge: Edge): vo
     return;
   }
   if (!runLimitLoop(boxes, boxn, ps)) return;
+  const [tail, head] = agNamesOf(realedge.tail, realedge.head);
   agwarningf(
-    `Unable to reclaim box space in spline routing for edge "${realedge.tail.name}" -> ` +
-    `"${realedge.head.name}". Something is probably seriously wrong.`,
+    `Unable to reclaim box space in spline routing for edge "${tail}" -> ` +
+    `"${head}". Something is probably seriously wrong.`,
   );
   const polyspl = makePolyline(pl);
   limitBoxes(boxes, boxn, polyspl, polyspl.length, INIT_DELTA);

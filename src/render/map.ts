@@ -20,7 +20,7 @@ import type { TextSpan } from '../common/emit-types.js';
 import { ShapeKind, type ShapeDesc, type TextlabelT } from '../common/types.js';
 import { lateDouble } from '../common/nodeinit.js';
 import { nodeAttr } from '../common/poly-init.js';
-import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
+import { htmlValueContent, isHtmlValue, textOf } from '../common/html-string.js';
 import { nodesInSeq } from '../layout/dot/decomp.js';
 import type { RendererPlugin } from '../gvc/context.js';
 import type { ObjState, RenderJob } from '../gvc/job.js';
@@ -36,7 +36,7 @@ import {
 import { escapeXml } from './svg-helpers.js';
 import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import { escapeXmlTitle } from './xml-escape.js';
-import { agstrcanonText } from './agstrcanon.js';
+import { agstrcanon, agstrcanonText } from './agstrcanon.js';
 
 // ---------------------------------------------------------------------------
 // Avoid Lizard quote-tracker bug: never put " in string literals.
@@ -182,7 +182,7 @@ function writeNodeAndPort(n: Node, portname: string, out: string[]): void {
     if (i >= 0) name = name.slice(i + 1);
   }
   out.push(' ' + agstrcanonText(name));
-  if (portname !== '') out.push(':' + agstrcanonText(portname));
+  if (textOf(portname) !== '') out.push(`:${agstrcanon(portname)}`);
 }
 
 /** Write the `edge tail head n pt...` prefix when spline data exists. */

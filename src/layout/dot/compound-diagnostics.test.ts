@@ -25,21 +25,21 @@ import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { makeNodeInfo } from '../../model/nodeInfo.js';
 import { captureAgerr, probe318, renderStderr } from '../../../test/helpers/stderr.js';
-import { boxIntersectf, makeCompoundEdge } from './compound.js';
+import { boxIntersectf, isCompoundEdgeEligible, makeCompoundEdge } from './compound.js';
 
 const makeBox = (x0: number, y0: number, x1: number, y1: number): Box => ({
   ll: { x: x0, y: y0 }, ur: { x: x1, y: y1 },
 });
 
-/** Edge tail (0,0) -> head (100,0) with a spline list of `n` copies of one bezier. */
-function edgeWithSplines(g: Graph, n: number): Edge {
+/** Edge `tail` (0,0) -> `head` (100,0) with a spline list of `n` copies of one bezier. */
+function edgeWithSplines(g: Graph, n: number, tail = 'tail', head = 'head'): Edge {
   const node = (id: number, name: string, coord: Point): Node => {
     const v = new Node(id, name, g);
     v.info = makeNodeInfo();
     v.info.coord = coord;
     return v;
   };
-  const e = new Edge(node(0, 'tail', { x: 0, y: 0 }), node(1, 'head', { x: 100, y: 0 }), '');
+  const e = new Edge(node(0, tail, { x: 0, y: 0 }), node(1, head, { x: 100, y: 0 }), '');
   const pts = (): Point[] => [{ x: 0, y: 0 }, { x: 33, y: 0 }, { x: 67, y: 0 }, { x: 100, y: 0 }];
   const bez = () => ({ list: pts(), size: 4, sflag: 0, eflag: 0, sp: { x: 0, y: 0 }, ep: { x: 100, y: 0 } });
   e.info.spl = { list: Array.from({ length: n }, bez), size: n, bb: makeBox(-5, -5, 105, 5) };
@@ -85,6 +85,11 @@ describe('makeCompoundEdge: spline size > 1', () => {
     const out = captured(() => makeCompoundEdge(e, new Map([['cluster_x', cl]])));
     expect(out).toBe('Warning: tail -> head: spline size > 1 not supported\n');
     expect(JSON.stringify(spl)).toBe(before);
+  });
+
+  it('names two nameless ends as agnameof\'s one buffer does', () => {
+    const e = edgeWithSplines(new Graph('g', 'directed'), 2, '%1', '%3');
+    expect(captured(() => isCompoundEdgeEligible(e))).toBe('Warning: %3 -> %3: spline size > 1 not supported\n');
   });
 });
 

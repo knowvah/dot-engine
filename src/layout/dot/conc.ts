@@ -21,6 +21,7 @@ import { dotRoot, rankGet } from './mincross-utils.js';
 import { nodesInSeq } from './decomp.js';
 import { graphMinrank, graphMaxrank } from './position-aux.js';
 import { agerr, agerrorf, agwarningf } from '../../common/agerr.js';
+import { agNameOf } from '../../model/cgraph-ops.js';
 
 const UP = 0;
 const DOWN = 1;
@@ -303,7 +304,7 @@ export function fillRankVlist(g: Graph, r: number, root: Graph): number {
   rankArr[r].v = rootRank.v;
   rankArr[r].vStart = lead.info.order ?? 0;
   const maxi = computeMaxi(g, r);
-  if (maxi === -1) agwarningf(`degenerate concentrated rank ${g.name},${r}`);
+  if (maxi === -1) agwarningf(`degenerate concentrated rank ${agNameOf(g)},${r}`);
   rankArr[r].n = maxi + 1;
   return 0;
 }

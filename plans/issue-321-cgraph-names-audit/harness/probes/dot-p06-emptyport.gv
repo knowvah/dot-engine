@@ -1,0 +1,1 @@
+strict digraph G { edge [tailport=n]; a:"" -> b; a:s -> c; a:"" -> c; d -> e; edge [<tailport>=w]; e -> f }

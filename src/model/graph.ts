@@ -10,6 +10,7 @@
 import type { Edge } from './edge.js';
 import type { Node } from './node.js';
 import { type GraphInfo, makeGraphInfo } from './graphInfo.js';
+import { IdMap } from './id-map.js';
 
 /**
  * Describes the kind of graph, corresponding to the Agdesc_t descriptor
@@ -26,6 +27,11 @@ export type GraphKind =
   | 'undirected'
   | 'strict-directed'
   | 'strict-undirected';
+
+/** Whether a graph of this kind is directed. @see lib/cgraph/graph.c:agisdirected */
+export function isDirectedKind(kind: GraphKind): boolean {
+  return kind === 'directed' || kind === 'strict-directed';
+}
 
 /** The object kinds an attribute dictionary exists for. @see lib/cgraph/cgraph.h:Agdatadict_s */
 export type AttrKind = 'graph' | 'node' | 'edge';
@@ -55,7 +61,7 @@ export class Graph {
    * `<map id/name>`, the neato messages and the dot/xdot writer's header,
    * which prints `digraph {` for an anonymous root and `digraph "" {` for the
    * empty-named one. `name` stays `''` for both.
-   * @see lib/cgraph/id.c:idmap (anon → `%1`) ; lib/cgraph/agraph.c:agnameof
+   * @see lib/cgraph/id.c:idmap (anon → `%1`) ; lib/cgraph/id.c:agnameof
    */
   readonly anonymous: boolean;
 
@@ -143,7 +149,7 @@ export class Graph {
    * value only when the symbol it would inherit is such a root symbol, itself
    * empty. No other symbol ever carries the flag. Root only; undefined when
    * the root's body declared no graph attribute.
-   * @see lib/cgraph/grammar.y:388 attrstmt (`if (S->g == G) sym->print = true`)
+   * @see lib/cgraph/grammar.y:attrstmt (`if (S->g == G) sym->print = true`)
    * @see lib/cgraph/write.c:write_dict
    */
   printGraphAttrs?: Set<string>;
@@ -201,6 +207,18 @@ export class Graph {
    */
   subgSeqCounter = 0;
 
+  /** The root's {@link ids}, made on first use; unset on every other graph. */
+  private rootIds: IdMap | undefined;
+
+  /**
+   * The ids of nameless objects and the recorded local names of this hierarchy.
+   * One map serves all its graphs, as they share one `clos`.
+   * @see lib/cgraph/cgraph.h:Agclos_s
+   */
+  get ids(): IdMap {
+    return (this.root.rootIds ??= new IdMap());
+  }
+
   /**
    * Names of graph attributes (AGRAPH) declared anywhere in this hierarchy —
    * the port's stand-in for cgraph's `Agsym_t` symbol table. Populated on the
@@ -227,5 +245,8 @@ export class Graph {
     this.info = makeGraphInfo();
     this.parent = null;
     this.root = this;
+    // agopen maps a nameless root before anything else, so it takes the first
+    // id and the first nameless subgraph of `digraph {` is `%3`.
+    if (anonymous) this.ids.nextAnonId();
   }
 }

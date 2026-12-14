@@ -865,6 +865,17 @@ describe('fillRankVlist', () => {
     spy.mockRestore();
   });
 
+  it('names a nameless root %1 in that warning', () => {
+    // No known input reaches the warning; the text is conc.c's format with agnameof(g).
+    const g = new Graph('', 'directed', true);
+    const lead = new Node(0, 'lead', g);
+    lead.info.order = 0;
+    lead.info.node_type = NORMAL;
+    g.info.rank = [mkRankEntry([lead]), mkRankEntry([lead])];
+    g.info.rankleader = [lead, lead];
+    expect(captureAgerr(() => fillRankVlist(g, 1, g)).stderr).toBe('Warning: degenerate concentrated rank %1,1\n');
+  });
+
   it('fills v/vStart/n on success with no warning', () => {
     const root = new Graph('root', 'directed');
     const lead = new Node(0, 'lead', root);

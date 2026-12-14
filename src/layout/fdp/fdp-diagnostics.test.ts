@@ -21,6 +21,9 @@
 import { describe, expect, it } from 'vitest';
 import { probe318, renderStderr } from '../../../test/helpers/stderr.js';
 import type { EngineName } from '../../gvc/context.js';
+import { createGraph } from '../../api/builder.js';
+import { withMessages } from '../../../test/helpers/native-probe.js';
+import { renderFormat } from '../../../test/helpers/render-format.js';
 
 const PROBES: readonly (readonly [name: string, engine: EngineName])[] = [
   ['fdp-c255-cycle', 'fdp'],
@@ -40,6 +43,38 @@ describe('fdp cluster-edge, derive and coords diagnostics; neato user_pos', () =
     const run = renderStderr(src, engine);
     expect(run.error).toBeNull();
     expect(run.stderr).toBe(native);
+  });
+
+  // Native's stderr on the carried 16.1.3 oracle (-Kfdp -Tsvg).
+  it.each([
+    ['a head node in the tail cluster', 'graph { subgraph cluster_a { "%x" } cluster_a -- "%x" }',
+      'Warning: head node %3 inside tail cluster cluster_a\n'],
+    ['a tail node in the head cluster', 'graph { subgraph cluster_a { "%x" } "%x" -- cluster_a }',
+      'Warning: tail node %3 inside head cluster cluster_a\n'],
+    ['a node of two clusters', 'graph { subgraph cluster_a { "%x"; a } subgraph cluster_b { "%x"; b } }',
+      'Error: node "%3" is contained in two non-comparable clusters "cluster_b" and "cluster_a"\n'],
+    ['a nameless node of two nameless clusters',
+      'graph { subgraph { cluster=true; "%x"; a } subgraph { cluster=true; "%x"; b } }',
+      'Warning: Two clusters named %7 - the second will be ignored\n'
+      + 'Error: node "%3" is contained in two non-comparable clusters "%3" and "%3"\n'],
+  ])('names objects as agnameof does: %s', (_what, src, err) => {
+    expect(renderStderr(src, 'fdp').stderr).toBe(err);
+  });
+
+  // Only a program can name a cluster and a node "%a" alike; agnameof gives that name back
+  // (#321's api-names.c). The texts are the formats of utils.c:checkCompound.
+  it.each([
+    ['%a', '%b', 'Warning: head cluster %b inside tail cluster %a\n'],
+    ['%b', '%a', 'Warning: tail cluster %b inside head cluster %a\n'],
+    ['%a', '%a', 'Warning: cluster cycle %a -- %a not supported\n'],
+  ])('an edge %s -- %s between nested clusters a program named', (tail, head, err) => {
+    const built = createGraph({ name: 'G', directed: false });
+    const outer = built.addSubgraph('%a', { cluster: 'true' });
+    outer.addSubgraph('%b', { cluster: 'true' }).addNode('n');
+    built.addNode('%a');
+    built.addNode('%b');
+    built.addEdge(tail, head);
+    expect(withMessages(() => renderFormat(built.graph, 'svg', 'fdp')).err).toBe(err);
   });
 
   // Code review: pos/coords boundary cases (empty, single value, trailing

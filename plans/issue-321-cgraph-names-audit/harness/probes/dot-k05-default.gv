@@ -1,0 +1,1 @@
+digraph G { edge [key=x]; a -> b; a -> b; { edge [key=y, color=red]; a -> c } }

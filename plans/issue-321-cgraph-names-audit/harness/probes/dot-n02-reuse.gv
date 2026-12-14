@@ -1,0 +1,1 @@
+digraph G { "%n" -> b; subgraph { "%n" -> c } "%n" [color=red]; { d } "%m"; { e } }

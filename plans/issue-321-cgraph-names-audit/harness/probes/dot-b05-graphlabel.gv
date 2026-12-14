@@ -1,0 +1,1 @@
+digraph { label="\G"; "%a" [label="\G \N"]; "%a" -> b [label="\G \T \H"] }

@@ -1,0 +1,51 @@
+graphs %a %b %5 %7
+nodes %x %11
+edges %k NULL %k
+again 1 1 0
+digraph G {
+	graph [bb="0,0,242,140",
+		compound=true
+	];
+	node [label="\N"];
+	{
+		graph [bb="8,80,78,132",
+			cluster=true
+		];
+		"%x"	[height=0.5,
+			pos="43,106",
+			width=0.75];
+	}
+	{
+		graph [bb="8,8,78,60",
+			cluster=true
+		];
+		y	[height=0.5,
+			pos="43,34",
+			width=0.75];
+	}
+	{
+		graph [bb="86,80,156,132",
+			cluster=true
+		];
+		p	[height=0.5,
+			pos="121,106",
+			width=0.75];
+	}
+	{
+		graph [bb="164,80,234,132",
+			cluster=true
+		];
+		q	[height=0.5,
+			pos="199,106",
+			width=0.75];
+	}
+	"%11"	[height=0.5,
+		pos="117,34",
+		width=0.79827];
+	"%x" -> y	[key="%k",
+		lhead="%b",
+		pos="e,36.138,60 37.122,88.055 36.328,80.574 36.076,71.579 36.367,63.137"];
+	"%x" -> y	[pos="e,48.862,51.789 48.878,88.055 49.672,80.574 49.924,71.579 49.633,63.137"];
+	"%x" -> "%11"	[key="%k",
+		pos="e,101.54,49.626 57.975,90.834 68.17,81.19 81.873,68.228 93.51,57.221"];
+}

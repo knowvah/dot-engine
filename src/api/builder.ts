@@ -15,7 +15,7 @@
 import { Graph, type GraphKind } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
-import { agnode, agsubg, agsubnode } from '../model/cgraph-ops.js';
+import { agnode, agsubg, agsubnode, isLocalName } from '../model/cgraph-ops.js';
 import { addEdge as cgraphAddEdge, requireObject } from './edge-ops.js';
 import { InternalError, invalidArgType } from '../errors.js';
 import { HTML_STRING_MARK } from '../common/html-string.js';
@@ -362,6 +362,9 @@ function resolveKind(opts: CreateGraphOptions | undefined): GraphKind {
  */
 export function createGraph(opts?: CreateGraphOptions): GvGraphBuilder {
   requireGraphOptions(opts);
-  const g = new Graph(toWellFormed(opts?.name ?? ''), resolveKind(opts), opts?.name === undefined);
+  const name = toWellFormed(opts?.name ?? '');
+  const g = new Graph(name, resolveKind(opts), opts?.name === undefined);
+  // No endgraph runs on a built graph, so its `%` names keep their text.
+  if (isLocalName(name)) g.ids.localId('graph', name, true);
   return new GraphBuilder(g, g);
 }

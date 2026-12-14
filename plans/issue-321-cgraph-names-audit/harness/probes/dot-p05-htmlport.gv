@@ -1,0 +1,1 @@
+digraph G { a:<s> -> b:<n>; c:<s>:<e> -> d:<w>; r [shape=record, label="<p>x|y"]; r:<p> -> a }

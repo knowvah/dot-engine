@@ -42,6 +42,8 @@ export interface SerCtx {
   /** `Edge.seq` of every edge already written in this agwrite.
    *  @see lib/cgraph/write.c:info_t (edges_done) */
   edgesDone: Set<number>;
+  /** The edges written so far, in the order of their statements. */
+  edgesWritten: Edge[];
   /** objects whose attributes have already been emitted (AGATTRWF/attrs_written).
    *  A new set is set_attrwf's clearing pass. @see lib/cgraph/write.c:set_attrwf, attrs_written */
   attrsWritten: Set<Node | Edge>;

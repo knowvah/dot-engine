@@ -1,0 +1,32 @@
+digraph {
+	graph [bb="0,0,164,124",
+		compound=true,
+		pack=true
+	];
+	node [label="\N"];
+	{
+		graph [bb="0,72,70,124",
+			cluster=true
+		];
+		a	[height=0.5,
+			pos="35,98",
+			width=0.75];
+	}
+	{
+		graph [bb="0,0,70,52",
+			cluster=true
+		];
+		b	[height=0.5,
+			pos="35,26",
+			width=0.75];
+	}
+	c	[height=0.5,
+		pos="137,90",
+		width=0.75];
+	d	[height=0.5,
+		pos="137,18",
+		width=0.75];
+	a -> b	[lhead=zz,
+		pos="e,35,44.104 35,79.697 35,72.407 35,63.726 35,55.536"];
+	c -> d	[pos="e,137,36.104 137,71.697 137,64.407 137,55.726 137,47.536"];
+}

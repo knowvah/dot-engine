@@ -1,0 +1,1 @@
+strict digraph G { subgraph s { a -> b [key=x] } subgraph t { a -> b [key=y, color=red]; c } a -> b [key=z, color=blue]; { d } }

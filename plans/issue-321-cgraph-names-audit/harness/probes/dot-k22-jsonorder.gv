@@ -1,0 +1,1 @@
+digraph { x -> a [color=blue]; { x -> a [color=red] } }

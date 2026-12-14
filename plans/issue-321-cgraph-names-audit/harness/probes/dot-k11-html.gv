@@ -1,0 +1,1 @@
+digraph G { a -> b [key=<x>]; a -> b [key="x", color=red]; { c } }

@@ -1,0 +1,1 @@
+digraph G { "%n" [label="\N|\G"]; "%n" -> "%m" [label="\T-\H-\E"]; }

@@ -1,0 +1,17 @@
+digraph G {
+	graph [bb="0,0,126,124.8"];
+	node [label="\N"];
+	a	[height=0.5,
+		label=xy,
+		pos="27,106.8",
+		width=0.75];
+	bc	[height=0.5,
+		pos="99,106.8",
+		width=0.75];
+	d	[height=0.5,
+		pos="99,18",
+		width=0.75];
+	bc -> d	[label=pqr,
+		lp="108.33,62.4",
+		pos="e,99,36.41 99,88.651 99,76.958 99,61.192 99,47.618"];
+}

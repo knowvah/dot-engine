@@ -57,6 +57,7 @@ function watchConsole(): { calls: () => number } {
 /** Add cluster `name` under `parent`, as mkClusters records it (0-based clust). */
 function addCluster(parent: Graph, name: string): Graph {
   const cl = agsubg(parent, name, true)!;
+  parent.root.ids.clearLocalNames(); // a `%<id>` name here is a nameless cluster's
   const clust = parent.info.clust ?? [];
   clust.push(cl);
   parent.info.clust = clust;

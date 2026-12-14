@@ -12,14 +12,19 @@
 
 import { Node } from '../model/node.js';
 import { Edge } from '../model/edge.js';
-import { Graph } from '../model/graph.js';
+import { Graph, isDirectedKind } from '../model/graph.js';
 import type { TextlabelT } from './types.js';
 import { htmlEntityUTF8, latin1ToUTF8 } from './html-entities.js';
 import { CHAR_LATIN1 } from './graph-init.js';
+import { agNameOf, agNamesOf } from '../model/cgraph-ops.js';
 
 export type GraphObj = Node | Edge | Graph;
 
-/** Resolved values per escape letter. @see strdup_and_subst_obj0 (switch) */
+/**
+ * Resolved values per escape letter. C asks for every name before it writes one,
+ * so the nameless objects of one string all print as the last of them.
+ * @see strdup_and_subst_obj0 (switch)
+ */
 type SubstTable = Record<'G' | 'N' | 'E' | 'T' | 'H' | 'L', string>;
 
 function labelTextOf(info: { label?: unknown }): string | null {
@@ -33,38 +38,39 @@ const LITERAL: SubstTable = {
 };
 
 function nodeTable(n: Node): SubstTable {
+  const [graph, node] = agNamesOf(n.root, n);
   return {
     ...LITERAL,
-    G: n.root.name,
-    N: n.name,
+    G: graph,
+    N: node,
     L: labelTextOf(n.info) ?? LITERAL.L,
   };
 }
 
 /** \E expansion: tail[:tp](->|--)head[:hp]. @see strdup_and_subst_obj0 (case 'E') */
-function expandE(e: Edge): string {
+function expandE(e: Edge, tail: string, head: string): string {
   // Ports are stored on edge info when present. @see ED_tail_port
   const ti = e.info as { tail_port?: { name?: string }; head_port?: { name?: string } };
   const tp = ti.tail_port?.name ?? '';
   const hp = ti.head_port?.name ?? '';
-  const sep = e.tail.root.kind === 'directed' ? '->' : '--';
-  return e.tail.name + (tp !== '' ? ':' + tp : '')
-    + sep + e.head.name + (hp !== '' ? ':' + hp : '');
+  const sep = isDirectedKind(e.tail.root.kind) ? '->' : '--';
+  return tail + (tp !== '' ? ':' + tp : '') + sep + head + (hp !== '' ? ':' + hp : '');
 }
 
 function edgeTable(e: Edge): SubstTable {
+  const [graph, tail, head] = agNamesOf(e.tail.root, e.tail, e.head);
   return {
-    G: e.tail.root.name,
+    G: graph,
     N: LITERAL.N,
-    E: expandE(e),
-    T: e.tail.name,
-    H: e.head.name,
+    E: expandE(e, tail, head),
+    T: tail,
+    H: head,
     L: labelTextOf(e.info) ?? LITERAL.L,
   };
 }
 
 function graphTable(g: Graph): SubstTable {
-  return { ...LITERAL, G: g.name, L: labelTextOf(g.info) ?? LITERAL.L };
+  return { ...LITERAL, G: agNameOf(g), L: labelTextOf(g.info) ?? LITERAL.L };
 }
 
 function substTable(obj: GraphObj): SubstTable {

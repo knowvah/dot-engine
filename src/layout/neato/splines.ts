@@ -53,8 +53,7 @@ import type { Router } from './multispline.js';
 import { updateBB } from '../dot/splines-label.js';
 import { resolvePort } from '../../common/splines-path-shared.js';
 import { cround } from '../../common/arith.js';
-import { agerrorf } from '../../common/agerr.js';
-import { warnIllegal } from './splines-warn.js';
+import { errorNoSpline, warnIllegal } from './splines-warn.js';
 
 // ---------------------------------------------------------------------------
 // Re-export EDGETYPE constants for consumers of this module
@@ -527,7 +526,7 @@ class SplineHelper {
     const splinePts = SplineHelper.tryRouteSpline(polyBarriers(barrierPolys), route);
     if (splinePts === null) {
       // C: Proutespline(...) < 0. @see neatosplines.c:560-563
-      agerrorf(`makeSpline: failed to make spline edge (${e.tail.name},${e.head.name})`);
+      errorNoSpline(e);
       return;
     }
     clipAndInstall(e, e.head, splinePts, splinePts.length, SINFO);

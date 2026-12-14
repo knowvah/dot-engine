@@ -2,6 +2,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { createGraph } from './builder.js';
+import { addEdge } from './edge-ops.js';
 import { parse, serialize } from '../parser/index.js';
 import { GvcContext } from '../gvc/context.js';
 import { createMeasurer } from '../common/textmeasure-factory.js';
@@ -344,21 +345,26 @@ describe('builder — unpaired surrogates become U+FFFD (ADR-0005)', () => {
 // The graph lists are cgraph's for agattr and agxset calls, which set no `print`.
 // @see lib/cgraph/write.c:write_dict, write_edge_name
 describe('a builder graph as dot, xdot and json', () => {
-  function built(): GvGraphBuilder {
+  /** `named`: `k1` is the edge's name, as a DOT `key` is; else it is an attribute. */
+  function built(named = false): GvGraphBuilder {
     const b = createGraph({ name: 'G' });
     b.setAttr('label', '');
     b.setAttr('rankdir', 'LR');
     const c = b.addSubgraph('cluster_c', { label: 'C' });
     c.setAttr('color', 'red');
     c.addNode('a');
-    b.addEdge('a', 'b', { key: 'k1', color: 'blue' });
+    if (named) {
+      b.addNode('b');
+      const { nodes } = b.graph;
+      addEdge(b.graph, nodes.get('a')!, nodes.get('b')!, 'k1').attrs.set('color', 'blue');
+    } else b.addEdge('a', 'b', { key: 'k1', color: 'blue' });
     return b;
   }
   /** The text with each layout value left out. */
   const shape = (text: string): string => text.replace(/="[-\d., e]*"/g, '=N');
 
   it.each(TEXT_FORMATS)('-T%s is native\'s text for the same graph, whose empty root label does not print', (fmt) => {
-    expect(render(built().graph, fmt, { engine: 'dot' })).toBe(nativeProbe('dot-v05-builder', fmt));
+    expect(render(built(true).graph, fmt, { engine: 'dot' })).toBe(nativeProbe('dot-v05-builder', fmt));
   });
 
   it('writes a root attribute, but not an empty one', () => {
@@ -367,10 +373,17 @@ describe('a builder graph as dot, xdot and json', () => {
     expect(out).not.toContain('label=""');
   });
 
-  it('writes a cluster’s own attributes, and the key of an edge first', () => {
-    const out = shape(render(built().graph, 'dot', { engine: 'dot' }));
+  it('writes a cluster’s own attributes, and the name of an edge first', () => {
+    const out = shape(render(built(true).graph, 'dot', { engine: 'dot' }));
     expect(out).toContain('\tsubgraph cluster_c {\n\t\tgraph [bb=N,\n\t\t\tcolor=red,\n\t\t\tlabel=C,\n');
     expect(out).toContain('\ta -> b\t[key=k1,\n\t\tcolor=blue,\n\t\tpos=N];\n');
+  });
+
+  // plans/issue-321-cgraph-names-audit/harness/api/api-key-attr.out: cgraph keeps
+  // an attribute named `key` in its place among the others.
+  it('writes an attribute named key in the order of the attributes', () => {
+    const out = shape(render(built().graph, 'dot', { engine: 'dot' }));
+    expect(out).toContain('\ta -> b\t[color=blue,\n\t\tkey=k1,\n\t\tpos=N];\n');
   });
 
   it('gives json the attributes of every object', () => {

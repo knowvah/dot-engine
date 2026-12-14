@@ -41,6 +41,8 @@ export abstract class DotWriterBase {
   protected stored: StoredGraphAttrs | undefined;
   /** The subgraphs the last {@link serialize} left out, for json to pair the others. */
   protected omitted: ReadonlySet<Graph> = new Set();
+  /** The edges of the last {@link serialize}, one per edge statement, for json to pair. */
+  protected edgesWritten: readonly Edge[] = [];
 
   /**
    * Serialize the whole laid-out graph to xdot DOT text — a faithful port of
@@ -62,6 +64,7 @@ export abstract class DotWriterBase {
       nodeLW: new Map<Node, number>(),
       edgesTodo: new Map<number, Edge>(),
       edgesDone: new Set<number>(),
+      edgesWritten: [],
       attrsWritten: new Set<Node | Edge>(),
       htmlNames: g.root.htmlAttrNames,
       stored: storedGraphAttrs(g, run),
@@ -73,6 +76,7 @@ export abstract class DotWriterBase {
     };
     this.stored = ctx.stored;
     this.omitted = ctx.omitted;
+    this.edgesWritten = ctx.edgesWritten;
     this.subgdfs(g, 1, ctx.preorder);
     return withLinelength(g, () => {
       this.writeHdr(g, true, ctx);
@@ -238,6 +242,7 @@ export abstract class DotWriterBase {
     for (const seq of seqs) {
       this.writeEdge(scope, ctx.edgesTodo.get(seq)!, ctx);
       ctx.edgesDone.add(seq);
+      ctx.edgesWritten.push(ctx.edgesTodo.get(seq)!);
     }
     ctx.edgesTodo.clear();
   }
@@ -321,7 +326,7 @@ export abstract class DotWriterBase {
       xdotId(this.emitNodeName(e.head)) + this.portSuffix(e, HEADPORT);
     if (!ctx.attrsWritten.has(e)) {
       const defaults = scope.edgeDefaults;
-      s += this.objAttrBlock('edge', edgeEntries(e, ctx.run, defaults), ctx, edgeKey(e, defaults));
+      s += this.objAttrBlock('edge', edgeEntries(e, ctx.run, defaults), ctx, edgeKey(e));
       ctx.attrsWritten.add(e);
     }
     ctx.out.push(s + ';\n');

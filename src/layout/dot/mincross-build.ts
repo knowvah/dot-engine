@@ -21,7 +21,7 @@ import {
 import { transpose, ncross, exchange } from './mincross-cross.js';
 import { CLUSTER, isACluster } from './rank.js';
 import { installCluster, expandCluster, markLowclusters } from './cluster.js';
-import { agnode, agNameOf, agsubg, agsubnode, agGraphAttr } from '../../model/cgraph-ops.js';
+import { agnode, agNamesOf, agsubg, agsubnode, agGraphAttr } from '../../model/cgraph-ops.js';
 import { nodesInSeq } from './decomp.js';
 import { nodeAttr } from '../../common/attr-get.js';
 import { agerrorf } from '../../common/agerr.js';
@@ -239,7 +239,11 @@ export function installInRank(ctx: MincrossContext, g: Graph, n: Node): number {
   const rk = g.info.rank![r];
   const i = rk.n; // C's window-relative ND_order(n)
   const name = dotNodeName(n);
-  if (rk.an <= 0) return installError(L.an, `${agNameOf(g)} ${name} rank ${r} i = ${i} an = 0`);
+  if (rk.an <= 0) {
+    // A virtual node's `%0` goes through the static buffer too.
+    const [graph, node] = agNamesOf(g, { name, root: n.root });
+    return installError(L.an, `${graph} ${node} rank ${r} i = ${i} an = 0`);
+  }
   const abs = placeInRankSlot(g, n, r);
   const rootAn = ctx.root.info.rank![r].an;
   if (i > rootAn) {

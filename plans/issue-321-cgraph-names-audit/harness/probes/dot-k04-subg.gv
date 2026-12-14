@@ -1,0 +1,1 @@
+digraph G { subgraph cluster_a { a -> b [key=k] } subgraph cluster_b { c; a -> b [key=k, color=red] } a -> b [key=k, style=dashed]; }

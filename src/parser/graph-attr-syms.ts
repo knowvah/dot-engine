@@ -7,9 +7,12 @@
  */
 import type { AttrKind, Graph } from '../model/graph.js';
 import { agwarningf } from '../common/agerr.js';
-import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
-import { EDGE_KEY, hasLocalGraphSym, PROTO_NODE_DEFAULTS } from '../model/cgraph-ops.js';
+import { isHtmlValue, textOf } from '../common/html-string.js';
+import { hasLocalGraphSym, PROTO_NODE_DEFAULTS } from '../model/cgraph-ops.js';
 import type { AttrPair } from './ast.js';
+
+/** The pseudo-attribute that names an edge. @see lib/cgraph/grammar.y:Key */
+export const EDGE_KEY = 'key';
 
 /** The attribute only a root graph may hold. @see lib/cgraph/attr.c:setattr */
 const LAYOUT = 'layout';
@@ -27,20 +30,39 @@ export class SymNames {
     graph: new Set(), node: new Set(PROTO_NODE_DEFAULTS.keys()), edge: new Set(),
   };
 
-  /** `pairs` keyed by the text of each name, declaring the new ones on `root`. */
+  /**
+   * `pairs` keyed by the text of each name, declaring the new ones on `root`. An
+   * edge's `key` is left out: it is no attribute, in an edge statement and in
+   * `edge [...]` alike.
+   */
   bind(pairs: readonly AttrPair[], kind: AttrKind, root: Graph): AttrPair[] {
-    return pairs.map((pair) => {
-      const html = isHtmlValue(pair.key);
-      const key = html ? htmlValueContent(pair.key) : pair.key;
-      // Code review: an html `<key>` of an edge is recorded here although bindattrs skips Key.
-      // Revisit if an edge attribute named key can print through entryList.
-      if (!this.seen[kind].has(key)) {
-        this.seen[kind].add(key);
-        if (html) ((root.htmlAttrNames ??= {})[kind] ??= new Set()).add(key);
-      }
-      return html ? { ...pair, key } : pair;
-    });
+    const bound: AttrPair[] = [];
+    for (const pair of pairs) {
+      const key = textOf(pair.key);
+      if (kind === 'edge' && key === EDGE_KEY) continue;
+      this.declare(pair.key, kind, root);
+      bound.push(key === pair.key ? pair : { ...pair, key });
+    }
+    return bound;
   }
+
+  /** Declare the attribute `name`, html mark included, if its text is new. */
+  declare(name: string, kind: AttrKind, root: Graph): void {
+    const key = textOf(name);
+    if (this.seen[kind].has(key)) return;
+    this.seen[kind].add(key);
+    if (isHtmlValue(name)) ((root.htmlAttrNames ??= {})[kind] ??= new Set()).add(key);
+  }
+}
+
+/**
+ * The name an edge statement gives its edges: the value of its last `key`, html
+ * mark included, or null. @see lib/cgraph/grammar.y:endedge
+ */
+export function keyOf(pairs: readonly AttrPair[]): string | null {
+  let name: string | null = null;
+  for (const pair of pairs) if (textOf(pair.key) === EDGE_KEY) name = pair.value;
+  return name;
 }
 
 /**
@@ -81,13 +103,11 @@ export function declareGraphAttr(g: Graph, key: string, quiet: boolean): void {
 /**
  * Record a `node [...]` or `edge [...]` default in `g`, before its value is
  * stored. Only the update branch has an effect here: a first declaration puts
- * its empty symbol in the root's dictionary, not in the subgraph's. An edge
- * `key` is not bound, so it never carries `print`.
+ * its empty symbol in the root's dictionary, not in the subgraph's.
  * @see lib/cgraph/attr.c:setattr (AGNODE, AGEDGE)
- * @see lib/cgraph/grammar.y:attrstmt, bindattrs
+ * @see lib/cgraph/grammar.y:attrstmt
  */
 export function declareObjDefault(g: Graph, kind: 'node' | 'edge', key: string, quiet: boolean): void {
-  if (kind === 'edge' && key === EDGE_KEY) return;
   const defaults = kind === 'node' ? g.nodeDefaults : g.edgeDefaults;
   if (defaults.has(key)) warnLayoutUpdate(g, key, quiet);
   if (g.parent === null) markPrinted(g, kind, key);

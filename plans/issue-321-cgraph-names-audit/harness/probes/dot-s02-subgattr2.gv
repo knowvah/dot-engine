@@ -1,0 +1,1 @@
+digraph G { subgraph cluster_x { a b } [color=red, shape=box]; c [peripheries=2] }

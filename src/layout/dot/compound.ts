@@ -19,6 +19,7 @@ import { mkClustMap } from '../../common/clust-map.js';
 import { agwarningf } from '../../common/agerr.js';
 import { buildOutEdgeIndex } from '../../model/node.js';
 import { nodesInSeq } from './decomp.js';
+import { agNamesOf } from '../../model/cgraph-ops.js';
 
 // Re-export geometry helpers so existing callers (tests) import from one place.
 export {
@@ -45,7 +46,8 @@ function clusterAttr(e: Edge, name: 'lhead' | 'ltail'): string | undefined {
 
 /** C's `"%s -> %s: <what> %s"` compound-edge warning. @see lib/dotgen/compound.c:makeCompoundEdge */
 function warnCompound(e: Edge, what: string, attr: 'lhead' | 'ltail'): void {
-  agwarningf(`${e.tail.name} -> ${e.head.name}: ${what} ${clusterAttr(e, attr) ?? ''}`);
+  const [tail, head] = agNamesOf(e.tail, e.head);
+  agwarningf(`${tail} -> ${head}: ${what} ${clusterAttr(e, attr) ?? ''}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -255,7 +257,8 @@ export function resolveClusterPair(
 export function isCompoundEdgeEligible(e: Edge): boolean {
   if (!e.info.spl) return false;
   if (e.info.spl.size > 1) {
-    agwarningf(`${e.tail.name} -> ${e.head.name}: spline size > 1 not supported`);
+    const [tail, head] = agNamesOf(e.tail, e.head);
+    agwarningf(`${tail} -> ${head}: spline size > 1 not supported`);
     return false;
   }
   return true;

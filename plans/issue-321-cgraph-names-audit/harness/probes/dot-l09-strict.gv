@@ -1,0 +1,1 @@
+strict digraph G { a, a, b -> c, c [color=red] }

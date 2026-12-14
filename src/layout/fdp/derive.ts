@@ -25,7 +25,7 @@ import { nodesInSeq } from '../dot/decomp.js';
 import { layoutMeasurer } from '../../common/nodeinit.js';
 import { inputscaleDivisor } from '../../common/utils-inputscale.js';
 import { agerrorf, agwarningf } from '../../common/agerr.js';
-import { agNameOf } from '../../model/cgraph-ops.js';
+import { agNameOf, agNamesOf } from '../../model/cgraph-ops.js';
 import { scanCommaDoubles } from '../../common/scan-doubles.js';
 import {
   type Bport,
@@ -155,9 +155,8 @@ function deriveRealNodes(g: Graph, dg: Graph): boolean {
     if (getDnode(n) !== null) continue;
     const par = getParent(n);
     if (par !== null && par !== gdata(g).parent) {
-      agerrorf(
-        `node "${n.name}" is contained in two non-comparable clusters "${agNameOf(g)}" and "${agNameOf(par)}"`,
-      );
+      const [node, cluster, other] = agNamesOf(n, g, par);
+      agerrorf(`node "${node}" is contained in two non-comparable clusters "${cluster}" and "${other}"`);
       return false;
     }
     setParent(n, g);
