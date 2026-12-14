@@ -215,11 +215,16 @@ describe('emitSvgTag — landscape dim swap', () => {
   });
 });
 
-/** Job whose view is `view`, at the svg device's 72 dpi, with `margin` on each side. */
-function viewJob(view: { x: number; y: number }, margin: number, rotation = 0): RenderJob {
+/**
+ * Job whose view is `view`, at the svg device's 72 dpi, with `margin` on each
+ * side, or its `x` left and right and its `y` above and below.
+ */
+function viewJob(
+  view: { x: number; y: number }, margin: number | { x: number; y: number }, rotation = 0,
+): RenderJob {
   const job = b68Job(rotation);
   job.view = view;
-  job.margin = { x: margin, y: margin };
+  job.margin = typeof margin === 'number' ? { x: margin, y: margin } : margin;
   return job;
 }
 
@@ -263,6 +268,65 @@ describe('emitSvgTag — the page size floor', () => {
     const job = viewJob({ x: NaN, y: 60 }, 36);
     emitSvgTag(job);
     expect(job.output.join('')).toContain('<svg width="72pt" height="132pt"');
+  });
+});
+
+// init_job_pagination clamps since 16.1.3: job->width/height with d2u, the page
+// box with d2i. svg_begin_graph prints the unsigned width and height with %d.
+// Native values from the carried oracle (viewport=, margin= probes).
+describe('emitSvgTag — an out-of-range page', () => {
+  it('prints a size above INT_MAX as a negative int, and clamps the viewBox', () => {
+    const job = viewJob({ x: 3_000_000_000, y: 5_000_000_000 }, 0);
+    emitSvgTag(job);
+    const o = job.output.join('');
+    expect(o).toContain('<svg width="-1294967296pt" height="-1pt"');
+    expect(o).toContain('viewBox="0.00 0.00 2147483647.00 2147483647.00"');
+  });
+
+  it.each([
+    // viewport="2147483647,2147483648" and so on, with `a->b`
+    [2147483647, 2147483648, '2147483647pt', '-2147483648pt'],
+    [4294967294, 4294967295, '-2pt', '-1pt'],
+    [4294967296, 1e300, '-1pt', '-1pt'],
+    [Infinity, 20, '-1pt', '20pt'],
+  ])('prints a page of %d x %d as %s x %s', (x, y, width, height) => {
+    const job = viewJob({ x, y }, 0);
+    emitSvgTag(job);
+    expect(job.output.join('')).toContain(`<svg width="${width}" height="${height}"`);
+  });
+
+  it('swaps the axes before it clamps (viewport="3000000000,5000000000" rotate=90)', () => {
+    const job = viewJob({ x: 3_000_000_000, y: 5_000_000_000 }, 0, 90);
+    emitSvgTag(job);
+    const o = job.output.join('');
+    expect(o).toContain('<svg width="-1pt" height="-1294967296pt"');
+    expect(o).toContain('viewBox="0.00 0.00 2147483647.00 2147483647.00"');
+  });
+
+  it('clamps each axis alone (viewport="3000000000,20" margin="0.5,0.25")', () => {
+    const job = viewJob({ x: 3_000_000_000, y: 20 }, { x: 36, y: 18 });
+    emitSvgTag(job);
+    const o = job.output.join('');
+    expect(o).toContain('<svg width="-1294967224pt" height="56pt"');
+    expect(o).toContain('viewBox="36.00 18.00 2147483647.00 38.00"');
+  });
+
+  it('prints zeros for a NaN margin, which is what native draws for margin=nan', () => {
+    const job = viewJob({ x: 62, y: 116 }, NaN);
+    emitSvgTag(job);
+    const o = job.output.join('');
+    expect(o).toContain('<svg width="0pt" height="0pt"');
+    expect(o).toContain('viewBox="0.00 0.00 0.00 0.00"');
+  });
+
+  it('clamps a negative size to 0 and the viewBox to INT_MIN (margin=-40000000, in points)', () => {
+    const job = viewJob({ x: 62, y: 116 }, -2_880_000_000);
+    emitSvgTag(job);
+    const o = job.output.join('');
+    expect(o).toContain('<svg width="0pt" height="0pt"');
+    expect(o).toContain(
+      'viewBox="-2147483648.00 -2147483648.00 -2147483648.00 -2147483648.00"',
+    );
   });
 });
 

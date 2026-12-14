@@ -49,7 +49,7 @@ describe('svg comments', () => {
     const svg = renderSvg(readFileSync(
       new URL('../layout/dot/__fixtures__/2784.dot', import.meta.url), 'utf8'), 'dot');
     const native = readFileSync(
-      new URL('../layout/dot/__fixtures__/2784.native-16.1.svg', import.meta.url), 'utf8');
+      new URL('../layout/dot/__fixtures__/2784.native-16.1.3.svg', import.meta.url), 'utf8');
     expect(comments(svg)).toEqual(comments(native));
     expect(svg).toContain('<!-- 00 -->\n<g id="node1" class="node">');
   });

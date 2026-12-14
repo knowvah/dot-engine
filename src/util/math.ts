@@ -8,6 +8,8 @@
 // INT32 limits used by d2i (mirrors C INT_MAX / INT_MIN for 32-bit int)
 const INT32_MAX = 2_147_483_647;
 const INT32_MIN = -2_147_483_648;
+// UINT_MAX for the 32-bit unsigned of the oracle build, used by d2u
+const UINT32_MAX = 4_294_967_295;
 
 // FLT_MAX: largest finite single-precision float
 const FLT_MAX = 3.4028234663852886e+38;
@@ -79,6 +81,18 @@ export function imin(a: number, b: number): number {
 export function d2i(v: number): number {
   if (v > INT32_MAX) return INT32_MAX;
   if (v < INT32_MIN) return INT32_MIN;
+  return Math.trunc(v);
+}
+
+/**
+ * Convert double to uint32, clamping to [0, UINT_MAX]. A NaN fails both tests
+ * in C and reaches the `(unsigned)` cast, which gives 0 on the oracle's arm64.
+ * @see lib/util/gv_math.h:d2u
+ */
+export function d2u(v: number): number {
+  if (v > UINT32_MAX) return UINT32_MAX;
+  // `<=`, not C's `<`: an unsigned has no -0, which Math.trunc would keep.
+  if (v <= 0 || Number.isNaN(v)) return 0;
   return Math.trunc(v);
 }
 

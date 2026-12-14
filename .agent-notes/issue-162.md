@@ -28,11 +28,10 @@
   `2147483647 + 27 + 27`: `GD_nodesep` (an `int`, `lib/common/types.h`) holds
   INT_MAX after `POINTS(xf)` (`lib/common/input.c:657-659`). The port's
   `points()` returned 2880000000 and reported `2880000054.000000`.
-  `parseSepAttrs` (`src/common/graph-init.ts`) now wraps nodesep in `d2i`.
-- **Impact**: The other `POINTS` sites in `graph-init.ts` (`ranksep`, `size`,
-  `page`) are not saturated. Whether clang emitted the scalar (saturating) or
-  vectorised (low 32 bits, `arith.ts:croundNarrow32`) conversion at each is
-  unchecked; no corpus input reaches them past INT_MAX.
+  `parseSepAttrs` (`src/common/graph-init.ts`) saturates it (`croundInt`).
+- **Impact**: `ranksep` saturates too since #358 (16.1.3 clamps it with `d2i`).
+  The other `POINTS` sites in `graph-init.ts` (`size`, `page`) do not; their
+  conversion past INT_MAX is unchecked, and no corpus input reaches it.
 - **Confidence**: High for nodesep (one corpus id, exact arithmetic);
   unknown for the other sites.
 

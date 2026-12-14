@@ -29,7 +29,8 @@
   `cround(NaN)` = NaN, and `st.y === st.y2` is never true for NaN. The other
   rounding sites in `genPoly` are `double` in C (`round()`), stay nan, and only
   bound loops that then run zero times. `croundInt` (`src/common/arith.ts`) is
-  the scalar form; `croundNarrow32` is the vectorised form (low 32 bits).
+  the scalar form. (The vectorised form, `croundNarrow32`, went with #358:
+  16.1.3 clamps those sites with `d2i` and `d2u`.)
 - **Impact**: when a change lets nan or huge values reach new code, look for C
   `int` variables fed by `ROUND` or a cast on that path, most of all ones that
   end a loop by `==`. Check the instruction in the oracle before picking the

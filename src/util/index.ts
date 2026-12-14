@@ -13,6 +13,7 @@ export {
   imax,
   imin,
   d2i,
+  d2u,
   d2f,
   gvStrtod,
 } from "./math.js";
