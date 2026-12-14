@@ -10,5 +10,17 @@
     "path": "src/xdot/parse.ts",
     "message": "This expression will be implicitly converted from undefined to number or string.",
     "reason": "Extractor false positive: CodeQL 2.27.4 reads a hex BigInt literal (ULONG_MAX = 0xffff_ffff_ffff_ffffn, line 18) as undefined. A probe flags `m > U` for 0xffff_ffff_ffff_ffffn, 0xffffffffffffffffn and 0xffff_ffffn, but not for 18446744073709551615n or 1n. Covers the `mag > LONG_MAX` test in clampLong and the `mag > ULONG_MAX` test in parseUInt_ (both constants are hex BigInt literals)."
+  },
+  {
+    "rule": "js/incomplete-sanitization",
+    "path": "src/render/json-nonfinite.ts",
+    "message": "This does not escape backslash characters in the input.",
+    "reason": "The input is the output of JSON.stringify, which has already escaped every backslash. The replace only writes '/' as '\\/', as plugin/core/gvrender_core_json.c:stoj does; escaping backslashes again would corrupt the string."
+  },
+  {
+    "rule": "js/implicit-operand-conversion",
+    "path": "src/common/fma.ts",
+    "message": "This expression will be implicitly converted from undefined to number.",
+    "reason": "The extractor false positive recorded for src/xdot/parse.ts: CodeQL 2.27.4 reads a hex BigInt literal (EXPONENT_MASK = 0x7ffn) as undefined. Covers the `& EXPONENT_MASK` in decompose."
   }
 ]
