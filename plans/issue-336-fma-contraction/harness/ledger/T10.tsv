@@ -1,0 +1,82 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/circogen/circpos.c	applyDelta	133	31	fma	f64	const double X = tmpX * cosR - tmpY * sinR;	layout/circo/position-helpers.ts:applyDelta	already	layout/circo/position-helpers.ts:rotatePoint	
+lib/circogen/circpos.c	applyDelta	134	31	fma	f64	const double Y = tmpX * sinR + tmpY * cosR;	layout/circo/position-helpers.ts:applyDelta	already	layout/circo/position-helpers.ts:rotatePoint	
+lib/circogen/circpos.c	getInfo	189	18	max	f64	maxRadius = fmax(maxRadius, child->radius);	layout/circo/position.ts:getInfo	minmax	layout/circo/position.ts:getInfo	
+lib/circogen/circpos.c	getInfo	190	36	fma	f64	diameter += 2 * child->radius + min_dist;	layout/circo/position.ts:getInfo	exact	layout/circo/position.ts:getInfo	times 2
+lib/circogen/circpos.c	setInfo	204	45	fma	f64	double t = p0->diameter * p1->minRadius + p1->diameter * p0->minRadius;	layout/circo/position.ts:setInfo	already	layout/circo/position.ts:setInfo	
+lib/circogen/circpos.c	setInfo	208	9	max	f64	t = fmax(t, 1);	layout/circo/position.ts:setInfo	minmax	layout/circo/position.ts:setInfo	
+lib/circogen/circpos.c	setInfo	210	17	max	f64	p0->scale = fmax(p0->scale, t);	layout/circo/position.ts:setInfo	minmax	layout/circo/position.ts:setInfo	
+lib/circogen/circpos.c	setInfo	211	17	max	f64	p1->scale = fmax(p1->scale, t);	layout/circo/position.ts:setInfo	minmax	layout/circo/position.ts:setInfo	
+lib/circogen/circpos.c	positionChildren	229	16	max	f64	childRadius = fmax(childRadius, d);	layout/circo/position.ts:nextChildAngle layout/circo/position.ts:leftoverArc	minmax	layout/circo/position.ts:positionChildren	
+lib/circogen/circpos.c	positionChildren	230	29	fma	f64	d = 2 * M_PI * childRadius - info->diameter;	layout/circo/position.ts:nextChildAngle layout/circo/position.ts:leftoverArc	already	layout/circo/position.ts:leftoverArc	
+lib/circogen/circpos.c	positionChildren	237	16	max	f64	snRadius = fmax(snRadius, childRadius + info->maxRadius);	layout/circo/position.ts:nextChildAngle layout/circo/position.ts:leftoverArc	minmax	layout/circo/position.ts:positionChildren	
+lib/fdpgen/clusteredges.c	makeClustObs	79	31	fma	f64	newbb.UR.x = pm->x * bb.UR.x - deltax * ctr.x;		no-port		only for splines=compound, which fdp/index.ts rejects
+lib/fdpgen/clusteredges.c	makeClustObs	80	31	fma	f64	newbb.UR.y = pm->y * bb.UR.y - deltay * ctr.y;		no-port		only for splines=compound, which fdp/index.ts rejects
+lib/fdpgen/clusteredges.c	makeClustObs	81	31	fma	f64	newbb.LL.x = pm->x * bb.LL.x - deltax * ctr.x;		no-port		only for splines=compound, which fdp/index.ts rejects
+lib/fdpgen/clusteredges.c	makeClustObs	82	31	fma	f64	newbb.LL.y = pm->y * bb.LL.y - deltay * ctr.y;		no-port		only for splines=compound, which fdp/index.ts rejects
+lib/fdpgen/layout.c	finalCC	108	19	min	f64	bb.LL.x = fmin(bb.LL.x, b.LL.x);	layout/fdp/layout.ts:finalCC	minmax	layout/fdp/layout.ts:ccBounds	
+lib/fdpgen/layout.c	finalCC	109	19	min	f64	bb.LL.y = fmin(bb.LL.y, b.LL.y);	layout/fdp/layout.ts:finalCC	minmax	layout/fdp/layout.ts:ccBounds	
+lib/fdpgen/layout.c	finalCC	110	19	max	f64	bb.UR.x = fmax(bb.UR.x, b.UR.x);	layout/fdp/layout.ts:finalCC	minmax	layout/fdp/layout.ts:ccBounds	
+lib/fdpgen/layout.c	finalCC	111	19	max	f64	bb.UR.y = fmax(bb.UR.y, b.UR.y);	layout/fdp/layout.ts:finalCC	minmax	layout/fdp/layout.ts:ccBounds	
+lib/fdpgen/layout.c	getEdgeList	555	30	fma	f64	erecs[i].dist2 = dx * dx + dy * dy;	layout/fdp/ports.ts:getEdgeList	already	layout/fdp/ports.ts:getEdgeList	
+lib/fdpgen/layout.c	getEdgeList	579	17	min	f64	delta = fmin((bnd - a) / (j - i), ANG);	layout/fdp/ports.ts:getEdgeList	minmax	layout/fdp/ports.ts:spreadEqualAngles	
+lib/fdpgen/layout.c	genPorts	615	11	min	f64	delta = fmin((bnd - er->alpha) / cnt, ANG);	layout/fdp/ports.ts:genPorts	minmax	layout/fdp/ports.ts:genPorts	
+lib/fdpgen/layout.c	genPorts	624	11	fma	f64	angle += delta * (cnt - 1);	layout/fdp/ports.ts:genPorts	already	layout/fdp/ports.ts:genPorts	
+lib/fdpgen/tlayout.c	doRep	207	14	fma	f64	DISP(q)[0] += xdelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/tlayout.ts:doRep	
+lib/fdpgen/tlayout.c	doRep	208	14	fma	f64	DISP(q)[1] += ydelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/tlayout.ts:doRep	
+lib/fdpgen/tlayout.c	doRep	209	14	fma	f64	DISP(p)[0] -= xdelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/tlayout.ts:doRep	
+lib/fdpgen/tlayout.c	doRep	210	14	fma	f64	DISP(p)[1] -= ydelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/tlayout.ts:doRep	
+lib/fdpgen/tlayout.c	applyAttr	294	27	fma	f64	dist2 = xdelta * xdelta + ydelta * ydelta;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/tlayout.ts:applyAttr	
+lib/fdpgen/tlayout.c	applyAttr	298	29	fma	f64	dist2 = xdelta * xdelta + ydelta * ydelta;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/tlayout.ts:applyAttr	
+lib/fdpgen/tlayout.c	applyAttr	305	14	fma	f64	DISP(q)[0] -= xdelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/tlayout.ts:applyAttr	
+lib/fdpgen/tlayout.c	applyAttr	306	14	fma	f64	DISP(q)[1] -= ydelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/tlayout.ts:applyAttr	
+lib/fdpgen/tlayout.c	applyAttr	307	14	fma	f64	DISP(p)[0] += xdelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/tlayout.ts:applyAttr	
+lib/fdpgen/tlayout.c	applyAttr	308	14	fma	f64	DISP(p)[1] += ydelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/tlayout.ts:applyAttr	
+lib/fdpgen/tlayout.c	updatePos	324	20	fma	f64	len2 = dx * dx + dy * dy;	layout/fdp/tlayout.ts:updatePos	already	layout/fdp/tlayout.ts:updatePos	
+lib/fdpgen/tlayout.c	updatePos	332	24	fma	f64	x = ND_pos(n)[0] + dx * fact;	layout/fdp/tlayout.ts:updatePos	already	layout/fdp/tlayout.ts:updatePos	
+lib/fdpgen/tlayout.c	updatePos	333	24	fma	f64	y = ND_pos(n)[1] + dy * fact;	layout/fdp/tlayout.ts:updatePos	already	layout/fdp/tlayout.ts:updatePos	
+lib/fdpgen/tlayout.c	initPositions	501	45	fma	f64	ND_pos(np)[0] = T_Wd * cos(pp->alpha) + ctr.x;	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	already	layout/fdp/tlayout-init.ts:placeWithPorts	
+lib/fdpgen/tlayout.c	initPositions	502	45	fma	f64	ND_pos(np)[1] = T_Ht * sin(pp->alpha) + ctr.y;	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	already	layout/fdp/tlayout-init.ts:placeWithPorts	
+lib/fdpgen/tlayout.c	initPositions	524	30	fma	f64	p.x = (p.x * cnt + ND_pos(op)[0]) / (cnt + 1);	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	already	layout/fdp/tlayout-init.ts:averagePlacedNeighbors	
+lib/fdpgen/tlayout.c	initPositions	525	30	fma	f64	p.y = (p.y * cnt + ND_pos(op)[1]) / (cnt + 1);	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	already	layout/fdp/tlayout-init.ts:averagePlacedNeighbors	
+lib/fdpgen/tlayout.c	initPositions	536	38	fma	f64	ND_pos(np)[0] = 0.98 * p.x + 0.1 * ctr.x;	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	already	layout/fdp/tlayout-init.ts:placeByNeighbors	
+lib/fdpgen/tlayout.c	initPositions	537	37	fma	f64	ND_pos(np)[1] = 0.9 * p.y + 0.1 * ctr.y;	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	already	layout/fdp/tlayout-init.ts:placeByNeighbors	
+lib/fdpgen/tlayout.c	initPositions	554	51	fma	f64	ND_pos(np)[0] = T_Wd * (2.0 * drand48() - 1.0);	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	exact	layout/fdp/tlayout-init.ts:placeWithoutPorts	times 2.0
+lib/fdpgen/tlayout.c	initPositions	555	51	fma	f64	ND_pos(np)[1] = T_Ht * (2.0 * drand48() - 1.0);	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	exact	layout/fdp/tlayout-init.ts:placeWithoutPorts	times 2.0
+lib/fdpgen/tlayout.c	initPositions	560	49	fma	f64	ND_pos(np)[0] = T_Wd * (2.0 * drand48() - 1.0);	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	exact	layout/fdp/tlayout-init.ts:placeWithoutPorts	times 2.0
+lib/fdpgen/tlayout.c	initPositions	561	49	fma	f64	ND_pos(np)[1] = T_Ht * (2.0 * drand48() - 1.0);	layout/fdp/tlayout-init.ts:placeByNeighbors layout/fdp/tlayout-init.ts:averagePlacedNeighbors	exact	layout/fdp/tlayout-init.ts:placeWithoutPorts	times 2.0
+lib/fdpgen/xlayout.c	doRep	144	14	fma	f64	DISP(q)[0] += xdelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/xlayout.ts:doRep	
+lib/fdpgen/xlayout.c	doRep	145	14	fma	f64	DISP(q)[1] += ydelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/xlayout.ts:doRep	
+lib/fdpgen/xlayout.c	doRep	146	14	fma	f64	DISP(p)[0] -= xdelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/xlayout.ts:doRep	
+lib/fdpgen/xlayout.c	doRep	147	14	fma	f64	DISP(p)[1] -= ydelta * force;	layout/fdp/tlayout.ts:coincidentDelta layout/fdp/tlayout.ts:doRep	already	layout/fdp/xlayout.ts:doRep	
+lib/fdpgen/xlayout.c	applyAttr	182	14	fma	f64	DISP(q)[0] -= xdelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/xlayout.ts:applyAttr	
+lib/fdpgen/xlayout.c	applyAttr	183	14	fma	f64	DISP(q)[1] -= ydelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/xlayout.ts:applyAttr	
+lib/fdpgen/xlayout.c	applyAttr	184	14	fma	f64	DISP(p)[0] += xdelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/xlayout.ts:applyAttr	
+lib/fdpgen/xlayout.c	applyAttr	185	14	fma	f64	DISP(p)[1] += ydelta * force;	layout/fdp/tlayout.ts:applyAttr layout/fdp/xlayout.ts:applyAttr	already	layout/fdp/xlayout.ts:applyAttr	
+lib/fdpgen/xlayout.c	adjust	221	43	fma	f64	const double len2 = disp[0] * disp[0] + disp[1] * disp[1];	layout/fdp/tlayout.ts:adjust layout/fdp/xlayout.ts:moveNodes	already	layout/fdp/xlayout.ts:moveNodes	
+lib/pack/pack.c	computeStep	72	22	fma	f64	a = C * (double)ng - 1;	layout/pack/poly-pack.ts:computeStep layout/pack/poly-place.ts:computeStep	exact	layout/pack/poly-pack.ts:computeStep	100 times a count
+lib/pack/pack.c	computeStep	80	7	fma	f64	c -= W * H;	layout/pack/poly-pack.ts:computeStep layout/pack/poly-place.ts:computeStep	fused	layout/pack/poly-pack.ts:computeStep	
+lib/pack/pack.c	computeStep	82	13	fma	f64	d = b * b - 4.0 * a * c;	layout/pack/poly-pack.ts:computeStep layout/pack/poly-place.ts:computeStep	fused	layout/pack/poly-pack.ts:computeStep	
+lib/pack/pack.c	computeStep	94	51	fma	f64	fprintf(stderr, " r1 %f r2 %f\n", a * l1 * l1 + b * l1 + c,	layout/pack/poly-pack.ts:computeStep layout/pack/poly-place.ts:computeStep	no-port		printed only under Verbose
+lib/pack/pack.c	computeStep	95	25	fma	f64	a * l2 * l2 + b * l2 + c);	layout/pack/poly-pack.ts:computeStep layout/pack/poly-place.ts:computeStep	no-port		printed only under Verbose
+lib/pack/pack.c	arrayRects	663	17	max	f64	widths[c] = fmax(widths[c], ip->width);	layout/pack/array-pack.ts:computeGrid layout/pack/array-pack.ts:buildAInfo	minmax	layout/pack/array-pack.ts:accumulateMaxima	
+lib/pack/pack.c	arrayRects	664	18	max	f64	heights[r] = fmax(heights[r], ip->height);	layout/pack/array-pack.ts:computeGrid layout/pack/array-pack.ts:buildAInfo	minmax	layout/pack/array-pack.ts:accumulateMaxima	
+lib/pack/pack.c	polyGraphs	805	25	min	f64	fixed_bb.LL.x = fmin(bb.LL.x, fixed_bb.LL.x);	layout/pack/poly-place.ts:polyGraphs	minmax	layout/pack/poly-place.ts:polyGraphs	
+lib/pack/pack.c	polyGraphs	806	25	min	f64	fixed_bb.LL.y = fmin(bb.LL.y, fixed_bb.LL.y);	layout/pack/poly-place.ts:polyGraphs	minmax	layout/pack/poly-place.ts:polyGraphs	
+lib/pack/pack.c	polyGraphs	807	25	max	f64	fixed_bb.UR.x = fmax(bb.UR.x, fixed_bb.UR.x);	layout/pack/poly-place.ts:polyGraphs	minmax	layout/pack/poly-place.ts:polyGraphs	
+lib/pack/pack.c	polyGraphs	808	25	max	f64	fixed_bb.UR.y = fmax(bb.UR.y, fixed_bb.UR.y);	layout/pack/poly-place.ts:polyGraphs	minmax	layout/pack/poly-place.ts:polyGraphs	
+lib/patchwork/patchwork.c	fullArea	60	26	fma	f64	double wid = 2.0 * m + sqrt(p->child_area);	layout/patchwork/index.ts:getInset layout/patchwork/index.ts:fullArea	exact	layout/patchwork/index.ts:fullArea	times 2.0
+lib/patchwork/patchwork.c	layoutTree	170	44	fma	f64	const double disc = sqrt(delta * delta + 4.0 * tree->child_area);	layout/patchwork/index.ts:layoutTreeMargin layout/patchwork/index.ts:layoutTree	fused	layout/patchwork/index.ts:layoutTreeMargin	
+lib/patchwork/patchwork.c	layoutTree	181	22	fma	f64	recs[i].x[0]-recs[i].size[0]*0.5, recs[i].x[1]-recs[i].size[1]*0.5,	layout/patchwork/index.ts:layoutTreeMargin layout/patchwork/index.ts:layoutTree	no-port		printed only under Verbose
+lib/patchwork/patchwork.c	layoutTree	181	56	fma	f64	recs[i].x[0]-recs[i].size[0]*0.5, recs[i].x[1]-recs[i].size[1]*0.5,	layout/patchwork/index.ts:layoutTreeMargin layout/patchwork/index.ts:layoutTree	no-port		printed only under Verbose
+lib/patchwork/patchwork.c	layoutTree	182	22	fma	f64	recs[i].x[0]+recs[i].size[0]*0.5, recs[i].x[1]+recs[i].size[1]*0.5, recs[i].size[0]*recs[i].size[1],	layout/patchwork/index.ts:layoutTreeMargin layout/patchwork/index.ts:layoutTree	no-port		printed only under Verbose
+lib/patchwork/patchwork.c	layoutTree	182	56	fma	f64	recs[i].x[0]+recs[i].size[0]*0.5, recs[i].x[1]+recs[i].size[1]*0.5, recs[i].size[0]*recs[i].size[1],	layout/patchwork/index.ts:layoutTreeMargin layout/patchwork/index.ts:layoutTree	no-port		printed only under Verbose
+lib/patchwork/tree_map.c	squarify	30	14	min	f64	double w = fmin(fillrec.size[0], fillrec.size[1]);		minmax	layout/patchwork/tree-map.ts:commit	
+lib/patchwork/tree_map.c	squarify	42	11	max	f64	asp = fmax(area[0] / (w * w), w * w / area[0]);		minmax	layout/patchwork/tree-map.ts:run	
+lib/patchwork/tree_map.c	squarify	48	20	max	f64	newmaxarea = fmax(maxarea, area[nadded]);		minmax	layout/patchwork/tree-map.ts:tryAdd	
+lib/patchwork/tree_map.c	squarify	49	20	min	f64	newminarea = fmin(minarea, area[nadded]);		minmax	layout/patchwork/tree-map.ts:tryAdd	
+lib/patchwork/tree_map.c	squarify	54	16	max	f64	newasp = fmax(h / minw, maxw / h);/* same as MAX{s^2/(w^2*newminarea), (w^2*newmaxarea)/(s^2)}*/		minmax	layout/patchwork/tree-map.ts:tryAdd	
+lib/patchwork/tree_map.c	squarify	71	32	fma	f64	recs[i].x[1] = fillrec.x[1] + 0.5*(fillrec.size[1]) - hh/2;		exact	layout/patchwork/tree-map.ts:placeTall	times 0.5
+lib/patchwork/tree_map.c	squarify	84	32	fma	f64	recs[i].x[0] = fillrec.x[0] - 0.5*(fillrec.size[0]) + ww/2;		exact	layout/patchwork/tree-map.ts:placeWide	times 0.5
+lib/patchwork/tree_map.c	tree_map	110	49	fma	f64	if (total > fillrec.size[0] * fillrec.size[1] + 0.001)	layout/patchwork/tree-map.ts:treeMap	fused	layout/patchwork/tree-map.ts:treeMap	
+lib/twopigen/circle.c	getRankseps	268	13	max	f64	delx = fmax(d, MIN_RANKSEP);	layout/twopi/circle.ts:parseRanksepParts layout/twopi/circle.ts:getRankseps	minmax	layout/twopi/circle.ts:getRankseps	

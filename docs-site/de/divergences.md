@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -129,7 +129,7 @@ Vorbehalt zu beseitigen; die bisherigen Ergebnisse (unten) halten diese Grenze
 ein: `circo`/`twopi`/`osage` haben jeweils eine Handvoll echter A1/A9-Fälle zutage
 gefördert und ihre Ursachen geklärt, und `neato`/`fdp`/`sfdp` liegen jetzt bei
 99.9/97.3/69.0 % innerhalb von 0.5pt gegenüber dem nativen Binary über das
-942-Item-Universum (graphviz 16.1.3) — die portierte Arithmetik (`fma.ts`,
+942-Item-Universum (graphviz 16.1.3, vor #336 gemessen) — die portierte Arithmetik (`fma.ts`,
 `arm-pow.ts`, passender PRNG) trägt also für die meisten Graphen —, und jede
 abweichende ID des 942-Item-Universums wird einzeln per Injection zugeordnet
 (Solver-Drift vs. Portierungsfehler), statt als nicht triagierte Drift zu verbleiben. Siehe die Charakterisierung der
@@ -184,6 +184,14 @@ Hindernismenge beider Seiten reproduziert die Entscheidung jeder Seite exakt, un
 die Injektion des `ND_pos` des Orakels vor dem Routing in die Portierung ergibt
 0 Unterschiede (`attribution-twopi.json`) — Routing und Ausgabe sind
 byte-treu.
+
+**Nativ wiederholt diese Kanten nicht (2026-12-13, #336).** Nativ zeichnet `Z->I` und
+`i->Z` von Lauf zu Lauf auf zwei oder drei Arten, weil GTS Kanten nach
+Allokationsadresse ordnet. Seit #336 hat die Portierung eine falsche Kante statt zweier,
+gemessen an der häufigsten nativen Zeichnung; gegen einen Lauf, der `Z->I` gerade
+zeichnet, ist die Portierung schlechter als zuvor. Der Text oben beschreibt den Stand
+vor #336. Um eine Entscheidung wird in
+[#391](https://github.com/knowvah/dot-engine/issues/391) gebeten.
 
 `1855` ist die radiale/sternförmige **Spiegel**-Variante desselben
 FP-Mechanismus von PRISM vor dem Routing (akzeptiert am 2026-07-11): Seine 31 Blätter
@@ -875,6 +883,15 @@ die unter `bbox-class-control-hull-vs-curve` vermerkt ist. Vollständige Diagnos
 akzeptiert; der Abschnitt bleibt als historische Dokumentation erhalten. Beide bekannten
 Instanzen sind **`conformant`**: `2620` (2026-07-11) und `2646` (2026-10-12).
 
+**An jeder Stelle entschieden (2026-12-13, #336).** Die Compiler-Ausgabe des Orakels
+selbst führt jedes Multiply-Add auf, das clang kontrahiert. Für jedes davon in einer
+portierten C-Funktion hält ein Verzeichnis
+(`plans/issue-336-fma-contraction/harness/ledger/`) fest, was die Portierung tut: Sie
+fusioniert es über `fma()` (`src/common/fma.ts`), lässt es einfach, weil das Produkt
+exakt ist, oder lässt es dort unfusioniert, wo die Vektor-Hauptschleife des Orakels das
+tut. Aufrufe von `fmin`/`fmax` laufen über `src/common/libm-fminmax.ts`. `poly_init` war
+schon vor #336 fusioniert. Das Folgende ist Historie.
+
 **Klasse.** clang arm64 kompiliert das Orakel-Binary mit `-ffp-contract=on` und fusioniert
 ausgewählte Multiply-Add-Folgen zu einzelnen FMA-Instruktionen; die Portierung läuft auf
 V8, das strikte IEEE-754-Rundung durchführt. Bei bitidentischen Eingaben weichen beide
@@ -932,8 +949,7 @@ Korridor-Gleichstand bei 4 gerouteten Kanten (Pfade + ihre Pfeilspitzen); die
 verbleibenden Unterschiede sind Folgewirkungen der Neunummerierung um ±1 Spur aus diesen
 4 Kippvorgängen.
 
-**Warum akzeptiert (Nicht-Reduzierbarkeit durch ein kontrolliertes Experiment
-bewiesen).** Ein eigenständiges C-Harness, das nur `-ffp-contract` variiert hat,
+**Warum es damals akzeptiert wurde (durch ein kontrolliertes Experiment gezeigt; Historie).** Ein eigenständiges C-Harness, das nur `-ffp-contract` variiert hat,
 reproduzierte beide Seiten am abweichenden Sechseck-Eckpunkt: `-ffp-contract=on` →
 `310.29250168188713` (entspricht dem Orakel), `-ffp-contract=off` →
 `310.29250168188707` (entspricht der Portierung), wobei die abweichende Operation auf
@@ -943,9 +959,10 @@ die Ortho-Eingabewerte) bestätigte den Verstärker: Gibt man dem eigenen `ortho
 der Portierung das exakte `coord`/`xsize`/`ysize` von C, fallen alle 4
 Korridor-Abweichungen auf 0 — der Ortho-Code hat keinen Fehler, er ist nur (wie das
 eigene Labyrinth-Kosten-Routing von C) empfindlich gegenüber einer Verschiebung seiner
-Eingabe um 1–2 ULP. Ein Treffen würde bedeuten, die spezifische FMA-Kontraktion von
-clang an einem kompilierten Ausdrucksbaum in `poly_init` nachzubilden — dem Jagen eines
-kompilierten Artefakts statt dem Portieren von Quelltextsemantik. Vollständige Diagnose:
+Eingabe um 1–2 ULP.
+Damals wurde das als kompiliertes Artefakt akzeptiert; inzwischen fusioniert die
+Portierung auch diese Stelle.
+Vollständige Diagnose:
 `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Nachgebildete Ausnahme (nicht akzeptiert): `triang.c:ccw`.** Eine
@@ -1571,6 +1588,11 @@ Jeder Punkt nennt, was nativ geschieht und was die Portierung tut.
 - **Zweite Layouts von fdp auf einem Graphen variieren nativ mit Heap-Adressen.** `deriveGraph` und `genPorts` vergleichen Knotenzeiger (`lib/fdpgen/layout.c:466,501,637`). Über je 12 native Läufe fällt Render 2 von `graphs-fdp` als `plain` in 2 Klassen (1 und 11 Läufe) und `1581` als `dot` in 2 Klassen (8 und 4 Läufe); die Portierung ist byte-gleich zur 1-Lauf-Klasse von `plain` und liegt innerhalb von 5e-13 der 4-Lauf-Klasse von `dot`. Ein natives Build mit diesen drei Vergleichen auf `ND_id` wiederholt sich 8 von 8 und ist bei `plain` byte-gleich zur Portierung. Eine Entscheidung nur der Portierung: Das native `attach_attrs` endet mit `undoClusterEdges` (`lib/common/output.c:403-404`). Die `json`- und `json0`-Writer der Portierung machen die Proxies vor dem Schreiben rückgängig, wie C es tut; ihre `dot`- und `xdot`-Writer lesen die `__0:`-Proxies, daher läuft das Rückgängigmachen für sie beim nächsten Layout, nicht beim Rendern.
 - **Eine `T`-Operation in `_draw_` oder `_background` des Graphen.** Nativ stürzt per Segfault ab (Exit 139): `op->span` ist außerhalb von neato `-n` NULL (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Die Portierung zeichnet dafür keinen Text.
 - **neato auf einem Teilgraphen.** Nativ endete mit Exit 139 beim Auslegen beider Teilgraphen des einen getesteten Graphen, eines einfachen Teilgraphen und eines Clusters. Die Portierung gibt eine Ausgabe zurück.
+- **`sep` oder `esep` ohne Zahl.** Bei einem leeren Wert, Leerzeichen oder einem
+  einzelnen `+` gibt `sscanf` EOF zurück, was `parseFactor`
+  (`lib/neatogen/adjust.c:1019`) als Erfolg wertet: Nativ rechnet mit zwei nicht
+  initialisierten Zahlen weiter. Die Portierung liest aus dem Attribut keinen Abstand,
+  also gilt der Standardabstand.
 
 ### Ergebnisse aus Teil 11
 

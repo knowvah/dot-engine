@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -117,7 +117,7 @@ að **þrengja** A1 í „ekkert virkt frávik á viðmiðunarkerfinu“, aldrei
 útrýma fyrirvaranum um mismunandi kerfi; niðurstöðurnar hingað til (hér á eftir) standast það
 þak: `circo`/`twopi`/`osage` hafa hver um sig afhjúpað og rótargreint nokkur
 raunveruleg A1/A9-tilvik, og `neato`/`fdp`/`sfdp` eru nú í 99.9/97.3/69.0%
-innan 0.5pt frá innbyggðu á 942 atriða heildinni (graphviz 16.1.3), sem þýðir að yfirfærða
+innan 0.5pt frá innbyggðu á 942 atriða heildinni (graphviz 16.1.3, mælt fyrir #336), sem þýðir að yfirfærða
 reikningsaðferðin (`fma.ts`, `arm-pow.ts`, samstilltur slembitölugjafi) heldur fyrir flest graf —
 og hvert eitt afgangsfráviksauðkenni á 942 atriða heildinni er rakið sérstaklega með innsprautun (rek lausnara
 á móti galla í yfirfærslu) í stað þess að vera skilið eftir sem óflokkað rek. Sjá einkenni ítrekandi véla hér á eftir.
@@ -165,6 +165,14 @@ beygir ræðst því af röðun síðasta ULP í
 hindranasafni hvorrar hliðar sem var sótt endurskapar ákvörðun hvorrar hliðar nákvæmlega,
 og innsprautun á `ND_pos` véfréttarinnar fyrir leiðingu inn í yfirfærsluna gefur 0 mun
 (`attribution-twopi.json`) — leiðing og úttak eru trú upp á bæti.
+
+**Innfædda forritið endurtekur ekki þessa leggi (2026-12-13, #336).** Innfædda forritið
+teiknar `Z->I` og `i->Z` á tvo eða þrjá vegu milli keyrslna, því GTS raðar leggjum eftir
+úthlutunarvistfangi. Frá #336 er einn leggur rangur í yfirfærslunni þar sem þeir voru
+tveir, mælt á móti þeirri teikningu sem innfædda forritið gerir oftast; á móti keyrslu
+sem teiknar `Z->I` beinan er yfirfærslan verri en áður. Textinn hér að ofan lýsir
+stöðunni fyrir #336. Óskað er eftir úrskurði í
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` er geisla-/stjörnu-**spegil**afbrigði af sama PRISM-FP-verkun
 fyrir leiðingu (samþykkt 2026-07-11): 31 lauf þess liggja nákvæmlega á einum hring, þannig að
@@ -829,6 +837,15 @@ og námundunarsuðið á stýriskel sem er nefnt í
 þessum flokki; kaflinn er varðveittur sem söguleg skjölun. Bæði þekktu tilvikin eru
 **`conformant`**: `2620` (2026-07-11) og `2646` (2026-10-12).
 
+**Ákveðið á hverjum stað (2026-12-13, #336).** Úttak þýðanda véfréttarinnar sjálfrar
+telur upp hverja margföldun-samlagningu sem clang dregur saman. Fyrir hverja þeirra í
+C-falli sem yfirfærslan hefur segir skrá
+(`plans/issue-336-fma-contraction/harness/ledger/`) hvað yfirfærslan gerir: hún sameinar
+hana með `fma()` (`src/common/fma.ts`), lætur hana vera venjulega af því að margfeldið
+er nákvæmt, eða lætur hana vera ósameinaða þar sem vigurvædd aðallykkja véfréttarinnar
+gerir það. Köll á `fmin`/`fmax` fara um `src/common/libm-fminmax.ts`. `poly_init` var
+sameinað fyrir #336. Það sem á eftir fer er saga.
+
 **Flokkur.** clang arm64 þýðir véfréttarkeyrsluskrána með `-ffp-contract=on`,
 sem sameinar valdar margföldunar-og-samlagningarrunur í einstakar FMA-skipanir; yfirfærslan
 keyrir á V8, sem framkvæmir stranga IEEE-754-námundun. Á bitaeins inntaki eru þau ósammála um 1–2 ULP í hverri
@@ -882,7 +899,7 @@ vegalengd sína í hverju skrefi (`sgraph.c:165`, speglað í yfirfærslunni sem
 fyrir 4 leidda leggi (ferla + örvaodda þeirra); afgangsmunur er
 afleidd endurnúmering á ±1 braut vegna þessara 4 flippa.
 
-**Hvers vegna samþykkt (óhjákvæmileiki sannaður með stýrðri tilraun).** Sjálfstætt
+**Hvers vegna það var þá samþykkt (sýnt með stýrðri tilraun; saga).** Sjálfstætt
 C-tilraunaforrit sem breytti aðeins `-ffp-contract` endurskapaði báðar hliðar
 á hornpunkti sexhyrningsins sem er ólíkur: `-ffp-contract=on` → `310.29250168188713`
 (passar við véfréttina), `-ffp-contract=off` → `310.29250168188707` (passar við
@@ -891,8 +908,8 @@ yfirfærsluna), og ólíka aðgerðin einangruð við hornpunkt `i=3`
 innsprautunartilraun (eina breytan: inntaksgildi ortho) staðfesti
 magnarann: að mata `orthoEdges` í yfirfærslunni sjálfri á nákvæm `coord`/`xsize`/`ysize` frá C lækkar öll 4 gangafrávik í 0 — ortho-kóðinn
 hefur engan galla, hann er bara viðkvæmur (eins og eigin völundarhúsakostnaðarleiðing C) fyrir 1–2 ULP færslu í
-inntaki sínu. Að passa þýddi að herma eftir sértækri FMA-sameiningu clang á einu þýddu segðartré
-í `poly_init` — að elta þýddan grip, ekki að yfirfæra merkingu frumkóða.
+inntaki sínu.
+Á sínum tíma var þetta samþykkt sem gripur þýðingar; nú sameinar yfirfærslan það líka.
 Full greining: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Hermd undantekning (ekki samþykkt): `triang.c:ccw`.** Einn sameiningarstaður
@@ -1521,6 +1538,10 @@ Hver liður segir hvað innfædda gerir og hvað portið gerir.
 - **Önnur uppröðun fdp á sama grafi breytist í innfædda með hrúguvistföngum.** `deriveGraph` og `genPorts` bera saman hnútabendla (`lib/fdpgen/layout.c:466,501,637`). Yfir 12 innfæddar keyrslur hvor fellur teikning 2 af `graphs-fdp` sem `plain` í 2 flokka (1 og 11 keyrslur) og `1581` sem `dot` í 2 flokka (8 og 4 keyrslur); portið er bæta-eins og 1 keyrslu flokkur `plain` og innan 5e-13 frá 4 keyrslu flokki `dot`. Innfædda byggt með þessum þremur samanburðum á `ND_id` endurtekur sig 8 af 8 og er bæta-eins og portið á `plain`. Val eingöngu í portinu: innfædda `attach_attrs` endar á `undoClusterEdges` (`lib/common/output.c:403-404`). `json`- og `json0`-ritarar yfirfærslunnar afturkalla milliliðina áður en skrifað er, eins og C gerir; `dot`- og `xdot`-ritararnir lesa `__0:` milliliðina, svo hjá þeim keyrir afturköllunin við næsta umbrot, ekki við teikningu.
 - **`T`-aðgerð í `_draw_` eða `_background` grafsins.** Innfædda hrynur með minnisvillu (útgönguskilakóði 139): `op->span` er NULL utan neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Portið teiknar engan texta fyrir hana.
 - **neato á undirgrafi.** Innfædda hætti með 139 við uppröðun beggja undirgrafa í því eina grafi sem var prófað, venjulegs undirgrafs og klasa. Portið skilar úttaki.
+- **`sep` eða `esep` án tölu.** Fyrir tómt gildi, bil eða stakt `+` skilar `sscanf` EOF,
+  sem `parseFactor` (`lib/neatogen/adjust.c:1019`) telur heppnað: innfædda forritið
+  heldur áfram með tvær ófrumstilltar tölur. Yfirfærslan les enga spássíu úr eigindinni,
+  svo sjálfgefna spássían gildir.
 
 ### Niðurstöður 11. hluta
 

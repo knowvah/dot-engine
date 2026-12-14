@@ -199,3 +199,16 @@ describe("parseXDot: gv_isspace separators", () => {
     expect(x!.flags & XDOT_PARSE_ERROR).toBe(XDOT_PARSE_ERROR);
   });
 });
+
+describe("scanStrtod: hexadecimal exponents of any length", () => {
+  const LONG = 2000;
+  it.each([
+    ["0x1p" + "9".repeat(LONG), Infinity],
+    ["-0x1p" + "9".repeat(LONG), -Infinity],
+    ["0x1p-" + "9".repeat(LONG), 0],
+    ["0x0p" + "9".repeat(LONG), 0],
+    ["0x1p" + "0".repeat(LONG) + "3", 8],
+  ])("%#", (text, val) => {
+    expect(scanStrtod(text, 0)).toEqual({ val, pos: text.length });
+  });
+});

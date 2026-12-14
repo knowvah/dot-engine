@@ -12,6 +12,7 @@
  * @see lib/neatogen/multispline.c
  */
 
+import { libmHypot } from '../../common/libm-hypot.js';
 import type { Edge } from '../../model/edge.js';
 import type { Graph } from '../../model/graph.js';
 import type { Point } from '../../pathplan/types.js';
@@ -290,7 +291,7 @@ function tweakEnd(poly: Point[], s: number, q: Point): Point {
   if ((q.x === nxt.x && q.y === nxt.y) || (q.x === prv.x && q.y === prv.y)) {
     const mx = (nxt.x + prv.x) / 2.0 - p.x;
     const my = (nxt.y + prv.y) / 2.0 - p.y;
-    const d = Math.hypot(mx, my);
+    const d = libmHypot(mx, my);
     return { x: p.x + 0.1 * mx / d, y: p.y + 0.1 * my / d };
   }
   return p;

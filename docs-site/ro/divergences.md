@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ fiecare intrare cu propriul motor, în loc de `dot`. Plafonul onest al acestei a
 eliminarea rezervei privind platformele multiple; rezultatele de până acum (mai jos) respectă acest
 plafon: `circo`/`twopi`/`osage` au scos la iveală și au elucidat până la cauza rădăcină
 câteva instanțe autentice A1/A9, iar `neato`/`fdp`/`sfdp` se situează acum la 99.9/97.3/69.0%
-în limita a 0.5pt față de nativ pe universul de 942 de elemente (graphviz 16.1.3), ceea ce înseamnă că aritmetica
+în limita a 0.5pt față de nativ pe universul de 942 de elemente (graphviz 16.1.3, măsurat înainte de #336), ceea ce înseamnă că aritmetica
 portată (`fma.ts`, `arm-pow.ts`, PRNG potrivit) se menține pentru majoritatea grafurilor — iar
 fiecare id divergent din universul de 942 de elemente este atribuit individual prin injecție (derivă a solverului față de
 defect al portării), nu lăsat ca derivă netriată. Vedeți mai jos caracterizarea motoarelor iterative.
@@ -161,6 +161,14 @@ trei valori x nominal egale ieșite din rezolvarea PRISM — C curbează `Z->I`
 setul de obstacole extras din fiecare parte reproduce exact decizia fiecăreia, iar
 injectarea lui `ND_pos` dinaintea rutării din oracol în portare dă 0 diferențe
 (`attribution-twopi.json`) — rutarea și emiterea sunt fidele octet cu octet.
+
+**Programul nativ nu repetă aceste muchii (2026-12-13, #336).** Programul nativ
+desenează `Z->I` și `i->Z` în două sau trei feluri de la o rulare la alta, deoarece GTS
+ordonează muchiile după adresa de alocare. De la #336 portarea are o muchie greșită în
+loc de două, măsurat față de desenul pe care programul nativ îl produce cel mai des;
+față de o rulare care desenează `Z->I` drept, portarea este mai slabă decât înainte.
+Textul de mai sus descrie starea dinainte de #336. O decizie este cerută în
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` este varianta **în oglindă** radială/stea a aceluiași mecanism FP PRISM dinaintea
 rutării (acceptat 2026-07-11): cele 31 de frunze ale sale sunt exact cocirculare, astfel că
@@ -841,6 +849,15 @@ ca la rotunjirea învelișului convex al punctelor de control menționată în
 clasă; secțiunea este păstrată ca documentație istorică. Ambele instanțe
 cunoscute sunt **`conformant`**: `2620` (2026-07-11) și `2646` (2026-10-12).
 
+**Decis în fiecare loc (2026-12-13, #336).** Ieșirea compilatorului oracolului însuși
+enumeră fiecare înmulțire-adunare pe care clang o contractă. Pentru fiecare dintre ele
+într-o funcție C pe care portarea o are, un registru
+(`plans/issue-336-fma-contraction/harness/ledger/`) arată ce face portarea: o fuzionează
+prin `fma()` (`src/common/fma.ts`), o lasă simplă deoarece produsul este exact sau o
+lasă nefuzionată acolo unde face astfel bucla vectorială principală a oracolului.
+Apelurile `fmin`/`fmax` trec prin `src/common/libm-fminmax.ts`. `poly_init` era fuzionat
+dinainte de #336. Ce urmează este istorie.
+
 **Clasa.** clang arm64 compilează binarul oracol cu `-ffp-contract=on`,
 fuzionând secvențe selectate de înmulțire-adunare în instrucțiuni FMA unice; portarea
 rulează pe V8, care aplică rotunjirea IEEE-754 strictă. Pe intrări
@@ -897,7 +914,7 @@ curentă la fiecare pas (`sgraph.c:165`, oglindită de portare ca
 pentru 4 muchii rutate (trasee + vârfurile lor de săgeată); diferențele rămase sunt
 renumerotări ±1 de pistă, în cascadă după acele 4 inversări.
 
-**De ce este acceptată (ireductibilitate dovedită printr-un experiment controlat).** Un
+**De ce a fost acceptată atunci (arătat printr-un experiment controlat; istorie).** Un
 harness C de sine stătător, variind doar `-ffp-contract`, a reprodus ambele părți pe
 vârful divergent al hexagonului: `-ffp-contract=on` → `310.29250168188713`
 (se potrivește cu oracolul), `-ffp-contract=off` → `310.29250168188707` (se potrivește cu
@@ -907,9 +924,9 @@ experiment de injectare a intrării (singura variabilă: valorile de intrare ort
 amplificatorul: alimentarea `orthoEdges` al portării cu `coord`/`xsize`/`ysize` exacte din C
 reduce la 0 toate cele 4 divergențe de coridor — codul ortho
 nu are defect, este doar sensibil (ca și rutarea cu cost de labirint din C) la o deplasare
-de 1-2 ULP a intrării. Potrivirea ar însemna emularea contracției FMA specifice a lui
-clang pentru un arbore de expresii compilat din `poly_init` —
-urmărirea unui artefact compilat, nu portarea semanticii sursei.
+de 1-2 ULP a intrării.
+La vremea respectivă a fost acceptat ca artefact de compilare; acum portarea îl
+fuzionează și pe acesta.
 Diagnostic complet: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Excepție emulată (neacceptată): `triang.c:ccw`.** Un loc de contracție
@@ -1551,6 +1568,10 @@ Fiecare element spune ce face nativul și ce face portul.
 - **A doua așezare a lui fdp pe același graf variază în nativ cu adresele heap-ului.** `deriveGraph` și `genPorts` compară pointeri de noduri (`lib/fdpgen/layout.c:466,501,637`). Pe câte 12 rulări native, redarea 2 a lui `graphs-fdp` ca `plain` cade în 2 clase (1 și 11 rulări), iar `1581` ca `dot` în 2 clase (8 și 4 rulări); portul este identic octet cu octet cu clasa de 1 rulare a lui `plain` și în limita de 5e-13 față de clasa de 4 rulări a lui `dot`. Un nativ recompilat cu cele trei comparații pe `ND_id` se repetă 8 din 8 și este identic octet cu octet cu portul pe `plain`. O alegere doar a portului: `attach_attrs` nativ se încheie cu `undoClusterEdges` (`lib/common/output.c:403-404`). Scriitorii `json` și `json0` ai portului anulează proxy-urile înainte de scriere, ca C; scriitorii `dot` și `xdot` citesc proxy-urile `__0:`, deci pentru ei anularea rulează la următorul layout, nu la randare.
 - **O operație `T` în `_draw_` sau `_background` al grafului.** Nativul face segfault (ieșire 139): `op->span` este NULL în afara lui neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Portul nu desenează text pentru ea.
 - **neato pe un subgraf.** Nativul a ieșit cu 139 la așezarea ambelor subgrafuri ale singurului graf testat, un subgraf simplu și un cluster. Portul returnează o ieșire.
+- **`sep` sau `esep` fără un număr.** Pentru o valoare goală, spații sau un `+` singur,
+  `sscanf` întoarce EOF, pe care `parseFactor` (`lib/neatogen/adjust.c:1019`) îl ia
+  drept succes: programul nativ continuă cu două numere neinițializate. Portarea nu
+  citește nicio margine din atribut, deci se aplică marginea implicită.
 
 ### Rezultatele părții 11
 

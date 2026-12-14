@@ -1,0 +1,68 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/common/geomprocs.h	interpolate_pointf	115	15	fma	f64	r.x = p.x + t * (q.x - p.x);		fused	common/poly-shapes-util.ts:interpolatePoint	
+lib/common/geomprocs.h	interpolate_pointf	116	15	fma	f64	r.y = p.y + t * (q.y - p.y);		fused	common/poly-shapes-util.ts:interpolatePoint	
+lib/common/shapes.c	same_side	382	18	fma	f64	c = a * L0.x + b * L0.y;	common/poly-inside.ts:sameSide	fused	common/poly-inside.ts:sameSide	
+lib/common/shapes.c	same_side	384	19	fma	f64	s0 = a * p0.x + b * p0.y - c >= 0;	common/poly-inside.ts:sameSide	fused	common/poly-inside.ts:sameSide	
+lib/common/shapes.c	same_side	385	19	fma	f64	s1 = a * p1.x + b * p1.y - c >= 0;	common/poly-inside.ts:sameSide	fused	common/poly-inside.ts:sameSide	
+lib/common/shapes.c	Mcircle_hack	560	23	fma	f64	AF[1].x = AF[0].x - 2 * p.x;	common/poly-shapes.ts:mcircleHack	exact	common/poly-shapes.ts:mcircleHack	2
+lib/common/shapes.c	Mcircle_hack	562	13	fma	f64	AF[0].y -= 2 * p.y;	common/poly-shapes.ts:mcircleHack	exact	common/poly-shapes.ts:mcircleHack	2
+lib/common/shapes.c	alloc_interpolation_points	588	12	min	f64	rbconst = fmin(rbconst, d / 3.0);		minmax	common/poly-shapes-util.ts:interpolationPoints	
+lib/common/shapes.c	alloc_interpolation_points	611	38	fma	f64	B[i++] = interpolate_pointf(1.0 - RBCURVE * t, p0, p1);		exact	common/poly-shapes-util.ts:interpolationPoints	RBCURVE = 0.5
+lib/common/shapes.c	round_corners	813	19	fma	f64	D[2].x = AF[0].x - 2 * (AF[0].x - B[1].x);		exact	common/poly-shapes-cases.ts:drawFolder	2
+lib/common/shapes.c	round_corners	815	19	fma	f64	D[3].x = AF[0].x - 2.25 * (AF[0].x - B[1].x);		fused	common/poly-shapes-cases.ts:drawFolder	
+lib/common/shapes.c	round_corners	1188	18	fma	f64	D[1].x = D[0].x + 2*(B[2].x-B[3].x);		exact	common/poly-shapes-cases2.ts:drawFivepoverhang	2
+lib/common/shapes.c	round_corners	1240	18	fma	f64	D[2].x = D[1].x - 2*(B[3].y-B[4].y);		exact	common/poly-shapes-cases2.ts:drawThreepoverhang	2
+lib/common/shapes.c	round_corners	1372	18	fma	f64	D[1].x = D[0].x + 2*(B[2].x-B[3].x);		exact	common/poly-shapes-cases2.ts:drawAssembly	2
+lib/common/shapes.c	round_corners	1385	18	fma	f64	D[1].x = D[0].x + 2*(B[2].x-B[3].x);		exact	common/poly-shapes-cases2.ts:drawAssembly	2
+lib/common/shapes.c	userSize	1906	12	max	f64	return INCH2PS(fmax(w, h));	common/nodeinit.ts:userSizePts	minmax	common/nodeinit.ts:userSizePts	
+lib/common/shapes.c	poly_init	1973	23	min	f64	width = height = INCH2PS(fmin(width, height));	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:initialSizePts	
+lib/common/shapes.c	poly_init	1998	13	max	f64	marginx = fmax(marginx, 0);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:parseMargin	
+lib/common/shapes.c	poly_init	1999	13	max	f64	marginy = fmax(marginy, 0);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:parseMargin	
+lib/common/shapes.c	poly_init	2001	15	fma	f64	dimen.x += 2 * INCH2PS(marginx);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	exact	common/poly-sizing.ts:padLabelDimen	2
+lib/common/shapes.c	poly_init	2003	12	fma	f64	dimen.y += 2 * INCH2PS(marginy);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	exact	common/poly-sizing.ts:padLabelDimen	2
+lib/common/shapes.c	poly_init	2005	12	fma	f64	dimen.y += 2 * INCH2PS(marginx);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	exact	common/poly-sizing.ts:padLabelDimen	2
+lib/common/shapes.c	poly_init	2056	23	max	f64	pointf bb = {.x = fmax(dimen.x, imagesize.x),	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polySize	
+lib/common/shapes.c	poly_init	2057	23	max	f64	.y = fmax(dimen.y, imagesize.y)};	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polySize	
+lib/common/shapes.c	poly_init	2090	28	fma	f64	bb.x *= sqrt(1. / (1. - SQR(bb.y / height)));	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	fused	common/poly-sizing.ts:expandForShape	
+lib/common/shapes.c	poly_init	2122	17	max	f64	bb.x = width = fmax(width, bb.x);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:applySizeConstraints	
+lib/common/shapes.c	poly_init	2123	18	max	f64	bb.y = height = fmax(height, bb.y);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:applySizeConstraints	
+lib/common/shapes.c	poly_init	2130	33	max	f64	width = height = bb.x = bb.y = fmax(bb.x, bb.y);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:applySizeConstraints	
+lib/common/shapes.c	poly_init	2136	29	max	f64	ND_label(n)->space.x = fmax(dimen.x, bb.x) - spacex;	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:labelSpace	
+lib/common/shapes.c	poly_init	2140	29	max	f64	ND_label(n)->space.x = fmax(dimen.x, temp) - spacex;	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:labelSpace	
+lib/common/shapes.c	poly_init	2240	7	fma	f64	R.x += sidelength * cosx;	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	already	common/poly-sizing.ts:polygonVertices	
+lib/common/shapes.c	poly_init	2241	7	fma	f64	R.y += sidelength * sinx;	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	already	common/poly-sizing.ts:polygonVertices	
+lib/common/shapes.c	poly_init	2245	26	fma	f64	.x = R.x * (skewdist + R.y * gdistortion) + R.y * gskew,	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	already	common/poly-sizing.ts:transformUnitVertex	
+lib/common/shapes.c	poly_init	2245	47	fma	f64	.x = R.x * (skewdist + R.y * gdistortion) + R.y * gskew,	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	already	common/poly-sizing.ts:transformUnitVertex	
+lib/common/shapes.c	poly_init	2249	32	fma	f64	alpha = RADIANS(orientation) + atan2(P.y, P.x);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	fused	common/poly-sizing.ts:transformUnitVertex	
+lib/common/shapes.c	poly_init	2261	10	max	f64	xmax = fmax(fabs(P.x), xmax);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:vertexExtents	
+lib/common/shapes.c	poly_init	2262	10	max	f64	ymax = fmax(fabs(P.y), ymax);	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:vertexExtents	
+lib/common/shapes.c	poly_init	2278	21	max	f64	bb = (pointf){.x = fmax(width, xmax), .y = fmax(height, ymax)};	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polygonBB	
+lib/common/shapes.c	poly_init	2278	45	max	f64	bb = (pointf){.x = fmax(width, xmax), .y = fmax(height, ymax)};	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polygonBB	
+lib/common/shapes.c	poly_init	2355	22	max	f64	bb = (pointf){.x = fmax(2.0 * fabs(P.x), bb.x),	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polygonPeripheryBB	
+lib/common/shapes.c	poly_init	2356	22	max	f64	.y = fmax(2.0 * fabs(P.y), bb.y)};	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polygonPeripheryBB	
+lib/common/shapes.c	poly_init	2358	30	max	f64	outline_bb = (pointf){.x = fmax(2.0 * fabs(Q.x), outline_bb.x),	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polygonPeripheryBB	
+lib/common/shapes.c	poly_init	2359	30	max	f64	.y = fmax(2.0 * fabs(Q.y), outline_bb.y)};	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:polygonPeripheryBB	
+lib/common/shapes.c	poly_init	2373	16	max	f64	ND_width(n) = PS2INCH(fmax(dimen.x, bb.x));	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:assembleResult	
+lib/common/shapes.c	poly_init	2374	17	max	f64	ND_height(n) = PS2INCH(fmax(dimen.y, bb.y));	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:assembleResult	
+lib/common/shapes.c	poly_init	2375	24	max	f64	ND_outline_width(n) = PS2INCH(fmax(dimen.x, outline_bb.x));	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:assembleResult	
+lib/common/shapes.c	poly_init	2376	25	max	f64	ND_outline_height(n) = PS2INCH(fmax(dimen.y, outline_bb.y));	common/nodeinit.ts:resolvePolyGeometry common/nodeinit.ts:polySizeParamsFromNode	minmax	common/poly-sizing.ts:assembleResult	
+lib/common/shapes.c	compassPort	2730	12	max	f64	maxv = fmax(b.UR.x, b.UR.y);	common/compass-port.ts:compassBbox common/compass-port.ts:compassDirection	minmax	common/compass-port.ts:applyIctxt	
+lib/common/shapes.c	poly_gencode	3023	28	fma	f64	AF[i].x = P.x * xsize + ND_coord(n).x;	common/poly-gencode.ts:renderEllipse common/poly-gencode.ts:renderEllipseRing	fused	common/poly-gencode.ts:absoluteRing	
+lib/common/shapes.c	poly_gencode	3024	28	fma	f64	AF[i].y = P.y * ysize + ND_coord(n).y;	common/poly-gencode.ts:renderEllipse common/poly-gencode.ts:renderEllipseRing	fused	common/poly-gencode.ts:absoluteRing	
+lib/common/shapes.c	poly_gencode	3073	28	fma	f64	AF[i].x = P.x * xsize + ND_coord(n).x;	common/poly-gencode.ts:renderEllipse common/poly-gencode.ts:renderEllipseRing	fused	common/poly-gencode.ts:absoluteRing	
+lib/common/shapes.c	poly_gencode	3074	28	fma	f64	AF[i].y = P.y * ysize + ND_coord(n).y;	common/poly-gencode.ts:renderEllipse common/poly-gencode.ts:renderEllipseRing	fused	common/poly-gencode.ts:absoluteRing	
+lib/common/shapes.c	point_init	3119	9	min	f64	w = fmin(w, h);	common/nodeinit.ts:pointWidthInches common/nodeinit.ts:pointSizeResult	minmax	common/nodeinit.ts:pointWidthInches	C takes the same minimum twice
+lib/common/shapes.c	point_init	3124	6	min	f64	w = fmin(w, h);	common/nodeinit.ts:pointWidthInches common/nodeinit.ts:pointSizeResult	minmax	common/nodeinit.ts:pointWidthInches	C takes the same minimum twice
+lib/common/shapes.c	point_init	3129	10	max	f64	w = fmax(w, MIN_POINT);	common/nodeinit.ts:pointWidthInches common/nodeinit.ts:pointSizeResult	minmax	common/nodeinit.ts:pointWidthInches	
+lib/common/shapes.c	size_reclbl	3519	15	fma	f64	dimen.x += 2 * INCH2PS(marginx);	common/record.ts:sizeReclbl	exact	common/record.ts:recLabelDimen	2
+lib/common/shapes.c	size_reclbl	3521	12	fma	f64	dimen.y += 2 * INCH2PS(marginy);	common/record.ts:sizeReclbl	exact	common/record.ts:recLabelDimen	2
+lib/common/shapes.c	size_reclbl	3523	12	fma	f64	dimen.y += 2 * INCH2PS(marginx);	common/record.ts:sizeReclbl	exact	common/record.ts:recLabelDimen	2
+lib/common/shapes.c	size_reclbl	3536	9	max	f64	d.y = fmax(d.y, d0.y);	common/record.ts:sizeReclbl	minmax	common/record.ts:sizeReclbl	
+lib/common/shapes.c	size_reclbl	3539	9	max	f64	d.x = fmax(d.x, d0.x);	common/record.ts:sizeReclbl	minmax	common/record.ts:sizeReclbl	
+lib/common/shapes.c	record_init	3697	9	max	f64	sz.x = fmax(info->size.x, sz.x);	common/record.ts:recParseOrFallback common/record.ts:recordInit	minmax	common/record.ts:recordInit	
+lib/common/shapes.c	record_init	3698	9	max	f64	sz.y = fmax(info->size.y, sz.y);	common/record.ts:recParseOrFallback common/record.ts:recordInit	minmax	common/record.ts:recordInit	
+lib/common/shapes.c	star_size	4046	23	max	f64	const double r0 = fmax(rx, ry);	common/poly-sizing.ts:starSize	minmax	common/poly-sizing.ts:starSize	
+lib/common/shapes.c	star_vertices	4079	31	fma	f64	vertices[i].y = r*sin(theta) - offset;	common/poly-sizing.ts:starVertexGen common/poly-vertices.ts:starVertices	fused	common/poly-vertices.ts:starVertices	
+lib/common/shapes.c	star_vertices	4082	34	fma	f64	vertices[i+1].y = r0*sin(theta) - offset;	common/poly-sizing.ts:starVertexGen common/poly-vertices.ts:starVertices	fused	common/poly-vertices.ts:starVertices	
+lib/common/shapes.c	cylinder_vertices	4168	22	fma	f64	vertices[1].y = y-(1-0.551784)*yr;	common/poly-vertices.ts:cylinderVertices	fused	common/poly-vertices.ts:cylinderVertices	
+lib/common/shapes.c	closestSide	4313	19	fma	f64	const double d = DIST2(p, opt);	common/splines-path-shared.ts:nodeBoxLocal common/splines-path-shared.ts:faceMidpoint	already	common/splines-path-shared.ts:closestSide	through spline-midpoint.ts:dist2

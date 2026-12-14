@@ -5722,8 +5722,8 @@
         "message": null
       },
       "port": {
-        "file": "src/layout/neato/stress.ts",
-        "symbol": "stressMajorizationKD",
+        "file": "src/layout/neato/stress-kernel.ts",
+        "symbol": "stressMajorizationKDMkernel",
         "behaviour": "renders"
       },
       "class": "graceful",
@@ -9356,11 +9356,11 @@
       "note": ""
     },
     {
-      "id": "port#src/parser/index.ts#warnNumberAmbiguities#1",
+      "id": "port#src/parser/lex-diagnostics.ts#warnLexed#1",
       "c": null,
       "port": {
-        "file": "src/parser/index.ts",
-        "symbol": "warnNumberAmbiguities",
+        "file": "src/parser/lex-diagnostics.ts",
+        "symbol": "warnLexed",
         "behaviour": "agerr"
       },
       "class": "port-only",

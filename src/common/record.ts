@@ -21,8 +21,9 @@ import type { TextMeasurer } from './textmeasure.js';
 import { makeRecordLabel, makeAnyLabel } from './make-label.js';
 import { nodeAttr, readFontAttrs } from './poly-init.js';
 import { gvNodesize } from './poly-sizing.js';
-import { applyNodeStyle } from './poly-gencode.js';
+import { applyNodeStyle } from './node-style.js';
 import { transformPoint, renderOneLabel } from '../gvc/device.js';
+import { fmax } from './libm-fminmax.js';
 import { emitRoundedBezier } from './poly-shapes.js';
 import { parseStyleFlags } from './style-resolve.js';
 import { mapbool } from '../layout/dot/rank.js';
@@ -287,8 +288,8 @@ export function sizeReclbl(n: Node, g: Graph, f: FieldT): Point {
     d = { x: 0, y: 0 };
     for (let i = 0; i < f.n_flds; i++) {
       const d0 = sizeReclbl(n, g, f.fld![i]);
-      if (f.LR) { d.x += d0.x; d.y = Math.max(d.y, d0.y); }
-      else { d.y += d0.y; d.x = Math.max(d.x, d0.x); }
+      if (f.LR) { d.x += d0.x; d.y = fmax(d.y, d0.y); }
+      else { d.y += d0.y; d.x = fmax(d.x, d0.x); }
     }
   }
   f.size = d;
@@ -392,8 +393,8 @@ export function recordInit(n: Node, g: Graph, measurer: TextMeasurer): void {
   sizeReclbl(n, g, info);
   const sz = recAttrSize(n, g);
   if (!attrBool(n, g, 'fixedsize')) {
-    sz.x = Math.max(info.size.x, sz.x);
-    sz.y = Math.max(info.size.y, sz.y);
+    sz.x = fmax(info.size.x, sz.x);
+    sz.y = fmax(info.size.y, sz.y);
   }
   resizeReclbl(info, sz, attrBool(n, g, 'nojustify'));
   posReclbl(info, { x: -sz.x / 2.0, y: sz.y / 2.0 }, BOTTOM | RIGHT | TOP | LEFT);
@@ -516,7 +517,7 @@ function drawRecordBox(job: RenderJob, n: Node, ll: Point, ur: Point, filled: bo
   const rounded = isMrecord || parseStyleFlags(nodeAttr(n, n.root, 'style')).rounded;
   if (rounded) {
     const af = [{ x: ll.x, y: ll.y }, { x: ur.x, y: ll.y }, { x: ur.x, y: ur.y }, { x: ll.x, y: ur.y }];
-    emitRoundedBezier(af, { x: 0, y: 0 }, filled, { renderer: job.renderer!, job });
+    emitRoundedBezier(af, filled, { renderer: job.renderer!, job });
     return;
   }
   const pts = [{ x: ll.x, y: ll.y }, { x: ll.x, y: ur.y }, { x: ur.x, y: ur.y }, { x: ur.x, y: ll.y }]

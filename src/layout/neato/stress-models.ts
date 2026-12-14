@@ -20,7 +20,7 @@ import { solveCircuit } from './circuit.js';
 import { MODEL_CIRCUIT, MODEL_MDS, MODEL_SUBSET } from './init.js';
 import { artificialWeight, emptyNeighborsVec, fillNeighborsVecUnweighted } from './kkutils.js';
 import { newArray } from './lu.js';
-import { fmaxf } from './quad-prog-solve.js';
+import { fmax } from '../../common/libm-fminmax.js';
 import { mdsModel } from './stress.js';
 
 export { commonNeighbors, emptyNeighborsVec, fillNeighborsVecUnweighted } from './kkutils.js';
@@ -99,7 +99,7 @@ function weightGraphKeepingLengths(graph: VtxData[], n: number, vtxVec: Int32Arr
     const degI = graph[i]!.nedges - 1;
     for (let j = 1; j <= degI; j++) {
       const neighbor = graph[i]!.edges[j]!;
-      weights[j] = fmaxf(artificialWeight(graph, degI, neighbor, vtxVec), Math.fround(graph[i]!.ewgts[j]!));
+      weights[j] = fmax(artificialWeight(graph, degI, neighbor, vtxVec), Math.fround(graph[i]!.ewgts[j]!));
     }
     emptyNeighborsVec(graph, i, vtxVec);
     graph[i]!.ewgts = weights;

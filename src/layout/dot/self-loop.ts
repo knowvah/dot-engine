@@ -12,6 +12,7 @@
  * @see lib/common/splines.c:makeSelfEdge
  */
 
+import { fmin } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -108,7 +109,7 @@ function sizeyAtMidrank(g: Graph, n: Node, r: number): number {
   const ny  = n.info.coord?.y ?? 0;
   const upy  = rankY(g, r - 1) - ny;
   const dwny = ny - rankY(g, r + 1);
-  return Math.min(upy, dwny);
+  return fmin(upy, dwny);
 }
 
 /**

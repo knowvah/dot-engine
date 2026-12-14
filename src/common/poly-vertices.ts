@@ -9,6 +9,7 @@
 import type { PolygonT } from './types.js';
 import type { Point } from '../model/geom.js';
 import { polygonVertices, polygonRingOffsets, GAP } from './poly-sizing.js';
+import { fma, fms } from './fma.js';
 import { CYLINDER, STAR } from './shapeData.js';
 
 /** Compute vertices for an ellipse/circle (sides <= 2). */
@@ -26,12 +27,12 @@ export function ellipseVertices(w: number, h: number): Point[] {
  */
 export function cylinderVertices(w: number, h: number): Point[] {
   const x = w / 2, y = h / 2, yr = h / 11;
-  const r = (1 - 0.551784) * yr;
+  const y1 = fms(1 - 0.551784, yr, y);
   const yflip = (p: Point): Point => ({ x: p.x, y: -p.y });
   // v0..v6: top-right corner, top cap arc, top-left corner.
   const v: Point[] = [
-    { x, y: y - yr }, { x, y: y - r }, { x: 0.551784 * x, y },
-    { x: 0, y }, { x: -0.551784 * x, y }, { x: -x, y: y - r }, { x: -x, y: y - yr },
+    { x, y: y - yr }, { x, y: y1 }, { x: 0.551784 * x, y },
+    { x: 0, y }, { x: -0.551784 * x, y }, { x: -x, y: y1 }, { x: -x, y: y - yr },
   ];
   v.push(v[6]!, { x: -x, y: yr - y }); // v7=v6, v8 (left side down)
   v.push(v[8]!); // v9=v8
@@ -211,9 +212,9 @@ export function starVertices(w: number, h: number): Point[] {
   const v: Point[] = [];
   let theta = alpha;
   for (let i = 0; i < 10; i += 2) {
-    v.push({ x: r * Math.cos(theta), y: r * Math.sin(theta) - offset });
+    v.push({ x: r * Math.cos(theta), y: fma(r, Math.sin(theta), -offset) });
     theta += alpha2;
-    v.push({ x: r0 * Math.cos(theta), y: r0 * Math.sin(theta) - offset });
+    v.push({ x: r0 * Math.cos(theta), y: fma(r0, Math.sin(theta), -offset) });
     theta += alpha2;
   }
   return v;

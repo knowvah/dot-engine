@@ -112,6 +112,14 @@ describe('radialGradientOp angle branch', () => {
     const op90 = radialGradientOp(pts, fill, stop, 0, 90);
     expect(op90).not.toBe(op0);
   });
+
+  it('fuses r1 * cos(angle) with the centre', () => {
+    // gvrender_core_dot.c:xdot_gradient_fillcolor's c1.x on arm64: 172.91499...;
+    // a product rounded on its own gives 172.915, which prints as 172.92.
+    const [x0, x1] = [125.23905342370524, 203.98905342370523];
+    const box = [{ x: x0, y: 0 }, { x: x1, y: 0 }, { x: x1, y: 51.17 }, { x: x0, y: 51.17 }];
+    expect(radialGradientOp(box, fill, stop, 0, 45)).toContain('-(172.91 ');
+  });
 });
 
 describe('xdotFont non-positive size', () => {

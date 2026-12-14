@@ -1,0 +1,105 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/neatogen/adjust.c	chkBoundBox	101	10	min	f64	x_min = fmin(x_min, pp->origin.x + x);	layout/neato/adjust-info.ts:DEFAULT_VORO_MARGIN layout/neato/adjust-info.ts:chkBoundBox	minmax	layout/neato/adjust-info.ts:chkBoundBox	
+lib/neatogen/adjust.c	chkBoundBox	102	10	min	f64	y_min = fmin(y_min, pp->origin.y + y);	layout/neato/adjust-info.ts:DEFAULT_VORO_MARGIN layout/neato/adjust-info.ts:chkBoundBox	minmax	layout/neato/adjust-info.ts:chkBoundBox	
+lib/neatogen/adjust.c	chkBoundBox	103	10	max	f64	x_max = fmax(x_max, pp->corner.x + x);	layout/neato/adjust-info.ts:DEFAULT_VORO_MARGIN layout/neato/adjust-info.ts:chkBoundBox	minmax	layout/neato/adjust-info.ts:chkBoundBox	
+lib/neatogen/adjust.c	chkBoundBox	104	10	max	f64	y_max = fmax(y_max, pp->corner.y + y);	layout/neato/adjust-info.ts:DEFAULT_VORO_MARGIN layout/neato/adjust-info.ts:chkBoundBox	minmax	layout/neato/adjust-info.ts:chkBoundBox	
+lib/neatogen/adjust.c	geomUpdate	209	9	min	f64	xmin = fmin(xmin, st->sites[i]->coord.x);	layout/neato/adjust-info.ts:geomUpdate	minmax	layout/neato/adjust-info.ts:geomUpdate	
+lib/neatogen/adjust.c	geomUpdate	210	9	max	f64	xmax = fmax(xmax, st->sites[i]->coord.x);	layout/neato/adjust-info.ts:geomUpdate	minmax	layout/neato/adjust-info.ts:geomUpdate	
+lib/neatogen/adjust.c	rmEquality	255	18	fma	f64	(*jp)->coord.x += i * xdel;	layout/neato/adjust-info.ts:rmEquality	fused	layout/neato/adjust-info.ts:spreadToRight	
+lib/neatogen/adjust.c	areaOf	314	35	fma	f64	return fabs(a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y)) / 2;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/adjust.c	areaOf	314	55	fma	f64	return fabs(a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y)) / 2;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/adjust.c	newpos	343	5	fma	f64	cx += area * x;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/adjust.c	newpos	344	5	fma	f64	cy += area * y;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/adjust.c	getSizes	521	37	fma	f64	sizes[i * Ndim] = ND_width(n) * .5 + pad.x;	layout/sfdp/init.ts:assertEdgeLabelSchemeSupported layout/sfdp/init.ts:getSizes	exact	layout/sfdp/init.ts:getSizes	times 0.5
+lib/neatogen/adjust.c	getSizes	522	42	fma	f64	sizes[i * Ndim + 1] = ND_height(n) * .5 + pad.y;	layout/sfdp/init.ts:assertEdgeLabelSchemeSupported layout/sfdp/init.ts:getSizes	exact	layout/sfdp/init.ts:getSizes	times 0.5
+lib/neatogen/adjust.c	normalize	758	32	fma	f64	ND_pos(v)[0] = p.x * cosv - p.y * sinv + orig.x;	layout/fdp/normalize.ts:normalizeG	fused	layout/fdp/normalize.ts:rotateAll	#213
+lib/neatogen/adjust.c	normalize	759	32	fma	f64	ND_pos(v)[1] = p.x * sinv + p.y * cosv + orig.y;	layout/fdp/normalize.ts:normalizeG	fused	layout/fdp/normalize.ts:rotateAll	#213
+lib/neatogen/adjust.c	parseFactor	1023	11	min	f64	pp->x = fmin(dflt, x / sepfact);	layout/neato/sep-factor.ts:parseFactor	minmax	layout/neato/sep-factor.ts:parseAddFactor	
+lib/neatogen/adjust.c	parseFactor	1024	11	min	f64	pp->y = fmin(dflt, y / sepfact);	layout/neato/sep-factor.ts:parseFactor	minmax	layout/neato/sep-factor.ts:parseAddFactor	
+lib/neatogen/adjust.c	parseFactor	1027	11	max	f64	pp->x = fmax(dflt, x / sepfact);	layout/neato/sep-factor.ts:parseFactor	minmax	layout/neato/sep-factor.ts:parseAddFactor	
+lib/neatogen/adjust.c	parseFactor	1028	11	max	f64	pp->y = fmax(dflt, y / sepfact);	layout/neato/sep-factor.ts:parseFactor	minmax	layout/neato/sep-factor.ts:parseAddFactor	
+lib/neatogen/constraint.c	initItem	483	13	fma	f64	int x = POINTS(SCALE * ND_pos(n)[0]);	layout/neato/constraint-adjust.ts:initItem	fused	layout/neato/constraint-adjust.ts:points	
+lib/neatogen/constraint.c	initItem	484	13	fma	f64	int y = POINTS(SCALE * ND_pos(n)[1]);	layout/neato/constraint-adjust.ts:initItem	fused	layout/neato/constraint-adjust.ts:points	
+lib/neatogen/constraint.c	initItem	489	20	fma	f64	w2 = d2i(SCALE * (POINTS(ND_width(n) / 2.0) + margin.x));	layout/neato/constraint-adjust.ts:initItem	fused	layout/neato/constraint-adjust.ts:points	
+lib/neatogen/constraint.c	initItem	490	20	fma	f64	h2 = d2i(SCALE * (POINTS(ND_height(n) / 2.0) + margin.y));	layout/neato/constraint-adjust.ts:initItem	fused	layout/neato/constraint-adjust.ts:points	
+lib/neatogen/constraint.c	initItem	493	7	fma	f64	w2 = POINTS(margin.x * SCALE2 * ND_width(n));	layout/neato/constraint-adjust.ts:initItem	fused	layout/neato/constraint-adjust.ts:points	
+lib/neatogen/constraint.c	initItem	494	7	fma	f64	h2 = POINTS(margin.y * SCALE2 * ND_height(n));	layout/neato/constraint-adjust.ts:initItem	fused	layout/neato/constraint-adjust.ts:points	
+lib/neatogen/constraint.c	computeScaleXY	714	14	max	f64	barr[k].y = fmax(aarr[k + 1].y, barr[k + 1].y);	layout/neato/sc-adjust.ts:computeScaleXY	minmax	layout/neato/sc-adjust.ts:computeScaleXY	
+lib/neatogen/constraint.c	computeScale	748	6	min	f64	v = fmin(p.x, p.y);	layout/neato/sc-adjust.ts:computeScale	minmax	layout/neato/sc-adjust.ts:computeScale	
+lib/neatogen/delaunay.c	UG_graph	618	49	fma	f64	dist_ij = (x_j - x_i) * (x_j - x_i) + (y_j - y_i) * (y_j - y_i);		no-port		sfdp smoothing=rng (call_tri2), which the port rejects
+lib/neatogen/delaunay.c	UG_graph	624	73	fma	f64	dist_ik = (x[neighbor_k] - x_i) * (x[neighbor_k] - x_i) +		no-port		sfdp smoothing=rng (call_tri2), which the port rejects
+lib/neatogen/delaunay.c	UG_graph	627	77	fma	f64	dist_jk = (x[neighbor_k] - x_j) * (x[neighbor_k] - x_j) +		no-port		sfdp smoothing=rng (call_tri2), which the port rejects
+lib/neatogen/edges.c	gvbisect	38	19	fma	f64	s1->coord.x * dx + s1->coord.y * dy + (dx * dx + dy * dy) * 0.5;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	gvbisect	38	38	fma	f64	s1->coord.x * dx + s1->coord.y * dy + (dx * dx + dy * dy) * 0.5;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	gvbisect	38	49	fma	f64	s1->coord.x * dx + s1->coord.y * dy + (dx * dx + dy * dy) * 0.5;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	83	13	fma	f64	x1 = e->c - e->b * y1;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	87	16	fma	f64	x1 = e->c - e->b * y1;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	98	13	fma	f64	x2 = e->c - e->b * y2;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	102	16	fma	f64	x2 = e->c - e->b * y2;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	132	13	fma	f64	y1 = e->c - e->a * x1;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	136	16	fma	f64	y1 = e->c - e->a * x1;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	147	13	fma	f64	y2 = e->c - e->a * x2;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/edges.c	clip_line	151	16	fma	f64	y2 = e->c - e->a * x2;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/geometry.c	dist_2	35	21	fma	f64	return (dx * dx + dy * dy);	common/spline-midpoint.ts:dist2	no-port		called only by adjust.c:newpos (Voronoi overlap removal)
+lib/neatogen/geometry.c	area_2	52	39	fma	f64	return ((a.y - b.y) * (c.x - b.x) - (c.y - b.y) * (a.x - b.x));	layout/neato/multispline-router.ts:area2 layout/neato/poly.ts:area2	fused	layout/neato/poly.ts:area2	
+lib/neatogen/geometry.c	intersection	66	20	fma	f64	a.x * (d.y - c.y) +	layout/neato/poly.ts:intersection	fused	layout/neato/poly.ts:intersection	
+lib/neatogen/geometry.c	intersection	67	20	fma	f64	b.x * (c.y - d.y) + d.x * (b.y - a.y) + c.x * (a.y - b.y);	layout/neato/poly.ts:intersection	fused	layout/neato/poly.ts:intersection	
+lib/neatogen/geometry.c	intersection	67	40	fma	f64	b.x * (c.y - d.y) + d.x * (b.y - a.y) + c.x * (a.y - b.y);	layout/neato/poly.ts:intersection	fused	layout/neato/poly.ts:intersection	
+lib/neatogen/geometry.c	intersection	74	28	fma	f64	s = (a.x * (d.y - c.y) + c.x * (a.y - d.y) + d.x * (c.y - a.y)	layout/neato/poly.ts:intersection	fused	layout/neato/poly.ts:intersection	
+lib/neatogen/geometry.c	intersection	74	48	fma	f64	s = (a.x * (d.y - c.y) + c.x * (a.y - d.y) + d.x * (c.y - a.y)	layout/neato/poly.ts:intersection	fused	layout/neato/poly.ts:intersection	
+lib/neatogen/geometry.c	intersection	76	29	fma	f64	t = -(a.x * (c.y - b.y) + b.x * (a.y - c.y) + c.x * (b.y - a.y)	layout/neato/poly.ts:intersection	fused	layout/neato/poly.ts:intersection	
+lib/neatogen/geometry.c	intersection	76	49	fma	f64	t = -(a.x * (c.y - b.y) + b.x * (a.y - c.y) + c.x * (b.y - a.y)	layout/neato/poly.ts:intersection	fused	layout/neato/poly.ts:intersection	
+lib/neatogen/geometry.c	intersection	79	16	fma	f64	p->x = a.x + s * (b.x - a.x);	layout/neato/poly.ts:intersection	no-port		the crossing point: polyOverlap reads only the return value
+lib/neatogen/geometry.c	intersection	80	16	fma	f64	p->y = a.y + s * (b.y - a.y);	layout/neato/poly.ts:intersection	no-port		the crossing point: polyOverlap reads only the return value
+lib/neatogen/hedges.c	hintersect	59	23	fma	f64	d = e1->a * e2->b - e1->b * e2->a;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/hedges.c	hintersect	63	27	fma	f64	xint = (e1->c * e2->b - e2->c * e1->b) / d;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/hedges.c	hintersect	64	27	fma	f64	yint = (e2->c * e1->a - e1->c * e2->a) / d;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/hedges.c	right_of	108	19	fma	f64	above = p->x + p->y * e->b > e->c;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/hedges.c	right_of	116	32	fma	f64	above = e->b * (dxp * dxp - dyp * dyp) <		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/hedges.c	right_of	117	38	fma	f64	dxs * dyp * (1.0 + 2.0 * dxp / dxs + e->b * e->b);		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/hedges.c	right_of	122	12	fma	f64	yl = e->c - e->a * p->x;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/hedges.c	right_of	126	28	fma	f64	above = t1 * t1 > t2 * t2 + t3 * t3;		no-port		Voronoi overlap removal (vAdjust), which the port rejects
+lib/neatogen/legal.c	sgnarea	67	15	fma	f64	t = c * f - d * e;	layout/neato/legal.ts:sgnarea	fused	layout/neato/legal.ts:sgnarea	
+lib/neatogen/legal.c	sgnarea	69	15	fma	f64	t = c * h - d * g;	layout/neato/legal.ts:sgnarea	fused	layout/neato/legal.ts:sgnarea	
+lib/neatogen/legal.c	intpoint	138	16	fma	f64	*y = me.y + SLOPE(ms, me) * (*x - me.x);	layout/neato/legal.ts:intpoint	fused	layout/neato/legal.ts:intpoint	
+lib/neatogen/legal.c	intpoint	141	16	fma	f64	*y = le.y + SLOPE(ls, le) * (*x - le.x);	layout/neato/legal.ts:intpoint	fused	layout/neato/legal.ts:intpoint	
+lib/neatogen/legal.c	intpoint	145	16	fma	f64	c1 = ms.y - m1 * ms.x;	layout/neato/legal.ts:intpoint	fused	layout/neato/legal.ts:intpoint	
+lib/neatogen/legal.c	intpoint	146	16	fma	f64	c2 = ls.y - m2 * ls.x;	layout/neato/legal.ts:intpoint	fused	layout/neato/legal.ts:intpoint	
+lib/neatogen/legal.c	intpoint	148	20	fma	f64	*y = (m1 * c2 - c1 * m2) / (m1 - m2);	layout/neato/legal.ts:intpoint	fused	layout/neato/legal.ts:intpoint	
+lib/neatogen/legal.c	Plegal_arrangement	379	16	min	f64	bb.LL.x = fmin(bb.LL.x,x);	layout/neato/legal.ts:legalArrangement	minmax	layout/neato/legal.ts:legalArrangement	
+lib/neatogen/legal.c	Plegal_arrangement	380	16	min	f64	bb.LL.y = fmin(bb.LL.y,y);	layout/neato/legal.ts:legalArrangement	minmax	layout/neato/legal.ts:legalArrangement	
+lib/neatogen/legal.c	Plegal_arrangement	381	16	max	f64	bb.UR.x = fmax(bb.UR.x,x);	layout/neato/legal.ts:legalArrangement	minmax	layout/neato/legal.ts:legalArrangement	
+lib/neatogen/legal.c	Plegal_arrangement	382	16	max	f64	bb.UR.y = fmax(bb.UR.y,y);	layout/neato/legal.ts:legalArrangement	minmax	layout/neato/legal.ts:legalArrangement	
+lib/neatogen/multispline.c	mkCtrlPts	315	15	fma	f64	w.x = v.x + 100 * cosTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:bisectorTarget	
+lib/neatogen/multispline.c	mkCtrlPts	316	15	fma	f64	w.y = v.y + 100 * sinTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:bisectorTarget	
+lib/neatogen/multispline.c	mkCtrlPts	321	16	fma	f64	w.x = v.x + 100 * cosTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:bisectorTarget	
+lib/neatogen/multispline.c	mkCtrlPts	322	16	fma	f64	w.y = v.y + 100 * sinTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:bisectorTarget	
+lib/neatogen/multispline.c	mkCtrlPts	327	12	fma	f64	w.x = v.x + 100 * cosTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:bisectorTarget	
+lib/neatogen/multispline.c	mkCtrlPts	328	12	fma	f64	w.y = v.y + 100 * sinTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:bisectorTarget	
+lib/neatogen/multispline.c	mkCtrlPts	336	9	fma	f64	d = DIST(q, v);	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:distFused	
+lib/neatogen/multispline.c	mkCtrlPts	343	20	fma	f64	ps[i].x = v.x + i * sep * cosTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:mkCtrlPts	
+lib/neatogen/multispline.c	mkCtrlPts	344	20	fma	f64	ps[i].y = v.y + i * sep * sinTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:mkCtrlPts	
+lib/neatogen/multispline.c	mkCtrlPts	348	31	fma	f64	ps[mult - i - 1].x = v.x + i * sep * cosTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:mkCtrlPts	
+lib/neatogen/multispline.c	mkCtrlPts	349	31	fma	f64	ps[mult - i - 1].y = v.y + i * sep * sinTheta;	layout/neato/multispline.ts:bisectorTarget layout/neato/multispline.ts:mkCtrlPts	already	layout/neato/multispline.ts:mkCtrlPts	
+lib/neatogen/multispline.c	bbox	422	16	min	f64	bb.LL.x = fmin(bb.LL.x, p.x);	layout/neato/poly.ts:bbox	minmax	layout/neato/multispline-router.ts:mkRouter	
+lib/neatogen/multispline.c	bbox	423	16	max	f64	bb.UR.x = fmax(bb.UR.x, p.x);	layout/neato/poly.ts:bbox	minmax	layout/neato/multispline-router.ts:mkRouter	
+lib/neatogen/multispline.c	bbox	424	16	min	f64	bb.LL.y = fmin(bb.LL.y, p.y);	layout/neato/poly.ts:bbox	minmax	layout/neato/multispline-router.ts:mkRouter	
+lib/neatogen/multispline.c	bbox	425	16	max	f64	bb.UR.y = fmax(bb.UR.y, p.y);	layout/neato/poly.ts:bbox	minmax	layout/neato/multispline-router.ts:mkRouter	
+lib/neatogen/multispline.c	addTriEdge	492	16	fma	f64	ep->dist = DIST(tp->ctr, hp->ctr);	layout/neato/multispline-router.ts:addTriEdge	already	layout/neato/multispline-router.ts:addTriEdge	
+lib/neatogen/neatosplines.c	recPt	94	20	fma	f64	p.x = x * m->x + c.x;		fused	layout/neato/splines.ts:rectObstacle	
+lib/neatogen/neatosplines.c	recPt	95	20	fma	f64	p.y = y * m->y + c.y;		fused	layout/neato/splines.ts:rectObstacle	
+lib/neatogen/neatosplines.c	ellipse_tangent_slope	275	58	fma	f64	const double m = -sign_y * (b * p.x) / (a * sqrt(a * a - p.x * p.x));	layout/neato/splines.ts:ellipseTangentSlope	already	layout/neato/splines.ts:ellipseTangentSlope	
+lib/neatogen/neatosplines.c	line_intersection	288	22	fma	f64	(l0.m * l0.p.x - l0.p.y - l1.m * l1.p.x + l1.p.y) / (l0.m - l1.m);		already	layout/neato/splines.ts:circumscribedCorner	
+lib/neatogen/neatosplines.c	line_intersection	288	31	fma	f64	(l0.m * l0.p.x - l0.p.y - l1.m * l1.p.x + l1.p.y) / (l0.m - l1.m);		already	layout/neato/splines.ts:circumscribedCorner	
+lib/neatogen/neatosplines.c	line_intersection	289	27	fma	f64	const double y = l0.p.y + l0.m * (x - l0.p.x);		already	layout/neato/splines.ts:circumscribedCorner	
+lib/neatogen/neatosplines.c	_neato_set_aspect	1062	18	min	f64	double scale = fmin(xf, yf);	layout/neato/init.ts:neatoSetAspect	minmax	layout/neato/set-aspect.ts:aspectFactors	
+lib/neatogen/poly.c	bbox	41	10	min	f64	x_min = fmin(x_min, verts->x);	layout/neato/poly.ts:bbox	minmax	layout/neato/poly.ts:bbox	
+lib/neatogen/poly.c	bbox	42	10	min	f64	y_min = fmin(y_min, verts->y);	layout/neato/poly.ts:bbox	minmax	layout/neato/poly.ts:bbox	
+lib/neatogen/poly.c	bbox	43	10	max	f64	x_max = fmax(x_max, verts->x);	layout/neato/poly.ts:bbox	minmax	layout/neato/poly.ts:bbox	
+lib/neatogen/poly.c	bbox	44	10	max	f64	y_max = fmax(y_max, verts->y);	layout/neato/poly.ts:bbox	minmax	layout/neato/poly.ts:bbox	
+lib/neatogen/poly.c	inPoly	366	32	fma	f64	x = (tp3[i].x * tp3[i1].y - tp3[i1].x * tp3[i].y)	layout/neato/poly.ts:straddleCrossing layout/neato/poly.ts:edgeCrossing	fused	layout/neato/poly.ts:straddleCrossing	
+lib/neatogen/poly.c	polyOverlap	428	17	fma	f64	return dx * dx + dy * dy <= d * d / 4.0;	layout/neato/poly.ts:polyOverlap	fused	layout/neato/poly.ts:polyOverlap	
+lib/vpsc/block.cpp	addVariable	82	8	fma	f64	wposn += v->weight * (v->desiredPosition - v->offset);		fused	vpsc/Block.ts:addVariable	
+lib/vpsc/block.cpp	desiredWeightedPosition	98	6	fma	f64	wp += (v->desiredPosition - v->offset) * v->weight;		vector	vpsc/Block.ts:desiredWeightedPosition	4 terms per round, main loop at 0x47900, tail fmadd at 0x47978
+lib/vpsc/block.cpp	merge	154	17	fma	f64	wposn+=b->wposn-dist*b->weight;		fused	vpsc/Block.ts:mergeInto	
+lib/vpsc/block.cpp	cost	414	5	fma	f64	c += v->weight * diff * diff;		vector	vpsc/Block.ts:cost	4 terms per round, main loop at 0x48df4, tail fmadd at 0x48ebc

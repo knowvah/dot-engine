@@ -7,6 +7,8 @@
  * @see lib/sfdpgen/sparse_solve.c
  */
 
+import { fma } from '../../common/fma.js';
+import { ALL_FUSED, unfusedTerms } from '../../common/square-sum.js';
 import type { SpMatrix } from './sparse-matrix.js';
 import { smMultiplyDense } from './sparse-matrix.js';
 
@@ -16,22 +18,32 @@ function vectorSubtractTo(n: number, x: number[], y: number[]): number[] {
   return y;
 }
 
-/** @see lib/sparse/general.c:vector_product */
-function vectorProduct(n: number, x: number[], y: number[]): number {
+/** Terms per unfused round where `z` and `q` have just been written. */
+const PRODUCT_LANES = 8;
+
+/**
+ * The oracle inlines this per call site: the loop runs either as plain `fmadd`
+ * (`ALL_FUSED`) or with `lanes` rounded products per round and an `fmadd` tail.
+ * @see lib/sparse/general.c:vector_product
+ */
+export function vectorProduct(n: number, x: number[], y: number[], lanes: number): number {
+  const main = unfusedTerms(n, lanes);
   let t = 0;
-  for (let i = 0; i < n; i++) t += x[i]! * y[i]!;
+  let i = 0;
+  for (; i < main; i++) t += x[i]! * y[i]!;
+  for (; i < n; i++) t = fma(x[i]!, y[i]!, t);
   return t;
 }
 
 /** y = x + beta*y. @see lib/sparse/general.c:vector_saxpy */
 function vectorSaxpy(n: number, x: number[], y: number[], beta: number): number[] {
-  for (let i = 0; i < n; i++) y[i] = x[i]! + beta * y[i]!;
+  for (let i = 0; i < n; i++) y[i] = fma(beta, y[i]!, x[i]!);
   return y;
 }
 
 /** x = x + beta*y. @see lib/sparse/general.c:vector_saxpy2 */
 function vectorSaxpy2(n: number, x: number[], y: number[], beta: number): number[] {
-  for (let i = 0; i < n; i++) x[i] = x[i]! + beta * y[i]!;
+  for (let i = 0; i < n; i++) x[i] = fma(beta, y[i]!, x[i]!);
   return x;
 }
 
@@ -67,12 +79,12 @@ function conjugateGradient(
   smMultiplyDense(A, x, r, 1);
   r = vectorSubtractTo(n, rhs, r);
 
-  const res0 = Math.sqrt(vectorProduct(n, r, r)) / n;
+  const res0 = Math.sqrt(vectorProduct(n, r, r, ALL_FUSED)) / n;
   let res = res0;
 
   while (iter++ < maxit && res > tol * res0) {
     for (let i = 0; i < n; i++) z[i] = r[i]! * precon[i]!;
-    rho = vectorProduct(n, r, z);
+    rho = vectorProduct(n, r, z, PRODUCT_LANES);
 
     if (iter > 1) {
       const beta = rho / rhoOld;
@@ -83,12 +95,12 @@ function conjugateGradient(
 
     smMultiplyDense(A, p, q, 1);
 
-    const alpha = rho / vectorProduct(n, p, q);
+    const alpha = rho / vectorProduct(n, p, q, PRODUCT_LANES);
 
     vectorSaxpy2(n, x, p, alpha);
     r = vectorSaxpy2(n, r, q, -alpha);
 
-    res = Math.sqrt(vectorProduct(n, r, r)) / n;
+    res = Math.sqrt(vectorProduct(n, r, r, ALL_FUSED)) / n;
     rhoOld = rho;
   }
   return res;

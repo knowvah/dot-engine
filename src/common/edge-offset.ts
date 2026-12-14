@@ -14,6 +14,8 @@
  */
 
 import type { Point } from '../model/geom.js';
+import { fma, fms } from './fma.js';
+import { libmHypot } from './libm-hypot.js';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -47,7 +49,7 @@ export function computeOffsetP(p: Point, q: Point, d: number): Point {
   const x = p.x - q.x;
   const y = p.y - q.y;
   // keep d finite as line length approaches 0
-  const scale = d / Math.sqrt(x * x + y * y + OFFSET_EPSILON);
+  const scale = d / Math.sqrt(fma(x, x, y * y) + OFFSET_EPSILON);
   return { x: y * scale, y: -x * scale };
 }
 
@@ -61,14 +63,14 @@ export function computeOffsetP(p: Point, q: Point, d: number): Point {
 export function computeOffsetQR(p: Point, q: Point, r: Point, s: Point, d: number): Point {
   const x = q.x - r.x;
   const y = q.y - r.y;
-  let len = Math.hypot(x, y);
+  let len = libmHypot(x, y);
   let cx = x;
   let cy = y;
   if (len < OFFSET_EPSILON) {
     // control points on top of each other — use slope between endpoints
     cx = p.x - s.x;
     cy = p.y - s.y;
-    len = Math.sqrt(cx * cx + cy * cy + OFFSET_EPSILON);
+    len = Math.sqrt(fma(cx, cx, cy * cy) + OFFSET_EPSILON);
   }
   const scale = d / len;
   return { x: cy * scale, y: -cx * scale };
@@ -117,13 +119,13 @@ export function buildOffsetLists(
     const mid = computeOffsetQR(pf0, pf1, pf2, pf3, PARALLEL_SEP);
     offlist[j + 1] = mid;
     offlist[j + 2] = mid;
-    tmplist[j]     = { x: pf0.x - numc2 * offlist[j]!.x,     y: pf0.y - numc2 * offlist[j]!.y };
-    tmplist[j + 1] = { x: pf1.x - numc2 * offlist[j + 1]!.x, y: pf1.y - numc2 * offlist[j + 1]!.y };
-    tmplist[j + 2] = { x: pf2.x - numc2 * offlist[j + 2]!.x, y: pf2.y - numc2 * offlist[j + 2]!.y };
+    tmplist[j]     = { x: fms(numc2, offlist[j]!.x, pf0.x),     y: fms(numc2, offlist[j]!.y, pf0.y) };
+    tmplist[j + 1] = { x: fms(numc2, offlist[j + 1]!.x, pf1.x), y: fms(numc2, offlist[j + 1]!.y, pf1.y) };
+    tmplist[j + 2] = { x: fms(numc2, offlist[j + 2]!.x, pf2.x), y: fms(numc2, offlist[j + 2]!.y, pf2.y) };
   }
   // last segment — no next pf1; use pf2→pf3 direction
   offlist[j] = computeOffsetP(pf2, pf3, PARALLEL_SEP);
-  tmplist[j] = { x: pf3.x - numc2 * offlist[j]!.x, y: pf3.y - numc2 * offlist[j]!.y };
+  tmplist[j] = { x: fms(numc2, offlist[j]!.x, pf3.x), y: fms(numc2, offlist[j]!.y, pf3.y) };
 
   return { offlist, tmplist };
 }

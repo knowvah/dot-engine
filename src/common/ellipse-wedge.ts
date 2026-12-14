@@ -4,16 +4,22 @@
 //
 // Returns a cubic-Bézier approximation of an elliptical wedge (an arc plus the
 // two line segments to the ellipse center), as an ordered list of control
-// points matching C's `Ppolyline_t.ps` / `pn`. Used by the ortho rounded-corner
-// edge emit, which slices out just the arc portion and draws it as a polyline.
+// points matching C's `Ppolyline_t.ps` / `pn`. Used by the wedged node fill, and
+// by the ortho rounded-corner edge emit, which slices out just the arc portion
+// and draws it as a polyline.
 //
 // Derived (via C) from Luc Maisonobe's Java EllipticalArc implementation.
+//
+// The oracle fuses every multiply-add of these expressions, so they are fma()
+// here.
 //
 // @see lib/common/ellipse.c:ellipticWedge / genEllipticPath / initEllipse
 
 import type { Point } from '../model/geom.js';
+import { fma, fms } from './fma.js';
 
-const TWOPI = 2 * Math.PI;
+/** @see lib/common/ellipse.c:TWOPI */
+export const TWOPI = 2 * Math.PI;
 
 interface Ellipse {
   cx: number; cy: number; // center
@@ -28,7 +34,7 @@ function initEllipse(
   let eta1 = Math.atan2(Math.sin(lambda1) / b, Math.cos(lambda1) / a);
   let eta2 = Math.atan2(Math.sin(lambda2) / b, Math.cos(lambda2) / a);
   // make sure we have eta1 <= eta2 <= eta1 + 2*PI
-  eta2 -= TWOPI * Math.floor((eta2 - eta1) / TWOPI);
+  eta2 = fms(TWOPI, Math.floor((eta2 - eta1) / TWOPI), eta2);
   // the preceding correction fails if we have exactly eta2 - eta1 = 2*PI;
   // it reduces the interval to zero length
   if (lambda2 - lambda1 > Math.PI && eta2 - eta1 < Math.PI) {
@@ -65,7 +71,18 @@ const safety3 = [0.001, 4.98, 0.207, 0.0067];
 /** Rational function: quadratic numerator over linear denominator.
  *  @see lib/common/ellipse.c:RationalFunction */
 function rationalFunction(x: number, c: readonly number[]): number {
-  return (x * (x * c[0] + c[1]) + c[2]) / (x + c[3]);
+  return fma(x, fma(x, c[0], c[1]), c[2]) / (x + c[3]);
+}
+
+/** The cosines of 2, 4 and 6 times the arc's middle angle. */
+interface Harmonics { cos2: number; cos4: number; cos6: number }
+
+/** R0 + cos2 * R1 + cos4 * R2 + cos6 * R3, each sum fused with its product.
+ *  @see lib/common/ellipse.c:estimateError (c0 and c1) */
+function errorSeries(x: number, h: Harmonics, c: readonly (readonly number[])[]): number {
+  return fma(h.cos6, rationalFunction(x, c[3]),
+    fma(h.cos4, rationalFunction(x, c[2]),
+      fma(h.cos2, rationalFunction(x, c[1]), rationalFunction(x, c[0]))));
 }
 
 /** Upper bound of the Bézier-vs-ellipse approximation error for a sub-arc.
@@ -74,21 +91,13 @@ function estimateError(ep: Ellipse, etaA: number, etaB: number): number {
   const eta = 0.5 * (etaA + etaB);
   const x = ep.b / ep.a;
   const dEta = etaB - etaA;
-  const cos2 = Math.cos(2 * eta);
-  const cos4 = Math.cos(4 * eta);
-  const cos6 = Math.cos(6 * eta);
+  const h = { cos2: Math.cos(2 * eta), cos4: Math.cos(4 * eta), cos6: Math.cos(6 * eta) };
   const coeffs = x < 0.25 ? coeffs3Low : coeffs3High;
 
-  const c0 = rationalFunction(x, coeffs[0][0]) +
-    cos2 * rationalFunction(x, coeffs[0][1]) +
-    cos4 * rationalFunction(x, coeffs[0][2]) +
-    cos6 * rationalFunction(x, coeffs[0][3]);
-  const c1 = rationalFunction(x, coeffs[1][0]) +
-    cos2 * rationalFunction(x, coeffs[1][1]) +
-    cos4 * rationalFunction(x, coeffs[1][2]) +
-    cos6 * rationalFunction(x, coeffs[1][3]);
+  const c0 = errorSeries(x, h, coeffs[0]);
+  const c1 = errorSeries(x, h, coeffs[1]);
 
-  return rationalFunction(x, safety3) * ep.a * Math.exp(c0 + c1 * dEta);
+  return rationalFunction(x, safety3) * ep.a * Math.exp(fma(c1, dEta, c0));
 }
 
 // Bézier path builder — moveTo/lineTo/curveTo/endPath append control points,
@@ -145,7 +154,7 @@ function genEllipticPath(ep: Ellipse): Point[] {
   lineTo(path, xB, yB);
 
   const t = Math.tan(0.5 * dEta);
-  const alpha = Math.sin(dEta) * (Math.sqrt(4 + 3 * t * t) - 1) / 3;
+  const alpha = Math.sin(dEta) * (Math.sqrt(fma(3 * t, t, 4)) - 1) / 3;
 
   for (let i = 0; i < n; ++i) {
     const xA = xB;
@@ -165,8 +174,8 @@ function genEllipticPath(ep: Ellipse): Point[] {
     xBDot = -aSinEtaB;
     yBDot = bCosEtaB;
 
-    curveTo(path, xA + alpha * xADot, yA + alpha * yADot,
-      xB - alpha * xBDot, yB - alpha * yBDot, xB, yB);
+    curveTo(path, fma(alpha, xADot, xA), fma(alpha, yADot, yA),
+      fms(alpha, xBDot, xB), fms(alpha, yBDot, yB), xB, yB);
   }
 
   // endPath: lineTo back to the first point (the center)

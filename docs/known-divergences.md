@@ -118,7 +118,7 @@ to **narrow** A1 to "no active divergence on the reference platform," never to
 eliminate the cross-platform caveat; the results so far (below) hold to that
 ceiling: `circo`/`twopi`/`osage` have each surfaced and root-caused a handful of
 genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 99.9/97.3/69.0%
-within 0.5pt of native over the 942-item universe (graphviz 16.1.3), meaning
+within 0.5pt of native over the 942-item universe (graphviz 16.1.3, measured before #336), meaning
 the ported arithmetic (`fma.ts`, `arm-pow.ts`, matched PRNG) holds for most
 graphs — and every diverged id of the 942-item universe is individually
 attributed by injection (solver drift vs. port defect) rather than left as
@@ -166,6 +166,13 @@ three nominally equal x values out of PRISM's solve — C bends `Z->I`
 each side's dumped obstacle set reproduces each side's decision exactly, and
 injecting the oracle's pre-routing `ND_pos` into the port yields 0 diffs
 (`attribution-twopi.json`) — routing and emission are byte-faithful.
+
+**Native does not repeat these edges (2026-12-13, #336).** Native draws `Z->I` and
+`i->Z` in two or three ways from run to run, because GTS orders edges by allocation
+address. Since #336 the port has one edge wrong where it had two, measured against the
+drawing native makes most often; against a run that draws `Z->I` straight, the port is
+worse than before. The text above describes the state before #336. A ruling is asked in
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` is the radial/star **mirror** variant of the same pre-routing PRISM FP
 mechanism (accepted 2026-07-11): its 31 leaves are exactly cocircular, so the
@@ -932,6 +939,14 @@ constraint as the control-hull rounding noted in
 any more; the section is retained as historical documentation. Both known
 instances are **`conformant`**: `2620` (2026-07-11) and `2646` (2026-10-12).
 
+**Decided at every site (2026-12-13, #336).** The oracle's own compiler output lists
+every multiply-add that clang contracts. For each one in a C function the port has, a
+ledger (`plans/issue-336-fma-contraction/harness/ledger/`) states what the port does: it
+fuses it through `fma()` (`src/common/fma.ts`), leaves it plain because the product is
+exact, or leaves it unfused where the oracle's vector main loop does. Calls to
+`fmin`/`fmax` go through `src/common/libm-fminmax.ts`. `poly_init` was fused before
+#336. What follows is history.
+
 **Class.** clang arm64 compiles the oracle binary with `-ffp-contract=on`,
 fusing selected multiply-add sequences into single FMA instructions; the
 port runs on V8, which performs strict IEEE-754 rounding. On bit-identical
@@ -988,7 +1003,7 @@ running distance per-step (`sgraph.c:165`, mirrored by the port as
 for 4 routed edges (paths + their arrowheads); the remaining diffs are
 ±1-track renumbering knock-on from those 4 flips.
 
-**Why accepted (irreducibility proven by a controlled experiment).** A
+**Why it was accepted then (shown by a controlled experiment; history).** A
 standalone C harness varying only `-ffp-contract` reproduced both sides on
 the divergent hexagon vertex: `-ffp-contract=on` → `310.29250168188713`
 (matches the oracle), `-ffp-contract=off` → `310.29250168188707` (matches
@@ -998,9 +1013,8 @@ input-injection experiment (only variable: ortho input values) confirmed
 the amplifier: feeding the port's own `orthoEdges` C's exact
 `coord`/`xsize`/`ysize` collapses all 4 corridor divergences to 0 — the
 ortho code has no defect, it is just sensitive (as C's own maze-cost
-routing is) to a 1-2 ULP shift in its input. Matching would mean emulating
-clang's specific FMA contraction of one compiled expression tree in
-`poly_init` — chasing a compiled artifact, not porting source semantics.
+routing is) to a 1-2 ULP shift in its input.
+This was accepted as a compiled artifact at the time; the port fuses it now.
 Full diagnosis: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulated exception (not accepted): `triang.c:ccw`.** One contraction
@@ -1881,6 +1895,10 @@ Each item states what native does and what the port does.
   Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/1 (branch `fix/xdotbb-null-span`).
 - **neato on a subgraph.** Native exited 139 laying out either subgraph of the one graph tested, a plain
   subgraph and a cluster. The port returns output.
+- **`sep` or `esep` without a number.** For an empty value, blanks or a lone `+`,
+  `sscanf` returns EOF, which `parseFactor` (`lib/neatogen/adjust.c:1019`) takes for
+  success: native goes on with two uninitialised numbers. The port reads no margin from
+  the attribute, so the default margin applies.
 
 ### Part 11 outcomes
 

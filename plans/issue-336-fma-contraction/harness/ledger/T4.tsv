@@ -1,0 +1,57 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/common/arrows.c	inside	282	10	fma	f64	return DIST(p, inside_context->a.p[0]) <= inside_context->a.r[0];		already	common/splines-clip.ts:sphereCtx	
+lib/common/arrows.c	arrowEndClip	292	26	fma	f64	if (endp > startp && DIST(ps[endp], ps[endp + 3]) < elen) {	common/arrows.ts:arrowEndClip layout/dot/compound.ts:arrowEndClipIdx	already	common/splines-clip.ts:arrowEndClip	
+lib/common/arrows.c	arrowStartClip	320	26	fma	f64	if (endp > startp && DIST(ps[startp], ps[startp + 3]) < slen) {	common/arrows.ts:arrowStartClip layout/dot/compound.ts:arrowStartClipIdx	already	common/splines-clip.ts:arrowStartClip	
+lib/common/arrows.c	arrowOrthoClip	360	13	fma	f64	d = DIST(p, q);		already	common/splines-clip.ts:arrowOrthoClip	
+lib/common/arrows.c	arrowOrthoClip	396	13	fma	f64	d = DIST(p, q);		already	common/splines-clip.ts:arrowOrthoClip	
+lib/common/arrows.c	arrowOrthoClip	420	13	fma	f64	d = DIST(p, q);		already	common/splines-clip.ts:arrowOrthoClip	
+lib/common/arrows.c	miter_shape	467	26	fma	f64	const pointf P1 = {P.x - penwidth / 2.0 * sinAlpha,	common/arrows-geometry.ts:miterShape common/arrows-miter.ts:miterShapeImpl	fused	common/arrows-shapes-util.ts:miterShape	
+lib/common/arrows.c	miter_shape	468	26	fma	f64	P.y + penwidth / 2.0 * cosAlpha};	common/arrows-geometry.ts:miterShape common/arrows-miter.ts:miterShapeImpl	fused	common/arrows-shapes-util.ts:miterShape	
+lib/common/arrows.c	miter_shape	490	26	fma	f64	const pointf P2 = {P.x + penwidth / 2.0 * sinBetaMinusPi,	common/arrows-geometry.ts:miterShape common/arrows-miter.ts:miterShapeImpl	fused	common/arrows-shapes-util.ts:miterShape	
+lib/common/arrows.c	miter_shape	491	26	fma	f64	P.y - penwidth / 2.0 * cosBetaMinusPi};	common/arrows-geometry.ts:miterShape common/arrows-miter.ts:miterShapeImpl	fused	common/arrows-shapes-util.ts:miterShape	
+lib/common/arrows.c	miter_shape	509	27	fma	f64	const pointf P3 = {P1.x + l * cosAlpha,	common/arrows-geometry.ts:miterShape common/arrows-miter.ts:miterShapeImpl	fused	common/arrows-shapes-util.ts:miterShape	
+lib/common/arrows.c	miter_shape	510	27	fma	f64	P1.y + l * sinAlpha};	common/arrows-geometry.ts:miterShape common/arrows-miter.ts:miterShapeImpl	fused	common/arrows-shapes-util.ts:miterShape	
+lib/common/arrows.c	arrow_type_crow0	651	15	fma	f64	m.x = p.x + u.x * 0.5;	common/arrows-shapes-poly.ts:arrowTypeCrow0	exact	common/arrows-shapes-poly.ts:arrowTypeCrow0	times 0.5
+lib/common/arrows.c	arrow_type_crow0	652	15	fma	f64	m.y = p.y + u.y * 0.5;	common/arrows-shapes-poly.ts:arrowTypeCrow0	exact	common/arrows-shapes-poly.ts:arrowTypeCrow0	times 0.5
+lib/common/arrows.c	arrow_type_tee	818	15	fma	f64	m.x = p.x + u.x * 0.2;	common/arrows-shapes-poly.ts:genTee	fused	common/arrows-shapes-poly.ts:genTee	
+lib/common/arrows.c	arrow_type_tee	819	15	fma	f64	m.y = p.y + u.y * 0.2;	common/arrows-shapes-poly.ts:genTee	fused	common/arrows-shapes-poly.ts:genTee	
+lib/common/arrows.c	arrow_type_tee	820	15	fma	f64	n.x = p.x + u.x * 0.6;	common/arrows-shapes-poly.ts:genTee	fused	common/arrows-shapes-poly.ts:genTee	
+lib/common/arrows.c	arrow_type_tee	821	15	fma	f64	n.y = p.y + u.y * 0.6;	common/arrows-shapes-poly.ts:genTee	fused	common/arrows-shapes-poly.ts:genTee	
+lib/common/arrows.c	arrow_type_tee	824	62	fma	f64	const double polygon_extend_over_polyline = penwidth / 2 - 0.2 * length;	common/arrows-shapes-poly.ts:genTee	fused	common/arrows-shapes-poly.ts:genTee	
+lib/common/arrows.c	arrow_type_box	877	15	fma	f64	m.x = p.x + u.x * 0.8;	common/arrows-shapes-util.ts:backwardDelta common/arrows-shapes.ts:genBox	fused	common/arrows-shapes.ts:genBox	
+lib/common/arrows.c	arrow_type_box	878	15	fma	f64	m.y = p.y + u.y * 0.8;	common/arrows-shapes-util.ts:backwardDelta common/arrows-shapes.ts:genBox	fused	common/arrows-shapes.ts:genBox	
+lib/common/arrows.c	arrow_type_curve	1067	23	fma	f64	AF[1].x = p.x + 0.95 * v.x + w.x + w.x * 4.0 / 3.0;	common/arrows-shapes-poly.ts:cubicHalf common/arrows-shapes-poly.ts:curveControlPoints	already	common/arrows-shapes-poly.ts:curveControlPoints	
+lib/common/arrows.c	arrow_type_curve	1070	23	fma	f64	AF[2].x = p.x - 0.95 * v.x + w.x + w.x * 4.0 / 3.0;	common/arrows-shapes-poly.ts:cubicHalf common/arrows-shapes-poly.ts:curveControlPoints	already	common/arrows-shapes-poly.ts:curveControlPoints	
+lib/common/arrows.c	arrow_type_curve	1074	23	fma	f64	AF[1].x = p.x + 0.95 * v.x + w.x - w.x * 4.0 / 3.0;	common/arrows-shapes-poly.ts:cubicHalf common/arrows-shapes-poly.ts:curveControlPoints	already	common/arrows-shapes-poly.ts:curveControlPoints	
+lib/common/arrows.c	arrow_type_curve	1077	23	fma	f64	AF[2].x = p.x - 0.95 * v.x + w.x - w.x * 4.0 / 3.0;	common/arrows-shapes-poly.ts:cubicHalf common/arrows-shapes-poly.ts:curveControlPoints	already	common/arrows-shapes-poly.ts:curveControlPoints	
+lib/common/arrows.c	arrow_bb	1137	15	max	f64	bb.UR.x = fmax(ax, fmax(bx, fmax(cx, dx)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1137	24	max	f64	bb.UR.x = fmax(ax, fmax(bx, fmax(cx, dx)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1137	33	max	f64	bb.UR.x = fmax(ax, fmax(bx, fmax(cx, dx)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1138	15	max	f64	bb.UR.y = fmax(ay, fmax(by, fmax(cy, dy)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1138	24	max	f64	bb.UR.y = fmax(ay, fmax(by, fmax(cy, dy)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1138	33	max	f64	bb.UR.y = fmax(ay, fmax(by, fmax(cy, dy)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1139	15	min	f64	bb.LL.x = fmin(ax, fmin(bx, fmin(cx, dx)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1139	24	min	f64	bb.LL.x = fmin(ax, fmin(bx, fmin(cx, dx)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1139	33	min	f64	bb.LL.x = fmin(ax, fmin(bx, fmin(cx, dx)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1140	15	min	f64	bb.LL.y = fmin(ay, fmin(by, fmin(cy, dy)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1140	24	min	f64	bb.LL.y = fmin(ay, fmin(by, fmin(cy, dy)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_bb	1140	33	min	f64	bb.LL.y = fmin(ay, fmin(by, fmin(cy, dy)));	common/emit-bb.ts:arrowBb	minmax	common/emit-bb.ts:arrowBb	
+lib/common/arrows.c	arrow_length_tee	1243	71	fma	f64	const double polygon_extend_over_polyline_at_start = penwidth / 2 - (1 - 0.6) * nominal_length;	common/arrows-shapes-poly.ts:arrowLengthTee	fused	common/arrows-shapes-poly.ts:arrowLengthTee	
+lib/common/arrows.c	arrow_length_tee	1248	69	fma	f64	const double polygon_extend_over_polyline_at_end = penwidth / 2 - 0.2 * nominal_length;	common/arrows-shapes-poly.ts:arrowLengthTee	fused	common/arrows-shapes-poly.ts:arrowLengthTee	
+lib/common/arrows.c	arrow_length_box	1264	45	fma	f64	return lenfact * arrowsize * ARROW_LENGTH + penwidth / 2;	common/arrows-shapes.ts:arrowLengthBox	fused	common/arrows-shapes.ts:arrowLengthBox	
+lib/common/arrows.c	arrow_length_diamond	1305	26	fma	f64	return 2 * full_length - overlap;	common/arrows-shapes.ts:arrowLengthDiamond	exact	common/arrows-shapes.ts:arrowLengthDiamond	times 2
+lib/common/arrows.c	arrow_length_dot	1312	45	fma	f64	return lenfact * arrowsize * ARROW_LENGTH + penwidth;	common/arrows-shapes.ts:arrowLengthDot	fused	common/arrows-shapes.ts:arrowLengthDot	
+lib/common/arrows.c	arrow_length_curve	1319	45	fma	f64	return lenfact * arrowsize * ARROW_LENGTH + penwidth / 2;	common/arrows-shapes-poly.ts:arrowLengthCurve	fused	common/arrows-shapes-poly.ts:arrowLengthCurve	
+lib/common/geom.c	lineToBox	90	22	min	f64	double low = fmin(p.x, q.x);		no-port		only caller is utils.c:overlap_bezier, the interactive hit test of gvevent.c; the port has no event layer
+lib/common/geom.c	lineToBox	91	23	max	f64	double high = fmax(p.x, q.x);		no-port		only caller is utils.c:overlap_bezier, the interactive hit test of gvevent.c; the port has no event layer
+lib/common/geom.c	lineToBox	94	17	fma	f64	y = p.y + (b.LL.x - p.x)*m;		no-port		only caller is utils.c:overlap_bezier, the interactive hit test of gvevent.c; the port has no event layer
+lib/common/geom.c	lineToBox	100	11	fma	f64	y += (b.UR.x - b.LL.x)*m;		no-port		only caller is utils.c:overlap_bezier, the interactive hit test of gvevent.c; the port has no event layer
+lib/common/geom.c	lineToBox	106	15	min	f64	low = fmin(p.y, q.y);		no-port		only caller is utils.c:overlap_bezier, the interactive hit test of gvevent.c; the port has no event layer
+lib/common/geom.c	lineToBox	107	16	max	f64	high = fmax(p.y, q.y);		no-port		only caller is utils.c:overlap_bezier, the interactive hit test of gvevent.c; the port has no event layer
+lib/common/geom.c	ptToLine2	185	28	fma	f64	double a2 = (p.y-a.y)*dx - (p.x-a.x)*dy;	common/splines-geom.ts:ptToLine2	already	common/splines-geom.ts:ptToLine2	
+lib/common/geom.c	ptToLine2	188	22	fma	f64	return a2 / (dx*dx + dy*dy);	common/splines-geom.ts:ptToLine2	already	common/splines-geom.ts:ptToLine2	
+lib/common/geom.c	line_intersect	204	18	fma	f64	double lc = -dot(ln,c);	layout/neato/multispline.ts:raySegIntersect	already	layout/neato/multispline.ts:raySegIntersect	
+lib/common/geom.c	line_intersect	205	17	fma	f64	double dt = dot(ln,mv);	layout/neato/multispline.ts:raySegIntersect	already	layout/neato/multispline.ts:raySegIntersect	
+lib/common/geom.c	line_intersect	209	30	fma	f64	*p = sub_pointf(a,scale((dot(ln,a)+lc)/dt,mv));	layout/neato/multispline.ts:raySegIntersect	already	layout/neato/multispline.ts:raySegIntersect	
+lib/common/splines.c	clip_and_install	281	10	fma	f64	if (!APPROXEQPT(ps[start], ps[start + 3], MILLIPOINT))	api/geometry.ts:collectEdgePoints common/splines-clip.ts:clipAndInstall	fused	common/splines-geom.ts:approxEqPt	
+lib/common/splines.c	clip_and_install	284	10	fma	f64	if (!APPROXEQPT(ps[end], ps[end + 3], MILLIPOINT))	api/geometry.ts:collectEdgePoints common/splines-clip.ts:clipAndInstall	fused	common/splines-geom.ts:approxEqPt	

@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -126,7 +126,7 @@ vertailualustalla”, ei koskaan poistaa alustojen välistä varausta; tähänas
 tulokset (alla) pysyvät tuossa katossa: `circo`/`twopi`/`osage` ovat kukin
 tuoneet esiin ja juurisyyanalysoineet kourallisen aitoja A1/A9-tapauksia, ja
 `neato`/`fdp`/`sfdp` ovat nyt 99.9/97.3/69.0 %:ssa 0.5 pt:n sisällä natiivista
-942 kohteen joukossa (graphviz 16.1.3), mikä tarkoittaa, että porttattu aritmetiikka
+942 kohteen joukossa (graphviz 16.1.3, mitattu ennen #336:ta), mikä tarkoittaa, että porttattu aritmetiikka
 (`fma.ts`, `arm-pow.ts`, vastaava PRNG) pitää useimmilla graafeilla — ja
 jokainen 942 kohteen joukon poikkeava tunniste on yksitellen selitetty injektiolla
 (ratkaisijan ajelehtiminen vs. porttauksen vika) eikä jätetty luokittelemattomaksi
@@ -179,6 +179,14 @@ toistaminen offline-tilassa kummankin puolen tallennetulla estejoukolla
 toistaa kummankin puolen päätöksen täsmälleen, ja oraakkelin reititystä
 edeltävän `ND_pos`in injektointi porttaukseen tuottaa 0 eroa
 (`attribution-twopi.json`) — reititys ja emissio ovat tavutarkasti uskollisia.
+
+**Natiivi ei toista näitä kaaria (2026-12-13, #336).** Natiivi piirtää kaaret `Z->I` ja
+`i->Z` ajosta toiseen kahdella tai kolmella tavalla, koska GTS järjestää kaaret
+varausosoitteen mukaan. #336:sta lähtien porttauksessa on väärin yksi kaari kahden
+sijaan, kun vertailukohtana on natiivin yleisin piirros; ajoon, joka piirtää kaaren
+`Z->I` suorana, verrattuna porttaus on aiempaa huonompi. Yllä oleva teksti kuvaa
+tilannetta ennen #336:ta. Ratkaisua pyydetään kohdassa
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` on saman reititystä edeltävän PRISM-FP-mekanismin säteittäinen/tähtimäinen
 **peilivariantti** (hyväksytty 2026-07-11): sen 31 lehteä ovat täsmälleen
@@ -831,6 +839,16 @@ kohdassa `bbox-class-control-hull-vs-curve` mainittu ohjausverhon pyöristys. T�
 korpuksen tunnistetta; osio säilytetään historiallisena dokumentaationa. Molemmat
 tunnetut tapaukset ovat **`conformant`**: `2620` (2026-07-11) ja `2646` (2026-10-12).
 
+**Ratkaistu jokaisessa kohdassa (2026-12-13, #336).** Oraakkelin oman kääntäjän tuloste
+luettelee jokaisen kerto-yhteenlaskun, jonka clang supistaa. Jokaisesta niistä, joka on
+porttauksessa olevassa C-funktiossa, luettelo
+(`plans/issue-336-fma-contraction/harness/ledger/`) kertoo, mitä porttaus tekee: se
+yhdistää sen funktiolla `fma()` (`src/common/fma.ts`), jättää sen tavalliseksi, koska
+tulo on tarkka, tai jättää sen yhdistämättä siellä, missä oraakkelin vektoroitu
+pääsilmukka tekee niin. `fmin`/`fmax`-kutsut kulkevat tiedoston
+`src/common/libm-fminmax.ts` kautta. `poly_init` oli yhdistetty jo ennen #336:ta.
+Seuraava on historiaa.
+
 **Luokka.** clang arm64 kääntää oraakkelibinäärin asetuksella `-ffp-contract=on`,
 yhdistäen valitut kerto-yhteenlaskujonot yksittäisiksi FMA-käskyiksi;
 porttaus ajetaan V8:lla, joka suorittaa tiukan IEEE-754-pyöristyksen. Bitti bitiltä
@@ -887,7 +905,7 @@ juoksevan etäisyytensä askeleittain (`sgraph.c:165`, porttauksessa peilattu
 4 reititetylle kaarelle (polut + niiden nuolenkärjet); jäljelle jäävät erot
 ovat näistä 4 käännöksestä seuraavaa ±1-raidan uudelleennumerointia.
 
-**Miksi hyväksytty (palautumattomuus todistettu kontrolloidulla kokeella).** Erillinen
+**Miksi se tuolloin hyväksyttiin (osoitettu kontrolloidulla kokeella; historiaa).** Erillinen
 C-työkalu, joka vaihtoi vain `-ffp-contract`ia, toisti molemmat puolet
 poikkeavalla kuusikulmion kärjellä: `-ffp-contract=on` → `310.29250168188713`
 (täsmää oraakkeliin), `-ffp-contract=off` → `310.29250168188707` (täsmää
@@ -897,9 +915,8 @@ syötteeninjektiokoe (ainoa muuttuja: ortho-syötearvot) vahvisti
 vahvistimen: porttauksen omalle `orthoEdges`ille C:n täsmällisten
 `coord`/`xsize`/`ysize`n syöttäminen romahduttaa kaikki 4 käytäväeroa nollaan —
 ortho-koodissa ei ole vikaa, se on vain herkkä (kuten C:n oma labyrintti-
-kustannusreititys) 1–2 ULP:n siirtymälle syötteessään. Täsmäys tarkoittaisi
-clangin erityisen FMA-yhdistämisen emulointia yhdelle käännetylle lausekepuulle
-`poly_init`issa — käännetyn artefaktin jahtaamista, ei lähdesemantiikan porttaamista.
+kustannusreititys) 1–2 ULP:n siirtymälle syötteessään.
+Aikanaan tämä hyväksyttiin käännösartefaktina; nyt porttaus yhdistää senkin.
 Täysi diagnoosi: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emuloitu poikkeus (ei hyväksytty): `triang.c:ccw`.** Yksi yhdistämiskohta
@@ -1512,6 +1529,11 @@ Jokainen kohta kertoo, mitä natiivi tekee ja mitä portti tekee.
 - **fdp:n toiset asettelut samalle graafille vaihtelevat natiivissa kekoosoitteiden mukaan.** `deriveGraph` ja `genPorts` vertaavat solmuosoittimia (`lib/fdpgen/layout.c:466,501,637`). 12 natiivin ajon aikana kummallakin `graphs-fdp`:n renderöinti 2 muodossa `plain` jakautuu 2 luokkaan (1 ja 11 ajoa) ja `1581` muodossa `dot` 2 luokkaan (8 ja 4 ajoa); portti on tavutasolla sama kuin `plain`-muodon 1 ajon luokka ja 5e-13:n sisällä `dot`-muodon 4 ajon luokasta. Natiivi, joka on käännetty näillä kolmella vertailulla `ND_id`:llä, toistuu 8 kertaa 8:sta ja on `plain`-muodossa tavutasolla sama kuin portti. Vain portin valinta: natiivi `attach_attrs` päättyy `undoClusterEdges`:iin (`lib/common/output.c:403-404`). Portin `json`- ja `json0`-kirjoittajat kumoavat välityssolmut ennen kirjoittamista, kuten C; sen `dot`- ja `xdot`-kirjoittajat lukevat `__0:`-välityssolmut, joten niillä kumoaminen tapahtuu seuraavalla asettelulla, ei renderöinnissä.
 - **`T`-operaatio graafin `_draw_`- tai `_background`-attribuutissa.** Natiivi kaatuu segmenttivirheeseen (poistumiskoodi 139): `op->span` on NULL muualla kuin neato `-n`:ssä (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Portti ei piirrä sille tekstiä.
 - **neato aligraafilla.** Natiivi poistui koodilla 139 asetellessaan kumpaakin aligraafia yhdessä testatussa graafissa, tavallista aligraafia ja klusteria. Portti palauttaa tulosteen.
+- **`sep` tai `esep` ilman lukua.** Tyhjällä arvolla, välilyönneillä tai pelkällä
+  `+`-merkillä `sscanf` palauttaa EOF:n, jota `parseFactor`
+  (`lib/neatogen/adjust.c:1019`) pitää onnistumisena: natiivi jatkaa kahdella
+  alustamattomalla luvulla. Porttaus ei lue attribuutista marginaalia, joten
+  oletusmarginaali on voimassa.
 
 ### Osan 11 tulokset
 

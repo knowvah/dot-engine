@@ -3,8 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   constrainedMajorizationNewWithGaps,
   fmaf,
-  fmaxf,
-  fminf,
   initConstrainedMajorization,
   unpackMatrix,
 } from './quad-prog-solve.js';
@@ -332,14 +330,3 @@ function fmafReference(a: number, b: number, c: number): number {
   }
   return fr(REF_BITS.getFloat64(0));
 }
-
-describe('fminf / fmaxf NaN handling', () => {
-  it('returns the non-NaN operand, as C fminf/fmaxf do', () => {
-    expect(fminf(NaN, 2)).toBe(2);
-    expect(fminf(2, NaN)).toBe(2);
-    expect(fminf(1, 2)).toBe(1);
-    expect(fmaxf(NaN, 2)).toBe(2);
-    expect(fmaxf(2, NaN)).toBe(2);
-    expect(fmaxf(1, 2)).toBe(2);
-  });
-});

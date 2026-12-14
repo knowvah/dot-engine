@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ att **minska** A1 till ”ingen aktiv avvikelse på referensplattformen”, aldr
 eliminera förbehållet om olika plattformar; resultaten hittills (nedan) håller sig
 till det taket: `circo`/`twopi`/`osage` har var och en dragit fram och orsaksanalyserat ett
 fåtal verkliga A1/A9-fall, och `neato`/`fdp`/`sfdp` ligger nu på 99.9/97.3/69.0%
-inom 0.5pt från inbyggd över universumet på 942 poster (graphviz 16.1.3), vilket
+inom 0.5pt från inbyggd över universumet på 942 poster (graphviz 16.1.3, mätt före #336), vilket
 betyder att den portade aritmetiken (`fma.ts`, `arm-pow.ts`, matchad PRNG) håller
 för de flesta grafer — och varje avvikande id i universumet på 942 poster är
 individuellt tillskrivet genom injektion (lösardrift mot portfel) i stället för
@@ -162,6 +162,14 @@ tre nominellt lika x-värden ur PRISM:s lösning — C böjer `Z->I`
 varje sidas dumpade hinderuppsättning återger varje sidas beslut exakt, och
 att injicera oraklets `ND_pos` före dragningen i porteringen ger 0 skillnader
 (`attribution-twopi.json`) — dragning och emission är bytetrogna.
+
+**Det nativa programmet upprepar inte dessa kanter (2026-12-13, #336).** Det nativa
+programmet ritar `Z->I` och `i->Z` på två eller tre sätt från körning till körning,
+eftersom GTS ordnar kanter efter allokeringsadress. Sedan #336 har porteringen en
+felaktig kant där den hade två, mätt mot den ritning som det nativa programmet gör
+oftast; mot en körning som ritar `Z->I` rakt är porteringen sämre än tidigare. Texten
+ovan beskriver läget före #336. Ett avgörande efterfrågas i
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` är radial-/stjärnvarianten, **spegelbilden**, av samma flyttalsmekanism i PRISM före
 dragningen (godkänd 2026-07-11): dess 31 löv ligger exakt på en cirkel, så
@@ -838,6 +846,15 @@ som avrundningen av kontrollhöljet som noteras i
 klassen; avsnittet bevaras som historisk dokumentation. Båda kända fallen är
 **`conformant`**: `2620` (2026-07-11) och `2646` (2026-10-12).
 
+**Avgjort på varje ställe (2026-12-13, #336).** Oraklets egen kompilatorutdata räknar
+upp varje multiplikation-addition som clang drar samman. För var och en av dem i en
+C-funktion som porteringen har anger en förteckning
+(`plans/issue-336-fma-contraction/harness/ledger/`) vad porteringen gör: den slår ihop
+den via `fma()` (`src/common/fma.ts`), låter den vara vanlig eftersom produkten är
+exakt, eller låter den vara osammanslagen där oraklets vektoriserade huvudslinga gör
+det. Anrop till `fmin`/`fmax` går via `src/common/libm-fminmax.ts`. `poly_init` var
+sammanslagen redan före #336. Det som följer är historik.
+
 **Klass.** clang arm64 kompilerar orakelbinären med `-ffp-contract=on`,
 vilket slår ihop utvalda multiplicera-addera-sekvenser till enskilda FMA-instruktioner;
 porteringen körs på V8, som utför strikt IEEE-754-avrundning. På bitidentiska
@@ -893,7 +910,7 @@ löpande avstånd steg för steg (`sgraph.c:165`, speglat av porteringen som
 för 4 dragna kanter (banor + deras pilspetsar); de återstående skillnaderna är
 följdeffekter i form av omnumrering med ±1 spår från de 4 vändningarna.
 
-**Varför godkänd (oreducerbarhet bevisad med ett kontrollerat experiment).** En
+**Varför det då godkändes (visat med ett kontrollerat experiment; historik).** En
 fristående C-testrigg som varierade enbart `-ffp-contract` återgav båda sidor
 på det avvikande hexagonhörnet: `-ffp-contract=on` → `310.29250168188713`
 (matchar oraklet), `-ffp-contract=off` → `310.29250168188707` (matchar
@@ -903,9 +920,8 @@ experiment med indatainjektion (enda variabel: ortho-indatavärdena) bekräftade
 förstärkaren: att mata porteringens egen `orthoEdges` med C:s exakta
 `coord`/`xsize`/`ysize` kollapsar alla 4 korridoravvikelser till 0 — ortho-koden
 har ingen defekt, den är bara känslig (liksom C:s egen kostnadsbaserade labyrintdragning) för en
-förskjutning på 1–2 ULP i sin indata. Att matcha skulle innebära att emulera
-clangs specifika FMA-kontraktion av ett kompilerat uttrycksträd i
-`poly_init` — att jaga en kompilerad artefakt, inte att portera källsemantik.
+förskjutning på 1–2 ULP i sin indata.
+Då godkändes detta som en kompilerad artefakt; nu slår porteringen ihop även detta.
 Fullständig diagnos: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulerat undantag (inte godkänt): `triang.c:ccw`.** En kontraktionsplats
@@ -1546,6 +1562,10 @@ Varje punkt anger vad nativt gör och vad porten gör.
 - **fdp:s andra layouter på en graf varierar med heapadresser i nativt.** `deriveGraph` och `genPorts` jämför nodpekare (`lib/fdpgen/layout.c:466,501,637`). Över 12 nativa körningar vardera hamnar rendering 2 av `graphs-fdp` som `plain` i 2 klasser (1 och 11 körningar) och `1581` som `dot` i 2 klasser (8 och 4 körningar); porten är byte-lik med 1-körningsklassen för `plain` och inom 5e-13 från 4-körningsklassen för `dot`. Ett nativt bygge med de tre jämförelserna på `ND_id` upprepar sig 8 av 8 och är byte-likt porten på `plain`. Ett val bara i porten: nativa `attach_attrs` slutar med `undoClusterEdges` (`lib/common/output.c:403-404`). Portens `json`- och `json0`-skrivare ångrar proxyerna före skrivning, som C gör; `dot`- och `xdot`-skrivarna läser `__0:`-proxyerna, så för dem körs ångrandet vid nästa layout, inte vid rendering.
 - **En `T`-op i grafens `_draw_` eller `_background`.** Nativt segfaultar (exit 139): `op->span` är NULL utanför neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Porten ritar ingen text för den.
 - **neato på en delgraf.** Nativt avslutades med 139 vid layout av båda delgraferna i den enda testade grafen, en vanlig delgraf och ett kluster. Porten returnerar utdata.
+- **`sep` eller `esep` utan ett tal.** För ett tomt värde, blanksteg eller ett ensamt
+  `+` returnerar `sscanf` EOF, vilket `parseFactor` (`lib/neatogen/adjust.c:1019`) tar
+  för framgång: det nativa programmet fortsätter med två oinitierade tal. Porteringen
+  läser ingen marginal från attributet, så standardmarginalen gäller.
 
 ### Resultat från del 11
 

@@ -17,7 +17,7 @@ import type { Bezier, Box, Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { resolveRenderColor } from './color-resolve.js';
 import { edgeIsTapered } from './svg-tapered-edge.js';
-import { findStopColor, parseStyleFlags } from '../common/style-resolve.js';
+import { findStopColor, parseStyleFlags, styleName } from '../common/style-resolve.js';
 import { deviceClip } from '../gvc/emit-xdot.js';
 import { edgeHasDrawableContent } from './svg.js';
 import type { RendererPlugin } from '../gvc/context.js';
@@ -34,7 +34,7 @@ import { endArrowOps } from '../common/bezier-arrows.js';
 export * from './dot/xdot-ops.js';
 export * from './dot/attrs.js';
 import {
-  NON_LINE_STYLES, escBackslash, linearGradientOp,
+  XDOT_SKIPPED_STYLES, escBackslash, linearGradientOp,
   makeXbufs, radialGradientOp, trimFixed3, utf8Len, xdotFillColor, xdotFont,
   xdotNum, xdotPenColor, xdotPoint, xdotPoints, xdotStrOp,
 } from './dot/xdot-ops.js';
@@ -404,15 +404,11 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
       this.penwidth[st] = obj.penWidth;
       s += xdotStrOp('S ', 'setlinewidth(' + trimFixed3(obj.penWidth) + ')');
     }
-    // Named styles carried in obj.rawStyle (the parsed style tokens, e.g. an
-    // explicit `style="solid"`/`"dashed"`) emit an `S` op — but only the LINE
-    // styles. xdot_style filters filled/bold/setlinewidth; the polygon/fill
-    // styles (rounded/diagonals/striped/wedged/invis/radial/tapered) are
-    // consumed by the shape/fill code before gvrender_set_style, so native
-    // never emits them as `S` ops either. @see gvrender_core_dot.c:184
+    // Every token of the raw style but filled/bold/setlinewidth is an `S` op.
+    // @see gvrender_core_dot.c:184
     if (obj.rawStyle.length > 0) {
       for (const p of obj.rawStyle) {
-        if (NON_LINE_STYLES.has(p) || p.startsWith('setlinewidth')) continue;
+        if (XDOT_SKIPPED_STYLES.has(styleName(p))) continue;
         s += xdotStrOp('S ', p);
       }
     } else {

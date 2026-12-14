@@ -12,30 +12,22 @@ import type { RenderJob } from '../gvc/job.js';
 import type { RendererPlugin } from '../gvc/context.js';
 import { gvrenderTextspan, withLabelEmitState } from '../gvc/textspan-emit.js';
 import type { PolygonT, TextlabelT, GraphvizPolygonStyle, ShapeDesc } from './types.js';
-import { ShapeKind } from './types.js';
 import type { TextSpan } from './emit-types.js';
+import { fma } from './fma.js';
 import { STAR } from './shapeData.js';
 import type { PlacedHtml } from './htmltable-pos.js';
 import type { ObjState } from '../gvc/job.js';
 import { emitInNodeAnchor } from '../gvc/node-map-data.js';
-import { FillType } from '../gvc/context.js';
 import { emitHtmlLabel } from './htmltable-emit.js';
 import { transformPoint } from '../gvc/device.js';
 import { nodeAttr } from './poly-init.js';
-import { gvrenderSetStyle, checkStyleTokens } from '../gvc/gvrender-set-style.js';
-import type { ResolvedFill, PolyStyleFlags } from './style-resolve.js';
-import {
-  parseStyleFlags,
-  resolveNodeFillEx,
-  resolvePenColor,
-  resolvePenType,
-  resolvePenWidth,
-  styleTokens,
-} from './style-resolve.js';
+import { isPointNode } from './node-shape.js';
+import { applyNodeStyle, findFill, pointFillColor, resolveNodeStyle } from './node-style.js';
+import type { GVColor } from './color.js';
+import type { PolyStyleFlags } from './style-resolve.js';
 import { stripedBox, wedgedEllipse } from '../render/svg-multicolor.js';
-import { resolveFillColorName, resolveRenderColor, reportColorNames } from '../render/color-resolve.js';
+import { resolveRenderColor, reportColorNames } from '../render/color-resolve.js';
 import { htmlLabelColors } from './htmltable-emit-fill.js';
-import { svgNodeId } from '../render/svg-id.js';
 import { drawRoundCorners, mcircleHack, underlineDraw } from './poly-shapes.js';
 import { gvrenderUsershape } from '../gvc/render-usershape.js';
 
@@ -57,38 +49,31 @@ function isMulticolor(fillcolor: string): boolean {
 
 /**
  * Render one ellipse periphery ring for a node. poly_gencode hands
- * gvrender_ellipse the two ABSOLUTE corners AF = vertex + ND_coord; it passes
- * the renderer the centre mid_pointf(AF[0], AF[1]) and the corner AF[1], and
- * the renderer prints rx/ry as corner - centre. Computing the radii in that
- * order (not from the relative vertices) keeps C's rounding: at |coord| where
- * the double spacing exceeds the radius, coord ± r rounds back to coord and the
- * radius collapses to 0 (corpus 2784, y = 1.08e18).
- * @see lib/common/shapes.c:poly_gencode (AF[i] = P + ND_coord, gvrender_ellipse)
+ * gvrender_ellipse the two absolute corners AF; it passes the renderer the
+ * centre mid_pointf(AF[0], AF[1]) and the corner AF[1], and the renderer
+ * prints rx/ry as corner - centre. Computing the radii in that order (not from
+ * the relative vertices) keeps C's rounding: at |coord| where the double
+ * spacing exceeds the radius, coord ± r rounds back to coord and the radius
+ * collapses to 0 (corpus 2784, y = 1.08e18).
  * @see lib/gvc/gvrender.c:gvrender_ellipse (af[0] = mid_pointf, af[1] = pf[1])
  * @see plugin/core/gvrender_core_svg.c:svg_ellipse (rx = A[1].x - A[0].x)
  */
 export function renderEllipse(
-  ring: Point[],
-  coord: Point,
-  renderer: RendererPlugin,
-  job: RenderJob,
-  filled: boolean,
+  af: Point[], renderer: RendererPlugin, job: RenderJob, filled: boolean,
 ): void {
-  const af0 = { x: ring[0]!.x + coord.x, y: ring[0]!.y + coord.y };
-  const af1 = { x: ring[1]!.x + coord.x, y: ring[1]!.y + coord.y };
+  // sides <= 2, so renderPeripheries built exactly the two corners
+  const af0 = af[0]!;
+  const af1 = af[1]!;
   const mid = { x: (af0.x + af1.x) / 2.0, y: (af0.y + af1.y) / 2.0 };
-  const rx = af1.x - mid.x;
-  const ry = af1.y - mid.y;
   const center = transformPoint(mid, job);
-  renderer.ellipse(center, rx, ry, filled, job);
+  renderer.ellipse(center, af1.x - mid.x, af1.y - mid.y, filled, job);
 }
 
 /** Render one polygon periphery ring for a node. */
 export function renderPolygon(
-  ring: Point[], coord: Point, renderer: RendererPlugin, job: RenderJob, filled: boolean,
+  af: Point[], renderer: RendererPlugin, job: RenderJob, filled: boolean,
 ): void {
-  const pts = ring.map((v) => transformPoint({ x: v.x + coord.x, y: v.y + coord.y }, job));
-  renderer.polygon(pts, filled, job);
+  renderer.polygon(af.map((v) => transformPoint(v, job)), filled, job);
 }
 
 /** Bundled render context for periphery ring helpers. */
@@ -97,7 +82,9 @@ interface RingCtx {
   job: RenderJob;
   style: PolyStyleFlags;
   fillcolor: string;
-  nodeName: string; // agnameof(n): the `in node %s` AGPREV of a parseSegs rv > 1
+  node: Node; // the `in node %s` AGPREV of a parseSegs rv > 1; Mcircle_hack's size
+  coord: Point; // ND_coord, resolved
+  penColor: GVColor; // poly_gencode's `pencolor`: the node's, not the transparent one
   shape: number;
   diagonals: boolean;
   rounded: boolean;
@@ -110,44 +97,59 @@ interface RingCtx {
  * @see lib/common/shapes.c:poly_gencode :3026-3033
  */
 function renderEllipseRing(
-  ring: Point[], coord: Point, filled: boolean, j: number, ctx: RingCtx,
+  af: Point[], filled: boolean, j: number, ctx: RingCtx,
 ): void {
+  const { renderer, job } = ctx;
   if (ctx.style.wedged && j === 0 && isMulticolor(ctx.fillcolor)) {
-    const pf = ring.map(
-      (v) => transformPoint({ x: v.x + coord.x, y: v.y + coord.y }, ctx.job),
-    );
-    wedgedEllipse(ctx.job, pf, ctx.fillcolor, ctx.renderer, () => `in node ${ctx.nodeName}`);
-    renderEllipse(ring, coord, ctx.renderer, ctx.job, false); // boundary unfilled
+    wedgedEllipse(job, af, ctx.fillcolor, renderer, () => `in node ${ctx.node.name}`);
+    renderEllipse(af, renderer, job, false); // boundary unfilled
   } else {
-    renderEllipse(ring, coord, ctx.renderer, ctx.job, filled);
+    renderEllipse(af, renderer, job, filled);
   }
   // Mcircle: two chords after the ellipse. @see lib/common/shapes.c:3034
-  if (ctx.diagonals) mcircleHack(ring, coord, ctx);
+  if (ctx.diagonals) mcircleHack(ctx.node, ctx.coord, ctx);
 }
 
 /**
- * Striped j===0 ring: the multicolor box plus an unfilled boundary polygon.
+ * Striped ring: the multicolor box (innermost ring only) under an unfilled
+ * boundary polygon.
  * @see lib/common/shapes.c:poly_gencode :3037-3043
  */
-function renderStripedRing(ring: Point[], coord: Point, ctx: RingCtx): void {
-  const af = ring.map((v) => transformPoint({ x: v.x + coord.x, y: v.y + coord.y }, ctx.job));
-  stripedBox(ctx.job, af, ctx.fillcolor, true, ctx.renderer, () => `in node ${ctx.nodeName}`);
-  renderPolygon(ring, coord, ctx.renderer, ctx.job, false); // boundary unfilled
+function renderStripedRing(af: Point[], j: number, ctx: RingCtx): void {
+  const { renderer, job } = ctx;
+  if (j === 0) stripedBox(job, af, ctx.fillcolor, true, renderer, () => `in node ${ctx.node.name}`);
+  renderPolygon(af, renderer, job, false);
 }
 
 function renderPolyRing(
-  ring: Point[], coord: Point, filled: boolean, j: number, ctx: RingCtx,
+  af: Point[], filled: boolean, j: number, ctx: RingCtx,
 ): void {
   // C dispatch order: striped, underline, SPECIAL_CORNERS, plain.
   // @see lib/common/shapes.c:poly_gencode :3037-3052
-  if (ctx.style.striped && j === 0) renderStripedRing(ring, coord, ctx);
-  else if (ctx.underline) underlineDraw(ring, coord, filled, ctx);
+  if (ctx.style.striped) renderStripedRing(af, j, ctx);
+  else if (ctx.underline) underlineDraw(af, filled, ctx, ctx.penColor);
   // STAR carries a custom vertex generator but draws as a PLAIN filled polygon
   // (C's p_star has option.shape=0 — no special-draw style), unlike CYLINDER and
   // the biological shapes. @see lib/common/shapes.c:p_star / poly_gencode
   else if ((ctx.shape !== 0 && ctx.shape !== STAR) || ctx.diagonals || ctx.rounded) {
-    drawRoundCorners(ring, coord, filled, ctx);
-  } else renderPolygon(ring, coord, ctx.renderer, ctx.job, filled);
+    drawRoundCorners(af, filled, ctx);
+  } else renderPolygon(af, ctx.renderer, ctx.job, filled);
+}
+
+/**
+ * `AF[i].x = P.x * xsize + ND_coord(n).x`: ring `j` of `verts` in graph coordinates.
+ * The scale and the node position meet in one C expression, which clang
+ * contracts into one fmadd per coordinate, so they are applied together here.
+ * @see lib/common/shapes.c:poly_gencode :3023, :3073
+ */
+function absoluteRing(verts: Point[], j: number, sides: number, frame: NodeFrame): Point[] {
+  const { scale, coord } = frame;
+  const af: Point[] = [];
+  for (let i = j * sides; i < (j + 1) * sides; i++) {
+    const v = verts[i]!;
+    af.push({ x: fma(v.x, scale.x, coord.x), y: fma(v.y, scale.y, coord.y) });
+  }
+  return af;
 }
 
 /**
@@ -158,19 +160,19 @@ function renderPolyRing(
  * @see lib/common/shapes.c:poly_gencode (peripheries draw loop, :3018-3056)
  */
 function renderPeripheries(
-  poly: PolygonT, coord: Point, filled: boolean, ctx: RingCtx,
+  poly: PolygonT, frame: NodeFrame, filled: boolean, ctx: RingCtx,
 ): void {
   const sides = poly.sides <= 2 ? 2 : poly.sides;
   const verts = poly.vertices!;
   for (let j = 0; j < poly.peripheries; j++) {
-    const ring = verts.slice(j * sides, (j + 1) * sides);
-    if (ring.length < sides) break;
+    if (verts.length < (j + 1) * sides) break;
+    const af = absoluteRing(verts, j, sides, frame);
     // C: filled applies to j===0 only; filled=0 for all later rings.
     const ringFilled = j === 0 ? filled : false;
     if (poly.sides <= 2) {
-      renderEllipseRing(ring, coord, ringFilled, j, ctx);
+      renderEllipseRing(af, ringFilled, j, ctx);
     } else {
-      renderPolyRing(ring, coord, ringFilled, j, ctx);
+      renderPolyRing(af, ringFilled, j, ctx);
     }
   }
 }
@@ -209,10 +211,10 @@ function usershapeName(n: Node): string | undefined {
 function renderUsershape(n: Node, d: NodeDrawCtx): void {
   const name = usershapeName(n);
   if (name === undefined) return;
-  const { poly, coord } = d;
+  const { poly } = d;
   const sides = poly.sides <= 2 ? 2 : poly.sides;
   // get coords of innermost periphery
-  const af = poly.vertices!.slice(0, sides).map((v) => ({ x: v.x + coord.x, y: v.y + coord.y }));
+  const af = absoluteRing(poly.vertices!, 0, sides, d);
   gvrenderUsershape(
     d.ringCtx.job, name, af, poly.peripheries === 0 && d.filled,
     nodeAttr(n, n.root, 'imagescale') ?? 'false',
@@ -282,132 +284,16 @@ function renderNodeLabel(
   }
 }
 
-// ---------------------------------------------------------------------------
-// Style resolution — populates job.obj from node attrs
-// ---------------------------------------------------------------------------
-
 /**
- * Copy gradient fields from a linear/radial ResolvedFill onto obj.
- * Extracted helper; keeps applyFillState within CCN/param limits.
- * @see lib/common/shapes.c:2985-2998 GRADIENT/RGRADIENT block
- */
-function applyGradientFields(
-  obj: ObjState,
-  fill: Extract<ResolvedFill, { kind: 'linear' | 'radial' }>,
-): void {
-  obj.fill = fill.kind === 'radial' ? FillType.Radial : FillType.Linear;
-  obj.fillColor = resolveRenderColor(fill.fillColor);
-  obj.stopColor = resolveRenderColor(fill.stopColor);
-  obj.gradientFrac = fill.frac;
-  obj.gradientAngle = fill.angle;
-}
-
-/** True when the node's bound shape is `shape=point`. @see types.h:SH_POINT */
-export function isPointNode(n: Node): boolean {
-  return (n.info.shape as ShapeDesc | undefined)?.kind === ShapeKind.SH_POINT;
-}
-
-/**
- * Default fill color for a point: fillcolor, else color, else "black".
- * @see lib/common/shapes.c:findFillDflt (point_gencode passes "black")
- */
-function findFillDflt(n: Node): string {
-  const fillcolor = nodeAttr(n, n.root, 'fillcolor');
-  if (fillcolor !== undefined && fillcolor !== '') return fillcolor;
-  const color = nodeAttr(n, n.root, 'color');
-  if (color !== undefined && color !== '') return color;
-  return 'black';
-}
-
-/**
- * Apply fill state to obj using the discriminated resolveNodeFillEx.
- * The gradient id prefix is obj.id, which renderNode resolved
- * (initObjMapData); a bare harness obj falls back to getObjId's text.
- * Returns true when the node should render as filled (truthy fill kind).
- * @see lib/common/shapes.c:2981-2999 GRADIENT/RGRADIENT/FILL/0 block
- * @see plugin/core/gvrender_core_svg.c:572 svg_gradstyle (id prefix from obj->id)
- */
-function applyFillState(obj: ObjState, n: Node, job: RenderJob): boolean {
-  obj.id ??= svgNodeId(n, job);
-  // point_gencode always fills, defaulting to black (AD-4).
-  if (isPointNode(n)) {
-    obj.fill = FillType.Solid;
-    // point_gencode: gvrender_set_fillcolor(job, color) cuts a list at ':'.
-    obj.fillColor = resolveFillColorName(findFillDflt(n));
-    return true;
-  }
-  const fillRes = resolveNodeFillEx({
-    style: nodeAttr(n, n.root, 'style'),
-    fillcolor: nodeAttr(n, n.root, 'fillcolor'),
-    color: nodeAttr(n, n.root, 'color'),
-    gradientangle: nodeAttr(n, n.root, 'gradientangle'),
-  });
-  if (fillRes.kind === 'none') { obj.fill = FillType.None; return false; }
-  if (fillRes.kind === 'solid') {
-    obj.fill = FillType.Solid;
-    // gvrender_set_fillcolor hands an empty name (":red") to colorxlate.
-    obj.fillColor = resolveFillColorName(fillRes.color);
-    return true;
-  }
-  applyGradientFields(obj, fillRes);
-  return true;
-}
-
-/** Apply pen state (color, type, width) to obj. @see lib/common/shapes.c:3007 */
-function applyPenState(obj: ObjState, styleAttr: string | undefined,
-  colorAttr: string | undefined, penwidthAttr: string | undefined): void {
-  const flags = parseStyleFlags(styleAttr);
-  obj.penColor = resolveRenderColor(resolvePenColor(colorAttr));
-  obj.pen = resolvePenType(flags);
-  obj.penWidth = resolvePenWidth(flags, penwidthAttr);
-  // Raw style tokens for xdot's `S` ops; SVG reads only obj.pen (xdot-only).
-  obj.rawStyle = styleTokens(styleAttr);
-}
-
-/**
- * Resolve and apply node style/fill/pen attrs to the given ObjState.
- * Returns true when the node should be rendered as filled.
- *
- * Gradient fills: Linear/Radial FillType + fillColor/stopColor/frac/angle set.
- * Shared with record_gencode (records resolve style identically in C).
- * @see lib/common/shapes.c:poly_gencode (~2981-3007)
- */
-export function applyNodeStyle(obj: ObjState, n: Node, job: RenderJob): boolean {
-  const styleAttr = nodeAttr(n, n.root, 'style');
-  const colorAttr = nodeAttr(n, n.root, 'color');
-  // stylenode: gvrender_set_style(job, checkStyle list), before any colour is
-  // resolved; point_gencode passes its own fixed list instead (never unknown).
-  // @see lib/common/shapes.c:536 stylenode · :3257 point_gencode
-  if (!isPointNode(n)) {
-    const shape = n.info.shape as ShapeDesc | undefined;
-    gvrenderSetStyle(checkStyleTokens(styleTokens(styleAttr), shape?.polygon ?? null));
-  }
-  // The node's `colorscheme` window is NOT opened here: C opens it once around
-  // the whole node emission (emit_begin_node..emit_end_node), which covers both
-  // this color block and the label textspans. Both callers of this function are
-  // codefns, so they already run inside that window. @see gvc/device.ts
-  const penwidth = nodeAttr(n, n.root, 'penwidth');
-  // record_gencode resolves the pen (penColor) before the fill; poly_gencode
-  // and point_gencode resolve the fill first. Only the order in which an
-  // unknown colour is reported differs. @see shapes.c:3890-3892 vs 2985-3004
-  if ((n.info.shape as ShapeDesc | undefined)?.kind === ShapeKind.SH_RECORD) {
-    applyPenState(obj, styleAttr, colorAttr, penwidth);
-    return applyFillState(obj, n, job);
-  }
-  const filled = applyFillState(obj, n, job);
-  applyPenState(obj, styleAttr, colorAttr, penwidth);
-  return filled;
-}
-
-/**
- * Compute effective poly for borderless-filled case; applies transparent pen.
+ * Compute effective poly for borderless-filled case; applies the pen C sets:
+ * poly_gencode's is transparent, point_gencode's is the fill colour.
  * C: if (peripheries==0 && filled && pfilled) { peripheries=1; pencolor=transparent }
- * @see lib/common/shapes.c:3012-3016
+ * @see lib/common/shapes.c:3012-3016 · :3291-3295 point_gencode
  */
-function prepareDrawPoly(poly: PolygonT, filled: boolean, obj: ObjState): PolygonT {
+function prepareDrawPoly(n: Node, poly: PolygonT, filled: boolean, obj: ObjState): PolygonT {
   if (poly.peripheries !== 0 || !filled) return poly;
   // gvrender_set_pencolor resolves (and may report) the name like any other.
-  obj.penColor = resolveRenderColor('transparent');
+  obj.penColor = isPointNode(n) ? pointFillColor(n) : resolveRenderColor('transparent');
   return { ...poly, peripheries: 1 };
 }
 
@@ -415,13 +301,21 @@ function prepareDrawPoly(poly: PolygonT, filled: boolean, obj: ObjState): Polygo
 // Public entry point
 // ---------------------------------------------------------------------------
 
-/** Resolved draw inputs for polyGencode — reduces CCN of the entry point. */
-interface NodeDrawCtx {
-  poly: PolygonT;
+/** Where poly_gencode puts a vertex: ND_coord, and the xsize/ysize scale. */
+interface NodeFrame {
   coord: Point;
+  scale: Readonly<Point>;
+}
+
+/** Resolved draw inputs for polyGencode — reduces CCN of the entry point. */
+interface NodeDrawCtx extends NodeFrame {
+  poly: PolygonT;
   filled: boolean;
   ringCtx: RingCtx;
 }
+
+/** C's xsize/ysize when the drawn size is the sized one. */
+const UNSCALED: Readonly<Point> = { x: 1, y: 1 };
 
 /**
  * C poly_gencode scales every vertex by xsize/ysize = (ND_lw+ND_rw) /
@@ -431,41 +325,39 @@ interface NodeDrawCtx {
  * in lw/rw/ht). On the normal path C's factor is EXACTLY 1.0 by construction
  * (gv_nodesize derives lw/rw from INCH2PS(ND_width)); the port's compressed
  * dataflow can land at 1±ULP where C is exactly 1, so identity-within-ULP is
- * treated as C's exact-1 case and left unscaled.
+ * treated as C's exact-1 case.
  */
-function vertexScale(n: Node, poly: PolygonT): PolygonT {
+function vertexScale(n: Node): Readonly<Point> {
   const info = n.info;
-  if (poly.vertices == null || info.width === undefined || info.height === undefined) {
-    return poly;
-  }
+  if (info.width === undefined || info.height === undefined) return UNSCALED;
   const xsize = (info.lw + info.rw) / (info.width * 72);
   const ysize = info.ht / (info.height * 72);
-  if (Math.abs(xsize - 1) < 1e-9 && Math.abs(ysize - 1) < 1e-9) return poly;
-  return {
-    ...poly,
-    vertices: poly.vertices.map((v) => ({ x: v.x * xsize, y: v.y * ysize })),
-  };
+  if (Math.abs(xsize - 1) < 1e-9 && Math.abs(ysize - 1) < 1e-9) return UNSCALED;
+  return { x: xsize, y: ysize };
 }
 
 /** Validate and resolve poly/style context for a node; returns null if skip. */
 function resolveNodeDrawCtx(job: RenderJob, n: Node): NodeDrawCtx | null {
-  const rawPoly = n.info.shape_info as PolygonT | undefined;
-  if (rawPoly === undefined || rawPoly.vertices === undefined) return null;
-  const poly = vertexScale(n, rawPoly);
+  const poly = n.info.shape_info as PolygonT | undefined;
+  if (poly === undefined || poly.vertices === undefined) return null;
   const coord = n.info.coord ?? { x: 0, y: 0 };
   const obj = job.obj;
-  const filled = obj !== null && applyNodeStyle(obj, n, job);
-  const drawPoly = obj !== null ? prepareDrawPoly(poly, filled, obj) : poly;
-  const styleFlags = parseStyleFlags(nodeAttr(n, n.root, 'style'));
+  const style = resolveNodeStyle(n);
+  const styleFlags = style.flags;
+  const filled = obj !== null && applyNodeStyle(obj, n, job, style);
+  const penColor = obj?.penColor ?? { type: 'none' }; // before prepareDrawPoly's
+  const drawPoly = obj !== null ? prepareDrawPoly(n, poly, filled, obj) : poly;
   const ringCtx: RingCtx = {
     renderer: job.renderer!,
     job,
     style: styleFlags,
-    fillcolor: nodeAttr(n, n.root, 'fillcolor') ?? '',
-    nodeName: n.name,
+    fillcolor: findFill(n),
+    node: n,
+    coord,
+    penColor,
     ...specialCornerFlags(drawPoly.option, styleFlags),
   };
-  return { poly: drawPoly, coord, filled, ringCtx };
+  return { poly: drawPoly, coord, scale: vertexScale(n), filled, ringCtx };
 }
 
 /**
@@ -499,7 +391,7 @@ export function polyGencode(rawJob: unknown, rawNode: unknown): void {
   // so an inner HTML cell's area precedes the node's; the label's cells write
   // their map rects on the label's own obj (allocObj), not on the node's.
   emitInNodeAnchor(renderer, job, () => {
-    renderPeripheries(ctx.poly, ctx.coord, ctx.filled, ctx.ringCtx);
+    renderPeripheries(ctx.poly, { coord: ctx.coord, scale: ctx.scale }, ctx.filled, ctx.ringCtx);
     // point_gencode has no usershape branch.
     if (!isPointNode(n)) renderUsershape(n, ctx);
     // point_gencode never emits a label (AD-3).

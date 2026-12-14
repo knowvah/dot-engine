@@ -17,6 +17,8 @@
  */
 
 import type { Point } from '../model/geom.js';
+import { fma } from './fma.js';
+import { libmHypot } from './libm-hypot.js';
 import type { ArrowDrawOp, ResolvedArrow } from './arrows-types.js';
 import {
   vsub, vadd, vscale, miterShape, axialProjection, backwardDelta,
@@ -111,7 +113,7 @@ function arrowTypeNormal0(p0: Point, u: Point, penwidth: number, flag: number): 
   let deltaBase: Point = { x: 0, y: 0 };
   let deltaTip: Point = { x: 0, y: 0 };
   if (u.x !== 0 || u.y !== 0) {
-    const hyp = Math.hypot(bp.P.x, bp.P.y);
+    const hyp = libmHypot(bp.P.x, bp.P.y);
     deltaTip = normalDeltaTip(bp, penwidth, flag);
     deltaBase = { x: (penwidth / 2.0) * (bp.P.x / hyp), y: (penwidth / 2.0) * (bp.P.y / hyp) };
   }
@@ -141,7 +143,7 @@ function genBox(p0: Point, u: Point, _arrowsize: number, penwidth: number, flag:
   const v: Point = { x: -u.y * BOX_ARROWWIDTH, y: u.x * BOX_ARROWWIDTH };
   const delta = backwardDelta(u, penwidth); // move backwards to not overlap node
   const p = vsub(p0, delta);
-  const m = vsub({ x: p0.x + u.x * 0.8, y: p0.y + u.y * 0.8 }, delta);
+  const m = vsub({ x: fma(u.x, 0.8, p0.x), y: fma(u.y, 0.8, p0.y) }, delta);
   const q = vsub({ x: p0.x + u.x, y: p0.y + u.y }, delta);
 
   const a: Point[] = [
@@ -215,7 +217,7 @@ function genDiamond(p: Point, u: Point, _arrowsize: number, penwidth: number, fl
 
 /** @see lib/common/arrows.c:arrow_type_dot */
 function genDot(p0: Point, u: Point, _arrowsize: number, penwidth: number, flag: number): GenResult {
-  const r = Math.hypot(u.x, u.y) / 2.0;
+  const r = libmHypot(u.x, u.y) / 2.0;
   const delta = backwardDelta(u, penwidth);
   const p = vsub(p0, delta);
   const center: Point = { x: p.x + u.x / 2.0, y: p.y + u.y / 2.0 };
@@ -251,11 +253,11 @@ function arrowLengthNormal(lenfact: number, arrowsize: number, penwidth: number,
 
 /** @see lib/common/arrows.c:arrow_length_box */
 const arrowLengthBox = (lenfact: number, arrowsize: number, penwidth: number): number =>
-  lenfact * arrowsize * ARROW_LENGTH + penwidth / 2;
+  fma(lenfact * arrowsize, ARROW_LENGTH, penwidth / 2);
 
 /** @see lib/common/arrows.c:arrow_length_dot */
 const arrowLengthDot = (lenfact: number, arrowsize: number, penwidth: number): number =>
-  lenfact * arrowsize * ARROW_LENGTH + penwidth;
+  fma(lenfact * arrowsize, ARROW_LENGTH, penwidth);
 
 /** @see lib/common/arrows.c:arrow_length_diamond */
 function arrowLengthDiamond(lenfact: number, arrowsize: number, penwidth: number, flag: number): number {

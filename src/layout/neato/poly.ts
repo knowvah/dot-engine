@@ -15,6 +15,9 @@
  * @see lib/neatogen/poly.h
  */
 
+import { fma } from '../../common/fma.js';
+import { libmHypot } from '../../common/libm-hypot.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import type { Node } from '../../model/node.js';
 import type { Box, Point } from '../../model/geom.js';
 import { ShapeKind } from '../../common/types.js';
@@ -70,10 +73,10 @@ function bbox(verts: Point[]): { origin: Point; corner: Point } {
   let yMax = yMin;
   for (let i = 1; i < verts.length; i++) {
     const v = verts[i]!;
-    xMin = Math.min(xMin, v.x);
-    yMin = Math.min(yMin, v.y);
-    xMax = Math.max(xMax, v.x);
-    yMax = Math.max(yMax, v.y);
+    xMin = fmin(xMin, v.x);
+    yMin = fmin(yMin, v.y);
+    xMax = fmax(xMax, v.x);
+    yMax = fmax(yMax, v.y);
   }
   return { origin: { x: xMin, y: yMin }, corner: { x: xMax, y: yMax } };
 }
@@ -206,7 +209,7 @@ function addPolyVerts(poly: PolygonT & { vertices: Point[] }, box: boolean, m: P
   }
   const verts: Point[] = [];
   for (let i = 0; i < poly.sides; i++) {
-    const h = Math.hypot(pv[i]!.x, pv[i]!.y);
+    const h = libmHypot(pv[i]!.x, pv[i]!.y);
     verts.push({
       x: ps2inch(pv[i]!.x * (1.0 + m.x / h)),
       y: ps2inch(pv[i]!.y * (1.0 + m.y / h)),
@@ -326,9 +329,12 @@ function pintersect(originp: Point, cornerp: Point, originq: Point, cornerq: Poi
   );
 }
 
+/** `a * b + c * d` as clang contracts it: the first product is fused. */
+const sumOfProducts = (a: number, b: number, c: number, d: number): number => fma(a, b, c * d);
+
 /** @see lib/neatogen/geometry.c:area_2 */
 function area2(a: Point, b: Point, c: Point): number {
-  return (a.y - b.y) * (c.x - b.x) - (c.y - b.y) * (a.x - b.x);
+  return sumOfProducts(a.y - b.y, c.x - b.x, -(c.y - b.y), a.x - b.x);
 }
 
 /** @see lib/neatogen/geometry.c:leftOf */
@@ -337,14 +343,15 @@ function leftOf(a: Point, b: Point, c: Point): boolean {
 }
 
 /**
- * Segment ab versus cd (parallel segments report false).
+ * Segment ab versus cd (parallel segments report false). Code review: ten fma calls
+ * in polyOverlap's O(sides^2) loop. Revisit if it shows up in a profile.
  * @see lib/neatogen/geometry.c:intersection
  */
 function intersection(a: Point, b: Point, c: Point, d: Point): boolean {
-  const denom = a.x * (d.y - c.y) + b.x * (c.y - d.y) + d.x * (b.y - a.y) + c.x * (a.y - b.y);
+  const denom = fma(c.x, a.y - b.y, fma(d.x, b.y - a.y, sumOfProducts(a.x, d.y - c.y, b.x, c.y - d.y)));
   if (denom === 0.0) return false;
-  const s = (a.x * (d.y - c.y) + c.x * (a.y - d.y) + d.x * (c.y - a.y)) / denom;
-  const t = -(a.x * (c.y - b.y) + b.x * (a.y - c.y) + c.x * (b.y - a.y)) / denom;
+  const s = fma(d.x, c.y - a.y, sumOfProducts(a.x, d.y - c.y, c.x, a.y - d.y)) / denom;
+  const t = -fma(c.x, b.y - a.y, sumOfProducts(a.x, c.y - b.y, b.x, a.y - c.y)) / denom;
   return 0.0 <= s && s <= 1.0 && 0.0 <= t && t <= 1.0;
 }
 
@@ -415,7 +422,7 @@ const ON_BOUNDARY = -1;
  * @see lib/neatogen/poly.c:inPoly
  */
 function straddleCrossing(t: Point, t1: Point): number {
-  const x = (t.x * t1.y - t1.x * t.y) / (t1.y - t.y);
+  const x = fma(t.x, t1.y, -(t1.x * t.y)) / (t1.y - t.y);
   if (x === 0) return ON_BOUNDARY;
   if (x <= 0) return 0;
   return t.y === 0 || t1.y === 0 ? 0.5 : 1.0;
@@ -481,7 +488,7 @@ export function polyOverlap(p: Point, pp: Poly, q: Point, qp: Poly): boolean {
     const d = pp.corner.x - pp.origin.x + qp.corner.x - qp.origin.x;
     const dx = p.x - q.x;
     const dy = p.y - q.y;
-    return dx * dx + dy * dy <= (d * d) / 4.0;
+    return fma(dx, dx, dy * dy) <= (d * d) / 4.0;
   }
 
   const tp1 = transCopy(pp.verts, p);

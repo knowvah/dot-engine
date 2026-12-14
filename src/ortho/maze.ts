@@ -8,6 +8,7 @@
  * @see lib/ortho/maze.h
  */
 
+import { fmax, fmin } from "../common/libm-fminmax.js";
 import type {
   OrthoBox, OrthoGraph, OrthoNode,
   Cell, SNode, SEdge, SGraph, Maze,
@@ -62,7 +63,7 @@ export function updateWts(g: SGraph, cp: Cell, ep: SEdge): void {
   const bend = isBend(g, ep);
   const hsz = chanSz(cp.bb.UR.y - cp.bb.LL.y);
   const vsz = chanSz(cp.bb.UR.x - cp.bb.LL.x);
-  const minsz = Math.min(hsz, vsz);
+  const minsz = fmin(hsz, vsz);
   let i = 0;
   for (; i < cp.nedges; i++) {
     const e = cp.edges[i];
@@ -263,8 +264,8 @@ function nodeBb(n: OrthoNode): OrthoBox {
   // C: w2 = fmax(1, ND_xsize(n)/2.0); bb = ND_coord ± (w2,h2) (maze.c:466-471).
   // Use the caller-supplied coord/xsize/ysize when present — reconstructing
   // them from bb re-rounds and shifts cell boundaries by ULPs (see OrthoNode).
-  const w2 = Math.max(1, (n.xsize ?? (n.bb.UR.x - n.bb.LL.x)) / 2);
-  const h2 = Math.max(1, (n.ysize ?? (n.bb.UR.y - n.bb.LL.y)) / 2);
+  const w2 = fmax(1, (n.xsize ?? (n.bb.UR.x - n.bb.LL.x)) / 2);
+  const h2 = fmax(1, (n.ysize ?? (n.bb.UR.y - n.bb.LL.y)) / 2);
   const cx = n.coord ? n.coord.x : (n.bb.LL.x + n.bb.UR.x) / 2;
   const cy = n.coord ? n.coord.y : (n.bb.LL.y + n.bb.UR.y) / 2;
   return { LL: { x: cx - w2, y: cy - h2 }, UR: { x: cx + w2, y: cy + h2 } };
@@ -286,8 +287,8 @@ export function mkMaze(g: OrthoGraph): Maze | null {
   };
   for (const gc of gcells) {
     BB = {
-      LL: { x: Math.min(BB.LL.x, gc.bb.LL.x), y: Math.min(BB.LL.y, gc.bb.LL.y) },
-      UR: { x: Math.max(BB.UR.x, gc.bb.UR.x), y: Math.max(BB.UR.y, gc.bb.UR.y) },
+      LL: { x: fmin(BB.LL.x, gc.bb.LL.x), y: fmin(BB.LL.y, gc.bb.LL.y) },
+      UR: { x: fmax(BB.UR.x, gc.bb.UR.x), y: fmax(BB.UR.y, gc.bb.UR.y) },
     };
   }
   BB = {

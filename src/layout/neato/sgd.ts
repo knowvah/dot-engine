@@ -16,7 +16,8 @@ import { rkNewState, rkSeed, rkInterval } from '../../util/mt19937.js';
 import type { RkState } from '../../util/mt19937.js';
 import { drand48 } from '../../common/random.js';
 import { libmHypot } from '../../common/libm-hypot.js';
-import { lateDouble } from '../../common/nodeinit.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
+import { getDouble } from '../../common/scan-doubles.js';
 import { checkStart, parseStart, INIT_RANDOM, INIT_REGULAR } from './start.js';
 import { jitter3d, ndimOf } from './init-dim.js';
 import { agwarningf } from '../../common/agerr.js';
@@ -315,8 +316,8 @@ export function computeSchedule(
   let wMin = terms[0].w;
   let wMax = terms[0].w;
   for (let ij = 1; ij < terms.length; ij++) {
-    if (terms[ij].w < wMin) wMin = terms[ij].w;
-    if (terms[ij].w > wMax) wMax = terms[ij].w;
+    wMin = fmin(wMin, terms[ij].w);
+    wMax = fmax(wMax, terms[ij].w);
   }
   const etaMax = 1 / wMin;
   const etaMin = epsilon / wMax;
@@ -345,7 +346,7 @@ export function sgdIteration(
 ): void {
   for (let ij = 0; ij < terms.length; ij++) {
     const t = terms[ij];
-    const mu = Math.min(eta * t.w, 1);
+    const mu = fmin(eta * t.w, 1);
     const dx = pos[2 * t.i] - pos[2 * t.j];
     const dy = pos[2 * t.i + 1] - pos[2 * t.j + 1];
     const mag = libmHypot(dx, dy);
@@ -474,11 +475,11 @@ export function sgdLayout(g: Graph, model: number): void {
   const terms = sgdBuildTerms(graph);
   if (terms.length === 0) return;
 
-  // C: MaxIter = atoi(maxiter) else 30; Epsilon = late_double(epsilon, 1e-4)
-  // @see lib/neatogen/neatoinit.c:1283-1288
+  // C: MaxIter = atoi(maxiter) else 30 (neatoinit.c); Epsilon = .01, then
+  // getdouble(G, "epsilon", &Epsilon) (stuff.c:scan_graph_mode)
   const maxIterAttr = g.attrs.get('maxiter');
   const maxIter = maxIterAttr !== undefined ? parseInt(maxIterAttr, 10) || 0 : SGD_DFLT_ITERATIONS;
-  const epsilon = lateDouble(g.attrs.get('epsilon'), SGD_EPSILON, 0);
+  const epsilon = getDouble(g.attrs.get('epsilon'), SGD_EPSILON);
   const { etaMax, lambda } = computeSchedule(terms, maxIter, epsilon);
 
   initialPositions(g, n);

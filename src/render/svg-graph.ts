@@ -23,7 +23,7 @@ import { svgGraphClass, svgGraphId } from './svg-id.js';
 import { parseGradientSpec } from '../common/htmltable-emit-fill.js';
 import { findStopColor, parseStyleFlags } from '../common/style-resolve.js';
 import { croundNarrow32 } from '../common/arith.js';
-import { fmax } from '../common/emit-bb.js';
+import { fmax } from '../common/libm-fminmax.js';
 import { FontnameKind } from '../model/layoutParams.js';
 import {
   emitLinearGradient,

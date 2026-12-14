@@ -22,6 +22,9 @@
  */
 
 import { fma } from '../../common/fma.js';
+import { MAX } from '../../common/arith.js';
+import { fmax } from '../../common/libm-fminmax.js';
+import { squareDistance } from '../../common/square-sum.js';
 import { armPow } from '../../common/arm-pow.js';
 import { csrand, cdrand } from '../../common/crand.js';
 import {
@@ -155,22 +158,17 @@ export function onedOptimizerTrain(opt: OnedOptimizer, work: number): void {
 }
 
 // ---------------------------------------------------------------------------
-// Distances (fmadd accumulation per the reference binary)
+// Distances
 // ---------------------------------------------------------------------------
 
 /** @see lib/sparse/general.c:distance */
 export function distance(x: number[], dim: number, i: number, j: number): number {
-  let dist = 0;
-  for (let k = 0; k < dim; k++) {
-    const d = x[i * dim + k]! - x[j * dim + k]!;
-    dist = fma(d, d, dist);
-  }
-  return Math.sqrt(dist);
+  return Math.sqrt(squareDistance(x, i * dim, x, j * dim, dim));
 }
 
 /** @see lib/sparse/general.c:distance_cropped */
 export function distanceCropped(x: number[], dim: number, i: number, j: number): number {
-  return Math.max(distance(x, dim, i, j), MINDIST);
+  return fmax(distance(x, dim, i, j), MINDIST);
 }
 
 // ---------------------------------------------------------------------------
@@ -326,7 +324,7 @@ function repulsiveForceQT(
   acc.countsAvg += counts;
   acc.nsuperAvg += nsuper;
   for (let j = 0; j < nsuper; j++) {
-    const dist = Math.max(distances[j]!, MINDIST);
+    const dist = MAX(distances[j]!, MINDIST);
     for (let k = 0; k < dim; k++) {
       f[k]! += supernodeWgts[j]! * fp.KP * (x[i * dim + k]! - center[j * dim + k]!)
         / repulsivePow(dist, fp.p);
@@ -338,8 +336,8 @@ function repulsiveForceQT(
 function moveNode(
   x: number[], dim: number, i: number, f: number[], step: number,
 ): number {
-  let F = 0;
-  for (let k = 0; k < dim; k++) F = fma(f[k]!, f[k]!, F);
+  let F = f[0]! * f[0]!; // added to zero: no fma needed
+  for (let k = 1; k < dim; k++) F = fma(f[k]!, f[k]!, F);
   F = Math.sqrt(F);
   if (F > 0) for (let k = 0; k < dim; k++) f[k] = f[k]! / F;
   for (let k = 0; k < dim; k++) {

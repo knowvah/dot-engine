@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -115,7 +115,7 @@ trabajo es **acotar** A1 a «ninguna divergencia activa en la plataforma de refe
 nunca eliminar la salvedad entre plataformas; los resultados hasta ahora (más abajo) se
 mantienen dentro de ese techo: `circo`/`twopi`/`osage` han hecho aflorar y han
 causa-raizado cada uno un puñado de casos genuinos de A1/A9, y `neato`/`fdp`/`sfdp` están
-ahora en 99.9/97.3/69.0% dentro de 0.5pt del nativo sobre el universo de 942 elementos (graphviz 16.1.3), lo que significa que la aritmética portada (`fma.ts`, `arm-pow.ts`,
+ahora en 99.9/97.3/69.0% dentro de 0.5pt del nativo sobre el universo de 942 elementos (graphviz 16.1.3, medido antes de #336), lo que significa que la aritmética portada (`fma.ts`, `arm-pow.ts`,
 PRNG equivalente) se sostiene en la mayoría de los grafos, y cada id divergente de la
 universo de 942 elementos se atribuye individualmente por inyección (deriva del
 solucionador frente a defecto del port) en lugar de quedar como deriva sin triar. Véase la caracterización de
@@ -165,6 +165,14 @@ dobla `Z->I` (el vértice del eje del nodo `i` cae dentro de su intervalo), el p
 sobre el conjunto de obstáculos volcado de cada lado reproduce exactamente la decisión de
 cada uno, e inyectar en el port el `ND_pos` previo al enrutamiento del oráculo da 0
 diferencias (`attribution-twopi.json`): el enrutamiento y la emisión son fieles al byte.
+
+**El nativo no repite estas aristas (2026-12-13, #336).** El nativo dibuja `Z->I` e
+`i->Z` de dos o tres maneras según la ejecución, porque GTS ordena las aristas por
+dirección de memoria. Desde #336 el port tiene una arista mal donde tenía dos, medido
+contra el dibujo que el nativo produce más a menudo; contra una ejecución que dibuja
+`Z->I` recta, el port queda peor que antes. El texto anterior describe el estado previo
+a #336. Se pide una decisión en
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` es la variante **espejo** radial/estrella del mismo mecanismo de coma flotante de
 PRISM previo al enrutamiento (aceptada el 2026-07-11): sus 31 hojas son exactamente
@@ -835,6 +843,15 @@ que el redondeo del casco de control señalado en
 sección se conserva como documentación histórica. Las dos instancias conocidas son
 **`conformant`**: `2620` (2026-07-11) y `2646` (2026-10-12).
 
+**Decidido en cada sitio (2026-12-13, #336).** La salida del compilador del propio
+oráculo enumera cada multiplicación-suma que clang contrae. Para cada una en una función
+de C que el port tiene, un registro (`plans/issue-336-fma-contraction/harness/ledger/`)
+indica qué hace el port: la fusiona mediante `fma()` (`src/common/fma.ts`), la deja
+simple porque el producto es exacto, o la deja sin fusionar donde lo hace el bucle
+vectorial principal del oráculo. Las llamadas a `fmin`/`fmax` pasan por
+`src/common/libm-fminmax.ts`. `poly_init` ya se fusionaba antes de #336. Lo que sigue es
+historia.
+
 **Clase.** clang arm64 compila el binario del oráculo con `-ffp-contract=on`,
 fusionando ciertas secuencias de multiplicación-suma en instrucciones FMA únicas;
 el port se ejecuta en V8, que aplica el redondeo estricto de IEEE-754. Con entradas
@@ -890,7 +907,7 @@ distancia acumulada en cada paso (`sgraph.c:165`, reflejado en el port como
 en 4 aristas enrutadas (trazados + sus puntas de flecha); las diferencias restantes son
 renumeración de ±1 pista como efecto en cadena de esos 4 cambios.
 
-**Por qué se acepta (irreducibilidad demostrada con un experimento controlado).** Un
+**Por qué se aceptó entonces (mostrado con un experimento controlado; historia).** Un
 arnés de C independiente que variaba solo `-ffp-contract` reprodujo ambos lados en
 el vértice hexagonal divergente: `-ffp-contract=on` → `310.29250168188713`
 (coincide con el oráculo), `-ffp-contract=off` → `310.29250168188707` (coincide con
@@ -900,9 +917,8 @@ experimento de inyección de entrada (única variable: los valores de entrada de
 el amplificador: dar al propio `orthoEdges` del port los `coord`/`xsize`/`ysize` exactos de C
 reduce a 0 las 4 divergencias de corredor: el
 código de ortho no tiene ningún defecto, simplemente es sensible (como lo es el propio
-enrutamiento por coste de laberinto de C) a un desplazamiento de 1-2 ULP en su entrada. Igualarlo supondría emular
-la contracción FMA concreta de clang de un árbol de expresión compilado en
-`poly_init`: perseguir un artefacto compilado, no portar semántica del código fuente.
+enrutamiento por coste de laberinto de C) a un desplazamiento de 1-2 ULP en su entrada.
+En su momento se aceptó como un artefacto de compilación; ahora el port lo fusiona.
 Diagnóstico completo: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Excepción emulada (no aceptada): `triang.c:ccw`.** Un sitio de contracción
@@ -1512,6 +1528,10 @@ Cada elemento indica qué hace el nativo y qué hace el port.
 - **Los segundos diseños de fdp sobre un mismo grafo varían con las direcciones del heap en el nativo.** `deriveGraph` y `genPorts` comparan punteros de nodos (`lib/fdpgen/layout.c:466,501,637`). En 12 ejecuciones nativas cada uno, el renderizado 2 de `graphs-fdp` como `plain` cae en 2 clases (1 y 11 ejecuciones) y `1581` como `dot` en 2 clases (8 y 4 ejecuciones); el port es idéntico byte a byte a la clase de 1 ejecución de `plain` y queda a menos de 5e-13 de la clase de 4 ejecuciones de `dot`. Un nativo recompilado con esas tres comparaciones sobre `ND_id` se repite 8 de 8 y es idéntico byte a byte al port en `plain`. Una decisión solo del port: el `attach_attrs` nativo termina con `undoClusterEdges` (`lib/common/output.c:403-404`). Los escritores `json` y `json0` del port deshacen los proxies antes de escribir, como hace C; sus escritores `dot` y `xdot` leen los proxies `__0:`, así que para ellos el deshacer se ejecuta en el siguiente diseño, no al renderizar.
 - **Una operación `T` en el `_draw_` o el `_background` del grafo.** El nativo falla con segfault (salida 139): `op->span` es NULL fuera de neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). El port no dibuja texto para ella.
 - **neato sobre un subgrafo.** El nativo salió con 139 al diseñar ambos subgrafos del único grafo probado, un subgrafo simple y un clúster. El port devuelve una salida.
+- **`sep` o `esep` sin un número.** Con un valor vacío, espacios o un `+` solo, `sscanf`
+  devuelve EOF, que `parseFactor` (`lib/neatogen/adjust.c:1019`) toma por éxito: el
+  nativo sigue con dos números sin inicializar. El port no lee ningún margen del
+  atributo, así que se aplica el margen predeterminado.
 
 ### Resultados de la parte 11
 

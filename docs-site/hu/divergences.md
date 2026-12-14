@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ minden bemenetet a saját motorjával mér fel a `dot` helyett. A munka őszinte
 hogy az A1-et „nincs aktív eltérés a referenciaplatformon” szintre **szűkítsük**, és a
 platformok közötti fenntartást soha ne szüntessük meg; az eddigi eredmények (alább) tartják ezt a
 plafont: a `circo`/`twopi`/`osage` mindegyike felszínre hozott és gyökérokig elemzett néhány
-valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 942 elemes univerzumon (graphviz 16.1.3) 99.9/97.3/69.0%-ban
+valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 942 elemes univerzumon (graphviz 16.1.3, #336 előtt mérve) 99.9/97.3/69.0%-ban
 van 0.5 pt-on belül a natívtól, vagyis a portolt
 aritmetika (`fma.ts`, `arm-pow.ts`, összehangolt PRNG) a legtöbb gráfnál tartja magát — és
 a 942 elemes univerzum minden eltérő azonosítója egyenként injektálással van tulajdonítva (megoldó-
@@ -162,6 +162,14 @@ három névlegesen egyenlő x érték utolsó ULP-sorrendjén múlik — a C a `
 mindkét oldal kiírt akadályhalmazán pontosan reprodukálja mindkét oldal döntését,
 és az orákulum útvonalvezetés előtti `ND_pos` értékének a portolt változatba injektálása 0 eltérést ad
 (`attribution-twopi.json`) — az útvonalvezetés és a kibocsátás bájtra hű.
+
+**A natív program nem ismétli meg ezeket az éleket (2026-12-13, #336).** A natív program
+a `Z->I` és az `i->Z` élt futásról futásra kétféle vagy háromféle módon rajzolja, mert a
+GTS a foglalási cím szerint rendezi az éleket. #336 óta a portolt változatban kettő
+helyett egy él hibás, a natív program leggyakoribb rajzához mérve; egy olyan futáshoz
+képest, amely a `Z->I` élt egyenesen rajzolja, a portolt változat rosszabb, mint
+korábban. A fenti szöveg a #336 előtti állapotot írja le. Döntést itt kérünk:
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 Az `1855` ugyanazon útvonalvezetés előtti PRISM lebegőpontos mechanizmus sugaras/csillag
 **tükör** változata (2026-07-11-én elfogadva): 31 levele pontosan körön fekvő, így a
@@ -827,6 +835,15 @@ többé ebben az osztályban; a szakasz történeti dokumentációként maradt m
 Mindkét ismert eset **`conformant`**: a `2620` (2026-07-11) és a `2646`
 (2026-10-12).
 
+**Minden helyen eldöntve (2026-12-13, #336).** Az orákulum saját fordítójának kimenete
+felsorol minden szorzás-összeadást, amelyet a clang összevon. Ezek mindegyikére, ha
+portolt C függvényben van, egy nyilvántartás
+(`plans/issue-336-fma-contraction/harness/ledger/`) megadja, mit tesz a portolt
+változat: összevonja a következővel: `fma()` (`src/common/fma.ts`), egyszerűen hagyja,
+mert a szorzat pontos, vagy összevonás nélkül hagyja ott, ahol az orákulum vektoros
+főciklusa is. Az `fmin`/`fmax` hívások a `src/common/libm-fminmax.ts` fájlon át mennek.
+A `poly_init` már #336 előtt össze volt vonva. Ami ezután következik, történeti leírás.
+
 **Osztály.** A clang arm64 az orákulum binárisát `-ffp-contract=on` kapcsolóval fordítja,
 kiválasztott szorzás-összeadás sorozatokat egyetlen FMA utasításba olvasztva; a
 portolt változat V8-on fut, amely szigorú IEEE-754 kerekítést végez. Bitre azonos bemeneteken a kettő 1–2 ULP-vel eltér abban a
@@ -883,7 +900,7 @@ nyers cellakiterjedésekből származó súlyokon
 4 vezetett élnél (útvonalak + nyílhegyeik); a többi eltérés
 ±1 sávszámú átszámozási mellékhatás e 4 átbillenésből.
 
-**Miért elfogadott (a redukálhatatlanságot egy kontrollált kísérlet bizonyítja).** Egy
+**Miért volt akkor elfogadott (egy kontrollált kísérlet mutatta ki; történeti leírás).** Egy
 önálló C kísérleti keret, amely csak az `-ffp-contract` kapcsolót variálta, mindkét oldalt reprodukálta
 az eltérő hatszög-csúcson: `-ffp-contract=on` → `310.29250168188713`
 (egyezik az orákulummal), `-ffp-contract=off` → `310.29250168188707` (egyezik
@@ -893,9 +910,9 @@ bemenetet injektáló kísérlet (az egyetlen változó: az ortho bemeneti ért�
 a felerősítőt: ha a portolt változat saját `orthoEdges` függvényének a C pontos
 `coord`/`xsize`/`ysize` értékeit adjuk, mind a 4 folyosóeltérés 0-ra omlik — az
 ortho kódnak nincs hibája, csak érzékeny (ahogy a C saját labirintusköltség-
-vezetése is) a bemenetének 1–2 ULP-s eltolására. Az egyeztetés azt jelentené, hogy emuláljuk a
-clang egyetlen lefordított kifejezésfájának konkrét FMA-összevonását a
-`poly_init`-ben — egy lefordított műtermék hajszolása, nem a forrásszemantika portolása.
+vezetése is) a bemenetének 1–2 ULP-s eltolására.
+Akkoriban ezt fordítási műtermékként elfogadtuk; a portolt változat ma már ezt is
+összevonja.
 Teljes diagnózis: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulált kivétel (nem elfogadott): `triang.c:ccw`.** Egy összevonási
@@ -1524,6 +1541,10 @@ Minden pont megmondja, mit csinál a natív és mit a port.
 - **Az fdp második elrendezései ugyanazon a gráfon a natívban a heapcímekkel változnak.** A `deriveGraph` és a `genPorts` csomópontmutatókat hasonlít össze (`lib/fdpgen/layout.c:466,501,637`). Egyenként 12 natív futás alatt a `graphs-fdp` 2. renderelése `plain`-ként 2 osztályba esik (1 és 11 futás), az `1581` `dot`-ként 2 osztályba (8 és 4 futás); a port bájtra azonos a `plain` 1 futásos osztályával, és 5e-13-on belül van a `dot` 4 futásos osztályától. Az a natív build, amely e három összehasonlítást `ND_id`-n végzi, 8-ból 8-szor ismétlődik, és `plain`-en bájtra azonos a porttal. Csak a port döntése: a natív `attach_attrs` `undoClusterEdges`-szel végződik (`lib/common/output.c:403-404`). A port `json` és `json0` író függvényei az írás előtt visszavonják a proxykat, ahogy a C is; a `dot` és `xdot` írói a `__0:` proxykat olvassák, ezért náluk a visszavonás a következő elrendezéskor történik, nem rendereléskor.
 - **`T` művelet a gráf `_draw_` vagy `_background` attribútumában.** A natív szegmentációs hibával leáll (kilépési kód 139): az `op->span` a neato `-n` kivételével NULL (`xdotBB`, `lib/neatogen/neatoinit.c:560`). A port nem rajzol hozzá szöveget.
 - **neato egy részgráfon.** A natív 139-cel lépett ki az egyetlen tesztelt gráf mindkét részgráfjának elrendezésekor, egy sima részgráfnál és egy klaszternél. A port kimenetet ad vissza.
+- **`sep` vagy `esep` szám nélkül.** Üres értéknél, szóközöknél vagy egyetlen `+` jelnél
+  az `sscanf` EOF-ot ad vissza, amelyet a `parseFactor` (`lib/neatogen/adjust.c:1019`)
+  sikernek vesz: a natív program két inicializálatlan számmal folytatja. A portolt
+  változat nem olvas margót az attribútumból, ezért az alapértelmezett margó érvényes.
 
 ### A 11. rész eredményei
 

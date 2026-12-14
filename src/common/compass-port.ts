@@ -26,6 +26,7 @@ import type { InsideContext } from './splines-geom.js';
 import { portToTbl } from './htmltable-port.js';
 import type { PlacedHtml } from './htmltable-pos.js';
 import { P_BOX } from './shapeData.js';
+import { fmax } from './libm-fminmax.js';
 import { agwarningf } from './agerr.js';
 
 /** Node shape inside-function (poly_inside / record_inside). @see inside_t */
@@ -326,7 +327,7 @@ function applyIctxt(n: Node, dir: DirectionResult, b: Box, ctr: Point): void {
   if (dir.rv !== 0 || !dir.constrain) return;
   const insideFn = nodeInsideFn(n);
   if (insideFn === null) return;
-  const maxv = 4 * Math.max(b.ur.x, b.ur.y);
+  const maxv = 4 * fmax(b.ur.x, b.ur.y);
   const xArg = dir.p.x === b.ur.x ? maxv : dir.p.x === b.ll.x ? -maxv : ctr.x;
   const yArg = dir.p.y === b.ur.y ? maxv : dir.p.y === b.ll.y ? -maxv : ctr.y;
   dir.p = compassPoint(n, insideFn, yArg, xArg, gdRankdir(n));

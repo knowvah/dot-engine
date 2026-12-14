@@ -11,6 +11,7 @@
  * @see lib/dotgen/dotsplines.c:make_flat_edge, make_flat_adj_edges
  */
 
+import { fma, fms } from '../../common/fma.js';
 import { Graph } from '../../model/graph.js';
 import type { Edge } from '../../model/edge.js';
 import type { Node } from '../../model/node.js';
@@ -446,48 +447,46 @@ export function makeFlatEndBox(parts: FlatEndParts): PathendT {
   return endp;
 }
 
+/** One edge of a flat group: C's `i + 1`, and the steps its boxes grow by. */
+export interface FlatStep { k: number; x: number; y: number; }
+
 /**
  * The three connecting boxes for the top-routing branch (loop over the top).
- * END boxes offset by `endStepX`/`endStepY` (C `(i+1)·step`); MIDDLE box keeps
- * height `midStepY` (C plain `stepy`). cnt=1 ⇒ all three = step (original).
+ * The end boxes grow by `(i + 1) * step`, the middle one by plain `stepy`.
  * @see lib/dotgen/dotsplines.c:make_flat_edge (boxes[], loop body)
  */
-export function topBoxes(
-  tlast: Box, hlast: Box, endStepX: number, endStepY: number, midStepY: number,
-): Box[] {
+export function topBoxes(tlast: Box, hlast: Box, step: FlatStep): Box[] {
   const b0: Box = {
     ll: { x: tlast.ll.x, y: tlast.ur.y },
-    ur: { x: tlast.ur.x + endStepX, y: tlast.ur.y + endStepY },
+    ur: { x: fma(step.k, step.x, tlast.ur.x), y: fma(step.k, step.y, tlast.ur.y) },
   };
   const b1: Box = {
     ll: { x: tlast.ll.x, y: b0.ur.y },
-    ur: { x: hlast.ur.x, y: b0.ur.y + midStepY },
+    ur: { x: hlast.ur.x, y: b0.ur.y + step.y },
   };
   const b2: Box = {
-    ll: { x: hlast.ll.x - endStepX, y: hlast.ur.y },
+    ll: { x: fms(step.k, step.x, hlast.ll.x), y: hlast.ur.y },
     ur: { x: hlast.ur.x, y: b0.ur.y },
   };
   return [b0, b1, b2];
 }
 
 /**
- * The three connecting boxes for the bottom-routing branch (loop under).
- * END/MIDDLE step semantics mirror `topBoxes`; cnt=1 ⇒ all = step (original).
+ * The three connecting boxes for the bottom-routing branch (loop under); the
+ * steps as in `topBoxes`.
  * @see lib/dotgen/dotsplines.c:make_flat_bottom_edges (boxes[], loop body)
  */
-export function bottomBoxes(
-  tlast: Box, hlast: Box, endStepX: number, endStepY: number, midStepY: number,
-): Box[] {
+export function bottomBoxes(tlast: Box, hlast: Box, step: FlatStep): Box[] {
   const b0: Box = {
-    ll: { x: tlast.ll.x, y: tlast.ll.y - endStepY },
-    ur: { x: tlast.ur.x + endStepX, y: tlast.ll.y },
+    ll: { x: tlast.ll.x, y: fms(step.k, step.y, tlast.ll.y) },
+    ur: { x: fma(step.k, step.x, tlast.ur.x), y: tlast.ll.y },
   };
   const b1: Box = {
-    ll: { x: tlast.ll.x, y: b0.ll.y - midStepY },
+    ll: { x: tlast.ll.x, y: b0.ll.y - step.y },
     ur: { x: hlast.ur.x, y: b0.ll.y },
   };
   const b2: Box = {
-    ll: { x: hlast.ll.x - endStepX, y: b0.ll.y },
+    ll: { x: fms(step.k, step.x, hlast.ll.x), y: b0.ll.y },
     ur: { x: hlast.ur.x, y: hlast.ll.y },
   };
   return [b0, b1, b2];

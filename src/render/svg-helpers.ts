@@ -26,6 +26,7 @@ import type { Edge } from '../model/edge.js';
 import type { Point, Bezier } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { HTML_BF, HTML_IF, HTML_UL, HTML_SUP, HTML_SUB, HTML_S, HTML_OL } from '../common/emit-types.js';
+import { fmax } from '../common/libm-fminmax.js';
 import { fontFamilyAttrs } from '../common/ps-fontalias.js';
 import { substObjAnchor } from '../common/subst.js';
 import { objIdOr, type RenderJob, type ObjState } from '../gvc/job.js';
@@ -502,7 +503,7 @@ export function orthoRoundedRadius(e: Edge, job: RenderJob): number | null {
   }
   if (wantRounded && radius === 0) {
     const pw = job.obj !== null ? job.obj.penWidth : 1.0;
-    radius = Math.max(12.0, pw * 8.0);
+    radius = fmax(12.0, pw * 8.0);
   }
   return wantRounded && radius > 0 ? radius : null;
 }

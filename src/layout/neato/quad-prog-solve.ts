@@ -18,6 +18,7 @@
  * @see lib/neatogen/quad_prog_solver.h
  */
 
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import { quicksortPlacef } from './kkutils.js';
 import { FLT_MAX } from './dijkstra.js';
 import { orthog1f } from './matrix-ops.js';
@@ -107,20 +108,6 @@ function blockPlaceNumerator(
 /** Are two values equal, within a reasonable tolerance? @see lib/neatogen/quad_prog_solve.c:equals */
 function equals(a: number, b: number): boolean {
   return Math.abs(fr(a - b)) < TOLERANCE;
-}
-
-/** C `fminf`: a NaN operand yields the other operand. */
-export function fminf(a: number, b: number): number {
-  if (Number.isNaN(a)) return b;
-  if (Number.isNaN(b)) return a;
-  return a < b ? a : b;
-}
-
-/** C `fmaxf`: a NaN operand yields the other operand. */
-export function fmaxf(a: number, b: number): number {
-  if (Number.isNaN(a)) return b;
-  if (Number.isNaN(b)) return a;
-  return a > b ? a : b;
 }
 
 /**
@@ -394,8 +381,8 @@ function moveSplitBlock(
   const { e, place, block } = c;
   let suffixDesPlace = e.fArray3[bestI]!;
   let prefixDesPlace = bestI > 0 ? e.fArray2[bestI - 1]! : suffixDesPlace;
-  suffixDesPlace = fminf(suffixDesPlace, computeUpperBound(c, right));
-  prefixDesPlace = fmaxf(prefixDesPlace, c.lowerBound);
+  suffixDesPlace = fmin(suffixDesPlace, computeUpperBound(c, right));
+  prefixDesPlace = fmax(prefixDesPlace, c.lowerBound);
   limitMoves(prefixDesPlace, suffixDesPlace, curPlace);
   prefixDesPlace = LIMITED[0]!;
   suffixDesPlace = LIMITED[1]!;

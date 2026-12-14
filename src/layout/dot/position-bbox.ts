@@ -5,6 +5,7 @@
  * @see lib/dotgen/position.c:dot_compute_bb, rec_bb, scale_bb, set_aspect
  */
 
+import { fmin } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { TextlabelT } from '../../common/types.js';
@@ -139,7 +140,7 @@ export function aspectExpandScale(d: DrawingPartial, g: Graph): [number, number]
   const bb = g.info.bb!;
   const xf = d.size.x / bb.ur.x;
   const yf = d.size.y / bb.ur.y;
-  if (xf > 1.0 && yf > 1.0) { const s = Math.min(xf, yf); return [s, s]; }
+  if (xf > 1.0 && yf > 1.0) { const s = fmin(xf, yf); return [s, s]; }
   return null;
 }
 

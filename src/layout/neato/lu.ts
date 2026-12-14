@@ -14,7 +14,8 @@
  */
 
 import { fma } from '../../common/fma.js';
-import { fmaxf as fmax } from './quad-prog-solve.js';
+import { unfusedTerms } from '../../common/square-sum.js';
+import { fmax } from '../../common/libm-fminmax.js';
 
 /**
  * State for an LU decomposition. `null` is a freed (or never allocated) field.
@@ -146,7 +147,7 @@ export function luDecompose(lu: LuT, a: readonly ArrayLike<number>[], n: number)
  * @see lib/neatogen/lu.c:lu_solve (lu.c:140-141, 147-148)
  */
 function luDot(row: Float64Array, x: Float64Array, from: number, to: number): number {
-  const vecEnd = from + (to - from) - ((to - from) % DOT_VECTOR_TERMS);
+  const vecEnd = from + unfusedTerms(to - from, DOT_VECTOR_TERMS);
   let dot = 0;
   let j = from;
   for (; j < vecEnd; j++) dot += row[j]! * x[j]!;

@@ -1,0 +1,1 @@
+graph { pack=7; packmode="node"; node [width=0.913]; a--b--c--a; d--e; f--g--h--i--f; j; k--l--m; n [shape=ellipse, width=2.3] }

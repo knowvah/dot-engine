@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -115,7 +115,7 @@ at **indsnævre** A1 til „ingen aktiv afvigelse på referenceplatformen“ og 
 fjerne forbeholdet om tværplatform; resultaterne indtil videre (nedenfor) holder sig under
 det loft: `circo`/`twopi`/`osage` har hver afdækket og årsagsanalyseret en håndfuld
 ægte A1/A9-tilfælde, og `neato`/`fdp`/`sfdp` ligger nu på 99.9/97.3/69.0%
-inden for 0.5pt af native over de 942 elementer (graphviz 16.1.3), hvilket betyder,
+inden for 0.5pt af native over de 942 elementer (graphviz 16.1.3, målt før #336), hvilket betyder,
 at den porterede aritmetik (`fma.ts`, `arm-pow.ts`, matchet PRNG) holder for de
 fleste grafer — og hvert afvigende id på universet på 942 elementer er individuelt
 tilskrevet ved injektion (solver-drift mod portfejl) i stedet for at blive
@@ -163,6 +163,13 @@ tre nominelt ens x-værdier fra PRISM's løsning — C bøjer `Z->I`
 hver sides dumpede forhindringssæt reproducerer hver sides beslutning nøjagtigt,
 og at injicere oraklets `ND_pos` før føring i porten giver 0 forskelle
 (`attribution-twopi.json`) — føring og emission er byte-tro.
+
+**Det native program gentager ikke disse kanter (2026-12-13, #336).** Det native program
+tegner `Z->I` og `i->Z` på to eller tre måder fra kørsel til kørsel, fordi GTS ordner
+kanter efter allokeringsadresse. Siden #336 har porten én forkert kant, hvor den havde
+to, målt mod den tegning det native program oftest laver; mod en kørsel, der tegner
+`Z->I` lige, er porten dårligere end før. Teksten ovenfor beskriver tilstanden før #336.
+Der er bedt om en afgørelse i [#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` er den radiale/stjerneformede **spejl**variant af den samme
 PRISM-FP-mekanisme før føring (accepteret 2026-07-11): dens 31 blade er præcis cocirkulære, så
@@ -821,6 +828,15 @@ som afrundingen af kontrolskroget, der er nævnt i
 klasse; afsnittet bevares som historisk dokumentation. Begge kendte tilfælde er
 **`conformant`**: `2620` (2026-07-11) og `2646` (2026-10-12).
 
+**Afgjort på hvert sted (2026-12-13, #336).** Oraklets eget compiler-output opregner
+hver multiplikation-addition, som clang kontraherer. For hver af dem i en C-funktion,
+porten har, angiver en fortegnelse (`plans/issue-336-fma-contraction/harness/ledger/`),
+hvad porten gør: den fusionerer den via `fma()` (`src/common/fma.ts`), lader den være
+almindelig, fordi produktet er eksakt, eller lader den være ufusioneret, hvor oraklets
+vektoriserede hovedløkke gør det. Kald til `fmin`/`fmax` går gennem
+`src/common/libm-fminmax.ts`. `poly_init` var fusioneret før #336. Det følgende er
+historik.
+
 **Klasse.** clang arm64 kompilerer orakelbinæren med `-ffp-contract=on`,
 hvilket smelter udvalgte multiplicer-addér-sekvenser sammen til enkelte FMA-instruktioner;
 porten kører på V8, som udfører streng IEEE-754-afrunding. På bit-identiske
@@ -877,7 +893,7 @@ løbende afstand pr. trin (`sgraph.c:165`, afspejlet af porten som
 for 4 førte kanter (stier + deres pilespidser); de resterende forskelle er
 følgevirkninger af ±1-sporomnummerering fra de 4 vip.
 
-**Hvorfor accepteret (uløselighed bevist ved et kontrolleret eksperiment).** En
+**Hvorfor det dengang blev accepteret (vist ved et kontrolleret eksperiment; historik).** En
 selvstændig C-harness, der kun varierede `-ffp-contract`, reproducerede begge sider
 på det afvigende sekskanthjørne: `-ffp-contract=on` → `310.29250168188713`
 (matcher oraklet), `-ffp-contract=off` → `310.29250168188707` (matcher
@@ -887,9 +903,8 @@ input-injektionseksperiment (eneste variabel: ortho-inputværdier) bekræftede
 forstærkeren: at fodre portens egen `orthoEdges` med C's nøjagtige
 `coord`/`xsize`/`ysize` kollapser alle 4 korridorafvigelser til 0 — ortho-
 koden har ingen fejl, den er bare følsom (som C's egen labyrintomkostningsføring)
-over for et skift på 1-2 ULP i sit input. At matche ville betyde at emulere
-clangs specifikke FMA-kontraktion af ét kompileret udtrykstræ i
-`poly_init` — at jagte en kompileret artefakt, ikke at porte kildesemantik.
+over for et skift på 1-2 ULP i sit input.
+Dengang blev det accepteret som en kompileret artefakt; nu fusionerer porten det.
 Fuld diagnose: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emuleret undtagelse (ikke accepteret): `triang.c:ccw`.** Ét kontraktionssted
@@ -1490,6 +1505,10 @@ Hvert punkt angiver, hvad nativt gør, og hvad porten gør.
 - **fdp's andet layout på én graf varierer med heapadresser i nativt.** `deriveGraph` og `genPorts` sammenligner knudepegere (`lib/fdpgen/layout.c:466,501,637`). Over 12 native kørsler hver falder rendering 2 af `graphs-fdp` som `plain` i 2 klasser (1 og 11 kørsler) og `1581` som `dot` i 2 klasser (8 og 4 kørsler); porten er byte-ens med 1-kørselsklassen for `plain` og inden for 5e-13 af 4-kørselsklassen for `dot`. Et nativt build med de tre sammenligninger på `ND_id` gentager sig 8 af 8 og er byte-ens med porten på `plain`. Et valg kun i porten: nativt `attach_attrs` slutter med `undoClusterEdges` (`lib/common/output.c:403-404`). Portens `json`- og `json0`-skrivere fortryder proxyerne før skrivning, som C gør; dens `dot`- og `xdot`-skrivere læser `__0:`-proxyerne, så for dem kører fortrydelsen ved næste layout, ikke ved rendering.
 - **En `T`-op i grafens `_draw_` eller `_background`.** Nativt segfaulter (exit 139): `op->span` er NULL uden for neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Porten tegner ingen tekst for den.
 - **neato på en undergraf.** Nativt sluttede med 139 ved layout af begge undergrafer i den ene testede graf, en almindelig undergraf og en cluster. Porten returnerer output.
+- **`sep` eller `esep` uden et tal.** For en tom værdi, mellemrum eller et enligt `+`
+  returnerer `sscanf` EOF, som `parseFactor` (`lib/neatogen/adjust.c:1019`) tager for
+  succes: det native program fortsætter med to uinitialiserede tal. Porten læser ingen
+  margen fra attributten, så standardmargenen gælder.
 
 ### Resultater fra del 11
 

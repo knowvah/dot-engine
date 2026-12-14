@@ -40,7 +40,7 @@ import {
   styleHasInvisibleAlias,
   styleTokens,
 } from '../common/style-resolve.js';
-import { isPointNode } from '../common/poly-gencode.js';
+import { isPointNode } from '../common/node-shape.js';
 import {
   resolveRenderColor, resolveFillColorName, edgeFillName, withColorScheme, reportEdgeColors, reportColorNames, backgroundColors,
   setRendererKnownColors,
@@ -48,7 +48,7 @@ import {
 import { emitRoundedBezier } from '../common/poly-shapes.js';
 import { applyClusterObjState, clusterAttr, clusterStyle, clusterPeripheries, isStripedCluster, renderStripedClusterBox, beginClusterAnchor } from './device-cluster.js';
 import { transformPoint } from './device-transform.js';
-import { deviceClip, emitXdot } from './emit-xdot.js';
+import { deviceClip, emitXdot, setBackgroundFill } from './emit-xdot.js';
 import { gvrenderSetStyle, edgeStyleResets } from './gvrender-set-style.js';
 import { renderOneLabel, renderNodeXLabel, renderClusterLabel, reportEdgeLabelColors } from './device-labels.js';
 export { transformPoint, applyRotation, applyScale, buildPoint } from './device-transform.js';
@@ -242,7 +242,7 @@ function renderClusterBox(
   }
   if (parseStyleFlags(clusterStyle(sg)).rounded) {
     const af = [{ x: ll.x, y: ll.y }, { x: ur.x, y: ll.y }, { x: ur.x, y: ur.y }, { x: ll.x, y: ur.y }];
-    emitRoundedBezier(af, { x: 0, y: 0 }, filled, { renderer, job });
+    emitRoundedBezier(af, filled, { renderer, job });
     return;
   }
   const rawPts = [{ x: ll.x, y: ll.y }, { x: ll.x, y: ur.y }, { x: ur.x, y: ur.y }, { x: ur.x, y: ll.y }];
@@ -387,7 +387,11 @@ function renderPage(g: Graph, obj: ObjState, renderer: RendererPlugin, job: Rend
     const anchored = beginAnchorIf(renderer, job);
     // emit_page opens the graph's colorscheme around the background and label.
     withColorScheme(g.attrs.get('colorscheme'), () => {
-      reportColorNames(backgroundColors(g.attrs.get('bgcolor'), renderer.type === 'svg'));
+      // Code review: 'svg' stands for GVDEVICE_DOES_TRUECOLOR. Revisit when another
+      // truecolor device is ported.
+      const background = backgroundColors(g.attrs.get('bgcolor'), renderer.type === 'svg');
+      reportColorNames(background);
+      setBackgroundFill(obj, background);
       renderer.pageBackground?.(g, job);
       emitXdot(g, renderer, job); // the end of emit_background
       // emit root-graph label before clusters/nodes @see lib/common/emit.c:emit_page

@@ -33,6 +33,7 @@
 
 import type { Node } from '../../model/node.js';
 import { agerr, agwarningf } from '../../common/agerr.js';
+import { fmax } from '../../common/libm-fminmax.js';
 import { conjugateGradientMkernelFused, rightMultWithVectorFFFused } from './conjgrad-mkernel.js';
 import {
   invertSqrtVec, invertVec, orthog1, sqrtVecF, squareVec, vectorsInnerProductF, vectorsMultAdditionF,
@@ -117,12 +118,16 @@ interface LoopState {
   nsizeScale: number;
 }
 
-/** Largest edge weight (C `float`). @see constrained_majorization_ipsep.c:112-116 */
-function maxEdgeLength(graph: readonly DirectedVtxData[], n: number): number {
+/**
+ * Largest edge weight (C `float`). Exported for tests only.
+ * @see constrained_majorization_ipsep.c:112-116
+ */
+export function maxEdgeLength(graph: readonly DirectedVtxData[], n: number): number {
   let maxEdgeLen = 0;
   for (let i = 0; i < n; i++) {
     for (let j = 1; j < graph[i]!.nedges; j++) {
-      maxEdgeLen = fr(Math.max(graph[i]!.ewgts[j]!, maxEdgeLen));
+      const w = fr(graph[i]!.ewgts[j]!);
+      if (w > maxEdgeLen) maxEdgeLen = w; // MAX
     }
   }
   return maxEdgeLen;
@@ -169,13 +174,13 @@ function diameterOf(Dij: Float32Array, n: number): number {
 /**
  * Scale the layout down so its largest coordinate is 10 (no jiggling, which
  * might conflict with constraints), centre each axis, then translate y so
- * y[0] = 0.
+ * y[0] = 0. Exported for tests only.
  * @see constrained_majorization_ipsep.c:166-191
  */
-function colaScaleLayout(n: number, dim: number, dCoords: Float64Array[]): void {
+export function colaScaleLayout(n: number, dim: number, dCoords: Float64Array[]): void {
   let max = 1;
   for (let i = 0; i < dim; i++) {
-    for (let j = 0; j < n; j++) max = Math.max(max, Math.abs(dCoords[i]![j]!));
+    for (let j = 0; j < n; j++) max = fmax(max, Math.abs(dCoords[i]![j]!));
   }
   for (let i = 0; i < dim; i++) {
     for (let j = 0; j < n; j++) dCoords[i]![j] = dCoords[i]![j]! * (10 / max);

@@ -8,6 +8,8 @@
  * @see lib/neatogen/adjust.h (15.0.0)
  */
 
+import { fmax, fmin } from '../../common/libm-fminmax.js';
+import { scanCommaDoubles } from '../../common/scan-doubles.js';
 import type { Graph } from '../../model/graph.js';
 import { aggetGraph } from '../fdp/fdp-model.js';
 
@@ -43,24 +45,12 @@ export function parseFactor(
     str = str.slice(1);
     doAdd = true;
   }
-  const pair = scanDoublePair(str);
-  if (pair === null) return null;
-  const { x, y } = pair;
+  // C tests sscanf's result for zero, so EOF (an empty rest) also passes there, with
+  // x and y uninitialised; the port takes the failure path. docs/known-divergences.md
+  const [x, y = x] = scanCommaDoubles(str, 2).vals;
+  if (x === undefined) return null;
   if (doAdd) return parseAddFactor(x, y, sepfact, dflt);
   return { x: 1.0 + x / sepfact, y: 1.0 + y / sepfact, doAdd: false };
-}
-
-/** sscanf(s, "%lf,%lf") with the i==1 → y=x fallback. */
-function scanDoublePair(str: string): { x: number; y: number } | null {
-  const numRe = String.raw`-?[0-9.]+(?:[eE][-+]?[0-9]+)?`;
-  const m = new RegExp(
-    String.raw`^\s*(${numRe})\s*(?:,\s*(${numRe}))?`,
-  ).exec(str);
-  if (m === null || m[1] === undefined) return null;
-  const x = parseFloat(m[1]);
-  if (Number.isNaN(x)) return null;
-  const y = m[2] !== undefined ? parseFloat(m[2]) : x;
-  return { x, y };
 }
 
 /** The doAdd clamping branches of parseFactor. @see adjust.c:1021-1036 */
@@ -71,10 +61,10 @@ function parseAddFactor(
   dflt: number,
 ): ExpandT {
   if (sepfact > 1) {
-    return { x: Math.min(dflt, x / sepfact), y: Math.min(dflt, y / sepfact), doAdd: true };
+    return { x: fmin(dflt, x / sepfact), y: fmin(dflt, y / sepfact), doAdd: true };
   }
   if (sepfact < 1) {
-    return { x: Math.max(dflt, x / sepfact), y: Math.max(dflt, y / sepfact), doAdd: true };
+    return { x: fmax(dflt, x / sepfact), y: fmax(dflt, y / sepfact), doAdd: true };
   }
   return { x, y, doAdd: true };
 }

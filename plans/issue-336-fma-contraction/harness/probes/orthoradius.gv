@@ -1,0 +1,1 @@
+digraph { splines=ortho; edge [radius=7.3]; node [shape=box]; a->b; a->c; b->d; c->d; a->d; a->e; d->e }

@@ -173,8 +173,8 @@ function interpolateCoord(dim: number, A: SpMatrix, x: number[]): void {
     if (nz > 0) {
       const beta = (1 - alpha) / nz;
       for (let k = 0; k < dim; k++) {
-        // binary fuses the first product: fma(alpha, x, beta·y)
-        x[i * dim + k] = fma(alpha, x[i * dim + k]!, beta * y[k]!);
+        // the oracle fuses `alpha * x`, which is exact: alpha is 0.5
+        x[i * dim + k] = alpha * x[i * dim + k]! + beta * y[k]!;
       }
     }
   }

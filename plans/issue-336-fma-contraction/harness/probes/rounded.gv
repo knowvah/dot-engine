@@ -1,0 +1,1 @@
+digraph { node [style=rounded]; a [shape=box, width=1.137, height=0.613]; b [shape=Mrecord, label="{x|yy|{z|w}}"]; c [shape=house, width=1.29]; d [shape=polygon, sides=6, peripheries=2, width=1.71]; subgraph cluster_0 { style="rounded,filled"; fillcolor="red:blue"; c; d } a->b->c->d }

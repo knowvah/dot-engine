@@ -16,7 +16,9 @@ import { graphHasLen, makeGraphDataC } from './make-graph-data.js';
 import type { DirectedVtxData } from './opt-arrangement.js';
 import type { IpsepOptions } from './quad-prog-vpsc.js';
 import { checkStart, INIT_RANDOM } from './start.js';
-import { stressMajorizationCola, stressMajorizationColaTraced } from './stress-cola.js';
+import {
+  colaScaleLayout, maxEdgeLength, stressMajorizationCola, stressMajorizationColaTraced,
+} from './stress-cola.js';
 import { initLayout } from './stress-kernel.js';
 import { DFLT_TOLERANCE } from './stress.js';
 
@@ -116,5 +118,21 @@ describe('clusters', () => {
     // the written-back values are the float coordinates of the 3 real nodes
     expect(dCoords.map((c) => c.length)).toEqual([3, 3]);
     expect(dCoords.every((c) => c.every((v) => Number.isFinite(v) && Math.fround(v) === v))).toBe(true);
+  });
+});
+
+describe('a NaN among the inputs', () => {
+  it('maxEdgeLength: MAX(w, max) keeps max when w is a NaN', () => {
+    const vtx = (ewgts: number[]): DirectedVtxData =>
+      ({ nedges: ewgts.length, ewgts: Float32Array.from(ewgts) }) as unknown as DirectedVtxData;
+    expect(maxEdgeLength([vtx([0, 2, NaN]), vtx([0, 1])], 2)).toBe(2);
+    expect(maxEdgeLength([vtx([0, NaN]), vtx([0, 1.5])], 2)).toBe(1.5);
+  });
+
+  it('colaScaleLayout: fmax passes over it, so the other axis is still scaled', () => {
+    const d = [Float64Array.of(0, 20), Float64Array.of(0, NaN)];
+    colaScaleLayout(2, DIM, d);
+    expect([...d[0]!]).toEqual([-5, 5]);
+    expect([...d[1]!]).toEqual([NaN, NaN]);
   });
 });

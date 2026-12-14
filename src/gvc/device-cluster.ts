@@ -14,7 +14,7 @@ import { FillType } from './context.js';
 import type { ResolvedFill, ClusterAttrs } from '../common/style-resolve.js';
 import {
   parseStyleFlags, resolvePenColor, resolvePenType, resolvePenWidth,
-  resolveClusterFillEx, styleTokens,
+  resolveClusterFillEx, styleTokens, styleTokensQuiet,
 } from '../common/style-resolve.js';
 import { gvrenderSetStyle, checkClusterStyleTokens } from './gvrender-set-style.js';
 import { resolveFillColorName, resolveRenderColor, reportColorNames } from '../render/color-resolve.js';
@@ -78,6 +78,8 @@ function applyClusterPenState(obj: ObjState, sg: Graph): void {
     : resolveRenderColor(resolvePenColor(pen));
   obj.penWidth = resolvePenWidth(flags, clusterAttr(sg, 'penwidth'));
   obj.pen = resolvePenType(flags);
+  // the list checkClusterStyle hands to gvrender_set_style, which keeps it as rawstyle
+  obj.rawStyle = checkClusterStyleTokens(styleTokensQuiet(clusterStyle(sg)));
 }
 
 /** Build the ClusterAttrs bag from a subgraph's attrs, with inheritance. */
@@ -163,14 +165,8 @@ export function renderStripedClusterBox(
   const { ll, ur } = sg.info.bb!;
   const af = [
     { x: ll.x, y: ll.y }, { x: ur.x, y: ll.y }, { x: ur.x, y: ur.y }, { x: ll.x, y: ur.y },
-  ].map((p) => transformPoint(p, job));
-  // stripedBox passes filled=1 (never GRADIENT) to gvrender_polygon; the port's
-  // renderers read the gradient from obj.fill, so show them a solid fill.
-  const obj = job.obj;
-  const savedFill = obj?.fill;
-  if (obj !== null && savedFill !== undefined) obj.fill = FillType.Solid;
+  ];
   stripedBox(job, af, stripedFillSpec(sg), false, renderer, () => `in cluster ${sg.name}`);
-  if (obj !== null && savedFill !== undefined) obj.fill = savedFill;
   const rawPts = [
     { x: ll.x, y: ll.y }, { x: ll.x, y: ur.y }, { x: ur.x, y: ur.y }, { x: ur.x, y: ll.y },
   ];

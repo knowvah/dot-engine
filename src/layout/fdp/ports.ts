@@ -13,6 +13,7 @@
 
 import { InternalError } from '../../errors.js';
 import { fma } from '../../common/fma.js';
+import { fmin } from '../../common/libm-fminmax.js';
 import { libmAtan2 } from '../../common/libm-atan2.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
@@ -55,7 +56,7 @@ function spreadEqualAngles(erecs: Erec[], deg: number): void {
       i = j;
     } else {
       const bnd = j === deg ? Math.PI : erecs[j]!.alpha;
-      const delta = Math.min((bnd - a) / (j - i), ANG);
+      const delta = fmin((bnd - a) / (j - i), ANG);
       let inc = 0;
       for (; i < j; i++) {
         erecs[i]!.alpha += inc;
@@ -106,7 +107,7 @@ export function genPorts(
   const cnt = e.info.count ?? 0;
   const other = e.head === n ? e.tail : e.head;
 
-  const delta = Math.min((bnd - er.alpha) / cnt, ANG);
+  const delta = fmin((bnd - er.alpha) / cnt, ANG);
   // C: n < other (pointer order) → ascending fill; else reversed
   const fwd = n.id < other.id;
   const fan = fwd

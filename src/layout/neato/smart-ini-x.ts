@@ -12,6 +12,7 @@
 
 import { crand } from '../../common/crand.js';
 import { fma } from '../../common/fma.js';
+import { unfusedTerms } from '../../common/square-sum.js';
 import { conjugateGradientD } from './conjgrad.js';
 import type { VtxData } from './dijkstra.js';
 import { computeApsp } from './kkutils.js';
@@ -63,8 +64,8 @@ const BLOCK_ANGLE = 8;
  * and a 4-wide epilogue; on the harness data 4 and a scalar loop agree.
  */
 const BLOCK_UNIFORM_SUMS = 4;
-/** compute_avgs: sums of squared int distances (exact below 2^26, so unobservable). */
-const BLOCK_AVGS = 4;
+/** power iteration: norm of the random vector behind `exit:` (0x2dc8c..0x2dce4). */
+const BLOCK_NULL_SPACE_LEN = 4;
 
 /** Dense float matrix (`float **`), one `Float32Array` per row. */
 type FloatMatrix = Float32Array[];
@@ -102,7 +103,7 @@ function matMultVecOrthog(
   orthog: Float64Array,
 ): void {
   /* computes mat*vec, where mat is a dim*dim matrix */
-  const blocked = dim - (dim % BLOCK_MAT_MULT_ROW);
+  const blocked = unfusedTerms(dim, BLOCK_MAT_MULT_ROW);
   for (let i = 0; i < dim; i++) {
     const row = mat[i]!;
     let sum = 0;
@@ -210,7 +211,7 @@ function fillNullSpaceEigenvectors(p: PowerIteration, from: number, neigs: numbe
     for (let j = 0; j < p.n; j++) curr[j] = crand() % 100;
     /* orthogonalize against higher eigenvectors */
     orthogonalizeAgainstEigs(p, curr, i, BLOCK_NONE);
-    const len = norm(curr, p.n - 1, BLOCK_NONE);
+    const len = norm(curr, p.n - 1, BLOCK_NULL_SPACE_LEN);
     vectorsScalarMult(p.n, curr, 1.0 / len, curr);
     p.evals[i] = 0;
   }
@@ -266,25 +267,20 @@ function powerIterationOrthog(
 }
 
 /**
- * Row and overall averages of the squared distances, as floats.
+ * Row and overall averages of the squared distances, as floats. The distances are
+ * ints times 256, so each square is exact and the oracle's `fmadd` rounds as a
+ * plain product and sum do.
  * @see lib/neatogen/smart_ini_x.c:compute_avgs
  */
 function computeAvgs(Dij: Int32Array[], n: number): { rowAvg: Float32Array; allAvg: number } {
   const rowAvg = new Float32Array(n);
   let sum = 0;
-  const blocked = n - (n % BLOCK_AVGS);
-
   for (let i = 0; i < n; i++) {
     let sumRow = 0;
     const row = Dij[i]!;
-    let j = 0;
-    for (; j < blocked; j++) {
+    for (let j = 0; j < n; j++) {
       sum += row[j]! * row[j]!;
       sumRow += row[j]! * row[j]!;
-    }
-    for (; j < n; j++) {
-      sum = fma(row[j]!, row[j]!, sum);
-      sumRow = fma(row[j]!, row[j]!, sumRow);
     }
     rowAvg[i] = fr(fr(sumRow) / n);
   }
@@ -345,7 +341,7 @@ function scaleGivenCoords(Dij: Int32Array[], n: number, x: Float64Array): number
   let sum1 = 0;
   let sum2 = 0;
   for (let i = 1; i < n; i++) {
-    const blocked = i - (i % BLOCK_UNIFORM_SUMS);
+    const blocked = unfusedTerms(i, BLOCK_UNIFORM_SUMS);
     for (let j = 0; j < i; j++) {
       const d = Dij[i]![j]!;
       const f = Math.abs(x[i]! - x[j]!);

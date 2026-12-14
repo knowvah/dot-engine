@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -115,7 +115,7 @@ inndata under sin egen motor i stedet for `dot`. Det ærlige taket for dette arb
 fjerne forbeholdet om tvers av plattformer; resultatene så langt (nedenfor) holder seg til
 det taket: `circo`/`twopi`/`osage` har hver avdekket og rotårsaksanalysert en håndfull
 ekte A1/A9-tilfeller, og `neato`/`fdp`/`sfdp` ligger nå på 99.9/97.3/69.0 %
-innenfor 0.5pt av innebygd over universet på 942 elementer (graphviz 16.1.3), noe som betyr at den portede
+innenfor 0.5pt av innebygd over universet på 942 elementer (graphviz 16.1.3, målt før #336), noe som betyr at den portede
 aritmetikken (`fma.ts`, `arm-pow.ts`, samsvarende PRNG) holder for de fleste grafer — og
 hver avvikende id i universet på 942 elementer er individuelt tilskrevet ved injeksjon (løserdrift
 mot portfeil) i stedet for å bli stående som uanalysert drift. Se karakteriseringen av iterative motorer nedenfor.
@@ -162,6 +162,14 @@ tre nominelt like x-verdier fra PRISMs løsning — C bøyer `Z->I`
 hver sides dumpede hindersett reproduserer hver sides beslutning nøyaktig, og
 å injisere orakelets `ND_pos` før ruting i porten gir 0 forskjeller
 (`attribution-twopi.json`) — ruting og emisjon er byte-trofaste.
+
+**Det native programmet gjentar ikke disse kantene (2026-12-13, #336).** Det native
+programmet tegner `Z->I` og `i->Z` på to eller tre måter fra kjøring til kjøring, fordi
+GTS ordner kanter etter allokeringsadresse. Siden #336 har porten én feil kant der den
+hadde to, målt mot tegningen det native programmet oftest lager; mot en kjøring som
+tegner `Z->I` rett, er porten dårligere enn før. Teksten ovenfor beskriver tilstanden
+før #336. Det bes om en avgjørelse i
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` er den radiale/stjerne-**speilvarianten** av den samme PRISM-FP-mekanismen
 før ruting (godkjent 2026-07-11): de 31 bladene ligger nøyaktig på en sirkel, så
@@ -823,6 +831,15 @@ som avrundingen av kontrollskroget notert i
 klassen; seksjonen beholdes som historisk dokumentasjon. Begge kjente
 tilfeller er **`conformant`**: `2620` (2026-07-11) og `2646` (2026-10-12).
 
+**Avgjort på hvert sted (2026-12-13, #336).** Orakelets egen kompilatorutdata lister opp
+hver multiplikasjon-addisjon som clang trekker sammen. For hver av dem i en C-funksjon
+porten har, sier en oversikt (`plans/issue-336-fma-contraction/harness/ledger/`) hva
+porten gjør: den fusjonerer den gjennom `fma()` (`src/common/fma.ts`), lar den være
+vanlig fordi produktet er eksakt, eller lar den være ufusjonert der orakelets
+vektoriserte hovedløkke gjør det. Kall til `fmin`/`fmax` går gjennom
+`src/common/libm-fminmax.ts`. `poly_init` var fusjonert før #336. Det som følger er
+historikk.
+
 **Klasse.** clang arm64 kompilerer orakelbinærfilen med `-ffp-contract=on`,
 som smelter sammen utvalgte multipliser-addér-sekvenser til enkelt-FMA-instruksjoner; porten
 kjører på V8, som utfører streng IEEE-754-avrunding. På bit-identiske
@@ -879,7 +896,7 @@ løpende avstand per steg (`sgraph.c:165`, speilet av porten som
 for 4 rutede kanter (baner + pilspissene deres); de gjenværende forskjellene er
 omnummerering av ±1 spor som følgevirkning av de 4 vendingene.
 
-**Hvorfor godkjent (ureduserbarhet bevist ved et kontrollert eksperiment).** En
+**Hvorfor det den gangen ble godtatt (vist ved et kontrollert eksperiment; historikk).** En
 frittstående C-testrigg som bare varierte `-ffp-contract` gjenskapte begge sider
 på det avvikende sekskantstoppunktet: `-ffp-contract=on` → `310.29250168188713`
 (samsvarer med orakelet), `-ffp-contract=off` → `310.29250168188707` (samsvarer med
@@ -889,9 +906,8 @@ inndatainjeksjonseksperiment (eneste variabel: ortho-inndataverdier) bekreftet
 forsterkeren: å mate portens egen `orthoEdges` med Cs eksakte
 `coord`/`xsize`/`ysize` kollapser alle 4 korridoravvik til 0 — ortho-koden
 har ingen feil, den er bare følsom (som Cs egen kostnadsbaserte labyrintruting) for et skift på 1-2 ULP i
-inndataene. Å matche ville bety å emulere
-clangs spesifikke FMA-kontraksjon av ett kompilert uttrykkstre i
-`poly_init` — å jage et kompilert artefakt, ikke å portere kildesemantikk.
+inndataene.
+Den gangen ble dette godtatt som et kompilert artefakt; nå fusjonerer porten det også.
 Full diagnose: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulert unntak (ikke godkjent): `triang.c:ccw`.** Ett kontraksjonssted
@@ -1516,6 +1532,10 @@ Hvert punkt oppgir hva nativt gjør og hva porten gjør.
 - **fdps andre oppsett på én graf varierer med heapadresser i nativt.** `deriveGraph` og `genPorts` sammenligner nodepekere (`lib/fdpgen/layout.c:466,501,637`). Over 12 native kjøringer hver faller rendering 2 av `graphs-fdp` som `plain` i 2 klasser (1 og 11 kjøringer) og `1581` som `dot` i 2 klasser (8 og 4 kjøringer); porten er byte-lik med 1-kjøringsklassen for `plain` og innenfor 5e-13 av 4-kjøringsklassen for `dot`. Et nativt bygg med de tre sammenligningene på `ND_id` gjentar seg 8 av 8 og er byte-likt porten på `plain`. Et valg bare i porten: nativt `attach_attrs` slutter med `undoClusterEdges` (`lib/common/output.c:403-404`). Portens `json`- og `json0`-skrivere angrer proxyene før skriving, slik C gjør; `dot`- og `xdot`-skriverne leser `__0:`-proxyene, så for dem kjører angringen ved neste layout, ikke ved rendering.
 - **En `T`-op i grafens `_draw_` eller `_background`.** Nativt segfaulter (exit 139): `op->span` er NULL utenfor neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Porten tegner ingen tekst for den.
 - **neato på en undergraf.** Nativt avsluttet med 139 ved oppsett av begge undergrafene i den ene testede grafen, en vanlig undergraf og en klynge. Porten returnerer utdata.
+- **`sep` eller `esep` uten et tall.** For en tom verdi, mellomrom eller en enslig `+`
+  returnerer `sscanf` EOF, som `parseFactor` (`lib/neatogen/adjust.c:1019`) tar for
+  vellykket: det native programmet fortsetter med to uinitialiserte tall. Porten leser
+  ingen marg fra attributtet, så standardmargen gjelder.
 
 ### Resultater fra del 11
 

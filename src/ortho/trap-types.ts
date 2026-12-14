@@ -5,6 +5,8 @@
  * @see lib/ortho/trap.h
  */
 
+import { fma } from '../common/fma.js';
+
 /** Tolerance for floating-point equality. @see lib/ortho/trap.h:C_EPS */
 export const C_EPS = 1e-7;
 
@@ -133,7 +135,7 @@ export function minPt(v0: SegPoint, v1: SegPoint): SegPoint {
 // ─── Geometry helpers ─────────────────────────────────────────────────────────
 
 export function cross(v0: SegPoint, v1: SegPoint, v2: SegPoint): number {
-  return (v1.x - v0.x) * (v2.y - v0.y) - (v1.y - v0.y) * (v2.x - v0.x);
+  return fma(v1.x - v0.x, v2.y - v0.y, -((v1.y - v0.y) * (v2.x - v0.x)));
 }
 
 // ─── Array helpers ────────────────────────────────────────────────────────────

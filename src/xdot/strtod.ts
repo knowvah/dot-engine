@@ -24,6 +24,14 @@ const EXP_BIAS = 1023;
 /** 2^52: an exponent field sits above the 52 fraction bits. */
 const FRACTION_SCALE = 2n ** 52n;
 const HEX_DIGIT_BITS = 4n;
+/**
+ * A binary exponent beyond any a text can offset with its own digits (a string
+ * has fewer than 2^31 of them), and the digit count from which one is at least
+ * that large. The decimal text of a longer exponent is not converted: BigInt takes
+ * more than linear time for it, and the result is an infinity or a zero anyway.
+ */
+const HUGE_EXPONENT = 10n ** 15n;
+const HUGE_EXPONENT_DIGITS = 16;
 
 /** @see lib/util/gv_ctype.h:gv_isspace */
 export function isSpace(c: string): boolean {
@@ -94,6 +102,15 @@ function hexToDouble(m: bigint, e2: bigint): number {
   return Number(shiftRoundHalfEven(m, BigInt(q) - e2)) * pow2(q);
 }
 
+/** The value of `[sign]digits`, held to +-HUGE_EXPONENT. */
+function binaryExponent(text: string): bigint {
+  const signed = text[0] === "-" || text[0] === "+" ? 1 : 0;
+  const start = skipWhile(text, signed, (c) => c === "0");
+  const negative = text[0] === "-";
+  const mag = text.length - start < HUGE_EXPONENT_DIGITS ? BigInt(text.slice(start) || "0") : HUGE_EXPONENT;
+  return negative ? -mag : mag;
+}
+
 /**
  * A hexadecimal float whose "0x" starts at `i`: hex digits, an optional `.`
  * and hex digits, an optional `p[sign]digits`. Null when no hex digit follows
@@ -108,7 +125,7 @@ function scanHex(s: string, i: number): Scan {
   if (digits.length === 0) return null;
   const fracDigits = BigInt(hasDot ? end - intEnd - 1 : 0);
   const expEnd = exponentEnd(s, end, "p");
-  const exp = expEnd > end ? BigInt(s.slice(end + 1, expEnd)) : 0n;
+  const exp = expEnd > end ? binaryExponent(s.slice(end + 1, expEnd)) : 0n;
   const val = hexToDouble(BigInt(`0x${digits}`), exp - HEX_DIGIT_BITS * fracDigits);
   return { val, pos: expEnd };
 }

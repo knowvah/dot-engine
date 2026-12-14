@@ -20,6 +20,7 @@ import {
   ROUTESPL_ILLEGAL_FWD_LINE, ROUTESPL_ILLEGAL_REV_LINE,
 } from './splines-constants.js';
 import { fma } from './fma.js';
+import { fmax, fmin } from './libm-fminmax.js';
 import { agerrorf, agwarningf } from './agerr.js';
 import { checkPath } from './splines-routespl-check.js';
 import { agNamesOf } from '../model/cgraph-ops.js';
@@ -99,16 +100,14 @@ function deCasteljauPoint(
   return { x: s0x, y: s0y };
 }
 
-/** Update box x-extents for a sample point if it lies in the y-band. C
- *  writes fmin / fmax; `<` / `>` store the same value for every sample the
- *  port's fma can produce (a NaN sample changes nothing either way).
+/** Update box x-extents for a sample point if it lies in the y-band.
  *  @see lib/common/routespl.c:limitBoxes (222-231) */
 function updateBoxExtents(boxes: Box[], boxn: number, sp: Point): void {
   for (let bi = 0; bi < boxn; bi++) {
     if (sp.y <= boxes[bi].ur.y + ROUTESPL_FUDGE &&
         sp.y >= boxes[bi].ll.y - ROUTESPL_FUDGE) {
-      if (sp.x < boxes[bi].ll.x) boxes[bi].ll.x = sp.x;
-      if (sp.x > boxes[bi].ur.x) boxes[bi].ur.x = sp.x;
+      boxes[bi].ll.x = fmin(boxes[bi].ll.x, sp.x);
+      boxes[bi].ur.x = fmax(boxes[bi].ur.x, sp.x);
     }
   }
 }

@@ -8,6 +8,7 @@
  * @see lib/sparse/SparseMatrix.c (15.0.0)
  */
 
+import { fma } from '../../common/fma.js';
 import {
   type SpMatrix,
   smNew,
@@ -49,7 +50,7 @@ function multiplyRowPair(
       c[nz] = aij * b[k]!;
       nz++;
     } else {
-      c[mask[col]!]! += aij * b[k]!;
+      c[mask[col]!] = fma(aij, b[k]!, c[mask[col]!]!);
     }
   }
   return nz;

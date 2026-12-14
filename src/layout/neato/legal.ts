@@ -14,6 +14,8 @@
  * @see lib/neatogen/legal.c
  */
 
+import { fmax, fmin } from '../../common/libm-fminmax.js';
+import { fma, fms } from '../../common/fma.js';
 import type { Point } from '../../model/geom.js';
 import type { Poly } from '../../pathplan/types.js';
 import { inPoly } from '../../pathplan/index.js';
@@ -72,8 +74,8 @@ function sgnarea(vs: Vertex[], l: Vertex, m: Vertex, i: number[]): void {
   const f = m.pos.y - b;
   const g = after(vs, m).pos.x - a;
   const h = after(vs, m).pos.y - b;
-  i[0] = sign(c * f - d * e);
-  i[1] = sign(c * h - d * g);
+  i[0] = sign(fma(c, f, -(d * e)));
+  i[1] = sign(fma(c, h, -(d * g)));
   i[2] = i[0]! * i[1]!;
 }
 
@@ -124,17 +126,17 @@ function intpoint(
     case 3: { // a simple intersection
       if (ls.x === le.x) {
         x = ls.x;
-        y = me.y + slope(ms, me) * (x - me.x);
+        y = fma(slope(ms, me), x - me.x, me.y);
       } else if (ms.x === me.x) {
         x = ms.x;
-        y = le.y + slope(ls, le) * (x - le.x);
+        y = fma(slope(ls, le), x - le.x, le.y);
       } else {
         const m1 = slope(ms, me);
         const m2 = slope(ls, le);
-        const c1 = ms.y - m1 * ms.x;
-        const c2 = ls.y - m2 * ls.x;
+        const c1 = fms(m1, ms.x, ms.y);
+        const c2 = fms(m2, ls.x, ls.y);
         x = (c2 - c1) / (m1 - m2);
-        y = (m1 * c2 - c1 * m2) / (m1 - m2);
+        y = fma(m1, c2, -(c1 * m2)) / (m1 - m2);
       }
       break;
     }
@@ -299,10 +301,10 @@ export function legalArrangement(polys: Poly[]): boolean {
     };
     const ring: PolyRing = { start, finish: start, bb };
     for (const p of poly.ps) {
-      bb.ll.x = Math.min(bb.ll.x, p.x);
-      bb.ll.y = Math.min(bb.ll.y, p.y);
-      bb.ur.x = Math.max(bb.ur.x, p.x);
-      bb.ur.y = Math.max(bb.ur.y, p.y);
+      bb.ll.x = fmin(bb.ll.x, p.x);
+      bb.ll.y = fmin(bb.ll.y, p.y);
+      bb.ur.x = fmax(bb.ur.x, p.x);
+      bb.ur.y = fmax(bb.ur.y, p.y);
       vs.push({ pos: p, poly: ring, active: null, idx: vs.length });
     }
     ring.finish = vs.length - 1;

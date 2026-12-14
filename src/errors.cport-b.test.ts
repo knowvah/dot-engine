@@ -58,7 +58,7 @@ describe('C-port throw sites (group B): direct calls', () => {
     // The throw happens before ctx is read; a placeholder ctx is enough.
     const ctx = {} as unknown as ShapeCtx;
     const e = caught(() =>
-      drawSpecialShape(UNPORTED_SHAPE, [], { x: 0, y: 0 }, false, ctx),
+      drawSpecialShape(UNPORTED_SHAPE, [], false, ctx),
     );
     expect(e).toBeInstanceOf(RenderError);
     expect((e as RenderError).code).toBe('UNSUPPORTED_FEATURE');

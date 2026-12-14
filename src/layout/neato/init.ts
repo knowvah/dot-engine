@@ -38,9 +38,11 @@ import { agerr } from '../../common/agerr.js';
 
 export { makeGraphDataC, graphHasLen, checkStart };
 export { userPos } from './init-dim.js';
+import { DFLT_TOLERANCE } from './stress.js';
 import { stressMajorizationKDMkernel } from './stress-kernel.js';
 import { stressModelDij } from './stress-models.js';
 import { lateDouble } from '../../common/nodeinit.js';
+import { getDouble } from '../../common/scan-doubles.js';
 import { DFLT_DIM, ndimOf } from './init-dim.js';
 import { parseNeatoDrawing, neatoSetAspectRatio } from './set-aspect.js';
 
@@ -313,7 +315,7 @@ function solveStress(
   const n = nodeList.length;
   const maxi = neatoMaxIter(g.attrs.get('maxiter'), mode, n);
   const dim = ndimOf(g);
-  const epsilon = lateDouble(g.attrs.get('epsilon'), 1e-4, 0); // DFLT_TOLERANCE
+  const epsilon = getDouble(g.attrs.get('epsilon'), DFLT_TOLERANCE);
   if (mode === MODE_HIER) {
     return stressMajorizationWithHierarchy(vtx, n, dCoords, nodeList, {
       dim, opts, model, maxi, epsilon, levelsGap: levelsGapOf(g),

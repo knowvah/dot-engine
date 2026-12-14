@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ A1 **kitsendamine** tasemele „aktiivset erinevust pole võrdlusplatvormil“, 
 platvormideülese reservatsiooni kõrvaldamine; senised tulemused (allpool) jäävad sellesse
 lakke: `circo`/`twopi`/`osage` on igaüks toonud päevavalgele ja algpõhjuseni
 jälitanud käputäie tõelisi A1/A9 eksemplare, ja `neato`/`fdp`/`sfdp` on nüüd tasemel 99.9/97.3/69.0%
-natiivsest 0.5pt piires 942-kirjelise universumi ulatuses (graphviz 16.1.3), mis tähendab, et portitud
+natiivsest 0.5pt piires 942-kirjelise universumi ulatuses (graphviz 16.1.3, mõõdetud enne #336), mis tähendab, et portitud
 aritmeetika (`fma.ts`, `arm-pow.ts`, sobitatud PRNG) peab enamiku graafide puhul vastu —
 ning iga 942-kirjelise universumi lahknev id on eraldi omistatud süstimise teel (lahendaja
 triiv vs pordi viga), mitte jäetud sorteerimata triiviks. Vt iteratiivsete mootorite iseloomustust allpool.
@@ -161,6 +161,13 @@ kolme nominaalselt võrdse x-väärtuse viimasest ULP järjestusest — C kõver
 kummagi poole väljastatud takistuste hulgal reprodutseerib kummagi poole otsuse täpselt,
 ja oraakli marsruutimiseelse `ND_pos` süstimine porti annab 0 erinevust
 (`attribution-twopi.json`) — marsruutimine ja väljastus on bait-baidilt ustavad.
+
+**Natiivne programm ei korda neid servi (2026-12-13, #336).** Natiivne programm
+joonistab `Z->I` ja `i->Z` jooksust jooksu kahel või kolmel viisil, sest GTS järjestab
+servi mäluaadressi järgi. Alates #336-st on pordil vale üks serv kahe asemel, mõõdetuna
+natiivse programmi kõige sagedasema joonise vastu; jooksu vastu, mis joonistab `Z->I`
+sirgelt, on port halvem kui enne. Ülaltoodud tekst kirjeldab olukorda enne #336. Otsust
+küsitakse teemas [#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` on sama marsruutimiseelse PRISM FP mehhanismi radiaalne/tähtkuju **peegel**
 variant (aktsepteeritud 2026-07-11): selle 31 lehte on täpselt kaasringsed, seega
@@ -807,6 +814,15 @@ piirang nagu `bbox-class-control-hull-vs-curve` all märgitud kontrollkesta üma
 id-d; jaotis on säilitatud ajaloolise dokumentatsioonina. Mõlemad teadaolevad
 eksemplarid on **`conformant`**: `2620` (2026-07-11) ja `2646` (2026-10-12).
 
+**Otsustatud igas kohas (2026-12-13, #336).** Oraakli enda kompilaatori väljund loetleb
+iga korrutamise-liitmise, mille clang kokku tõmbab. Iga sellise kohta C funktsioonis,
+mis pordis olemas on, ütleb register
+(`plans/issue-336-fma-contraction/harness/ledger/`), mida port teeb: sulatab selle
+funktsiooniga `fma()` (`src/common/fma.ts`), jätab selle tavaliseks, sest korrutis on
+täpne, või jätab selle sulatamata seal, kus seda teeb oraakli vektoriseeritud
+põhitsükkel. `fmin`/`fmax` kutsed käivad läbi `src/common/libm-fminmax.ts`. `poly_init`
+oli sulatatud juba enne #336. Järgnev on ajalugu.
+
 **Klass.** clang arm64 kompileerib oraakli binaari lipuga `-ffp-contract=on`,
 sulatades valitud korrutus-liitmisjadad üksikuteks FMA käskudeks;
 port jookseb V8-l, mis teostab ranget IEEE-754 ümardamist. Bitiliselt identsete
@@ -862,7 +878,7 @@ jooksvat kaugust samm-sammult (`sgraph.c:165`, pordis peegeldatud kui
 4 marsruuditud serval (teed + nende nooleotsad); ülejäänud erinevused on
 ±1-raja ümbernummerdamise kõrvalnähud neist 4 ümberlülitusest.
 
-**Miks aktsepteeritud (taandamatus tõestatud kontrollitud eksperimendiga).** Eraldiseisev
+**Miks see toona aktsepteeriti (näidatud kontrollitud eksperimendiga; ajalugu).** Eraldiseisev
 C koormus, mis varieeris ainult `-ffp-contract`-i, reprodutseeris mõlemad pooled
 lahknevas kuusnurga tipus: `-ffp-contract=on` → `310.29250168188713`
 (ühtib oraakliga), `-ffp-contract=off` → `310.29250168188707` (ühtib
@@ -872,9 +888,8 @@ sisendisüstimise eksperiment (ainus muutuja: ortho sisendväärtused) kinnitas
 võimendi: pordi enda `orthoEdges`-i söötmine C täpse
 `coord`/`xsize`/`ysize`-ga kukutab kõik 4 koridori lahknevust 0-ni — ortho
 koodil pole viga, see on lihtsalt tundlik (nagu C enda labürindi-maksumuse
-marsruutimine) oma sisendi 1-2 ULP nihkele. Vastavusse viimine tähendaks
-clangi konkreetse FMA kontraktsiooni emuleerimist ühe kompileeritud avaldispuu
-jaoks `poly_init`-is — kompileeritud artefakti jälitamist, mitte lähtekoodi semantika portimist.
+marsruutimine) oma sisendi 1-2 ULP nihkele.
+Toona aktsepteeriti seda kompileeritud artefaktina; nüüd sulatab port ka selle.
 Täielik diagnoos: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emuleeritud erand (mitte aktsepteeritud): `triang.c:ccw`.** Üks kontraktsioonikoht
@@ -1475,6 +1490,10 @@ Iga punkt ütleb, mida natiivne teeb ja mida port teeb.
 - **fdp teised paigutused samal graafil varieeruvad natiivses kuhjaadressidega.** `deriveGraph` ja `genPorts` võrdlevad sõlmeviitu (`lib/fdpgen/layout.c:466,501,637`). 12 natiivse jooksu kohta kummalgi langeb `graphs-fdp` renderdus 2 kujul `plain` 2 klassi (1 ja 11 jooksu) ja `1581` kujul `dot` 2 klassi (8 ja 4 jooksu); port on baidi täpsusega võrdne `plain`-i 1 jooksu klassiga ja 5e-13 piires `dot`-i 4 jooksu klassist. Natiivne, mis on ehitatud nende kolme võrdlusega `ND_id` peal, kordub 8 korda 8-st ja on `plain` puhul pordiga baidi täpsusega võrdne. Ainult pordi valik: natiivne `attach_attrs` lõpeb `undoClusterEdges`-iga (`lib/common/output.c:403-404`). Pordi `json` ja `json0` kirjutajad võtavad vahendussõlmed enne kirjutamist tagasi, nagu C teeb; selle `dot` ja `xdot` kirjutajad loevad `__0:` vahendussõlmi, nii et neil toimub tagasivõtmine järgmisel paigutusel, mitte renderdamisel.
 - **`T` operatsioon graafi `_draw_` või `_background` atribuudis.** Natiivne jookseb kokku segmenteerimisveaga (väljumiskood 139): `op->span` on NULL väljaspool neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Port ei joonista selle jaoks teksti.
 - **neato alamgraafil.** Natiivne väljus koodiga 139 mõlema alamgraafi paigutamisel ühel testitud graafil, tavalise alamgraafi ja klastri puhul. Port tagastab väljundi.
+- **`sep` või `esep` ilma arvuta.** Tühja väärtuse, tühikute või üksiku `+` korral
+  tagastab `sscanf` EOF, mida `parseFactor` (`lib/neatogen/adjust.c:1019`) peab
+  õnnestumiseks: natiivne programm jätkab kahe initsialiseerimata arvuga. Port ei loe
+  atribuudist ühtegi veerist, seega kehtib vaikeveeris.
 
 ### Osa 11 tulemused
 

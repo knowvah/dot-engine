@@ -346,14 +346,23 @@ describe('makeObstacle — rectObstacle (SH_RECORD / fallback)', () => {
     expect(Math.max(...xs)).toBeCloseTo(n1.info.coord.x + 14);
   });
 
-  it('unbound/unset shape kind falls back to the node box', () => {
+  it('an epsf node takes its whole height on each side, as C does', () => {
+    // neatosplines.c:makeObstacle, SH_EPSF: genPt(-lw - m, -ht - m, pt).
     n1.info.shape = { kind: ShapeKind.SH_EPSF };
     n1.info.lw = 20; n1.info.rw = 20; n1.info.ht = 30;
     const sep = { x: 0, y: 0, doAdd: true };
     const poly = makeObstacle(n1, sep)!;
     const ys = poly.ps.map((p) => p.y);
-    expect(Math.min(...ys)).toBeCloseTo(n1.info.coord.y - 15);
-    expect(Math.max(...ys)).toBeCloseTo(n1.info.coord.y + 15);
+    expect(Math.min(...ys)).toBe(n1.info.coord.y - 30);
+    expect(Math.max(...ys)).toBe(n1.info.coord.y + 30);
+  });
+
+  it('unbound shapes fall back to the node box', () => {
+    n1.info.shape = undefined as unknown as typeof n1.info.shape;
+    n1.info.lw = 20; n1.info.rw = 20; n1.info.ht = 30;
+    const ys = makeObstacle(n1, { x: 0, y: 0, doAdd: true })!.ps.map((p) => p.y);
+    expect(Math.min(...ys)).toBe(n1.info.coord.y - 15);
+    expect(Math.max(...ys)).toBe(n1.info.coord.y + 15);
   });
 
   it('doAdd=false: multiplicative margins on rect corners', () => {

@@ -17,11 +17,13 @@
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { LayoutEngine } from '../../gvc/context.js';
+import { isExactlyZero } from '../../util/math.js';
 import { ps2inch } from '../pack/index.js';
 import type { Rectangle } from './tree-map.js';
 import { treeMap } from './tree-map.js';
 import { gvQsort } from '../../util/bsd-qsort.js';
-import { commonInitNode } from '../../common/nodeinit.js';
+import { fma } from '../../common/fma.js';
+import { commonInitNode, lateDouble } from '../../common/nodeinit.js';
 import { nodeAttr } from '../../common/poly-init.js';
 import { graphInit } from '../../common/graph-init.js';
 import { mapbool } from '../dot/rank.js';
@@ -61,18 +63,13 @@ export interface ChildAccum {
 
 /** @see lib/patchwork/patchwork.c:getArea */
 export function getArea(attrs: Map<string, string>): number {
-  const raw = attrs.get('area');
-  let area = raw !== undefined ? parseFloat(raw) : DFLT_SZ;
-  if (!isFinite(area) || area === 0) area = DFLT_SZ;
-  return area * SCALE;
+  const area = lateDouble(attrs.get('area'), DFLT_SZ, 0);
+  return (isExactlyZero(area) ? DFLT_SZ : area) * SCALE;
 }
 
 /** @see lib/patchwork/patchwork.c:fullArea (mp parameter) */
 export function getInset(attrs: Map<string, string>): number {
-  const raw = attrs.get('inset');
-  if (raw === undefined) return 0;
-  const v = parseFloat(raw);
-  return isFinite(v) ? v : 0;
+  return lateDouble(attrs.get('inset'), 0, 0);
 }
 
 /** @see lib/patchwork/patchwork.c:fullArea */
@@ -183,7 +180,7 @@ export function mkTree(g: Graph, sparent: Map<Node, Graph>): TreeNode {
  */
 export function layoutTreeMargin(h: number, w: number, childArea: number): number {
   const delta = h - w;
-  const disc = Math.sqrt(delta * delta + 4 * childArea);
+  const disc = Math.sqrt(fma(delta, delta, 4 * childArea));
   return (h + w - disc) / 2;
 }
 

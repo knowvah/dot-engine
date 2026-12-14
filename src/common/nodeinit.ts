@@ -16,6 +16,8 @@ import type { PolygonT, ShapeDesc, TextlabelT } from './types.js';
 import { ShapeKind } from './types.js';
 import { agwarningf } from './agerr.js';
 import { agNamesOf } from '../model/cgraph-ops.js';
+import { fmax, fmin } from './libm-fminmax.js';
+import { lateDouble } from './scan-doubles.js';
 import { bindShape } from './shapes.js';
 import { assignShapeInfo, makeNodeLabel, nodeAttr, nodeImageSize, readFontAttrs, warnPolyInitImages } from './poly-init.js';
 import { makeAnyLabel } from './make-label.js';
@@ -53,17 +55,9 @@ const MIN_POINT = 0.0003;
 const DEFAULT_NODEPENWIDTH = 1;
 const MIN_NODEPENWIDTH = 0;
 
-/** Parse a double attr with default and minimum. @see lib/common/utils.c:late_double */
-export function lateDouble(
-  s: string | undefined,
-  defaultValue: number,
-  minimum: number,
-): number {
-  if (s === undefined || s === '') return defaultValue;
-  const rv = parseFloat(s);
-  if (Number.isNaN(rv)) return defaultValue;
-  return rv < minimum ? minimum : rv;
-}
+// lateDouble lives with the other strtod readers (a leaf module style-resolve.ts
+// also imports); re-exported so existing importers are unchanged.
+export { lateDouble };
 
 /** Parse an int attr with default and minimum. @see lib/common/utils.c:late_int */
 export function lateInt(
@@ -113,7 +107,7 @@ function resolvePolyGeometry(
 function userSizePts(n: Node, g: Graph): number {
   const uw = lateDouble(nodeAttr(n, g, 'width'), 0.0, MIN_NODEWIDTH);
   const uh = lateDouble(nodeAttr(n, g, 'height'), 0.0, MIN_NODEHEIGHT);
-  return 72 * Math.max(uw, uh);
+  return 72 * fmax(uw, uh);
 }
 
 /** Size-related plain attrs read by poly_init. */
@@ -204,9 +198,9 @@ function initNodeXLabel(n: Node, g: Graph, measurer: TextMeasurer, syms: NodeIni
 function pointWidthInches(n: Node, g: Graph): number {
   const w = lateDouble(nodeAttr(n, g, 'width'), Number.MAX_VALUE, MIN_NODEWIDTH);
   const h = lateDouble(nodeAttr(n, g, 'height'), Number.MAX_VALUE, MIN_NODEHEIGHT);
-  const m = Math.min(w, h);
+  const m = fmin(w, h);
   if (m === Number.MAX_VALUE) return DEF_POINT; // neither width nor height set
-  return m > 0.0 ? Math.max(m, MIN_POINT) : m;
+  return m > 0.0 ? fmax(m, MIN_POINT) : m;
 }
 
 /**

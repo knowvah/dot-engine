@@ -1,0 +1,1 @@
+digraph { a [shape=none, label=<<table border="1" cellspacing="3" cellpadding="5" style="rounded"><tr><td rowspan="2">xx</td><td colspan="2" width="61" height="23">yyy</td></tr><tr><td port="p">z</td><td balign="left">q<br/>rr</td></tr></table>>]; a:p->b; b->a }

@@ -9,6 +9,7 @@ import { type Point } from '../model/geom.js';
 import { type Rect, overlap } from './rectangle.js';
 import { type ObjectT, type XLabelT } from './xlabels.js';
 import { cround } from '../common/arith.js';
+import { fmax, fmin } from '../common/libm-fminmax.js';
 
 // ---------------------------------------------------------------------------
 // Hilbert spatial-filling-curve code
@@ -55,10 +56,10 @@ export function hdHilSFromXy(px: number, py: number, n: number): number {
  */
 export function aabbaabb(r: Rect, s: Rect): number {
   if (!overlap(r, s)) return 0;
-  const iminx = Math.max(r.boundary[0], s.boundary[0]);
-  const iminy = Math.max(r.boundary[1], s.boundary[1]);
-  const imaxx = Math.min(r.boundary[2], s.boundary[2]);
-  const imaxy = Math.min(r.boundary[3], s.boundary[3]);
+  const iminx = fmax(r.boundary[0], s.boundary[0]);
+  const iminy = fmax(r.boundary[1], s.boundary[1]);
+  const imaxx = fmin(r.boundary[2], s.boundary[2]);
+  const imaxy = fmin(r.boundary[3], s.boundary[3]);
   return (imaxx - iminx) * (imaxy - iminy);
 }
 

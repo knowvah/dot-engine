@@ -8,6 +8,7 @@
  * @see lib/ortho/ortho.c
  */
 
+import { fma } from "../common/fma.js";
 import type {
   OrthoSegment, Route, Cell, SGraph, SNode, SEdge,
   Channel, ChanDict, Maze,
@@ -193,7 +194,7 @@ export function vtrack(seg: OrthoSegment, mp: Maze): number {
   const chp = chanSearch(mp.vchans, seg.commCoord, seg.p);
   if (!chp) return seg.commCoord;
   const f = (seg.trackNo ?? 1) / (chp.segList.length + 1);
-  return chp.cp!.bb.LL.x + f * (chp.cp!.bb.UR.x - chp.cp!.bb.LL.x);
+  return fma(f, chp.cp!.bb.UR.x - chp.cp!.bb.LL.x, chp.cp!.bb.LL.x);
 }
 
 /** @see lib/ortho/ortho.c:htrack */
@@ -209,7 +210,7 @@ export function htrack(seg: OrthoSegment, mp: Maze): number {
   // land on an exact negative half-integer (e.g. -4.5): C round(-4.5) = -5 but
   // Math.round(-4.5) = -4, shifting the whole horizontal segment +1 after the
   // final origin translate. @see lib/ortho/ortho.c:1065 (htrack round)
-  return cround(lo + f * (hi - lo));
+  return cround(fma(f, hi - lo, lo));
 }
 
 // ─── seg_cmp and helpers ──────────────────────────────────────────────────────

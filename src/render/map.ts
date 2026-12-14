@@ -19,6 +19,7 @@ import { POINTS_PER_INCH } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { ShapeKind, type ShapeDesc, type TextlabelT } from '../common/types.js';
 import { lateDouble } from '../common/nodeinit.js';
+import { fmax } from '../common/libm-fminmax.js';
 import { nodeAttr } from '../common/poly-init.js';
 import { htmlValueContent, isHtmlValue, textOf } from '../common/html-string.js';
 import { nodesInSeq } from '../layout/dot/decomp.js';
@@ -551,7 +552,7 @@ abstract class MapRendererBase implements RendererPlugin {
     const spl = e.info.spl;
     const wholeEdge = obj.url !== null || obj.explicitTooltip;
     if (spl === undefined || !this.mapPolygon || !wholeEdge) return;
-    const w2 = Math.max(obj.penWidth / 2, 2);
+    const w2 = fmax(obj.penWidth / 2, 2);
     const anchor = anchorOf(obj.url, obj.tooltip, obj.target, obj.id);
     for (const poly of computeEdgeSplineMaps(spl, w2, ctx)) {
       this.emitShape(MapShape.Polygon, poly, anchor, job);

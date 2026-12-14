@@ -15,6 +15,8 @@
  */
 
 import { fma } from '../../common/fma.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
+import { squareDistance } from '../../common/square-sum.js';
 
 /** @see lib/sparse/QuadTree.h:node_data_struct */
 interface NodeData {
@@ -47,14 +49,9 @@ export interface Supernodes {
   counts: number;
 }
 
-/** Euclidean distance with fmadd accumulation. @see lib/sparse/general.c:point_distance */
+/** Euclidean distance. @see lib/sparse/general.c:point_distance */
 function pointDistance(p1: number[], o1: number, p2: number[], o2: number, dim: number): number {
-  let dist = 0;
-  for (let i = 0; i < dim; i++) {
-    const d = p1[o1 + i]! - p2[o2 + i]!;
-    dist = fma(d, d, dist);
-  }
-  return Math.sqrt(dist);
+  return Math.sqrt(squareDistance(p1, o1, p2, o2, dim));
 }
 
 /** @see lib/sparse/QuadTree.c:QuadTree_new */
@@ -190,16 +187,16 @@ export function quadTreeNewFromPointList(
 
   for (let i = 1; i < n; i++) {
     for (let k = 0; k < dim; k++) {
-      xmin[k] = Math.min(xmin[k]!, coord[i * dim + k]!);
-      xmax[k] = Math.max(xmax[k]!, coord[i * dim + k]!);
+      xmin[k] = fmin(xmin[k]!, coord[i * dim + k]!);
+      xmax[k] = fmax(xmax[k]!, coord[i * dim + k]!);
     }
   }
   let width = xmax[0]! - xmin[0]!;
   for (let i = 0; i < dim; i++) {
     center[i] = (xmin[i]! + xmax[i]!) * 0.5;
-    width = Math.max(width, xmax[i]! - xmin[i]!);
+    width = fmax(width, xmax[i]! - xmin[i]!);
   }
-  width = Math.max(width, 0.00001); /* one point ⇒ width = 0 */
+  width = fmax(width, 0.00001); /* one point ⇒ width = 0 */
   width *= 0.52;
   const qt = quadTreeNew(dim, center, width, maxLevel);
 

@@ -1,0 +1,1 @@
+digraph { a->z [samehead=h]; b->z [samehead=h]; c->z [samehead=h]; d->z; z->p [sametail=t]; z->q [sametail=t]; z->r [sametail=t]; a [width=1.137]; z [width=1.71, height=0.83] }

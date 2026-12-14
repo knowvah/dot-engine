@@ -171,8 +171,9 @@ describe('resolvePenWidth — attr precedence', () => {
     expect(resolvePenWidth({ ...base, bold: true }, '3')).toBe(3.0);
   });
 
-  it('non-numeric attr falls back to bold', () => {
-    expect(resolvePenWidth({ ...base, bold: true }, 'notanumber')).toBe(2.0);
+  // native: `penwidth=abc style=bold` draws no stroke-width, that is 1 (shapes.c:540)
+  it('non-numeric attr is late_double\'s default, also with bold', () => {
+    expect(resolvePenWidth({ ...base, bold: true }, 'notanumber')).toBe(1.0);
   });
 
   it('non-numeric attr falls back to 1.0 when no bold', () => {

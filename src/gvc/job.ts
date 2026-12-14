@@ -377,6 +377,11 @@ export class RenderJob {
     return len > 0 ? (this.objStack[len - 1] ?? null) : null;
   }
 
+  /** The graph's object state: the one every node and edge state is pushed over. */
+  get rootObj(): ObjState | null {
+    return this.objStack[0] ?? null;
+  }
+
   /** Push an object state onto the stack. */
   pushObj(state: ObjState): void {
     this.objStack.push(state);

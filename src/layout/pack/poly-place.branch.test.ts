@@ -17,7 +17,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { computeStep, fillLine, polyGraphs } from './poly-place.js';
+import { INT_MAX } from '../../common/arith.js';
+import { computeStep } from './poly-pack.js';
+import { fillLine, polyGraphs } from './poly-place.js';
 import { PointSet } from '../../common/pointset.js';
 import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
@@ -104,19 +106,24 @@ function edgeGraph(
 
 describe('computeStep', () => {
   it('returns 1 when the computed root is exactly 0 (empty bbs list)', () => {
-    expect(computeStep([], 0)).toBe(1);
+    expect(computeStep(0, [], 0)).toBe(1);
   });
 
   it('returns a positive step for a normal bbox list', () => {
-    expect(computeStep([box(0, 0, 100, 100)], 0)).toBeGreaterThan(0);
+    expect(computeStep(1, [box(0, 0, 100, 100)], 0)).toBe(11);
   });
 
-  it('can return a negative root (NOT clamped, unlike poly-pack.ts): drives polyGraphs null', () => {
+  it('a NaN or infinite size goes through the cast as `fcvtzs w` does it', () => {
+    expect(computeStep(2, [box(0, 0, 50, 20), box(0, 0, NaN, 20)], 4)).toBe(1); // 0, then 1
+    expect(computeStep(1, [box(0, 0, Infinity, 20)], 4)).toBe(INT_MAX);
+  });
+
+  it('keeps a negative root, which drives polyGraphs null', () => {
     // W = 1001 + 2*(-500) = 1, H = 0 + 2*(-500) = -1000 (opposite-sign
     // dimensions from a large negative margin) yields a real, negative
     // root: a=99, b=999, c=1000, d=602001, root=trunc((-999+sqrt(d))/198)=-1.
     const bb = box(0, 0, 1001, 0);
-    expect(computeStep([bb], -500)).toBeLessThan(0);
+    expect(computeStep(1, [bb], -500)).toBe(-1); // C's: (int)-1.1268321511381663
   });
 });
 

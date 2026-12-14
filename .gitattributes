@@ -1,3 +1,5 @@
 test/fonts/*.ttf binary
 # A stored patch keeps its blank context lines; a whitespace fix would corrupt it.
 *.patch -whitespace
+# A ledger row may end in an empty column, so its last character is a tab.
+plans/**/harness/ledger/*.tsv -whitespace

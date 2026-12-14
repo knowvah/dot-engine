@@ -17,6 +17,7 @@ import type { PackInfo } from './types.js';
 import { spiralSearch } from './spiral-search.js';
 import { gvQsort } from '../../util/bsd-qsort.js';
 import { cround } from '../../common/arith.js';
+import { fma, fms } from '../../common/fma.js';
 import { PointSet } from '../../common/pointset.js';
 import { d2i } from '../../util/math.js';
 
@@ -45,9 +46,9 @@ export function computeStep(ng: number, bbs: Box[], margin: number): number {
     const W = bb.ur.x - bb.ll.x + 2 * margin;
     const H = bb.ur.y - bb.ll.y + 2 * margin;
     b -= W + H;
-    c -= W * H;
+    c = fms(W, H, c);
   }
-  const d = b * b - 4.0 * a * c;
+  const d = fma(b, b, -(4.0 * a * c));
   // C `assert(d >= 0)` is compiled out of the Release oracle, so a negative d
   // gives r = NaN. `root = (int)l1` is `fcvtzs w` in the native arm64 build
   // (objdump of libgvc `_computeStep`): NaN converts to 0, and out-of-range

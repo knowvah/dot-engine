@@ -19,12 +19,10 @@ import type { Edge } from '../../model/edge.js';
 import type { PackInfo } from './types.js';
 import { PackMode } from './types.js';
 import { cround, croundInt } from '../../common/arith.js';
-import { d2i } from '../../util/math.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import { gvQsort } from '../../util/bsd-qsort.js';
 import { PointSet } from '../../common/pointset.js';
-
-/** Max. avg. polyomino size. @see lib/pack/pack.c:C */
-const C_AVG = 100;
+import { computeStep } from './poly-pack.js';
 
 /** Cells required by size x at cell size s. @see lib/pack/pack.c:GRID */
 function grid(x: number, s: number): number {
@@ -46,33 +44,6 @@ interface GInfo {
   perim: number;
   cells: Point[];
   index: number;
-}
-
-/**
- * Grid step size: positive root of the quadratic over total cell area.
- * @see lib/pack/pack.c:computeStep
- */
-export function computeStep(bbs: Box[], margin: number): number {
-  const a = C_AVG * bbs.length - 1;
-  let b = 0;
-  let c = 0;
-  for (const bb of bbs) {
-    const W = bb.ur.x - bb.ll.x + 2 * margin;
-    const H = bb.ur.y - bb.ll.y + 2 * margin;
-    b -= W + H;
-    c -= W * H;
-  }
-  const r = Math.sqrt(b * b - 4 * a * c);
-  // C `root = (int)l1`: the native arm64 build converts with `fcvtzs w`, which
-  // saturates at INT_MAX (objdump of libgvc `_computeStep`). Only graphs with
-  // extreme coordinates reach it (1314: l1 = 7.4e10 → step 2147483647).
-  // Code review: computeStep does not turn a NaN quotient into 0 as C's
-  // `(int)l1` does, so a NaN discriminant (all-NaN x axis with a very tall y
-  // extent, or an inf extent) leaves the step NaN where C uses 1. Revisit if
-  // packed components can have mixed NaN/finite or inf extents; poly-pack.ts
-  // computeStep already guards it.
-  const root = d2i((-b + r) / (2 * a));
-  return root === 0 ? 1 : root;
 }
 
 /** Bresenham state for one rasterised line. */
@@ -377,7 +348,7 @@ export function polyGraphs(
   gs: Graph[], root: Graph, pinfo: PackInfo, bbs: Box[],
 ): Point[] | null {
   if (gs.length === 0) return null;
-  const stepSize = computeStep(bbs, pinfo.margin);
+  const stepSize = computeStep(bbs.length, bbs, pinfo.margin);
   if (stepSize <= 0) return null;
   // Fixed (pinned) protocol: when some components carry a pinned node, C keeps
   // them put and packs the rest around them. center = midpoint of the union of
@@ -395,8 +366,8 @@ export function polyGraphs(
         ur: { x: cround(b.ur.x), y: cround(b.ur.y) },
       };
       fixedBB = fixedBB === null ? rb : {
-        ll: { x: Math.min(rb.ll.x, fixedBB.ll.x), y: Math.min(rb.ll.y, fixedBB.ll.y) },
-        ur: { x: Math.max(rb.ur.x, fixedBB.ur.x), y: Math.max(rb.ur.y, fixedBB.ur.y) },
+        ll: { x: fmin(rb.ll.x, fixedBB.ll.x), y: fmin(rb.ll.y, fixedBB.ll.y) },
+        ur: { x: fmax(rb.ur.x, fixedBB.ur.x), y: fmax(rb.ur.y, fixedBB.ur.y) },
       };
     }
     if (fixedBB) {

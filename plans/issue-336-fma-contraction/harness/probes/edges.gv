@@ -1,0 +1,1 @@
+digraph { a->b->c->d->e; a->d [style=tapered, penwidth=7.3]; a->e [style=tapered, penwidth=11, dir=both]; b->e [color="red:blue;0.37:green"]; a->c [color="red;0.23:blue;0.41:green"]; a->e [color="red:blue:green"]; c->c [label=self]; d:n->d:s; e:w->e:e [headlabel=h, taillabel=t, labelangle=37, labeldistance=1.7]; b->d [xlabel=xl] }

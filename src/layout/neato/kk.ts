@@ -35,6 +35,9 @@ import { lenattr } from './edge-len.js';
 import { newPathState, shortestPath, mdsModel, subsetModel, type Neighbour } from './kk-paths.js';
 import { agerr, agwarningf } from '../../common/agerr.js';
 import { fma, fms } from '../../common/fma.js';
+import { fmax } from '../../common/libm-fminmax.js';
+import { atof, getDouble } from '../../common/scan-doubles.js';
+import { squareSum } from '../../common/square-sum.js';
 import { jitter3d, ndimOf } from './init-dim.js';
 
 /** `Damping` when the root has no `Damping` attribute. @see stuff.c:scan_graph_mode */
@@ -94,15 +97,9 @@ function setEdgeLens(g: Graph, nodes: readonly Node[]): { total: number; lens: M
 /** `agget(G, "defaultdist")` or the mean edge length scaled by sqrt(nV). */
 function initialDist(g: Graph, total: number, epsilon: number): number {
   const str = g.attrs.get('defaultdist');
-  if (str !== undefined && str !== '') return Math.max(epsilon, parseFloat(str) || 0);
+  if (str !== undefined && str !== '') return fmax(epsilon, atof(str));
   const nE = g.edges.length;
   return fma(total / (nE > 0 ? nE : 1), Math.sqrt(g.nodes.size), 1);
-}
-
-/** `getdouble(G, "epsilon", &Epsilon)`. @see lib/common/utils.c:getdouble */
-function epsilonOf(g: Graph, nV: number): number {
-  const v = parseFloat(g.attrs.get('epsilon') ?? '');
-  return Number.isNaN(v) ? EPSILON_PER_NODE * nV : v;
 }
 
 /** `agfstedge` neighbours of every node: out-edges then in-edges, loops skipped. */
@@ -130,7 +127,7 @@ function scanGraphMode(g: Graph, maxIter: number): { st: KkState; adj: Neighbour
   const nodes = [...g.nodes.values()];
   const n = nodes.length;
   nodes.forEach((np, i) => { np.info.id = i; np.info.heapindex = -1; });
-  const epsilon = epsilonOf(g, n);
+  const epsilon = getDouble(g.attrs.get('epsilon'), EPSILON_PER_NODE * n);
   const damp = g.root.attrs.get('Damping');
   const { total, lens } = setEdgeLens(g, nodes);
   const ini = initialDist(g, total, epsilon);
@@ -138,7 +135,7 @@ function scanGraphMode(g: Graph, maxIter: number): { st: KkState; adj: Neighbour
   const st: KkState = {
     n, ndim, nodes, dist: new Float64Array(n * n).fill(ini), spring: new Float64Array(n * n).fill(1),
     sumT: new Float64Array(n * ndim).fill(1), t: new Float64Array(n * n * ndim),
-    damping: damp === undefined ? DEFAULT_DAMPING : parseFloat(damp) || 0,
+    damping: damp === undefined ? DEFAULT_DAMPING : atof(damp),
     epsilon, maxIter, move: 0,
   };
   return { st, adj: neighbours(g, nodes, lens), ini, lens };
@@ -164,12 +161,8 @@ function initialPositions(g: Graph, st: KkState): void {
 
 /** `distvec`: returns |p0-p1| and leaves p0-p1 in `del`. @see stuff.c:distvec */
 function distvec(p0: number[], p1: number[], del: Float64Array, ndim: number): number {
-  let dist = 0.0;
-  for (let k = 0; k < ndim; k++) {
-    del[k] = p0[k]! - p1[k]!;
-    dist = fma(del[k]!, del[k]!, dist);
-  }
-  return Math.sqrt(dist);
+  for (let k = 0; k < ndim; k++) del[k] = p0[k]! - p1[k]!;
+  return Math.sqrt(squareSum(del, ndim));
 }
 
 /** `ED_factor` of the first edge `agfindedge(G, a, b)` finds, else 1. */
@@ -248,11 +241,8 @@ function d2e(st: KkState, m: number, M: Float64Array): void {
   for (let i = 0; i < n; i++) {
     if (m === i) continue;
     const vi = st.nodes[i]!;
-    let sq = 0.0;
-    for (let k = 0; k < ndim; k++) {
-      t[k] = vn.info.pos![k]! - vi.info.pos![k]!;
-      sq = fma(t[k]!, t[k]!, sq);
-    }
+    for (let k = 0; k < ndim; k++) t[k] = vn.info.pos![k]! - vi.info.pos![k]!;
+    const sq = squareSum(t, ndim);
     const scale = 1 / Math.pow(sq, 1.5);
     const K = st.spring[m * n + i]!;
     const D = st.dist[m * n + i]!;

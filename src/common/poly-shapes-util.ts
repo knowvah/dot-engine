@@ -3,12 +3,15 @@
 // Shared helpers for the special node-shape renderers (poly-shapes-cases.ts),
 // ported from C's round_corners support code (lib/common/shapes.c). The case
 // functions build a `D[]` vertex array from the box vertices `AF[]` and the
-// bevel polygon `B[]`, then render through the coord-add + transform adapters.
+// bevel polygon `B[]`, then render through the device-transform adapters.
 
 import type { Point } from '../model/geom.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { RendererPlugin } from '../gvc/context.js';
 import { transformPoint } from '../gvc/device.js';
+import { fma } from './fma.js';
+import { fmin } from './libm-fminmax.js';
+import { libmHypot } from './libm-hypot.js';
 import { BOX3D, COMPONENT, DOGEAR } from './shapeData.js';
 
 /** Minimal render context for a special shape (subset of RingCtx). */
@@ -24,7 +27,7 @@ const RBCURVE = 0.5;
 
 /** @see lib/common/geomprocs.h interpolate_pointf: p + t*(q-p) */
 export function interpolatePoint(t: number, p: Point, q: Point): Point {
-  return { x: p.x + t * (q.x - p.x), y: p.y + t * (q.y - p.y) };
+  return { x: fma(t, q.x - p.x, p.x), y: fma(t, q.y - p.y, p.y) };
 }
 
 /** Componentwise point add / subtract (C does these inline). */
@@ -86,13 +89,13 @@ export function interpolationPoints(
   for (let seg = 0; seg < sides; seg++) {
     const p0 = af[seg]!;
     const p1 = nextV(af, seg, sides);
-    rbconst = Math.min(rbconst, Math.hypot(p1.x - p0.x, p1.y - p0.y) / 3);
+    rbconst = fmin(rbconst, libmHypot(p1.x - p0.x, p1.y - p0.y) / 3);
   }
   const b: Point[] = [];
   for (let seg = 0; seg < sides; seg++) {
     const p0 = af[seg]!;
     const p1 = nextV(af, seg, sides);
-    let t = rbconst / Math.hypot(p1.x - p0.x, p1.y - p0.y);
+    let t = rbconst / libmHypot(p1.x - p0.x, p1.y - p0.y);
     if (shape === BOX3D || shape === COMPONENT) t /= 3;
     else if (shape === DOGEAR) t /= 2;
     b.push(rounded ? interpolatePoint(RBCURVE * t, p0, p1) : p0);
@@ -103,22 +106,22 @@ export function interpolationPoints(
   return b;
 }
 
-/** Render a custom polygon (node-relative pts → coord-add + device transform). */
+/** Render a custom polygon (graph coordinates → device transform). */
 export function renderShapePolygon(
-  pts: Point[], coord: Point, ctx: ShapeCtx, filled: boolean,
+  pts: Point[], ctx: ShapeCtx, filled: boolean,
 ): void {
-  const dev = pts.map((v) => transformPoint({ x: v.x + coord.x, y: v.y + coord.y }, ctx.job));
+  const dev = pts.map((v) => transformPoint(v, ctx.job));
   ctx.renderer.polygon(dev, filled, ctx.job);
 }
 
-/** Render a custom polyline (node-relative pts → coord-add + device transform). */
-export function renderShapePolyline(pts: Point[], coord: Point, ctx: ShapeCtx): void {
-  const dev = pts.map((v) => transformPoint({ x: v.x + coord.x, y: v.y + coord.y }, ctx.job));
+/** Render a custom polyline (graph coordinates → device transform). */
+export function renderShapePolyline(pts: Point[], ctx: ShapeCtx): void {
+  const dev = pts.map((v) => transformPoint(v, ctx.job));
   ctx.renderer.polyline(dev, ctx.job);
 }
 
-/** Render a Bézier curve (node-relative control pts → coord-add + transform). */
-export function renderShapeBezier(pts: Point[], coord: Point, ctx: ShapeCtx, filled: boolean): void {
-  const dev = pts.map((v) => transformPoint({ x: v.x + coord.x, y: v.y + coord.y }, ctx.job));
+/** Render a Bézier curve (control pts in graph coordinates → device transform). */
+export function renderShapeBezier(pts: Point[], ctx: ShapeCtx, filled: boolean): void {
+  const dev = pts.map((v) => transformPoint(v, ctx.job));
   ctx.renderer.bezier(dev, filled, ctx.job);
 }

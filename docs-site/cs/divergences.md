@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -115,7 +115,7 @@ jeho vlastním modulem místo pod `dot`. Poctivým stropem této práce je A1
 meziplatformní výhradu; dosavadní výsledky (níže) tento strop respektují:
 `circo`/`twopi`/`osage` každý odhalily a zpětně vystopovaly hrstku skutečných
 případů A1/A9 a `neato`/`fdp`/`sfdp` nyní stojí na 99.9/97.3/69.0 % v rozmezí 0.5pt
-od nativního výstupu v univerzu 942 položek (graphviz 16.1.3), což znamená, že
+od nativního výstupu v univerzu 942 položek (graphviz 16.1.3, měřeno před #336), což znamená, že
 portovaná aritmetika (`fma.ts`, `arm-pow.ts`, sladěný PRNG) u většiny grafů drží — a
 každé rozcházející se id z univerza 942 položek je individuálně připsáno
 vstřikováním (drift řešiče vs. vada portace), místo aby zůstalo netříděným
@@ -165,6 +165,13 @@ tří nominálně stejných hodnot x z řešení PRISM — C ohýbá `Z->I`
 na vypsané množině překážek každé strany přesně reprodukuje rozhodnutí každé
 strany a vstříknutí `ND_pos` orákula před vedením hran do portace dává 0 rozdílů
 (`attribution-twopi.json`) — vedení a emise jsou bajt po bajtu věrné.
+
+**Nativní program tyto hrany neopakuje (2026-12-13, #336).** Nativní program kreslí
+`Z->I` a `i->Z` mezi běhy dvěma až třemi způsoby, protože GTS řadí hrany podle adres
+alokace. Od #336 má portace chybně jednu hranu místo dvou, měřeno proti kresbě, kterou
+nativní program vytváří nejčastěji; proti běhu, který kreslí `Z->I` rovně, je portace
+horší než dříve. Text výše popisuje stav před #336. O rozhodnutí se žádá v
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` je radiální/hvězdicová **zrcadlová** varianta téhož mechanismu FP v PRISM
 před vedením hran (akceptováno 2026-07-11): jeho 31 listů je přesně kocirkulárních,
@@ -809,6 +816,15 @@ primitivy jako zaokrouhlování řídicí obálky zmíněné v
 korpusu; sekce je ponechána jako historická dokumentace. Oba známé případy jsou
 **`conformant`**: `2620` (2026-07-11) a `2646` (2026-10-12).
 
+**Rozhodnuto na každém místě (2026-12-13, #336).** Výstup kompilátoru samotného orákula
+vyjmenovává každé násobení se sčítáním, které clang kontrahuje. Pro každé z nich ve
+funkci C, již portace má, uvádí evidence
+(`plans/issue-336-fma-contraction/harness/ledger/`), co portace dělá: slučuje je přes
+`fma()` (`src/common/fma.ts`), nechává je prosté, protože součin je přesný, nebo je
+nechává nesloučené tam, kde tak činí vektorová hlavní smyčka orákula. Volání
+`fmin`/`fmax` jdou přes `src/common/libm-fminmax.ts`. `poly_init` se slučoval už před
+#336. Následující text je historie.
+
 **Třída.** clang arm64 kompiluje binárku orákula s `-ffp-contract=on`,
 čímž vybrané posloupnosti násobení-sčítání slučuje do jednotlivých instrukcí FMA;
 portace běží na V8, který provádí striktní zaokrouhlování IEEE-754. Na bitově
@@ -865,7 +881,7 @@ běžící vzdálenost po každém kroku (`sgraph.c:165`, v portaci zrcadleno ja
 u 4 vedených hran (cesty + jejich hroty šipek); zbylé rozdíly jsou
 následné přečíslování stop o ±1 vyvolané těmito 4 překlopeními.
 
-**Proč akceptováno (neredukovatelnost prokázána řízeným pokusem).** Samostatný
+**Proč to bylo tehdy akceptováno (doloženo řízeným pokusem; historie).** Samostatný
 harness v C měnící pouze `-ffp-contract` reprodukoval obě strany na
 odchylném vrcholu šestiúhelníku: `-ffp-contract=on` → `310.29250168188713`
 (shoduje se s orákulem), `-ffp-contract=off` → `310.29250168188707` (shoduje se
@@ -875,9 +891,8 @@ pokus se vstřikováním vstupů (jediná proměnná: vstupní hodnoty ortho) po
 zesilovač: předání přesných `coord`/`xsize`/`ysize` z C do `orthoEdges`
 portace zhroutí všechny 4 odchylky koridoru na 0 — kód ortho
 nemá žádnou vadu, je jen citlivý (jako vlastní vedení podle nákladů bludiště v C)
-na posun vstupu o 1-2 ULP. Shoda by znamenala emulovat
-specifickou FMA kontrakci kompilátoru clang u jednoho zkompilovaného stromu výrazů v
-`poly_init` — honění zkompilovaného artefaktu, nikoli portace sémantiky zdroje.
+na posun vstupu o 1-2 ULP.
+Tehdy to bylo přijato jako artefakt kompilace; nyní to portace slučuje.
 Úplná diagnóza: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulovaná výjimka (neakceptováno): `triang.c:ccw`.** Jedno kontrakční
@@ -1477,6 +1492,10 @@ Každá položka říká, co dělá nativ a co dělá port.
 - **Druhá rozvržení fdp na jednom grafu se v nativu mění podle adres haldy.** `deriveGraph` a `genPorts` porovnávají ukazatele uzlů (`lib/fdpgen/layout.c:466,501,637`). Při 12 nativních bězích každý spadá vykreslení 2 u `graphs-fdp` jako `plain` do 2 tříd (1 a 11 běhů) a `1581` jako `dot` do 2 tříd (8 a 4 běhy); port je bajtově shodný s jednoběhovou třídou `plain` a v rozmezí 5e-13 od čtyřběhové třídy `dot`. Nativ přeložený s těmito třemi porovnáními na `ND_id` se opakuje 8 z 8 a u `plain` je bajtově shodný s portem. Volba pouze portu: nativní `attach_attrs` končí `undoClusterEdges` (`lib/common/output.c:403-404`). Zapisovače `json` a `json0` v portu proxy před zápisem vrátí, jako to dělá C; zapisovače `dot` a `xdot` proxy `__0:` čtou, takže pro ně vrácení probíhá při dalším rozvržení, ne při vykreslení.
 - **Operace `T` v `_draw_` nebo `_background` grafu.** Nativ spadne se segfaultem (kód 139): `op->span` je mimo neato `-n` NULL (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Port pro ni nekreslí žádný text.
 - **neato na podgrafu.** Nativ skončil s kódem 139 při rozvržení obou podgrafů jednoho testovaného grafu, běžného podgrafu i clusteru. Port vrátí výstup.
+- **`sep` nebo `esep` bez čísla.** Pro prázdnou hodnotu, mezery nebo samotné `+` vrací
+  `sscanf` EOF, což `parseFactor` (`lib/neatogen/adjust.c:1019`) považuje za úspěch:
+  nativní program pokračuje se dvěma neinicializovanými čísly. Portace z atributu žádný
+  okraj nepřečte, takže platí výchozí okraj.
 
 ### Výsledky části 11
 

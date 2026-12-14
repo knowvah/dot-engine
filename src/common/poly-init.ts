@@ -12,6 +12,7 @@ import type { Graph } from '../model/graph.js';
 import type { TextMeasurer } from './textmeasure.js';
 import { nodeAttr } from './attr-get.js';
 import type { PolygonT, ShapeDesc } from './types.js';
+import type { Point } from '../model/geom.js';
 import { ShapeKind } from './types.js';
 import type { TextlabelT } from './types.js';
 import { bindShape, CUSTOM_SHAPE_NAME } from './shapes.js';
@@ -25,6 +26,7 @@ import {
   DEFAULT_COLOR,
 } from './make-label.js';
 import { computeVertices } from './poly-vertices.js';
+import { isPointNode } from './node-shape.js';
 import { agwarningf } from './agerr.js';
 import { getGlobalImageResolver } from '../gvc/image-resolver.js';
 import { imageOpenFailure, usershapeDpi, usershapeSizePts } from '../gvc/usershape.js';
@@ -33,6 +35,8 @@ import { imageOpenFailure, usershapeDpi, usershapeSizePts } from '../gvc/usersha
 const DEFAULT_LW = 27;
 const DEFAULT_RW = 27;
 const DEFAULT_HT = 36;
+/** @see lib/common/const.h:DEFAULT_NODEPENWIDTH */
+const DEFAULT_NODEPENWIDTH = 1;
 
 // nodeAttr moved to attr-get.ts (leaf module, shared with make-label.ts);
 // re-exported so existing importers are unchanged.
@@ -49,6 +53,24 @@ export function readFontAttrs(n: Node, g: Graph): {
     fontsize:  parseFloat(nodeAttr(n, g, 'fontsize') ?? String(DEFAULT_FONTSIZE)),
     fontcolor: nodeAttr(n, g, 'fontcolor') ?? DEFAULT_COLOR,
   };
+}
+
+/**
+ * An ellipse with no periphery: poly_init writes the outline ring (half the
+ * penwidth outside) to `vertices[sides * peripheries]`, that is, over the only
+ * ring there is, and a filled node is drawn with it. point_init adds no outline
+ * there.
+ * @see lib/common/shapes.c:poly_init (sides < 3, outp > peripheries), point_init
+ */
+function needsOutlineRing(n: Node, polyDesc: PolygonT): boolean {
+  return polyDesc.sides <= 2 && polyDesc.peripheries < 1 && !isPointNode(n);
+}
+
+/** `P += penwidth / 2` from the base ring [-P, P]: the new [-P, P]. @see lib/common/shapes.c:poly_init */
+function outlineRing(base: Point[], penwidth: number): Point[] {
+  const x = base[1]!.x + penwidth / 2;
+  const y = base[1]!.y + penwidth / 2;
+  return [{ x: -x, y: -y }, { x, y }];
 }
 
 /** Assign computed polygon vertices to node shape_info.
@@ -75,10 +97,12 @@ export function assignShapeInfo(n: Node, polyDesc: PolygonT): void {
   const base = n.info.base_width !== undefined && n.info.base_height !== undefined
     ? { w: n.info.base_width * 72, h: n.info.base_height * 72 }
     : undefined;
-  n.info.shape_info = {
-    ...polyDesc,
-    vertices: computeVertices(polyDesc, w, h, base),
-  } as PolygonT;
+  const rings = computeVertices(polyDesc, w, h, base);
+  // Layout always stores the attribute's penwidth; only polyInit's fallback for a
+  // node no layout sized passes a builtin descriptor, which has none.
+  const penwidth = polyDesc.penwidth ?? DEFAULT_NODEPENWIDTH;
+  const vertices = needsOutlineRing(n, polyDesc) ? outlineRing(rings, penwidth) : rings;
+  n.info.shape_info = { ...polyDesc, vertices } as PolygonT;
 }
 
 /**

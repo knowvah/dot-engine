@@ -33,6 +33,7 @@ import { deriveGraph, type LayoutInfo } from './derive.js';
 import { expandCluster } from './ports.js';
 import { normalizeG } from './normalize.js';
 import { cround } from '../../common/arith.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import {
   type XParams,
   gdata,
@@ -126,10 +127,10 @@ function ccBounds(cc: Graph[], pts: Point[] | null): Box {
     for (let i = 1; i < cc.length; i++) {
       const b = cc[i]!.info.bb as Box;
       pt = pts![i]!;
-      bb.ll.x = Math.min(bb.ll.x, b.ll.x + pt.x);
-      bb.ll.y = Math.min(bb.ll.y, b.ll.y + pt.y);
-      bb.ur.x = Math.max(bb.ur.x, b.ur.x + pt.x);
-      bb.ur.y = Math.max(bb.ur.y, b.ur.y + pt.y);
+      bb.ll.x = fmin(bb.ll.x, b.ll.x + pt.x);
+      bb.ll.y = fmin(bb.ll.y, b.ll.y + pt.y);
+      bb.ur.x = fmax(bb.ur.x, b.ur.x + pt.x);
+      bb.ur.y = fmax(bb.ur.y, b.ur.y + pt.y);
     }
   }
   return bb;

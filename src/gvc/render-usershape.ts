@@ -13,6 +13,7 @@ import type { RenderJob } from './job.js';
 import { imageIsSupplied, usershapeSizePts, usershapeType, type ImageSizer } from './usershape.js';
 import { ImageType } from './image-type.js';
 import { agwarningf } from '../common/agerr.js';
+import { expandBoxPoint } from '../common/emit-bb.js';
 import { mapbool } from '../layout/dot/rank.js';
 
 /** @see lib/gvc/gvcjob.h:imagescale_t */
@@ -144,13 +145,7 @@ function positionY(b: Box, position: ImagePos, ih: number, ph: number): void {
 function polygonBox(a: readonly Point[]): Box {
   const first = a[0]!;
   const b: Box = { ll: { x: first.x, y: first.y }, ur: { x: first.x, y: first.y } };
-  for (let i = 1; i < a.length; i++) {
-    const p = a[i]!;
-    if (p.x < b.ll.x) b.ll.x = p.x;
-    if (p.x > b.ur.x) b.ur.x = p.x;
-    if (p.y < b.ll.y) b.ll.y = p.y;
-    if (p.y > b.ur.y) b.ur.y = p.y;
-  }
+  for (let i = 1; i < a.length; i++) expandBoxPoint(b, a[i]!);
   return b;
 }
 

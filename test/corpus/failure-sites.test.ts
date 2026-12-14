@@ -21,6 +21,8 @@ const REGISTRY_PATH = path.join(HERE, 'failure-sites.json');
 const SRC_DIR = path.join(REPO, 'src');
 const THROW_KINDS: ReadonlySet<string> = new Set(['throws-internal', 'throws-render', 'throws-error']);
 const MAX_ORDINAL = 99;
+/** The symbol of a site outside any function. */
+const MODULE_SCOPE = '<module>';
 const NOTE_REQUIRED: ReadonlySet<string> = new Set(['graceful', 'upstream-fix']);
 /** C diagnostic kinds whose every row carries a verdict (#318 AD-3). */
 const DIAGNOSTIC_KINDS: ReadonlySet<string> = new Set(['agerrorf', 'agwarningf', 'agerr-prev']);
@@ -111,6 +113,21 @@ describe('failure-sites.json', () => {
   it('has a row for every throw in src/', () => {
     const missing = unregisteredThrows(scanSrcThrows(), rows).map((s) => `${s.file}#${s.symbol}`);
     expect(missing).toEqual([]);
+  });
+
+  it('names a port symbol its file still has', () => {
+    const source = new Map<string, string>();
+    const text = (file: string): string => {
+      const full = path.join(REPO, file);
+      if (!source.has(file)) source.set(file, existsSync(full) ? readFileSync(full, 'utf8') : '');
+      return source.get(file)!;
+    };
+    const gone = rows.filter((r) => {
+      if (r.port === null || r.port.symbol === MODULE_SCOPE) return false;
+      const name = r.port.symbol.split('.').at(-1)!;
+      return !new RegExp(`(?<![\\w$])${name.replace(/\$/g, '\\$&')}(?![\\w$])`).test(text(r.port.file));
+    });
+    expect(gone.map((r) => `${r.id}: ${r.port!.file} ${r.port!.symbol}`)).toEqual([]);
   });
 
   it('has unique ids', () => {

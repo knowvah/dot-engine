@@ -1,0 +1,82 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/common/routespl.c	limitBoxes	210	15	fma	f64	sp[0].x += t * (sp[1].x - sp[0].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	211	15	fma	f64	sp[0].y += t * (sp[1].y - sp[0].y);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	212	15	fma	f64	sp[1].x += t * (sp[2].x - sp[1].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	213	15	fma	f64	sp[1].y += t * (sp[2].y - sp[1].y);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	214	15	fma	f64	sp[2].x += t * (sp[3].x - sp[2].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	215	15	fma	f64	sp[2].y += t * (sp[3].y - sp[2].y);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	216	15	fma	f64	sp[0].x += t * (sp[1].x - sp[0].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	217	15	fma	f64	sp[0].y += t * (sp[1].y - sp[0].y);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	218	15	fma	f64	sp[1].x += t * (sp[2].x - sp[1].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	219	15	fma	f64	sp[1].y += t * (sp[2].y - sp[1].y);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	220	15	fma	f64	sp[0].x += t * (sp[1].x - sp[0].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	221	15	fma	f64	sp[0].y += t * (sp[1].y - sp[0].y);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	already	common/splines-routespl.ts:deCasteljauPoint	
+lib/common/routespl.c	limitBoxes	228	28	min	f64	boxes[bi].LL.x = fmin(boxes[bi].LL.x, sp[0].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	minmax	common/splines-routespl.ts:updateBoxExtents	
+lib/common/routespl.c	limitBoxes	229	28	max	f64	boxes[bi].UR.x = fmax(boxes[bi].UR.x, sp[0].x);	common/splines-routespl.ts:deCasteljauPoint common/splines-routespl.ts:updateBoxExtents	minmax	common/splines-routespl.ts:updateBoxExtents	
+lib/common/routespl.c	checkpath	711	26	max	f64	thepath->start.p.x = fmax(thepath->start.p.x, boxes[0].LL.x);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	checkpath	712	26	min	f64	thepath->start.p.x = fmin(thepath->start.p.x, boxes[0].UR.x);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	checkpath	713	26	max	f64	thepath->start.p.y = fmax(thepath->start.p.y, boxes[0].LL.y);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	checkpath	714	26	min	f64	thepath->start.p.y = fmin(thepath->start.p.y, boxes[0].UR.y);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	checkpath	720	24	max	f64	thepath->end.p.x = fmax(thepath->end.p.x, boxes[boxn - 1].LL.x);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	checkpath	721	24	min	f64	thepath->end.p.x = fmin(thepath->end.p.x, boxes[boxn - 1].UR.x);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	checkpath	722	24	max	f64	thepath->end.p.y = fmax(thepath->end.p.y, boxes[boxn - 1].LL.y);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	checkpath	723	24	min	f64	thepath->end.p.y = fmin(thepath->end.p.y, boxes[boxn - 1].UR.y);	common/splines-routespl-check.ts:removeDegenerateBoxes common/splines-routespl-check.ts:repairFirstError	already	common/splines-routespl-check.ts:clampPoint	
+lib/common/routespl.c	bend	904	23	fma	f64	const double dist = DIST(spl[3], spl[0]);	layout/dot/straight-edges.ts:bend	already	layout/dot/straight-edges.ts:bend	
+lib/common/routespl.c	bend	913	34	fma	f64	const pointf a = {.x = midpt.x - vX / magV * r,	layout/dot/straight-edges.ts:bend	already	layout/dot/straight-edges.ts:bend	
+lib/common/routespl.c	bend	914	34	fma	f64	.y = midpt.y - vY / magV * r}; // + would be closest point	layout/dot/straight-edges.ts:bend	already	layout/dot/straight-edges.ts:bend	
+lib/common/routespl.c	makeStraightEdges	958	7	fma	f64	if (APPROXEQPT(dumb[0], dumb[3], MILLIPOINT)) {	layout/dot/straight-edges.ts:spreadControlPoints layout/dot/straight-edges.ts:orientControlPoints	fused	common/splines-geom.ts:approxEqPt	changed in T4
+lib/common/splines.c	selfBottom	769	11	max	f64	stepx = fmax(sizex / 2.0 / (double)cnt, 2.0);	common/splines-selfedge.ts:selfBottom	minmax	common/splines-selfedge.ts:selfBottom	
+lib/common/splines.c	selfBottom	794	8	min	f64	ty = fmin(dy, 3 * (tp.y + dy - np.y));	common/splines-selfedge.ts:selfBottom	minmax	common/splines-selfedge.ts:selfBottom	
+lib/common/splines.c	selfBottom	795	8	min	f64	hy = fmin(dy, 3 * (hp.y + dy - np.y));	common/splines-selfedge.ts:selfBottom	minmax	common/splines-selfedge.ts:selfBottom	
+lib/common/splines.c	selfBottom	801	8	fma	f64	dx += sgn * stepx;	common/splines-selfedge.ts:selfBottom	exact	common/splines-selfedge.ts:bottomLoop	sgn is 1 or -1
+lib/common/splines.c	selfTop	841	11	max	f64	stepx = fmax(sizex / 2.0 / (double)cnt, 2.0);	common/splines-selfedge.ts:selfTop	minmax	common/splines-selfedge.ts:selfTop	
+lib/common/splines.c	selfTop	894	79	fma	f64	dx = sgn * ((ND_lw(n) - (np.x - tp.x) + (ND_rw(n) - (hp.x - np.x))) / 2.0 +	common/splines-selfedge.ts:selfTop	exact	common/splines-selfedge.ts:topDx	times 2
+lib/common/splines.c	selfTop	900	8	min	f64	ty = fmin(dy, 3 * (np.y + dy - tp.y));	common/splines-selfedge.ts:selfTop	minmax	common/splines-selfedge.ts:selfTop	
+lib/common/splines.c	selfTop	901	8	min	f64	hy = fmin(dy, 3 * (np.y + dy - hp.y));	common/splines-selfedge.ts:selfTop	minmax	common/splines-selfedge.ts:selfTop	
+lib/common/splines.c	selfTop	907	8	fma	f64	dx += sgn * stepx;	common/splines-selfedge.ts:selfTop	exact	common/splines-selfedge.ts:topLoop	sgn is 1 or -1
+lib/common/splines.c	selfRight	949	11	max	f64	stepy = fmax(sizey / 2.0 / (double)cnt, 2.0);	common/splines-selfedge.ts:selfRight	minmax	common/splines-selfedge.ts:selfRight	
+lib/common/splines.c	selfRight	975	8	min	f64	tx = fmin(dx, 3 * (np.x + dx - tp.x));	common/splines-selfedge.ts:selfRight	minmax	common/splines-selfedge.ts:selfRight	
+lib/common/splines.c	selfRight	976	8	min	f64	hx = fmin(dx, 3 * (np.x + dx - hp.x));	common/splines-selfedge.ts:selfRight	minmax	common/splines-selfedge.ts:selfRight	
+lib/common/splines.c	selfRight	982	8	fma	f64	dy += sgn * stepy;	common/splines-selfedge.ts:selfRight	exact	common/splines-selfedge.ts:rightLoop	sgn is 1 or -1
+lib/common/splines.c	selfLeft	1024	11	max	f64	stepy = fmax(sizey / 2.0 / (double)cnt, 2.0);	common/splines-selfedge.ts:selfLeft	minmax	common/splines-selfedge.ts:selfLeft	
+lib/common/splines.c	selfLeft	1051	8	min	f64	tx = fmin(dx, 3 * (tp.x + dx - np.x));	common/splines-selfedge.ts:selfLeft	minmax	common/splines-selfedge.ts:selfLeft	
+lib/common/splines.c	selfLeft	1052	8	min	f64	hx = fmin(dx, 3 * (hp.x + dx - np.x));	common/splines-selfedge.ts:selfLeft	minmax	common/splines-selfedge.ts:selfLeft	
+lib/common/splines.c	selfLeft	1058	8	fma	f64	dy += sgn * stepy;	common/splines-selfedge.ts:selfLeft	exact	common/splines-selfedge.ts:leftLoop	sgn is 1 or -1
+lib/common/splines.c	polylineMidpoint	1208	15	fma	f64	dist += DIST(pf, qf);	common/spline-midpoint.ts:polylineMidpoint	already	common/spline-midpoint.ts:polylineMidpoint	
+lib/common/splines.c	polylineMidpoint	1217	11	fma	f64	d = DIST(pf, qf);	common/spline-midpoint.ts:polylineMidpoint	already	common/spline-midpoint.ts:polylineMidpoint	
+lib/common/splines.c	polylineMidpoint	1221	29	fma	f64	mf.x = (qf.x * dist + pf.x * (d - dist)) / d;	common/spline-midpoint.ts:polylineMidpoint	already	common/spline-midpoint.ts:polylineMidpoint	
+lib/common/splines.c	polylineMidpoint	1222	29	fma	f64	mf.y = (qf.y * dist + pf.y * (d - dist)) / d;	common/spline-midpoint.ts:polylineMidpoint	already	common/spline-midpoint.ts:polylineMidpoint	
+lib/common/splines.c	edgeMidpoint	1236	7	fma	f64	if (APPROXEQPT(p, q, MILLIPOINT)) { /* degenerate spline */	common/xlabels-place.ts:edgeMidpoint	already	common/xlabels-place.ts:edgeMidpoint	
+lib/common/splines.c	place_portlabel	1298	39	fma	f64	atan2(pf.y - pe.y, pf.x - pe.x) +	api/geometry.ts:placedLabelPos layout/dot/splines-label.ts:tailEndpoints	fused	layout/dot/splines-label.ts:writePortlabelPos	
+lib/common/splines.c	place_portlabel	1302	19	fma	f64	l->pos.x = pe.x + dist * cos(angle);	api/geometry.ts:placedLabelPos layout/dot/splines-label.ts:tailEndpoints	fused	layout/dot/splines-label.ts:writePortlabelPos	
+lib/common/splines.c	place_portlabel	1303	19	fma	f64	l->pos.y = pe.y + dist * sin(angle);	api/geometry.ts:placedLabelPos layout/dot/splines-label.ts:tailEndpoints	fused	layout/dot/splines-label.ts:writePortlabelPos	
+lib/common/taper.c	mymod	85	21	fma	f64	return v * modulus + original;	common/taper.ts:mymod	fused	common/taper.ts:mymod	v * 2 pi is not exact in general
+lib/common/taper.c	drawbevel	175	5	fma	f64	lineto (p, x + lineout*cos(a2), x + lineout*sin(a2));	common/taper.ts:drawbevel	fused	common/taper.ts:offsetPoint	
+lib/common/taper.c	taper	283	6	fma	f64	moveto(&p, x+cos(direction)*lineout, y+sin(direction)*lineout);	common/taper.ts:annotateInterior common/taper.ts:annotate	fused	common/taper.ts:offsetPoint	
+lib/common/taper.c	taper	285	6	fma	f64	lineto(&p, x+cos(direction)*lineout, y+sin(direction)*lineout);	common/taper.ts:annotateInterior common/taper.ts:annotate	fused	common/taper.ts:offsetPoint	
+lib/common/taper.c	taper	293	5	fma	f64	lineto(&p, x+cos(direction)*lineout, y+sin(direction)*lineout);	common/taper.ts:annotateInterior common/taper.ts:annotate	fused	common/taper.ts:offsetPoint	
+lib/common/taper.c	taper	304	2	fma	f64	lineto(&p, x+cos(direction_2)*lineout, y+sin(direction_2)*lineout);	common/taper.ts:annotateInterior common/taper.ts:annotate	fused	common/taper.ts:offsetPoint	
+lib/common/utils.c	Bezier	184	53	fma	f64	Vtemp[i][j].x = (1.0 - t) * Vtemp[i - 1][j].x + t * Vtemp[i - 1][j + 1].x;	common/bezier.ts:bezier common/splines-routespl.ts:deCasteljauPoint	already	common/bezier.ts:bezier	
+lib/common/utils.c	Bezier	185	53	fma	f64	Vtemp[i][j].y = (1.0 - t) * Vtemp[i - 1][j].y + t * Vtemp[i - 1][j + 1].y;	common/bezier.ts:bezier common/splines-routespl.ts:deCasteljauPoint	already	common/bezier.ts:bezier	
+lib/common/utils.c	dotneato_closest	333	25	fma	f64	const double d2 = DIST2(b, pt);	common/spline-midpoint.ts:dotneatoClosest	already	common/spline-midpoint.ts:dotneatoClosest	
+lib/common/utils.c	dotneato_closest	352	44	fma	f64	for (double low = 0, high = 1.0, dlow2 = DIST2(c[0], pt),	common/spline-midpoint.ts:dotneatoClosest	already	common/spline-midpoint.ts:dotneatoClosest	
+lib/common/utils.c	dotneato_closest	353	24	fma	f64	dhigh2 = DIST2(c[3], pt);	common/spline-midpoint.ts:dotneatoClosest	already	common/spline-midpoint.ts:dotneatoClosest	
+lib/common/utils.c	dotneato_closest	363	16	fma	f64	dhigh2 = DIST2(pt2, pt);	common/spline-midpoint.ts:dotneatoClosest	already	common/spline-midpoint.ts:dotneatoClosest	
+lib/common/utils.c	dotneato_closest	366	15	fma	f64	dlow2 = DIST2(pt2, pt);	common/spline-midpoint.ts:dotneatoClosest	already	common/spline-midpoint.ts:dotneatoClosest	
+lib/common/utils.c	get_gradient_points	1423	25	fma	f64	G[0].y = center.y - half_y * sina;	render/svg-gradient.ts:getGradientPoints	fused	render/svg-gradient.ts:linearPoints	
+lib/common/utils.c	get_gradient_points	1424	25	fma	f64	G[1].y = center.y + half_y * sina;	render/svg-gradient.ts:getGradientPoints	fused	render/svg-gradient.ts:linearPoints	
+lib/common/utils.c	get_gradient_points	1426	26	fma	f64	G[0].y = -center.y + (max.y - center.y) * sin(angle);	render/svg-gradient.ts:getGradientPoints	fused	render/svg-gradient.ts:linearPoints	
+lib/common/utils.c	get_gradient_points	1427	26	fma	f64	G[1].y = -center.y - (center.y - min.y) * sin(angle);	render/svg-gradient.ts:getGradientPoints	fused	render/svg-gradient.ts:linearPoints	
+lib/common/utils.c	get_gradient_points	1429	23	fma	f64	G[0].x = center.x - half_x * cosa;	render/svg-gradient.ts:getGradientPoints	fused	render/svg-gradient.ts:linearPoints	
+lib/common/utils.c	get_gradient_points	1430	23	fma	f64	G[1].x = center.x + half_x * cosa;	render/svg-gradient.ts:getGradientPoints	fused	render/svg-gradient.ts:linearPoints	
+lib/label/rectangle.c	CombineRect	93	20	min	f64	new.boundary[i] = fmin(r.boundary[i], rr.boundary[i]);	label/rectangle.ts:combineRect	minmax	label/rectangle.ts:combineRect	
+lib/label/rectangle.c	CombineRect	95	20	min	f64	new.boundary[j] = fmin(r.boundary[j], rr.boundary[j]);	label/rectangle.ts:combineRect	minmax	label/rectangle.ts:combineRect	
+lib/label/xlabels.c	xlhorder	79	37	max	f64	return (unsigned)floor(log2(round(fmax(maxx, maxy)))) + 1;	label/xlabels.ts:xlhorder	minmax	label/xlabels.ts:xlhorder	
+lib/label/xlabels.c	aabbaabb	148	18	max	f64	double iminx = fmax(r.boundary[0], s.boundary[0]);	label/xlabels-geom.ts:aabbaabb	minmax	label/xlabels-geom.ts:aabbaabb	
+lib/label/xlabels.c	aabbaabb	150	18	max	f64	double iminy = fmax(r.boundary[1], s.boundary[1]);	label/xlabels-geom.ts:aabbaabb	minmax	label/xlabels-geom.ts:aabbaabb	
+lib/label/xlabels.c	aabbaabb	152	18	min	f64	double imaxx = fmin(r.boundary[2], s.boundary[2]);	label/xlabels-geom.ts:aabbaabb	minmax	label/xlabels-geom.ts:aabbaabb	
+lib/label/xlabels.c	aabbaabb	154	18	min	f64	double imaxy = fmin(r.boundary[3], s.boundary[3]);	label/xlabels-geom.ts:aabbaabb	minmax	label/xlabels-geom.ts:aabbaabb	
+lib/label/xlabels.c	recordointrsx	263	16	max	f64	maxa = fmax(sa, maxa);	label/xlabels-intersect.ts:maxOverlapArea label/xlabels-intersect.ts:recordointrsx	minmax	label/xlabels-intersect.ts:maxOverlapArea	
+lib/label/xlabels.c	recordlintrsx	293	16	max	f64	maxa = fmax(sa, maxa);	label/xlabels-intersect.ts:recordlintrsx	minmax	label/xlabels-intersect.ts:maxOverlapArea	
+lib/label/xlabels.c	xladjust	365	32	fma	f64	double xincr = (2 * lp->sz.x + objp->sz.x) / XLXDENOM;	label/xlabels-intersect.ts:slideTopEdge label/xlabels-intersect.ts:slideLeftEdge	exact	label/xlabels-intersect.ts:xladjust	times 2
+lib/label/xlabels.c	xladjust	366	32	fma	f64	double yincr = (2 * lp->sz.y + objp->sz.y) / XLYDENOM;	label/xlabels-intersect.ts:slideTopEdge label/xlabels-intersect.ts:slideLeftEdge	exact	label/xlabels-intersect.ts:xladjust	times 2

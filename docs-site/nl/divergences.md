@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -118,7 +118,7 @@ doorlicht in plaats van onder `dot`. Het eerlijke plafond van dat werk is A1 te
 kanttekening over platforms heen weg te nemen; de resultaten tot nu toe (hieronder)
 blijven binnen dat plafond: `circo`/`twopi`/`osage` hebben elk een handvol echte
 A1/A9-gevallen blootgelegd en tot de grondoorzaak herleid, en `neato`/`fdp`/`sfdp` zitten
-nu op 99.9/97.3/69.0% binnen 0.5pt van native over het universum van 942 items (graphviz 16.1.3), wat
+nu op 99.9/97.3/69.0% binnen 0.5pt van native over het universum van 942 items (graphviz 16.1.3, gemeten vóór #336), wat
 betekent dat de geporteerde rekenkunde (`fma.ts`, `arm-pow.ts`, overeenkomende PRNG) voor
 de meeste grafen standhoudt — en elk afwijkend id van het universum van 942 items wordt afzonderlijk door
 injectie toegeschreven (solverdrift vs. portdefect) in plaats van als niet-geanalyseerde
@@ -166,6 +166,13 @@ binnen zijn eigen interval). Het offline nabootsen van `directVis` op de gedumpt
 obstakelverzameling van elke kant reproduceert de beslissing van elke kant exact, en het
 injecteren van de pre-routerings-`ND_pos` van het orakel in de port levert 0 verschillen
 op (`attribution-twopi.json`) — routering en uitvoer zijn byte-getrouw.
+
+**Native herhaalt deze randen niet (2026-12-13, #336).** Native tekent `Z->I` en `i->Z`
+van run tot run op twee of drie manieren, omdat GTS randen op allocatieadres ordent.
+Sinds #336 heeft de port één rand fout waar het er twee waren, gemeten tegen de tekening
+die native het vaakst maakt; tegen een run die `Z->I` recht tekent, is de port slechter
+dan voorheen. De tekst hierboven beschrijft de toestand vóór #336. Om een besluit wordt
+gevraagd in [#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` is de radiale/ster-**spiegel**variant van hetzelfde pre-routerings-FP-mechanisme
 van PRISM (geaccepteerd 2026-07-11): zijn 31 bladeren liggen exact op één cirkel, zodat de
@@ -829,6 +836,15 @@ beperking als de afronding van de controlehull genoteerd in
 geaccepteerd; de sectie blijft bewaard als historische documentatie. Beide bekende
 gevallen zijn **`conformant`**: `2620` (2026-07-11) en `2646` (2026-10-12).
 
+**Op elke plaats beslist (2026-12-13, #336).** De compileruitvoer van het orakel zelf
+somt elke vermenigvuldiging-optelling op die clang samentrekt. Voor elk daarvan in een
+C-functie die de port heeft, vermeldt een register
+(`plans/issue-336-fma-contraction/harness/ledger/`) wat de port doet: hij voegt haar
+samen via `fma()` (`src/common/fma.ts`), laat haar gewoon omdat het product exact is, of
+laat haar onsamengevoegd waar de vectoriële hoofdlus van het orakel dat doet. Aanroepen
+van `fmin`/`fmax` lopen via `src/common/libm-fminmax.ts`. `poly_init` was al vóór #336
+samengevoegd. Wat volgt is geschiedenis.
+
 **Klasse.** clang arm64 compileert de orakel-binary met `-ffp-contract=on`,
 waarbij geselecteerde vermenigvuldig-optelreeksen tot enkele FMA-instructies worden samengevoegd; de
 port draait op V8, dat strikte IEEE-754-afronding toepast. Bij bit-identieke
@@ -885,7 +901,7 @@ lopende afstand per stap afkapt (`sgraph.c:165`, door de port gespiegeld als
 bij 4 gerouteerde kanten (paden + hun pijlpunten); de overige verschillen zijn
 heropnummering van ±1 spoor als uitvloeisel van die 4 omslagen.
 
-**Waarom geaccepteerd (onherleidbaarheid bewezen met een gecontroleerd experiment).** Een
+**Waarom het toen geaccepteerd werd (aangetoond met een gecontroleerd experiment; geschiedenis).** Een
 zelfstandig C-testharnas dat alleen `-ffp-contract` varieerde, reproduceerde beide kanten op het
 afwijkende zeshoekhoekpunt: `-ffp-contract=on` → `310.29250168188713`
 (komt overeen met het orakel), `-ffp-contract=off` → `310.29250168188707` (komt overeen met
@@ -895,9 +911,9 @@ invoerinjectie-experiment (enige variabele: ortho-invoerwaarden) bevestigde
 de versterker: het voeren van de exacte
 `coord`/`xsize`/`ysize` van C aan de eigen `orthoEdges` van de port laat alle 4 corridorafwijkingen tot 0 instorten — de
 ortho-code heeft geen defect, hij is slechts gevoelig (zoals de eigen doolhofkostenroutering van C)
-voor een verschuiving van 1-2 ULP in zijn invoer. Evenaren zou betekenen dat de
-specifieke FMA-samenvoeging van clang van één gecompileerde expressieboom in
-`poly_init` wordt geëmuleerd — een gecompileerd artefact najagen, geen bronsemantiek porten.
+voor een verschuiving van 1-2 ULP in zijn invoer.
+Destijds werd dit als gecompileerd artefact geaccepteerd; nu voegt de port ook dit
+samen.
 Volledige diagnose: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Geëmuleerde uitzondering (niet geaccepteerd): `triang.c:ccw`.** Eén samenvoegplek
@@ -1528,6 +1544,10 @@ Elk punt zegt wat native doet en wat de port doet.
 - **De tweede layouts van fdp op één graaf variëren in native met heapadressen.** `deriveGraph` en `genPorts` vergelijken knoopwijzers (`lib/fdpgen/layout.c:466,501,637`). Over elk 12 native runs valt render 2 van `graphs-fdp` als `plain` in 2 klassen (1 en 11 runs) en `1581` als `dot` in 2 klassen (8 en 4 runs); de port is byte-gelijk aan de klasse van 1 run van `plain` en binnen 5e-13 van de klasse van 4 runs van `dot`. Een native build met die drie vergelijkingen op `ND_id` herhaalt 8 van 8 en is bij `plain` byte-gelijk aan de port. Een keuze alleen van de port: het native `attach_attrs` eindigt met `undoClusterEdges` (`lib/common/output.c:403-404`). De `json`- en `json0`-schrijvers van de port maken de proxy's ongedaan voordat ze schrijven, zoals C doet; de `dot`- en `xdot`-schrijvers lezen de `__0:`-proxy's, dus voor hen vindt het ongedaan maken plaats bij de volgende layout, niet bij het renderen.
 - **Een `T`-op in `_draw_` of `_background` van de graaf.** Native geeft een segfault (exit 139): `op->span` is NULL buiten neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). De port tekent er geen tekst voor.
 - **neato op een subgraaf.** Native eindigde met 139 bij het uitleggen van beide subgrafen van de ene geteste graaf, een gewone subgraaf en een cluster. De port geeft uitvoer terug.
+- **`sep` of `esep` zonder getal.** Bij een lege waarde, spaties of een losse `+` geeft
+  `sscanf` EOF terug, wat `parseFactor` (`lib/neatogen/adjust.c:1019`) als succes opvat:
+  native gaat verder met twee niet-geïnitialiseerde getallen. De port leest geen marge
+  uit het attribuut, dus geldt de standaardmarge.
 
 ### Resultaten van deel 11
 

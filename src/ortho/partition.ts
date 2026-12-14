@@ -13,6 +13,7 @@
  * @see lib/ortho/partition.c
  */
 
+import { fmax, fmin } from "../common/libm-fminmax.js";
 import { gvPermutation } from "../common/crand.js";
 import type { OrthoBox, OrthoPoint, Cell } from "./types.js";
 import {
@@ -26,19 +27,23 @@ const NPOINTS = 4;
 const TR_FROM_UP = 1;
 const TR_FROM_DN = 2;
 
+/**
+ * The common part of two rectangles, or null when they share no area.
+ * @see lib/ortho/partition.c:rectIntersect
+ */
+export function rectIntersect(r0: OrthoBox, r1: OrthoBox): OrthoBox | null {
+  const llx = fmax(r0.LL.x, r1.LL.x);
+  const urx = fmin(r0.UR.x, r1.UR.x);
+  const lly = fmax(r0.LL.y, r1.LL.y);
+  const ury = fmin(r0.UR.y, r1.UR.y);
+  if (llx >= urx || lly >= ury) return null;
+  return { LL: { x: llx, y: lly }, UR: { x: urx, y: ury } };
+}
+
 class PartitionHelper {
   /** @see lib/common/geomprocs.h:perp — r.x = -p.y, r.y = p.x */
   static perp(p: OrthoPoint): OrthoPoint {
     return { x: -p.y, y: p.x };
-  }
-
-  static rectIntersect(r0: OrthoBox, r1: OrthoBox): OrthoBox | null {
-    const llx = Math.max(r0.LL.x, r1.LL.x);
-    const urx = Math.min(r0.UR.x, r1.UR.x);
-    const lly = Math.max(r0.LL.y, r1.LL.y);
-    const ury = Math.min(r0.UR.y, r1.UR.y);
-    if (llx >= urx || lly >= ury) return null;
-    return { LL: { x: llx, y: lly }, UR: { x: urx, y: ury } };
   }
 
   static convert(bb: OrthoBox, flip: boolean, ccw: boolean): OrthoPoint[] {
@@ -284,7 +289,7 @@ export function partition(cells: Cell[], bb: OrthoBox): OrthoBox[] | null {
   const result: OrthoBox[] = [];
   for (const v of vDecomp) {
     for (const hb of hDecomp) {
-      const isect = h.rectIntersect(v, hb);
+      const isect = rectIntersect(v, hb);
       if (isect) result.push(isect);
     }
   }

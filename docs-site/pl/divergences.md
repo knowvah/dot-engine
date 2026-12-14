@@ -1,5 +1,5 @@
 ---
-sourceHash: 52d809179b42c4093b28e0283c749974e09281e74a642052c0c61f119d4319f5
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ wejście pod jego własnym silnikiem zamiast `dot`. Uczciwy pułap tej pracy to
 wyeliminowanie zastrzeżenia o różnicach między platformami; dotychczasowe wyniki (poniżej) mieszczą się w tym
 pułapie: `circo`/`twopi`/`osage` ujawniły i rozłożyły na przyczyny źródłowe garstkę
 prawdziwych przypadków A1/A9, a `neato`/`fdp`/`sfdp` mieszczą się obecnie na poziomie 99.9/97.3/69.0%
-w granicach 0.5pt od natywnego na zbiorze 942 pozycji (graphviz 16.1.3), co oznacza, że przeportowana
+w granicach 0.5pt od natywnego na zbiorze 942 pozycji (graphviz 16.1.3, zmierzone przed #336), co oznacza, że przeportowana
 arytmetyka (`fma.ts`, `arm-pow.ts`, dopasowany PRNG) działa dla większości grafów —
 a każdy rozbieżny id ze zbioru 942 pozycji jest indywidualnie przypisany przez wstrzyknięcie (dryf
 solvera vs. defekt portu), zamiast zostać nieprzeanalizowanym dryfem. Zob. charakteryzację silników iteracyjnych poniżej.
@@ -160,6 +160,14 @@ trzech nominalnie równych wartości x z rozwiązania PRISM — C wygina `Z->I`
 zrzuconym zbiorze przeszkód każdej strony reprodukuje dokładnie decyzję każdej strony,
 a wstrzyknięcie przedroutingowego `ND_pos` wyroczni do portu daje 0 różnic
 (`attribution-twopi.json`) — prowadzenie i emisja są wierne co do bajta.
+
+**Program natywny nie powtarza tych krawędzi (2026-12-13, #336).** Program natywny
+rysuje `Z->I` i `i->Z` między uruchomieniami na dwa lub trzy sposoby, ponieważ GTS
+porządkuje krawędzie według adresu alokacji. Od #336 port ma jedną błędną krawędź
+zamiast dwóch, mierząc względem rysunku, który program natywny tworzy najczęściej;
+względem uruchomienia, które rysuje `Z->I` prosto, port jest gorszy niż wcześniej. Tekst
+powyżej opisuje stan sprzed #336. O decyzję proszono w
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` to promienisto-gwiaździsty wariant **lustrzany** tego samego przedroutingowego
 mechanizmu FP PRISM (zaakceptowany 2026-07-11): jego 31 liści leży dokładnie na jednym okręgu, więc
@@ -804,6 +812,15 @@ co zaokrąglanie otoczki kontrolnej odnotowane w
 klasie; sekcja pozostaje jako historyczna dokumentacja. Oba znane
 przypadki są **`conformant`**: `2620` (2026-07-11) i `2646` (2026-10-12).
 
+**Rozstrzygnięte w każdym miejscu (2026-12-13, #336).** Wyjście kompilatora samej
+wyroczni wymienia każde mnożenie z dodawaniem, które clang kontraktuje. Dla każdego z
+nich w funkcji C obecnej w porcie rejestr
+(`plans/issue-336-fma-contraction/harness/ledger/`) podaje, co robi port: łączy je przez
+`fma()` (`src/common/fma.ts`), pozostawia je zwykłe, bo iloczyn jest dokładny, albo
+pozostawia je niepołączone tam, gdzie robi tak wektorowa pętla główna wyroczni.
+Wywołania `fmin`/`fmax` przechodzą przez `src/common/libm-fminmax.ts`. `poly_init` był
+łączony już przed #336. Dalszy tekst to historia.
+
 **Klasa.** clang arm64 kompiluje binarkę wyroczni z `-ffp-contract=on`,
 łącząc wybrane sekwencje mnożenie-dodawanie w pojedyncze instrukcje FMA; port
 działa na V8, które stosuje ścisłe zaokrąglanie IEEE-754. Przy identycznych co do bitu
@@ -860,7 +877,7 @@ bieżący dystans w każdym kroku (`sgraph.c:165`, odwzorowane w porcie jako
 dla 4 trasowanych krawędzi (ścieżki + ich groty); pozostałe różnice to
 przenumerowanie ±1 ścieżki jako efekt uboczny tych 4 przerzutów.
 
-**Dlaczego zaakceptowane (nieredukowalność udowodniona kontrolowanym eksperymentem).** Samodzielne
+**Dlaczego wtedy to zaakceptowano (wykazane kontrolowanym eksperymentem; historia).** Samodzielne
 narzędzie w C zmieniające wyłącznie `-ffp-contract` odtworzyło obie strony na
 rozbieżnym wierzchołku sześciokąta: `-ffp-contract=on` → `310.29250168188713`
 (zgadza się z wyrocznią), `-ffp-contract=off` → `310.29250168188707` (zgadza się z
@@ -870,9 +887,8 @@ eksperyment ze wstrzykiwaniem wejścia (jedyna zmienna: wartości wejściowe ort
 wzmacniacz: podanie `orthoEdges` portu dokładnych `coord`/`xsize`/`ysize` z C
 sprowadza wszystkie 4 rozbieżności korytarzy do 0 — kod ortho
 nie ma defektu, jest tylko wrażliwy (tak jak własne prowadzenie C oparte na kosztach labiryntu) na przesunięcie
-wejścia o 1-2 ULP. Dopasowanie oznaczałoby emulację
-konkretnej kontrakcji FMA przez clang jednego skompilowanego drzewa wyrażeń w
-`poly_init` — pościg za skompilowanym artefaktem, a nie przenoszenie semantyki źródła.
+wejścia o 1-2 ULP.
+Wtedy zaakceptowano to jako artefakt kompilacji; teraz port łączy także to miejsce.
 Pełna diagnoza: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Wyjątek emulowany (nieakceptowany): `triang.c:ccw`.** Jedno miejsce
@@ -1501,6 +1517,10 @@ Każda pozycja mówi, co robi natyw, a co port.
 - **Drugie układy fdp na jednym grafie zmieniają się w natywie wraz z adresami sterty.** `deriveGraph` i `genPorts` porównują wskaźniki węzłów (`lib/fdpgen/layout.c:466,501,637`). Przy 12 przebiegach natywnych każdy renderowanie 2 `graphs-fdp` jako `plain` wpada w 2 klasy (1 i 11 przebiegów), a `1581` jako `dot` w 2 klasy (8 i 4 przebiegi); port jest identyczny bajt w bajt z klasą 1 przebiegu `plain` i w granicach 5e-13 od klasy 4 przebiegów `dot`. Natyw zbudowany z tymi trzema porównaniami na `ND_id` powtarza się 8 z 8 i na `plain` jest identyczny bajt w bajt z portem. Wybór tylko portu: natywne `attach_attrs` kończy się `undoClusterEdges` (`lib/common/output.c:403-404`). Zapisywacze `json` i `json0` w porcie cofają proxy przed zapisem, tak jak C; zapisywacze `dot` i `xdot` czytają proxy `__0:`, więc dla nich cofnięcie następuje przy następnym układzie, a nie przy renderowaniu.
 - **Operacja `T` w `_draw_` lub `_background` grafu.** Natyw kończy się segfaultem (kod 139): `op->span` jest NULL poza neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Port nie rysuje dla niej tekstu.
 - **neato na podgrafie.** Natyw zakończył się kodem 139 przy układaniu obu podgrafów jednego przetestowanego grafu, zwykłego podgrafu i klastra. Port zwraca wynik.
+- **`sep` lub `esep` bez liczby.** Dla pustej wartości, spacji lub samego `+` funkcja
+  `sscanf` zwraca EOF, co `parseFactor` (`lib/neatogen/adjust.c:1019`) uznaje za sukces:
+  program natywny działa dalej z dwiema niezainicjowanymi liczbami. Port nie odczytuje z
+  atrybutu żadnego marginesu, więc obowiązuje margines domyślny.
 
 ### Wyniki części 11
 

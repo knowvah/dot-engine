@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 import { describe, it, expect } from 'vitest';
 import { renderSvg } from '../index.js';
+import SPECIAL_SHAPES from './__fixtures__/special-shapes.json' with { type: 'json' };
 
 /** Render a single-node graph of the given shape and return its SVG. */
 function shapeSvg(shape: string): string {
@@ -124,5 +125,16 @@ describe('special node shapes (round_corners port)', () => {
       '0,-6 6,0 12,0 12,0 42,0 42,0 48,0 54,-6 54,-12 54,-12 54,-24 54,-24 ' +
       '54,-30 48,-36 42,-36"',
     );
+  });
+});
+
+describe('special shapes away from the origin', () => {
+  // The fixture's graph puts each shape at its own fractional coordinate, so a
+  // vertex that is not moved by the node's centre, or is moved twice, differs.
+  const svg = renderSvg(SPECIAL_SHAPES.source, 'dot');
+
+  it.each(Object.entries(SPECIAL_SHAPES.nodes))('%s draws the elements native draws', (shape, elements) => {
+    const node = new RegExp(`class="node">\\n<title>${shape}</title>\\n([\\s\\S]*?)</g>`).exec(svg);
+    expect(node![1]!.trim().split('\n')).toEqual(elements);
   });
 });

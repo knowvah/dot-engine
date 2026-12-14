@@ -1,0 +1,119 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/dotgen/dotsplines.c	dot_splines_	409	17	min	f64	sizey = fmin(upy, dwny);	layout/dot/edge-route-rank.ts:resetSplineBounds layout/dot/edge-route-rank.ts:beginRoutingPass	minmax	layout/dot/self-loop.ts:sizeyAtMidrank	
+lib/dotgen/dotsplines.c	makeSimpleFlatLabels	1043	30	fma	f64	lminx = (2 * leftend + rightend) / 3.0;	layout/dot/splines-flat-labeled.ts:makeSimpleFlatLabels	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlatLabels	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlatLabels	1044	26	fma	f64	lmaxx = (leftend + 2 * rightend) / 3.0;	layout/dot/splines-flat-labeled.ts:makeSimpleFlatLabels	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlatLabels	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1099	45	fma	f64	points[pointn++] = (pointf){(2 * tp.x + hp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1100	45	fma	f64	points[pointn++] = (pointf){(2 * hp.x + tp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1105	45	fma	f64	points[pointn++] = (pointf){(2 * tp.x + hp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1106	45	fma	f64	points[pointn++] = (pointf){(2 * tp.x + hp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1107	45	fma	f64	points[pointn++] = (pointf){(2 * tp.x + hp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1108	45	fma	f64	points[pointn++] = (pointf){(2 * hp.x + tp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1109	45	fma	f64	points[pointn++] = (pointf){(2 * hp.x + tp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	makeSimpleFlat	1110	45	fma	f64	points[pointn++] = (pointf){(2 * hp.x + tp.x) / 3, dy};	layout/dot/splines-flat-labeled.ts:simpleFlatPoints layout/dot/splines-flat-labeled.ts:makeSimpleFlat	exact	layout/dot/splines-flat-labeled.ts:makeSimpleFlat	times 2
+lib/dotgen/dotsplines.c	make_flat_bottom_edges	1460	31	fma	f64	boxes[boxn].UR.x = b.UR.x + (i + 1) * stepx;	layout/dot/splines-flat.ts:bottomBoxes	fused	layout/dot/splines-flat.ts:bottomBoxes	
+lib/dotgen/dotsplines.c	make_flat_bottom_edges	1461	31	fma	f64	boxes[boxn].LL.y = b.LL.y - (i + 1) * stepy;	layout/dot/splines-flat.ts:bottomBoxes	fused	layout/dot/splines-flat.ts:bottomBoxes	
+lib/dotgen/dotsplines.c	make_flat_bottom_edges	1471	31	fma	f64	boxes[boxn].LL.x = b.LL.x - (i + 1) * stepx;	layout/dot/splines-flat.ts:bottomBoxes	fused	layout/dot/splines-flat.ts:bottomBoxes	
+lib/dotgen/dotsplines.c	make_flat_edge	1584	31	fma	f64	boxes[boxn].UR.x = b.UR.x + (i + 1) * stepx;	layout/dot/edge-route.ts:routeFlatAdjGroup layout/dot/edge-route.ts:routeFaithfulSidePort	fused	layout/dot/splines-flat.ts:topBoxes	
+lib/dotgen/dotsplines.c	make_flat_edge	1585	31	fma	f64	boxes[boxn].UR.y = b.UR.y + (i + 1) * stepy;	layout/dot/edge-route.ts:routeFlatAdjGroup layout/dot/edge-route.ts:routeFaithfulSidePort	fused	layout/dot/splines-flat.ts:topBoxes	
+lib/dotgen/dotsplines.c	make_flat_edge	1595	31	fma	f64	boxes[boxn].LL.x = b.LL.x - (i + 1) * stepx;	layout/dot/edge-route.ts:routeFlatAdjGroup layout/dot/edge-route.ts:routeFaithfulSidePort	fused	layout/dot/splines-flat.ts:topBoxes	
+lib/dotgen/dotsplines.c	leftOf	1626	40	fma	f64	return (p1.y - p2.y) * (p3.x - p2.x) - (p3.y - p2.y) * (p1.x - p2.x) > 0;	layout/dot/splines-route.ts:leftOf layout/neato/poly.ts:leftOf	fused	layout/dot/splines-route.ts:leftOf	
+lib/dotgen/dotsplines.c	maximal_bbox	2213	15	min	f64	rv.LL.x = fmin(round(b), sp.LeftBound);	layout/dot/edge-route-boxes.ts:makeMaximalBbox layout/dot/edge-route-faithful.ts:bboxLeftX	minmax	layout/dot/edge-route-faithful.ts:bboxLeftX	
+lib/dotgen/dotsplines.c	maximal_bbox	2234	15	max	f64	rv.UR.x = fmax(round(b), sp.RightBound);	layout/dot/edge-route-boxes.ts:makeMaximalBbox layout/dot/edge-route-faithful.ts:bboxLeftX	minmax	layout/dot/edge-route-faithful.ts:bboxRightX	
+lib/dotgen/mincross.c	medians	1640	58	fma	f64	double w = LIST_GET(&list, lm) * (double)rspan +	layout/dot/mincross-order.ts:medians	exact	layout/dot/mincross-order.ts:computeMedian	int products, under 2^53 for any rank below 2^18 nodes
+lib/dotgen/position.c	adjustRanks	664	13	max	f64	ht1 = fmax(ht1, GD_ht1(subg) + margin);	layout/dot/position-ycoords.ts:adjustRanksLabel layout/dot/position-ycoords.ts:adjustRanks	minmax	layout/dot/position-ycoords.ts:adjustRanks	
+lib/dotgen/position.c	adjustRanks	666	13	max	f64	ht2 = fmax(ht2, GD_ht2(subg) + margin);	layout/dot/position-ycoords.ts:adjustRanksLabel layout/dot/position-ycoords.ts:adjustRanks	minmax	layout/dot/position-ycoords.ts:adjustRanks	
+lib/dotgen/position.c	adjustRanks	685	31	max	f64	rank[GD_minrank(g)].ht2 = fmax(rank[GD_minrank(g)].ht2, GD_ht2(g));	layout/dot/position-ycoords.ts:adjustRanksLabel layout/dot/position-ycoords.ts:adjustRanks	minmax	layout/dot/position-ycoords.ts:adjustRanks	
+lib/dotgen/position.c	adjustRanks	686	31	max	f64	rank[GD_maxrank(g)].ht1 = fmax(rank[GD_maxrank(g)].ht1, GD_ht1(g));	layout/dot/position-ycoords.ts:adjustRanksLabel layout/dot/position-ycoords.ts:adjustRanks	minmax	layout/dot/position-ycoords.ts:adjustRanks	
+lib/dotgen/position.c	set_ycoords	760	21	max	f64	ht2 = fmax(ht2, ED_label(e)->dimen.y / 2);	layout/dot/position-ycoords.ts:setYcoordsInitial layout/dot/position-ycoords.ts:setYcoordsCopy	minmax	layout/dot/position-ycoords.ts:selfEdgeLabelHt	
+lib/dotgen/position.c	set_ycoords	774	27	max	f64	GD_ht2(clust) = fmax(GD_ht2(clust), ht2 + yoff);	layout/dot/position-ycoords.ts:setYcoordsInitial layout/dot/position-ycoords.ts:setYcoordsCopy	minmax	layout/dot/position-ycoords.ts:updateClustNodeHt	
+lib/dotgen/position.c	set_ycoords	776	27	max	f64	GD_ht1(clust) = fmax(GD_ht1(clust), ht2 + yoff);	layout/dot/position-ycoords.ts:setYcoordsInitial layout/dot/position-ycoords.ts:setYcoordsCopy	minmax	layout/dot/position-ycoords.ts:updateClustNodeHt	
+lib/dotgen/position.c	set_ycoords	792	26	max	f64	const double delta = fmax(d0, d1);	layout/dot/position-ycoords.ts:setYcoordsInitial layout/dot/position-ycoords.ts:setYcoordsCopy	minmax	layout/dot/position-ycoords.ts:setYcoordsInitial	
+lib/dotgen/position.c	set_ycoords	802	13	max	f64	maxht = fmax(maxht, delta);	layout/dot/position-ycoords.ts:setYcoordsInitial layout/dot/position-ycoords.ts:setYcoordsCopy	minmax	layout/dot/position-ycoords.ts:setYcoordsInitial	
+lib/dotgen/position.c	set_ycoords	820	17	max	f64	maxht = fmax(maxht, delta);	layout/dot/position-ycoords.ts:setYcoordsInitial layout/dot/position-ycoords.ts:setYcoordsCopy	minmax	layout/dot/position-ycoords.ts:recomputeMaxht	
+lib/dotgen/position.c	set_aspect	965	32	min	f64	const double scale = fmin(xf, yf);	layout/dot/aspect.ts:setAspect layout/dot/position-bbox.ts:aspectScaleFactors	minmax	layout/dot/position-bbox.ts:aspectExpandScale	
+lib/dotgen/position.c	make_lrvn	1083	22	max	f64	const double w = fmax(GD_border(g)[BOTTOM_IX].x, GD_border(g)[TOP_IX].x);	layout/dot/fastgr.ts:dotNodeName layout/dot/position-cluster.ts:makeLrvn	minmax	layout/dot/position-cluster.ts:makeLrvn	
+lib/dotgen/sameport.c	sameport	129	9	max	f64	r = fmax(ND_lw(u) + ND_rw(u), ND_ht(u) + GD_ranksep(agraphof(u))); // far away	layout/dot/sameport.ts:sameport	minmax	layout/dot/sameport.ts:computeBoundaryOffset	
+lib/dotgen/sameport.c	sameport	130	16	fma	f64	x2 = x * r + ND_coord(u).x;	layout/dot/sameport.ts:sameport	fused	layout/dot/sameport.ts:computeBoundaryOffset	
+lib/dotgen/sameport.c	sameport	131	16	fma	f64	y2 = y * r + ND_coord(u).y;	layout/dot/sameport.ts:sameport	fused	layout/dot/sameport.ts:computeBoundaryOffset	
+lib/dotgen/sameport.c	sameport	136	23	fma	f64	curve[1].x = (2 * x1 + x2) / 3;	layout/dot/sameport.ts:sameport	exact	layout/dot/sameport.ts:computeBoundaryOffset	times 2
+lib/dotgen/sameport.c	sameport	137	23	fma	f64	curve[1].y = (2 * y1 + y2) / 3;	layout/dot/sameport.ts:sameport	exact	layout/dot/sameport.ts:computeBoundaryOffset	times 2
+lib/dotgen/sameport.c	sameport	138	23	fma	f64	curve[2].x = (2 * x2 + x1) / 3;	layout/dot/sameport.ts:sameport	exact	layout/dot/sameport.ts:computeBoundaryOffset	times 2
+lib/dotgen/sameport.c	sameport	139	23	fma	f64	curve[2].y = (2 * y2 + y1) / 3;	layout/dot/sameport.ts:sameport	exact	layout/dot/sameport.ts:computeBoundaryOffset	times 2
+lib/ortho/maze.c	updateWts	183	24	min	f64	const double minsz = fmin(hsz, vsz);	ortho/maze.ts:updateWts	minmax	ortho/maze.ts:updateWts	
+lib/ortho/maze.c	mkMaze	467	23	max	f64	const double w2 = fmax(1, ND_xsize(n) / 2.0);	ortho/maze.ts:mkMaze	minmax	ortho/maze.ts:nodeBb	
+lib/ortho/maze.c	mkMaze	468	23	max	f64	const double h2 = fmax(1, ND_ysize(n) / 2.0);	ortho/maze.ts:mkMaze	minmax	ortho/maze.ts:nodeBb	
+lib/ortho/ortho.c	htrack	1039	19	fma	f64	return round(lo + f * (hi - lo));	ortho/ortho-route.ts:htrack	fused	ortho/ortho-route.ts:htrack	vtrack too (C inlines interpolate_pointf there)
+lib/ortho/ortho.c	edgeLen	1099	10	fma	f64	return DIST2(p, q);	ortho/index.ts:edgeLen	fused	ortho/index.ts:edgeLen	through spline-midpoint.ts:dist2
+lib/ortho/ortho.c	emitEdge	1331	13	min	f64	bb.LL.x = fmin(bb.LL.x, x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1332	13	min	f64	bb.LL.y = fmin(bb.LL.y, y);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1333	13	max	f64	bb.UR.x = fmax(bb.UR.x, x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1334	13	max	f64	bb.UR.y = fmax(bb.UR.y, y);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1344	15	min	f64	bb.LL.x = fmin(bb.LL.x, x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1345	15	min	f64	bb.LL.y = fmin(bb.LL.y, y);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1346	15	max	f64	bb.UR.x = fmax(bb.UR.x, x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1347	15	max	f64	bb.UR.y = fmax(bb.UR.y, y);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1359	13	min	f64	bb.LL.x = fmin(bb.LL.x, x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1360	13	min	f64	bb.LL.y = fmin(bb.LL.y, y);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1361	13	max	f64	bb.UR.x = fmax(bb.UR.x, x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitEdge	1362	13	max	f64	bb.UR.y = fmax(bb.UR.y, y);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitGraph	1425	18	min	f64	absbb.LL.x = fmin(absbb.LL.x, bb.LL.x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitGraph	1426	18	min	f64	absbb.LL.y = fmin(absbb.LL.y, bb.LL.y);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitGraph	1427	18	max	f64	absbb.UR.x = fmax(absbb.UR.x, bb.UR.x);		no-port		debug output (odb_flags) only
+lib/ortho/ortho.c	emitGraph	1428	18	max	f64	absbb.UR.y = fmax(absbb.UR.y, bb.UR.y);		no-port		debug output (odb_flags) only
+lib/ortho/partition.c	get_angle	166	7	fma	f64	if (CROSS_SINE(v0, v1) >= 0) /* sine is positive */		no-port		monotone chains: C builds them and frees them unread; partition.ts documents the omission
+lib/ortho/partition.c	get_angle	167	12	fma	f64	return DOT(v0, v1) / LENGTH(v0) / LENGTH(v1);		no-port		monotone chains: C builds them and frees them unread; partition.ts documents the omission
+lib/ortho/partition.c	get_angle	168	17	fma	f64	return -1.0 * DOT(v0, v1) / LENGTH(v0) / LENGTH(v1) - 2;		no-port		monotone chains: C builds them and frees them unread; partition.ts documents the omission
+lib/ortho/partition.c	rectIntersect	646	14	max	f64	double t = fmax(r0.LL.x, r1.LL.x);		minmax	ortho/partition.ts:rectIntersect	
+lib/ortho/partition.c	rectIntersect	647	13	min	f64	d->UR.x = fmin(r0.UR.x, r1.UR.x);		minmax	ortho/partition.ts:rectIntersect	
+lib/ortho/partition.c	rectIntersect	650	7	max	f64	t = fmax(r0.LL.y, r1.LL.y);		minmax	ortho/partition.ts:rectIntersect	
+lib/ortho/partition.c	rectIntersect	651	13	min	f64	d->UR.y = fmin(r0.UR.y, r1.UR.y);		minmax	ortho/partition.ts:rectIntersect	
+lib/ortho/trapezoid.c	cross	51	40	fma	f64	return (v1.x - v0.x) * (v2.y - v0.y) - (v1.y - v0.y) * (v2.x - v0.x);	ortho/trap-types.ts:cross	fused	ortho/trap-types.ts:cross	
+lib/ortho/trapezoid.c	add_segment	744	25	fma	f64	tmppt.x = s.v0.x + yt * (s.v1.x - s.v0.x);	ortho/trap-segment.ts:addSegment ortho/trap-segment.ts:threadSegment	fused	ortho/trap-segment.ts:computeID0	
+lib/pathplan/route.c	reallyroutespline	134	27	fma	f64	.x = B0(t) * p1.x + B1(t) * cp1.x + B2(t) * cp2.x + B3(t) * p2.x,	layout/dot/edge-route-poly.ts:tryRouteSpline	already	pathplan/route.ts:findMaxDev	
+lib/pathplan/route.c	reallyroutespline	134	43	fma	f64	.x = B0(t) * p1.x + B1(t) * cp1.x + B2(t) * cp2.x + B3(t) * p2.x,	layout/dot/edge-route-poly.ts:tryRouteSpline	already	pathplan/route.ts:findMaxDev	
+lib/pathplan/route.c	reallyroutespline	134	59	fma	f64	.x = B0(t) * p1.x + B1(t) * cp1.x + B2(t) * cp2.x + B3(t) * p2.x,	layout/dot/edge-route-poly.ts:tryRouteSpline	already	pathplan/route.ts:findMaxDev	
+lib/pathplan/route.c	reallyroutespline	135	27	fma	f64	.y = B0(t) * p1.y + B1(t) * cp1.y + B2(t) * cp2.y + B3(t) * p2.y};	layout/dot/edge-route-poly.ts:tryRouteSpline	already	pathplan/route.ts:findMaxDev	
+lib/pathplan/route.c	reallyroutespline	135	43	fma	f64	.y = B0(t) * p1.y + B1(t) * cp1.y + B2(t) * cp2.y + B3(t) * p2.y};	layout/dot/edge-route-poly.ts:tryRouteSpline	already	pathplan/route.ts:findMaxDev	
+lib/pathplan/route.c	reallyroutespline	135	59	fma	f64	.y = B0(t) * p1.y + B1(t) * cp1.y + B2(t) * cp2.y + B3(t) * p2.y};	layout/dot/edge-route-poly.ts:tryRouteSpline	already	pathplan/route.ts:findMaxDev	
+lib/pathplan/route.c	mkspline	180	29	fma	f64	det01 = c[0][0] * c[1][1] - c[1][0] * c[0][1];		already	pathplan/route.ts:mkspline	
+lib/pathplan/route.c	mkspline	181	26	fma	f64	det0X = c[0][0] * x[1] - c[0][1] * x[0];		already	pathplan/route.ts:mkspline	
+lib/pathplan/route.c	mkspline	182	26	fma	f64	detX1 = x[0] * c[1][1] - x[1] * c[0][1];		already	pathplan/route.ts:mkspline	
+lib/pathplan/route.c	splineisinside	299	28	fma	f64	ip.x = ta * sps[0].x + tb * sps[1].x + tc * sps[2].x + td * sps[3].x;		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineisinside	299	44	fma	f64	ip.x = ta * sps[0].x + tb * sps[1].x + tc * sps[2].x + td * sps[3].x;		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineisinside	299	60	fma	f64	ip.x = ta * sps[0].x + tb * sps[1].x + tc * sps[2].x + td * sps[3].x;		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineisinside	300	28	fma	f64	ip.y = ta * sps[0].y + tb * sps[1].y + tc * sps[2].y + td * sps[3].y;		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineisinside	300	44	fma	f64	ip.y = ta * sps[0].y + tb * sps[1].y + tc * sps[2].y + td * sps[3].y;		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineisinside	300	60	fma	f64	ip.y = ta * sps[0].y + tb * sps[1].y + tc * sps[2].y + td * sps[3].y;		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineisinside	301	11	fma	f64	if (DISTSQ(ip, lps[0]) < EPSILON1 || DISTSQ(ip, lps[1]) < EPSILON1)		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineisinside	301	44	fma	f64	if (DISTSQ(ip, lps[0]) < EPSILON1 || DISTSQ(ip, lps[1]) < EPSILON1)		fused	pathplan/route.ts:splineIsInside	
+lib/pathplan/route.c	splineintersectsline	355	26	fma	f64	sv = scoeff[0] + tv * (scoeff[1] + tv * (scoeff[2] + tv * scoeff[3]));		already	pathplan/route.ts:silXzeroYnonzero	
+lib/pathplan/route.c	splineintersectsline	355	44	fma	f64	sv = scoeff[0] + tv * (scoeff[1] + tv * (scoeff[2] + tv * scoeff[3]));		already	pathplan/route.ts:silXzeroYnonzero	
+lib/pathplan/route.c	splineintersectsline	355	62	fma	f64	sv = scoeff[0] + tv * (scoeff[1] + tv * (scoeff[2] + tv * scoeff[3]));		already	pathplan/route.ts:silXzeroYnonzero	
+lib/pathplan/route.c	splineintersectsline	365	27	fma	f64	points2coeff(sps[0].y - rat * sps[0].x, sps[1].y - rat * sps[1].x,		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	splineintersectsline	365	54	fma	f64	points2coeff(sps[0].y - rat * sps[0].x, sps[1].y - rat * sps[1].x,		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	splineintersectsline	366	27	fma	f64	sps[2].y - rat * sps[2].x, sps[3].y - rat * sps[3].x, scoeff);		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	splineintersectsline	366	54	fma	f64	sps[2].y - rat * sps[2].x, sps[3].y - rat * sps[3].x, scoeff);		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	splineintersectsline	367	34	fma	f64	scoeff[0] += rat * xcoeff[0] - ycoeff[0];		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	splineintersectsline	375	24	fma	f64	sv = scoeff[0] + tv * (scoeff[1] + tv * (scoeff[2] + tv * scoeff[3]));		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	splineintersectsline	375	42	fma	f64	sv = scoeff[0] + tv * (scoeff[1] + tv * (scoeff[2] + tv * scoeff[3]));		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	splineintersectsline	375	60	fma	f64	sv = scoeff[0] + tv * (scoeff[1] + tv * (scoeff[2] + tv * scoeff[3]));		already	pathplan/route.ts:silGeneral	
+lib/pathplan/route.c	points2coeff	387	17	fma	f64	coeff[3] = v3 + 3 * v1 - (v0 + 3 * v2);		already	pathplan/route.ts:points2coeff	
+lib/pathplan/route.c	points2coeff	387	32	fma	f64	coeff[3] = v3 + 3 * v1 - (v0 + 3 * v2);		already	pathplan/route.ts:points2coeff	
+lib/pathplan/route.c	points2coeff	388	21	fma	f64	coeff[2] = 3 * v0 + 3 * v2 - 6 * v1;		already	pathplan/route.ts:points2coeff	
+lib/pathplan/route.c	points2coeff	388	30	fma	f64	coeff[2] = 3 * v0 + 3 * v2 - 6 * v1;		already	pathplan/route.ts:points2coeff	
+lib/pathplan/route.c	normv	401	17	fma	f64	d = v.x * v.x + v.y * v.y;		already	pathplan/route.ts:normv	
+lib/pathplan/route.c	dot	432	22	fma	f64	return p1.x * p2.x + p1.y * p2.y;		already	pathplan/route.ts:ptDot	
+lib/pathplan/route.c	B01	454	27	fma	f64	return tmp * tmp * (tmp + 3 * t);		already	pathplan/route.ts:B01	
+lib/pathplan/route.c	B23	459	27	fma	f64	return t * t * (3 * tmp + t);		already	pathplan/route.ts:B23	
+lib/pathplan/solvers.c	solve3	43	25	fma	f64	q = 2 * b_over_3a * p - b_over_3a * c_over_a + d_over_a;	pathplan/solvers.ts:solve3	already	pathplan/solvers.ts:solve3	
+lib/pathplan/solvers.c	solve3	45	16	fma	f64	disc = q * q + 4 * p * p * p;	pathplan/solvers.ts:solve3	already	pathplan/solvers.ts:solve3	
+lib/pathplan/solvers.c	solve3	48	25	fma	f64	r = .5 * sqrt(-disc + q * q);	pathplan/solvers.ts:solve3	already	pathplan/solvers.ts:solve3	
+lib/pathplan/solvers.c	solve2	81	32	fma	f64	disc = b_over_2a * b_over_2a - c_over_a;	pathplan/solvers.ts:solve2	already	pathplan/solvers.ts:solve2	
+lib/pathplan/solvers.c	solve2	86	31	fma	f64	roots[1] = -2 * b_over_2a - roots[0];	pathplan/solvers.ts:solve2	already	pathplan/solvers.ts:solve2	
+lib/pathplan/triang.c	ccw	26	44	fma	f64	double d = (p1.y - p2.y) * (p3.x - p2.x) - (p3.y - p2.y) * (p1.x - p2.x);	pathplan/triang.ts:ccw	fused	pathplan/triang.ts:ccw	plain where its sign cannot differ
+lib/pathplan/triang.c	between	92	24	fma	f64	return pca.x * pba.x + pca.y * pba.y >= 0 &&	layout/neato/legal.ts:between	fused	pathplan/triang.ts:between	
+lib/pathplan/triang.c	between	93	24	fma	f64	pca.x * pca.x + pca.y * pca.y <= pba.x * pba.x + pba.y * pba.y;	layout/neato/legal.ts:between	fused	pathplan/triang.ts:between	
+lib/pathplan/triang.c	between	93	57	fma	f64	pca.x * pca.x + pca.y * pca.y <= pba.x * pba.x + pba.y * pba.y;	layout/neato/legal.ts:between	fused	pathplan/triang.ts:between	
+lib/pathplan/visibility.c	area2	48	38	fma	f64	return (a.y - b.y) * (c.x - b.x) - (c.y - b.y) * (a.x - b.x);	layout/neato/multispline-router.ts:area2 layout/neato/poly.ts:area2	fused	pathplan/visibility.ts:area2	
+lib/pathplan/visibility.c	wind	59	35	fma	f64	w = (a.y - b.y) * (c.x - b.x) - (c.y - b.y) * (a.x - b.x);	pathplan/visibility.ts:wind	fused	pathplan/visibility.ts:wind	plain unless within rounding slack of the tolerance
+lib/pathplan/visibility.c	dist2	127	24	fma	f64	return delx * delx + dely * dely;	common/spline-midpoint.ts:dist2	fused	common/spline-midpoint.ts:dist2	

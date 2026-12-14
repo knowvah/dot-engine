@@ -11,6 +11,9 @@
  * @see lib/patchwork/tree_map.h
  */
 
+import { fma } from '../../common/fma.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
+
 // ---------------------------------------------------------------------------
 // Rectangle type
 // ---------------------------------------------------------------------------
@@ -58,7 +61,7 @@ class Squarifier {
 
   /** Place nadded items left-to-right at top of a tall fillrec. */
   private placeTall(nadded: number, totalarea: number, fillrec: Rectangle): void {
-    const w = Math.min(fillrec.size[0], fillrec.size[1]);
+    const w = fmin(fillrec.size[0], fillrec.size[1]);
     const hh = totalarea / w;
     const topY = fillrec.x[1] + 0.5 * fillrec.size[1] - hh / 2;
     let xx = fillrec.x[0] - fillrec.size[0] / 2;
@@ -71,7 +74,7 @@ class Squarifier {
 
   /** Place nadded items top-to-bottom at left of a wide fillrec. */
   private placeWide(nadded: number, totalarea: number, fillrec: Rectangle): void {
-    const w = Math.min(fillrec.size[0], fillrec.size[1]);
+    const w = fmin(fillrec.size[0], fillrec.size[1]);
     const ww = totalarea / w;
     const leftX = fillrec.x[0] - 0.5 * fillrec.size[0] + ww / 2;
     let yy = fillrec.x[1] + fillrec.size[1] / 2;
@@ -84,7 +87,7 @@ class Squarifier {
 
   /** Commit current strip and return the shrunken remaining fillrec. */
   private commit(nadded: number, totalarea: number, fillrec: Rectangle): Rectangle {
-    const w = Math.min(fillrec.size[0], fillrec.size[1]);
+    const w = fmin(fillrec.size[0], fillrec.size[1]);
     if (fillrec.size[0] <= fillrec.size[1]) {
       this.placeTall(nadded, totalarea, fillrec);
       const hh = totalarea / w;
@@ -104,14 +107,14 @@ class Squarifier {
   /** Try adding the next item; return true if aspect ratio improves. */
   private tryAdd(n: number, fillrec: Rectangle): boolean {
     if (this.nadded >= n) return false;
-    const w = Math.min(fillrec.size[0], fillrec.size[1]);
+    const w = fmin(fillrec.size[0], fillrec.size[1]);
     const next = this.area[this.offset + this.nadded]!;
-    const newmax = Math.max(this.maxarea, next);
-    const newmin = Math.min(this.minarea, next);
+    const newmax = fmax(this.maxarea, next);
+    const newmin = fmin(this.minarea, next);
     const s = this.totalarea + next;
     const h = s / w;
-    const newasp = Math.max(h / (newmin / h), (newmax / h) / h);
-    if (newasp > this.asp) return false;
+    const newasp = fmax(h / (newmin / h), (newmax / h) / h);
+    if (!(newasp <= this.asp)) return false; // NaN ends the strip
     this.nadded++;
     this.maxarea = newmax;
     this.minarea = newmin;
@@ -127,14 +130,14 @@ class Squarifier {
    */
   run(n: number, fillrec: Rectangle): void {
     if (n === 0) return;
-    const w = Math.min(fillrec.size[0], fillrec.size[1]);
+    const w = fmin(fillrec.size[0], fillrec.size[1]);
     // Bootstrap: seed with first item
     const a0 = this.area[this.offset]!;
     this.nadded = 1;
     this.maxarea = a0;
     this.minarea = a0;
     this.totalarea = a0;
-    this.asp = Math.max(a0 / (w * w), (w * w) / a0);
+    this.asp = fmax(a0 / (w * w), (w * w) / a0);
     // Grow strip while aspect ratio improves
     while (this.tryAdd(n, fillrec)) { /* tryAdd mutates state */ }
     // Commit strip and recurse on remainder
@@ -172,7 +175,7 @@ export function treeMap(
 ): Rectangle[] | null {
   let total = 0;
   for (let i = 0; i < n; i++) total += area[i]!;
-  if (total > fillrec.size[0] * fillrec.size[1] + 0.001) return null;
+  if (total > fma(fillrec.size[0], fillrec.size[1], 0.001)) return null;
 
   const recs: Rectangle[] = Array.from({ length: n }, () => ({
     x: [0, 0] as [number, number],

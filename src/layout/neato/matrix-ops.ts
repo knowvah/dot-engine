@@ -12,6 +12,7 @@
 
 import { crand } from '../../common/crand.js';
 import { fma } from '../../common/fma.js';
+import { ALL_FUSED, unfusedTerms } from '../../common/square-sum.js';
 import type { VtxData } from './dijkstra.js';
 
 const fr = Math.fround;
@@ -129,7 +130,7 @@ export function invertSqrtVec(n: number, vec: Float32Array): void {
 // ---------------------------------------------------------------------------
 
 /** Block width of a call site compiled as a scalar loop (all fmadd). */
-export const BLOCK_NONE = 1;
+export const BLOCK_NONE = ALL_FUSED;
 
 /**
  * Sum of `a[i] * b[i]` over `n` terms, the first `block * floor(n / block)`
@@ -138,7 +139,7 @@ export const BLOCK_NONE = 1;
  */
 export function innerProduct(n: number, v1: Float64Array, v2: Float64Array, block: number): number {
   let result = 0;
-  const blocked = block === BLOCK_NONE ? 0 : n - (n % block);
+  const blocked = unfusedTerms(n, block);
   let i = 0;
   for (; i < blocked; i++) result += v1[i]! * v2[i]!;
   for (; i < n; i++) result = fma(v1[i]!, v2[i]!, result);
