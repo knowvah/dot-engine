@@ -84,6 +84,48 @@ describe('fma against exact integer arithmetic', () => {
   });
 });
 
+/**
+ * `fma` answers most calls from a short test and passes the rest on. These sit on
+ * the borders of that test: the product near 2^-500 and 2^500, an addend far above
+ * it or almost cancelling it, and low parts that decide a tie.
+ */
+describe('fma where its common case ends', () => {
+  const EDGES = 5_000;
+
+  /** The triples where `fma` differs from the exact value. */
+  function wrongOf(next: (rnd: () => number) => [number, number, number]): number[][] {
+    const rnd = prng(SEED);
+    return Array.from({ length: EDGES }, () => next(rnd))
+      .filter(([a, b, c]) => !Object.is(fma(a!, b!, c!), exactFma(a!, b!, c!)));
+  }
+  const around = (rnd: () => number, exp: number): number =>
+    (rnd() < 0.5 ? -1 : 1) * (1 + rnd()) * 2 ** (exp + Math.floor(rnd() * 5) - 2);
+
+  it('a product near 2^-500', () => {
+    expect(wrongOf((rnd) => [around(rnd, -250), around(rnd, -250), around(rnd, -500)])).toEqual([]);
+  });
+  it('a product near 2^500', () => {
+    expect(wrongOf((rnd) => [around(rnd, 250), around(rnd, 250), around(rnd, 500)])).toEqual([]);
+  });
+  it('an addend that nearly cancels the product', () => {
+    expect(wrongOf((rnd) => {
+      const a = around(rnd, 5);
+      const b = around(rnd, 5);
+      return [a, b, -a * b * (1 + (Math.floor(rnd() * 5) - 2) * 2 ** -52)];
+    })).toEqual([]);
+  });
+  it('a product that ends on half an ulp of the addend', () => {
+    expect(wrongOf((rnd) => [
+      Math.floor(rnd() * 2 ** 27), Math.floor(rnd() * 2 ** 27),
+      (rnd() < 0.5 ? -1 : 1) * 2 ** Math.floor(50 + rnd() * 60),
+    ])).toEqual([]);
+  });
+  it('an addend at the top of the range', () => {
+    expect(fma(3, 5, Number.MAX_VALUE)).toBe(Number.MAX_VALUE);
+    expect(fma(-3, 5, -Number.MAX_VALUE)).toBe(-Number.MAX_VALUE);
+  });
+});
+
 /* Values printed by arm64 fmadd (plans/issue-336-fma-contraction/harness/fma-ref.c);
  * each one differed while fma was the Dekker/Knuth approximation. */
 describe('fma equals arm64 hardware', () => {

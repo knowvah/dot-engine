@@ -91,3 +91,12 @@
   The library used here was scratch and is not in git, like `time.mjs`, which made the journal's
   timings (CPU time, fastest of 60 renders of `1332`, each bundle loaded first in turn).
 - **Confidence**: High
+
+## Observation: the cost of `fma` decides fdp's speed
+- **Context**: graphs with about 1000 nodes hit the bytediff's 120 s cap under fdp after #336.
+- **Finding**: `fma` is the largest single cost of fdp's force loop. #336's first exact version
+  doubled fdp's time on `xx.gv`, `b29.gv`, `b103.gv` and `root.gv`; `1332`, the only graph the
+  mission timed, did not show it.
+- **Impact**: after a change to `src/common/fma.ts`, time `xx.gv` and `b29.gv` under fdp and `4elt`
+  under twopi against the base, not only `1332`.
+- **Confidence**: High

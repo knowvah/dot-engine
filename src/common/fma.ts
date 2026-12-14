@@ -32,6 +32,9 @@ const BIG = 2 ** 990;
 const SMALL = 2 ** -900;
 /** An addend above this cannot be moved by a product below SMALL. */
 const ABSORBS_SMALL = 2 ** -800;
+/** Squares of the product's bounds (2^-500, 2^500) in `fma`'s common case. */
+const SMALL_SQUARE = 2 ** -1000;
+const BIG_SQUARE = 2 ** 1000;
 
 /** Significand width of a double, and the exponent of its last subnormal bit. */
 const PRECISION = 53;
@@ -145,9 +148,10 @@ function fmaSpecial(a: number, b: number, c: number): number {
 }
 
 /**
- * round(a·b + c) with one rounding (fmadd).
+ * round(a·b + c) for the operands `fma` cannot settle at once: a low part that
+ * may sit on a rounding boundary, and products outside its range.
  */
-export function fma(a: number, b: number, c: number): number {
+function fmaCareful(a: number, b: number, c: number): number {
   const p = a * b;
   const ap = Math.abs(p);
   const ac = Math.abs(c);
@@ -174,6 +178,36 @@ export function fma(a: number, b: number, c: number): number {
   const b2 = vh - p;
   const vl = (p - (vh - b2)) + (th - b2);
   return addLow(vh, tl, vl);
+}
+
+/**
+ * round(a·b + c) with one rounding (fmadd).
+ *
+ * The inner loops of fdp and twopi call this, so the common case is short enough
+ * for V8 to inline. a·b = p + e (Dekker) and p + c = s + err (Knuth) exactly, so
+ * the exact sum is s + (err + e). `t` is err + e rounded once, so the exact low
+ * part lies between t * BELOW and t * ABOVE. When adding either one to `s` gives
+ * the same double, so does adding the exact value. An operand too large for the
+ * splitter, an infinity or a NaN makes the comparison false.
+ */
+export function fma(a: number, b: number, c: number): number {
+  const p = a * b;
+  const at = SPLIT * a;
+  const ahi = at - (at - a);
+  const alo = a - ahi;
+  const bt = SPLIT * b;
+  const bhi = bt - (bt - b);
+  const blo = b - bhi;
+  const e = ((ahi * bhi - p) + ahi * blo + alo * bhi) + alo * blo;
+
+  const s = p + c;
+  const bv = s - p;
+  const t = ((p - (s - bv)) + (c - bv)) + e;
+
+  const r = s + t * ABOVE;
+  const pp = p * p;
+  if (r === s + t * BELOW && pp > SMALL_SQUARE && pp < BIG_SQUARE) return r;
+  return fmaCareful(a, b, c);
 }
 
 /**
