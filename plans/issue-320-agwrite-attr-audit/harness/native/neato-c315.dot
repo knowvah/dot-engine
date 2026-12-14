@@ -1,0 +1,24 @@
+digraph {
+	graph [bb="0,0,166,108"];
+	node [label="\N"];
+	subgraph cluster0 {
+		graph [bb="0,0,166,108",
+			label=cluster0,
+			lheight=0.23,
+			lp="83,95.6",
+			lwidth=0.62
+		];
+		{
+			b	[height=0.5,
+				pos="27,28.639",
+				width=0.75];
+			c	[height=0.5,
+				pos="139,90",
+				width=0.75];
+		}
+		a	[height=0.5,
+			pos="98.21,18",
+			width=0.75];
+		a -> b	[pos="e,53.775,24.639 71.694,21.962 69.499,22.289 67.255,22.625 64.998,22.962"];
+	}
+}

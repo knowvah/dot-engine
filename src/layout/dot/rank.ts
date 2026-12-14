@@ -7,9 +7,12 @@ import { doGraphLabel } from './graph-label.js';
 import { ufFind, ufUnion, ufSingleton } from './decomp.js';
 import { decompose, nodesInSeq } from './decomp.js';
 import { acyclic } from './acyclic.js';
-import { reverseEdge, virtualEdge, zapinlist } from './fastgr.js';
+import { zapinlist } from './fastgr.js';
 import { rank } from './ns.js';
 import { dot2Rank } from './rank-dot2.js';
+import { collapseSets } from './rank-collapse.js';
+import { minmaxEdges, minmaxEdges2 } from './rank-minmax.js';
+import { SAMERANK, MINRANK, SOURCERANK, MAXRANK, SINKRANK, LEAFSET, CLUSTER } from './rank-kinds.js';
 import { class1 } from './classify.js';
 import { mapbool } from '../../common/map-bool.js';
 import { isACluster } from '../../common/clust-map.js';
@@ -20,13 +23,7 @@ import { registerRenderState } from '../../common/render-state.js';
 // Constants  @see lib/common/const.h
 // ---------------------------------------------------------------------------
 
-export const SAMERANK   = 1;
-export const MINRANK    = 2;
-export const SOURCERANK = 3;
-export const MAXRANK    = 4;
-export const SINKRANK   = 5;
-export const LEAFSET    = 6;
-export const CLUSTER    = 7;
+export { SAMERANK, MINRANK, SOURCERANK, MAXRANK, SINKRANK, LEAFSET, CLUSTER };
 export const SLACKNODE  = 2;
 export const EDGE_LABEL = 1;
 /** @see lib/common/const.h:HEAD_LABEL */
@@ -165,17 +162,26 @@ export function rankSetClass(g: Graph): number {
   return 0;
 }
 
+/**
+ * Join `u`'s set to the graph's first-rank or last-rank set. A `source` or
+ * `sink` kind goes on the joined set's node, so an earlier `min` or `max` set
+ * takes it.
+ * @see lib/dotgen/rank.c:collapse_rankset
+ */
 export function collapseRanksetMinMax(g: Graph, kind: number, u: Node): void {
   if (kind === MINRANK || kind === SOURCERANK) {
-    if (!g.info.minset) g.info.minset = u;
-    g.info.minset = ufUnion(g.info.minset, u);
+    g.info.minset = g.info.minset ? ufUnion(g.info.minset, u) : u;
+    if (kind === SOURCERANK) g.info.minset.info.ranktype = kind;
   } else {
-    if (!g.info.maxset) g.info.maxset = u;
-    g.info.maxset = ufUnion(g.info.maxset, u);
+    g.info.maxset = g.info.maxset ? ufUnion(g.info.maxset, u) : u;
+    if (kind === SINKRANK) g.info.maxset.info.ranktype = kind;
   }
 }
 
-/** @see lib/dotgen/rank.c:collapse_rankset */
+/**
+ * Merge the nodes of a min, max, or same rank set.
+ * @see lib/dotgen/rank.c:collapse_rankset
+ */
 export function collapseRankset(g: Graph, subg: Graph, kind: number): void {
   // C: `u = v = agfstnode(subg)` — `first` becomes the UF representative for
   // the whole rankset, so it must be C's AGSEQ-first node, not the
@@ -184,13 +190,14 @@ export function collapseRankset(g: Graph, subg: Graph, kind: number): void {
   const first = seq[0];
   if (!first) return;
   first.info.ranktype = kind;
-  const isMinOrMax = kind === MINRANK || kind === SOURCERANK || kind === MAXRANK || kind === SINKRANK;
-  if (isMinOrMax) collapseRanksetMinMax(g, kind, first);
   for (const v of seq) {
     if (v === first) continue;
     ufUnion(first, v);
     v.info.ranktype = kind;
   }
+  // After the unions above, as in C: the order decides the leader.
+  const isMinOrMax = kind === MINRANK || kind === SOURCERANK || kind === MAXRANK || kind === SINKRANK;
+  if (isMinOrMax) collapseRanksetMinMax(g, kind, first);
 }
 
 // ---------------------------------------------------------------------------
@@ -314,7 +321,7 @@ export function clusterLeader(clust: Graph): void {
 }
 
 // ---------------------------------------------------------------------------
-// collapseCluster / collapseSets / findClusters
+// collapseCluster / findClusters (collapseSets is in rank-collapse.ts)
 // ---------------------------------------------------------------------------
 
 /** @see lib/dotgen/rank.c:collapse_cluster */
@@ -326,19 +333,6 @@ export function collapseCluster(g: Graph, subg: Graph): void {
   makeNewCluster(g, subg);
   if (clType === LOCAL) { dot1Rank(subg); clusterLeader(subg); }
   else dotScanRanks(subg);
-}
-
-/** @see lib/dotgen/rank.c:collapse_sets */
-export function collapseSets(rg: Graph, g: Graph): void {
-  for (const subg of g.subgraphs.values()) {
-    const c = rankSetClass(subg);
-    if (c !== 0) {
-      if (c === CLUSTER && clType === LOCAL) collapseCluster(rg, subg);
-      else collapseRankset(rg, subg, c);
-    } else {
-      collapseSets(rg, subg);
-    }
-  }
 }
 
 /** @see lib/dotgen/rank.c:find_clusters */
@@ -368,7 +362,7 @@ export function gMaxrankDef(g: Graph): number { return g.info.maxrank ?? -1; }
 export function gMinrankDef(g: Graph): number { return g.info.minrank ?? Number.MAX_SAFE_INTEGER; }
 
 // ---------------------------------------------------------------------------
-// setMinmax / minmaxEdges / minmaxEdges2
+// setMinmax (minmaxEdges and minmaxEdges2 are in rank-minmax.ts)
 // ---------------------------------------------------------------------------
 
 /** @see lib/dotgen/rank.c:set_minmax */
@@ -378,62 +372,6 @@ export function setMinmax(g: Graph): void {
   g.info.maxrank = gMaxrankVal(g) + lr;
   const cl = gClust(g); const nc = gNCluster(g);
   for (let c = 1; c <= nc; c++) setMinmax(cl[c - 1]);
-}
-
-export function minmaxEdgesReverse(n: Node, isOut: boolean): number {
-  const rt = n.info.ranktype ?? 0;
-  const flag = isOut ? rt === SINKRANK : rt === SOURCERANK;
-  const list = isOut ? n.info.out : n.info.in;
-  if (list) {
-    while (list.size > 0) reverseEdge(list.list[0]);
-  }
-  return flag ? 1 : 0;
-}
-
-/** @see lib/dotgen/rank.c:minmax_edges — returns [slenX, slenY] */
-export function minmaxEdges(g: Graph): [number, number] {
-  if (!g.info.maxset && !g.info.minset) return [0, 0];
-  if (g.info.minset) g.info.minset = ufFind(g.info.minset);
-  if (g.info.maxset) g.info.maxset = ufFind(g.info.maxset);
-  const slenY = g.info.maxset ? minmaxEdgesReverse(g.info.maxset, true) : 0;
-  const slenX = g.info.minset ? minmaxEdgesReverse(g.info.minset, false) : 0;
-  return [slenX, slenY];
-}
-
-// Helpers for minmaxEdges2: each extracts one ?. or ?? from the hot path.
-export function nOutEdge0(n: Node): Edge | undefined { return n.info.out?.list[0]; }
-export function nInEdge0(n: Node): Edge | undefined { return n.info.in?.list[0]; }
-
-export function mmEdges2CheckMax(g: Graph, n: Node, slen1: number): boolean {
-  const out = n.info.out;
-  if ((!out || out.size === 0) && g.info.maxset && n !== g.info.maxset) {
-    const ref = nOutEdge0(n) ?? nInEdge0(n)!;
-    const e = virtualEdge(n, g.info.maxset, ref);
-    e.info.minlen = slen1; e.info.weight = 0; return true;
-  }
-  return false;
-}
-
-export function mmEdges2CheckMin(g: Graph, n: Node, slen0: number): boolean {
-  const inp = n.info.in;
-  if ((!inp || inp.size === 0) && g.info.minset && n !== g.info.minset) {
-    const ref = nInEdge0(n) ?? nOutEdge0(n)!;
-    const e = virtualEdge(g.info.minset, n, ref);
-    e.info.minlen = slen0; e.info.weight = 0; return true;
-  }
-  return false;
-}
-
-/** @see lib/dotgen/rank.c:minmax_edges2 */
-export function minmaxEdges2(g: Graph, slen: [number, number]): boolean {
-  if (!g.info.maxset && !g.info.minset) return false;
-  let added = false;
-  for (const n of nodesInSeq(g)) {
-    if (n !== ufFind(n)) continue;
-    if (mmEdges2CheckMax(g, n, slen[1])) added = true;
-    if (mmEdges2CheckMin(g, n, slen[0])) added = true;
-  }
-  return added;
 }
 
 // ---------------------------------------------------------------------------

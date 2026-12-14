@@ -54,3 +54,36 @@ describe('ellipticWedge — oracle-pinned vs native ellipse.c', () => {
     expect(pts[0]).toEqual({ x: 0, y: 0 });
   });
 });
+
+// The two pins below were printed by lib/common/ellipse.c itself. The trigonometry
+// is the platform's, so the last digits are not compared.
+const NEAR = 10;
+
+describe('ellipticWedge — flat ellipse (b/a < 0.25) selects COEFFS3LOW', () => {
+  it('draws the points of C for a = 100, b = 5', () => {
+    const pts = ellipticWedge({ x: 0, y: 0 }, 100, 5, 0, Math.PI / 2);
+    expect(pts).toHaveLength(55);
+    const want: [number, number, number][] = [
+      [4, 100, 0.16365746587182681],
+      [5, 99.839297403186478, 0.32721629120628465],
+      [12, 95.694033573220878, 1.4514233862723116],
+      [27, 70.710678118654755, 3.5355339059327373],
+      [39, 38.268343236508983, 4.6193976625564339],
+      [50, 3.2731493174364981, 5],
+    ];
+    for (const [i, x, y] of want) {
+      expect(pts[i]!.x).toBeCloseTo(x, NEAR);
+      expect(pts[i]!.y).toBeCloseTo(y, NEAR);
+    }
+  });
+});
+
+describe('ellipticWedge — a full turn', () => {
+  it('adds 2*PI where the reduction leaves an empty interval', () => {
+    // 1 and 1 + 2*PI give the same eta: without the correction there is no arc
+    const pts = ellipticWedge({ x: 0, y: 0 }, 10, 5, 1, 1 + 2 * Math.PI);
+    expect(pts).toHaveLength(103);
+    expect(pts[51]!.x).toBeCloseTo(-3.0567927818626686, NEAR);
+    expect(pts[51]!.y).toBeCloseTo(-4.7606726911423003, NEAR);
+  });
+});

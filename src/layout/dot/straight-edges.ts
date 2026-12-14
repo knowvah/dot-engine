@@ -265,9 +265,7 @@ function nodesepRoot(g: Graph): number {
  * Spread the two interior control points symmetrically along the perpendicular
  * to the tail→head line and return the per-edge increment `del`. Mutates
  * `dumb[1]`/`dumb[2]` in place. `l_perp` is libm `hypot`, exact on Pythagorean
- * pairs where `Math.hypot` is one ulp off. (The oracle also fuses
- * `APPROXEQPT`'s `DIST2`; {@link approxEqPt} does not, which differs only for
- * a squared distance within an ulp of `SQR(MILLIPOINT)`: no input found.)
+ * pairs where `Math.hypot` is one ulp off.
  * @see lib/common/routespl.c:makeStraightEdges (the multi-edge spread)
  */
 function spreadControlPoints(dumb: Point[], eCnt: number, g: Graph): Point {

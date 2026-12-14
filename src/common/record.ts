@@ -21,11 +21,14 @@ import type { TextMeasurer } from './textmeasure.js';
 import { makeRecordLabel, makeAnyLabel } from './make-label.js';
 import { nodeAttr, readFontAttrs } from './poly-init.js';
 import { gvNodesize } from './poly-sizing.js';
-import { applyNodeStyle } from './poly-gencode.js';
+import { applyNodeStyle } from './node-style.js';
 import { transformPoint, renderOneLabel } from '../gvc/device.js';
+import { fmax } from './libm-fminmax.js';
 import { emitRoundedBezier } from './poly-shapes.js';
 import { parseStyleFlags } from './style-resolve.js';
 import { mapbool } from '../layout/dot/rank.js';
+import { agerrorf } from './agerr.js';
+import { emitInNodeAnchor } from '../gvc/node-map-data.js';
 
 // Parse-mode bits. @see lib/common/shapes.c
 const HASTEXT = 1;
@@ -285,8 +288,8 @@ export function sizeReclbl(n: Node, g: Graph, f: FieldT): Point {
     d = { x: 0, y: 0 };
     for (let i = 0; i < f.n_flds; i++) {
       const d0 = sizeReclbl(n, g, f.fld![i]);
-      if (f.LR) { d.x += d0.x; d.y = Math.max(d.y, d0.y); }
-      else { d.y += d0.y; d.x = Math.max(d.x, d0.x); }
+      if (f.LR) { d.x += d0.x; d.y = fmax(d.y, d0.y); }
+      else { d.y += d0.y; d.x = fmax(d.x, d0.x); }
     }
   }
   f.size = d;
@@ -359,13 +362,17 @@ function recAttrSize(n: Node, g: Graph): Point {
   };
 }
 
-/** Parse the record label, falling back to "\\N" on bad syntax. */
+/**
+ * Parse the record label, falling back to "\\N" on bad syntax.
+ * @see lib/common/shapes.c:record_init
+ */
 export function recParseOrFallback(
   lbl: TextlabelT, measurer: TextMeasurer, flip: number, obj?: Node,
 ): FieldT {
   const p: RecScan = { s: lbl.text, i: 0, lbl, measurer, obj };
   const info = parseReclbl(p, flip, true);
   if (info !== null) return info;
+  agerrorf(`bad label format ${lbl.text}`);
   const fb: RecScan = { s: '\\N', i: 0, lbl, measurer, obj };
   return parseReclbl(fb, flip, true)!;
 }
@@ -386,8 +393,8 @@ export function recordInit(n: Node, g: Graph, measurer: TextMeasurer): void {
   sizeReclbl(n, g, info);
   const sz = recAttrSize(n, g);
   if (!attrBool(n, g, 'fixedsize')) {
-    sz.x = Math.max(info.size.x, sz.x);
-    sz.y = Math.max(info.size.y, sz.y);
+    sz.x = fmax(info.size.x, sz.x);
+    sz.y = fmax(info.size.y, sz.y);
   }
   resizeReclbl(info, sz, attrBool(n, g, 'nojustify'));
   posReclbl(info, { x: -sz.x / 2.0, y: sz.y / 2.0 }, BOTTOM | RIGHT | TOP | LEFT);
@@ -477,10 +484,9 @@ export function genFieldSeparator(job: RenderJob, coord: Point, f: FieldT, child
 }
 
 /**
- * Shape codefn for record nodes: outer box then fields.
+ * Shape codefn for record nodes: outer box then fields, in the node anchor.
  * Box corner order matches gvrender_box: LL, (LL.x,UR.y), UR, (UR.x,LL.y).
- * @see lib/common/shapes.c:record_gencode
- * @see lib/gvc/gvrender.c:gvrender_box
+ * @see lib/common/shapes.c:record_gencode ; lib/gvc/gvrender.c:gvrender_box
  */
 export function recordGencode(rawJob: unknown, rawNode: unknown): void {
   const job = rawJob as RenderJob;
@@ -491,12 +497,12 @@ export function recordGencode(rawJob: unknown, rawNode: unknown): void {
   const coord = n.info.coord ?? { x: 0, y: 0 };
   const ll = { x: f.b.ll.x + coord.x, y: f.b.ll.y + coord.y };
   const ur = { x: f.b.ur.x + coord.x, y: f.b.ur.y + coord.y };
-  // C resolves node style for records exactly as for poly nodes: stylenode +
-  // penColor + (style.filled ? findFill). This sets obj fill/pen so the box
-  // and the field dividers stroke/fill correctly. @see shapes.c:record_gencode
-  const filled = job.obj !== null && applyNodeStyle(job.obj, n, job);
-  drawRecordBox(job, n, ll, ur, filled);
-  genFields(job, n, f);
+  // doMap anchor (job.obj, initObjMapData) around box + fields; stylenode/penColor/findFill as poly.
+  emitInNodeAnchor(job.renderer, job, () => {
+    const filled = job.obj !== null && applyNodeStyle(job.obj, n, job);
+    drawRecordBox(job, n, ll, ur, filled);
+    genFields(job, n, f);
+  });
 }
 
 /**
@@ -511,7 +517,7 @@ function drawRecordBox(job: RenderJob, n: Node, ll: Point, ur: Point, filled: bo
   const rounded = isMrecord || parseStyleFlags(nodeAttr(n, n.root, 'style')).rounded;
   if (rounded) {
     const af = [{ x: ll.x, y: ll.y }, { x: ur.x, y: ll.y }, { x: ur.x, y: ur.y }, { x: ll.x, y: ur.y }];
-    emitRoundedBezier(af, { x: 0, y: 0 }, filled, { renderer: job.renderer!, job });
+    emitRoundedBezier(af, filled, { renderer: job.renderer!, job });
     return;
   }
   const pts = [{ x: ll.x, y: ll.y }, { x: ll.x, y: ur.y }, { x: ur.x, y: ur.y }, { x: ur.x, y: ll.y }]

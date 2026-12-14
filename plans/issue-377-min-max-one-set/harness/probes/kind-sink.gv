@@ -1,0 +1,1 @@
+digraph G{a->e;{rank=max;a;e}{rank=sink;b;e}c->c;b->b;}

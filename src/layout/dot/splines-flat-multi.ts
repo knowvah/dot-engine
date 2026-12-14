@@ -139,11 +139,8 @@ function copyPathEnd(end: PathendT): PathendT {
  */
 function routeGroupEdge(e: Edge, i: number, c: GroupRouteCtx): boolean {
   c.P.nbox = 0;
-  const endStepX = (i + 1) * c.stepx;
-  const endStepY = (i + 1) * c.stepy;
-  const mid = c.bottom
-    ? bottomBoxes(c.tlast, c.hlast, endStepX, endStepY, c.stepy)
-    : topBoxes(c.tlast, c.hlast, endStepX, endStepY, c.stepy);
+  const step = { k: i + 1, x: c.stepx, y: c.stepy };
+  const mid = c.bottom ? bottomBoxes(c.tlast, c.hlast, step) : topBoxes(c.tlast, c.hlast, step);
   assembleFlatPath(c.P, copyPathEnd(c.tend), copyPathEnd(c.hend), mid);
   // @see lib/dotgen/dotsplines.c:1603-1607 (et == EDGETYPE_SPLINE ? routesplines : routepolylines)
   const pts = c.et === EDGETYPE_SPLINE ? routeSplines(c.P) : routePolylines(c.P);

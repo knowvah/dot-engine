@@ -313,8 +313,12 @@ draws the text — mixing engines reintroduces the mismatch you opted in to avoi
 **Treat rendered output as attacker-controlled markup whenever the DOT source is
 untrusted.** The SVG and image-map strings this library produces embed graph
 attribute values (labels, `id`, `class`, `href`/`URL`, `image`, `stylesheet`,
-tooltips) directly. All such values are XML-escaped exactly as native Graphviz
-does, so they cannot break out of an element or attribute — but, **matching
+tooltips) directly. All such values are XML-escaped, so they cannot break out
+of an element or attribute. Native Graphviz escapes them the same way, with one
+exception the library closes: native writes a colour list into svg `fill=`
+unescaped, and the library escapes it
+([known divergence A15](docs/known-divergences.md#a15-colour-strings-escaped-in-svg-fill-and-stroke)).
+But, **matching
 upstream Graphviz, the library does not filter URL schemes or validate resource
 origins.** A DOT source you did not author can therefore contain:
 

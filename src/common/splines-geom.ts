@@ -17,13 +17,14 @@ import { fma } from './fma.js';
 // ---------------------------------------------------------------------------
 
 /**
- * Returns true if distance-squared between p and q is less than tol^2.
+ * Returns true if distance-squared between p and q is less than tol^2. The
+ * macro's DIST2 is one expression, so the oracle fuses its first square.
  * @see lib/common/geom.h:APPROXEQPT
  */
 export function approxEqPt(p: Point, q: Point, tol: number): boolean {
   const dx = p.x - q.x;
   const dy = p.y - q.y;
-  return dx * dx + dy * dy < tol * tol;
+  return fma(dx, dx, dy * dy) < tol * tol;
 }
 
 // ---------------------------------------------------------------------------

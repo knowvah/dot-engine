@@ -1,0 +1,15 @@
+digraph {
+	graph [bb="0,0,31.624,31.624"];
+	node [label="\N",
+		shape=box
+	];
+	subgraph s {
+		graph [_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 3 3 0 5 1 -t "];
+		subgraph cluster_k {
+			graph [bb="0.00079055,0.00079055,31.624,31.624"];
+			a	[height=0.43921,
+				pos="15.812,15.812",
+				width=0.43921];
+		}
+	}
+}

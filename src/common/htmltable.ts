@@ -23,6 +23,8 @@ import type {
   ImageSizer,
 } from './htmltable-types.js';
 import { DEFAULT_DPI, imageOpenFailure, usershapeSizePts } from '../gvc/usershape.js';
+import { fma } from './fma.js';
+import { fmax } from './libm-fminmax.js';
 import { registerRenderState } from './render-state.js';
 import { PointSet } from './pointset.js';
 import { getGlobalImageResolver, type ImageResolver } from '../gvc/image-resolver.js';
@@ -321,19 +323,20 @@ const setColWidths = (
 ): number[] => {
   const widths = new Array<number>(ncols + 1).fill(0);
   for (const e of entries)
-    if (e.colspan === 1) widths[e.col] = Math.max(widths[e.col], e.w);
+    if (e.colspan === 1) widths[e.col] = fmax(widths[e.col], e.w);
   for (const e of entries) {
     if (e.colspan === 1) continue;
     const spanW = widths.slice(e.col, e.col + e.colspan).reduce((a, v) => a + v, 0);
-    const need = e.w - spanW - (e.colspan - 1) * spacing;
-    if (need > 0) {
-      const add = need / e.colspan;
+    const gaps = (e.colspan - 1) * spacing;
+    if (spanW + gaps < e.w) {
+      const add = (e.w - gaps - spanW) / e.colspan;
       for (let j = 0; j < e.colspan; j++) widths[e.col + j] += add;
     }
   }
   for (const e of entries) {
     const spanW = widths.slice(e.col, e.col + e.colspan).reduce((a, v) => a + v, 0);
-    e.w = Math.max(e.w, spanW + (e.colspan - 1) * spacing);
+    const gaps = (e.colspan - 1) * spacing; // a statement of its own: not fused
+    e.w = fmax(e.w, spanW + gaps);
   }
   return widths;
 };
@@ -346,19 +349,20 @@ const setRowHeights = (
 ): number[] => {
   const heights = new Array<number>(nrows + 1).fill(0);
   for (const e of entries)
-    if (e.rowspan === 1) heights[e.row] = Math.max(heights[e.row], e.h);
+    if (e.rowspan === 1) heights[e.row] = fmax(heights[e.row], e.h);
   for (const e of entries) {
     if (e.rowspan === 1) continue;
     const spanH = heights.slice(e.row, e.row + e.rowspan).reduce((a, v) => a + v, 0);
-    const need = e.h - spanH - (e.rowspan - 1) * spacing;
-    if (need > 0) {
-      const add = need / e.rowspan;
+    const gaps = (e.rowspan - 1) * spacing;
+    if (spanH + gaps < e.h) {
+      const add = (e.h - gaps - spanH) / e.rowspan;
       for (let j = 0; j < e.rowspan; j++) heights[e.row + j] += add;
     }
   }
   for (const e of entries) {
     const spanH = heights.slice(e.row, e.row + e.rowspan).reduce((a, v) => a + v, 0);
-    e.h = Math.max(e.h, spanH + (e.rowspan - 1) * spacing);
+    const gaps = (e.rowspan - 1) * spacing; // a statement of its own: not fused
+    e.h = fmax(e.h, spanH + gaps);
   }
   return heights;
 };
@@ -373,8 +377,8 @@ const isTblFixed = (tbl: HtmlTable): boolean =>
   tbl.fixedsize === true && tbl.width !== undefined && tbl.height !== undefined;
 
 const sumTableDims = (a: TableDimArgs): { wd: number; ht: number } => {
-  let wd = (a.ncols + 1) * a.spacing + 2 * a.border;
-  let ht = (a.nrows + 1) * a.spacing + 2 * a.border;
+  let wd = fma(a.ncols + 1, a.spacing, 2 * a.border);
+  let ht = fma(a.nrows + 1, a.spacing, 2 * a.border);
   for (let i = 0; i < a.ncols; i++) wd += a.widths[i];
   for (let i = 0; i < a.nrows; i++) ht += a.heights[i];
   return { wd, ht };
@@ -461,8 +465,8 @@ const sizeTableBody = (
   // discarding the explicit size. @see lib/common/htmltable.c:1678-1693
   const zeroContent = isTblFixed(tbl) && baseWd !== 0 && baseHt !== 0;
   tbl.dimen = {
-    w: Math.max(zeroContent ? 0 : wd, baseWd),
-    h: Math.max(zeroContent ? 0 : ht, baseHt),
+    w: fmax(zeroContent ? 0 : wd, baseWd),
+    h: fmax(zeroContent ? 0 : ht, baseHt),
   };
   return rv | fixed;
 };

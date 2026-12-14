@@ -1,0 +1,1 @@
+digraph { {rank=sink; b; c} {rank=source; a; b} x->a; c->y; b -> d -> e }

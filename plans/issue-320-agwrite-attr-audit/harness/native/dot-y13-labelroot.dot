@@ -1,0 +1,27 @@
+digraph {
+	graph [bb="0,0,214,92.8",
+		label=L,
+		lheight=0.23,
+		lp="107,12.4",
+		lwidth=0.12
+	];
+	node [label="\N"];
+	{
+		a	[height=0.5,
+			pos="27,58.8",
+			width=0.75];
+	}
+	subgraph s {
+		b	[height=0.5,
+			pos="99,58.8",
+			width=0.75];
+	}
+	subgraph cluster_c {
+		graph [bb="136,32.8,206,84.8",
+			label=""
+		];
+		c	[height=0.5,
+			pos="171,58.8",
+			width=0.75];
+	}
+}

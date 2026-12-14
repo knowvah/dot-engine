@@ -1,0 +1,1 @@
+digraph { a -> b [key="%x", color=red]; c -> d [key=<>]; e -> f [key=<%y>]; g -> h [key=<z>] }

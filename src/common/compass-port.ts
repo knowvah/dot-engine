@@ -26,6 +26,8 @@ import type { InsideContext } from './splines-geom.js';
 import { portToTbl } from './htmltable-port.js';
 import type { PlacedHtml } from './htmltable-pos.js';
 import { P_BOX } from './shapeData.js';
+import { fmax } from './libm-fminmax.js';
+import { agwarningf } from './agerr.js';
 
 /** Node shape inside-function (poly_inside / record_inside). @see inside_t */
 type ShapeHost = {
@@ -325,7 +327,7 @@ function applyIctxt(n: Node, dir: DirectionResult, b: Box, ctr: Point): void {
   if (dir.rv !== 0 || !dir.constrain) return;
   const insideFn = nodeInsideFn(n);
   if (insideFn === null) return;
-  const maxv = 4 * Math.max(b.ur.x, b.ur.y);
+  const maxv = 4 * fmax(b.ur.x, b.ur.y);
   const xArg = dir.p.x === b.ur.x ? maxv : dir.p.x === b.ll.x ? -maxv : ctr.x;
   const yArg = dir.p.y === b.ur.y ? maxv : dir.p.y === b.ll.y ? -maxv : ctr.y;
   dir.p = compassPoint(n, insideFn, yArg, xArg, gdRankdir(n));
@@ -367,6 +369,21 @@ function htmlPort(n: Node, portname: string, sides: { value: number }): Box | nu
   return hit.box;
 }
 
+/** @see lib/common/shapes.c:unrecognized */
+export function unrecognized(n: Node, p: string): void {
+  agwarningf(`node ${n.name}, port ${p} unrecognized`);
+}
+
+/**
+ * The warning `poly_port` and `record_port` print when a port's compass
+ * suffix is not a compass point.
+ * @see lib/common/shapes.c:poly_port
+ * @see lib/common/shapes.c:record_port
+ */
+export function unrecognizedCompass(n: Node, portname: string, compass: string): void {
+  agwarningf(`node ${n.name}, port ${portname}, unrecognized compass point '${compass}' - ignored`);
+}
+
 // ---------------------------------------------------------------------------
 // poly_port
 // @see lib/common/shapes.c:poly_port (line 2880)
@@ -389,12 +406,14 @@ export function polyPort(n: Node, portname: string, compass: string): Port {
     const sidesRef = { value: sides };
     const bp = htmlPort(n, portname, sidesRef);
     if (bp !== null) {
-      compassPort(n, { bp, compass: compassStr, sides: sidesRef.value }, rv);
+      if (compassPort(n, { bp, compass: compassStr, sides: sidesRef.value }, rv)) {
+        unrecognizedCompass(n, portname, compassStr);
+      }
       rv.name = null; return rv;
     }
   }
   // ictxt=null always (AD2 — inside_t clipping path deferred)
-  compassPort(n, { bp: null, compass: portname, sides }, rv);
+  if (compassPort(n, { bp: null, compass: portname, sides }, rv)) unrecognized(n, portname);
   rv.name = null;
   return rv;
 }

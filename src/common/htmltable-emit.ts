@@ -146,7 +146,7 @@ function emitBgFill(ctx: BgFillCtx): void {
   const { box, pos, border, renderer, job } = ctx;
   withHtmlPaint(bgFillPaint(ctx), job, () => {
     if (htmlStyle(ctx.style).rounded) {
-      emitRoundedBezier(mkPts(box, border, pos), { x: 0, y: 0 }, true, { renderer, job });
+      emitRoundedBezier(mkPts(box, border, pos), true, { renderer, job });
       return;
     }
     const pts = [

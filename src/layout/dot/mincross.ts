@@ -4,8 +4,8 @@
  * TypeScript port of lib/dotgen/mincross.c — entry point, init, merge,
  * cleanup, vlist helpers, virtualWeight, and mincrossOptions.
  * Shared utilities live in mincross-utils.ts; crossing computations in
- * mincross-cross.ts; ordering in mincross-order.ts; rank building in
- * mincross-build.ts.
+ * mincross-cross.ts; ordering in mincross-order.ts; reorder in
+ * mincross-reorder.ts; rank building in mincross-build.ts.
  *
  * @see lib/dotgen/mincross.c
  */
@@ -22,6 +22,7 @@ import {
 } from './mincross-utils.js';
 import { mincrossMain } from './mincross-order.js';
 import { setReMincross } from './mincross-cross.js';
+import { agwarningf } from '../../common/agerr.js';
 import {
   allocateRanks, fillRanks, orderedEdges, class2,
   flatBreakcycles, flatReorder, expandCluster, markLowclusters,
@@ -323,7 +324,25 @@ export function removeEmptyClusters(g: Graph): void {
   g.info.n_cluster = kept.length;
 }
 
+/**
+ * C's warning for each cluster that has no node on entry to dot_mincross
+ * (before init_mincross's mark_clusters can empty more). The port removes
+ * clusters later, in {@link removeEmptyClusters}; the warning stays at C's
+ * site, once per cluster C removes.
+ * @see lib/dotgen/mincross.c:dot_mincross
+ */
+export function warnEmptyClusters(g: Graph): void {
+  // Code review: warnEmptyClusters warns on entry where C also removes, while
+  // the port removes after initMincross. The count of warnings matches C only
+  // for clusters empty on entry. Revisit if mark_clusters pruning changes or
+  // a cluster emptied during init needs a warning.
+  for (const c of g.info.clust ?? []) {
+    if (c.nodes.size === 0) agwarningf('removing empty cluster');
+  }
+}
+
 export function dotMincross(g: Graph): number {
+  warnEmptyClusters(g);
   const ctx = makeMincrossCtx(g);
   initMincross(ctx, g);
   removeEmptyClusters(g);

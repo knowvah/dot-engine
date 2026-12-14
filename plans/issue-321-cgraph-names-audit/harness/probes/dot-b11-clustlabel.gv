@@ -1,0 +1,1 @@
+digraph { subgraph "%c" { cluster=true; label="\G"; tooltip="\G"; "%a" } subgraph "%d" { cluster=true; label="\G"; b } "%a" -> b [color="red;0.7:blue;0.7", label="\G \E"] }

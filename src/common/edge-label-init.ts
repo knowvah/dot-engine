@@ -15,13 +15,15 @@
 import type { Edge } from '../model/edge.js';
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
+import { buildOutEdgeIndex } from '../model/node.js';
 import type { Port } from '../model/geom.js';
 import { makePort } from '../model/edgeInfo.js';
 import type { TextMeasurer } from './textmeasure.js';
 import { makeAnyLabel, DEFAULT_FONTNAME, DEFAULT_COLOR, DEFAULT_FONTSIZE } from './make-label.js';
-import { isHtmlValue, htmlValueContent } from './html-string.js';
+import { isHtmlValue, htmlValueContent, textOf } from './html-string.js';
 import { lateDouble } from '../common/nodeinit.js';
 import { EDGE_LABEL, EDGE_XLABEL, HEAD_LABEL, TAIL_LABEL } from '../layout/dot/rank.js';
+import { nodesInSeq } from '../layout/dot/decomp.js';
 
 // ---------------------------------------------------------------------------
 // Constants — @see lib/common/const.h
@@ -313,14 +315,32 @@ function portfnOf(n: Node): PortFn | null {
  * @see lib/common/utils.c:548-566
  */
 export function initEdgePorts(e: Edge): void {
-  const tailStr = e.attrs.get('tailport') ?? '';
+  const tailStr = textOf(e.attrs.get('tailport') ?? '');
   if (tailStr.length > 0) e.tail.info.has_port = true;
   e.info.tail_port = chkPort(portfnOf(e.tail), e.tail, tailStr);
   if (isClipDisabled(e.attrs.get('tailclip'))) e.info.tail_port.clip = false;
-  const headStr = e.attrs.get('headport') ?? '';
+  const headStr = textOf(e.attrs.get('headport') ?? '');
   if (headStr.length > 0) e.head.info.has_port = true;
   e.info.head_port = chkPort(portfnOf(e.head), e.head, headStr);
   if (isClipDisabled(e.attrs.get('headclip'))) e.info.head_port.clip = false;
+}
+
+/**
+ * The edges of `g` in the order C's engine init loops visit them:
+ * `for (n = agfstnode(g); …) for (e = agfstout(g, n); …)`, nodes by sequence
+ * and each node's out-edges by (head sequence, edge sequence) as
+ * `Node.outEdges` / `buildOutEdgeIndex` order them. Edge init prints port warnings
+ * (`shapes.c:unrecognized`), so the order is visible on stderr (#318).
+ * @see lib/dotgen/dotinit.c:dot_init_node_edge
+ * @see lib/cgraph/edge.c:agfstout
+ */
+export function edgesInInitOrder(g: Graph): Edge[] {
+  const byTail = buildOutEdgeIndex(g);
+  const out: Edge[] = [];
+  for (const n of nodesInSeq(g)) {
+    for (const e of byTail.get(n) ?? []) out.push(e);
+  }
+  return out;
 }
 
 /**

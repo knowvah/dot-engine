@@ -2,11 +2,12 @@
 // Fitness test for the failure-site registry (graceful-failure D5): every
 // `throw new (Internal|Render)?Error` in src/ must be covered by a row of
 // test/corpus/failure-sites.json, keyed by port file + symbol (never by line).
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ORACLE_VERSION } from './oracle-paths.mjs';
+import { createDefaultContext } from '../../src/gvc/default-context.js';
 import {
   parseRegistry,
   scanPort,
@@ -20,7 +21,22 @@ const REGISTRY_PATH = path.join(HERE, 'failure-sites.json');
 const SRC_DIR = path.join(REPO, 'src');
 const THROW_KINDS: ReadonlySet<string> = new Set(['throws-internal', 'throws-render', 'throws-error']);
 const MAX_ORDINAL = 99;
+/** The symbol of a site outside any function. */
+const MODULE_SCOPE = '<module>';
 const NOTE_REQUIRED: ReadonlySet<string> = new Set(['graceful', 'upstream-fix']);
+/** C diagnostic kinds whose every row carries a verdict (#318 AD-3). */
+const DIAGNOSTIC_KINDS: ReadonlySet<string> = new Set(['agerrorf', 'agwarningf', 'agerr-prev']);
+/** A verdict note: the test that pins the port's text, why no input reaches it, or the issue that takes it. */
+const VERDICT_NOTE = /^(test: |not needed: |deferred: #\d+)/;
+/** The repo path a `test: <path>` note segment names (comma-separated lists allowed). */
+const TEST_NOTE_PATH = /(?:^|; )test: ([^;(]+)/g;
+/**
+ * #318's remaining groups, as plans/issue-318-diagnostics-audit/README.md#remaining-groups
+ * names them; a `deferred: #318 group <G>` note must name one.
+ */
+const REMAINING_GROUPS_318: ReadonlySet<string> = new Set(['engines', 'htmllex', 'images', 'plugins']);
+/** #319's remaining groups (plans/issue-319-render-audit/README.md#remaining-groups). */
+const REMAINING_GROUPS_319: ReadonlySet<string> = new Set(['pagination', 'attributes']);
 const DIVERGENCES_DOC = 'docs/known-divergences.md';
 const PART10 = `${DIVERGENCES_DOC}#native-crashes-and-heap-address-variation-part-10`;
 
@@ -99,6 +115,21 @@ describe('failure-sites.json', () => {
     expect(missing).toEqual([]);
   });
 
+  it('names a port symbol its file still has', () => {
+    const source = new Map<string, string>();
+    const text = (file: string): string => {
+      const full = path.join(REPO, file);
+      if (!source.has(file)) source.set(file, existsSync(full) ? readFileSync(full, 'utf8') : '');
+      return source.get(file)!;
+    };
+    const gone = rows.filter((r) => {
+      if (r.port === null || r.port.symbol === MODULE_SCOPE) return false;
+      const name = r.port.symbol.split('.').at(-1)!;
+      return !new RegExp(`(?<![\\w$])${name.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}(?![\\w$])`).test(text(r.port.file));
+    });
+    expect(gone.map((r) => `${r.id}: ${r.port!.file} ${r.port!.symbol}`)).toEqual([]);
+  });
+
   it('has unique ids', () => {
     const ids = rows.map((r) => r.id);
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
@@ -118,6 +149,44 @@ describe('failure-sites.json', () => {
     expect(bare.map((r) => r.id)).toEqual([]);
   });
 
+  it('gives every diagnostic site a verdict: mirror, or a test, not-needed or deferred note', () => {
+    const open = rows.filter(
+      (r) => r.c !== null && DIAGNOSTIC_KINDS.has(r.c.kind) && r.class !== 'mirror' && !VERDICT_NOTE.test(r.note),
+    );
+    expect(open.map((r) => r.id)).toEqual([]);
+  });
+
+  it('names one of #318\'s remaining groups on every #318 deferral', () => {
+    const groups = rows
+      .filter((r) => r.note.startsWith('deferred: #318'))
+      .map((r) => /^deferred: #318 group (\w+)/.exec(r.note)?.[1] ?? r.note);
+    expect(groups.filter((g) => !REMAINING_GROUPS_318.has(g))).toEqual([]);
+  });
+
+  it('names one of #319\'s remaining groups on every #319 deferral', () => {
+    const groups = rows
+      .filter((r) => r.note.startsWith('deferred: #319'))
+      .map((r) => /^deferred: #319 group (\w+)/.exec(r.note)?.[1] ?? r.note);
+    expect(groups.filter((g) => !REMAINING_GROUPS_319.has(g))).toEqual([]);
+  });
+
+  it('names only test files that exist in every `test:` note', () => {
+    const missing = rows.flatMap((r) =>
+      [...r.note.matchAll(TEST_NOTE_PATH)]
+        .flatMap((m) => m[1]!.split(',').map((t) => t.trim()))
+        .filter((t) => !existsSync(path.join(REPO, t)))
+        .map((t) => `${r.id}: ${t}`));
+    expect(missing).toEqual([]);
+  });
+
+  it('repeats no `; `-joined segment within a note', () => {
+    const repeated = rows.filter((r) => {
+      const segs = r.note.split('; ').filter((x) => x !== '');
+      return new Set(segs).size !== segs.length;
+    });
+    expect(repeated.map((r) => r.id)).toEqual([]);
+  });
+
   it.each(SEEDED)('seeds native-crash row %s', (id, divergence) => {
     const row = rows.find((r) => r.id === id);
     expect(row?.c?.kind).toBe('native-crash');
@@ -126,5 +195,24 @@ describe('failure-sites.json', () => {
     expect(row?.status).toBe('none');
     expect(row?.port?.behaviour).toBe('renders');
     expect(row?.note.trim()).not.toBe('');
+  });
+});
+
+/** C's LAYOUT_NOT_REQUIRED devices (gvrender_core_dot.c:device_features_canon,
+ * gvrender_core_json.c:device_features_json_nop). */
+const LAYOUT_NOT_REQUIRED_FORMATS = ['canon', 'dot_json', 'xdot_json'] as const;
+
+// The three emit.c#gvRenderJobs rows are "not needed" because the port has no
+// LAYOUT_NOT_REQUIRED device and bestRenderer rejects an unknown format; this
+// fails when either premise stops holding, so the rows get revisited.
+describe('emit.c#gvRenderJobs not-needed premises (#319)', () => {
+  const ctx = createDefaultContext();
+
+  it.each(LAYOUT_NOT_REQUIRED_FORMATS)('registers no %s device (agerrorf#1, #2)', (format) => {
+    expect(() => ctx.bestRenderer(format)).toThrow(TypeError);
+  });
+
+  it('rejects an unknown format before any render job (agerrorf#3)', () => {
+    expect(() => ctx.bestRenderer('no-such-format')).toThrow(TypeError);
   });
 });

@@ -1,0 +1,7 @@
+graph 1 1 1.5
+node d 0.375 1.25 0.75 0.5 d solid ellipse black lightgrey
+node a 0.375 0.25 0.75 0.5 a solid ellipse black lightgrey
+edge d d 7 0.65132 1.4227 0.829 1.4677 1 1.4102 1 1.25 1 1.0898 0.829 1.0323 0.65132 1.0773 solid red
+edge d a 4 0.29336 1.0008 0.27714 0.84791 0.27721 0.64949 0.29359 0.49707 solid black
+edge a d 4 0.45641 0.49707 0.47279 0.64949 0.47286 0.84791 0.45664 1.0008 solid red
+stop

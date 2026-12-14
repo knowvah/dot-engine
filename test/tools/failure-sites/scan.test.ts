@@ -106,11 +106,30 @@ describe('scanC', () => {
       ['agerr(AGERR, "x");', false],
     ];
     for (const [body, expected] of cases) {
-      const sites = scanC('a.c', `int f(int c, int a) { ${body} }`);
+      const sites = scanC('a.c', `int f(int c, int a) { ${body} }`).filter((x) => x.kind === 'agerr-return');
       expect(sites.length, body).toBe(expected ? 1 : 0);
     }
     const [site] = scanC('a.c', 'int f(void) { agerr(AGERR, "no mem"); return NULL; }');
     expect(site).toMatchObject({ kind: 'agerr-return', function: 'f', message: 'no mem' });
+  });
+
+  it('lists agwarningf and agerr(AGWARN) as agwarningf sites', () => {
+    const sites = scanC('a.c', 'void f(char *a) { agwarningf("x %s\\n", a); agerr(AGWARN, "w\\n"); }');
+    expect(sites.map((x) => [x.kind, x.message])).toEqual([
+      ['agwarningf', 'x %s\\n'],
+      ['agwarningf', 'w\\n'],
+    ]);
+  });
+
+  it('lists agerr(AGPREV) inside a loop body as an agerr-prev site', () => {
+    const src = 'void f(int n) {\n  for (int i = 0; i < n; i++) {\n    agerr(AGPREV, "%d ", i);\n  }\n}\n';
+    const [site] = scanC('a.c', src);
+    expect(site).toEqual({ file: 'a.c', function: 'f', kind: 'agerr-prev', line: 3, message: '%d ' });
+  });
+
+  it('joins adjacent string literals of a C message', () => {
+    const src = 'void f(void) {\n  agwarningf("a %s "\n             "b\\n", "x");\n  agerrorf("c" PRIu64 "d");\n}\n';
+    expect(scanC('a.c', src).map((x) => x.message)).toEqual(['a %s b\\n', 'c']);
   });
 
   it('names the enclosing function for static, pointer, multi-line and K&R signatures', () => {
@@ -159,6 +178,39 @@ describe('scanC', () => {
   it('survives unbalanced braces and initializer blocks', () => {
     const src = 'int tbl[] = { 1, 2 };\n}\nvoid f(void) { exit(1); }';
     expect(brief(scanC('a.c', src))).toEqual(['f:exit']);
+  });
+
+  it('counts the braces of one #if branch when both branches open a block', () => {
+    // dotsplines.c:dot_splines_ opens `if (…) {` under both #ifdef ORTHO and #else.
+    const src = [
+      'static int f(int et) {',
+      '#ifdef ORTHO',
+      '  if (et != 4 && et != 2) {',
+      '#elif defined(X)',
+      '  if (et != 3) {',
+      '#else',
+      '  if (et != 2) {',
+      '#endif',
+      '    exit(1);',
+      '  }',
+      '  agwarningf("w");',
+      '  return 0;',
+      '}',
+      'void g(void) { abort(); }',
+    ].join('\n');
+    expect(brief(scanC('a.c', src))).toEqual(['f:exit', 'f:agwarningf', 'g:abort']);
+  });
+
+  it('keeps the functions of an #else branch (build stubs) as functions', () => {
+    const src = [
+      '#ifdef HAVE_LIB',
+      'int t(int n) { return lib(n); }',
+      '#else',
+      'int t(int n) { agerrorf("no lib"); return -1; }',
+      '#endif',
+      'void g(void) { abort(); }',
+    ].join('\n');
+    expect(brief(scanC('a.c', src))).toEqual(['t:agerrorf', 'g:abort']);
   });
 
   it('does not treat an initializer with a call as a function', () => {

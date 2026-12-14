@@ -23,11 +23,12 @@ import {
   class2, allocateRanks, buildRanks,
   installInRank, enqueueNeighbors,
 } from './mincross-build.js';
-import { CLUSTER } from './rank.js';
+import { CLUSTER, IGNORED } from './rank.js';
 import { makeSlots, safeOtherEdge, makeInterclustChain } from './cluster-path.js';
 // mergeChain lives in classify.ts (circular: classify ↔ cluster — safe for function refs)
 import { mergeChain, portsEq } from './classify.js';
 import { agwarningf } from '../../common/agerr.js';
+import { agNamesOf } from '../../model/cgraph-ops.js';
 
 export { CLUSTER_EDGE } from './cluster-path.js';
 export { mapInterclustNode } from './cluster-path.js';
@@ -111,6 +112,8 @@ export function interclexp(subg: Graph): void {
     // within-rank order → node-X cascade. @see lib/cgraph/edge.c:agfstedge
     for (const e of [...n.outEdges(g), ...n.inEdges(g)]) {
       if (agContainsEdge(subg, e)) continue;
+      // class2 has already concentrated this edge into an identical one
+      if (e.info.edge_type === IGNORED) continue;
       prev = interclexpOneEdge(subg, g, e, prev);
     }
   }
@@ -296,9 +299,11 @@ export function pruneForeignClusterNodes(par: Graph, clust: Graph): void {
  */
 export function markClusterNode(clust: Graph, n: Node, g: Graph): void {
   if ((n.info.ranktype ?? 0) !== 0) {
-    // C warns with the ENCLOSING graph's name, not the cluster's.
+    // C warns with the ENCLOSING graph's name, not the cluster's, as
+    // `agnameof` gives it (`%1` for an anonymous root, #225).
     // @see lib/dotgen/cluster.c:317-320
-    agwarningf(`${n.name} was already in a rankset, deleted from cluster ${g.name}`);
+    const [node, cluster] = agNamesOf(n, g);
+    agwarningf(`${node} was already in a rankset, deleted from cluster ${cluster}`);
     agDeleteFromCluster(clust, n);
     return;
   }

@@ -1,0 +1,1 @@
+digraph G { a [URL="http://a", target="_n", label=<<table><tr><td title="t">B</td><td href="http://c">C</td></tr></table>>] }

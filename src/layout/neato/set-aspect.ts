@@ -14,6 +14,7 @@
  * @see lib/common/input.c (setRatio / graph_init)
  */
 
+import { fmin } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
 import type { RatioKind } from '../../model/layoutParams.js';
 import { makeDrawing } from '../../model/layoutParams.js';
@@ -133,7 +134,7 @@ function aspectFactors(g: Graph): { xf: number; yf: number } | null {
     const xf = drawing.size.x / bb.ur.x;
     const yf = drawing.size.y / bb.ur.y;
     if (xf > 1.0 && yf > 1.0) {
-      const scale = Math.min(xf, yf);
+      const scale = fmin(xf, yf);
       return { xf: scale, yf: scale };
     }
     return null;

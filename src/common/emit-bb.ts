@@ -6,34 +6,21 @@
  * page clip. The node half is not stored: `nodeInBox` derives `ND_bb` from the
  * same fields at the test, and nothing between here and that test moves a node.
  *
- * @see lib/common/emit.c:4076 bezier_bb, :4101 init_splines_bb, :4157 init_bb
- * @see lib/common/arrows.c:1107 arrow_bb
+ * @see lib/common/emit.c:bezier_bb, init_splines_bb, init_bb
+ * @see lib/common/arrows.c:arrow_bb
  */
 
 import type { Bezier, Box, Point, Spline } from '../model/geom.js';
 import type { Graph } from '../model/graph.js';
 import { buildOutEdgeIndex } from '../model/node.js';
 import { ARROW_LENGTH, EPSILON } from './arrows-constants.js';
+import { fmax, fmin } from './libm-fminmax.js';
 import { libmHypot } from './libm-hypot.js';
-
-/** C `fmax`: a NaN operand yields the other operand. */
-export function fmax(a: number, b: number): number {
-  if (Number.isNaN(a)) return b;
-  if (Number.isNaN(b)) return a;
-  return a > b ? a : b;
-}
-
-/** C `fmin`: a NaN operand yields the other operand. */
-function fmin(a: number, b: number): number {
-  if (Number.isNaN(a)) return b;
-  if (Number.isNaN(b)) return a;
-  return a < b ? a : b;
-}
 
 /**
  * The box of an arrowhead of length `ARROW_LENGTH * arrowsize` at `p`, aimed
  * along `u - p`: the four corners of the rotated head's bounding square.
- * @see lib/common/arrows.c:1107 arrow_bb
+ * @see lib/common/arrows.c:arrow_bb
  */
 export function arrowBb(p: Point, u0: Point, arrowsize: number): Box {
   const u = { x: u0.x - p.x, y: u0.y - p.y };
@@ -59,15 +46,15 @@ export function arrowBb(p: Point, u0: Point, arrowsize: number): Box {
   };
 }
 
-/** expandbp: grow `bb` to hold `p`. @see lib/common/geom.h:expandbp */
-function expandbp(bb: Box, p: Point): void {
+/** Grow `bb` to hold `p`; compute-bb.ts has the same for a flat `Bounds`. @see lib/common/geomprocs.h:expandbp */
+export function expandBoxPoint(bb: Box, p: Point): void {
   bb.ll.x = fmin(bb.ll.x, p.x);
   bb.ll.y = fmin(bb.ll.y, p.y);
   bb.ur.x = fmax(bb.ur.x, p.x);
   bb.ur.y = fmax(bb.ur.y, p.y);
 }
 
-/** EXPANDBB: grow `bb` to hold `b`. @see lib/common/geom.h:EXPANDBB */
+/** EXPANDBB: grow `bb` to hold `b`. @see lib/common/geomprocs.h:EXPANDBB */
 function expandBb(bb: Box, b: Box): void {
   bb.ll.x = fmin(bb.ll.x, b.ll.x);
   bb.ll.y = fmin(bb.ll.y, b.ll.y);
@@ -78,7 +65,7 @@ function expandBb(bb: Box, b: Box): void {
 /**
  * A bezier's box: its first point, then per segment the midpoint of the two
  * control points and the segment's end point.
- * @see lib/common/emit.c:4076 bezier_bb
+ * @see lib/common/emit.c:bezier_bb
  */
 export function bezierBb(bz: Bezier): Box {
   const p0 = bz.list[0]!;
@@ -87,8 +74,8 @@ export function bezierBb(bz: Bezier): Box {
     // take mid-point between two control points for bb calculation
     const p1 = bz.list[i++]!;
     const p2 = bz.list[i++]!;
-    expandbp(bb, { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 });
-    expandbp(bb, bz.list[i++]!);
+    expandBoxPoint(bb, { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 });
+    expandBoxPoint(bb, bz.list[i++]!);
   }
   return bb;
 }
@@ -96,7 +83,7 @@ export function bezierBb(bz: Bezier): Box {
 /**
  * `spl->bb`: the union of every bezier's box and, for each flagged end, the
  * box of a unit-size arrowhead there.
- * @see lib/common/emit.c:4101 init_splines_bb
+ * @see lib/common/emit.c:init_splines_bb
  */
 export function initSplinesBb(spl: Spline): void {
   let bz = spl.list[0]!;
@@ -115,7 +102,7 @@ export function initSplinesBb(spl: Spline): void {
 /**
  * Before each render: `spl->bb` of every out-edge of every node of `g`, the
  * graph being rendered (a subgraph render leaves other edges' boxes alone).
- * @see lib/common/emit.c:4127 init_bb_edge, :4136 init_bb_node, :4157 init_bb
+ * @see lib/common/emit.c:init_bb_edge, init_bb_node, init_bb
  */
 export function initBb(g: Graph): void {
   const out = buildOutEdgeIndex(g);

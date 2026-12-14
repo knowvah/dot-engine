@@ -12,6 +12,9 @@
  *    operand comes first, as `Math.min` / `Math.max` do (a comparison returns
  *    whichever operand its `else` names).
  *
+ * Code review: so fmin/fmax hide an upstream NaN, exactly as C does; this is
+ * intentional. Revisit if a site needs the NaN to show.
+ *
  * @see lib/common/routespl.c:checkpath (707-724)
  * @see lib/common/routespl.c:limitBoxes (228-229)
  */

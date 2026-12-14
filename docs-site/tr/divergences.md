@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -116,7 +116,7 @@ Bu çalışmanın dürüst tavanı, A1'i “başvuru platformunda etkin fark yok
 **daraltmaktır**; platformlar arası uyarıyı asla ortadan kaldırmak değil; şimdiye
 kadarki sonuçlar (aşağıda) bu tavana uyar: `circo`/`twopi`/`osage` her biri bir
 avuç gerçek A1/A9 örneği ortaya çıkarıp kök nedenine indirdi; `neato`/`fdp`/`sfdp`
-ise 942 öğelik evrende (graphviz 16.1.3) yerel çıktının 0.5pt içinde sırasıyla
+ise 942 öğelik evrende (graphviz 16.1.3, #336'dan önce ölçüldü) yerel çıktının 0.5pt içinde sırasıyla
 %99,9/%97,3/%69,0 düzeyinde — yani taşınan aritmetik (`fma.ts`, `arm-pow.ts`,
 eşleştirilmiş PRNG) graflarının çoğu için geçerli — ve 942 öğelik evrenin her
 farklılaşan kimliği, triyajsız bir sürüklenme olarak bırakılmak yerine enjeksiyonla
@@ -166,6 +166,14 @@ dökümlenmiş engel kümesi üzerinde çevrimdışı yeniden oynatmak her taraf
 birebir yeniden üretir ve kâhinin yönlendirme öncesi `ND_pos` değerini porta
 enjekte etmek 0 fark verir (`attribution-twopi.json`) — yönlendirme ve üretim bayt
 bayt sadıktır.
+
+**Yerel program bu kenarları yinelemiyor (2026-12-13, #336).** Yerel program `Z->I` ve
+`i->Z` kenarlarını çalıştırmadan çalıştırmaya iki ya da üç biçimde çizer, çünkü GTS
+kenarları ayırma adresine göre sıralar. Yerel programın en sık yaptığı çizime göre
+ölçüldüğünde, #336'dan beri portta iki yerine bir kenar yanlıştır; `Z->I` kenarını düz
+çizen bir çalıştırmaya göre ise port öncekinden kötüdür. Yukarıdaki metin #336'dan
+önceki durumu anlatır. Karar [#391](https://github.com/knowvah/dot-engine/issues/391)
+altında isteniyor.
 
 `1855`, aynı yönlendirme öncesi PRISM kayan nokta mekanizmasının radyal/yıldız
 **ayna** varyantıdır (2026-07-11'de kabul edildi): 31 yaprağı tam olarak eşdairesel
@@ -829,6 +837,14 @@ teşhis: `.agent-notes/honda-samehead-shared-port.md`.
 kimliği yoktur; bölüm tarihsel belge olarak saklanır. Bilinen her iki örnek de
 **`conformant`**'tır: `2620` (2026-07-11) ve `2646` (2026-10-12).
 
+**Her noktada karara bağlandı (2026-12-13, #336).** Kâhinin kendi derleyici çıktısı,
+clang'ın birleştirdiği her çarp-topla işlemini listeler. Portun sahip olduğu bir C
+işlevindeki her biri için bir kayıt (`plans/issue-336-fma-contraction/harness/ledger/`)
+portun ne yaptığını belirtir: onu `fma()` (`src/common/fma.ts`) ile birleştirir, çarpım
+kesin olduğu için düz bırakır ya da kâhinin vektörel ana döngüsü birleştirmediği yerde
+birleştirmeden bırakır. `fmin`/`fmax` çağrıları `src/common/libm-fminmax.ts` üzerinden
+geçer. `poly_init`, #336'dan önce zaten birleştirilmişti. Aşağıdakiler geçmiş kaydıdır.
+
 **Sınıf.** clang arm64, kâhin ikilisini `-ffp-contract=on` ile derler ve seçili
 çarp-topla dizilerini tek FMA komutlarında birleştirir; port ise katı IEEE-754
 yuvarlaması yapan V8 üzerinde çalışır. Bit düzeyinde özdeş
@@ -880,7 +896,7 @@ bu gevşetme, ham hücre kapsamlarından türetilen ağırlıklar üzerinde (`ma
 (yollar + ok uçları) eşit maliyetli bir koridor beraberliğini çevirir; kalan farklar
 bu 4 çevirmeden kaynaklanan ±1 iz yeniden numaralandırma etkileridir.
 
-**Neden kabul edildi (indirgenemezlik kontrollü bir deneyle kanıtlandı).**
+**O zaman neden kabul edilmişti (kontrollü bir deneyle gösterildi; geçmiş kaydı).**
 Yalnızca `-ffp-contract`'ı değiştiren bağımsız bir C düzeneği, ayrışan altıgen
 köşesinde her iki tarafı da yeniden üretti: `-ffp-contract=on` →
 `310.29250168188713` (kâhinle eşleşir), `-ffp-contract=off` →
@@ -890,9 +906,9 @@ deneyi (tek değişken: ortho girdi değerleri) yükselticiyi doğruladı: portu
 `orthoEdges` işlevine C'nin tam `coord`/`xsize`/`ysize` değerlerini beslemek 4
 koridor ayrışmasının hepsini 0'a indirir — ortho kodunda kusur yok, yalnızca (C'nin
 kendi labirent maliyeti yönlendirmesi gibi) girdisindeki 1-2 ULP kaymaya duyarlı.
-Eşleştirmek, `poly_init` içindeki tek bir derlenmiş ifade ağacının clang'a özgü FMA
-birleştirmesine öykünmek anlamına gelirdi — kaynak anlambilimini port etmek değil,
-derlenmiş bir artefaktın peşinden gitmek. Tam teşhis:
+O zaman bu, derlenmiş bir artefakt olarak kabul edilmişti; artık port bunu da
+birleştiriyor.
+Tam teşhis:
 `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Öykünülen istisna (kabul edilmedi): `triang.c:ccw`.** Bir birleştirme noktası
@@ -1262,6 +1278,14 @@ bildirir: bir port hatasını yalnızca bu mesajı taşıdığında kabul ederle
 
 Kanıt: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. svg `fill=` ve `stroke=` içinde kaçışlanan renk dizgeleri {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Etkilenenler:** İlk öğesi bilinen bir renk adı olan ve sonraki öğeleri `"`, `&`, `<` veya `>` içeren bir renk listesi için, bir nokta düğümünün dolgusunda veya bir ok ucunun dolgusunda svg çıktısı, örneğin `fillcolor="red:\" onclick=\"x"`.
+
+**Ne farklı.** svg için bilinen bir renk adı listenin tüm dizgesini korur ve yerel, onu ham olarak özniteliğe yazar (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`); böylece `"` özniteliği sonlandırır ve `onclick="x"` ayrı bir öznitelik olur: `<ellipse fill="red:" onclick="x" …>`. Port dizgeyi XML olarak kaçışlar: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Metin dolgusu (`svg_textspan`) da aynı şekilde kaçışlanır. Bu dört karakteri içermeyen bir renk dizgesi, yerelin yazdığı gibi bayt bayt yazılır.
+
+**Neden kabul edildi.** Bu bir güvenlik düzeltmesidir; yalnızca taşınan bir upstream düzeltmesinin portun davranışını değiştirebileceğini söyleyen ADR-0003 kuralı yerine bakımcı kararıyla (#319, 2026-12-11) yapılmıştır: yerelin çıktısı güvenilmeyen DOT'un SVG'ye olay işleyicileri gibi öznitelikler eklemesine izin verir. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`, `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` probu için kaçışlanmış çıktıyı sabitler.
+
 ---
 
 ## Bekleyen 16.1.1 portları {#pending-16-1-1-ports}
@@ -1487,14 +1511,24 @@ farklıdır. `v2-silent-gaps` görevi tarafından bulundu
   eşleşir), `pcp_rotate` (aynı girdi aynı çıktıyı verir), konumlar ve çekici terim
   (bit düzeyinde özdeş). Örnek: varsayılan tohumda tek bir üçgen `a--b; a--c; b--c`.
 - **fdp ana makine libm `cos`/`sin` üzerinden yerelden farklı olabilir.** fdp,
-  15.0.0 sonrası Graphviz'i izler (hypot-uzaklığı itme, `Mlimit`); ana makine libm'in
-  `hypot`'u bit bit yeniden üretilir (`src/common/libm-hypot.ts`, 400 bin örnekte 0
-  uyuşmazlık). fdp ile işlenebilen 252 golden girdisinden 251'i yerel derlemeyle tam
-  eşleşir; kalan biri (`parallel-cluster-ldbxtried`) küme port düğümlerini
-  `T_Wd * cos(alpha)` ile yerleştirir ve macOS libm `cos(-2.3840764867756761)`,
-  V8'in `Math.cos`'undan 1 ulp farklıdır; fdp'nin kuvvet döngüsü bunu yaklaşık 3
-  inç'e yükseltir. Apple'ın `cos`'u, `hypot`'un olduğu gibi kısa bir modelden yeniden
-  üretilemez.
+  15.0.0 sonrası Graphviz'i izler (hypot uzaklığına göre itme, `Mlimit`); ana
+  makine libm'inin `hypot`'u bit bit yeniden üretilir
+  (`src/common/libm-hypot.ts`, 400k örnekte 0 uyumsuzluk). Küme port
+  noktalarındaki `atan2` (`layout.c:getEdgeList`, `tlayout.c:initPositions`)
+  doğru yuvarlanmış olarak hesaplanır (`src/common/libm-atan2.ts`, 100k örnekte
+  0 ıska); bu, macOS'un doğru yuvarlamadığı nadir girdiler dışında macOS libm'i
+  ile eşleşir (rastgele girdilerin yaklaşık %0,4'ü; `windows-KW91` ve
+  `share-b106` birine denk gelir). Port yerleşimindeki `cos`/`sin`
+  (`T_Wd * cos(alpha)`) modellenmez (#209 kararı) ve orada macOS libm'i ile
+  V8'in `Math.cos`/`Math.sin` arasındaki 1 ulp'lik fark yerleşimi hâlâ kaydırır:
+  macOS'ta `cos(-2.3840764867756761)`, V8'in değerinden 1 ulp uzaktadır ve
+  fdp'nin kuvvet döngüsü bunu yaklaşık 3 inçe büyütür. Golden girdi
+  `parallel-cluster-ldbxtried` ile derlem satırları `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` ve
+  `tree-doc-dotguide-compound` (bir küme `bb` değeri 1.6e-14 kaymış) yalnızca bu
+  nedenle farklıdır: macOS değerleri enjekte edildiğinde yerelle eşit olurlar
+  (graphviz 16.1.3).
 - **Portun tanımladığı yerel çökmeler.** Yerel Graphviz, neato `mode=KK` ile `model=mds` ve `len` taşıyan bir kenar durumunda neredeyse her çalıştırmada 139 koduyla çıkar (yaklaşık 1500 çalıştırmada 1 hayatta kalan; `mds_model`, `GD_dist` dizisini 1 tabanlı bir sıra numarasıyla indeksler: yığın taşması). Port aralık dışı hücreleri atar ve sonucu o hayatta kalanla 0,01 toleransla eşleşir. `circuit_model` 1 tabanlı `AGSEQ` ile indeksler (`circuit.c:46`); bu yüzden matrisinin 0. satırı hiç yazılmaz ve matris, bağlantılı olsun olmasın her grafikte tekildir: yerel `mode=KK` ile `model=circuit` hiçbir zaman circuit yerleşimi üretmez. İşlem hayatta kalırsa `Warning: graph <name> is disconnected. Hence, the circuit model` yazdırır ve en kısa yollara geri döner; son oluşturulan düğümün kenarı olduğunda aynı hata satır işaretçisi dizisinin ötesini okur, bu yüzden yerel sürüm çoğunlukla 139 ile çıkar (deneme grafiğinde 4 çalıştırmanın yaklaşık 3'ü). Port her zaman hayatta kalan yolu izler: uyarı, ardından en kısa yollar; graf bağlantılı olsun olmasın. `pack=true` ile yerel sürüm her çalıştırmada çöktü (iki grafın her birinde 3000'den fazla çalıştırmada 0 hayatta kalan); karar gereği port, her bileşen için kendi adı altında (`_neato_cc0`, `_neato_cc1`, ...) uyarır, en kısa yolları kullanır ve paketler. Bu birleşim için yerel çıktı yoktur; yerleşim, aynı graf için yerel `model=shortpath` ile aynıdır.
 - **VPSC eşitlik sırası, yığın adresini değil oluşturulma sırasını izler.** Yerel `IncVPSC::splitBlocks`, yığın adresine göre sıralı bir `std::set<Block*>` içine eleman eklerken onu dolaşır ve `CmpNodePos` konum eşitliklerini adresle bozar; bu yüzden `overlap=vpsc|ipsep` ve kısıtlı `mode=ipsep` için yerel çıktı, konumlar eşit olduğunda çalıştırmadan çalıştırmaya değişir (bir durumda 300 çalıştırmada 21 farklı sonuç çıktı). Port eşitlikleri oluşturulma sırasına göre sıralar ve yeni blokları her zaman ziyaret eder; bu yüzden çıktısı belirlenimcidir. Süpürme olaylarındaki eşitlikler libc++'ı izler: port, onun `std::sort` işlevinin bir portunu içerir; bu yüzden eşitlik sırası yerelle aynıdır. Denetlenen eşitlik durumlarında örneklenmiş bir yerel çalıştırmaya eşittir. Daha önce örneklenen 29 yerel sonucun hiçbiriyle eşleşmeyen 40 düğümlü durum (`dir1 n40`) açıklanmıştır: 332 yerel çalıştırmada kahinin `libvpsc.a` kütüphanesi 17 farklı çıktı verdi; yalnızca `Blocks` kümesini oluşturulma dizinine göre sıralayan yerel bir kopya ise 332 çalıştırmada 1 çıktı verdi ve port bununla bit düzeyinde aynıdır. Bu durumda farkın tamamı blokların adres sırasıdır; iddia yalnızca `dir1 n40` üzerinde ölçülmüştür (takip maddesi 110).
 
@@ -1511,6 +1545,10 @@ Her madde, yerelin ne yaptığını ve taşımanın ne yaptığını belirtir.
 - **fdp'nin aynı grafikteki ikinci yerleşimleri yerelde yığın adresleriyle değişir.** `deriveGraph` ve `genPorts` düğüm işaretçilerini karşılaştırır (`lib/fdpgen/layout.c:466,501,637`). Her biri 12 yerel çalıştırmada, `graphs-fdp`'nin `plain` olarak 2. çıktısı 2 sınıfa (1 ve 11 çalıştırma), `1581`'in `dot` olarak 2. çıktısı 2 sınıfa (8 ve 4 çalıştırma) düşer; taşıma, `plain`'in 1 çalıştırmalık sınıfıyla bayt bayt aynıdır ve `dot`'un 4 çalıştırmalık sınıfına 5e-13 içindedir. Bu üç karşılaştırması `ND_id` üzerinde olacak şekilde yeniden derlenen yerel 8'de 8 tekrarlanır ve `plain`'de taşımayla bayt bayt aynıdır. Yalnızca taşımaya ait bir seçim: yerel `attach_attrs`, `undoClusterEdges` ile biter (`lib/common/output.c:403-404`). Portun `json` ve `json0` yazıcıları, C'nin yaptığı gibi yazmadan önce vekil düğümleri geri alır; `dot` ve `xdot` yazıcıları `__0:` vekil düğümlerini okur, bu yüzden onlarda geri alma işleme sırasında değil, bir sonraki yerleşimde çalışır.
 - **Grafiğin `_draw_` veya `_background` içinde `T` işlemi.** Yerel segfault ile çöker (çıkış kodu 139): `op->span`, neato `-n` dışında NULL'dır (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Taşıma bunun için metin çizmez.
 - **Bir alt grafikte neato.** Yerel, test edilen tek grafiğin her iki alt grafiğini, yani sıradan bir alt grafiği ve bir kümeyi yerleştirirken 139 ile çıktı. Taşıma çıktı döndürür.
+- **Sayısız `sep` veya `esep`.** Boş bir değer, boşluklar ya da tek başına `+` için
+  `sscanf` EOF döndürür ve `parseFactor` (`lib/neatogen/adjust.c:1019`) bunu başarı
+  sayar: yerel program başlatılmamış iki sayıyla devam eder. Port öznitelikten kenar
+  boşluğu okumaz, bu yüzden varsayılan kenar boşluğu geçerli olur.
 
 ### 11. bölümün sonuçları
 

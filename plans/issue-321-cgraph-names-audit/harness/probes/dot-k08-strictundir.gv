@@ -1,0 +1,1 @@
+strict graph G { a -- b [key=x]; b -- a [key=y, color=red]; b -- a [style=dashed]; { c } }

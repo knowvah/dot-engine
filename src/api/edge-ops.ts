@@ -11,6 +11,7 @@
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import { Edge } from '../model/edge.js';
+import { isLocalName } from '../model/cgraph-ops.js';
 import { invalidArgType } from '../errors.js';
 
 /**
@@ -87,8 +88,12 @@ function insertEdge(g: Graph, root: Graph, edge: Edge): void {
  * @param g    - Owning graph or subgraph; root derived via `g.root`.
  * @param tail - Source node (AGTAIL). @see lib/cgraph/cgraph.h:AGTAIL
  * @param head - Destination node (AGHEAD). @see lib/cgraph/cgraph.h:AGHEAD
- * @param name - Edge key; defaults to empty string for anonymous edges.
+ * @param name - Edge key. Without one the edge is anonymous: its `name` is `''` and it
+ *               takes the next anonymous id, as in C. `''` is a key and takes no id.
  *               Ignored for strict-graph dedup (wildcard match).
+ *               A key is not looked up: on a graph that is not strict, a second call
+ *               with the same ends and key makes a second edge, where C's `agedge`
+ *               returns the first (#387).
  * @returns The new (or existing, for strict graphs) edge.
  *
  * @example
@@ -126,6 +131,9 @@ export function addEdge(
     if (existing !== null) return existing;
   }
 
+  // Reserve the id as C does: a nameless edge takes one, a `%` key is recorded.
+  if (name === undefined) root.ids.nextAnonId();
+  else if (isLocalName(name)) root.ids.localId('edge', name, true);
   const edge = new Edge(tail, head, name ?? '');
   insertEdge(g, root, edge);
   return edge;

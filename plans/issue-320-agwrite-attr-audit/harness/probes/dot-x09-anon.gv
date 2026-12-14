@@ -1,0 +1,1 @@
+digraph { color=red; { a b } { color=red; c } { color=blue; d } { node [shape=box]; e } { edge [color=red]; f->g } }

@@ -45,7 +45,7 @@ export function gvrenderSetStyle(styles: readonly string[] | null): void {
 }
 
 /** @see lib/common/shapes.c:isBox */
-function isBox(p: PolygonT | null): boolean {
+export function isBox(p: PolygonT | null): boolean {
   if (p === null) return false;
   return p.sides === BOX_SIDES
     && Math.abs(p.orientation % BOX_ORIENTATION_STEP) < BOX_ORIENTATION_TOLERANCE
@@ -53,7 +53,7 @@ function isBox(p: PolygonT | null): boolean {
 }
 
 /** @see lib/common/shapes.c:isEllipse */
-function isEllipse(p: PolygonT | null): boolean {
+export function isEllipse(p: PolygonT | null): boolean {
   return p !== null && p.sides <= ELLIPSE_MAX_SIDES;
 }
 

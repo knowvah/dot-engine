@@ -14,6 +14,8 @@ import type { GVColor } from '../common/color.js';
 import type { RenderJob } from '../gvc/job.js';
 import { escapeXml } from './svg-helpers.js';
 import { cround } from '../common/arith.js';
+import { fma, fms } from '../common/fma.js';
+import { libmHypot } from '../common/libm-hypot.js';
 
 interface GradientPoints { g0: Point; g1: Point; }
 interface BBox { minX: number; maxX: number; minY: number; maxY: number; }
@@ -43,28 +45,29 @@ function bboxFromN(A: Point[]): BBox {
 /** Radial points from bbox. isRHS selects native y-up (xdot) vs SVG y-down.
  * @see lib/common/utils.c:1478 */
 function radialPoints(bb: BBox, cx: number, cy: number, isRHS: boolean): GradientPoints {
-  const outerR = Math.hypot(cx - bb.minX, cy - bb.minY);
+  const outerR = libmHypot(cx - bb.minX, cy - bb.minY);
   return { g0: { x: cx, y: isRHS ? cy : -cy }, g1: { x: outerR / 4, y: outerR } };
 }
 /** Linear points from bbox+angle. isRHS selects native y-up (xdot) vs SVG
- * y-down; mirrors C's isRHS branch (half_y symmetric about center).
+ * y-down; mirrors C's isRHS branch (half_y symmetric about center). Each
+ * coordinate is one fused multiply-add in the oracle.
  * @see lib/common/utils.c:1487 */
 function linearPoints(
   bb: BBox, cx: number, cy: number, angle: number, isRHS: boolean,
 ): GradientPoints {
   const halfX = bb.maxX - cx;
   const sina = Math.sin(angle), cosa = Math.cos(angle);
-  const gx0 = cx - halfX * cosa, gx1 = cx + halfX * cosa;
+  const gx0 = fms(halfX, cosa, cx), gx1 = fma(halfX, cosa, cx);
   if (isRHS) {
     const halfY = bb.maxY - cy;
     return {
-      g0: { x: gx0, y: cy - halfY * sina },
-      g1: { x: gx1, y: cy + halfY * sina },
+      g0: { x: gx0, y: fms(halfY, sina, cy) },
+      g1: { x: gx1, y: fma(halfY, sina, cy) },
     };
   }
   return {
-    g0: { x: gx0, y: -cy + (bb.maxY - cy) * sina },
-    g1: { x: gx1, y: -cy - (cy - bb.minY) * sina },
+    g0: { x: gx0, y: fma(bb.maxY - cy, sina, -cy) },
+    g1: { x: gx1, y: fms(cy - bb.minY, sina, -cy) },
   };
 }
 
@@ -87,6 +90,8 @@ export function getGradientPoints(
 }
 
 /** Print color for gradient stop; "transparent"→"black" for SVG 1.1 compat.
+ * Code review: the name is written without XML escaping, as in C. A stop colour is
+ * always a known colour name here. Revisit if a user's text can reach a stop.
  * @see plugin/core/gvrender_core_svg.c:147 svg_print_gradient_color */
 function printGradientColor(job: RenderJob, color: GVColor): void {
   if (color.type === 'string') {

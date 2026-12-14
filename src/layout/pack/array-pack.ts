@@ -19,6 +19,7 @@ import {
 } from './types.js';
 import { gvQsort } from '../../util/bsd-qsort.js';
 import { cround } from '../../common/arith.js';
+import { fmax } from '../../common/libm-fminmax.js';
 
 /** Internal info for one rectangle during array packing. */
 export interface AInfo {
@@ -138,8 +139,8 @@ export function accumulateMaxima(
 ): void {
   const cursor: GridCursor = { col: { val: 0 }, row: { val: 0 } };
   for (const ip of sinfo) {
-    widths[cursor.col.val] = Math.max(widths[cursor.col.val] ?? 0, ip.width);
-    heights[cursor.row.val] = Math.max(heights[cursor.row.val] ?? 0, ip.height);
+    widths[cursor.col.val] = fmax(widths[cursor.col.val] ?? 0, ip.width);
+    heights[cursor.row.val] = fmax(heights[cursor.row.val] ?? 0, ip.height);
     inc(cursor, dims);
   }
 }

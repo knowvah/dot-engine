@@ -1,0 +1,9 @@
+digraph {
+	graph [bb="0,0,7.2,7.2"];
+	node [label="\N"];
+	"%3"	[fixedsize=true,
+		height=0.1,
+		label="a long label",
+		pos="3.6,3.6",
+		width=0.1];
+}

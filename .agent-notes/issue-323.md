@@ -4,6 +4,7 @@
 - **Context**: porting `routesplines_`'s two `illegal values of prev %d and next %d, line %d` errors.
 - **Finding**: C prints `__LINE__`, the line of the token itself: 340 (forward loop) and 374 (reverse loop) in 16.1.2's `lib/common/routespl.c`; 16.1.1 printed 375 and 409. Native prints `line 340` on `tests/2723.dot`. The port holds them as `ROUTESPL_ILLEGAL_FWD_LINE` / `ROUTESPL_ILLEGAL_REV_LINE` in `src/common/splines-constants.ts`.
 - **Impact**: the constants move whenever the oracle's routespl.c gains or loses a line above them. After an oracle bump run `grep -n __LINE__ lib/common/routespl.c` and check `flat-2723.test.ts`.
+- **Also** (#318 T6): `mincross.c:install_in_rank` prints `__LINE__` 1141, 1162, 1167 and 1173 in 16.1.2 (`INSTALL_IN_RANK_LINE` in `src/layout/dot/mincross-build.ts`, tested in `mincross-build.branch.test.ts`); re-check with `grep -n __LINE__ lib/dotgen/mincross.c` after an oracle bump.
 - **Confidence**: High
 
 ## Observation: `routeSpline` cannot report a failed fit, so two routespl.c branches are unreachable

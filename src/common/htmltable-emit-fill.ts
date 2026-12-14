@@ -328,7 +328,7 @@ export function doBorder(
     if (htmlStyle(style).rounded) {
       // C: round_corners(job, mkPts(AF,b,border), 4, {rounded}, 0) — unfilled
       // rounded border path; emitRoundedBezier transforms the AF ring itself.
-      emitRoundedBezier(mkPts(box, border, pos), { x: 0, y: 0 }, false, { renderer, job });
+      emitRoundedBezier(mkPts(box, border, pos), false, { renderer, job });
       return;
     }
     const effSides = (sides !== undefined) ? (sides & BORDER_MASK) : 0;

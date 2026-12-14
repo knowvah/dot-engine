@@ -4,6 +4,7 @@ import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import type { Graph } from '../../model/graph.js';
 import type { EdgeList } from '../../model/nodeInfo.js';
+import { agerrorf } from '../../common/agerr.js';
 
 // ---------------------------------------------------------------------------
 // Context type
@@ -68,17 +69,30 @@ export function treeRemoveEdge(el: EdgeList, e: Edge): void {
 
 /** @see lib/common/ns.c:add_tree_edge */
 export function addTreeEdge(ctx: NsCtx, e: Edge): number {
-  if (isTreeEdge(e)) return -1;
+  if (isTreeEdge(e)) {
+    agerrorf('add_tree_edge: missing tree edge');
+    return -1;
+  }
   e.info.tree_index = ctx.treeEdges.length;
   ctx.treeEdges.push(e);
   const tail = e.tail;
   tail.info.mark = 1;
   if (!tail.info.tree_out) tail.info.tree_out = { list: [], size: 0 };
   treeAppend(tail.info.tree_out, e);
+  // C: ND_out(n).list[ND_tree_out(n).size - 1] == 0 — more tree out-edges
+  // than out-edges (the list's NULL terminator sits at index size).
+  if (tail.info.tree_out.size > (tail.info.out?.size ?? 0)) {
+    agerrorf('add_tree_edge: empty outedge list');
+    return -1;
+  }
   const head = e.head;
   head.info.mark = 1;
   if (!head.info.tree_in) head.info.tree_in = { list: [], size: 0 };
   treeAppend(head.info.tree_in, e);
+  if (head.info.tree_in.size > (head.info.in?.size ?? 0)) {
+    agerrorf('add_tree_edge: empty inedge list');
+    return -1;
+  }
   return 0;
 }
 
@@ -98,7 +112,11 @@ export function invalidatePath(lca: Node, toNode: Node): void {
     if (n.info.low === -1) break;
     n.info.low = -1;
     const e = n.info.par;
-    if (!e || (n.info.lim ?? 0) >= lcaLim) break;
+    if (!e) break;
+    if ((n.info.lim ?? 0) >= lcaLim) {
+      if (n !== lca) agerrorf('invalidate_path: skipped over LCA');
+      break;
+    }
     n = pathParent(e);
   }
 }

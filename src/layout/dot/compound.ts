@@ -16,6 +16,10 @@ import { arrowEndClip, tailArrowEndClip, arrowClipLength, distFused } from './ed
 import { arrowDrawOpsForEnd, edgeArrowName, edgeArrowsize } from './edge-route-arrow.js';
 import { edgePenwidthAttr, edgeRenderPenwidth } from './edge-route-helpers.js';
 import { mkClustMap } from '../../common/clust-map.js';
+import { agwarningf } from '../../common/agerr.js';
+import { buildOutEdgeIndex } from '../../model/node.js';
+import { nodesInSeq } from './decomp.js';
+import { agNamesOf } from '../../model/cgraph-ops.js';
 
 // Re-export geometry helpers so existing callers (tests) import from one place.
 export {
@@ -30,6 +34,21 @@ export {
 // ---------------------------------------------------------------------------
 
 interface ClipState { e: Edge; bez: Bezier; size: number; endi: number; starti: number; }
+
+/**
+ * `agget(e, "lhead")` / `agget(e, "ltail")`: the attribute text C's warnings
+ * print.
+ * @see lib/cgraph/attr.c:agget
+ */
+function clusterAttr(e: Edge, name: 'lhead' | 'ltail'): string | undefined {
+  return e.attrs.get(name);
+}
+
+/** C's `"%s -> %s: <what> %s"` compound-edge warning. @see lib/dotgen/compound.c:makeCompoundEdge */
+function warnCompound(e: Edge, what: string, attr: 'lhead' | 'ltail'): void {
+  const [tail, head] = agNamesOf(e.tail, e.head);
+  agwarningf(`${tail} -> ${head}: ${what} ${clusterAttr(e, attr) ?? ''}`);
+}
 
 // ---------------------------------------------------------------------------
 // Arrowhead clip (index form) — back the spline off to the arrowhead base and
@@ -120,7 +139,9 @@ export function clipHeadNormal(state: ClipState, bb: Box): void {
  */
 export function applyHeadClip(state: ClipState, bb: Box): boolean {
   if (inBoxf(state.bez.list[0], bb)) {
-    if (state.bez.sflag && !inBoxf(state.bez.sp, bb)) {
+    if (inBoxf(state.e.tail.info.coord, bb)) {
+      warnCompound(state.e, 'tail is inside head cluster', 'lhead');
+    } else if (state.bez.sflag && !inBoxf(state.bez.sp, bb)) {
       clipHeadDegenerate(state, bb, state.bez.sp);
       return true;
     }
@@ -132,7 +153,10 @@ export function applyHeadClip(state: ClipState, bb: Box): boolean {
 
 /** Clip head end of edge; returns true when clipping was applied. @see lib/dotgen/compound.c */
 export function clipHead(state: ClipState, bb: Box, headInBox: boolean): boolean {
-  if (!headInBox) return false;
+  if (!headInBox) {
+    warnCompound(state.e, 'head not inside head cluster', 'lhead');
+    return false;
+  }
   return applyHeadClip(state, bb);
 }
 
@@ -177,7 +201,9 @@ export function clipTailNormal(state: ClipState, bb: Box): void {
 /** Apply tail clip. */
 export function applyTailClip(state: ClipState, bb: Box): boolean {
   if (inBoxf(state.bez.list[state.endi], bb)) {
-    if (state.bez.eflag && !inBoxf(state.bez.ep, bb)) {
+    if (inBoxf(state.e.head.info.coord, bb)) {
+      warnCompound(state.e, 'head is inside tail cluster', 'ltail');
+    } else if (state.bez.eflag && !inBoxf(state.bez.ep, bb)) {
       clipTailDegenerate(state, bb);
       return true;
     }
@@ -189,7 +215,10 @@ export function applyTailClip(state: ClipState, bb: Box): boolean {
 
 /** Clip tail end of edge; returns true when clipping was applied. @see lib/dotgen/compound.c */
 export function clipTail(state: ClipState, bb: Box, tailInBox: boolean): boolean {
-  if (!tailInBox) return false;
+  if (!tailInBox) {
+    warnCompound(state.e, 'tail not inside tail cluster', 'ltail');
+    return false;
+  }
   return applyTailClip(state, bb);
 }
 
@@ -197,10 +226,16 @@ export function clipTail(state: ClipState, bb: Box, tailInBox: boolean): boolean
 // makeCompoundEdge helpers
 // ---------------------------------------------------------------------------
 
-/** Resolve lhead/ltail names to cluster graphs. */
-/** Resolve a cluster name to its subgraph, or null. */
+/**
+ * Resolve a cluster name to its subgraph, or null; warns when a non-empty
+ * name names no cluster.
+ * @see lib/dotgen/compound.c:getCluster
+ */
 function resolveCluster(name: string | undefined, clustMap: Map<string, Graph>): Graph | null {
-  return name ? (clustMap.get(name) ?? null) : null;
+  if (!name) return null;
+  const sg = clustMap.get(name) ?? null;
+  if (sg === null) agwarningf(`cluster named ${name} not found`);
+  return sg;
 }
 
 export function resolveClusterPair(
@@ -208,15 +243,25 @@ export function resolveClusterPair(
 ): { lh: Graph | null; lt: Graph | null } {
   // C reads lhead/ltail via agget(e,...). @see lib/dotgen/compound.c:274-275
   // The e.info fallback supports unit tests that set the field directly.
-  const lhead = e.attrs.get('lhead') ?? e.info.lhead;
-  const ltail = e.attrs.get('ltail') ?? e.info.ltail;
-  return { lh: resolveCluster(lhead, clustMap), lt: resolveCluster(ltail, clustMap) };
+  // getCluster runs for lhead, then ltail, before C's `!lt && !lh` return.
+  const lh = resolveCluster(clusterAttr(e, 'lhead'), clustMap);
+  const lt = resolveCluster(clusterAttr(e, 'ltail'), clustMap);
+  return { lh, lt };
 }
 
-/** Returns false when edge is not eligible for compound clipping. */
+/**
+ * Returns false when edge is not eligible for compound clipping; C handles
+ * only the single-spline case and warns on any other.
+ * @see lib/dotgen/compound.c:makeCompoundEdge
+ */
 export function isCompoundEdgeEligible(e: Edge): boolean {
   if (!e.info.spl) return false;
-  return e.info.spl.size <= 1;
+  if (e.info.spl.size > 1) {
+    const [tail, head] = agNamesOf(e.tail, e.head);
+    agwarningf(`${tail} -> ${head}: spline size > 1 not supported`);
+    return false;
+  }
+  return true;
 }
 
 /** Replace bez.list with the trimmed slice [starti..endi]. */
@@ -280,6 +325,11 @@ export function makeCompoundEdge(e: Edge, clustMap: Map<string, Graph>): void {
 export function dotCompoundEdges(g: Graph): void {
   // No internal gate — the caller checks mapbool(agget(g,"compound")), matching
   // C where dot_compoundEdges itself is unconditional. @see lib/dotgen/compound.c:434
+  // C's agfstnode/agfstout order: tails by sequence, each tail's out-edges by
+  // (head sequence, edge sequence). The order of the warnings shows it (#318).
   const clustMap = mkClustMap(g);
-  for (const e of g.edges) makeCompoundEdge(e, clustMap);
+  const outEdges = buildOutEdgeIndex(g);
+  for (const n of nodesInSeq(g)) {
+    for (const e of outEdges.get(n) ?? []) makeCompoundEdge(e, clustMap);
+  }
 }

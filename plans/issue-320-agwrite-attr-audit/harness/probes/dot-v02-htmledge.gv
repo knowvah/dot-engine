@@ -1,0 +1,1 @@
+digraph { edge [<x y>=1]; a -> b [<z>=2, w=3]; c -> d [z=4, <w>=5] }

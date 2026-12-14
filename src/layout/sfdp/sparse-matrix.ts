@@ -15,6 +15,8 @@
  * @see lib/sparse/SparseMatrix.c (15.0.0)
  */
 
+import { fma } from '../../common/fma.js';
+
 /** @see lib/sparse/SparseMatrix.h:MATRIX_TYPE_* */
 export const MATRIX_TYPE_REAL = 1 << 0;
 export const MATRIX_TYPE_PATTERN = 1 << 3;
@@ -351,6 +353,8 @@ export function smGetRealAdjacencySymmetrized(A: SpMatrix): SpMatrix {
 
 /**
  * res = A·V for dense n×dim V (row-major).
+ * Code review: nnz*dim fma calls per product, each re-reading `res`. Revisit if
+ * sfdp's conjugate gradient shows up in a profile.
  * @see lib/sparse/SparseMatrix.c:SparseMatrix_multiply_dense
  */
 export function smMultiplyDense(A: SpMatrix, v: number[], res: number[], dim: number): void {
@@ -360,7 +364,7 @@ export function smMultiplyDense(A: SpMatrix, v: number[], res: number[], dim: nu
     for (let k = 0; k < dim; k++) res[i * dim + k] = 0;
     for (let j = ia[i]!; j < ia[i + 1]!; j++) {
       for (let k = 0; k < dim; k++) {
-        res[i * dim + k]! += a[j]! * v[ja[j]! * dim + k]!;
+        res[i * dim + k] = fma(a[j]!, v[ja[j]! * dim + k]!, res[i * dim + k]!);
       }
     }
   }

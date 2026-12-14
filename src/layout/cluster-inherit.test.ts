@@ -40,21 +40,12 @@ const ROWS: readonly Row[] = PROBES.flatMap((p) =>
 const rowKey = ([probe, engine]: Row): string => `${probe}/${engine}`;
 
 /**
- * `num`/fdp: native's `bb` for cluster `p` starts at `7.9936e-15` where the
- * port has `0`. The same line differs for a plain `subgraph cluster_p`, so it
- * is fdp's cluster drift from Apple libm last bits (issue #209), not
- * inheritance.
- */
-const NUM_FDP = 'num/fdp';
-const NUM_FDP_NATIVE_BB = 'bb="7.9936e-15,98.504,99.434,195.79"';
-const NUM_FDP_PORT_BB = 'bb="0,98.504,99.434,195.79"';
-/**
  * `mixed`/sfdp: sfdp draws no clusters, and the same graph with no cluster at
  * all differs from native in the same lines (an sfdp layout divergence), so
  * only stderr is checked.
  */
 const MIXED_SFDP = 'mixed/sfdp';
-const STDOUT_EXCEPTIONS: ReadonlySet<string> = new Set([NUM_FDP, MIXED_SFDP]);
+const STDOUT_EXCEPTIONS: ReadonlySet<string> = new Set([MIXED_SFDP]);
 
 /** Native's stderr for one row; no `.err` file means native printed nothing. */
 function nativeStderr(probe: string, engine: string, format: string): string {
@@ -70,37 +61,22 @@ function portRun([probe, engine, format]: Row): { out: string; err: string } {
   return { out, err: errs.join('') };
 }
 
-/** Indices of the lines at which two outputs of equal line count differ. */
-function differingLines(a: string, b: string): number[] {
-  const al = a.split('\n');
-  const bl = b.split('\n');
-  expect(al.length).toBe(bl.length);
-  return al.flatMap((line, i) => (line === bl[i] ? [] : [i]));
-}
-
 afterEach(() => { agseterrf(null); });
 
 describe('inherited cluster attribute: stdout equals native 16.1.1', () => {
   const exact = ROWS.filter((r) => !STDOUT_EXCEPTIONS.has(rowKey(r)));
 
-  it('covers every row but the two listed exceptions', () => {
+  it('covers every row but the listed exception', () => {
     expect(ROWS).toHaveLength(208);
-    expect(exact).toHaveLength(204);
+    expect(exact).toHaveLength(206);
   });
 
+  // `num`/fdp equals native since issue #209 modelled libm atan2 at fdp's
+  // cluster-port site (lib/fdpgen/layout.c:getEdgeList): cluster p's bb x0
+  // is native's 7.9936e-15 (Math.atan2 gave 0).
   it.each(exact)('%s -K%s -T%s', (probe, engine, format) => {
     const native = read(`native/${probe}.${engine}.${format}`);
     expect(portRun([probe, engine, format]).out).toBe(native);
-  });
-
-  it.each(FORMATS)('num -Kfdp -T%s differs only in cluster p\'s bb (issue #209)', (format) => {
-    const native = read(`native/num.fdp.${format}`);
-    const { out } = portRun(['num', 'fdp', format]);
-    const diff = differingLines(out, native);
-    expect(diff).toHaveLength(1);
-    const at = diff[0]!;
-    expect(native.split('\n')[at]).toContain(NUM_FDP_NATIVE_BB);
-    expect(out.split('\n')[at]).toContain(NUM_FDP_PORT_BB);
   });
 });
 

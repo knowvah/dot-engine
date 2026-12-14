@@ -16,6 +16,7 @@ import { blkParent, setCoalesced, FLAGS_ISPARENT } from './blocks.js';
 import { applyDelta, getRotation } from './position-helpers.js';
 import { layoutBlock } from './blockpath.js';
 import { fma } from '../../common/fma.js';
+import { fmax } from '../../common/libm-fminmax.js';
 
 export type PosState = {
   radius: number; subtreeR: number; nodeAngle: number;
@@ -42,7 +43,7 @@ export function getInfo(pi: PosInfo, stp: PosState, minDist: number): number {
   let maxR = 0; let diam = 0; let cnt = 0;
   for (const c of stp.cp) {
     if (blkParent(c) !== pi.n) continue;
-    cnt++; maxR = Math.max(maxR, c.radius); diam += 2 * c.radius + minDist;
+    cnt++; maxR = fmax(maxR, c.radius); diam += 2 * c.radius + minDist;
   }
   pi.diameter = diam; pi.childCount = cnt;
   pi.minRadius = stp.radius + minDist + maxR; pi.maxRadius = maxR;
@@ -55,12 +56,12 @@ export function getInfo(pi: PosInfo, stp: PosState, minDist: number): number {
  * @see lib/circogen/circpos.c:setInfo
  */
 export function setInfo(p0: PosInfo, p1: PosInfo, delta: number): void {
-  const t = Math.max(
+  const t = fmax(
     fma(p0.diameter, p1.minRadius, p1.diameter * p0.minRadius)
       / (2 * delta * p0.minRadius * p1.minRadius), 1,
   );
-  p0.scale = Math.max(p0.scale, t);
-  p1.scale = Math.max(p1.scale, t);
+  p0.scale = fmax(p0.scale, t);
+  p1.scale = fmax(p1.scale, t);
 }
 
 /** Rotate and translate one child block; return advanced angle. */
@@ -120,12 +121,12 @@ export function positionChildren(pi: PosInfo, stp: PosState, length: number, min
   let cr = pi.scale * pi.minRadius;
   let md = minDist;
   if (length === 1) {
-    cr = Math.max(cr, pi.diameter / (2 * Math.PI));
+    cr = fmax(cr, pi.diameter / (2 * Math.PI));
     // C redistributes leftover circumference into min_dist.
     const d = leftoverArc(cr, pi.diameter);
     if (d > 0) md += d / pi.childCount;
   }
-  stp.subtreeR = Math.max(stp.subtreeR, cr + pi.maxRadius);
+  stp.subtreeR = fmax(stp.subtreeR, cr + pi.maxRadius);
   const mda = md / cr;
   let ca = length === 1 ? 0 : pi.theta - pi.diameter / (2 * cr);
   const mid = Math.floor((pi.childCount + 1) / 2);
@@ -193,7 +194,7 @@ export function position(childCount: number, length: number, nodepath: Node[], s
   const parents = buildParents(nodepath, stp, minDist);
   applyScaleFactors(parents);
   let maxR = 0;
-  for (const pi of parents) { maxR = Math.max(maxR, pi.maxRadius); positionChildren(pi, stp, length, minDist); }
+  for (const pi of parents) { maxR = fmax(maxR, pi.maxRadius); positionChildren(pi, stp, length, minDist); }
   finaliseRadius(sn, maxR, minDist, stp, childCount);
   return (stp.firstAngle + stp.lastAngle) / 2 - Math.PI;
 }

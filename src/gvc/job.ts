@@ -113,6 +113,9 @@ export interface ObjState {
   tailLabel: string | null;
   headLabel: string | null;
   url: string | null;
+  /** obj->id as initObjMapData resolved it. emit_page swaps the root obj's id
+   * for the layer-prefixed page id between begin_page and end_page
+   * (device.ts renderPage), and restores it after. */
   id: string | null;
   labelUrl: string | null;
   tailUrl: string | null;
@@ -374,6 +377,11 @@ export class RenderJob {
     return len > 0 ? (this.objStack[len - 1] ?? null) : null;
   }
 
+  /** The graph's object state: the one every node and edge state is pushed over. */
+  get rootObj(): ObjState | null {
+    return this.objStack[0] ?? null;
+  }
+
   /** Push an object state onto the stack. */
   pushObj(state: ObjState): void {
     this.objStack.push(state);
@@ -423,4 +431,18 @@ export class RenderJob {
     this.output.push(' ');
     this.printDouble(p.y);
   }
+}
+
+/** The map device's container-last emit order (device_features_map).
+ * @see plugin/core/gvrender_core_map.c:device_features_map (EMIT_CLUSTERS_LAST) */
+export function clustersLast(job: RenderJob): boolean {
+  return (job.flags & EMIT_CLUSTERS_LAST) !== 0;
+}
+
+/** obj->id as initObjMapData resolved it (\-substituted); `fallback` gives
+ * getObjId's text for a renderer hook driven without the emit walk, which
+ * leaves obj or obj.id unresolved (unit harnesses).
+ * @see lib/common/emit.c:initMapData ; getObjId */
+export function objIdOr(job: RenderJob, fallback: () => string): string {
+  return job.obj?.id ?? fallback();
 }

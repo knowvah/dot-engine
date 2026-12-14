@@ -15,7 +15,7 @@
 import { Graph, type GraphKind } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
-import { agnode, agsubg, agsubnode } from '../model/cgraph-ops.js';
+import { agnode, agsubg, agsubnode, isLocalName } from '../model/cgraph-ops.js';
 import { addEdge as cgraphAddEdge, requireObject } from './edge-ops.js';
 import { InternalError, invalidArgType } from '../errors.js';
 import { HTML_STRING_MARK } from '../common/html-string.js';
@@ -44,6 +44,7 @@ export interface GvNode {
    * label). Equivalent to `label=<...>` in DOT text: the value is tagged as
    * HTML so the layout engine measures it as markup, not as literal text.
    * @see lib/cgraph/refstr.c:aghtmlstr
+   * @see lib/cgraph/attr.c:agset_html, agxset_html, agattr_html
    */
   setHtmlAttr(k: string, v: string): void;
   getAttr(k: string): string | undefined;
@@ -284,6 +285,8 @@ class GraphBuilder implements GvGraphBuilder {
     return new GraphBuilder(this._graph, sg);
   }
 
+  // Code review: an empty root attribute set here is not written, because only a DOT statement sets
+  // `print`, as in C. Revisit if builder users expect empty attributes to round-trip.
   setAttr(k: string, v: string): void {
     requireKeyValue(k, v);
     this._context.attrs.set(toWellFormed(k), toWellFormed(v));
@@ -359,6 +362,9 @@ function resolveKind(opts: CreateGraphOptions | undefined): GraphKind {
  */
 export function createGraph(opts?: CreateGraphOptions): GvGraphBuilder {
   requireGraphOptions(opts);
-  const g = new Graph(toWellFormed(opts?.name ?? ''), resolveKind(opts), opts?.name === undefined);
+  const name = toWellFormed(opts?.name ?? '');
+  const g = new Graph(name, resolveKind(opts), opts?.name === undefined);
+  // No endgraph runs on a built graph, so its `%` names keep their text.
+  if (isLocalName(name)) g.ids.localId('graph', name, true);
   return new GraphBuilder(g, g);
 }

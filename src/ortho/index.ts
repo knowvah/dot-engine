@@ -7,6 +7,7 @@
  * @see lib/ortho/ortho.c:orthoEdges
  */
 
+import { dist2 } from "../common/spline-midpoint.js";
 import type {
   OrthoGraph, OrthoEdge, OrthoNode, OrthoPoint,
   Route, Maze, SGraph,
@@ -51,9 +52,7 @@ export function edgeLen(e: OrthoEdge): number {
   const tcy = e.tail.coord ? e.tail.coord.y : (e.tail.bb.LL.y + e.tail.bb.UR.y) / 2;
   const hcx = e.head.coord ? e.head.coord.x : (e.head.bb.LL.x + e.head.bb.UR.x) / 2;
   const hcy = e.head.coord ? e.head.coord.y : (e.head.bb.LL.y + e.head.bb.UR.y) / 2;
-  const dx = tcx - hcx;
-  const dy = tcy - hcy;
-  return dx * dx + dy * dy;
+  return dist2({ x: tcx, y: tcy }, { x: hcx, y: hcy });
 }
 
 function edgeCmp(a: EdgePair, b: EdgePair): number {
@@ -145,7 +144,7 @@ export function orthoEdges(
 ): number {
   if (useLbls) {
     agwarningf(
-      "Orthogonal edges do not currently handle edge labels. Try using xlabels.\n",
+      "Orthogonal edges do not currently handle edge labels. Try using xlabels.",
     );
     useLbls = false; // eslint-disable-line no-param-reassign
   }

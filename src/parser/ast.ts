@@ -7,26 +7,32 @@
  * @see lib/cgraph/grammar.y
  */
 
+/** @see lib/cgraph/grammar.y:cons_attr, appendattr */
 export interface AttrPair {
   readonly key: string;
   readonly value: string;
 }
 
+/** @see lib/cgraph/grammar.y:cons_node */
 export interface NodeId {
   readonly id: string;
   readonly port: string | null;
   readonly compass: string | null;
 }
 
+/** @see lib/cgraph/grammar.y:endnode (a `nodelist` and its attributes) */
 export interface NodeStmt {
   readonly type: 'node';
-  readonly id: NodeId;
+  readonly ids: NodeId[];
   readonly attrs: AttrPair[];
 }
 
+/** One side of an edge operator. @see lib/cgraph/grammar.y:getedgeitems, cons_list, cons_subg */
+export type Endpoint = NodeId[] | SubgraphBody;
+
 export interface EdgeStmt {
   readonly type: 'edge';
-  readonly nodes: Array<NodeId | SubgraphStmt>;
+  readonly nodes: Endpoint[];
   readonly attrs: AttrPair[];
 }
 
@@ -42,10 +48,16 @@ export interface AssignStmt {
   readonly value: string;
 }
 
-export interface SubgraphStmt {
+/** A subgraph, as the end of an edge or as a statement. */
+export interface SubgraphBody {
   readonly type: 'subgraph';
   readonly id: string | null;
   readonly stmts: ParsedStmt[];
+}
+
+/** A subgraph that is a statement by itself, with the attributes after it. */
+export interface SubgraphStmt extends SubgraphBody {
+  readonly attrs: AttrPair[];
 }
 
 export type ParsedStmt =

@@ -113,7 +113,9 @@ export function splaySplitInsert<T>(
  * the exact duplicate ordering; see label/xlabels.ts).
  *
  * The do-search loop is identical to `splay()`; only the terminal insert
- * differs. Returns the new root (always `node`).
+ * differs. Returns the new root (always `node`). `dtSearch` (splay-search.ts)
+ * walks the same loop a third time, for DT_SEARCH's own ending: C has one loop
+ * and jumps out of it to one ending per operation.
  *
  * @see lib/cdt/dttree.c:dttree DT_INSERT (do_search + DT_OBAG found/has_root)
  */

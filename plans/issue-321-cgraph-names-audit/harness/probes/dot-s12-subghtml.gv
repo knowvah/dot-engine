@@ -1,0 +1,1 @@
+digraph G { { a } [<foo>=1]; b [foo=2] }

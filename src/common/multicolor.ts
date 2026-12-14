@@ -15,7 +15,9 @@
 
 import { agerr, agerrPartial, agerrorf } from './agerr.js';
 import type { Edge } from '../model/edge.js';
+import { isDirectedKind } from '../model/graph.js';
 import { registerRenderState } from './render-state.js';
+import { agNamesOf } from '../model/cgraph-ops.js';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -231,7 +233,7 @@ export function parseSegsSilent(
  */
 export function edgeSegsContext(e: Edge): () => string {
   return () => {
-    const directed = !e.tail.root.kind.endsWith('undirected');
-    return `in edge ${e.tail.name}${directed ? ' -> ' : ' -- '}${e.head.name}`;
+    const [tail, head] = agNamesOf(e.tail, e.head);
+    return `in edge ${tail}${isDirectedKind(e.tail.root.kind) ? ' -> ' : ' -- '}${head}`;
   };
 }

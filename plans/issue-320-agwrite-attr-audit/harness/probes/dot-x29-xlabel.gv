@@ -1,0 +1,1 @@
+digraph { node [xlp=5]; a [xlabel=x]; b; subgraph s { node [xlp="1,1", rects=r]; c } }

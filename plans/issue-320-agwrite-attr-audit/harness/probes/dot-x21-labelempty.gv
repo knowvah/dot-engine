@@ -1,0 +1,1 @@
+digraph { label=""; subgraph cluster_a { label=""; a } subgraph cluster_b { b } }

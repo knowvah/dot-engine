@@ -10,6 +10,7 @@
 
 import { agerr, agwarningf } from '../common/agerr.js';
 import type { Graph } from '../model/graph.js';
+import { agNameOf } from '../model/cgraph-ops.js';
 import { parseXDot } from '../xdot/index.js';
 import type { Xdot } from '../xdot/types.js';
 
@@ -23,7 +24,7 @@ export function initXdot(g: Graph): void {
   if (!p) return;
   const xd = parseXDot(p);
   if (xd === null) {
-    agwarningf(`Could not parse "_background" attribute in graph ${g.name}`);
+    agwarningf(`Could not parse "_background" attribute in graph ${agNameOf(g)}`);
     agerr('prev', `  "${p}"`);
     return;
   }

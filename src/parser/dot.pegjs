@@ -9,7 +9,7 @@
 // artifact; every production cites its Bison rule or Flex token.
 
 {{
-  import { agwarningf } from "../common/agerr.js";
+  import { textOf } from "../common/html-string.js";
 }}
 
 // ── Top-level rule ───────────────────────────────────────────────────────────
@@ -74,15 +74,20 @@ AttrStmt
   = t:AttrType _ m:OptMacroName attrs:AttrListReq
     {
       // grammar.y:attrstmt calls nomacros() when a macro name is present;
-      // the attributes are still applied unchanged.
-      if (m) agwarningf("attribute macros not implemented");
+      // the attributes are still applied unchanged. lex-diagnostics.ts prints
+      // the warning, in C's order, from the offsets recorded here.
+      // Code review: this action has a side effect. A Set of offsets makes it
+      // safe to run twice for one statement, but not for a statement that the
+      // parse gives up. Revisit if the grammar gains alternatives that can
+      // backtrack over an attribute statement.
+      if (m) options.macroEnds.add(range().end);
       return { type: "attr", target: t, attrs: attrs };
     }
   / a:AttrAssignment
     { return { type: "assign", key: a.key, value: a.value }; }
 
 // grammar.y: optmacroname : atom '=' | /* empty */
-// @see grammar.y:nomacros -- agwarningf("attribute macros not implemented")
+// @see lib/cgraph/grammar.y:nomacros -- agwarningf("attribute macros not implemented")
 OptMacroName
   = Atom _ "=" _ { return true; }
   / "" { return false; }
@@ -105,6 +110,7 @@ AttrList
 
 // grammar.y: optattrdefs : optattrdefs attrdefs | /* empty */
 // grammar.y: attrdefs : attrassignment optseparator
+// @see lib/cgraph/grammar.y:appendattr, listapp -- the list in written order
 // grammar.y: optseparator : ';' | ',' | /* empty */
 AttrDefs
   = pairs:( a:AttrAssignment _ ( [;,] _ )? { return a; } )*
@@ -117,30 +123,28 @@ AttrAssignment
 
 // ── Compound (node/edge) statement ───────────────────────────────────────────
 // grammar.y: compound : simple rcompound optattr
-// grammar.y: simple : nodelist | subgraph
+// grammar.y: {if ($2) endedge(scanner); else endnode(scanner);}
 Compound
   = head:Simple _ chain:EdgeChain _ attrs:AttrList
     {
-      if (chain.length > 0) {
-        const nodes = [head].concat(chain);
-        return { type: "edge", nodes: nodes, attrs: attrs };
-      } else {
-        // single node or subgraph — treat subgraph as subgraph stmt
-        if (head.type === "subgraph") {
-          // bare subgraph with no edges
-          return head;
-        }
-        // NodeId array — return NodeStmt(s) for first element only
-        return { type: "node", id: head, attrs: attrs };
-      }
+      if (chain.length > 0) return { type: "edge", nodes: [head, ...chain], attrs: attrs };
+      // endnode binds the attributes after a lone subgraph and applies them to
+      // no node.
+      if (!Array.isArray(head)) return { ...head, attrs: attrs };
+      return { type: "node", ids: head, attrs: attrs };
     }
 
 // grammar.y: simple : nodelist | subgraph
-// grammar.y: nodelist : node | nodelist ',' node
-// We return either a NodeId (plain node) or a SubgraphStmt.
+// A list of NodeIds, or a SubgraphStmt.
 Simple
-  = s:Subgraph { return s; }
-  / n:Node     { return n; }
+  = Subgraph
+  / NodeList
+
+// grammar.y: nodelist : node | nodelist ',' node
+// @see lib/cgraph/grammar.y:appendnode, listapp
+NodeList
+  = first:Node rest:( _ "," _ n:Node { return n; } )*
+    { return [first].concat(rest); }
 
 // grammar.y: node : atom | atom ':' atom | atom ':' atom ':' atom
 // scan.l: NAME token is an atom; compass points are also atoms
@@ -156,7 +160,7 @@ Node
 // scan.l: "->" and "--" both return T_edgeop (direction validated by wrapper)
 EdgeChain
   = EdgeOp _ s:Simple _ rest:EdgeChain
-    { return [s].concat(rest); }
+    { return [s, ...rest]; }
   / "" { return []; }
 
 // scan.l: "->" | "--" → T_edgeop
@@ -177,9 +181,12 @@ Subgraph
 // ── Atoms / identifiers ───────────────────────────────────────────────────────
 // grammar.y: atom : T_atom | qatom
 // grammar.y: qatom : T_qatom | qatom '+' T_qatom   (string concatenation)
+// concat prints both parts with %s and interns the result with agstrdup, so a
+// joined string is plain text, html parts or not. One html string keeps its mark.
+// @see lib/cgraph/grammar.y:concat
 Atom
   = first:QAtom rest:( _ "+" _ s:QAtom { return s; } )*
-    { return rest.length > 0 ? first + rest.join("") : first; }
+    { return rest.length > 0 ? [first, ...rest].map(textOf).join("") : first; }
   / PlainAtom
 
 // grammar.y: qatom : T_qatom  (a single quoted string or HTML string).

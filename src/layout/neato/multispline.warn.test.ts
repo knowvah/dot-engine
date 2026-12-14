@@ -6,9 +6,10 @@
  * "Warning: " prefix). Site 1 (corridor Pshortestpath) and site 3 (member
  * Pshortestpath) occur natively on corpus-shaped input. Sites 2 and 5 are
  * `Proutespline < 0`, which the port's `routeSpline` reports as `[]` (issue
- * #302); no known input fails there, so `routeSpline` is mocked, once to `[]`
- * (C's failure) and once to throw (the port-only catch in `routeMember`,
- * which gives the same warning). Site 4 (mkCtrlPts returns null) needs a
+ * #302); no known input fails there, so `routeSpline` is mocked to `[]` (C's
+ * failure). A throw from `routeSpline` is a port fault: C has no catch, and
+ * since #318 AD-4 neither `routeMember` nor `makeSpline`'s port does, so it
+ * surfaces as InternalError with no C message. Site 4 (mkCtrlPts returns null) needs a
  * degenerate triangle corridor that no known input provokes, so it has no
  * test.
  *
@@ -32,7 +33,7 @@
  */
 
 import { describe, test, expect, vi, afterEach } from 'vitest';
-import { renderSvg } from '../../index.js';
+import { InternalError, renderSvg } from '../../index.js';
 import { routeSpline } from '../../pathplan/index.js';
 import { MAKESPLINE_FAILED_AB as MAKESPLINE_FAILED } from '../../../test/helpers/neato-diagnostics.js';
 
@@ -124,22 +125,41 @@ describe('genroute — control point warnings', () => {
     ${'a -- b\n'.repeat(n)}
   }`;
 
-  /** The port-only catch: a throw from routeSpline. */
+  /** A port fault under routeSpline (C has no counterpart). */
+  const FORCED = new Error('forced');
   const THROWS = (): never => {
-    throw new Error('forced');
+    throw FORCED;
   };
   /** C's `Proutespline < 0`. */
   const FAILS = (): never[] => [];
 
-  test.each([
-    ['[]', FAILS],
-    ['a throw', THROWS],
-  ])('Proutespline failure on a single corridor warns (site 2, %s)', (_name, impl) => {
+  /** Render expecting the throw to surface; returns what was printed first. */
+  function stderrOfThrow(dot: string): string[] {
+    let printed: string[] = [];
+    let caught: unknown = null;
+    try {
+      printed = stderr(dot, 'neato');
+    } catch (e) {
+      caught = e;
+      printed = [...vi.mocked(console.warn).mock.calls, ...vi.mocked(console.error).mock.calls]
+        .map((args) => String(args[0]));
+    }
+    expect(caught).toBeInstanceOf(InternalError);
+    expect((caught as InternalError).cause).toBe(FORCED);
+    return printed;
+  }
+
+  test('Proutespline failure on a single corridor warns (site 2, [])', () => {
     // Code review: site 2 compares only the warning; native traps in genroute's
     // finish: (free on the borrowed trip polygon, #351). Revisit if #351 is
     // fixed upstream: extend to native's full stderr.
-    vi.mocked(routeSpline).mockImplementation(impl);
+    vi.mocked(routeSpline).mockImplementation(FAILS);
     expect(warnings(CORRIDOR('concentrate=true', 3), 'neato')).toEqual([`${PREFIX} (a,b)`]);
+  });
+
+  test('a throw under routeSpline on a single corridor propagates, no C message (site 2)', () => {
+    vi.mocked(routeSpline).mockImplementation(THROWS);
+    expect(stderrOfThrow(CORRIDOR('concentrate=true', 3)).filter((m) => m.includes(MSG))).toEqual([]);
   });
 
   // Two parallel edges around an obstacle; the member corridor of the first
@@ -161,11 +181,20 @@ describe('genroute — control point warnings', () => {
     ]);
   });
 
-  test.each([
-    ['[]', FAILS],
-    ['a throw', THROWS],
-  ])('Proutespline failure on a member corridor warns (site 5, %s)', (_name, impl) => {
-    vi.mocked(routeSpline).mockImplementation(impl);
+  test('a throw under routeSpline on a member corridor propagates, no C message (site 5)', () => {
+    vi.mocked(routeSpline).mockImplementation(THROWS);
+    expect(stderrOfThrow(PAIR)).toEqual([]);
+  });
+
+  test('a throw under routeSpline in makeSpline propagates, no C message', () => {
+    // One edge: spline_edges_ routes it through makeSpline, not genroute.
+    vi.mocked(routeSpline).mockImplementation(THROWS);
+    expect(stderrOfThrow('graph G { splines=true; a -- b }')).toEqual([]);
+    expect(vi.mocked(routeSpline)).toHaveBeenCalled();
+  });
+
+  test('Proutespline failure on a member corridor warns (site 5, [])', () => {
+    vi.mocked(routeSpline).mockImplementation(FAILS);
     expect(stderr(PAIR, 'neato')).toEqual([
       `${PREFIX} (a,b)`,
       MAKESPLINE_FAILED,

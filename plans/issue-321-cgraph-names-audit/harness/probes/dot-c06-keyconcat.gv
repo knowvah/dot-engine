@@ -1,0 +1,1 @@
+digraph G { a [label=<x> + <y>, "col"+"or"="re"+"d"]; a:"n"+"e" -> b }

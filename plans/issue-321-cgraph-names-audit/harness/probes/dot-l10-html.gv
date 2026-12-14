@@ -1,0 +1,1 @@
+digraph G { a, b -> { c, d } -> e, f [label=x]; { a, c, e; rank=same } }

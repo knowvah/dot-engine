@@ -8,6 +8,9 @@
  * @see lib/dotgen/sameport.c
  */
 
+import { fma } from '../../common/fma.js';
+import { fmax } from '../../common/libm-fminmax.js';
+import { libmHypot } from '../../common/libm-hypot.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -58,12 +61,12 @@ export function sameedge(same: SameGroup[], e: Edge, id: string): void {
 export function computeBoundaryOffset(
   u: Node, x: number, y: number, ranksep: number,
 ): { x1: number; y1: number } {
-  const r = Math.max(
+  const r = fmax(
     (u.info.lw ?? 0) + (u.info.rw ?? 0),
     (u.info.ht ?? 0) + ranksep,
   );
-  const x2 = x * r + u.info.coord.x;
-  const y2 = y * r + u.info.coord.y;
+  const x2 = fma(x, r, u.info.coord.x);
+  const y2 = fma(y, r, u.info.coord.y);
   const curve = [
     { x: u.info.coord.x, y: u.info.coord.y },
     { x: (2 * u.info.coord.x + x2) / 3, y: (2 * u.info.coord.y + y2) / 3 },
@@ -84,10 +87,10 @@ export function averageDirection(u: Node, edges: Edge[]): { x: number; y: number
     const v = e.head === u ? e.tail : e.head;
     const dx = v.info.coord.x - u.info.coord.x;
     const dy = v.info.coord.y - u.info.coord.y;
-    const r = Math.hypot(dx, dy);
+    const r = libmHypot(dx, dy);
     if (r !== 0) { sx += dx / r; sy += dy / r; }
   }
-  const r = Math.hypot(sx, sy);
+  const r = libmHypot(sx, sy);
   return r !== 0 ? { x: sx / r, y: sy / r } : { x: 0, y: 0 };
 }
 

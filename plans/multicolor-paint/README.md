@@ -10,6 +10,11 @@ already pushes a per-object `ObjState` (with unpopulated
 this mission ports the multicolor color-list machinery and the SVG
 gradient/stripe/wedge emission those fields feed.
 
+**Since #336 (2026-12-13)** the wedged fill equals native byte for byte. The "libm
+byte-divergence" that this plan, its journal and `wedged-comparison.html` describe was a
+port defect, and the test they cite, `wedged-divergence.test.ts`, is now
+`src/render/wedged-native.test.ts`.
+
 ## Branch
 
 `feature/multicolor-paint` off `feature/parity-render-styling`. Merge

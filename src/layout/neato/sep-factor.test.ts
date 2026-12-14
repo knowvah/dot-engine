@@ -32,6 +32,36 @@ describe('parseFactor', () => {
 
   it('returns null on garbage', () => {
     expect(parseFactor('frob', 1.0, 0)).toBeNull();
+    expect(parseFactor('+x,3', 1.0, 0)).toBeNull();
+  });
+
+  // Printed by adjust.c:parseFactor's own statements, compiled on arm64.
+  const ESEP = 1 / SEPFACT;
+  const ESEP_DFLT = SEPFACT * DFLT_MARGIN;
+  it.each<[string, number, number, number, number, boolean]>([
+    ['-3,-5', 1, 0, -2, -4, false],
+    ['3', 1, 0, 4, 4, false],
+    ['inf', 1, 0, Infinity, Infinity, false],
+    ['+-3,-5', 1, 0, -3, -5, true],
+    ['+3', 1, 0, 3, 3, true],
+    ['+3,', 1, 0, 3, 3, true],
+    ['+3,x', 1, 0, 3, 3, true],
+    ['++2', 1, 0, 2, 2, true],
+    ['+inf,-inf', 1, 0, Infinity, -Infinity, true],
+    ['+9,1', SEPFACT, DFLT_MARGIN, 11.25, 4, true],
+    ['+-3,-5', SEPFACT, DFLT_MARGIN, 4, 4, true],
+    ['+inf,-inf', SEPFACT, DFLT_MARGIN, Infinity, 4, true],
+    ['+3', ESEP, ESEP_DFLT, 2.3999999999999999, 2.3999999999999999, true],
+    ['+-3,-5', ESEP, ESEP_DFLT, -2.3999999999999999, -4, true],
+    ['+inf,-inf', ESEP, ESEP_DFLT, 3.2000000000000002, -Infinity, true],
+  ])('%s with sepfact %d, dflt %d', (s, sepfact, dflt, x, y, doAdd) => {
+    expect(parseFactor(s, sepfact, dflt)).toEqual({ x, y, doAdd });
+  });
+
+  // C succeeds here with x and y uninitialised (sscanf returns EOF); the port
+  // has no such value to read. docs/known-divergences.md
+  it.each(['', ' ', '+', '+ '])('%j holds no number and fails', (s) => {
+    expect(parseFactor(s, 1.0, 0)).toBeNull();
   });
 });
 

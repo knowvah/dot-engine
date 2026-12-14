@@ -9,15 +9,14 @@
  * variants, and full parse()+layout()+render() pipeline tests for the
  * MapRendererBase methods (beginCluster, emitMapRect via HTML cell hotspots,
  * emitEdge whole-edge outline + head/tail/center/xlabel anchors) and the
- * cmapx/imap URL-attribute plumbing (mapGraphName, graphAttr, graphMapUrl,
- * buildMapCtx dpi variants).
+ * cmapx/imap URL-attribute plumbing (mapGraphName, the root obj url that
+ * beginPage writes, buildMapCtx dpi variants).
  */
 
 import { describe, it, expect } from 'vitest';
+import { agstrcanon, agstrcanonText } from './agstrcanon.js';
 import {
   printG5,
-  agstrcanon,
-  agstrcanonText,
   plainNodeAttrs,
   writePlainEdge,
   writePlainEdgeHead,
@@ -26,7 +25,6 @@ import {
   mapCmapxAttrs,
   ImapNpRenderer,
   CmapxNpRenderer,
-  graphMapUrl,
   buildMapCtx,
 } from './map.js';
 import { parse } from '../parser/index.js';
@@ -464,23 +462,28 @@ describe('mapCmapxAttrs — individual attrs', () => {
 });
 
 // ---------------------------------------------------------------------------
-// mapGraphName / graphAttr / graphMapUrl
+// mapGraphName / map_begin_page's root obj url
 // ---------------------------------------------------------------------------
 
-describe('graphMapUrl — root graph href/URL with parent-scope walk', () => {
-  it('returns null when no href/URL attr is set anywhere', () => {
-    const g = parse('digraph G { a; }');
-    expect(graphMapUrl(g)).toBeNull();
+// Expected lines: carried 16.1.2 oracle, -Timap / -Tcmapx (gvputs_xml escaping).
+describe('map_begin_page — root obj->url and graph name via gvputs_xml', () => {
+  it('no default line when no href/URL attr is set', () => {
+    expect(renderFormat(parse('digraph G { a; }'), 'imap')).toBe('base referer\n');
   });
 
-  it('resolves href set directly on the root graph', () => {
-    const g = parse('digraph G { href="http://root.example"; a; }');
-    expect(graphMapUrl(g)).toBe('http://root.example');
+  it('href beats URL on the root graph', () => {
+    const out = renderFormat(parse('digraph G { href="h"; URL="u"; }'), 'imap');
+    expect(out).toBe('base referer\ndefault h\n');
   });
 
-  it('falls back to URL when href is absent', () => {
-    const g = parse('digraph G { URL="http://url.example"; a; }');
-    expect(graphMapUrl(g)).toBe('http://url.example');
+  it('escapes & and - in the imap default url', () => {
+    const out = renderFormat(parse('digraph G { URL="a?b=1&c=2-x"; }'), 'imap');
+    expect(out.split('\n')[1]).toBe('default a?b=1&amp;c=2&#45;x');
+  });
+
+  it('escapes - in the cmapx map id and name', () => {
+    const out = renderFormat(parse('digraph "my-g" { a; }'), 'cmapx');
+    expect(out.split('\n')[0]).toBe('<map id="my&#45;g" name="my&#45;g">');
   });
 });
 
@@ -670,14 +673,15 @@ describe('imap-np pipeline — no polygon outline for edges', () => {
 // Direct renderer instantiation: anonymous graph name in cmapx-np / imap-np
 // ---------------------------------------------------------------------------
 
-describe('ImapNpRenderer — default line uses graphMapUrl too', () => {
-  it('emits `default <url>` from the root graph href', () => {
+describe('ImapNpRenderer — default line reads the root obj url', () => {
+  it('emits `default <url>` from obj->url', () => {
     const r = new ImapNpRenderer();
     const job = makeJob();
     const g = makeGraph();
-    g.attrs.set('href', 'http://np.example');
+    job.pushObj({ ...makeObjState(), url: 'http://np.example' });
     r.beginGraph(g, job);
-    expect(job.output.join('')).toContain('default http://np.example');
+    r.beginPage(g, job);
+    expect(job.output.join('')).toBe('base referer\ndefault http://np.example\n');
   });
 });
 
@@ -688,6 +692,7 @@ describe('CmapxNpRenderer — anonymous root graph name uses %1', () => {
     const g = new Graph('', 'directed', true);
     g.info.bb = { ll: { x: 0, y: 0 }, ur: { x: 144, y: 72 } };
     r.beginGraph(g, job);
+    r.beginPage(g, job);
     expect(job.output.join('')).toContain('<map id=' + DQ + '%1' + DQ);
   });
 });

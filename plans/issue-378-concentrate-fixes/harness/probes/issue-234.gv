@@ -1,0 +1,15 @@
+digraph {
+  concentrate=true;
+  node [shape=record]
+  subgraph cluster{
+    Top [label="|<Target>"]
+  }
+  Light; Mid; Low
+  Top:n -> Est:n
+  Top:Target -> Est:n
+  Top:n -> Light:n
+  Top:Target -> Est:n
+  Top:Target -> Low:n
+  Top:Target -> Low:n
+  Light -> Mid -> Est -> Low
+}

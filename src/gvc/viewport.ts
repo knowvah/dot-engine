@@ -29,7 +29,8 @@ import { POINTS_PER_INCH } from '../model/geom.js';
 import { SVG_MARGIN } from '../render/svg-helpers.js';
 import type { Graph } from '../model/graph.js';
 import { cround } from '../common/arith.js';
-import { scanStrtod } from '../xdot/strtod.js';
+import { fmin } from '../common/libm-fminmax.js';
+import { scanCommaDoubles } from '../common/scan-doubles.js';
 
 /** Parsed `size=` drawing size in points, plus the *filled* flag. */
 export interface DrawingSize {
@@ -186,32 +187,10 @@ export function initJobViewport(bb: Box, size: DrawingSize | null, pad: Point): 
   if (size !== null && size.x > 0.001 && size.y > 0.001) {
     if (sz.x <= 0.001) sz.x = size.x;
     if (sz.y <= 0.001) sz.y = size.y;
-    if (drawingNeedsFit(size, sz.x, sz.y)) z = Math.min(size.x / sz.x, size.y / sz.y);
+    if (drawingNeedsFit(size, sz.x, sz.y)) z = fmin(size.x / sz.x, size.y / sz.y);
   }
   const focus = { x: 0.5 * (bb.ll.x + bb.ur.x), y: 0.5 * (bb.ll.y + bb.ur.y) };
   return { view: { x: z * sz.x, y: z * sz.y }, zoom: z, focus };
-}
-
-/**
- * sscanf's `%lf` conversions joined by the literal `,`, from the start of `s`:
- * the values read, in order, and the offset after the last one. A conversion
- * that fails ends the scan, as sscanf returns at the first mismatch.
- * @see lib/common/emit.c:init_job_viewport (the three sscanf formats)
- */
-function scanCommaDoubles(s: string, max: number): { vals: number[]; pos: number } {
-  const vals: number[] = [];
-  let pos = 0;
-  while (vals.length < max) {
-    if (vals.length > 0) {
-      if (s[pos] !== ',') break;
-      pos++;
-    }
-    const r = scanStrtod(s, pos);
-    if (r === null) break;
-    vals.push(r.val);
-    pos = r.pos;
-  }
-  return { vals, pos };
 }
 
 /**

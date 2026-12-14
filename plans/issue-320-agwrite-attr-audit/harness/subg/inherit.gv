@@ -1,0 +1,15 @@
+digraph {
+	graph [foo=root, bar=root, hidden="", "<>"=x];
+	node [color=red, label=q, style=""];
+	edge [color=blue, penwidth=2];
+	a;
+	subgraph s {
+		graph [bar=mid];
+		node [shape=box];
+		subgraph t {
+			graph [own=t];
+			edge [color=green];
+			b; c;
+		}
+	}
+}

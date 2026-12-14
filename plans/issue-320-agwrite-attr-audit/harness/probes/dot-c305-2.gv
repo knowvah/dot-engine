@@ -1,0 +1,1 @@
+digraph G { subgraph s { p } p -> q; _ldraw_="zz" }

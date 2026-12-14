@@ -6,6 +6,7 @@
  *      keepout_othernodes, contain_subclust, separate_subclust, pos_clusters
  */
 
+import { fmax } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { VIRTUAL, NORMAL, virtualNode, findFastEdge } from './fastgr.js';
@@ -66,7 +67,7 @@ export function makeLrvn(g: Graph): void {
   const rn = virtualNode(root);
   rn.info.node_type = SLACKNODE;
   if (g.info.label && g !== root && !(root.info.flip)) {
-    const w = Math.max(borderBottom(g), borderTop(g));
+    const w = fmax(borderBottom(g), borderTop(g));
     makeAuxEdge(ln, rn, w, 0);
   }
   g.info.ln = ln;

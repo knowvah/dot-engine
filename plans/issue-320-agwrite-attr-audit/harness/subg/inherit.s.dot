@@ -1,0 +1,26 @@
+digraph s {
+	graph ["<>"=x,
+		bar=mid,
+		bb="0,0,112,36",
+		foo=root,
+		hidden=""
+	];
+	node [color=red,
+		label=q,
+		shape=box,
+		style=""
+	];
+	edge [color=blue,
+		penwidth=2
+	];
+	subgraph t {
+		graph [own=t];
+		edge [color=green];
+		b	[height=0.5,
+			pos="27,18",
+			width=0.75];
+		c	[height=0.5,
+			pos="85,18",
+			width=0.75];
+	}
+}

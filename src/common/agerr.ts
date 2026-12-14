@@ -7,12 +7,12 @@
  *
  * Partial lines (AD-7): the port strips C's trailing `\n` at every call site,
  * so `agerr`/`agerrorf`/`agwarningf` always finish a line. A site whose C
- * message has no trailing `\n` (`emit.c:parseSegs`) opts in with
+ * message has no trailing `\n` (`emit.c:parseSegs`, `grammar.y:nomacros`) opts in with
  * {@link agerrPartial}: the text is held, and the next `agerr*` message is
  * appended to it (its own prefix included, as C's `out` writes it) and the
  * joined line printed on the held line's channel. A held line is flushed on
- * its own by {@link agerrLineOn}/{@link agerrFinished} and by render-state
- * reset.
+ * its own by {@link agerrLineOn}/{@link agerrFinished}, at the end of a parse
+ * and by render-state reset.
  *
  * A caller-set {@link agseterrf} function replaces the console as C's
  * `usererrf` replaces `default_usererrf`: it receives the raw pieces `out`
@@ -72,6 +72,9 @@ let usererrf: AgUserErrF | null = null;
  * @see lib/cgraph/agerror.c:agseterrf
  */
 export function agseterrf(newf: AgUserErrF | null): AgUserErrF | null {
+  // Code review: agseterrf callback receives unescaped user strings (node
+  // names etc.) by design, as C's does. Revisit if a built-in consumer
+  // (playground/docs-site) renders these messages as HTML.
   const oldf = usererrf;
   usererrf = newf;
   return oldf;
@@ -107,8 +110,9 @@ export function agerrLineOn(channel: AgerrChannel, line: string): void {
   writeLine(channel, line);
 }
 
-/** Print a held partial line, if any, as its own line. */
-function flushPending(): void {
+/** Print a held partial line, if any, as its own line. The parser ends with it, so a warning of a
+ *  parse that no render follows still shows. */
+export function flushPending(): void {
   if (pending.line === null) return;
   const { line, channel } = pending;
   pending.line = null;

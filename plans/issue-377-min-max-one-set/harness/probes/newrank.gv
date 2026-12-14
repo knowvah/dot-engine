@@ -1,0 +1,1 @@
+digraph { newrank=true; {rank=min; a; b} {rank=max; b; c} b -> d -> e }

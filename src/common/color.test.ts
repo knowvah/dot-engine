@@ -32,7 +32,29 @@ describe('hsv2rgb — primary hues', () => {
   });
 });
 
+describe('hsv2rgb — each hue sector, as native prints it', () => {
+  // colxlate.c:hsv2rgb compiled on arm64; 1 - s * f is one fused operation.
+  it.each([
+    [0.047, 0.392, 0.31, { r: 0.31, g: 0.22274864, b: 0.18847999999999998 }],
+    [0.277, 0.649, 0.739, { r: 0.42149751799999996, g: 0.739, b: 0.25938899999999998 }],
+    [0.346, 0.36, 0.958, { r: 0.61312, g: 0.958, b: 0.63933087999999982 }],
+    [0.634, 0.988, 0.576, { r: 0.0069120000000000058, g: 0.11845324799999984, b: 0.576 }],
+    [0.747, 0.492, 0.507, { r: 0.37778800800000006, g: 0.257556, b: 0.507 }],
+    [0.939, 0.652, 0.345, { r: 0.345, g: 0.12005999999999999, b: 0.2023880400000001 }],
+  ])('%d %d %d', (h, s, v, rgb) => {
+    expect(hsv2rgb(h, s, v)).toEqual(rgb);
+  });
+});
+
 describe('rgb2hsv', () => {
+  // fmin / fmax pass over the NaN, so s and v come from the other two.
+  it.each([
+    ['r', NaN, 0.5, 0.4, 0.19999999999999996, 0.5],
+    ['g', 0.2, NaN, 0.4, 0.5, 0.4],
+    ['b', 0.2, 0.5, NaN, 0.59999999999999998, 0.5],
+  ])('a NaN %s leaves s and v finite', (_name, r, g, b, s, v) => {
+    expect(rgb2hsv(r, g, b)).toEqual({ h: NaN, s, v });
+  });
   it('red round-trip', () => {
     const r = rgb2hsv(1, 0, 0);
     expect(r.h).toBeCloseTo(0, 10); expect(r.s).toBeCloseTo(1, 10); expect(r.v).toBeCloseTo(1, 10);

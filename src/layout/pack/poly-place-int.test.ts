@@ -12,7 +12,7 @@
 import { describe, it, expect } from 'vitest';
 import { parse } from '../../index.js';
 import { render } from '../../render/public.js';
-import { computeStep } from './poly-place.js';
+import { computeStep } from './poly-pack.js';
 
 const INT_MAX = 2147483647;
 
@@ -32,7 +32,7 @@ describe('pack.c int arithmetic at extreme coordinates', () => {
       { ll: { x: -272931242819, y: -841600780840 }, ur: { x: 272931242819, y: 841600780840 } },
       { ll: { x: -27, y: -18 }, ur: { x: 27, y: 18 } },
     ];
-    expect(computeStep(bbs, 8)).toBe(INT_MAX);
+    expect(computeStep(bbs.length, bbs, 8)).toBe(INT_MAX);
   });
 
   it('computeStep keeps ordinary steps', () => {
@@ -40,7 +40,7 @@ describe('pack.c int arithmetic at extreme coordinates', () => {
       { ll: { x: -27, y: -18 }, ur: { x: 27, y: 18 } },
       { ll: { x: -27, y: -18 }, ur: { x: 27, y: 18 } },
     ];
-    expect(computeStep(bbs, 8)).toBe(6);
+    expect(computeStep(bbs.length, bbs, 8)).toBe(6);
   });
 
   it('circo 1314 packs with the wrapped int placement (native -Txdot)', () => {

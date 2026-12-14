@@ -1,5 +1,9 @@
 # issue-242 mission — observations (2026-11-18)
 
+> **Superseded in part by issue #320 (2026-12-13):** `graphInputParts` and
+> `echoGraphAttr` are gone. `dictEntries` (`src/render/dot/graph-dict.ts`) asks
+> `hasLocalGraphSym`; seeding is in `agmakeattrs` (`src/parser/graph-attr-syms.ts`).
+
 ## Observation: every inherited graph attribute is seeded into a parsed subgraph
 - **Context**: #242, `digraph G { ordering=out; subgraph cluster_a { … } … }`.
 - **Finding**: `processSubgraph` (`src/parser/builder.ts`) seeds every key of the open-time

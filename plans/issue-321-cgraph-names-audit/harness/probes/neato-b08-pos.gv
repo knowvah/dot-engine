@@ -1,0 +1,1 @@
+digraph { splines=true; "%a" [pos="0,0!"]; "%b" [pos="2,0!"]; "%a" -> "%b" [pos="0,0 1,1"]; "%a" -> "%b" [len=x] }

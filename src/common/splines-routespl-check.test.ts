@@ -154,10 +154,7 @@ describe('checkPath clamps the end points with fmax then fmin', () => {
 
 describe('limitBoxes on a NaN sample', () => {
   it('leaves the extents alone, as C\'s fmin / fmax do', () => {
-    // C: LL.x = fmin(LL.x, NaN) = LL.x; UR.x = fmax(UR.x, NaN) = UR.x. The
-    // port's `<` / `>` updates agree: no comparison with a NaN holds. (They
-    // would differ from fminnm / fmaxnm only for a box that sees samples of
-    // both zero signs, which the port's fma cannot produce.)
+    // C: LL.x = fmin(LL.x, NaN) = LL.x; UR.x = fmax(UR.x, NaN) = UR.x.
     const nan = Number.NaN;
     const pps = [{ x: nan, y: 0 }, { x: nan, y: 1 }, { x: nan, y: 2 }, { x: nan, y: 3 }];
     const boxes = [box(Number.MAX_VALUE, -1, -Number.MAX_VALUE, 7)];

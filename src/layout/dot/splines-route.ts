@@ -8,6 +8,7 @@
  * @see lib/dotgen/dotsplines.c:make_regular_edge
  */
 
+import { fma } from '../../common/fma.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -420,7 +421,7 @@ function addPt(a: Point, b: Point): Point {
  * @see lib/dotgen/dotsplines.c:leftOf
  */
 function leftOf(p1: Point, p2: Point, p3: Point): boolean {
-  return (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y) > 0;
+  return fma(p1.y - p2.y, p3.x - p2.x, -((p3.y - p2.y) * (p1.x - p2.x))) > 0;
 }
 
 /**

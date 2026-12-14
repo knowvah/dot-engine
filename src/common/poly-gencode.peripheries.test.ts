@@ -58,3 +58,22 @@ describe('single-periphery output unchanged', () => {
     expect(ellipses(renderSvg('digraph { A }', 'dot'))).toHaveLength(1);
   });
 });
+
+// Expected values: native 16.1.3 (carried) `dot -Tsvg`.
+describe('outer peripheries of styled nodes', () => {
+  it('Mcircle draws the chords of the node size with every ring', () => {
+    const svg = renderSvg('digraph { b [shape=Mcircle peripheries=2] }', 'dot');
+    const chords = ['points="36.55,-38.5 7.45,-38.5"', 'points="36.55,-5.5 7.45,-5.5"'];
+    expect((svg.match(/points="[^"]*"/g) ?? []).filter((p) => p.split(' ').length === 2))
+      .toEqual([...chords, ...chords]);
+  });
+
+  it('striped,rounded draws the outer box plain, not rounded', () => {
+    const svg = renderSvg(
+      'digraph { a [shape=box style="striped,rounded" fillcolor="red:blue" peripheries=2] }', 'dot');
+    expect(svg).not.toContain('<path');
+    expect(polygons(svg).map((p) => /points="([^"]*)"/.exec(p)![1]).slice(-2)).toEqual([
+      '58,-40 4,-40 4,-4 58,-4 58,-40', '62,-44 0,-44 0,0 62,0 62,-44',
+    ]);
+  });
+});

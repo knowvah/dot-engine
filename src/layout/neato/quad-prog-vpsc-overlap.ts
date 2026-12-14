@@ -33,7 +33,7 @@ import {
   type Constraint,
   type Variable,
 } from '../../vpsc/index.js';
-import { fmaxf, fminf } from './quad-prog-solve.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import {
   deleteCMajEnvVPSC,
   initCMajVPSC,
@@ -68,10 +68,10 @@ function copyBox(b: Box): Box {
 
 /** @see lib/common/geomprocs.h:expandbbf */
 function expandBox(b0: Box, b1: Box): void {
-  b0.ll.x = fminf(b0.ll.x, b1.ll.x);
-  b0.ll.y = fminf(b0.ll.y, b1.ll.y);
-  b0.ur.x = fmaxf(b0.ur.x, b1.ur.x);
-  b0.ur.y = fmaxf(b0.ur.y, b1.ur.y);
+  b0.ll.x = fmin(b0.ll.x, b1.ll.x);
+  b0.ll.y = fmin(b0.ll.y, b1.ll.y);
+  b0.ur.x = fmax(b0.ur.x, b1.ur.x);
+  b0.ur.y = fmax(b0.ur.y, b1.ur.y);
 }
 
 /** @see lib/vpsc/csolve_VPSC.cpp:genXConstraints */

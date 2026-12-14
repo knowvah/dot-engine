@@ -8,6 +8,10 @@ import { SEARCHSIZE, NORMAL, nsSlack, seq, invalidatePath, exchangeTreeEdges } f
 import { dfsRange } from './ns-range.js';
 import { feasibleTree } from './ns-subtree.js';
 import { gvQsort } from '../../util/bsd-qsort.js';
+import { reportMismatchedLca } from './ns-diagnostics.js';
+import { initRank } from './ns-init-rank.js';
+
+export { initRank, initRankIn, initRankOut } from './ns-init-rank.js';
 
 // ---------------------------------------------------------------------------
 // Node / Edge accessor helpers — eliminate ?? from callers (each ?? is +1 CCN)
@@ -25,41 +29,6 @@ export function nodeTreeSize(n: Node): number {
 export function edgeCv(e: Edge): number { return e.info.cutvalue ?? 0; }
 export function edgeWeight(e: Edge): number { return e.info.weight ?? 1; }
 export function edgeMinlen(e: Edge): number { return e.info.minlen ?? 1; }
-
-// ---------------------------------------------------------------------------
-// initRank  (topological BFS)
-// ---------------------------------------------------------------------------
-
-export function initRankIn(v: Node): void {
-  v.info.rank = 0;
-  const inp = v.info.in;
-  if (!inp) return;
-  for (let i = 0; i < inp.size; i++) {
-    const e = inp.list[i];
-    const r = nodeRank(e.tail) + edgeMinlen(e);
-    if (r > nodeRank(v)) v.info.rank = r;
-  }
-}
-
-export function initRankOut(v: Node, q: Node[]): void {
-  const out = v.info.out;
-  if (!out) return;
-  for (let i = 0; i < out.size; i++) {
-    const e = out.list[i];
-    const hp = (e.head.info.priority ?? 0) - 1;
-    e.head.info.priority = hp;
-    if (hp <= 0) q.push(e.head);
-  }
-}
-
-/** @see lib/common/ns.c:init_rank */
-export function initRank(ctx: NsCtx): void {
-  const q: Node[] = [];
-  for (let n = ctx.g.info.nlist; n; n = n.info.next) {
-    if ((n.info.priority ?? 0) === 0) q.push(n);
-  }
-  while (q.length > 0) { const v = q.shift()!; initRankIn(v); initRankOut(v, q); }
-}
 
 // ---------------------------------------------------------------------------
 // leaveEdge
@@ -282,7 +251,7 @@ export function nsUpdate(ctx: NsCtx, e: Edge, f: Edge): number {
   updateRerank(e, nsSlack(f));
   const cutvalue = edgeCv(e);
   const lca = treeupdate(f.tail, f.head, cutvalue, true);
-  if (treeupdate(f.head, f.tail, cutvalue, false) !== lca) return 2;
+  if (treeupdate(f.head, f.tail, cutvalue, false) !== lca) return reportMismatchedLca();
   const lcaLow = nodeLow(lca);
   invalidatePath(lca, f.head);
   invalidatePath(lca, f.tail);

@@ -10,6 +10,8 @@
 
 import type { Point, Bezier } from '../model/geom.js';
 import { bezier } from './bezier.js';
+import { fma } from './fma.js';
+import { libmHypot } from './libm-hypot.js';
 
 /** Sample points per Bézier segment. @see taper.c:BEZIERSUBDIVISION */
 const BEZIER_SUBDIVISION = 20;
@@ -56,14 +58,14 @@ function myatan(y: number, x: number): number {
 function mymod(original: number, modulus: number): number {
   if (original < 0 || original >= modulus) {
     const v = -Math.floor(original / modulus);
-    return v * modulus + original;
+    return fma(v, modulus, original);
   }
   return original;
 }
 
 /** Euclidean distance. @see taper.c:l2dist */
 function l2dist(p0: Point, p1: Point): number {
-  return Math.hypot(p0.x - p1.x, p0.y - p1.y);
+  return libmHypot(p0.x - p1.x, p0.y - p1.y);
 }
 
 interface PathPoint {
@@ -155,13 +157,21 @@ function annotate(pp: PathPoint[], linelen: number, radfunc: RadFunc, initwid: n
 }
 
 /**
+ * The point `lineout` away from (x, y) at angle `a`. Each coordinate is one
+ * fused multiply-add in the oracle.
+ */
+function offsetPoint(x: number, y: number, lineout: number, a: number): Point {
+  return { x: fma(Math.cos(a), lineout, x), y: fma(Math.sin(a), lineout, y) };
+}
+
+/**
  * Append a bevel vertex at angle `a2`. C's drawbevel picks a2 = dir2 when
  * forward (side 1), else dir (side 2); the caller passes the resolved angle.
  * The `x`-for-y in the second coordinate faithfully reproduces C's drawbevel,
  * which is handed only x, not y. @see taper.c:drawbevel
  */
 function drawbevel(out: Point[], x: number, lineout: number, a2: number): void {
-  out.push({ x: x + lineout * Math.cos(a2), y: x + lineout * Math.sin(a2) });
+  out.push(offsetPoint(x, x, lineout, a2));
 }
 
 /**
@@ -174,12 +184,12 @@ function emitStroke(pp: PathPoint[]): Point[] {
   let x = 0, y = 0, direction = 0, lineout = 0;
   for (let i = 0; i < count; i++) {
     ({ x, y, dir: direction, lout: lineout } = pp[i]!);
-    out.push({ x: x + Math.cos(direction) * lineout, y: y + Math.sin(direction) * lineout });
+    out.push(offsetPoint(x, y, lineout, direction));
     if (pp[i]!.bevel) drawbevel(out, x, lineout, pp[i]!.dir2); // forward: a2 = dir2
   }
   // end circle
   direction += D2R(180);
-  out.push({ x: x + Math.cos(direction) * lineout, y: y + Math.sin(direction) * lineout });
+  out.push(offsetPoint(x, y, lineout, direction));
   // side 2
   for (let i = count - 2; i >= 0; i--) {
     const cur = pp[i]!;
@@ -188,7 +198,7 @@ function emitStroke(pp: PathPoint[]): Point[] {
     direction = cur.dir + D2R(180);
     const direction2 = cur.dir2 + D2R(180);
     lineout = cur.lout;
-    out.push({ x: x + Math.cos(direction2) * lineout, y: y + Math.sin(direction2) * lineout });
+    out.push(offsetPoint(x, y, lineout, direction2));
     if (cur.bevel) drawbevel(out, x, lineout, direction); // side 2 (not forward): a2 = dir
   }
   return out;

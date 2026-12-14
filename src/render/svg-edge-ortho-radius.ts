@@ -11,6 +11,8 @@
 
 import type { Point } from '../model/geom.js';
 import { ellipticWedge } from '../common/ellipse-wedge.js';
+import { fma, fms } from '../common/fma.js';
+import { libmHypot } from '../common/libm-hypot.js';
 
 /** Per-corner geometry, mirroring emit.c:corner_info_t. */
 export interface CornerInfo {
@@ -31,7 +33,7 @@ export interface CornerInfo {
 function findPrevDistinct(pts: Point[], i: number): number {
   const TOL = 0.01;
   for (let j = i - 1; j >= 0; j--) {
-    if (Math.hypot(pts[j].x - pts[i].x, pts[j].y - pts[i].y) > TOL) return j;
+    if (libmHypot(pts[j].x - pts[i].x, pts[j].y - pts[i].y) > TOL) return j;
   }
   return -1;
 }
@@ -40,7 +42,7 @@ function findPrevDistinct(pts: Point[], i: number): number {
 function findNextDistinct(pts: Point[], i: number, n: number): number {
   const TOL = 0.01;
   for (let j = i + 1; j < n; j++) {
-    if (Math.hypot(pts[j].x - pts[i].x, pts[j].y - pts[i].y) > TOL) return j;
+    if (libmHypot(pts[j].x - pts[i].x, pts[j].y - pts[i].y) > TOL) return j;
   }
   return -1;
 }
@@ -92,7 +94,7 @@ function processCorner(
   const DUP_TOL = 0.01;
   for (const ci of corners) {
     const existing = pts[ci.idx];
-    if (Math.hypot(curr.x - existing.x, curr.y - existing.y) < DUP_TOL) return;
+    if (libmHypot(curr.x - existing.x, curr.y - existing.y) < DUP_TOL) return;
   }
 
   const ci: CornerInfo = {
@@ -101,14 +103,14 @@ function processCorner(
   };
 
   // Normalize direction vectors.
-  const len1 = Math.hypot(dx1, dy1);
-  const len2 = Math.hypot(dx2, dy2);
+  const len1 = libmHypot(dx1, dy1);
+  const len2 = libmHypot(dx2, dy2);
   const ndx1 = dx1 / len1, ndy1 = dy1 / len1;
   const ndx2 = dx2 / len2, ndy2 = dy2 / len2;
 
   // Truncation points (move radius distance away from the corner).
-  ci.truncPrev = { x: curr.x - ndx1 * radius, y: curr.y - ndy1 * radius };
-  ci.truncNext = { x: curr.x + ndx2 * radius, y: curr.y + ndy2 * radius };
+  ci.truncPrev = { x: fms(ndx1, radius, curr.x), y: fms(ndy1, radius, curr.y) };
+  ci.truncNext = { x: fma(ndx2, radius, curr.x), y: fma(ndy2, radius, curr.y) };
 
   calculateWedgeParameters(ci, curr, dx1, dy1, dx2, dy2, radius, seg1Horiz, seg2Vert);
   corners.push(ci);
@@ -153,7 +155,7 @@ export function findOrthoCorners(pts: Point[], radius: number): CornerInfo[] {
 function atAnyCorner(p: Point, pts: Point[], corners: CornerInfo[], tol: number): boolean {
   for (const c of corners) {
     const cp = pts[c.idx];
-    if (Math.hypot(p.x - cp.x, p.y - cp.y) < tol) return true;
+    if (libmHypot(p.x - cp.x, p.y - cp.y) < tol) return true;
   }
   return false;
 }

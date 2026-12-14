@@ -1,0 +1,1 @@
+digraph { layout=dot; subgraph s { layout=dot; a } }

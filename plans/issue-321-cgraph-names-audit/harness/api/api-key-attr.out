@@ -1,0 +1,7 @@
+digraph G {
+	a -> b	[color=blue,
+		key=k1];
+	a -> b	[key=n1,
+		color=blue,
+		key=k1];
+}

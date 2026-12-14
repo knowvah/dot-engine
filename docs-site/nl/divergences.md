@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -118,7 +118,7 @@ doorlicht in plaats van onder `dot`. Het eerlijke plafond van dat werk is A1 te
 kanttekening over platforms heen weg te nemen; de resultaten tot nu toe (hieronder)
 blijven binnen dat plafond: `circo`/`twopi`/`osage` hebben elk een handvol echte
 A1/A9-gevallen blootgelegd en tot de grondoorzaak herleid, en `neato`/`fdp`/`sfdp` zitten
-nu op 99.9/97.3/69.0% binnen 0.5pt van native over het universum van 942 items (graphviz 16.1.3), wat
+nu op 99.9/97.3/69.0% binnen 0.5pt van native over het universum van 942 items (graphviz 16.1.3, gemeten vóór #336), wat
 betekent dat de geporteerde rekenkunde (`fma.ts`, `arm-pow.ts`, overeenkomende PRNG) voor
 de meeste grafen standhoudt — en elk afwijkend id van het universum van 942 items wordt afzonderlijk door
 injectie toegeschreven (solverdrift vs. portdefect) in plaats van als niet-geanalyseerde
@@ -166,6 +166,13 @@ binnen zijn eigen interval). Het offline nabootsen van `directVis` op de gedumpt
 obstakelverzameling van elke kant reproduceert de beslissing van elke kant exact, en het
 injecteren van de pre-routerings-`ND_pos` van het orakel in de port levert 0 verschillen
 op (`attribution-twopi.json`) — routering en uitvoer zijn byte-getrouw.
+
+**Native herhaalt deze randen niet (2026-12-13, #336).** Native tekent `Z->I` en `i->Z`
+van run tot run op twee of drie manieren, omdat GTS randen op allocatieadres ordent.
+Sinds #336 heeft de port één rand fout waar het er twee waren, gemeten tegen de tekening
+die native het vaakst maakt; tegen een run die `Z->I` recht tekent, is de port slechter
+dan voorheen. De tekst hierboven beschrijft de toestand vóór #336. Om een besluit wordt
+gevraagd in [#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` is de radiale/ster-**spiegel**variant van hetzelfde pre-routerings-FP-mechanisme
 van PRISM (geaccepteerd 2026-07-11): zijn 31 bladeren liggen exact op één cirkel, zodat de
@@ -829,6 +836,15 @@ beperking als de afronding van de controlehull genoteerd in
 geaccepteerd; de sectie blijft bewaard als historische documentatie. Beide bekende
 gevallen zijn **`conformant`**: `2620` (2026-07-11) en `2646` (2026-10-12).
 
+**Op elke plaats beslist (2026-12-13, #336).** De compileruitvoer van het orakel zelf
+somt elke vermenigvuldiging-optelling op die clang samentrekt. Voor elk daarvan in een
+C-functie die de port heeft, vermeldt een register
+(`plans/issue-336-fma-contraction/harness/ledger/`) wat de port doet: hij voegt haar
+samen via `fma()` (`src/common/fma.ts`), laat haar gewoon omdat het product exact is, of
+laat haar onsamengevoegd waar de vectoriële hoofdlus van het orakel dat doet. Aanroepen
+van `fmin`/`fmax` lopen via `src/common/libm-fminmax.ts`. `poly_init` was al vóór #336
+samengevoegd. Wat volgt is geschiedenis.
+
 **Klasse.** clang arm64 compileert de orakel-binary met `-ffp-contract=on`,
 waarbij geselecteerde vermenigvuldig-optelreeksen tot enkele FMA-instructies worden samengevoegd; de
 port draait op V8, dat strikte IEEE-754-afronding toepast. Bij bit-identieke
@@ -885,7 +901,7 @@ lopende afstand per stap afkapt (`sgraph.c:165`, door de port gespiegeld als
 bij 4 gerouteerde kanten (paden + hun pijlpunten); de overige verschillen zijn
 heropnummering van ±1 spoor als uitvloeisel van die 4 omslagen.
 
-**Waarom geaccepteerd (onherleidbaarheid bewezen met een gecontroleerd experiment).** Een
+**Waarom het toen geaccepteerd werd (aangetoond met een gecontroleerd experiment; geschiedenis).** Een
 zelfstandig C-testharnas dat alleen `-ffp-contract` varieerde, reproduceerde beide kanten op het
 afwijkende zeshoekhoekpunt: `-ffp-contract=on` → `310.29250168188713`
 (komt overeen met het orakel), `-ffp-contract=off` → `310.29250168188707` (komt overeen met
@@ -895,9 +911,9 @@ invoerinjectie-experiment (enige variabele: ortho-invoerwaarden) bevestigde
 de versterker: het voeren van de exacte
 `coord`/`xsize`/`ysize` van C aan de eigen `orthoEdges` van de port laat alle 4 corridorafwijkingen tot 0 instorten — de
 ortho-code heeft geen defect, hij is slechts gevoelig (zoals de eigen doolhofkostenroutering van C)
-voor een verschuiving van 1-2 ULP in zijn invoer. Evenaren zou betekenen dat de
-specifieke FMA-samenvoeging van clang van één gecompileerde expressieboom in
-`poly_init` wordt geëmuleerd — een gecompileerd artefact najagen, geen bronsemantiek porten.
+voor een verschuiving van 1-2 ULP in zijn invoer.
+Destijds werd dit als gecompileerd artefact geaccepteerd; nu voegt de port ook dit
+samen.
 Volledige diagnose: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Geëmuleerde uitzondering (niet geaccepteerd): `triang.c:ccw`.** Eén samenvoegplek
@@ -1269,6 +1285,14 @@ fout, en `registry-staleness.test.ts` zou de vermelding als verouderd markeren. 
 
 Bewijs: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Kleurstrings geëscaped in svg `fill=` en `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Getroffen:** svg-uitvoer voor een kleurenlijst waarvan het eerste item een bekende kleurnaam is en waarvan latere items `"`, `&`, `<` of `>` bevatten, op de vulling van een puntknoop of de vulling van een pijlpunt, bijvoorbeeld `fillcolor="red:\" onclick=\"x"`.
+
+**Wat afwijkt.** Voor svg behoudt een bekende kleurnaam de hele lijststring, en native schrijft die ongewijzigd in het attribuut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), zodat de `"` het attribuut beëindigt en `onclick="x"` een eigen attribuut wordt: `<ellipse fill="red:" onclick="x" …>`. De port XML-escaped de string: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. De tekstvulling (`svg_textspan`) wordt op dezelfde manier geëscaped. Een kleurstring zonder die vier tekens wordt byte voor byte geschreven zoals native hem schrijft.
+
+**Waarom geaccepteerd.** Dit is een beveiligingsfix, genomen op beslissing van de maintainer (#319, 2026-12-11) in plaats van de ADR-0003-regel dat alleen een meegedragen upstream-fix het gedrag van de port mag wijzigen: de uitvoer van native laat niet-vertrouwde DOT attributen, zoals event handlers, aan de SVG toevoegen. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` legt de geëscapete uitvoer vast voor de probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+
 ---
 
 ## Openstaande 16.1.1-porteringen {#pending-16-1-1-ports}
@@ -1486,14 +1510,24 @@ wijkt af van native Graphviz. Gevonden door de missie `v2-silent-gaps`
   aantrekkende term (bit-identiek). Voorbeeld: een alleenstaande driehoek `a--b; a--c; b--c`
   bij de standaard-seed.
 - **fdp kan via libm-`cos`/`sin` van de host van native afwijken.** fdp volgt
-  Graphviz na 15.0.0 (afstoting op hypot-afstand, `Mlimit`), waarbij de `hypot` van de libm van de host
-  bit-voor-bit wordt gereproduceerd (`src/common/libm-hypot.ts`, 0
-  afwijkingen bij 400k steekproeven). 251 van de 252 golden-invoeren die fdp kan renderen
-  komen exact overeen met de native build; de overgebleven
-  (`parallel-cluster-ldbxtried`) plaatst clusterportknopen met
-  `T_Wd * cos(alpha)`, en macOS-libm `cos(-2.3840764867756761)` ligt 1 ulp van
-  de `Math.cos` van V8; de krachtenlus van fdp versterkt dat tot ongeveer 3 inch. De `cos` van Apple
-  is niet te reproduceren met een kort model zoals dat voor `hypot` kan.
+  Graphviz na 15.0.0 (afstoting op hypot-afstand, `Mlimit`), met de `hypot` van
+  de host-libm bit voor bit nagebootst (`src/common/libm-hypot.ts`, 0
+  afwijkingen op 400k steekproeven). `atan2` op de clusterpoortplaatsen
+  (`layout.c:getEdgeList`, `tlayout.c:initPositions`) wordt correct afgerond
+  berekend (`src/common/libm-atan2.ts`, 0 missers op 100k steekproeven); dat
+  komt overeen met de macOS-libm, behalve bij de zeldzame invoer waarop macOS
+  niet correct afrondt (ongeveer 0,4% van willekeurige invoer; `windows-KW91` en
+  `share-b106` treffen er een). `cos`/`sin` bij de poortplaatsing
+  (`T_Wd * cos(alpha)`) worden niet gemodelleerd (uitspraak op #209), en een
+  verschil van 1 ulp daar tussen de macOS-libm en V8's `Math.cos`/`Math.sin`
+  verschuift de lay-out nog steeds: op macOS ligt `cos(-2.3840764867756761)` 1
+  ulp naast de waarde van V8, en de krachtenlus van fdp versterkt dat tot
+  ongeveer 3 inch. De golden-invoer `parallel-cluster-ldbxtried` en de
+  corpusrijen `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
+  `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,
+  `tree-doc-infosrc-plugins` en `tree-doc-dotguide-compound` (één cluster-`bb`
+  1.6e-14 verschoven) wijken alleen daardoor af: met de waarden van macOS
+  ingevoegd zijn ze gelijk aan native (graphviz 16.1.3).
 - **Native crashes die de port definieert.** Native Graphviz eindigt met 139 bij neato `mode=KK` met `model=mds` en een rand met `len` in vrijwel elke run (1 overlevende op ongeveer 1500; `mds_model` indexeert `GD_dist` met een 1-gebaseerd volgnummer: heap-overflow). De port laat cellen buiten bereik vallen en zijn resultaat komt op 0,01 overeen met die overlevende. `circuit_model` indexeert met de 1-gebaseerde `AGSEQ` (`circuit.c:46`), dus rij 0 van zijn matrix wordt nooit geschreven en de matrix is singulier bij elke graaf, samenhangend of niet: native `mode=KK` met `model=circuit` levert nooit een circuit-layout op. Als het proces overleeft, drukt het `Warning: graph <name> is disconnected. Hence, the circuit model` af en valt het terug op kortste paden; dezelfde fout leest voorbij de array met rijpointers wanneer de laatst aangemaakte knoop een rand heeft, dus native eindigt meestal met 139 (ongeveer 3 van de 4 runs op de proefgraaf). De port neemt altijd het overlevende pad: de waarschuwing, dan kortste paden, samenhangend of niet. Met `pack=true` crashte native bij elke run (0 overlevenden op meer dan 3000 voor elk van twee grafen); bij besluit waarschuwt de port per component onder een eigen naam (`_neato_cc0`, `_neato_cc1`, ...), gebruikt kortste paden en pakt in. Voor die combinatie bestaat geen native uitvoer; de layout is gelijk aan native `model=shortpath` voor dezelfde graaf.
 - **VPSC-gelijkstanden volgen aanmaakvolgorde, niet heap-adres.** Native `IncVPSC::splitBlocks` doorloopt een op heap-adres gesorteerde `std::set<Block*>` terwijl het er elementen in invoegt, en `CmpNodePos` beslist gelijke posities op adres, dus de native uitvoer voor `overlap=vpsc|ipsep` en beperkte `mode=ipsep` varieert van run tot run bij gelijke posities (één geval gaf 21 verschillende resultaten in 300 runs). De port ordent gelijkstanden op aanmaakvolgorde en bezoekt altijd nieuwe blokken, dus zijn uitvoer is deterministisch. Gelijkstanden van sweep-gebeurtenissen volgen libc++: de port bevat een port van de `std::sort` ervan, dus de volgorde bij gelijkstand komt overeen met native. Ze komt overeen met een gesamplede native run in de gecontroleerde gelijkstandgevallen. Het geval met 40 knopen (`dir1 n40`), dat eerder met geen van 29 gesamplede native resultaten overeenkwam, is verklaard: in 332 native runs gaf de `libvpsc.a` van het orakel 17 verschillende uitvoeren, terwijl een native kopie die alleen `Blocks` op aanmaakindex ordent er 1 gaf in 332, en de port is er bit voor bit aan gelijk. De adresvolgorde van blokken is in dat geval het hele verschil; de bewering is alleen gemeten op `dir1 n40` (vervolgpunt 110).
 
@@ -1510,6 +1544,10 @@ Elk punt zegt wat native doet en wat de port doet.
 - **De tweede layouts van fdp op één graaf variëren in native met heapadressen.** `deriveGraph` en `genPorts` vergelijken knoopwijzers (`lib/fdpgen/layout.c:466,501,637`). Over elk 12 native runs valt render 2 van `graphs-fdp` als `plain` in 2 klassen (1 en 11 runs) en `1581` als `dot` in 2 klassen (8 en 4 runs); de port is byte-gelijk aan de klasse van 1 run van `plain` en binnen 5e-13 van de klasse van 4 runs van `dot`. Een native build met die drie vergelijkingen op `ND_id` herhaalt 8 van 8 en is bij `plain` byte-gelijk aan de port. Een keuze alleen van de port: het native `attach_attrs` eindigt met `undoClusterEdges` (`lib/common/output.c:403-404`). De `json`- en `json0`-schrijvers van de port maken de proxy's ongedaan voordat ze schrijven, zoals C doet; de `dot`- en `xdot`-schrijvers lezen de `__0:`-proxy's, dus voor hen vindt het ongedaan maken plaats bij de volgende layout, niet bij het renderen.
 - **Een `T`-op in `_draw_` of `_background` van de graaf.** Native geeft een segfault (exit 139): `op->span` is NULL buiten neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). De port tekent er geen tekst voor.
 - **neato op een subgraaf.** Native eindigde met 139 bij het uitleggen van beide subgrafen van de ene geteste graaf, een gewone subgraaf en een cluster. De port geeft uitvoer terug.
+- **`sep` of `esep` zonder getal.** Bij een lege waarde, spaties of een losse `+` geeft
+  `sscanf` EOF terug, wat `parseFactor` (`lib/neatogen/adjust.c:1019`) als succes opvat:
+  native gaat verder met twee niet-geïnitialiseerde getallen. De port leest geen marge
+  uit het attribuut, dus geldt de standaardmarge.
 
 ### Resultaten van deel 11
 

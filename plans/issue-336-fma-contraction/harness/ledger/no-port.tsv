@@ -1,0 +1,68 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/edgepaint/furtherest_point.c	dist	27	31	fma	f64	for (k = 0; k < dim; k++) d += (x[k] - y[k])*(x[k]-y[k]);	common/arrows-geometry.ts:dist common/splines-clip.ts:dist	no-port		edgepaint is a separate program
+lib/edgepaint/furtherest_point.c	furtherest_point	123	20	fma	f64	if (distance + wmax*sqrt(((double) dim))*qt->width < *dist_max) continue;/* this could happen if this candidate was entered into the list earlier than a better one later in the list */		no-port		edgepaint is a separate program
+lib/edgepaint/furtherest_point.c	furtherest_point_in_list	221	34	fma	f64	if (qt->n == 1 || distance + wmax*2*sqrt(((double) dim))*qt->width < *dist_max) continue;/* this could happen if this candidate was entered into the list earlier than a better one later in the list. Since the distance		no-port		edgepaint is a separate program
+lib/edgepaint/furtherest_point.c	furtherest_point_in_list	238	22	fma	f64	} else if (distance + wmax*sqrt(((double) dim))*(qt->width) < *dist_max){/* average feasible point in this square is too close to the point set */		no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	cross	18	20	fma	f64	return u[0]*v[1] - u[1]*v[0];	ortho/trap-types.ts:cross	no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	dist	66	31	fma	f64	for (k = 0; k < dim; k++) d += (x[k] - y[k])*(x[k]-y[k]);	common/arrows-geometry.ts:dist common/splines-clip.ts:dist	no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	point_line_distance	79	7	fma	f64	t += (p[i] - q[i])*(r[i] - q[i]);		no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	point_line_distance	80	7	fma	f64	b += (r[i] - q[i])*(r[i] - q[i]);		no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	point_line_distance	92	26	fma	f64	tmp = p[i] - (q[i] + t*(r[i] - q[i]));		no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	point_line_distance	93	9	fma	f64	b += tmp*tmp;		no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	intersection_angle	141	11	fma	f64	rnorm += r[i]*r[i];		no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	intersection_angle	147	11	fma	f64	snorm += s[i]*s[i];		no-port		edgepaint is a separate program
+lib/edgepaint/intersection.c	intersection_angle	166	10	fma	f64	rs += r[i]*s[i];		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	PivotXYZ	49	22	fma	f64	return (XYZKappa*n + 16)/116;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	RGB2XYZ	61	34	fma	f64	return color_xyz_init(r*0.4124 + g*0.3576 + b*0.1805, r*0.2126 + g*0.7152 + b*0.0722, r*0.0193 + g*0.1192 + b*0.9505);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	RGB2XYZ	61	45	fma	f64	return color_xyz_init(r*0.4124 + g*0.3576 + b*0.1805, r*0.2126 + g*0.7152 + b*0.0722, r*0.0193 + g*0.1192 + b*0.9505);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	RGB2XYZ	61	66	fma	f64	return color_xyz_init(r*0.4124 + g*0.3576 + b*0.1805, r*0.2126 + g*0.7152 + b*0.0722, r*0.0193 + g*0.1192 + b*0.9505);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	RGB2XYZ	61	77	fma	f64	return color_xyz_init(r*0.4124 + g*0.3576 + b*0.1805, r*0.2126 + g*0.7152 + b*0.0722, r*0.0193 + g*0.1192 + b*0.9505);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	RGB2XYZ	61	98	fma	f64	return color_xyz_init(r*0.4124 + g*0.3576 + b*0.1805, r*0.2126 + g*0.7152 + b*0.0722, r*0.0193 + g*0.1192 + b*0.9505);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	RGB2XYZ	61	109	fma	f64	return color_xyz_init(r*0.4124 + g*0.3576 + b*0.1805, r*0.2126 + g*0.7152 + b*0.0722, r*0.0193 + g*0.1192 + b*0.9505);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	RGB2LAB	70	14	fma	f64	double L = MAX(0, 116*y - 16);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	113	23	fma	f64	double r = x*3.2406 + y*(-1.5372) + z*(-0.4986);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	113	37	fma	f64	double r = x*3.2406 + y*(-1.5372) + z*(-0.4986);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	114	26	fma	f64	double g = x*(-0.9689) + y*1.8758 + z*0.0415;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	114	37	fma	f64	double g = x*(-0.9689) + y*1.8758 + z*0.0415;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	115	23	fma	f64	double b = x*0.0557 + y*(-0.2040) + z*1.0570;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	115	37	fma	f64	double b = x*0.0557 + y*(-0.2040) + z*1.0570;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	117	29	fma	f64	r = 1.055*pow(r, 1/2.4) - 0.055;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	122	29	fma	f64	g = 1.055*pow(g, 1/2.4) - 0.055;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	XYZ2RGB	127	29	fma	f64	b = 1.055*pow(b, 1/2.4) - 0.055;		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	lab_dist	200	35	fma	f64	return sqrt((x.l-y.l)*(x.l-y.l) +(x.a-y.a)*(x.a-y.a) +(x.b-y.b)*(x.b-y.b));		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	lab_dist	200	56	fma	f64	return sqrt((x.l-y.l)*(x.l-y.l) +(x.a-y.a)*(x.a-y.a) +(x.b-y.b)*(x.b-y.b));		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	lab_interpolate	204	22	fma	f64	colors[0] = lab1.l + t*(lab2.l - lab1.l);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	lab_interpolate	205	22	fma	f64	colors[1] = lab1.a + t*(lab2.a - lab1.a);		no-port		edgepaint is a separate program
+lib/edgepaint/lab.c	lab_interpolate	206	22	fma	f64	colors[2] = lab1.b + t*(lab2.b - lab1.b);		no-port		edgepaint is a separate program
+lib/edgepaint/node_distinct_coloring.c	node_distinct_coloring_internal2	44	29	min	f64	const int max_level = d2i(fmin(30, fmax(1, -log(accuracy) / log(2.))));		no-port		edgepaint is a separate program
+lib/edgepaint/node_distinct_coloring.c	node_distinct_coloring_internal2	44	38	max	f64	const int max_level = d2i(fmin(30, fmax(1, -log(accuracy) / log(2.))));		no-port		edgepaint is a separate program
+lib/gvc/gvevent.c	toggle_fit_cb	436	14	min	f64	job->zoom = fmin((double)job->width / dflt_width,		no-port		interactive viewer only
+plugin/gd/gvrender_gd_vrml.c	vrml_node_point	131	78	fma	f64	rv.x = ( (p.y - job->pad.y) - ND_coord(n).y + ND_lw(n)     ) * state->Scale + NODE_PAD;		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	vrml_node_point	132	78	fma	f64	rv.y = (-(p.x - job->pad.x) + ND_coord(n).x + ND_ht(n) / 2.) * state->Scale + NODE_PAD;		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	vrml_node_point	134	78	fma	f64	rv.x = ( (p.x - job->pad.x) - ND_coord(n).x + ND_lw(n)     ) * state->Scale + NODE_PAD;		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	vrml_node_point	135	78	fma	f64	rv.y = (-(p.y - job->pad.y) + ND_coord(n).y + ND_ht(n) / 2.) * state->Scale + NODE_PAD;		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	vrml_begin_node	252	62	fma	f64	const int width  = d2i((ND_lw(n) + ND_rw(n)) * state->Scale + 2 * NODE_PAD);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	vrml_begin_node	253	62	fma	f64	const int height = d2i((ND_ht(n)           ) * state->Scale + 2 * NODE_PAD);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	interpolate_zcoord	387	25	fma	f64	if (fdiv_overflow(fstz + (sndz - fstz) * (p1.y - fst.y), snd.y - fst.y, &res))		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	interpolate_zcoord	391	24	fma	f64	const double len = DIST(fst, snd);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	interpolate_zcoord	392	22	fma	f64	const double d = DIST(p1, fst) / len;		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	interpolate_zcoord	393	17	fma	f64	return fstz + d * (sndz - fstz);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	doSegment	423	37	fma	f64	state->EdgeLen = sqrt(delx*delx + dely*dely + delz*delz);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	doSegment	423	49	fma	f64	state->EdgeLen = sqrt(delx*delx + dely*dely + delz*delz);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	doSegment	424	10	fma	f64	d0 = DIST(A[0],p0);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	doSegment	425	10	fma	f64	d1 = DIST(A[3],p1);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	nearTail	457	12	fma	f64	return DIST2(a, tp) < DIST2(a, hp);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	nearTail	457	27	fma	f64	return DIST2(a, tp) < DIST2(a, hp);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	doArrowhead	524	11	fma	f64	rad = DIST(A[0],A[2])/2.0;		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	doArrowhead	525	10	fma	f64	ht = DIST(p0,A[1]);		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	vrml_ellipse	726	7	fma	f64	dx = ROUND(2 * (nqf.x - npf.x));		no-port		vrml output is not ported
+plugin/gd/gvrender_gd_vrml.c	vrml_ellipse	727	7	fma	f64	dy = ROUND(2 * (nqf.y - npf.y));		no-port		vrml output is not ported
+plugin/pango/gvrender_pango.c	cairogen_begin_page	177	18	min	f64	double scale = fmin(CAIRO_XMAX / job->width, CAIRO_YMAX / job->height);		no-port		cairo bitmap and pdf output is not ported
+plugin/pango/gvrender_pango.c	cairo_gradient_fill	364	20	fma	f64	c1.x = G[0].x +  r1 * cos(angle);		no-port		cairo bitmap and pdf output is not ported
+plugin/pango/gvrender_pango.c	cairo_gradient_fill	365	20	fma	f64	c1.y = G[0].y -  r1 * sin(angle);		no-port		cairo bitmap and pdf output is not ported
+plugin/pango/gvrender_pango.c	cairogen_ellipse	397	10	max	f64	rx = fmax(rx, RMIN);		no-port		cairo bitmap and pdf output is not ported
+plugin/pango/gvrender_pango.c	cairogen_ellipse	398	10	max	f64	ry = fmax(ry, RMIN);		no-port		cairo bitmap and pdf output is not ported
+plugin/vt/gvplugin_vt.c	rgb_to_grayscale	133	25	fma	f64	0.2126 * r_linear + 0.7152 * g_linear + 0.0722 * b_linear;		no-port		terminal output is not ported
+plugin/vt/gvplugin_vt.c	rgb_to_grayscale	133	45	fma	f64	0.2126 * r_linear + 0.7152 * g_linear + 0.0722 * b_linear;		no-port		terminal output is not ported
+plugin/xlib/gvdevice_xlib.c	handle_configure_notify	74	20	min	f64	job->zoom *= 1 + fmin(((double)cev->width - job->width) / job->width,		no-port		interactive viewer only
+plugin/xlib/gvdevice_xlib.c	init_window	249	17	min	f64	zoom_to_fit = fmin((double)w / job->width, (double)h / job->height);		no-port		interactive viewer only

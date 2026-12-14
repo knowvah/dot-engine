@@ -5,6 +5,7 @@
  * @see lib/ortho/trapezoid.c:add_segment
  */
 
+import { fma } from "../common/fma.js";
 import {
   TRAP_MAX, INVALID_TRAP, isValidTrap,
   fpEqual, equalTo, greaterThanOrEq,
@@ -161,7 +162,7 @@ export function handleBothD(
 function computeID0(s: SegmentT, lo: SegPoint): boolean {
   if (fpEqual(lo.y, s.v0.y)) return lo.x > s.v0.x;
   const yt = (lo.y - s.v0.y) / (s.v1.y - s.v0.y);
-  const tmppt: SegPoint = { y: lo.y, x: s.v0.x + yt * (s.v1.x - s.v0.x) };
+  const tmppt: SegPoint = { y: lo.y, x: fma(yt, s.v1.x - s.v0.x, s.v0.x) };
   return lessThan(tmppt, lo);
 }
 

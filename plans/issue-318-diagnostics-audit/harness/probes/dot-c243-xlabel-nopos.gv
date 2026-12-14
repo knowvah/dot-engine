@@ -1,0 +1,1 @@
+digraph { splines=none; a [xlabel=nx]; a -> b [xlabel=ex headlabel=hl]; }

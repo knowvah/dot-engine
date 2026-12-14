@@ -6,6 +6,8 @@
  * @see lib/dotgen/position.c:set_ycoords, clust_ht, adjustRanks, adjustSimple
  */
 
+import { MAX } from '../../common/arith.js';
+import { fmax } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { dotRoot } from './mincross-utils.js';
@@ -38,15 +40,21 @@ export function selfEdgeLabelHt(n: Node): number {
     const e = other.list[j];
     if (e.tail === e.head && e.info.label) {
       const lbl = e.info.label as { dimen?: { y: number } };
-      maxHt = Math.max(maxHt, (lbl.dimen?.y ?? 0) / 2);
+      maxHt = fmax(maxHt, (lbl.dimen?.y ?? 0) / 2);
     }
   }
   return maxHt;
 }
 
-/** @see lib/dotgen/position.c:clust_ht (single node scan, returns ht2) */
+/**
+ * The node scan of set_ycoords for one node; returns ht2.
+ * Code review: fmax with the self-loop helper, which starts at 0, turns a NaN height
+ * into 0 where C keeps the NaN of a node without a labelled self-loop. Revisit if NaN
+ * node heights need to be faithful.
+ * @see lib/dotgen/position.c:set_ycoords
+ */
 export function clustHtScanNode(g: Graph, n: Node, r: number): number {
-  const ht2 = Math.max((n.info.ht ?? 0) / 2, selfEdgeLabelHt(n));
+  const ht2 = fmax((n.info.ht ?? 0) / 2, selfEdgeLabelHt(n));
   const rk = g.info.rank![r];
   if (rk.pht2 < ht2) { rk.pht2 = ht2; rk.ht2 = ht2; }
   if (rk.pht1 < ht2) { rk.pht1 = ht2; rk.ht1 = ht2; }
@@ -59,8 +67,8 @@ export function updateClustNodeHt(g: Graph, n: Node, ht2: number): void {
   if (!clust) return;
   const margin = clust === g ? 0 : graphMarginY(clust);
   const r = nodeRank(n);
-  if (r === graphMinrank(clust)) clust.info.ht2 = Math.max(clust.info.ht2 ?? 0, ht2 + margin);
-  if (r === graphMaxrank(clust)) clust.info.ht1 = Math.max(clust.info.ht1 ?? 0, ht2 + margin);
+  if (r === graphMinrank(clust)) clust.info.ht2 = fmax(clust.info.ht2 ?? 0, ht2 + margin);
+  if (r === graphMaxrank(clust)) clust.info.ht1 = fmax(clust.info.ht1 ?? 0, ht2 + margin);
 }
 
 /** @see lib/dotgen/position.c:clust_ht (per-rank node scan) */
@@ -90,8 +98,8 @@ export function clustHtSubclusters(
   for (let c = 1; c <= nClust; c++) {
     const subg = g.info.clust![c - 1];
     haveLabel = clustHt(subg) || haveLabel;
-    if (graphMaxrank(subg) === graphMaxrank(g)) ht1 = Math.max(ht1, graphHt1(subg) + margin);
-    if (graphMinrank(subg) === graphMinrank(g)) ht2 = Math.max(ht2, graphHt2(subg) + margin);
+    if (graphMaxrank(subg) === graphMaxrank(g)) ht1 = MAX(ht1, graphHt1(subg) + margin);
+    if (graphMinrank(subg) === graphMinrank(g)) ht2 = MAX(ht2, graphHt2(subg) + margin);
   }
   return [ht1, ht2, haveLabel];
 }
@@ -122,8 +130,8 @@ export function clustHt(g: Graph): boolean {
   g.info.ht2 = ht2;
   if (!isRoot) {
     const rankArr = root.info.rank!;
-    rankArr[graphMinrank(g)].ht2 = Math.max(rankArr[graphMinrank(g)].ht2, ht2);
-    rankArr[graphMaxrank(g)].ht1 = Math.max(rankArr[graphMaxrank(g)].ht1, ht1);
+    rankArr[graphMinrank(g)].ht2 = MAX(rankArr[graphMinrank(g)].ht2, ht2);
+    rankArr[graphMaxrank(g)].ht1 = MAX(rankArr[graphMaxrank(g)].ht1, ht1);
   }
   return haveLabel;
 }
@@ -144,7 +152,7 @@ export function recomputeMaxht(g: Graph): number {
   let d0 = rankArr[maxR].v[0].info.coord.y;
   for (let r = maxR - 1; r >= graphMinrank(g); r--) {
     const d1 = rankArr[r].v[0].info.coord.y;
-    maxht = Math.max(maxht, d1 - d0);
+    maxht = fmax(maxht, d1 - d0);
     d0 = d1;
   }
   return maxht;
@@ -177,7 +185,7 @@ export function setYcoordsInitial(g: Graph, lbl: boolean): void {
   for (let r = maxR - 1; r >= graphMinrank(g); r--) {
     const d0 = rankArr[r + 1].pht2 + rankArr[r].pht1 + graphRanksep(g);
     const d1 = rankArr[r + 1].ht2 + rankArr[r].ht1 + CL_OFFSET;
-    const delta = Math.max(d0, d1);
+    const delta = fmax(d0, d1);
     if (rankArr[r].n > 0) {
       // 16.1.1: assign only when the rank below has a leader (`!= NULL`; the
       // port's empty ranks hold null or nothing at v[0], hence `!= null`).
@@ -187,7 +195,7 @@ export function setYcoordsInitial(g: Graph, lbl: boolean): void {
         rankArr[r].v[0].info.coord.y = rankArr[r + 1].v[0].info.coord.y + delta;
       }
     }
-    maxht = Math.max(maxht, delta);
+    maxht = fmax(maxht, delta);
   }
   if (lbl && g.info.flip) {
     adjustRanks(g, 0);
@@ -257,7 +265,7 @@ export function adjustRanksLabel(g: Graph, root: Graph, marginTotal: number): vo
   // border[R].y=4507) reserved 0 room instead of ~2210, halving the LR width.
   // A non-flip cluster has border[LEFT/RIGHT]=0, so `if (!lht) return` covers it.
   // @see lib/dotgen/position.c:adjustRanks (label branch)
-  const lht = Math.max(g.info.border?.[LEFT_IX].y ?? 0, g.info.border?.[RIGHT_IX].y ?? 0);
+  const lht = MAX(g.info.border?.[LEFT_IX].y ?? 0, g.info.border?.[RIGHT_IX].y ?? 0);
   if (!lht) return;
   const rankArr = root.info.rank!;
   const rht = rankArr[graphMinrank(g)].v[0].info.coord.y - rankArr[graphMaxrank(g)].v[0].info.coord.y;
@@ -276,8 +284,8 @@ export function adjustRanks(g: Graph, marginTotal: number): void {
   for (let c = 1; c <= nClust; c++) {
     const subg = g.info.clust![c - 1];
     adjustRanks(subg, margin + marginTotal);
-    if (graphMaxrank(subg) === graphMaxrank(g)) ht1 = Math.max(ht1, graphHt1(subg) + margin);
-    if (graphMinrank(subg) === graphMinrank(g)) ht2 = Math.max(ht2, graphHt2(subg) + margin);
+    if (graphMaxrank(subg) === graphMaxrank(g)) ht1 = fmax(ht1, graphHt1(subg) + margin);
+    if (graphMinrank(subg) === graphMinrank(g)) ht2 = fmax(ht2, graphHt2(subg) + margin);
   }
   g.info.ht1 = ht1;
   g.info.ht2 = ht2;
@@ -291,7 +299,7 @@ export function adjustRanks(g: Graph, marginTotal: number): void {
     // edges crossing the reserved gap route straight instead of bowing over
     // the label. @see lib/dotgen/position.c:adjustRanks (rank[].ht update)
     const rankArr = root.info.rank!;
-    rankArr[graphMinrank(g)].ht2 = Math.max(rankArr[graphMinrank(g)].ht2, graphHt2(g));
-    rankArr[graphMaxrank(g)].ht1 = Math.max(rankArr[graphMaxrank(g)].ht1, graphHt1(g));
+    rankArr[graphMinrank(g)].ht2 = fmax(rankArr[graphMinrank(g)].ht2, graphHt2(g));
+    rankArr[graphMaxrank(g)].ht1 = fmax(rankArr[graphMaxrank(g)].ht1, graphHt1(g));
   }
 }

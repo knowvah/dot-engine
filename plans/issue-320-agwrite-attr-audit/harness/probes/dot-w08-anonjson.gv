@@ -1,0 +1,1 @@
+digraph { subgraph s { foo=a; { x -> y; subgraph t { foo=c; w } } { foo="b"; z } { { foo=d; v } } } }

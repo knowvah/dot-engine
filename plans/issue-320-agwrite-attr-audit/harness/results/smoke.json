@@ -1,0 +1,20 @@
+{
+ "base": "0ba4706ca15a34d17b4b24c01abf4b46454cbd62",
+ "head": "the commit that holds this file",
+ "built": "npm run build:js, then dist/index.js of each",
+ "formats": "svg,xdot,json,plain,cmapx,dot",
+ "ids": {
+  "file": ".claude/queue-smoke-ids.txt of the main checkout (untracked on purpose)",
+  "lines": 49,
+  "sha256": "07af3ba6a66a779dad5ea51ed49861ca82fb2ca5f2ce698be27a49b34fe24069"
+ },
+ "jobs": 2352,
+ "identical": 2348,
+ "diffs": [
+  "1581|dot|json",
+  "1581|fdp|json",
+  "1581|osage|json",
+  "1581|patchwork|json"
+ ],
+ "capped": []
+}

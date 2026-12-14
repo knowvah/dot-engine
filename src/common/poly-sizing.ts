@@ -21,8 +21,8 @@
 import type { Point } from '../model/geom.js';
 import { STAR, CYLINDER } from './shapeData.js';
 import { starVertices } from './poly-vertices.js';
-import { fma } from './fma.js';
-import { RADIANS } from './arith.js';
+import { fma, fms } from './fma.js';
+import { fmax, fmin } from './libm-fminmax.js';
 import { libmHypot } from './libm-hypot.js';
 
 /** Whitespace in points around labels / between peripheries. @see lib/common/const.h:GAP */
@@ -149,7 +149,7 @@ export function initialSizePts(p: PolySizeParams): { width: number; height: numb
   if (p.isPlain) return { width: 0, height: 0 };
   if (p.regular) {
     if (p.userSizePts > 0) return { width: p.userSizePts, height: p.userSizePts };
-    const m = INCH2PS * Math.min(p.widthIn, p.heightIn);
+    const m = INCH2PS * fmin(p.widthIn, p.heightIn);
     return { width: m, height: m };
   }
   return { width: INCH2PS * p.widthIn, height: INCH2PS * p.heightIn };
@@ -162,8 +162,8 @@ function parseMargin(margin: string | undefined): Point | null {
   if (Number.isNaN(mx)) return null;
   const comma = margin.indexOf(',');
   const my = comma >= 0 ? parseFloat(margin.slice(comma + 1)) : NaN;
-  const x = Math.max(mx, 0);
-  return { x, y: Number.isNaN(my) ? x : Math.max(my, 0) };
+  const x = fmax(mx, 0);
+  return { x, y: Number.isNaN(my) ? x : fmax(my, 0) };
 }
 
 /**
@@ -214,7 +214,7 @@ export function starSize(bb: Point): Point {
   const alpha2 = 2 * alpha, alpha3 = 3 * alpha, alpha4 = 2 * alpha2;
   const rx = bb.x / (2 * Math.cos(alpha));
   const ry = bb.y / (Math.sin(alpha) + Math.sin(alpha3));
-  const r0 = Math.max(rx, ry);
+  const r0 = fmax(rx, ry);
   const r = (r0 * Math.sin(alpha4) * Math.cos(alpha2)) / (Math.cos(alpha) * Math.cos(alpha4));
   return { x: 2 * r * Math.cos(alpha), y: r * (1 + Math.sin(alpha3)) };
 }
@@ -237,7 +237,7 @@ export function expandForShape(
   const temp = b.y * SQRT2;
   if (heightPts > temp && valign === 'c') {
     // spare height + vertically centered label: pad x only
-    b.x *= Math.sqrt(1 / (1 - (b.y / heightPts) ** 2));
+    b.x *= Math.sqrt(1 / fms(b.y / heightPts, b.y / heightPts, 1));
   } else {
     b.x *= SQRT2;
     b.y = temp;
@@ -280,9 +280,9 @@ export interface PolyGeom {
 /** Distort, skew, orient, and scale one unit vertex. @see shapes.c:poly_init */
 function transformUnitVertex(R: Point, g: PolyGeom, c: { skewdist: number; gdistortion: number; gskew: number }, bb: Point): Point {
   // clang -ffp-contract=on fuses both multiply-adds of this one statement
-  // (the first product of the outer sum, as elsewhere in the port).
+  // (the first product of the outer sum), and the `* M_PI` of RADIANS below.
   const D = { x: fma(R.x, fma(R.y, c.gdistortion, c.skewdist), R.y * c.gskew), y: R.y };
-  const alpha = RADIANS(g.orientation) + Math.atan2(D.y, D.x);
+  const alpha = fma(g.orientation / 180.0, Math.PI, Math.atan2(D.y, D.x));
   // C uses libm hypot(D.x, D.y); libmHypot reproduces the host libm bit for bit.
   // Neither V8's Math.hypot (hypot(0.35355339059327379, same) = 0.5+1ULP, which once
   // inflated ND_ht by ~7e-15 and swapped two packed circo/osage components) nor
@@ -336,8 +336,8 @@ function vertexExtents(verts: Point[]): { xmax: number; ymax: number } {
   let xmax = 0;
   let ymax = 0;
   for (const v of verts) {
-    xmax = Math.max(Math.abs(v.x), xmax);
-    ymax = Math.max(Math.abs(v.y), ymax);
+    xmax = fmax(Math.abs(v.x), xmax);
+    ymax = fmax(Math.abs(v.y), ymax);
   }
   return { xmax, ymax };
 }
@@ -435,15 +435,15 @@ export function polygonPeripheryBB(
     const off = p.peripheries - 1;
     const V = verts[i]!;
     const P = { x: V.x + off * st.cosx, y: V.y + off * st.sinx };
-    out.x = Math.max(2 * Math.abs(P.x), out.x);
-    out.y = Math.max(2 * Math.abs(P.y), out.y);
+    out.x = fmax(2 * Math.abs(P.x), out.x);
+    out.y = fmax(2 * Math.abs(P.y), out.y);
     // outline ring: half the penwidth outside the outermost periphery
     const k = p.hasOutline ? p.penwidth / 2 / GAP : 0;
     const Q = { x: P.x + k * st.cosx, y: P.y + k * st.sinx };
-    outl.x = Math.max(2 * Math.abs(Q.x), outl.x);
-    outl.y = Math.max(2 * Math.abs(Q.y), outl.y);
+    outl.x = fmax(2 * Math.abs(Q.x), outl.x);
+    outl.y = fmax(2 * Math.abs(Q.y), outl.y);
   }
-  return { bb: out, outline: { x: Math.max(outl.x, out.x), y: Math.max(outl.y, out.y) } };
+  return { bb: out, outline: { x: fmax(outl.x, out.x), y: fmax(outl.y, out.y) } };
 }
 
 /**
@@ -492,7 +492,7 @@ function polygonBB(
     : polygonVertices(bb, geom, isBox);
   const xmax2 = 2 * xmax;
   const ymax2 = 2 * ymax;
-  const nbb = { x: Math.max(minSize.x, xmax2), y: Math.max(minSize.y, ymax2) };
+  const nbb = { x: fmax(minSize.x, xmax2), y: fmax(minSize.y, ymax2) };
   // C gates the bisector walk on outp > 1; peripheries < 1 never enters it.
   const walk = p.peripheries > 1 || (p.peripheries >= 1 && p.penwidth > 0);
   if (!walk) return { bb: nbb, outline: nbb, base: nbb };
@@ -532,11 +532,11 @@ function applySizeConstraints(
   } else if (mapbool(p.fixedsize)) {
     c = { bb: { x: width0, y: height0 }, width: width0, height: height0, fixedshape: false };
   } else {
-    const bb = { x: Math.max(width0, bb0.x), y: Math.max(height0, bb0.y) };
+    const bb = { x: fmax(width0, bb0.x), y: fmax(height0, bb0.y) };
     c = { bb, width: bb.x, height: bb.y, fixedshape: false };
   }
   if (p.regular) {
-    const m = Math.max(c.bb.x, c.bb.y);
+    const m = fmax(c.bb.x, c.bb.y);
     c = { bb: { x: m, y: m }, width: m, height: m, fixedshape: c.fixedshape };
   }
   return c;
@@ -552,7 +552,7 @@ export function polySize(p: PolySizeParams): PolySizeResult {
   const dimen = quantize(padLabelDimen(p.labelDimen, p.margin, p.isPlain), p.quantumIn);
   const { sides, isBox } = effectiveShape(p);
   const img = p.imageSize ?? { x: 0, y: 0 }; // shapes.c:2055: bb = max(dimen, imagesize)
-  let bb: Point = { x: Math.max(dimen.x, img.x), y: Math.max(dimen.y, img.y) };
+  let bb: Point = { x: fmax(dimen.x, img.x), y: fmax(dimen.y, img.y) };
   // C shapes.c:2073-2085 dispatch: box → exact fit; poly_desc shapes (star,
   // cylinder) → their size_gen; everything else → generic ellipse fit.
   if (isBox) {
@@ -597,9 +597,9 @@ function labelSpace(
   if (p.nojustify) {
     spaceX = dimen.x - spacex;
   } else if (isBox) {
-    spaceX = Math.max(dimen.x, bb.x) - spacex;
+    spaceX = fmax(dimen.x, bb.x) - spacex;
   } else if (dimen.y < bb.y) {
-    spaceX = Math.max(dimen.x, bb.x * Math.sqrt(1 - (dimen.y * dimen.y) / (bb.y * bb.y))) - spacex;
+    spaceX = fmax(dimen.x, bb.x * Math.sqrt(1 - (dimen.y * dimen.y) / (bb.y * bb.y))) - spacex;
   } else {
     spaceX = dimen.x - spacex;
   }
@@ -633,9 +633,9 @@ function assembleResult(
 ): Omit<PolySizeResult, 'space' | 'valign'> {
   if (fixedshape) {
     return {
-      ...gvNodesize(Math.max(dimen.x, grown.bb.x), Math.max(dimen.y, grown.bb.y), p.flip),
-      outlineW: Math.max(dimen.x, grown.outline.x),
-      outlineH: Math.max(dimen.y, grown.outline.y),
+      ...gvNodesize(fmax(dimen.x, grown.bb.x), fmax(dimen.y, grown.bb.y), p.flip),
+      outlineW: fmax(dimen.x, grown.outline.x),
+      outlineH: fmax(dimen.y, grown.outline.y),
       baseW: grown.base.x, baseH: grown.base.y,
       fixedshape,
     };

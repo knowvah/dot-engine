@@ -27,6 +27,7 @@
  * @see lib/dotgen/dotsplines.c:rank_box
  */
 
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -91,7 +92,7 @@ function isLabeledVirtual(n: Node): boolean {
 }
 
 /** Tail/head clusters behind node n: its own cluster when NORMAL or when it
- *  has no out edge (a virtual node concentrate orphaned, upstream issue 2765),
+ *  has no out edge (a virtual node cut from its chain, upstream issue 2765),
  *  else the original edge's endpoint clusters.
  *  @see lib/dotgen/dotsplines.c:cl_bound (16.1.1, f8e3f2100) */
 function endpointClusters(n: Node): [Graph | undefined, Graph | undefined] {
@@ -157,14 +158,14 @@ function clBound(n: Node, adj: Node, g: Graph): Graph | undefined {
 function bboxLeftX(ctx: BboxCtx, vn: Node, ie: Edge | undefined, oe: Edge | undefined): number {
   const b = vn.info.coord.x - vn.info.lw - MBB_FUDGE;
   const left = neighbor(ctx.g, vn, ie, oe, -1);
-  if (!left) return Math.min(cround(b), ctx.sp.leftBound);
+  if (!left) return fmin(cround(b), ctx.sp.leftBound);
   // A left neighbor in another cluster clamps us to that cluster's right edge.
   const clBb = clBound(vn, left, ctx.g)?.info.bb;
   const nb = clBb !== undefined
     ? clBb.ur.x + ctx.sp.splinesep
     : left.info.coord.x + (left.info.mval ?? 0)
       + (nodeType(left) === NORMAL ? (ctx.g.info.nodesep ?? 18) / 2 : ctx.sp.splinesep);
-  return cround(Math.min(nb, b));
+  return cround(nb < b ? nb : b);
 }
 
 /** Right x-extent of the maximal bbox. @see lib/dotgen/dotsplines.c:maximal_bbox */
@@ -173,14 +174,14 @@ function bboxRightX(ctx: BboxCtx, vn: Node, ie: Edge | undefined, oe: Edge | und
     ? vn.info.coord.x + 10
     : vn.info.coord.x + vn.info.rw + MBB_FUDGE;
   const right = neighbor(ctx.g, vn, ie, oe, 1);
-  if (!right) return Math.max(cround(b), ctx.sp.rightBound);
+  if (!right) return fmax(cround(b), ctx.sp.rightBound);
   // A right neighbor in another cluster clamps us to that cluster's left edge.
   const clBb = clBound(vn, right, ctx.g)?.info.bb;
   const nb = clBb !== undefined
     ? clBb.ll.x - ctx.sp.splinesep
     : right.info.coord.x - right.info.lw
       - (nodeType(right) === NORMAL ? (ctx.g.info.nodesep ?? 18) / 2 : ctx.sp.splinesep);
-  return cround(Math.max(nb, b));
+  return cround(nb > b ? nb : b);
 }
 
 /**

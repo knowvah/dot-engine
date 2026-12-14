@@ -12,6 +12,8 @@ import {
   agdelsubg,
   agGraphAttr,
   agNameOf,
+  agxsetGraph,
+  hasLocalGraphSym,
   localGraphAttrs,
 } from './cgraph-ops.js';
 
@@ -198,5 +200,39 @@ describe('localGraphAttrs — the attributes with a local dict symbol', () => {
     const local = localGraphAttrs(g);
     expect([...local]).toEqual([['a', '1'], ['b', '2']]);
     expect(local).not.toBe(g.attrs);
+  });
+
+  it('keeps a seeded key the parent pinned afterwards', () => {
+    const s = parse('digraph { foo=x; subgraph s { a } foo=y }').subgraphs.get('s')!;
+    expect(s.seededAttrs).toEqual(new Set(['foo']));
+    expect([...localGraphAttrs(s)]).toEqual([['foo', 'x']]);
+  });
+});
+
+describe('hasLocalGraphSym', () => {
+  const g = parse('digraph { foo=x; bar=y; subgraph s { own=1; a } foo=z }');
+  const s = g.subgraphs.get('s')!;
+
+  it('a root holds what any statement declared', () => {
+    expect(['foo', 'own', 'none'].map((k) => hasLocalGraphSym(g, k))).toEqual([true, true, false]);
+  });
+
+  it('a subgraph holds what it declared or was pinned with, not what it inherits', () => {
+    expect(['own', 'foo', 'bar', 'none'].map((k) => hasLocalGraphSym(s, k))).toEqual([true, true, false, false]);
+  });
+});
+
+describe('agxsetGraph', () => {
+  it('sets the value and makes it a local one', () => {
+    const s = parse('digraph { foo=x; bar=y; subgraph s { a } }').subgraphs.get('s')!;
+    agxsetGraph(s, 'foo', 'z');
+    expect([...localGraphAttrs(s)]).toEqual([['foo', 'z']]);
+    expect(s.seededAttrs).toEqual(new Set(['bar']));
+  });
+
+  it('takes a graph that inherited nothing', () => {
+    const g = makeRoot();
+    agxsetGraph(g, 'foo', 'z');
+    expect(g.attrs.get('foo')).toBe('z');
   });
 });

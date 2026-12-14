@@ -1,0 +1,22 @@
+digraph G {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 0 0 0 0 0 ",
+		bb="0,0,0,0",
+		nodesep=100000000,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	a	[height=0.5,
+		pos="0,91",
+		width=1.0972];
+	c	[_draw_="c 7 -#000000 e 0 18 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 0 13.8 0 6.21 1 -c ",
+		height=0.5,
+		pos="0,18",
+		width=0.75];
+	b	[height=0.5,
+		pos="0,91",
+		width=0.75];
+	a -> a	[label=x];
+	b -> b	[label=y];
+	a -> c;
+}

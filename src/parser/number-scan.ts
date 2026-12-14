@@ -112,7 +112,7 @@ export function scanNumberAmbiguities(src: string, stripped: string): NumberAmbi
   return out;
 }
 
-/** agwarningf text for one chkNum ambiguity; a parsed string is "input". */
+/** The text agwarningf gets for one chkNum ambiguity; a parsed string is "input". */
 export function numberAmbiguityMessage(a: NumberAmbiguity): string {
-  return `Warning: syntax ambiguity - badly delimited number '${a.text}' in line ${a.line} of input splits into two tokens`;
+  return `syntax ambiguity - badly delimited number '${a.text}' in line ${a.line} of input splits into two tokens`;
 }

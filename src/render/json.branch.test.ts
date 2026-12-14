@@ -499,7 +499,7 @@ describe('buildJson — cylinder shape draws a filled_bezier (op B) periphery', 
 // ---------------------------------------------------------------------------
 // collectDrawLookup cluster correlation: a non-"cluster"-prefixed subgraph is
 // filtered from the xdot re-render (not drawable), so a cluster nested inside
-// it must fall into the `correlate` else branch (descend g, hold xg position).
+// it must take pairWrittenSubgraphs' omitted path (descend g, hold xg's parent).
 // ---------------------------------------------------------------------------
 
 describe('buildJson — cluster nested inside a non-cluster subgraph still resolves', () => {

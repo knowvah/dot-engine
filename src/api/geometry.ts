@@ -78,6 +78,11 @@ export interface BoundsGeometry {
  * @see lib/common/types.h:ND_coord, ND_width, ND_height
  */
 export interface NodeGeometry {
+  /**
+   * The node's stored name. A node that DOT text names `"%x"` is `%<id>` after `parse`, as in C.
+   */
+  // Code review: NodeGeometry.name is the stored name, so a parsed "%x" node reads back as
+  // %<id>. Revisit if callers need the written name.
   name: string;
   x: number;
   y: number;

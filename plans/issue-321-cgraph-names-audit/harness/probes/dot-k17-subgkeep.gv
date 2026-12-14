@@ -1,0 +1,1 @@
+digraph G { subgraph s { edge [color=blue]; a -> b [key=k] } subgraph t { a -> b [key=k, style=bold]; a -> b } }

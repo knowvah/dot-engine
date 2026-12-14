@@ -24,15 +24,13 @@ import { invalidArgType } from '../errors.js';
 import { resolveEdgeAnchor, resolveObjAnchor, beginAnchorIf } from './anchor.js';
 import type { ShapeDesc, TextlabelT } from '../common/types.js';
 import { type LayerInfo, parseLayers } from '../common/layers.js';
-import { RenderJob, EMIT_CLUSTERS_LAST, createObjState, ObjType, EmitState } from './job.js';
+import { RenderJob, clustersLast, createObjState, ObjType, EmitState, type ObjState } from './job.js';
+import { labelTextOf, resolveNodeMapData } from './node-map-data.js';
 import { walkNodesAndEdges, clusterShown } from './emit-walk.js';
 import { initBb } from '../common/emit-bb.js';
 import { firstLayer, nextLayer, numPhysicalLayers, validLayer } from './first-layer.js';
 import { polyInit } from '../common/poly-init.js';
-import {
-  setHtmlAnchorObj,
-  setHtmlObjImgscale,
-} from '../common/htmltable-emit-rules.js';
+import { seedHtmlAnchor, setHtmlObjImgscale } from '../common/htmltable-emit-rules.js';
 import { nodeAttr } from '../common/poly-init.js';
 import {
   parseStyleFlags,
@@ -42,7 +40,7 @@ import {
   styleHasInvisibleAlias,
   styleTokens,
 } from '../common/style-resolve.js';
-import { isPointNode } from '../common/poly-gencode.js';
+import { isPointNode } from '../common/node-shape.js';
 import {
   resolveRenderColor, resolveFillColorName, edgeFillName, withColorScheme, reportEdgeColors, reportColorNames, backgroundColors,
   setRendererKnownColors,
@@ -50,7 +48,7 @@ import {
 import { emitRoundedBezier } from '../common/poly-shapes.js';
 import { applyClusterObjState, clusterAttr, clusterStyle, clusterPeripheries, isStripedCluster, renderStripedClusterBox, beginClusterAnchor } from './device-cluster.js';
 import { transformPoint } from './device-transform.js';
-import { deviceClip, emitXdot } from './emit-xdot.js';
+import { deviceClip, emitXdot, setBackgroundFill } from './emit-xdot.js';
 import { gvrenderSetStyle, edgeStyleResets } from './gvrender-set-style.js';
 import { renderOneLabel, renderNodeXLabel, renderClusterLabel, reportEdgeLabelColors } from './device-labels.js';
 export { transformPoint, applyRotation, applyScale, buildPoint } from './device-transform.js';
@@ -79,18 +77,13 @@ declare module './job.js' {
 // Node/Edge walk helpers
 // ---------------------------------------------------------------------------
 
-/** Label text for anchor tooltip defaults (C: obj->label). */
-function labelTextOf(lp: unknown): string | null {
-  return (lp as TextlabelT | undefined)?.text ?? null;
-}
-
-/**
- * Inner body of renderNode — runs inside the push/pop try block.
- * Extracted to keep renderNode under the 30-line hook limit.
- * @see lib/common/emit.c:emit_begin_node:1654
- */
-function emitNodeBody(n: Node, renderer: RendererPlugin, job: RenderJob): void {
-  setHtmlAnchorObj(svgNodeId(n, job), labelTextOf(n.info.label), job.obj ?? undefined);
+/** Inner body of renderNode, inside the push/pop try block. initObjMapData
+ * runs before the html anchor seed copies the node's url/tooltip/target.
+ * @see lib/common/emit.c:emit_begin_node:1633 */
+function emitNodeBody(n: Node, renderer: RendererPlugin, job: RenderJob, obj: ObjState): void {
+  const id = svgNodeId(n, job);
+  resolveNodeMapData(n, id, obj);
+  seedHtmlAnchor(() => id, labelTextOf(n.info.label), job);
   setHtmlObjImgscale(nodeAttr(n, n.root, 'imagescale'));
   // C sets the node's colorscheme at the tail of emit_begin_node and restores
   // it at the head of emit_end_node, so the window spans codefn AND the xlabel
@@ -139,20 +132,12 @@ export function renderNode(n: Node, renderer: RendererPlugin, job: RenderJob, do
   obj.emitState = EmitState.NDraw;
   job.pushObj(obj);
   try {
-    emitNodeBody(n, renderer, job);
+    emitNodeBody(n, renderer, job, obj);
   } finally {
     job.popObj();
   }
 }
 
-/**
- * Render a single edge.
- * push_obj_state before beginEdge; pop_obj_state after endEdge.
- * @see lib/common/emit.c:emit_edge
- * @see lib/common/emit.c:emit_begin_edge:2715
- * @see lib/common/emit.c:emit_end_edge:3028
- * @see lib/common/emit.c:emit_edge_graphics:2350 (color/pencolor/penwidth)
- */
 /**
  * Set the edge pen color/type/width on job.obj from the edge's attrs — mirrors
  * emit_edge_graphics. (AD1: style flows through job.obj, not ad-hoc renderer reads.)
@@ -180,6 +165,8 @@ function setEdgePen(e: Edge, job: RenderJob, styles: readonly string[]): void {
   }
 }
 
+/** Render a single edge: push_obj_state before beginEdge, pop after endEdge.
+ * @see lib/common/emit.c:emit_edge ; emit_begin_edge:2715 ; emit_end_edge:3028 */
 export function renderEdge(e: Edge, renderer: RendererPlugin, job: RenderJob): void {
   emitEdgeComments(e, renderer, job); // before the invis shortcircuit, as C
   // Shortcircuit invisible edges: C omits the whole edge (no group/title/path)
@@ -197,11 +184,11 @@ export function renderEdge(e: Edge, renderer: RendererPlugin, job: RenderJob): v
   job.pushObj(obj);
   setEdgePen(e, job, styles);
   try {
-    // @see lib/common/emit.c:emit_begin_edge / getObjId
-    setHtmlAnchorObj(svgEdgeId(e, job), labelTextOf(e.info.label), job.obj ?? undefined);
-    // Resolve edge url/tooltip/target/id into obj for the whole-edge anchor
-    // (svg endEdge) and the per-label sub-anchors (renderEdgeLabels).
-    resolveEdgeAnchor(e, svgEdgeId(e, job), obj);
+    // emit_begin_edge: initObjMapData (url/tooltip/target/id into obj) runs before
+    // any label, so the html anchor seed copies them. @see lib/common/emit.c:emit_begin_edge
+    const id = svgEdgeId(e, job);
+    resolveEdgeAnchor(e, id, obj);
+    seedHtmlAnchor(() => id, labelTextOf(e.info.label), job);
     // Activate the edge's colorscheme around the whole emission so label
     // textspans resolve numeric color indices (e.g. fontcolor=2) against it,
     // mirroring C's setColorScheme window in emit_edge.
@@ -231,7 +218,7 @@ export function renderEdge(e: Edge, renderer: RendererPlugin, job: RenderJob): v
  */
 export function renderGraphLabel(g: Graph, renderer: RendererPlugin, job: RenderJob): void {
   // @see lib/common/emit.c:emit_begin_graph / getObjId (graph being emitted → graph<AGSEQ>)
-  setHtmlAnchorObj(svgGraphId(g, job), labelTextOf(g.info.label), job.obj ?? undefined);
+  seedHtmlAnchor(() => svgGraphId(g, job), labelTextOf(g.info.label), job);
   renderOneLabel(g.info.label as TextlabelT | undefined, renderer, job, false);
 }
 
@@ -255,7 +242,7 @@ function renderClusterBox(
   }
   if (parseStyleFlags(clusterStyle(sg)).rounded) {
     const af = [{ x: ll.x, y: ll.y }, { x: ur.x, y: ll.y }, { x: ur.x, y: ur.y }, { x: ll.x, y: ur.y }];
-    emitRoundedBezier(af, { x: 0, y: 0 }, filled, { renderer, job });
+    emitRoundedBezier(af, filled, { renderer, job });
     return;
   }
   const rawPts = [{ x: ll.x, y: ll.y }, { x: ll.x, y: ur.y }, { x: ur.x, y: ur.y }, { x: ur.x, y: ll.y }];
@@ -274,15 +261,18 @@ function drawClusterInScheme(sg: Graph, renderer: RendererPlugin, job: RenderJob
   // the "clustN_l_0" gradient prefix. seq is stable on the subgraph, so the
   // begin/assign order below is no longer load-bearing.
   // @see lib/common/emit.c:209 getObjId (AGRAPH/cluster: pfx="clust")
+  // emit_begin_cluster: initObjMapData before gvrender_begin_cluster, and so
+  // before the html anchor seed copies the cluster's url/tooltip/target.
+  // @see lib/common/emit.c:3711-3713
+  const clusterId = svgClusterId(sg, job);
+  const label = labelTextOf(sg.info.label);
+  if (job.obj !== null) resolveObjAnchor(sg, label, clusterId, job.obj);
   renderer.beginCluster?.(sg, job);
-  if (job.obj !== null) job.obj.id = svgClusterId(sg, job);
-  // @see lib/common/emit.c:emit_begin_cluster / getObjId
-  setHtmlAnchorObj(svgClusterId(sg, job), labelTextOf(sg.info.label), job.obj ?? undefined);
-  // Resolve the cluster anchor. Drawing devices open it around the box + label;
-  // the map device (EMIT_CLUSTERS_LAST) opens it after the label, so the
-  // cluster's <area> follows its label's cell areas. @see emit.c:3743, 3861
-  if (job.obj !== null) resolveObjAnchor(sg, labelTextOf(sg.info.label), svgClusterId(sg, job), job.obj);
-  const late = (job.flags & EMIT_CLUSTERS_LAST) !== 0;
+  seedHtmlAnchor(() => clusterId, label, job);
+  // Drawing devices open the anchor around the box + label; the map device
+  // (EMIT_CLUSTERS_LAST) opens it after the label, so the cluster's <area>
+  // follows its label's cell areas. @see emit.c:3743, 3861
+  const late = clustersLast(job);
   const anchored = !late && beginClusterAnchor(sg, renderer, job);
   // C draws the boundary box only when peripheries != 0, or (peripheries == 0
   // and the cluster is filled). peripheries=0 + unfilled emits nothing.
@@ -305,12 +295,10 @@ function drawClusterInScheme(sg: Graph, renderer: RendererPlugin, job: RenderJob
  * @see lib/common/emit.c:emit_clusters:3777
  */
 function renderOneCluster(sg: Graph, renderer: RendererPlugin, job: RenderJob, info?: LayerInfo): void {
-  // EMIT_CLUSTERS_LAST (map device): recurse into sub-clusters BEFORE emitting
-  // this cluster's anchor, so an inner cluster's <area> precedes its parent's
-  // (child-first). Drawing devices recurse AFTER (parent-first), below.
-  // @see lib/common/emit.c:emit_clusters (3795 vs 3940)
-  const clustersLast = (job.flags & EMIT_CLUSTERS_LAST) !== 0;
-  if (clustersLast) renderClusters(sg, renderer, job, info);
+  // EMIT_CLUSTERS_LAST (map device): sub-clusters first, so an inner cluster's
+  // <area> precedes its parent's. @see lib/common/emit.c:emit_clusters (3795 vs 3940)
+  const last = clustersLast(job);
+  if (last) renderClusters(sg, renderer, job, info);
   // push_obj_state in emit_begin_cluster (line 3762), before beginCluster
   const obj = createObjState(ObjType.Cluster);
   obj.emitState = EmitState.CDraw;
@@ -321,13 +309,12 @@ function renderOneCluster(sg: Graph, renderer: RendererPlugin, job: RenderJob, i
     // @see lib/common/emit.c:3800 / :3943 emit_clusters
     withColorScheme(clusterAttr(sg, 'colorscheme'), () => drawClusterInScheme(sg, renderer, job));
   } finally {
-    // pop_obj_state in emit_end_cluster (line 3774), before sub-cluster recursion
-    job.popObj();
+    job.popObj(); // pop_obj_state in emit_end_cluster, before the recursion
   }
   // C recurses AFTER emit_end_cluster (line 3940-3941): sub-clusters are drawn
   // with the parent already popped — each has its own independent push/pop.
   // The map device recursed first (child-first), above.
-  if (!clustersLast) renderClusters(sg, renderer, job, info);
+  if (!last) renderClusters(sg, renderer, job, info);
 }
 
 /**
@@ -348,14 +335,12 @@ export function renderClusters(g: Graph, renderer: RendererPlugin, job: RenderJo
 
 /**
  * Primary render loop: beginGraph → graph-label → clusters → nodes → edges → endGraph,
- * in C's emit_page order (emit_background, GD_label, then emit_view).
- *
- * @see lib/gvc/gvrender.c:gvrender_begin_graph
- * @see lib/gvc/gvrender.c:gvrender_end_graph
- * @see lib/common/emit.c:emit_page (3655-3660)
+ * in C's emit_page order (emit_background, GD_label, then emit_view). The root
+ * obj is pushed as emit_begin_graph does, before beginGraph.
+ * @see lib/gvc/gvrender.c:gvrender_begin_graph ; gvrender_end_graph
+ * @see lib/common/emit.c:emit_begin_graph ; emit_page (3655-3660)
  */
 export function renderGraph(g: Graph, job: RenderJob, renderer: RendererPlugin): string {
-  // push_obj_state in emit_begin_graph (line 3573), before beginGraph call
   const obj = createObjState(ObjType.RootGraph);
   obj.emitState = EmitState.GDraw;
   job.pushObj(obj);
@@ -364,13 +349,15 @@ export function renderGraph(g: Graph, job: RenderJob, renderer: RendererPlugin):
     // emit_graph sets job->layerNum = 0 before emit_begin_graph.
     job.layerNum = 0;
     job.layerIDs = info.layerIDs;
+    // emit_begin_graph: initObjMapData before gvrender_begin_graph. @see emit.c:3529
+    resolveObjAnchor(g, labelTextOf(g.info.label), svgGraphId(g, job), obj);
     renderer.beginGraph(g, job);
     const cur = firstLayer(job, info, renderer.beginLayer !== undefined);
     for (; validLayer(job); nextLayer(job, cur)) {
       const layered = numPhysicalLayers(job, info) > 1;
       // gvrender_begin_layer/end_layer are no-ops without a plugin callback.
       if (layered) renderer.beginLayer?.(info.layerIDs[job.layerNum]!, job);
-      renderPage(g, renderer, job, info);
+      renderPage(g, obj, renderer, job, info);
       if (layered) renderer.endLayer?.(job);
     }
     renderer.endGraph(g, job);
@@ -384,29 +371,44 @@ export function renderGraph(g: Graph, job: RenderJob, renderer: RendererPlugin):
 /** One page (per layer): graph group, background+label (in the graph anchor, which
  * closes before emit_view), clusters, nodes/edges.
  * @see lib/common/emit.c:emit_page (3651-3660) */
-function renderPage(g: Graph, renderer: RendererPlugin, job: RenderJob, info: LayerInfo): void {
-  renderer.beginPage?.(g, job);
-  if (job.obj !== null) {
-    resolveObjAnchor(g, labelTextOf(g.info.label), svgGraphId(g, job), job.obj);
+function renderPage(g: Graph, obj: ObjState, renderer: RendererPlugin, job: RenderJob, info: LayerInfo): void {
+  // NotFirstPage: the page's id is the layer prefix + the graph's, restored
+  // after gvrender_end_page. `obj` is the root obj renderGraph pushed. C's
+  // "layer" stands in for a NULL obj->id. @see lib/common/emit.c:emit_page (3555-3562, 3607)
+  const saveId = obj.id;
+  // Code review: the page id swap covers only layerNum > 1, while C's
+  // NotFirstPage also covers pagination. Revisit if multi-page output
+  // (page/size splitting) is ever ported.
+  if (job.layerNum > 1) obj.id = job.idLayerPrefix() + (saveId ?? 'layer');
+  // The restore sits in a finally so a throwing hook cannot leave the page id
+  // on the root obj (C has no throw path here).
+  try {
+    renderer.beginPage?.(g, job);
+    const anchored = beginAnchorIf(renderer, job);
+    // emit_page opens the graph's colorscheme around the background and label.
+    withColorScheme(g.attrs.get('colorscheme'), () => {
+      // Code review: 'svg' stands for GVDEVICE_DOES_TRUECOLOR. Revisit when another
+      // truecolor device is ported.
+      const background = backgroundColors(g.attrs.get('bgcolor'), renderer.type === 'svg');
+      reportColorNames(background);
+      setBackgroundFill(obj, background);
+      renderer.pageBackground?.(g, job);
+      emitXdot(g, renderer, job); // the end of emit_background
+      // emit root-graph label before clusters/nodes @see lib/common/emit.c:emit_page
+      renderGraphLabel(g, renderer, job);
+    });
+    if (anchored) renderer.endAnchor?.(job);
+    // emit_view: clusters are drawn BEFORE nodes/edges normally, but the map
+    // device (EMIT_CLUSTERS_LAST) emits their <area> AFTER, so a node/edge area
+    // precedes its enclosing cluster's. @see lib/common/emit.c:emit_view (3513-3565)
+    const last = clustersLast(job);
+    if (!last) renderClusters(g, renderer, job, info);
+    walkNodesAndEdges(g, renderer, job, info);
+    if (last) renderClusters(g, renderer, job, info);
+    renderer.endPage?.(g, job);
+  } finally {
+    obj.id = saveId;
   }
-  const anchored = beginAnchorIf(renderer, job);
-  // emit_page opens the graph's colorscheme around the background and label.
-  withColorScheme(g.attrs.get('colorscheme'), () => {
-    reportColorNames(backgroundColors(g.attrs.get('bgcolor'), renderer.type === 'svg'));
-    renderer.pageBackground?.(g, job);
-    emitXdot(g, renderer, job); // the end of emit_background
-    // emit root-graph label before clusters/nodes @see lib/common/emit.c:emit_page
-    renderGraphLabel(g, renderer, job);
-  });
-  if (anchored) renderer.endAnchor?.(job);
-  // emit_view: clusters are drawn BEFORE nodes/edges normally, but the map
-  // device (EMIT_CLUSTERS_LAST) emits their <area> AFTER, so a node/edge area
-  // precedes its enclosing cluster's. @see lib/common/emit.c:emit_view (3513-3565)
-  const clustersLast = (job.flags & EMIT_CLUSTERS_LAST) !== 0;
-  if (!clustersLast) renderClusters(g, renderer, job, info);
-  walkNodesAndEdges(g, renderer, job, info);
-  if (clustersLast) renderClusters(g, renderer, job, info);
-  renderer.endPage?.(g, job);
 }
 
 // ---------------------------------------------------------------------------
@@ -433,7 +435,7 @@ function newRenderJob(ctx: GvcContext, format: string, inlineImages: boolean): R
  * @throws TypeError `ERR_INVALID_ARG_TYPE` if `ctx` is not a GvcContext, `g`
  *   is not an object, or `format` is not a string
  * @throws TypeError `ERR_INVALID_ARG_VALUE` if no renderer is registered for format
- * @see lib/gvc/gvrender.c:gvrender_select
+ * @see lib/gvc/gvrender.c:gvrender_select · lib/common/emit.c:gvRenderJobs
  */
 export function render(ctx: GvcContext, g: Graph, format: string, inlineImages = false): string {
   if (!(ctx instanceof GvcContext)) throw invalidArgType('ctx', 'GvcContext', ctx);
@@ -443,10 +445,11 @@ export function render(ctx: GvcContext, g: Graph, format: string, inlineImages =
   initBb(g); // spl->bb for edge_in_box, before init_gvc. @see lib/common/emit.c:4216
   // gvc->bb = GD_bb(g) verbatim -- no recompute fallback. Every layout engine
   // sets g.info.bb itself before render() runs; when a layout phase aborts
-  // before that point (2825: dot_position fails before set_aspect), C leaves
-  // GD_bb at its zero default and the degenerate box propagates into the clip
-  // below, excluding every node via node_in_box -- do not paper over that with
-  // a recompute, it is the mechanism that produces C's near-empty output.
+  // before that point (an overlong aux edge: dot_position returns before
+  // set_aspect), C leaves GD_bb at its zero default and the degenerate box
+  // propagates into the clip below, excluding every node via node_in_box -- do
+  // not paper over that with a recompute, it is the mechanism that produces C's
+  // near-empty output.
   // @see lib/common/emit.c:3272 init_gvc (gvc->bb = GD_bb(g))
   job.bb = g.info.bb;
   // init_job_pad: job.pad from `pad=`, else the render device's default pad,

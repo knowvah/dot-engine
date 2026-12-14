@@ -1,0 +1,23 @@
+digraph t {
+	graph ["<>"=x,
+		bar=mid,
+		bb="0,0,112,36",
+		foo=root,
+		hidden="",
+		own=t
+	];
+	node [color=red,
+		label=q,
+		shape=box,
+		style=""
+	];
+	edge [color=green,
+		penwidth=2
+	];
+	b	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	c	[height=0.5,
+		pos="85,18",
+		width=0.75];
+}

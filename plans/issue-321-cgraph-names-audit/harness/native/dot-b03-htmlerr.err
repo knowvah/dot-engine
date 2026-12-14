@@ -1,0 +1,6 @@
+Error: mismatched tag in line 1 
+... x</i> ...
+in label of node %9
+Error: mismatched tag in line 1 
+... x</i> ...
+in label of edge %13 -> %13

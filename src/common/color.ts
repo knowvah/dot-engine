@@ -7,7 +7,10 @@
 
 import { isExactlyEqual } from '../util/math.js';
 import { COLOR_LIB } from './colorData.js';
+import { fms } from './fma.js';
+import { fmax, fmin } from './libm-fminmax.js';
 import { registerRenderState } from './render-state.js';
+import { scanDoubles } from './scan-doubles.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -89,8 +92,8 @@ export function hsv2rgb(
   const i = Math.trunc(h);
   const f = h - i;
   const p = v * (1 - s);
-  const q = v * (1 - s * f);
-  const t = v * (1 - s * (1 - f));
+  const q = v * fms(s, f, 1);
+  const t = v * fms(s, 1 - f, 1);
   return hsv2rgbSwitch(i, v, p, q, t);
 }
 
@@ -126,8 +129,8 @@ export function rgb2hsv(
   g: number,
   b: number,
 ): { h: number; s: number; v: number } {
-  const rgbmin = Math.min(r, Math.min(g, b));
-  const rgbmax = Math.max(r, Math.max(g, b));
+  const rgbmin = fmin(r, fmin(g, b));
+  const rgbmax = fmax(r, fmax(g, b));
   let st = 0.0;
   let ht = 0.0;
   if (rgbmax > 0.0) st = (rgbmax - rgbmin) / rgbmax;
@@ -297,21 +300,25 @@ function parseHexColor(p: string): RgbaTuple | null {
   return { r: r | (r << 4), g: gg | (gg << 4), b: b | (b << 4), a: 255 };
 }
 
-/** Clamp a number to [0, 1]. */
+/** Clamp a number to [0, 1]; a NaN becomes 1. @see lib/common/colxlate.c:colorxlate */
 function clamp01(x: number): number {
-  return Math.max(0.0, Math.min(1.0, x));
+  return fmax(fmin(x, 1.0), 0.0);
 }
 
-/** Parse "H,S,V" or "H S V [A]" style strings. Returns null on failure. */
+/**
+ * Parse an hsv value such as ".6,.5,.3" as colorxlate does: every `,` becomes
+ * a space and `sscanf("%lf%lf%lf%lf")` reads the rest, so a number may be
+ * anything strtod accepts and trailing text is ignored. Null when fewer than
+ * three convert; the alpha is 1 when it does not.
+ * @see lib/common/colxlate.c:colorxlate
+ */
 function parseHsvString(p: string): HsvaTuple | null {
   const first = p.charAt(0);
   if (first !== '.' && !(first >= '0' && first <= '9')) return null;
-  const parts = p.replace(/,/g, ' ').trim().split(/\s+/);
-  if (parts.length < 3) return null;
-  const H = parseFloat(parts[0]); const S = parseFloat(parts[1]); const V = parseFloat(parts[2]);
-  if (isNaN(H) || isNaN(S) || isNaN(V)) return null;
-  const rawA = parts.length >= 4 ? parseFloat(parts[3]) : 1.0;
-  return { H: clamp01(H), S: clamp01(S), V: clamp01(V), A: clamp01(isNaN(rawA) ? 1.0 : rawA) };
+  const vals = scanDoubles(p.replace(/,/g, ' '), 4);
+  if (vals.length < 3) return null;
+  // three or four values, so the first three exist
+  return { H: clamp01(vals[0]!), S: clamp01(vals[1]!), V: clamp01(vals[2]!), A: clamp01(vals[3] ?? 1.0) };
 }
 
 // ---------------------------------------------------------------------------

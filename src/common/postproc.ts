@@ -29,6 +29,7 @@ import { addXLabels } from './xlabels-place.js';
 import { registerRenderState } from './render-state.js';
 import { getState, GVSPLINES } from './layout-state.js';
 import { agerrorf } from './agerr.js';
+import { agNamesOf } from '../model/cgraph-ops.js';
 
 /** Concentrated multi-edge duplicate — never drawn. @see lib/common/const.h:IGNORED */
 const IGNORED_EDGE = 6;
@@ -232,7 +233,7 @@ function translateDrawing(g: Graph): void {
       // @see lib/common/postproc.c:map_edge ("lost %s %s edge")
       if (e.info.spl === undefined) {
         if (!(g.info.concentrate ?? false) && (e.info.edge_type ?? 0) !== IGNORED_EDGE) {
-          agerrorf(`lost ${e.tail.name} ${e.head.name} edge`);
+          agerrorf(`lost ${agNamesOf(e.tail, e.head).join(' ')} edge`);
         }
         continue;
       }

@@ -1,0 +1,1 @@
+digraph G{clusterrank=global;subgraph cluster_0{b->b;f->d;subgraph s1{{rank=sink;e;e}}}e;{rank=max;c;a}{rank=sink;e;c}subgraph s3{f->e;a->e;}{rank=source;e;a}}

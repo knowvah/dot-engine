@@ -1,0 +1,1 @@
+digraph G{e->a;{rank=min;a;e}{rank=source;b;a}c->c;b->b;}

@@ -1,5 +1,9 @@
 # issue-140 mission — observations (2026-11-10)
 
+> **Superseded in part by issue #320 (2026-12-13):** `renderedDraws` is gone.
+> `storedNodeAttrs`, `storedEdgeAttrs` and `storedGraphAttrs`
+> (`src/render/dot/write-back.ts`) lay this render's strings over the stored ones.
+
 ## Observation: a follow-up written from a doc comment, never probed, was false
 - **Context**: #140 (follow-up 154) said `-Tjson` prints only this render's draw strings.
 - **Finding**: it came from the doc comment on `drawStringsByObject` (`src/render/dot.ts:107`), which

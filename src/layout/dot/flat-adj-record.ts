@@ -9,12 +9,14 @@
  */
 
 import type { Graph } from '../../model/graph.js';
+import { isDirectedKind } from '../../model/graph.js';
 import type { Edge } from '../../model/edge.js';
 import type { Node } from '../../model/node.js';
 import { ShapeKind, type ShapeDesc } from '../../common/types.js';
 import { agerr, agwarningf } from '../../common/agerr.js';
 import { registerRenderState } from '../../common/render-state.js';
 import { isFlatAdjacent, flatLeadPair } from './splines-flat.js';
+import { agNamesOf } from '../../model/cgraph-ops.js';
 
 /** @see lib/dotgen/dotsplines.c:1145 */
 export const MSG_FLAT_ADJ_RECORD =
@@ -40,8 +42,7 @@ function isRecord(n: Node): boolean {
 
 /** `agisdirected(g) ? "->" : "--"`. */
 function edgeOp(g: Graph): string {
-  const kind = g.root.kind;
-  return kind === 'directed' || kind === 'strict-directed' ? EDGEOP_DIRECTED : EDGEOP_UNDIRECTED;
+  return isDirectedKind(g.root.kind) ? EDGEOP_DIRECTED : EDGEOP_UNDIRECTED;
 }
 
 /**
@@ -62,7 +63,8 @@ export function lostFlatAdjRecordEdge(g: Graph, e: Edge): boolean {
   if (!flatAdjRecord.warned) {
     flatAdjRecord.warned = true;
     agwarningf(MSG_FLAT_ADJ_RECORD);
-    agerr('prev', `  Edge ${tn.name} ${edgeOp(g)} ${hn.name}`);
+    const [tail, head] = agNamesOf(tn, hn);
+    agerr('prev', `  Edge ${tail} ${edgeOp(g)} ${head}`);
   }
   return true;
 }

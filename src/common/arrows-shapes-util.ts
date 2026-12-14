@@ -9,6 +9,8 @@
  */
 
 import type { Point } from '../model/geom.js';
+import { fma, fms } from './fma.js';
+import { libmHypot } from './libm-hypot.js';
 import type { ArrowDrawOp, ResolvedArrow } from './arrows-types.js';
 import {
   ARROW_LENGTH,
@@ -29,7 +31,7 @@ export const vscale = (c: number, p: Point): Point => ({ x: c * p.x, y: c * p.y 
 /** A vector of length `dist` pointing along `-u` (zero for degenerate `u`). */
 export const negUnit = (u: Point, dist: number): Point => {
   if (u.x === 0 && u.y === 0) return { x: 0, y: 0 };
-  const h = Math.hypot(u.x, u.y);
+  const h = libmHypot(u.x, u.y);
   return { x: dist * (-u.x / h), y: dist * (-u.y / h) };
 };
 
@@ -49,13 +51,13 @@ export const backwardDelta = (u: Point, penwidth: number): Point => negUnit(u, p
  * @see lib/common/arrows.c:arrow_type_normal0 / arrow_type_crow0 (delta math)
  */
 export function axialProjection(phiSrc: Point, from: Point, to: Point, sign: number): Point {
-  const hp = Math.hypot(phiSrc.x, phiSrc.y);
+  const hp = libmHypot(phiSrc.x, phiSrc.y);
   const cosPhi = phiSrc.x / hp;
   const sinPhi = phiSrc.y / hp;
   const phi = phiSrc.y > 0 ? Math.acos(cosPhi) : -Math.acos(cosPhi);
   const dx = to.x - from.x;
   const dy = to.y - from.y;
-  const h = Math.hypot(dx, dy);
+  const h = libmHypot(dx, dy);
   const cosAlpha = dx / h;
   const alpha = dy > 0 ? Math.acos(cosAlpha) : -Math.acos(cosAlpha);
   const len = sign * h * Math.cos(alpha - phi);
@@ -74,7 +76,7 @@ export function axialProjection(phiSrc: Point, from: Point, to: Point, sign: num
  * @see lib/common/arrows.c:arrow_gen, arrow_gen_type (EPSILON .0001)
  */
 export const componentU = (dir: Point, lenfact: number, arrowsize: number): Point => {
-  const s = ARROW_LENGTH / (Math.hypot(dir.x, dir.y) + ARROW_EPSILON);
+  const s = ARROW_LENGTH / (libmHypot(dir.x, dir.y) + ARROW_EPSILON);
   const ux = (dir.x + (dir.x >= 0 ? ARROW_EPSILON : -ARROW_EPSILON)) * s;
   const uy = (dir.y + (dir.y >= 0 ? ARROW_EPSILON : -ARROW_EPSILON)) * s;
   return { x: ux * lenfact * arrowsize, y: uy * lenfact * arrowsize };
@@ -128,7 +130,7 @@ export interface Arm { cos: number; sin: number; angle: number }
 export function arm(from: Point, to: Point): Arm {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
-  const h = Math.hypot(dx, dy);
+  const h = libmHypot(dx, dy);
   const cos = dx / h;
   const sin = dy / h;
   return { cos, sin, angle: dy > 0 ? Math.acos(cos) : -Math.acos(cos) };
@@ -149,8 +151,9 @@ export function miterShape(baseLeft: Point, P: Point, baseRight: Point, penwidth
   const a = arm(baseLeft, P);
   const b = arm(P, baseRight);
   const hpw = penwidth / 2.0;
-  const P1: Point = { x: P.x - hpw * a.sin, y: P.y + hpw * a.cos };
-  const P2: Point = { x: P.x - hpw * b.sin, y: P.y + hpw * b.cos };
+  // each coordinate is one fused multiply-add in the oracle
+  const P1: Point = { x: fms(hpw, a.sin, P.x), y: fma(hpw, a.cos, P.y) };
+  const P2: Point = { x: fms(hpw, b.sin, P.x), y: fma(hpw, b.cos, P.y) };
   const raw = b.angle - Math.PI - a.angle;
   const theta = raw + (raw <= -Math.PI ? 2 * Math.PI : 0);
   if (1.0 / Math.sin(theta / 2.0) > STROKE_MITERLIMIT) {
@@ -158,5 +161,5 @@ export function miterShape(baseLeft: Point, P: Point, baseRight: Point, penwidth
     return [{ x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 }, P1, P2];
   }
   const l = hpw / Math.tan(theta / 2.0);
-  return [{ x: P1.x + l * a.cos, y: P1.y + l * a.sin }, P1, P2];
+  return [{ x: fma(l, a.cos, P1.x), y: fma(l, a.sin, P1.y) }, P1, P2];
 }

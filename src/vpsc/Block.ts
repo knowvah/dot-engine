@@ -8,6 +8,8 @@
  * @see lib/vpsc/block.cpp
  */
 
+import { fma, fms } from "../common/fma.js";
+import { unfusedTerms } from "../common/square-sum.js";
 import { Variable } from "./Variable.js";
 import { Constraint } from "./Constraint.js";
 import {
@@ -17,6 +19,12 @@ import {
   heapInsert,
   mergeHeaps,
 } from "./HeapUtils.js";
+
+/**
+ * Terms per round of the vectorised sums of block.cpp
+ * (`__ZN5Block23desiredWeightedPositionEv`, `__ZN5Block4costEv`).
+ */
+const SUM_VECTOR_TERMS = 4;
 
 const enum Direction { NONE, LEFT, RIGHT }
 
@@ -57,15 +65,19 @@ export class Block {
     v.block = this;
     this.vars.push(v);
     this.weight += v.weight;
-    this.wposn += v.weight * (v.desiredPosition - v.offset);
+    this.wposn = fma(v.weight, v.desiredPosition - v.offset, this.wposn);
     this.posn = this.wposn / this.weight;
   }
 
   /** @see lib/vpsc/block.cpp: Block::desiredWeightedPosition */
   desiredWeightedPosition(): number {
+    const vars = this.vars;
+    const vecEnd = unfusedTerms(vars.length, SUM_VECTOR_TERMS);
     let wp = 0;
-    for (const v of this.vars) {
-      wp += (v.desiredPosition - v.offset) * v.weight;
+    let i = 0;
+    for (; i < vecEnd; i++) wp += (vars[i]!.desiredPosition - vars[i]!.offset) * vars[i]!.weight;
+    for (; i < vars.length; i++) {
+      wp = fma(vars[i]!.desiredPosition - vars[i]!.offset, vars[i]!.weight, wp);
     }
     return wp;
   }
@@ -118,7 +130,7 @@ export class Block {
    */
   mergeInto(b: Block, c: Constraint, dist: number): void {
     c.active = true;
-    this.wposn += b.wposn - dist * b.weight;
+    this.wposn += fms(dist, b.weight, b.wposn);
     this.weight += b.weight;
     this.posn = this.wposn / this.weight;
     for (const v of b.vars) {
@@ -365,10 +377,17 @@ export class Block {
    * @see lib/vpsc/block.cpp: Block::cost
    */
   cost(): number {
+    const vars = this.vars;
+    const vecEnd = unfusedTerms(vars.length, SUM_VECTOR_TERMS);
     let c = 0;
-    for (const v of this.vars) {
-      const diff = v.position() - v.desiredPosition;
-      c += v.weight * diff * diff;
+    let i = 0;
+    for (; i < vecEnd; i++) {
+      const diff = vars[i]!.position() - vars[i]!.desiredPosition;
+      c += vars[i]!.weight * diff * diff;
+    }
+    for (; i < vars.length; i++) {
+      const diff = vars[i]!.position() - vars[i]!.desiredPosition;
+      c = fma(vars[i]!.weight * diff, diff, c);
     }
     return c;
   }

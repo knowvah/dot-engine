@@ -118,7 +118,7 @@ to **narrow** A1 to "no active divergence on the reference platform," never to
 eliminate the cross-platform caveat; the results so far (below) hold to that
 ceiling: `circo`/`twopi`/`osage` have each surfaced and root-caused a handful of
 genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 99.9/97.3/69.0%
-within 0.5pt of native over the 942-item universe (graphviz 16.1.3), meaning
+within 0.5pt of native over the 942-item universe (graphviz 16.1.3, measured before #336), meaning
 the ported arithmetic (`fma.ts`, `arm-pow.ts`, matched PRNG) holds for most
 graphs — and every diverged id of the 942-item universe is individually
 attributed by injection (solver drift vs. port defect) rather than left as
@@ -166,6 +166,13 @@ three nominally equal x values out of PRISM's solve — C bends `Z->I`
 each side's dumped obstacle set reproduces each side's decision exactly, and
 injecting the oracle's pre-routing `ND_pos` into the port yields 0 diffs
 (`attribution-twopi.json`) — routing and emission are byte-faithful.
+
+**Native does not repeat these edges (2026-12-13, #336).** Native draws `Z->I` and
+`i->Z` in two or three ways from run to run, because GTS orders edges by allocation
+address. Since #336 the port has one edge wrong where it had two, measured against the
+drawing native makes most often; against a run that draws `Z->I` straight, the port is
+worse than before. The text above describes the state before #336. A ruling is asked in
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` is the radial/star **mirror** variant of the same pre-routing PRISM FP
 mechanism (accepted 2026-07-11): its 31 leaves are exactly cocircular, so the
@@ -604,11 +611,18 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 ### A4. Oracle in an acknowledged-broken state (the init_rank / pathplan family)
 
 > **Since graphviz 16.1.2 the oracle writes nothing for this family.** `dot` now
-> skips rendering when layout reports an error, so `1581`, `1939`, `2470`,
-> `2471`, `2796`, `2825` and `graphs-structs` are oracle errors in the survey,
-> not conformant or diverged rows; `1435` is unaffected. The port still renders
-> them as described below. See [16.1.2 render skip](#render-skip-16-1-2). The
-> text below describes the state up to graphviz 16.1.1.
+> skips rendering when layout reports an error, so `1939`, `2470`, `2471`,
+> `2796` and `graphs-structs` are oracle errors in the survey, not conformant or
+> diverged rows; `1435` is unaffected. The port still renders them as described
+> below. See [16.1.2 render skip](#render-skip-16-1-2). The text below describes
+> the state up to graphviz 16.1.1.
+>
+> **`1581` and `2825` are no longer members.** Each has a node in a cluster and
+> in a rank set declared after it, which broke the cluster's ranks.
+> graphviz!5195 fixed that cause ([U2](#u2)). The carried oracle has the fix and
+> the port follows it since [#376](https://github.com/knowvah/dot-engine/issues/376): both
+> graphs lay out without an error, and the port equals native. What is said
+> about them below is the state before that fix.
 
 **Affected (graphviz 16.1 sweep):** `1435` (structural-match, maxΔ 0.39 on
 one spline control point; was 503 against the 15.x oracle — the drop was not
@@ -660,9 +674,10 @@ on this abort path. `2825` is now `conformant` (4-element output,
 byte-identical to the oracle). See
 `.agent-notes/2825-rebuild-vlists-abort.md` for the full mechanism trace
 of both parts. `1581` never reaches the inconsistent state at all (a
-*different* upstream cluster-window bug, not `rebuild_vlists`), so it lays
-out its surviving graph in full — that gap remains open. The oracle output
-on `1581` is recovery debris with no upstream-defined semantics. Evidence:
+*different* upstream cluster-window bug, not `rebuild_vlists`), so it laid
+out its surviving graph in full; that gap closed with
+[#376](https://github.com/knowvah/dot-engine/issues/376). The oracle output
+on `1581` was recovery debris with no upstream-defined semantics. Evidence:
 [`1581`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1581.md). On
 every one of these inputs it is the **C oracle** that is broken, by
 graphviz's own account: `2471`, `1939` and `1435` are
@@ -924,6 +939,14 @@ constraint as the control-hull rounding noted in
 any more; the section is retained as historical documentation. Both known
 instances are **`conformant`**: `2620` (2026-07-11) and `2646` (2026-10-12).
 
+**Decided at every site (2026-12-13, #336).** The oracle's own compiler output lists
+every multiply-add that clang contracts. For each one in a C function the port has, a
+ledger (`plans/issue-336-fma-contraction/harness/ledger/`) states what the port does: it
+fuses it through `fma()` (`src/common/fma.ts`), leaves it plain because the product is
+exact, or leaves it unfused where the oracle's vector main loop does. Calls to
+`fmin`/`fmax` go through `src/common/libm-fminmax.ts`. `poly_init` was fused before
+#336. What follows is history.
+
 **Class.** clang arm64 compiles the oracle binary with `-ffp-contract=on`,
 fusing selected multiply-add sequences into single FMA instructions; the
 port runs on V8, which performs strict IEEE-754 rounding. On bit-identical
@@ -980,7 +1003,7 @@ running distance per-step (`sgraph.c:165`, mirrored by the port as
 for 4 routed edges (paths + their arrowheads); the remaining diffs are
 ±1-track renumbering knock-on from those 4 flips.
 
-**Why accepted (irreducibility proven by a controlled experiment).** A
+**Why it was accepted then (shown by a controlled experiment; history).** A
 standalone C harness varying only `-ffp-contract` reproduced both sides on
 the divergent hexagon vertex: `-ffp-contract=on` → `310.29250168188713`
 (matches the oracle), `-ffp-contract=off` → `310.29250168188707` (matches
@@ -990,9 +1013,8 @@ input-injection experiment (only variable: ortho input values) confirmed
 the amplifier: feeding the port's own `orthoEdges` C's exact
 `coord`/`xsize`/`ysize` collapses all 4 corridor divergences to 0 — the
 ortho code has no defect, it is just sensitive (as C's own maze-cost
-routing is) to a 1-2 ULP shift in its input. Matching would mean emulating
-clang's specific FMA contraction of one compiled expression tree in
-`poly_init` — chasing a compiled artifact, not porting source semantics.
+routing is) to a 1-2 ULP shift in its input.
+This was accepted as a compiled artifact at the time; the port fuses it now.
 Full diagnosis: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulated exception (not accepted): `triang.c:ccw`.** One contraction
@@ -1379,6 +1401,22 @@ Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/2 (branch `fix/backg
 
 Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Colour strings escaped in svg `fill=` and `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Affected:** svg output for a colour list whose first item is a known colour name and whose later items contain `"`, `&`, `<` or `>`, on a point node's fill or an arrowhead's fill, for example `fillcolor="red:\" onclick=\"x"`.
+
+**What differs.** For svg, a known colour name keeps the whole list string, and native writes it raw into the attribute (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), so the `"` ends the attribute and `onclick="x"` becomes an attribute of its own: `<ellipse fill="red:" onclick="x" …>`. The port XML-escapes the string: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. The text fill (`svg_textspan`) is escaped the same way. A colour string without those four characters is written byte-for-byte as native writes it.
+
+**Why accepted.** This is a security fix, made by maintainer ruling (#319, 2026-12-11) in place of the ADR-0003 rule that only a carried upstream fix may change port behaviour: native's output lets untrusted DOT add attributes, such as event handlers, to the SVG. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` pins the escaped output for the probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+
+### A16. A partial character at the end of an xdot string is dropped {#a16-partial-character-in-an-xdot-string}
+
+**Affected:** xdot text written by hand or by another tool, when a string's byte count ends inside a multi-byte character. Such text comes from three places: `_background`, a stored draw attribute that `-Tjson` reads back (for example `_tldraw_`), and one that `getDrawOps` reads because the renderer did not replace it (for example `_draw_` on an invisible node). Graphviz never writes such a count. No corpus input is known to hold one.
+
+**What differs.** The string ends at its last whole character. Native (`lib/xdot/xdot.c:parseString`) also keeps the first bytes of the next one, which are not valid UTF-8: `T 1 2 0 5 1 -ÿ` has the text `""` in the port and the single byte `C3` natively. A message that names the string changes with it: for `S 5 -bold中` native warns that the style `bold` + `E4` is unsupported, and the port reads the supported style `bold` and prints nothing. The number of ops and the parse error flag are the same: both stop at the count and drop the ops after it, without a warning.
+
+**Why accepted.** Maintainer ruling on [#330](https://github.com/knowvah/dot-engine/issues/330): the op stream follows C, and the partial character is dropped. `src/xdot/parse-string-bytes.test.ts` pins it against libxdot's output.
+
 ---
 
 ## Upstream fixes carried (U-series) {#u-series}
@@ -1397,9 +1435,18 @@ fix. A fix that exists only as a fork branch or fork issue stays where it is
 the port and the carried oracle agree, and the patch is dropped when the fix
 reaches a release we pin.
 
+U2 to U4 were carried on 2026-12-12, ahead of the port
+([#374](https://github.com/knowvah/dot-engine/issues/374)). The port follows U2
+since [#376](https://github.com/knowvah/dot-engine/issues/376), U3 since
+[#377](https://github.com/knowvah/dot-engine/issues/377) and U4 since
+[#378](https://github.com/knowvah/dot-engine/issues/378).
+
 | U# | Fix | Upstream (MR/issue) | Patch | Status | Drop when |
 |---|---|---|---|---|---|
 | U1 {#u1} | `canon` in `-Tplain` and `-Tplain-ext` no longer reads freed memory when it prints a label that needs no quoting ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | merged upstream (17.0.0), carried onto 16.1.3 | at the pin move to a release that contains `e0c59b69a` |
+| U2 {#u2} | A node in both a cluster and a rank set leaves the cluster whichever of the two comes first in the input, so clusters and rank sets are no longer joined: `rank.c:collapse_sets` runs the rank sets before the clusters. Changes 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 and 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (`7bc51aef8`) | filed, carried onto 16.1.3; the port follows it since [#376](https://github.com/knowvah/dot-engine/issues/376) | at the pin move to a release that contains the merged fix |
+| U3 {#u3} | A set that is constrained to both the first and the last rank stays on the first, with a warning, instead of making a cycle (`trouble in init_rank`): `rank.c:minmax_edges`. A set is on the first rank as `min` or `source`, and on the last as `max` or `sink`. Changes 1328 and 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (`c984e7c83`) | filed, carried onto 16.1.3; the port follows it since [#377](https://github.com/knowvah/dot-engine/issues/377) | at the pin move to a release that contains the merged fix |
+| U4 {#u4} | `concentrate=true`: heads of merged edges are clipped to their own node, repeated edges to and from clusters are drawn once, and edges to different ports of a node are no longer dropped. Changes 2764, 2764_1, 2765, 2765_1 and graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (head `1aa6a9722`) | filed, carried onto 16.1.3; the port follows it since [#378](https://github.com/knowvah/dot-engine/issues/378) | at the pin move to a release that contains the merged fix |
 
 **U1 history.** Until patch 0001 the freed label was an accepted oracle bug
 (class A4, "canon() use-after-free"). `canon` (`lib/common/output.c`) released
@@ -1464,33 +1511,40 @@ nondeterministic: over 20 draws per format it gives one of two layouts, the
 majority in 13 (`plain`) to 18 (`json`) of them
 (`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). The render skip is
 not ported ([#299](https://github.com/knowvah/dot-engine/issues/299)): the port
-keeps libgvc's behaviour and renders after a layout error. Its 41 survey ids
-and 5 engine ids are oracle errors, and its 3 goldens keep their 16.1.1
-reference; see [16.1.2 render skip](#render-skip-16-1-2).
+keeps libgvc's behaviour and renders after a layout error. Its 30 `dot`
+survey ids and 5 engine ids are oracle errors, and its 3 goldens keep their
+16.1.1 reference; see [16.1.2 render skip](#render-skip-16-1-2).
 
 Graphviz 16.1.2 adds seven inputs. [#298](https://github.com/knowvah/dot-engine/issues/298)
 admitted six of them to the corpus: `2745`, `2762`, `2762_1`, `2764`, `2764_1`
 and `2870_3`. `2762`, `2762_1`, `2764` and `2764_1` are conformant on svg, xdot,
-`-Tdot`, `plain`, `json` and the imagemap; `2745` is a render skip. `2764` and
+`-Tdot`, `plain`, `json` and the imagemap; `2745` was a render skip until the
+carried oracle took graphviz!5211 ([U3](#u3)). `2764` and
 `2764_1` are upstream's inputs for `conc_slope`'s fallback when a node has no
 in or out edges, which [#301](https://github.com/knowvah/dot-engine/issues/301)
-ported: on those two inputs the port now constrains the end slope of one edge
-as 16.1.2 does, and the drawing is the same, because the piece of the route
-that slope shapes lies inside the head node. No output moves on the corpus's
+ported: on those two inputs the port then constrained the end slope of one edge
+as 16.1.2 does, and the drawing was the same, because the piece of the route
+that slope shapes lies inside the head node. No output moved then on the corpus's
 21 `concentrate=true` inputs (126 id and format rows on `dot`), theirs
-included. `2870_3` threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
+included. Since graphviz!5212 ([U4](#u4)) the repeated edge that reached the
+fallback is not routed, so neither input reaches it any more.
+`2870_3` threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
 ported the change that fixed it natively (`flat_edges` skips self loops in the
 `other` scan, so a labeled rank-0 loop no longer adds an empty rank); it is
 now conformant on the same six formats. The seventh, `2760`,
 is quarantined as `oracle-crash`: native 16.1.2 still dies on a segmentation
-fault on it, and upstream marks its test as an expected failure.
+fault on it, and upstream marks its test as an expected failure. The carried
+16.1.3 oracle renders it ([U2](#u2)) and the port equals it since [#376](https://github.com/knowvah/dot-engine/issues/376);
+its admission is left to
+[#357](https://github.com/knowvah/dot-engine/issues/357).
 
 [#298](https://github.com/knowvah/dot-engine/issues/298) also admitted six
 inputs that were quarantined as `oracle-crash` but do not crash the oracle:
 `2746`, `2761`, `2761_1`, and three files outside
 `tests/`, `tree-doc-infosrc-record`, `tree-doc-dotguide-structs` and
 `tree-graphs-directed-structs`. Native 16.1.2 exits 1 on each with a layout
-error, so all six are render skips.
+error, so all six were render skips; `2761` and `2761_1` render since the oracle
+carries [U2](#u2).
 
 **Status at graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
 and [#314](https://github.com/knowvah/dot-engine/issues/314) are closed and ported, and [#299](https://github.com/knowvah/dot-engine/issues/299) is closed as not
@@ -1505,13 +1559,14 @@ The re-baseline's classification
 changed to a cause: a 16.1.3 change, a port commit on main, a stale registry,
 or native variance. Two upstream changes move a corpus result. Neither is an
 accepted delta; each is open work on its issue, tracked from
-[#363](https://github.com/knowvah/dot-engine/issues/363).
+[#363](https://github.com/knowvah/dot-engine/issues/363), unless its row says
+that it is ported.
 
 | issue | upstream change | ids that moved at 16.1.3 | engines |
 |---|---|---|---|
 | [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` and `init_job_pagination` saturate (`f9c0849b3`, `9602a6669`) | 2: `2783` and `2784`, conformant → structural-match on the `dot` survey. Both leave every walk (56 rows) | `dot`; every engine walk loses them |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp's `deriveGraph` and `genPorts` order nodes by `ND_id` (`eb0eda57c`, upstream 2879) | 10 rows on 7 ids, all oracle-nondeterministic at 16.1.2 and deterministic now. `1652`, `2108`, `2371` and `2475_2` pass; `2475_1` diverges by solver drift; on `json`, `share-b124` is conformant and `tree-doc-infosrc-plugins` accepted. The port already orders by creation, as 16.1.3 does | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation; `_background` text ops; `parseString` escaped backslashes; `pack` reads `sortv` as unsigned | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation; `_background` text ops; `parseString` escaped backslashes (#361: the parse is ported, with [#330](https://github.com/knowvah/dot-engine/issues/330); the text ops it feeds in `_background` are not drawn until #360); `pack` reads `sortv` as unsigned | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
 
 Graphviz 16.1.3 adds seven inputs. They are quarantined as `pending-input`
 until [#357](https://github.com/knowvah/dot-engine/issues/357) admits them.
@@ -1523,18 +1578,14 @@ Graphviz 16.1.3 keeps the skip; the counts in this section are at 16.1.3.
 Since graphviz 16.1.2 the `dot` command does not render when layout reported an
 error (upstream commit `19b33b581`, `cmd/dot/dot.c:main`): it exits 1 and writes
 nothing. Graphviz 16.1.1 exited 1 too, but wrote the half-laid-out document. The
-port still renders these inputs, as 16.1.1 did, except two that
-[#298](https://github.com/knowvah/dot-engine/issues/298) admitted: on those it throws (they are named under the table
-below).
+port still renders these inputs, as 16.1.1 did.
 
 The maintainer ruled on [#299](https://github.com/knowvah/dot-engine/issues/299):
 not ported. On a layout error (`agerr` at error level) native `dot` 16.1.2
 writes nothing and exits 1. The port renders the drawing and reports the error
 through `console.error`, or to a handler set with `agseterrf`, as libgvc's
-`gvLayout` followed by `gvRender` does. The exceptions are `2761` and
-`2761_1`, where the port throws instead (a port defect, named under the table
-below). A drawing rendered after a reported error comes from a layout that
-failed part way, so it can be incomplete.
+`gvLayout` followed by `gvRender` does. A drawing rendered after a reported
+error comes from a layout that failed part way, so it can be incomplete.
 
 A program that wants `dot`'s skip can build it from the error report:
 install a handler with `agseterrf`, render, restore the previous handler (the
@@ -1572,32 +1623,40 @@ The probe is `digraph { ordering=bogus; a -> b }`
 With no native document there is nothing to compare, so each row below is an
 oracle error, not a divergence and not an accepted delta.
 
-**`dot` survey, 36 ids**, by the first error layout reports. 29 were in the
+**`dot` survey, 30 ids**, by the first error layout reports. 26 were in the
 survey at 16.1.1 (all conformant except `2781` and `2781_1`, which were
-structural matches). The other 7 were admitted by
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2745`, `2746`, `2761`, `2761_1`
-and the three `tree-*` ids. The survey re-run at 16.1.3 records all 7 as
-oracle errors.
+structural matches). The other 4 were admitted by
+[#298](https://github.com/knowvah/dot-engine/issues/298): `2746` and the
+three `tree-*` ids. The survey re-run at 16.1.3 records all 4 as oracle errors.
 
 | first error | ids |
 |---|---|
-| `trouble in init_rank` | `1213-1`, `1213-2`, `1328`, `1939`, `2471`, `2796`, and `2745` |
+| `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
 | `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs`, and `tree-doc-infosrc-record`, `tree-doc-dotguide-structs`, `tree-graphs-directed-structs` |
 | `in routesplines, Proutespline failed` | `2746` |
 | `in routesplines, illegal values of prev … and next …` | `2723` |
 | `lost … edge` | `1323`, `1323_1` |
-| `install_in_rank` | `1581`, and `2761`, `2761_1` |
-| `rebuild_vlists: lead is null for rank 1` | `2825` |
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
 | `No or improper image file` | `2619_1`, `2619_2` |
 
-On two of the admitted ids the port does not render either: it throws, on
-`2761` and `2761_1`
-([#235](https://github.com/knowvah/dot-engine/issues/235), the layout of a packed
-component ignores a failed crossing-minimisation step). That is a port defect,
-open on its issue, not part of the render skip. Since
+Four more ids, `1581`, `2761`, `2761_1` and `2825`, were in the table
+(`install_in_rank`, and `rebuild_vlists: lead is null for rank 1`) until the
+carried oracle took graphviz!5195 ([U2](#u2)). Native renders all four now, and
+the port equals it since [#376](https://github.com/knowvah/dot-engine/issues/376). Their survey
+rows stay oracle errors until the next full survey. On `2761` and `2761_1` the
+port used to throw, because the layout of a packed component ignores a failed
+crossing-minimisation step ([#235](https://github.com/knowvah/dot-engine/issues/235)). That
+gap is still open in the code, but no known input reaches it any more.
+
+Two more ids, `1328` and `2745`, were in the `trouble in init_rank` row until
+the carried oracle took graphviz!5211 ([U3](#u3)). Native renders both now, with
+a warning, and the port equals it since
+[#377](https://github.com/knowvah/dot-engine/issues/377). Their survey rows stay
+oracle errors until the next full survey.
+
+Since
 [#302](https://github.com/knowvah/dot-engine/issues/302) the port reports `2746`'s
 `in routesplines, Proutespline failed` and `lost 00 1 edge` as native does, and
 still writes a document where native writes none (the render skip, not
@@ -1615,14 +1674,17 @@ five conformant, and they rejoined every walk.
 
 **Every other walk.** The `-Tdot`, xdot, `json`, imagemap and `plain` walks and
 all seven engine walks take their ids from the survey's conformant set. Of the
-29 ids that were in the survey at 16.1.1, 16 were in that set, so those 16 are
+29 surveyed ids that stopped rendering at 16.1.2 (the 26 above, and `1328`,
+`1581` and `2825`, which render again), 16 were in that set, so those 16 are
 no longer walked on any engine or format: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`,
 `1939`, `2470`, `2471`, `2516`, `2619_1`, `2619_2`, `2796`, `2825` and
 `graphs-structs`. Their accepted entries in the per-engine registries are
 retired. Most of them still render natively on the other engines (89 of the
 112 id and engine pairs), so the engines lose coverage they could keep.
+<!-- Code review: the "89 of the 112" count was taken before #377 made 1328
+render on dot. Revisit if the other-engine pair counts are re-derived. -->
 `1879` and `2619` were also off the walks until #314, and rejoined them at the
-16.1.3 re-run.
+16.1.3 re-run; `1328`, `1581` and `2825` rejoin them at the next full survey.
 
 **On the engine itself, 5 ids** (xdot, `json`, imagemap and `plain` rows, all
 passing at 16.1.1):
@@ -1689,7 +1751,7 @@ delta (x-network-simplex / compass-port), not an arrowhead defect:
 - **`2825`** — at the time of this arrowhead fix, diverged on a top-level
   `element-count` cause unrelated to conc_opp_flag (no opposing-pair merge
   is triggered there); since closed by the fix-2825-rebuild-vlists mission,
-  see A4 above.
+  see A4 above. It lays out without an error since #376.
 
 These are tracked x-coordinate / structural items, **not** arrowhead bugs.
 
@@ -1738,12 +1800,21 @@ differs from native Graphviz. Found by the `v2-silent-gaps` mission
 - **fdp can differ from native through host libm `cos`/`sin`.** fdp follows
   Graphviz after 15.0.0 (hypot-distance repulsion, `Mlimit`), with the host
   libm's `hypot` reproduced bit-for-bit (`src/common/libm-hypot.ts`, 0
-  mismatches on 400k samples). 251 of the 252 fdp-renderable golden inputs
-  match the native build exactly; the remaining one
-  (`parallel-cluster-ldbxtried`) places cluster port nodes with
-  `T_Wd * cos(alpha)`, and macOS libm `cos(-2.3840764867756761)` is 1 ulp from
-  V8's `Math.cos`; fdp's force loop amplifies that to about 3 in. Apple's
-  `cos` is not reproducible from a short model the way `hypot` is.
+  mismatches on 400k samples). `atan2` at the cluster-port sites
+  (`layout.c:getEdgeList`, `tlayout.c:initPositions`) is computed correctly
+  rounded (`src/common/libm-atan2.ts`, 0 misses on 100k samples), which
+  matches macOS libm except on the rare inputs where macOS is not correctly
+  rounded (about 0.4% of random inputs; `windows-KW91` and `share-b106` meet
+  one). `cos`/`sin` at the port placement (`T_Wd * cos(alpha)`) are not
+  modelled (ruling on #209), and a 1-ulp gap there between macOS libm and
+  V8's `Math.cos`/`Math.sin` still moves the layout: macOS
+  `cos(-2.3840764867756761)` is 1 ulp from V8's, and fdp's force loop
+  amplifies that to about 3 in. The golden `parallel-cluster-ldbxtried`, the
+  corpus rows `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
+  `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,
+  `tree-doc-infosrc-plugins` and `tree-doc-dotguide-compound` (one cluster `bb`
+  off by 1.6e-14) differ for that reason alone: with macOS's values injected
+  they equal native (graphviz 16.1.3).
 - **Native crashes the port defines.** Native Graphviz exits 139 on neato
   `mode=KK` with `model=mds` and an edge `len` in nearly every run (1 survivor
   in about 1500; `mds_model` indexes `GD_dist` by a 1-based sequence number:
@@ -1824,6 +1895,10 @@ Each item states what native does and what the port does.
   Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/1 (branch `fix/xdotbb-null-span`).
 - **neato on a subgraph.** Native exited 139 laying out either subgraph of the one graph tested, a plain
   subgraph and a cluster. The port returns output.
+- **`sep` or `esep` without a number.** For an empty value, blanks or a lone `+`,
+  `sscanf` returns EOF, which `parseFactor` (`lib/neatogen/adjust.c:1019`) takes for
+  success: native goes on with two uninitialised numbers. The port reads no margin from
+  the attribute, so the default margin applies.
 
 ### Part 11 outcomes
 
@@ -1903,7 +1978,6 @@ These are deliberate scope boundaries, not bugs. The library targets **SVG**
   `dot` command writes nothing and exits 1 when layout reports an error. No library
   function does this, so the port renders as libgvc's `gvLayout` and
   `gvRender` do and reports the error through `console.error` or `agseterrf`
-  (except on `2761` and `2761_1`, where the port throws, #235)
   ([16.1.2 render skip](#render-skip-16-1-2),
   [#299](https://github.com/knowvah/dot-engine/issues/299)).
 - **Native-only mechanics** replaced by browser-safe equivalents: dynamic

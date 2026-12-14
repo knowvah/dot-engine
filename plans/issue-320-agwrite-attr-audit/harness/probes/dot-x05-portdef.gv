@@ -1,0 +1,1 @@
+digraph { a -> b; edge [headport=n, tailport=s]; c -> d; e -> f [headport=""] }

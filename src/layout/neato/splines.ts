@@ -13,6 +13,8 @@
  * @see lib/neatogen/neatosplines.c
  */
 
+import { libmHypot } from '../../common/libm-hypot.js';
+import { MAX, MIN } from '../../common/arith.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -53,7 +55,7 @@ import type { Router } from './multispline.js';
 import { updateBB } from '../dot/splines-label.js';
 import { resolvePort } from '../../common/splines-path-shared.js';
 import { cround } from '../../common/arith.js';
-import { agerrorf } from '../../common/agerr.js';
+import { errorNoSpline, warnIllegal } from './splines-warn.js';
 
 // ---------------------------------------------------------------------------
 // Re-export EDGETYPE constants for consumers of this module
@@ -194,7 +196,7 @@ function polyObstacle(
         const m = boxCornerMargin(j, { x: pmargin.x, y: pmargin.y });
         polyp = { x: v.x + m.x, y: v.y + m.y };
       } else {
-        const h = Math.hypot(v.x, v.y);
+        const h = libmHypot(v.x, v.y);
         polyp = { x: v.x * (1 + pmargin.x / h), y: v.y * (1 + pmargin.y / h) };
       }
     } else {
@@ -230,30 +232,20 @@ function rectObstacle(
   n: Node, llx: number, lly: number, urx: number, ury: number, pmargin: ExpandT,
 ): Poly {
   const pt = n.info.coord;
-  let x0: number; let y0: number; let x1: number; let y1: number;
-  if (pmargin.doAdd) {
-    x0 = llx - pmargin.x; y0 = lly - pmargin.y;
-    x1 = urx + pmargin.x; y1 = ury + pmargin.y;
-  } else {
-    x0 = llx * pmargin.x; y0 = lly * pmargin.y;
-    x1 = urx * pmargin.x; y1 = ury * pmargin.y;
-  }
+  const { x: mx, y: my, doAdd } = pmargin;
+  const x0 = doAdd ? llx - mx + pt.x : fma(llx, mx, pt.x);
+  const y0 = doAdd ? lly - my + pt.y : fma(lly, my, pt.y);
+  const x1 = doAdd ? urx + mx + pt.x : fma(urx, mx, pt.x);
+  const y1 = doAdd ? ury + my + pt.y : fma(ury, my, pt.y);
   // C order: LL, UL, UR, LR (CW).
-  return {
-    ps: [
-      { x: x0 + pt.x, y: y0 + pt.y },
-      { x: x0 + pt.x, y: y1 + pt.y },
-      { x: x1 + pt.x, y: y1 + pt.y },
-      { x: x1 + pt.x, y: y0 + pt.y },
-    ],
-  };
+  return { ps: [{ x: x0, y: y0 }, { x: x0, y: y1 }, { x: x1, y: y1 }, { x: x1, y: y0 }] };
 }
 
 /**
  * Obstacle polygon reflecting the node's geometry, vertices in CW order:
  * the shape's own outline-periphery vertices (+margin) for polygons, an
  * 8-gon circumscribed about the outline ellipse for ellipses, the field
- * box for records, the node box for EPSF. Null = unsupported shape (the
+ * box for records, the node box at twice its height for EPSF. Null = unsupported shape (the
  * node is skipped as an obstacle, C returns NULL).
  *
  * @see lib/neatogen/neatosplines.c:makeObstacle
@@ -272,7 +264,11 @@ export function makeObstacle(n: Node, pmargin: ExpandT): Poly | null {
     if (b) return rectObstacle(n, b.ll.x, b.ll.y, b.ur.x, b.ur.y, pmargin);
     return rectObstacle(n, -n.info.lw, -n.info.ht / 2, n.info.rw, n.info.ht / 2, pmargin);
   }
-  // SH_EPSF and unbound shapes: the node box (C returns NULL only for
+  // C takes the whole height on each side of an epsf node, not half of it.
+  if (kind === ShapeKind.SH_EPSF) {
+    return rectObstacle(n, -n.info.lw, -n.info.ht, n.info.rw, n.info.ht, pmargin);
+  }
+  // Unbound shapes: the node box (C returns NULL only for
   // SH_UNSET, which cannot occur post-init; unbound port-side shapes keep
   // the legacy box so measurer-less runs still route).
   return rectObstacle(n, -n.info.lw, -n.info.ht / 2, n.info.rw, n.info.ht / 2, pmargin);
@@ -280,12 +276,13 @@ export function makeObstacle(n: Node, pmargin: ExpandT): Poly | null {
 
 /** bb of a polygon's vertex array. @see lib/common/utils.c:polyBB */
 function polyVertexBB(vertices: Point[]): { ll: Point; ur: Point } {
-  const bb = { ll: { x: Infinity, y: Infinity }, ur: { x: -Infinity, y: -Infinity } };
-  for (const v of vertices) {
-    bb.ll.x = Math.min(bb.ll.x, v.x);
-    bb.ll.y = Math.min(bb.ll.y, v.y);
-    bb.ur.x = Math.max(bb.ur.x, v.x);
-    bb.ur.y = Math.max(bb.ur.y, v.y);
+  const bb = { ll: { ...vertices[0]! }, ur: { ...vertices[0]! } };
+  for (let i = 1; i < vertices.length; i++) {
+    const v = vertices[i]!;
+    bb.ll.x = MIN(bb.ll.x, v.x);
+    bb.ll.y = MIN(bb.ll.y, v.y);
+    bb.ur.x = MAX(bb.ur.x, v.x);
+    bb.ur.y = MAX(bb.ur.y, v.y);
   }
   return bb;
 }
@@ -482,10 +479,9 @@ class SplineHelper {
   }
 
   /**
-   * Proutespline with no end slopes; null where C's returns < 0 (#302).
-   * Code review: the port-only catch turns any pathplan throw into C's failure
-   * and drops the edge (C has none; no scanned render reaches it, #302 AD-4).
-   * Revisit if a render ever counts caught > 0 or routeSpline gains a throw.
+   * Proutespline with no end slopes; null where C's returns < 0 (#302). C has
+   * no catch: a throw under routeSpline is a port fault and propagates (#318
+   * AD-4; `render` turns it into InternalError).
    * @see lib/neatogen/neatosplines.c:makeSpline
    */
   static tryRouteSpline(
@@ -493,12 +489,8 @@ class SplineHelper {
     route: ReturnType<typeof obsPath>,
   ): Point[] | null {
     const slopes: [Point, Point] = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
-    try {
-      const pts = routeSpline(barriers, route, slopes);
-      return pts.length === 0 ? null : pts;
-    } catch {
-      return null;
-    }
+    const pts = routeSpline(barriers, route, slopes);
+    return pts.length === 0 ? null : pts;
   }
 
   static installPline(e: Edge, route: Point[]): void {
@@ -531,7 +523,7 @@ class SplineHelper {
     const splinePts = SplineHelper.tryRouteSpline(polyBarriers(barrierPolys), route);
     if (splinePts === null) {
       // C: Proutespline(...) < 0. @see neatosplines.c:560-563
-      agerrorf(`makeSpline: failed to make spline edge (${e.tail.name},${e.head.name})`);
+      errorNoSpline(e);
       return;
     }
     clipAndInstall(e, e.head, splinePts, splinePts.length, SINFO);
@@ -786,6 +778,9 @@ export function splineEdgesImpl(g: Graph, sep: ExpandT, edgetype: number): void 
   // intersection + nesting, NOT a bbox test: circo octagon obstacles
   // routinely overlap in bbox while the polygons are disjoint.
   const legal = legalArrangement(obstacles);
+  // C: `if (obs)`: an obstacle array exists for every edgetype >= PLINE,
+  // even when no node yields an obstacle.
+  if (edgetype >= EDGETYPE_PLINE && !legal) warnIllegal(sep, edgetype === EDGETYPE_ORTHO);
   if (legal && edgetype === EDGETYPE_ORTHO) { RoutingHelper.ortho(g, edgetype); return; }
   if (obstacles.length > 0 && legal) { RoutingHelper.routed(g, obstacles, edgetype); return; }
   RoutingHelper.straight(g, edgetype);

@@ -38,6 +38,20 @@ export function cround(v: number): number {
   return v >= 0 ? Math.floor(v + 0.5) : Math.ceil(v - 0.5);
 }
 
+/**
+ * C's `MAX(a, b)` macro. Unlike `fmax` it returns `b` for a NaN in either operand
+ * and for zeros of either sign; `Math.max` and `libm-fminmax.ts` differ there.
+ * @see lib/common/arith.h:MAX
+ */
+export function MAX(a: number, b: number): number {
+  return a > b ? a : b;
+}
+
+/** C's `MIN(a, b)` macro; see {@link MAX}. @see lib/common/arith.h:MIN */
+export function MIN(a: number, b: number): number {
+  return a < b ? a : b;
+}
+
 /** C `INT_MAX` for the 32-bit `int` of the oracle build. @see <limits.h> */
 export const INT_MAX = 2147483647;
 /** C `INT_MIN` for the 32-bit `int` of the oracle build. @see <limits.h> */
@@ -86,11 +100,14 @@ export function croundNarrow32(v: number): number {
   return Number(BigInt.asIntN(32, i64));
 }
 
+/** The divisor of C's RADIANS and DEGREES macros. @see lib/common/arith.h:RADIANS */
+export const HALF_TURN_DEGREES = 180.0;
+
 /**
  * Degrees to radians in C's operation order, `(deg)/180.0 * M_PI`.
  * `deg * Math.PI / 180` rounds differently for some angles (e.g. 33°).
  * @see lib/common/arith.h:49 (RADIANS)
  */
 export function RADIANS(deg: number): number {
-  return (deg / 180.0) * Math.PI;
+  return (deg / HALF_TURN_DEGREES) * Math.PI;
 }

@@ -18,6 +18,7 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { makePort } from '../model/edgeInfo.js';
 import type { Box, Point } from '../model/geom.js';
+import { parse } from '../parser/index.js';
 import type { Path } from './types.js';
 import {
   checkPath, limitBoxes, routePolylines, routeSplines, setRouteDump,
@@ -325,9 +326,10 @@ describe('routeSplines reports a failed spline fit', () => {
 // routesplines_: box-space reclaim (routespl.c:464-545).
 // ---------------------------------------------------------------------------
 
-const RECLAIM_WARNING =
-  'Warning: Unable to reclaim box space in spline routing for edge "a" -> "b". ' +
+const reclaimWarning = (tail: string, head: string): string =>
+  `Warning: Unable to reclaim box space in spline routing for edge "${tail}" -> "${head}". ` +
   'Something is probably seriously wrong.';
+const RECLAIM_WARNING = reclaimWarning('a', 'b');
 
 /**
  * The path of `a:s -> b:n` in the aux graph of probe c276-reclaim (#276:
@@ -335,7 +337,7 @@ const RECLAIM_WARNING =
  * routesplines_ receives it (the port's S1_INPUT stage dump). Native 16.1.2
  * prints RECLAIM_WARNING once for it.
  */
-function reclaimPath(): Path {
+function reclaimPath(data?: unknown): Path {
   const pp = pathOver(
     [
       box(-1440000047, -98, -1439999999.1582627, -71),
@@ -344,7 +346,7 @@ function reclaimPath(): Path {
       box(-1440000047, -134, 1440000049, -123.3896484375),
       box(1440000001.1582627, -161, 1440000049, -134),
     ],
-    [-1440000000.1582627, -71], [1440000002.1582627, -161],
+    [-1440000000.1582627, -71], [1440000002.1582627, -161], data,
   );
   pp.start.theta = -Math.PI;
   pp.start.constrained = true;
@@ -368,6 +370,12 @@ const UNTOUCHED: [number, number] = [Number.MAX_VALUE, -Number.MAX_VALUE];
 const SAMPLING_TIMEOUT_MS = 60_000;
 
 describe('routeSplines warns when the limitBoxes loop cannot bound a box (#276)', () => {
+  it('names two nameless ends as agnameof\'s one buffer does', () => {
+    const e = parse('digraph g { "%x" -> "%y" }').edges[0]!;
+    const [, lines] = captured(() => routeSplines(reclaimPath(e)));
+    expect(lines).toEqual([reclaimWarning('%3', '%3')]);
+  }, SAMPLING_TIMEOUT_MS);
+
   it('prints the warning once, then bounds the boxes with the shortest path', () => {
     const pp = reclaimPath();
     let pl: Point[] = [];

@@ -49,7 +49,7 @@ import { placeGraphLabel } from '../dot/position-bbox.js';
 import { gvPostprocess } from '../../common/postproc.js';
 import { layoutMeasurer } from '../../common/nodeinit.js';
 import { commonInitNodeEdge } from '../../common/nodeinit.js';
-import { initEdgeLabels } from '../../common/edge-label-init.js';
+import { edgesInInitOrder, initEdgeLabels } from '../../common/edge-label-init.js';
 
 // Re-export constants for downstream consumers
 export {
@@ -159,7 +159,7 @@ function neatoInitNodeEdge(g: Graph, ndim: number): void {
   }
   const measurer = layoutMeasurer(g);
   if (measurer !== undefined) {
-    for (const e of g.edges) initEdgeLabels(e, g, measurer);
+    for (const e of edgesInInitOrder(g)) initEdgeLabels(e, g, measurer);
   }
 }
 
@@ -179,6 +179,9 @@ function neatoInitNodeEdge(g: Graph, ndim: number): void {
  * @see lib/neatogen/neatoinit.c:neato_layout
  */
 export function neatoLayout(g: Graph): void {
+  // Code review: the neato -n (no-op layout) mode and its init_nop/user_spline
+  // diagnostics are marked "not needed" because the port has no such mode.
+  // Revisit if -n or pos-preserving layout is ever ported.
   // C runs graph_init(g, LAYOUT_USES_RANKDIR) for EVERY engine from
   // gvLayoutJobs (gvlayout.c:81) before the engine's layout(). neato does not
   // set LAYOUT_USES_RANKDIR, so useRankdir=false: the real rankdir lands in

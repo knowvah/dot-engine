@@ -1,4 +1,8 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
+> **Superseded for these inputs by issue #376 (2026-12-12):** graphviz!5195
+> collapses rank sets before clusters, so 2825 lays out without an error in
+> native and in the port. The mechanism below is kept as written.
+
 # 2825 diagnosis — dot_position failure propagation (fix/2825-rebuild-vlists)
 
 ## Verdict

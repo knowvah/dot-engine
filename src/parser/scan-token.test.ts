@@ -85,7 +85,7 @@ describe('syntaxErrorMessage', () => {
     // 79 ASCII bytes then "é" (C3 A9): C prints byte 80, the lone C3.
     const src = `a = "${'x'.repeat(79)}é tail`;
     expect(syntaxErrorMessage(src, 4)).toBe(
-      'Error: syntax error in line 1 scanning a quoted string (missing endquote? '
+      'syntax error in line 1 scanning a quoted string (missing endquote? '
       + `longer than 16384?)\nString starting:"${'x'.repeat(79)}\uDCC3`,
     );
   });
@@ -93,7 +93,7 @@ describe('syntaxErrorMessage', () => {
   it('counts an escaped input byte as one byte of the excerpt', () => {
     const src = `a = "${'\uDC80'.repeat(81)}`;
     expect(syntaxErrorMessage(src, 4)).toBe(
-      'Error: syntax error in line 1 scanning a quoted string (missing endquote? '
+      'syntax error in line 1 scanning a quoted string (missing endquote? '
       + `longer than 16384?)\nString starting:"${'\uDC80'.repeat(80)}`,
     );
   });
@@ -101,14 +101,14 @@ describe('syntaxErrorMessage', () => {
   it('truncates the open-string excerpt to 80 UTF-8 bytes', () => {
     const src = `a = "${'é'.repeat(50)}`;
     expect(syntaxErrorMessage(src, 4)).toBe(
-      'Error: syntax error in line 1 scanning a quoted string (missing endquote? '
+      'syntax error in line 1 scanning a quoted string (missing endquote? '
       + `longer than 16384?)\nString starting:"${'é'.repeat(40)}`,
     );
   });
 
   it('omits the excerpt line for an empty open string', () => {
     expect(syntaxErrorMessage('a = "', 4)).toBe(
-      'Error: syntax error in line 1 scanning a quoted string (missing endquote? longer than 16384?)',
+      'syntax error in line 1 scanning a quoted string (missing endquote? longer than 16384?)',
     );
   });
 });

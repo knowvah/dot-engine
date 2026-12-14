@@ -25,6 +25,7 @@ import { PenType } from '../gvc/context.js';
 import { agerrorf, agwarningf } from './agerr.js';
 import { parseGradientSpec } from './htmltable-emit-fill.js';
 import { MSG_MANY_COLORS, parseSegs } from './multicolor.js';
+import { lateDouble } from './scan-doubles.js';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -114,6 +115,9 @@ const DEFAULT_FILL = 'lightgrey';
 
 /** @see lib/gvc/gvcjob.h:41 — #define PENWIDTH_BOLD 2.0 */
 const PENWIDTH_BOLD = 2.0;
+/** late_double's default and bound for every `penwidth`. @see lib/common/shapes.c:stylenode */
+const DEFAULT_PENWIDTH = 1.0;
+const MIN_PENWIDTH = 0.0;
 
 // ---------------------------------------------------------------------------
 // Token → flag lookup (replaces switch to keep CCN ≤ 10)
@@ -364,7 +368,7 @@ export function resolvePenType(flags: PolyStyleFlags): PenType {
 
 /**
  * Resolve pen width from flags and the raw penwidth attribute string.
- * Precedence: explicit `penwidth` attr → `setlinewidth(N)` style →
+ * Precedence: a non-empty `penwidth` attr, read by late_double → `setlinewidth(N)` style →
  * `bold` flag (2.0) → default (1.0). The explicit attr wins because stylenode
  * applies N_penwidth after gvrender_set_style. (When both `bold` and
  * `setlinewidth` appear in one style string, C is order-dependent; that rare
@@ -377,13 +381,10 @@ export function resolvePenWidth(
   flags: PolyStyleFlags,
   penwidthAttr: string | undefined,
 ): number {
-  if (penwidthAttr && penwidthAttr.length > 0) {
-    const v = parseFloat(penwidthAttr);
-    if (isFinite(v)) return v;
-  }
+  if (nonEmpty(penwidthAttr)) return lateDouble(penwidthAttr, DEFAULT_PENWIDTH, MIN_PENWIDTH);
   if (flags.setLineWidth !== null) return flags.setLineWidth;
   if (flags.bold) return PENWIDTH_BOLD;
-  return 1.0;
+  return DEFAULT_PENWIDTH;
 }
 
 /**

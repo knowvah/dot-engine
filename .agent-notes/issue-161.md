@@ -1,6 +1,10 @@
 # Issue #161: virtual nodes with no out edge (graphviz 16.1.1)
 
 ## Observation: concentrate can leave a to_virt chain ending at an orphan vnode
+- **Superseded by #378 (2026-12-13)**: the port follows graphviz!5212, so class2
+  marks the second `:Target` edge IGNORED and no orphan is left on 2765 or
+  2765_1. No known input reaches the dead end; see `issue-378.md`. The account
+  below holds for 16.1.1 to pristine 16.1.3.
 - **Context**: Porting upstream `4f9ef1d9e`, `a79e42588`, `f3da7c569`,
   `f8e3f2100`, `5649d079c` (gitlab #2765).
 - **Finding**: On `tests/2765.dot` after position, the first `:Target` edge's
@@ -17,6 +21,8 @@
 - **Confidence**: High (probe of the port's graph; native markers fire once).
 
 ## Observation: the orphan is not translated by postprocess
+- **Superseded by #378 (2026-12-13)**: 2765 has no orphan any more. The finding
+  still holds for any vnode outside its rank's `v[0..n)`.
 - **Context**: Reading the orphan's size after a full `render`.
 - **Finding**: The orphan keeps layout-frame coordinates after `render`
   (`x = 5.34` on 2765 where real nodes moved by the translate): it is in no

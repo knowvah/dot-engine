@@ -9,7 +9,7 @@
  * @see lib/common/splines.c:arrow_clip
  */
 
-import type { Point, Box } from '../model/geom.js';
+import type { Point, Box, Port } from '../model/geom.js';
 import type { Bezier, Spline as Splines } from '../model/geom.js';
 import type { SplineInfo } from './types.js';
 import type { Edge } from '../model/edge.js';
@@ -405,14 +405,13 @@ class SplineClipHelper {
     return orig;
   }
 
-  static getPortConfig(fe: Edge, orig: Edge): { clipTail: boolean; clipHead: boolean; tbox: Box | null; hbox: Box | null } {
-    const isFwd = fe.tail === orig.tail;
-    return {
-      clipTail: isFwd ? orig.info.tail_port.clip : orig.info.head_port.clip,
-      clipHead: isFwd ? orig.info.head_port.clip : orig.info.tail_port.clip,
-      tbox: isFwd ? orig.info.tail_port.bp : orig.info.head_port.bp,
-      hbox: isFwd ? orig.info.head_port.bp : orig.info.tail_port.bp,
-    };
+  /** The ports at `tn` and `hn`, the ends after resolveEndpoints. */
+  static getPortConfig(tn: Node, hn: Node, orig: Edge): [Port, Port] {
+    const { tail_port: tail, head_port: head } = orig.info;
+    // A piece of a concentrated edge can start or end at a virtual node, so fe
+    // and orig are reversed only if an end of fe is the other end of orig.
+    const reversed = tn !== orig.tail && (tn === orig.head || hn === orig.tail);
+    return reversed ? [head, tail] : [tail, head];
   }
 
   static resolveEndpoints(fe: Edge, hn: Node, info: SplineInfo): [Node, Node] {
@@ -468,15 +467,15 @@ export function clipAndInstall(fe: Edge, hn: Node, ps: Point[], pn: number, info
   const g = fe.tail.root;
   const newspl = newSpline(fe, pn);
   const orig = SplineClipHelper.resolveOrig(fe);
-  const { clipTail, clipHead, tbox, hbox } = SplineClipHelper.getPortConfig(fe, orig);
   const [effTn, effHn] = SplineClipHelper.resolveEndpoints(fe, hn, info);
-  const rawStart = SplineClipHelper.findStart(clipTail, effTn, tbox, ps, pn);
-  const rawEnd = SplineClipHelper.findEnd(clipHead, effHn, hbox, ps, pn);
+  const [tport, hport] = SplineClipHelper.getPortConfig(effTn, effHn, orig);
+  const rawStart = SplineClipHelper.findStart(tport.clip, effTn, tport.bp, ps, pn);
+  const rawEnd = SplineClipHelper.findEnd(hport.clip, effHn, hport.bp, ps, pn);
   const bounds = {
     start: SplineClipHelper.trimStart(ps, pn, rawStart),
     end: SplineClipHelper.trimEnd(ps, rawEnd),
   };
-  SplineClipHelper.arrowClip(fe, hn, ps, bounds, newspl, info);
+  SplineClipHelper.arrowClip(fe, effHn, ps, bounds, newspl, info);
   // C: update_bb_bz(&GD_bb(g), cp) — expand g's bb by each installed bezier.
   SplineClipHelper.copyToBezier(newspl, ps, bounds.start, bounds.end, g.info.bb);
   if (clipDump) {

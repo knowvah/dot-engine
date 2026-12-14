@@ -1,0 +1,1 @@
+digraph { a -> b [key=k, color=red]; a -> c [key="my k"]; b -> c [color=blue, key=z, zeta=1] }

@@ -6,6 +6,7 @@
  */
 
 import { type Rect } from './rectangle.js';
+import { fmax } from '../common/libm-fminmax.js';
 import {
   type RTree,
   type Leaf,
@@ -139,7 +140,7 @@ function maxOverlapArea(
   if (sa1 > a) maxa = sa1;
   if (existing.lbl) {
     const sa2 = aabbaabb(rp, objplp2rect(existing));
-    if (sa2 > a) maxa = Math.max(sa2, maxa);
+    if (sa2 > a) maxa = fmax(sa2, maxa);
   }
   return { maxa, replace: maxa === 0.0 };
 }

@@ -284,12 +284,11 @@ function stateNote(at: ScanAtError): string {
 }
 
 /**
- * The line `aagerror` hands to agerrorf for a syntax error at `offset`, as
- * stderr shows it without the trailing newline and without the `<file>: `
- * prefix. @see lib/cgraph/scan.l:aagerror
+ * The line `aagerror` hands to agerrorf for a syntax error at `offset`,
+ * without the trailing newline and without the `<file>: ` prefix. @see lib/cgraph/scan.l:aagerror
  */
 export function syntaxErrorMessage(src: string, offset: number): string {
   const at = scanAtError(src, offset);
-  const where = `Error: syntax error in line ${at.line}`;
+  const where = `syntax error in line ${at.line}`;
   return at.text === '' ? where + stateNote(at) : `${where} near '${at.text}'`;
 }

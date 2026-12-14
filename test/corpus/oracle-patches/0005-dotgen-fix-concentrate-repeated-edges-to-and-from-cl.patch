@@ -1,0 +1,67 @@
+From ceb1c3092965e2963dcae5e42a5c60830bdd35f9 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Sat, 12 Dec 2026 11:17:53 -0600
+Subject: [PATCH 5/6] dotgen: fix: concentrate repeated edges to and from
+ clusters
+
+With `concentrate=true`, `class2` marks an edge that repeats the previous one
+(same ends, ports and label) as `IGNORED`, so that only one is drawn. It did
+this only for edges between nodes outside clusters. A repeated edge that enters
+or leaves a cluster was instead merged into the first one's chain of virtual
+nodes and added to `ND_other`, both there and in `interclexp`, and
+`dot_splines_` then routed it as a separate edge.
+
+Mark these edges `IGNORED` too, and skip them in `interclexp`.
+
+tests/2765.dot has such a pair, but only one edge of it is drawn today, because
+of #449: the chain the repeated edge is routed along gets deleted. Fixing #449
+alone would draw both.
+
+The cluster code has never checked `Concentrate`; it dates from the initial
+revision (256ef6666, pre-GitLab).
+
+Gitlab: fixes #695
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/dotgen/class2.c  | 8 ++++++--
+ lib/dotgen/cluster.c | 5 +++++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/lib/dotgen/class2.c b/lib/dotgen/class2.c
+index 9bbb38ae6..904f79e13 100644
+--- a/lib/dotgen/class2.c
++++ b/lib/dotgen/class2.c
+@@ -179,8 +179,12 @@ void class2(graph_t *g) {
+         /* following is new cluster multi-edge code */
+         if (mergeable(prev, e)) {
+           if (ED_to_virt(prev)) {
+-            merge_chain(g, e, ED_to_virt(prev), false);
+-            other_edge(e);
++            if (Concentrate) {
++              ED_edge_type(e) = IGNORED;
++            } else {
++              merge_chain(g, e, ED_to_virt(prev), false);
++              other_edge(e);
++            }
+           } else if (ND_rank(agtail(e)) == ND_rank(aghead(e))) {
+             merge_oneway(e, prev);
+             other_edge(e);
+diff --git a/lib/dotgen/cluster.c b/lib/dotgen/cluster.c
+index 29fd941e0..cfa11295c 100644
+--- a/lib/dotgen/cluster.c
++++ b/lib/dotgen/cluster.c
+@@ -163,6 +163,11 @@ static void interclexp(graph_t *subg) {
+ 
+       /* canonicalize edge */
+       e = AGMKOUT(e);
++
++      // class2 has already concentrated this edge into an identical one
++      if (ED_edge_type(e) == IGNORED)
++        continue;
++
+       /* short/flat multi edges */
+       if (mergeable(prev, e)) {
+         if (ND_rank(agtail(e)) == ND_rank(aghead(e)))
+-- 
+2.54.0 (Apple Git-157)
+

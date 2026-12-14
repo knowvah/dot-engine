@@ -1,0 +1,1 @@
+strict graph { { d -- a } -- d [key="", color=red] }

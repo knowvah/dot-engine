@@ -12,6 +12,7 @@
  * @see lib/neatogen/multispline.c
  */
 
+import { libmHypot } from '../../common/libm-hypot.js';
 import type { Edge } from '../../model/edge.js';
 import type { Graph } from '../../model/graph.js';
 import type { Point } from '../../pathplan/types.js';
@@ -26,6 +27,7 @@ import { makeStraightEdges, addEdgeLabels } from '../dot/straight-edges.js';
 import type { Router, Ipair } from './multispline-router.js';
 import { addEndpoint, edgeToSeg, triPath } from './multispline-router.js';
 import { agwarningf } from '../../common/agerr.js';
+import { agNamesOf } from '../../model/cgraph-ops.js';
 
 export type { Router } from './multispline-router.js';
 export { mkRouter } from './multispline-router.js';
@@ -289,7 +291,7 @@ function tweakEnd(poly: Point[], s: number, q: Point): Point {
   if ((q.x === nxt.x && q.y === nxt.y) || (q.x === prv.x && q.y === prv.y)) {
     const mx = (nxt.x + prv.x) / 2.0 - p.x;
     const my = (nxt.y + prv.y) / 2.0 - p.y;
-    const d = Math.hypot(mx, my);
+    const d = libmHypot(mx, my);
     return { x: p.x + 0.1 * mx / d, y: p.y + 0.1 * my / d };
   }
   return p;
@@ -307,9 +309,9 @@ function polyEdges(ps: Point[]): PEdge[] {
 }
 
 /** Route one member through `poly`, spline or polyline. Null where C's
- *  Proutespline returns < 0 (`routeSpline`'s `[]`, issue #302), and on the
- *  port-only catch of a throw (C has none; no scanned corpus render reaches
- *  it, 24 unscanned: plans/issue-302-routespline-fail/harness/survey.md).
+ *  Proutespline returns < 0 (`routeSpline`'s `[]`, issue #302). C has no
+ *  catch: a throw under routeSpline is a port fault and propagates (#318
+ *  AD-4; `render` turns it into InternalError).
  *  @see lib/neatogen/multispline.c:genroute */
 function routeMember(
   poly: Point[], t: number, pl: Point[], doPolyline: boolean,
@@ -318,16 +320,9 @@ function routeMember(
     return makePolyline(pl);
   }
   tweakPath(poly, t, pl);
-  try {
-    const spl = routeSpline(
-      polyEdges(poly), pl, [{ x: 0, y: 0 }, { x: 0, y: 0 }]);
-    return spl.length === 0 ? null : spl;
-  } catch {
-    // Code review: port-only catch turns any pathplan throw into C's failure
-    // diagnostic and drops the edge (C has no catch). Revisit if a corpus
-    // render ever counts caught > 0, or if routeSpline gains a throwing path.
-    return null;
-  }
+  const spl = routeSpline(
+    polyEdges(poly), pl, [{ x: 0, y: 0 }, { x: 0, y: 0 }]);
+  return spl.length === 0 ? null : spl;
 }
 
 /** Full ED_to_virt chain from the leader (C makeStraightEdge's walk).
@@ -348,9 +343,8 @@ function chainOf(e: Edge): Edge[] {
  * @see multispline.c:genroute
  */
 function warnNoControlPoints(e: Edge): number {
-  agwarningf(
-    `Could not create control points for multiple spline for edge (${e.tail.name},${e.head.name})`,
-  );
+  const [tail, head] = agNamesOf(e.tail, e.head);
+  agwarningf(`Could not create control points for multiple spline for edge (${tail},${head})`);
   return 1;
 }
 

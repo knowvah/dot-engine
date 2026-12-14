@@ -1,0 +1,1 @@
+strict digraph { a -> b [key=k]; { a -> b [key=l]; c } a -> b [color=red]; a -> b [key=k]; { a -> b [color=blue] } }

@@ -1,0 +1,1 @@
+strict graph G { a:n -- b:s; b:e -- a:w; }

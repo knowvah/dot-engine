@@ -1,0 +1,80 @@
+--- a/src/common/splines-clip.ts
++++ b/src/common/splines-clip.ts
+@@ -405,8 +405,8 @@
+     return orig;
+   }
+ 
+-  static getPortConfig(fe: Edge, orig: Edge): { clipTail: boolean; clipHead: boolean; tbox: Box | null; hbox: Box | null } {
+-    const isFwd = fe.tail === orig.tail;
++  static getPortConfig(tn: Node, hn: Node, orig: Edge): { clipTail: boolean; clipHead: boolean; tbox: Box | null; hbox: Box | null } {
++    const isFwd = tn === orig.tail || !(tn === orig.head || hn === orig.tail);
+     return {
+       clipTail: isFwd ? orig.info.tail_port.clip : orig.info.head_port.clip,
+       clipHead: isFwd ? orig.info.head_port.clip : orig.info.tail_port.clip,
+@@ -468,8 +468,8 @@
+   const g = fe.tail.root;
+   const newspl = newSpline(fe, pn);
+   const orig = SplineClipHelper.resolveOrig(fe);
+-  const { clipTail, clipHead, tbox, hbox } = SplineClipHelper.getPortConfig(fe, orig);
+   const [effTn, effHn] = SplineClipHelper.resolveEndpoints(fe, hn, info);
++  const { clipTail, clipHead, tbox, hbox } = SplineClipHelper.getPortConfig(effTn, effHn, orig);
+   const rawStart = SplineClipHelper.findStart(clipTail, effTn, tbox, ps, pn);
+   const rawEnd = SplineClipHelper.findEnd(clipHead, effHn, hbox, ps, pn);
+   const bounds = {
+--- a/src/layout/dot/classify.ts
++++ b/src/layout/dot/classify.ts
+@@ -323,8 +323,11 @@
+ 
+ function handleClusterMergeable(g: Graph, e: Edge, prev: Edge): Edge | undefined {
+   if (prev.info.to_virt !== undefined) {
+-    mergeChain(g, e, prev.info.to_virt!, false);
+-    otherEdge(e);
++    if (dotRoot(g).info.concentrate ?? false) e.info.edge_type = IGNORED;
++    else {
++      mergeChain(g, e, prev.info.to_virt!, false);
++      otherEdge(e);
++    }
+   } else if ((e.tail.info.rank ?? 0) === (e.head.info.rank ?? 0)) {
+     mergeOneway(e, prev);
+     otherEdge(e);
+--- a/src/layout/dot/cluster.ts
++++ b/src/layout/dot/cluster.ts
+@@ -23,7 +23,7 @@
+   class2, allocateRanks, buildRanks,
+   installInRank, enqueueNeighbors,
+ } from './mincross-build.js';
+-import { CLUSTER } from './rank.js';
++import { CLUSTER, IGNORED } from './rank.js';
+ import { makeSlots, safeOtherEdge, makeInterclustChain } from './cluster-path.js';
+ // mergeChain lives in classify.ts (circular: classify ↔ cluster — safe for function refs)
+ import { mergeChain, portsEq } from './classify.js';
+@@ -112,6 +112,7 @@
+     // within-rank order → node-X cascade. @see lib/cgraph/edge.c:agfstedge
+     for (const e of [...n.outEdges(g), ...n.inEdges(g)]) {
+       if (agContainsEdge(subg, e)) continue;
++      if (e.info.edge_type === IGNORED) continue;
+       prev = interclexpOneEdge(subg, g, e, prev);
+     }
+   }
+--- a/src/layout/dot/conc.ts
++++ b/src/layout/dot/conc.ts
+@@ -121,7 +121,8 @@
+ /** Find or create the left-side representative edge in the DOWN merge. */
+ export function resolveDownRep(left: Node, headNode: Node, e: Edge): Edge {
+   for (let k = 0; k < (left.info.out?.size ?? 0); k++) {
+-    if (left.info.out!.list[k].head === headNode) return left.info.out!.list[k];
++    const f = left.info.out!.list[k];
++    if (f.head === headNode && portcmp(f.info.head_port, e.info.head_port) === 0) return f;
+   }
+   return virtualEdge(left, headNode, e);
+ }
+@@ -146,7 +147,8 @@
+ /** Find or create the left-side representative edge in the UP merge. */
+ export function resolveUpRep(left: Node, tailNode: Node, e: Edge): Edge {
+   for (let k = 0; k < (left.info.in?.size ?? 0); k++) {
+-    if (left.info.in!.list[k].tail === tailNode) return left.info.in!.list[k];
++    const f = left.info.in!.list[k];
++    if (f.tail === tailNode && portcmp(f.info.tail_port, e.info.tail_port) === 0) return f;
+   }
+   return virtualEdge(tailNode, left, e);
+ }

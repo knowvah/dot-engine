@@ -16,7 +16,8 @@ import { VIRTUAL } from './fastgr.js';
 import { IGNORED } from './rank.js';
 import { lateDouble } from '../../common/nodeinit.js';
 import { nodesInSeq } from './decomp.js';
-import { RADIANS } from '../../common/arith.js';
+import { HALF_TURN_DEGREES } from '../../common/arith.js';
+import { fma } from '../../common/fma.js';
 import { bezier } from '../../common/bezier.js';
 
 // ---------------------------------------------------------------------------
@@ -261,11 +262,13 @@ function writePortlabelPos(
   distanceStr: string,
 ): void {
   const angleDeg = lateDouble(angleStr, PORT_LABEL_ANGLE, -180.0);
-  const angle    = Math.atan2(pf.y - pe.y, pf.x - pe.x) + RADIANS(angleDeg);
+  // the three sums are fused in the oracle; RADIANS(deg) is the product
+  // `deg / 180.0 * M_PI`
+  const angle    = fma(angleDeg / HALF_TURN_DEGREES, Math.PI, Math.atan2(pf.y - pe.y, pf.x - pe.x));
   const distMult = lateDouble(distanceStr || undefined, 1.0, 0.0);
   const dist     = PORT_LABEL_DISTANCE * distMult;
-  l.pos.x = pe.x + dist * Math.cos(angle);
-  l.pos.y = pe.y + dist * Math.sin(angle);
+  l.pos.x = fma(dist, Math.cos(angle), pe.x);
+  l.pos.y = fma(dist, Math.sin(angle), pe.y);
   l.set   = true;
 }
 

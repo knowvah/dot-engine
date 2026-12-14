@@ -24,7 +24,7 @@ import {
 import { neatoInitNode, neatoSetAspect } from '../neato/init.js';
 import { parseNeatoDrawing } from '../neato/set-aspect.js';
 import { commonInitNode, layoutMeasurer, lateInt } from '../../common/nodeinit.js';
-import { initEdgeLabels } from '../../common/edge-label-init.js';
+import { edgesInInitOrder, initEdgeLabels } from '../../common/edge-label-init.js';
 import { nodeAttr } from '../../common/poly-init.js';
 import { splineEdges, EDGETYPE_NONE, EDGETYPE_LINE } from '../neato/splines.js';
 import { setEdgeTypeFromAttr } from '../dot/index.js';
@@ -134,7 +134,7 @@ export function clusterInitGraph(g: Graph): void {
   // edge label (ED_label). The unset label is then positioned by addXLabels
   // (run in gvPostprocess) at the edge midpoint. @see lib/osage/osageinit.c:57-64
   if (measurer !== undefined) {
-    for (const e of g.edges) initEdgeLabels(e, g, measurer);
+    for (const e of edgesInInitOrder(g)) initEdgeLabels(e, g, measurer);
   }
 }
 

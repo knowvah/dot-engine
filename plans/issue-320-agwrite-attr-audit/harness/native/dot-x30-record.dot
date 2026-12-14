@@ -1,0 +1,16 @@
+digraph {
+	graph [bb="0,0,126,37"];
+	node [label="\N",
+		rects="0,0,1,1",
+		shape=record
+	];
+	a	[height=0.51389,
+		label="x|y",
+		pos="27,18.5",
+		rects="0,0.5,27,36.5 27,0.5,54,36.5",
+		width=0.75];
+	b	[height=0.5,
+		pos="99,18.5",
+		shape=box,
+		width=0.75];
+}

@@ -41,7 +41,8 @@
   - The port's xdot writer is not `agwrite`: it emits a curated set built from
     layout state. Every attribute `attach_attrs_and_arrows` owns now follows
     C's rule — computed if the gate passes, else echo the object's own input
-    value (`echoAttr`, `src/render/dot.ts`). An input-`pos` echo for unrouted
+    value (since #320, 2026-12-13: `echoAttr` is gone; the `stored...` functions
+    of `src/render/dot/write-back.ts` leave the key out when the gate fails). An input-`pos` echo for unrouted
     edges already existed; it was the same mechanism, seen only for one attr.
   - The port still drops non-layout input attributes (`label`, `shape`, ...)
     that native round-trips. Not compared today; a full agwrite round-trip is a

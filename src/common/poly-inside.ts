@@ -20,15 +20,17 @@ import type { PolygonT } from './types.js';
 import type { InsideContext } from './splines-geom.js';
 import { polygonOutlineRing } from './poly-sizing.js';
 import { ccwrotatepf } from '../model/geom.js';
+import { fma } from './fma.js';
+import { libmHypot } from './libm-hypot.js';
 import { fdivOverflow } from '../util/overflow.js';
 
 /** Test if p0 and p1 are on the same side of the line L0-L1. @see shapes.c:same_side */
 export function sameSide(p0: Point, p1: Point, L0: Point, L1: Point): boolean {
   const a = -(L1.y - L0.y);
   const b = L1.x - L0.x;
-  const c = a * L0.x + b * L0.y;
-  const s0 = a * p0.x + b * p0.y - c >= 0;
-  const s1 = a * p1.x + b * p1.y - c >= 0;
+  const c = fma(a, L0.x, b * L0.y);
+  const s0 = fma(a, p0.x, b * p0.y) - c >= 0;
+  const s1 = fma(a, p1.x, b * p1.y) - c >= 0;
   return s0 === s1;
 }
 
@@ -132,7 +134,7 @@ function insideShape(n: Node, poly: PolygonT, p: Point): boolean {
   const P = { x: p.x * sc.scalex, y: p.y * sc.scaley };
   if (Math.abs(P.x) > sc.boxURx || Math.abs(P.y) > sc.boxURy) return false;
   if (poly.sides <= 2) {
-    return Math.hypot(P.x / sc.boxURx, P.y / sc.boxURy) < 1;
+    return libmHypot(P.x / sc.boxURx, P.y / sc.boxURy) < 1;
   }
   // C walks the outline ring (outermost periphery + penwidth/2
   // bisector offsets). @see shapes.c:poly_inside (outp selection)

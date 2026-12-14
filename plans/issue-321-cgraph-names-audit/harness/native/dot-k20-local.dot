@@ -1,0 +1,20 @@
+strict graph G {
+	graph [bb="0,0,126,108"];
+	node [label="\N"];
+	subgraph s {
+		a	[height=0.5,
+			pos="27,90",
+			width=0.75];
+		b	[height=0.5,
+			pos="27,18",
+			width=0.75];
+		c	[height=0.5,
+			pos="99,90",
+			width=0.75];
+		b -- a	[key=y,
+			color=red,
+			pos="32.862,35.789 34.041,46.764 34.046,61.049 32.878,72.055"];
+	}
+	a -- b	[key=x,
+		pos="21.122,72.055 19.954,61.049 19.959,46.764 21.138,35.789"];
+}

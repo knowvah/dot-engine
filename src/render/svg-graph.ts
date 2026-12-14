@@ -15,7 +15,7 @@ import type { Graph } from '../model/graph.js';
 import type { Box, Point } from '../model/geom.js';
 import { POINTS_PER_INCH } from '../model/geom.js';
 import type { RenderJob } from '../gvc/job.js';
-import { createObjState, ObjType } from '../gvc/job.js';
+import { createObjState, ObjType, objIdOr } from '../gvc/job.js';
 import { FillType } from '../gvc/context.js';
 import { escapeXml, escapeXmlTitle, svgComment } from './svg-helpers.js';
 import { resolveRenderColor, colorPaint } from './color-resolve.js';
@@ -23,7 +23,7 @@ import { svgGraphClass, svgGraphId } from './svg-id.js';
 import { parseGradientSpec } from '../common/htmltable-emit-fill.js';
 import { findStopColor, parseStyleFlags } from '../common/style-resolve.js';
 import { croundNarrow32 } from '../common/arith.js';
-import { fmax } from '../common/emit-bb.js';
+import { fmax } from '../common/libm-fminmax.js';
 import { FontnameKind } from '../model/layoutParams.js';
 import {
   emitLinearGradient,
@@ -273,7 +273,7 @@ function writeGradientPolygon(clip: Box, id: string, job: RenderJob): void {
  */
 function emitGradientBackground(g: Graph, clip: Box, spec: BgGradientSpec, job: RenderJob): void {
   const obj = createObjState(ObjType.RootGraph);
-  obj.id = svgGraphId(g, job);
+  obj.id = objIdOr(job, () => svgGraphId(g, job)); // the page's obj->id
   obj.fillColor = resolveRenderColor(spec.fillColor);
   obj.stopColor = resolveRenderColor(spec.stopColor);
   obj.gradientFrac = spec.frac;
@@ -411,7 +411,7 @@ export function svgBeginPage(g: Graph, job: RenderJob): void {
     : -clip.ll.x + job.margin.x / z;
   const ty = clip.ur.y + job.margin.y / z;
   emitGraphGroupOpen(
-    svgGraphId(g, job),
+    objIdOr(job, () => svgGraphId(g, job)),
     svgGraphClass(g),
     tx, ty, job,
   );

@@ -1,0 +1,59 @@
+From f890ce8e8024a3323f6581768b5c649c18f72cbf Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 9 Dec 2026 12:57:13 -0600
+Subject: [PATCH 6/6] dotgen mergevirtual: fix: compare ports when reusing an
+ edge
+
+With `concentrate=true`, `dot_concentrate` merges neighbouring virtual nodes
+on a rank whose edges come from the same tail through the same tail port
+(downward pass), or go to the same head through the same head port (upward
+pass). `mergevirtual` moves each merged node's far edge onto the kept node,
+reusing an existing edge of the kept node to the same node. It compared only
+the node, so two edges to different ports of one node, as in
+`source -> problem:p2; source -> problem:p3`, were folded into the first
+edge. The second edge's chain was deleted and it was never drawn.
+
+Also require the ports at that end to match before reusing an edge.
+Otherwise `virtual_edge` creates a new one, which takes the port of the edge
+it stands for, and the concentrated edges split before the node.
+
+Of the graphs in the test suite that set `concentrate`, only tests/2765.dot,
+tests/2765_1.dot and tests/graphs/b15.gv lay out differently, each gaining
+edges that were previously dropped.
+
+The node-only comparison dates from the initial revision (256ef6666,
+pre-GitLab).
+
+Gitlab: fixes #449
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/dotgen/conc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/dotgen/conc.c b/lib/dotgen/conc.c
+index babcd153d..2070eac10 100644
+--- a/lib/dotgen/conc.c
++++ b/lib/dotgen/conc.c
+@@ -82,7 +82,8 @@ static void mergevirtual(graph_t *g, int r, int lpos, int rpos, int dir) {
+     if (dir == DOWN) {
+       while ((e = ND_out(right).list[0])) {
+         for (k = 0; (f = ND_out(left).list[k]); k++)
+-          if (aghead(f) == aghead(e))
++          if (aghead(f) == aghead(e) &&
++              portcmp(ED_head_port(f), ED_head_port(e)) == 0)
+             break;
+         if (f == NULL)
+           f = virtual_edge(left, aghead(e), e);
+@@ -95,7 +96,8 @@ static void mergevirtual(graph_t *g, int r, int lpos, int rpos, int dir) {
+     } else {
+       while ((e = ND_in(right).list[0])) {
+         for (k = 0; (f = ND_in(left).list[k]); k++)
+-          if (agtail(f) == agtail(e))
++          if (agtail(f) == agtail(e) &&
++              portcmp(ED_tail_port(f), ED_tail_port(e)) == 0)
+             break;
+         if (f == NULL)
+           f = virtual_edge(agtail(e), left, e);
+-- 
+2.54.0 (Apple Git-157)
+

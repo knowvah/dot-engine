@@ -1,0 +1,1 @@
+strict graph G { subgraph cluster_a { a -- b } subgraph cluster_b { b -- a [color=red]; c } { d } }

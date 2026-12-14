@@ -17,6 +17,7 @@ import { type Rect } from './rectangle.js';
 import { hdHilSFromXy, objplpmks } from './xlabels-geom.js';
 import { xladjust } from './xlabels-intersect.js';
 import { cround } from '../common/arith.js';
+import { fmax } from '../common/libm-fminmax.js';
 
 // ---------------------------------------------------------------------------
 // Public types  (xlabels.h)
@@ -88,10 +89,13 @@ interface XLabelsT {
 
 /**
  * Hilbert curve order: smallest n such that 2^n >= max(bb.UR.x, bb.UR.y).
+ * Code review: the order is unbounded for an infinite bb, and hdHilSFromXy's loop
+ * over it would not end, as in C. Revisit if a non-finite bounding box can reach
+ * xlabel placement.
  * @see lib/label/xlabels.c:xlhorder
  */
 function xlhorder(xlp: XLabelsT): number {
-  const m = Math.max(xlp.params.bb.ur.x, xlp.params.bb.ur.y);
+  const m = fmax(xlp.params.bb.ur.x, xlp.params.bb.ur.y);
   // C: (unsigned)floor(log2(round(fmax(maxx, maxy)))) + 1
   // @see lib/label/xlabels.c:77
   return Math.floor(Math.log2(cround(m))) + 1;

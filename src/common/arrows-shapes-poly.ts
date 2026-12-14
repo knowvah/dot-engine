@@ -11,7 +11,8 @@
 import type { Point } from '../model/geom.js';
 import { ccwrotatepf, cwrotatepf } from '../model/geom.js';
 import { bezier } from './bezier.js';
-import { fma } from './fma.js';
+import { fma, fms } from './fma.js';
+import { libmHypot } from './libm-hypot.js';
 import type { GenResult } from './arrows-shapes-util.js';
 import {
   vsub, vadd, miterShape, negUnit, backwardDelta, axialProjection,
@@ -155,12 +156,12 @@ export function genGap(p0: Point, u: Point, _arrowsize: number, _penwidth: numbe
 /** @see lib/common/arrows.c:arrow_type_tee */
 export function genTee(p0: Point, u: Point, _arrowsize: number, penwidth: number, flag: number): GenResult {
   const v: Point = { x: -u.y, y: u.x };
-  const length = Math.hypot(u.x, u.y);
-  const extend = penwidth / 2 - 0.2 * length;
+  const length = libmHypot(u.x, u.y);
+  const extend = fms(0.2, length, penwidth / 2);
   const delta = length > 0 && extend > 0 ? negUnit(u, extend) : { x: 0, y: 0 };
   const p = vsub(p0, delta);
-  const m = vsub({ x: p0.x + u.x * 0.2, y: p0.y + u.y * 0.2 }, delta);
-  const n = vsub({ x: p0.x + u.x * 0.6, y: p0.y + u.y * 0.6 }, delta);
+  const m = vsub({ x: fma(u.x, 0.2, p0.x), y: fma(u.y, 0.2, p0.y) }, delta);
+  const n = vsub({ x: fma(u.x, 0.6, p0.x), y: fma(u.y, 0.6, p0.y) }, delta);
   const q = vsub({ x: p0.x + u.x, y: p0.y + u.y }, delta);
 
   const a: Point[] = [
@@ -184,9 +185,9 @@ export function genTee(p0: Point, u: Point, _arrowsize: number, penwidth: number
 export function arrowLengthTee(lenfact: number, arrowsize: number, penwidth: number): number {
   const nominal = lenfact * arrowsize * ARROW_LENGTH;
   let length = nominal;
-  const extendStart = penwidth / 2 - (1 - 0.6) * nominal;
+  const extendStart = fms(1 - 0.6, nominal, penwidth / 2);
   if (extendStart > 0) length += extendStart;
-  const extendEnd = penwidth / 2 - 0.2 * nominal;
+  const extendEnd = fms(0.2, nominal, penwidth / 2);
   if (extendStart > 0) length += extendEnd; // C checks `_at_start` here too; preserved
   return length;
 }
@@ -270,4 +271,4 @@ export function genCurve(
 
 /** @see lib/common/arrows.c:arrow_length_curve */
 export const arrowLengthCurve = (lenfact: number, arrowsize: number, penwidth: number): number =>
-  lenfact * arrowsize * ARROW_LENGTH + penwidth / 2;
+  fma(lenfact * arrowsize, ARROW_LENGTH, penwidth / 2);

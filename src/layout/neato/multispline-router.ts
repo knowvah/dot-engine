@@ -16,8 +16,9 @@
  * @see lib/neatogen/fPQ.h
  */
 
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import type { Point, Poly } from '../../pathplan/types.js';
-import { wind } from '../../pathplan/visibility.js';
+import { area2, wind } from '../../pathplan/visibility.js';
 import { mkSurface } from './cdt-surface.js';
 import { dist2 } from '../../common/spline-midpoint.js';
 import { InternalError } from '../../errors.js';
@@ -130,8 +131,8 @@ export function mkRouter(obsp: Poly[]): Router {
   let cnt = 0;
   for (const obs of obsp) {
     for (const p of obs.ps) {
-      minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
-      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+      minX = fmin(minX, p.x); maxX = fmax(maxX, p.x);
+      minY = fmin(minY, p.y); maxY = fmax(maxY, p.y);
       cnt++;
     }
   }
@@ -203,11 +204,6 @@ export function findMap(trimap: Map<number, number>, a: number, b: number): numb
 // ---------------------------------------------------------------------------
 
 const NSMALL = -0.0000000001;
-
-/** @see lib/pathplan/visibility.c:area2 */
-function area2(a: Point, b: Point, c: Point): number {
-  return (a.y - b.y) * (c.x - b.x) - (c.y - b.y) * (a.x - b.x);
-}
 
 /** true iff q is in the convex cone a-b-c. @see multispline.c:inCone */
 function inCone(a: Point, b: Point, c: Point, q: Point): boolean {

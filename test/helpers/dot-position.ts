@@ -9,6 +9,7 @@ import { parse } from '../../src/parser/index.js';
 import { GvcContext } from '../../src/gvc/context.js';
 import { createMeasurer } from '../../src/common/textmeasure-factory.js';
 import type { Graph } from '../../src/model/graph.js';
+import type { Node } from '../../src/model/node.js';
 import { DOT_LAYOUT_ENGINE, dotPhaseInit } from '../../src/layout/dot/index.js';
 import { dotRank } from '../../src/layout/dot/rank.js';
 import { dotMincross } from '../../src/layout/dot/mincross.js';
@@ -41,4 +42,17 @@ export function layoutToPosition(src: string): Graph {
   const g = layoutToMincross(src);
   dotPosition(g);
   return g;
+}
+
+/** One edge across four ranks: its chain is `a -> v1 -> v2 -> z`. */
+export const SRC_LONG_EDGE = 'digraph { a -> z [minlen=3]; }';
+
+/**
+ * Leave the chain vnode `vn` with no out edge, as `concentrate` did to some
+ * chains before graphviz!5212 (issue #378). No known input does it any more,
+ * so the tests of the dead-end guards cut a laid-out chain by hand.
+ * @see lib/dotgen/dotsplines.c:make_regular_edge (`ND_out(hn).size > 0`)
+ */
+export function cutChainAfter(vn: Node): void {
+  vn.info.out = { list: [], size: 0 };
 }

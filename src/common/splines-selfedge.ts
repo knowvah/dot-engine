@@ -12,6 +12,7 @@ import type { Point } from '../model/geom.js';
 import type { SplineInfo } from './types.js';
 import type { Edge } from '../model/edge.js';
 import { TOP, BOTTOM, LEFT, RIGHT, SELF_EDGE_SIZE } from './splines-constants.js';
+import { fmax, fmin } from './libm-fminmax.js';
 import { clipAndInstall } from './splines-clip.js';
 
 // ---------------------------------------------------------------------------
@@ -280,7 +281,7 @@ export function selfBottom(
 ): void {
   const e0 = edges[0];
   const n = e0.tail;
-  const stepx = Math.max(sizex / 2.0 / cnt, 2.0);
+  const stepx = fmax(sizex / 2.0 / cnt, 2.0);
   const np = n.info.coord;
   const tp = { x: e0.info.tail_port.p.x + np.x, y: e0.info.tail_port.p.y + np.y };
   const hp = { x: e0.info.head_port.p.x + np.x, y: e0.info.head_port.p.y + np.y };
@@ -288,8 +289,8 @@ export function selfBottom(
   let sgn = tp.x >= hp.x ? 1 : -1;
   if (pp === 67) sgn = -sgn;
   const dy = n.info.ht / 2.0;
-  const ty = Math.min(dy, 3 * (tp.y + dy - np.y));
-  const hy = Math.min(dy, 3 * (hp.y + dy - np.y));
+  const ty = fmin(dy, 3 * (tp.y + dy - np.y));
+  const hy = fmin(dy, 3 * (hp.y + dy - np.y));
   SelfEdgeImpl.bottomLoop(
     { edges, cnt, size1: stepx, size2: stepy, sinfo },
     { np, tp, hp, dy, dx: 0, ty, hy, sgn },
@@ -302,7 +303,7 @@ export function selfTop(
 ): void {
   const e0 = edges[0];
   const n = e0.tail;
-  const stepx = Math.max(sizex / 2.0 / cnt, 2.0);
+  const stepx = fmax(sizex / 2.0 / cnt, 2.0);
   const np = n.info.coord;
   const tp = { x: e0.info.tail_port.p.x + np.x, y: e0.info.tail_port.p.y + np.y };
   const hp = { x: e0.info.head_port.p.x + np.x, y: e0.info.head_port.p.y + np.y };
@@ -310,8 +311,8 @@ export function selfTop(
   const pp = SelfEdgeImpl.sidesToPoints(e0.info.tail_port.side, e0.info.head_port.side);
   const dy = n.info.ht / 2.0;
   const dx = SelfEdgeImpl.topDx({ pp, n, np, tp, hp }, sgn, stepx);
-  const ty = Math.min(dy, 3 * (np.y + dy - tp.y));
-  const hy = Math.min(dy, 3 * (np.y + dy - hp.y));
+  const ty = fmin(dy, 3 * (np.y + dy - tp.y));
+  const hy = fmin(dy, 3 * (np.y + dy - hp.y));
   SelfEdgeImpl.topLoop(
     { edges, cnt, size1: stepx, size2: stepy, sinfo },
     { np, tp, hp, dy, dx, ty, hy, sgn },
@@ -324,7 +325,7 @@ export function selfRight(
 ): void {
   const e0 = edges[0];
   const n = e0.tail;
-  const stepy = Math.max(sizey / 2.0 / cnt, 2.0);
+  const stepy = fmax(sizey / 2.0 / cnt, 2.0);
   const np = n.info.coord;
   const tp = { x: e0.info.tail_port.p.x + np.x, y: e0.info.tail_port.p.y + np.y };
   const hp = { x: e0.info.head_port.p.x + np.x, y: e0.info.head_port.p.y + np.y };
@@ -332,8 +333,8 @@ export function selfRight(
   let sgn = tp.y >= hp.y ? 1 : -1;
   if ((pp === 32 || pp === 65) && tp.y === hp.y) sgn = -sgn;
   const dx = n.info.rw;
-  const tx = Math.min(dx, 3 * (np.x + dx - tp.x));
-  const hx = Math.min(dx, 3 * (np.x + dx - hp.x));
+  const tx = fmin(dx, 3 * (np.x + dx - tp.x));
+  const hx = fmin(dx, 3 * (np.x + dx - hp.x));
   SelfEdgeImpl.rightLoop(
     { edges, cnt, size1: stepx, size2: stepy, sinfo },
     { np, tp, hp, dx, dy: 0, tx, hx, sgn },
@@ -346,7 +347,7 @@ export function selfLeft(
 ): void {
   const e0 = edges[0];
   const n = e0.tail;
-  const stepy = Math.max(sizey / 2.0 / cnt, 2.0);
+  const stepy = fmax(sizey / 2.0 / cnt, 2.0);
   const np = n.info.coord;
   const tp = { x: e0.info.tail_port.p.x + np.x, y: e0.info.tail_port.p.y + np.y };
   const hp = { x: e0.info.head_port.p.x + np.x, y: e0.info.head_port.p.y + np.y };
@@ -354,8 +355,8 @@ export function selfLeft(
   let sgn = tp.y >= hp.y ? 1 : -1;
   if ((pp === 12 || pp === 67) && tp.y === hp.y) sgn = -sgn;
   const dx = n.info.lw;
-  const tx = Math.min(dx, 3 * (tp.x + dx - np.x));
-  const hx = Math.min(dx, 3 * (hp.x + dx - np.x));
+  const tx = fmin(dx, 3 * (tp.x + dx - np.x));
+  const hx = fmin(dx, 3 * (hp.x + dx - np.x));
   SelfEdgeImpl.leftLoop(
     { edges, cnt, size1: stepx, size2: stepy, sinfo },
     { np, tp, hp, dx, dy: 0, tx, hx, sgn },

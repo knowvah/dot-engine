@@ -14,6 +14,10 @@ import type { Node } from '../model/node.js';
 import type { TextMeasurer } from './textmeasure.js';
 import type { PolygonT, ShapeDesc, TextlabelT } from './types.js';
 import { ShapeKind } from './types.js';
+import { agwarningf } from './agerr.js';
+import { agNamesOf } from '../model/cgraph-ops.js';
+import { fmax, fmin } from './libm-fminmax.js';
+import { lateDouble } from './scan-doubles.js';
 import { bindShape } from './shapes.js';
 import { assignShapeInfo, makeNodeLabel, nodeAttr, nodeImageSize, readFontAttrs, warnPolyInitImages } from './poly-init.js';
 import { makeAnyLabel } from './make-label.js';
@@ -23,6 +27,7 @@ import { recordInit, recordMakeLabel } from './record.js';
 import {
   GAP,
   gvNodesize,
+  initialSizePts,
   polySize,
   type PolySizeParams,
   type PolySizeResult,
@@ -50,17 +55,9 @@ const MIN_POINT = 0.0003;
 const DEFAULT_NODEPENWIDTH = 1;
 const MIN_NODEPENWIDTH = 0;
 
-/** Parse a double attr with default and minimum. @see lib/common/utils.c:late_double */
-export function lateDouble(
-  s: string | undefined,
-  defaultValue: number,
-  minimum: number,
-): number {
-  if (s === undefined || s === '') return defaultValue;
-  const rv = parseFloat(s);
-  if (Number.isNaN(rv)) return defaultValue;
-  return rv < minimum ? minimum : rv;
-}
+// lateDouble lives with the other strtod readers (a leaf module style-resolve.ts
+// also imports); re-exported so existing importers are unchanged.
+export { lateDouble };
 
 /** Parse an int attr with default and minimum. @see lib/common/utils.c:late_int */
 export function lateInt(
@@ -110,7 +107,7 @@ function resolvePolyGeometry(
 function userSizePts(n: Node, g: Graph): number {
   const uw = lateDouble(nodeAttr(n, g, 'width'), 0.0, MIN_NODEWIDTH);
   const uh = lateDouble(nodeAttr(n, g, 'height'), 0.0, MIN_NODEHEIGHT);
-  return 72 * Math.max(uw, uh);
+  return 72 * fmax(uw, uh);
 }
 
 /** Size-related plain attrs read by poly_init. */
@@ -201,9 +198,9 @@ function initNodeXLabel(n: Node, g: Graph, measurer: TextMeasurer, syms: NodeIni
 function pointWidthInches(n: Node, g: Graph): number {
   const w = lateDouble(nodeAttr(n, g, 'width'), Number.MAX_VALUE, MIN_NODEWIDTH);
   const h = lateDouble(nodeAttr(n, g, 'height'), Number.MAX_VALUE, MIN_NODEHEIGHT);
-  const m = Math.min(w, h);
+  const m = fmin(w, h);
   if (m === Number.MAX_VALUE) return DEF_POINT; // neither width nor height set
-  return m > 0.0 ? Math.max(m, MIN_POINT) : m;
+  return m > 0.0 ? fmax(m, MIN_POINT) : m;
 }
 
 /**
@@ -269,11 +266,26 @@ function initNodeFromLabel(n: Node, g: Graph, measurer: TextMeasurer, syms: Node
     initPointSize(n, g, { ...shape, polygon: poly });
     return true;
   }
+  initPolySize(n, g, { ...shape, polygon: poly });
+  return true;
+}
+
+/**
+ * The polygon tail of poly_init: size the node from its label, warn when a
+ * fixed size cannot hold it, and install the attr-resolved polygon.
+ * @see lib/common/shapes.c:poly_init
+ */
+function initPolySize(n: Node, g: Graph, shape: ShapeDesc & { polygon: PolygonT }): void {
+  const poly = shape.polygon;
   const label = n.info.label as TextlabelT;
   const flip = g.root.info.flip === true;
-  const params = polySizeParamsFromNode(n, g, { ...shape, polygon: poly }, label.dimen, flip);
+  const params = polySizeParamsFromNode(n, g, shape, label.dimen, flip);
   // Unflipped size first so width/height (inches) match C's ND_width/ND_height.
   const sz = polySize({ ...params, flip: false });
+  if (labelTooSmall(params)) {
+    const [node, graph] = agNamesOf(n, n.root);
+    agwarningf(`node '${node}', graph '${graph}' size too small for label`);
+  }
   // Install the label's justification borders + valign, as C's poly_init mutates
   // ND_label(n)->space / ->valign in place — consumed by emit_label/renderLabel
   // for labelloc top/bottom and left/right justification.
@@ -284,7 +296,6 @@ function initNodeFromLabel(n: Node, g: Graph, measurer: TextMeasurer, syms: Node
   // (sides/orientation/skew/distortion/peripheries/regular); edge
   // clipping and rendering read it.
   assignShapeInfo(n, effectivePolygon(poly, params, sz.fixedshape));
-  return true;
 }
 
 /** The attr-resolved polygon poly_init stores. @see shapes.c:poly_init (poly->... assignments) */
@@ -305,6 +316,18 @@ function effectivePolygon(poly: PolygonT, p: PolySizeParams, fixedshape: boolean
     skew: p.skew,
     penwidth: p.penwidth ?? 1,
   };
+}
+
+/**
+ * fixedsize=true and the attribute box is smaller than the label (C checks
+ * only the label, as images can be scaled to fit). `fixedsize=shape` maps
+ * false, as C tests it first.
+ * @see lib/common/shapes.c:poly_init
+ */
+function labelTooSmall(p: PolySizeParams): boolean {
+  if (!mapbool(p.fixedsize)) return false;
+  const { width, height } = initialSizePts(p);
+  return width < p.labelDimen.x || height < p.labelDimen.y;
 }
 
 /** Write polySize results onto the node (gv_nodesize flip applied last). */

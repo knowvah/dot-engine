@@ -1,0 +1,5 @@
+graph 1 1.4359 2.8389
+node "%5" 0.59722 2.0222 0.75 0.5 "%5" solid ellipse black lightgrey
+node b 0.59722 0.47222 0.75 0.5 b solid ellipse black lightgrey
+edge "%5" b 4 0.59722 1.7705 0.59722 1.5339 0.59722 1.1667 0.59722 0.88539 "%5 %5->b" 1.0165 1.4056 solid red;0.7:blue;0.7
+stop

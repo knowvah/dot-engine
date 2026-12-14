@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ minden bemenetet a saját motorjával mér fel a `dot` helyett. A munka őszinte
 hogy az A1-et „nincs aktív eltérés a referenciaplatformon” szintre **szűkítsük**, és a
 platformok közötti fenntartást soha ne szüntessük meg; az eddigi eredmények (alább) tartják ezt a
 plafont: a `circo`/`twopi`/`osage` mindegyike felszínre hozott és gyökérokig elemzett néhány
-valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 942 elemes univerzumon (graphviz 16.1.3) 99.9/97.3/69.0%-ban
+valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 942 elemes univerzumon (graphviz 16.1.3, #336 előtt mérve) 99.9/97.3/69.0%-ban
 van 0.5 pt-on belül a natívtól, vagyis a portolt
 aritmetika (`fma.ts`, `arm-pow.ts`, összehangolt PRNG) a legtöbb gráfnál tartja magát — és
 a 942 elemes univerzum minden eltérő azonosítója egyenként injektálással van tulajdonítva (megoldó-
@@ -162,6 +162,14 @@ három névlegesen egyenlő x érték utolsó ULP-sorrendjén múlik — a C a `
 mindkét oldal kiírt akadályhalmazán pontosan reprodukálja mindkét oldal döntését,
 és az orákulum útvonalvezetés előtti `ND_pos` értékének a portolt változatba injektálása 0 eltérést ad
 (`attribution-twopi.json`) — az útvonalvezetés és a kibocsátás bájtra hű.
+
+**A natív program nem ismétli meg ezeket az éleket (2026-12-13, #336).** A natív program
+a `Z->I` és az `i->Z` élt futásról futásra kétféle vagy háromféle módon rajzolja, mert a
+GTS a foglalási cím szerint rendezi az éleket. #336 óta a portolt változatban kettő
+helyett egy él hibás, a natív program leggyakoribb rajzához mérve; egy olyan futáshoz
+képest, amely a `Z->I` élt egyenesen rajzolja, a portolt változat rosszabb, mint
+korábban. A fenti szöveg a #336 előtti állapotot írja le. Döntést itt kérünk:
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 Az `1855` ugyanazon útvonalvezetés előtti PRISM lebegőpontos mechanizmus sugaras/csillag
 **tükör** változata (2026-07-11-én elfogadva): 31 levele pontosan körön fekvő, így a
@@ -827,6 +835,15 @@ többé ebben az osztályban; a szakasz történeti dokumentációként maradt m
 Mindkét ismert eset **`conformant`**: a `2620` (2026-07-11) és a `2646`
 (2026-10-12).
 
+**Minden helyen eldöntve (2026-12-13, #336).** Az orákulum saját fordítójának kimenete
+felsorol minden szorzás-összeadást, amelyet a clang összevon. Ezek mindegyikére, ha
+portolt C függvényben van, egy nyilvántartás
+(`plans/issue-336-fma-contraction/harness/ledger/`) megadja, mit tesz a portolt
+változat: összevonja a következővel: `fma()` (`src/common/fma.ts`), egyszerűen hagyja,
+mert a szorzat pontos, vagy összevonás nélkül hagyja ott, ahol az orákulum vektoros
+főciklusa is. Az `fmin`/`fmax` hívások a `src/common/libm-fminmax.ts` fájlon át mennek.
+A `poly_init` már #336 előtt össze volt vonva. Ami ezután következik, történeti leírás.
+
 **Osztály.** A clang arm64 az orákulum binárisát `-ffp-contract=on` kapcsolóval fordítja,
 kiválasztott szorzás-összeadás sorozatokat egyetlen FMA utasításba olvasztva; a
 portolt változat V8-on fut, amely szigorú IEEE-754 kerekítést végez. Bitre azonos bemeneteken a kettő 1–2 ULP-vel eltér abban a
@@ -883,7 +900,7 @@ nyers cellakiterjedésekből származó súlyokon
 4 vezetett élnél (útvonalak + nyílhegyeik); a többi eltérés
 ±1 sávszámú átszámozási mellékhatás e 4 átbillenésből.
 
-**Miért elfogadott (a redukálhatatlanságot egy kontrollált kísérlet bizonyítja).** Egy
+**Miért volt akkor elfogadott (egy kontrollált kísérlet mutatta ki; történeti leírás).** Egy
 önálló C kísérleti keret, amely csak az `-ffp-contract` kapcsolót variálta, mindkét oldalt reprodukálta
 az eltérő hatszög-csúcson: `-ffp-contract=on` → `310.29250168188713`
 (egyezik az orákulummal), `-ffp-contract=off` → `310.29250168188707` (egyezik
@@ -893,9 +910,9 @@ bemenetet injektáló kísérlet (az egyetlen változó: az ortho bemeneti ért�
 a felerősítőt: ha a portolt változat saját `orthoEdges` függvényének a C pontos
 `coord`/`xsize`/`ysize` értékeit adjuk, mind a 4 folyosóeltérés 0-ra omlik — az
 ortho kódnak nincs hibája, csak érzékeny (ahogy a C saját labirintusköltség-
-vezetése is) a bemenetének 1–2 ULP-s eltolására. Az egyeztetés azt jelentené, hogy emuláljuk a
-clang egyetlen lefordított kifejezésfájának konkrét FMA-összevonását a
-`poly_init`-ben — egy lefordított műtermék hajszolása, nem a forrásszemantika portolása.
+vezetése is) a bemenetének 1–2 ULP-s eltolására.
+Akkoriban ezt fordítási műtermékként elfogadtuk; a portolt változat ma már ezt is
+összevonja.
 Teljes diagnózis: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulált kivétel (nem elfogadott): `triang.c:ccw`.** Egy összevonási
@@ -1267,6 +1284,14 @@ Egy másféle hiba a `2784` esetén el nem fogadott hibaként jelenne meg, és a
 
 Bizonyíték: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Az svg `fill=` és `stroke=` attribútumában escape-elt színláncok {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Érintett:** svg-kimenet olyan színlistára, amelynek első eleme ismert színnév, a későbbi elemei pedig `"`, `&`, `<` vagy `>` karaktert tartalmaznak, egy pontcsomópont kitöltésén vagy egy nyílhegy kitöltésén, például `fillcolor="red:\" onclick=\"x"`.
+
+**Mi tér el.** Az svg esetében az ismert színnév megtartja a teljes listaláncot, a natív pedig nyersen írja az attribútumba (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), így a `"` lezárja az attribútumot, és `onclick="x"` önálló attribútummá válik: `<ellipse fill="red:" onclick="x" …>`. A port XML-escape-eli a láncot: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. A szöveg kitöltése (`svg_textspan`) ugyanígy escape-elt. Az a színlánc, amely nem tartalmazza ezt a négy karaktert, bájtról bájtra úgy íródik ki, ahogy a natív kiírja.
+
+**Miért elfogadott.** Ez biztonsági javítás, karbantartói döntéssel hozták (#319, 2026-12-11) az ADR-0003 szabálya helyett, amely szerint csak egy átvitt upstream-javítás változtathatja meg a port viselkedését: a natív kimenet lehetővé teszi, hogy a nem megbízható DOT attribútumokat, például eseménykezelőket adjon az SVG-hez. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. A `src/render/svg-color-sink.test.ts` rögzíti az escape-elt kimenetet a `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` próbához.
+
 ---
 
 ## Függő 16.1.1-portolások {#pending-16-1-1-ports}
@@ -1481,15 +1506,25 @@ eltér a natív Graphviz-től. A `v2-silent-gaps` küldetés találta meg
   egyeznek), a `pcp_rotate` (ugyanaz a bemenet ugyanazt a kimenetet adja), a pozíciók és
   a vonzó tag (bitre azonos). Példa: egy magányos háromszög `a--b; a--c; b--c`
   az alapértelmezett maggal.
-- **Az fdp eltérhet a natívtól a gazda libm `cos`/`sin` függvényei miatt.** Az fdp a
-  Graphviz 15.0.0 utáni viselkedést követi (hypot-távolságú taszítás, `Mlimit`), a gazda
-  libm `hypot` függvényét bitre pontosan reprodukálva (`src/common/libm-hypot.ts`, 0
-  eltérés 400k mintán). Az fdp-vel renderelhető 252 golden bemenetből 251
-  pontosan egyezik a natív builddel; a megmaradt egy
-  (`parallel-cluster-ldbxtried`) a klaszterportcsúcsokat a
-  `T_Wd * cos(alpha)` kifejezéssel helyezi el, és a macOS libm `cos(-2.3840764867756761)` értéke 1 ulp-ra van a
-  V8 `Math.cos` értékétől; az fdp erőciklusa ezt kb. 3 hüvelykre erősíti. Az Apple
-  `cos` függvénye nem reprodukálható rövid modellből úgy, ahogy a `hypot`.
+- **Az fdp eltérhet a natívtól a gazda libm `cos`/`sin` függvényei miatt.** Az
+  fdp a 15.0.0 utáni Graphvizt követi (taszítás hypot-távolság szerint,
+  `Mlimit`), a gazda libm `hypot` függvényét bitre pontosan reprodukálva
+  (`src/common/libm-hypot.ts`, 0 eltérés 400k mintán). Az `atan2` a
+  klaszterportok helyein (`layout.c:getEdgeList`, `tlayout.c:initPositions`)
+  helyesen kerekítve számolódik (`src/common/libm-atan2.ts`, 0 tévesztés 100k
+  mintán), ami megegyezik a macOS libm-mel, kivéve azokat a ritka bemeneteket,
+  ahol a macOS nem kerekít helyesen (a véletlen bemenetek kb. 0,4%-a; a
+  `windows-KW91` és a `share-b106` egybe beleütközik). A portok elhelyezésénél a
+  `cos`/`sin` (`T_Wd * cos(alpha)`) nincs modellezve (döntés a #209-ben), és ott
+  a macOS libm és a V8 `Math.cos`/`Math.sin` közti 1 ulp eltérés továbbra is
+  elmozdítja az elrendezést: macOS-en a `cos(-2.3840764867756761)` 1 ulp-re van
+  a V8 értékétől, és az fdp erőciklusa ezt kb. 3 hüvelykre erősíti. A
+  `parallel-cluster-ldbxtried` golden bemenet, valamint a korpusz
+  `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`, `share-ldbxtried`,
+  `graphs-b15`, `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` és
+  `tree-doc-dotguide-compound` sorai (egy klaszter `bb` értéke 1.6e-14-gyel
+  eltolva) kizárólag emiatt térnek el: a macOS értékeit beinjektálva megegyeznek
+  a natívval (graphviz 16.1.3).
 - **Natív összeomlások, amelyeket a portolt változat definiál.** A natív Graphviz neato `mode=KK` és `model=mds` mellett, `len` értékű éllel szinte minden futtatáskor 139-es kóddal lép ki (kb. 1500 futtatásból 1 éli túl; a `mds_model` a `GD_dist` tömböt 1-alapú sorszámmal indexeli: heap-túlcsordulás). A port eldobja a tartományon kívüli cellákat, és az eredménye 0,01 pontossággal megegyezik azzal a túlélővel. A `circuit_model` az 1-alapú `AGSEQ` szerint indexel (`circuit.c:46`), ezért a mátrixának 0. sora soha nem íródik, és a mátrix minden gráfon szinguláris, összefüggőn és nem összefüggőn is: a natív `mode=KK` `model=circuit` mellett sosem ad circuit elrendezést. Ha a folyamat túléli, kiírja a következőt: `Warning: graph <name> is disconnected. Hence, the circuit model`, és a legrövidebb utakra tér vissza; ugyanez a hiba a sorutató-tömbön túl olvas, ha az utoljára létrehozott csomópontnak van éle, ezért a natív program többnyire 139-cel lép ki (a próbagráfon a futtatások kb. 3/4-ében). A port mindig a túlélő utat választja: a figyelmeztetést, majd a legrövidebb utakat, összefüggő gráfon és nem összefüggőn is. `pack=true` mellett a natív program minden futtatáskor összeomlott (két gráf mindegyikén 3000 feletti futtatásból 0 túlélő); döntés alapján a port komponensenként, saját név alatt (`_neato_cc0`, `_neato_cc1`, ...) figyelmeztet, a legrövidebb utakat használja, és csomagol. Erre a kombinációra nincs natív kimenet; az elrendezés megegyezik a natív `model=shortpath` eredményével ugyanarra a gráfra.
 - **A VPSC egyenlőségi sorrendje a létrehozás sorrendjét követi, nem a heapcímet.** A natív `IncVPSC::splitBlocks` egy heapcím szerint rendezett `std::set<Block*>` halmazt jár be, miközben elemeket szúr be, a `CmpNodePos` pedig a pozíciók egyenlőségét a cím alapján dönti el, így az `overlap=vpsc|ipsep` és a kényszerített `mode=ipsep` natív kimenete egyenlő pozíciók esetén futtatásról futtatásra változik (egy esetben 300 futtatás 21 különböző eredményt adott). A port az egyenlőségeket létrehozási sorrend szerint rendezi, és mindig meglátogatja az új blokkokat, így a kimenete determinisztikus. A pásztázóvonal-események egyenlőségei a libc++-t követik: a port tartalmazza a `std::sort` portját, így az egyenlőségi sorrend megegyezik a natívval. A vizsgált egyenlőségi eseteken megegyezik egy mintavételezett natív futtatással. A 40 csomópontos eset (`dir1 n40`), amely korábban a 29 mintavételezett natív eredmény egyikével sem egyezett, magyarázatot kapott: 332 natív futtatásban az orákulum `libvpsc.a` könyvtára 17 különböző kimenetet adott, míg egy natív másolat, amely csak a `Blocks` halmazt rendezi létrehozási index szerint, 332-ből 1 kimenetet adott, és a port ezzel bitre pontosan megegyezik. A blokkok címsorrendje ennek az esetnek a teljes különbsége; az állítás csak a `dir1 n40` esetre van mérve (110. követő elem).
 
@@ -1506,6 +1541,10 @@ Minden pont megmondja, mit csinál a natív és mit a port.
 - **Az fdp második elrendezései ugyanazon a gráfon a natívban a heapcímekkel változnak.** A `deriveGraph` és a `genPorts` csomópontmutatókat hasonlít össze (`lib/fdpgen/layout.c:466,501,637`). Egyenként 12 natív futás alatt a `graphs-fdp` 2. renderelése `plain`-ként 2 osztályba esik (1 és 11 futás), az `1581` `dot`-ként 2 osztályba (8 és 4 futás); a port bájtra azonos a `plain` 1 futásos osztályával, és 5e-13-on belül van a `dot` 4 futásos osztályától. Az a natív build, amely e három összehasonlítást `ND_id`-n végzi, 8-ból 8-szor ismétlődik, és `plain`-en bájtra azonos a porttal. Csak a port döntése: a natív `attach_attrs` `undoClusterEdges`-szel végződik (`lib/common/output.c:403-404`). A port `json` és `json0` író függvényei az írás előtt visszavonják a proxykat, ahogy a C is; a `dot` és `xdot` írói a `__0:` proxykat olvassák, ezért náluk a visszavonás a következő elrendezéskor történik, nem rendereléskor.
 - **`T` művelet a gráf `_draw_` vagy `_background` attribútumában.** A natív szegmentációs hibával leáll (kilépési kód 139): az `op->span` a neato `-n` kivételével NULL (`xdotBB`, `lib/neatogen/neatoinit.c:560`). A port nem rajzol hozzá szöveget.
 - **neato egy részgráfon.** A natív 139-cel lépett ki az egyetlen tesztelt gráf mindkét részgráfjának elrendezésekor, egy sima részgráfnál és egy klaszternél. A port kimenetet ad vissza.
+- **`sep` vagy `esep` szám nélkül.** Üres értéknél, szóközöknél vagy egyetlen `+` jelnél
+  az `sscanf` EOF-ot ad vissza, amelyet a `parseFactor` (`lib/neatogen/adjust.c:1019`)
+  sikernek vesz: a natív program két inicializálatlan számmal folytatja. A portolt
+  változat nem olvas margót az attribútumból, ezért az alapértelmezett margó érvényes.
 
 ### A 11. rész eredményei
 

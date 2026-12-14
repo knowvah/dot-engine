@@ -25,7 +25,8 @@ import { dotSameports } from './sameport.js';
 import { dotSplines } from './splines.js';
 import { dotCompoundEdges } from './compound.js';
 import { mapbool } from './rank.js';
-import { EDGETYPE_SPLINE, EDGETYPE_NONE, edgeTypeFromString } from './splines.js';
+import { EDGETYPE_SPLINE, EDGETYPE_NONE } from './splines.js';
+import { edgeTypeFromString } from './splines-type.js';
 import {
   dotInitSubg,
   dotInitNodeEdge,
@@ -260,7 +261,10 @@ function attachPhaseAttrs(g: Graph, maxphase: number): void {
  * previously discarded `dotMincross`'s return value and always ran
  * `dotPosition` regardless, so `dotPosition` could observe exactly that
  * unreachable-in-C state and crash (e.g. `position-ycoords.ts:clustHt`
- * indexing the root rank array one past its allocated length).
+ * indexing the root rank array one past its allocated length). Corpus 1581
+ * was the input for this until graphviz!5195 (issue #376); no known input
+ * makes `dot_mincross` fail now, and pipeline-abort.test.ts sets the status
+ * by hand.
  * @see lib/dotgen/dotinit.c:dotLayout (static) — `if (rc != 0) return rc;`
  *   after `dot_mincross`, propagated through `doDot`/`dot_layout` to also
  *   skip `dotneato_postprocess`.
@@ -268,15 +272,15 @@ function attachPhaseAttrs(g: Graph, maxphase: number): void {
  * C applies the identical `if (r != 0) return r;` check after `dot_position`
  * (dotinit.c:322-325), also skipping `dotPhasePost` (removeFill/sameports/
  * splines/compound) and `gvPostprocess`. `dot_position` fails when
- * `dot_concentrate` fails (`rebuild_vlists: lead is null for rank N`, e.g.
- * corpus 2825 — a cross-cluster rank=same plus rankset-conflict deletions
- * leaves a cluster rank with no rankleader); C's renderer then walks the
- * still-fully-connected `Agraph_t` but every node fails `node_in_box`
- * against the never-computed (all-zero) `GD_bb`, so only cluster frames
- * (also zero-sized, since `set_aspect`/cluster geometry never ran) reach
- * the page. The port previously discarded `dotPosition`'s return value and
- * always ran `dotPhasePost`, producing a full (non-degenerate) rendering
- * where C produces near-empty output.
+ * `create_aux_edges` finds an edge longer than INT_MAX (`Edge length ...
+ * larger than maximum`) or `dot_concentrate` fails (`rebuild_vlists: lead is
+ * null for rank N`; corpus 2825 until graphviz!5195, issue #376); C's
+ * renderer then walks the still-fully-connected `Agraph_t` but every node
+ * fails `node_in_box` against the never-computed (all-zero) `GD_bb`, so only
+ * cluster frames (also zero-sized, since `set_aspect`/cluster geometry never
+ * ran) reach the page. The port previously discarded `dotPosition`'s return
+ * value and always ran `dotPhasePost`, producing a full (non-degenerate)
+ * rendering where C produces near-empty output.
  */
 export function dotLayoutPipeline(g: Graph): void {
   const maxphase = graphPhase(g);

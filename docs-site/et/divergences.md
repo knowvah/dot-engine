@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ A1 **kitsendamine** tasemele „aktiivset erinevust pole võrdlusplatvormil“, 
 platvormideülese reservatsiooni kõrvaldamine; senised tulemused (allpool) jäävad sellesse
 lakke: `circo`/`twopi`/`osage` on igaüks toonud päevavalgele ja algpõhjuseni
 jälitanud käputäie tõelisi A1/A9 eksemplare, ja `neato`/`fdp`/`sfdp` on nüüd tasemel 99.9/97.3/69.0%
-natiivsest 0.5pt piires 942-kirjelise universumi ulatuses (graphviz 16.1.3), mis tähendab, et portitud
+natiivsest 0.5pt piires 942-kirjelise universumi ulatuses (graphviz 16.1.3, mõõdetud enne #336), mis tähendab, et portitud
 aritmeetika (`fma.ts`, `arm-pow.ts`, sobitatud PRNG) peab enamiku graafide puhul vastu —
 ning iga 942-kirjelise universumi lahknev id on eraldi omistatud süstimise teel (lahendaja
 triiv vs pordi viga), mitte jäetud sorteerimata triiviks. Vt iteratiivsete mootorite iseloomustust allpool.
@@ -161,6 +161,13 @@ kolme nominaalselt võrdse x-väärtuse viimasest ULP järjestusest — C kõver
 kummagi poole väljastatud takistuste hulgal reprodutseerib kummagi poole otsuse täpselt,
 ja oraakli marsruutimiseelse `ND_pos` süstimine porti annab 0 erinevust
 (`attribution-twopi.json`) — marsruutimine ja väljastus on bait-baidilt ustavad.
+
+**Natiivne programm ei korda neid servi (2026-12-13, #336).** Natiivne programm
+joonistab `Z->I` ja `i->Z` jooksust jooksu kahel või kolmel viisil, sest GTS järjestab
+servi mäluaadressi järgi. Alates #336-st on pordil vale üks serv kahe asemel, mõõdetuna
+natiivse programmi kõige sagedasema joonise vastu; jooksu vastu, mis joonistab `Z->I`
+sirgelt, on port halvem kui enne. Ülaltoodud tekst kirjeldab olukorda enne #336. Otsust
+küsitakse teemas [#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` on sama marsruutimiseelse PRISM FP mehhanismi radiaalne/tähtkuju **peegel**
 variant (aktsepteeritud 2026-07-11): selle 31 lehte on täpselt kaasringsed, seega
@@ -807,6 +814,15 @@ piirang nagu `bbox-class-control-hull-vs-curve` all märgitud kontrollkesta üma
 id-d; jaotis on säilitatud ajaloolise dokumentatsioonina. Mõlemad teadaolevad
 eksemplarid on **`conformant`**: `2620` (2026-07-11) ja `2646` (2026-10-12).
 
+**Otsustatud igas kohas (2026-12-13, #336).** Oraakli enda kompilaatori väljund loetleb
+iga korrutamise-liitmise, mille clang kokku tõmbab. Iga sellise kohta C funktsioonis,
+mis pordis olemas on, ütleb register
+(`plans/issue-336-fma-contraction/harness/ledger/`), mida port teeb: sulatab selle
+funktsiooniga `fma()` (`src/common/fma.ts`), jätab selle tavaliseks, sest korrutis on
+täpne, või jätab selle sulatamata seal, kus seda teeb oraakli vektoriseeritud
+põhitsükkel. `fmin`/`fmax` kutsed käivad läbi `src/common/libm-fminmax.ts`. `poly_init`
+oli sulatatud juba enne #336. Järgnev on ajalugu.
+
 **Klass.** clang arm64 kompileerib oraakli binaari lipuga `-ffp-contract=on`,
 sulatades valitud korrutus-liitmisjadad üksikuteks FMA käskudeks;
 port jookseb V8-l, mis teostab ranget IEEE-754 ümardamist. Bitiliselt identsete
@@ -862,7 +878,7 @@ jooksvat kaugust samm-sammult (`sgraph.c:165`, pordis peegeldatud kui
 4 marsruuditud serval (teed + nende nooleotsad); ülejäänud erinevused on
 ±1-raja ümbernummerdamise kõrvalnähud neist 4 ümberlülitusest.
 
-**Miks aktsepteeritud (taandamatus tõestatud kontrollitud eksperimendiga).** Eraldiseisev
+**Miks see toona aktsepteeriti (näidatud kontrollitud eksperimendiga; ajalugu).** Eraldiseisev
 C koormus, mis varieeris ainult `-ffp-contract`-i, reprodutseeris mõlemad pooled
 lahknevas kuusnurga tipus: `-ffp-contract=on` → `310.29250168188713`
 (ühtib oraakliga), `-ffp-contract=off` → `310.29250168188707` (ühtib
@@ -872,9 +888,8 @@ sisendisüstimise eksperiment (ainus muutuja: ortho sisendväärtused) kinnitas
 võimendi: pordi enda `orthoEdges`-i söötmine C täpse
 `coord`/`xsize`/`ysize`-ga kukutab kõik 4 koridori lahknevust 0-ni — ortho
 koodil pole viga, see on lihtsalt tundlik (nagu C enda labürindi-maksumuse
-marsruutimine) oma sisendi 1-2 ULP nihkele. Vastavusse viimine tähendaks
-clangi konkreetse FMA kontraktsiooni emuleerimist ühe kompileeritud avaldispuu
-jaoks `poly_init`-is — kompileeritud artefakti jälitamist, mitte lähtekoodi semantika portimist.
+marsruutimine) oma sisendi 1-2 ULP nihkele.
+Toona aktsepteeriti seda kompileeritud artefaktina; nüüd sulatab port ka selle.
 Täielik diagnoos: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emuleeritud erand (mitte aktsepteeritud): `triang.c:ccw`.** Üks kontraktsioonikoht
@@ -1240,6 +1255,14 @@ Tõendid: [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engi
 
 Tõendid: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Värvistringide paendamine svg `fill=` ja `stroke=` puhul {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Mõjutatud:** svg-väljund värvinimekirjale, mille esimene element on tuntud värvinimi ja mille hilisemad elemendid sisaldavad märke `"`, `&`, `<` või `>`, punktsõlme täitel või noolepea täitel, näiteks `fillcolor="red:\" onclick=\"x"`.
+
+**Mis erineb.** svg puhul säilitab tuntud värvinimi kogu nimekirja stringi ja natiivne kirjutab selle toorelt atribuuti (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), nii et `"` lõpetab atribuudi ja `onclick="x"` muutub omaette atribuudiks: `<ellipse fill="red:" onclick="x" …>`. Port paendab stringi XML-i reeglite järgi: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Teksti täide (`svg_textspan`) paendatakse samamoodi. Värvistring ilma nende nelja märgita kirjutatakse bait baidi haaval nii, nagu natiivne selle kirjutab.
+
+**Miks aktsepteeritud.** See on turvaparandus, tehtud hooldaja otsusega (#319, 2026-12-11) ADR-0003 reegli asemel, mille järgi tohib pordi käitumist muuta ainult kaasas kantud upstream-parandus: natiivse väljund laseb mitteusaldusväärsel DOT-il lisada SVG-le atribuute, näiteks sündmusekäitlejaid. Upstreami issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fikseerib paendatud väljundi sondi `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` jaoks.
+
 ---
 
 ## Ootel 16.1.1 portimised {#pending-16-1-1-ports}
@@ -1433,14 +1456,24 @@ erineb natiivsest Graphvizist. Leitud missiooniga `v2-silent-gaps`
   tõmbeliige (bitiliselt identsed). Näide: üksik kolmnurk `a--b; a--c; b--c`
   vaikimisi seemnega.
 - **fdp võib natiivsest erineda hosti libm `cos`/`sin` kaudu.** fdp järgib
-  Graphvizi pärast 15.0.0 (hypot-kauguse tõuge, `Mlimit`), hosti
-  libm-i `hypot` reprodutseeritud bitthaaval (`src/common/libm-hypot.ts`, 0
-  mittevastavust 400k valimil). 251 252-st fdp-ga renderdatavast golden-sisendist
-  ühtib natiivse ehitusega täpselt; ülejäänu
-  (`parallel-cluster-ldbxtried`) paigutab klastri pordisõlmed
-  `T_Wd * cos(alpha)` abil, ja macOS-i libm `cos(-2.3840764867756761)` on 1 ulp
-  V8 `Math.cos`-ist; fdp jõutsükkel võimendab selle umbes 3 tollini. Apple'i
-  `cos` ei ole lühikesest mudelist reprodutseeritav nii nagu `hypot`.
+  Graphvizi pärast versiooni 15.0.0 (tõukumine hypot-kauguse järgi, `Mlimit`),
+  kusjuures hosti libm-i `hypot` on bitt-biti haaval taasesitatud
+  (`src/common/libm-hypot.ts`, 0 erinevust 400k valimil). `atan2` klastri
+  pordikohtades (`layout.c:getEdgeList`, `tlayout.c:initPositions`) arvutatakse
+  korrektselt ümardatuna (`src/common/libm-atan2.ts`, 0 möödalasku 100k
+  valimil), mis ühtib macOS-i libm-iga, välja arvatud harvadel sisenditel, kus
+  macOS ei ümarda korrektselt (umbes 0,4% juhuslikest sisenditest;
+  `windows-KW91` ja `share-b106` satuvad ühele). Pordipaigutuse `cos`/`sin`
+  (`T_Wd * cos(alpha)`) ei modelleerita (otsus #209 kohta) ning seal nihutab
+  macOS-i libm-i ja V8 `Math.cos`/`Math.sin` vaheline 1 ulp-i erinevus endiselt
+  paigutust: macOS-is on `cos(-2.3840764867756761)` V8 väärtusest 1 ulp kaugusel
+  ja fdp jõutsükkel võimendab selle umbes 3 tollini. Golden-sisend
+  `parallel-cluster-ldbxtried` ning korpuse read `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` ja
+  `tree-doc-dotguide-compound` (ühe klastri `bb` nihkes 1.6e-14) erinevad ainult
+  sel põhjusel: macOS-i väärtustega asendatuna võrduvad need natiivsega
+  (graphviz 16.1.3).
 - **Natiivsed krahhid, mille port määratleb.** Natiivne Graphviz lõpetab neato `mode=KK` korral koos `model=mds` ja `len`-iga servaga peaaegu igal käivitusel koodiga 139 (1 ellujääja umbes 1500-st; `mds_model` indekseerib `GD_dist` 1-põhise järjenumbriga: kuhja ületäitumine). Port jätab vahemikust väljas olevad lahtrid ära ja tema tulemus ühtib selle ellujääjaga täpsusega 0,01. `circuit_model` indekseerib 1-põhise `AGSEQ` järgi (`circuit.c:46`), seega maatriksi rida 0 ei kirjutata kunagi ja maatriks on singulaarne igal graafil, sidusal või mitte: natiivne `mode=KK` koos `model=circuit` ei anna kunagi circuit-paigutust. Kui protsess jääb ellu, trükib see `Warning: graph <name> is disconnected. Hence, the circuit model` ja langeb tagasi lühimatele teedele; sama viga loeb ridade viitade massiivist kaugemale, kui viimati loodud sõlmel on serv, mistõttu natiivne lõpetab tavaliselt koodiga 139 (umbes 3 käivitust 4-st proovigraafil). Port valib alati ellujäämistee: hoiatus, seejärel lühimad teed, sidusal graafil või mitte. Valikuga `pack=true` jooksis natiivne iga kord kokku (0 ellujääjat üle 3000 käivituse kummalgi kahest graafist); otsuse kohaselt hoiatab port komponendi kaupa oma nime all (`_neato_cc0`, `_neato_cc1`, ...), kasutab lühimaid teid ja pakib. Selle kombinatsiooni jaoks natiivset väljundit ei ole; paigutus võrdub natiivse `model=shortpath` tulemusega sama graafi puhul.
 - **VPSC viigijärjestus järgib loomisjärjestust, mitte kuhja aadressi.** Natiivne `IncVPSC::splitBlocks` käib läbi kuhja aadressi järgi järjestatud `std::set<Block*>`, lisades samal ajal sellesse elemente, ja `CmpNodePos` lahendab asukohaviigid aadressi järgi, mistõttu natiivne väljund valikute `overlap=vpsc|ipsep` ja piiratud `mode=ipsep` korral muutub võrdsete asukohtade puhul käivituselt käivitusele (üks juhtum andis 300 käivitusel 21 erinevat tulemust). Port järjestab viigid loomisjärjestuse järgi ja külastab alati uusi blokke, mistõttu tema väljund on deterministlik. Pühkimissündmuste viigid järgivad libc++-i: port sisaldab selle `std::sort`-i porti, mistõttu viigijärjestus ühtib natiivsega. See ühtib valimi natiivse käivitusega kontrollitud viigijuhtudel. 40 sõlmega juhtum (`dir1 n40`), mis varem ei ühtinud ühegi 29 valimi natiivse tulemusega, on selgitatud: 332 natiivsel käivitusel andis oraakli `libvpsc.a` 17 erinevat väljundit, samas kui natiivne koopia, mis järjestab ainult `Blocks` loomisindeksi järgi, andis 332-st 1 ja port on sellega bitthaaval võrdne. Plokkide aadressijärjestus on selle juhtumi kogu erinevus; väide on mõõdetud ainult juhtumil `dir1 n40` (järeltöö 110).
 
@@ -1457,6 +1490,10 @@ Iga punkt ütleb, mida natiivne teeb ja mida port teeb.
 - **fdp teised paigutused samal graafil varieeruvad natiivses kuhjaadressidega.** `deriveGraph` ja `genPorts` võrdlevad sõlmeviitu (`lib/fdpgen/layout.c:466,501,637`). 12 natiivse jooksu kohta kummalgi langeb `graphs-fdp` renderdus 2 kujul `plain` 2 klassi (1 ja 11 jooksu) ja `1581` kujul `dot` 2 klassi (8 ja 4 jooksu); port on baidi täpsusega võrdne `plain`-i 1 jooksu klassiga ja 5e-13 piires `dot`-i 4 jooksu klassist. Natiivne, mis on ehitatud nende kolme võrdlusega `ND_id` peal, kordub 8 korda 8-st ja on `plain` puhul pordiga baidi täpsusega võrdne. Ainult pordi valik: natiivne `attach_attrs` lõpeb `undoClusterEdges`-iga (`lib/common/output.c:403-404`). Pordi `json` ja `json0` kirjutajad võtavad vahendussõlmed enne kirjutamist tagasi, nagu C teeb; selle `dot` ja `xdot` kirjutajad loevad `__0:` vahendussõlmi, nii et neil toimub tagasivõtmine järgmisel paigutusel, mitte renderdamisel.
 - **`T` operatsioon graafi `_draw_` või `_background` atribuudis.** Natiivne jookseb kokku segmenteerimisveaga (väljumiskood 139): `op->span` on NULL väljaspool neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Port ei joonista selle jaoks teksti.
 - **neato alamgraafil.** Natiivne väljus koodiga 139 mõlema alamgraafi paigutamisel ühel testitud graafil, tavalise alamgraafi ja klastri puhul. Port tagastab väljundi.
+- **`sep` või `esep` ilma arvuta.** Tühja väärtuse, tühikute või üksiku `+` korral
+  tagastab `sscanf` EOF, mida `parseFactor` (`lib/neatogen/adjust.c:1019`) peab
+  õnnestumiseks: natiivne programm jätkab kahe initsialiseerimata arvuga. Port ei loe
+  atribuudist ühtegi veerist, seega kehtib vaikeveeris.
 
 ### Osa 11 tulemused
 

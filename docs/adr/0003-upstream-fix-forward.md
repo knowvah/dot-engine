@@ -18,6 +18,12 @@ LTS. On graphviz#2876 an upstream maintainer on Ubuntu 24.04 could not
 reproduce a use-after-free that shows on macOS only because libmalloc zeroes
 freed blocks.
 
+Exception, ruled by the maintainer 2026-12-12 on #375: the two speed changes to
+`lib/dotgen/mincross.c:reorder` (graphviz!5213 and sseely/graphviz!3) count as
+implemented upstream, without a carried patch or, for the second, a filed MR.
+They change no layout. The exception covers these two changes only; see
+`plans/issue-375-mincross-reorder-speed/`.
+
 ## Context
 
 CLAUDE.md treats the C source as sacred. That rule has no answer for a bug in

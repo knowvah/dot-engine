@@ -1,0 +1,1 @@
+graph { overlap=ortho_yx; sep="+3.7"; node [shape=box, width=1.137, height=0.613]; a--b--c--d--e--a; a--c; b--d; e--f--g--h; h [shape=ellipse, width=1.7]; i--j; splines=true }

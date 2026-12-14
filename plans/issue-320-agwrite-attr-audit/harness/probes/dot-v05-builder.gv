@@ -1,0 +1,1 @@
+digraph G { rankdir=LR; subgraph cluster_c { label=C; color=red; a } a -> b [key=k1, color=blue] }

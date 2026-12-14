@@ -11,6 +11,7 @@
  * @see lib/neatogen/adjust.c:normalize (15.0.0)
  */
 
+import { fma } from '../../common/fma.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { aggetGraph } from './fdp-model.js';
@@ -90,7 +91,11 @@ export function normalizeG(g: Graph): number {
   return 1;
 }
 
-/** Rotate all positions by phi about the orig node. */
+/**
+ * Rotate all positions by phi about the orig node. Each sum of products is one
+ * fmul + fmadd in the oracle, the origin a separate add (#213).
+ * @see lib/neatogen/adjust.c:normalize
+ */
 function rotateAll(nodes: Node[], orig: Node, phi: number): void {
   const ox = orig.info.pos![0]!;
   const oy = orig.info.pos![1]!;
@@ -99,7 +104,7 @@ function rotateAll(nodes: Node[], orig: Node, phi: number): void {
   for (const v of nodes) {
     const x = v.info.pos![0]! - ox;
     const y = v.info.pos![1]! - oy;
-    v.info.pos![0] = x * cosv - y * sinv + ox;
-    v.info.pos![1] = x * sinv + y * cosv + oy;
+    v.info.pos![0] = fma(x, cosv, -(y * sinv)) + ox;
+    v.info.pos![1] = fma(x, sinv, y * cosv) + oy;
   }
 }

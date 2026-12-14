@@ -1,4 +1,8 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
+> **Superseded for these inputs by issue #376 (2026-12-12):** graphviz!5195
+> collapses rank sets before clusters, so 1581 lays out without an error in
+> native and in the port. The mechanism below is kept as written.
+
 # F8 — 1581 crash: dotMincross failure not propagated, dotPosition ran anyway
 
 ## Mechanism

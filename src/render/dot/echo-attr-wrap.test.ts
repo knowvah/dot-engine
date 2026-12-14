@@ -5,7 +5,7 @@
 // input's own, and write.c prints it through agstrcanon like every other value: wrapped at
 // Max_outputline, quoted only when needed. The refs under plans/issue-134-echo-attr-canon/harness
 // are native 16.1.0's (regen.sh). labels/labels-ll pin the long graph and cluster labels, which
-// never went through the echo helpers. odd.gv echoes values that are html, keywords, numerals,
+// never took the path node and edge values took. odd.gv echoes values that are html, keywords, numerals,
 // escapes and non-ascii, on subgraph bb, cluster lp/lwidth/lheight, node rects/xlp and edge keys.
 // out/odd.{dot,patchwork}.{dot,xdot} are native 16.1.1's (edges after nodes, in creation order),
 // re-captured by #149 (plans/issue-149-agwrite-edge-order/harness/recapture.sh).
@@ -17,9 +17,8 @@ import { describe, expect, it } from 'vitest';
 import { parse } from '../../parser/index.js';
 import { createDefaultContext } from '../../gvc/default-context.js';
 import { render as deviceRender } from '../../gvc/device.js';
-import { Graph } from '../../model/graph.js';
 import { HTML_STRING_MARK } from '../../common/html-string.js';
-import { echoAttr, echoGraphAttr } from './attrs.js';
+import { entryText } from './dict-entry.js';
 
 const HARNESS_134 = new URL('../../../plans/issue-134-echo-attr-canon/harness/', import.meta.url);
 const read = (name: string): string => readFileSync(new URL(name, HARNESS_134), 'latin1');
@@ -80,49 +79,29 @@ describe('echoed html, keyword, numeral and escaped values equal native', () => 
   });
 });
 
-describe('echoAttr', () => {
+describe('a stored value prints through agstrcanon', () => {
   it('leaves a numeral unquoted', () => {
-    expect(echoAttr(new Map([['lwidth', '1.5']]), 'lwidth')).toEqual(['lwidth=1.5']);
+    expect(entryText({ name: 'lwidth', value: '1.5' })).toBe('lwidth=1.5');
   });
 
   it('quotes a value that needs it', () => {
-    expect(echoAttr(new Map([['lp', '27,18']]), 'lp')).toEqual(['lp="27,18"']);
+    expect(entryText({ name: 'lp', value: '27,18' })).toBe('lp="27,18"');
   });
 
   it('wraps a 300-byte value at Max_outputline', () => {
     const pos = '10,20 '.repeat(50);
     expect(pos.length).toBe(300);
-    const [part] = echoAttr(new Map([['pos', pos]]), 'pos');
+    const part = entryText({ name: 'pos', value: pos });
     // Native's breaks for this value (`a -> b [pos=...]` under -Kpatchwork -Tdot): the 128th byte
     // is a digit, so the break waits for the first non-id byte followed by an id byte, the comma.
     const pair = '10,20 ';
     expect(part).toBe(
       `pos="${pair.repeat(21)}10,${CONTINUATION}20 ${pair.repeat(21)}${CONTINUATION}${pair.repeat(7)}"`,
     );
-    expect(wraps(part ?? '')).toBe(2);
+    expect(wraps(part)).toBe(2);
   });
 
   it('prints an html value angle-bracketed', () => {
-    expect(echoAttr(new Map([['xlp', HTML_STRING_MARK + 'x']]), 'xlp')).toEqual(['xlp=<x>']);
-  });
-});
-
-describe('echoGraphAttr', () => {
-  it('leaves a numeral unquoted', () => {
-    const g = new Graph('', 'directed');
-    g.attrs.set('lheight', '2');
-    expect(echoGraphAttr(g, 'lheight')).toEqual(['lheight=2']);
-  });
-
-  it('still prints an empty local value when nothing is inherited', () => {
-    const g = new Graph('', 'directed');
-    g.attrs.set('lp', '');
-    expect(echoGraphAttr(g, 'lp')).toEqual(['lp=""']);
-  });
-
-  it('prints an html value angle-bracketed', () => {
-    const g = new Graph('', 'directed');
-    g.attrs.set('lp', HTML_STRING_MARK + 'x');
-    expect(echoGraphAttr(g, 'lp')).toEqual(['lp=<x>']);
+    expect(entryText({ name: 'xlp', value: HTML_STRING_MARK + 'x' })).toBe('xlp=<x>');
   });
 });

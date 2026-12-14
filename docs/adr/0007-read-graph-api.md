@@ -60,9 +60,10 @@ functions of this entry do. A malformed `pos` is data, not an error.
   caller that shows attributes wants the ones that were set.
 - `%lf` also reads `inf`, `nan` and hexadecimal numbers. `position()` returns
   `null` for those.
-- `key` on an edge is an ordinary attribute here. In C it names the edge, so
-  `a -> b [key=k]` written twice is one edge. That is how this port's parser
-  works today; the reader reports what the parser built.
+
+As in C, `key` in an edge statement names the edge and is not one of its
+attributes, so `attributes()` does not return it. (2.14.0 did, because its
+parser stored `key` as an attribute: #379.)
 
 ## Alternatives considered
 

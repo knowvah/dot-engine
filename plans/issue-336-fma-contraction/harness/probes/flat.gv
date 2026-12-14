@@ -1,0 +1,1 @@
+digraph { splines=true; { rank=same; a; b; c; d } a->b [label=one]; a->b [label=two]; a->b; b->a; a->d [label=far]; b:s->c:s; c:n->d:n; a->x->d; { rank=same; x; y } x->y; x->y; x->y }

@@ -1,0 +1,98 @@
+c_file	c_function	line	col	kind	type	text	port_hint	disposition	port	note
+lib/common/colxlate.c	hsv2rgb	54	13	fma	f64	q = v * (1 - s * f);	common/color.ts:hsv2rgb	fused	common/color.ts:hsv2rgb	
+lib/common/colxlate.c	hsv2rgb	55	13	fma	f64	t = v * (1 - s * (1 - f));	common/color.ts:hsv2rgb	fused	common/color.ts:hsv2rgb	
+lib/common/colxlate.c	rgb2hsv	101	14	min	f64	rgbmin = fmin(r, fmin(g, b));	common/color.ts:rgb2hsv	minmax	common/color.ts:rgb2hsv	
+lib/common/colxlate.c	rgb2hsv	101	22	min	f64	rgbmin = fmin(r, fmin(g, b));	common/color.ts:rgb2hsv	minmax	common/color.ts:rgb2hsv	
+lib/common/colxlate.c	rgb2hsv	102	14	max	f64	rgbmax = fmax(r, fmax(g, b));	common/color.ts:rgb2hsv	minmax	common/color.ts:rgb2hsv	
+lib/common/colxlate.c	rgb2hsv	102	22	max	f64	rgbmax = fmax(r, fmax(g, b));	common/color.ts:rgb2hsv	minmax	common/color.ts:rgb2hsv	
+lib/common/colxlate.c	colorxlate	279	10	max	f64	H = fmax(fmin(H, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/colxlate.c	colorxlate	279	15	min	f64	H = fmax(fmin(H, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/colxlate.c	colorxlate	280	10	max	f64	S = fmax(fmin(S, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/colxlate.c	colorxlate	280	15	min	f64	S = fmax(fmin(S, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/colxlate.c	colorxlate	281	10	max	f64	V = fmax(fmin(V, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/colxlate.c	colorxlate	281	15	min	f64	V = fmax(fmin(V, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/colxlate.c	colorxlate	282	10	max	f64	A = fmax(fmin(A, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/colxlate.c	colorxlate	282	15	min	f64	A = fmax(fmin(A, 1.0), 0.0);	common/color.ts:scanHexGroups common/color.ts:colorxlate	minmax	common/color.ts:clamp01	
+lib/common/ellipse.c	initEllipse	83	12	fma	f64	ep->eta2 -= TWOPI * floor((ep->eta2 - ep->eta1) / TWOPI);	common/ellipse-wedge.ts:initEllipse	fused	common/ellipse-wedge.ts:initEllipse	
+lib/common/ellipse.c	RationalFunction	129	25	fma	f64	return (x * (x * c[0] + c[1]) + c[2]) / (x + c[3]);	common/ellipse-wedge.ts:rationalFunction render/svg-multicolor.ts:rationalFunction	fused	common/ellipse-wedge.ts:rationalFunction	
+lib/common/ellipse.c	RationalFunction	129	33	fma	f64	return (x * (x * c[0] + c[1]) + c[2]) / (x + c[3]);	common/ellipse-wedge.ts:rationalFunction render/svg-multicolor.ts:rationalFunction	fused	common/ellipse-wedge.ts:rationalFunction	
+lib/common/ellipse.c	estimateError	149	42	fma	f64	c0 = RationalFunction(x, coeffs[0][0]) +	common/ellipse-wedge.ts:estimateError render/svg-multicolor.ts:estimateError	fused	common/ellipse-wedge.ts:estimateError	
+lib/common/ellipse.c	estimateError	150	49	fma	f64	cos2 * RationalFunction(x, coeffs[0][1]) +	common/ellipse-wedge.ts:estimateError render/svg-multicolor.ts:estimateError	fused	common/ellipse-wedge.ts:estimateError	
+lib/common/ellipse.c	estimateError	151	49	fma	f64	cos4 * RationalFunction(x, coeffs[0][2]) +	common/ellipse-wedge.ts:estimateError render/svg-multicolor.ts:estimateError	fused	common/ellipse-wedge.ts:estimateError	
+lib/common/ellipse.c	estimateError	154	42	fma	f64	c1 = RationalFunction(x, coeffs[1][0]) +	common/ellipse-wedge.ts:estimateError render/svg-multicolor.ts:estimateError	fused	common/ellipse-wedge.ts:estimateError	
+lib/common/ellipse.c	estimateError	155	49	fma	f64	cos2 * RationalFunction(x, coeffs[1][1]) +	common/ellipse-wedge.ts:estimateError render/svg-multicolor.ts:estimateError	fused	common/ellipse-wedge.ts:estimateError	
+lib/common/ellipse.c	estimateError	156	49	fma	f64	cos4 * RationalFunction(x, coeffs[1][2]) +	common/ellipse-wedge.ts:estimateError render/svg-multicolor.ts:estimateError	fused	common/ellipse-wedge.ts:estimateError	
+lib/common/ellipse.c	estimateError	159	56	fma	f64	return RationalFunction(x, safety3) * ep->a * exp(c0 + c1 * dEta);	common/ellipse-wedge.ts:estimateError render/svg-multicolor.ts:estimateError	fused	common/ellipse-wedge.ts:estimateError	
+lib/common/ellipse.c	genEllipticPath	236	44	fma	f64	const double alpha = sin(dEta) * (sqrt(4 + 3 * t * t) - 1) / 3;	common/ellipse-wedge.ts:genEllipticPath render/svg-multicolor.ts:numSubdivisions	fused	common/ellipse-wedge.ts:genEllipticPath	
+lib/common/ellipse.c	genEllipticPath	257	30	fma	f64	curveTo(&bezier_path, xA + alpha * xADot, yA + alpha * yADot,	common/ellipse-wedge.ts:genEllipticPath render/svg-multicolor.ts:numSubdivisions	fused	common/ellipse-wedge.ts:genEllipticPath	
+lib/common/ellipse.c	genEllipticPath	257	50	fma	f64	curveTo(&bezier_path, xA + alpha * xADot, yA + alpha * yADot,	common/ellipse-wedge.ts:genEllipticPath render/svg-multicolor.ts:numSubdivisions	fused	common/ellipse-wedge.ts:genEllipticPath	
+lib/common/ellipse.c	genEllipticPath	258	16	fma	f64	xB - alpha * xBDot, yB - alpha * yBDot, xB, yB);	common/ellipse-wedge.ts:genEllipticPath render/svg-multicolor.ts:numSubdivisions	fused	common/ellipse-wedge.ts:genEllipticPath	
+lib/common/ellipse.c	genEllipticPath	258	36	fma	f64	xB - alpha * xBDot, yB - alpha * yBDot, xB, yB);	common/ellipse-wedge.ts:genEllipticPath render/svg-multicolor.ts:numSubdivisions	fused	common/ellipse-wedge.ts:genEllipticPath	
+lib/common/emit.c	wedgedEllipse	564	23	fma	f64	angle1 = angle0 + 2 * M_PI * s.t;	render/svg-multicolor.ts:wedgedEllipse	fused	render/svg-multicolor.ts:drawWedge	
+lib/common/emit.c	stripedBox	621	38	fma	f64	pts[1].x = pts[2].x = pts[0].x + xdelta * (s.t);	render/svg-multicolor.ts:stripedBox	fused	render/svg-multicolor.ts:drawBand	
+lib/common/emit.c	init_job_pagination	1192	23	fma	f64	if (imageSize.x - job->pagesArraySize.x * pageSize.x > EPSILON)	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	no-port		the page= branch needs GVDEVICE_DOES_PAGES, which only ps has
+lib/common/emit.c	init_job_pagination	1199	23	fma	f64	if (imageSize.y - job->pagesArraySize.y * pageSize.y > EPSILON)	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	no-port		the page= branch needs GVDEVICE_DOES_PAGES, which only ps has
+lib/common/emit.c	init_job_pagination	1205	19	min	f64	imageSize.x = fmin(imageSize.x, pageSize.x);	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	no-port		the page= branch needs GVDEVICE_DOES_PAGES, which only ps has
+lib/common/emit.c	init_job_pagination	1206	19	min	f64	imageSize.y = fmin(imageSize.y, pageSize.y);	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	no-port		the page= branch needs GVDEVICE_DOES_PAGES, which only ps has
+lib/common/emit.c	init_job_pagination	1212	20	max	f64	pageSize.x = fmax(pageSize.x, 0);	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	already	render/svg-graph.ts:emitSvgTag	the page is the image: fmax(0) and fmax(imageSize) on one size
+lib/common/emit.c	init_job_pagination	1213	20	max	f64	pageSize.y = fmax(pageSize.y, 0);	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	already	render/svg-graph.ts:emitSvgTag	the page is the image: fmax(0) and fmax(imageSize) on one size
+lib/common/emit.c	init_job_pagination	1218	18	max	f64	pageSize.x = fmax(pageSize.x, imageSize.x);	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	already	render/svg-graph.ts:emitSvgTag	the page is the image: fmax(0) and fmax(imageSize) on one size
+lib/common/emit.c	init_job_pagination	1219	18	max	f64	pageSize.y = fmax(pageSize.y, imageSize.y);	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	already	render/svg-graph.ts:emitSvgTag	the page is the image: fmax(0) and fmax(imageSize) on one size
+lib/common/emit.c	init_job_pagination	1224	29	fma	f64	d2u(round((pageSize.x + 2 * margin.x) * job->dpi.x / POINTS_PER_INCH));	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	exact	render/svg-graph.ts:emitSvgTag	times 2
+lib/common/emit.c	init_job_pagination	1226	29	fma	f64	d2u(round((pageSize.y + 2 * margin.y) * job->dpi.y / POINTS_PER_INCH));	common/arith.ts:croundNarrow32 gvc/viewport.ts:setupPageClip	exact	render/svg-graph.ts:emitSvgTag	times 2
+lib/common/emit.c	setup_page	1519	58	fma	f64	job->pageBox.LL.x = pagesArrayElem.x * job->pageSize.x - job->pad.x;	gvc/anchor.ts:mapTransform gvc/viewport.ts:setupPageBox	exact	gvc/viewport.ts:setupPageBox	pagesArrayElem is 0
+lib/common/emit.c	setup_page	1520	58	fma	f64	job->pageBox.LL.y = pagesArrayElem.y * job->pageSize.y - job->pad.y;	gvc/anchor.ts:mapTransform gvc/viewport.ts:setupPageBox	exact	gvc/viewport.ts:setupPageBox	pagesArrayElem is 0
+lib/common/emit.c	setup_page	1536	35	fma	f64	job->clip.LL.x = job->focus.x + job->pageSize.x * (pagesArrayElem.x -	gvc/anchor.ts:mapTransform gvc/viewport.ts:setupPageBox	exact	gvc/viewport.ts:setupPageClip	times -0.5 (one page)
+lib/common/emit.c	setup_page	1538	35	fma	f64	job->clip.LL.y = job->focus.y + job->pageSize.y * (pagesArrayElem.y -	gvc/anchor.ts:mapTransform gvc/viewport.ts:setupPageBox	exact	gvc/viewport.ts:setupPageClip	times -0.5 (one page)
+lib/common/emit.c	emit_begin_node	1633	16	fma	f64	obj->z = POINTS(ND_pos(n)[2]);	gvc/anchor.ts:computeNodeUrlMap gvc/device.ts:emitNodeBody	no-port		only GVRENDER_DOES_Z renderers (vrml, pov) read obj->z
+lib/common/emit.c	computeoffset_p	1811	19	fma	f64	d /= sqrt(x * x + y * y + EPSILON);	common/edge-offset.ts:computeOffsetP	fused	common/edge-offset.ts:computeOffsetP	
+lib/common/emit.c	computeoffset_qr	1830	22	fma	f64	len = sqrt(x * x + y * y + EPSILON);	common/edge-offset.ts:computeOffsetQR	fused	common/edge-offset.ts:computeOffsetQR	
+lib/common/emit.c	approxLen	1876	10	fma	f64	return DIST(pts[0], pts[1]) + DIST(pts[1], pts[2]) + DIST(pts[2], pts[3]);	render/svg-edge-split.ts:approxLen	already	render/svg-edge-split.ts:approxLen	
+lib/common/emit.c	approxLen	1876	33	fma	f64	return DIST(pts[0], pts[1]) + DIST(pts[1], pts[2]) + DIST(pts[2], pts[3]);	render/svg-edge-split.ts:approxLen	already	render/svg-edge-split.ts:approxLen	
+lib/common/emit.c	approxLen	1876	56	fma	f64	return DIST(pts[0], pts[1]) + DIST(pts[1], pts[2]) + DIST(pts[2], pts[3]);	render/svg-edge-split.ts:approxLen	already	render/svg-edge-split.ts:approxLen	
+lib/common/emit.c	process_corner	2209	29	fma	f64	ci->trunc_prev.x = curr.x - dx1 * radius;	render/svg-edge-ortho-radius.ts:processCorner	fused	render/svg-edge-ortho-radius.ts:processCorner	
+lib/common/emit.c	process_corner	2210	29	fma	f64	ci->trunc_prev.y = curr.y - dy1 * radius;	render/svg-edge-ortho-radius.ts:processCorner	fused	render/svg-edge-ortho-radius.ts:processCorner	
+lib/common/emit.c	process_corner	2211	29	fma	f64	ci->trunc_next.x = curr.x + dx2 * radius;	render/svg-edge-ortho-radius.ts:processCorner	fused	render/svg-edge-ortho-radius.ts:processCorner	
+lib/common/emit.c	process_corner	2212	29	fma	f64	ci->trunc_next.y = curr.y + dy2 * radius;	render/svg-edge-ortho-radius.ts:processCorner	fused	render/svg-edge-ortho-radius.ts:processCorner	
+lib/common/emit.c	emit_edge_graphics	2441	32	fma	f64	tmplist[j].x = pf0.x - numc2 * offlist[j].x;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2442	32	fma	f64	tmplist[j].y = pf0.y - numc2 * offlist[j].y;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2443	36	fma	f64	tmplist[j + 1].x = pf1.x - numc2 * offlist[j + 1].x;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2444	36	fma	f64	tmplist[j + 1].y = pf1.y - numc2 * offlist[j + 1].y;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2445	36	fma	f64	tmplist[j + 2].x = pf2.x - numc2 * offlist[j + 2].x;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2446	36	fma	f64	tmplist[j + 2].y = pf2.y - numc2 * offlist[j + 2].y;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2450	30	fma	f64	tmplist[j].x = pf3.x - numc2 * offlist[j].x;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2451	30	fma	f64	tmplist[j].y = pf3.y - numc2 * offlist[j].y;	render/svg-helpers.ts:svgEdgePath	fused	common/edge-offset.ts:buildOffsetLists	
+lib/common/emit.c	emit_edge_graphics	2553	20	max	f64	radius = fmax(12.0, penwidth * 8.0);	render/svg-helpers.ts:svgEdgePath	minmax	render/svg-helpers.ts:orthoRoundedRadius	
+lib/common/emit.c	emit_begin_edge	2709	21	fma	f64	obj->tail_z = POINTS(ND_pos(agtail(e))[2]);	gvc/anchor.ts:resolveEdgeAnchor gvc/anchor.ts:computeEdgeSplineMaps	no-port		only GVRENDER_DOES_Z renderers (vrml, pov) read tail_z and head_z
+lib/common/emit.c	emit_begin_edge	2710	21	fma	f64	obj->head_z = POINTS(ND_pos(aghead(e))[2]);	gvc/anchor.ts:resolveEdgeAnchor gvc/anchor.ts:computeEdgeSplineMaps	no-port		only GVRENDER_DOES_Z renderers (vrml, pov) read tail_z and head_z
+lib/common/emit.c	emit_begin_edge	2827	19	max	f64	double w2 = fmax(job->obj->penwidth / 2.0, 2.0);	gvc/anchor.ts:resolveEdgeAnchor gvc/anchor.ts:computeEdgeSplineMaps	minmax	render/map.ts:emitEdgeOutline	edge spline map width
+lib/common/emit.c	expandBB	3052	14	max	f64	bb->UR.x = fmax(bb->UR.x, p.x);	common/emit-bb.ts:expandBb	already	common/emit-bb.ts:expandBb	
+lib/common/emit.c	expandBB	3053	14	min	f64	bb->LL.x = fmin(bb->LL.x, p.x);	common/emit-bb.ts:expandBb	already	common/emit-bb.ts:expandBb	
+lib/common/emit.c	expandBB	3054	14	max	f64	bb->UR.y = fmax(bb->UR.y, p.y);	common/emit-bb.ts:expandBb	already	common/emit-bb.ts:expandBb	
+lib/common/emit.c	expandBB	3055	14	min	f64	bb->LL.y = fmin(bb->LL.y, p.y);	common/emit-bb.ts:expandBb	already	common/emit-bb.ts:expandBb	
+lib/common/emit.c	init_job_viewport	3346	11	min	f64	Z = fmin(size.x / sz.x, size.y / sz.y);	common/scan-doubles.ts:scanCommaDoubles gvc/viewport.ts:initJobViewport	minmax	gvc/viewport.ts:initJobViewport	
+lib/common/geomprocs.h	expandbp	46	13	min	f64	b->LL.x = fmin(b->LL.x, p.x);	common/compute-bb.ts:expandbp common/emit-bb.ts:expandbp	already	common/compute-bb.ts:expandbp	also common/emit-bb.ts:expandbp
+lib/common/geomprocs.h	expandbp	47	13	min	f64	b->LL.y = fmin(b->LL.y, p.y);	common/compute-bb.ts:expandbp common/emit-bb.ts:expandbp	already	common/compute-bb.ts:expandbp	also common/emit-bb.ts:expandbp
+lib/common/geomprocs.h	expandbp	48	13	max	f64	b->UR.x = fmax(b->UR.x, p.x);	common/compute-bb.ts:expandbp common/emit-bb.ts:expandbp	already	common/compute-bb.ts:expandbp	also common/emit-bb.ts:expandbp
+lib/common/geomprocs.h	expandbp	49	13	max	f64	b->UR.y = fmax(b->UR.y, p.y);	common/compute-bb.ts:expandbp common/emit-bb.ts:expandbp	already	common/compute-bb.ts:expandbp	also common/emit-bb.ts:expandbp
+lib/common/geomprocs.h	expandbbf	60	14	min	f64	b0->LL.x = fmin(b0->LL.x, b1.LL.x);	common/compute-bb.ts:expandbbf layout/neato/quad-prog-vpsc-overlap.ts:expandBox	already	common/compute-bb.ts:expandbbf	also layout/neato/quad-prog-vpsc-overlap.ts:expandBox
+lib/common/geomprocs.h	expandbbf	61	14	min	f64	b0->LL.y = fmin(b0->LL.y, b1.LL.y);	common/compute-bb.ts:expandbbf layout/neato/quad-prog-vpsc-overlap.ts:expandBox	already	common/compute-bb.ts:expandbbf	also layout/neato/quad-prog-vpsc-overlap.ts:expandBox
+lib/common/geomprocs.h	expandbbf	62	14	max	f64	b0->UR.x = fmax(b0->UR.x, b1.UR.x);	common/compute-bb.ts:expandbbf layout/neato/quad-prog-vpsc-overlap.ts:expandBox	already	common/compute-bb.ts:expandbbf	also layout/neato/quad-prog-vpsc-overlap.ts:expandBox
+lib/common/geomprocs.h	expandbbf	63	14	max	f64	b0->UR.y = fmax(b0->UR.y, b1.UR.y);	common/compute-bb.ts:expandbbf layout/neato/quad-prog-vpsc-overlap.ts:expandBox	already	common/compute-bb.ts:expandbbf	also layout/neato/quad-prog-vpsc-overlap.ts:expandBox
+lib/common/htmltable.c	set_cell_widths	1233	31	max	f64	table->widths[cell.col] = fmax(table->widths[cell.col], cell.data.box.UR.x);	common/htmltable.ts:setColWidths	minmax	common/htmltable.ts:setColWidths	
+lib/common/htmltable.c	set_cell_widths	1279	27	max	f64	cell->data.box.UR.x = fmax(cell->data.box.UR.x, min_width + spacing);	common/htmltable.ts:setColWidths	minmax	common/htmltable.ts:setColWidths	
+lib/common/htmltable.c	set_cell_heights	1300	9	max	f64	fmax(table->heights[cell.row], cell.data.box.UR.y);	common/htmltable.ts:setRowHeights	minmax	common/htmltable.ts:setRowHeights	
+lib/common/htmltable.c	set_cell_heights	1337	27	max	f64	cell->data.box.UR.y = fmax(cell->data.box.UR.y, min_height + spacing);	common/htmltable.ts:setRowHeights	minmax	common/htmltable.ts:setRowHeights	
+lib/common/htmltable.c	pos_html_tbl	1516	17	max	f64	double delx = fmax(pos.UR.x - pos.LL.x - oldsz, 0);		minmax	common/htmltable-pos.ts:posHtmlTable	
+lib/common/htmltable.c	pos_html_tbl	1518	17	max	f64	double dely = fmax(pos.UR.y - pos.LL.y - oldsz, 0);		minmax	common/htmltable-pos.ts:posHtmlTable	
+lib/common/htmltable.c	pos_html_tbl	1560	10	fma	f64	plus = ROUND(delx - extra * (double)tbl->column_count);		fused	common/htmltable-pos.ts:distributeExtra	
+lib/common/htmltable.c	pos_html_tbl	1569	10	fma	f64	plus = ROUND(dely - extra * (double)tbl->row_count);		fused	common/htmltable-pos.ts:distributeExtra	
+lib/common/htmltable.c	size_html_tbl	1625	57	fma	f64	((double)tbl->column_count + 1) * tbl->data.space + 2 * tbl->data.border;	common/htmltable-fontinfo.ts:SIZE_SAVEF common/htmltable-fontinfo.ts:withTableFont	fused	common/htmltable.ts:sumTableDims	
+lib/common/htmltable.c	size_html_tbl	1628	54	fma	f64	((double)tbl->row_count + 1) * tbl->data.space + 2 * tbl->data.border;	common/htmltable-fontinfo.ts:SIZE_SAVEF common/htmltable-fontinfo.ts:withTableFont	fused	common/htmltable.ts:sumTableDims	
+lib/common/htmltable.c	size_html_tbl	1647	24	max	f64	tbl->data.box.UR.x = fmax(wd, tbl->data.width);	common/htmltable-fontinfo.ts:SIZE_SAVEF common/htmltable-fontinfo.ts:withTableFont	minmax	common/htmltable.ts:sizeTableBody	
+lib/common/htmltable.c	size_html_tbl	1648	24	max	f64	tbl->data.box.UR.y = fmax(ht, tbl->data.height);	common/htmltable-fontinfo.ts:SIZE_SAVEF common/htmltable-fontinfo.ts:withTableFont	minmax	common/htmltable.ts:sizeTableBody	
+plugin/core/gvrender_core_dot.c	xdot_gradient_fillcolor	565	20	fma	f64	c1.x = G[0].x + r2 / 4 * cos(angle);		fused	render/dot/xdot-ops.ts:radialGradientOp	
+plugin/core/gvrender_core_dot.c	xdot_gradient_fillcolor	566	20	fma	f64	c1.y = G[0].y + r2 / 4 * sin(angle);		fused	render/dot/xdot-ops.ts:radialGradientOp	
+plugin/core/gvrender_core_pic.c	pic_textspan	371	17	max	f64	double sz = fmax(span->font->size, 1);		no-port		no pic renderer
+plugin/core/gvrender_core_pov.c	pov_begin_graph	424	40	max	f64	gvprintf(job, POV_CAMERA, x, y, x, y, fmax(px, py) * 1.2);		no-port		no pov renderer
+plugin/core/gvrender_core_tk.c	tkgen_textspan	167	17	fma	f64	p.y -= size * 0.55; /* cl correction */		no-port		no tk renderer

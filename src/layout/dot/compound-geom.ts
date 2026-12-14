@@ -9,7 +9,6 @@
  */
 
 import type { Point, Box } from '../../model/geom.js';
-import { cround } from '../../common/arith.js';
 import { bezier } from '../../common/bezier.js';
 
 // ---------------------------------------------------------------------------
@@ -206,60 +205,4 @@ export function splineIntersectf(pts: Point[], bb: Box): boolean {
       findAxisCrossing(pts, 0, Math.min(1, tmin), spec), tmin, orig, pts);
   }
   return tmin < 2.0;
-}
-
-// ---------------------------------------------------------------------------
-// boxIntersectf
-// ---------------------------------------------------------------------------
-
-/** Check left-side intersection of segment pp→cp with bb. */
-export function tryLeftSide(pp: Point, cp: Point, bb: Box): Point | null {
-  if (cp.x >= bb.ll.x) return null;
-  const x = bb.ll.x;
-  const y = pp.y + cround((x - pp.x) * (pp.y - cp.y) / (pp.x - cp.x));
-  return y >= bb.ll.y && y <= bb.ur.y ? { x, y } : null;
-}
-
-/** Check right-side intersection of segment pp→cp with bb. */
-export function tryRightSide(pp: Point, cp: Point, bb: Box): Point | null {
-  if (cp.x <= bb.ur.x) return null;
-  const x = bb.ur.x;
-  const y = pp.y + cround((x - pp.x) * (pp.y - cp.y) / (pp.x - cp.x));
-  return y >= bb.ll.y && y <= bb.ur.y ? { x, y } : null;
-}
-
-/** Check bottom-side intersection of segment pp→cp with bb. */
-export function tryBottomSide(pp: Point, cp: Point, bb: Box): Point | null {
-  if (cp.y >= bb.ll.y) return null;
-  const y = bb.ll.y;
-  const x = pp.x + cround((y - pp.y) * (pp.x - cp.x) / (pp.y - cp.y));
-  return x >= bb.ll.x && x <= bb.ur.x ? { x, y } : null;
-}
-
-/** Check top-side intersection of segment pp→cp with bb. */
-export function tryTopSide(pp: Point, cp: Point, bb: Box): Point | null {
-  if (cp.y <= bb.ur.y) return null;
-  const y = bb.ur.y;
-  const x = pp.x + cround((y - pp.y) * (pp.x - cp.x) / (pp.y - cp.y));
-  return x >= bb.ll.x && x <= bb.ur.x ? { x, y } : null;
-}
-
-/**
- * Find intersection of segment [pp, cp] with box bb.
- * pp is inside/on the box; cp is outside. Tries four sides in C order.
- * The slope-scaled delta is rounded with C `round()` (half away from zero),
- * NOT Math.round: the delta is negative whenever the cluster wall lies
- * below/left of the endpoint, and dot node coords are integers here, so
- * exact .5 ties are routine.
- *
- * @see lib/dotgen/compound.c:boxIntersectf
- */
-export function boxIntersectf(pp: Point, cp: Point, bb: Box): Point {
-  return (
-    tryLeftSide(pp, cp, bb) ??
-    tryRightSide(pp, cp, bb) ??
-    tryBottomSide(pp, cp, bb) ??
-    tryTopSide(pp, cp, bb) ??
-    { x: pp.x, y: pp.y } // fallback: C asserts; TS degrades gracefully
-  );
 }

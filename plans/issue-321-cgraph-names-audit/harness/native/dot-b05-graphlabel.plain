@@ -1,0 +1,5 @@
+graph 1 1.2572 2.0778
+node "%3" 0.54439 1.8278 1.0888 0.5 "%3 %3" solid ellipse black lightgrey
+node b 0.54439 0.59444 0.75 0.5 b solid ellipse black lightgrey
+edge "%3" b 4 0.54439 1.5757 0.54439 1.4133 0.54439 1.1943 0.54439 1.0058 "%3 %3 b" 0.90081 1.2111 solid black
+stop

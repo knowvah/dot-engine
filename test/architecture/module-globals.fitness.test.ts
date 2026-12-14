@@ -70,7 +70,7 @@ const ALLOWLIST: Readonly<Record<string, string>> = {
     'clusterrank type; registered render-state reset to LOCAL (rank.ts:58 registerRenderState) and set before read from the clusterrank attr in graph initialization (graph-init.ts:330 setClType)',
 
   'src/render/dot/agwrite-linelength.ts::maxOutputlineValue':
-    "C's static Max_outputline; set from the root linelength and restored to 128 in a finally by withLinelength around each serialize; read by agstrcanonText (map.ts) through maxOutputline(); a direct agstrcanon call outside agwrite sees 128",
+    "C's static Max_outputline; set from the root linelength and restored to 128 in a finally by withLinelength around each serialize; read by agstrcanonText (agstrcanon.ts) through maxOutputline(); a direct agstrcanon call outside agwrite sees 128",
 
   // --- Caller/debug hooks, one-time latches, DI wiring — not per-render state ---
   'src/common/agerr.ts::usererrf':

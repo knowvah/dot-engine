@@ -1,0 +1,1 @@
+graph { normalize=37.3; a--b--c--d--a; b--e [len=1.37]; e--f; c--f; d--g [len=0.83] }

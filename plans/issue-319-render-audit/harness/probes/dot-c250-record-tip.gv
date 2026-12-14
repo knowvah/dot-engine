@@ -1,0 +1,1 @@
+digraph G { a [shape=record label="<p>x|y" tooltip="tt"]; b [shape=Mrecord label="q|{r|s}" URL="m" target="_t"]; }

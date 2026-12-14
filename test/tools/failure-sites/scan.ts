@@ -20,6 +20,8 @@ export type CKind =
   | 'UNREACHABLE'
   | 'agerrorf'
   | 'agerr-return'
+  | 'agwarningf'
+  | 'agerr-prev'
   | 'native-crash';
 export type PortBehaviour =
   | 'throws-internal'
@@ -187,10 +189,56 @@ function semicolon(w: CWalk, code: string, i: number): void {
   if (!krDecl) w.headerStart = i + 1;
 }
 
+/** A conditional-compilation directive: `if` covers #if, #ifdef and #ifndef. */
+export interface PpEvent {
+  idx: number;
+  kind: 'if' | 'else' | 'endif';
+}
+
+const PP_COND_RE = /^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b/gm;
+
+/** The #if / #else / #endif directives of comment-stripped C, in order. */
+export function ppEvents(code: string): PpEvent[] {
+  return [...code.matchAll(PP_COND_RE)].map((m) => {
+    const d = m[1]!;
+    const kind = d.startsWith('if') ? 'if' : d === 'endif' ? 'endif' : 'else';
+    return { idx: m.index, kind };
+  });
+}
+
+interface PpFrame {
+  frames: CFrame[];
+  firstEnd: CFrame[] | null;
+}
+
+/**
+ * Each branch of an #if starts from the brace state at the #if; after #endif
+ * the walk continues from the end of the first branch, so a block opened in
+ * every branch (`#ifdef ORTHO if (a) { #else if (b) { #endif`) counts once.
+ */
+function ppDirective(w: CWalk, stack: PpFrame[], ev: PpEvent): void {
+  if (ev.kind === 'if') {
+    stack.push({ frames: [...w.frames], firstEnd: null });
+    return;
+  }
+  const top = stack.at(-1);
+  if (top === undefined) return;
+  if (ev.kind === 'else') {
+    top.firstEnd ??= [...w.frames];
+    w.frames = [...top.frames];
+    return;
+  }
+  if (top.firstEnd !== null) w.frames = top.firstEnd;
+  stack.pop();
+}
+
 /** Spans of the top-level function bodies in preprocessed, stripped C. */
-export function cFunctions(code: string): Span[] {
+export function cFunctions(code: string, pp: readonly PpEvent[] = []): Span[] {
   const w: CWalk = { frames: [], headerStart: 0, spans: [] };
+  const stack: PpFrame[] = [];
+  let next = 0;
   for (const m of code.matchAll(/[{};]/g)) {
+    for (; next < pp.length && pp[next]!.idx < m.index; next++) ppDirective(w, stack, pp[next]!);
     if (m[0] === '{') openBrace(w, code, m.index);
     else if (m[0] === '}') closeBrace(w, m.index);
     else semicolon(w, code, m.index);
@@ -207,6 +255,10 @@ const SITE_SPECS: readonly (readonly [CKind, RegExp])[] = [
   ['UNREACHABLE', /(?<![\w.>])UNREACHABLE\s*\(\s*\)/g],
   ['agerrorf', /(?<![\w.>])agerrorf\s*\(/g],
   ['agerr-return', /(?<![\w.>])agerr\s*\(\s*AGERR\b/g],
+  ['agwarningf', /(?<![\w.>])agwarningf\s*\(/g],
+  // `agerr(AGWARN, …)` is the long form of agwarningf (none in 16.1.2).
+  ['agwarningf', /(?<![\w.>])agerr\s*\(\s*AGWARN\b/g],
+  ['agerr-prev', /(?<![\w.>])agerr\s*\(\s*AGPREV\b/g],
 ];
 const RET_SCAN = /[{}]|\breturn\b[^;]*;/g;
 const FAIL_RET = /^return\s*\(?\s*(?:-|NULL\b)/;
@@ -232,12 +284,22 @@ function returnsFailure(code: string, idx: number): boolean {
   return false;
 }
 
+const NEXT_LITERAL_RE = /\s*"/y;
+
+/** The call's first string literal, adjacent literals joined (`"a" "b"` → `ab`). */
 function callMessage(ctx: CCtx, idx: number): string | null {
   const open = ctx.code.indexOf('(', idx);
   const close = balancedClose(ctx.code, open);
-  const q = ctx.code.indexOf('"', open);
+  let q = ctx.code.indexOf('"', open);
   if (q < 0 || q > close) return null;
-  return ctx.text.slice(q + 1, ctx.code.indexOf('"', q + 1));
+  let message = '';
+  for (;;) {
+    const end = ctx.code.indexOf('"', q + 1);
+    message += ctx.text.slice(q + 1, end);
+    NEXT_LITERAL_RE.lastIndex = end + 1;
+    if (NEXT_LITERAL_RE.exec(ctx.code) === null) return message;
+    q = NEXT_LITERAL_RE.lastIndex - 1;
+  }
 }
 
 function toCSite(ctx: CCtx, kind: CKind, idx: number): CSite | null {
@@ -256,7 +318,7 @@ function toCSite(ctx: CCtx, kind: CKind, idx: number): CSite | null {
 /** Failure sites in one C file, in source order. `path` becomes `CSite.file`. */
 export function scanC(path: string, text: string): CSite[] {
   const code = stripC(text);
-  const ctx: CCtx = { path, text, code, fns: cFunctions(code) };
+  const ctx: CCtx = { path, text, code, fns: cFunctions(code, ppEvents(stripNonCode(text))) };
   const hits = SITE_SPECS.flatMap(([kind, re]) =>
     [...code.matchAll(re)].map((m) => ({ kind, idx: m.index })),
   );

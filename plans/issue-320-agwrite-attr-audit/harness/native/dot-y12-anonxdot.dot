@@ -1,0 +1,29 @@
+digraph {
+	graph [_draw_="c 7 -#000000 ",
+		bb="0,0,198,36",
+		xdotversion=1.5
+	];
+	node [label="\N"];
+	{
+		graph [xdotversion=""];
+		a	[height=0.5,
+			pos="27,18",
+			width=0.75];
+	}
+	{
+		graph [_draw_="",
+			xdotversion=""
+		];
+		b	[height=0.5,
+			pos="99,18",
+			width=0.75];
+	}
+	{
+		graph [_ldraw_=x,
+			xdotversion=""
+		];
+		c	[height=0.5,
+			pos="171,18",
+			width=0.75];
+	}
+}

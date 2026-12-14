@@ -23,7 +23,7 @@ import { createDefaultContext } from '../../gvc/default-context.js';
 import { render as deviceRender } from '../../gvc/device.js';
 import type { Graph } from '../../model/graph.js';
 import { parse } from '../../parser/index.js';
-import { clusterLdraw, rootLdraw } from './write-back.js';
+import { dictEntries, graphDict } from './graph-dict.js';
 
 const HARNESS_196 = new URL('../../../plans/issue-196-cluster-ldraw-cleared/harness/', import.meta.url);
 const read = (name: string): string => readFileSync(new URL(name, HARNESS_196), 'utf8');
@@ -33,8 +33,6 @@ const OUT_OF_SCOPE_PREFIX = 'oos-';
 const TWO_RENDER_PREFIX = 'hide-';
 const TWO_RENDER = ['hide-cluster', 'hide-root-nl'];
 const LDRAW = '_ldraw_';
-/** `-Tdot` prints a seeded (inherited) draw string as a cluster's own: #293. */
-const DOT_OPEN = new Set(['plain-parent', 'root-drawn-nested']);
 const PROBE_COUNT = 22;
 const PROBES = readdirSync(new URL('probes/', HARNESS_196))
   .filter((f) => f.endsWith('.gv') && !f.startsWith(OUT_OF_SCOPE_PREFIX))
@@ -68,7 +66,7 @@ describe('a labelled cluster or root that draws no text sets an empty _ldraw_ (#
     expect(sortedJson(port(probe, 'json'))).toBe(sortedJson(read(`native/${probe}.json`)));
   });
 
-  it.each(PROBES.filter((p) => !DOT_OPEN.has(p)))('%s: -Tdot equals native byte for byte', (probe) => {
+  it.each(PROBES)('%s: -Tdot equals native byte for byte', (probe) => {
     expect(port(probe, 'dot')).toBe(read(`native/${probe}.dot`));
   });
 
@@ -113,71 +111,75 @@ describe('print: the symbols a root-body attribute statement declared', () => {
   });
 });
 
-describe('rootLdraw: which _ldraw_ value agwrite prints for the graph it writes', () => {
+/** The `_ldraw_` write_dict prints for `g` when a render stored `stored` on these graphs. */
+function printedLdraw(g: Graph, stored: ReadonlyArray<readonly [Graph, string]>): string | undefined {
+  const dict = graphDict(new Map(stored.map(([on, v]) => [on, new Map([[LDRAW, v]])])));
+  return dictEntries(g, g.parent === null, dict).find((e) => e.name === LDRAW)?.value;
+}
+
+describe('which _ldraw_ value agwrite prints for the graph it writes', () => {
   const declared = parse('digraph G { _ldraw_=""; a }');
   const undeclared = parse('digraph G { label="\\n"; a }');
 
   it('prints a non-empty value either way', () => {
-    expect(rootLdraw(declared, STORED)).toBe(STORED);
-    expect(rootLdraw(undeclared, STORED)).toBe(STORED);
+    expect(printedLdraw(declared, [[declared, STORED]])).toBe(STORED);
+    expect(printedLdraw(undeclared, [[undeclared, STORED]])).toBe(STORED);
   });
 
-  it('prints an empty or missing value only under print', () => {
-    expect(rootLdraw(declared, '')).toBe('');
-    expect(rootLdraw(declared, undefined)).toBe('');
-    expect(rootLdraw(undeclared, '')).toBeUndefined();
-    expect(rootLdraw(undeclared, undefined)).toBeUndefined();
+  it('prints an empty value only under print', () => {
+    expect(printedLdraw(declared, [[declared, '']])).toBe('');
+    expect(printedLdraw(declared, [])).toBe('');
+    expect(printedLdraw(undeclared, [[undeclared, '']])).toBeUndefined();
+    expect(printedLdraw(undeclared, [])).toBeUndefined();
   });
 });
 
-/** A root `G` with `cluster_a` holding `cluster_b`; `label` on the named ones.
- *  `rootDecl` is a root-body statement, so its key carries `print`. */
-function tree(labelled: readonly string[], rootDecl = ''): { root: Graph; a: Graph; b: Graph } {
+/** A root `G` with `cluster_a` holding `cluster_b`. `rootDecl` is a root-body
+ *  statement, so its key carries `print`. */
+function tree(rootDecl = ''): { root: Graph; a: Graph; b: Graph } {
   const root = parse(`digraph G { ${rootDecl} subgraph cluster_a { subgraph cluster_b { x } } }`);
   const a = root.subgraphs.get('cluster_a');
   const b = a?.subgraphs.get('cluster_b');
   if (a === undefined || b === undefined) throw new Error('fixture lost a cluster');
-  for (const g of [a, b]) if (labelled.includes(g.name)) g.info.label = { text: 'L' };
   return { root, a, b };
 }
 
-describe('clusterLdraw: which _ldraw_ value agwrite prints for a cluster', () => {
+describe('which _ldraw_ value agwrite prints for a cluster', () => {
   it('prints a non-empty value and nothing for a missing one', () => {
-    const { a } = tree([]);
-    expect(clusterLdraw(a, STORED, [], () => undefined)).toBe(STORED);
-    expect(clusterLdraw(a, undefined, [a], () => '')).toBeUndefined();
+    const { a } = tree();
+    expect(printedLdraw(a, [[a, STORED]])).toBe(STORED);
+    expect(printedLdraw(a, [])).toBeUndefined();
   });
 
-  it('drops an empty value the cluster does not hold itself', () => {
-    const { a } = tree([]);
-    expect(clusterLdraw(a, '', [a], () => undefined)).toBeUndefined();
+  it('drops a value the cluster does not hold itself', () => {
+    const { root, a } = tree('_ldraw_="zz";');
+    expect(a.attrs.get(LDRAW)).toBe('zz');
+    expect(printedLdraw(a, [[root, STORED]])).toBeUndefined();
   });
 
   it("skips an empty value that would inherit the root's empty print symbol", () => {
-    const { root, a, b } = tree(['cluster_a', 'cluster_b'], '_ldraw_="";');
-    const ldrawOf = (g: Graph): string | undefined => (g === root ? '' : undefined);
-    expect(clusterLdraw(a, '', [a, b], ldrawOf)).toBeUndefined();
-    expect(clusterLdraw(b, '', [b], ldrawOf)).toBeUndefined();
-    // The root's value is the empty default when nothing stores one.
-    expect(clusterLdraw(a, '', [a], () => undefined)).toBeUndefined();
+    const { root, a, b } = tree('_ldraw_="";');
+    expect(printedLdraw(a, [[root, ''], [a, ''], [b, '']])).toBeUndefined();
+    expect(printedLdraw(b, [[root, ''], [b, '']])).toBeUndefined();
+    expect(printedLdraw(a, [[a, '']])).toBeUndefined();
   });
 
   it("prints an empty value under a non-root ancestor's empty one, or a non-empty root", () => {
-    const { root, a, b } = tree(['cluster_a', 'cluster_b'], '_ldraw_="";');
-    expect(clusterLdraw(b, '', [a, b], (g) => (g === root ? '' : undefined))).toBe('');
-    expect(clusterLdraw(a, '', [a], (g) => (g === root ? STORED : undefined))).toBe('');
+    const { root, a, b } = tree('_ldraw_="";');
+    expect(printedLdraw(b, [[root, ''], [a, ''], [b, '']])).toBe('');
+    expect(printedLdraw(a, [[root, STORED], [a, '']])).toBe('');
   });
 
   it('prints an empty value under an empty root symbol without print', () => {
-    const { root, a } = tree(['cluster_a']);
-    expect(clusterLdraw(a, '', [a], (g) => (g === root ? '' : undefined))).toBe('');
-    expect(clusterLdraw(a, '', [a], () => undefined)).toBe('');
+    const { root, a } = tree();
+    expect(printedLdraw(a, [[root, ''], [a, '']])).toBe('');
+    expect(printedLdraw(a, [[a, '']])).toBe('');
   });
 
   it('counts a local symbol as held, whether or not the cluster was drawn', () => {
     const root = parse('digraph G { subgraph cluster_c { _ldraw_=""; a } }');
     const c = root.subgraphs.get('cluster_c');
     if (c === undefined) throw new Error('fixture lost cluster_c');
-    expect(clusterLdraw(c, '', [], () => undefined)).toBe('');
+    expect(printedLdraw(c, [])).toBe('');
   });
 });

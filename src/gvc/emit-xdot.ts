@@ -198,6 +198,17 @@ function stateOp(op: XdotOp, obj: ObjState, warned: { image: boolean }): void {
 }
 
 /**
+ * Leaves on the graph's object the fill colour emit_background sets: a striped or
+ * wedged node with a single colour is drawn with it. `colors` is the background's
+ * list (backgroundColors), empty when nothing is painted; the object then keeps the
+ * colour it was created with.
+ * @see lib/common/emit.c:emit_background, emit_page (gvrender_set_fillcolor(job, DEFAULT_FILL))
+ */
+export function setBackgroundFill(obj: ObjState, colors: readonly string[]): void {
+  obj.fillColor = resolveFillColorName(colors[0] ?? DEFAULT_FILL, false);
+}
+
+/**
  * Replays the graph's draw ops, inside emit_background. A text op is skipped:
  * only xdotBB builds its span, so C dereferences a null span here and a `_draw_`
  * with text crashes native.
@@ -206,7 +217,8 @@ function stateOp(op: XdotOp, obj: ObjState, warned: { image: boolean }): void {
 export function emitXdot(g: Graph, renderer: RendererPlugin, job: RenderJob): void {
   const xd = graphXdots(g);
   const obj = job.obj;
-  if (xd === undefined || obj === null) return;
+  if (obj === null) return;
+  if (xd === undefined) return;
   applyBackgroundState(g, renderer, obj);
   const inClip = zeroBoxInClip(deviceClip(g, job));
   const warned = { image: false };

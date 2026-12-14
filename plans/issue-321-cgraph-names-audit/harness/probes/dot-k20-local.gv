@@ -1,0 +1,1 @@
+strict graph G { a -- b [key=x]; b -- a [key=y]; subgraph s { b -- a [key=y]; a -- b [color=red]; c } }

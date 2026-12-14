@@ -1,0 +1,32 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 36 270 36 270 0 ",
+		bb="0,0,270,36",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph s {
+		node [foo=3];
+		a	[_draw_="c 7 -#000000 e 27 18 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 13.8 0 6.21 1 -a ",
+			foo=1,
+			height=0.5,
+			pos="27,18",
+			width=0.75];
+		b	[_draw_="c 7 -#000000 e 99 18 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 99 13.8 0 7 1 -b ",
+			foo="",
+			height=0.5,
+			pos="99,18",
+			width=0.75];
+		c	[_draw_="c 7 -#000000 e 171 18 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 171 13.8 0 6.21 1 -c ",
+			height=0.5,
+			pos="171,18",
+			width=0.75];
+	}
+	d	[_draw_="c 7 -#000000 e 243 18 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 243 13.8 0 7 1 -d ",
+		height=0.5,
+		pos="243,18",
+		width=0.75];
+}

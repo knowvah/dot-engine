@@ -88,7 +88,7 @@ export function doGraphLabel(sg: Graph, measurer: TextMeasurer | undefined): voi
   // cluster_mount1/cluster_mount2 (label commented out) inherit the enclosing
   // cluster_vfsmount's "struct vfsmount" and each render it.
   // @see lib/common/input.c:844 do_graph_label — agget(sg, "label")
-  // @see lib/cgraph/attr.c:165 agmakeattrs — copies parent defvals at creation
+  // @see lib/cgraph/attr.c:agmakeattrs — copies parent defvals at creation
   const str = graphAttrInherited(sg, 'label');
   if (!str) return;
   const isHtml = isHtmlValue(str);

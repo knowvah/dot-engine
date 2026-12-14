@@ -10,6 +10,7 @@
 import type { Edge } from './edge.js';
 import type { Node } from './node.js';
 import { type GraphInfo, makeGraphInfo } from './graphInfo.js';
+import { IdMap } from './id-map.js';
 
 /**
  * Describes the kind of graph, corresponding to the Agdesc_t descriptor
@@ -26,6 +27,14 @@ export type GraphKind =
   | 'undirected'
   | 'strict-directed'
   | 'strict-undirected';
+
+/** Whether a graph of this kind is directed. @see lib/cgraph/graph.c:agisdirected */
+export function isDirectedKind(kind: GraphKind): boolean {
+  return kind === 'directed' || kind === 'strict-directed';
+}
+
+/** The object kinds an attribute dictionary exists for. @see lib/cgraph/cgraph.h:Agdatadict_s */
+export type AttrKind = 'graph' | 'node' | 'edge';
 
 /**
  * Represents an Agraph_t — a graph or subgraph.
@@ -52,7 +61,7 @@ export class Graph {
    * `<map id/name>`, the neato messages and the dot/xdot writer's header,
    * which prints `digraph {` for an anonymous root and `digraph "" {` for the
    * empty-named one. `name` stays `''` for both.
-   * @see lib/cgraph/id.c:idmap (anon → `%1`) ; lib/cgraph/agraph.c:agnameof
+   * @see lib/cgraph/id.c:idmap (anon → `%1`) ; lib/cgraph/id.c:agnameof
    */
   readonly anonymous: boolean;
 
@@ -85,11 +94,15 @@ export class Graph {
   /**
    * String attributes (agget/agset equivalents).
    * Replaces the Agattr_t / Agsym_t machinery for simple key-value access.
-   * @see lib/cgraph/cgraph.h:Agattr_s
+   * @see lib/cgraph/cgraph.h:Agattr_s ; lib/cgraph/attr.c:agattrrec
    */
   attrs: Map<string, string>;
 
-  /** Default attributes applied to all nodes in this graph scope. */
+  /**
+   * Default attributes applied to all nodes in this graph scope: its own `node`
+   * dictionary. The `parent` chain is C's dictionary view.
+   * @see lib/cgraph/attr.c:agdatadict, agmakedatadict
+   */
   nodeDefaults: Map<string, string>;
 
   /** Default attributes applied to all edges in this graph scope. */
@@ -114,7 +127,7 @@ export class Graph {
    * creates one even when its value equals the inherited value — so the
    * serializer needs the provenance to decide what write_dict would print.
    * Undefined on the root graph and on any scope that seeded nothing.
-   * @see lib/cgraph/write.c:262 write_dict
+   * @see lib/cgraph/write.c:write_dict
    */
   seededAttrs?: Set<string>;
 
@@ -125,23 +138,9 @@ export class Graph {
    * the `attrs` entry (absent for the empty default). A subgraph opened in
    * this one later copies that value, not a nearer ancestor's newer one.
    * Undefined on the root and on a subgraph that was never pinned.
-   * @see lib/cgraph/attr.c:232 unviewsubgraphsattr
+   * @see lib/cgraph/attr.c:unviewsubgraphsattr
    */
   pinnedAttrs?: Set<string>;
-
-  /**
-   * Graph-attribute keys whose declaration in THIS scope was the first anywhere
-   * in the graph. cgraph's `setattr` splits on exactly this: a key with no
-   * existing symbol takes the global-declaration branch, which ends up seeding
-   * every direct subgraph that already exists with a local empty value (see
-   * `eagerEmptyParts`); a key some earlier scope already declared takes the
-   * "new local definition" branch and touches no subgraph at all. So an
-   * identical `graph [fill=x]` statement makes a child print `fill=""` or print
-   * nothing purely according to whether a SIBLING declared `fill` first.
-   * Undefined on any scope that declared nothing new.
-   * @see lib/cgraph/attr.c:257 setattr (lsym / psym / global branches)
-   */
-  firstGraphDecl?: Set<string>;
 
   /**
    * Graph-attribute keys whose root dict symbol carries `print`: the keys an
@@ -150,10 +149,26 @@ export class Graph {
    * value only when the symbol it would inherit is such a root symbol, itself
    * empty. No other symbol ever carries the flag. Root only; undefined when
    * the root's body declared no graph attribute.
-   * @see lib/cgraph/grammar.y:388 attrstmt (`if (S->g == G) sym->print = true`)
-   * @see lib/cgraph/write.c:275 write_dict
+   * @see lib/cgraph/grammar.y:attrstmt (`if (S->g == G) sym->print = true`)
+   * @see lib/cgraph/write.c:write_dict
    */
   printGraphAttrs?: Set<string>;
+
+  // Code review: Graph is exported as a type, so these parser fields are visible to consumers.
+  // Revisit if its field set is declared stable.
+  /** `printGraphAttrs` for `node [...]` statements in the root's own body. Root only. */
+  printNodeAttrs?: Set<string>;
+
+  /** `printGraphAttrs` for `edge [...]` statements in the root's own body. Root only. */
+  printEdgeAttrs?: Set<string>;
+
+  /**
+   * The attribute names the input first wrote as `<...>`, per kind. C finds a
+   * symbol by the text of its name, so `attrs` is keyed by that text; only the
+   * printed name shows the brackets. Root only; undefined when there are none.
+   * @see lib/cgraph/attr.c:agnewsym (`sym->name`)
+   */
+  htmlAttrNames?: Partial<Record<AttrKind, Set<string>>>;
 
   /**
    * Layout-engine info; replaces GD_* macros via agbindrec (AD-1).
@@ -192,6 +207,18 @@ export class Graph {
    */
   subgSeqCounter = 0;
 
+  /** The root's {@link ids}, made on first use; unset on every other graph. */
+  private rootIds: IdMap | undefined;
+
+  /**
+   * The ids of nameless objects and the recorded local names of this hierarchy.
+   * One map serves all its graphs, as they share one `clos`.
+   * @see lib/cgraph/cgraph.h:Agclos_s
+   */
+  get ids(): IdMap {
+    return (this.root.rootIds ??= new IdMap());
+  }
+
   /**
    * Names of graph attributes (AGRAPH) declared anywhere in this hierarchy —
    * the port's stand-in for cgraph's `Agsym_t` symbol table. Populated on the
@@ -218,5 +245,8 @@ export class Graph {
     this.info = makeGraphInfo();
     this.parent = null;
     this.root = this;
+    // agopen maps a nameless root before anything else, so it takes the first
+    // id and the first nameless subgraph of `digraph {` is `%3`.
+    if (anonymous) this.ids.nextAnonId();
   }
 }

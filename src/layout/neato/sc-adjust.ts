@@ -18,6 +18,7 @@
  * @see lib/neatogen/adjust.c:removeOverlapWith / getAdjustMode
  */
 
+import { fmax, fmin } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { sepFactor } from './sep-factor.js';
@@ -84,7 +85,7 @@ function computeScale(aarr: Pointf[]): number {
   let sc = 0;
   for (let i = 1; i < aarr.length; i++) {
     const p = aarr[i]!;
-    const v = Math.min(p.x, p.y);
+    const v = fmin(p.x, p.y);
     if (v > sc) sc = v;
   }
   return sc;
@@ -101,7 +102,7 @@ function computeScaleXY(aarr: Pointf[]): Pointf {
   const barr: Pointf[] = new Array(m).fill(null).map(() => ({ x: 0, y: 0 }));
   barr[m - 1] = { x: aarr[m - 1]!.x, y: 1 };
   for (let k = m - 2; ; k--) {
-    barr[k] = { x: aarr[k]!.x, y: Math.max(aarr[k + 1]!.y, barr[k + 1]!.y) };
+    barr[k] = { x: aarr[k]!.x, y: fmax(aarr[k + 1]!.y, barr[k + 1]!.y) };
     if (k === 0) break;
   }
 

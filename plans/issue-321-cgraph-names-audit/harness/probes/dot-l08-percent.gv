@@ -1,0 +1,1 @@
+digraph G { "%a", "%b" -> "%a", c [key="%k"]; { d } }

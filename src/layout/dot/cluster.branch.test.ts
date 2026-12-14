@@ -15,13 +15,14 @@ import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import {
-  interclexpRanksEq, interclexpHeadHigher, interclexpFlat,
+  interclexp, interclexpRanksEq, interclexpHeadHigher, interclexpFlat,
   mergeRanksOne, mergeRanks, expandCluster, markClustersVnodes,
   buildSkeletonEdgeCounts, buildSkeletonCountsNode, buildSkeletonTrimSize,
   installClusterRanks, installCluster, agDeleteFromCluster, makeClusterCtx,
 } from './cluster.js';
-import { VIRTUAL, flatEdge } from './fastgr.js';
+import { VIRTUAL, fastEdge, flatEdge } from './fastgr.js';
 import { makeEmptyRank } from './mincross-build.js';
+import { IGNORED } from './rank.js';
 
 // ---------------------------------------------------------------------------
 // interclexpRanksEq / interclexpHeadHigher — ?? 0 fallbacks  @see cluster.c:interclexp
@@ -44,6 +45,51 @@ describe('interclexpHeadHigher — both ranks default to 0 when unset', () => {
     const b = new Node(1, 'b', g);
     const e = new Edge(a, b, '');
     expect(interclexpHeadHigher(e)).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// interclexp skips an edge that class2 concentrated (graphviz#695, issue #378)
+// @see lib/dotgen/cluster.c:interclexp
+// ---------------------------------------------------------------------------
+
+describe('interclexp: an IGNORED edge', () => {
+  /** Three t -> h edges into the cluster that holds h; the second is IGNORED or not. */
+  function expandInto(ignored: boolean): { t: Node; edges: Edge[] } {
+    const g = new Graph('g', 'directed');
+    const t = new Node(0, 't', g);
+    const h = new Node(1, 'h', g);
+    g.nodes.set('t', t);
+    g.nodes.set('h', h);
+    t.info.rank = 0;
+    h.info.rank = 1;
+    const clust = new Graph('cluster_0', 'directed');
+    clust.root = g;
+    clust.nodes.set('h', h);
+    const edges = [0, 1, 2].map(() => new Edge(t, h, ''));
+    g.edges.push(...edges);
+    const ve = new Edge(t, h, '');
+    fastEdge(ve);
+    ve.info.edge_type = VIRTUAL;
+    ve.info.to_orig = edges[0];
+    ve.info.count = 1;
+    edges[0]!.info.to_virt = ve;
+    if (ignored) edges[1]!.info.edge_type = IGNORED;
+    interclexp(clust);
+    return { t, edges };
+  }
+
+  it('is skipped, and the edge after it still merges into the first', () => {
+    const { t, edges: [first, skipped, last] } = expandInto(true);
+    expect(skipped!.info.to_virt).toBeUndefined();
+    expect(t.info.other!.list).toEqual([last]);
+    expect(last!.info.to_virt).toBe(first!.info.to_virt);
+  });
+
+  it('is merged when class2 did not ignore it', () => {
+    const { t, edges: [first, second, last] } = expandInto(false);
+    expect(second!.info.to_virt).toBe(first!.info.to_virt);
+    expect(t.info.other!.list).toEqual([second, last]);
   });
 });
 
@@ -279,7 +325,7 @@ describe('installClusterRanks — propagates a non-zero rc from installInRank', 
     const leader = new Node(0, 'leader', g);
     leader.info.rank = 0;
     clust.info.rankleader = [leader];
-    const rk = makeEmptyRank(); // an=0 -> placeInRankSlot fails
+    const rk = makeEmptyRank(); // an=0 -> installInRank's first check fails
     g.info.rank = [rk];
     const ctx = makeClusterCtx(g, 0, 0);
     const rc = installClusterRanks(ctx, g, clust, 0, 0);

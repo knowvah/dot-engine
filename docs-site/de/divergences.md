@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -129,7 +129,7 @@ Vorbehalt zu beseitigen; die bisherigen Ergebnisse (unten) halten diese Grenze
 ein: `circo`/`twopi`/`osage` haben jeweils eine Handvoll echter A1/A9-Fälle zutage
 gefördert und ihre Ursachen geklärt, und `neato`/`fdp`/`sfdp` liegen jetzt bei
 99.9/97.3/69.0 % innerhalb von 0.5pt gegenüber dem nativen Binary über das
-942-Item-Universum (graphviz 16.1.3) — die portierte Arithmetik (`fma.ts`,
+942-Item-Universum (graphviz 16.1.3, vor #336 gemessen) — die portierte Arithmetik (`fma.ts`,
 `arm-pow.ts`, passender PRNG) trägt also für die meisten Graphen —, und jede
 abweichende ID des 942-Item-Universums wird einzeln per Injection zugeordnet
 (Solver-Drift vs. Portierungsfehler), statt als nicht triagierte Drift zu verbleiben. Siehe die Charakterisierung der
@@ -184,6 +184,14 @@ Hindernismenge beider Seiten reproduziert die Entscheidung jeder Seite exakt, un
 die Injektion des `ND_pos` des Orakels vor dem Routing in die Portierung ergibt
 0 Unterschiede (`attribution-twopi.json`) — Routing und Ausgabe sind
 byte-treu.
+
+**Nativ wiederholt diese Kanten nicht (2026-12-13, #336).** Nativ zeichnet `Z->I` und
+`i->Z` von Lauf zu Lauf auf zwei oder drei Arten, weil GTS Kanten nach
+Allokationsadresse ordnet. Seit #336 hat die Portierung eine falsche Kante statt zweier,
+gemessen an der häufigsten nativen Zeichnung; gegen einen Lauf, der `Z->I` gerade
+zeichnet, ist die Portierung schlechter als zuvor. Der Text oben beschreibt den Stand
+vor #336. Um eine Entscheidung wird in
+[#391](https://github.com/knowvah/dot-engine/issues/391) gebeten.
 
 `1855` ist die radiale/sternförmige **Spiegel**-Variante desselben
 FP-Mechanismus von PRISM vor dem Routing (akzeptiert am 2026-07-11): Seine 31 Blätter
@@ -875,6 +883,15 @@ die unter `bbox-class-control-hull-vs-curve` vermerkt ist. Vollständige Diagnos
 akzeptiert; der Abschnitt bleibt als historische Dokumentation erhalten. Beide bekannten
 Instanzen sind **`conformant`**: `2620` (2026-07-11) und `2646` (2026-10-12).
 
+**An jeder Stelle entschieden (2026-12-13, #336).** Die Compiler-Ausgabe des Orakels
+selbst führt jedes Multiply-Add auf, das clang kontrahiert. Für jedes davon in einer
+portierten C-Funktion hält ein Verzeichnis
+(`plans/issue-336-fma-contraction/harness/ledger/`) fest, was die Portierung tut: Sie
+fusioniert es über `fma()` (`src/common/fma.ts`), lässt es einfach, weil das Produkt
+exakt ist, oder lässt es dort unfusioniert, wo die Vektor-Hauptschleife des Orakels das
+tut. Aufrufe von `fmin`/`fmax` laufen über `src/common/libm-fminmax.ts`. `poly_init` war
+schon vor #336 fusioniert. Das Folgende ist Historie.
+
 **Klasse.** clang arm64 kompiliert das Orakel-Binary mit `-ffp-contract=on` und fusioniert
 ausgewählte Multiply-Add-Folgen zu einzelnen FMA-Instruktionen; die Portierung läuft auf
 V8, das strikte IEEE-754-Rundung durchführt. Bei bitidentischen Eingaben weichen beide
@@ -932,8 +949,7 @@ Korridor-Gleichstand bei 4 gerouteten Kanten (Pfade + ihre Pfeilspitzen); die
 verbleibenden Unterschiede sind Folgewirkungen der Neunummerierung um ±1 Spur aus diesen
 4 Kippvorgängen.
 
-**Warum akzeptiert (Nicht-Reduzierbarkeit durch ein kontrolliertes Experiment
-bewiesen).** Ein eigenständiges C-Harness, das nur `-ffp-contract` variiert hat,
+**Warum es damals akzeptiert wurde (durch ein kontrolliertes Experiment gezeigt; Historie).** Ein eigenständiges C-Harness, das nur `-ffp-contract` variiert hat,
 reproduzierte beide Seiten am abweichenden Sechseck-Eckpunkt: `-ffp-contract=on` →
 `310.29250168188713` (entspricht dem Orakel), `-ffp-contract=off` →
 `310.29250168188707` (entspricht der Portierung), wobei die abweichende Operation auf
@@ -943,9 +959,10 @@ die Ortho-Eingabewerte) bestätigte den Verstärker: Gibt man dem eigenen `ortho
 der Portierung das exakte `coord`/`xsize`/`ysize` von C, fallen alle 4
 Korridor-Abweichungen auf 0 — der Ortho-Code hat keinen Fehler, er ist nur (wie das
 eigene Labyrinth-Kosten-Routing von C) empfindlich gegenüber einer Verschiebung seiner
-Eingabe um 1–2 ULP. Ein Treffen würde bedeuten, die spezifische FMA-Kontraktion von
-clang an einem kompilierten Ausdrucksbaum in `poly_init` nachzubilden — dem Jagen eines
-kompilierten Artefakts statt dem Portieren von Quelltextsemantik. Vollständige Diagnose:
+Eingabe um 1–2 ULP.
+Damals wurde das als kompiliertes Artefakt akzeptiert; inzwischen fusioniert die
+Portierung auch diese Stelle.
+Vollständige Diagnose:
 `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Nachgebildete Ausnahme (nicht akzeptiert): `triang.c:ccw`.** Eine
@@ -1331,6 +1348,14 @@ Fehlschlag bei `2784` würde als nicht akzeptierter Fehler auftauchen, und
 
 Belege: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Farbzeichenketten in svg `fill=` und `stroke=` maskiert {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Betroffen:** svg-Ausgabe für eine Farbliste, deren erstes Element ein bekannter Farbname ist und deren spätere Elemente `"`, `&`, `<` oder `>` enthalten, an der Füllung eines Punktknotens oder der Füllung einer Pfeilspitze, zum Beispiel `fillcolor="red:\" onclick=\"x"`.
+
+**Was abweicht.** Für svg behält ein bekannter Farbname die ganze Listenzeichenkette, und das native Graphviz schreibt sie roh in das Attribut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`); das `"` beendet also das Attribut, und `onclick="x"` wird zu einem eigenen Attribut: `<ellipse fill="red:" onclick="x" …>`. Die Portierung maskiert die Zeichenkette als XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Die Textfüllung (`svg_textspan`) wird genauso maskiert. Eine Farbzeichenkette ohne diese vier Zeichen wird byteweise so geschrieben wie vom nativen Graphviz.
+
+**Warum akzeptiert.** Das ist eine Sicherheitskorrektur, getroffen per Maintainer-Entscheid (#319, 2026-12-11) anstelle der ADR-0003-Regel, dass nur eine mitgeführte Upstream-Korrektur das Verhalten der Portierung ändern darf: Die native Ausgabe lässt nicht vertrauenswürdiges DOT Attribute, etwa Ereignishandler, zum SVG hinzufügen. Upstream-Issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` hält die maskierte Ausgabe für die Sonde `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` fest.
+
 ---
 
 ## Ausstehende Portierungen für 16.1.1 {#pending-16-1-1-ports}
@@ -1527,15 +1552,26 @@ weicht vom nativen Graphviz ab. Gefunden von der Mission `v2-silent-gaps`
   `start=`-Werte stimmen überein), `pcp_rotate` (gleiche Eingabe gibt gleiche Ausgabe),
   Positionen und der anziehende Term (bitidentisch). Beispiel: ein einzelnes Dreieck
   `a--b; a--c; b--c` mit dem Standard-Seed.
-- **fdp kann durch `cos`/`sin` der Host-libm vom nativen Binary abweichen.** fdp folgt
-  Graphviz nach 15.0.0 (Abstoßung nach hypot-Distanz, `Mlimit`), wobei das `hypot` der
-  Host-libm bitgenau reproduziert wird (`src/common/libm-hypot.ts`, 0 Abweichungen bei
-  400k Stichproben). 251 der 252 mit fdp renderbaren Golden-Eingaben stimmen exakt mit dem
-  nativen Build überein; die verbleibende (`parallel-cluster-ldbxtried`) platziert
-  Cluster-Port-Knoten mit `T_Wd * cos(alpha)`, und das macOS-libm-`cos(-2.3840764867756761)`
-  liegt ein ULP neben dem `Math.cos` von V8; die Kräfteschleife von fdp verstärkt das auf
-  etwa 3 in. Das `cos` von Apple lässt sich nicht aus einem kurzen Modell reproduzieren,
-  wie es bei `hypot` möglich ist.
+- **fdp kann durch `cos`/`sin` der Host-libm vom nativen Binary abweichen.** fdp
+  folgt Graphviz nach 15.0.0 (Abstoßung nach hypot-Distanz, `Mlimit`), wobei das
+  `hypot` der Host-libm bitgenau reproduziert wird (`src/common/libm-hypot.ts`,
+  0 Abweichungen bei 400k Stichproben). `atan2` an den Cluster-Port-Stellen
+  (`layout.c:getEdgeList`, `tlayout.c:initPositions`) wird korrekt gerundet
+  berechnet (`src/common/libm-atan2.ts`, 0 Fehltreffer bei 100k Stichproben);
+  das stimmt mit der macOS-libm überein, außer bei den seltenen Eingaben, bei
+  denen macOS nicht korrekt rundet (etwa 0,4 % zufälliger Eingaben;
+  `windows-KW91` und `share-b106` treffen eine). `cos`/`sin` bei der
+  Port-Platzierung (`T_Wd * cos(alpha)`) werden nicht modelliert (Entscheidung
+  zu #209), und eine Lücke von 1 ulp zwischen der macOS-libm und V8s
+  `Math.cos`/`Math.sin` verschiebt dort weiterhin das Layout: unter macOS liegt
+  `cos(-2.3840764867756761)` 1 ulp neben dem Wert von V8, und die Kraftschleife
+  von fdp verstärkt das auf etwa 3 Zoll. Die Golden-Eingabe
+  `parallel-cluster-ldbxtried` sowie die Korpuszeilen `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` und
+  `tree-doc-dotguide-compound` (ein Cluster-`bb` um 1.6e-14 verschoben) weichen
+  allein deshalb ab: mit den eingespeisten macOS-Werten stimmen sie mit dem
+  nativen Build überein (graphviz 16.1.3).
 - **Native Abstürze, die die Portierung definiert.** Das native Graphviz beendet sich bei neato `mode=KK` mit `model=mds` und einer Kante mit `len` in nahezu jedem Lauf mit 139 (1 Überlebender bei etwa 1500 Läufen; `mds_model` indiziert `GD_dist` mit einer 1-basierten Sequenznummer: Heap-Überlauf). Die Portierung verwirft Zellen außerhalb des Bereichs, und ihr Ergebnis stimmt mit diesem Überlebenden auf 0,01 überein. `circuit_model` indiziert mit der 1-basierten `AGSEQ` (`circuit.c:46`); Zeile 0 seiner Matrix wird daher nie beschrieben, und die Matrix ist bei jedem Graphen singulär, ob zusammenhängend oder nicht: Das native `mode=KK` mit `model=circuit` erzeugt nie ein Circuit-Layout. Überlebt der Prozess, gibt er `Warning: graph <name> is disconnected. Hence, the circuit model` aus und fällt auf kürzeste Wege zurück; derselbe Fehler liest hinter das Zeilenzeiger-Array, wenn der zuletzt angelegte Knoten eine Kante hat, sodass das native Programm meist mit 139 endet (etwa 3 von 4 Läufen beim Testgraphen). Die Portierung nimmt immer den überlebenden Pfad: die Warnung, dann kürzeste Wege, ob zusammenhängend oder nicht. Mit `pack=true` stürzte das native Programm in jedem Lauf ab (0 Überlebende bei über 3000 Läufen auf jedem von zwei Graphen); per Entscheidung warnt die Portierung je Komponente unter einem eigenen Namen (`_neato_cc0`, `_neato_cc1`, ...), nutzt kürzeste Wege und packt. Für diese Kombination gibt es keine native Ausgabe; das Layout entspricht dem nativen `model=shortpath` für denselben Graphen.
 - **VPSC-Gleichstände folgen der Erzeugungsreihenfolge, nicht der Heap-Adresse.** Das native `IncVPSC::splitBlocks` durchläuft ein nach Heap-Adresse geordnetes `std::set<Block*>`, während es darin einfügt, und `CmpNodePos` entscheidet Positionsgleichstände nach der Adresse; die native Ausgabe für `overlap=vpsc|ipsep` und beschränktes `mode=ipsep` schwankt daher bei gleichen Positionen von Lauf zu Lauf (ein Fall ergab 21 verschiedene Ergebnisse in 300 Läufen). Die Portierung ordnet Gleichstände nach Erzeugungsreihenfolge und besucht neue Blöcke immer, ihre Ausgabe ist also deterministisch. Gleichstände bei Sweep-Ereignissen folgen libc++: Die Portierung enthält eine Portierung von dessen `std::sort`, sodass die Gleichstandsreihenfolge der nativen entspricht. Sie entspricht in den geprüften Gleichstandsfällen einem gesampelten nativen Lauf. Der Fall mit 40 Knoten (`dir1 n40`), der früher keinem von 29 gesampelten nativen Ergebnissen entsprach, ist erklärt: In 332 nativen Läufen lieferte die `libvpsc.a` des Orakels 17 verschiedene Ausgaben, während eine native Kopie, die nur `Blocks` nach Erzeugungsindex ordnet, in 332 Läufen 1 Ausgabe lieferte; die Portierung ist bitgenau gleich dazu. Die Adressreihenfolge der Blöcke ist in diesem Fall der gesamte Unterschied; die Aussage ist nur an `dir1 n40` gemessen (Folgepunkt 110).
 
@@ -1552,6 +1588,11 @@ Jeder Punkt nennt, was nativ geschieht und was die Portierung tut.
 - **Zweite Layouts von fdp auf einem Graphen variieren nativ mit Heap-Adressen.** `deriveGraph` und `genPorts` vergleichen Knotenzeiger (`lib/fdpgen/layout.c:466,501,637`). Über je 12 native Läufe fällt Render 2 von `graphs-fdp` als `plain` in 2 Klassen (1 und 11 Läufe) und `1581` als `dot` in 2 Klassen (8 und 4 Läufe); die Portierung ist byte-gleich zur 1-Lauf-Klasse von `plain` und liegt innerhalb von 5e-13 der 4-Lauf-Klasse von `dot`. Ein natives Build mit diesen drei Vergleichen auf `ND_id` wiederholt sich 8 von 8 und ist bei `plain` byte-gleich zur Portierung. Eine Entscheidung nur der Portierung: Das native `attach_attrs` endet mit `undoClusterEdges` (`lib/common/output.c:403-404`). Die `json`- und `json0`-Writer der Portierung machen die Proxies vor dem Schreiben rückgängig, wie C es tut; ihre `dot`- und `xdot`-Writer lesen die `__0:`-Proxies, daher läuft das Rückgängigmachen für sie beim nächsten Layout, nicht beim Rendern.
 - **Eine `T`-Operation in `_draw_` oder `_background` des Graphen.** Nativ stürzt per Segfault ab (Exit 139): `op->span` ist außerhalb von neato `-n` NULL (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Die Portierung zeichnet dafür keinen Text.
 - **neato auf einem Teilgraphen.** Nativ endete mit Exit 139 beim Auslegen beider Teilgraphen des einen getesteten Graphen, eines einfachen Teilgraphen und eines Clusters. Die Portierung gibt eine Ausgabe zurück.
+- **`sep` oder `esep` ohne Zahl.** Bei einem leeren Wert, Leerzeichen oder einem
+  einzelnen `+` gibt `sscanf` EOF zurück, was `parseFactor`
+  (`lib/neatogen/adjust.c:1019`) als Erfolg wertet: Nativ rechnet mit zwei nicht
+  initialisierten Zahlen weiter. Die Portierung liest aus dem Attribut keinen Abstand,
+  also gilt der Standardabstand.
 
 ### Ergebnisse aus Teil 11
 

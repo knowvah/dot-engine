@@ -1,0 +1,7 @@
+../contrib/java-dot/uml.dot
+../graphs/directed/NaN.gv
+../graphs/directed/proc3d.gv
+graphs/NaN.gv
+graphs/b68.gv
+graphs/b69.gv
+graphs/proc3d.gv

@@ -117,7 +117,7 @@ describe('dotCompoundEdges: head clip (AC1)', () => {
     g.info.clust = [clust];
     const [, head, e] = setupEdge(g, 0, 50, 100, 50);
     head.info.coord = { x: 100, y: 50 };  // inside cluster_A bb
-    e.info.lhead = 'cluster_A';
+    e.attrs.set('lhead', 'cluster_A');
     const beforeSize = e.info.spl!.list[0].list.length;
     dotCompoundEdges(g);
     // spline was clipped: number of points may stay 4 but the endpoint is clamped
@@ -145,7 +145,7 @@ describe('dotCompoundEdges: tail degenerate clip (AC2)', () => {
     g.info.clust = [clust];
     const [tail, , e] = setupEdge(g, 30, 50, 120, 50);
     tail.info.coord = { x: 30, y: 50 };  // inside cluster_B bb
-    e.info.ltail = 'cluster_B';
+    e.attrs.set('ltail', 'cluster_B');
     dotCompoundEdges(g);
     const bez = e.info.spl!.list[0];
     // The first point should be at or near the right boundary of cluster_B
@@ -173,8 +173,8 @@ describe('dotCompoundEdges: both lhead and ltail (AC3)', () => {
     const [tail, head, e] = setupEdge(g, 20, 50, 120, 50);
     tail.info.coord = { x: 20, y: 50 };  // inside cluster_T
     head.info.coord = { x: 120, y: 50 }; // inside cluster_H
-    e.info.ltail = 'cluster_T';
-    e.info.lhead = 'cluster_H';
+    e.attrs.set('ltail', 'cluster_T');
+    e.attrs.set('lhead', 'cluster_H');
     dotCompoundEdges(g);
     const bez = e.info.spl!.list[0];
     const sp = bez.list[0];

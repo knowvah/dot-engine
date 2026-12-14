@@ -1,0 +1,7 @@
+16.1.3
+0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch
+0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch
+0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch
+0004-common-clip_and_install-fix-detect-reversed-edges-by.patch
+0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch
+0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch

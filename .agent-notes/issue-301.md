@@ -1,6 +1,9 @@
 # issue-301 mission — observations (2026-12-02)
 
 ## Observation: a changed end slope can leave every output byte the same
+- **Superseded by #378 (2026-12-13)**: since graphviz!5212 the hackflag edge of
+  `2764` and `2764_1` is IGNORED and not routed, so no known input reaches the
+  fallback; see `issue-378.md`. The method in **Impact** still holds.
 - **Context**: porting 16.1.2's `conc_slope` fallback and C's merge test at the last `endpath`
   (`src/layout/dot/edge-route-chain.ts:endSeg`); `2764` and `2764_1` are the only corpus ids the
   change reaches, and no output of theirs moves on any format.

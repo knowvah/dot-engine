@@ -8,6 +8,7 @@
  */
 
 import { RenderError } from '../errors.js';
+import { fmin } from '../common/libm-fminmax.js';
 
 /** @see label/index.h:NUMDIMS */
 export const NUMDIMS = 2;
@@ -101,9 +102,9 @@ export function combineRect(r: Rect, rr: Rect): Rect {
 
   const result: Rect = { boundary: [0, 0, 0, 0] };
   for (let i = 0; i < NUMDIMS; i++) {
-    result.boundary[i] = Math.min(r.boundary[i], rr.boundary[i]);
+    result.boundary[i] = fmin(r.boundary[i], rr.boundary[i]);
     const j = i + NUMDIMS;
-    result.boundary[j] = Math.min(r.boundary[j], rr.boundary[j]);
+    result.boundary[j] = fmin(r.boundary[j], rr.boundary[j]);
   }
   return result;
 }

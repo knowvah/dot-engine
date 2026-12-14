@@ -10,7 +10,7 @@
  */
 
 import type { Point, Box } from '../model/geom.js';
-import type { RenderJob } from '../gvc/job.js';
+import { objIdOr, type RenderJob } from '../gvc/job.js';
 import type { RendererPlugin } from '../gvc/context.js';
 import type { PlacedCell, PlacedHtml } from './htmltable-pos.js';
 import { doSide, withHtmlPaint } from './htmltable-emit-fill.js';
@@ -186,10 +186,11 @@ let anchorSeq = 0;
 
 /** Set the current object context for anchor id/tooltip resolution.
  *  base seeds the inherited url/tooltip scope from the object's own
- *  attributes (C: job->obj populated at emit_begin_node/edge/cluster). */
-export function setHtmlAnchorObj(
+ *  attributes (C: job->obj populated at emit_begin_node/edge/cluster), or
+ *  null when no obj is pushed. */
+function setHtmlAnchorObj(
   objId: string, objLabel: string | null,
-  base?: { url: string | null; tooltip: string | null; explicitTooltip?: boolean; target: string | null },
+  base: { url: string | null; tooltip: string | null; explicitTooltip?: boolean; target: string | null } | null,
 ): void {
   anchorEnv.objId = objId;
   anchorEnv.objLabel = objLabel;
@@ -200,6 +201,14 @@ export function setHtmlAnchorObj(
   anchorBase.explicitTooltip = base?.explicitTooltip ?? false;
   anchorBase.target = base?.target ?? null;
   anchorBase.opened = false;
+}
+
+/** Seed the anchor env from the emitting object: env.objid = job->obj->id
+ *  (initObjMapData's \-substituted id; getObjId's text, from `fallbackId`,
+ *  when unresolved) and the owner's url/tooltip/target.
+ *  @see lib/common/htmltable.c:emit_html_label (747) */
+export function seedHtmlAnchor(fallbackId: () => string, objLabel: string | null, job: RenderJob): void {
+  setHtmlAnchorObj(objIdOr(job, fallbackId), objLabel, job.obj);
 }
 
 /**

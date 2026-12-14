@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: EPL-2.0
 //
-// Edge label emission with per-label `<a>` hot spots — the SVG-relevant half of
-// emit_edge's emit_edge_label calls. Each of the center label, xlabel, head
-// label, and tail label is wrapped in its own anchor when it carries a url or
-// an explicit tooltip (siblings of the whole-edge anchor, not nested).
+// Edge label emission with per-label hot spots: emit_end_edge's
+// emit_edge_label calls, for every renderer (issue #280). Each of the center
+// label, xlabel, head label, and tail label is wrapped in its own anchor when
+// it carries a url or an explicit tooltip (siblings of the whole-edge anchor,
+// not nested); the map renderer writes that anchor as the label's area.
 //
 // @see lib/common/emit.c:emit_edge (3010-3025)
 // @see lib/common/emit.c:emit_edge_label (2882)
@@ -12,7 +13,7 @@ import type { Edge } from '../model/edge.js';
 import type { TextlabelT } from '../common/types.js';
 import type { RendererPlugin } from './context.js';
 import type { RenderJob } from './job.js';
-import { EmitState } from './job.js';
+import { EmitState, clustersLast } from './job.js';
 import { openAnchorWith } from './anchor.js';
 import { renderOneLabel, transformPoint } from './device.js';
 import { dotneatoClosest } from '../common/spline-midpoint.js';
@@ -39,6 +40,9 @@ export function renderEdgeLabels(e: Edge, renderer: RendererPlugin, job: RenderJ
     renderOneLabel(e.info.tail_label, renderer, job);
     return;
   }
+  // Code review: renderEdgeLabels allocates hot-spot objects and ids for every
+  // edge, labelled or not. Revisit if profiling large graphs (100k+ edges)
+  // shows label emission in the hot path.
   const id = obj.id ?? '';
   const labelHs: LabelHotspot =
     { url: obj.labelUrl, tooltip: obj.labelTooltip, target: obj.labelTarget, explicit: obj.explicitLabelTooltip };
@@ -79,7 +83,10 @@ function emitEdgeLabel(
   if (!lp?.set) return; // emit_edge_label: lbl == NULL || !lbl->set
   withObjEmitState(job, emitState ?? EmitState.ELabel, () => {
     const open = hs.url !== null || hs.explicit;
-    if (open) openAnchorWith(renderer, job, hs.url, hs.tooltip, hs.target, id);
+    // The map device (EMIT_CLUSTERS_LAST) opens the label's anchor after the
+    // label, so an html label's cell areas precede the label's own area.
+    const late = clustersLast(job);
+    if (open && !late) openLabelAnchor(lp, id, hs, renderer, job);
     // Head/tail labels route to EMIT_HLABEL/EMIT_TLABEL (→ _hldraw_/_tldraw_);
     // the center label keeps its default EMIT_ELABEL. @see emit.c:emit_edge
     const savedOverride = job.labelEmitOverride;
@@ -90,8 +97,19 @@ function emitEdgeLabel(
       job.labelEmitOverride = savedOverride;
     }
     if (spl) emitAttachment(lp, spl, renderer, job); // emit.c:2918
-    if (open) renderer.endAnchor?.(job);
+    if (open) {
+      if (late) openLabelAnchor(lp, id, hs, renderer, job);
+      renderer.endAnchor?.(job);
+    }
   });
+}
+
+/** map_label, then gvrender_begin_anchor. @see lib/common/emit.c:2883-2884, 2891-2892 */
+function openLabelAnchor(
+  lp: TextlabelT, id: string, hs: LabelHotspot, renderer: RendererPlugin, job: RenderJob,
+): void {
+  renderer.mapLabel?.(lp, job);
+  openAnchorWith(renderer, job, hs.url, hs.tooltip, hs.target, id);
 }
 
 /**

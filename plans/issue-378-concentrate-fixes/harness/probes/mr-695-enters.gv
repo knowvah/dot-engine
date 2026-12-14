@@ -1,0 +1,5 @@
+digraph {
+  concentrate=true;
+  a -> c -> d; b -> c -> d;
+  subgraph cluster_baz { d }
+}

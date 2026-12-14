@@ -11,7 +11,7 @@
  */
 
 import type { Graph } from '../model/graph.js';
-import { LOCALNAMEPREFIX } from '../model/cgraph-ops.js';
+import { hasStaticName } from '../model/cgraph-ops.js';
 import { agwarningf } from './agerr.js';
 import { mapbool } from './map-bool.js';
 
@@ -19,11 +19,9 @@ import { mapbool } from './map-bool.js';
  * fillMap's state across the recursion. `anonKeyed` stands for C's key alias:
  * agnameof returns one static buffer for every anonymous graph, and fillMap
  * stores that pointer as the key, so once an anonymous cluster is in the map,
- * every later anonymous cluster's dtmatch finds it. A cluster is anonymous
- * here when its name starts with LOCALNAMEPREFIX, the test the dot writer
- * uses. A parsed `"%x"` is anonymous too: the parser gives it a `%<id>` name,
- * as endgraph's aginternalmapclearlocalnames leaves agnameof the static buffer.
- * @see lib/cgraph/id.c:agnameof (static buf, 161-164)
+ * every later anonymous cluster's dtmatch finds it. A parsed `"%x"` is anonymous
+ * too, since endgraph dropped its name; the `"%x"` of a built graph keeps it.
+ * @see lib/cgraph/id.c:agnameof (static buf)
  */
 interface ClustMapState { map: Map<string, Graph>; anonKeyed: boolean }
 
@@ -38,7 +36,7 @@ function fillMap(g: Graph, st: ClustMapState): void {
   for (let c = 0; c < n; c++) {
     const cl = g.info.clust![c]!;
     const s = cl.name;
-    const anon = s.startsWith(LOCALNAMEPREFIX);
+    const anon = hasStaticName(cl);
     if (st.map.has(s) || (anon && st.anonKeyed)) {
       agwarningf(`Two clusters named ${s} - the second will be ignored`);
     } else {

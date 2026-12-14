@@ -106,14 +106,14 @@ describe('topBoxes / bottomBoxes', () => {
   const hlast: Box = { ll: { x: 100, y: 0 }, ur: { x: 110, y: 10 } };
 
   it('topBoxes builds the three connecting boxes above the endpoints', () => {
-    const [b0, b1, b2] = topBoxes(tlast, hlast, 5, 8, 8);
+    const [b0, b1, b2] = topBoxes(tlast, hlast, { k: 1, x: 5, y: 8 });
     expect(b0).toEqual({ ll: { x: 0, y: 10 }, ur: { x: 15, y: 18 } });
     expect(b1).toEqual({ ll: { x: 0, y: 18 }, ur: { x: 110, y: 26 } });
     expect(b2).toEqual({ ll: { x: 95, y: 10 }, ur: { x: 110, y: 18 } });
   });
 
   it('bottomBoxes builds the three connecting boxes below the endpoints', () => {
-    const [b0, b1, b2] = bottomBoxes(tlast, hlast, 5, 8, 8);
+    const [b0, b1, b2] = bottomBoxes(tlast, hlast, { k: 1, x: 5, y: 8 });
     expect(b0).toEqual({ ll: { x: 0, y: -8 }, ur: { x: 15, y: 0 } });
     expect(b1).toEqual({ ll: { x: 0, y: -16 }, ur: { x: 110, y: -8 } });
     expect(b2).toEqual({ ll: { x: 95, y: -8 }, ur: { x: 110, y: 0 } });

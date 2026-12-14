@@ -23,9 +23,19 @@ import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
  * The C anonymous-name prefix LOCALNAMEPREFIX ('%'); an object with no
  * external name has `agnameof` synthesize "%<id>".
  * @see lib/cgraph/cghdr.h:LOCALNAMEPREFIX
- * @see lib/cgraph/id.c:aginternalmapprint
+ * @see lib/cgraph/id.c:agnameof
  */
 export const LOCALNAMEPREFIX = '%';
+
+/** dot's synthesized AGNODE `label` default. @see lib/common/const.h:NODENAME_ESC */
+export const NODENAME_ESC = '\\N';
+
+/**
+ * ProtoGraph's `node` dictionary, which every new root copies: `label="\N"` and
+ * nothing else. So `label` is declared, under its plain name, before any input.
+ * @see lib/cgraph/attr.c:agcopydict ; lib/gvc/gvc.c:gvContext ; lib/common/input.c:graph_init
+ */
+export const PROTO_NODE_DEFAULTS: ReadonlyMap<string, string> = new Map([['label', NODENAME_ESC]]);
 
 /**
  * True when cgraph maps `name` as a local (anonymous) name: its text, html or
@@ -42,24 +52,70 @@ export function isLocalName(name: string): boolean {
  * (agopen maps its NULL name first; idmap hands out odd ids from 1).
  * @see lib/cgraph/id.c:idmap
  */
-const ANONYMOUS_ROOT_ID = 1;
+export const ANONYMOUS_ROOT_ID = 1;
 
 /**
- * Graph name as `agnameof` returns it: the DOT name, or `%<id>` for an
- * anonymous graph. The port stores `''` for an anonymous root (dot/xdot
+ * What `agnameof` takes here: a graph, or a node (an edge prints through its ends).
+ * A node is asked for these two members only, so a caller may pass a record in
+ * place of a virtual node, which has no name of its own (`installInRank`).
+ */
+type NamedObj = Graph | Pick<Node, 'name' | 'root'>;
+
+/**
+ * The name of a graph or a node as `agnameof` returns it: its own name, or
+ * `%<id>` for a nameless one. A message or a label that names several objects
+ * takes them from {@link agNamesOf}. The port stores `''` for an anonymous root (dot/xdot
  * re-serialization must not print the `%` name), so it is restored here.
  * An anonymous subgraph already carries its `%N` name (the parser allocates
  * it), so only the root needs restoring; the dot writer passes either, and
  * the neato message sites pass the root, as C's do.
  * @see lib/cgraph/id.c:agnameof
  */
-export function agNameOf(g: Graph): string {
-  return g.anonymous ? `${LOCALNAMEPREFIX}${ANONYMOUS_ROOT_ID}` : g.name;
+export function agNameOf(obj: NamedObj): string {
+  return obj instanceof GraphClass && obj.anonymous ? `${LOCALNAMEPREFIX}${ANONYMOUS_ROOT_ID}` : obj.name;
+}
+
+/**
+ * Whether `agnameof` finds no text for the object and prints its id: it has no
+ * name, or the end of the parse dropped the `%` name the input gave it. A built
+ * graph keeps its `%` names.
+ * @see lib/cgraph/id.c:agnameof, idprint ; lib/cgraph/imap.c:aginternalmapprint
+ */
+export function hasStaticName(obj: NamedObj): boolean {
+  if (obj instanceof GraphClass && obj.anonymous) return true;
+  const kind = obj instanceof GraphClass ? 'graph' : 'node';
+  return obj.name.startsWith(LOCALNAMEPREFIX) && !obj.root.ids.holds(kind, obj.name);
+}
+
+/**
+ * The names of several objects in one C call, in the order of its arguments.
+ * `agnameof` writes `%<id>` into one static buffer and returns that buffer, so
+ * two such names read the same when the call uses them: the last one's.
+ * @see lib/cgraph/id.c:agnameof (`static char buf[32]`)
+ */
+// Code review: agNamesOf assumes C call arguments are evaluated left to right (the
+// clang/arm64 order of the carried oracle, ADR-0006); C leaves the order unspecified, so
+// a gcc x86-64 dot may print the other object's %<id> twice. Revisit if the oracle's
+// platform or compiler changes.
+export function agNamesOf<T extends NamedObj[]>(...objs: T): { [K in keyof T]: string } {
+  let buf = '';
+  for (const obj of objs) if (hasStaticName(obj)) buf = agNameOf(obj);
+  return objs.map((obj) => (hasStaticName(obj) ? buf : agNameOf(obj))) as { [K in keyof T]: string };
+}
+
+/**
+ * Whether `agnameof` gives a `%` local name: a nameless root (`%1`), a nameless
+ * subgraph (the parser names it `%N`), or a name that itself starts with `%`. A
+ * graph named `""` is named.
+ * @see lib/cgraph/write.c:is_anonymous ; lib/cgraph/id.c:idmap
+ */
+export function isAnonymous(g: Graph): boolean {
+  return agNameOf(g).startsWith(LOCALNAMEPREFIX);
 }
 
 /**
  * Allocate a fresh node id unique within `root.nodes`. Mirrors C's
- * agnextseq/agmapnametoid id reservation: at layout time the per-parse
+ * agnextseq reservation: at layout time the per-parse
  * NodeRegistry counter is unavailable, so derive (max existing root id) + 1.
  * @see lib/cgraph/node.c:agnextseq
  */
@@ -72,9 +128,22 @@ function freshNodeId(root: Graph): number {
 }
 
 /**
+ * The name of a new nameless node: `%<id>`. The port keys nodes by name, so an
+ * id whose text an API caller already used as a name is passed over.
+ * @see lib/cgraph/id.c:agmapnametoid, agnameof
+ */
+function freshAnonNodeName(root: Graph): string {
+  let name: string;
+  do name = `${LOCALNAMEPREFIX}${root.ids.nextAnonId()}`;
+  while (root.nodes.has(name));
+  return name;
+}
+
+/**
  * Create-or-get a node by name on the root graph. When `name` is null/empty,
- * mint a fresh anonymous node with a unique id and unique "%<id>" name. When
- * `create` is false and a named node is absent, returns null.
+ * mint a fresh anonymous node named "%<id>" after the next anonymous id. When
+ * `create` is false and a named node is absent, returns null. A new name that
+ * starts with LOCALNAMEPREFIX is recorded in the id map, so it keeps its text.
  *
  * Unlike the C agnode (which keys by id), this port keys nodes by name in
  * `Graph.nodes`; node creation always installs into the root graph.
@@ -91,14 +160,14 @@ export function agnode(
     const existing = root.nodes.get(name);
     if (existing !== undefined) return existing;
     if (!create) return null;
+    if (isLocalName(name)) root.ids.localId('node', name, true);
     const node = new Node(freshNodeId(root), name, root);
     root.nodes.set(name, node);
     return node;
   }
   if (!create) return null;
-  const id = freshNodeId(root);
-  const anonName = LOCALNAMEPREFIX + String(id);
-  const node = new Node(id, anonName, root);
+  const anonName = freshAnonNodeName(root);
+  const node = new Node(freshNodeId(root), anonName, root);
   root.nodes.set(anonName, node);
   return node;
 }
@@ -120,7 +189,7 @@ export function assignSubgSeq(parent: Graph, sg: Graph): void {
  * Create-or-get a named subgraph under `parent`. On create, sets the new
  * graph's `parent`/`root`, assigns its AGSEQ, and registers it in
  * `parent.subgraphs`. Returns null when `create` is false and the subgraph is
- * absent.
+ * absent. A new name that starts with LOCALNAMEPREFIX is recorded in the id map.
  *
  * @see lib/cgraph/subg.c:agsubg
  */
@@ -132,6 +201,7 @@ export function agsubg(
   const existing = parent.subgraphs.get(name);
   if (existing !== undefined) return existing;
   if (!create) return null;
+  if (isLocalName(name)) parent.root.ids.localId('graph', name, true);
   const subg = new GraphClass(name, parent.kind);
   subg.parent = parent;
   subg.root = parent.root;
@@ -197,7 +267,7 @@ export function agdelsubg(parent: Graph, sg: Graph): void {
  * treats a non-NULL (incl. empty) value as "graph ordering present, do not
  * recurse into subgraphs". A subgraph-scoped `ordering=out` therefore yields
  * `""` at the root, so the root no-ops it exactly as C does.
- * @see lib/cgraph/attr.c:agxget, lib/common/utils.c:late_string
+ * @see lib/cgraph/attr.c:agxget, agattrsym, getattr ; lib/common/utils.c:late_string
  */
 export function agGraphAttr(g: Graph, name: string): string | undefined {
   const own = g.attrs.get(name);
@@ -206,13 +276,37 @@ export function agGraphAttr(g: Graph, name: string): string | undefined {
 }
 
 /**
- * The graph attributes of `g` that have a local dict symbol: `attrs` without
- * the keys the builder seeded from the parent. Writers that copy a subgraph's
- * own attributes use it, as `write_dict` prints local symbols only.
+ * `agxset` on a graph: set the value, and give the graph a local symbol for it,
+ * so a value the parser copied from the parent stops being an inherited one.
+ * @see lib/cgraph/attr.c:agxset_ (`hdr->tag.objtype == AGRAPH`), agsafeset
+ */
+export function agxsetGraph(g: Graph, name: string, value: string): void {
+  g.attrs.set(name, value);
+  g.seededAttrs?.delete(name);
+}
+
+/**
+ * Whether `g` holds a local dict symbol for graph attribute `key`. The root
+ * holds every declared key (a global definition goes into its dict); a
+ * subgraph holds the keys it declared and the ones it was pinned with. A
+ * seeded value is inherited through the dict view and has no symbol.
  * @see lib/cgraph/attr.c:aglocaldictsym
+ */
+export function hasLocalGraphSym(g: Graph, key: string): boolean {
+  if (g.parent === null) return g.declaredGraphAttrs.has(key);
+  if (g.pinnedAttrs?.has(key) === true) return true;
+  return g.attrs.has(key) && g.seededAttrs?.has(key) !== true;
+}
+
+/**
+ * The graph attributes of `g` that have a local dict symbol: `attrs` without
+ * the keys the builder seeded from the parent, unless the parent's later update
+ * pinned them here. Writers that copy a subgraph's own attributes use it, as
+ * `write_dict` prints local symbols only.
+ * @see lib/cgraph/attr.c:aglocaldictsym, unviewsubgraphsattr
  */
 export function localGraphAttrs(g: Graph): Map<string, string> {
   const local = new Map(g.attrs);
-  for (const key of g.seededAttrs ?? []) local.delete(key);
+  for (const key of g.seededAttrs ?? []) if (g.pinnedAttrs?.has(key) !== true) local.delete(key);
   return local;
 }

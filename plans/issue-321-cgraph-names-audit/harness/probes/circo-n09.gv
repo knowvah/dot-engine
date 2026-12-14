@@ -1,0 +1,1 @@
+graph { subgraph cluster_a { "%x" -- b } c -- "%x" [key="%k"]; c -- "%x" [key="%k"] }

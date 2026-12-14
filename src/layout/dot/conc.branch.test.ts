@@ -12,6 +12,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
+import { captureAgerr } from '../../../test/helpers/stderr.js';
 import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
@@ -321,6 +322,16 @@ describe('bothupcandidates', () => {
 // ---------------------------------------------------------------------------
 
 describe('resolveDownRep', () => {
+  const portAt = (x: number): Port => ({ ...makePort(), defined: true, p: { x, y: 0 } });
+  /** `left` has the edge `existing` to `head`; `orig` joins another node and `head`. */
+  function portFixture(): { left: Node; head: Node; existing: Edge; orig: Edge } {
+    const g = new Graph('g', 'directed');
+    const left = new Node(0, 'left', g);
+    const head = new Node(1, 'head', g);
+    const existing = new Edge(left, head, ''); fastEdge(existing);
+    return { left, head, existing, orig: new Edge(new Node(2, 'x', g), head, '') };
+  }
+
   it('creates a virtual edge when left has no out-list at all', () => {
     const g = new Graph('g', 'directed');
     const left = new Node(0, 'left', g);
@@ -352,6 +363,26 @@ describe('resolveDownRep', () => {
     const e = resolveDownRep(left, head, orig);
     expect(e).toBe(existing);
     expect(left.info.out?.size).toBe(1);
+  });
+  it('creates a virtual edge when the kept node reaches the same node at another port', () => {
+    const { left, head, existing, orig } = portFixture();
+    existing.info.head_port = portAt(-30);
+    orig.info.head_port = portAt(30);
+    const e = resolveDownRep(left, head, orig);
+    expect(e).not.toBe(existing);
+    expect(e.info.edge_type).toBe(VIRTUAL);
+    expect(e.info.head_port.p.x).toBe(30);
+    expect(left.info.out!.list).toEqual([existing, e]);
+  });
+  it('returns the edge whose port is equal, past one whose port differs', () => {
+    const { left, head, existing, orig } = portFixture();
+    existing.info.head_port = portAt(-30);
+    const same = new Edge(left, head, '');
+    same.info.head_port = portAt(30);
+    fastEdge(same);
+    orig.info.head_port = portAt(30);
+    expect(resolveDownRep(left, head, orig)).toBe(same);
+    expect(left.info.out!.size).toBe(2);
   });
 });
 
@@ -403,6 +434,16 @@ describe('mergeOneOutEdge', () => {
 // ---------------------------------------------------------------------------
 
 describe('resolveUpRep', () => {
+  const portAt = (x: number): Port => ({ ...makePort(), defined: true, p: { x, y: 0 } });
+  /** `left` has the edge `existing` to `tail`; `orig` joins another node and `tail`. */
+  function portFixture(): { left: Node; tail: Node; existing: Edge; orig: Edge } {
+    const g = new Graph('g', 'directed');
+    const left = new Node(0, 'left', g);
+    const tail = new Node(1, 'tail', g);
+    const existing = new Edge(tail, left, ''); fastEdge(existing);
+    return { left, tail, existing, orig: new Edge(tail, new Node(2, 'x', g), '') };
+  }
+
   it('creates a virtual edge when left has no in-list at all', () => {
     const g = new Graph('g', 'directed');
     const left = new Node(0, 'left', g);
@@ -433,6 +474,26 @@ describe('resolveUpRep', () => {
     const e = resolveUpRep(left, tail, orig);
     expect(e).toBe(existing);
     expect(left.info.in?.size).toBe(1);
+  });
+  it('creates a virtual edge when the kept node reaches the same node at another port', () => {
+    const { left, tail, existing, orig } = portFixture();
+    existing.info.tail_port = portAt(-30);
+    orig.info.tail_port = portAt(30);
+    const e = resolveUpRep(left, tail, orig);
+    expect(e).not.toBe(existing);
+    expect(e.info.edge_type).toBe(VIRTUAL);
+    expect(e.info.tail_port.p.x).toBe(30);
+    expect(left.info.in!.list).toEqual([existing, e]);
+  });
+  it('returns the edge whose port is equal, past one whose port differs', () => {
+    const { left, tail, existing, orig } = portFixture();
+    existing.info.tail_port = portAt(-30);
+    const same = new Edge(tail, left, '');
+    same.info.tail_port = portAt(30);
+    fastEdge(same);
+    orig.info.tail_port = portAt(30);
+    expect(resolveUpRep(left, tail, orig)).toBe(same);
+    expect(left.info.in!.size).toBe(2);
   });
 });
 
@@ -804,6 +865,17 @@ describe('fillRankVlist', () => {
     spy.mockRestore();
   });
 
+  it('names a nameless root %1 in that warning', () => {
+    // No known input reaches the warning; the text is conc.c's format with agnameof(g).
+    const g = new Graph('', 'directed', true);
+    const lead = new Node(0, 'lead', g);
+    lead.info.order = 0;
+    lead.info.node_type = NORMAL;
+    g.info.rank = [mkRankEntry([lead]), mkRankEntry([lead])];
+    g.info.rankleader = [lead, lead];
+    expect(captureAgerr(() => fillRankVlist(g, 1, g)).stderr).toBe('Warning: degenerate concentrated rank %1,1\n');
+  });
+
   it('fills v/vStart/n on success with no warning', () => {
     const root = new Graph('root', 'directed');
     const lead = new Node(0, 'lead', root);
@@ -1117,13 +1189,12 @@ describe('dotConcentrate', () => {
     g.info.minrank = 0; g.info.maxrank = 3;
     expect(dotConcentrate(g)).toBe(0);
   });
-  it('reports the continuation warning and returns -1 when a cluster fails rebuild_vlists', () => {
+  /** A 4-rank root whose one cluster `bad` has node `cn` at rank 0, order 0. */
+  function graphWithCluster(): { g: Graph; badClust: Graph; cn: Node } {
     const g = new Graph('g', 'directed');
     const nodes = [0, 1, 2, 3].map((i) => new Node(i, `n${i}`, g));
     g.info.rank = nodes.map((n) => mkRankEntry([n]));
     g.info.minrank = 0; g.info.maxrank = 3;
-    const decoy = new Node(4, 'decoy', g);
-    g.info.rank[0] = mkRankEntry([decoy]);
     const badClust = new Graph('bad', 'directed');
     badClust.root = g;
     const cn = new Node(5, 'cn', badClust); cn.info.rank = 0; cn.info.order = 0; cn.info.node_type = NORMAL;
@@ -1132,9 +1203,29 @@ describe('dotConcentrate', () => {
     badClust.info.rank = [mkRankEntry()];
     g.info.n_cluster = 1;
     g.info.clust = [badClust];
-    const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
-    expect(dotConcentrate(g)).toBe(-1);
-    expect(spy).toHaveBeenCalledWith('concentrate=true may not work correctly.');
-    spy.mockRestore();
+    return { g, badClust, cn };
+  }
+
+  it('a cluster rank without a leader: the error, then its continuation, and -1', () => {
+    const { g, badClust, cn } = graphWithCluster();
+    // Nodes on ranks 0 and 2 only: rank 1 is in the cluster's window and has no
+    // leader (corpus 2825 before graphviz!5195).
+    const low = new Node(6, 'low', badClust); low.info.rank = 2; low.info.order = 0; low.info.node_type = NORMAL;
+    badClust.nodes.set('low', low);
+    fastNode(badClust, low);
+    badClust.info.rank = [mkRankEntry([cn]), mkRankEntry(), mkRankEntry([low])];
+    g.info.rank![0] = mkRankEntry([cn]);
+    g.info.rank![2] = mkRankEntry([low]);
+    const { result, stderr } = captureAgerr(() => dotConcentrate(g));
+    expect(result).toBe(-1);
+    expect(stderr).toBe('Error: rebuild_vlists: lead is null for rank 1\nconcentrate=true may not work correctly.\n');
+  });
+
+  it('a leader that the root rank does not hold: the error, then its continuation, and -1', () => {
+    const { g } = graphWithCluster();
+    g.info.rank![0] = mkRankEntry([new Node(4, 'decoy', g)]);
+    const { result, stderr } = captureAgerr(() => dotConcentrate(g));
+    expect(result).toBe(-1);
+    expect(stderr).toBe('Error: rebuild_vlists: rank lead cn not in order 0 of rank 0\nconcentrate=true may not work correctly.\n');
   });
 });

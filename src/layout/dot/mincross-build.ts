@@ -13,7 +13,7 @@ import type { Edge } from '../../model/edge.js';
 import type { RankEntry } from '../../model/rankEntry.js';
 import {
   FLATORDER,
-  newVirtualEdge, flatEdge, findFlatEdge,
+  newVirtualEdge, flatEdge, findFlatEdge, dotNodeName,
 } from './fastgr.js';
 import {
   MincrossContext, dotRoot, rankGet,
@@ -21,7 +21,7 @@ import {
 import { transpose, ncross, exchange } from './mincross-cross.js';
 import { CLUSTER, isACluster } from './rank.js';
 import { installCluster, expandCluster, markLowclusters } from './cluster.js';
-import { agnode, agsubg, agsubnode, agGraphAttr } from '../../model/cgraph-ops.js';
+import { agnode, agNamesOf, agsubg, agsubnode, agGraphAttr } from '../../model/cgraph-ops.js';
 import { nodesInSeq } from './decomp.js';
 import { nodeAttr } from '../../common/attr-get.js';
 import { agerrorf } from '../../common/agerr.js';
@@ -198,19 +198,23 @@ export function rankInRange(g: Graph, r: number): boolean {
   return r >= mn && r <= mx;
 }
 
-/** Check that node's order doesn't exceed root rank allocation. */
-export function orderWithinAlloc(ctx: MincrossContext, r: number, order: number): boolean {
-  const rootRank = ctx.root.info.rank;
-  return !rootRank || order <= rootRank[r].an;
-}
+/**
+ * `__LINE__` of install_in_rank's four errors in graphviz 16.1.2's
+ * `lib/dotgen/mincross.c` (#318 AD-7: literal values; they move with the C).
+ */
+// Code review: INSTALL_IN_RANK_LINE hard-codes mincross.c __LINE__ values
+// and silently goes stale if the oracle C is re-baselined. Revisit if
+// ORACLE_VERSION or lib/dotgen/mincross.c changes.
+const INSTALL_IN_RANK_LINE = { an: 1141, order: 1162, range: 1167, alloc: 1173 } as const;
 
-/** Place node n into its rank slot, honouring vStart for multi-component graphs. */
+/**
+ * Place node n into its rank slot: C's `v[i] = n; ND_order(n) = i; n++`, with
+ * `i = GD_rank(g)[r].n`. The port stores ND_order absolute: vStart (C's
+ * `GD_rank(g)[r].v - av` pointer offset across components) plus `i`.
+ * Returns the absolute index. The caller has checked `an > 0`.
+ */
 export function placeInRankSlot(g: Graph, n: Node, r: number): number {
-  const rank = g.info.rank;
-  if (!rank) return -1;
-  const rk = rank[r];
-  if (rk.an <= 0) return -1;
-  // vStart simulates C's rank[r].v pointer arithmetic across components.
+  const rk = g.info.rank![r];
   const i = (rk.vStart ?? 0) + rk.n;
   rk.v[i] = n;
   n.info.order = i;
@@ -218,11 +222,45 @@ export function placeInRankSlot(g: Graph, n: Node, r: number): number {
   return i;
 }
 
+/** install_in_rank's error, `line <__LINE__>: <text>`. */
+function installError(line: number, text: string): number {
+  agerrorf(`install_in_rank, line ${line}: ${text}`);
+  return -1;
+}
+
+/**
+ * Install a node at the current right end of its rank; C's four checks in
+ * C's order, each with its error.
+ * @see lib/dotgen/mincross.c:install_in_rank
+ */
 export function installInRank(ctx: MincrossContext, g: Graph, n: Node): number {
+  const L = INSTALL_IN_RANK_LINE;
   const r = n.info.rank !== undefined ? n.info.rank : 0;
-  if (placeInRankSlot(g, n, r) < 0) return -1;
-  if (!rankInRange(g, r)) return -1;
-  if (!orderWithinAlloc(ctx, r, n.info.order ?? 0)) return -1;
+  const rk = g.info.rank![r];
+  const i = rk.n; // C's window-relative ND_order(n)
+  const name = dotNodeName(n);
+  if (rk.an <= 0) {
+    // A virtual node's `%0` goes through the static buffer too.
+    const [graph, node] = agNamesOf(g, { name, root: n.root });
+    return installError(L.an, `${graph} ${node} rank ${r} i = ${i} an = 0`);
+  }
+  const abs = placeInRankSlot(g, n, r);
+  const rootAn = ctx.root.info.rank![r].an;
+  if (i > rootAn) {
+    return installError(L.order, `ND_order(${name}) [${i}] > GD_rank(Root)[${r}].an [${rootAn}]`);
+  }
+  if (!rankInRange(g, r)) {
+    const mn = g.info.minrank ?? 0;
+    const mx = g.info.maxrank ?? 0;
+    return installError(L.range, `rank ${r} not in rank range [${mn},${mx}]`);
+  }
+  // C: GD_rank(g)[r].v + ND_order(n) > GD_rank(g)[r].av + GD_rank(Root)[r].an
+  if (abs > rootAn) {
+    return installError(
+      L.alloc,
+      `GD_rank(g)[${r}].v + ND_order(${name}) [${i}] > GD_rank(g)[${r}].av + GD_rank(Root)[${r}].an [${rootAn}]`,
+    );
+  }
   return 0;
 }
 

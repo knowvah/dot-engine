@@ -1,0 +1,1 @@
+digraph { compound=true; a; b; b -> c [lhead=cluster_zz]; a -> d [lhead=cluster_yy] }

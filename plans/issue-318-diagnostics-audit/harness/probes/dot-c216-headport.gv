@@ -1,0 +1,1 @@
+digraph { a -> b [headport="b:zz"]; b [shape=box] }

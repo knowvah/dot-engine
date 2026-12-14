@@ -1,0 +1,1 @@
+graph G { color=red; subgraph q {a} color=blue }

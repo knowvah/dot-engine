@@ -24,6 +24,9 @@ import { doGraphLabel } from '../dot/graph-label.js';
 import { nodesInSeq } from '../dot/decomp.js';
 import { layoutMeasurer } from '../../common/nodeinit.js';
 import { inputscaleDivisor } from '../../common/utils-inputscale.js';
+import { agerrorf, agwarningf } from '../../common/agerr.js';
+import { agNameOf, agNamesOf } from '../../model/cgraph-ops.js';
+import { scanCommaDoubles } from '../../common/scan-doubles.js';
 import {
   type Bport,
   gdata,
@@ -92,7 +95,10 @@ function chkPos(g: Graph, n: Node, infop: LayoutInfo, bbp: Box): void {
     if (p === pp) return;
   }
   const parsed = scanCoords(p);
-  if (parsed === null) return; // C warns "expected four doubles"
+  if (parsed === null) {
+    agwarningf(`graph ${agNameOf(g)}, coord ${p}, expected four doubles`);
+    return;
+  }
   const div = inputscaleDivisor(infop.rootg); // layout.c:320-324
   bbp.ll.x = parsed.box.ll.x / div;
   bbp.ll.y = parsed.box.ll.y / div;
@@ -101,18 +107,15 @@ function chkPos(g: Graph, n: Node, infop: LayoutInfo, bbp: Box): void {
   dndata(n).pinned = parsed.pinned;
 }
 
-/** sscanf(p, "%lf,%lf,%lf,%lf%c") for chkPos. */
+/** `sscanf(p, "%lf,%lf,%lf,%lf%c", …) >= 4` for chkPos; null when it fails. */
 function scanCoords(p: string): { box: Box; pinned: number } | null {
-  const num = String.raw`(-?[\d.]+)`;
-  const m = new RegExp(
-    `^${num},${num},${num},${num}\\s*([!?])?`,
-  ).exec(p);
-  if (m === null) return null;
+  const { vals, pos } = scanCommaDoubles(p, 4);
+  if (vals.length < 4) return null;
   const box: Box = {
-    ll: { x: parseFloat(m[1]!), y: parseFloat(m[2]!) },
-    ur: { x: parseFloat(m[3]!), y: parseFloat(m[4]!) },
+    ll: { x: vals[0]!, y: vals[1]! },
+    ur: { x: vals[2]!, y: vals[3]! },
   };
-  const c = m[5];
+  const c = p[pos]; // %c: the next character, whitespace included
   const pinned = c === '!' ? P_PIN : c === '?' ? P_FIX : P_SET;
   return { box, pinned };
 }
@@ -152,7 +155,8 @@ function deriveRealNodes(g: Graph, dg: Graph): boolean {
     if (getDnode(n) !== null) continue;
     const par = getParent(n);
     if (par !== null && par !== gdata(g).parent) {
-      // C: agerrorf "node is contained in two non-comparable clusters"
+      const [node, cluster, other] = agNamesOf(n, g, par);
+      agerrorf(`node "${node}" is contained in two non-comparable clusters "${cluster}" and "${other}"`);
       return false;
     }
     setParent(n, g);

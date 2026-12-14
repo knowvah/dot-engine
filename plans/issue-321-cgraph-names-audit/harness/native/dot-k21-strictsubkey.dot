@@ -1,0 +1,29 @@
+strict digraph G {
+	graph [bb="0,0,198,108"];
+	node [label="\N"];
+	subgraph s {
+		a	[height=0.5,
+			pos="27,90",
+			width=0.75];
+		b	[height=0.5,
+			pos="27,18",
+			width=0.75];
+		a -> b	[key=x,
+			pos="e,21.138,35.789 21.122,72.055 20.328,64.574 20.076,55.579 20.367,47.137"];
+	}
+	subgraph t {
+		a;
+		b;
+		c	[height=0.5,
+			pos="99,90",
+			width=0.75];
+		a -> b	[key=y,
+			color=red,
+			pos="e,32.862,35.789 32.878,72.055 33.672,64.574 33.924,55.579 33.633,47.137"];
+	}
+	{
+		d	[height=0.5,
+			pos="171,90",
+			width=0.75];
+	}
+}

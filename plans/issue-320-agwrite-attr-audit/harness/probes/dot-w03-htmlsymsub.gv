@@ -1,0 +1,1 @@
+digraph { c=1; subgraph s { <c>=3; a } }

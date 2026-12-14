@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -53,7 +53,7 @@ sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
 
 **特征描述。** 这些引擎运行迭代式数值布局，其结果取决于浮点舍入——具体来说是融合乘加（FMA）和 `Math.pow`，它们在不同的 JavaScript 引擎和 CPU 架构上可能不同。移植版在可能的地方与 C 的运算顺序保持一致（`src/common/fma.ts`、`src/common/arm-pow.ts`）——例如 `sfdp` 在使用匹配的伪随机数发生器和 `fma` 时，与原生参照程序可对齐到约 6 位有效数字——但精确、坐标完全相同的复现**无法保证跨平台**。拓扑得以保持；潜在的差异出现在精细的节点坐标上。
 
-**为何接受。** 这是在 JS 中运行的硬性约束，而不是设计选择——与 A3/A8 中（此后已关闭的）`hypot`/FMA 敏感性属于同一类。没有办法保证所有目标运行环境上的超越函数/FMA 结果逐位相同，所以字节标准不只是代价高昂，而是无法测试。**评估 A1**（而不仅仅是给出提示）需要一条单独的原生引擎对齐度轨道——于 2026-07-11 作为 `test/corpus/engine-walk.ts` + `parity-report.ts` 建立，它让每个输入在各自的引擎下接受调查，而不是在 `dot` 下。这项工作诚实的上限，是把 A1 **收窄**为“在参考平台上没有活跃的差异”，而绝不是消除跨平台的前提；到目前为止的结果（见下）符合这一上限：`circo`/`twopi`/`osage` 各自暴露并找出了少量真实的 A1/A9 实例的根因，而 `neato`/`fdp`/`sfdp` 现在在 898 项的全集（graphviz 16.1.1）中分别有 99.8/98.0/68.2% 与原生程序相差不超过 0.5pt，这意味着已移植的算术（`fma.ts`、`arm-pow.ts`、匹配的伪随机数发生器）对大多数图都成立——而且 898 项全集中每一个存在差异的 id 都通过注入逐个归因（求解器漂移还是移植缺陷），而不是留作未分诊的漂移。参见下面的迭代式引擎特征描述。
+**为何接受。** 这是在 JS 中运行的硬性约束，而不是设计选择——与 A3/A8 中（此后已关闭的）`hypot`/FMA 敏感性属于同一类。没有办法保证所有目标运行环境上的超越函数/FMA 结果逐位相同，所以字节标准不只是代价高昂，而是无法测试。**评估 A1**（而不仅仅是给出提示）需要一条单独的原生引擎对齐度轨道——于 2026-07-11 作为 `test/corpus/engine-walk.ts` + `parity-report.ts` 建立，它让每个输入在各自的引擎下接受调查，而不是在 `dot` 下。这项工作诚实的上限，是把 A1 **收窄**为“在参考平台上没有活跃的差异”，而绝不是消除跨平台的前提；到目前为止的结果（见下）符合这一上限：`circo`/`twopi`/`osage` 各自暴露并找出了少量真实的 A1/A9 实例的根因，而 `neato`/`fdp`/`sfdp` 现在在 942 项的全集（graphviz 16.1.3，在 #336 之前测得）中分别有 99.9/97.3/69.0% 与原生程序相差不超过 0.5pt，这意味着已移植的算术（`fma.ts`、`arm-pow.ts`、匹配的伪随机数发生器）对大多数图都成立——而且 942 项全集中每一个存在差异的 id 都通过注入逐个归因（求解器漂移还是移植缺陷），而不是留作未分诊的漂移。参见下面的迭代式引擎特征描述。
 
 **引擎轨道接受：twopi 箭头族。** <a id="a1-twopi-arrows-family"></a>
 上面的引用块描述的是 dot 引擎的 SVG 调查，其中 A1 匹配零个图；而单独的 `twopi` **xdot 引擎轨道**（`parity-twopi.json`，原生 `dot -K twopi -Txdot` 参照程序，`test/corpus/engine-walk.ts`）*确实*在其原生引擎下运行，并在 9 个语料库 id 上暴露出一个具体的、经过验证的 A1 实例：
@@ -69,6 +69,8 @@ twopi arrows family EXONERATED...” 条目）直接证明了其机制：
 `PARITY-twopi.md`——与 `accepted.ts` 为 dot 轨道的 `PARITY-dot.md` 所做的合并相同。
 
 `oldarrows` 的根因分析（2026-07-28）精确定位了该族点数症状的翻转位置。它的 `i`–`Z`–`I` 扇形共线于一条环的直径上，而 pathplan `directVis` 的 `intersect()` 在障碍物顶点“位于”线段上时会阻断视线——此时 `wind()` 的 1e-4 共线容差使得即使一个距线段 270pt 的节点也被算作共线，而 `inBetween()`（假定共线）随后退化为只测试 **x 投影**：当且仅当顶点的 x 严格落在两个端点 x 坐标之间只有 1 ULP 宽的区间内时，该顶点才阻断视线。因此，镜像对称的两条径向边中哪一条会弯曲，取决于 PRISM 求解结果中三个名义上相等的 x 值在最后一个 ULP 上的排序——C 弯曲的是 `Z->I`（节点 `i` 的轴向顶点落在其区间内），移植版弯曲的是 `i->Z`（节点 `I` 的顶点落在其自己的区间内）。在各方导出的障碍物集合上离线复现 `directVis`，能够精确重现各方的决定，并且把参照程序的路由前 `ND_pos` 注入移植版后得到 0 处差异（`attribution-twopi.json`）——路由和输出都是逐字节忠实的。
+
+**原生程序不会重复画出这些边（2026-12-13，#336）。** 由于 GTS 按分配地址对边排序，原生程序在不同的运行中会以两到三种方式绘制 `Z->I` 和 `i->Z`。以原生程序最常画出的图为准，自 #336 起移植版的错误边从两条减为一条；若与把 `Z->I` 画成直线的那次运行相比，移植版则比以前更差。上文描述的是 #336 之前的状态。已在 [#391](https://github.com/knowvah/dot-engine/issues/391) 请求裁定。
 
 `1855` 是同一 PRISM 路由前浮点机制的径向/星形**镜像**变体（2026-07-11 接受）：它的 31 个叶节点恰好共圆，所以星形布局是反射对称的，PRISM 的重叠消除处于一个对称不稳定的平衡点上；`circleLayout` 的 `setAbsolutePos` 中 5 个叶节点角度上 V8 与 libm 的 `cos`/`sin` 相差 1 ULP，选中了相反的镜像吸引盆，整个径向布局最终成为参照程序布局精确的 x 轴镜像（节点最大位移 6.04pt，包围盒保持不变）。注入 A/B 证明了两个方向：把 C 精确的 `circleLayout` 位置送入移植版的 PRISM，会逐个节点复现参照程序（3e-14），而只恢复那 5 个存在 ULP 差异的叶节点位置，就会让整个布局翻回移植版的镜像。完整的根因分析：`.agent-notes/twopi-radial-drift-rca.md`（决策日志 2026-07-11）。
 
@@ -373,6 +375,8 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 
 **状态（2026-10-12）：已关闭。** 不再有语料库 id 被归入该类别而被接受；本节作为历史文档保留。两个已知实例均为 **`conformant`**：`2620`（2026-07-11）和 `2646`（2026-10-12）。
 
+**每一处都已有结论（2026-12-13，#336）。** 参照程序自身的编译器输出列出了 clang 收缩的每一个乘加。对于移植版拥有的 C 函数中的每一处，台账（`plans/issue-336-fma-contraction/harness/ledger/`）记录了移植版的处理方式：通过 `fma()` (`src/common/fma.ts`) 融合；因乘积精确而保持普通运算；或者在参照程序的向量主循环不融合之处同样不融合。对 `fmin`/`fmax` 的调用经由 `src/common/libm-fminmax.ts`。`poly_init` 在 #336 之前就已融合。以下为历史记录。
+
 **类别。** clang arm64 以 `-ffp-contract=on` 编译参照程序的二进制文件，把选定的乘加序列融合为单条 FMA 指令；而移植版运行在执行严格 IEEE-754 舍入的 V8 上。在逐位相同的输入上，两者在编译器选择收缩的任何表达式处会相差 1-2 ULP。已知有两个实例，位于两个不同的位置，具有两种不同的放大机制：
 
 - **2646** — ULP 出现在 `Proutespline` 的 `points2coeff`/`solve3` 三次方程求解内部，并直接翻转了样条拟合器的根数。
@@ -384,7 +388,7 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 
 **有何不同。** 在输入相同的情况下，`ortho`（`splines=ortho`）流水线与 C 逐字节一致——通过把 C 精确的迷宫输入（坐标、`xsize`/`ysize`）注入移植版的 ortho 阶段得到证明：378/378 条路由线段逐字节相同，所以 `src/ortho` 中没有任何问题。实际的差异是迷宫*输入*中的 1-2 ULP：节点的 `ysize`（以及通过层内累加，`ND_coord.y`）是在 C 的 `poly_init` 多边形顶点范围循环（`shapes.c`）中计算的，在 `-ffp-contract=on` 下，`R.x += sidelength*cosx` 被融合为一条 FMA，结果比移植版严格 IEEE 的算术大约 1 ULP（两侧实现的是算术上完全相同的表达式）。`2620` 有 173 个宽度为小数的多边形节点；全部都是 C 比移植版大 1-2 ULP。这个 ULP 被 `ortho` 的 Dijkstra 松弛放大——而不是由它引入——该松弛忠实地逐步截断其累计距离（`sgraph.c:165`，移植版对应为 `Math.trunc`），所用权重来自原始单元格范围（`maze.c:257`）。ULP 偏移的几何使 4 条被路由的边（路径及其箭头）的一个代价相等的通道平局翻转；其余差异是这 4 次翻转引发的 ±1 轨道重新编号的连锁结果。
 
-**为何接受（不可约性经受控实验证明）。** 一个仅改变 `-ffp-contract` 的独立 C 测试程序，在出现差异的六边形顶点上复现了双方：`-ffp-contract=on` → `310.29250168188713`（匹配参照程序），`-ffp-contract=off` → `310.29250168188707`（匹配移植版），出现差异的运算被隔离到顶点 `i=3`（融合时 `R.x=-0.50000000000000011`，未融合时 `-0.5`）。第二个输入注入实验（唯一变量：ortho 的输入值）确认了放大器：把 C 精确的 `coord`/`xsize`/`ysize` 喂给移植版自己的 `orthoEdges`，会使全部 4 处通道差异归零——ortho 代码没有缺陷，它只是对其输入中 1-2 ULP 的偏移很敏感（C 自己的迷宫代价路由也是如此）。要匹配，就意味着在 `poly_init` 中模拟 clang 对一棵已编译表达式树的特定 FMA 收缩——追逐的是编译产物，而不是移植源代码的语义。
+**当时为何接受（由受控实验表明；历史记录）。** 一个仅改变 `-ffp-contract` 的独立 C 测试程序，在出现差异的六边形顶点上复现了双方：`-ffp-contract=on` → `310.29250168188713`（匹配参照程序），`-ffp-contract=off` → `310.29250168188707`（匹配移植版），出现差异的运算被隔离到顶点 `i=3`（融合时 `R.x=-0.50000000000000011`，未融合时 `-0.5`）。第二个输入注入实验（唯一变量：ortho 的输入值）确认了放大器：把 C 精确的 `coord`/`xsize`/`ysize` 喂给移植版自己的 `orthoEdges`，会使全部 4 处通道差异归零——ortho 代码没有缺陷，它只是对其输入中 1-2 ULP 的偏移很敏感（C 自己的迷宫代价路由也是如此）。当时它作为编译产物被接受；现在移植版也融合了这一处。
 完整诊断：`plans/ortho-2620-residual/analysis/2620-ortho-route.md`。
 
 **被模拟的例外（未被接受）：`triang.c:ccw`。** 有一个收缩位置被逐位复现，而不是被接受：pathplan 的 `ccw` 编译为 `fnmul`+`fmadd`（精确的第一个乘积 − 舍入后的第二个），所以一个与线段端点逐位相等的查询点会被测试为 ISCW/ISCCW，而不是 ISON。随后 `shortest.c:pointintri` 会拒绝多边形顶点端点（“destination point not in any triangle”），并且 `makeMultiSpline` 对每一个合并的 2 环都回退到普通路由——这是一种大规模的、离散的、整个语料库范围的行为，移植版必须与之匹配。与上面的 `solve3`/`poly_init` 位置（深藏在已编译的表达式树内部，修复被证伪）不同，`ccw` 是一个独立的、语义清晰的已编译函数，所以 `src/pathplan/triang.ts` 模拟了它：在普通双精度的快速路径上使用保守的误差界（在普通与融合符号可证明一致的地方），而对接近零的情形使用精确的 Dekker 乘积 + 二进制有理数 BigInt 路径。
@@ -517,6 +521,14 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 | `2475_1` | 16,304,905 | 8.41 GB, 1,412 s | `JavaScript heap out of memory` | 10.15 GB, 4,197 s, `conformant` |
 
 证据：[issue #145](https://github.com/knowvah/dot-engine/issues/145)。
+
+### A15. svg 的 `fill=` 和 `stroke=` 中被转义的颜色字符串 {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**受影响：** svg 输出：颜色列表的第一项是已知颜色名，后面的项含有 `"`、`&`、`<` 或 `>`，出现在点节点的填充或箭头的填充上，例如 `fillcolor="red:\" onclick=\"x"`。
+
+**有何不同。** 对 svg 而言，已知颜色名会保留整个列表字符串，原生把它原样写入属性（`svg_print_paint`，`plugin/core/gvrender_core_svg.c:126`），于是 `"` 结束了该属性，`onclick="x"` 成为独立的属性：`<ellipse fill="red:" onclick="x" …>`。移植版对该字符串做 XML 转义：`<ellipse fill="red:&quot; onclick=&quot;x" …>`。文本填充（`svg_textspan`）以同样方式转义。不含这四个字符的颜色字符串，按字节与原生写出的完全一致。
+
+**为何接受。** 这是一项安全修复，由维护者裁定（#319，2026-12-11）做出，取代了“只有已携带的上游修复才可改变移植版行为”的 ADR-0003 规则：原生的输出会让不受信任的 DOT 向 SVG 添加属性，例如事件处理程序。上游 issue：https://gitlab.com/sseely/graphviz/-/work_items/20。`src/render/svg-color-sink.test.ts` 固定了探针 `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` 的转义后输出。
 
 ---
 
@@ -663,8 +675,7 @@ Graphviz 16.1.3 保留了这一跳过。
   0xbfd6a09e667f3bca)`：libm `…21d1`，V8 `…21d2`；下一个顶点处的 `hypot`：libm `…fffd`，V8 `…fffe`），所以一个 `orientation=20` 的方框，其顶点 y 在移植版中是 `-18`，而在原生中是 `-17.999999999999996`。原生 Graphviz 自身也随平台的 libm 而变化，而浏览器无法调用它。移植版自己的算术与 C 一致（`RADIANS` 的顺序已固定；1664 个抽样顶点坐标中有 776 个逐位相同，其余仅通过 libm 产生差异）。影响：恰好相接的 `polyOverlap` 判定可能翻转；使用原生顶点时，每个判定都匹配。
 - **sfdp 在 macOS 上可能与原生不同（不可约：宿主 libm 的 `pow`）。** 用带插桩的原生 sfdp 诊断：位置保持逐位相同，直到某个斥力项 `pow(dist, 1 - p)`（`spring_electrical.c`，`p = -1`，即 `pow(x, 2)`）从 macOS libm 返回的结果比 `x*x` 小 1 ulp（`pow(1.4116727416983157, 2)`：libm `1.9928198986540394`，正确舍入为
   `…396`；对于 16201 个抽样的 `v` 中的 20 个，macOS 的 `pow(v, 2) != v*v`）。这改变了迭代的 `Fnorm` 的最后一位；sfdp 的自适应冷却把它放大为一个不同的（常常是镜像的）布局。移植版的 `armPow` 是 ARM optimized-routines 的 `pow`（glibc ≥ 2.28），即 Linux 版 Graphviz 所计算的结果；macOS 参照程序才是异类。已排除：种子（显式的 `start=` 值能匹配）、`pcp_rotate`（相同输入得到相同输出）、位置和吸引力项（逐位相同）。示例：默认种子下的单个三角形 `a--b; a--c; b--c`。
-- **fdp 可能因宿主 libm 的 `cos`/`sin` 而与原生不同。** fdp 遵循 15.0.0 之后的 Graphviz（基于 hypot 距离的斥力，`Mlimit`），宿主 libm 的 `hypot` 被逐位复现（`src/common/libm-hypot.ts`，在 40 万个样本上 0 处不匹配）。252 个可用 fdp 渲染的黄金输入中有 251 个与原生构建精确匹配；剩下的一个
-  （`parallel-cluster-ldbxtried`）用 `T_Wd * cos(alpha)` 放置簇端口节点，而 macOS libm 的 `cos(-2.3840764867756761)` 与 V8 的 `Math.cos` 相差 1 ulp；fdp 的力循环把它放大到约 3 英寸。Apple 的 `cos` 不像 `hypot` 那样可以由一个简短的模型复现。
+- **fdp 可能因宿主 libm 的 `cos`/`sin` 而与原生不同。** fdp 遵循 15.0.0 之后的 Graphviz（按 hypot 距离计算斥力，`Mlimit`），并逐位复现宿主 libm 的 `hypot`（`src/common/libm-hypot.ts`，40 万个样本中 0 个不一致）。簇端口位置（`layout.c:getEdgeList`、`tlayout.c:initPositions`）的 `atan2` 按正确舍入计算（`src/common/libm-atan2.ts`，10 万个样本中 0 个偏差），除 macOS 自身未正确舍入的少数输入外（约占随机输入的 0.4%；`windows-KW91` 和 `share-b106` 各遇到一个），都与 macOS libm 一致。端口放置处的 `cos`/`sin`（`T_Wd * cos(alpha)`）不做建模（#209 的裁定），因此那里 macOS libm 与 V8 的 `Math.cos`/`Math.sin` 之间 1 ulp 的差距仍会移动布局：macOS 的 `cos(-2.3840764867756761)` 与 V8 的值相差 1 ulp，fdp 的力循环把它放大到约 3 英寸。黄金输入 `parallel-cluster-ldbxtried` 以及语料行 `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` 和 `tree-doc-dotguide-compound`（一个簇的 `bb` 偏差 1.6e-14）仅因此而不同：注入 macOS 的值后它们与原生一致（graphviz 16.1.3）。
 - **原生崩溃而移植版有定义的行为。** 原生 Graphviz 在 neato 的 `mode=KK` 搭配 `model=mds` 且边带有 `len` 时，几乎每次运行都以退出码 139 结束（约 1500 次中仅 1 次存活；`mds_model` 用从 1 开始的序号索引 `GD_dist`：堆溢出）。移植版丢弃越界的单元格，其结果与那次存活的运行在 0.01 容差内一致。`circuit_model` 用从 1 开始的 `AGSEQ` 索引（`circuit.c:46`），因此其矩阵的第 0 行从不被写入，无论图是否连通，该矩阵在每个图上都是奇异的：原生 `mode=KK` 搭配 `model=circuit` 从不产生 circuit 布局。进程存活时，它会输出 `Warning: graph <name> is disconnected. Hence, the circuit model` 并回退到最短路径；同一缺陷在最后创建的节点带有边时会读越行指针数组，所以原生通常以 139 退出（在探针图上约 4 次中有 3 次）。移植版始终走存活路径：先输出该警告，再使用最短路径，无论图是否连通。使用 `pack=true` 时，原生每次运行都崩溃（两个图上各超过 3000 次，存活 0 次）；按决定，移植版以自己的名称（`_neato_cc0`、`_neato_cc1`、...）逐个连通分量发出警告，使用最短路径并打包。这一组合没有原生输出；布局与同一图的原生 `model=shortpath` 相同。
 - **VPSC 的并列次序遵循创建顺序，而非堆地址。** 原生 `IncVPSC::splitBlocks` 一边向按堆地址排序的 `std::set<Block*>` 中插入，一边遍历它，而 `CmpNodePos` 用地址来决定位置并列，因此 `overlap=vpsc|ipsep` 和带约束的 `mode=ipsep` 的原生输出在位置并列时每次运行都可能不同（一个用例在 300 次运行中得到 21 种不同结果）。移植版按创建顺序排列并列项，并始终访问新块，因此其输出是确定的。扫描事件的并列项遵循 libc++：移植版包含其 `std::sort` 的移植，因此并列次序与原生一致。在已检查的并列用例中，它与某次抽样的原生运行一致。此前与 29 个抽样的原生结果均不一致的 40 节点用例（`dir1 n40`）已得到解释：在 332 次原生运行中，预言机的 `libvpsc.a` 给出 17 种不同输出，而仅按创建索引排序 `Blocks` 的原生副本在 332 次中只给出 1 种输出，移植版与它逐位相同。在该用例中，块的地址顺序就是全部差异；这一结论仅在 `dir1 n40` 上测得（后续事项 110）。
 
@@ -681,6 +692,7 @@ neato 和 sfdp 在每种模式下都按 `dim` 个维度布局，上限为 C 的 
 - **同一个图上 fdp 的第二次布局在原生中随堆地址变化。** `deriveGraph` 和 `genPorts` 比较节点指针（`lib/fdpgen/layout.c:466,501,637`）。各 12 次原生运行中，`graphs-fdp` 以 `plain` 输出的第 2 次渲染落入 2 个类别（1 次和 11 次），`1581` 以 `dot` 输出落入 2 个类别（8 次和 4 次）；移植版与 `plain` 的 1 次类别逐字节相同，与 `dot` 的 4 次类别相差在 5e-13 以内。把这三处比较改为基于 `ND_id` 后重新构建的原生版本，8 次中 8 次重复，并且在 `plain` 上与移植版逐字节相同。一项仅属于移植版的选择：原生的 `attach_attrs` 以 `undoClusterEdges` 结束（`lib/common/output.c:403-404`）。移植版的 `json` 和 `json0` 写出器像 C 一样在写出前撤销代理；其 `dot` 和 `xdot` 写出器读取 `__0:` 代理，因此对它们而言，撤销发生在下一次布局，而不是渲染时。
 - **图的 `_draw_` 或 `_background` 中的 `T` 操作。** 原生发生段错误（退出码 139）：在 neato `-n` 之外 `op->span` 为 NULL（`xdotBB`，`lib/neatogen/neatoinit.c:560`）。移植版不为它绘制文本。
 - **子图上的 neato。** 原生在对所测试的那一个图的两个子图（普通子图和簇）进行布局时，都以 139 退出。移植版返回输出。
+- **不含数字的 `sep` 或 `esep`。** 对于空值、空白或单独的 `+`，`sscanf` 返回 EOF，而 `parseFactor`（`lib/neatogen/adjust.c:1019`）把它当作成功：原生程序带着两个未初始化的数继续执行。移植版不从该属性读取边距，因此采用默认边距。
 
 ### 第 11 部分的结果
 

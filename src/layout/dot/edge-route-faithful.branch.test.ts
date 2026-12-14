@@ -7,8 +7,8 @@
  * does for a NORMAL node. A neighbour in that same cluster then does not
  * interfere, so `maximal_bbox` does not clamp the box to the cluster.
  *
- * Hand-built: in the corpus only 2765 and 2765_1 reach the branch, on a node
- * whose neighbours are in no real cluster.
+ * Hand-built: until graphviz!5212 (issue #378) only 2765 and 2765_1 of the
+ * corpus reached the branch, on a node whose neighbours are in no real cluster.
  *
  * @see lib/dotgen/dotsplines.c:cl_bound, maximal_bbox
  */

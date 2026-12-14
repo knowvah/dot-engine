@@ -1,0 +1,14 @@
+digraph G {
+	graph [bb="0,0,54,124.8"];
+	node [label=q];
+	edge [<label>=<e>];
+	a	[height=0.5,
+		label=<x>,
+		pos="27,106.8",
+		width=0.75];
+	b	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	a -> b	[lp="30.107,62.4",
+		pos="e,27,36.41 27,88.651 27,76.958 27,61.192 27,47.618"];
+}

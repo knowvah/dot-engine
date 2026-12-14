@@ -21,9 +21,14 @@ import {
   smAdd, smCopy, smMultiplyDense,
   MATRIX_TYPE_REAL, FORMAT_COORD,
 } from '../sfdp/sparse-matrix.js';
-import { smSolve } from '../sfdp/sparse-solve.js';
+import { ALL_FUSED } from '../../common/square-sum.js';
+import { smSolve, vectorProduct } from '../sfdp/sparse-solve.js';
 import { distance, averageEdgeLength } from '../sfdp/spring-electrical.js';
 import { cdrand } from '../../common/crand.js';
+import { fma } from '../../common/fma.js';
+import { fmax, fmin } from '../../common/libm-fminmax.js';
+import { libmHypot } from '../../common/libm-hypot.js';
+import { squareDistance } from '../../common/square-sum.js';
 import { delaunayTri } from './delaunay.js';
 import {
   rbTreeCreate, rbTreeInsert, rbExactQuery, treePredecessor, rbDelete,
@@ -181,7 +186,7 @@ function idealDistanceAvoidOverlap(
       const wx = width[i * dim]! + width[jj * dim]!;
       const wy = width[i * dim + 1]! + width[jj * dim + 1]!;
       if (dx < MACHINEACC * wx && dy < MACHINEACC * wy) {
-        idealDistance[j] = Math.hypot(wx, wy);
+        idealDistance[j] = libmHypot(wx, wy);
         tmax = 2;
       } else {
         let t;
@@ -190,14 +195,14 @@ function idealDistanceAvoidOverlap(
         } else if (dy < MACHINEACC * wy) {
           t = wx / dx;
         } else {
-          t = Math.min(wx / dx, wy / dy);
+          t = fmin(wx / dx, wy / dy);
         }
         // no point in things like t = 1.00000001 as this slows down convergence
-        if (t > 1) t = Math.max(t, 1.001);
-        tmax = Math.max(tmax, t);
-        tmin = Math.min(tmin, t);
-        t = Math.min(expandmax, t);
-        t = Math.max(expandmin, t);
+        if (t > 1) t = fmax(t, 1.001);
+        tmax = fmax(tmax, t);
+        tmin = fmin(tmin, t);
+        t = fmin(expandmax, t);
+        t = fmax(expandmin, t);
         if (t > 1) {
           idealDistance[j] = t * dist;
         } else {
@@ -244,6 +249,7 @@ function overlapScaling(
     }
     scaleCoord(dim, m, x, scaleSto);
     let overlap;
+    // Code review: no iteration cap, as in C; see adjust-info.ts:sAdjust.
     do {
       scaleSto *= 2;
       scaleCoord(dim, m, x, 2);
@@ -313,7 +319,7 @@ function overlapSmootherNew(
 
   // no overlap at all!
   if (tmax < 1 && shrink) {
-    const scaleSta = Math.min(1, tmax * 1.0001);
+    const scaleSta = fmin(1, tmax * 1.0001);
     const scaleSto = 1;
     overlapScaling(dim, m, x, width, scaleSta, scaleSto, 0.0001, 15);
     return { sm, maxOverlap: 1, minOverlap: tmin };
@@ -355,20 +361,9 @@ function overlapSmootherNew(
 function totalDistance(m: number, dim: number, x: number[], y: number[]): number {
   let total = 0;
   for (let i = 0; i < m; i++) {
-    let dist = 0;
-    for (let j = 0; j < dim; j++) {
-      dist += (y[i * dim + j]! - x[i * dim + j]!) * (y[i * dim + j]! - x[i * dim + j]!);
-    }
-    total += Math.sqrt(dist);
+    total += Math.sqrt(squareDistance(y, i * dim, x, i * dim, dim));
   }
   return total;
-}
-
-/** @see lib/sparse/general.c:vector_product */
-function vectorProduct(n: number, x: number[], y: number[]): number {
-  let t = 0;
-  for (let i = 0; i < n; i++) t += x[i]! * y[i]!;
-  return t;
 }
 
 /**
@@ -415,7 +410,8 @@ function stressMajorizationSmooth(
             const dij = d[j]! / Lw.a![j]!; // the ideal distance
             // perturb so points do not sit at the same place
             for (let k = 0; k < dim; k++) {
-              x[jd[j]! * dim + k]! += 0.0001 * (cdrand() + 0.0001) * dij;
+              const at = jd[j]! * dim + k;
+              x[at] = fma(0.0001 * (cdrand() + 0.0001), dij, x[at]!);
             }
             dist = distance(x, dim, i, jd[j]!);
           }
@@ -439,7 +435,7 @@ function stressMajorizationSmooth(
 
     smSolve(Lw, dim, x, y, sm.tolCg, sm.maxitCg);
 
-    diff = totalDistance(m, dim, x, y) / Math.sqrt(vectorProduct(m * dim, x, x));
+    diff = totalDistance(m, dim, x, y) / Math.sqrt(vectorProduct(m * dim, x, x, ALL_FUSED));
 
     for (let i = 0; i < m * dim; i++) x[i] = y[i]!;
   }
@@ -453,7 +449,7 @@ function stressMajorizationSmooth(
 /** Uniform scale so the average edge length = avgLabelSize. @see overlap.c:scale_to_edge_length */
 function scaleToEdgeLength(dim: number, A: SpMatrix, x: number[], avgLabelSize: number): void {
   let dist = averageEdgeLength(A, dim, x);
-  dist = avgLabelSize / Math.max(dist, MACHINEACC);
+  dist = avgLabelSize / fmax(dist, MACHINEACC);
   for (let i = 0; i < dim * A.m; i++) x[i]! *= dist;
 }
 

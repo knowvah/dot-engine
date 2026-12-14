@@ -1,0 +1,15 @@
+digraph {
+	graph [bar=1,
+		bb="0,0,54,36",
+		foo=3
+	];
+	node [label="\N"];
+	subgraph s {
+		graph [bar="",
+			foo=4
+		];
+		a	[height=0.5,
+			pos="27,18",
+			width=0.75];
+	}
+}

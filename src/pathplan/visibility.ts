@@ -2,23 +2,38 @@
 /** @see lib/pathplan/visibility.c */
 
 import type { Point, VConfig } from './types.js';
+import { fma } from '../common/fma.js';
+import { dist2 } from '../common/spline-midpoint.js';
 
 export const POLYID_NONE = -1111;
 export const POLYID_UNKNOWN = -2222;
 
+/** @see lib/pathplan/visibility.c:wind */
+const WIND_TOLERANCE = 0.0001;
+/** Twice the unit roundoff: more than the plain and the fused area can differ by. */
+const WIND_SLACK = 2 ** -52;
+
 class VisHelper {
-  static wind(a: Point, b: Point, c: Point): number {
-    const w = (a.y - b.y) * (c.x - b.x) - (c.y - b.y) * (a.x - b.x);
-    return w > 0.0001 ? 1 : (w < -0.0001 ? -1 : 0);
+  /** The signed area, its first product fused as clang contracts the statement. */
+  static area2(a: Point, b: Point, c: Point): number {
+    return fma(a.y - b.y, c.x - b.x, -((c.y - b.y) * (a.x - b.x)));
   }
 
-  static dist2(a: Point, b: Point): number {
-    const dx = a.x - b.x, dy = a.y - b.y;
-    return dx * dx + dy * dy;
+  /**
+   * The plain value decides unless it is within its own rounding slack of the
+   * tolerance, where only the fused one gives C's answer.
+   */
+  static wind(a: Point, b: Point, c: Point): number {
+    const p = (a.y - b.y) * (c.x - b.x);
+    const q = (c.y - b.y) * (a.x - b.x);
+    let w = p - q;
+    const slack = WIND_SLACK * (Math.abs(p) + Math.abs(q) + WIND_TOLERANCE);
+    if (Math.abs(Math.abs(w) - WIND_TOLERANCE) <= slack) w = VisHelper.area2(a, b, c);
+    return w > WIND_TOLERANCE ? 1 : (w < -WIND_TOLERANCE ? -1 : 0);
   }
 
   static dist(a: Point, b: Point): number {
-    return Math.sqrt(VisHelper.dist2(a, b));
+    return Math.sqrt(dist2(a, b));
   }
 
   static inBetween(a: Point, b: Point, c: Point): boolean {
@@ -125,6 +140,11 @@ function inPolyHelper(ps: Point[], q: Point): boolean {
     if (VisHelper.wind(ps[i1], ps[i], q) === 1) return false;
   }
   return true;
+}
+
+/** @see lib/pathplan/visibility.c:area2 */
+export function area2(a: Point, b: Point, c: Point): number {
+  return VisHelper.area2(a, b, c);
 }
 
 export function wind(a: Point, b: Point, c: Point): number {

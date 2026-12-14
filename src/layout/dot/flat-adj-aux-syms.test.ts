@@ -146,9 +146,12 @@ describe('make_flat_adj_edges aux graph: symbols setState nulls', () => {
   it('the main graph still makes and places every label', () => {
     const out = render(parse(b1(
       'a [xlabel=nx];', 'xlabel=xl headlabel=HL taillabel=TL')), 'dot');
-    for (const attr of ['xlp=', 'head_lp=', 'tail_lp=', 'lp=']) expect(out).toContain(attr);
-    // One xlp for the node, one for the edge.
-    expect(out.match(/\bxlp=/g)).toHaveLength(2);
+    // The label positions native 16.1.2 carried prints on this input (-Tdot),
+    // in output order: the node's xlp, then the edge's head, tail, x and main.
+    expect(out.match(/\b(?:xlp|head_lp|tail_lp|lp)="[^"]*"/g)).toEqual([
+      'xlp="7,75.868"', 'head_lp="121.67,77.188"', 'tail_lp="32.448,77.188"',
+      'xlp="80.333,107.19"', 'lp="86,57.868"',
+    ]);
   });
 });
 
@@ -199,9 +202,6 @@ const FIXTURE = JSON.parse(readFileSync(
   new URL('./__fixtures__/flat-adj-aux-syms.native-16.1.json', import.meta.url), 'utf8',
 )) as { cases: NativeCase[] };
 
-/** Native warns "1 out of 2 exterior labels positioned."; the port has no such warning (#174). */
-const STDERR_ISSUE_174: ReadonlySet<string> = new Set(['E_xlabel-def-noforce-B4']);
-
 describe('issue-131 probe matrix renders as native', () => {
   it('holds every symbol setState nulls', () => {
     expect([...new Set(FIXTURE.cases.map((c) => c.sym))].sort()).toEqual([
@@ -219,7 +219,7 @@ describe('issue-131 probe matrix renders as native', () => {
       expect(renderWithStderr(src, 'xdot').out).toBe(xdot);
     });
 
-  it.each(FIXTURE.cases.filter((c) => !STDERR_ISSUE_174.has(c.name)))(
+  it.each(FIXTURE.cases)(
     '$name: stderr equals native', ({ src, stderr }) => {
       expect(renderWithStderr(src).stderr).toEqual(stderr);
     });

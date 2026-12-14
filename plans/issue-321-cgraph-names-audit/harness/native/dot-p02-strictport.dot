@@ -1,0 +1,12 @@
+strict digraph G {
+	graph [bb="0,0,81,108"];
+	node [label="\N"];
+	a	[height=0.5,
+		pos="54,90",
+		width=0.75];
+	b	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	a:s -> b:e	[color=red,
+		pos="e,55.253,18 54,72 54,54.183 67.914,33.067 65.274,23.364"];
+}

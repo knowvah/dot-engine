@@ -1,0 +1,281 @@
+c_file	line	function	call	in_port_code	message
+lib/twopigen/twopiinit.c	84	if	agwarningf	no	specified root node \"%s\" was not found.
+lib/twopigen/twopiinit.c	85	if	agerr:AGPREV	no	Using default calculation for root node\n
+lib/twopigen/circle.c	330	if	agerrorf	yes	twopi: use of weight=0 creates disconnected component.\n
+lib/gvc/gvrender.c	206	if	agwarningf	yes	%s is not a known color.\n
+lib/gvc/gvrender.c	209	if	agerrorf	yes	error in colorxlate()\n
+lib/gvc/gvrender.c	512	if	agwarningf	yes	gvrender_set_style: unsupported style %s - ignoring\n
+lib/gvc/gvusershape.c	459	if	agwarningf	no	Parsing of \"%s\" failed\n
+lib/gvc/gvusershape.c	716	if	agwarningf	no	Failed to seek \"%s\" file handle\n
+lib/gvc/gvusershape.c	721	if	agwarningf	yes	Filename \"%s\" is unsafe\n
+lib/gvc/gvusershape.c	726	if	agwarningf	yes	%s while opening %s\n
+lib/gvc/gvusershape.c	775	if	agwarningf	yes	\"%s\" was not found as a file or as a shape library member\n
+lib/gvc/gvlayout.c	70	if	agerrorf	yes	Layout type: \"%s\" not recognized. Use one of:%s\n
+lib/gvc/gvconfig.c	187	if	agerrorf	no	config error: %s %s not found\n
+lib/gvc/gvconfig.c	196	if	agerrorf	no	config error: %s %s %s\n
+lib/gvc/gvconfig.c	294	if	agerrorf	no	failed to get handle for executable.\n
+lib/gvc/gvconfig.c	301	if	agerrorf	no	failed to get path for executable.\n
+lib/gvc/gvconfig.c	306	if	agerrorf	no	no slash in path %s.\n
+lib/gvc/gvconfig.c	474	if	agerrorf	no	failed to open %s for write.\n
+lib/gvc/gvconfig.c	587	if	agerrorf	no	failed to open %s for read.\n
+lib/gvc/gvconfig.c	590	if	agerrorf	no	%s is zero sized.\n
+lib/gvc/gvconfig.c	595	if	agerrorf	no	%s read error.\n
+lib/gvc/gvplugin.c	176	if	agerrorf	no	failed to init libltdl\n
+lib/gvc/gvplugin.c	184	if	agwarningf	no	Could not load \"%s\" - %s\nIt was found, so perhaps one of its dependents was not.  Try ldd.
+lib/gvc/gvplugin.c	187	if	agwarningf	no	Could not load \"%s\" - %s\n
+lib/gvc/gvplugin.c	202	if	agerrorf	no	invalid plugin path \"%s\"\n
+lib/gvc/gvplugin.c	225	if	agerrorf	no	failed to resolve %s in %s\n
+lib/gvc/gvplugin.c	234	if	agerrorf	no	dynamic loading not available\n
+lib/gvc/gvplugin.c	439	if	agerrorf	no	unrecognized api name \"%s\"\n
+lib/gvc/gvdevice.c	411	if	agerrorf	no	gvprintf: %s\n
+lib/gvc/gvloadimage.c	58	gvloadimage	agwarningf	yes	No loadimage plugin for \"%s\"\n
+lib/gvc/gvc.c	59	if	agerrorf	yes	Layout type: \"%s\" not recognized. Use one of:%s\n
+lib/gvc/gvc.c	93	if	agerrorf	yes	Format: \"%s\" not recognized. Use one of:%s\n
+lib/gvc/gvc.c	100	if	agerrorf	no	Layout was not done\n
+lib/gvc/gvc.c	123	if	agerrorf	yes	Format: \"%s\" not recognized. Use one of:%s\n
+lib/gvc/gvc.c	130	if	agerrorf	no	Layout was not done\n
+lib/gvc/gvc.c	152	if	agerrorf	yes	Format: \"%s\" not recognized. Use one of:%s\n
+lib/gvc/gvc.c	159	if	agerrorf	no	Layout was not done\n
+lib/gvc/gvc.c	184	if	agerrorf	yes	Format: \"%s\" not recognized. Use one of:%s\n
+lib/gvc/gvc.c	191	if	agerrorf	no	Layout was not done\n
+lib/gvc/gvc.c	199	if	agerrorf	no	failure malloc'ing for result string
+lib/label/rectangle.c	73	if	agerrorf	yes	label: area too large for rtree\n
+lib/cgraph/apply.c	80	switch	agerrorf	no	agapply: unknown object type %d\n
+lib/cgraph/attr.c	71	if	agerrorf	no	agdictof: unknown kind %d\n
+lib/cgraph/attr.c	268	if	agwarningf	no	layout attribute is invalid except on the root graph\n
+lib/cgraph/rec.c	60	if	agerrorf	no	move to front lock inconsistency
+lib/cgraph/obj.c	25	if	agerrorf	no	agdelete on wrong graph
+lib/cgraph/obj.c	38	switch	agerrorf	no	agdelete on bad object
+lib/cgraph/obj.c	182	switch	agerrorf	no	agroot of a bad object
+lib/cgraph/obj.c	198	switch	agerrorf	no	agraphof a bad object
+lib/neatogen/stress.c	838	if	agwarningf	yes	graph is disconnected. Hence, the circuit model\n
+lib/neatogen/stress.c	840	if	agerr:AGPREV	yes	is undefined. Reverting to the shortest path model.\n
+lib/neatogen/sgd.c	142	if	agwarningf	yes	circuit model not yet supported in Gmode=sgd, reverting to shortpath model\n
+lib/neatogen/sgd.c	147	if	agwarningf	yes	mds model not yet supported in Gmode=sgd, reverting to shortpath model\n
+lib/neatogen/poly.c	189	if	agerrorf	yes	makeAddPoly: unknown shape type %s\n
+lib/neatogen/poly.c	258	if	agerrorf	yes	makePoly: unknown shape type %s\n
+lib/neatogen/legal.c	300	if	agerrorf	no	trying to delete a non-line\n
+lib/neatogen/multispline.c	703	if	agwarningf	yes	Could not create control points for multiple spline for edge (%s,%s)\n
+lib/neatogen/multispline.c	723	if	agwarningf	yes	Could not create control points for multiple spline for edge (%s,%s)\n
+lib/neatogen/multispline.c	740	if	agwarningf	yes	Could not create control points for multiple spline for edge (%s,%s)\n
+lib/neatogen/multispline.c	759	if	agwarningf	yes	Could not create control points for multiple spline for edge (%s,%s)\n
+lib/neatogen/multispline.c	778	if	agwarningf	yes	Could not create control points for multiple spline for edge (%s,%s)\n
+lib/neatogen/stuff.c	109	if	agwarningf	yes	bad edge len \"%s\"
+lib/neatogen/stuff.c	187	if	agerr:AGPREV	yes	 in %s - setting to %.02f\n
+lib/neatogen/stuff.c	331	if	agwarningf	yes	start=0 not supported with mode=self - ignored\n
+lib/neatogen/stuff.c	430	if	agwarningf	yes	Max. iterations (%d) reached on graph %s\n
+lib/neatogen/conjgrad.c	65	if	agerrorf	yes	conjugate_gradient: unexpected length 0 vector\n
+lib/neatogen/conjgrad.c	140	if	agerrorf	yes	conjugate_gradient: unexpected length 0 vector\n
+lib/neatogen/conjgrad.c	216	if	agerrorf	yes	conjugate_gradient: unexpected length 0 vector\n
+lib/neatogen/overlap.c	606	if	agerrorf	no	remove_overlap: Graphviz not built with triangulation library\n
+lib/neatogen/adjust.c	828	if	agwarningf	no	Overlap value \"%s\" unsupported - ignored\n
+lib/neatogen/adjust.c	843	if	agwarningf	yes	Unrecognized overlap value \"%s\" - using false\n
+lib/neatogen/adjust.c	952	switch	agwarningf	yes	Unhandled adjust option %s\n
+lib/neatogen/neatoinit.c	122	if	agerrorf	no	node %s, position %s, expected two doubles\n
+lib/neatogen/neatoinit.c	298	if	agwarningf	no	pos attribute for edge (%s,%s) doesn't have 3n+1 points\n
+lib/neatogen/neatoinit.c	307	if	agwarningf	no	syntax error in pos attribute for edge (%s,%s)\n
+lib/neatogen/neatoinit.c	529	if	agerrorf	no	node %s in graph %s has no position\n
+lib/neatogen/neatoinit.c	620	if	agwarningf	yes	edges in graph %s have no len attribute. Hence, the mds model\n
+lib/neatogen/neatoinit.c	622	if	agerr:AGPREV	yes	is inappropriate. Reverting to the shortest path model.\n
+lib/neatogen/neatoinit.c	626	if	agwarningf	yes	Unknown value %s for attribute \"model\" in graph %s - ignored\n
+lib/neatogen/neatoinit.c	654	if	agwarningf	yes	Illegal value %s for attribute \"mode\" in graph %s - ignored\n
+lib/neatogen/neatoinit.c	963	if	agwarningf	yes	%s attribute value must be 1 or 2 - ignoring\n
+lib/neatogen/neatoinit.c	986	if	agwarningf	yes	node positions are ignored unless start=random\n
+lib/neatogen/neatoinit.c	1189	if	agerr:AGPREV	yes	layout aborted\n
+lib/neatogen/neatoinit.c	1247	if	agwarningf	yes	graph %s is disconnected. Hence, the circuit model\n
+lib/neatogen/neatoinit.c	1250	if	agerr:AGPREV	yes	is undefined. Reverting to the shortest path model.\n
+lib/neatogen/neatoinit.c	1252	if	agerr:AGPREV	yes	Alternatively, consider running neato using -Gpack=true or decomposing\n
+lib/neatogen/neatoinit.c	1254	if	agerr:AGPREV	yes	the graph into connected components.\n
+lib/neatogen/neatoinit.c	1357	if	agerr:AGPREV	no	as required by the -n flag\n
+lib/neatogen/constrained_majorization.c	182	if	agwarningf	yes	graph is disconnected. Hence, the circuit model\n
+lib/neatogen/constrained_majorization.c	184	if	agerr:AGPREV	yes	is undefined. Reverting to the shortest path model.\n
+lib/neatogen/delaunay.c	525	get_triangles	agerrorf	no	get_triangles: %s\n
+lib/neatogen/delaunay.c	533	delaunay_triangulation	agerrorf	no	delaunay_triangulation: %s\n
+lib/neatogen/delaunay.c	543	delaunay_tri	agerrorf	no	delaunay_tri: %s\n
+lib/neatogen/delaunay.c	555	mkSurface	agerrorf	no	mkSurface: %s\n
+lib/neatogen/delaunay.c	563	freeSurface	agerrorf	no	freeSurface: %s\n
+lib/neatogen/neatosplines.c	561	if	agerrorf	yes	makeSpline: failed to make spline edge (%s,%s)\n
+lib/neatogen/neatosplines.c	622	if	agwarningf	no	the bounding boxes of some nodes touch - falling back to straight line edges\n
+lib/neatogen/neatosplines.c	624	if	agwarningf	no	some nodes with margin (%.02f,%.02f) touch - falling back to straight line edges\n
+lib/neatogen/neatosplines.c	658	if	agwarningf	no	edge %s -> %s : set more than one spline. First used, other dropped.\n
+lib/neatogen/neatosplines.c	808	if	agwarningf	no	Orthogonal edges not yet supported\n
+lib/neatogen/constrained_majorization_ipsep.c	137	if	agwarningf	yes	graph is disconnected. Hence, the circuit model\n
+lib/neatogen/constrained_majorization_ipsep.c	139	if	agerr:AGPREV	yes	is undefined. Reverting to the shortest path model.\n
+lib/common/htmllex.c	45	error_context	agerr:AGPREV	?	... %.*s%.*s ...\n
+lib/common/htmllex.c	57	htmlerror	agerrorf	no	%s in line % \n
+lib/common/htmllex.c	68	lexerror	agerrorf	yes	Unknown HTML element <%s> on line % \n
+lib/common/htmllex.c	112	switch	agwarningf	yes	Unrecognized character '%c' (%d) in sides attribute\n
+lib/common/htmllex.c	152	if	agwarningf	yes	Illegal value %.*s for STYLE - ignored\n
+lib/common/htmllex.c	182	if	agwarningf	yes	Improper %s value %s - ignored
+lib/common/htmllex.c	185	if	agwarningf	yes	%s value %s > %d - too large - ignored
+lib/common/htmllex.c	188	if	agwarningf	yes	%s value %s < %d - too small - ignored
+lib/common/htmllex.c	249	if	agwarningf	no	Unknown value %s for COLUMNS - ignored\n
+lib/common/htmllex.c	260	if	agwarningf	no	Unknown value %s for ROWS - ignored\n
+lib/common/htmllex.c	272	if	agwarningf	no	Illegal value %s for FIXEDSIZE - ignored\n
+lib/common/htmllex.c	285	if	agwarningf	no	Illegal value %s for VALIGN - ignored\n
+lib/common/htmllex.c	298	if	agwarningf	no	Illegal value %s for ALIGN - ignored\n
+lib/common/htmllex.c	315	cell_halignfn	agwarningf	no	Illegal value %s for ALIGN in TD - ignored\n
+lib/common/htmllex.c	328	balignfn	agwarningf	no	Illegal value %s for BALIGN in TD - ignored\n
+lib/common/htmllex.c	358	if	agwarningf	no	ROWSPAN value cannot be 0 - ignored\n
+lib/common/htmllex.c	373	if	agwarningf	no	COLSPAN value cannot be 0 - ignored\n
+lib/common/htmllex.c	420	alignfn	agwarningf	no	Illegal value %s for ALIGN - ignored\n
+lib/common/htmllex.c	546	while	agwarningf	yes	Illegal attribute %s in %s - ignored\n
+lib/common/htmllex.c	768	if	agwarningf	no	Not built with libexpat. Table formatting is not available.\n
+lib/common/htmllex.c	819	if	agwarningf	yes	Unclosed comment\n
+lib/common/htmllex.c	841	if	agwarningf	yes	Label closed before end of HTML element\n
+lib/common/htmllex.c	1100	if	agerrorf	no	%s in line % \n
+lib/common/args.c	53	if	agerrorf	no	Invalid parameter \"%s\" for -n flag\n
+lib/common/args.c	129	if	agerrorf	no	bad value in flag -L%s - ignored\n
+lib/common/args.c	145	if	agerrorf	no	bad value in flag -L%s - ignored\n
+lib/common/args.c	187	if	agwarningf	no	unknown flag -L%s - ignored\n
+lib/common/emit.c	86	if	agwarningf	yes	Could not parse \"_background\" attribute in graph %s\n
+lib/common/emit.c	88	if	agerr:AGPREV	?	  \"%s\"\n
+lib/common/emit.c	465	if	agwarningf	yes	Total size > 1 in \"%s\" color spec 
+lib/common/emit.c	479	if	agerrorf	yes	Illegal value in \"%s\" color attribute; float expected after ';'\n
+lib/common/emit.c	1010	if	agwarningf	yes	The layerselect attribute \"%s\" does not match any layer specifed by the layers attribute - ignored
+lib/common/emit.c	1037	if	agwarningf	no	The character \'%c\' appears in both the layersep and layerlistsep attributes - layerlistsep ignored
+lib/common/emit.c	1115	if	agwarningf	yes	layers not supported in %s output\n
+lib/common/emit.c	1122	if	agwarningf	yes	layers not supported in %s output\n
+lib/common/emit.c	1238	if	agwarningf	no	pagedir=%s ignored\n
+lib/common/emit.c	1423	if	agwarningf	yes	gradient pen colors not yet supported.\n
+lib/common/emit.c	1437	if	agwarningf	yes	Images unsupported in \"background\" attribute\n
+lib/common/emit.c	1950	if	agerr:AGPREV	yes	in edge %s%s%s\n ->  -- 
+lib/common/emit.c	3845	if	agerr:AGPREV	yes	in cluster %s\n
+lib/common/emit.c	3966	if	agerrorf	yes	nesting not allowed in style: %s\n
+lib/common/emit.c	3975	if	agerrorf	yes	unmatched ')' in style: %s\n
+lib/common/emit.c	3985	if	agwarningf	yes	truncating style '%s'\n
+lib/common/emit.c	3998	if	agerrorf	yes	unmatched '(' in style: %s\n
+lib/common/emit.c	4131	if	agerrorf	no	Layout was not done.  Missing layout plugins? \n
+lib/common/emit.c	4154	if	agerrorf	no	layout was not done\n
+lib/common/emit.c	4162	if	agerrorf	no	renderer for %s is unavailable\n
+lib/common/emit.c	4268	if	agwarningf	yes	More than 2 colors specified for a gradient - ignoring remaining\n
+lib/common/shapes.c	365	unrecognized	agwarningf	no	node %s, port %s unrecognized\n
+lib/common/shapes.c	2031	if	agwarningf	yes	No or improper shapefile=\"%s\" for node \"%s\"\n<nil>
+lib/common/shapes.c	2044	if	agwarningf	yes	No or improper image=\"%s\" for node \"%s\"\n
+lib/common/shapes.c	2117	if	agwarningf	no	node '%s', graph '%s' size too small for label\n
+lib/common/shapes.c	2894	if	agwarningf	no	node %s, port %s, unrecognized compass point '%s' - ignored\n
+lib/common/shapes.c	3030	if	agerr:AGPREV	yes	in node %s\n
+lib/common/shapes.c	3041	if	agerr:AGPREV	yes	in node %s\n
+lib/common/shapes.c	3682	if	agerrorf	no	bad label format %s\n
+lib/common/shapes.c	3693	if	agwarningf	no	node '%s' size may be too small\n
+lib/common/shapes.c	3747	if	agwarningf	no	node %s, port %s, unrecognized compass point '%s' - ignored\n
+lib/common/shapes.c	3961	if	agwarningf	yes	using %s for unknown shape %s\n
+lib/common/postproc.c	102	if	agerrorf	?	lost %s %s edge\n
+lib/common/postproc.c	478	if	agwarningf	no	no position for edge with label %s\n
+lib/common/postproc.c	491	if	agwarningf	no	no position for edge with tail label %s\n
+lib/common/postproc.c	504	if	agwarningf	no	no position for edge with head label %s\n
+lib/common/postproc.c	517	if	agwarningf	no	no position for edge with xlabel %s\n
+lib/common/postproc.c	556	if	agwarningf	yes	% out of % exterior labels positioned.\n
+lib/common/labels.c	151	switch	agerr:AGPREV	yes	in label of graph %s\n
+lib/common/labels.c	154	switch	agerr:AGPREV	yes	in label of node %s\n
+lib/common/labels.c	157	switch	agerr:AGPREV	yes	in label of edge %s %s %s\n->--
+lib/common/input.c	419	if	agerrorf	no	%s: option -%c unrecognized\n\n
+lib/common/input.c	529	while	agerrorf	no	%s: can't open %s: %s\n
+lib/common/input.c	571	findCharset	agwarningf	yes	Unsupported charset \"%s\" - assuming utf-8\n
+lib/common/input.c	822	switch	agerrorf	no	Unsupported charset value %d\n
+lib/common/htmltable.c	1053	if	agerrorf	yes	No or improper image file=\"%s\"\n
+lib/common/htmltable.c	1104	if	agwarningf	yes	cell size too small for content\n
+lib/common/htmltable.c	1110	if	agwarningf	yes	fixed cell size with unspecified width or height\n
+lib/common/htmltable.c	1637	if	agwarningf	yes	table size too small for content\n
+lib/common/htmltable.c	1643	if	agwarningf	yes	fixed table size with unspecified width or height\n
+lib/common/utils.c	255	if	agwarningf	no	file loading is disabled because the environment contains SERVER_NAME=\"%s\"\n
+lib/common/utils.c	807	if	agwarningf	no	cluster cycle %s -- %s not supported\n
+lib/common/utils.c	820	if	agwarningf	no	tail cluster %s inside head cluster %s\n
+lib/common/utils.c	825	if	agwarningf	no	head cluster %s inside tail cluster %s\n
+lib/common/utils.c	835	if	agwarningf	no	tail node %s inside head cluster %s\n
+lib/common/utils.c	845	if	agwarningf	no	head node %s inside tail cluster %s\n
+lib/common/utils.c	1156	if	agwarningf	yes	UTF8 codes > 4 bytes are not currently supported (graph %s) - treated as Latin-1. Perhaps \"-Gcharse
+lib/common/utils.c	1187	if	agwarningf	yes	Invalid %d-byte UTF8 found in input of graph %s - treated as Latin-1. Perhaps \"-Gcharset=latin1\" i
+lib/common/utils.c	1342	if	agwarningf	yes	Unknown \"splines\" value: \"%s\" - ignored\n
+lib/common/utils.c	1503	if	agwarningf	yes	Two clusters named %s - the second will be ignored\n
+lib/common/routespl.c	165	if	agerrorf	no	cannot allocate ps\n
+lib/common/routespl.c	275	if	agerrorf	yes	in routesplines, cannot find NORMAL edge\n
+lib/common/routespl.c	338	if	agerrorf	yes	in routesplines, illegal values of prev %d and next %d, line %d\n
+lib/common/routespl.c	372	if	agerrorf	yes	in routesplines, illegal values of prev %d and next %d, line %d\n
+lib/common/routespl.c	389	if	agerrorf	yes	in routesplines, edge is a loop at %s\n
+lib/common/routespl.c	415	if	agerrorf	yes	in routesplines, Pshortestpath failed\n
+lib/common/routespl.c	446	if	agerrorf	yes	in routesplines, Proutespline failed\n
+lib/common/routespl.c	460	if	agerrorf	no	cannot allocate ps\n
+lib/common/routespl.c	540	if	agwarningf	yes	Unable to reclaim box space in spline routing for edge \"%s\" -> \"%s\". Something is probably serio
+lib/common/routespl.c	614	if	agerrorf	yes	in checkpath, all bounding boxes are below threshold\n
+lib/common/routespl.c	621	if	agerrorf	yes	in checkpath, box 0 has LL coord > UR coord\n
+lib/common/routespl.c	628	if	agerrorf	yes	in checkpath, box % has LL coord > UR coord\n
+lib/common/arrows.c	206	if	agwarningf	no	Arrow type \"%s\" unknown - ignoring\n
+lib/common/textspan_lut.c	781	if	agwarningf	?	%s
+lib/common/textspan_lut.c	810	if	agwarningf	yes	Warning: no value for width of non-ASCII character %u. Falling back to width of space character\n
+lib/common/textspan_lut.c	822	if	agwarningf	yes	Warning: no value for width of ASCII character %u. Falling back to 0\n
+lib/common/psusershape.c	54	if	agwarningf	no	couldn't open epsf file %s\n
+lib/common/psusershape.c	86	if	agwarningf	no	couldn't read from epsf file %s\n
+lib/common/psusershape.c	92	if	agwarningf	no	BoundingBox not found in epsf file %s\n
+lib/common/psusershape.c	117	if	agwarningf	no	shapefile not set or not found for epsf node %s\n
+lib/common/psusershape.c	161	if	agwarningf	no	can't find library file %s\n
+lib/common/psusershape.c	175	if	agwarningf	no	can't open library file %s\n
+lib/common/psusershape.c	271	if	agwarningf	no	UTF-8 input uses non-Latin1 characters which cannot be handled by this PostScript driver\n
+lib/common/splines.c	1312	getsplinepoints	agerrorf	no	getsplinepoints: no spline points available for edge (%s,%s)\n
+lib/common/ns.c	60	if	agerrorf	no	add_tree_edge: missing tree edge\n
+lib/common/ns.c	71	if	agerrorf	no	add_tree_edge: empty outedge list\n
+lib/common/ns.c	79	if	agerrorf	no	add_tree_edge: empty inedge list\n
+lib/common/ns.c	103	if	agerrorf	no	invalidate_path: skipped over LCA\n
+lib/common/ns.c	169	if	agerrorf	no	trouble in init_rank\n
+lib/common/ns.c	172	if	agerr:AGPREV	?	\t%s %d\n
+lib/common/ns.c	806	if	agerrorf	no	update: mismatched lca in treeupdates\n
+lib/common/ns.c	1134	if	agerrorf	yes	overflow when computing edge weight sum\n
+lib/common/ns.c	1139	if	agerrorf	yes	overflow when computing edge weight sum\n
+lib/osage/osageinit.c	104	if	agwarningf	no	Graph %s has array packing with user values but no \"sortv\" attributes are defined.
+lib/sparse/DotIO.c	157	if	agerrorf	no	Node \"%s\" pos has %d < 2 values
+lib/sparse/DotIO.c	163	if	agerrorf	no	Node \"%s\" lacks position info
+lib/sparse/DotIO.c	171	if	agerrorf	no	Error: graph %s has missing \"pos\" information
+lib/fdpgen/layout.c	325	if	agwarningf	no	graph %s, coord %s, expected four doubles\n
+lib/fdpgen/layout.c	418	if	agerrorf	no	node \"%s\" is contained in two non-comparable clusters \"%s\" and \"%s\"\n
+lib/fdpgen/layout.c	1021	if	agwarningf	yes	splines and cluster edges not supported - using line segments\n
+lib/fdpgen/clusteredges.c	230	if	agwarningf	no	compoundEdges: could not construct obstacles - falling back to straight line edges\n
+lib/fdpgen/clusteredges.c	240	if	agwarningf	no	compoundEdges: nodes touch - falling back to straight line edges\n
+lib/fdpgen/clusteredges.c	242	if	agerr:AGPREV	no	pack value %d is smaller than esep (%.03f,%.03f)\n
+lib/fdpgen/clusteredges.c	244	if	agerr:AGPREV	no	sep value (%.03f,%.03f) is smaller than esep (%.03f,%.03f)\n
+lib/fdpgen/tlayout.c	171	if	agwarningf	no	fdp does not support start=self - ignoring\n
+lib/dotgen/conc.c	160	if	agerrorf	yes	rebuild_vlists: lead is null for rank %d\n
+lib/dotgen/conc.c	164	if	agerrorf	yes	rebuild_vlists: rank lead %s not in order %d of rank %d\n
+lib/dotgen/conc.c	188	if	agwarningf	yes	degenerate concentrated rank %s,%d\n
+lib/dotgen/conc.c	243	if	agerr:AGPREV	yes	concentrate=true may not work correctly.\n
+lib/dotgen/dotsplines.c	244	if	agwarningf	yes	edge labels with splines=curved not supported in dot - use xlabels\n
+lib/dotgen/dotsplines.c	1146	if	agwarningf	yes	flat edge between adjacent nodes one of which has a record shape - replace records with HTML-like la
+lib/dotgen/dotsplines.c	1148	if	agerr:AGPREV	?	  Edge %s %s %s\n->--
+lib/dotgen/aspect.c	33	if	agwarningf	no	the aspect attribute has been disabled due to implementation flaws - attribute ignored.\n
+lib/dotgen/fastgr.c	248	if	agwarningf	no	merge_oneway glitch\n
+lib/dotgen/compound.c	65	if	agerrorf	no	segment [(%.5g, %.5g),(%.5g,%.5g)] does not intersect box ll=(%.5g,%.5g),ur=(%.5g,%.5g)\n
+lib/dotgen/compound.c	90	if	agwarningf	no	cluster named %s not found\n
+lib/dotgen/compound.c	282	if	agwarningf	no	%s -> %s: spline size > 1 not supported\n
+lib/dotgen/compound.c	310	if	agwarningf	no	%s -> %s: head not inside head cluster %s\nlhead
+lib/dotgen/compound.c	320	if	agwarningf	no	%s -> %s: tail is inside head cluster %s\nlhead
+lib/dotgen/compound.c	368	if	agwarningf	no	%s -> %s: tail not inside tail cluster %s\nltail
+lib/dotgen/compound.c	378	if	agwarningf	no	%s -> %s: head is inside tail cluster %s\nltail
+lib/dotgen/position.c	189	if	agerrorf	yes	Edge length %f larger than maximum %d allowed.\nCheck for overwide node(s).\n
+lib/dotgen/position.c	1107	if	agerrorf	no	contain_nodes clust %s rank %d missing node\n
+lib/dotgen/cluster.c	306	if	agwarningf	yes	%s was already in a rankset, deleted from cluster %s\n
+lib/dotgen/mincross.c	343	if	agwarningf	no	removing empty cluster\n
+lib/dotgen/mincross.c	497	if	agerrorf	yes	ordering '%s' not recognized for node '%s'.\n
+lib/dotgen/mincross.c	520	if	agerrorf	yes	ordering '%s' not recognized.\n
+lib/dotgen/mincross.c	1140	if	agerrorf	no	install_in_rank, line %d: %s %s rank %d i = %d an = 0\n
+lib/dotgen/mincross.c	1160	if	agerrorf	no	install_in_rank, line %d: ND_order(%s) [%d] > GD_rank(Root)[%d].an [%d]\n
+lib/dotgen/mincross.c	1166	if	agerrorf	no	install_in_rank, line %d: rank %d not in rank range [%d,%d]\n
+lib/dotgen/mincross.c	1171	if	agerrorf	no	install_in_rank, line %d: GD_rank(g)[%d].v + ND_order(%s) [%d] > GD_rank(g)[%d].av + GD_rank(Root)[%
+lib/dotgen/mincross.c	1711	if	agerrorf	yes	overflow when calculating virtual weight of edge\n
+lib/dotgen/rank.c	637	if	agwarningf	no	%s has unrecognized rank=%srank
+lib/dotgen/rank.c	716	strong	agerrorf	no	ranking: failure to create strong constraint edge between nodes %s and %s\n
+lib/ortho/fPQ.c	68	if	agerrorf	no	Heap overflow\n
+lib/ortho/ortho.c	648	if	agerrorf	no	incomparable segments !! -- Aborting\n
+lib/ortho/ortho.c	1199	if	agwarningf	yes	Orthogonal edges do not currently handle edge labels. Try using xlabels.\n
+lib/ortho/ortho.c	1341	return	agerrorf	no	Node not adjacent to cell -- Aborting\n
+lib/sfdpgen/sfdpinit.c	207	if	agwarningf	yes	sfdp only supports start=random\n
+lib/sfdpgen/sfdpinit.c	221	if	agwarningf	yes	label_scheme = %d > 4 : ignoring\n
+plugin/ascii/gvplugin_ascii.c	66	if	agerrorf	no	failed to initialized AA-lib\n
+plugin/core/gvrender_core_json.c	317	if	agwarningf	no	Could not parse xdot \"%s\"\n
+plugin/core/gvrender_core_json.c	617	if	agwarningf	yes	Duplicate cluster name \"%s\"\n
+plugin/core/gvrender_core_dot.c	301	if	agwarningf	no	xdot version \"%s\" too long
+plugin/core/gvrender_core_pic.c	92	unsupported	agwarningf	yes	%s%s unsupported\n
+plugin/core/gvrender_core_pic.c	155	picfontname	agerrorf	no	%s%.*s is not a troff font\n
+plugin/core/gvrender_core_ps.c	297	if	agwarningf	no	font name %s is longer than 29 characters which may be rejected by some PS viewers\n
+plugin/core/gvrender_core_ps.c	305	if	agwarningf	no	font name %s contains characters that may not be accepted by some PS viewers\n
+plugin/gd/gvtextlayout_gd.c	156	if	agerrorf	?	%s\n
+plugin/gd/gvrender_gd_vrml.c	249	if	agerrorf	no	failed to open file for writing PNG node image\n
+plugin/gd/gvrender_gd_vrml.c	622	if	agwarningf	no	vrml_polygon: non-triangle arrowheads not supported - ignoring\n

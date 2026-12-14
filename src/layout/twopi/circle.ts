@@ -9,6 +9,8 @@
  */
 
 import { agerrorf } from '../../common/agerr.js';
+import { fmax } from '../../common/libm-fminmax.js';
+import { scanStrtod } from '../../xdot/strtod.js';
 import { InternalError } from '../../errors.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
@@ -262,40 +264,30 @@ export function setPositions(sg: Graph, center: Node): void {
   setChildPositions(sg, center);
 }
 
-/**
- * Parse colon-separated ranksep parts; returns last delta, next rk, running sum.
- * @see lib/twopigen/circle.c:getRankseps (parse loop)
- */
-function parseRanksepParts(
-  parts: string[], ranks: number[], maxrank: number,
-): { delx: number; rk: number; xf: number } {
-  // C initializes delx = 0.0; DEF_RANKSEP applies ONLY when the ranksep attr
-  // is ABSENT. A present-but-unparseable value ("equally") leaves delx 0 and
-  // every ring collapses to radius 0 — a load-bearing quirk (graphs/b80).
-  // @see lib/twopigen/circle.c:getRankseps
-  let xf = 0; let delx = 0; let rk = 1;
-  for (const part of parts) {
-    if (rk > maxrank) break;
-    const d = parseFloat(part.trim());
-    if (!isFinite(d) || d <= 0) break;
-    delx = Math.max(d, MIN_RANKSEP);
-    xf += delx;
-    ranks[rk++] = xf;
-  }
-  return { delx, rk, xf };
-}
+/** C's `gv_isspace`, or the `:` between two separations. */
+const RANKSEP_GAP = /[ \t\n\v\f\r:]/;
 
 /**
- * Build cumulative radius array from ranksep attribute.
+ * Build cumulative radius array from the `ranksep` attribute: a list of doubles
+ * read by `strtod`, divided by white space and colons. The last one repeats.
  * @see lib/twopigen/circle.c:getRankseps
  */
 export function getRankseps(g: Graph, maxrank: number): number[] {
   const ranks = new Array<number>(maxrank + 1).fill(0);
   const raw = g.root.attrs.get('ranksep') ?? g.attrs.get('ranksep');
-  let delx = DEF_RANKSEP; let rk = 1; let xf = 0;
-  if (raw !== undefined && raw.length > 0) {
-    const r = parseRanksepParts(raw.split(':'), ranks, maxrank);
-    delx = r.delx; rk = r.rk; xf = r.xf;
+  // C initializes delx = 0.0; DEF_RANKSEP applies ONLY when the ranksep attr
+  // is ABSENT. A present-but-unparseable value ("equally") leaves delx 0 and
+  // every ring collapses to radius 0 — a load-bearing quirk (graphs/b80).
+  let delx = raw === undefined ? DEF_RANKSEP : 0;
+  let rk = 1; let xf = 0; let p = 0;
+  while (raw !== undefined && rk <= maxrank) {
+    const d = scanStrtod(raw, p);
+    if (d === null || !(d.val > 0)) break;
+    delx = fmax(d.val, MIN_RANKSEP);
+    xf += delx;
+    ranks[rk++] = xf;
+    p = d.pos;
+    while (p < raw.length && RANKSEP_GAP.test(raw[p]!)) p++;
   }
   for (let i = rk; i <= maxrank; i++) { xf += delx; ranks[i] = xf; }
   return ranks;

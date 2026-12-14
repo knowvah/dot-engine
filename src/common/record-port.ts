@@ -13,7 +13,7 @@ import type { Node } from '../model/node.js';
 import type { Box, Port } from '../model/geom.js';
 import type { FieldT } from './types.js';
 import { makePort } from '../model/edgeInfo.js';
-import { compassPort } from './compass-port.js';
+import { compassPort, unrecognized, unrecognizedCompass } from './compass-port.js';
 import { BOTTOM, RIGHT, TOP, LEFT } from './splines-constants.js';
 
 const ALL_SIDES = BOTTOM | RIGHT | TOP | LEFT;
@@ -47,9 +47,11 @@ export function recordPort(n: Node, portname: string, compass: string): Port {
   if (f === undefined) return rv;
   const subf = mapRecPort(f, portname);
   if (subf !== null) {
-    compassPort(n, { bp: subf.b, compass: compassStr, sides: subf.sides }, rv);
-  } else {
-    compassPort(n, { bp: f.b, compass: portname, sides: ALL_SIDES }, rv);
+    if (compassPort(n, { bp: subf.b, compass: compassStr, sides: subf.sides }, rv)) {
+      unrecognizedCompass(n, portname, compassStr);
+    }
+  } else if (compassPort(n, { bp: f.b, compass: portname, sides: ALL_SIDES }, rv)) {
+    unrecognized(n, portname);
   }
   return rv;
 }

@@ -1,0 +1,149 @@
+{
+ "source": "digraph { rankdir=LR; nodesep=0.123; node [label=\"\" width=1.03 height=0.71]\ntop -> cds [style=invis]; cds [shape=cds]\ntop -> note [style=invis]; note [shape=note]\ntop -> tab [style=invis]; tab [shape=tab]\ntop -> folder [style=invis]; folder [shape=folder]\ntop -> box3d [style=invis]; box3d [shape=box3d]\ntop -> component [style=invis]; component [shape=component]\ntop -> promoter [style=invis]; promoter [shape=promoter]\ntop -> terminator [style=invis]; terminator [shape=terminator]\ntop -> utr [style=invis]; utr [shape=utr]\ntop -> insulator [style=invis]; insulator [shape=insulator]\ntop -> ribosite [style=invis]; ribosite [shape=ribosite]\ntop -> rnastab [style=invis]; rnastab [shape=rnastab]\ntop -> proteasesite [style=invis]; proteasesite [shape=proteasesite]\ntop -> proteinstab [style=invis]; proteinstab [shape=proteinstab]\ntop -> primersite [style=invis]; primersite [shape=primersite]\ntop -> restrictionsite [style=invis]; restrictionsite [shape=restrictionsite]\ntop -> fivepoverhang [style=invis]; fivepoverhang [shape=fivepoverhang]\ntop -> threepoverhang [style=invis]; threepoverhang [shape=threepoverhang]\ntop -> noverhang [style=invis]; noverhang [shape=noverhang]\ntop -> assembly [style=invis]; assembly [shape=assembly]\ntop -> signature [style=invis]; signature [shape=signature]\ntop -> rpromoter [style=invis]; rpromoter [shape=rpromoter]\ntop -> rarrow [style=invis]; rarrow [shape=rarrow]\ntop -> larrow [style=invis]; larrow [shape=larrow]\ntop -> lpromoter [style=invis]; lpromoter [shape=lpromoter]\ntop -> cylinder [style=invis]; cylinder [shape=cylinder]\ntop -> underline [style=invis]; underline [shape=underline]\ntop -> Mdiamond [style=invis]; Mdiamond [shape=Mdiamond]\ntop -> Msquare [style=invis]; Msquare [shape=Msquare]\ntop -> Mcircle [style=invis]; Mcircle [shape=Mcircle]\n}",
+ "nodes": {
+  "cds": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"172.32,-1831.64 110.16,-1831.64 110.16,-1792.52 172.32,-1792.52 184.32,-1812.08 172.32,-1831.64\"/>"
+  ],
+  "note": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"178.32,-1777.64 110.16,-1777.64 110.16,-1726.52 184.32,-1726.52 184.32,-1771.64 178.32,-1777.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"178.32,-1777.64 178.32,-1771.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"184.32,-1771.64 178.32,-1771.64\"/>"
+  ],
+  "tab": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-1717.64 122.16,-1717.64 122.16,-1721.64 110.16,-1721.64 110.16,-1666.52 184.32,-1666.52 184.32,-1717.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1717.64 122.16,-1717.64\"/>"
+  ],
+  "folder": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-1657.64 181.32,-1661.64 160.32,-1661.64 157.32,-1657.64 110.16,-1657.64 110.16,-1606.52 184.32,-1606.52 184.32,-1657.64\"/>"
+  ],
+  "box3d": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-1597.64 114.16,-1597.64 110.16,-1593.64 110.16,-1546.52 180.32,-1546.52 184.32,-1550.52 184.32,-1597.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"180.32,-1593.64 110.16,-1593.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"180.32,-1593.64 180.32,-1546.52\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"180.32,-1593.64 184.32,-1597.64\"/>"
+  ],
+  "component": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-1537.64 110.16,-1537.64 110.16,-1533.64 106.16,-1533.64 106.16,-1529.64 110.16,-1529.64 110.16,-1494.52 106.16,-1494.52 106.16,-1490.52 110.16,-1490.52 110.16,-1486.52 184.32,-1486.52 184.32,-1537.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1533.64 114.16,-1533.64 114.16,-1529.64 110.16,-1529.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1494.52 114.16,-1494.52 114.16,-1490.52 110.16,-1490.52\"/>"
+  ],
+  "promoter": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"156.51,-1470.08 128.7,-1470.08 128.7,-1452.08 134.7,-1452.08 134.7,-1464.08 156.51,-1464.08 156.51,-1461.08 168.51,-1467.08 156.51,-1473.08 156.51,-1470.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1452.08 184.32,-1452.08\"/>"
+  ],
+  "terminator": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"150.24,-1392.08 150.24,-1398.08 156.24,-1398.08 156.24,-1404.08 138.24,-1404.08 138.24,-1398.08 144.24,-1398.08 144.24,-1392.08 150.24,-1392.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1392.08 184.32,-1392.08\"/>"
+  ],
+  "utr": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"156.24,-1332.08 156.24,-1335.08 150.24,-1341.08 144.24,-1341.08 138.24,-1335.08 138.24,-1332.08 156.24,-1332.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1332.08 184.32,-1332.08\"/>"
+  ],
+  "insulator": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"153.24,-1278.08 153.24,-1266.08 141.24,-1266.08 141.24,-1278.08 153.24,-1278.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"156.24,-1281.08 156.24,-1263.08 138.24,-1263.08 138.24,-1281.08 156.24,-1281.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"156.24,-1272.08 184.32,-1272.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1272.08 138.24,-1272.08\"/>"
+  ],
+  "ribosite": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"150.24,-1218.08 150.24,-1219.58 148.74,-1221.08 150.24,-1222.58 150.24,-1224.08 148.74,-1224.08 147.24,-1222.58 145.74,-1224.08 144.24,-1224.08 144.24,-1222.58 145.74,-1221.08 144.24,-1219.58 144.24,-1218.08 145.74,-1218.08 147.24,-1219.58 148.74,-1218.08 150.24,-1218.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"147.24,-1212.08 147.24,-1213.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"147.24,-1215.08 147.24,-1216.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1212.08 184.32,-1212.08\"/>"
+  ],
+  "rnastab": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"148.74,-1158.08 150.24,-1159.58 150.24,-1162.58 148.74,-1164.08 145.74,-1164.08 144.24,-1162.58 144.24,-1159.58 145.74,-1158.08 148.74,-1158.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"147.24,-1152.08 147.24,-1153.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"147.24,-1155.08 147.24,-1156.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1152.08 184.32,-1152.08\"/>"
+  ],
+  "proteasesite": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"150.24,-1098.08 150.24,-1099.58 148.74,-1101.08 150.24,-1102.58 150.24,-1104.08 148.74,-1104.08 147.24,-1102.58 145.74,-1104.08 144.24,-1104.08 144.24,-1102.58 145.74,-1101.08 144.24,-1099.58 144.24,-1098.08 145.74,-1098.08 147.24,-1099.58 148.74,-1098.08 150.24,-1098.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"147.24,-1099.58 147.24,-1092.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1092.08 184.32,-1092.08\"/>"
+  ],
+  "proteinstab": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"148.74,-1038.08 150.24,-1039.58 150.24,-1042.58 148.74,-1044.08 145.74,-1044.08 144.24,-1042.58 144.24,-1039.58 145.74,-1038.08 148.74,-1038.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"147.24,-1038.08 147.24,-1032.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-1032.08 184.32,-1032.08\"/>"
+  ],
+  "primersite": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"159.24,-975.08 147.24,-987.08 147.24,-981.08 128.7,-981.08 128.7,-975.08 159.24,-975.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-972.08 184.32,-972.08\"/>"
+  ],
+  "restrictionsite": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"162.51,-915.08 137.97,-915.08 137.97,-921.08 131.97,-921.08 131.97,-909.08 156.51,-909.08 156.51,-903.08 162.51,-903.08 162.51,-915.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-912.08 131.97,-912.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"162.51,-912.08 184.32,-912.08\"/>"
+  ],
+  "fivepoverhang": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"110.16,-853.58 134.16,-853.58 134.16,-859.58 110.16,-859.58 110.16,-853.58\"/>",
+   "<polygon fill=\"none\" stroke=\"black\" points=\"122.16,-844.58 134.16,-844.58 134.16,-850.58 122.16,-850.58 122.16,-844.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"134.16,-852.08 184.32,-852.08\"/>"
+  ],
+  "threepoverhang": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-793.58 184.32,-799.58 160.32,-799.58 160.32,-793.58 184.32,-793.58\"/>",
+   "<polygon fill=\"none\" stroke=\"black\" points=\"172.32,-784.58 172.32,-790.58 160.32,-790.58 160.32,-784.58 172.32,-784.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-792.08 160.32,-792.08\"/>"
+  ],
+  "noverhang": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"133.74,-733.58 145.74,-733.58 145.74,-739.58 133.74,-739.58 133.74,-733.58\"/>",
+   "<polygon fill=\"none\" stroke=\"black\" points=\"133.74,-724.58 145.74,-724.58 145.74,-730.58 133.74,-730.58 133.74,-724.58\"/>",
+   "<polygon fill=\"none\" stroke=\"black\" points=\"148.74,-724.58 160.74,-724.58 160.74,-730.58 148.74,-730.58 148.74,-724.58\"/>",
+   "<polygon fill=\"none\" stroke=\"black\" points=\"148.74,-733.58 160.74,-733.58 160.74,-739.58 148.74,-739.58 148.74,-733.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"160.74,-732.08 184.32,-732.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"133.74,-732.08 110.16,-732.08\"/>"
+  ],
+  "assembly": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"135.24,-673.58 159.24,-673.58 159.24,-679.58 135.24,-679.58 135.24,-673.58\"/>",
+   "<polygon fill=\"none\" stroke=\"black\" points=\"135.24,-664.58 159.24,-664.58 159.24,-670.58 135.24,-670.58 135.24,-664.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"159.24,-672.08 184.32,-672.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-672.08 135.24,-672.08\"/>"
+  ],
+  "signature": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-631.64 110.16,-631.64 110.16,-592.52 184.32,-592.52 184.32,-631.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"113.16,-613.58 116.16,-610.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"113.16,-610.58 116.16,-613.58\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"113.16,-595.52 181.32,-595.52\"/>"
+  ],
+  "rpromoter": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"166.32,-571.64 110.16,-571.64 110.16,-526.52 128.16,-526.52 128.16,-532.52 166.32,-532.52 166.32,-526.52 184.32,-552.08 166.32,-577.64 166.32,-571.64\"/>"
+  ],
+  "rarrow": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"166.32,-511.64 110.16,-511.64 110.16,-472.52 166.32,-472.52 166.32,-466.52 184.32,-492.08 166.32,-517.64 166.32,-511.64\"/>"
+  ],
+  "larrow": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-451.64 128.16,-451.64 128.16,-457.64 110.16,-432.08 128.16,-406.52 128.16,-412.52 184.32,-412.52 184.32,-451.64\"/>"
+  ],
+  "lpromoter": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-391.64 128.16,-391.64 128.16,-397.64 110.16,-372.08 128.16,-346.52 128.16,-352.52 166.32,-352.52 166.32,-346.52 184.32,-346.52 184.32,-391.64\"/>"
+  ],
+  "cylinder": [
+   "<path fill=\"none\" stroke=\"black\" d=\"M184.32,-332.99C184.32,-335.56 167.7,-337.64 147.24,-337.64 126.78,-337.64 110.16,-335.56 110.16,-332.99 110.16,-332.99 110.16,-291.17 110.16,-291.17 110.16,-288.6 126.78,-286.52 147.24,-286.52 167.7,-286.52 184.32,-288.6 184.32,-291.17 184.32,-291.17 184.32,-332.99 184.32,-332.99\"/>",
+   "<path fill=\"none\" stroke=\"black\" d=\"M184.32,-332.99C184.32,-330.43 167.7,-328.35 147.24,-328.35 126.78,-328.35 110.16,-330.43 110.16,-332.99\"/>"
+  ],
+  "underline": [
+   "<polygon fill=\"none\" stroke=\"none\" points=\"184.32,-277.64 110.16,-277.64 110.16,-226.52 184.32,-226.52 184.32,-277.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-226.52 184.32,-226.52\"/>"
+  ],
+  "Mdiamond": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"147.24,-217.64 110.16,-192.08 147.24,-166.52 184.32,-192.08 147.24,-217.64\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"120.04,-198.89 120.04,-185.27\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"137.36,-173.33 157.12,-173.33\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"174.44,-185.27 174.44,-198.89\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"157.12,-210.83 137.36,-210.83\"/>"
+  ],
+  "Msquare": [
+   "<polygon fill=\"none\" stroke=\"black\" points=\"184.32,-157.16 110.16,-157.16 110.16,-83 184.32,-83 184.32,-157.16\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"122.16,-157.16 110.16,-145.16\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"110.16,-95 122.16,-83\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"172.32,-83 184.32,-95\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"184.32,-145.16 172.32,-157.16\"/>"
+  ],
+  "Mcircle": [
+   "<ellipse fill=\"none\" stroke=\"black\" cx=\"147.24\" cy=\"-37.08\" rx=\"37.08\" ry=\"37.08\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"171.76,-64.89 122.72,-64.89\"/>",
+   "<polyline fill=\"none\" stroke=\"black\" points=\"171.76,-9.27 122.72,-9.27\"/>"
+  ]
+ }
+}

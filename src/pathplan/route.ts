@@ -5,6 +5,7 @@ import type { Point, Poly, Edge } from './types.js';
 import { solve3 } from './solvers.js';
 import { fma, fms } from '../common/fma.js';
 import { libmHypot } from '../common/libm-hypot.js';
+import { dist2 } from '../common/spline-midpoint.js';
 
 const EPSILON1 = 1e-3;
 const EPSILON2 = 1e-6;
@@ -171,10 +172,12 @@ export class RouteHelper {
         const t = roots[ri];
         if (t < EPSILON2 || t > 1 - EPSILON2) continue;
         const ta = (1-t)*(1-t)*(1-t), tb = 3*t*(1-t)*(1-t), tc = 3*t*t*(1-t), td = t*t*t;
-        const ix = ta*sps[0].x + tb*sps[1].x + tc*sps[2].x + td*sps[3].x;
-        const iy = ta*sps[0].y + tb*sps[1].y + tc*sps[2].y + td*sps[3].y;
-        if ((ix-lps[0].x)**2+(iy-lps[0].y)**2 < EPSILON1) continue;
-        if ((ix-lps[1].x)**2+(iy-lps[1].y)**2 < EPSILON1) continue;
+        // clang -ffp-contract=on: fmadd x3 per coordinate (tb*sps[1] rounded first), one per DISTSQ
+        const ip = {
+          x: fma(td, sps[3].x, fma(tc, sps[2].x, fma(ta, sps[0].x, tb*sps[1].x))),
+          y: fma(td, sps[3].y, fma(tc, sps[2].y, fma(ta, sps[0].y, tb*sps[1].y))),
+        };
+        if (dist2(ip, lps[0]) < EPSILON1 || dist2(ip, lps[1]) < EPSILON1) continue;
         return false;
       }
     }

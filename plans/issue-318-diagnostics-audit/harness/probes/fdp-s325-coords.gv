@@ -1,0 +1,1 @@
+graph G { coords="1,2"; subgraph cluster_a { coords="1,x"; a } }

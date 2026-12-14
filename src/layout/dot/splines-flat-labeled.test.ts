@@ -11,7 +11,7 @@
  *
  * Pinned to dot 15.0.0 below (all conformant): the EDGETYPE_SPLINE default, the
  * adjacent straight case, the `splines=line` 7-point polyline (the `splines`
- * attribute is now honored — see splines.ts:edgeTypeFromString), and parallel
+ * attribute is now honored — see splines-type.ts:edgeTypeFromString), and parallel
  * adjacent labels stacked up/down via makeSimpleFlatLabels + simpleSplineRoute.
  *
  * Oracle: ~/git/graphviz/build/cmd/dot/dot -Tsvg, GVBINDIR=/tmp/gvplugins,

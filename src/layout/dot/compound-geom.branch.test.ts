@@ -4,11 +4,12 @@
  * T4b — branch coverage for layout/dot/compound-geom.ts.
  *
  * Pure geometry helpers extracted from lib/dotgen/compound.c
- * (splineIntersectf / boxIntersectf machinery). All functions are
- * side-effect-free (aside from tryUpdateIntersect's explicit output-buffer
- * mutation), so every case here is a direct unit test with hand- and
- * scratch-verified concrete expected values (De Casteljau triangle
- * arithmetic, sign-change crossing counts, cround-based side intersection).
+ * (the splineIntersectf machinery; boxIntersectf's side helpers are tested
+ * in compound-clip.test.ts, next to the copy makeCompoundEdge calls). All
+ * functions are side-effect-free (aside from tryUpdateIntersect's explicit
+ * output-buffer mutation), so every case here is a direct unit test with
+ * hand- and scratch-verified concrete expected values (De Casteljau
+ * triangle arithmetic, sign-change crossing counts).
  *
  * @see lib/dotgen/compound.c
  */
@@ -19,8 +20,7 @@ import {
   fcmp, inBoxf, midPointf, subdivideBezier,
   countVertCross, countHorzCross, endpointInRange, endpointNearLine,
   countCrossings, findAxisCrossing, tryUpdateIntersect, boxLineSpecs,
-  splineIntersectf, tryLeftSide, tryRightSide, tryBottomSide, tryTopSide,
-  boxIntersectf,
+  splineIntersectf,
 } from './compound-geom.js';
 
 const bb: Box = { ll: { x: 0, y: 0 }, ur: { x: 20, y: 10 } };
@@ -214,65 +214,5 @@ describe('splineIntersectf', () => {
   it('returns false when the spline never crosses the box boundary', () => {
     const pts = [{ x: 5, y: 5 }, { x: 6, y: 5 }, { x: 7, y: 5 }, { x: 8, y: 5 }];
     expect(splineIntersectf(pts, bb)).toBe(false);
-  });
-});
-
-describe('tryLeftSide / tryRightSide / tryBottomSide / tryTopSide', () => {
-  it('tryLeftSide returns null when cp is not left of the box (guard)', () => {
-    expect(tryLeftSide({ x: 5, y: 5 }, { x: 1, y: 2 }, bb)).toBeNull();
-  });
-  it('tryLeftSide computes the intersection y with cround rounding', () => {
-    expect(tryLeftSide({ x: 5, y: 5 }, { x: -5, y: 2 }, bb)).toEqual({ x: 0, y: 3 });
-  });
-  it('tryLeftSide returns null when the computed y falls outside the box', () => {
-    expect(tryLeftSide({ x: 5, y: 5 }, { x: -5, y: 100 }, bb)).toBeNull();
-  });
-
-  it('tryRightSide returns null when cp is not right of the box (guard)', () => {
-    expect(tryRightSide({ x: 5, y: 5 }, { x: 15, y: 2 }, bb)).toBeNull();
-  });
-  it('tryRightSide computes the intersection y', () => {
-    expect(tryRightSide({ x: 5, y: 5 }, { x: 25, y: 2 }, bb)).toEqual({ x: 20, y: 3 });
-  });
-  it('tryRightSide returns null when the computed y falls outside the box', () => {
-    expect(tryRightSide({ x: 5, y: 5 }, { x: 25, y: 100 }, bb)).toBeNull();
-  });
-
-  it('tryBottomSide returns null when cp is not below the box (guard)', () => {
-    expect(tryBottomSide({ x: 5, y: 5 }, { x: 5, y: 1 }, bb)).toBeNull();
-  });
-  it('tryBottomSide computes the intersection x', () => {
-    expect(tryBottomSide({ x: 5, y: 5 }, { x: 5, y: -5 }, bb)).toEqual({ x: 5, y: 0 });
-  });
-  it('tryBottomSide returns null when the computed x falls outside the box', () => {
-    expect(tryBottomSide({ x: 5, y: 5 }, { x: 100, y: -5 }, bb)).toBeNull();
-  });
-
-  it('tryTopSide returns null when cp is not above the box (guard)', () => {
-    expect(tryTopSide({ x: 5, y: 5 }, { x: 5, y: 9 }, bb)).toBeNull();
-  });
-  it('tryTopSide computes the intersection x', () => {
-    expect(tryTopSide({ x: 5, y: 5 }, { x: 5, y: 25 }, bb)).toEqual({ x: 5, y: 10 });
-  });
-  it('tryTopSide returns null when the computed x falls outside the box', () => {
-    expect(tryTopSide({ x: 5, y: 5 }, { x: 100, y: 25 }, bb)).toBeNull();
-  });
-});
-
-describe('boxIntersectf', () => {
-  it('picks the left-side intersection', () => {
-    expect(boxIntersectf({ x: 5, y: 5 }, { x: -5, y: 5 }, bb)).toEqual({ x: 0, y: 5 });
-  });
-  it('picks the right-side intersection', () => {
-    expect(boxIntersectf({ x: 5, y: 5 }, { x: 25, y: 5 }, bb)).toEqual({ x: 20, y: 5 });
-  });
-  it('picks the bottom-side intersection', () => {
-    expect(boxIntersectf({ x: 5, y: 5 }, { x: 5, y: -5 }, bb)).toEqual({ x: 5, y: 0 });
-  });
-  it('picks the top-side intersection', () => {
-    expect(boxIntersectf({ x: 5, y: 5 }, { x: 5, y: 25 }, bb)).toEqual({ x: 5, y: 10 });
-  });
-  it('falls back to pp when no side yields a valid intersection', () => {
-    expect(boxIntersectf({ x: 5, y: 5 }, { x: 5, y: 5 }, bb)).toEqual({ x: 5, y: 5 });
   });
 });

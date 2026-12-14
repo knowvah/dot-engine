@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ fiecare intrare cu propriul motor, în loc de `dot`. Plafonul onest al acestei a
 eliminarea rezervei privind platformele multiple; rezultatele de până acum (mai jos) respectă acest
 plafon: `circo`/`twopi`/`osage` au scos la iveală și au elucidat până la cauza rădăcină
 câteva instanțe autentice A1/A9, iar `neato`/`fdp`/`sfdp` se situează acum la 99.9/97.3/69.0%
-în limita a 0.5pt față de nativ pe universul de 942 de elemente (graphviz 16.1.3), ceea ce înseamnă că aritmetica
+în limita a 0.5pt față de nativ pe universul de 942 de elemente (graphviz 16.1.3, măsurat înainte de #336), ceea ce înseamnă că aritmetica
 portată (`fma.ts`, `arm-pow.ts`, PRNG potrivit) se menține pentru majoritatea grafurilor — iar
 fiecare id divergent din universul de 942 de elemente este atribuit individual prin injecție (derivă a solverului față de
 defect al portării), nu lăsat ca derivă netriată. Vedeți mai jos caracterizarea motoarelor iterative.
@@ -161,6 +161,14 @@ trei valori x nominal egale ieșite din rezolvarea PRISM — C curbează `Z->I`
 setul de obstacole extras din fiecare parte reproduce exact decizia fiecăreia, iar
 injectarea lui `ND_pos` dinaintea rutării din oracol în portare dă 0 diferențe
 (`attribution-twopi.json`) — rutarea și emiterea sunt fidele octet cu octet.
+
+**Programul nativ nu repetă aceste muchii (2026-12-13, #336).** Programul nativ
+desenează `Z->I` și `i->Z` în două sau trei feluri de la o rulare la alta, deoarece GTS
+ordonează muchiile după adresa de alocare. De la #336 portarea are o muchie greșită în
+loc de două, măsurat față de desenul pe care programul nativ îl produce cel mai des;
+față de o rulare care desenează `Z->I` drept, portarea este mai slabă decât înainte.
+Textul de mai sus descrie starea dinainte de #336. O decizie este cerută în
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` este varianta **în oglindă** radială/stea a aceluiași mecanism FP PRISM dinaintea
 rutării (acceptat 2026-07-11): cele 31 de frunze ale sale sunt exact cocirculare, astfel că
@@ -841,6 +849,15 @@ ca la rotunjirea învelișului convex al punctelor de control menționată în
 clasă; secțiunea este păstrată ca documentație istorică. Ambele instanțe
 cunoscute sunt **`conformant`**: `2620` (2026-07-11) și `2646` (2026-10-12).
 
+**Decis în fiecare loc (2026-12-13, #336).** Ieșirea compilatorului oracolului însuși
+enumeră fiecare înmulțire-adunare pe care clang o contractă. Pentru fiecare dintre ele
+într-o funcție C pe care portarea o are, un registru
+(`plans/issue-336-fma-contraction/harness/ledger/`) arată ce face portarea: o fuzionează
+prin `fma()` (`src/common/fma.ts`), o lasă simplă deoarece produsul este exact sau o
+lasă nefuzionată acolo unde face astfel bucla vectorială principală a oracolului.
+Apelurile `fmin`/`fmax` trec prin `src/common/libm-fminmax.ts`. `poly_init` era fuzionat
+dinainte de #336. Ce urmează este istorie.
+
 **Clasa.** clang arm64 compilează binarul oracol cu `-ffp-contract=on`,
 fuzionând secvențe selectate de înmulțire-adunare în instrucțiuni FMA unice; portarea
 rulează pe V8, care aplică rotunjirea IEEE-754 strictă. Pe intrări
@@ -897,7 +914,7 @@ curentă la fiecare pas (`sgraph.c:165`, oglindită de portare ca
 pentru 4 muchii rutate (trasee + vârfurile lor de săgeată); diferențele rămase sunt
 renumerotări ±1 de pistă, în cascadă după acele 4 inversări.
 
-**De ce este acceptată (ireductibilitate dovedită printr-un experiment controlat).** Un
+**De ce a fost acceptată atunci (arătat printr-un experiment controlat; istorie).** Un
 harness C de sine stătător, variind doar `-ffp-contract`, a reprodus ambele părți pe
 vârful divergent al hexagonului: `-ffp-contract=on` → `310.29250168188713`
 (se potrivește cu oracolul), `-ffp-contract=off` → `310.29250168188707` (se potrivește cu
@@ -907,9 +924,9 @@ experiment de injectare a intrării (singura variabilă: valorile de intrare ort
 amplificatorul: alimentarea `orthoEdges` al portării cu `coord`/`xsize`/`ysize` exacte din C
 reduce la 0 toate cele 4 divergențe de coridor — codul ortho
 nu are defect, este doar sensibil (ca și rutarea cu cost de labirint din C) la o deplasare
-de 1-2 ULP a intrării. Potrivirea ar însemna emularea contracției FMA specifice a lui
-clang pentru un arbore de expresii compilat din `poly_init` —
-urmărirea unui artefact compilat, nu portarea semanticii sursei.
+de 1-2 ULP a intrării.
+La vremea respectivă a fost acceptat ca artefact de compilare; acum portarea îl
+fuzionează și pe acesta.
 Diagnostic complet: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Excepție emulată (neacceptată): `triang.c:ccw`.** Un loc de contracție
@@ -1285,6 +1302,14 @@ iar `registry-staleness.test.ts` ar semnala intrarea ca perimată. Dovezi:
 
 Dovezi: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Șiruri de culoare cu escape în `fill=` și `stroke=` din svg {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Afectate:** Ieșirea svg pentru o listă de culori al cărei prim element este un nume de culoare cunoscut și ale cărei elemente ulterioare conțin `"`, `&`, `<` sau `>`, pe umplerea unui nod punct sau pe umplerea unui vârf de săgeată, de exemplu `fillcolor="red:\" onclick=\"x"`.
+
+**Ce diferă.** Pentru svg, un nume de culoare cunoscut păstrează întregul șir al listei, iar nativul îl scrie brut în atribut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), astfel că `"` încheie atributul și `onclick="x"` devine un atribut de sine stătător: `<ellipse fill="red:" onclick="x" …>`. Portul aplică șirului escape XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Umplerea textului (`svg_textspan`) primește același escape. Un șir de culoare fără aceste patru caractere este scris octet cu octet așa cum îl scrie nativul.
+
+**De ce este acceptată.** Aceasta este o remediere de securitate, făcută prin decizia mentenanței (#319, 2026-12-11) în locul regulii ADR-0003 potrivit căreia doar o remediere upstream preluată poate schimba comportamentul portului: ieșirea nativului lasă un DOT nesigur să adauge atribute, precum gestionari de evenimente, la SVG. Issue upstream: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fixează ieșirea cu escape pentru sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+
 ---
 
 ## Portări în așteptare pentru 16.1.1 {#pending-16-1-1-ports}
@@ -1509,14 +1534,24 @@ diferă de Graphviz nativ. Găsite de misiunea `v2-silent-gaps`
   termenul atractiv (identice bit cu bit). Exemplu: un triunghi singur `a--b; a--c; b--c`
   cu seed-ul implicit.
 - **fdp poate diferi de nativ prin `cos`/`sin` din libm-ul gazdei.** fdp urmează
-  Graphviz după 15.0.0 (respingere pe distanță hypot, `Mlimit`), cu `hypot` din libm-ul gazdei
-  reprodus bit cu bit (`src/common/libm-hypot.ts`, 0
-  nepotriviri pe 400k de eșantioane). 251 din cele 252 de intrări golden randabile cu fdp
-  se potrivesc exact cu build-ul nativ; cea rămasă
-  (`parallel-cluster-ldbxtried`) plasează nodurile-port ale clusterelor cu
-  `T_Wd * cos(alpha)`, iar `cos(-2.3840764867756761)` din libm macOS se află la 1 ulp de
-  `Math.cos` din V8; bucla de forțe a fdp amplifică aceasta la aproximativ 3 in. `cos`-ul Apple
-  nu poate fi reprodus dintr-un model scurt așa cum poate fi `hypot`.
+  Graphviz de după 15.0.0 (respingere după distanța hypot, `Mlimit`), cu `hypot`
+  din libm-ul gazdă reprodus bit cu bit (`src/common/libm-hypot.ts`, 0
+  nepotriviri pe 400k eșantioane). `atan2` în punctele de port ale clusterelor
+  (`layout.c:getEdgeList`, `tlayout.c:initPositions`) se calculează rotunjit
+  corect (`src/common/libm-atan2.ts`, 0 rateuri pe 100k eșantioane), ceea ce
+  coincide cu libm-ul macOS, cu excepția intrărilor rare pe care macOS nu le
+  rotunjește corect (circa 0,4% din intrările aleatoare; `windows-KW91` și
+  `share-b106` întâlnesc una). `cos`/`sin` la plasarea porturilor
+  (`T_Wd * cos(alpha)`) nu sunt modelate (decizia din #209), iar o diferență de
+  1 ulp acolo între libm-ul macOS și `Math.cos`/`Math.sin` din V8 încă mută
+  aranjarea: pe macOS, `cos(-2.3840764867756761)` este la 1 ulp de valoarea din
+  V8, iar bucla de forțe a fdp o amplifică la circa 3 inci. Intrarea golden
+  `parallel-cluster-ldbxtried` și rândurile din corpus `graphs-ldbxtried`,
+  `tree-graphs-directed-ldbxtried`, `share-ldbxtried`, `graphs-b15`,
+  `graphs-b51`, `2796`, `tree-doc-infosrc-plugins` și
+  `tree-doc-dotguide-compound` (un `bb` de cluster deplasat cu 1.6e-14) diferă
+  doar din acest motiv: cu valorile macOS injectate sunt egale cu nativul
+  (graphviz 16.1.3).
 - **Prăbușiri native pe care portarea le definește.** Graphviz nativ se încheie cu 139 la neato `mode=KK` cu `model=mds` și o muchie cu `len` în aproape fiecare rulare (1 supraviețuitor din aproximativ 1500; `mds_model` indexează `GD_dist` cu un număr de secvență în bază 1: depășire de heap). Portul elimină celulele din afara intervalului, iar rezultatul său coincide cu acel supraviețuitor la 0,01. `circuit_model` indexează cu `AGSEQ` în bază 1 (`circuit.c:46`), deci rândul 0 al matricei sale nu este scris niciodată, iar matricea este singulară pe orice graf, conex sau nu: `mode=KK` nativ cu `model=circuit` nu produce niciodată un aranjament circuit. Când procesul supraviețuiește, afișează `Warning: graph <name> is disconnected. Hence, the circuit model` și revine la drumurile cele mai scurte; aceeași eroare citește dincolo de tabloul de pointeri de rând când ultimul nod creat are o muchie, deci nativul se încheie de obicei cu 139 (aproximativ 3 rulări din 4 pe graful de probă). Portul alege întotdeauna calea supraviețuitoare: avertismentul, apoi drumurile cele mai scurte, graf conex sau nu. Cu `pack=true`, nativul s-a prăbușit la fiecare rulare (0 supraviețuitori din peste 3000 pe fiecare din două grafuri); prin decizie, portul avertizează pe componentă sub un nume propriu (`_neato_cc0`, `_neato_cc1`, ...), folosește drumurile cele mai scurte și împachetează. Nu există ieșire nativă pentru această combinație; aranjamentul este egal cu `model=shortpath` nativ pentru același graf.
 - **Ordinea egalităților din VPSC urmează ordinea creării, nu adresa de heap.** `IncVPSC::splitBlocks` nativ parcurge un `std::set<Block*>` ordonat după adresa de heap în timp ce inserează în el, iar `CmpNodePos` departajează egalitățile de poziție după adresă, deci ieșirea nativă pentru `overlap=vpsc|ipsep` și `mode=ipsep` constrâns variază de la o rulare la alta când pozițiile sunt egale (un caz a dat 21 de rezultate distincte în 300 de rulări). Portul ordonează egalitățile după ordinea creării și vizitează mereu blocurile noi, deci ieșirea sa este deterministă. Egalitățile evenimentelor de baleiaj urmează libc++: portul conține un port al `std::sort`-ului său, deci ordinea egalităților coincide cu cea nativă. Este egală cu o rulare nativă eșantionată în cazurile de egalitate verificate. Cazul cu 40 de noduri (`dir1 n40`), care înainte nu coincidea cu niciunul din 29 de rezultate native eșantionate, este explicat: în 332 de rulări native, `libvpsc.a` al oracolului a dat 17 ieșiri distincte, în timp ce o copie nativă care ordonează doar `Blocks` după indexul de creare a dat 1 în 332, iar portul îi este egal bit cu bit. Ordinea adreselor blocurilor este întreaga diferență în acel caz; afirmația este măsurată doar pe `dir1 n40` (urmărire 110).
 
@@ -1533,6 +1568,10 @@ Fiecare element spune ce face nativul și ce face portul.
 - **A doua așezare a lui fdp pe același graf variază în nativ cu adresele heap-ului.** `deriveGraph` și `genPorts` compară pointeri de noduri (`lib/fdpgen/layout.c:466,501,637`). Pe câte 12 rulări native, redarea 2 a lui `graphs-fdp` ca `plain` cade în 2 clase (1 și 11 rulări), iar `1581` ca `dot` în 2 clase (8 și 4 rulări); portul este identic octet cu octet cu clasa de 1 rulare a lui `plain` și în limita de 5e-13 față de clasa de 4 rulări a lui `dot`. Un nativ recompilat cu cele trei comparații pe `ND_id` se repetă 8 din 8 și este identic octet cu octet cu portul pe `plain`. O alegere doar a portului: `attach_attrs` nativ se încheie cu `undoClusterEdges` (`lib/common/output.c:403-404`). Scriitorii `json` și `json0` ai portului anulează proxy-urile înainte de scriere, ca C; scriitorii `dot` și `xdot` citesc proxy-urile `__0:`, deci pentru ei anularea rulează la următorul layout, nu la randare.
 - **O operație `T` în `_draw_` sau `_background` al grafului.** Nativul face segfault (ieșire 139): `op->span` este NULL în afara lui neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Portul nu desenează text pentru ea.
 - **neato pe un subgraf.** Nativul a ieșit cu 139 la așezarea ambelor subgrafuri ale singurului graf testat, un subgraf simplu și un cluster. Portul returnează o ieșire.
+- **`sep` sau `esep` fără un număr.** Pentru o valoare goală, spații sau un `+` singur,
+  `sscanf` întoarce EOF, pe care `parseFactor` (`lib/neatogen/adjust.c:1019`) îl ia
+  drept succes: programul nativ continuă cu două numere neinițializate. Portarea nu
+  citește nicio margine din atribut, deci se aplică marginea implicită.
 
 ### Rezultatele părții 11
 

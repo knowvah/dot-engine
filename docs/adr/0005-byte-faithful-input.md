@@ -118,8 +118,10 @@ These stay different from C after this decision.
   is outside this decision.
 - **`sidesfn`'s display of a warning byte** (the SIDES paragraph of
   `docs/known-divergences.md`) is unchanged.
-- **The cut inside a character in xdot `parseString`** stays with #330. This
-  decision gives that issue its byte convention: an escape is one byte.
+- **The cut inside a character in xdot `parseString`** is decided in #330: the
+  partial character is dropped and no escape is made for its bytes, on string
+  and byte input alike (A16 in `docs/known-divergences.md`). An escape that is
+  already in the input is one byte, and is counted and kept.
 - **Messages.** A warning that names input bytes (a graph name, a badly
   delimited number) holds the escape. `agseterrf` hands the caller the
   string, which `encodeBytes` turns into native's bytes; the default sink is

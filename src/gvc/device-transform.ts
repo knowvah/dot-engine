@@ -32,8 +32,8 @@ export function transformPoint(p: Point, job: RenderJob): Point {
   // transform (svg_begin_page emits rotate(-job->rotation)); inner coords stay
   // in the unrotated frame. The ptf rotation branch (applyRotation) is the
   // raster/imagemap path and must NOT fire here, else job.rotation=90 would
-  // double-rotate every SVG coordinate. applyRotation stays exported as the
-  // faithful gvrender_ptf port (currently dead). @see ADR-2; gvrender.c:gvrender_ptf
+  // double-rotate every SVG coordinate. applyRotation is the imagemap's
+  // (anchor.ts mapTransform, gvrender_ptf_A). @see ADR-2; gvrender.c:gvrender_ptf
   return applyScale(p, tx, ty, sx, sy);
 }
 

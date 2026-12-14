@@ -1,5 +1,11 @@
 # issue-196 mission — observations (2026-11-23)
 
+> **Superseded in part by issue #320 (2026-12-13):** `writeDictSkips`,
+> `renderedDraws`, `eagerEmptyParts` and `clusterLdraw` are gone, and #305 is
+> fixed. `storedGraphAttrs` (`src/render/dot/write-back.ts`) has the store rules.
+> `dictEntries` (`src/render/dot/graph-dict.ts`) reads `print` for every kind, and
+> #294 is fixed. The finding about `grammar.y` holds.
+
 ## Observation: `Agsym_t.print` is assigned by the grammar, and write_dict's guard reads literally
 - **Context**: planning's prototype printed a root's `_ldraw_=""` whenever the root had a label that
   drew nothing, from a rule "observed" on probes; the comment on `writeDictSkips`

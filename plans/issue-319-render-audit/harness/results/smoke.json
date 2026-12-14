@@ -1,0 +1,8 @@
+{
+ "bundleA": "dist/index.js of 56e61696 (npm run build:js)",
+ "bundleB": "dist/index.js of 224ff824, the G3 pre-squash head (npm run build:js)",
+ "jobs": 1960,
+ "identical": 1960,
+ "diffs": [],
+ "capped": []
+}

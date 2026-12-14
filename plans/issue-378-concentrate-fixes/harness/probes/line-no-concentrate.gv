@@ -1,0 +1,1 @@
+digraph G { splines=line; c -> a; a -> R; c -> R; d -> c:e; subgraph cluster_2 { d; a } }

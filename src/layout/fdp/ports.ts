@@ -13,6 +13,8 @@
 
 import { InternalError } from '../../errors.js';
 import { fma } from '../../common/fma.js';
+import { fmin } from '../../common/libm-fminmax.js';
+import { libmAtan2 } from '../../common/libm-atan2.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -54,7 +56,7 @@ function spreadEqualAngles(erecs: Erec[], deg: number): void {
       i = j;
     } else {
       const bnd = j === deg ? Math.PI : erecs[j]!.alpha;
-      const delta = Math.min((bnd - a) / (j - i), ANG);
+      const delta = fmin((bnd - a) / (j - i), ANG);
       let inc = 0;
       for (; i < j; i++) {
         erecs[i]!.alpha += inc;
@@ -77,8 +79,9 @@ export function getEdgeList(n: Node, g: Graph): Erec[] {
     const m = e.head === n ? e.tail : e.head;
     const dx = m.info.pos![0]! - n.info.pos![0]!;
     const dy = m.info.pos![1]! - n.info.pos![1]!;
-    // contracted (-ffp-contract=on): fmadd of the first product
-    erecs.push({ e, alpha: Math.atan2(dy, dx), dist2: fma(dx, dx, dy * dy) });
+    // contracted (-ffp-contract=on): fmadd of the first product; libm atan2
+    // modelled correctly rounded (issue #209)
+    erecs.push({ e, alpha: libmAtan2(dy, dx), dist2: fma(dx, dx, dy * dy) });
   }
   if (erecs.length !== deg) {
     throw new InternalError(`fdp getEdgeList: ${erecs.length} edges vs deg ${deg}`);
@@ -104,7 +107,7 @@ export function genPorts(
   const cnt = e.info.count ?? 0;
   const other = e.head === n ? e.tail : e.head;
 
-  const delta = Math.min((bnd - er.alpha) / cnt, ANG);
+  const delta = fmin((bnd - er.alpha) / cnt, ANG);
   // C: n < other (pointer order) → ascending fill; else reversed
   const fwd = n.id < other.id;
   const fan = fwd

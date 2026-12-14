@@ -1,0 +1,1 @@
+digraph G { subgraph cluster_c { tooltip="ct"; label=<<table><tr><td href="http://c1">C</td></tr></table>>; a } }

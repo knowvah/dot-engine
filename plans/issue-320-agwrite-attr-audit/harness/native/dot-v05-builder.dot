@@ -1,0 +1,24 @@
+digraph G {
+	graph [bb="0,0,160,93",
+		rankdir=LR
+	];
+	node [label="\N"];
+	subgraph cluster_c {
+		graph [bb="8,8,78,85",
+			color=red,
+			label=C,
+			lheight=0.23,
+			lp="43,72.6",
+			lwidth=0.13
+		];
+		a	[height=0.5,
+			pos="43,34",
+			width=0.75];
+	}
+	b	[height=0.5,
+		pos="133,34",
+		width=0.75];
+	a -> b	[key=k1,
+		color=blue,
+		pos="e,105.62,34 70.403,34 77.886,34 86.183,34 94.199,34"];
+}

@@ -18,18 +18,19 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
+import { probeHarness } from '../../test/helpers/native-probe.js';
 import { renderFormat } from '../../test/helpers/render-format.js';
 import { agseterrf } from '../common/agerr.js';
 import type { EngineName } from '../gvc/context.js';
 import type { Graph } from '../model/graph.js';
-import { parse } from './index.js';
+import { parse, parseRendered } from './index.js';
 
 const HARNESS_194 = new URL('../../plans/issue-194-percent-anon-names/harness/', import.meta.url);
 const read = (name: string): string => readFileSync(new URL(name, HARNESS_194), 'utf8');
 const source = (name: string): string => read(`probes/${name}.gv`);
 const native = (name: string, suffix: string): string => read(`native/${name}.${suffix}`);
 
-/** Out of scope: a `%` node name is issue #284. */
+/** Not a probe of graph names: `oos-node` holds a `%` node (issue #284, below). */
 const OUT_OF_SCOPE_PREFIX = 'oos-';
 const PROBE_COUNT = 22;
 const PROBES = readdirSync(new URL('probes/', HARNESS_194))
@@ -105,14 +106,12 @@ describe('messages name a local graph by its anonymous id', () => {
     expect(renderWithMessages('neato-warn', 'dot', 'neato').err).toBe(want);
   });
 
-  // getCluster's `cluster named %c2 not found` is never printed by the port,
-  // for any name: issue #285 owns that line.
+  // getCluster's `cluster named %c2 not found` is printed since #285 (#318 T2).
   it('clusters: the alias warning names the second cluster by its id', () => {
-    const NOT_FOUND = 'Warning: cluster named %c2 not found\n';
-    const all = native('clusters', 'dot.err');
-    expect(all).toContain(NOT_FOUND);
-    const want = all.replace(NOT_FOUND, '');
-    expect(want).toBe('Warning: Two clusters named %5 - the second will be ignored\n');
+    const want = native('clusters', 'dot.err');
+    expect(want).toBe(
+      'Warning: Two clusters named %5 - the second will be ignored\nWarning: cluster named %c2 not found\n',
+    );
     expect(renderWithMessages('clusters', 'dot', 'dot').err).toBe(want);
   });
 });
@@ -185,5 +184,55 @@ describe('the parser gives a local graph name an anonymous id', () => {
     expect(infix.anonymous).toBe(false);
     expect([...infix.subgraphs.keys()]).toEqual(['x%', '%1']);
     expect([...parse(source('ctl-empty')).subgraphs.keys()]).toEqual(['', '%1']);
+  });
+});
+
+/** A `%` node name (issue #284). References: the harness of issue #321. */
+describe('a node name starting with LOCALNAMEPREFIX prints as native prints it', () => {
+  const harness = probeHarness(new URL('../../plans/issue-321-cgraph-names-audit/harness/', import.meta.url));
+
+  it.each([
+    'dot-n01-repro', 'dot-n02-reuse', 'dot-n03-anonroot', 'dot-n04-kinds', 'dot-n06-strict',
+    'dot-n07-percent', 'dot-n08-newrank', 'dot-c04-percent', 'dot-l08-percent',
+    'circo-n09', 'fdp-n09', 'neato-n09',
+  ])('%s', (probe) => {
+    expect(harness.port(probe)).toEqual(harness.native(probe));
+  });
+
+  const nodeNames = (src: string): string[] => [...parse(src).nodes.keys()];
+
+  it('shares the counter with nameless subgraphs and edges', () => {
+    const src = 'digraph G { subgraph cluster_a { "%n" -> b } subgraph { c } }';
+    expect(nodeNames(src)).toEqual(['%1', 'b', 'c']);
+    expect([...parse(src).subgraphs.keys()]).toEqual(['cluster_a', '%5']);
+    const json = JSON.parse(renderFormat(parse(src), 'json')) as JsonGraph;
+    expect(json.objects!.map((o) => o.name)).toEqual(['cluster_a', '%5', '%1', 'b', 'c']);
+  });
+
+  it('finds the node again by its text, in any graph', () => {
+    const g = parse('digraph G { "%x" [color=red]; subgraph S { "%x" -> "%y" } }');
+    expect([...g.nodes.keys()]).toEqual(['%1', '%3']);
+    expect([...g.subgraphs.get('S')!.nodes.values()][0]).toBe(g.nodes.get('%1'));
+  });
+
+  it('numbers names of the form %<id> like any other, with no two alike', () => {
+    expect(nodeNames('digraph { "%3" -> "%1"; "%3" }')).toEqual(['%3', '%5']);
+    expect(nodeNames('digraph G { "%3"; "%1" }')).toEqual(['%1', '%3']);
+  });
+
+  it('keeps an html name apart, without its mark', () => {
+    expect(nodeNames('digraph G { <%x> -> "%x" }')).toEqual(['%1', '%3']);
+  });
+
+  it('keeps a node and a subgraph of one name apart', () => {
+    const g = parse('digraph G { "%x"; subgraph "%x" { a } }');
+    expect([[...g.nodes.keys()], [...g.subgraphs.keys()]]).toEqual([['%1', 'a'], ['%3']]);
+  });
+
+  it('keeps the printed names when json and the draw API read xdot text back', () => {
+    const g = parse('digraph { "%b" -> "%a" [label=x] }');
+    const json = JSON.parse(renderFormat(g, 'json')) as { objects: { name: string; _draw_?: unknown[] }[] };
+    expect(json.objects.map((o) => [o.name, o._draw_?.length])).toEqual([['%3', 2], ['%5', 2]]);
+    expect([...parseRendered('digraph { "%5" -> "%3" }').nodes.keys()]).toEqual(['%5', '%3']);
   });
 });

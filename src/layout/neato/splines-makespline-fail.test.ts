@@ -93,6 +93,13 @@ describe('neato makeSpline: Proutespline failure', () => {
     expect(svg).not.toContain('<path');
   });
 
+  it('names two nameless ends as agnameof\'s one buffer does', () => {
+    pathplanStub.failFit = true;
+    const src = PLAIN.replace('a [', '"%x" [').replace('b [', '"%y" [').replace('a -- b', '"%x" -- "%y"');
+    const [, lines] = captured(() => renderSvg(src, 'neato'));
+    expect(lines).toEqual(['Error: makeSpline: failed to make spline edge (%3,%3)']);
+  });
+
   it('a root label makes Offset non-zero, so map_edge reports the lost edge', () => {
     pathplanStub.failFit = true;
     const [svg, lines] = captured(() => renderSvg(LABELLED, 'neato'));

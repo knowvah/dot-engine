@@ -19,7 +19,8 @@ import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import { agnode, agsubg, agsubnode } from '../../model/cgraph-ops.js';
 import type { MincrossContext } from './mincross-utils.js';
-import { newVirtualEdge, flatEdge, findFlatEdge, FLATORDER } from './fastgr.js';
+import { newVirtualEdge, flatEdge, findFlatEdge, FLATORDER, VIRTUAL } from './fastgr.js';
+import { captureAgerr } from '../../../test/helpers/stderr.js';
 import { CLUSTER } from './rank.js';
 import {
   allocateRanksCount, allocateRanks, makeEmptyRank,
@@ -30,7 +31,8 @@ import {
 } from './mincross-build.js';
 
 /** Minimal MincrossContext fixture; only `.root` is read by the functions
- * exercised here (orderWithinAlloc/exchange/ncross are not invoked). */
+ * exercised here (installInRank reads the root's rank allocation; exchange
+ * and ncross are not invoked). */
 function makeCtx(root: Graph): MincrossContext {
   return {
     root,
@@ -47,6 +49,15 @@ function makeCtx(root: Graph): MincrossContext {
 // ---------------------------------------------------------------------------
 // allocateRanksCount / allocateRanks  @see lib/dotgen/mincross.c:allocate_ranks
 // ---------------------------------------------------------------------------
+
+/** What the agerr family printed during the last `quiet` call. */
+const errs: string[] = [];
+function quiet<T>(run: () => T): T {
+  errs.length = 0;
+  const { result, pieces } = captureAgerr(run);
+  errs.push(...pieces);
+  return result;
+}
 
 describe('allocateRanksCount — rank ?? 0 fallback for unranked nodes/edges', () => {
   it('defaults a node with no rank to rank 0', () => {
@@ -154,19 +165,6 @@ describe('rankInRange — minrank/maxrank ?? 0 fallback', () => {
 // ---------------------------------------------------------------------------
 
 describe('placeInRankSlot', () => {
-  it('returns -1 when g.info.rank is undefined', () => {
-    const g = new Graph('g', 'directed');
-    const n = new Node(0, 'n', g);
-    expect(placeInRankSlot(g, n, 0)).toBe(-1);
-  });
-
-  it('returns -1 when the rank slot has no allocation (an<=0)', () => {
-    const g = new Graph('g', 'directed');
-    const n = new Node(0, 'n', g);
-    g.info.rank = [makeEmptyRank()]; // an defaults to 0
-    expect(placeInRankSlot(g, n, 0)).toBe(-1);
-  });
-
   it('places the node honoring the vStart pointer-arithmetic offset', () => {
     const g = new Graph('g', 'directed');
     const n = new Node(0, 'n', g);
@@ -199,12 +197,25 @@ describe('installInRank', () => {
     expect(rk.v[0]).toBe(n);
   });
 
-  it('returns -1 when placeInRankSlot fails (g.info.rank undefined)', () => {
+  it('an <= 0: prints C\'s line 1141 error and returns -1 without placing', () => {
     const root = new Graph('root', 'directed');
+    root.info.rank = [makeEmptyRank()]; // an defaults to 0
     const n = new Node(0, 'n', root);
     n.info.rank = 0;
     const ctx = makeCtx(root);
-    expect(installInRank(ctx, root, n)).toBe(-1);
+    expect(quiet(() => installInRank(ctx, root, n))).toBe(-1);
+    expect(errs.join('')).toBe('Error: install_in_rank, line 1141: root n rank 0 i = 0 an = 0\n');
+    expect(root.info.rank[0].n).toBe(0);
+  });
+
+  it('a virtual node prints as %0, as agnameof does', () => {
+    const root = new Graph('G', 'directed');
+    root.info.rank = [makeEmptyRank()];
+    const v = new Node(0, '', root);
+    v.info.node_type = VIRTUAL;
+    v.info.rank = 0;
+    expect(quiet(() => installInRank(makeCtx(root), root, v))).toBe(-1);
+    expect(errs.join('')).toBe('Error: install_in_rank, line 1141: G %0 rank 0 i = 0 an = 0\n');
   });
 
   it('returns -1 when the assigned rank is outside [minrank,maxrank]', () => {
@@ -216,15 +227,14 @@ describe('installInRank', () => {
     const n = new Node(0, 'n', root);
     n.info.rank = 5;
     const ctx = makeCtx(root);
-    expect(installInRank(ctx, root, n)).toBe(-1);
+    expect(quiet(() => installInRank(ctx, root, n))).toBe(-1);
+    expect(errs.join('')).toBe('Error: install_in_rank, line 1167: rank 5 not in rank range [0,0]\n');
   });
 
-  // L221 `n.info.order ?? 0` fallback (unreachable-by-design): placeInRankSlot
-  // always assigns a defined n.info.order on any success path (i = vStart+rk.n
-  // is never negative when rk.an>0), and installInRank returns -1 immediately
-  // when placeInRankSlot fails — so by the time orderWithinAlloc reads
-  // `n.info.order`, it is always a number. Verified: the "succeeds" test above
-  // proves order is set before this line is reached on the only live path.
+  // installInRank's second check (C's `ND_order(n) > GD_rank(Root)[r].an`):
+  // the first check already returned -1 for `an <= 0`, so placeInRankSlot
+  // has set n.info.order by the time the window-relative order is compared
+  // with the root rank's allocation.
   it('returns -1 when the resulting order exceeds the root rank allocation', () => {
     const root = new Graph('root', 'directed');
     const g = new Graph('g', 'directed'); g.root = root;
@@ -237,7 +247,27 @@ describe('installInRank', () => {
     const n = new Node(0, 'n', root);
     n.info.rank = 0;
     const ctx = makeCtx(root);
-    expect(installInRank(ctx, g, n)).toBe(-1);
+    expect(quiet(() => installInRank(ctx, g, n))).toBe(-1);
+    expect(errs.join('')).toBe('Error: install_in_rank, line 1162: ND_order(n) [0] > GD_rank(Root)[0].an [-1]\n');
+  });
+
+  it('a window past the root allocation: line 1173, C\'s pointer test', () => {
+    const root = new Graph('root', 'directed');
+    const rk = makeEmptyRank();
+    rk.an = 3; rk.v = new Array(3).fill(null) as unknown as Node[]; rk.vStart = 2;
+    const rootRk = makeEmptyRank(); rootRk.an = 1;
+    root.info.rank = [rk];
+    root.info.minrank = 0; root.info.maxrank = 0;
+    // g's own rank (an 3) differs from Root's (an 1): Root is another graph.
+    const rootG = new Graph('R', 'directed');
+    rootG.info.rank = [rootRk];
+    const ctx = makeCtx(rootG);
+    const n = new Node(0, 'n', root);
+    n.info.rank = 0;
+    expect(quiet(() => installInRank(ctx, root, n))).toBe(-1);
+    expect(errs.join('')).toBe(
+      'Error: install_in_rank, line 1173: GD_rank(g)[0].v + ND_order(n) [0] > GD_rank(g)[0].av + GD_rank(Root)[0].an [1]\n',
+    );
   });
 });
 
@@ -285,13 +315,15 @@ describe('buildRanksFlip — early return when a rank table is missing', () => {
 
 describe('buildRanksBfs', () => {
   it('returns -1 when installInRank fails for a non-cluster node', () => {
-    const root = new Graph('root', 'directed'); // root.info.rank undefined
+    const root = new Graph('root', 'directed');
+    root.info.rank = [makeEmptyRank()]; // an = 0: install_in_rank fails
     const n = new Node(0, 'n', root);
-    expect(buildRanksBfs(makeCtx(root), root, 0, n)).toBe(-1);
+    expect(quiet(() => buildRanksBfs(makeCtx(root), root, 0, n))).toBe(-1);
   });
 
   it('propagates a nonzero installCluster failure', () => {
-    const root = new Graph('root', 'directed'); // root.info.rank undefined
+    const root = new Graph('root', 'directed');
+    root.info.rank = [makeEmptyRank()]; // an = 0: install_in_rank fails
     const clust = new Graph('clust0', 'directed'); clust.root = root;
     clust.info.minrank = 0; clust.info.maxrank = 0;
     clust.info.rankleader = [new Node(1, 'leader', root)];
@@ -299,7 +331,7 @@ describe('buildRanksBfs', () => {
     const clusterNode = new Node(2, 'cn', root);
     clusterNode.info.ranktype = CLUSTER;
     clusterNode.info.clust = clust;
-    expect(buildRanksBfs(makeCtx(root), root, 0, clusterNode)).toBe(-1);
+    expect(quiet(() => buildRanksBfs(makeCtx(root), root, 0, clusterNode))).toBe(-1);
   });
 });
 
@@ -321,9 +353,10 @@ describe('buildRanksSources', () => {
   });
 
   it('propagates a buildRanksBfs failure', () => {
-    const root = new Graph('root', 'directed'); // root.info.rank undefined
+    const root = new Graph('root', 'directed');
+    root.info.rank = [makeEmptyRank()]; // an = 0: install_in_rank fails
     const a = new Node(0, 'a', root);
-    expect(buildRanksSources(makeCtx(root), root, 0, a)).toBe(-1);
+    expect(quiet(() => buildRanksSources(makeCtx(root), root, 0, a))).toBe(-1);
   });
 });
 
@@ -413,8 +446,12 @@ describe('doOrderingForNodes — ordering=out/in attribute dispatch', () => {
 
     doOrderingForNodes(ctx, g);
 
-    expect(findFlatEdge(h1, h2)).toBeDefined(); // ordering=out, by head seq
-    expect(findFlatEdge(t1, t2)).toBeDefined(); // ordering=in, by tail seq
+    // ordering=out, by head seq: h1 -> h2, not the reverse
+    expect(findFlatEdge(h1, h2)?.head).toBe(h2);
+    expect(findFlatEdge(h2, h1)).toBeUndefined();
+    // ordering=in, by tail seq: t1 -> t2, not the reverse
+    expect(findFlatEdge(t1, t2)?.head).toBe(t2);
+    expect(findFlatEdge(t2, t1)).toBeUndefined();
   });
 });
 
@@ -435,7 +472,8 @@ describe('orderedEdges — root-level ordering=out short-circuits recursion', ()
 
     orderedEdges(ctx, g);
 
-    expect(findFlatEdge(h1, h2)).toBeDefined();
+    expect(findFlatEdge(h1, h2)?.head).toBe(h2);
+    expect(findFlatEdge(h2, h1)).toBeUndefined();
   });
 
   it('applies in ordering via doOrdering when graph-level ordering=in', () => {
@@ -453,6 +491,7 @@ describe('orderedEdges — root-level ordering=out short-circuits recursion', ()
 
     orderedEdges(ctx, g);
 
-    expect(findFlatEdge(t1, t2)).toBeDefined();
+    expect(findFlatEdge(t1, t2)?.head).toBe(t2);
+    expect(findFlatEdge(t2, t1)).toBeUndefined();
   });
 });

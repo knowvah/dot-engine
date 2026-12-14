@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -114,7 +114,7 @@ vstup pod jeho vlastným modulom namiesto `dot`. Úprimným stropom tejto práce
 medziplatformovú výhradu; doterajšie výsledky (nižšie) tento
 strop spĺňajú: `circo`/`twopi`/`osage` odhalili a vyriešili po koreňovú príčinu niekoľko
 skutočných prípadov A1/A9 a `neato`/`fdp`/`sfdp` sú teraz na 99.9/97.3/69.0 %
-v rámci 0.5pt od natívneho na univerze 942 položiek (graphviz 16.1.3), čo znamená, že
+v rámci 0.5pt od natívneho na univerze 942 položiek (graphviz 16.1.3, merané pred #336), čo znamená, že
 portovaná aritmetika (`fma.ts`, `arm-pow.ts`, zhodný PRNG) pre väčšinu grafov drží —
 a každé odchýlené id z univerza 942 položiek je individuálne priradené injekciou (drift
 solvera vs. chyba portu), a nie ponechané ako netriedený drift. Pozri charakterizáciu iteratívnych modulov nižšie.
@@ -161,6 +161,13 @@ troch nominálne rovnakých hodnôt x z riešenia PRISM — C ohýba `Z->I`
 vypísanej množine prekážok každej strany reprodukuje rozhodnutie každej strany presne
 a vstreknutie `ND_pos` z orákula pred vedením hrán do portu dáva 0 rozdielov
 (`attribution-twopi.json`) — vedenie a emisia sú bajt po bajte verné.
+
+**Natívny program tieto hrany neopakuje (2026-12-13, #336).** Natívny program kreslí
+`Z->I` a `i->Z` medzi behmi dvoma až tromi spôsobmi, pretože GTS zoraďuje hrany podľa
+adresy alokácie. Od #336 má port chybnú jednu hranu namiesto dvoch, merané voči kresbe,
+ktorú natívny program vytvára najčastejšie; voči behu, ktorý kreslí `Z->I` rovno, je
+port horší než predtým. Text vyššie opisuje stav pred #336. O rozhodnutie sa žiada v
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` je radiálny/hviezdicový **zrkadlový** variant toho istého mechanizmu FP v PRISM
 pred vedením hrán (akceptované 2026-07-11): jeho 31 listov je presne kokruhových, takže
@@ -840,6 +847,15 @@ ako pri zaokrúhľovaní obalu riadiacich bodov uvedenom v
 triedou; oddiel je ponechaný ako historická dokumentácia. Oba známe prípady sú
 **`conformant`**: `2620` (2026-07-11) a `2646` (2026-10-12).
 
+**Rozhodnuté na každom mieste (2026-12-13, #336).** Výstup kompilátora samotného orákula
+vymenúva každé násobenie so sčítaním, ktoré clang kontrahuje. Pre každé z nich vo
+funkcii C, ktorú port má, uvádza evidencia
+(`plans/issue-336-fma-contraction/harness/ledger/`), čo port robí: zlučuje ho cez
+`fma()` (`src/common/fma.ts`), necháva ho obyčajné, pretože súčin je presný, alebo ho
+necháva nezlúčené tam, kde tak robí vektorová hlavná slučka orákula. Volania
+`fmin`/`fmax` idú cez `src/common/libm-fminmax.ts`. `poly_init` sa zlučoval už pred
+#336. Nasledujúci text je história.
+
 **Trieda.** clang na arm64 kompiluje binárku orákula s `-ffp-contract=on`,
 čím spája vybrané postupnosti násobenia a sčítania do jednotlivých inštrukcií FMA; port
 beží na V8, ktorý vykonáva striktné zaokrúhľovanie IEEE-754. Pri bitovo
@@ -895,7 +911,7 @@ bežiacu vzdialenosť po každom kroku (`sgraph.c:165`, v porte zrkadlené ako
 pri 4 vedených hranách (cesty + ich šípky); zvyšné rozdiely sú
 následné prečíslovanie ±1 stopy z týchto 4 preklopení.
 
-**Prečo akceptované (neredukovateľnosť preukázaná kontrolovaným pokusom).** Samostatný
+**Prečo to bolo vtedy akceptované (doložené kontrolovaným pokusom; história).** Samostatný
 nástroj v C meniaci iba `-ffp-contract` reprodukoval obe strany na
 odchýlenom vrchole šesťuholníka: `-ffp-contract=on` → `310.29250168188713`
 (zodpovedá orákulu), `-ffp-contract=off` → `310.29250168188707` (zodpovedá
@@ -905,9 +921,8 @@ pokus s injekciou vstupu (jediná premenná: vstupné hodnoty ortho) potvrdil
 zosilňovač: podanie presných `coord`/`xsize`/`ysize` z C vlastnému `orthoEdges` portu
 zredukuje všetky 4 odchýlky koridorov na 0 — kód ortho nemá
 chybu, je len citlivý (ako aj vedenie podľa nákladov bludiska v samotnom C) na posun
-vstupu o 1-2 ULP. Zhoda by znamenala emulovať
-konkrétne zlučovanie FMA v clangu jedného skompilovaného výrazového stromu v
-`poly_init` — naháňanie skompilovaného artefaktu, nie portovanie sémantiky zdroja.
+vstupu o 1-2 ULP.
+Vtedy to bolo akceptované ako artefakt kompilácie; teraz to port zlučuje tiež.
 Úplná diagnostika: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Emulovaná výnimka (neakceptovaná): `triang.c:ccw`.** Jedno miesto
@@ -1278,6 +1293,14 @@ a `registry-staleness.test.ts` by záznam označil za zastaraný. Dôkaz:
 
 Dôkaz: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Reťazce farieb escapované v svg `fill=` a `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Dotknuté:** Výstup svg pre zoznam farieb, ktorého prvá položka je známy názov farby a ktorého ďalšie položky obsahujú `"`, `&`, `<` alebo `>`, na výplni bodového uzla alebo výplni hrotu šípky, napríklad `fillcolor="red:\" onclick=\"x"`.
+
+**Čím sa líši.** V svg si známy názov farby ponechá celý reťazec zoznamu a natívny výstup ho zapíše surový do atribútu (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), takže `"` atribút ukončí a `onclick="x"` sa stane samostatným atribútom: `<ellipse fill="red:" onclick="x" …>`. Port reťazec escapuje ako XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Výplň textu (`svg_textspan`) sa escapuje rovnako. Reťazec farby bez týchto štyroch znakov sa zapíše bajt po bajte rovnako, ako ho zapisuje natívny výstup.
+
+**Prečo akceptované.** Ide o bezpečnostnú opravu, vykonanú rozhodnutím správcu (#319, 2026-12-11) namiesto pravidla ADR-0003, podľa ktorého môže správanie portu zmeniť iba prevzatá oprava z upstreamu: natívny výstup umožňuje nedôveryhodnému DOT pridávať do SVG atribúty, napríklad obsluhy udalostí. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` zafixuje escapovaný výstup pre sondu `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+
 ---
 
 ## Čakajúce porty z 16.1.1 {#pending-16-1-1-ports}
@@ -1502,15 +1525,24 @@ líši sa od natívneho Graphviz. Nájdené misiou `v2-silent-gaps`
   sa zhodujú), `pcp_rotate` (rovnaký vstup dáva rovnaký výstup), polohy a
   príťažlivý člen (bitovo identické). Príklad: osamelý trojuholník `a--b; a--c; b--c`
   s predvoleným seedom.
-- **fdp sa môže od natívneho líšiť cez hostiteľské libm `cos`/`sin`.** fdp nasleduje
-  Graphviz po 15.0.0 (odpudzovanie na vzdialenosť hypot, `Mlimit`), pričom `hypot`
-  hostiteľského libm je reprodukovaný bit po bite (`src/common/libm-hypot.ts`, 0
-  nezhôd na 400k vzorkách). 251 z 252 golden vstupov vykresliteľných modulom fdp
-  sa zhoduje s natívnym buildom presne; zostávajúci jeden
-  (`parallel-cluster-ldbxtried`) umiestňuje uzly portov klastrov pomocou
-  `T_Wd * cos(alpha)` a `cos(-2.3840764867756761)` z libm macOS je o 1 ulp od
-  `Math.cos` vo V8; silová slučka fdp to zosilní na asi 3 palce. `cos`
-  od Apple sa nedá reprodukovať z krátkeho modelu tak, ako `hypot`.
+- **fdp sa môže od natívneho líšiť cez hostiteľské libm `cos`/`sin`.** fdp
+  nasleduje Graphviz po verzii 15.0.0 (odpudzovanie podľa vzdialenosti hypot,
+  `Mlimit`), pričom `hypot` hostiteľského libm je reprodukovaný bit po bite
+  (`src/common/libm-hypot.ts`, 0 nezhôd na 400k vzorkách). `atan2` v miestach
+  portov klastrov (`layout.c:getEdgeList`, `tlayout.c:initPositions`) sa počíta
+  správne zaokrúhlene (`src/common/libm-atan2.ts`, 0 chýb na 100k vzorkách), čo
+  zodpovedá libm v macOS okrem zriedkavých vstupov, na ktorých macOS
+  nezaokrúhľuje správne (asi 0,4 % náhodných vstupov; `windows-KW91` a
+  `share-b106` na jeden narazia). `cos`/`sin` pri umiestňovaní portov
+  (`T_Wd * cos(alpha)`) sa nemodelujú (rozhodnutie k #209) a rozdiel 1 ulp medzi
+  libm v macOS a `Math.cos`/`Math.sin` vo V8 tam stále posúva rozloženie: v
+  macOS je `cos(-2.3840764867756761)` 1 ulp od hodnoty V8 a silová slučka fdp to
+  zosilní asi na 3 palce. Golden vstup `parallel-cluster-ldbxtried` a riadky
+  korpusu `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
+  `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,
+  `tree-doc-infosrc-plugins` a `tree-doc-dotguide-compound` (jeden `bb` klastra
+  posunutý o 1.6e-14) sa líšia len z tohto dôvodu: s dosadenými hodnotami z
+  macOS sa rovnajú natívnemu (graphviz 16.1.3).
 - **Natívne pády, ktoré port definuje.** Natívny Graphviz končí s kódom 139 pri neato `mode=KK` s `model=mds` a hranou s `len` takmer pri každom spustení (1 prežívajúci z približne 1500; `mds_model` indexuje `GD_dist` poradovým číslom od 1: pretečenie haldy). Port zahadzuje bunky mimo rozsahu a jeho výsledok sa s týmto prežívajúcim zhoduje s toleranciou 0,01. `circuit_model` indexuje podľa `AGSEQ` od 1 (`circuit.c:46`), takže riadok 0 jeho matice sa nikdy nezapíše a matica je singulárna pri každom grafe, súvislom aj nesúvislom: natívny `mode=KK` s `model=circuit` nikdy nevytvorí rozloženie circuit. Ak proces prežije, vypíše `Warning: graph <name> is disconnected. Hence, the circuit model` a vráti sa k najkratším cestám; tá istá chyba číta za poľom ukazovateľov riadkov, keď má naposledy vytvorený uzol hranu, takže natívny program zvyčajne končí s kódom 139 (asi 3 spustenia zo 4 na skúšobnom grafe). Port vždy volí cestu, ktorá prežije: varovanie, potom najkratšie cesty, pri súvislom aj nesúvislom grafe. S `pack=true` natívny program spadol pri každom spustení (0 prežívajúcich z viac ako 3000 na každom z dvoch grafov); podľa rozhodnutia port varuje pre každú komponentu pod vlastným menom (`_neato_cc0`, `_neato_cc1`, ...), použije najkratšie cesty a zbalí ich. Pre túto kombináciu neexistuje natívny výstup; rozloženie sa rovná natívnemu `model=shortpath` pre ten istý graf.
 - **Poradie zhôd vo VPSC sleduje poradie vzniku, nie adresu na halde.** Natívny `IncVPSC::splitBlocks` prechádza `std::set<Block*>` zoradenú podľa adresy na halde a zároveň do nej vkladá, a `CmpNodePos` rozhoduje zhody pozícií podľa adresy, takže natívny výstup pre `overlap=vpsc|ipsep` a viazaný `mode=ipsep` sa pri zhode pozícií medzi spusteniami líši (jeden prípad dal 21 rôznych výsledkov v 300 spusteniach). Port zoraďuje zhody podľa poradia vzniku a vždy navštívi nové bloky, takže jeho výstup je deterministický. Zhody udalostí zametacej priamky sledujú libc++: port obsahuje port jeho `std::sort`, takže poradie zhôd zodpovedá natívnemu. V skúmaných prípadoch zhôd sa rovná vzorkovanému natívnemu behu. Prípad so 40 uzlami (`dir1 n40`), ktorý sa predtým nezhodoval so žiadnym z 29 vzorkovaných natívnych výsledkov, je vysvetlený: v 332 natívnych behoch dala `libvpsc.a` orákula 17 rôznych výstupov, zatiaľ čo natívna kópia zoraďujúca iba `Blocks` podľa indexu vzniku dala 1 v 332 a port sa jej rovná bit po bite. Poradie adries blokov je v tom prípade celým rozdielom; tvrdenie je zmerané iba na `dir1 n40` (následná položka 110).
 
@@ -1527,6 +1559,10 @@ Každá položka hovorí, čo robí natív a čo robí port.
 - **Druhé rozvrhnutia fdp na jednom grafe sa v natíve menia podľa adries haldy.** `deriveGraph` a `genPorts` porovnávajú ukazovatele uzlov (`lib/fdpgen/layout.c:466,501,637`). Pri 12 natívnych behoch každý spadá vykreslenie 2 pri `graphs-fdp` ako `plain` do 2 tried (1 a 11 behov) a `1581` ako `dot` do 2 tried (8 a 4 behy); port je bajtovo zhodný s jednobehovou triedou `plain` a v rozmedzí 5e-13 od štvorbehovej triedy `dot`. Natív preložený s týmito tromi porovnaniami na `ND_id` sa opakuje 8 z 8 a pri `plain` je bajtovo zhodný s portom. Voľba len portu: natívny `attach_attrs` končí `undoClusterEdges` (`lib/common/output.c:403-404`). Zapisovače `json` a `json0` v porte proxy pred zápisom vrátia späť, ako to robí C; zapisovače `dot` a `xdot` proxy `__0:` čítajú, takže pre ne vrátenie prebehne pri ďalšom rozložení, nie pri vykresľovaní.
 - **Operácia `T` v `_draw_` alebo `_background` grafu.** Natív spadne so segfaultom (kód 139): `op->span` je mimo neato `-n` NULL (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Port pre ňu nekreslí žiadny text.
 - **neato na podgrafe.** Natív skončil s kódom 139 pri rozvrhnutí oboch podgrafov jedného testovaného grafu, bežného podgrafu aj clustra. Port vráti výstup.
+- **`sep` alebo `esep` bez čísla.** Pri prázdnej hodnote, medzerách alebo samotnom `+`
+  vráti `sscanf` EOF, čo `parseFactor` (`lib/neatogen/adjust.c:1019`) považuje za
+  úspech: natívny program pokračuje s dvoma neinicializovanými číslami. Port z atribútu
+  žiadny okraj neprečíta, takže platí predvolený okraj.
 
 ### Výsledky časti 11
 

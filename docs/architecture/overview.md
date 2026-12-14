@@ -146,7 +146,7 @@ theme ..> de : dev-only (docs site)
 |-------------|--------|-------|
 | dot svg / xdot / json / map / dot / plain | 99.3 / 100 / 99.8 / 100 / 100 / 99.1 | svg: 1 tracked gap, 5 accepted, 1 port error |
 | circo, twopi, osage, patchwork (xdot) | 99.3, 98.2, 99.0, 100 | twopi 1855 is a mirror-image layout (A1) |
-| neato, fdp, sfdp (xdot, ±0.5) | 90.6, 96.6, 68.2 | mostly the A1 libm/FMA drift class |
+| neato, fdp, sfdp (xdot, ±0.5) | 90.6, 96.6, 68.2 | mostly the A1 libm/FMA drift class; later figures (16.1.3, before #336) are in `docs/known-divergences.md`, A1 |
 | Perf (dot svg) | 96.6% within 3× | p50 0.15×, p90 1.52×, 1 over-cap; about 3.6× slower than WASM at p50 |
 
 Accepted A10: graph 2784 throws `Map maximum size exceeded` on

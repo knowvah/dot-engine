@@ -34,22 +34,25 @@
  * @see plugin/core/gvrender_core_json.c
  */
 
-import type { Graph } from '../model/graph.js';
+import { isDirectedKind, type Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
 import type { Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import type { RendererPlugin } from '../gvc/context.js';
+import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { XdotOp, XdotColor } from '../xdot/types.js';
 import type { TextlabelT, FieldT } from '../common/types.js';
+import { HEADPORT, TAILPORT } from './dot/obj-record.js';
 import { gfmt5, XdotRenderer, type XdotDraws } from './dot.js';
-import { attachAttrs, nodeLayoutAttrs } from './dot/write-back.js';
+import { attachAttrs, DRAW_ATTRS, nodeLayoutAttrs } from './dot/write-back.js';
+import { pairWrittenSubgraphs } from './json-written-subgraphs.js';
 import { attachBeforeWriteWithClusterEdges as attachFirst, jsonNodes, labelSubgs, lookupCluster, nodesInSeq } from './json-cluster-edge.js';
 import { attrsWithoutLayoutBb } from '../gvc/layout-bb.js';
-import { agNameOf, localGraphAttrs } from '../model/cgraph-ops.js';
+import { agNameOf, localGraphAttrs, NODENAME_ESC } from '../model/cgraph-ops.js';
 import { CHAR_LATIN1 } from '../common/graph-init.js';
-import { parseDecoded } from '../parser/index.js';
+import { parseRendered } from '../parser/index.js';
 import { render as deviceRender } from '../gvc/device.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { parseXDot } from '../xdot/index.js';
@@ -65,9 +68,6 @@ import { encodeBytes } from '../common/byte-string.js';
 const XDOT_ATTR_NAMES: ReadonlySet<string> = new Set([
   '_draw_', '_ldraw_', '_hdraw_', '_tdraw_', '_hldraw_', '_tldraw_',
 ]);
-
-/** Graphviz's built-in node label default (`\N`). @see lib/common/input.c NODENAME */
-const DEFAULT_NODE_LABEL = '\\N';
 
 /** Loosely-typed JSON value tree, serialized with JSON.stringify. */
 type JVal = string | number | boolean | JVal[] | JObj;
@@ -215,35 +215,22 @@ interface DrawLookup {
 class HeldXdotRenderer extends XdotRenderer {
   protected override writeBack(): void { /* see attach */ }
   attach(g: Graph): void { super.writeBack(g); }
+  /** The subgraphs the rendered text leaves out. */
+  omittedSubgraphs(): ReadonlySet<Graph> { return this.omitted; }
+  /** The edges of the rendered text, in its order. */
+  writtenEdges(): readonly Edge[] { return this.edgesWritten; }
 }
 
-/** Root edges in agfstnode/agfstout order, each tagged with its canonical
- *  `tail head occurrence` key (stable across the port/xdot re-parse). */
-function canonicalRootEdges(g: Graph): Array<{ e: Edge; key: string }> {
-  const out: Array<{ e: Edge; key: string }> = [];
-  const counter = new Map<string, number>();
-  for (const n of nodesInSeq(g)) {
-    for (const e of n.outEdges(g)) {
-      const base = e.tail.name + '\0' + e.head.name;
-      const occ = counter.get(base) ?? 0;
-      counter.set(base, occ + 1);
-      out.push({ e, key: base + '\0' + occ });
-    }
-  }
-  return out;
+/** Root edges in agfstnode/agfstout order. */
+function canonicalRootEdges(g: Graph): Edge[] {
+  return nodesInSeq(g).flatMap((n) => n.outEdges(g));
 }
-
-/** XdotDraws field → xdot draw-attribute name. */
-const DRAW_FIELDS: ReadonlyArray<readonly [keyof XdotDraws, string]> = [
-  ['draw', '_draw_'], ['ldraw', '_ldraw_'], ['hdraw', '_hdraw_'],
-  ['tdraw', '_tdraw_'], ['hldraw', '_hldraw_'], ['tldraw', '_tldraw_'],
-];
 
 /** Overlay an object's pre-serialization draw strings onto its attr map,
  *  replacing the DOT-round-trip values (which drop a `\` before a `"`). */
 function applyDraws(attrs: Map<string, string> | undefined, d: XdotDraws | undefined): void {
   if (attrs === undefined || d === undefined) return;
-  for (const [field, attr] of DRAW_FIELDS) {
+  for (const [attr, field] of DRAW_ATTRS) {
     const v = d[field];
     if (v !== undefined) attrs.set(attr, v);
   }
@@ -261,39 +248,31 @@ function collectDrawLookup(g: Graph): DrawLookup | undefined {
     const ctx = createDefaultContext();
     ctx.register(xr);
     const xdotText = deviceRender(ctx, g, 'xdot');
-    xg = parseDecoded(xdotText);
+    xg = parseRendered(xdotText);
   } catch {
     return undefined;
   }
   const draws = xr.drawStringsByObject();
   const node = new Map<string, Map<string, string>>();
   for (const [nm, xn] of xg.nodes) node.set(nm, new Map(xn.attrs));
-  // Correlate each cluster with its xdot-re-render attrs by a PARALLEL walk
-  // keyed on the cluster OBJECT, not its name: a bare-name Map collides when two
-  // clusters share a name at different depths (graphs-b7). xg holds only the
-  // drawable clusters, so a g-child with no same-named xg-child here is a
-  // filtered non-cluster (or nested under one): descend g, hold xg (1436).
+  // Keyed by the subgraph OBJECT, not its name: names repeat at different depths (graphs-b7).
   const cluster = new Map<Graph, Map<string, string>>();
-  const correlate = (gSub: Graph, xgSub: Graph): void => {
-    for (const [nm, gChild] of gSub.subgraphs) {
-      const xgChild = xgSub.subgraphs.get(nm);
-      if (xgChild !== undefined) {
-        cluster.set(gChild, localGraphAttrs(xgChild));
-        correlate(gChild, xgChild);
-      } else {
-        correlate(gChild, xgSub);
-      }
-    }
-  };
-  correlate(g, xg);
-  // Edge draw attrs: match g-edges to xg-edges by the shared canonical key.
-  const xByKey = new Map<string, Map<string, string>>();
-  for (const { e, key } of canonicalRootEdges(xg)) xByKey.set(key, new Map(e.attrs));
+  pairWrittenSubgraphs(g, xg, xr.omittedSubgraphs(), (sub, written) => cluster.set(sub, localGraphAttrs(written)));
+  // Each edge statement of the text made one edge, in order (parseRendered), so
+  // the nth edge read back is the nth one written.
+  // Code review: edges are paired by position, assuming the re-read xdot text yields exactly
+  // one edge per written statement. Revisit if the writer or parseRendered can merge or split
+  // edge statements.
   const edge = new Map<Edge, Map<string, string>>();
-  for (const { e, key } of canonicalRootEdges(g)) {
-    const a = xByKey.get(key);
-    if (a !== undefined) edge.set(e, a);
-  }
+  xr.writtenEdges().forEach((e, i) => {
+    const a = new Map(xg.edges[i]!.attrs);
+    // DOT has no `:port` for an empty port, so an edge older than an `edge
+    // [tailport=...]` default got that default when the text was read back.
+    // Layout sets no port: the graph's own value stands.
+    a.delete(TAILPORT);
+    a.delete(HEADPORT);
+    edge.set(e, a);
+  });
   const graphAttrs = new Map(xg.attrs);
   // Overlay the lossless per-object draw strings, keyed by the ORIGINAL object,
   // over the (coordinate-faithful but draw-text-lossy) re-parsed attrs.
@@ -378,7 +357,7 @@ function assignIds(g: Graph, doXDot: boolean, draws?: DrawLookup): BuildCtx {
   for (const n of nodesInSeq(g)) nodeGid.set(n, n.info.clustnode ? lookupCluster(clusters, n.name) : sgcnt + ncnt++);
   const edgeGid = new Map<Edge, number>();
   let ecnt = 0;
-  for (const { e } of canonicalRootEdges(g)) edgeGid.set(e, ecnt++);
+  for (const e of canonicalRootEdges(g)) edgeGid.set(e, ecnt++);
   return {
     doXDot, draws, sgcnt, subgGid, nodeGid, edgeGid, dfsSubs,
     edgeLabelDeclared: isEdgeLabelDeclared(g),
@@ -506,11 +485,11 @@ function attachNodeRects(o: JObj, n: Node): void {
 // ---------------------------------------------------------------------------
 
 /** Effective node attributes: inherited defaults, explicit overrides, and the
- *  built-in `\N` label default. Mirrors agnxtattr/agxget resolution. */
+ *  built-in `\N` label default. @see lib/cgraph/attr.c:agnxtattr, agxget */
 function nodeEffectiveAttrs(n: Node): Map<string, string> {
   const m = new Map<string, string>(n.nodeDefaultsSnapshot ?? []);
   for (const [k, v] of n.attrs) m.set(k, v);
-  if (!m.has('label')) m.set('label', DEFAULT_NODE_LABEL);
+  if (!m.has('label')) m.set('label', NODENAME_ESC);
   return m;
 }
 
@@ -572,7 +551,7 @@ function memberEdgeGids(g: Graph, ctx: BuildCtx): number[] {
 
 /** Full edge objects for the top graph, AGSEQ-ordered. @see write_edges (top) */
 function buildEdgesArray(g: Graph, ctx: BuildCtx): JObj[] {
-  const edges = canonicalRootEdges(g).map(({ e }) => e);
+  const edges = canonicalRootEdges(g);
   edges.sort((a, b) => a.seq - b.seq);
   return edges.map((e) => buildEdgeObject(e, ctx));
 }
@@ -582,7 +561,7 @@ function buildGraphObject(g: Graph, top: boolean, ctx: BuildCtx): JObj {
   const o: JObj = {};
   o.name = agNameOf(g); // write_hdr: agnameof (%1 for a nameless root)
   if (top) {
-    o.directed = g.kind === 'directed' || g.kind === 'strict-directed';
+    o.directed = isDirectedKind(g.kind);
     o.strict = g.kind === 'strict-directed' || g.kind === 'strict-undirected';
   }
   // write_attrs (subgraphs inherit enclosing graph attrs via agxget)
@@ -653,7 +632,10 @@ export function buildJson(g: Graph, doXDot: boolean, preDraws?: DrawLookup): str
 }
 
 /** Everything the JSON writers leave to the graph walk: they write once, at the end. */
-abstract class JsonRendererBase {
+abstract class JsonRendererBase implements RendererPlugin {
+  abstract readonly type: string;
+  abstract beginGraph(g: Graph, job: RenderJob): void;
+  abstract endGraph(g: Graph, job: RenderJob): void;
   /** @see plugin/core/gvplugin_core.c registration table */
   readonly quality = 0;
   /** @see plugin/core/gvrender_core_json.c:745 render_features_json (default pad) */
@@ -661,7 +643,9 @@ abstract class JsonRendererBase {
   beginNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
-  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
+  /** emit_end_edge's labels run here too: their html cells take the anchor
+   * counter (json: a second time, after the inner xdot pass). (#280) */
+  endEdge(e: Edge, job: RenderJob): void { renderEdgeLabels(e, this, job); }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }
   polygon(_pts: Point[], _filled: boolean, _job: RenderJob): void { /* no-op */ }
@@ -673,16 +657,12 @@ abstract class JsonRendererBase {
 // Json0Renderer
 // ---------------------------------------------------------------------------
 
-/**
- * JSON0 renderer — position data only, no xdot draw operations.
- *
- * @see plugin/core/gvrender_core_json.c FORMAT_JSON0
- */
+/** JSON0 renderer — position data only, no xdot draw operations.
+ * @see plugin/core/gvrender_core_json.c FORMAT_JSON0 */
 export class Json0Renderer extends JsonRendererBase implements RendererPlugin {
   readonly type = 'json0';
 
   beginGraph(_g: Graph, _job: RenderJob): void { /* no-op */ }
-
   /**
    * Attach, then write: C's json_begin_graph runs attach_attrs (which ends by
    * undoing cluster edges) before json_end_graph writes, and json0 prints what
@@ -700,11 +680,8 @@ export class Json0Renderer extends JsonRendererBase implements RendererPlugin {
 // JsonRenderer
 // ---------------------------------------------------------------------------
 
-/**
- * JSON renderer — position data plus _draw_ arrays.
- *
- * @see plugin/core/gvrender_core_json.c FORMAT_JSON
- */
+/** JSON renderer — position data plus _draw_ arrays.
+ * @see plugin/core/gvrender_core_json.c FORMAT_JSON */
 export class JsonRenderer extends JsonRendererBase implements RendererPlugin {
   readonly type = 'json';
 

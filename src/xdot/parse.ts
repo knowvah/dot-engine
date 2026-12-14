@@ -29,6 +29,12 @@ const LONG_MAX_DIGITS = 19;
 const ULONG_MAX_DIGITS = 20;
 
 type PR<T> = { val: T; pos: number } | null;
+/**
+ * `cut`: bytes of a partial character that C kept after `val`; 0 when the count
+ * ended cleanly. They follow `pos` in `s`, or, for a string inside another one,
+ * can be bytes of its `tail` (then `pos` is the end of `s`).
+ */
+type StringResult = { val: string; pos: number; cut: number } | null;
 type OpResult = { op: XdotOp; pos: number } | "error";
 type OpMaybeResult = OpResult | null;
 
@@ -163,7 +169,7 @@ class XdotParser {
    *
    * Code review: only the end of the JS string stands for C's '\0' here; an
    * embedded U+0000 is skipped (and, in parseString's copy loop, copied) as
-   * data where C's char* would stop (xdot.c:117, :132-135). Revisit if
+   * data where C's char* would stop (xdot.c:118, :133-138). Revisit if
    * attribute strings containing a NUL can reach parseXDot (any caller that
    * does not truncate at the first NUL).
    * @see lib/xdot/xdot.c:parseString
@@ -175,45 +181,62 @@ class XdotParser {
   }
 
   /**
+   * parseString's copy loop: `len` bytes from `start`, where an escape prefix
+   * (a backslash that is not itself escaped) is copied but not counted. C walks
+   * `char*` one byte at a time, so a character costs its UTF-8 width; counting
+   * JS chars would read past the string into the next op.
+   *
+   * C also stops inside a character and keeps its first bytes. A JS string
+   * cannot hold them as part of a character, and the port drops them
+   * (maintainer ruling on #330, A16 in docs/known-divergences.md): `end` is
+   * then the index of the cut character, which starts no op and no number,
+   * like the continuation byte C resumes at. `owed` is what is left of the
+   * count: the bytes C kept of that character, or, when `end` is the end of
+   * `s`, the bytes the input is short.
+   * @see lib/xdot/xdot.c:parseString
+   */
+  static copyCounted(s: string, start: number, len: number): { end: number; owed: number } {
+    let owed = len;
+    let j = start;
+    let escaping = false; // was the previous character an escape prefix?
+    while (owed > 0 && j < s.length) {
+      const cp = s.codePointAt(j) as number;
+      const width = XdotParser.cpByteLen(cp);
+      if (width > owed) break;
+      if (escaping || s[j] !== "\\") {
+        escaping = false;
+        owed -= width;
+      } else {
+        escaping = true;
+      }
+      j += cp > 0xffff ? 2 : 1;
+    }
+    return { end: j, owed };
+  }
+
+  /**
    * `<count> <anything>-<count bytes>`: C skips every character between the
    * count and the first '-' (`while (*s && *s != '-') s++;`), not only white
    * space, so letters, backslashes, multi-byte characters and text that reads
    * like another op are all passed over. Running out of input before a '-'
    * is NULL. End of string stands for C's '\0'.
+   *
+   * The count is in bytes (C writes strlen over the UTF-8 bytes,
+   * @see plugin/core/gvrender_core_dot.c:85). Input that ends before the count
+   * is used up is NULL too (xdot.c:134-137). `tail` is how many bytes C's
+   * string has after the end of `s`: the `cut` of the string `s` came from.
+   * They can pay what is still owed; being part of a character, they end
+   * every other scan as the end of `s` does.
    * @see lib/xdot/xdot.c:parseString
    */
-  static parseString(s: string, pos: number): PR<string> {
+  static parseString(s: string, pos: number, tail = 0): StringResult {
     const ri = XdotParser.parseInt_(s, pos);
     if (!ri || ri.val <= 0) return null;
-    // The leading number is a BYTE count (C writes strlen over the UTF-8 bytes,
-    // @see plugin/core/gvrender_core_dot.c:83). C's parser walks `char*` byte by
-    // byte until `accounted == len`, so a multi-byte char (e.g. `ÿ`, 2 bytes)
-    // consumes all its bytes. Counting JS chars instead over-reads the op
-    // separator (`ÿ` → `ÿ `) — invisible to the xdot track (both sides use this
-    // parser) but caught by -Tjson.
-    const len = ri.val;
-    const cur = XdotParser.skipPastDash(s, ri.pos);
-    if (cur < 0) return null;
-    let out = "";
-    let accounted = 0;
-    let j = 0;
-    while (accounted < len) {
-      // C fails hard the moment input runs out before the byte budget is
-      // satisfied (`s[j] == '\0'` mid-loop). @see xdot/xdot.c:139-141.
-      if (cur + j >= s.length) return null;
-      const ch = s[cur + j];
-      const prev = j > 0 ? s[cur + j - 1] : "";
-      out += ch;
-      // An unescaped backslash is an escape prefix: consumed but not counted
-      // (matches C's `s[j] != '\\' || s[j-1] == '\\'` guard). Every other char
-      // counts its full UTF-8 byte width toward the byte budget.
-      if (ch === "\\" && prev !== "\\") { j++; continue; }
-      const cp = s.codePointAt(cur + j) as number;
-      accounted += XdotParser.cpByteLen(cp);
-      if (cp > 0xffff) { out += s[cur + j + 1]; j++; } // low surrogate half
-      j++;
-    }
-    return { val: out, pos: cur + j };
+    const start = XdotParser.skipPastDash(s, ri.pos);
+    if (start < 0) return null;
+    const { end, owed } = XdotParser.copyCounted(s, start, ri.val);
+    if (end === s.length && owed > tail) return null;
+    return { val: s.slice(start, end), pos: end, cut: owed };
   }
 
   /**
@@ -228,29 +251,29 @@ class XdotParser {
     return { val: align, pos: ri.pos };
   }
 
-  static parseStops(s: string, pos: number, n: number): { stops: XdotColorStop[]; pos: number } | null {
+  static parseStops(s: string, pos: number, n: number, tail: number): { stops: XdotColorStop[]; pos: number } | null {
     let cur = pos;
     const stops: XdotColorStop[] = [];
     for (let i = 0; i < n; i++) {
       const rf = XdotParser.parseReal(s, cur); if (!rf) return null;
-      const rc = XdotParser.parseString(s, rf.pos); if (!rc) return null;
+      const rc = XdotParser.parseString(s, rf.pos, tail); if (!rc) return null;
       stops.push({ frac: rf.val, color: rc.val });
       cur = rc.pos;
     }
     return { stops, pos: cur };
   }
 
-  static linGradient(s: string, pos: number): XdotLinearGrad | null {
+  static linGradient(s: string, pos: number, tail: number): XdotLinearGrad | null {
     const rx0 = XdotParser.parseReal(s, pos); if (!rx0) return null;
     const ry0 = XdotParser.parseReal(s, rx0.pos); if (!ry0) return null;
     const rx1 = XdotParser.parseReal(s, ry0.pos); if (!rx1) return null;
     const ry1 = XdotParser.parseReal(s, rx1.pos); if (!ry1) return null;
     const rn = XdotParser.parseUInt_(s, ry1.pos); if (!rn) return null;
-    const rs = XdotParser.parseStops(s, rn.pos, rn.val); if (!rs) return null;
+    const rs = XdotParser.parseStops(s, rn.pos, rn.val, tail); if (!rs) return null;
     return { x0: rx0.val, y0: ry0.val, x1: rx1.val, y1: ry1.val, stops: rs.stops };
   }
 
-  static radGradient(s: string, pos: number): XdotRadialGrad | null {
+  static radGradient(s: string, pos: number, tail: number): XdotRadialGrad | null {
     const rx0 = XdotParser.parseReal(s, pos); if (!rx0) return null;
     const ry0 = XdotParser.parseReal(s, rx0.pos); if (!ry0) return null;
     const rr0 = XdotParser.parseReal(s, ry0.pos); if (!rr0) return null;
@@ -258,7 +281,7 @@ class XdotParser {
     const ry1 = XdotParser.parseReal(s, rx1.pos); if (!ry1) return null;
     const rr1 = XdotParser.parseReal(s, ry1.pos); if (!rr1) return null;
     const rn = XdotParser.parseUInt_(s, rr1.pos); if (!rn) return null;
-    const rs = XdotParser.parseStops(s, rn.pos, rn.val); if (!rs) return null;
+    const rs = XdotParser.parseStops(s, rn.pos, rn.val, tail); if (!rs) return null;
     return { x0: rx0.val, y0: ry0.val, r0: rr0.val, x1: rx1.val, y1: ry1.val, r1: rr1.val, stops: rs.stops };
   }
 
@@ -266,14 +289,15 @@ class XdotParser {
     return (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9");
   }
 
-  static parseXDotColorAt(s: string, pos: number): PR<XdotColor> {
+  /** `tail` as in parseString; only a gradient's stop colours can use it. */
+  static parseXDotColorAt(s: string, pos: number, tail = 0): PR<XdotColor> {
     const c = pos < s.length ? s[pos] : "";
     if (c === "[") {
-      const g = XdotParser.linGradient(s, pos + 1); if (!g) return null;
+      const g = XdotParser.linGradient(s, pos + 1, tail); if (!g) return null;
       return { val: { type: "linear", ling: g }, pos };
     }
     if (c === "(") {
-      const g = XdotParser.radGradient(s, pos + 1); if (!g) return null;
+      const g = XdotParser.radGradient(s, pos + 1, tail); if (!g) return null;
       return { val: { type: "radial", ring: g }, pos };
     }
     if (c === "#" || c === "/" || XdotParser.isAlnum(c))
@@ -323,7 +347,7 @@ class XdotParser {
 
   static parseColorOp(ch: string, s: string, pos: number, fns: Partial<OpFunctions>): OpResult {
     const rs = XdotParser.parseString(s, pos); if (!rs) return "error";
-    const rc = XdotParser.parseXDotColorAt(rs.val, 0); if (!rc) return "error";
+    const rc = XdotParser.parseXDotColorAt(rs.val, 0, rs.cut); if (!rc) return "error";
     const clr = rc.val;
     if (clr.type === "none") {
       const op: XdotOp = { kind: ch === "C" ? "fill_color" : "pen_color", color: clr.clr };
@@ -421,7 +445,15 @@ class XdotParser {
 
 export function parseRect(s: string, pos: number): PR<XdotRect> { return XdotParser.parseRect(s, pos); }
 export function parsePolyline(s: string, pos: number): PR<XdotPolyline> { return XdotParser.parsePolyline(s, pos); }
-export function parseString(s: string, pos: number): PR<string> { return XdotParser.parseString(s, pos); }
+/**
+ * parseString and parseXDotColorAt by themselves, for the unit tests: without
+ * `cut` and `tail`. A gradient read as a counted string needs both, so read it
+ * through parseXDot (parseColorOp), not by joining these two.
+ */
+export function parseString(s: string, pos: number): PR<string> {
+  const r = XdotParser.parseString(s, pos);
+  return r && { val: r.val, pos: r.pos };
+}
 export function parseXDotColorAt(s: string, pos: number): PR<XdotColor> { return XdotParser.parseXDotColorAt(s, pos); }
 export function parseXDotFOn(s: string, opFns: Partial<OpFunctions>, sz: number, x: Xdot | null): Xdot | null {
   return XdotParser.parseXDotFOn(s, opFns, sz, x);

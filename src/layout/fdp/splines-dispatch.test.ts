@@ -78,15 +78,28 @@ describe('fdp HAS_CLUST_EDGE fallback', () => {
     fdpLayoutEngine(g);
     expect(warn).not.toHaveBeenCalled();
     const ab = [...g.edges.values()].find((e) => e.tail.name === 'a' && e.head.name === 'b');
-    expect(ab?.info.spl?.list[0]?.list.length).toBeGreaterThan(4);
+    // Native 16.1.2 carried (-Kfdp -Tdot) routes a--b as a 10-point bezier.
+    expect(ab?.info.spl?.list[0]?.list.length).toBe(10);
   });
 
-  it.each(['line', 'ortho', 'polyline', 'none'])(
-    'does not warn for splines=%s with a cluster edge (et <= ORTHO)',
-    (s) => {
+  // c touches the a--b obstacles, so ortho and polyline print spline_edges_'s
+  // fallback warning (#245), as native 16.1.2 carried does on these inputs
+  // (`-Kfdp -Tdot`, 2026-12-10); none prints the cluster-edge warning.
+  const FALLBACK_ORTHO =
+    'Warning: the bounding boxes of some nodes touch - falling back to straight line edges';
+  const FALLBACK_MARGIN =
+    'Warning: some nodes with margin (3.20,3.20) touch - falling back to straight line edges';
+  it.each([
+    ['line', []],
+    ['ortho', [FALLBACK_ORTHO]],
+    ['polyline', [FALLBACK_MARGIN]],
+    ['none', []],
+  ] as const)(
+    'does not warn about cluster edges for splines=%s (et <= ORTHO)',
+    (s, native) => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
       fdpLayoutEngine(parse(withClusterEdge(s)));
-      expect(warn).not.toHaveBeenCalled();
+      expect(warn.mock.calls.map((c) => c[0])).toEqual(native);
     },
   );
 });

@@ -1,0 +1,5 @@
+digraph G { concentrate=true ordering=out
+  h:s -> i -> j -> l
+  h:s -> { l p }
+  h:s -> m -> n -> o -> p
+}

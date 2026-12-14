@@ -21,6 +21,8 @@ import type { HtmlCell, HtmlImage, HtmlLabel, HtmlTable, HtmlText } from './html
 import {
   layoutHtmlTable, cellPad, cellBorder, withTableFont,
 } from './htmltable.js';
+import { fms } from './fma.js';
+import { fmax } from './libm-fminmax.js';
 import { TOP, BOTTOM, LEFT, RIGHT } from './splines-constants.js';
 import type { PlacedLine, HtmlFontInfo } from './htmltable-pos-runs.js';
 import {
@@ -343,7 +345,7 @@ export function placeCell(ctx: CellPlaceCtx): PlacedCell {
 function distributeExtra(sizes: number[], del: number, count: number): number[] {
   if (del <= 0 || count <= 0) return sizes;
   const extra = del / count;
-  const r = del - extra * count;
+  const r = fms(extra, count, del);
   const plus = r >= 0 ? Math.floor(r + 0.5) : Math.ceil(r - 0.5); // C ROUND
   return sizes.map((w, i) => w + extra + (i < plus ? 1 : 0));
 }
@@ -467,8 +469,8 @@ export function posHtmlTable(
   // table's own size: a FIXEDSIZE table first aligns ITSELF within the box
   // per its HALIGN/VALIGN (consuming delx/dely); any remaining extra space
   // is then distributed evenly across the columns/rows.
-  let delx = Math.max(box.ur.x - box.ll.x - dim.w, 0);
-  let dely = Math.max(box.ur.y - box.ll.y - dim.h, 0);
+  let delx = fmax(box.ur.x - box.ll.x - dim.w, 0);
+  let dely = fmax(box.ur.y - box.ll.y - dim.h, 0);
   if (tbl.fixedsize === true) {
     if (delx > 0) {
       if (tbl.align === 'left') box.ur.x = box.ll.x + dim.w;

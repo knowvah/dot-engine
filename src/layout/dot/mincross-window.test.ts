@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * vStart-window regression tests for mincross-order.ts.
+ * vStart-window regression tests for mincross-order.ts and mincross-reorder.ts.
  *
  * C reads the already-offset window pointer GD_rank(g)[r].v (advanced by
  * init_mccomp, aliased by merge_ranks). TS keeps rk.v as the full root array
@@ -16,7 +16,8 @@ import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import { fastEdge } from './fastgr.js';
-import { medians, reorderInner } from './mincross-order.js';
+import { medians } from './mincross-order.js';
+import { reorderInner } from './mincross-reorder.js';
 import type { MincrossContext } from './mincross-utils.js';
 import type { RankEntry } from '../../model/rankEntry.js';
 

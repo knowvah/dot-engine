@@ -13,19 +13,16 @@
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
-import type { Box, Point } from '../model/geom.js';
+import type { Bezier, Box, Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
-import type { ArrowDrawOp } from '../common/arrows-types.js';
-import type { GVColor } from '../common/color.js';
 import { resolveRenderColor } from './color-resolve.js';
 import { edgeIsTapered } from './svg-tapered-edge.js';
-import { findStopColor, parseStyleFlags } from '../common/style-resolve.js';
+import { findStopColor, parseStyleFlags, styleName } from '../common/style-resolve.js';
 import { deviceClip } from '../gvc/emit-xdot.js';
 import { edgeHasDrawableContent } from './svg.js';
-import type { Bezier } from '../model/geom.js';
 import type { RendererPlugin } from '../gvc/context.js';
 import { EdgeDrawBase } from './dot/edge-draw.js';
-import { attachXdotAttrs, renderedDraws, storedDraws } from './dot/write-back.js';
+import { attachAttrs, type XdotRun } from './dot/write-back.js';
 export * from './dot/types.js';
 export type { XdotDraws, SerCtx } from './dot/types.js';
 import type { XdotDraws } from './dot/types.js';
@@ -37,17 +34,14 @@ import { endArrowOps } from '../common/bezier-arrows.js';
 export * from './dot/xdot-ops.js';
 export * from './dot/attrs.js';
 import {
-  NON_LINE_STYLES, escBackslash, linearGradientOp,
+  XDOT_SKIPPED_STYLES, escBackslash, linearGradientOp,
   makeXbufs, radialGradientOp, trimFixed3, utf8Len, xdotFillColor, xdotFont,
   xdotNum, xdotPenColor, xdotPoint, xdotPoints, xdotStrOp,
 } from './dot/xdot-ops.js';
 
-
 // ---------------------------------------------------------------------------
 // XdotRenderer
 // ---------------------------------------------------------------------------
-
-
 
 /**
  * XDOT format renderer — mirrors plugin/core/gvrender_core_dot.c's xdot engine.
@@ -79,12 +73,14 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
    * serializer below is that shared `agwrite`; this flag is the only difference.
    * @see plugin/core/gvrender_core_dot.c:404,418,475,482
    */
-  protected override readonly emitDraws: boolean = true;
+  protected readonly emitDraws: boolean = true;
 
-  /** The draw strings agwrite prints for `obj`: `-Tdot` computes none (renderedDraws). */
-  protected drawsOf(obj: Node | Edge | Graph): XdotDraws | undefined {
-    if (!this.emitDraws) return storedDraws(obj.attrs);
-    return renderedDraws(obj, this.draws.get(obj), this.clusters.includes(obj as Graph));
+  /** The clusters endCluster ran for; a layer may skip some of GD_clust. */
+  private clusters: Graph[] = [];
+
+  /** This render's draw strings and clusters; undefined for `-Tdot`, which stores none. */
+  protected xdotRun(): XdotRun | undefined {
+    return this.emitDraws ? { drawsOf: (o) => this.draws.get(o), clusters: this.clusters } : undefined;
   }
 
   /** Per-render draw buffers. Indices 8/9 alias 1; 10/11 alias 5. */
@@ -104,6 +100,8 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
     this.textflags = new Array(12).fill(0);
     this.draws = new Map();
     this.clusters = [];
+    this.stored = undefined;
+    this.omitted = new Set();
   }
 
   /** This render's draw strings by ORIGINAL object. `-Tjson` lays them over the re-parsed xdot text,
@@ -127,7 +125,7 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
   }
 
   protected writeBack(g: Graph): void {
-    attachXdotAttrs(g, this.emitDraws ? (o) => this.drawsOf(o) : undefined);
+    attachAttrs(g, this.xdotRun(), this.stored);
   }
 
   /** Emit the canvas background polygon into the GDRAW buffer.
@@ -296,15 +294,15 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
   beginCluster(_sg: Graph, _job: RenderJob): void { /* no-op */ }
 
   endCluster(sg: Graph, _job: RenderJob): void {
-        const draw = this.flush(EmitState.CDraw);
+    const draw = this.flush(EmitState.CDraw);
     const ldraw = this.flush(EmitState.CLabel);
     if (draw || sg.info.label != null) {
       const set = this.drawsFor(sg);
       if (draw) set.draw = draw;
       // Set whenever GD_label is, from an empty buffer too (an invisible cluster, a "\n"
       // label), by plain agxset, NOT put_escaping_backslashes like node/edge/graph labels:
-      // no escBackslash. The source `\"`/`\\` survive as-is through agstrcanonText on
-      // serialize (drawAttr). @see gvrender_core_dot.c:285-286 xdot_end_cluster
+      // no escBackslash. The source `\"`/`\\` survive as-is through agstrcanon at
+      // output. @see gvrender_core_dot.c:285-286 xdot_end_cluster
       if (sg.info.label != null) set.ldraw = ldraw;
     }
     this.clusters.push(sg);
@@ -406,15 +404,11 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
       this.penwidth[st] = obj.penWidth;
       s += xdotStrOp('S ', 'setlinewidth(' + trimFixed3(obj.penWidth) + ')');
     }
-    // Named styles carried in obj.rawStyle (the parsed style tokens, e.g. an
-    // explicit `style="solid"`/`"dashed"`) emit an `S` op — but only the LINE
-    // styles. xdot_style filters filled/bold/setlinewidth; the polygon/fill
-    // styles (rounded/diagonals/striped/wedged/invis/radial/tapered) are
-    // consumed by the shape/fill code before gvrender_set_style, so native
-    // never emits them as `S` ops either. @see gvrender_core_dot.c:184
+    // Every token of the raw style but filled/bold/setlinewidth is an `S` op.
+    // @see gvrender_core_dot.c:184
     if (obj.rawStyle.length > 0) {
       for (const p of obj.rawStyle) {
-        if (NON_LINE_STYLES.has(p) || p.startsWith('setlinewidth')) continue;
+        if (XDOT_SKIPPED_STYLES.has(styleName(p))) continue;
         s += xdotStrOp('S ', p);
       }
     } else {

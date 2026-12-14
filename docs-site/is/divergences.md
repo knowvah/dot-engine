@@ -1,5 +1,5 @@
 ---
-sourceHash: dad93eacea89f67636774dd0ec6fd93effadac3f8278f054fe562cd1e99c0865
+sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -117,7 +117,7 @@ að **þrengja** A1 í „ekkert virkt frávik á viðmiðunarkerfinu“, aldrei
 útrýma fyrirvaranum um mismunandi kerfi; niðurstöðurnar hingað til (hér á eftir) standast það
 þak: `circo`/`twopi`/`osage` hafa hver um sig afhjúpað og rótargreint nokkur
 raunveruleg A1/A9-tilvik, og `neato`/`fdp`/`sfdp` eru nú í 99.9/97.3/69.0%
-innan 0.5pt frá innbyggðu á 942 atriða heildinni (graphviz 16.1.3), sem þýðir að yfirfærða
+innan 0.5pt frá innbyggðu á 942 atriða heildinni (graphviz 16.1.3, mælt fyrir #336), sem þýðir að yfirfærða
 reikningsaðferðin (`fma.ts`, `arm-pow.ts`, samstilltur slembitölugjafi) heldur fyrir flest graf —
 og hvert eitt afgangsfráviksauðkenni á 942 atriða heildinni er rakið sérstaklega með innsprautun (rek lausnara
 á móti galla í yfirfærslu) í stað þess að vera skilið eftir sem óflokkað rek. Sjá einkenni ítrekandi véla hér á eftir.
@@ -165,6 +165,14 @@ beygir ræðst því af röðun síðasta ULP í
 hindranasafni hvorrar hliðar sem var sótt endurskapar ákvörðun hvorrar hliðar nákvæmlega,
 og innsprautun á `ND_pos` véfréttarinnar fyrir leiðingu inn í yfirfærsluna gefur 0 mun
 (`attribution-twopi.json`) — leiðing og úttak eru trú upp á bæti.
+
+**Innfædda forritið endurtekur ekki þessa leggi (2026-12-13, #336).** Innfædda forritið
+teiknar `Z->I` og `i->Z` á tvo eða þrjá vegu milli keyrslna, því GTS raðar leggjum eftir
+úthlutunarvistfangi. Frá #336 er einn leggur rangur í yfirfærslunni þar sem þeir voru
+tveir, mælt á móti þeirri teikningu sem innfædda forritið gerir oftast; á móti keyrslu
+sem teiknar `Z->I` beinan er yfirfærslan verri en áður. Textinn hér að ofan lýsir
+stöðunni fyrir #336. Óskað er eftir úrskurði í
+[#391](https://github.com/knowvah/dot-engine/issues/391).
 
 `1855` er geisla-/stjörnu-**spegil**afbrigði af sama PRISM-FP-verkun
 fyrir leiðingu (samþykkt 2026-07-11): 31 lauf þess liggja nákvæmlega á einum hring, þannig að
@@ -829,6 +837,15 @@ og námundunarsuðið á stýriskel sem er nefnt í
 þessum flokki; kaflinn er varðveittur sem söguleg skjölun. Bæði þekktu tilvikin eru
 **`conformant`**: `2620` (2026-07-11) og `2646` (2026-10-12).
 
+**Ákveðið á hverjum stað (2026-12-13, #336).** Úttak þýðanda véfréttarinnar sjálfrar
+telur upp hverja margföldun-samlagningu sem clang dregur saman. Fyrir hverja þeirra í
+C-falli sem yfirfærslan hefur segir skrá
+(`plans/issue-336-fma-contraction/harness/ledger/`) hvað yfirfærslan gerir: hún sameinar
+hana með `fma()` (`src/common/fma.ts`), lætur hana vera venjulega af því að margfeldið
+er nákvæmt, eða lætur hana vera ósameinaða þar sem vigurvædd aðallykkja véfréttarinnar
+gerir það. Köll á `fmin`/`fmax` fara um `src/common/libm-fminmax.ts`. `poly_init` var
+sameinað fyrir #336. Það sem á eftir fer er saga.
+
 **Flokkur.** clang arm64 þýðir véfréttarkeyrsluskrána með `-ffp-contract=on`,
 sem sameinar valdar margföldunar-og-samlagningarrunur í einstakar FMA-skipanir; yfirfærslan
 keyrir á V8, sem framkvæmir stranga IEEE-754-námundun. Á bitaeins inntaki eru þau ósammála um 1–2 ULP í hverri
@@ -882,7 +899,7 @@ vegalengd sína í hverju skrefi (`sgraph.c:165`, speglað í yfirfærslunni sem
 fyrir 4 leidda leggi (ferla + örvaodda þeirra); afgangsmunur er
 afleidd endurnúmering á ±1 braut vegna þessara 4 flippa.
 
-**Hvers vegna samþykkt (óhjákvæmileiki sannaður með stýrðri tilraun).** Sjálfstætt
+**Hvers vegna það var þá samþykkt (sýnt með stýrðri tilraun; saga).** Sjálfstætt
 C-tilraunaforrit sem breytti aðeins `-ffp-contract` endurskapaði báðar hliðar
 á hornpunkti sexhyrningsins sem er ólíkur: `-ffp-contract=on` → `310.29250168188713`
 (passar við véfréttina), `-ffp-contract=off` → `310.29250168188707` (passar við
@@ -891,8 +908,8 @@ yfirfærsluna), og ólíka aðgerðin einangruð við hornpunkt `i=3`
 innsprautunartilraun (eina breytan: inntaksgildi ortho) staðfesti
 magnarann: að mata `orthoEdges` í yfirfærslunni sjálfri á nákvæm `coord`/`xsize`/`ysize` frá C lækkar öll 4 gangafrávik í 0 — ortho-kóðinn
 hefur engan galla, hann er bara viðkvæmur (eins og eigin völundarhúsakostnaðarleiðing C) fyrir 1–2 ULP færslu í
-inntaki sínu. Að passa þýddi að herma eftir sértækri FMA-sameiningu clang á einu þýddu segðartré
-í `poly_init` — að elta þýddan grip, ekki að yfirfæra merkingu frumkóða.
+inntaki sínu.
+Á sínum tíma var þetta samþykkt sem gripur þýðingar; nú sameinar yfirfærslan það líka.
 Full greining: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
 **Hermd undantekning (ekki samþykkt): `triang.c:ccw`.** Einn sameiningarstaður
@@ -1263,6 +1280,14 @@ og `registry-staleness.test.ts` myndi merkja færsluna sem úrelta. Sönnunargö
 
 Sönnunargögn: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
+### A15. Litastrengir escape-aðir í svg `fill=` og `stroke=` {#a15-colour-strings-escaped-in-svg-fill-and-stroke}
+
+**Fyrir áhrifum:** svg-úttak fyrir litalista þar sem fyrsta stak er þekkt litaheiti og síðari stök innihalda `"`, `&`, `<` eða `>`, á fyllingu punktahnúts eða fyllingu örvaroddar, til dæmis `fillcolor="red:\" onclick=\"x"`.
+
+**Hvað er ólíkt.** Fyrir svg heldur þekkt litaheiti öllum listastrengnum og upprunalega útgáfan skrifar hann óunninn í eigindina (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), svo `"` lýkur eigindinni og `onclick="x"` verður sjálfstæð eigind: `<ellipse fill="red:" onclick="x" …>`. Gáttin XML-escape-ar strenginn: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Textafylling (`svg_textspan`) er escape-uð á sama hátt. Litastrengur án þessara fjögurra stafa er skrifaður bæti fyrir bæti eins og upprunalega útgáfan skrifar hann.
+
+**Hvers vegna samþykkt.** Þetta er öryggisleiðrétting, gerð með úrskurði umsjónarmanns (#319, 2026-12-11) í stað reglu ADR-0003 um að aðeins flutt upstream-leiðrétting megi breyta hegðun gáttarinnar: úttak upprunalegu útgáfunnar leyfir ótraustu DOT að bæta eigindum, svo sem atburðameðhöndlurum, við SVG. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` festir escape-aða úttakið fyrir könnunina `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+
 ---
 
 ## Yfirfærslur fyrir 16.1.1 í bið {#pending-16-1-1-ports}
@@ -1479,15 +1504,24 @@ er ólík innbyggðu Graphviz. Fundið af verkefninu `v2-silent-gaps`
   passa), `pcp_rotate` (sama inntak gefur sama úttak), stöður og
   aðdráttarliðurinn (bita-eins). Dæmi: stakur þríhyrningur `a--b; a--c; b--c`
   við sjálfgefið sáðgildi.
-- **fdp getur verið ólíkt innbyggðu vegna `cos`/`sin` í libm hýsilsins.** fdp fylgir
-  Graphviz eftir 15.0.0 (fráhrinding með hypot-fjarlægð, `Mlimit`), með `hypot`
-  í libm hýsilsins endurskapað bita fyrir bita (`src/common/libm-hypot.ts`, 0
-  frávik á 400 þúsund sýnum). 251 af 252 golden-inntökum sem fdp getur teiknað
-  passa nákvæmlega við innbyggðu smíðina; hið eina sem eftir er
-  (`parallel-cluster-ldbxtried`) setur klasahafnarhnúta með
-  `T_Wd * cos(alpha)`, og `cos(-2.3840764867756761)` í libm á macOS er 1 ulp frá
-  `Math.cos` í V8; kraftalykkja fdp magnar það upp í um 3 tommur. `cos` frá Apple
-  er ekki endurskapanlegt úr stuttu líkani eins og `hypot` er.
+- **fdp getur verið ólíkt innbyggðu vegna `cos`/`sin` í libm hýsilsins.** fdp
+  fylgir Graphviz eftir 15.0.0 (fráhrinding eftir hypot-fjarlægð, `Mlimit`), þar
+  sem `hypot` í libm hýsilsins er endurgert bita fyrir bita
+  (`src/common/libm-hypot.ts`, 0 frávik á 400k sýnum). `atan2` á stöðum
+  klasahafna (`layout.c:getEdgeList`, `tlayout.c:initPositions`) er reiknað rétt
+  námundað (`src/common/libm-atan2.ts`, 0 skekkjur á 100k sýnum), sem fellur
+  saman við libm macOS nema á þeim fátíðu inntökum þar sem macOS námundar ekki
+  rétt (um 0,4% slembiinntaka; `windows-KW91` og `share-b106` rekast á eitt).
+  `cos`/`sin` við staðsetningu hafna (`T_Wd * cos(alpha)`) eru ekki líkönuð
+  (úrskurður í #209), og 1 ulp munur þar milli libm macOS og
+  `Math.cos`/`Math.sin` í V8 færir enn uppsetninguna: á macOS er
+  `cos(-2.3840764867756761)` 1 ulp frá gildi V8, og kraftalykkja fdp magnar það
+  upp í um 3 tommur. Golden-inntakið `parallel-cluster-ldbxtried` og
+  safnlínurnar `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
+  `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,
+  `tree-doc-infosrc-plugins` og `tree-doc-dotguide-compound` (eitt `bb` klasa
+  hliðrað um 1.6e-14) víkja frá af þeirri ástæðu einni: með gildum macOS
+  sprautuðum inn jafngilda þær innbyggðu (graphviz 16.1.3).
 - **Innbyggð hrun sem yfirfærslan skilgreinir.** Innbyggða Graphviz lýkur með 139 í neato `mode=KK` með `model=mds` og legg með `len` í næstum hverri keyrslu (1 lifði af um 1500; `mds_model` vísar í `GD_dist` með raðnúmeri sem byrjar á 1: yfirflæði á hrúgu). Gáttin sleppir hólfum utan marka og niðurstaða hennar samsvarar þeirri keyrslu innan 0,01. `circuit_model` vísar með `AGSEQ` sem byrjar á 1 (`circuit.c:46`), svo lína 0 í fylki þess er aldrei skrifuð og fylkið er sérstætt fyrir hvert netrit, samhangandi eða ekki: innbyggt `mode=KK` með `model=circuit` skilar aldrei circuit-uppsetningu. Þegar ferlið lifir af skrifar það `Warning: graph <name> is disconnected. Hence, the circuit model` og fellur aftur á stystu leiðir; sama villa les út fyrir línubendafylkið þegar síðast búni hnúturinn hefur legg, svo innbyggða útgáfan lýkur oftast með 139 (um 3 keyrslur af 4 á prófunarnetritinu). Gáttin tekur alltaf leiðina sem lifir af: viðvörunina og síðan stystu leiðir, samhangandi netrit eða ekki. Með `pack=true` hrundi innbyggða útgáfan í hverri keyrslu (0 lifðu af úr yfir 3000 á hvoru tveggja netritanna); samkvæmt ákvörðun varar gáttin við fyrir hvern hluta undir eigin nafni (`_neato_cc0`, `_neato_cc1`, ...), notar stystu leiðir og pakkar. Ekkert innbyggt úttak er til fyrir þá samsetningu; uppsetningin jafngildir innbyggðu `model=shortpath` fyrir sama netrit.
 - **Jafntefli í VPSC fylgja sköpunarröð, ekki hrúguvistfangi.** Innbyggða `IncVPSC::splitBlocks` gengur í gegnum `std::set<Block*>` sem er raðað eftir hrúguvistfangi á meðan það setur inn í það, og `CmpNodePos` sker úr um jafnar staðsetningar eftir vistfangi, svo innbyggt úttak fyrir `overlap=vpsc|ipsep` og takmarkað `mode=ipsep` er breytilegt milli keyrslna þegar staðsetningar eru jafnar (eitt tilvik gaf 21 mismunandi niðurstöðu í 300 keyrslum). Gáttin raðar jafnteflum eftir sköpunarröð og heimsækir alltaf nýja kubba, svo úttak hennar er ákvarðandi. Jafntefli sópunarviðburða fylgja libc++: gáttin inniheldur gátt á `std::sort` þess, svo jafnteflisröðin samsvarar innbyggðu. Hún jafngildir sýnatekinni innbyggðri keyrslu í jafnteflistilvikunum sem voru athuguð. Tilvikið með 40 hnútum (`dir1 n40`), sem áður samsvaraði engri af 29 sýnatekinni innbyggðum niðurstöðum, er skýrt: í 332 innbyggðum keyrslum gaf `libvpsc.a` véfréttarinnar 17 mismunandi úttök, en innbyggt afrit sem raðar aðeins `Blocks` eftir sköpunarvísi gaf 1 í 332, og gáttin er bita fyrir bita eins og það. Vistfangaröð kubba er allur munurinn í því tilviki; fullyrðingin er mæld aðeins á `dir1 n40` (eftirfylgni 110).
 
@@ -1504,6 +1538,10 @@ Hver liður segir hvað innfædda gerir og hvað portið gerir.
 - **Önnur uppröðun fdp á sama grafi breytist í innfædda með hrúguvistföngum.** `deriveGraph` og `genPorts` bera saman hnútabendla (`lib/fdpgen/layout.c:466,501,637`). Yfir 12 innfæddar keyrslur hvor fellur teikning 2 af `graphs-fdp` sem `plain` í 2 flokka (1 og 11 keyrslur) og `1581` sem `dot` í 2 flokka (8 og 4 keyrslur); portið er bæta-eins og 1 keyrslu flokkur `plain` og innan 5e-13 frá 4 keyrslu flokki `dot`. Innfædda byggt með þessum þremur samanburðum á `ND_id` endurtekur sig 8 af 8 og er bæta-eins og portið á `plain`. Val eingöngu í portinu: innfædda `attach_attrs` endar á `undoClusterEdges` (`lib/common/output.c:403-404`). `json`- og `json0`-ritarar yfirfærslunnar afturkalla milliliðina áður en skrifað er, eins og C gerir; `dot`- og `xdot`-ritararnir lesa `__0:` milliliðina, svo hjá þeim keyrir afturköllunin við næsta umbrot, ekki við teikningu.
 - **`T`-aðgerð í `_draw_` eða `_background` grafsins.** Innfædda hrynur með minnisvillu (útgönguskilakóði 139): `op->span` er NULL utan neato `-n` (`xdotBB`, `lib/neatogen/neatoinit.c:560`). Portið teiknar engan texta fyrir hana.
 - **neato á undirgrafi.** Innfædda hætti með 139 við uppröðun beggja undirgrafa í því eina grafi sem var prófað, venjulegs undirgrafs og klasa. Portið skilar úttaki.
+- **`sep` eða `esep` án tölu.** Fyrir tómt gildi, bil eða stakt `+` skilar `sscanf` EOF,
+  sem `parseFactor` (`lib/neatogen/adjust.c:1019`) telur heppnað: innfædda forritið
+  heldur áfram með tvær ófrumstilltar tölur. Yfirfærslan les enga spássíu úr eigindinni,
+  svo sjálfgefna spássían gildir.
 
 ### Niðurstöður 11. hluta
 

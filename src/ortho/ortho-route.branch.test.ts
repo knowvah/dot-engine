@@ -23,6 +23,7 @@ import { makeGraph } from "./rawgraph.js";
 import { newChanDict } from "./maze-channels.js";
 import { CdtOset } from "./chan-dict.js";
 import { Bend } from "./types.js";
+import { agseterrf } from "../common/agerr.js";
 import type { OrthoSegment, Maze, ChanItem, Paird, SGraph, Channel } from "./types.js";
 
 const B_NODE = Bend.B_NODE;
@@ -61,17 +62,36 @@ function emptyMaze(): Maze {
 
 // ─── segCmp: top-level incomparable guard ─────────────────────────────────────
 
+/** segCmp's result and what it printed (C's seg_cmp agerrorf). */
+function segCmpErr(a: OrthoSegment, b: OrthoSegment): { r: number; err: string } {
+  const pieces: string[] = [];
+  const prev = agseterrf((s) => { pieces.push(s); });
+  try {
+    return { r: segCmp(a, b), err: pieces.join("") };
+  } finally {
+    agseterrf(prev);
+  }
+}
+
+const INCOMPARABLE = "Error: incomparable segments !! -- Aborting\n";
+
 describe("segCmp — incomparable guard", () => {
-  it("returns -2 when isVert differs", () => {
+  it("returns -2 and prints C's error when isVert differs", () => {
     const a = seg(true, 100, 0, 10, B_NODE, B_NODE);
     const b = seg(false, 100, 0, 10, B_NODE, B_NODE);
-    expect(segCmp(a, b)).toBe(-2);
+    expect(segCmpErr(a, b)).toEqual({ r: -2, err: INCOMPARABLE });
   });
 
-  it("returns -2 when commCoord differs", () => {
+  it("returns -2 and prints C's error when commCoord differs", () => {
     const a = seg(false, 100, 0, 10, B_NODE, B_NODE);
     const b = seg(false, 200, 0, 10, B_NODE, B_NODE);
-    expect(segCmp(a, b)).toBe(-2);
+    expect(segCmpErr(a, b)).toEqual({ r: -2, err: INCOMPARABLE });
+  });
+
+  it("prints nothing for comparable segments", () => {
+    const a = seg(false, 100, 0, 10, B_NODE, B_NODE);
+    const b = seg(false, 100, 20, 30, B_NODE, B_NODE);
+    expect(segCmpErr(a, b)).toEqual({ r: 0, err: "" });
   });
 });
 
@@ -351,7 +371,7 @@ describe("assignSegs — segment with no matching channel is skipped, not thrown
   it("does not throw and leaves no trace when chanSearch misses", () => {
     const mp = emptyMaze();
     const s = seg(true, 999, 0, 10, B_NODE, B_NODE);
-    expect(() => assignSegs([{ segs: [s] }], mp)).not.toThrow();
+    assignSegs([{ segs: [s] }], mp);
     expect(s.indNo).toBeNull();
   });
 });

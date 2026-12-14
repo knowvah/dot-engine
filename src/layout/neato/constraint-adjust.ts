@@ -20,12 +20,12 @@
  * @see lib/neatogen/constraint.c:cAdjust
  */
 
+import { fma } from '../../common/fma.js';
 import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import type { EdgeList } from '../../model/nodeInfo.js';
 import { DtBag } from '../../cdt/index.js';
-import { cround } from '../../common/arith.js';
 import { d2i } from '../../util/math.js';
 import { rank } from '../dot/ns.js';
 import { elistAppend } from '../dot/fastgr.js';
@@ -387,24 +387,39 @@ function overlaps(p: Nitem[]): boolean {
 }
 
 /**
+ * C's `POINTS` macro in an int: `ROUND(inches * 72)`, the half added with the
+ * same rounding as the product; a NaN gives 0 and an overflow saturates, as the
+ * oracle's `fcvtzs w` does.
+ * Code review: `pos` values beyond +/-2^31 may place boxes differently from native,
+ * whose later int sums wrap and these do not. Revisit if extreme `pos` values with
+ * overlap=ortho must match native.
+ * @see lib/common/geom.h:POINTS
+ */
+function points(inches: number): number {
+  const half = inches * POINTS_PER_INCH >= 0 ? 0.5 : -0.5;
+  const v = fma(inches, POINTS_PER_INCH, half);
+  return Number.isNaN(v) ? 0 : d2i(v);
+}
+
+/**
  * Additive margins convert with d2i (clamp to INT_MIN..INT_MAX, else
  * truncate) since graphviz 16.1 (13e5f6ce8). Exported for tests.
  * @see lib/neatogen/constraint.c:initItem
  * @internal
  */
 export function initItem(n: Node, margin: ExpandT): Nitem {
-  const x = cround(SCALE * (n.info.pos?.[0] ?? 0) * POINTS_PER_INCH);
-  const y = cround(SCALE * (n.info.pos?.[1] ?? 0) * POINTS_PER_INCH);
+  const x = points(SCALE * (n.info.pos?.[0] ?? 0));
+  const y = points(SCALE * (n.info.pos?.[1] ?? 0));
   const width = n.info.width ?? 0;
   const height = n.info.height ?? 0;
   let w2: number;
   let h2: number;
   if (margin.doAdd) {
-    w2 = d2i(SCALE * (cround((width / 2.0) * POINTS_PER_INCH) + margin.x));
-    h2 = d2i(SCALE * (cround((height / 2.0) * POINTS_PER_INCH) + margin.y));
+    w2 = d2i(SCALE * (points(width / 2.0) + margin.x));
+    h2 = d2i(SCALE * (points(height / 2.0) + margin.y));
   } else {
-    w2 = cround(margin.x * SCALE2 * width * POINTS_PER_INCH);
-    h2 = cround(margin.y * SCALE2 * height * POINTS_PER_INCH);
+    w2 = points(margin.x * SCALE2 * width);
+    h2 = points(margin.y * SCALE2 * height);
   }
   return {
     val: 0,

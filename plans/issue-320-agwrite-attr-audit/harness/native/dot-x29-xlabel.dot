@@ -1,0 +1,22 @@
+digraph {
+	graph [bb="0,0,205,52.8"];
+	node [label="\N",
+		xlp=5
+	];
+	subgraph s {
+		node [rects=r,
+			xlp="1,1"
+		];
+		c	[height=0.5,
+			pos="178,18",
+			width=0.75];
+	}
+	a	[height=0.5,
+		pos="34,18",
+		width=0.75,
+		xlabel=x,
+		xlp="3.5,44.4"];
+	b	[height=0.5,
+		pos="106,18",
+		width=0.75];
+}

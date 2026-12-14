@@ -19,6 +19,9 @@
  * @see lib/neatogen/adjust.c
  */
 
+import { fmax, fmin } from '../../common/libm-fminmax.js';
+import { atof } from '../../common/scan-doubles.js';
+import { fma } from '../../common/fma.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Point } from '../../model/geom.js';
@@ -93,12 +96,6 @@ function setBoundBox(st: InfoState, ll: Point, ur: Point): void {
   st.se = { x: st.pxmax, y: st.pymin };
 }
 
-/** C `atof` on the leading numeric prefix (0 when there is none). */
-function atof(s: string): number {
-  const m = /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(s);
-  return m === null ? 0 : parseFloat(m[0]);
-}
-
 /**
  * Extremes of the polygons, then the bounding box as a `voro_margin`
  * (default 0.05) expansion of them. Requires at least one site.
@@ -111,10 +108,10 @@ export function chkBoundBox(st: InfoState, graph: Graph): void {
   let yMax = -Number.MAX_VALUE;
   for (const ip of st.nodeInfo) {
     const pp = ip.poly;
-    xMin = Math.min(xMin, pp.origin.x + ip.site.coord.x);
-    yMin = Math.min(yMin, pp.origin.y + ip.site.coord.y);
-    xMax = Math.max(xMax, pp.corner.x + ip.site.coord.x);
-    yMax = Math.max(yMax, pp.corner.y + ip.site.coord.y);
+    xMin = fmin(xMin, pp.origin.x + ip.site.coord.x);
+    yMin = fmin(yMin, pp.origin.y + ip.site.coord.y);
+    xMax = fmax(xMax, pp.corner.x + ip.site.coord.x);
+    yMax = fmax(yMax, pp.corner.y + ip.site.coord.y);
   }
   const marg = aggetGraph(graph, 'voro_margin');
   const margin = marg !== undefined && marg !== '' ? atof(marg) : DEFAULT_VORO_MARGIN;
@@ -178,8 +175,8 @@ export function geomUpdate(st: InfoState, doSort: boolean): void {
   st.xmin = Number.MAX_VALUE;
   st.xmax = -Number.MAX_VALUE;
   for (const s of st.sites) {
-    st.xmin = Math.min(st.xmin, s.coord.x);
-    st.xmax = Math.max(st.xmax, s.coord.x);
+    st.xmin = fmin(st.xmin, s.coord.x);
+    st.xmax = fmax(st.xmax, s.coord.x);
   }
   st.ymin = st.sites[0]!.coord.y;
   st.ymax = st.sites[st.sites.length - 1]!.coord.y;
@@ -196,7 +193,7 @@ function spreadToRight(sites: Site[], ip: number, kp: number, cnt: number): void
   const xdel = (sites[kp]!.coord.x - sites[ip]!.coord.x) / cnt;
   let i = 1;
   for (let jp = ip + 1; jp < kp; jp++) {
-    sites[jp]!.coord.x += i * xdel;
+    sites[jp]!.coord.x = fma(i, xdel, sites[jp]!.coord.x);
     i++;
   }
 }
@@ -287,6 +284,9 @@ export function sAdjust(st: InfoState): number {
   let iterCnt = 0;
   if (countOverlap(st, iterCnt) === 0) return 0;
   rmEquality(st);
+  // Code review: this loop and overlap-prism.ts's `do..while (overlap)` have no
+  // iteration cap, as in C, so a non-finite sep/esep margin that keeps every box
+  // overlapping would not end. Revisit if such a hang is reported.
   for (;;) {
     rePos(st);
     iterCnt++;

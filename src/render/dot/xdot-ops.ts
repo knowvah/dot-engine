@@ -10,11 +10,12 @@
 import type { Point } from '../../model/geom.js';
 import type { GVColor } from '../../common/color.js';
 import { colorxlate } from '../../common/color.js';
+import { fma } from '../../common/fma.js';
 import { getGradientPoints } from '../svg-gradient.js';
 import { EmitState, toFixed2HalfEven } from '../../gvc/job.js';
 import { printfSig, printfFixed } from '../../util/printf-round.js';
 import { isHtmlValue } from '../../common/html-string.js';
-import { agstrcanon } from '../map.js';
+import { agstrcanon } from '../agstrcanon.js';
 import { byteLength } from '../../common/byte-string.js';
 
 // ---------------------------------------------------------------------------
@@ -33,16 +34,13 @@ export const NEAR_ZERO = 0.005;
 export const NUM_XBUFS = 8;
 
 /**
- * Style tokens that never become an xdot `S` op: `filled`/`bold`/`setlinewidth`
- * are filtered by xdot_style itself; the polygon/fill styles are consumed by the
- * shape/fill code before gvrender_set_style, so they never reach the render
- * style. Only line styles (solid/dashed/dotted + unknown) emit an `S` op.
- * @see plugin/core/gvrender_core_dot.c:184 xdot_style · lib/common/shapes.c
+ * Style tokens xdot_style itself drops (the argument of `setlinewidth` is carried by the
+ * pen width op). Every other token of obj.rawStyle is an `S` op; the
+ * shape and cluster code took its own tokens (rounded, striped...) out of the
+ * list before it got here.
+ * @see plugin/core/gvrender_core_dot.c:184 xdot_style
  */
-export const NON_LINE_STYLES: ReadonlySet<string> = new Set([
-  'filled', 'bold', 'rounded', 'diagonals', 'striped', 'wedged',
-  'invis', 'invisible', 'radial',
-]);
+export const XDOT_SKIPPED_STYLES: ReadonlySet<string> = new Set(['filled', 'bold', 'setlinewidth']);
 
 // ---------------------------------------------------------------------------
 // printNum — @see lib/gvc/gvdevice.c:gvprintnum
@@ -254,8 +252,8 @@ export function radialGradientOp(
   const cy = gp.g0.y;
   const r1 = gp.g1.x;
   const r2 = gp.g1.y;
-  const c1x = angleDeg === 0 ? cx : cx + r1 * Math.cos(rad);
-  const c1y = angleDeg === 0 ? cy : cy + r1 * Math.sin(rad);
+  const c1x = angleDeg === 0 ? cx : fma(r1, Math.cos(rad), cx);
+  const c1y = angleDeg === 0 ? cy : fma(r1, Math.sin(rad), cy);
   const inner =
     '(' + xdotNum(c1x) + ' ' + xdotNum(c1y) + ' ' + xdotNum(r1) + ' ' +
     xdotNum(cx) + ' ' + xdotNum(cy) + ' ' + xdotNum(r2) + ' 2 ' +
@@ -302,7 +300,7 @@ export function xdotStrOp(prefix: string, s: string): string {
  * @see lib/cgraph/write.c:write_hdr
  * @see lib/cgraph/write.c:write_canonstr
  *
- * ONE DELIBERATE DIVERGENCE from _agstrcanon: an ODD trailing backslash run on
+ * ONE DELIBERATE DIVERGENCE from agstrcanon_: an ODD trailing backslash run on
  * a non-html name is padded to even. C copies it verbatim and appends the
  * closing quote, so a name ending in a single `\` serializes as `"a\"` — the
  * backslash escapes the quote and the output does not reparse. The DOT lexer

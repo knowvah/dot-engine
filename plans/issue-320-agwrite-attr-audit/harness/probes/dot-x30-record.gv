@@ -1,0 +1,1 @@
+digraph { node [shape=record, rects="0,0,1,1"]; a [label="x|y"]; b [shape=box] }

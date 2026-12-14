@@ -24,8 +24,10 @@
  *    unrelated tool quirk — re-verified by direct grep -a and fixed).
  */
 
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { parse } from '../../parser/index.js';
+import { render } from '../../index.js';
 import { deriveGraph, type LayoutInfo } from './derive.js';
 import { fdpInitGraph } from './index.js';
 import { initInfo } from './layout.js';
@@ -347,5 +349,48 @@ describe('ports — statements the oracle contracts into fmadd', () => {
       0.8009864993286807, // 0x1.9a1ae7064ef49p-1
       0.8358930843685674, // 0x1.abfa2da8a191dp-1
     ]);
+  });
+});
+
+// Code review: layout.c line citations (:568, :569, :640) follow the 16.1.0
+// numbering; in the 16.1.2 oracle source the atan2 is at :554. Revisit if
+// these references are used to navigate 16.1.2 or the oracle moves.
+describe('ports — getEdgeList alpha from libm atan2 (issue #209)', () => {
+  it('getEdgeList takes alpha from libm atan2, not Math.atan2 (layout.c:568, #209)', () => {
+    const g = parse(`graph G {
+      subgraph cluster_0 { A; B; A -- B; }
+      C;
+      A -- C;
+    }`);
+    fdpInitGraph(g);
+    const dg = deriveGraph(g, freshInfo(g))!;
+    const cn = [...dg.nodes.values()].find((n) => dndata(n).clust !== null)!;
+    const other = [...dg.nodes.values()].find((n) => n !== cn)!;
+    // tests/graphs/fdp.gv, the first getEdgeList call of its layout
+    cn.info.pos = [0, 0];
+    other.info.pos = [0.5051091587960221, -0.3987456624873176];
+
+    const erecs = getEdgeList(cn, dg);
+
+    // macOS libm atan2 (black box) and the correctly rounded value;
+    // V8's Math.atan2 gives -0.6682592617583123, one ulp away
+    expect(erecs[0]!.alpha).toBe(-0.6682592617583124);
+  });
+});
+
+// tests/graphs/fdp.gv: its only difference from native was the getEdgeList
+// atan2 above (#142), seen as clusterA's bb x0 (native 3.1974e-14).
+describe('fdp.gv equals the carried 16.1.2 oracle (issue #209)', () => {
+  const HARNESS = new URL('../../../plans/issue-209-fdp-libm-atan2/harness/native/', import.meta.url);
+  const read = (name: string): string => readFileSync(new URL(name, HARNESS), 'utf8');
+
+  // Code review: the byte-exact fdp.gv assertion depends on V8 Math.cos/sin
+  // in tlayout-init.ts, which vary by CPU/Node build (see libm-trig.ts); CI
+  // runs ubuntu-latest only. Revisit if CI adds arm64 runners or a Node
+  // upgrade changes cos/sin rounding.
+  it('renders -Kfdp -Txdot byte for byte as native', () => {
+    const out = render(parse(read('fdp.gv')), 'xdot', { engine: 'fdp' });
+    expect(out).toContain('bb="3.1974e-14,118.62,257.34,290.4"');
+    expect(out).toBe(read('fdp.fdp.xdot'));
   });
 });

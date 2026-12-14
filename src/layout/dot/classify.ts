@@ -321,10 +321,20 @@ function isClusterEdge(e: Edge): boolean {
 // class2 cluster-edge handler
 // ---------------------------------------------------------------------------
 
+/** C's global `Concentrate`, which the port keeps on the dot root. */
+function isConcentrate(g: Graph): boolean {
+  return dotRoot(g).info.concentrate ?? false;
+}
+
+/** @see lib/dotgen/class2.c:class2 (cluster multi-edge code) */
 function handleClusterMergeable(g: Graph, e: Edge, prev: Edge): Edge | undefined {
   if (prev.info.to_virt !== undefined) {
-    mergeChain(g, e, prev.info.to_virt!, false);
-    otherEdge(e);
+    if (isConcentrate(g)) {
+      e.info.edge_type = IGNORED;
+    } else {
+      mergeChain(g, e, prev.info.to_virt, false);
+      otherEdge(e);
+    }
   } else if ((e.tail.info.rank ?? 0) === (e.head.info.rank ?? 0)) {
     mergeOneway(e, prev);
     otherEdge(e);
@@ -348,7 +358,7 @@ function concentrateOrMerge(g: Graph, e: Edge, prev: Edge): void {
   // (set by prev's make_chain). The port previously gated the whole call on
   // prev.to_virt, so adjacent parallel edges (no virtual chain) never got
   // IGNORED under concentrate. @see lib/dotgen/class2.c (merge multi-edges)
-  if (dotRoot(g).info.concentrate ?? false) {
+  if (isConcentrate(g)) {
     e.info.edge_type = IGNORED;
   } else if (prev.info.to_virt !== undefined) {
     mergeChain(g, e, prev.info.to_virt, true);
@@ -383,7 +393,7 @@ function handleMultiEdge(g: Graph, e: Edge, prev: Edge | undefined): boolean {
 function oppEdgeConcOrMerge(g: Graph, e: Edge, opp: Edge): boolean {
   if (e.info.label !== undefined || opp.info.label !== undefined) return false;
   if (!portsEq(e, opp)) return false;
-  if (dotRoot(g).info.concentrate ?? false) {
+  if (isConcentrate(g)) {
     e.info.edge_type = IGNORED;
     opp.info.conc_opp_flag = true;
   } else {
