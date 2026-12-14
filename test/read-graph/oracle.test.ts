@@ -27,13 +27,6 @@ interface Expected {
   cases: (Contents & { id: string; dot: string })[];
 }
 
-/**
- * The one case where the port is known to differ. In C an edge's `key` is its name, so
- * writing it twice gives one edge; this port's parser keeps `key` as an attribute and
- * makes two. See plans/read-graph-api/known-differences.md.
- */
-const REPEATED_KEY = 'repeated edge key';
-
 const expected = JSON.parse(readFileSync(new URL('./expected.json', import.meta.url), 'utf8')) as Expected;
 
 /**
@@ -76,21 +69,7 @@ describe('readGraph against Graphviz', () => {
     expect(expected.graphviz).toBe(ORACLE_VERSION);
   });
 
-  it.each(expected.cases.filter(({ id }) => id !== REPEATED_KEY))('$id', (wanted) => {
+  it.each(expected.cases)('$id', (wanted) => {
     expect(fromReader(wanted.dot)).toEqual(fromGraphviz(wanted));
-  });
-
-  it(`${REPEATED_KEY}: still differs, as documented`, () => {
-    const wanted = expected.cases.find(({ id }) => id === REPEATED_KEY);
-    if (wanted === undefined) throw new Error(`expected.json has no case "${REPEATED_KEY}"`);
-    expect(fromGraphviz(wanted).edges).toEqual([
-      { tail: 0, head: 1, attributes: { z: ['2', false] } },
-      { tail: 0, head: 1, attributes: {} },
-    ]);
-    expect(fromReader(wanted.dot).edges).toEqual([
-      { tail: 0, head: 1, attributes: { key: ['k', false] } },
-      { tail: 0, head: 1, attributes: { key: ['k', false], z: ['2', false] } },
-      { tail: 0, head: 1, attributes: {} },
-    ]);
   });
 });
