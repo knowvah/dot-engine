@@ -22,7 +22,11 @@
 - **Impact**: a DIFF whose printed input is cut short is the harness, not the parser.
 - **Confidence**: High
 
-## Observation: native segfaults on a text op in `_background`
+## Observation: native segfaults on a text op in `_background` (superseded)
+- **Superseded 2026-12-13 (#330)**: graphviz 16.1.3 does not crash here, so a `T` op in a
+  `_background` probe has a native output. The probe
+  `plans/issue-330-xdot-cut-in-character/harness/probes/cut-text.gv` renders with exit 0 in svg,
+  xdot and json. The text below is about 16.1.2.
 - **Context**: probing text and align rows through `dot`.
 - **Finding**: `digraph G { _background="F 14 5 -Times c 7 -#000000 T 10 10 0 20 1 -a"; a }`
   exits 139 with no output on the carried and the pristine 16.1.2 builds, for `-Tsvg`, `-Txdot`

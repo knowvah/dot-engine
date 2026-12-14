@@ -1395,6 +1395,14 @@ Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Why accepted.** This is a security fix, made by maintainer ruling (#319, 2026-12-11) in place of the ADR-0003 rule that only a carried upstream fix may change port behaviour: native's output lets untrusted DOT add attributes, such as event handlers, to the SVG. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` pins the escaped output for the probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
+### A16. A partial character at the end of an xdot string is dropped {#a16-partial-character-in-an-xdot-string}
+
+**Affected:** xdot text written by hand or by another tool, when a string's byte count ends inside a multi-byte character. Such text comes from three places: `_background`, a stored draw attribute that `-Tjson` reads back (for example `_tldraw_`), and one that `getDrawOps` reads because the renderer did not replace it (for example `_draw_` on an invisible node). Graphviz never writes such a count. No corpus input is known to hold one.
+
+**What differs.** The string ends at its last whole character. Native (`lib/xdot/xdot.c:parseString`) also keeps the first bytes of the next one, which are not valid UTF-8: `T 1 2 0 5 1 -ÿ` has the text `""` in the port and the single byte `C3` natively. A message that names the string changes with it: for `S 5 -bold中` native warns that the style `bold` + `E4` is unsupported, and the port reads the supported style `bold` and prints nothing. The number of ops and the parse error flag are the same: both stop at the count and drop the ops after it, without a warning.
+
+**Why accepted.** Maintainer ruling on [#330](https://github.com/knowvah/dot-engine/issues/330): the op stream follows C, and the partial character is dropped. `src/xdot/parse-string-bytes.test.ts` pins it against libxdot's output.
+
 ---
 
 ## Upstream fixes carried (U-series) {#u-series}
@@ -1537,13 +1545,14 @@ The re-baseline's classification
 changed to a cause: a 16.1.3 change, a port commit on main, a stale registry,
 or native variance. Two upstream changes move a corpus result. Neither is an
 accepted delta; each is open work on its issue, tracked from
-[#363](https://github.com/knowvah/dot-engine/issues/363).
+[#363](https://github.com/knowvah/dot-engine/issues/363), unless its row says
+that it is ported.
 
 | issue | upstream change | ids that moved at 16.1.3 | engines |
 |---|---|---|---|
 | [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` and `init_job_pagination` saturate (`f9c0849b3`, `9602a6669`) | 2: `2783` and `2784`, conformant → structural-match on the `dot` survey. Both leave every walk (56 rows) | `dot`; every engine walk loses them |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp's `deriveGraph` and `genPorts` order nodes by `ND_id` (`eb0eda57c`, upstream 2879) | 10 rows on 7 ids, all oracle-nondeterministic at 16.1.2 and deterministic now. `1652`, `2108`, `2371` and `2475_2` pass; `2475_1` diverges by solver drift; on `json`, `share-b124` is conformant and `tree-doc-infosrc-plugins` accepted. The port already orders by creation, as 16.1.3 does | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation; `_background` text ops; `parseString` escaped backslashes; `pack` reads `sortv` as unsigned | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation; `_background` text ops; `parseString` escaped backslashes (#361: the parse is ported, with [#330](https://github.com/knowvah/dot-engine/issues/330); the text ops it feeds in `_background` are not drawn until #360); `pack` reads `sortv` as unsigned | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
 
 Graphviz 16.1.3 adds seven inputs. They are quarantined as `pending-input`
 until [#357](https://github.com/knowvah/dot-engine/issues/357) admits them.

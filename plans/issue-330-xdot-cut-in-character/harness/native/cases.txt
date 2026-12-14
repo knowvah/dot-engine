@@ -1,0 +1,58 @@
+cnt=1 err=1 text:c3
+cnt=1 err=1 text:c3bfc3
+cnt=1 err=1 text:c3
+cnt=1 err=1 text:e4b8
+cnt=1 err=1 text:e4
+cnt=1 err=1 text:e4b8ad
+cnt=1 err=1 text:e4b8ad
+cnt=2 err=0 text:e4b8ad78 pen_color:23666630303030
+cnt=1 err=1 text:f0
+cnt=1 err=1 text:f09f
+cnt=1 err=1 text:f09f98
+cnt=2 err=0 text:f09f9880 pen_color:23666630303030
+NULL
+cnt=1 err=0 text:61e4b8ad
+cnt=1 err=1 text:61e4b8
+cnt=1 err=1 font:c3
+cnt=1 err=1 font:54696d6573c3
+cnt=1 err=1 style:626f6c64c3
+cnt=1 err=1 image:612ec3
+NULL
+NULL
+cnt=1 err=1 pen_color:23666630303030c3
+cnt=1 err=1 fill_color:23666630303030c3
+cnt=1 err=1 pen_color:726564c3
+cnt=1 err=1 pen_color:23666630303030
+cnt=1 err=1 grad_pen_color:c3
+cnt=1 err=0 grad_pen_color:c3
+cnt=1 err=1 grad_pen_color:e4
+cnt=1 err=1 grad_pen_color:e4b8
+NULL
+NULL
+NULL
+NULL
+NULL
+cnt=1 err=1 grad_fill_color:c3
+NULL
+cnt=1 err=1 grad_pen_color:61c3
+cnt=2 err=0 grad_pen_color:61 fill_color:23303066663030
+cnt=2 err=0 grad_pen_color:61 fill_color:23303066663030
+NULL
+cnt=1 err=0 grad_pen_color:5cc3
+cnt=1 err=1 text:5cc3
+cnt=1 err=0 text:5cc3bf
+cnt=1 err=1 text:5cc3
+cnt=2 err=0 text:5c6e pen_color:23666630303030
+cnt=2 err=0 text:5c5c pen_color:23666630303030
+cnt=2 err=0 text:5c5c5c5c pen_color:23666630303030
+cnt=2 err=0 text:5c5c5c5c5c5c pen_color:23666630303030
+cnt=2 err=0 text:5c5c5c6e pen_color:23666630303030
+cnt=1 err=0 text:666f6f5c5c5c5c626172
+cnt=2 err=0 text:666f6f5c5c5c5c626172 pen_color:23666630303030
+cnt=1 err=0 text:5c5c5c5c
+NULL
+cnt=1 err=1 text:5c5c5cc3
+cnt=1 err=1 text:5c5cc3
+NULL
+NULL
+NULL
