@@ -153,7 +153,7 @@ classifies each with cheap structural checks (no rendering — that is T2):
 | `malformed` | adversarial / fuzzer-corrupted input (random bytes, HTML-injection, invalid UTF-8). Native dot only renders it via permissive lex/yacc error-recovery (badly-delimited-number splitting + mid-graph syntax-error recovery) producing degenerate output. The port's PEG grammar is authoritative and rejects out-of-grammar input; we do not replicate yacc's recovery to match garbage. Hand-triaged in `enumerate.ts` `MANUAL_QUARANTINE`. |
 | `perf` | the port renders the input, but so slowly that it alone dominates the survey's wall clock. Temporary, not a correctness exclusion. Hand-triaged in `MANUAL_QUARANTINE`. |
 | `not-a-layout-test` | DOT used as a settings format, not as a layout input (the smyrna GUI files under `share/gui/`). It renders, but a verdict on it measures nothing. Hand-triaged in `MANUAL_QUARANTINE`. |
-| `oracle-crash` | the native oracle dies on a signal (for example exit 139, SIGSEGV), so there is no reference to compare. Hand-triaged in `MANUAL_QUARANTINE`. An oracle that exits 1 with no output on a layout error is **not** a crash: that is a render skip, and the input stays applicable with the verdict `oracle-error`. Re-test every `oracle-crash` entry on an oracle bump (the command is beside the entry in `MANUAL_QUARANTINE`). |
+| `oracle-crash` | the native oracle dies on a signal (for example exit 139, SIGSEGV), so there is no reference to compare. Hand-triaged in `MANUAL_QUARANTINE`. An oracle that exits 1 with no output on a layout error is **not** a crash: that is a render skip, and the input stays applicable with the verdict `oracle-error`. Re-test every `oracle-crash` entry on an oracle bump, with the names `oracle-paths.mjs` exports: `GVBINDIR=<ORACLE_GVBINDIR> <ORACLE_DOT_BIN> -Tsvg <ORACLE_CORPUS_ROOT>/<file> >/dev/null; echo $?`. An exit on a signal (139) keeps the entry; exit 0 (a render) or exit 1 with no output (an `oracle-error` row) removes it: delete the entry from `MANUAL_QUARANTINE`, regenerate the manifest (`npx tsx test/corpus/enumerate.ts`), and update `TOTALS` in `corpus-manifest.test.ts` and the totals below together. No entry carries it today: #357 admitted `2760`, the last one. |
 | `pending-input` | an input a newer oracle's `tests/` adds, set aside until the issue that admits it runs (ADR-0004 decision 4). No entry carries it today. |
 
 ### Current totals
@@ -161,10 +161,10 @@ classifies each with cheap structural checks (no rendering — that is T2):
 Run `npx tsx test/corpus/enumerate.ts` to regenerate. As of the last run over
 `~/git/graphviz-16.1.3/tests` and its sibling roots (corpus 1021 files):
 
-- **applicable: 994**
+- **applicable: 1002** (#357 admitted the seven inputs graphviz 16.1.3 added,
+  and `2760`)
 - quarantined: `engine-deferred` 7, `malformed` 6, `multi-graph` 3,
-  `not-a-layout-test` 2, `oracle-crash` 1, `perf` 1, `pending-input` 7 (the
-  inputs graphviz 16.1.3 added, set aside until #357 admits them)
+  `not-a-layout-test` 2, `perf` 1
 
 `corpus-manifest.test.ts` pins these totals (`TOTALS`): update both together.
 

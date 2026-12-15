@@ -1955,22 +1955,19 @@
     "id": "2750",
     "path": "2750.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "pending-input"
+    "status": "applicable"
   },
   {
     "id": "2753",
     "path": "2753.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "pending-input"
+    "status": "applicable"
   },
   {
     "id": "2754",
     "path": "2754.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "pending-input"
+    "status": "applicable"
   },
   {
     "id": "2756",
@@ -2006,8 +2003,7 @@
     "id": "2760",
     "path": "2760.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "oracle-crash"
+    "status": "applicable"
   },
   {
     "id": "2761",
@@ -2311,15 +2307,13 @@
     "id": "2879",
     "path": "2879.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "pending-input"
+    "status": "applicable"
   },
   {
     "id": "2880",
     "path": "2880.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "pending-input"
+    "status": "applicable"
   },
   {
     "id": "358",
@@ -6142,14 +6136,12 @@
     "id": "xdot_slash_span",
     "path": "xdot_slash_span.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "pending-input"
+    "status": "applicable"
   },
   {
     "id": "xdot_span",
     "path": "xdot_span.dot",
     "engine": "dot",
-    "status": "quarantined",
-    "reason": "pending-input"
+    "status": "applicable"
   }
 ]

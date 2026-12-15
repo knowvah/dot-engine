@@ -1,0 +1,1 @@
+digraph { A [label="\nline 2"]; B [label="\n"]; C [label="\lleft"]; D [label="\rright"] }

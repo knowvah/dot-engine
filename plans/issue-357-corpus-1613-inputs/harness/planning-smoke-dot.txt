@@ -1,0 +1,48 @@
+2750 | dot | svg | exit 1 | 0B | "Warning: syntax ambiguity - badly delimited number '2000000000e' in line 1 of <stdin> spli" | THROW Edge weights at node "line06" sum past the 32-bit integer limit; lower the weight attribute values. | 9ms | "Error: overflow when computing edge weight sum" | -
+2750 | dot | xdot | exit 1 | 0B | "Warning: syntax ambiguity - badly delimited number '2000000000e' in line 1 of <stdin> spli" | THROW Edge weights at node "line06" sum past the 32-bit integer limit; lower the weight attribute values. | 1ms | "Error: overflow when computing edge weight sum" | -
+2750 | dot | plain | exit 1 | 0B | "Warning: syntax ambiguity - badly delimited number '2000000000e' in line 1 of <stdin> spli" | THROW Edge weights at node "line06" sum past the 32-bit integer limit; lower the weight attribute values. | 2ms | "Error: overflow when computing edge weight sum" | -
+2750 | dot | json | exit 1 | 0B | "Warning: syntax ambiguity - badly delimited number '2000000000e' in line 1 of <stdin> spli" | THROW Edge weights at node "line06" sum past the 32-bit integer limit; lower the weight attribute values. | 1ms | "Error: overflow when computing edge weight sum" | -
+2750 | dot | dot | exit 1 | 0B | "Warning: syntax ambiguity - badly delimited number '2000000000e' in line 1 of <stdin> spli" | THROW Edge weights at node "line06" sum past the 32-bit integer limit; lower the weight attribute values. | 1ms | "Error: overflow when computing edge weight sum" | -
+2750 | dot | cmapx | exit 1 | 0B | "Warning: syntax ambiguity - badly delimited number '2000000000e' in line 1 of <stdin> spli" | THROW Edge weights at node "line06" sum past the 32-bit integer limit; lower the weight attribute values. | 1ms | "Error: overflow when computing edge weight sum" | -
+2753 | dot | svg | exit 0 | 2826B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 14ms | "" | EQUAL
+2753 | dot | xdot | exit 0 | 2063B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 13ms | "" | EQUAL
+2753 | dot | plain | exit 0 | 685B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 2ms | "" | EQUAL
+2753 | dot | json | exit 0 | 7457B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 8ms | "" | DIFF
+2753 | dot | dot | exit 0 | 728B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 3ms | "" | EQUAL
+2753 | dot | cmapx | exit 0 | 31B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 2ms | "" | EQUAL
+2754 | dot | svg | exit 0 | 2826B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 1ms | "" | EQUAL
+2754 | dot | xdot | exit 0 | 2063B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 3ms | "" | EQUAL
+2754 | dot | plain | exit 0 | 685B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 2ms | "" | EQUAL
+2754 | dot | json | exit 0 | 7457B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 4ms | "" | DIFF
+2754 | dot | dot | exit 0 | 728B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 2ms | "" | EQUAL
+2754 | dot | cmapx | exit 0 | 31B | "Warning: syntax ambiguity - badly delimited number '0s' in line 1 of <stdin> splits into t" | ok | 1ms | "" | EQUAL
+2879 | dot | svg | exit 0 | 9138B | "" | ok | 9ms | "" | EQUAL
+2879 | dot | xdot | exit 0 | 7677B | "" | ok | 11ms | "" | EQUAL
+2879 | dot | plain | exit 0 | 2425B | "" | ok | 5ms | "" | EQUAL
+2879 | dot | json | exit 0 | 25472B | "" | ok | 11ms | "" | DIFF
+2879 | dot | dot | exit 0 | 2755B | "" | ok | 6ms | "" | EQUAL
+2879 | dot | cmapx | exit 0 | 39B | "" | ok | 4ms | "" | EQUAL
+2880 | dot | svg | exit 0 | 1940B | "" | ok | 5ms | "" | EQUAL
+2880 | dot | xdot | exit 0 | 1304B | "" | ok | 2ms | "" | EQUAL
+2880 | dot | plain | exit 0 | 406B | "" | ok | 1ms | "" | EQUAL
+2880 | dot | json | exit 0 | 4501B | "" | ok | 2ms | "" | DIFF
+2880 | dot | dot | exit 0 | 462B | "" | ok | 2ms | "" | EQUAL
+2880 | dot | cmapx | exit 0 | 31B | "" | ok | 2ms | "" | EQUAL
+xdot_span | dot | svg | exit 0 | 797B | "" | ok | 0ms | "" | EQUAL
+xdot_span | dot | xdot | exit 0 | 337B | "" | ok | 1ms | "" | EQUAL
+xdot_span | dot | plain | exit 0 | 81B | "" | ok | 0ms | "" | EQUAL
+xdot_span | dot | json | exit 0 | 1210B | "" | ok | 1ms | "" | DIFF
+xdot_span | dot | dot | exit 0 | 143B | "" | ok | 1ms | "" | EQUAL
+xdot_span | dot | cmapx | exit 0 | 31B | "" | ok | 1ms | "" | EQUAL
+xdot_slash_span | dot | svg | exit 0 | 797B | "" | ok | 0ms | "" | EQUAL
+xdot_slash_span | dot | xdot | exit 0 | 339B | "" | ok | 0ms | "" | EQUAL
+xdot_slash_span | dot | plain | exit 0 | 81B | "" | ok | 1ms | "" | EQUAL
+xdot_slash_span | dot | json | exit 0 | 1216B | "" | ok | 1ms | "" | DIFF
+xdot_slash_span | dot | dot | exit 0 | 145B | "" | ok | 1ms | "" | EQUAL
+xdot_slash_span | dot | cmapx | exit 0 | 31B | "" | ok | 0ms | "" | EQUAL
+2760 | dot | svg | exit 0 | 4589B | "" | ok | 2ms | "" | EQUAL
+2760 | dot | xdot | exit 0 | 3299B | "" | ok | 3ms | "" | EQUAL
+2760 | dot | plain | exit 0 | 1050B | "" | ok | 2ms | "" | EQUAL
+2760 | dot | json | exit 0 | 13330B | "Warning: Duplicate cluster name \"cluster\"" | ok | 4ms | "" | DIFF
+2760 | dot | dot | exit 0 | 1212B | "" | ok | 2ms | "" | EQUAL
+2760 | dot | cmapx | exit 0 | 31B | "" | ok | 1ms | "" | EQUAL

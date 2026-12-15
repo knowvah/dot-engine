@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: EPL-2.0
 //
-// Guard for the committed corpus manifest (issues #148, #298): it is enumerated
-// from the oracle checkout's tests/ tree (ORACLE_CORPUS_ROOT), so it must hold
-// the inputs graphviz 16.1.1, 16.1.2 and 16.1.3 added. An input the oracle itself
-// crashes on has no reference and is quarantined rather than scored; an input
-// the oracle refuses with a layout error (a render skip) is scored.
+// Guard for the committed corpus manifest (issues #148, #298, #357): it is
+// enumerated from the oracle checkout's tests/ tree (ORACLE_CORPUS_ROOT), so it
+// must hold the inputs graphviz 16.1.1, 16.1.2 and 16.1.3 added. An input the
+// oracle itself crashes on has no reference and is quarantined rather than
+// scored; an input the oracle refuses with an error (a render skip, or a library
+// exit such as 2750's) is scored. No entry is quarantined as `oracle-crash` or
+// `pending-input` since #357.
 //
 // The first suite reads only the committed JSON and runs everywhere. The second
 // compares it with a fresh enumeration and runs only where the oracle checkout
@@ -37,13 +39,16 @@ const ENGINE_DEFERRED_AT_16_1_1 = '2841';
  */
 const CRASHED_AT_16_1_1_NOW_RENDER_SKIPS = ['2746', '2761', '2761_1'];
 
-/** Inputs graphviz 16.1.2's tests/ adds over 16.1.1's (all `<id>.dot`); #298 admitted them. */
+/**
+ * Inputs graphviz 16.1.2's tests/ adds over 16.1.1's (all `<id>.dot`). #298
+ * admitted all but `2760`: native 16.1.2 died on SIGSEGV (exit 139) on it, so it
+ * was quarantined as `oracle-crash` (upstream marks test_2760 xfail). The
+ * carried 16.1.3 oracle renders it (graphviz!5195, patch 0002), so #357
+ * admitted it too. Pristine 16.1.3 still dies on it.
+ */
 const ADDED_AT_16_1_2 = ['2745', '2760', '2762', '2762_1', '2764', '2764_1', '2870_3'];
 
-/** Native 16.1.2 still dies on SIGSEGV (exit 139) on this one; upstream marks test_2760 xfail. */
-const ORACLE_CRASH_AT_16_1_2 = ['2760'];
-
-/** Inputs graphviz 16.1.3's tests/ adds over 16.1.2's (all `<id>.dot`); #357 admits them. */
+/** Inputs graphviz 16.1.3's tests/ adds over 16.1.2's (all `<id>.dot`); #357 admitted them. */
 const ADDED_AT_16_1_3 = ['2750', '2753', '2754', '2879', '2880', 'xdot_span', 'xdot_slash_span'];
 
 /**
@@ -60,21 +65,20 @@ const SIBLING_ROOT_RENDER_SKIPS: Record<string, string> = {
  * The manifest's totals, as test/corpus/README.md "Current totals" lists them.
  * They are not fixed: they move whenever the corpus or `MANUAL_QUARANTINE`
  * does. An oracle bump adds inputs and sets them aside as `pending-input`
- * (ADR-0004 decision 4), and may add or retire an `oracle-crash`. Regenerate
+ * (ADR-0004 decision 4), and may add or retire an `oracle-crash`; since #357
+ * neither reason has an entry. Regenerate
  * the manifest (`npx tsx test/corpus/enumerate.ts`), then update this constant
  * and the README together.
  */
 const TOTALS = {
   total: 1021,
-  applicable: 994,
+  applicable: 1002,
   quarantined: {
     'engine-deferred': 7,
     malformed: 6,
     'multi-graph': 3,
     'not-a-layout-test': 2,
-    'oracle-crash': 1,
     perf: 1,
-    'pending-input': 7,
   },
 };
 
@@ -100,34 +104,25 @@ describe('corpus-manifest.json', () => {
     }
   });
 
-  it('quarantines only 2760 of graphviz 16.1.2\'s added inputs, as oracle-crash', () => {
-    const crashes = ADDED_AT_16_1_2.filter((id) => byId.get(id)?.reason === 'oracle-crash');
-    expect(crashes).toEqual(ORACLE_CRASH_AT_16_1_2);
-    for (const id of ORACLE_CRASH_AT_16_1_2) {
-      expect(byId.get(id), id).toEqual({
-        id,
-        path: `${id}.dot`,
-        engine: 'dot',
-        status: 'quarantined',
-        reason: 'oracle-crash',
-      });
-    }
-  });
-
-  it('sets aside every input graphviz 16.1.3 added, as pending-input', () => {
+  it('scores every input graphviz 16.1.3 added, 2750\'s native exit included', () => {
     for (const id of ADDED_AT_16_1_3) {
-      expect(byId.get(id), id).toEqual({
-        id,
-        path: `${id}.dot`,
-        engine: 'dot',
-        status: 'quarantined',
-        reason: 'pending-input',
-      });
+      expect(byId.get(id), id).toEqual(applicableEntry(id));
     }
   });
 
-  it('scores every other input graphviz 16.1.2 added', () => {
-    for (const id of ADDED_AT_16_1_2.filter((i) => !ORACLE_CRASH_AT_16_1_2.includes(i))) {
+  // Code review: this guard fails on the first oracle bump that sets inputs
+  // aside as `pending-input` (ADR-0004 decision 4) or quarantines an
+  // `oracle-crash`. Revisit if an oracle bump adds such entries: change this
+  // guard in the same commit.
+  it('quarantines no entry as oracle-crash or pending-input', () => {
+    const left = committedManifest().filter(
+      (e) => e.reason === 'oracle-crash' || e.reason === 'pending-input',
+    );
+    expect(left).toEqual([]);
+  });
+
+  it('scores every input graphviz 16.1.2 added, 2760 included', () => {
+    for (const id of ADDED_AT_16_1_2) {
       expect(byId.get(id), id).toEqual(applicableEntry(id));
     }
   });

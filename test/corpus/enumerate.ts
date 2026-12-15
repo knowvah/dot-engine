@@ -42,8 +42,8 @@ export type QuarantineReason =
   | 'oracle-crash'
   /**
    * An input upstream added in a newer oracle, set aside until the issue that
-   * admits it runs (ADR-0004 decision 4). 16.1.3's seven are #357;
-   * #298 admitted 16.1.2's.
+   * admits it runs (ADR-0004 decision 4). #298 admitted 16.1.2's inputs and
+   * #357 16.1.3's.
    */
   | 'pending-input';
 
@@ -209,33 +209,6 @@ const MANUAL_QUARANTINE: Record<string, QuarantineReason> = {
   '1676.dot': 'malformed',
   '2854.dot': 'perf',
 
-  // --- graphviz 16.1.2 inputs (issue #298), added 2026-12-02 -------------
-  // The ORACLE (native 16.1.2 carried, `dot -Tsvg`) dies on SIGSEGV (exit 139)
-  // on this one, so there is no reference to compare against. Upstream knows:
-  // tests/test_regression.py marks test_2760 `xfail` against graphviz issue
-  // 2760. The other six inputs 16.1.2 added (2745, 2762, 2762_1, 2764, 2764_1,
-  // 2870_3) are applicable.
-  //
-  // Re-test every `oracle-crash` entry on an oracle bump, with the names
-  // oracle-paths.mjs exports:
-  //   GVBINDIR=<ORACLE_GVBINDIR> <ORACLE_DOT_BIN> -Tsvg \
-  //     <ORACLE_CORPUS_ROOT>/2760.dot >/dev/null; echo $?
-  // An exit on a signal (139) keeps the entry. Exit 0 is a render, and exit 1
-  // with no output is a render skip, which the survey holds as an applicable
-  // `oracle-error` row: for either, remove the entry and re-run this script.
-  '2760.dot': 'oracle-crash',
-
-  // --- graphviz 16.1.3 inputs (issue #356), added 2026-12-07 ---------------
-  // 16.1.3's tests/ adds these seven and changes no other input. They are set
-  // aside until #357 admits them (ADR-0006, AD-1); #357 removes these lines.
-  '2750.dot': 'pending-input',
-  '2753.dot': 'pending-input',
-  '2754.dot': 'pending-input',
-  '2879.dot': 'pending-input',
-  '2880.dot': 'pending-input',
-  'xdot_span.dot': 'pending-input',
-  'xdot_slash_span.dot': 'pending-input',
-
   // --- sibling root (outside tests/), added 2026-07-27 -------------------
   // smyrna GUI settings files: DOT used as a CONFIG format (check_box_*,
   // hostbtncolor*, topologicalfisheye*), not layout inputs. They render, but a
@@ -251,6 +224,12 @@ const MANUAL_QUARANTINE: Record<string, QuarantineReason> = {
   //   ../doc/infosrc/record.dot, ../doc/dotguide/structs.dot,
   //     ../graphs/directed/structs.gv (`lib/pathplan/shortest.c:194:
   //     destination point not in any triangle`, as on `graphs-structs`).
+
+  // --- admitted by issue #357: 2750, 2753, 2754, 2879, 2880, xdot_span and
+  // xdot_slash_span (graphviz 16.1.3's, `pending-input` until then) and 2760
+  // (`oracle-crash` at 16.1.2). Why each is applicable, 2750's native exit
+  // included: docs/known-divergences.md#inputs-16-1-3. The `oracle-crash`
+  // re-test command: test/corpus/README.md.
 };
 
 /** Build the manifest from the corpus root, ensuring unique ids. */

@@ -1552,12 +1552,13 @@ fallback is not routed, so neither input reaches it any more.
 `2870_3` threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
 ported the change that fixed it natively (`flat_edges` skips self loops in the
 `other` scan, so a labeled rank-0 loop no longer adds an empty rank); it is
-now conformant on the same six formats. The seventh, `2760`,
-is quarantined as `oracle-crash`: native 16.1.2 still dies on a segmentation
-fault on it, and upstream marks its test as an expected failure. The carried
-16.1.3 oracle renders it ([U2](#u2)) and the port equals it since [#376](https://github.com/knowvah/dot-engine/issues/376);
-its admission is left to
-[#357](https://github.com/knowvah/dot-engine/issues/357).
+now conformant on the same six formats. The seventh, `2760`, was
+quarantined as `oracle-crash`: native 16.1.2 dies on a segmentation fault on
+it, and upstream marks its test as an expected failure. The carried 16.1.3
+oracle renders it ([U2](#u2)), and the port equals it on the same six formats
+since [#376](https://github.com/knowvah/dot-engine/issues/376), so
+[#357](https://github.com/knowvah/dot-engine/issues/357) admitted it.
+Pristine 16.1.3 still dies on a segmentation fault on it.
 
 [#298](https://github.com/knowvah/dot-engine/issues/298) also admitted six
 inputs that were quarantined as `oracle-crash` but do not crash the oracle:
@@ -1589,8 +1590,38 @@ that it is ported.
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp's `deriveGraph` and `genPorts` order nodes by `ND_id` (`eb0eda57c`, upstream 2879) | 10 rows on 7 ids, all oracle-nondeterministic at 16.1.2 and deterministic now. `1652`, `2108`, `2371` and `2475_2` pass; `2475_1` diverges by solver drift; on `json`, `share-b124` is conformant and `tree-doc-infosrc-plugins` accepted. The port already orders by creation, as 16.1.3 does | `fdp` |
 | [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation (#359: ported, with the rest of `basic_merge` and `merge_oneway`. A graph whose merged weights passed INT_MAX threw and now draws; the other weight sums still throw the 32-bit limit error where native wraps: `merge_chain` ([#397](https://github.com/knowvah/dot-engine/issues/397)), the `group` factor and newrank's `merge` ([#333](https://github.com/knowvah/dot-engine/issues/333)), and a weight above INT_MAX, which `late_int` reads as the default ([#398](https://github.com/knowvah/dot-engine/issues/398))); `_background` text ops; `parseString` escaped backslashes (#361: the parse is ported, with [#330](https://github.com/knowvah/dot-engine/issues/330); the text ops it feeds in `_background` are not drawn until #360); `pack` reads `sortv` as unsigned (#365: ported. A negative `sortv` now wraps and sorts its component last, as native does; the port used to read it as 0 and sort it first. The read follows macOS libc, which reads at most 512 characters of the number and glibc does not, so an oracle built on Linux reads a longer `sortv` differently. dot's components get a `sortv` only from a user `_cc_<n>` subgraph, which the port does not reuse yet, [#349](https://github.com/knowvah/dot-engine/issues/349)) | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
 
-Graphviz 16.1.3 adds seven inputs. They are quarantined as `pending-input`
-until [#357](https://github.com/knowvah/dot-engine/issues/357) admits them.
+### 16.1.3 inputs {#inputs-16-1-3}
+
+Graphviz 16.1.3 adds seven inputs: `2750`, `2753`, `2754`, `2879`, `2880`,
+`xdot_span` and `xdot_slash_span`. They were quarantined as `pending-input`
+until [#357](https://github.com/knowvah/dot-engine/issues/357) admitted them,
+with `2760` (previous section).
+
+- **Conformant on `dot`:** six of them and `2760` equal native carried 16.1.3
+  on svg, xdot, `-Tdot`, `plain`, `json` and the imagemap.
+  - `2753` and `2754` are one input twice: `flat_edges` with `nslimit1=0`.
+  - `2880` uses `splines=ortho`.
+  - `xdot_span` and `xdot_slash_span` draw no `T` op on either side.
+    Upstream's second step for `xdot_slash_span` (`neato -n1`) waits on
+    [#399](https://github.com/knowvah/dot-engine/issues/399).
+- **`2750` on `dot`:** native exits 1 with no output. The exit comes from the
+  library, not from the `dot` command's render skip (next section):
+  `lib/common/ns.c:x_cutval` reports `Error: overflow when computing edge
+  weight sum` and exits. The port prints the same line and throws a
+  `RenderError` (`src/layout/dot/ns-range.ts:cutvalOverflow`). So its survey
+  row reads `oracle-error`.
+- **Other engines:** on the seven other engines, all eight ids equal native
+  on the same six formats, except these:
+
+| ids | engine | difference | cause | issue |
+|---|---|---|---|---|
+| `2753`, `2754` | `sfdp` | the triangle is drawn in another orientation | [A1](#a1-floating-point-determinism-force-directed-engines): `pow(dist, 2)` in `spring_electrical_embedding` rounds a near-tie differently in macOS libm and the port's `pow`; `pcp_rotate` turns the drift into a rotation | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2750` | `sfdp` | positions drift by at most 0.037 pt | A1, the same `pow` near-tie | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2760` | `fdp` | node `l` stays at the origin | two clusters named `cluster` share one derived node in `deriveGraph`; the port builds two, and `l` gets the second one's id | [#224](https://github.com/knowvah/dot-engine/issues/224), audit [#332](https://github.com/knowvah/dot-engine/issues/332) |
+
+The eight ids have no survey or walk rows yet. They enter the survey and the
+walks at the maintainer's next full run. The classification is
+`plans/issue-357-corpus-1613-inputs/classification.md`.
 
 ## 16.1.2 render skip (not ported, #299) {#render-skip-16-1-2}
 
@@ -1642,7 +1673,9 @@ The probe is `digraph { ordering=bogus; a -> b }`
 | port, with a handler set by `agseterrf` | n/a | the drawing | the handler receives `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` |
 
 With no native document there is nothing to compare, so each row below is an
-oracle error, not a divergence and not an accepted delta.
+oracle error, not a divergence and not an accepted delta. Not every
+`oracle-error` row is a render skip: `2750`'s native exit comes from the
+library ([16.1.3 inputs](#inputs-16-1-3)), so it is not in this table.
 
 **`dot` survey, 30 ids**, by the first error layout reports. 26 were in the
 survey at 16.1.1 (all conformant except `2781` and `2781_1`, which were
