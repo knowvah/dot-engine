@@ -7,11 +7,11 @@
   "total": 942,
   "counts": {
     "pass": 927,
-    "diverged": 10,
+    "diverged": 5,
     "oracle-error": 1,
     "port-error": 0,
     "timeout": 0,
-    "oracle-nondeterministic": 4
+    "oracle-nondeterministic": 9
   },
   "results": [
     {
@@ -5213,20 +5213,22 @@
     {
       "id": "graphs-arrows",
       "size": 2029,
-      "status": "diverged",
-      "oracleMs": 33,
-      "portMs": 708,
-      "nDiffs": 40,
-      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"
+      "status": "oracle-nondeterministic",
+      "oracleMs": 31,
+      "portMs": 1543,
+      "nDiffs": 29,
+      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 281.91 vs 297.2",
+      "nDraws": 3
     },
     {
       "id": "graphs-arrowsize",
       "size": 2039,
-      "status": "diverged",
-      "oracleMs": 32,
-      "portMs": 696,
-      "nDiffs": 72,
-      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 289.55 vs 297.2"
+      "status": "oracle-nondeterministic",
+      "oracleMs": 45,
+      "portMs": 775,
+      "nDiffs": 23,
+      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 281.91 vs 297.2",
+      "nDraws": 3
     },
     {
       "id": "linux.x86-ordering_dot1",
@@ -5262,11 +5264,12 @@
     {
       "id": "graphs-newarrows",
       "size": 2045,
-      "status": "diverged",
-      "oracleMs": 44,
-      "portMs": 1100,
-      "nDiffs": 40,
-      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"
+      "status": "oracle-nondeterministic",
+      "oracleMs": 31,
+      "portMs": 658,
+      "nDiffs": 29,
+      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 281.91 vs 297.2",
+      "nDraws": 2
     },
     {
       "id": "windows-ER",
@@ -6039,20 +6042,22 @@
     {
       "id": "share-newarrows",
       "size": 6364,
-      "status": "diverged",
-      "oracleMs": 32,
-      "portMs": 620,
+      "status": "oracle-nondeterministic",
+      "oracleMs": 31,
+      "portMs": 659,
       "nDiffs": 20,
-      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"
+      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 14 vs 8",
+      "nDraws": 3
     },
     {
       "id": "windows-newarrows",
       "size": 6364,
-      "status": "diverged",
-      "oracleMs": 32,
-      "portMs": 672,
+      "status": "oracle-nondeterministic",
+      "oracleMs": 31,
+      "portMs": 663,
       "nDiffs": 20,
-      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"
+      "firstDiff": "edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 14 vs 8",
+      "nDraws": 2
     },
     {
       "id": "2193",

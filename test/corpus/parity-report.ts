@@ -45,6 +45,7 @@ import type { MapVerdict, MapWalkResult, MapFormatResult } from './map-walk.js';
 // T3 exposed renderOracleErrorsSidecar as a standalone export; T2 wires the
 // call-site into engineMarkdown below).
 import { renderOracleErrorsSidecar } from './oracle-error-classifier.js';
+import { ORACLE_NONDETERMINISTIC, loadOraclePins, pinnedDraws, type OraclePins } from './oracle-nondeterminism.js';
 
 /** Non-dot deterministic engines swept by engine-walk.ts. */
 const ENGINES = ['circo', 'twopi', 'osage', 'patchwork'] as const;
@@ -578,6 +579,36 @@ function classAcceptanceSection(classes: ClassAcceptance[]): string {
   ].join('\n');
 }
 
+/** The engine page's roster of `oracle-nondeterministic` rows (issue #391):
+ * each id, its distinct native count, and whether the committed pin list or
+ * the walk's probe gave it that status. Empty when the walk has none. */
+export function nondeterministicSection(
+  engine: string,
+  report: EngineParityReport,
+  pathById: Map<string, string> = new Map(),
+  pins: OraclePins = loadOraclePins(),
+): string {
+  const rows = report.results
+    .filter((r) => r.status === ORACLE_NONDETERMINISTIC)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  if (rows.length === 0) return '';
+  const pinned = (id: string): string =>
+    pinnedDraws({ engine, format: 'xdot', id }, pins) === null ? 'probe' : 'pin';
+  return [
+    `## Oracle-nondeterministic (${rows.length})`,
+    '',
+    'Native output varies run to run on these ids, so they are not scored. `source`',
+    'says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,',
+    '`probe` is the walk drawing native again on a divergence',
+    '(`test/corpus/oracle-nondeterminism.ts`).',
+    '',
+    '| id | distinct native outputs | source |',
+    '|---|---:|---|',
+    ...rows.map((r) => `| ${testIdLink(r.id, pathById.get(r.id))} | ${r.nDraws ?? 0} | ${pinned(r.id)} |`),
+    '',
+  ].join('\n');
+}
+
 /** Per-engine detail page (PARITY-<engine>.md). `pathById` resolves each id's
  * corpus-relative path (dot-track survey; this engine's roster is always a
  * subset) so per-id table rows link to their gitlab blob (AD-4). */
@@ -626,6 +657,7 @@ function engineMarkdown(
   // #Interface contracts) — reads oracle-errors-<engine>.json when present,
   // '' otherwise (tolerates T3 not having run for this engine yet).
   const oracleErrorsSidecar = renderOracleErrorsSidecar(engine);
+  const nondeterministic = nondeterministicSection(engine, report, pathById);
 
   const divergedTable = diverged.length === 0
     ? '_(none)_\n'
@@ -692,6 +724,7 @@ function engineMarkdown(
     '',
     faultTable,
     ...(oracleErrorsSidecar ? [oracleErrorsSidecar] : []),
+    ...(nondeterministic ? [nondeterministic] : []),
     `_Passing ids (${c.pass}) are omitted for brevity — the full roster is in`,
     `\`parity-${engine}.json\`._`,
     '',

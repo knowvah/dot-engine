@@ -56,5 +56,18 @@ outright leaves the class silently on the next report regen.
 | [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | port-error | splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet |
 
 **oracle errors:** 7 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
+## Oracle-nondeterministic (3)
+
+Native output varies run to run on these ids, so they are not scored. `source`
+says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
+`probe` is the walk drawing native again on a divergence
+(`test/corpus/oracle-nondeterminism.ts`).
+
+| id | distinct native outputs | source |
+|---|---:|---|
+| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | 4 | probe |
+| [`graphs-b143`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b143.gv) | 2 | probe |
+| [`windows-proc3d`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/proc3d.gv) | 2 | probe |
+
 _Passing ids (907) are omitted for brevity — the full roster is in
 `parity-fdp.json`._

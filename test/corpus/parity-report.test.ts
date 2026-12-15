@@ -13,6 +13,7 @@
 // files).
 
 import { describe, it, expect } from 'vitest';
+import { PIN_FIXTURE } from '../helpers/oracle-pins.js';
 import type { EngineParityReport, EngineWalkRow } from './engine-walk.js';
 import {
   exoneratedIds,
@@ -23,6 +24,7 @@ import {
   engineRow,
   engineMarkdown,
   formatDetailMarkdown,
+  nondeterministicSection,
   normDotVerdict,
   tallyFormats,
   oracleSummary,
@@ -354,7 +356,8 @@ describe('oracle-nondeterministic rows (AD-13)', () => {
     const md = engineMarkdown('fdp', report, {});
     expect(md).toContain('**oracle-nondeterministic:** 1');
     expect(md).toContain('**pass:** 1 (50.0%)');
-    expect(md.split('## Diverged')[1]).not.toContain('flaky-oracle');
+    expect(md.split('## Diverged')[1]!.split('## Errors')[0]).not.toContain('flaky-oracle');
+    expect(md.split('## Oracle-nondeterministic (1)')[1]).toContain('| `flaky-oracle` | 0 | probe |');
   });
 });
 
@@ -371,5 +374,43 @@ describe('cross-format section and oracle-nondeterministic (AD-13)', () => {
       ['conformant', 'conformant', 'oracle-nondeterministic'],
       ['diverged', 'conformant', 'oracle-nondeterministic'],
     ])).toEqual({ allClean: 1, acceptedOnly: 1, notClean: 1, nondeterministic: 1 });
+  });
+});
+
+// Issue #391: the engine page lists its oracle-nondeterministic rows and says
+// which came from the committed pin list.
+describe('nondeterministicSection', () => {
+  const nondet = (id: string, nDraws: number): EngineWalkRow => ({
+    ...walkRow(id, 'oracle-nondeterministic'), nDraws,
+  });
+  const report = fakeReport([nondet('b-probed', 2), walkRow('c-pass', 'pass'), nondet('a-pinned', 3)]);
+  const pins = { twopi: { xdot: { 'a-pinned': PIN_FIXTURE } } };
+
+  it('lists each nondeterministic id by id with its count and source', () => {
+    expect(nondeterministicSection('twopi', report, new Map(), pins)).toBe([
+      '## Oracle-nondeterministic (2)',
+      '',
+      'Native output varies run to run on these ids, so they are not scored. `source`',
+      'says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,',
+      '`probe` is the walk drawing native again on a divergence',
+      '(`test/corpus/oracle-nondeterminism.ts`).',
+      '',
+      '| id | distinct native outputs | source |',
+      '|---|---:|---|',
+      '| `a-pinned` | 3 | pin |',
+      '| `b-probed` | 2 | probe |',
+      '',
+    ].join('\n'));
+  });
+  it('reads a pin for its own engine only', () => {
+    expect(nondeterministicSection('neato', report, new Map(), pins)).toContain('| `a-pinned` | 3 | probe |');
+  });
+  it('is empty, and absent from the page, when no row is nondeterministic', () => {
+    const clean = fakeReport([walkRow('c-pass', 'pass')]);
+    expect(nondeterministicSection('twopi', clean, new Map(), pins)).toBe('');
+    expect(engineMarkdown('twopi', clean, {})).not.toContain('## Oracle-nondeterministic');
+  });
+  it('appears on the engine page', () => {
+    expect(engineMarkdown('neato', report, {})).toContain('## Oracle-nondeterministic (2)\n');
   });
 });

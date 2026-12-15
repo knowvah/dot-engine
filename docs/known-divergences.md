@@ -150,7 +150,9 @@ solve flips the fitted spline's segment count (the other 2 ids,
 position-only delta with no piece-count flip). Accepted at the engine-track
 level via `test/corpus/accepted-divergences-engines.json`, joined into
 `PARITY-twopi.md` by `parity-report.ts` — the same join `accepted.ts` performs
-for the dot-track `PARITY-dot.md`.
+for the dot-track `PARITY-dot.md`. All nine ids now read `oracle-nondeterministic`
+on the twopi xdot track, because native itself varies on them: see the ruling
+paragraph below.
 
 The `oldarrows` RCA (2026-07-28) pinned the exact flip site of the family's
 point-count symptom. Its `i`–`Z`–`I` fan is collinear on a ring diameter, and
@@ -170,10 +172,54 @@ injecting the oracle's pre-routing `ND_pos` into the port yields 0 diffs
 
 **Native does not repeat these edges (2026-12-13, #336).** Native draws `Z->I` and
 `i->Z` in two or three ways from run to run, because GTS orders edges by allocation
-address. Since #336 the port has one edge wrong where it had two, measured against the
+address: twopi's overlap removal triangulates through `lib/neatogen/overlap.c:366`
+(`call_tri`) into `lib/neatogen/delaunay.c:delaunay_tri`, whose
+`gts_surface_foreach_edge` walk (`delaunay.c:347`) visits edges in that order.
+Since #336 the port has one edge wrong where it had two, measured against the
 drawing native makes most often; against a run that draws `Z->I` straight, the port is
-worse than before. The text above describes the state before #336. A ruling is asked in
-[#391](https://github.com/knowvah/dot-engine/issues/391).
+worse than before. The text above describes the state before #336.
+
+**Ruling (#391, Option 1, 2026-12-14).** There is no single native drawing to equal,
+so all nine ids read `oracle-nondeterministic` on the twopi xdot track. Four of them
+(`linux.x86-arrows_dot`, `macosx-arrows_dot`, `nshare-arrows_dot`,
+`tree-graphs-directed-oldarrows`) get that status from the walk's probe, which draws
+native three more times on a divergence. The probe often misses the variation on the
+other five, and its per-machine record then keeps them `diverged`. So those five are
+pinned in `test/corpus/oracle-nondeterministic.json`, which the probe reads first.
+Each pin holds its measurement: 40 runs of the carried 16.1.3 build, `-Ktwopi -Txdot`,
+on 2026-12-15, counted by distinct output with
+`bash plans/issue-391-twopi-arrows-nondeterministic/harness/measure.sh 40`. A pin's
+`nDraws` is the number of distinct outputs those runs showed, so it is a lower bound.
+Run the harness again after an oracle or carried-patch change, and update the pins
+from its output:
+
+| id | distinct | runs per output |
+|---|---:|---|
+| `graphs-arrows` | 3 | 30, 9, 1 |
+| `graphs-newarrows` | 2 | 34, 6 |
+| `graphs-arrowsize` | 3 | 32, 4, 4 |
+| `share-newarrows` | 3 | 33, 6, 1 |
+| `windows-newarrows` | 2 | 34, 6 |
+
+A pin applies only after a row diverges, so a pinned row that equals native still
+reads `pass`. Because a pin decides without drawing native, a pinned row cannot show
+a new port regression on the twopi xdot track; a change to twopi layout or routing
+needs these five ids compared with native by hand.
+
+Remove a pin only with this paragraph. To remove one: delete it from the pin file;
+re-walk its id as #391's AD-4 did (copy `parity-twopi.jsonl` without the row to
+`$TMPDIR`, run `engine-walk.ts twopi` on the copy with `XDG_CACHE_HOME` in `$TMPDIR`,
+and put the new row back where the old one sat in `parity-twopi.jsonl` and
+`parity-twopi.json`, recounting `counts`); regenerate the dashboards with
+`parity-report.ts`; and edit this paragraph and its table.
+
+The nine entries in `accepted-divergences-engines.json` stay (#391's AD-5). The
+twopi xdot track no longer reads the five pinned ones, since those rows are not
+`diverged`, and their bounds (32, 32, 64, 12 and 12 draw-op diffs) describe the rows
+before #336. What still reads them is the plain track:
+`accepted-divergences-plain.json` accepts these ids because they diverged on the
+xdot track with an accepted mechanism. Issue
+[#391](https://github.com/knowvah/dot-engine/issues/391) has the measurements.
 
 `1855` is the radial/star **mirror** variant of the same pre-routing PRISM FP
 mechanism (accepted 2026-07-11): its 31 leaves are exactly cocircular, so the

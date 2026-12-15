@@ -695,13 +695,13 @@
 {"id":"windows-pm2way","size":1998,"status":"pass","oracleMs":13,"portMs":606}
 {"id":"graphs-pm2way","size":2020,"status":"pass","oracleMs":13,"oracleWallMs":14,"portMs":621}
 {"id":"tree-graphs-directed-pm2way","size":2020,"status":"pass","oracleMs":11,"oracleWallMs":12,"portMs":615}
-{"id":"graphs-arrows","size":2029,"status":"diverged","oracleMs":33,"portMs":708,"nDiffs":40,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"}
-{"id":"graphs-arrowsize","size":2039,"status":"diverged","oracleMs":32,"portMs":696,"nDiffs":72,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 289.55 vs 297.2"}
+{"id":"graphs-arrows","size":2029,"status":"oracle-nondeterministic","oracleMs":31,"portMs":1543,"nDiffs":29,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 281.91 vs 297.2","nDraws":3}
+{"id":"graphs-arrowsize","size":2039,"status":"oracle-nondeterministic","oracleMs":45,"portMs":775,"nDiffs":23,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 281.91 vs 297.2","nDraws":3}
 {"id":"linux.x86-ordering_dot1","size":2042,"status":"pass","oracleMs":11,"oracleWallMs":12,"portMs":602}
 {"id":"macosx-ordering_dot1","size":2042,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":589}
 {"id":"nshare-ordering_dot1","size":2042,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":597}
 {"id":"graphs-rd_rules","size":2043,"status":"pass","oracleMs":14,"portMs":770}
-{"id":"graphs-newarrows","size":2045,"status":"diverged","oracleMs":44,"portMs":1100,"nDiffs":40,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"}
+{"id":"graphs-newarrows","size":2045,"status":"oracle-nondeterministic","oracleMs":31,"portMs":658,"nDiffs":29,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[0]: 281.91 vs 297.2","nDraws":2}
 {"id":"windows-ER","size":2051,"status":"pass","oracleMs":17,"oracleWallMs":18,"portMs":942}
 {"id":"graphs-st_box","size":2068,"status":"pass","oracleMs":13,"oracleWallMs":14,"portMs":673}
 {"id":"graphs-st_circle","size":2071,"status":"pass","oracleMs":15,"portMs":684}
@@ -805,8 +805,8 @@
 {"id":"tree-graphs-directed-proc3d","size":6121,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":524}
 {"id":"graphs-jsort","size":6189,"status":"pass","oracleMs":14,"oracleWallMs":15,"portMs":543}
 {"id":"tree-graphs-directed-jsort","size":6189,"status":"pass","oracleMs":15,"oracleWallMs":16,"portMs":604}
-{"id":"share-newarrows","size":6364,"status":"diverged","oracleMs":32,"portMs":620,"nDiffs":20,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"}
-{"id":"windows-newarrows","size":6364,"status":"diverged","oracleMs":32,"portMs":672,"nDiffs":20,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14"}
+{"id":"share-newarrows","size":6364,"status":"oracle-nondeterministic","oracleMs":31,"portMs":659,"nDiffs":20,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 14 vs 8","nDraws":3}
+{"id":"windows-newarrows","size":6364,"status":"oracle-nondeterministic","oracleMs":31,"portMs":663,"nDiffs":20,"firstDiff":"edge:Z->I#0 _draw_ edge:Z->I#0/_draw_/op[1].unfilled_bezier[ptCount]: 14 vs 8","nDraws":2}
 {"id":"2193","size":6399,"status":"pass","oracleMs":14,"portMs":568}
 {"id":"share-unix","size":6603,"status":"pass","oracleMs":14,"oracleWallMs":15,"portMs":544}
 {"id":"windows-unix","size":6603,"status":"pass","oracleMs":13,"portMs":534}

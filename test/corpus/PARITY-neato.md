@@ -47,5 +47,16 @@ _(none)_
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle-error | Command failed: dot -K neato -Txdot git/graphviz-16.1.3/share/examples/world. |
 
 **oracle errors:** 1 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
+## Oracle-nondeterministic (1)
+
+Native output varies run to run on these ids, so they are not scored. `source`
+says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
+`probe` is the walk drawing native again on a divergence
+(`test/corpus/oracle-nondeterminism.ts`).
+
+| id | distinct native outputs | source |
+|---|---:|---|
+| [`tree-graphs-undirected-ngk10_4`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/undirected/ngk10_4.gv) | 2 | probe |
+
 _Passing ids (939) are omitted for brevity — the full roster is in
 `parity-neato.json`._
