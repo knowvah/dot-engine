@@ -1859,10 +1859,13 @@ differs from native Graphviz. Found by the `v2-silent-gaps` mission
   rounded (`src/common/libm-atan2.ts`, 0 misses on 100k samples), which
   matches macOS libm except on the rare inputs where macOS is not correctly
   rounded (about 0.4% of random inputs; `windows-KW91` and `share-b106` meet
-  one). `cos`/`sin` at the port placement (`T_Wd * cos(alpha)`) are not
-  modelled (ruling on #209), and a 1-ulp gap there between macOS libm and
-  V8's `Math.cos`/`Math.sin` still moves the layout: macOS
-  `cos(-2.3840764867756761)` is 1 ulp from V8's, and fdp's force loop
+  one). dot's `conc_slope` (`splines.c`, under `concentrate=true`; port
+  `concSlope`) calls the same model for its four `atan2` calls since
+  [#370](https://github.com/knowvah/dot-engine/issues/370); every other `atan2`
+  call uses `Math.atan2`. `cos`/`sin` at the port placement
+  (`T_Wd * cos(alpha)`) are not modelled (ruling on #209), and a 1-ulp gap there
+  between macOS libm and V8's `Math.cos`/`Math.sin` still moves the layout:
+  macOS `cos(-2.3840764867756761)` is 1 ulp from V8's, and fdp's force loop
   amplifies that to about 3 in. The golden `parallel-cluster-ldbxtried`, the
   corpus rows `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
   `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,

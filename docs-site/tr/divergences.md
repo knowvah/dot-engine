@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1518,7 +1518,11 @@ farklıdır. `v2-silent-gaps` görevi tarafından bulundu
   doğru yuvarlanmış olarak hesaplanır (`src/common/libm-atan2.ts`, 100k örnekte
   0 ıska); bu, macOS'un doğru yuvarlamadığı nadir girdiler dışında macOS libm'i
   ile eşleşir (rastgele girdilerin yaklaşık %0,4'ü; `windows-KW91` ve
-  `share-b106` birine denk gelir). Port yerleşimindeki `cos`/`sin`
+  `share-b106` birine denk gelir). dot'un `conc_slope` işlevi (`splines.c`,
+  `concentrate=true` altında; portta `concSlope`)
+  [#370](https://github.com/knowvah/dot-engine/issues/370) sonrasında dört
+  `atan2` çağrısı için aynı modeli çağırır; diğer tüm `atan2` çağrıları
+  `Math.atan2` kullanır. Port yerleşimindeki `cos`/`sin`
   (`T_Wd * cos(alpha)`) modellenmez (#209 kararı) ve orada macOS libm'i ile
   V8'in `Math.cos`/`Math.sin` arasındaki 1 ulp'lik fark yerleşimi hâlâ kaydırır:
   macOS'ta `cos(-2.3840764867756761)`, V8'in değerinden 1 ulp uzaktadır ve

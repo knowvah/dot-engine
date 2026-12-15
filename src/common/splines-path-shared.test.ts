@@ -6,7 +6,8 @@
  * graphviz 15.0.0 (lib/common/shapes.c:closestSide:4248, resolvePort:4322).
  *
  * concSlope: the two fallbacks graphviz 16.1.2 gives conc_slope for a node
- * with no in edges or no out edges (upstream #2764).
+ * with no in edges or no out edges (upstream #2764), and its four atan2 calls
+ * pinned to the correctly rounded model on inputs where V8 differs (#370).
  *
  * @see lib/common/splines.c:resolvePort
  * @see lib/common/splines.c:conc_slope
@@ -85,83 +86,119 @@ function withEdges(n: Node, tails: Node[] | null, heads: Node[] | null): Node {
 const FREED_SLOT = undefined as unknown as Edge;
 
 /**
+/** A node at each point. */
+const nodesAt = (pts: ReadonlyArray<readonly [number, number]>): Node[] =>
+  pts.map(([x, y]) => node(x, y));
+
+/**
+ * One conc_slope input and C's values on it: the node at (x, y), the tails
+ * of its in edges and the heads of its out edges; the four angles (m_in and
+ * m_out with a non-empty list, and their fallbacks); and the four means
+ * conc_slope returns, one per pair of branches.
+ */
+interface ConcBranches {
+  x: number;
+  y: number;
+  tails: ReadonlyArray<readonly [number, number]>;
+  heads: ReadonlyArray<readonly [number, number]>;
+  mIn: number;
+  mOut: number;
+  mInFallback: number;
+  mOutFallback: number;
+  both: number;
+  noOut: number;
+  noIn: number;
+  neither: number;
+}
+
+/** The means check and one test per pair of branches, on one input. */
+function itTakesEachBranch(c: ConcBranches): void {
+  const at = (): Node => node(c.x, c.y);
+
+  it('the literals are the means of the four angles', () => {
+    expect((c.mIn + c.mOut) / 2.0).toBe(c.both);
+    expect((c.mIn + c.mOutFallback) / 2.0).toBe(c.noOut);
+    expect((c.mInFallback + c.mOut) / 2.0).toBe(c.noIn);
+    expect((c.mInFallback + c.mOutFallback) / 2.0).toBe(c.neither);
+  });
+
+  it('both lists non-empty: the mean of the in and out angles', () => {
+    expect(concSlope(withEdges(at(), nodesAt(c.tails), nodesAt(c.heads)))).toBe(c.both);
+  });
+
+  it('no out edges: m_out falls back to atan2(-y, -x)', () => {
+    expect(concSlope(withEdges(at(), nodesAt(c.tails), []))).toBe(c.noOut);
+  });
+
+  it('no in edges: m_in falls back to atan2(y, x)', () => {
+    expect(concSlope(withEdges(at(), [], nodesAt(c.heads)))).toBe(c.noIn);
+  });
+
+  it('neither: the mean of the two fallbacks', () => {
+    expect(concSlope(withEdges(at(), [], []))).toBe(c.neither);
+  });
+}
+
+/**
  * The expected values are literals, computed outside the port from C's four
  * expressions with the platform libm (python3 `math.atan2`), so a misreading
  * of C that the port and a formula in this file shared would not pass.
  * @see lib/common/splines.c:conc_slope (16.1.2, 154365525 and fe5ff99a6)
  */
 describe('concSlope (16.1.2 fallbacks)', () => {
-  // The node conc_slope runs on, and the neighbours its sums read.
-  const X = 135;
-  const Y = 18.5;
-  const TAILS: Array<[number, number]> = [[27, 164.5], [108, 91.5]];
-  const HEADS: Array<[number, number]> = [[200, -40], [90, -55]];
-  const tails = (): Node[] => TAILS.map(([x, y]) => node(x, y));
-  const heads = (): Node[] => HEADS.map(([x, y]) => node(x, y));
-  // splines.c:305-308 (cnt_in > 0): the mean tail x, the first tail's y.
-  // atan2(18.5 - 164.5, 135 - (27 + 108) / 2)
-  const M_IN = -1.1377372269569301;
-  // splines.c:312-315 (cnt_out > 0): the mean head x, the first head's y.
-  // atan2(-40 - 18.5, (200 + 90) / 2 - 135)
-  const M_OUT = -1.4014925486391092;
-  // splines.c:310 (cnt_in == 0, fe5ff99a6): m_in = atan2(y, x).
-  // atan2(18.5, 135)
-  const M_IN_FALLBACK = 0.13618876164991234;
-  // splines.c:317 (cnt_out == 0, 154365525): m_out = atan2(-y, -x).
-  // atan2(-18.5, -135)
-  const M_OUT_FALLBACK = -3.005403891939881;
-  // splines.c:319: (m_in + m_out) / 2.0, for each pair of branches.
-  const BOTH = -1.2696148877980198;
-  const NO_OUT = -2.0715705594484053;
-  const NO_IN = -0.6326518934945984;
-  const NEITHER = -1.4346075651449843;
+  const FALLBACKS: ConcBranches = {
+    // The node conc_slope runs on, and the neighbours its sums read.
+    x: 135,
+    y: 18.5,
+    tails: [[27, 164.5], [108, 91.5]],
+    heads: [[200, -40], [90, -55]],
+    // splines.c:305-308 (cnt_in > 0): the mean tail x, the first tail's y.
+    // atan2(18.5 - 164.5, 135 - (27 + 108) / 2)
+    mIn: -1.1377372269569301,
+    // splines.c:312-315 (cnt_out > 0): the mean head x, the first head's y.
+    // atan2(-40 - 18.5, (200 + 90) / 2 - 135)
+    mOut: -1.4014925486391092,
+    // splines.c:310 (cnt_in == 0, fe5ff99a6): m_in = atan2(y, x).
+    // atan2(18.5, 135)
+    mInFallback: 0.13618876164991234,
+    // splines.c:317 (cnt_out == 0, 154365525): m_out = atan2(-y, -x).
+    // atan2(-18.5, -135)
+    mOutFallback: -3.005403891939881,
+    // splines.c:319: (m_in + m_out) / 2.0, for each pair of branches.
+    both: -1.2696148877980198,
+    noOut: -2.0715705594484053,
+    noIn: -0.6326518934945984,
+    neither: -1.4346075651449843,
+  };
+  const at = (): Node => node(FALLBACKS.x, FALLBACKS.y);
+  const tails = (): Node[] => nodesAt(FALLBACKS.tails);
+  const heads = (): Node[] => nodesAt(FALLBACKS.heads);
 
-  it('the literals are the means of the four angles', () => {
-    expect((M_IN + M_OUT) / 2.0).toBe(BOTH);
-    expect((M_IN + M_OUT_FALLBACK) / 2.0).toBe(NO_OUT);
-    expect((M_IN_FALLBACK + M_OUT) / 2.0).toBe(NO_IN);
-    expect((M_IN_FALLBACK + M_OUT_FALLBACK) / 2.0).toBe(NEITHER);
-  });
-
-  it('both lists non-empty: the mean of the in and out angles', () => {
-    expect(concSlope(withEdges(node(X, Y), tails(), heads()))).toBe(BOTH);
-  });
-
-  it('no out edges: m_out falls back to atan2(-y, -x)', () => {
-    expect(concSlope(withEdges(node(X, Y), tails(), []))).toBe(NO_OUT);
-  });
-
-  it('no in edges: m_in falls back to atan2(y, x)', () => {
-    expect(concSlope(withEdges(node(X, Y), [], heads()))).toBe(NO_IN);
-  });
-
-  it('neither: the mean of the two fallbacks', () => {
-    expect(concSlope(withEdges(node(X, Y), [], []))).toBe(NEITHER);
-  });
+  itTakesEachBranch(FALLBACKS);
 
   it('absent lists count as empty and take both fallbacks', () => {
-    const n = withEdges(node(X, Y), null, null);
+    const n = withEdges(at(), null, null);
     expect(n.info.in).toBeUndefined();
     expect(n.info.out).toBeUndefined();
-    expect(concSlope(n)).toBe(NEITHER);
+    expect(concSlope(n)).toBe(FALLBACKS.neither);
   });
 
   // C walks each list to its NULL; the port walks it to `size`. A list is
   // longer than its size once zapinlist has freed a slot.
   it('a list longer than its size is read up to size', () => {
-    const n = withEdges(node(X, Y), tails(), heads());
+    const n = withEdges(at(), tails(), heads());
     n.info.in!.list.push(FREED_SLOT);
     n.info.out!.list.push(FREED_SLOT);
-    expect(n.info.in!.list).toHaveLength(TAILS.length + 1);
-    expect(n.info.in!.size).toBe(TAILS.length);
-    expect(concSlope(n)).toBe(BOTH);
+    expect(n.info.in!.list).toHaveLength(FALLBACKS.tails.length + 1);
+    expect(n.info.in!.size).toBe(FALLBACKS.tails.length);
+    expect(concSlope(n)).toBe(FALLBACKS.both);
   });
 
   it('a list whose only slots are freed counts as empty', () => {
-    const n = withEdges(node(X, Y), tails(), []);
+    const n = withEdges(at(), tails(), []);
     n.info.out!.list.push(FREED_SLOT);
     expect(n.info.out!.size).toBe(0);
-    expect(concSlope(n)).toBe(NO_OUT);
+    expect(concSlope(n)).toBe(FALLBACKS.noOut);
   });
 
   it("2764's hackflag head (2 in, 0 out) gets native's slope", () => {
@@ -172,5 +209,45 @@ describe('concSlope (16.1.2 fallbacks)', () => {
     // -2.2915247133493564.
     const n = withEdges(node(135, 18.5), [node(108, 91.5), node(163, 91.5)], []);
     expect(concSlope(n)).toBe(-2.2915247133493564);
+  });
+});
+
+/**
+ * The ruling on #370: conc_slope's four atan2 calls use the correctly rounded
+ * model (src/common/libm-atan2.ts). On each angle below V8's `Math.atan2` is
+ * one unit in the last place from the platform libm, and python3
+ * `math.atan2` (the platform libm) equals the model, so each branch test
+ * fails with `Math.atan2`. The literals are python3's, computed from C's
+ * expressions. The second tail and head sit at other y values than the first,
+ * so reading any list element but `list[0]` for y would fail too.
+ * @see lib/common/splines.c:conc_slope
+ */
+describe('concSlope (the correctly rounded atan2, #370)', () => {
+  itTakesEachBranch({
+    x: 27,
+    y: 77.5,
+    tails: [[0, 150], [108, 91.5]],
+    heads: [[12, -60], [90, -55]],
+    // atan2(77.5 - 150, 27 - (0 + 108) / 2) = atan2(-72.5, -27);
+    // V8 -1.9272977120046948.
+    mIn: -1.9272977120046946,
+    // atan2(-60 - 77.5, (12 + 90) / 2 - 27) = atan2(-137.5, 24);
+    // V8 -1.397991733002708.
+    mOut: -1.3979917330027078,
+    // atan2(77.5, 27); V8 1.2355591142383813.
+    mInFallback: 1.2355591142383815,
+    // atan2(-77.5, -27); V8 -1.906033539351412.
+    mOutFallback: -1.9060335393514118,
+    both: -1.662644722503701,
+    noOut: -1.9166656256780532,
+    noIn: -0.08121630938216318,
+    neither: -0.3352372125565152,
+  });
+
+  // C negates ND_coord(n).y, so y = 0 gives -0.0 and atan2(-0.0, -27) is -π
+  // (python3); +0.0 would give +π and a mean of +π/2.
+  it('neither, at y = 0: the m_out fallback reads -0.0', () => {
+    // atan2(0.0, 27) = 0.0, atan2(-0.0, -27) = -3.141592653589793.
+    expect(concSlope(withEdges(node(27, 0), [], []))).toBe(-1.5707963267948966);
   });
 });

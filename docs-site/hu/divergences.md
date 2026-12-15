@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1514,7 +1514,11 @@ eltér a natív Graphviz-től. A `v2-silent-gaps` küldetés találta meg
   helyesen kerekítve számolódik (`src/common/libm-atan2.ts`, 0 tévesztés 100k
   mintán), ami megegyezik a macOS libm-mel, kivéve azokat a ritka bemeneteket,
   ahol a macOS nem kerekít helyesen (a véletlen bemenetek kb. 0,4%-a; a
-  `windows-KW91` és a `share-b106` egybe beleütközik). A portok elhelyezésénél a
+  `windows-KW91` és a `share-b106` egybe beleütközik). A dot `conc_slope`
+  függvénye (`splines.c`, `concentrate=true` mellett; a portban `concSlope`)
+  [#370](https://github.com/knowvah/dot-engine/issues/370) óta ugyanezt a
+  modellt hívja a négy `atan2` hívásához; minden más `atan2` hívás a
+  `Math.atan2` függvényt használja. A portok elhelyezésénél a
   `cos`/`sin` (`T_Wd * cos(alpha)`) nincs modellezve (döntés a #209-ben), és ott
   a macOS libm és a V8 `Math.cos`/`Math.sin` közti 1 ulp eltérés továbbra is
   elmozdítja az elrendezést: macOS-en a `cos(-2.3840764867756761)` 1 ulp-re van

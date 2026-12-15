@@ -60,6 +60,8 @@
   agree; pin within one ulp, or pick inputs and say why. The class is #209's (V8 against Apple
   `atan2`/`sin`/`cos`); a comment there names `lib/common/splines.c:conc_slope`.
 - **Confidence**: High
+- **Superseded for `concSlope`** by #370 (2026-12-15): its four calls use `libmAtan2`, and
+  the smode and `2559` slopes now equal native's with `toBe`.
 
 ## Observation: a probe that counts nothing looks like a probe that found nothing
 - **Context**: `harness/probe/reach.mts` printed `reach:0, zero:[]` both for an input that

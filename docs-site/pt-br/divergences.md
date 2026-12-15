@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1509,7 +1509,11 @@ difere do Graphviz nativo. Encontradas pela missão `v2-silent-gaps`
   é calculado com arredondamento correto (`src/common/libm-atan2.ts`, 0 erros em
   100k amostras), o que coincide com a libm do macOS, exceto nas raras entradas
   em que o macOS não arredonda corretamente (cerca de 0,4% das entradas
-  aleatórias; `windows-KW91` e `share-b106` encontram uma). `cos`/`sin` no
+  aleatórias; `windows-KW91` e `share-b106` encontram uma). O `conc_slope` do
+  dot (`splines.c`, com `concentrate=true`; no port, `concSlope`) chama o mesmo
+  modelo em suas quatro chamadas a `atan2` desde
+  [#370](https://github.com/knowvah/dot-engine/issues/370); todas as outras
+  chamadas a `atan2` usam `Math.atan2`. `cos`/`sin` no
   posicionamento das portas (`T_Wd * cos(alpha)`) não são modelados (decisão
   sobre #209), e uma diferença de 1 ulp ali entre a libm do macOS e
   `Math.cos`/`Math.sin` do V8 ainda move o layout: no macOS,

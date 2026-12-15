@@ -7,10 +7,13 @@
  * different last bit than the reference build's libm (macOS arm64 libSystem)
  * on about 10% of random inputs; fdp's force loop amplifies one ulp in a port
  * angle into a different layout (#142). The ruling on #209 models `atan2` at
- * fdp's port sites only, as the correctly rounded function. macOS libm is not
- * correctly rounded everywhere either (one ulp off on about 0.34% of random
- * inputs in the planning sample, for example `atan2(3·2^-1074, 2)`), so this
- * model is close to the reference, not equal to it on every input.
+ * fdp's port sites only, as the correctly rounded function; the ruling on #370
+ * adds dot's `conc_slope` (four calls), whose two-angle mean was one ulp from
+ * native's under `concentrate=true`. Every other call site keeps `Math.atan2`.
+ * macOS libm is not correctly rounded everywhere either (one ulp off on about
+ * 0.34% of random inputs in the planning sample, for example
+ * `atan2(3·2^-1074, 2)`), so this model is close to the reference, not equal
+ * to it on every input.
  *
  * Method, written here from published algorithms, in BigInt fixed point with
  * `w` fraction bits ("units" are 2^-w):
@@ -33,6 +36,7 @@
  *
  * @see lib/fdpgen/layout.c:getEdgeList
  * @see lib/fdpgen/tlayout.c:initPositions
+ * @see lib/common/splines.c:conc_slope
  * @see docs/known-divergences.md (host libm)
  */
 
