@@ -4,7 +4,7 @@
  * Replays the graph's own draw ops (see init-xdot.ts) over the canvas fill. This
  * is why a second xdot render's graph `_draw_` holds the first one's.
  *
- * @see lib/common/emit.c:1362 emit_xdot
+ * @see lib/common/emit.c:1337 emit_xdot
  */
 
 import { agwarningf } from '../common/agerr.js';
@@ -46,7 +46,7 @@ export function deviceClip(g: Graph, job: RenderJob): Box {
  * neato's `-n` path calls that, so here it is still calloc's zero box: every op
  * draws when the clip holds the origin, and none does otherwise. Rounding can
  * put a sized drawing's clip just past the origin, and then nothing replays.
- * @see lib/common/emit.c:1373
+ * @see lib/common/emit.c:1348,1359,1370,1378,1385
  * @see lib/neatogen/neatoinit.c:560
  */
 function zeroBoxInClip(clip: Box): boolean {
@@ -210,9 +210,10 @@ export function setBackgroundFill(obj: ObjState, colors: readonly string[]): voi
 
 /**
  * Replays the graph's draw ops, inside emit_background. A text op is skipped:
- * only xdotBB builds its span, so C dereferences a null span here and a `_draw_`
- * with text crashes native.
- * @see lib/common/emit.c:1362 emit_xdot
+ * only xdotBB builds its span, and only neato `-n` calls xdotBB (not in the
+ * port), so `op->span` is NULL and gvrender_textspan returns without drawing.
+ * @see lib/common/emit.c:1337 emit_xdot
+ * @see lib/gvc/gvrender.c:385 gvrender_textspan
  */
 export function emitXdot(g: Graph, renderer: RendererPlugin, job: RenderJob): void {
   const xd = graphXdots(g);

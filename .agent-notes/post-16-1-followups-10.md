@@ -1,6 +1,10 @@
 # post-16-1-followups-10 mission — observations (2026-11-04)
 
-## Observation: native segfaults on a T op in a graph _draw_ or _background
+## Observation: native segfaults on a T op in a graph _draw_ or _background (superseded)
+- **Superseded 2026-12-14 (#360)**: graphviz 16.1.3's `gvrender_textspan` returns on the
+  NULL span (`lib/gvc/gvrender.c:389`), so native draws no text and exits 0; the refs
+  `test/golden/refs/draw-replay-text-*.svg` exist. See `.agent-notes/issue-360.md`. The text
+  below is about 16.1.2.
 - **Context**: T4 golden inputs for `init_xdot`'s replay.
 - **Finding**: `emit_xdot`'s `xd_text` passes `op->span`, built only by `xdotBB` (`neatoinit.c:560`, neato `-n`). Under dot, `digraph G { _draw_="T 25 25 0 20 3 -run "; a->b }` exits 139. `init_xdot` reads `_background` first and ignores `_draw_` when it is set. A hand-typed op with a wrong length prefix parses with no warning and silently changes the output.
 - **Impact**: no native ref exists for text ops in a replay; check a probe's drawn output, not only its stderr.

@@ -511,29 +511,6 @@
       "note": "test: src/gvc/rerender.test.ts"
     },
     {
-      "id": "lib/common/emit.c#emit_xdot#native-crash#1",
-      "c": {
-        "file": "lib/common/emit.c",
-        "function": "emit_xdot",
-        "kind": "native-crash",
-        "line": 1386,
-        "message": null
-      },
-      "port": {
-        "file": "src/gvc/emit-xdot.ts",
-        "symbol": "emitXdot",
-        "behaviour": "renders"
-      },
-      "class": "graceful",
-      "status": "none",
-      "links": {
-        "divergence": "docs/known-divergences.md#native-crashes-and-heap-address-variation-part-10",
-        "forkIssue": "https://gitlab.com/sseely/graphviz/-/work_items/1",
-        "forkBranch": "https://gitlab.com/sseely/graphviz/-/tree/fix/xdotbb-null-span"
-      },
-      "note": "A T op in a graph _draw_ or _background: op->span is NULL outside neato -n (only xdotBB, emit.c:3106, builds it), and emit_xdot passes it to gvrender_textspan (emit.c:1386); native segfaults (exit 139). Doc cites neatoinit.c:560 (the xdotBB call site in init_nop); the dereference site is emit_xdot. Port draws no text. Site proven by source read."
-    },
-    {
       "id": "lib/common/emit.c#findStopColor#agwarningf#1",
       "c": {
         "file": "lib/common/emit.c",

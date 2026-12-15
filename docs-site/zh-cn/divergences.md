@@ -690,7 +690,6 @@ neato 和 sfdp 在每种模式下都按 `dim` 个维度布局，上限为 C 的 
 - **两个节点上的 `mode=hier dim=4`。** 原生写入越过 `directions`（`lib/neatogen/stress.c:514`），在某些运行中中止（退出码 133，16 次中 5 次）。移植版会渲染。
 - **`len=0.001` 的 `mode=hier dim=3`。** 原生被信号杀死：19 个节点时 8 次中 3 次（SIGBUS），27 个节点时 8 次中 8 次（SIGBUS、SIGSEGV、SIGTRAP）。栈为 `stress_majorization_kD_mkernel` 之下的 `mfm_alloc`，表明堆损坏；确切位置未被证明。移植版会渲染，而在原生幸存的情况下（19 个节点，8 次中 5 次）两者逐字节相同。
 - **同一个图上 fdp 的第二次布局在原生中随堆地址变化。** `deriveGraph` 和 `genPorts` 比较节点指针（`lib/fdpgen/layout.c:466,501,637`）。各 12 次原生运行中，`graphs-fdp` 以 `plain` 输出的第 2 次渲染落入 2 个类别（1 次和 11 次），`1581` 以 `dot` 输出落入 2 个类别（8 次和 4 次）；移植版与 `plain` 的 1 次类别逐字节相同，与 `dot` 的 4 次类别相差在 5e-13 以内。把这三处比较改为基于 `ND_id` 后重新构建的原生版本，8 次中 8 次重复，并且在 `plain` 上与移植版逐字节相同。一项仅属于移植版的选择：原生的 `attach_attrs` 以 `undoClusterEdges` 结束（`lib/common/output.c:403-404`）。移植版的 `json` 和 `json0` 写出器像 C 一样在写出前撤销代理；其 `dot` 和 `xdot` 写出器读取 `__0:` 代理，因此对它们而言，撤销发生在下一次布局，而不是渲染时。
-- **图的 `_draw_` 或 `_background` 中的 `T` 操作。** 原生发生段错误（退出码 139）：在 neato `-n` 之外 `op->span` 为 NULL（`xdotBB`，`lib/neatogen/neatoinit.c:560`）。移植版不为它绘制文本。
 - **子图上的 neato。** 原生在对所测试的那一个图的两个子图（普通子图和簇）进行布局时，都以 139 退出。移植版返回输出。
 - **不含数字的 `sep` 或 `esep`。** 对于空值、空白或单独的 `+`，`sscanf` 返回 EOF，而 `parseFactor`（`lib/neatogen/adjust.c:1019`）把它当作成功：原生程序带着两个未初始化的数继续执行。移植版不从该属性读取边距，因此采用默认边距。
 

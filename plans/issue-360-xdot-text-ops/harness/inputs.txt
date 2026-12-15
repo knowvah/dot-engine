@@ -1,0 +1,8 @@
+test/golden/inputs/draw-replay-background.dot
+test/golden/inputs/draw-replay-graph-draw.dot
+test/golden/inputs/draw-replay-both.dot
+test/golden/inputs/draw-replay-style-order.dot
+test/golden/inputs/draw-replay-text-background.dot
+test/golden/inputs/draw-replay-text-graph-draw.dot
+~/git/graphviz-16.1.3/tests/xdot_span.dot
+~/git/graphviz-16.1.3/tests/xdot_slash_span.dot

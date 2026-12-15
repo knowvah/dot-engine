@@ -1909,11 +1909,6 @@ Each item states what native does and what the port does.
   the proxies before writing, as C does; its `dot` and `xdot` writers read the
   `__0:` proxies, so for them the undo runs at the next layout, not at render.
   Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
-- **A `T` op in a graph `_draw_` or `_background`.** Native segfaults (exit
-  139): `op->span` is NULL outside neato `-n`, where only `xdotBB` builds it,
-  and `emit_xdot` passes it to `gvrender_textspan` (`lib/common/emit.c:1386`,
-  shown under ASan). The port draws no text for it.
-  Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/1 (branch `fix/xdotbb-null-span`).
 - **neato on a subgraph.** Native exited 139 laying out either subgraph of the one graph tested, a plain
   subgraph and a cluster. The port returns output.
 - **`sep` or `esep` without a number.** For an empty value, blanks or a lone `+`,

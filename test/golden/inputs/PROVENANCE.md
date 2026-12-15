@@ -114,8 +114,10 @@ Hand-written graphs carrying `_background` and/or a graph `_draw_`, so the repla
 state `emit_background` leaves. Refs are native graphviz 16.1.3 carried captures
 (`GVBINDIR=/tmp/ghl1613-carried dot -Tsvg` into `refs/draw-replay-*.svg`, `-Txdot` into
 `refs-xdot/draw-replay-*.xdot`), all with empty stderr. Test: `test/golden/draw-replay.test.ts`.
-Run bytediff on one with `--file`. No text (`T`) ops: native segfaults on them in a
-non-`-n` layout (the op's text span is built only by `xdotBB`, `lib/neatogen/neatoinit.c:560`).
+Run bytediff on one with `--file`. The two `draw-replay-text-*` inputs hold text (`T`) ops
+(#360): only `xdotBB` builds an op's text span, and only neato `-n` calls it
+(`lib/neatogen/neatoinit.c:560`), so 16.1.3's `gvrender_textspan` returns on the NULL span
+(`lib/gvc/gvrender.c:389`) and native draws no text. 16.1.2 segfaulted there instead.
 
 | input | ops | note |
 | --- | --- | --- |
@@ -124,3 +126,5 @@ non-`-n` layout (the op's text span is built only by `xdotBB`, `lib/neatogen/nea
 | draw-replay-both.dot | both | `_background` wins; `_draw_` ignored |
 | draw-replay-a13.dot | `_background`: P | gradient bgcolor; native `fill=""` is known divergence A13 |
 | draw-replay-style-order.dot | `_draw_`: every pen and width token in order, multi-token ops, `S filled`, `S unfilled` | gvrender_set_style changes only the field a token names (follow-up 125) |
+| draw-replay-text-background.dot | `_background`: F, t, c, T, C, E, T | both `T` ops draw nothing; the ellipse between them draws (#360) |
+| draw-replay-text-graph-draw.dot | `_draw_`: c, T, P | the `T` op draws nothing; the polygon after it draws (#360) |
