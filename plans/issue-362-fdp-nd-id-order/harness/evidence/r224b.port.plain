@@ -1,0 +1,11 @@
+graph 1 1.9227 1.3333
+node a 0 0 0.75 0.5 a solid ellipse black lightgrey
+node b 0 0 0.75 0.5 b solid ellipse black lightgrey
+node cluster_g 0.64492 0.25 1.2898 0.5 cluster_g solid ellipse black lightgrey
+node c 0 0 0.75 0.5 c solid ellipse black lightgrey
+node d 1.5477 1.0833 0.75 0.5 d solid ellipse black lightgrey
+edge c a 4 0 0 0 0 0 0 0 0 solid black
+edge c d 4 0.26255 0.18377 0.50713 0.35497 0.87505 0.6125 1.1546 0.8082 solid black
+stop
+
+--stderr--

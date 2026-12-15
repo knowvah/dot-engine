@@ -1,0 +1,6 @@
+dot|digraph{a->b[weight=3000000000] a->c}
+dot|digraph{a->b[weight=2000000000] a->b[weight=2000000000] a->b[weight=2000000000]}
+dot|digraph{a->b[weight=2000000000] b->a[weight=2000000000] b->a[weight=2000000000]}
+dot|digraph{a[group=g] b[group=g] a->b[weight=50000000]}
+dot|digraph{a[group=g] b[group=g] a->b[weight=50000000] a->c->b}
+dot|digraph{newrank=true a->b[weight=2000000000] a->b[weight=2000000000] a->b[weight=2000000000]}

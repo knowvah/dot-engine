@@ -121,12 +121,12 @@ describe('copyClusterInfo — mapClust guard (L260)', () => {
 
 // ---------------------------------------------------------------------------
 // packComponentsClusterAware dispatch, via layoutAndPack
-// @see lib/pack/pack.c:putGraphs / packSubgraphs (L379-388)
+// @see lib/pack/pack.c:putGraphs / packSubgraphs (packComponentsClusterAware)
 // ---------------------------------------------------------------------------
 
 describe('layoutAndPack — PackMode.Graph dispatch with a real cluster', () => {
   it('packs a clustered + plain component, unions cluster bb into root '
-    + '(L379 true / L388 true / L357 true / L341 false)', () => {
+    + '(Graph mode arm, cluster bb found, root bb expanded)', () => {
     const src = 'digraph { subgraph cluster0 { a; b; a->b } c -> d }';
     const g = makeContextGraph(src);
     const { comps, origOf } = cccompsWithClusters(g);
@@ -136,28 +136,29 @@ describe('layoutAndPack — PackMode.Graph dispatch with a real cluster', () => 
     expect(g.info.n_cluster).toBe(1);
     expect(g.info.bb).toBeDefined();
     const clusterBb = g.info.clust![0]!.info.bb;
-    expect(clusterBb).toBeDefined(); // cb defined -> L341 continue NOT taken
-    // Root bb was expanded to enclose the cluster boundary (L357 true branch).
+    expect(clusterBb).toBeDefined(); // cb defined -> unionWithClusterBBs' continue NOT taken
+    // Root bb was expanded to enclose the cluster boundary (expandRootBbForClusters).
     expect(g.info.bb!.ll.x).toBeLessThanOrEqual(clusterBb!.ll.x + 0.01);
     expect(g.info.bb!.ur.x).toBeGreaterThanOrEqual(clusterBb!.ur.x - 0.01);
   });
 });
 
-describe('layoutAndPack — PackMode.Array + PK_USER_VALS sortv parsing (L379-380 else-if, L382-383)', () => {
-  it('keeps a valid non-negative sortv and falls back to 0 for negative/unparsable', () => {
-    const src = 'digraph { a -> b; c -> d; e }';
+describe('layoutAndPack — PackMode.Array + PK_USER_VALS sortv read (lib/pack/pack.c:putGraphs)', () => {
+  it('reads sortv with %u: a valid value, a negative that wraps, 0 for no digit and 0 when missing', () => {
+    const src = 'digraph { a -> b; c -> d; e; f }';
     const g = makeContextGraph(src);
     const { comps, origOf } = cccompsWithClusters(g);
-    expect(comps.length).toBe(3);
-    comps[0]!.attrs.set('sortv', '5'); // valid -> kept (L383 true arm)
-    comps[1]!.attrs.set('sortv', '-3'); // negative -> 0 (L383 false arm)
-    // comps[2] has no sortv attr at all -> `?? ''` fallback (L382 `??` RHS branch)
+    expect(comps.length).toBe(4);
+    comps[0]!.attrs.set('sortv', '5'); // valid -> kept
+    comps[1]!.attrs.set('sortv', '-3'); // negative wraps: 2^32 - 3, as sscanf("%u")
+    // comps[2] has no sortv attr at all -> C's calloc'd 0
+    comps[3]!.attrs.set('sortv', 'abc'); // no digit: sscanf returns 0, vals keeps 0
     const pinfo = basePinfo(PackMode.Array, PK_USER_VALS);
     layoutAndPack(g, comps, pinfo, origOf);
-    expect(pinfo.vals).toEqual([5, 0, 0]);
+    expect(pinfo.vals).toEqual([5, 4294967293, 0, 0]);
   });
 
-  it('skips sortv parsing when PK_USER_VALS is unset (L382 false)', () => {
+  it('skips the sortv read when PK_USER_VALS is unset', () => {
     const src = 'digraph { a -> b; c -> d }';
     const g = makeContextGraph(src);
     const { comps, origOf } = cccompsWithClusters(g);
@@ -183,5 +184,22 @@ describe('layoutAndPack — PackMode.Aspect: no placer, pts stays null (L388 fal
     expect(n0.info.coord).toEqual(n1.info.coord);
     // The root bb is still computed unconditionally (L390, outside the guard).
     expect(g.info.bb).toBeDefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// projectOne via cccompsWithClusters  @see lib/pack/ccomps.c:projectG
+// ---------------------------------------------------------------------------
+
+describe('cccompsWithClusters — a cluster projection holds local symbols only', () => {
+  it('copies the original cluster attrs whole and leaves no seeded key (agcopyattr)', () => {
+    const g = parse('digraph { label=R; fontname=Courier; subgraph cluster0 { color=red; a } b }');
+    const orig = g.subgraphs.get('cluster0')!;
+    expect([...(orig.seededAttrs ?? [])].sort()).toEqual(['fontname', 'label']);
+    const { comps } = cccompsWithClusters(g);
+    const proj = comps.map((c) => c.subgraphs.get('cluster0')).find((s) => s !== undefined)!;
+    expect(proj).not.toBe(orig);
+    expect([...proj.attrs]).toEqual([...orig.attrs]);
+    expect(proj.seededAttrs).toBeUndefined();
   });
 });

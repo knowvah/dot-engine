@@ -1,0 +1,10 @@
+dot|@../graphs/directed/dfa.gv
+dot|@1436.dot
+dot|@2361.dot
+dot|@2413_2.dot
+dot|@graphs/b15.gv
+dot|@graphs/b69.gv
+dot|@graphs/dfa.gv
+dot|@linux.i386/dfa.gv
+dot|@share/dfa.gv
+dot|@windows/dfa.gv

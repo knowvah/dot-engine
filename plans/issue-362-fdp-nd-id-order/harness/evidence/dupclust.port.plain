@@ -1,0 +1,3 @@
+THROW fdp getEdgeList: 1 edges vs deg 2
+--stderr--
+Warning: Two clusters named cluster_a - the second will be ignored

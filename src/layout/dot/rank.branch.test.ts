@@ -140,14 +140,32 @@ describe('edgelabelRanks', () => {
     edgelabelRanks(g);
     expect(e1.info.minlen).toBe(6);
     expect(e2.info.minlen).toBe(2);
-    expect(g.info.ranksep).toBe(18); // floor((36+1)/2)
+    expect(g.info.ranksep).toBe(18); // (36+1)/2 in int
   });
   it('defaults GD_ranksep to 0 when unset', () => {
     const [g, [a, b]] = makeRankGraph(2);
     g.info.has_labels = 1;
     addRankEdge(g, a, b);
     edgelabelRanks(g);
-    expect(g.info.ranksep).toBe(0); // floor((0+1)/2)
+    expect(g.info.ranksep).toBe(0); // (0+1)/2 in int
+  });
+  // graph_init saturates ranksep at INT_MAX, and `GD_ranksep(g) + 1` wraps in
+  // int. Native draws `ranksep=40000000 a->b[label=x]` 113pt high.
+  it('wraps INT_MAX + 1 to INT_MIN before halving', () => {
+    const [g, [a, b]] = makeRankGraph(2);
+    g.info.has_labels = 1;
+    addRankEdge(g, a, b);
+    g.info.ranksep = 2147483647;
+    edgelabelRanks(g);
+    expect(g.info.ranksep).toBe(-1073741824);
+  });
+  it.each([[2147483646, 1073741823], [35, 18], [1, 1]])('halves %i to %i without a wrap', (sep, half) => {
+    const [g, [a, b]] = makeRankGraph(2);
+    g.info.has_labels = 1;
+    addRankEdge(g, a, b);
+    g.info.ranksep = sep;
+    edgelabelRanks(g);
+    expect(g.info.ranksep).toBe(half);
   });
 });
 

@@ -285,6 +285,80 @@ describe('deriveGraph — boundary ports (derivePorts / derivePort)', () => {
   });
 });
 
+describe('deriveGraph — derived node ids follow ND_id (16.1.3)', () => {
+  // Real nodes are written around the clusters (zz before cluster_a, yy
+  // between the clusters) so that creation order differs from the derived
+  // order: C gives clusters ids first (layout.c:402), then real nodes in
+  // agfstnode order (:428), then port nodes (:488).
+  const SRC = `graph G {
+    zz;
+    subgraph cluster_a { a1; a2; a1 -- a2; }
+    yy;
+    subgraph cluster_b { b1; }
+    yy -- zz;
+    zz -- a1;
+    b1 -- yy;
+  }`;
+
+  function derive(src = SRC) {
+    const g = parse(src);
+    fdpInitGraph(g);
+    const infop = freshInfo(g);
+    return { g, infop, dg: deriveGraph(g, infop)! };
+  }
+
+  it('numbers clusters 0..k-1 in GD_clust order, then real nodes in sequence order', () => {
+    const { dg } = derive();
+    expect([...dg.nodes.values()].map((n) => [n.name, n.id])).toEqual([
+      ['cluster_a', 0], ['cluster_b', 1], ['zz', 2], ['yy', 3],
+    ]);
+  });
+
+  it('orients every derived edge from the lower ND_id to the higher (layout.c:454)', () => {
+    const { dg } = derive();
+    // yy -- zz runs from id 3 to id 2 in g; zz -- a1 from 2 to cluster_a's 0.
+    expect(dg.edges.map((e) => [e.tail.name, e.head.name])).toEqual([
+      ['cluster_a', 'zz'], ['zz', 'yy'], ['cluster_b', 'yy'],
+    ]);
+    expect(dg.edges.map((e) => [e.tail.id, e.head.id])).toEqual([[0, 2], [2, 3], [1, 3]]);
+  });
+
+  // `q -- cluster_b` names a cluster, so processClusterEdges deletes the
+  // parsed cluster_b node and adds `__0:cluster_b` before fdpinit.c:101 numbers
+  // the nodes. ND_id (info.id) then differs from the parse-time Node.id for zz
+  // and a1, so the port name shows which one portName prints.
+  const SRC_PORT = `graph G {
+    q -- cluster_b;
+    zz;
+    subgraph cluster_a { a1; a2; a1 -- a2; }
+    subgraph cluster_b { b1; }
+    zz -- a1;
+    b1 -- zz;
+  }`;
+
+  it('gives the port node the last id, an m → port edge and portName on ND_id', () => {
+    const { g, infop, dg } = derive(SRC_PORT);
+    const sg = expandCluster(dg.nodes.get('cluster_a')!, dg);
+    for (const n of sg.nodes.values()) setDnode(n, null);
+    const dg2 = deriveGraph(sg, infop)!;
+
+    const real = [...g.nodes.get('zz')!.outEdges(g)][0]!; // zz -- a1
+    expect([real.tail.id, real.head.id]).toEqual([2, 3]);
+    // fdpinit.c:101's ND_id, counted after cluster_b's node was deleted.
+    expect([real.tail.info.id, real.head.info.id]).toEqual([1, 2]);
+    const port = `_port_cluster_a_(1)_(2)_${real.seq}`;
+    expect([...dg2.nodes.values()].map((n) => [n.name, n.id])).toEqual([
+      ['a1', 0], ['a2', 1], [port, 2],
+    ]);
+    // Code review: the port node always takes the last ND_id (layout.c:488),
+    // so layout.c:491's else (dn -> m) is unreachable and only m -> port is
+    // pinned here. Revisit if port nodes stop being created last.
+    expect(dg2.edges.map((e) => [e.tail.name, e.head.name])).toEqual([
+      ['a1', 'a2'], ['a1', port],
+    ]);
+  });
+});
+
 // Issue #142: the oracle binary contracts these two statements into fmadd
 // (otool -tv libgvplugin_neato_layout.8.dylib, layout() at 0x63154 and
 // 0x6334c). Inputs and expected values are %a traces of the 16.1.0 oracle

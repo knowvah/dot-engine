@@ -3,11 +3,12 @@
 ## Observation: libxdot linked from a tiny C program is a parse oracle `dot` cannot be
 - **Context**: #202 needed native's result for hand-written xdot strings, text ops included.
 - **Finding**: `dot` reaches the xdot parser with user text only through `_background` (the
-  renderer overwrites input `_draw_` attributes), and native segfaults on a `T` op there (next
-  observation). A 25-line C program that links the carried build's
-  `build/lib/xdot/libxdot.dylib` and prints `parseXDot` + `sprintXDot` per stdin line gives the
-  parse result directly. It is `plans/issue-202-xdot-parsestring/harness/xdot-native.c`, built
-  by `build-xdot-native.sh` into a `mktemp` directory (the graphviz tree stays read-only);
+  renderer overwrites input `_draw_` attributes), and native 16.1.2 segfaulted on a `T` op there
+  (next observation; 16.1.3 does not, see #330 and #360). A 25-line C program that links the
+  carried build's `build/lib/xdot/libxdot.dylib` and prints `parseXDot` + `sprintXDot` per
+  stdin line gives the parse result directly. It is
+  `plans/issue-202-xdot-parsestring/harness/xdot-native.c`, built by `build-xdot-native.sh`
+  into a `mktemp` directory (the graphviz tree stays read-only);
   `xdot-port.ts` prints the same line from the port, and `compare-parse.sh` pairs them.
 - **Impact**: any `lib/xdot/xdot.c` question (the mid-character count of #330, `printString` of
   #331) can be answered with one more line in `harness/cases.txt`. The same pattern works for

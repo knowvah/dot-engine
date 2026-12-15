@@ -5,7 +5,7 @@
  * (122). No corpus input carries either attribute, so the survey and bytediff
  * never reach the replay. The inputs are hand-written: generated `_draw_`
  * opens with its own pen and fill and can never observe the state
- * emit_background leaves behind. Refs are native graphviz 16.1.0 captures
+ * emit_background leaves behind. Refs are native graphviz 16.1.3 captures
  * (`refs/draw-replay-*.svg`, `refs-xdot/draw-replay-*.xdot`).
  *
  * `draw-replay-both` holds both attributes: init_xdot reads `_background` first
@@ -13,8 +13,11 @@
  * `draw-replay-a13` is known divergence A13: after a gradient `bgcolor` native
  * prints freed memory (`fill=""`) for the first op that has no fill of its own.
  * `draw-replay-style-order` walks gvrender_set_style's accumulation (follow-up 125).
- * Text ops (`T`) have no ref: native segfaults, because xdotBB (neatoinit.c, `-n` only)
- * is the sole place that builds an op's text span; one test pins the port's output.
+ * `draw-replay-text-background` and `draw-replay-text-graph-draw` hold text ops (`T`).
+ * 16.1.3's gvrender_textspan skips a text op with no span (lib/gvc/gvrender.c:389),
+ * and only xdotBB builds one, under `neato -n` alone (lib/neatogen/neatoinit.c:560),
+ * which the port does not have. So native draws no text for a `T` op here, and
+ * neither does the port.
  *
  * @see lib/common/emit.c:init_xdot
  * @see lib/common/emit.c:emit_background
@@ -36,7 +39,14 @@ const xdotRef = (id: string): string => read(`./refs-xdot/${id}.xdot`);
 const FREED_FILL = '<polygon fill=""';
 const MEANT_FILL = '<polygon fill="red"';
 
-const EXACT_CASES = ['draw-replay-background', 'draw-replay-graph-draw', 'draw-replay-both', 'draw-replay-style-order'];
+const EXACT_CASES = [
+  'draw-replay-background',
+  'draw-replay-graph-draw',
+  'draw-replay-both',
+  'draw-replay-style-order',
+  'draw-replay-text-background',
+  'draw-replay-text-graph-draw',
+];
 const A13_CASE = 'draw-replay-a13';
 
 describe('init_xdot replay golden inputs', () => {
@@ -84,14 +94,15 @@ describe('init_xdot replay golden inputs', () => {
     expect(svg).toContain('stroke-width="5" stroke-dasharray="1,5" points="0,-100 10,-110"');
   });
 
-  // Native segfaults (rc 139) on a `T` op in `_draw_`: op->span is NULL outside neato -n, so no ref exists.
-  // This pins the port's current output: the op draws nothing and warns of nothing.
-  it('a `T` op in a graph _draw_ draws no text (native segfaults)', () => {
+  // gvrender_textspan returns on the NULL span; the colour and ellipse ops after it still replay.
+  it('a `T` op with no span draws nothing, and the ops after it draw', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const svg = renderSvg('digraph G { _draw_="c 7 -#00aa00 T 25 25 0 20 3 -run "; a }', 'dot');
-    expect(svg).not.toContain('>run<');
+    const svg = renderSvg(input('draw-replay-text-background'), 'dot');
+    expect(svg).not.toContain('>hello<');
+    expect(svg).not.toContain('>bye<');
     expect(svg.match(/<text /g)).toHaveLength(1);
     expect(svg).toContain('>a</text>');
+    expect(svg).toContain('<ellipse fill="#00ff00" stroke="#ff0000" cx="30" cy="-30"');
     expect(warn).not.toHaveBeenCalled();
   });
 

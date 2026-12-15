@@ -1,0 +1,14 @@
+dot|@2750
+dot|digraph{a->b[weight=2000000000] a->b[weight=2000000000]}
+dot|digraph{a->b[weight=2000000000] a->b[weight=2000000000] a->c b->c}
+dot|digraph{a->b[weight=2000000000] b->a[weight=2000000000]}
+dot|digraph{rank=same a->b[weight=2000000000] a->b[weight=2000000000]}
+dot|digraph{newrank=true a->b[weight=2000000000] a->b[weight=2000000000]}
+dot|digraph{newrank=true a->b[weight=2000000000] a->b[weight=2000000000] a->c->b}
+dot|digraph{a[group=g] b[group=g] a->b[weight=30000000]}
+dot|digraph{a->b[weight=1073741824] a->b[weight=1073741823] a->c}
+dot|digraph{subgraph cluster0{a->b} subgraph cluster1{c->d} a->c[weight=2000000000] a->c[weight=2000000000] b->d}
+dot|digraph{{rank=same a b c} a->b[weight=2000000000] a->b[weight=2000000000] b->c->a}
+dot|digraph{concentrate=true a->b[weight=2000000000] a->b[weight=2000000000] a->c b->c}
+dot|digraph{a->b[weight=2000000000 label=x] a->b[weight=2000000000 label=y]}
+dot|digraph{a->b[weight=2000000000 headport=n] a->b[weight=2000000000 headport=w]}

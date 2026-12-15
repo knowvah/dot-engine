@@ -22,7 +22,8 @@ import { resolveRenderColor, colorPaint } from './color-resolve.js';
 import { svgGraphClass, svgGraphId } from './svg-id.js';
 import { parseGradientSpec } from '../common/htmltable-emit-fill.js';
 import { findStopColor, parseStyleFlags } from '../common/style-resolve.js';
-import { croundNarrow32 } from '../common/arith.js';
+import { cround, croundInt } from '../common/arith.js';
+import { d2u } from '../util/math.js';
 import { fmax } from '../common/libm-fminmax.js';
 import { FontnameKind } from '../model/layoutParams.js';
 import {
@@ -70,7 +71,7 @@ function formatG(n: number): string {
  */
 export function emitSvgTag(job: RenderJob, svgid: string | undefined = ''): void {
   // Size-fitted, UNROUNDED page-oriented view extent (init_job_pagination's
-  // local `imageSize`/`pageSize`, emit.c:1198-1246): job->view (the bb extent
+  // local `imageSize`/`pageSize`, emit.c:1172-1220): job->view (the bb extent
   // plus pad, scaled by Z, or `viewport=`'s W,H), times dpi / 72 as C's
   // `* job->dpi.x / POINTS_PER_INCH`. Kept unrounded here so the later
   // "+ 2*margin" / "+ margin" sums round ONCE, matching C's single
@@ -79,34 +80,35 @@ export function emitSvgTag(job: RenderJob, svgid: string | undefined = ''): void
   const viewX = job.view.x * job.dpi.x / POINTS_PER_INCH;
   const viewY = job.view.y * job.dpi.y / POINTS_PER_INCH;
   // Landscape rotation swaps the view into page orientation (init_job_pagination's
-  // early `imageSize = exch_xyf(imageSize)`, emit.c:1201-1202); job.margin is
+  // early `imageSize = exch_xyf(imageSize)`, emit.c:1175-1176); job.margin is
   // read UNSWAPPED in both the width/height and viewBox-UR formulas below,
   // matching C's `job->width = ROUND(pageSize.x + 2*margin.x)` where `margin`
   // there is the as-entered graph attribute, never exch_xyf'd before this use.
   const rotated = job.rotation !== 0;
   const pageX = rotated ? viewY : viewX;
   const pageY = rotated ? viewX : viewY;
-  // job->width/job->height (emit.c:1249-1250, dpi=72 so *dpi/72 is a no-op).
-  // The native build vectorises these ROUNDs (fcvtzs.2d + xtn: low 32 bits of
-  // an int64), so an out-of-range page size wraps exactly as native prints it
-  // (2784: 2.16e18 -> 1255669760). @see croundNarrow32
+  // job->width/job->height (emit.c:1223-1226, dpi=72 so *dpi/72 is a no-op)
+  // are `unsigned`, clamped by d2u since 16.1.3. svg_begin_graph prints them
+  // with %d, so a size above INT_MAX comes out negative: the `| 0`. 2784's
+  // 2.16e18 is UINT_MAX and prints as -1.
   // pageSize is the device's default page (0 x 0 on svg) less the margins,
   // floored at 0, or the image when that is larger (emit.c:1209-1220): a
   // negative `viewport=` W or H prints a 0pt page, and the viewBox below keeps
   // the image's own extent.
-  const w = croundNarrow32(fmax(fmax(0 - 2 * job.margin.x, 0), pageX) + 2 * job.margin.x);
-  const h = croundNarrow32(fmax(fmax(0 - 2 * job.margin.y, 0), pageY) + 2 * job.margin.y);
+  const w = d2u(cround(fmax(fmax(0 - 2 * job.margin.x, 0), pageX) + 2 * job.margin.x)) | 0;
+  const h = d2u(cround(fmax(fmax(0 - 2 * job.margin.y, 0), pageY) + 2 * job.margin.y)) | 0;
   job.write('<svg width="' + String(w) + 'pt" height="' + String(h) + 'pt"\n');
   // job->pageBoundingBox (canvasBox.LL = margin+centering, canvasBox.UR = LL +
-  // imageSize, then ROUND -- emit.c:1282-1293). C's rotation-branch double
+  // imageSize, then ROUND -- emit.c:1258-1273). C's rotation-branch double
   // exch_xy/exch_xyf (canvasBox construction, then the final device-units
-  // swap-back, emit.c:1275-1298) cancels for LL (always plain margin) but NOT
+  // swap-back, emit.c:1251-1279) cancels for LL (always plain margin) but NOT
   // for UR, which ends up paired with the page-oriented (rotation-swapped)
   // view extent -- i.e. the same `pageX`/`pageY` used for width/height above.
-  const vbLLx = croundNarrow32(job.margin.x);
-  const vbLLy = croundNarrow32(job.margin.y);
-  const vbURx = croundNarrow32(job.margin.x + pageX);
-  const vbURy = croundNarrow32(job.margin.y + pageY);
+  // Each value is d2i(round(...)), clamped to the int range.
+  const vbLLx = croundInt(job.margin.x);
+  const vbLLy = croundInt(job.margin.y);
+  const vbURx = croundInt(job.margin.x + pageX);
+  const vbURy = croundInt(job.margin.y + pageY);
   job.write('     viewBox="' + String(vbLLx) + '.00 ' + String(vbLLy) + '.00 ' +
     String(vbURx) + '.00 ' + String(vbURy) + '.00"\n');
   job.write('     xmlns="http://www.w3.org/2000/svg"');

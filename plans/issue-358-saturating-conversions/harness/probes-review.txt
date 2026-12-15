@@ -1,0 +1,10 @@
+dot|digraph{subgraph s{ranksep=2} a->b}
+dot|digraph{nodesep=2 subgraph s{ranksep=3} a->b}
+dot|digraph{subgraph s{graph[ranksep=2]} a->b}
+dot|digraph{subgraph s{subgraph t{ranksep="2 equally"}} a->b->c}
+dot|digraph{subgraph cluster_a{ranksep=2 a} a->b[label=x]}
+dot|digraph{ranksep=40000000 a->b{rank=same a b c} a->b[label=x]; b->c}
+dot|digraph{ranksep=nan {rank=same a b} a->b[label=x]; a->c}
+dot|digraph{ranksep=nan subgraph cluster_q{a b} a->b->c; b->b}
+dot|digraph{ranksep=nan a->b[samehead=x]; c->b[samehead=x]}
+dot|digraph{ranksep=nan a->b[label=x]}

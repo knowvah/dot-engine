@@ -28,8 +28,8 @@ import { makeDrawing, FontnameKind } from '../model/layoutParams.js';
 import type { RatioKind } from '../model/layoutParams.js';
 import { doGraphLabel } from '../layout/dot/graph-label.js';
 import { mapbool, setClType, LOCAL, GLOBAL, NOCLUST } from '../layout/dot/rank.js';
-import { cround } from './arith.js';
-import { d2i } from '../util/math.js';
+import { cround, croundInt } from './arith.js';
+import { isSpace, scanStrtod } from '../xdot/strtod.js';
 import { agwarningf } from './agerr.js';
 import { setImageHooks, setImagePath } from './safefile.js';
 
@@ -113,35 +113,64 @@ function maptoken(p: string | undefined, names: string[], vals: number[]): numbe
 }
 
 // ---------------------------------------------------------------------------
-// nodesep / ranksep — @see lib/common/input.c:665-681
+// nodesep / ranksep — @see lib/common/input.c:660-676
 // ---------------------------------------------------------------------------
+
+/** Whether `g` or a subgraph below it sets the graph attribute `name`. */
+function graphAttrDeclared(g: Graph, name: string): boolean {
+  if (g.attrs.has(name)) return true;
+  for (const sub of g.subgraphs.values()) if (graphAttrDeclared(sub, name)) return true;
+  return false;
+}
+
+/**
+ * late_string(g, agfindgraphattr(g, "ranksep"), NULL): undefined when no scope
+ * declares the attribute. A declaration in a subgraph alone puts the symbol on
+ * the root with an empty default, and the root's value is then "", not NULL.
+ * @see lib/common/input.c:664
+ * @see lib/cgraph/grammar.y:bindattrs (the root symbol and its default)
+ */
+function ranksepText(g: Graph): string | undefined {
+  return g.attrs.get('ranksep') ?? (graphAttrDeclared(g.root, 'ranksep') ? '' : undefined);
+}
+
+/**
+ * sscanf(p, "%lf", &xf) on the `ranksep` value, with the MIN_RANKSEP floor.
+ * `xf` comes in holding the nodesep inches: graph_init uses one variable for
+ * both. The C tests for a result of 0, which is text that is no number, and
+ * gives that the default. A blank value makes sscanf return EOF (-1) instead,
+ * so `xf` keeps what it held. A NaN passes the floor, as C's `<` is false.
+ * @see lib/common/input.c:664-672
+ */
+function scanRanksep(p: string, xf: number): number {
+  const r = scanStrtod(p, 0);
+  if (r === null && ![...p].every(isSpace)) return DEFAULT_RANKSEP;
+  const inches = r === null ? xf : r.val;
+  return inches < MIN_RANKSEP ? MIN_RANKSEP : inches;
+}
 
 /**
  * `nodesep` is a plain late_double; `ranksep` additionally honours the
- * `equally` keyword (→ exact_ranksep) and a bare number that may be followed
- * by text. Absent attrs yield POINTS(DEFAULT_*) = 18 / 36.
+ * `equally` keyword (→ exact_ranksep) and a number that may be followed by
+ * text. Absent attrs yield 18 / 36 points.
  *
- * GD_nodesep is an `int` (types.h), and POINTS is `(int)(f + .5)`: past
- * INT_MAX that conversion is undefined in C, and the oracle's arm64 build
- * saturates it (scalar fcvtzs). `d2i` is that saturation. Evidence: corpus
- * 2758 (`nodesep=40000000`, 2.88e9 pt) makes native 16.1.1 report an aux
- * edge of `2147483701.000000`, INT_MAX plus two 27-pt half widths (issue
- * #162). Only nodesep is saturated here: the other POINTS sites (ranksep,
- * size, page) have no such evidence.
- * @see lib/common/input.c:665-681
+ * GD_nodesep and GD_ranksep are `int`s (types.h), each stored with
+ * `d2i(round(INCH2PS(xf)))`, which clamps at INT_MAX (upstream c4a5c85f3 for
+ * nodesep, c94f12412 for ranksep). `croundInt` is that conversion; its 0 for
+ * NaN, which d2i leaves to the `(int)` cast, is the oracle's arm64 result.
+ * @see lib/common/input.c:660-676
  */
 function parseSepAttrs(g: Graph): void {
-  // `points` already rounded, so d2i's truncation changes nothing below INT_MAX.
-  g.info.nodesep = d2i(points(lateDouble(g.attrs.get('nodesep'), DEFAULT_NODESEP, MIN_NODESEP)));
-  const p = g.attrs.get('ranksep');
-  let xf = DEFAULT_RANKSEP;
-  if (p !== undefined && p !== '') {
-    // C: sscanf(p, "%lf", &xf) == 0 → no leading number → DEFAULT_RANKSEP.
-    const parsed = Number.parseFloat(p);
-    xf = Number.isNaN(parsed) ? DEFAULT_RANKSEP : Math.max(parsed, MIN_RANKSEP);
+  let xf = lateDouble(g.attrs.get('nodesep'), DEFAULT_NODESEP, MIN_NODESEP);
+  g.info.nodesep = croundInt(xf * POINTS_PER_INCH);
+  const p = ranksepText(g);
+  if (p === undefined) {
+    xf = DEFAULT_RANKSEP;
+  } else {
+    xf = scanRanksep(p, xf);
     if (p.includes('equally')) g.info.exact_ranksep = true;
   }
-  g.info.ranksep = points(xf);
+  g.info.ranksep = croundInt(xf * POINTS_PER_INCH);
 }
 
 // ---------------------------------------------------------------------------
@@ -320,7 +349,7 @@ export function graphInit(g: Graph, useRankdir: boolean): void {
     g.info.flip = false;
   }
 
-  parseSepAttrs(g); // nodesep, ranksep, exact_ranksep — @see input.c:665-681
+  parseSepAttrs(g); // nodesep, ranksep, exact_ranksep — @see input.c:660-676
 
   // showboxes, clamped to UCHAR_MAX. @see input.c:683-689
   g.info.showboxes = Math.min(lateInt(g.attrs.get('showboxes'), 0, 0), UCHAR_MAX);

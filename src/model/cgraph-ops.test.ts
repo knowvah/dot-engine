@@ -42,6 +42,65 @@ describe('agsubg', () => {
   });
 });
 
+describe('agsubg — agmakeattrs copies the parent graph attributes on create', () => {
+  /** A root holding `values` as its own (declared) graph attributes. */
+  function rootWith(values: Record<string, string>): Graph {
+    const root = makeRoot();
+    for (const [k, v] of Object.entries(values)) {
+      root.declaredGraphAttrs.add(k);
+      agxsetGraph(root, k, v);
+    }
+    return root;
+  }
+
+  it('gives a new subgraph every root value, each one seeded', () => {
+    const sg = agsubg(rootWith({ label: 'R', rank: 'same' }), 'cluster_a', true) as Graph;
+    expect([...sg.attrs]).toEqual([['label', 'R'], ['rank', 'same']]);
+    expect([...(sg.seededAttrs ?? [])]).toEqual(['label', 'rank']);
+    expect(sg.graphDefaultsSnapshot).toBeUndefined();
+  });
+
+  it('returns an existing subgraph with the values it copied when it was made', () => {
+    const root = rootWith({ label: 'R1' });
+    const sg = agsubg(root, 'cluster_a', true) as Graph;
+    agxsetGraph(root, 'label', 'R2');
+    expect(agsubg(root, 'cluster_a', true)).toBe(sg);
+    expect([...sg.attrs]).toEqual([['label', 'R1']]);
+    expect([...(sg.seededAttrs ?? [])]).toEqual(['label']);
+  });
+
+  it('gives a grandchild made after a root update the newer value (agsafeset-order.c)', () => {
+    const root = rootWith({ label: 'R1' });
+    const a = agsubg(root, 'cluster_a', true) as Graph;
+    agxsetGraph(root, 'label', 'R2');
+    const b = agsubg(a, 'cluster_b', true) as Graph;
+    agxsetGraph(a, 'label', 'A');
+    const c = agsubg(a, 'cluster_c', true) as Graph;
+    expect([...a.attrs]).toEqual([['label', 'A']]);
+    expect(a.seededAttrs?.size).toBe(0);
+    expect([...b.attrs]).toEqual([['label', 'R2']]);
+    expect([...(b.seededAttrs ?? [])]).toEqual(['label']);
+    expect([...c.attrs]).toEqual([['label', 'A']]);
+    expect([...(c.seededAttrs ?? [])]).toEqual(['label']);
+  });
+
+  it('copies a parent pinned value, not the root newer one', () => {
+    const root = rootWith({ label: 'R1' });
+    const a = agsubg(root, 'cluster_a', true) as Graph;
+    a.pinnedAttrs = new Set(['label']); // unviewsubgraphsattr, as the parser records it
+    agxsetGraph(root, 'label', 'R2');
+    const b = agsubg(a, 'cluster_b', true) as Graph;
+    expect([...b.attrs]).toEqual([['label', 'R1']]);
+    expect([...(b.seededAttrs ?? [])]).toEqual(['label']);
+  });
+
+  it('marks nothing seeded under a root with no graph attributes', () => {
+    const sg = agsubg(makeRoot(), 'cluster_a', true) as Graph;
+    expect(sg.attrs.size).toBe(0);
+    expect(sg.seededAttrs).toBeUndefined();
+  });
+});
+
 describe('agsubnode', () => {
   it('adds a node to the subgraph and every enclosing graph up to root', () => {
     const root = makeRoot();

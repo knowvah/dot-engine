@@ -143,7 +143,9 @@ export function edgelabelRanks(g: Graph): void {
       e.info.minlen = (e.info.minlen ?? 1) * 2;
     }
   }
-  g.info.ranksep = Math.floor(((g.info.ranksep ?? 0) + 1) / 2);
+  // GD_ranksep is an `int`, which graph_init saturates at INT_MAX: the + 1 then
+  // wraps to INT_MIN in the oracle build, and `/ 2` truncates toward zero.
+  g.info.ranksep = Math.trunc((((g.info.ranksep ?? 0) + 1) | 0) / 2);
 }
 
 // ---------------------------------------------------------------------------

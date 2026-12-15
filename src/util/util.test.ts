@@ -4,7 +4,7 @@ import { AgBuffer } from "./agxbuf.js";
 import { List } from "./list.js";
 import { gvXmlEscape } from "./xml.js";
 import type { XmlFlags } from "./xml.js";
-import { isExactlyZero, isExactlyEqual, fcmp, d2i, d2f } from "./math.js";
+import { isExactlyZero, isExactlyEqual, fcmp, d2i, d2u, d2f } from "./math.js";
 import { rkNewState, rkSeed, rkRandom, rkInterval } from "./mt19937.js";
 
 // ---------------------------------------------------------------------------
@@ -59,6 +59,34 @@ describe("d2i", () => {
   it("clamps to INT32 range", () => {
     expect(d2i(3e9)).toBe(2_147_483_647);
     expect(d2i(-3e9)).toBe(-2_147_483_648);
+  });
+});
+
+describe("d2u", () => {
+  const UINT32_MAX = 4_294_967_295;
+
+  it("truncates doubles to integer", () => {
+    expect(d2u(3.7)).toBe(3);
+    expect(d2u(0.9)).toBe(0);
+    expect(d2u(UINT32_MAX)).toBe(UINT32_MAX);
+    expect(d2u(UINT32_MAX - 0.1)).toBe(UINT32_MAX - 1);
+  });
+
+  it("clamps to the UINT32 range", () => {
+    expect(d2u(UINT32_MAX + 0.5)).toBe(UINT32_MAX);
+    expect(d2u(UINT32_MAX + 1)).toBe(UINT32_MAX);
+    expect(d2u(Infinity)).toBe(UINT32_MAX);
+    expect(d2u(-0.5)).toBe(0);
+    expect(d2u(-1)).toBe(0);
+    expect(d2u(-Infinity)).toBe(0);
+  });
+
+  it("gives 0 for NaN, as the arm64 cast does", () => {
+    expect(d2u(NaN)).toBe(0);
+  });
+
+  it("gives 0 for -0: an unsigned has no sign (toBe tells them apart)", () => {
+    expect(d2u(-0)).toBe(0);
   });
 });
 

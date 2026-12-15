@@ -43,7 +43,8 @@ The tooling joins it at report time: `PARITY-dot.md` splits **accepted deltas** 
 the **tracked** backlog, and the rules gate sources its allowlist from it. The
 prose sections below explain each entry (A1 is live; A2, A3, A6b and A8 are closed
 and kept as history; A10 has had no live entry since graphviz 16.1.3 took its
-ids out of the walks, and is kept as history). Two CI tests keep this list from silently rotting:
+ids out of the walks, and needs its entries again at the next `dot` survey,
+[#358](https://github.com/knowvah/dot-engine/issues/358)). Two CI tests keep this list from silently rotting:
 `accepted-divergences.test.ts` enforces that every accepted graph still diverges,
 and `registry-staleness.test.ts` fails when an entry in a per-engine registry no
 longer matches its committed walk row.
@@ -230,13 +231,16 @@ corpus root, where its image is found. `neato` and `sfdp` have no port error.
 `2783`, the port error on each engine at 16.1.2
 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)),
 left every walk at 16.1.3
-([#358](https://github.com/knowvah/dot-engine/issues/358)). Four of `fdp`'s
-seven oracle errors are the [render skip](#render-skip-16-1-2) on `fdp` itself.
+([#358](https://github.com/knowvah/dot-engine/issues/358)). That change is
+ported now, and `2783` and `2784` rejoin the walks when the `dot` survey is next
+run. Four of `fdp`'s seven oracle errors are the
+[render skip](#render-skip-16-1-2) on `fdp` itself.
 
 (The universe grew from 933 to 942 at graphviz 16.1.3 without a port change.
 11 ids joined the `dot` survey's conformant set: `1367` (byte-faithful input,
 `678646ad`), the five #314 ids whose images native now finds, and five inputs
-#298 admitted. `2783` and `2784` left it (#358).)
+#298 admitted. `2783` and `2784` left it; #358 is ported since, so they return
+at the next `dot` survey.)
 
 (The universe grew from 898 to 933 at graphviz 16.1.2 without a port change:
 53 ids that earlier port fixes had already made conformant entered the walks
@@ -249,7 +253,8 @@ production kD path (post-16.1 follow-ups part 5, T15): 83 ids that had
 diverged by solver drift now pass, among them the formerly accepted per-id
 residual `2619_2`, whose acceptance is retired; at graphviz 16.1.2 the
 two `neato` ids outside ±0.5pt were `2784` (A10) and `2371` (A1 drift); at
-16.1.3 `2784` is out of the walks and `2371` is the only one.)
+16.1.3 `2784` is out of the walks until the next `dot` survey (#358) and `2371`
+is the only one.)
 
 (The first sweep, 2026-07-11 at 762 items, measured 263/311/260 within
 ±0.5pt — the jump to the current rates came from per-id fixes landed since,
@@ -1319,12 +1324,28 @@ injector confirmed it also injects to 0, and its accept was removed (see the
 
 ### A10. V8 `Map` size limit in polyomino packing (`2784`, five pack-based engines)
 
-**Status at graphviz 16.1.3: no live entry.** 16.1.3's pagination change
-([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) makes `2783` and
-`2784` structural matches on the `dot` survey, so they left its conformant set
-and every walk, and their registry entries are retired. The limit itself is
-unchanged and applies again if they rejoin the walks. The rest of this section
-describes graphviz 16.1.2.
+**Status at graphviz 16.1.3: no live entry.** 16.1.3 saturates the page size
+([#358](https://github.com/knowvah/dot-engine/issues/358),
+`lib/common/emit.c:init_job_pagination`), which made `2783` and `2784`
+structural matches on the `dot` survey. They left its conformant set and every
+walk, and `2784`'s registry entries were retired in `1ac8efd5` (`2783` never had
+any). The port now saturates as 16.1.3 does and equals it on `dot` for both ids,
+but the parity tables are older than that fix. At the next `dot` survey both ids
+rejoin the walks. The limit itself is unchanged: with #358 ported, the port still
+throws `Map maximum size exceeded` on both ids, all five engines, and xdot,
+`json` and imagemap (30 of 30 runs, 2026-12-14). So the entries are needed again:
+
+- `2784`: put back the 11 that `1ac8efd5` removed (5 in
+  `accepted-divergences-engines.json`, 5 in `accepted-divergences-map.json`, and
+  `circo` in `accepted-divergences-json.json`), and add `json` on `twopi`,
+  `neato`, `fdp` and `sfdp`, which never had one;
+- `2783`: 15 new ones.
+
+Do not revert `1ac8efd5` as a whole. It also removed three `json` entries of
+`fdp` (`1652`, `2108`, `2475_2`) that have nothing to do with A10 (#362), and
+`registry-staleness.test.ts` would reject them.
+
+The rest of this section describes graphviz 16.1.2.
 
 **Affected:** `2784` and `2783` on `circo`, `twopi`, `neato`, `fdp` and `sfdp`.
 The port throws on the xdot, `json` and imagemap walks of all five engines. On
@@ -1334,10 +1355,10 @@ the exception: native finishes and the port throws). Native takes 180 to 410 s
 on these inputs, so a `json` or imagemap row can also read as an oracle error
 when the machine is loaded. On `dot`, `osage` and `patchwork` both pass.
 
-`2783` has the same shape as `2784` and entered the walks at graphviz 16.1.2. Its
-15 port-error rows have no registry entry yet, so the dashboards show them as
-unaccepted port errors; so do `2784`'s `json` rows on `twopi`, `neato`, `fdp` and
-`sfdp`.
+`2783` has the same shape as `2784` and entered the walks at graphviz 16.1.2. At
+16.1.2 its 15 port-error rows had no registry entry, so the dashboards showed them
+as unaccepted port errors, and so they did `2784`'s `json` rows on `twopi`,
+`neato`, `fdp` and `sfdp`. Since `1ac8efd5` none of the 30 rows has one.
 
 **What happens.** `lib/pack/pack.c` records the cells a component occupies in
 a `PointSet`. For `2784` (a single node 3e16 pt tall, `splines="ortho"`) the
@@ -1564,9 +1585,9 @@ that it is ported.
 
 | issue | upstream change | ids that moved at 16.1.3 | engines |
 |---|---|---|---|
-| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` and `init_job_pagination` saturate (`f9c0849b3`, `9602a6669`) | 2: `2783` and `2784`, conformant → structural-match on the `dot` survey. Both leave every walk (56 rows) | `dot`; every engine walk loses them |
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` and `init_job_pagination` saturate (`f9c0849b3`, `9602a6669`) | 2: `2783` and `2784`, conformant → structural-match on the `dot` survey. Both left every walk (56 rows). Ported: both equal native on `dot` again, and the tables change at the next survey | `dot`; every engine walk loses them |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp's `deriveGraph` and `genPorts` order nodes by `ND_id` (`eb0eda57c`, upstream 2879) | 10 rows on 7 ids, all oracle-nondeterministic at 16.1.2 and deterministic now. `1652`, `2108`, `2371` and `2475_2` pass; `2475_1` diverges by solver drift; on `json`, `share-b124` is conformant and `tree-doc-infosrc-plugins` accepted. The port already orders by creation, as 16.1.3 does | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation; `_background` text ops; `parseString` escaped backslashes (#361: the parse is ported, with [#330](https://github.com/knowvah/dot-engine/issues/330); the text ops it feeds in `_background` are not drawn until #360); `pack` reads `sortv` as unsigned | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation (#359: ported, with the rest of `basic_merge` and `merge_oneway`. A graph whose merged weights passed INT_MAX threw and now draws; the other weight sums still throw the 32-bit limit error where native wraps: `merge_chain` ([#397](https://github.com/knowvah/dot-engine/issues/397)), the `group` factor and newrank's `merge` ([#333](https://github.com/knowvah/dot-engine/issues/333)), and a weight above INT_MAX, which `late_int` reads as the default ([#398](https://github.com/knowvah/dot-engine/issues/398))); `_background` text ops; `parseString` escaped backslashes (#361: the parse is ported, with [#330](https://github.com/knowvah/dot-engine/issues/330); the text ops it feeds in `_background` are not drawn until #360); `pack` reads `sortv` as unsigned (#365: ported. A negative `sortv` now wraps and sorts its component last, as native does; the port used to read it as 0 and sort it first. The read follows macOS libc, which reads at most 512 characters of the number and glibc does not, so an oracle built on Linux reads a longer `sortv` differently. dot's components get a `sortv` only from a user `_cc_<n>` subgraph, which the port does not reuse yet, [#349](https://github.com/knowvah/dot-engine/issues/349)) | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
 
 Graphviz 16.1.3 adds seven inputs. They are quarantined as `pending-input`
 until [#357](https://github.com/knowvah/dot-engine/issues/357) admits them.
@@ -1888,11 +1909,6 @@ Each item states what native does and what the port does.
   the proxies before writing, as C does; its `dot` and `xdot` writers read the
   `__0:` proxies, so for them the undo runs at the next layout, not at render.
   Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
-- **A `T` op in a graph `_draw_` or `_background`.** Native segfaults (exit
-  139): `op->span` is NULL outside neato `-n`, where only `xdotBB` builds it,
-  and `emit_xdot` passes it to `gvrender_textspan` (`lib/common/emit.c:1386`,
-  shown under ASan). The port draws no text for it.
-  Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/1 (branch `fix/xdotbb-null-span`).
 - **neato on a subgraph.** Native exited 139 laying out either subgraph of the one graph tested, a plain
   subgraph and a cluster. The port returns output.
 - **`sep` or `esep` without a number.** For an empty value, blanks or a lone `+`,

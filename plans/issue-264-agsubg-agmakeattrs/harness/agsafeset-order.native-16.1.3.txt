@@ -1,0 +1,42 @@
+a (created after root label=R1) label="R1"
+a (after root label=R2) label="R1"
+b (created in a after R2) label="R2"
+c (created in a after a label=A) label="A"
+b (unchanged) label="R2"
+digraph G {
+	graph [bb="0,0,180,158.4",
+		label=R2,
+		lheight=0.23,
+		lp="90,12.4",
+		lwidth=0.23
+	];
+	node [label="\N"];
+	subgraph cluster_a {
+		graph [bb="8,32.8,172,150.4",
+			label=A,
+			lheight=0.23,
+			lp="90,138",
+			lwidth=0.14
+		];
+		subgraph cluster_b {
+			graph [bb="16,40.8,86,117.6",
+				lheight=0.23,
+				lp="51,105.2",
+				lwidth=0.23
+			];
+			x	[height=0.5,
+				pos="51,66.8",
+				width=0.75];
+		}
+		subgraph cluster_c {
+			graph [bb="94,40.8,164,117.6",
+				lheight=0.23,
+				lp="129,105.2",
+				lwidth=0.14
+			];
+			y	[height=0.5,
+				pos="129,66.8",
+				width=0.75];
+		}
+	}
+}

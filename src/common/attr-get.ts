@@ -38,9 +38,12 @@ export function nodeAttr(n: Node, g: Graph, key: string): string | undefined {
  * @see lib/common/input.c:do_graph_label
  */
 export function graphAttrInherited(sg: Graph, key: string): string | undefined {
-  // Own value wins; otherwise the ancestor defaults SNAPSHOTTED when this
-  // subgraph opened (not a live parent walk) — so an ancestor attribute set
-  // later in statement order does not retroactively apply (2184).
-  // @see lib/cgraph/graph.c:agsubg (parse-time defval copy)
+  // Own value wins, and holds the values agmakeattrs copied (seeded into
+  // `attrs` by the parser after a subgraph's body, by agsubg at once);
+  // otherwise the ancestor defaults the parser SNAPSHOTTED when this subgraph
+  // opened (not a live parent walk) — so an ancestor attribute set later in
+  // statement order does not retroactively apply (2184).
+  // @see lib/cgraph/subg.c:agsubg
+  // @see lib/cgraph/attr.c:agmakeattrs
   return sg.attrs.get(key) ?? sg.graphDefaultsSnapshot?.get(key);
 }

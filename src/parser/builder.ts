@@ -12,7 +12,7 @@ import type { Edge } from '../model/edge.js';
 import { ANONYMOUS_ROOT_ID, assignSubgSeq, isLocalName, LOCALNAMEPREFIX } from '../model/cgraph-ops.js';
 import { htmlValueContent, isHtmlValue, textOf } from '../common/html-string.js';
 import { EdgeIndex } from './edge-index.js';
-import { agmakeattrs, declareGraphAttr, declareObjDefault, keyOf, SymNames } from './graph-attr-syms.js';
+import { agmakeattrsAround, declareGraphAttr, declareObjDefault, keyOf, SymNames } from './graph-attr-syms.js';
 import type {
   AttrPair,
   NodeId,
@@ -259,7 +259,7 @@ export class StmtProcessor {
     // AGSEQ is assigned when the subgraph opens, before its body — matching C's
     // agopen, which calls agnextseq before processing the subgraph contents.
     assignSubgSeq(graph, sg);
-    agmakeattrs(graph, sg, () => buildGraph(stmt.stmts, sg, root, directed, this));
+    agmakeattrsAround(graph, sg, () => buildGraph(stmt.stmts, sg, root, directed, this));
     graph.subgraphs.set(sgName, sg);
     return sg;
   }

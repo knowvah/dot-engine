@@ -1,0 +1,20 @@
+digraph G {
+	graph [bb="0,0,102,108.8",
+		label=R,
+		lheight=0.23,
+		lp="51,12.4",
+		lwidth=0.13
+	];
+	node [label="\N"];
+	subgraph cluster_a {
+		graph [bb="8,32.8,94,100.8",
+			label=""
+		];
+		subgraph cluster_b {
+			graph [bb="16,40.8,86,92.8"];
+			x	[height=0.5,
+				pos="51,66.8",
+				width=0.75];
+		}
+	}
+}

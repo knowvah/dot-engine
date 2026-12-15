@@ -1,0 +1,56 @@
+dot|digraph{ranksep=40000000 a->b}
+dot|digraph{ranksep=inf a->b}
+dot|digraph{ranksep=nan a->b}
+dot|digraph{ranksep="0x1" a->b}
+dot|digraph{ranksep="" a->b}
+dot|digraph{ranksep=" " nodesep=2 a->b}
+dot|digraph{ranksep="" nodesep=nan a->b;a->c}
+dot|digraph{ranksep="abc" nodesep=2 a->b}
+dot|digraph{ranksep=" equally" nodesep=2 a->b->c}
+dot|digraph{ranksep="-3" a->b}
+dot|digraph{ranksep=40000000 a->b[label=x]}
+dot|digraph{ranksep=40000000 rankdir=LR a->b}
+dot|digraph{ranksep=40000000 a->b->c; a->c; b->b}
+dot|digraph{ranksep=40000000 a:s->b:n[samehead=x]; c->b[samehead=x]}
+dot|digraph{ranksep=40000000 {rank=same a b} a->b[label=x] a->c}
+dot|digraph{ranksep=40000000 subgraph cluster_x{a b} a->b->c}
+dot|digraph{nodesep=nan a->b;a->c}
+dot|digraph{viewport="3000000000,5000000000" a->b}
+dot|digraph{viewport="2147483647,2147483648" a->b}
+dot|digraph{viewport="4294967295,4294967296" a->b}
+dot|digraph{viewport="2147483646.5,4294967294.5" a->b}
+dot|digraph{viewport="-50,-20" a->b}
+dot|digraph{margin=60000000 a->b}
+dot|digraph{margin=-40000000 a->b}
+dot|digraph{rotate=90 viewport="3000000000,50" a->b}
+dot|digraph{dpi=300 ranksep=10000000 a->b}
+neato|digraph{ranksep=40000000 a[pos="0,0!"] b[pos="3000000000,5000000000!"] a->b}
+circo|digraph{ranksep="" a->b->c}
+twopi|digraph{ranksep=40000000 a->b->c}
+osage|digraph{viewport="3000000000,5000000000" a b}
+dot|digraph{ranksep="-" nodesep=3 a->b->c}
+dot|digraph{ranksep="+" nodesep=3 a->b->c}
+dot|digraph{ranksep="." nodesep=3 a->b->c}
+dot|digraph{ranksep="0x" nodesep=3 a->b->c}
+dot|digraph{ranksep="0x.8p1" nodesep=3 a->b->c}
+dot|digraph{ranksep="1e" nodesep=3 a->b->c}
+dot|digraph{ranksep="1e+" nodesep=3 a->b->c}
+dot|digraph{ranksep="1.5e2x" nodesep=3 a->b->c}
+dot|digraph{ranksep="infx" nodesep=3 a->b->c}
+dot|digraph{ranksep="infinity" nodesep=3 a->b->c}
+dot|digraph{ranksep="-inf" nodesep=3 a->b->c}
+dot|digraph{ranksep="nan(1)" nodesep=3 a->b->c}
+dot|digraph{ranksep="1e5000" nodesep=3 a->b->c}
+dot|digraph{ranksep="  2" nodesep=3 a->b->c}
+dot|digraph{ranksep="2,3" nodesep=3 a->b->c}
+dot|digraph{ranksep="equally 2" nodesep=3 a->b->c}
+dot|digraph{ranksep="29826161.6" nodesep=3 a->b->c}
+dot|digraph{ranksep="1e-400" nodesep=3 a->b->c}
+dot|digraph{ranksep="\v" nodesep=3 a->b->c}
+dot|digraph{ranksep=" " nodesep=3 a->b}
+neato|digraph{ranksep="" a->b}
+dot|digraph{ranksep=40000000 newrank=true a->b[label=x]}
+dot|digraph{ranksep=40000000 a->b[headlabel=h taillabel=t]}
+dot|digraph{ranksep="40000000 equally" a->b->c}
+dot|digraph{pad=40000000 a->b}
+dot|digraph{ranksep="\t" nodesep=3 a->b}

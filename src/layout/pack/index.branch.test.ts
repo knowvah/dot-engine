@@ -439,7 +439,7 @@ describe('putGraphs', () => {
     expect(putGraphs(1, [g0], root, defaultPackInfo({ mode: PackMode.Aspect }))).toBeNull();
   });
 
-  it('Array mode with PK_USER_VALS parses sortv: valid, negative, NaN, missing', () => {
+  it('Array mode with PK_USER_VALS reads sortv with %u: valid, negative wraps, no digit, missing', () => {
     const root = makeGraph('root');
     const gs = [
       makeGraphWithNode('g0', 0, 0, { sortv: '3' }),
@@ -450,7 +450,8 @@ describe('putGraphs', () => {
     const pinfo = defaultPackInfo({ mode: PackMode.Array, flags: PK_USER_VALS });
     const pts = putGraphs(4, gs, root, pinfo);
     expect(pts).not.toBeNull();
-    expect(pinfo.vals).toEqual([3, 0, 0, 0]);
+    // C: sscanf("%u") wraps -1 to 4294967295; calloc'd vals keep 0 otherwise.
+    expect(pinfo.vals).toEqual([3, 4294967295, 0, 0]);
   });
 
   it('Array mode without PK_USER_VALS leaves pinfo.vals untouched', () => {

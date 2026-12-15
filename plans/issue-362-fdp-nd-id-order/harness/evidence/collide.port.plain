@@ -1,0 +1,11 @@
+graph 1 2.77 3.0113
+node a 0.48611 1.9279 0.75 0.5 a solid ellipse black lightgrey
+node b 1.375 2.6502 0.75 0.5 b solid ellipse black lightgrey
+node c 2.395 1.5147 0.75 0.5 c solid ellipse black lightgrey
+node d 2.1113 0.25 0.75 0.5 d solid ellipse black lightgrey
+edge c d 4 2.3389 1.2648 2.2895 1.0445 2.2179 0.72508 2.1682 0.50367 solid black
+edge c cluster_x 4 2.0951 1.6733 2.0248 1.7104 1.9462 1.752 1.864 1.7955 solid black
+stop
+
+--stderr--
+Warning: head node a inside tail cluster cluster_x

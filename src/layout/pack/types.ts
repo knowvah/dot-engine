@@ -53,7 +53,12 @@ export interface PackInfo {
   mode: PackMode;
   /** fixed[i] == true means graph i should not be moved. @see lib/pack/pack.h:pack_info.fixed */
   fixed: boolean[] | null;
-  /** Sort values for array mode. @see lib/pack/pack.h:pack_info.vals */
+  /**
+   * Sort values for array mode: C's `packval_t` is `unsigned int`, so each is
+   * an integer in [0, 4294967295]. pack's `scanfUnsigned` wraps a negative
+   * `sortv`; osage's `late_int(..., 0, 0)` clamps it to 0.
+   * @see lib/pack/pack.h:pack_info.vals
+   */
   vals: number[] | null;
   /** Alignment/order flags. @see lib/pack/pack.h:pack_info.flags */
   flags: number;

@@ -17,6 +17,7 @@ import { mapArrowOpPoints } from '../../common/arrows-shapes-util.js';
 import { arrayRects } from './array-pack.js';
 import { polyRects } from './poly-pack.js';
 import { updateBbBz } from '../../common/splines-geom.js';
+import { scanfUnsigned } from '../../common/scan-unsigned.js';
 import { addLabelBB, expandbbf, expandbp, startBounds, type Bounds } from '../../common/compute-bb.js';
 import { polyGraphs } from './poly-place.js';
 import {
@@ -222,8 +223,9 @@ export function putGraphs(ng: number, gs: Graph[], root: Graph, pinfo: PackInfo)
   if (pinfo.mode === PackMode.Array) {
     if (pinfo.flags & PK_USER_VALS) {
       pinfo.vals = gs.map((g) => {
-        const v = parseInt(g.attrs.get('sortv') ?? '', 10);
-        return !Number.isNaN(v) && v >= 0 ? v : 0;
+        // C's calloc'd vals keep 0 where sscanf("%u") matches nothing.
+        const s = g.attrs.get('sortv');
+        return s === undefined ? 0 : (scanfUnsigned(s) ?? 0);
       });
     }
     return arrayRects(ng, bbs, pinfo);

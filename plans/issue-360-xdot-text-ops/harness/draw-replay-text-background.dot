@@ -1,0 +1,4 @@
+digraph G {
+  _background="F 14 9 -Helvetica t 1 c 7 -#ff0000 T 30 30 0 40 5 -hello C 7 -#00ff00 E 30 30 20 10 T 60 10 1 20 3 -bye";
+  a;
+}

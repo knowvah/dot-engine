@@ -5,10 +5,10 @@
  * cluster's derived node, the angles of its edges induce boundary
  * ports for the cluster's own recursive layout.
  *
- * Spec read at the 15.0.0 tag.
+ * Spec read at 16.1.3.
  *
  * @see lib/fdpgen/layout.c:getEdgeList / genPorts / expandCluster
- *      (15.0.0)
+ *      (16.1.3)
  */
 
 import { InternalError } from '../../errors.js';
@@ -97,7 +97,7 @@ export function getEdgeList(n: Node, g: Graph): Erec[] {
 /**
  * Append the ports corresponding to one derived edge at n to pp,
  * fanning multi-edges between alpha and bnd. Real-edge order reverses
- * when n is the later-created endpoint (C pointer comparison).
+ * when n is the endpoint with the higher `ND_id` (layout.c:618).
  * @see lib/fdpgen/layout.c:genPorts
  */
 export function genPorts(
@@ -108,7 +108,7 @@ export function genPorts(
   const other = e.head === n ? e.tail : e.head;
 
   const delta = fmin((bnd - er.alpha) / cnt, ANG);
-  // C: n < other (pointer order) → ascending fill; else reversed
+  // C: ND_id(n) < ND_id(other) → ascending fill; else reversed
   const fwd = n.id < other.id;
   const fan = fwd
     ? { i: idx, inc: 1, angle: er.alpha, delta }

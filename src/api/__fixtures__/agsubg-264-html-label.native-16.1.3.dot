@@ -1,0 +1,22 @@
+digraph G {
+	graph [bb="0,0,142,117.6",
+		label=<<b>R</b>>,
+		lheight=0.23,
+		lp="71,12.4",
+		lwidth=0.14
+	];
+	node [label="\N"];
+	subgraph cluster_a {
+		graph [bb="8,32.8,78,109.6",
+			lheight=0.23,
+			lp="43,97.2",
+			lwidth=0.14
+		];
+		a	[height=0.5,
+			pos="43,58.8",
+			width=0.75];
+	}
+	b	[height=0.5,
+		pos="115,58.8",
+		width=0.75];
+}

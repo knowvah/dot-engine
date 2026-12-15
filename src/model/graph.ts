@@ -110,23 +110,28 @@ export class Graph {
 
   /**
    * Snapshot of the enclosing graphs' graph-attribute defaults (this graph ->
-   * root, inner wins) captured when this subgraph was OPENED during parsing.
-   * Graph attributes set on an ancestor AFTER this subgraph was created are not
-   * included — mirroring cgraph's parse-time agsubg defval copy. Used for
+   * root, inner wins) the PARSER captured when this subgraph was opened. Graph
+   * attributes set on an ancestor AFTER this subgraph was created are not
+   * included, as agmakeattrs copies when agopen1 opens the subgraph. Used for
    * order-correct label/font inheritance (e.g. a root `label=` declared after a
-   * cluster must NOT apply to that cluster). Undefined on the root graph.
-   * @see lib/cgraph/graph.c:agsubg (attr defval copy)
+   * cluster must NOT apply to that cluster). Undefined on the root graph and on
+   * a subgraph made by `agsubg` (cgraph-ops.ts), which seeds `attrs` at once.
+   * @see lib/cgraph/subg.c:agsubg
+   * @see lib/cgraph/attr.c:agmakeattrs
    */
   graphDefaultsSnapshot?: Map<string, string>;
 
   /**
-   * Keys in `attrs` the BUILDER seeded from `graphDefaultsSnapshot` rather than
-   * the input declaring them in this scope: every key of the snapshot the
-   * scope did not set (agmakeattrs). cgraph distinguishes these structurally — a seeded value is inherited
+   * Keys in `attrs` seeded by agmakeattrs rather than declared in this scope:
+   * every copied value the scope did not set. The parser seeds from
+   * `graphDefaultsSnapshot` after the body (`agmakeattrsAround`); `agsubg`
+   * seeds when it makes the subgraph (`agmakeattrs` in cgraph-ops.ts).
+   * cgraph distinguishes these structurally — a seeded value is inherited
    * through the dict view and has no local symbol, while a local declaration
    * creates one even when its value equals the inherited value — so the
    * serializer needs the provenance to decide what write_dict would print.
    * Undefined on the root graph and on any scope that seeded nothing.
+   * @see lib/cgraph/attr.c:agmakeattrs
    * @see lib/cgraph/write.c:write_dict
    */
   seededAttrs?: Set<string>;

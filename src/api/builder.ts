@@ -15,7 +15,7 @@
 import { Graph, type GraphKind } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
-import { agnode, agsubg, agsubnode, isLocalName } from '../model/cgraph-ops.js';
+import { agnode, agsubg, agsubnode, agxsetGraph, isLocalName } from '../model/cgraph-ops.js';
 import { addEdge as cgraphAddEdge, requireObject } from './edge-ops.js';
 import { InternalError, invalidArgType } from '../errors.js';
 import { HTML_STRING_MARK } from '../common/html-string.js';
@@ -77,15 +77,34 @@ export interface GvGraphBuilder {
     head: GvNode | string,
     attrs?: Record<string, string>,
   ): GvEdge;
+  /**
+   * Create (or find) the subgraph `name` of this (sub)graph. A new subgraph
+   * starts with the graph attribute values this graph holds at that moment, as
+   * graphviz's `agsubg` copies them: a cluster added under a root with a
+   * `label` draws that label too, unless `attrs` (or a later `setAttr`) gives
+   * it its own, such as `label: ''`. A value this graph gets later reaches only
+   * the subgraphs made after it. `attrs` are set as `setAttr` sets them.
+   * @see lib/cgraph/subg.c:agsubg
+   * @see lib/cgraph/attr.c:agmakeattrs
+   */
   addSubgraph(name: string, attrs?: Record<string, string>): GvGraphBuilder;
   setAttr(k: string, v: string): void;
   /**
    * Set an attribute on this (sub)graph to an HTML-string value — the
    * supported way to give a cluster an HTML-table `label` (the header-size
    * reservation the jar drives) without hand-writing the internal marker.
+   * Subgraphs made after this call copy the marked value, as they copy any
+   * other (graphviz's agsubg keeps a value's HTML flag).
    * @see GvNode.setHtmlAttr
    */
   setHtmlAttr(k: string, v: string): void;
+  /**
+   * This (sub)graph's value for graph attribute `k`: its own, or the one it
+   * copied from its parent when it was made (a later change to the parent does
+   * not reach it). Undefined when it holds neither. An HTML-string value, its
+   * own or copied, comes back with the internal marker `setHtmlAttr` adds
+   * (U+0001, `isHtmlValue` in common/html-string.ts), as `GvNode.getAttr` does.
+   */
   getAttr(k: string): string | undefined;
   readonly graph: Graph;
 }
@@ -238,6 +257,19 @@ function applyAttrs(
 }
 
 /**
+ * Set each of `attrs` on graph `g` as `agsafeset` does: through `agxset`, so
+ * the graph gets a local symbol and a key it copied from its parent stops
+ * being an inherited one (and prints).
+ * @see lib/cgraph/attr.c:agsafeset, agxset_
+ */
+function applyGraphAttrs(g: Graph, attrs: Record<string, string> | undefined): void {
+  if (attrs === undefined) return;
+  for (const [k, v] of Object.entries(attrs)) {
+    agxsetGraph(g, toWellFormed(k), toWellFormed(v));
+  }
+}
+
+/**
  * Builder backed by a Graph + optional subgraph context.
  * Root builder: _context === _graph (the root Graph).
  * Subgraph builder: _context is the subgraph; _graph is always the root.
@@ -281,7 +313,7 @@ class GraphBuilder implements GvGraphBuilder {
     if (sg === null) {
       throw new InternalError(`Failed to create subgraph '${name}'`);
     }
-    applyAttrs(sg.attrs, attrs);
+    applyGraphAttrs(sg, attrs);
     return new GraphBuilder(this._graph, sg);
   }
 
@@ -289,12 +321,12 @@ class GraphBuilder implements GvGraphBuilder {
   // `print`, as in C. Revisit if builder users expect empty attributes to round-trip.
   setAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._context.attrs.set(toWellFormed(k), toWellFormed(v));
+    agxsetGraph(this._context, toWellFormed(k), toWellFormed(v));
   }
 
   setHtmlAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._context.attrs.set(toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
+    agxsetGraph(this._context, toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
   }
 
   getAttr(k: string): string | undefined {

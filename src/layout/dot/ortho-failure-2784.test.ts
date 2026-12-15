@@ -9,10 +9,11 @@
 // Native still renders and exits 0 — the drawing just keeps its untranslated
 // layout coordinates and has no edges.
 //
-// Expected data: __fixtures__/2784.native-16.1.svg and the stderr lines below
-// are native 16.1.0 output (`GVBINDIR=/tmp/ghl dot -Tsvg tests/2784.dot`,
-// exit status 0). 15.x instead printed 3x "add_segment: error" plus
-// "failed at node N[0]" and translated the drawing (node cx 27, 99, ...).
+// Expected data: __fixtures__/2784.native-16.1.3.svg is the carried 16.1.3
+// oracle's output (`GVBINDIR=/tmp/ghl1613-carried dot -Tsvg tests/2784.dot`,
+// exit status 0), and the stderr lines below are native's since 16.1.0. 15.x
+// instead printed 3x "add_segment: error" plus "failed at node N[0]" and
+// translated the drawing (node cx 27, 99, ...).
 //
 // @see lib/dotgen/dotinit.c:dot_layout
 // @see lib/dotgen/dotsplines.c:dot_splines_
@@ -25,7 +26,7 @@ import { createDefaultContext } from '../../gvc/default-context.js';
 
 const SRC_2784 = readFileSync(new URL('./__fixtures__/2784.dot', import.meta.url), 'utf8');
 const NATIVE_2784 = readFileSync(
-  new URL('./__fixtures__/2784.native-16.1.svg', import.meta.url), 'utf8',
+  new URL('./__fixtures__/2784.native-16.1.3.svg', import.meta.url), 'utf8',
 );
 
 /** Native 16.1 stderr lines emitted by the ortho failure chain, in order. */
@@ -122,15 +123,15 @@ describe('2784 — graphviz 16.1 ortho failure skips dotneato_postprocess', () =
     expect(port['2']).toEqual({ rx: '27', ry: '1080000000000000000' });
   });
 
-  // job->height / pageBoundingBox.UR.y = ROUND(2.16e18): the native arm64 build
-  // converts with fcvtzs.2d (int64) and keeps the low 32 bits (xtn / uzp1),
-  // so 2160000000000000000 prints as 2160000000000000000 mod 2^32.
+  // 16.1.3 clamps the 2.16e18 page height: job->height = d2u(round(...)) is
+  // UINT_MAX, which svg_begin_graph prints with %d as -1, and
+  // pageBoundingBox.UR.y = d2i(round(...)) is INT_MAX.
   // @see lib/common/emit.c:init_job_pagination
-  it('prints the page size through the native int conversion', () => {
+  it('saturates the page size and the page box, as native does', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const port = svgHeader(renderSvg(SRC_2784, 'dot'));
     expect(port).toEqual(svgHeader(NATIVE_2784));
-    expect(port).toEqual({ size: '422pt 1255669760pt', viewBox: '0.00 0.00 422.00 1255669760.00' });
+    expect(port).toEqual({ size: '422pt -1pt', viewBox: '0.00 0.00 422.00 2147483647.00' });
   });
 
   it('draws the background over the untranslated bb (x from -31 to 391)', () => {

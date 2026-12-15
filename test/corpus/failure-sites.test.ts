@@ -40,13 +40,15 @@ const REMAINING_GROUPS_319: ReadonlySet<string> = new Set(['pagination', 'attrib
 const DIVERGENCES_DOC = 'docs/known-divergences.md';
 const PART10 = `${DIVERGENCES_DOC}#native-crashes-and-heap-address-variation-part-10`;
 
-/** Seeded native-crash rows (A13, the five part-10 items, #266) and their divergence links. */
+/**
+ * Seeded native-crash rows (A13, the four part-10 items, #266) and their divergence links.
+ * emit_xdot's row left with #360: 16.1.3 skips a text op with no span (gvrender.c:389).
+ */
 const SEEDED: readonly (readonly [id: string, divergence: string])[] = [
   ['lib/common/emit.c#emit_background#native-crash#1', `${DIVERGENCES_DOC}#a13-freed-fill-in-the-background-replay`],
   ['lib/neatogen/stress.c#sparse_stress_subspace_majorization_kD#native-crash#1', PART10],
   ['lib/neatogen/stress.c#stress_majorization_kD_mkernel#native-crash#1', PART10],
   ['lib/fdpgen/layout.c#deriveGraph#native-crash#1', PART10],
-  ['lib/common/emit.c#emit_xdot#native-crash#1', PART10],
   ['lib/neatogen/neatoinit.c#neato_layout#native-crash#1', PART10],
   ['lib/common/output.c#canon#native-crash#1', 'https://github.com/knowvah/dot-engine/issues/266'],
 ];
