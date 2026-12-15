@@ -8,17 +8,21 @@
  * @see lib/dotgen/fastgr.c
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
 import { Edge } from '../../model/edge.js';
 import type { Port } from '../../model/geom.js';
+import type { EdgeInfo } from '../../model/edgeInfo.js';
+import { INT_MAX, INT_MIN } from '../../common/arith.js';
+import { agseterrf } from '../../common/agerr.js';
 import { agsubg } from '../../model/cgraph-ops.js';
+import { captureAgerr } from '../../../test/helpers/stderr.js';
 import {
   ensureList, elistAppend, zapinlist,
   deleteFastEdge, fastEdge, findFastEdge,
   copyPort, copyVirtualPorts, copyVirtualEdgeInfo, newVirtualEdge, virtualEdge,
-  mergeWeightsInto, basicMerge, mergeOneway,
+  basicMerge, mergeOneway,
   deleteFlatEdge, flatEdge, findFlatEdge,
   reverseEdge,
   fastNode, deleteFastNode, removeFromRank, virtualNode, otherEdge,
@@ -311,32 +315,31 @@ describe('virtualEdge', () => {
 });
 
 // ---------------------------------------------------------------------------
-// mergeWeightsInto / basicMerge / mergeOneway
+// basicMerge / mergeOneway
 // ---------------------------------------------------------------------------
 
-describe('mergeWeightsInto', () => {
-  it('accumulates onto existing values', () => {
-    const g = mkGraph();
-    const a = mkNode(g, 0), b = mkNode(g, 1);
-    const f = new Edge(a, b, '');
-    f.info.weight = 2; f.info.minlen = 1; f.info.count = 1; f.info.xpenalty = 3;
-    mergeWeightsInto(f, 5, 4, 6);
-    expect(f.info.weight).toBe(7);
-    expect(f.info.minlen).toBe(4); // max(1,4)
-    expect(f.info.count).toBe(2);
-    expect(f.info.xpenalty).toBe(9);
-  });
-  it('defaults unset weight/minlen/count/xpenalty (0/1/1/0) before accumulating', () => {
-    const g = mkGraph();
-    const a = mkNode(g, 0), b = mkNode(g, 1);
-    const f = new Edge(a, b, '');
-    mergeWeightsInto(f, 1, 0, 1);
-    expect(f.info.weight).toBe(1);
-    expect(f.info.minlen).toBe(1); // max(1,0)
-    expect(f.info.count).toBe(2);
-    expect(f.info.xpenalty).toBe(1);
-  });
-});
+/** Two parallel edges with nothing set: `e` to merge, `rep` to merge it into. */
+function mergePair(): { e: Edge; rep: Edge } {
+  const g = mkGraph();
+  const a = mkNode(g, 0), b = mkNode(g, 1);
+  return { e: new Edge(a, b, ''), rep: new Edge(a, b, '') };
+}
+
+type MergedFields = Pick<EdgeInfo, 'weight' | 'minlen' | 'count' | 'xpenalty'>;
+
+/** The four fields basic_merge writes. */
+function mergedFields({ info }: Edge): MergedFields {
+  return { weight: info.weight, minlen: info.minlen, count: info.count, xpenalty: info.xpenalty };
+}
+
+/** Merges `e` into `rep`; expects C's one warning and both edges' sums untouched. */
+function expectGlitch(e: Edge, rep: Edge): void {
+  e.info.weight = 2; e.info.minlen = 3; rep.info.weight = 1; rep.info.minlen = 1;
+  const before = [mergedFields(e), mergedFields(rep)];
+  const { stderr } = captureAgerr(() => mergeOneway(e, rep));
+  expect(stderr).toBe('Warning: merge_oneway glitch\n');
+  expect([mergedFields(e), mergedFields(rep)]).toEqual(before);
+}
 
 describe('basicMerge', () => {
   it('applies e\'s weights to rep only when rep has no to_virt chain', () => {
@@ -368,6 +371,71 @@ describe('basicMerge', () => {
     expect(rep1.info.weight).toBe(2);
     expect(rep2.info.weight).toBe(2);
   });
+  it('accumulates onto rep\'s existing values', () => {
+    const { e, rep } = mergePair();
+    e.info.weight = 5; e.info.minlen = 4; e.info.xpenalty = 6;
+    rep.info.weight = 2; rep.info.minlen = 1; rep.info.count = 1; rep.info.xpenalty = 3;
+    basicMerge(e, rep);
+    expect(mergedFields(rep)).toEqual({ weight: 7, minlen: 4, count: 2, xpenalty: 9 });
+  });
+  it('defaults rep\'s unset weight/minlen/count/xpenalty to 0/1/1/0 before merging', () => {
+    const { e, rep } = mergePair();
+    e.info.weight = 1; e.info.minlen = 1; e.info.xpenalty = 1;
+    basicMerge(e, rep);
+    expect(rep.info.weight).toBe(1);
+    expect(rep.info.minlen).toBe(1);
+    expect(rep.info.count).toBe(2);
+    expect(rep.info.xpenalty).toBe(1);
+  });
+  it.each([
+    [2_000_000_000, 2_000_000_000, INT_MAX],
+    [2 ** 30, INT_MAX - 2 ** 30, INT_MAX], // the largest sum that still fits
+    [INT_MAX, 1, INT_MAX],
+    [INT_MAX - 1, 2, INT_MAX], // one past the limit
+    [2, 5, 7],
+    [-2_000_000_000, -2_000_000_000, INT_MIN],
+    [-(2 ** 30), INT_MIN + 2 ** 30, INT_MIN], // the smallest sum that still fits
+    [INT_MIN, -1, INT_MIN],
+    [-5, 3, -2],
+  ])('adds weights %i and %i as sadd_saturate does: %i', (repWeight, eWeight, sum) => {
+    const { e, rep } = mergePair();
+    rep.info.weight = repWeight; e.info.weight = eWeight;
+    basicMerge(e, rep);
+    expect(rep.info.weight).toBe(sum);
+  });
+  it('raises minlen on rep only, and adds the rest along the to_virt chain', () => {
+    const { e, rep: rep1 } = mergePair();
+    const rep2 = new Edge(rep1.tail, rep1.head, '');
+    rep1.info.to_virt = rep2;
+    e.info.weight = 3; e.info.minlen = 4; e.info.count = 2; e.info.xpenalty = 5;
+    for (const r of [rep1, rep2]) {
+      r.info.weight = 1; r.info.minlen = 1; r.info.count = 1; r.info.xpenalty = 0;
+    }
+    basicMerge(e, rep1);
+    expect(mergedFields(rep1)).toEqual({ weight: 4, minlen: 4, count: 3, xpenalty: 5 });
+    expect(mergedFields(rep2)).toEqual({ weight: 4, minlen: 1, count: 3, xpenalty: 5 });
+  });
+  it('saturates each edge of the to_virt chain on its own', () => {
+    const { e, rep: rep1 } = mergePair();
+    const rep2 = new Edge(rep1.tail, rep1.head, '');
+    rep1.info.to_virt = rep2;
+    rep1.info.weight = INT_MAX - 1; rep2.info.weight = 1; e.info.weight = 5;
+    basicMerge(e, rep1);
+    expect(rep1.info.weight).toBe(INT_MAX);
+    expect(rep2.info.weight).toBe(6);
+  });
+  it('keeps rep\'s minlen when it is the larger', () => {
+    const { e, rep } = mergePair();
+    e.info.minlen = 2; rep.info.minlen = 6;
+    basicMerge(e, rep);
+    expect(rep.info.minlen).toBe(6);
+  });
+  it('adds the count of the merged edge, not 1', () => {
+    const { e, rep } = mergePair();
+    e.info.count = 3; rep.info.count = 2;
+    basicMerge(e, rep);
+    expect(rep.info.count).toBe(5);
+  });
 });
 
 describe('mergeOneway', () => {
@@ -378,18 +446,52 @@ describe('mergeOneway', () => {
     const rep = new Edge(a, c, ''); rep.info.weight = 1;
     mergeOneway(e, rep);
     expect(e.info.to_virt).toBe(rep);
-    expect(rep.info.weight).toBe(3);
+    expect(mergedFields(rep)).toEqual({ weight: 3, minlen: 1, count: 2, xpenalty: 0 });
   });
-  it('does nothing (early return) when e.to_virt is already set', () => {
-    const g = mkGraph();
-    const a = mkNode(g, 0), b = mkNode(g, 1), c = mkNode(g, 2), d = mkNode(g, 3);
-    const e = new Edge(a, b, '');
-    const already = new Edge(a, d, '');
-    e.info.to_virt = already;
-    const rep = new Edge(a, c, ''); rep.info.weight = 1;
+  // C: assert(ED_to_virt(e) == NULL) is compiled out in the release oracle, so
+  // the assignment after it overwrites the old representative.
+  it('overwrites a to_virt that points at another edge, and merges', () => {
+    const { e, rep } = mergePair();
+    e.info.to_virt = new Edge(e.tail, e.head, '');
+    e.info.weight = 2; rep.info.weight = 1;
     mergeOneway(e, rep);
-    expect(e.info.to_virt).toBe(already); // unchanged
-    expect(rep.info.weight).toBe(1); // untouched
+    expect(e.info.to_virt).toBe(rep);
+    expect(mergedFields(rep)).toEqual({ weight: 3, minlen: 1, count: 2, xpenalty: 0 });
+  });
+  it('warns and changes nothing when rep is already e\'s representative', () => {
+    const { e, rep } = mergePair();
+    e.info.to_virt = rep;
+    expectGlitch(e, rep);
+    expect(e.info.to_virt).toBe(rep);
+    expect(rep.info.to_virt).toBeUndefined();
+  });
+  it('warns and changes nothing when e is rep\'s representative', () => {
+    const { e, rep } = mergePair();
+    rep.info.to_virt = e;
+    expectGlitch(e, rep);
+    expect(e.info.to_virt).toBeUndefined();
+    expect(rep.info.to_virt).toBe(e);
+  });
+  it('warns once and changes nothing when each edge is the other\'s representative', () => {
+    const { e, rep } = mergePair();
+    e.info.to_virt = rep; rep.info.to_virt = e;
+    expectGlitch(e, rep);
+    expect(e.info.to_virt).toBe(rep);
+    expect(rep.info.to_virt).toBe(e);
+  });
+  it('writes the glitch on the console\'s warning channel', () => {
+    const { e, rep } = mergePair();
+    e.info.to_virt = rep;
+    const prev = agseterrf(null);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      mergeOneway(e, rep);
+      expect(warn.mock.calls).toEqual([['Warning: merge_oneway glitch']]);
+      expect(error).not.toHaveBeenCalled();
+    } finally {
+      warn.mockRestore(); error.mockRestore(); agseterrf(prev);
+    }
   });
 });
 

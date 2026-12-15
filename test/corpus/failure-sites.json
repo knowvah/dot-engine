@@ -3241,11 +3241,15 @@
         "line": 225,
         "message": "merge_oneway glitch\\n"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/layout/dot/fastgr.ts",
+        "symbol": "mergeOneway",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "deferred: #318 group engines"
+      "note": "test: src/layout/dot/fastgr.branch.test.ts"
     },
     {
       "id": "lib/dotgen/mincross.c#do_ordering_for_nodes#agerrorf#1",

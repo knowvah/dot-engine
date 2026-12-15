@@ -17,6 +17,8 @@ import { Edge as EdgeClass } from '../../model/edge.js';
 import type { Port } from '../../model/geom.js';
 import type { EdgeList } from '../../model/nodeInfo.js';
 import type { Graph } from '../../model/graph.js';
+import { agwarningf } from '../../common/agerr.js';
+import { saddSaturate } from '../../util/overflow.js';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -194,28 +196,57 @@ export function virtualEdge(u: Node, v: Node, orig: Edge): Edge {
 // Edge merging (concentration)
 // ---------------------------------------------------------------------------
 
-export function mergeWeightsInto(f: Edge, ew: number, em: number, ex: number): void {
-  f.info.weight = (f.info.weight ?? 0) + ew;
-  f.info.minlen = Math.max(f.info.minlen ?? 1, em);
-  f.info.count = (f.info.count ?? 1) + 1;
-  f.info.xpenalty = (f.info.xpenalty ?? 0) + ex;
-}
-
+/**
+ * Add `e`'s count, xpenalty and weight to `rep` and to every edge `rep` was
+ * itself merged into; `minlen` is raised on `rep` only.
+ * @see lib/dotgen/fastgr.c:basic_merge
+ */
 export function basicMerge(e: Edge, rep: Edge): void {
-  const ew = e.info.weight ?? 1;
+  // C's fields are always set (dot_init_edge, virtual edges copy them). The
+  // port's are optional, so an unset one takes the default the port has always
+  // used (AD-2): minlen 1 and count 1 on both edges, xpenalty 0 on both, and
+  // weight 0 on the chain but 1 on `e`, the weight dot_init_edge gives an edge
+  // without one. `e`'s fields are read on every step, as C reads them.
+  rep.info.minlen ??= 1;
   const em = e.info.minlen ?? 1;
-  const ex = e.info.xpenalty ?? 0;
+  if (rep.info.minlen < em) rep.info.minlen = em;
   for (let f: Edge | undefined = rep; f !== undefined; f = f.info.to_virt) {
-    mergeWeightsInto(f, ew, em, ex);
+    // Code review: count and xpenalty are C short but basicMerge sums them
+    // without 16-bit wrap. Revisit if an input merges more than 32767 parallel
+    // edges or xpenalty sums past SHRT_MAX.
+    f.info.count = orUnset(f.info.count, 1) + orUnset(e.info.count, 1);
+    f.info.xpenalty = orUnset(f.info.xpenalty, 0) + orUnset(e.info.xpenalty, 0);
+    f.info.weight = saddSaturate(orUnset(f.info.weight, 0), orUnset(e.info.weight, 1));
   }
 }
 
 /**
- * Merge edge `e` into representative `rep`, accumulating weights.
- * @see lib/dotgen/fastgr.c:mergeOneway
+ * An optional edge field, or `dflt` where the port left it unset. Split out of
+ * {@link basicMerge} for the complexity limit; C has no counterpart, as its
+ * fields are always set.
  */
+function orUnset(v: number | undefined, dflt: number): number {
+  return v ?? dflt;
+}
+
+/**
+ * Merge edge `e` into representative `rep`, accumulating weights.
+ *
+ * C asserts `ED_to_virt(e) == NULL` before the assignment. The assert is
+ * compiled out in the release oracle, so a `to_virt` that points at another
+ * edge is overwritten here too, and `e` is then added to `rep`'s chain as
+ * well: its count, xpenalty and weight are counted again.
+ * @see lib/dotgen/fastgr.c:merge_oneway
+ */
+// Code review: mergeOneway(e, e) sets e.to_virt = e and basicMerge then never
+// terminates; C has the same latent hang (assert compiled out) and no caller
+// passes e === rep. Revisit if a caller can pass rep equal to e or a to_virt
+// chain that reaches e.
 export function mergeOneway(e: Edge, rep: Edge): void {
-  if (e.info.to_virt !== undefined) return;
+  if (rep === e.info.to_virt || e === rep.info.to_virt) {
+    agwarningf('merge_oneway glitch');
+    return;
+  }
   e.info.to_virt = rep;
   basicMerge(e, rep);
 }
