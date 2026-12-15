@@ -251,6 +251,25 @@ describe('setHtmlAttr marks the value as an HTML string', () => {
     // serialize emits an HTML value as `<...>`, not a quoted string.
     expect(normalizeDoc(serialize(b.graph))).toContain('label=<<B>x</B>>');
   });
+
+  // #264: agsubg copies the parent's values, HTML flag included (agmakeattrs).
+  it('a subgraph made after a root setHtmlAttr copies the marked value, seeded', () => {
+    const b = createGraph({ directed: true });
+    b.setHtmlAttr('label', HTML);
+    const sg = b.addSubgraph('cluster0');
+    expect(sg.getAttr('label')).toBe(MARK + HTML);
+    expect([...(b.graph.subgraphs.get('cluster0')?.seededAttrs ?? [])]).toEqual(['label']);
+  });
+
+  it('setHtmlAttr on a subgraph replaces a copied value and unseeds the key (agxset_)', () => {
+    const b = createGraph({ directed: true });
+    b.setAttr('label', 'Root');
+    const sg = b.addSubgraph('cluster0');
+    sg.setHtmlAttr('label', HTML);
+    expect(sg.getAttr('label')).toBe(MARK + HTML);
+    expect(b.graph.subgraphs.get('cluster0')?.seededAttrs?.has('label')).toBe(false);
+    expect(b.getAttr('label')).toBe('Root');
+  });
 });
 
 // ── setHtmlAttr end-to-end: cluster HTML-table label sizing (issue 07) ────────

@@ -79,6 +79,21 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+```ts
+const root = createGraph({ directed: true, name: 'G' });
+root.setAttr('label', 'R1');
+const a = root.addSubgraph('cluster_a');
+a.getAttr('label');        // 'R1'
+
+root.setAttr('label', 'R2');
+a.getAttr('label');        // still 'R1'
+const b = a.addSubgraph('cluster_b');
+b.getAttr('label');        // 'R2'
+
+a.setAttr('label', 'A');
+a.addSubgraph('cluster_c').getAttr('label'); // 'A'
+```
+
 ## 與 `parse` 比較 {#compared-with-parse}
 
 ```ts

@@ -187,11 +187,16 @@ export function assignSubgSeq(parent: Graph, sg: Graph): void {
 
 /**
  * Create-or-get a named subgraph under `parent`. On create, sets the new
- * graph's `parent`/`root`, assigns its AGSEQ, and registers it in
- * `parent.subgraphs`. Returns null when `create` is false and the subgraph is
- * absent. A new name that starts with LOCALNAMEPREFIX is recorded in the id map.
+ * graph's `parent`/`root`, assigns its AGSEQ, copies the graph attribute
+ * values `parent` holds now (agopen1 -> agraphattr_init -> agmakeattrs), and
+ * registers it in `parent.subgraphs`. A found subgraph keeps the values it
+ * copied when it was made, as `agfindsubg_by_id` returns before `localsubg`.
+ * Returns null when `create` is false and the subgraph is absent. A new name
+ * that starts with LOCALNAMEPREFIX is recorded in the id map.
  *
  * @see lib/cgraph/subg.c:agsubg
+ * @see lib/cgraph/subg.c:localsubg
+ * @see lib/cgraph/graph.c:agopen1
  */
 export function agsubg(
   parent: Graph,
@@ -206,6 +211,7 @@ export function agsubg(
   subg.parent = parent;
   subg.root = parent.root;
   assignSubgSeq(parent, subg);
+  agmakeattrs(parent, subg);
   parent.subgraphs.set(name, subg);
   return subg;
 }
@@ -277,7 +283,12 @@ export function agGraphAttr(g: Graph, name: string): string | undefined {
 
 /**
  * `agxset` on a graph: set the value, and give the graph a local symbol for it,
- * so a value the parser copied from the parent stops being an inherited one.
+ * so a value agmakeattrs copied from the parent (seeded by the parser or by
+ * `agsubg`) stops being an inherited one. No layout warning and no pin of the
+ * graph's subgraphs, as in C: those sit only in setattr's update of an existing
+ * local symbol (attr.c:266-271). agxset_ never calls setattr, and agsafeset
+ * calls it (through agattr) only for a key no graph on the view declares,
+ * which takes the new-global-definition branch instead.
  * @see lib/cgraph/attr.c:agxset_ (`hdr->tag.objtype == AGRAPH`), agsafeset
  */
 export function agxsetGraph(g: Graph, name: string, value: string): void {
@@ -309,4 +320,63 @@ export function localGraphAttrs(g: Graph): Map<string, string> {
   const local = new Map(g.attrs);
   for (const key of g.seededAttrs ?? []) if (g.pinnedAttrs?.has(key) !== true) local.delete(key);
   return local;
+}
+
+/**
+ * The graph-attribute values a subgraph opening in `scope` copies: for each
+ * key, the `defval` of the nearest local symbol on the dict view scope ->
+ * root, which is what `agmakeattrs` iterates. A graph's value for a key it
+ * holds a symbol for is its `attrs` entry (absent: the empty default, which
+ * the copy leaves out). Until a subgraph is re-opened these are the current
+ * values of the enclosing graphs; a re-opened one may hold a seeded value
+ * that a nearer symbol above it overrides, or a pin that hides a later one.
+ * The parser snapshots them when a subgraph opens so an ancestor attribute set
+ * LATER in statement order does not retroactively apply (DOT's order-sensitive
+ * defaults).
+ * @see lib/cgraph/attr.c:agmakeattrs
+ */
+export function effectiveGraphDefaults(scope: Graph): Map<string, string> {
+  const eff = new Map<string, string>();
+  const found = new Set<string>();
+  const take = (g: Graph, key: string): void => {
+    if (found.has(key)) return;
+    found.add(key);
+    const v = g.attrs.get(key);
+    if (v !== undefined) eff.set(key, v);
+  };
+  for (let g: Graph | null = scope; g !== null; g = g.parent) {
+    for (const key of g.attrs.keys()) {
+      if (g.seededAttrs?.has(key) !== true) take(g, key);
+    }
+    for (const key of g.pinnedAttrs ?? []) take(g, key);
+  }
+  return eff;
+}
+
+/**
+ * Seed each key of `values` that `sg` does not hold into `sg.attrs`, and record
+ * it in `seededAttrs`: a copied value has no local symbol, so write_dict must
+ * not print it, while a local declaration prints even when it equals the
+ * inherited value.
+ * @see lib/cgraph/attr.c:agmakeattrs
+ */
+export function seedGraphAttrs(sg: Graph, values: ReadonlyMap<string, string>): void {
+  for (const [key, v] of values) {
+    if (sg.attrs.has(key)) continue;
+    sg.attrs.set(key, v);
+    (sg.seededAttrs ??= new Set()).add(key);
+  }
+}
+
+/**
+ * Fill a new subgraph's attribute record from the dict view of `context`, its
+ * parent: every graph attribute value visible there. Seeding, unlike a read of
+ * a snapshot, survives every copy that takes `attrs` alone (the layout's
+ * cluster rebuilds, dot's pack projection), and every `agget(subg, ...)` reads
+ * it: the label family (do_graph_label), `cluster` (is_a_cluster), `ordering`,
+ * `rank` and the rest.
+ * @see lib/cgraph/attr.c:agmakeattrs, agraphattr_init
+ */
+export function agmakeattrs(context: Graph, sg: Graph): void {
+  seedGraphAttrs(sg, effectiveGraphDefaults(context));
 }

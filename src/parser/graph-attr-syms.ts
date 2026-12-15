@@ -8,7 +8,9 @@
 import type { AttrKind, Graph } from '../model/graph.js';
 import { agwarningf } from '../common/agerr.js';
 import { isHtmlValue, textOf } from '../common/html-string.js';
-import { hasLocalGraphSym, PROTO_NODE_DEFAULTS } from '../model/cgraph-ops.js';
+import {
+  effectiveGraphDefaults, hasLocalGraphSym, PROTO_NODE_DEFAULTS, seedGraphAttrs,
+} from '../model/cgraph-ops.js';
 import type { AttrPair } from './ast.js';
 
 /** The pseudo-attribute that names an edge. @see lib/cgraph/grammar.y:Key */
@@ -132,58 +134,21 @@ function pinSubgraphsAttr(parent: Graph, key: string): void {
 }
 
 /**
- * The graph-attribute values a subgraph opening in `scope` copies: for each
- * key, the `defval` of the nearest local symbol on the dict view scope ->
- * root, which is what `agmakeattrs` iterates. A graph's value for a key it
- * holds a symbol for is its `attrs` entry (absent: the empty default, which
- * the copy leaves out). Until a subgraph is re-opened these are the current
- * values of the enclosing graphs; a re-opened one may hold a seeded value
- * that a nearer symbol above it overrides, or a pin that hides a later one.
- * Snapshotted when a subgraph opens so an ancestor attribute set LATER in
- * statement order does not retroactively apply (DOT's order-sensitive defaults).
- * @see lib/cgraph/attr.c:agmakeattrs
- */
-function effectiveGraphDefaults(scope: Graph): Map<string, string> {
-  const eff = new Map<string, string>();
-  const found = new Set<string>();
-  const take = (g: Graph, key: string): void => {
-    if (found.has(key)) return;
-    found.add(key);
-    const v = g.attrs.get(key);
-    if (v !== undefined) eff.set(key, v);
-  };
-  for (let g: Graph | null = scope; g !== null; g = g.parent) {
-    for (const key of g.attrs.keys()) {
-      if (g.seededAttrs?.has(key) !== true) take(g, key);
-    }
-    for (const key of g.pinnedAttrs ?? []) take(g, key);
-  }
-  return eff;
-}
-
-/**
- * What a new subgraph's attribute record copies. C's `agmakeattrs` runs when
+ * What a parsed subgraph's attribute record copies. C's `agmakeattrs` runs when
  * the subgraph opens and fills the whole record from the parent's dictionary
  * view; here the values are snapshotted at that point, `body` runs, and each
- * key the body did not set is then seeded into the subgraph's own `attrs`.
+ * key the body did not set is then seeded into the subgraph's own `attrs`
+ * (`agmakeattrs` in src/model/cgraph-ops.ts does both at once for a subgraph
+ * made by `agsubg`).
  *
  * The snapshot keeps a later ancestor `graph [label=...]` from applying to this
- * subgraph. Seeding, unlike a read of the snapshot, survives every copy that
- * takes `attrs` alone (the layout's cluster rebuilds, dot's pack projection),
- * and every `agget(subg, ...)` reads it: the label family (do_graph_label),
- * `cluster` (is_a_cluster), `ordering`, `rank` and the rest. `seededAttrs`
- * records the keys, because a copied value has no local symbol: write_dict
- * must not print it, while a local declaration prints even when it equals the
- * inherited value.
+ * subgraph. Seeding after the body, rather than before, keeps `attrs` free of
+ * copied keys while the body's declarations and the snapshot readers run.
  * @see lib/cgraph/attr.c:agraphattr_init, agmakeattrs
  */
-export function agmakeattrs(parent: Graph, sg: Graph, body: () => void): void {
+export function agmakeattrsAround(parent: Graph, sg: Graph, body: () => void): void {
   const snapshot = effectiveGraphDefaults(parent);
   sg.graphDefaultsSnapshot = snapshot;
   body();
-  for (const [key, v] of snapshot) {
-    if (sg.attrs.has(key)) continue;
-    sg.attrs.set(key, v);
-    (sg.seededAttrs ??= new Set()).add(key);
-  }
+  seedGraphAttrs(sg, snapshot);
 }

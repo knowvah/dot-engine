@@ -109,6 +109,9 @@ function projectOne(sub: Graph, target: Graph, comp: Graph, origOf: Map<Graph, G
     if (proj === null) {
       proj = agsubg(target, sub.name, true)!;
       proj.attrs = new Map(sub.attrs); // C: agcopyattr(subg, proj)
+      // agcopyattr sets every value through agxset, so each key is a local
+      // symbol of the projection: none stays one agsubg seeded.
+      proj.seededAttrs = undefined;
       // C stores GD_dotroot on the shared agroot, so dot_root() resolves to the
       // COMPONENT being laid out for every subgraph under it. The port's dotRoot
       // reads per-graph info.dotroot (falling back to the true root), so set it

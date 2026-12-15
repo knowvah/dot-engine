@@ -76,6 +76,34 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+A new subgraph starts with the graph attributes its parent holds at that
+moment, as graphviz's `agsubg` copies them. A cluster added under a root with a
+`label` shows that label too. Give the cluster `label: ''`, or any other value,
+to stop that. `getAttr` on the subgraph returns the inherited value.
+
+Setting an attribute on the parent later does not change the subgraphs that
+already exist. A subgraph made after the change sees the new value:
+
+```ts
+const root = createGraph({ directed: true, name: 'G' });
+root.setAttr('label', 'R1');
+const a = root.addSubgraph('cluster_a');
+a.getAttr('label');        // 'R1'
+
+root.setAttr('label', 'R2');
+a.getAttr('label');        // still 'R1'
+const b = a.addSubgraph('cluster_b');
+b.getAttr('label');        // 'R2'
+
+a.setAttr('label', 'A');
+a.addSubgraph('cluster_c').getAttr('label'); // 'A'
+```
+
+A graph built this way draws as the same graph written as DOT text draws, and
+that matches graphviz for the cases the tests pin. One known difference
+affects both: with `newrank=true`, the `-Tdot` output can list a fill node
+inside its cluster where graphviz does not; the svg matches.
+
 ## Compared with `parse`
 
 ```ts

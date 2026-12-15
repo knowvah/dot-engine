@@ -186,3 +186,20 @@ describe('layoutAndPack — PackMode.Aspect: no placer, pts stays null (L388 fal
     expect(g.info.bb).toBeDefined();
   });
 });
+
+// ---------------------------------------------------------------------------
+// projectOne via cccompsWithClusters  @see lib/pack/ccomps.c:projectG
+// ---------------------------------------------------------------------------
+
+describe('cccompsWithClusters — a cluster projection holds local symbols only', () => {
+  it('copies the original cluster attrs whole and leaves no seeded key (agcopyattr)', () => {
+    const g = parse('digraph { label=R; fontname=Courier; subgraph cluster0 { color=red; a } b }');
+    const orig = g.subgraphs.get('cluster0')!;
+    expect([...(orig.seededAttrs ?? [])].sort()).toEqual(['fontname', 'label']);
+    const { comps } = cccompsWithClusters(g);
+    const proj = comps.map((c) => c.subgraphs.get('cluster0')).find((s) => s !== undefined)!;
+    expect(proj).not.toBe(orig);
+    expect([...proj.attrs]).toEqual([...orig.attrs]);
+    expect(proj.seededAttrs).toBeUndefined();
+  });
+});
