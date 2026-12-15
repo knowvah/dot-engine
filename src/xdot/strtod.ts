@@ -38,7 +38,8 @@ export function isSpace(c: string): boolean {
   return c === " " || (c >= "\t" && c <= "\r");
 }
 
-function isDecDigit(c: string): boolean {
+/** @see lib/util/gv_ctype.h:gv_isdigit */
+export function isDecDigit(c: string): boolean {
   return c >= "0" && c <= "9";
 }
 

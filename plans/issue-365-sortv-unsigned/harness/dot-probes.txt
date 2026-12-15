@@ -1,0 +1,10 @@
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="-1" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="-2" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="4294967296" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv=" 	-3" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="+7" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="7x" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="18446744073709551616" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="-4294967296" } a -> b; c -> d; e -> f; }
+dot|digraph G { pack=1; packmode="array_u"; sortv=1; subgraph _cc_0 { sortv="" } a -> b; c -> d; e -> f; }

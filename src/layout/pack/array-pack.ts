@@ -91,6 +91,11 @@ export function buildAInfo(ng: number, gs: Box[], margin: number): AInfo[] {
 /**
  * Sort comparator: ascending by user vals[index].
  *
+ * C's `ucmpf` returns -1, 0 or 1 from an unsigned compare; this returns the
+ * difference, which has the same sign because the values are integers in
+ * [0, 4294967295] and a double subtracts them exactly. `gvQsort` reads only
+ * the sign. Truncating the difference to 32 bits (`| 0`) would break that.
+ *
  * @see lib/pack/pack.c:ucmpf
  */
 export function cmpByUserVals(a: AInfo, b: AInfo, vals: number[]): number {

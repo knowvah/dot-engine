@@ -30,6 +30,7 @@ import {
 } from '../pack/index.js';
 import { polyGraphs } from '../pack/poly-place.js';
 import { arrayRects } from '../pack/array-pack.js';
+import { scanfUnsigned } from '../../common/scan-unsigned.js';
 import { agsubg } from '../../model/cgraph-ops.js';
 import { nodesInSeq } from './decomp.js';
 import { dotGraphInit } from './init.js';
@@ -387,8 +388,9 @@ function packComponentsClusterAware(root: Graph, comps: Graph[], pinfo: PackInfo
   } else if (pinfo.mode === PackMode.Array) {
     if (pinfo.flags & PK_USER_VALS) {
       pinfo.vals = comps.map((g) => {
-        const v = parseInt(g.attrs.get('sortv') ?? '', 10);
-        return !Number.isNaN(v) && v >= 0 ? v : 0;
+        // C's calloc'd vals keep 0 where sscanf("%u") matches nothing.
+        const s = g.attrs.get('sortv');
+        return s === undefined ? 0 : (scanfUnsigned(s) ?? 0);
       });
     }
     pts = arrayRects(comps.length, bbs, pinfo);
