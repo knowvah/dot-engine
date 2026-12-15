@@ -29,6 +29,10 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run typecheck
+      # The published .d.ts must compile for a `skipLibCheck: false` consumer:
+      # pack, extract into a scratch project, and compile it (#380).
+      - run: npm run build
+      - run: npm run check:packed-types
       # `coverage` = `vitest run --coverage`: same suite as `npm test`, plus
       # the vitest.config.ts coverage thresholds and a Cobertura report.
       - run: npm run coverage
