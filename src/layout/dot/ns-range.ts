@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0
 /** @see lib/common/ns.c — cut values, DFS range initialization */
+import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import type { EdgeList } from '../../model/nodeInfo.js';
@@ -99,9 +100,9 @@ function sumOverflows(sum: number, add: number): boolean {
 function cutvalOverflow(v: Node): RenderError {
   agerrorf('overflow when computing edge weight sum');
   return new RenderError(
-    `Edge weights at node "${v.name}" sum past the 32-bit integer limit; lower the weight attribute values.`,
+    `Edge weights at node "${agNameOf(v)}" sum past the 32-bit integer limit; lower the weight attribute values.`,
     'RENDER_ERROR',
-    { context: { node: v.name } },
+    { context: { node: agNameOf(v) } },
   );
 }
 

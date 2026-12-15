@@ -1,0 +1,3 @@
+#line5 "g"
+#linefoo 9 "h"
+digraph { a [w=1x] ] }

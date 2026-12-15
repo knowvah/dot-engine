@@ -1,0 +1,1 @@
+digraph { a -> b [headlabel=<>, taillabel=<>]; c [xlabel=<>]; d -> e [label=<>, xlabel=<>] }

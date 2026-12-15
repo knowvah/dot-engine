@@ -57,6 +57,19 @@ b.setAttr('rankdir', 'LR');
 Any valid DOT attribute is accepted; @knowvah/dot-engine passes them through to the
 layout engine unchanged.
 
+### HTML-string values
+
+`node.setHtmlAttr('label', '<b>bold</b>')` sets an HTML-string value, as
+`label=<<b>bold</b>>` does in DOT text. `getAttr` reports such a value as
+U+0001 followed by its markup: `node.getAttr('label')` is
+`'\u0001<b>bold</b>'`. The prefix only reports the flag: it is not how the
+value is stored, and a string that holds U+0001 is plain text everywhere else.
+So `setAttr(k, getAttr(k))` on an HTML-string value sets the plain text
+`\u0001<b>bold</b>`; use `setHtmlAttr` to copy an HTML string. A plain value
+that begins with U+0001 reads the same through `getAttr`; to tell the two
+apart, read the graph with `readGraph`, whose `AttributeView.html` is true only
+for an HTML string.
+
 ## Subgraphs
 
 `addSubgraph` returns a builder scoped to the subgraph. Nodes added to a

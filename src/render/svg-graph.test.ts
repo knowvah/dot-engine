@@ -555,3 +555,16 @@ describe('svgBeginGraph — svgid attribute (graphviz 16.1)', () => {
     expect(svgTag(renderSvg('digraph { a }', 'dot'))).not.toContain(' id=');
   });
 });
+
+// An html name is its text in svg, as agnameof gives it (carried 16.1.3:
+// `<!-- Title: root h Pages: 1 -->`, `<title>root h</title>`,
+// `<title>cluster_a</title>`).
+// @see plugin/core/gvrender_core_svg.c:svg_begin_graph, svg_begin_page
+describe('emitGraphTitle / emitTitlePagesComment — html names', () => {
+  it('writes the text of an html graph and cluster name', () => {
+    const svg = renderSvg('digraph <root h> { subgraph <cluster_a> { x } }', 'dot') as string;
+    expect(svg).toContain('<!-- Title: root h Pages: 1 -->');
+    expect(svg).toContain('<title>root h</title>');
+    expect(svg).toContain('<title>cluster_a</title>');
+  });
+});

@@ -43,7 +43,7 @@ import {
   fdpData,
   isNewEdge,
   addEdge,
-  aggetGraph,
+  aggetGraphRaw,
   P_PIN,
   P_FIX,
   P_SET,
@@ -80,12 +80,13 @@ export function mkDeriveNode(dg: Graph, name: string): Node {
 }
 
 /**
- * Copy one graph attribute from g (resolved up its parent chain) onto
- * dg. HTML-string attribute values are not distinguished (AD-2).
- * @see lib/fdpgen/layout.c:copyAttr
+ * Copy one graph attribute from g (resolved up its parent chain) onto dg.
+ * The stored string is copied, so an html value stays one: agxset sees the
+ * refstr's flag.
+ * @see lib/fdpgen/layout.c:copyAttr ; lib/cgraph/attr.c:agxset
  */
 function copyAttr(g: Graph, dg: Graph, attr: string): void {
-  const v = aggetGraph(g, attr);
+  const v = aggetGraphRaw(g, attr);
   if (v !== undefined) dg.attrs.set(attr, v);
 }
 
@@ -258,7 +259,7 @@ function portName(g: Graph, p: Bport): string {
   // processClusterEdges (fdpinit.c:90).
   const h = e.head.info.id!;
   const t = e.tail.info.id!;
-  return `_port_${g.name}_(${t})_(${h})_${e.seq}`;
+  return `_port_${agNameOf(g)}_(${t})_(${h})_${e.seq}`;
 }
 
 /** One derived port node + its edge. @see layout.c:486-503 */

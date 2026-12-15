@@ -1,0 +1,7 @@
+digraph {
+	graph [bb="0,0,144,36"];
+	node [label="\N"];
+	a	[height=0.5,
+		pos="72,18",
+		width=2];
+}

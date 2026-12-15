@@ -259,6 +259,26 @@ export function makeAnyLabel(
 }
 
 /**
+ * A label for an attribute value read with its html flag, behind C's guard
+ * `(str = agxget(obj, sym)) && str[0]`: `str` is the text, so an empty html
+ * string `<>` fails it like `""` and makes no label. Otherwise
+ * `make_label(obj, str, aghtmlstr(str), ...)`.
+ * @see lib/common/utils.c:common_init_node (443), common_init_edge (517-545)
+ */
+export function makeValueLabel(
+  raw: string | undefined,
+  font: FontInfo,
+  measurer: TextMeasurer,
+  obj: GraphObj,
+): TextlabelT | null {
+  if (raw === undefined) return null;
+  const isHtml = isHtmlValue(raw);
+  const content = isHtml ? htmlValueContent(raw) : raw;
+  if (content === '') return null; // str[0] == '\0'
+  return makeAnyLabel(content, isHtml, font, measurer, obj);
+}
+
+/**
  * make_label's `switch (rv->charset)`: latin1ToUTF8 for `charset=latin1`,
  * htmlEntityUTF8 otherwise (`default: UTF8`, which Big-5 takes too).
  * @see lib/common/labels.c:make_label (170-177)

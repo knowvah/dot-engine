@@ -1,0 +1,178 @@
+{
+ "bundleA": "/var/folders/f_/f2qfy7gj5mg3w6nh3csypddr0000gn/T//p404-base.mjs",
+ "bundleB": "/var/folders/f_/f2qfy7gj5mg3w6nh3csypddr0000gn/T//p404-head.mjs",
+ "jobs": 156,
+ "identical": 108,
+ "diffs": [
+  "1411|dot|cmapx",
+  "1411|dot|dot",
+  "1411|dot|json",
+  "1411|dot|plain",
+  "1411|dot|svg",
+  "1411|dot|xdot",
+  "imagepath_test-base|dot|cmapx",
+  "imagepath_test-base|dot|dot",
+  "imagepath_test-base|dot|json",
+  "imagepath_test-base|dot|plain",
+  "imagepath_test-base|dot|svg",
+  "imagepath_test-base|dot|xdot",
+  "share-b545|dot|cmapx",
+  "share-b545|dot|dot",
+  "share-b545|dot|json",
+  "share-b545|dot|plain",
+  "share-b545|dot|svg",
+  "share-b545|dot|xdot"
+ ],
+ "capped": [
+  {
+   "key": "1864|dot|cmapx",
+   "a": "OOM",
+   "b": "OOM"
+  },
+  {
+   "key": "1864|dot|dot",
+   "a": "OOM",
+   "b": "OOM"
+  },
+  {
+   "key": "1864|dot|json",
+   "a": "OOM",
+   "b": "OOM"
+  },
+  {
+   "key": "1864|dot|plain",
+   "a": "OOM",
+   "b": "OOM"
+  },
+  {
+   "key": "1864|dot|svg",
+   "a": "OOM",
+   "b": "OOM"
+  },
+  {
+   "key": "1864|dot|xdot",
+   "a": "OOM",
+   "b": "OOM"
+  },
+  {
+   "key": "2064|dot|cmapx",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2064|dot|dot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2064|dot|json",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2064|dot|plain",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2064|dot|svg",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2064|dot|xdot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2475_1|dot|cmapx",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2475_1|dot|dot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2475_1|dot|json",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2475_1|dot|plain",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2475_1|dot|svg",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2475_1|dot|xdot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2593|dot|cmapx",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2593|dot|dot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2593|dot|json",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2593|dot|plain",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2593|dot|svg",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "2593|dot|xdot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "tree-share-examples-world|dot|cmapx",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "tree-share-examples-world|dot|dot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "tree-share-examples-world|dot|json",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "tree-share-examples-world|dot|plain",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "tree-share-examples-world|dot|svg",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  },
+  {
+   "key": "tree-share-examples-world|dot|xdot",
+   "a": "TIMEOUT",
+   "b": "TIMEOUT"
+  }
+ ]
+}

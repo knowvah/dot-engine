@@ -16,6 +16,7 @@
  * @see lib/dotgen/mincross.c:do_ordering_node, lib/dotgen/fastgr.c:new_virtual_edge
  */
 
+import { AttrMap } from '../../model/attr-map.js';
 import { afterEach, describe, it, expect } from 'vitest';
 import { parse } from '../../parser/index.js';
 import { render } from '../../render/index.js';
@@ -261,7 +262,7 @@ describe('node-default ordering (issue #169)', () => {
 
   it('doOrderingForNodes reads the default the node was created under', () => {
     const { g, t, a, b } = fanOut();
-    t.nodeDefaultsSnapshot = new Map([['ordering', 'out']]);
+    t.nodeDefaultsSnapshot = new AttrMap([['ordering', 'out']]);
 
     doOrderingForNodes(mkCtx(g), g);
 

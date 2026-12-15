@@ -1,0 +1,8 @@
+graph 1 4.2127 1.9556
+node x 0.59722 1.4833 0.75 0.5 y solid ellipse black lightgrey
+node <nn> 1.5972 1.4833 0.75 0.5 nn solid ellipse black lightgrey
+node <cc> 2.5972 1.4833 0.75 0.5 cc solid ellipse black lightgrey
+node <aa> 3.5972 1.4833 0.75 0.5 aa solid ellipse black lightgrey
+node <bb> 3.5972 0.25 0.75 0.5 bb solid ellipse black lightgrey
+edge <aa> <bb> 4 3.5972 1.2313 3.5972 1.0689 3.5972 0.84989 3.5972 0.66136 "aa to bb" 3.905 0.86667 solid black
+stop

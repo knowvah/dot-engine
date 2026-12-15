@@ -244,7 +244,7 @@ describe('HTML label preservation', () => {
   it('preserves HTML label content and marks it as HTML', () => {
     const src = 'graph { a [label=<<B>hello</B>>] }';
     const g = parse(src);
-    const label = g.nodes.get('a')?.attrs.get('label');
+    const label = g.nodes.get('a')?.attrs.getRaw('label');
     expect(label).toBeDefined();
     expect(isHtmlValue(label!)).toBe(true);
     expect(htmlValueContent(label!)).toBe('<B>hello</B>');

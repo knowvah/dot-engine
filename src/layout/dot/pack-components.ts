@@ -20,6 +20,7 @@
  * @see lib/dotgen/dotinit.c:copyClusterInfo
  */
 
+import { AttrMap } from '../../model/attr-map.js';
 import { InternalError } from '../../errors.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
@@ -31,7 +32,7 @@ import {
 import { polyGraphs } from '../pack/poly-place.js';
 import { arrayRects } from '../pack/array-pack.js';
 import { scanfUnsigned } from '../../common/scan-unsigned.js';
-import { agsubg } from '../../model/cgraph-ops.js';
+import { agsubg, agNameOf } from '../../model/cgraph-ops.js';
 import { nodesInSeq } from './decomp.js';
 import { dotGraphInit } from './init.js';
 import { dotPhaseInit, dotPhasePostNoFinish } from './index.js';
@@ -108,7 +109,7 @@ function projectOne(sub: Graph, target: Graph, comp: Graph, origOf: Map<Graph, G
     if (target.nodes.get(n.name) !== n) continue;
     if (proj === null) {
       proj = agsubg(target, sub.name, true)!;
-      proj.attrs = new Map(sub.attrs); // C: agcopyattr(subg, proj)
+      proj.attrs = new AttrMap(sub.attrs); // C: agcopyattr(subg, proj)
       // agcopyattr sets every value through agxset, so each key is a local
       // symbol of the projection: none stays one agsubg seeded.
       proj.seededAttrs = undefined;
@@ -269,7 +270,7 @@ export function dotLayoutComponent(sg: Graph, root: Graph): number {
  */
 function mapClust(clone: Graph, origOf: Map<Graph, Graph>): Graph {
   const orig = origOf.get(clone);
-  if (orig === undefined) throw new InternalError(`mapClust: no original for cluster ${clone.name}`);
+  if (orig === undefined) throw new InternalError(`mapClust: no original for cluster ${agNameOf(clone)}`);
   return orig;
 }
 

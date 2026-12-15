@@ -12,6 +12,7 @@
  * @see lib/neatogen/stuff.c:jitter_d, jitter3d
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { ownAttrs } from '../../model/lazy-attrs.js';
@@ -166,7 +167,7 @@ export function userPos(n: Node, ndim: number = DFLT_DIM, nG: number = n.root.no
   const m3 = ndim >= 3 ? scanPos(p, 3) : null;
   const m = m3 ?? scanPos(p, 2);
   if (m === null) {
-    agerrorf(`node ${n.name}, position ${p}, expected two doubles`);
+    agerrorf(`node ${agNameOf(n)}, position ${p}, expected two doubles`);
     return false;
   }
   n.info.posSet = true;

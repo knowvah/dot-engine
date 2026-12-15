@@ -1,0 +1,26 @@
+digraph "root h" {
+	graph [bb="0,0,168,150"];
+	node [label="\N"];
+	subgraph <cluster_a> {
+		graph [bb="98,98,168,150"];
+		x	[height=0.5,
+			label=y,
+			pos="133,124",
+			width=0.75];
+	}
+	<nn>	[height=0.5,
+		pos="55,130",
+		width=0.75];
+	<cc>	[height=0.5,
+		pos="27,18",
+		width=0.75];
+	<aa>	[height=0.5,
+		pos="34.166,69.694",
+		width=0.75];
+	<bb>	[height=0.5,
+		pos="99.627,59.913",
+		width=0.75];
+	<aa> -> <bb>	[label="\T to \H",
+		lp="83.322,74.06",
+		pos="e,72.812,63.92 60.791,65.716 61.039,65.679 61.287,65.642 61.536,65.604"];
+}

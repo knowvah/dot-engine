@@ -23,6 +23,7 @@ import { expandForShape, polygonVertices, starSize } from './poly-sizing.js';
 import { cylinderVertices, starVertices } from './poly-vertices.js';
 import { sizeReclbl } from './record.js';
 import type { FieldT } from './types.js';
+import { AttrMap } from '../model/attr-map.js';
 
 /** A job that keeps graph coordinates, and the polygons / ellipses it drew. */
 function recordingJob(): { job: RenderJob; polygons: Point[][]; ellipses: { c: Point; rx: number }[] } {
@@ -38,10 +39,10 @@ function recordingJob(): { job: RenderJob; polygons: Point[][]; ellipses: { c: P
 
 /** A node drawn `lw + rw` wide whose polygon was sized `sizedWidth` points wide. */
 function drawnNode(sides: number, vertices: Point[], x: number, drawn: number, sizedWidth: number): Node {
-  const graph = { nodeDefaults: new Map(), info: {} } as unknown as Graph;
+  const graph = { nodeDefaults: new AttrMap(), info: {} } as unknown as Graph;
   graph.root = graph;
   return {
-    name: 'n', attrs: new Map(), root: graph,
+    name: 'n', attrs: new AttrMap(), root: graph,
     info: {
       coord: { x, y: 0 }, lw: drawn / 2, rw: drawn / 2, ht: 72, width: sizedWidth / 72, height: 1,
       shape_info: { sides, peripheries: 1, vertices, option: { shape: 0 } },
@@ -138,8 +139,8 @@ describe('shapes.c: fmin / fmax take the operand that is not NaN', () => {
     const leaf = (x: number, y: number): FieldT => ({
       n_flds: 0, lp: { dimen: { x, y } }, LR: false,
     }) as unknown as FieldT;
-    const n = { attrs: new Map(), info: {} } as unknown as Node;
-    const g = { nodeDefaults: new Map(), root: { nodeDefaults: new Map() } } as unknown as Graph;
+    const n = { attrs: new AttrMap(), info: {} } as unknown as Node;
+    const g = { nodeDefaults: new AttrMap(), root: { nodeDefaults: new AttrMap() } } as unknown as Graph;
     const f = { n_flds: 2, LR: true, fld: [leaf(NaN, NaN), leaf(4, 5)] } as unknown as FieldT;
     expect(sizeReclbl(n, g, f).y).toBe(13);
   });

@@ -6,6 +6,7 @@
  * @see lib/cgraph/grammar.y:endedge, newedge, mkport
  * @see lib/cgraph/edge.c:agedge
  */
+import { AttrMap } from '../model/attr-map.js';
 import { describe, expect, it } from 'vitest';
 import { probeHarness } from '../../test/helpers/native-probe.js';
 import { HTML_STRING_MARK } from '../common/html-string.js';
@@ -72,7 +73,7 @@ describe('the key is the name of the edge', () => {
 
   it('is written last by serialize, in place of an attribute named key', () => {
     const g = parse('digraph { a -> b [key=k, color=red] }');
-    g.edges[0]!.attrs = new Map([['key', 'other'], ...g.edges[0]!.attrs]);
+    g.edges[0]!.attrs = new AttrMap([['key', 'other'], ...g.edges[0]!.attrs]);
     expect(serialize(g)).toContain('  a -> b [color=red, key=k];');
   });
 

@@ -1,0 +1,2 @@
+#line 5 "foo.gv"
+digraph { a [width=1x] ] }

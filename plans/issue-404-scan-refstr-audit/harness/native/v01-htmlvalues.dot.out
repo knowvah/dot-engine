@@ -1,0 +1,20 @@
+digraph {
+	graph [bb="0,0,234,36",
+		rankdir=<LR>
+	];
+	node [label="\N"];
+	a	[color=<red>,
+		fillcolor=<yellow>,
+		fontname=<Courier>,
+		height=0.5,
+		pos="72,18",
+		shape=<box>,
+		style=<filled>,
+		width=2];
+	b	[height=0.5,
+		pos="207,18",
+		width=0.75];
+	a -> b	[arrowhead=<dot>,
+		penwidth=<3>,
+		pos="e,179.78,18 144.17,18 152.72,18 161.17,18 168.94,18"];
+}

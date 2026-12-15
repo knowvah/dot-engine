@@ -9,7 +9,7 @@
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
-import { nodeAttr } from '../common/attr-get.js';
+import { nodeAttr, nodeAttrRaw } from '../common/attr-get.js';
 import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
 import { requireObject } from './edge-ops.js';
 
@@ -131,8 +131,8 @@ function nodeKeys(node: Node, graph: Graph): Set<string> {
 
 function* nodeAttributes(node: Node, graph: Graph): Generator<AttributeView> {
   for (const key of nodeKeys(node, graph)) {
-    // Every key comes from a map that nodeAttr reads, so there is always a value.
-    yield attributeView(key, nodeAttr(node, graph, key) as string);
+    // Every key comes from a map that nodeAttrRaw reads, so there is always a value.
+    yield attributeView(key, nodeAttrRaw(node, graph, key) as string);
   }
 }
 

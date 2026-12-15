@@ -4,6 +4,7 @@
 // These are leaf helpers with no dependency on the device render loop;
 // renderOneCluster (in device.ts) drives them.
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Graph } from '../model/graph.js';
 import type { ObjState } from './job.js';
 import type { RendererPlugin } from './context.js';
@@ -146,7 +147,7 @@ function stripedFillSpec(sg: Graph): string {
  */
 function stripedClusterColors(sg: Graph): string[] {
   if (!isStripedCluster(sg)) return [];
-  const { segs, error } = parseSegs(stripedFillSpec(sg), () => `in cluster ${sg.name}`);
+  const { segs, error } = parseSegs(stripedFillSpec(sg), () => `in cluster ${agNameOf(sg)}`);
   if (error === 1 || error === 2) return [];
   return segs.flatMap((seg) => (seg.color !== null && seg.t > 0 ? [seg.color] : []));
 }
@@ -166,7 +167,7 @@ export function renderStripedClusterBox(
   const af = [
     { x: ll.x, y: ll.y }, { x: ur.x, y: ll.y }, { x: ur.x, y: ur.y }, { x: ll.x, y: ur.y },
   ];
-  stripedBox(job, af, stripedFillSpec(sg), false, renderer, () => `in cluster ${sg.name}`);
+  stripedBox(job, af, stripedFillSpec(sg), false, renderer, () => `in cluster ${agNameOf(sg)}`);
   const rawPts = [
     { x: ll.x, y: ll.y }, { x: ll.x, y: ur.y }, { x: ur.x, y: ur.y }, { x: ur.x, y: ll.y },
   ];

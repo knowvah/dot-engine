@@ -16,62 +16,28 @@
  * @see lib/cgraph/scan.l:106-110 (LETTER, DIGIT, NAME, NUMBER), :135, chkNum
  */
 
-/** One chkNum warning: the matched NUMBER text and its line. */
+import { ESCAPE_BASE, encodeBytes, isEscapeCode } from '../common/byte-string.js';
+import { LineModel } from './line-directive.js';
+import { ASCII_DEL, isIgnoredBom, scanAtom } from './scan-chars.js';
+import { scanDirectives } from './scan-token.js';
+
+/** The largest code point one UTF-16 unit holds; above it is a surrogate pair. */
+const UTF16_MAX_UNIT = 0xffff;
+
+/** One chkNum warning: the matched NUMBER text, its line and the input's file. */
 export interface NumberAmbiguity {
+  /** The NUMBER as matched, its trailing character whole: see {@link wholeTrailing}. */
   text: string;
   line: number;
   offset: number;
+  /** `InputFile` at the number: the file the last `#line` named, else null. */
+  file: string | null;
 }
 
-const ASCII_DEL = 0x7f;
-
-/** scan.l LETTER `[A-Za-z_\200-\377]`: any non-ASCII character counts. */
-function isLetter(c: string | undefined): boolean {
-  if (c === undefined) return false;
-  return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c === '_'
-    || c.charCodeAt(0) > ASCII_DEL;
-}
-
-function isDigit(c: string | undefined): boolean {
-  return c !== undefined && c >= '0' && c <= '9';
-}
-
-/** True when a NUMBER starts at i (sign, digits, or a dot before a digit). */
-function startsNumber(s: string, i: number): boolean {
-  const c = s[i];
-  if (isDigit(c)) return true;
-  if (c === '.') return isDigit(s[i + 1]);
-  if (c !== '-') return false;
-  return isDigit(s[i + 1]) || (s[i + 1] === '.' && isDigit(s[i + 2]));
-}
-
-/** End index of the longest NUMBER match starting at i (scan.l:109). */
-function matchNumber(s: string, i: number): number {
-  let j = s[i] === '-' ? i + 1 : i;
-  if (s[j] === '.') {
-    j++;
-    while (isDigit(s[j])) j++;
-  } else {
-    while (isDigit(s[j])) j++;
-    if (s[j] === '.') {
-      j++;
-      while (isDigit(s[j])) j++;
-    }
-  }
-  if (s[j] === '.' || isLetter(s[j])) j++;
-  return j;
-}
-
-/** scan.l twoDots: the first '.' is not the last character. */
-function twoDots(text: string): boolean {
-  const dot = text.indexOf('.');
-  return dot !== -1 && dot !== text.length - 1;
-}
-
-/** scan.l chkNum: the last character is a letter, or a second '.'. */
-function chkNum(text: string): boolean {
-  const c = text[text.length - 1]!;
-  return (!isDigit(c) && c !== '.') || (c === '.' && twoDots(text));
+/** What the message needs to know about its input (lex-diagnostics' LexedText). */
+export interface AmbiguityInput {
+  /** The text was decoded from bytes: the number's trailing character is cut as yytext is. */
+  readonly fromBytes: boolean;
 }
 
 /**
@@ -79,40 +45,69 @@ function chkNum(text: string): boolean {
  * delimited NUMBER, its text (the next index is then yyless'd back by one).
  */
 function lexToken(s: string, i: number): { next: number; bad: string | null } {
-  if (isLetter(s[i])) {
-    let j = i + 1;
-    while (isLetter(s[j]) || isDigit(s[j])) j++;
-    return { next: j, bad: null };
-  }
-  if (s[i] === '-' && (s[i + 1] === '-' || s[i + 1] === '>')) return { next: i + 2, bad: null };
-  if (!startsNumber(s, i)) return { next: i + 1, bad: null };
-  const j = matchNumber(s, i);
-  const text = s.slice(i, j);
-  return chkNum(text) ? { next: j - 1, bad: text } : { next: j, bad: null };
+  if (isIgnoredBom(s, i)) return { next: i + 1, bad: null };
+  const atom = scanAtom(s, i);
+  return atom === null ? { next: i + 1, bad: null } : { next: atom.end, bad: atom.bad };
+}
+
+/**
+ * `text`, matched at `offset` of `s`, with its trailing character whole.
+ * `matchNumber` took one code unit, which for an astral character is the high
+ * half of its pair; the low half that follows it in `s` joins it, so no
+ * message holds a lone surrogate.
+ */
+function wholeTrailing(text: string, s: string, offset: number): string {
+  const end = offset + text.length;
+  return (s.codePointAt(end - 1) ?? 0) > UTF16_MAX_UNIT ? text + s[end]! : text;
 }
 
 /**
  * Every badly delimited NUMBER in `src`, in lexing order. `stripped` is
- * Stripper.strip(src) (same length); tokens are lexed from it, lines are
- * counted in `src` (the stripper blanks newlines inside comments and strings,
- * which scan.l still counts). @see lib/cgraph/scan.l:chkNum
+ * Stripper.strip(src) (same length); tokens are lexed from it, lines and
+ * `#line` directives are read from `src` (the stripper blanks directives and
+ * the newlines inside comments and strings, which scan.l still counts).
+ * @see lib/cgraph/scan.l:chkNum, ppDirective
  */
 export function scanNumberAmbiguities(src: string, stripped: string): NumberAmbiguity[] {
   const out: NumberAmbiguity[] = [];
-  let line = 1;
-  let lineAt = 0;
+  let lines: LineModel | undefined;
   for (let i = 0; i < stripped.length;) {
     const { next, bad } = lexToken(stripped, i);
     if (bad !== null) {
-      for (; lineAt < i; lineAt++) if (src[lineAt] === '\n') line++;
-      out.push({ text: bad, line, offset: i });
+      lines ??= new LineModel(src, scanDirectives(src));
+      const { line, file } = lines.at(i);
+      out.push({ text: wholeTrailing(bad, stripped, i), line, offset: i, file });
     }
     i = next;
   }
   return out;
 }
 
-/** The text agwarningf gets for one chkNum ambiguity; a parsed string is "input". */
-export function numberAmbiguityMessage(a: NumberAmbiguity): string {
-  return `syntax ambiguity - badly delimited number '${a.text}' in line ${a.line} of input splits into two tokens`;
+/**
+ * yytext as scan.l holds it for byte input: the NUMBER rule took one LETTER
+ * byte, so a trailing character of more than one byte is cut to its first
+ * byte, written as that byte's escape (ADR-0005); `encodeBytes` gives C's
+ * bytes. An ASCII character and an escape are one byte already.
+ * @see lib/cgraph/scan.l:135 ({NUMBER}), chkNum (#342)
+ */
+function byteText(text: string): string {
+  // The trailing character is a pair when the unit before the last starts one.
+  const pair = text.length > 1 && (text.codePointAt(text.length - 2) ?? 0) > UTF16_MAX_UNIT;
+  const last = pair ? text.length - 2 : text.length - 1;
+  const c = text.charCodeAt(last);
+  if (c <= ASCII_DEL || isEscapeCode(c)) return text;
+  const lead = encodeBytes(text.slice(last))[0]!;
+  return text.slice(0, last) + String.fromCharCode(ESCAPE_BASE + lead);
+}
+
+/**
+ * The text agwarningf gets for one chkNum ambiguity; a parsed string is
+ * "input" until a `#line` names a file. For byte input the number's trailing
+ * character is cut to its first byte, as `yytext` is; for a string the whole
+ * character stays (#415 asks for a ruling on string input).
+ * @see lib/cgraph/scan.l:chkNum
+ */
+export function numberAmbiguityMessage(a: NumberAmbiguity, input: AmbiguityInput): string {
+  const text = input.fromBytes ? byteText(a.text) : a.text;
+  return `syntax ambiguity - badly delimited number '${text}' in line ${a.line} of ${a.file ?? 'input'} splits into two tokens`;
 }

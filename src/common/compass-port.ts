@@ -13,6 +13,7 @@
  * @see lib/common/shapes.c:poly_port (line 2880)
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Point, Box } from '../model/geom.js';
 import type { Port } from '../model/geom.js';
 import type { Node } from '../model/node.js';
@@ -371,7 +372,7 @@ function htmlPort(n: Node, portname: string, sides: { value: number }): Box | nu
 
 /** @see lib/common/shapes.c:unrecognized */
 export function unrecognized(n: Node, p: string): void {
-  agwarningf(`node ${n.name}, port ${p} unrecognized`);
+  agwarningf(`node ${agNameOf(n)}, port ${p} unrecognized`);
 }
 
 /**
@@ -381,7 +382,7 @@ export function unrecognized(n: Node, p: string): void {
  * @see lib/common/shapes.c:record_port
  */
 export function unrecognizedCompass(n: Node, portname: string, compass: string): void {
-  agwarningf(`node ${n.name}, port ${portname}, unrecognized compass point '${compass}' - ignored`);
+  agwarningf(`node ${agNameOf(n)}, port ${portname}, unrecognized compass point '${compass}' - ignored`);
 }
 
 // ---------------------------------------------------------------------------

@@ -29,7 +29,7 @@ export function writeLayoutBb(g: Graph): void {
     ? [bb.ll.y, bb.ll.x, bb.ur.y, bb.ur.x]
     : [bb.ll.x, bb.ll.y, bb.ur.x, bb.ur.y];
   const written = parts.map((v) => printfFixed(cround(v), 0)).join(' ');
-  layoutBbByGraph.set(g, { written, replaced: g.attrs.get('bb') });
+  layoutBbByGraph.set(g, { written, replaced: g.attrs.getRaw('bb') });
   agxsetGraph(g, 'bb', written);
 }
 

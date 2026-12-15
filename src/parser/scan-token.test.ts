@@ -13,21 +13,21 @@ describe('scanAtError', () => {
   it('returns the whole token that ends after the offset', () => {
     const src = 'digraph { abc123 -> }';
     expect(scanAtError(src, src.indexOf('abc123') + 2)).toEqual({
-      state: 'INITIAL', text: 'abc123', line: 1, buffer: '',
+      state: 'INITIAL', text: 'abc123', line: 1, file: null, buffer: '',
     });
   });
 
   it('returns a closing quote as the text after a quoted string', () => {
     const src = 'digraph { a = "x y" = }';
     expect(scanAtError(src, src.indexOf('"x'))).toEqual({
-      state: 'INITIAL', text: '"', line: 1, buffer: '',
+      state: 'INITIAL', text: '"', line: 1, file: null, buffer: '',
     });
   });
 
   it('returns a closing angle bracket as the text after an HTML string', () => {
     const src = 'digraph { a = <b<i>> = }';
     expect(scanAtError(src, src.indexOf('<b'))).toEqual({
-      state: 'INITIAL', text: '>', line: 1, buffer: '',
+      state: 'INITIAL', text: '>', line: 1, file: null, buffer: '',
     });
   });
 
@@ -49,25 +49,25 @@ describe('scanAtError', () => {
 
   it('is at EOF with empty text past the last token', () => {
     expect(scanAtError('digraph {\n\n', 11)).toEqual({
-      state: 'INITIAL', text: '', line: 3, buffer: '',
+      state: 'INITIAL', text: '', line: 3, file: null, buffer: '',
     });
   });
 
   it('holds the processed quoted-string buffer when the string is open', () => {
     expect(scanAtError('a = "p\\"q\\\nr\\\\s\nt', 4)).toEqual({
-      state: 'qstring', text: '', line: 3, buffer: 'p"qr\\\\s\nt',
+      state: 'qstring', text: '', line: 3, file: null, buffer: 'p"qr\\\\s\nt',
     });
   });
 
   it('holds the raw HTML buffer including nested brackets', () => {
     expect(scanAtError('a = <b<i>x', 4)).toEqual({
-      state: 'hstring', text: '', line: 1, buffer: 'b<i>x',
+      state: 'hstring', text: '', line: 1, file: null, buffer: 'b<i>x',
     });
   });
 
   it('is in the comment state for an unterminated comment', () => {
     expect(scanAtError('a /* x\n', 2)).toEqual({
-      state: 'comment', text: '', line: 2, buffer: '',
+      state: 'comment', text: '', line: 2, file: null, buffer: '',
     });
     expect(scanAtError('a /*/ x', 2).state).toBe('comment');
   });

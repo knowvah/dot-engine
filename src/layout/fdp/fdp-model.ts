@@ -16,6 +16,7 @@ import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import type { Box } from '../../model/geom.js';
 import type { FdpAlgData, FdpDndata } from '../../model/nodeInfo.js';
+import { textOf } from '../../common/html-string.js';
 
 /** Layout dimension. @see lib/fdpgen/fdp.h:NDIM */
 export const NDIM = 2;
@@ -225,14 +226,23 @@ export function addEdge(de: Edge, e: Edge): void {
 /**
  * agget(g, name): look up an attribute on g, falling back up the parent
  * chain (derived components resolve attrs copied onto the derived root).
+ * The text of {@link aggetGraphRaw}'s value.
  * @see lib/cgraph/attr.c:agget
  */
 export function aggetGraph(g: Graph, name: string): string | undefined {
-  let cur: Graph | null = g;
-  while (cur !== null) {
-    const v = cur.attrs.get(name);
+  const v = aggetGraphRaw(g, name);
+  return v === undefined ? undefined : textOf(v);
+}
+
+/**
+ * {@link aggetGraph} with the html mark kept: the refstr a copy of the value
+ * (fdp's copyAttr) passes to agxset with its flag.
+ * @see lib/cgraph/attr.c:agget ; lib/fdpgen/layout.c:copyAttr
+ */
+export function aggetGraphRaw(g: Graph, name: string): string | undefined {
+  for (let cur: Graph | null = g; cur !== null; cur = cur.parent) {
+    const v = cur.attrs.getRaw(name);
     if (v !== undefined) return v;
-    cur = cur.parent;
   }
   return undefined;
 }

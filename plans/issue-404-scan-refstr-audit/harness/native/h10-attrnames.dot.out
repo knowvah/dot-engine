@@ -1,0 +1,12 @@
+digraph {
+	graph ["g"=x,
+		bb="0,0,54,36",
+		<h>=y
+	];
+	node [label="\N"];
+	a	["w"=1,
+		height=0.5,
+		pos="27,18",
+		<v>=2,
+		width=0.75];
+}

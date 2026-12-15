@@ -13,6 +13,7 @@
  * @see lib/dotgen/class2.c
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { buildOutEdgeIndex } from '../../model/node.js';
@@ -96,7 +97,7 @@ function applyVirtualWeight(e: Edge): void {
 function virtualWeightOverflow(e: Edge, t: number): RenderError {
   agerrorf('overflow when calculating virtual weight of edge');
   const o = e.info.to_orig ?? e;
-  const name = `${o.tail.name}->${o.head.name}`;
+  const name = `${agNameOf(o.tail)}->${agNameOf(o.head)}`;
   return new RenderError(
     `Edge "${name}" has a weight too large for the layout (weight x ${t} exceeds the 32-bit integer limit); lower its weight attribute.`,
     'RENDER_ERROR',

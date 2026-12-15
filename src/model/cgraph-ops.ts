@@ -14,10 +14,11 @@
  * @see lib/cgraph/subg.c
  */
 
+import { AttrMap } from './attr-map.js';
 import type { Graph } from './graph.js';
 import { Graph as GraphClass } from './graph.js';
 import { Node } from './node.js';
-import { htmlValueContent, isHtmlValue } from '../common/html-string.js';
+import { textOf } from '../common/html-string.js';
 
 /**
  * The C anonymous-name prefix LOCALNAMEPREFIX ('%'); an object with no
@@ -43,8 +44,7 @@ export const PROTO_NODE_DEFAULTS: ReadonlyMap<string, string> = new Map([['label
  * @see lib/cgraph/id.c:agmapnametoid (`str[0] != LOCALNAMEPREFIX`)
  */
 export function isLocalName(name: string): boolean {
-  const text = isHtmlValue(name) ? htmlValueContent(name) : name;
-  return text.startsWith(LOCALNAMEPREFIX);
+  return textOf(name).startsWith(LOCALNAMEPREFIX);
 }
 
 /**
@@ -68,11 +68,13 @@ type NamedObj = Graph | Pick<Node, 'name' | 'root'>;
  * re-serialization must not print the `%` name), so it is restored here.
  * An anonymous subgraph already carries its `%N` name (the parser allocates
  * it), so only the root needs restoring; the dot writer passes either, and
- * the neato message sites pass the root, as C's do.
+ * the neato message sites pass the root, as C's do. An html name is read as its
+ * text: the stored name keeps the mark as the object's identity (C compares
+ * refstrs), and a writer that asks `aghtmlstr` of the name reads `obj.name`.
  * @see lib/cgraph/id.c:agnameof
  */
 export function agNameOf(obj: NamedObj): string {
-  return obj instanceof GraphClass && obj.anonymous ? `${LOCALNAMEPREFIX}${ANONYMOUS_ROOT_ID}` : obj.name;
+  return obj instanceof GraphClass && obj.anonymous ? `${LOCALNAMEPREFIX}${ANONYMOUS_ROOT_ID}` : textOf(obj.name);
 }
 
 /**
@@ -317,6 +319,9 @@ export function hasLocalGraphSym(g: Graph, key: string): boolean {
  * @see lib/cgraph/attr.c:aglocaldictsym, unviewsubgraphsattr
  */
 export function localGraphAttrs(g: Graph): Map<string, string> {
+  // Code review: localGraphAttrs returns a plain Map, so .get yields the
+  // html-marked string. Revisit if a reader calls .get on it for a key that
+  // can hold an html value.
   const local = new Map(g.attrs);
   for (const key of g.seededAttrs ?? []) if (g.pinnedAttrs?.has(key) !== true) local.delete(key);
   return local;
@@ -335,13 +340,13 @@ export function localGraphAttrs(g: Graph): Map<string, string> {
  * defaults).
  * @see lib/cgraph/attr.c:agmakeattrs
  */
-export function effectiveGraphDefaults(scope: Graph): Map<string, string> {
-  const eff = new Map<string, string>();
+export function effectiveGraphDefaults(scope: Graph): AttrMap {
+  const eff = new AttrMap();
   const found = new Set<string>();
   const take = (g: Graph, key: string): void => {
     if (found.has(key)) return;
     found.add(key);
-    const v = g.attrs.get(key);
+    const v = g.attrs.getRaw(key);
     if (v !== undefined) eff.set(key, v);
   };
   for (let g: Graph | null = scope; g !== null; g = g.parent) {

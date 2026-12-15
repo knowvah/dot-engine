@@ -1,0 +1,2 @@
+Warning: syntax ambiguity - badly delimited number '2ğ' in line 1 of <stdin> splits into two tokens
+Error: <stdin>: syntax error in line 1 near ']'

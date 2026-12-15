@@ -6,6 +6,7 @@
  * @see lib/dotgen/rank.c:minmax_edges
  * @see lib/dotgen/rank.c:minmax_edges2
  */
+import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import type { Graph } from '../../model/graph.js';
@@ -44,7 +45,7 @@ export function minmaxEdges(g: Graph): [number, number] {
   // creating a cycle.
   if (g.info.minset && g.info.minset === g.info.maxset) {
     agwarningf(
-      `${g.info.minset.name} is constrained to both the first and last rank, using the first`,
+      `${agNameOf(g.info.minset)} is constrained to both the first and last rank, using the first`,
     );
     g.info.maxset = undefined;
   }

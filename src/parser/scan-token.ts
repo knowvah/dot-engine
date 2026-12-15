@@ -15,6 +15,9 @@
  */
 
 import { decodeBytes, encodeBytes } from '../common/byte-string.js';
+import { countNewlines, ppDirective } from './line-directive.js';
+import type { LineDirective, PlacedDirective } from './line-directive.js';
+import { isIgnoredBom, isScanSpace, scanAtom } from './scan-chars.js';
 
 /** flex start conditions of scan.l (`%x comment qstring hstring`). */
 export type ScanState = 'INITIAL' | 'qstring' | 'hstring' | 'comment';
@@ -26,6 +29,8 @@ export interface ScanAtError {
   text: string;
   /** `yyextra->line_num`. */
   line: number;
+  /** `yyextra->InputFile`: the file the last `#line` named, else null. */
+  file: string | null;
   /** `yyextra->Sbuf`: processed string text pending in qstring/hstring. */
   buffer: string;
 }
@@ -34,75 +39,17 @@ export interface ScanAtError {
 const YY_BUF_SIZE = 16384;
 /** `%.80s` in aagerror's "String starting:" line. */
 const STRING_STARTING_BYTES = 80;
-const ASCII_DEL = 0x7f;
 
 /** One flex match: `end` is the next scan position. */
 type Step =
-  | { kind: 'skip'; end: number; line?: number }
+  | { kind: 'skip'; end: number; directive?: LineDirective }
   | { kind: 'token'; end: number; text: string }
   | { kind: 'open'; state: ScanState; buffer: string };
-
-/** scan.l LETTER `[A-Za-z_\200-\377]`: any non-ASCII character counts. */
-function isLetter(c: string | undefined): boolean {
-  if (c === undefined) return false;
-  return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c === '_'
-    || c.charCodeAt(0) > ASCII_DEL;
-}
-
-function isDigit(c: string | undefined): boolean {
-  return c !== undefined && c >= '0' && c <= '9';
-}
-
-/** True when a NUMBER starts at i (sign, digits, or a dot before a digit). */
-function startsNumber(s: string, i: number): boolean {
-  const c = s[i];
-  if (isDigit(c)) return true;
-  if (c === '.') return isDigit(s[i + 1]);
-  if (c !== '-') return false;
-  return isDigit(s[i + 1]) || (s[i + 1] === '.' && isDigit(s[i + 2]));
-}
-
-/** End index of the longest NUMBER match starting at i (scan.l:109). */
-function matchNumber(s: string, i: number): number {
-  let j = s[i] === '-' ? i + 1 : i;
-  if (s[j] === '.') {
-    j++;
-    while (isDigit(s[j])) j++;
-  } else {
-    while (isDigit(s[j])) j++;
-    if (s[j] === '.') {
-      j++;
-      while (isDigit(s[j])) j++;
-    }
-  }
-  if (s[j] === '.' || isLetter(s[j])) j++;
-  return j;
-}
-
-/** scan.l chkNum: the last character is a letter, or a second '.'. */
-function badlyDelimited(text: string): boolean {
-  const c = text[text.length - 1]!;
-  const dot = text.indexOf('.');
-  return (!isDigit(c) && c !== '.') || (c === '.' && dot !== text.length - 1);
-}
 
 /** End of the line holding i (the position of its '\n', or the length). */
 function lineEnd(s: string, i: number): number {
   const nl = s.indexOf('\n', i);
   return nl === -1 ? s.length : nl;
-}
-
-/**
- * scan.l ppDirective on `#.*`: `#line N "file"` / `# N` resets line_num to
- * N-1 (the line's own '\n' then counts), ignoring N <= 0.
- * @see lib/cgraph/scan.l:ppDirective
- */
-function directiveLine(text: string): number | undefined {
-  const rest = text.slice(1).replace(/^line/, '');
-  const m = /^\s*([+-]?\d+)/.exec(rest);
-  if (m === null) return undefined;
-  const lineno = Number.parseInt(m[1]!, 10);
-  return lineno <= 0 ? undefined : lineno - 1;
 }
 
 /** `<qstring>` rules: `\"` adds `"`, an escaped newline vanishes. */
@@ -140,32 +87,22 @@ function lexComment(s: string, i: number): Step {
 function lexHash(s: string, i: number): Step {
   const end = lineEnd(s, i);
   const atLineStart = i === 0 || s[i - 1] === '\n';
-  const line = atLineStart ? directiveLine(s.slice(i, end)) : undefined;
-  return line === undefined ? { kind: 'skip', end } : { kind: 'skip', end, line };
+  const directive = atLineStart ? ppDirective(s.slice(i, end)) : undefined;
+  return directive === undefined ? { kind: 'skip', end } : { kind: 'skip', end, directive };
 }
 
 /** Lex NAME / NUMBER / edge operator / single character at i. */
 function lexAtom(s: string, i: number): Step {
-  if (isLetter(s[i])) {
-    let j = i + 1;
-    while (isLetter(s[j]) || isDigit(s[j])) j++;
-    const text = s.slice(i, j);
-    // "\xEF\xBB\xBF" (a BOM) is ignored, not a NAME.
-    return text === '﻿' ? { kind: 'skip', end: j } : { kind: 'token', end: j, text };
-  }
-  if (s[i] === '-' && (s[i + 1] === '-' || s[i + 1] === '>')) {
-    return { kind: 'token', end: i + 2, text: s.slice(i, i + 2) };
-  }
-  if (!startsNumber(s, i)) return { kind: 'token', end: i + 1, text: s[i]! };
-  const j = matchNumber(s, i);
-  const end = badlyDelimited(s.slice(i, j)) ? j - 1 : j; // yyless(leng-1)
-  return { kind: 'token', end, text: s.slice(i, end) };
+  const atom = scanAtom(s, i);
+  if (atom === null) return { kind: 'token', end: i + 1, text: s[i]! };
+  return { kind: 'token', end: atom.end, text: s.slice(i, atom.end) };
 }
 
 /** Whitespace, comments and `#` lines at i; undefined for any other start. */
 function lexTrivia(s: string, i: number): Step | undefined {
   const c = s[i]!;
-  if (c === '\n' || c === ' ' || c === '\t' || c === '\r') return { kind: 'skip', end: i + 1 };
+  if (isScanSpace(c)) return { kind: 'skip', end: i + 1 };
+  if (isIgnoredBom(s, i)) return { kind: 'skip', end: i + 1 };
   if (c === '#') return lexHash(s, i);
   if (c !== '/') return undefined;
   if (s[i + 1] === '*') return lexComment(s, i);
@@ -180,13 +117,6 @@ function lexStep(s: string, i: number): Step {
   if (s[i] === '"') return lexQuoted(s, i);
   if (s[i] === '<') return lexHtml(s, i);
   return lexAtom(s, i);
-}
-
-/** Number of '\n' in s[from, to). */
-function countNewlines(s: string, from: number, to: number): number {
-  let n = 0;
-  for (let i = s.indexOf('\n', from); i !== -1 && i < to; i = s.indexOf('\n', i + 1)) n++;
-  return n;
 }
 
 const HEADER_KEYWORDS = ['strict', 'graph', 'digraph'];
@@ -236,23 +166,45 @@ function reachesOffset(
  */
 export function scanAtError(src: string, offset: number): ScanAtError {
   let line = 1;
+  let file: string | null = null;
   let i = 0;
   const seen: string[] = [];
   while (i < src.length) {
     const step = lexStep(src, i);
     if (step.kind === 'open') {
       line += countNewlines(src, i, src.length);
-      return { state: step.state, text: '', line, buffer: step.buffer };
+      return { state: step.state, text: '', line, file, buffer: step.buffer };
     }
-    if (step.kind === 'skip' && step.line !== undefined) line = step.line;
+    if (step.kind === 'skip' && step.directive !== undefined) {
+      line = step.directive.line;
+      file = step.directive.file ?? file;
+    }
     line += countNewlines(src, i, step.end);
     if (step.kind === 'token' && reachesOffset(src, step, offset, seen)) {
-      return { state: 'INITIAL', text: step.text, line, buffer: '' };
+      return { state: 'INITIAL', text: step.text, line, file, buffer: '' };
     }
     if (step.kind === 'token') seen.push(step.text);
     i = step.end;
   }
-  return { state: 'INITIAL', text: '', line, buffer: '' };
+  return { state: 'INITIAL', text: '', line, file, buffer: '' };
+}
+
+/**
+ * Every `#line` directive the scanner obeys in `src`, in order, lexed with
+ * the same rules as {@link scanAtError} (a `#` inside a string or a comment,
+ * or not at the start of a line, is none). An unterminated string or comment
+ * runs to the end.
+ * @see lib/cgraph/scan.l:122, ppDirective
+ */
+export function scanDirectives(src: string): PlacedDirective[] {
+  const out: PlacedDirective[] = [];
+  for (let i = 0; i < src.length;) {
+    const step = lexStep(src, i);
+    if (step.kind === 'open') break;
+    if (step.kind === 'skip' && step.directive !== undefined) out.push({ at: i, ...step.directive });
+    i = step.end;
+  }
+  return out;
 }
 
 /** `%.80s`: the first 80 bytes (UTF-8) of the string buffer. */
@@ -285,10 +237,13 @@ function stateNote(at: ScanAtError): string {
 
 /**
  * The line `aagerror` hands to agerrorf for a syntax error at `offset`,
- * without the trailing newline and without the `<file>: ` prefix. @see lib/cgraph/scan.l:aagerror
+ * without the trailing newline. The `<file>: ` prefix is there when a `#line`
+ * directive named a file; parsed text has no file name of its own (agmemread).
+ * @see lib/cgraph/scan.l:aagerror
  */
 export function syntaxErrorMessage(src: string, offset: number): string {
   const at = scanAtError(src, offset);
-  const where = `syntax error in line ${at.line}`;
+  const prefix = at.file === null ? '' : `${at.file}: `;
+  const where = `${prefix}syntax error in line ${at.line}`;
   return at.text === '' ? where + stateNote(at) : `${where} near '${at.text}'`;
 }

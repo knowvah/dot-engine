@@ -9,6 +9,7 @@
 
 import { agerrPartial, agwarningf } from '../common/agerr.js';
 import { numberAmbiguityMessage, scanNumberAmbiguities } from './number-scan.js';
+import { isIgnoredBom, isScanSpace } from './scan-chars.js';
 
 /** What one lexer run over a text left to report. */
 export interface LexedText {
@@ -17,14 +18,26 @@ export interface LexedText {
   readonly stripped: string;
   /** The offset just past each attribute statement with a macro name, ascending. */
   readonly macroEnds: ReadonlySet<number>;
+  /** The text was decoded from bytes (`parse(Uint8Array)`): messages cut as yytext is. */
+  readonly fromBytes: boolean;
 }
 
 const MACROS_NOT_IMPLEMENTED = 'attribute macros not implemented';
 
-/** The offset of the first token at or after `from`, or the length of the text. */
+/** scan.l's `\n` and `[ \t\r]` rules, and an ignored BOM, at i. */
+function isSkipped(s: string, i: number): boolean {
+  return isScanSpace(s[i]) || isIgnoredBom(s, i);
+}
+
+/**
+ * The offset of the first token at or after `from`, or the length of the text.
+ * Only what scan.l skips is skipped (`stripped` has blanked comments already):
+ * U+00A0 or another Unicode space is a LETTER there, the start of a NAME.
+ */
 function nextToken(stripped: string, from: number): number {
-  const rest = stripped.slice(from).search(/\S/);
-  return rest === -1 ? stripped.length : from + rest;
+  let i = from;
+  while (i < stripped.length && isSkipped(stripped, i)) i++;
+  return i;
 }
 
 /**
@@ -38,12 +51,13 @@ function nextToken(stripped: string, from: number): number {
  *
  * @see lib/cgraph/grammar.y:nomacros ; lib/cgraph/scan.l:chkNum
  */
-export function warnLexed({ src, stripped, macroEnds }: LexedText, upTo: number): void {
+export function warnLexed(lexed: LexedText, upTo: number): void {
+  const { src, stripped, macroEnds } = lexed;
   const numbers = scanNumberAmbiguities(src, stripped).filter((a) => a.offset <= upTo);
   let done = 0;
   const warnNumbers = (last: number): void => {
     for (; done < numbers.length && numbers[done]!.offset <= last; done++) {
-      agwarningf(numberAmbiguityMessage(numbers[done]!));
+      agwarningf(numberAmbiguityMessage(numbers[done]!, lexed));
     }
   };
   for (const end of macroEnds) {

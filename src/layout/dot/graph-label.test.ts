@@ -7,6 +7,7 @@
  * @see lib/common/input.c:850 — make_label(sg, str, aghtmlstr(str), false, ...)
  */
 
+import { AttrMap } from '../../model/attr-map.js';
 import { describe, it, expect } from 'vitest';
 import type { TextMeasurer } from '../../common/textmeasure.js';
 import type { TextlabelT } from '../../common/types.js';
@@ -116,7 +117,7 @@ function makeCluster(root: Graph, attrs: Record<string, string> = {}): Graph {
   const sg = new Graph('cluster_0', 'directed');
   sg.parent = root;
   sg.root = root;
-  const snap = new Map<string, string>();
+  const snap = new AttrMap();
   for (let g: Graph | null = root; g !== null; g = g.parent) {
     for (const [k, v] of g.attrs) if (!snap.has(k)) snap.set(k, v);
   }

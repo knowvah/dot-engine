@@ -1,0 +1,13 @@
+digraph "g" {
+	graph [bb="0,0,54,60.8",
+		label="\G",
+		lheight=0.23,
+		lp="27,12.4",
+		lwidth=0.10
+	];
+	node [label="\N"];
+	a	[height=0.5,
+		label="\G \N",
+		pos="27,42.8",
+		width=0.75];
+}

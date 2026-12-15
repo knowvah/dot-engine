@@ -1,0 +1,1 @@
+digraph { a [label=<x> URL=<u> tooltip=<t>]; <%1> -> b }

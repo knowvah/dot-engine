@@ -15,6 +15,7 @@
  * @see lib/neatogen/poly.h
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import { fma } from '../../common/fma.js';
 import { libmHypot } from '../../common/libm-hypot.js';
 import { fmax, fmin } from '../../common/libm-fminmax.js';
@@ -154,7 +155,7 @@ function shapeOf(n: Node): ShapeKind {
 function polygonOf(n: Node): PolygonT & { vertices: Point[] } {
   const poly = n.info.shape_info as PolygonT;
   if (poly.vertices === null) {
-    throw new Error(`poly: node ${n.name} has no polygon vertices`);
+    throw new Error(`poly: node ${agNameOf(n)} has no polygon vertices`);
   }
   return poly as PolygonT & { vertices: Point[] };
 }

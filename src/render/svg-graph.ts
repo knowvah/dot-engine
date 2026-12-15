@@ -11,6 +11,7 @@
  * @see plugin/core/gvrender_core_svg.c:svg_begin_page
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Graph } from '../model/graph.js';
 import type { Box, Point } from '../model/geom.js';
 import { POINTS_PER_INCH } from '../model/geom.js';
@@ -160,8 +161,9 @@ export function emitGraphGroupOpen(
  * @see plugin/core/gvrender_core_svg.c:svg_begin_page
  */
 export function emitGraphTitle(g: Graph, job: RenderJob): void {
-  if (g.name.length > 0 && g.name[0] !== '%') {
-    job.write('<title>' + escapeXmlTitle(g.name) + '</title>\n');
+  const name = agNameOf(g);
+  if (name.length > 0 && name[0] !== '%') {
+    job.write('<title>' + escapeXmlTitle(name) + '</title>\n');
   }
 }
 
@@ -374,8 +376,9 @@ export function svgBeginGraph(g: Graph, job: RenderJob): void {
  */
 function emitTitlePagesComment(g: Graph, job: RenderJob): void {
   job.write('<!--');
-  if (g.name.length > 0 && g.name[0] !== '%') {
-    job.write(' Title: ' + escapeXmlTitle(g.name));
+  const name = agNameOf(g);
+  if (name.length > 0 && name[0] !== '%') {
+    job.write(' Title: ' + escapeXmlTitle(name));
   }
   job.write(' Pages: 1 -->\n');
 }

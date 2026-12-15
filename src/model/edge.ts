@@ -8,6 +8,7 @@
  */
 
 import type { Node } from './node.js';
+import { AttrMap } from './attr-map.js';
 import { EMPTY_ATTRS } from './lazy-attrs.js';
 import { type EdgeInfo, AUX_EDGE_PORT, makeEdgeInfo, makePort } from './edgeInfo.js';
 
@@ -85,7 +86,7 @@ export class Edge {
    * String attributes (agget/agset equivalents).
    * @see lib/cgraph/cgraph.h:Agattr_s
    */
-  attrs: Map<string, string>;
+  attrs: AttrMap;
 
   /**
    * Layout-engine info; replaces ED_* macros via agbindrec (AD-1).
@@ -104,7 +105,7 @@ export class Edge {
     this.tail = tail;
     this.head = head;
     this.name = name;
-    this.attrs = lazyAttrs ? EMPTY_ATTRS : new Map();
+    this.attrs = lazyAttrs ? EMPTY_ATTRS : new AttrMap();
     this.info = auxPorts
       ? makeEdgeInfo(AUX_EDGE_PORT, AUX_EDGE_PORT)
       : makeEdgeInfo(makePort(), makePort());

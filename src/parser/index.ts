@@ -18,8 +18,7 @@ import { buildFromAst } from './builder.js';
 import { syntaxErrorMessage } from './scan-token.js';
 import type { ParsedGraph } from './ast.js';
 import { EDGE_KEY } from './graph-attr-syms.js';
-import type { LexedText } from './lex-diagnostics.js';
-import { warnLexed } from './lex-diagnostics.js';
+import { warnLexed, type LexedText } from './lex-diagnostics.js';
 import type { GvErrorCode, GvExpectation } from '../errors.js';
 import { DotEngineError, friendlyMessageFor, invalidArgType } from '../errors.js';
 import { agerrorf, flushPending } from '../common/agerr.js';
@@ -260,7 +259,7 @@ const PARSE_SOURCE_TYPES = 'string or Uint8Array';
  */
 export function parse(src: string | Uint8Array): Graph {
   if (typeof src === 'string') return parseDecoded(toWellFormed(src));
-  if (src instanceof Uint8Array) return parseDecoded(decodeBytes(src));
+  if (src instanceof Uint8Array) return parseDecoded(decodeBytes(src), 'bytes');
   // Runtime guard for JS callers (the TS signature already forbids this):
   // any other argument must not surface as an opaque internal TypeError.
   throw invalidArgType('dotSource', PARSE_SOURCE_TYPES, src);
@@ -316,13 +315,13 @@ function reportSyntaxError(lexed: LexedText, offset: number): void {
  * name goes into `macroEnds`.
  * @see lib/cgraph/grammar.y:graph_error, aagparse
  */
-function parseToAst(src: string, macroEnds: Set<number>): ParsedGraph {
+function parseToAst(src: string, macroEnds: Set<number>, fromBytes: boolean): ParsedGraph {
   try {
     return guardNesting(() => peggyParse(src, { macroEnds }));
   } catch (err: unknown) {
     if (!isPeggyError(err)) throw err;
     const start = err.location.start;
-    reportSyntaxError({ src, stripped: Stripper.strip(src), macroEnds }, start.offset);
+    reportSyntaxError({ src, stripped: Stripper.strip(src), macroEnds, fromBytes }, start.offset);
     const code: GvErrorCode = err.found === null ? 'SYNTAX_UNEXPECTED_EOF' : 'SYNTAX_ERROR';
     throw new ParseError(
       err instanceof Error ? err.message : String(err),
@@ -346,26 +345,34 @@ function checkEdgeOperators(lexed: LexedText, graphText: string, directed: boole
 }
 
 /**
+ * Where `parseDecoded`'s text came from: a string (`parse(string)` made it
+ * well-formed), `decodeBytes` output, whose messages cut a character as C's
+ * byte scanner does, or text the port wrote ({@link parseRendered}).
+ */
+export type InputOrigin = 'string' | 'bytes' | 'rendered';
+
+/**
  * `parse` for text the port already holds: `src` is used as it is, so an
  * escaped input byte survives. The public `parse` decodes or normalizes first.
- * `rendered` marks text the port wrote: see {@link parseRendered}.
+ * `origin` says where the text came from ({@link InputOrigin}).
  * Every error is thrown, so no graph is returned, as `graph_error` closes it.
  * @see lib/cgraph/grammar.y:graph_error, aagparse
  */
-export function parseDecoded(src: string, rendered = false): Graph {
+export function parseDecoded(src: string, origin: InputOrigin = 'string'): Graph {
+  const fromBytes = origin === 'bytes';
   const macroEnds = new Set<number>();
   try {
-    const ast = parseToAst(src, macroEnds);
+    const ast = parseToAst(src, macroEnds, fromBytes);
     // Only the graph's own text was lexed; what follows its closing brace is
     // never read (grammar.y:endgraph -> scan.l:aglexeof).
     const graphText = src.slice(0, ast.end);
-    const lexed = { src, stripped: Stripper.strip(graphText), macroEnds };
+    const lexed = { src, stripped: Stripper.strip(graphText), macroEnds, fromBytes };
     checkEdgeOperators(lexed, graphText, ast.directed);
     warnLexed(lexed, graphText.length);
     // Code review: the layout warning is raised after the whole parse, so a later syntax error
     // suppresses it and it follows the number warnings; C prints in source order. Revisit if
     // stderr order becomes part of the oracle comparison.
-    return guardNesting(() => buildFromAst(ast, rendered));
+    return guardNesting(() => buildFromAst(ast, origin === 'rendered'));
   } finally {
     // Code review: flushPending() ends the nomacros line with a newline at the end of every
     // parse, whereas C leaves it open so a message of the layout or the render joins it. Without
@@ -387,7 +394,7 @@ export function parseDecoded(src: string, rendered = false): Graph {
  * syntax error, or a number that runs into a name.
  */
 export function parseRendered(src: string): Graph {
-  return parseDecoded(src, true);
+  return parseDecoded(src, 'rendered');
 }
 
 // ── Serializer ────────────────────────────────────────────────────────────────
@@ -407,20 +414,22 @@ export function quoteId(id: string): string {
   return '"' + id.replace(/[\\]/g, '\\\\').replace(/["]/g, '\\"') + '"';
 }
 
+/** A name or value as DOT text: an html string as `<...>`, any other quoted as needed. */
+export function dotId(s: string): string {
+  return isHtmlValue(s) ? `<${htmlValueContent(s)}>` : quoteId(s);
+}
+
 export function attrMapStr(attrs: Map<string, string>): string {
   const parts: string[] = [];
-  for (const [k, v] of attrs) {
-    const val = isHtmlValue(v) ? `<${htmlValueContent(v)}>` : quoteId(v);
-    parts.push(`${quoteId(k)}=${val}`);
-  }
+  for (const [k, v] of attrs) parts.push(`${quoteId(k)}=${dotId(v)}`);
   return parts.join(', ');
 }
 
 export function serializeHeader(g: Graph): string[] {
-  const nameStr = g.name ? ` ${quoteId(g.name)}` : '';
+  const nameStr = g.name ? ` ${dotId(g.name)}` : '';
   const keyword = g.parent !== null ? 'subgraph' : dotKeyword(g.kind);
   const lines = [`${keyword}${nameStr} {`];
-  for (const [k, v] of g.attrs) lines.push(`  ${quoteId(k)}=${quoteId(v)};`);
+  for (const [k, v] of g.attrs) lines.push(`  ${quoteId(k)}=${dotId(v)};`);
   if (g.nodeDefaults.size > 0) lines.push(`  node [${attrMapStr(g.nodeDefaults)}];`);
   if (g.edgeDefaults.size > 0) lines.push(`  edge [${attrMapStr(g.edgeDefaults)}];`);
   return lines;
@@ -442,7 +451,7 @@ export function serializeNodes(g: Graph): string[] {
   const lines: string[] = [];
   for (const [, node] of g.nodes) {
     if (nodeInChildSubgraph(g, node.name)) continue;
-    const q = quoteId(node.name);
+    const q = dotId(node.name);
     if (node.attrs.size > 0) lines.push(`  ${q} [${attrMapStr(node.attrs)}];`);
     else lines.push(`  ${q};`);
   }
@@ -470,7 +479,7 @@ export function serializeEdges(g: Graph): string[] {
     if (edgeInChildSubgraph(g, edge)) continue;
     const attrs = serializedEdgeAttrs(edge);
     const attr = attrs.size > 0 ? ` [${attrMapStr(attrs)}]` : '';
-    lines.push(`  ${quoteId(edge.tail.name)} ${op} ${quoteId(edge.head.name)}${attr};`);
+    lines.push(`  ${dotId(edge.tail.name)} ${op} ${dotId(edge.head.name)}${attr};`);
   }
   return lines;
 }

@@ -305,7 +305,7 @@ export abstract class DotWriterBase {
    * @see lib/cgraph/write.c:write_port
    */
   private portSuffix(e: Edge, key: typeof TAILPORT | typeof HEADPORT): string {
-    const val = e.attrs.get(key);
+    const val = e.attrs.getRaw(key);
     if (val === undefined || textOf(val) === '') return '';
     if (isHtmlValue(val)) return ':' + agstrcanon(val);
     const i = val.indexOf(':');

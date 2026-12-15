@@ -1,0 +1,38 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 128.8 142 128.8 142 0 ",
+		bb="0,0,142,128.8",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	subgraph <cluster_h> {
+		graph [_draw_="c 7 -#000000 p 4 8 8 8 84.8 78 84.8 78 8 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 t 1 T 40.67 69.2 -1 4.66 1 -t ",
+			bb="8,8,78,84.8",
+			label=<<b>t</b>>,
+			lheight=0.23,
+			lp="43,72.4",
+			lwidth=0.06
+		];
+		x	[_draw_="c 7 -#000000 e 43 34 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 43 29.8 0 7 1 -x ",
+			height=0.5,
+			pos="43,34",
+			width=0.75];
+	}
+	subgraph "cluster_q" {
+		y	[_draw_="c 7 -#000000 e 115 110.8 27 18 ",
+			_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 115 106.6 0 7 1 -y ",
+			height=0.5,
+			pos="115,110.8",
+			width=0.75];
+	}
+	<x2>	[_draw_="c 7 -#000000 e 43 110.8 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 43 106.6 0 14 2 -x2 ",
+		height=0.5,
+		pos="43,110.8",
+		width=0.75];
+	<x2> -> x	[_draw_="c 7 -#000000 B 4 43 92.45 43 83.86 43 73.27 43 63.52 ",
+		_hdraw_="S 5 -solid c 7 -#000000 C 7 -#000000 P 3 46.5 63.77 43 53.77 39.5 63.77 ",
+		lhead=<cluster_h>,
+		pos="e,43,52.255 43,92.451 43,83.86 43,73.265 43,63.523"];
+}

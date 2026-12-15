@@ -21,6 +21,7 @@ import { ShapeKind, type ShapeDesc, type TextlabelT } from '../common/types.js';
 import { lateDouble } from '../common/nodeinit.js';
 import { fmax } from '../common/libm-fminmax.js';
 import { nodeAttr } from '../common/poly-init.js';
+import { nodeAttrRaw } from '../common/attr-get.js';
 import { htmlValueContent, isHtmlValue, textOf } from '../common/html-string.js';
 import { nodesInSeq } from '../layout/dot/decomp.js';
 import type { RendererPlugin } from '../gvc/context.js';
@@ -96,7 +97,7 @@ export function plainNodeFill(n: Node, g: Graph): string {
  * @see lib/common/output.c:write_plain (152-158) */
 function plainNodeLabel(n: Node, g: Graph): string {
   const lbl = n.info.label as TextlabelT | undefined;
-  const attr = nodeAttr(n, g, 'label');
+  const attr = nodeAttrRaw(n, g, 'label');
   if (lbl !== undefined && lbl.html) {
     const a = attr ?? '';
     return '<' + (isHtmlValue(a) ? htmlValueContent(a) : a) + '>';
@@ -117,7 +118,7 @@ function plainNodeLabel(n: Node, g: Graph): string {
   if (shape !== undefined && shape.kind === ShapeKind.SH_RECORD) {
     return agstrcanonText(nodeAttr(n, g, 'label') ?? '\\N');
   }
-  const text = lbl !== undefined ? lbl.text : (n.attrs.get('label') ?? n.name);
+  const text = lbl !== undefined ? lbl.text : (n.attrs.get('label') ?? agNameOf(n));
   return agstrcanonText(text);
 }
 
@@ -150,7 +151,7 @@ export function writePlainNode(n: Node, g: Graph, out: string[]): void {
   const w = printG5(n.info.width);
   const h = printG5(n.info.height);
   const a = plainNodeAttrs(n, g);
-  out.push('node ' + agstrcanonText(n.name) + ' ' + x + ' ' + y + ' ' + w + ' ' + h
+  out.push('node ' + agstrcanon(n.name) + ' ' + x + ' ' + y + ' ' + w + ' ' + h
     + ' ' + a.label + ' ' + a.style + ' ' + a.shape + ' ' + a.color + ' ' + a.fill + '\n');
 }
 
@@ -182,7 +183,7 @@ function writeNodeAndPort(n: Node, portname: string, out: string[]): void {
     const i = name.indexOf(':');
     if (i >= 0) name = name.slice(i + 1);
   }
-  out.push(' ' + agstrcanonText(name));
+  out.push(' ' + agstrcanon(name));
   if (textOf(portname) !== '') out.push(`:${agstrcanon(portname)}`);
 }
 
@@ -205,8 +206,8 @@ export function writePlainEdgeHead(
  * resolved port objects have already split off.
  * @see lib/common/output.c:write_plain (200-208) */
 export function writePlainEdge(e: Edge, extend: boolean, out: string[]): void {
-  const tport = extend ? (e.attrs.get('tailport') ?? '') : '';
-  const hport = extend ? (e.attrs.get('headport') ?? '') : '';
+  const tport = extend ? (e.attrs.getRaw('tailport') ?? '') : '';
+  const hport = extend ? (e.attrs.getRaw('headport') ?? '') : '';
   const pts = collectSplinePts(e);
   if (pts.length > 0) writePlainEdgeHead(e, tport, hport, pts, out);
   // Edge label: canon(text) then position, mirroring `if (ED_label(e)) {
@@ -331,6 +332,8 @@ export function mapOutputCmapx(
 /** Write one IMAP shape line ("%.0f" coordinates); skipped when url is empty.
  * @see plugin/core/gvrender_core_map.c:map_output_shape (FORMAT_IMAP) */
 export function mapOutputImap(shape: MapShape, pts: Point[], url: string, out: string[]): void {
+  // Code review: URLs are emitted without scheme or line-break filtering, as
+  // C does. Revisit if output for untrusted DOT is embedded in a page.
   if (!url) return;
   if (shape === MapShape.Rectangle) {
     out.push('rect ' + url + ' '

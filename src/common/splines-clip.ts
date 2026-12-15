@@ -9,6 +9,7 @@
  * @see lib/common/splines.c:arrow_clip
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Point, Box, Port } from '../model/geom.js';
 import type { Bezier, Spline as Splines } from '../model/geom.js';
 import type { SplineInfo } from './types.js';
@@ -481,7 +482,7 @@ export function clipAndInstall(fe: Edge, hn: Node, ps: Point[], pn: number, info
   if (clipDump) {
     let cur = fe;
     while (cur.info.to_orig != null && cur.info.edge_type !== 0) cur = cur.info.to_orig;
-    clipDump('S5_CLIP', cur.tail.name, cur.head.name, {
+    clipDump('S5_CLIP', agNameOf(cur.tail), agNameOf(cur.head), {
       inputPn: pn,
       bounds: { start: bounds.start, end: bounds.end },
       sflag: newspl.sflag, eflag: newspl.eflag,

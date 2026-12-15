@@ -12,6 +12,7 @@
  * @see lib/common/shapes.c:record_gencode
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Node } from '../model/node.js';
 import type { Graph } from '../model/graph.js';
 import type { Point } from '../model/geom.js';
@@ -19,7 +20,8 @@ import type { RenderJob } from '../gvc/job.js';
 import type { FieldT, TextlabelT } from './types.js';
 import type { TextMeasurer } from './textmeasure.js';
 import { makeRecordLabel, makeAnyLabel } from './make-label.js';
-import { nodeAttr, readFontAttrs } from './poly-init.js';
+import { readFontAttrs } from './poly-init.js';
+import { nodeAttr, nodeAttrRaw } from './attr-get.js';
 import { gvNodesize } from './poly-sizing.js';
 import { applyNodeStyle } from './node-style.js';
 import { transformPoint, renderOneLabel } from '../gvc/device.js';
@@ -423,7 +425,7 @@ export function recordInit(n: Node, g: Graph, measurer: TextMeasurer): void {
  * @see lib/common/labels.c:139 (is_record branch: rv->text = gv_strdup(str))
  */
 export function recordMakeLabel(n: Node, g: Graph, _measurer: TextMeasurer): void {
-  const labelText = nodeAttr(n, g, 'label') ?? n.name;
+  const labelText = nodeAttrRaw(n, g, 'label') ?? agNameOf(n);
   n.info.label = makeRecordLabel(labelText, readFontAttrs(n, g));
 }
 

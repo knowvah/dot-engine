@@ -9,7 +9,8 @@
 // artifact; every production cites its Bison rule or Flex token.
 
 {{
-  import { textOf } from "../common/html-string.js";
+  import { markHtml, textOf } from "../common/html-string.js";
+  import { isIgnoredBom } from "./scan-chars.js";
 }}
 
 // ── Top-level rule ───────────────────────────────────────────────────────────
@@ -45,7 +46,7 @@ OptStrict
   / "" { return false; }
 
 // grammar.y: graphtype : T_graph | T_digraph
-// scan.l: "graph" → T_graph, "digraph" → T_digraph  (case-insensitive per keywords)
+// scan.l: "graph" → T_graph, "digraph" → T_digraph  (case-insensitive: see the keywords)
 GraphType
   = DigraphKw { return true; }
   / GraphKw   { return false; }
@@ -204,7 +205,7 @@ QAtom
 // EVERYTHING else — \\, \n, \l, \r, \t, \N, \X — is kept verbatim;
 // escape interpretation belongs to the consumers (make_simple_label,
 // strdup_and_subst_obj0, interpretCRNL, record parsing).
-// @see lib/cgraph/scan.l (qstring rules, :137-142)
+// @see lib/cgraph/scan.l (qstring rules, :137-142), beginstr, addstr, endstr
 QuotedString
   = '"' chars:QChar* '"'
     { return chars.join(""); }
@@ -217,11 +218,12 @@ QChar
 
 // scan.l: [<] begins hstring state; tracks html_nest for matching '>'
 // Content between outer <> is returned verbatim (including inner <>).
-// HTML strings are prefixed with U+0001 (cgraph's aghtmlstr flag) so a
-// quoted string that happens to start with '<' stays distinguishable.
+// scan.l:endstr_html interns it with agstrdup_html: markHtml prefixes the
+// html mark (U+DFFF, which no input holds), cgraph's aghtmlstr flag.
+// @see lib/cgraph/scan.l:endstr_html ; lib/cgraph/refstr.c:agstrdup_html
 HtmlString
   = "<" content:HtmlContent ">"
-    { return "\u0001" + content; }
+    { return markHtml(content); }
 
 HtmlContent
   = chars:HtmlChar*
@@ -258,8 +260,10 @@ NumericLiteral
     { return Array.isArray(s) ? s.flat(Infinity).filter(x => x !== null && x !== undefined).join("") : String(s); }
 
 // ── Case-insensitive keywords ─────────────────────────────────────────────────
-// scan.l: keywords are matched case-insensitively in the flex rules
-// (flex rules come before NAME rule, so they take priority)
+// scan.l's keyword rules are written in lower case; flex builds the scanner
+// with --case-insensitive (lib/cgraph/CMakeLists.txt), so they match in any
+// case. On a tie with NAME the rule written first, the keyword, wins; a longer
+// NAME (`graphs`) beats it, hence !NameContinue.
 StrictKw   = [Ss][Tt][Rr][Ii][Cc][Tt]    !NameContinue
 GraphKw    = [Gg][Rr][Aa][Pp][Hh]        !NameContinue
 DigraphKw  = [Dd][Ii][Gg][Rr][Aa][Pp][Hh] !NameContinue
@@ -286,7 +290,14 @@ ReservedWord
 // scan.l: "//".*  → ignored C++-style comment
 // scan.l: ^"#".* → ppDirective (preprocessor line directives, ignored here)
 // scan.l: "#".*  → ignored shell-like comment
-_ = ( [ \t\r\n]+ / BlockComment / LineComment / ShellComment )*
+// scan.l: "\xEF\xBB\xBF" → ignored BOM, when NAME's match is no longer: a
+//   LETTER or DIGIT after it makes it the start of a NAME (scan-chars.ts:isIgnoredBom)
+_ = ( [ \t\r\n]+ / BlockComment / LineComment / ShellComment / IgnoredBom )*
+
+// A predicate, not a literal: a failed predicate adds nothing to Peggy's
+// "Expected ..." list, so a parse error's message is the same as without the rule.
+IgnoredBom
+  = &{ return isIgnoredBom(input, offset()); } .
 
 BlockComment
   = "/*" ( !"*/" . )* "*/"

@@ -1,0 +1,6 @@
+graph 1 1 1.5
+node <n> 0.375 1.25 0.75 0.5 <<i>i</i>> solid ellipse black lightgrey
+node n 0.375 0.25 0.75 0.5 n solid ellipse black lightgrey
+edge <n> n 4 0.375 0.99579 0.375 0.84509 0.375 0.65162 0.375 0.50145 solid black
+edge n n 7 0.65132 0.42267 0.829 0.46771 1 0.41016 1 0.25 1 0.089844 0.829 0.032288 0.65132 0.077332 solid black
+stop

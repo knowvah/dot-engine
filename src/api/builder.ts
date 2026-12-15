@@ -18,7 +18,7 @@ import type { Edge } from '../model/edge.js';
 import { agnode, agsubg, agsubnode, agxsetGraph, isLocalName } from '../model/cgraph-ops.js';
 import { addEdge as cgraphAddEdge, requireObject } from './edge-ops.js';
 import { InternalError, invalidArgType } from '../errors.js';
-import { HTML_STRING_MARK } from '../common/html-string.js';
+import { GETATTR_HTML_PREFIX, htmlValueContent, isHtmlValue, markHtml } from '../common/html-string.js';
 import { toWellFormed } from '../common/byte-string.js';
 
 // ── Public interfaces ──────────────────────────────────────────────────────────
@@ -53,8 +53,11 @@ export interface GvNode {
   setHtmlAttr(k: string, v: string): void;
   /**
    * This node's own value for attribute `k`, or undefined if it has none. An
-   * HTML-string value comes back with the internal marker `setHtmlAttr` adds
-   * (U+0001).
+   * HTML-string value comes back as U+0001 followed by its markup. That prefix
+   * is only how `getAttr` reports the flag: the value is not stored with it, so
+   * `setAttr(k, getAttr(k))` sets plain text, the U+0001 included, and only
+   * `setHtmlAttr` makes an HTML string. A plain value that begins with U+0001
+   * reads the same; `readGraph`'s `AttributeView.html` tells them apart.
    */
   getAttr(k: string): string | undefined;
 }
@@ -77,7 +80,8 @@ export interface GvEdge {
   setHtmlAttr(k: string, v: string): void;
   /**
    * This edge's own value for attribute `k`, or undefined if it has none. An
-   * HTML-string value comes back with the internal marker, as `GvNode.getAttr`.
+   * HTML-string value comes back as U+0001 followed by its markup, as
+   * `GvNode.getAttr` explains.
    */
   getAttr(k: string): string | undefined;
 }
@@ -135,8 +139,8 @@ export interface GvGraphBuilder {
    * This (sub)graph's value for graph attribute `k`: its own, or the one it
    * copied from its parent when it was made (a later change to the parent does
    * not reach it). Undefined when it holds neither. An HTML-string value, its
-   * own or copied, comes back with the internal marker `setHtmlAttr` adds
-   * (U+0001, `isHtmlValue` in common/html-string.ts), as `GvNode.getAttr` does.
+   * own or copied, comes back as U+0001 followed by its markup, as
+   * `GvNode.getAttr` explains.
    */
   getAttr(k: string): string | undefined;
   /** The root graph, for `render`, `getLayout`, `getDrawOps` or `readGraph`. */
@@ -149,6 +153,11 @@ export interface GvGraphBuilder {
 // builder methods, so a direct write to Graph.attrs or Node.attrs can plant
 // an escaped input byte. Revisit if graph internals are ever exposed for
 // mutation to untrusted callers, or if the model gains a validated setter.
+
+/** A stored value as `getAttr` reports it: an html one as U+0001 + markup. */
+function reportedValue(stored: string | undefined): string | undefined {
+  return stored !== undefined && isHtmlValue(stored) ? GETATTR_HTML_PREFIX + htmlValueContent(stored) : stored;
+}
 
 /** Internal node handle — wraps Node ref without leaking the class. */
 class NodeHandle implements GvNode {
@@ -169,12 +178,12 @@ class NodeHandle implements GvNode {
 
   setHtmlAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._node.attrs.set(toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
+    this._node.attrs.set(toWellFormed(k), markHtml(toWellFormed(v)));
   }
 
   getAttr(k: string): string | undefined {
     requireString('k', k);
-    return this._node.attrs.get(toWellFormed(k));
+    return reportedValue(this._node.attrs.getRaw(toWellFormed(k)));
   }
 }
 
@@ -201,12 +210,12 @@ class EdgeHandle implements GvEdge {
 
   setHtmlAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    this._edge.attrs.set(toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
+    this._edge.attrs.set(toWellFormed(k), markHtml(toWellFormed(v)));
   }
 
   getAttr(k: string): string | undefined {
     requireString('k', k);
-    return this._edge.attrs.get(toWellFormed(k));
+    return reportedValue(this._edge.attrs.getRaw(toWellFormed(k)));
   }
 }
 
@@ -360,12 +369,12 @@ class GraphBuilder implements GvGraphBuilder {
 
   setHtmlAttr(k: string, v: string): void {
     requireKeyValue(k, v);
-    agxsetGraph(this._context, toWellFormed(k), HTML_STRING_MARK + toWellFormed(v));
+    agxsetGraph(this._context, toWellFormed(k), markHtml(toWellFormed(v)));
   }
 
   getAttr(k: string): string | undefined {
     requireString('k', k);
-    return this._context.attrs.get(toWellFormed(k));
+    return reportedValue(this._context.attrs.getRaw(toWellFormed(k)));
   }
 }
 

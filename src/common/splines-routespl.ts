@@ -23,7 +23,7 @@ import { fma } from './fma.js';
 import { fmax, fmin } from './libm-fminmax.js';
 import { agerrorf, agwarningf } from './agerr.js';
 import { checkPath } from './splines-routespl-check.js';
-import { agNamesOf } from '../model/cgraph-ops.js';
+import { agNamesOf, agNameOf } from '../model/cgraph-ops.js';
 
 export { checkPath };
 
@@ -64,7 +64,7 @@ function realEdgeOf(pp: Path): Edge | null {
 
 /** The real edge's tail and head names, for the stage dump. */
 function dumpEdgeNames(realedge: Edge): [string, string] {
-  return [realedge.tail.name, realedge.head.name];
+  return [agNameOf(realedge.tail), agNameOf(realedge.head)];
 }
 
 /** Invoke the dump callback when installed; payload built lazily. */
@@ -364,7 +364,7 @@ function boxesToPolygon(boxes: Box[], boxn: number, realedge: Edge): Point[] | n
   if (flip) flipBoxesY(boxes, boxn);
   // C: if (agtail(realedge) != aghead(realedge)) { both loops } else { error }
   if (realedge.tail === realedge.head) {
-    agerrorf(`in routesplines, edge is a loop at ${realedge.head.name}`);
+    agerrorf(`in routesplines, edge is a loop at ${agNameOf(realedge.head)}`);
     return null;
   }
   const polypoints = buildPolyPoints(boxes, boxn);
