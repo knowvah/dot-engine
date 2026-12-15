@@ -76,6 +76,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## Rendering into a page: `renderSvgInto`
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -124,6 +125,7 @@ async API loads fonts through the Worker's own font set (`self.fonts`).
 Fonts in a Worker are separate from the page's: register them in the Worker
 with the `FontFace` API (CSS `@font-face` rules don't reach Workers).
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';

@@ -39,7 +39,8 @@ function tryRenderSvg(dotSource: string, engine: EngineName): RenderResult;
 ### `parse` / `ParseError`
 
 ```ts
-function parse(dotSource: string): Graph;
+function parse(dotSource: string | Uint8Array): Graph;
+function encodeBytes(text: string): Uint8Array;
 ```
 
 將 DOT 剖析為記憶體中的圖模型，但**不**進行版面配置。適合在轉譯之前檢視或轉換圖——或將它交給 `@knowvah/dot-engine/api` 的 `getLayout` / `@knowvah/dot-engine/render` 的 `render`。
@@ -53,14 +54,17 @@ abstract class DotEngineError extends Error implements GvError {
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
+  context?: Record<string, string>;
 }
 class RenderError extends DotEngineError {
-  readonly type: 'render' | 'semantic';
+  readonly type: GvErrorType; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE, else 'render'
   readonly code: GvErrorCode; // 'RENDER_ERROR' | 'UNKNOWN_LAYOUT' | 'UNSUPPORTED_FEATURE'
+  readonly friendlyMessage: string;
 }
 class InternalError extends DotEngineError {
   readonly type: 'render';
   readonly code: 'INTERNAL_ERROR';
+  readonly friendlyMessage: string;
 }
 function isGvError(e: unknown): e is GvError;
 ```
@@ -70,8 +74,8 @@ function isGvError(e: unknown): e is GvError;
 ### `setTextMeasurer` / `getTextMeasurer`
 
 ```ts
-function setTextMeasurer(measurer: TextMeasurer | null): void;
-function getTextMeasurer(): TextMeasurer;
+function setTextMeasurer(measurer: TextMeasurer | undefined): void;
+function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
 註冊（或以 `null` 清除）程序全域的文字量測器，版面配置期間會參照它來決定標籤大小。清除後會回到函式庫預設值（瀏覽器：`CanvasTextMeasurer`；無頭／Node：`EstimateTextMeasurer`，除非已接上 LUT 量測器——完整的解析順序，以及與這些函式一併匯出的 `CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` 實作，請見[文字量測](/zh-tw/guide/text-measurement)）。[參考](/reference/)。
@@ -126,14 +130,14 @@ function renderSvgAsync(
   dotSource: string,
   engine: EngineName,
   opts?: AsyncSvgOptions,
-): Promise<{ svg: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncSvgResult>;
 
 function renderSvgInto(
   id: string,
   src: string,
   engine: EngineName,
   opts?: RenderSvgIntoOptions,
-): Promise<{ element: SVGSVGElement; fontIssues: FontIssue[] }>;
+): Promise<RenderSvgIntoResult>;
 
 type FontIssue = { face: string; reason: 'failed' | 'timeout' };
 type AsyncSvgOptions = Omit<AsyncRenderOptions, 'engine'>;
@@ -141,6 +145,7 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
   sanitize?: (svg: string) => string;
   trusted?: boolean;
   document?: Document;
+  domParser?: SvgParserLike;
 }
 ```
 
@@ -151,12 +156,23 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
 ```ts
 class GvcContext {
   constructor(measurer: TextMeasurer, options?: { debug?: DebugOptions });
-  register(plugin: LayoutEngine | RendererPlugin): void;
+  textMeasurer: TextMeasurer;
+  readonly debug: DebugOptions | undefined;
+  imageSizer?: ImageSizer;
+  imageResolver?: ImageResolver;
+  register(plugin: RendererPlugin): void;
+  register(plugin: LayoutEngine): void;
+  bestRenderer(format: string): RendererPlugin;
   layout(g: Graph, engineName: EngineName): void;
   freeLayout(g: Graph, engineName: EngineName): void;
 }
 
-function renderWithContext(ctx: GvcContext, g: Graph, format: string): string;
+function renderWithContext(
+  ctx: GvcContext,
+  g: Graph,
+  format: string,
+  inlineImages?: boolean,
+): string;
 ```
 
 較低階的協調機制，供需要把版面配置與轉譯當成獨立步驟來驅動的呼叫者使用。`renderSvg` 是建立在這之上的便利包裝函式：建構一個內容、註冊引擎／轉譯器、`layout`、`renderWithContext`、`freeLayout`。只有在您需要這種控制時，才直接使用這些——例如註冊引擎的子集、加入自訂的 `LayoutEngine` 或 `RendererPlugin`，或是在不重新執行版面配置的情況下，將同一個已完成版面配置的圖轉譯為多種格式（呼叫 `layout` 一次，接著對每種格式呼叫 `renderWithContext`，最後呼叫 `freeLayout`）。[參考](/reference/)。
@@ -194,6 +210,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
+```
+
+```ts
+function readGraph(g: Graph): GraphReader;
 ```
 
 回傳圖計算出的幾何的純粹、可 JSON 序列化快照——節點位置、邊樣條的控制點、邊標籤、叢集邊界框，以及整體圖邊界——全部以點為單位。
@@ -263,13 +283,11 @@ function renderAsync(
   g:      Graph,
   format: OutputFormat,
   opts?:  AsyncRenderOptions,
-): Promise<{ output: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncRenderResult>;
 
 interface AsyncRenderOptions extends RenderOptions {
-  imageSizer?: (src: string) => Promise<{ w: number; h: number } | null>;
-  imageResolver?: (
-    src: string,
-  ) => Promise<{ bytes: Uint8Array; mime?: string } | Uint8Array | null>;
+  imageSizer?: (src: string) => Promise<AsyncImageSize>;
+  imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
   fontSet?: FontSetLike;  // default document.fonts when present
 }

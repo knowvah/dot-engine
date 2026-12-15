@@ -34,6 +34,7 @@ export type GvErrorCode =
 
 /** Structured error contract shared by every error source. */
 export interface GvError {
+  /** Where the error originated: `syntax` (parse), `semantic`, or `render`. */
   type: GvErrorType;
   /** Stable i18n key. */
   code: GvErrorCode;
@@ -41,8 +42,12 @@ export interface GvError {
   message: string;
   /** Approachable, non-localized English (delivery). */
   friendlyMessage: string;
-  /** Real error position; the highest-value field. */
-  location?: { line: number; column: number; offset?: number };
+  /** Real error position; the highest-value field. Absent when not known. */
+  location?: {
+    /** 1-based line. */ line: number;
+    /** 1-based column, in UTF-16 code units. */ column: number;
+    /** 0-based offset into the decoded source, in UTF-16 code units, when known. */ offset?: number;
+  };
   /** Peggy's discriminated union, passed through unmapped; SYNTAX_* only. */
   expected?: GvExpectation[];
   /** Named values the message refers to (e.g. `{ node }`); string-valued. */
@@ -105,6 +110,7 @@ export interface DotEngineErrorOptions extends ErrorOptions {
  * sets a hard-coded `name`.
  */
 export abstract class DotEngineError extends Error implements GvError {
+  /** Where the error originated; each subclass fixes it. */
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
@@ -117,7 +123,10 @@ export abstract class DotEngineError extends Error implements GvError {
   }
 }
 
-/** A dot-engine bug: failed assertion, broken invariant or foreign throw. */
+/**
+ * A dot-engine bug: failed assertion, broken invariant or foreign throw.
+ * @property type - Always `'render'`.
+ */
 export class InternalError extends DotEngineError {
   readonly type = 'render';
   readonly code = 'INTERNAL_ERROR';
@@ -132,6 +141,7 @@ export class InternalError extends DotEngineError {
 /**
  * Error thrown for known layout/render-stage failures. `type` is `semantic`
  * for `UNKNOWN_LAYOUT` / `UNSUPPORTED_FEATURE`, otherwise `render`.
+ * @property type - `'semantic'` for `UNKNOWN_LAYOUT` / `UNSUPPORTED_FEATURE`, else `'render'`.
  */
 export class RenderError extends DotEngineError {
   readonly type: GvErrorType;

@@ -96,13 +96,13 @@ a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ## `parse` ile karşılaştırma
 
 ```ts
+import { createGraph, parse, render } from '@knowvah/dot-engine';
+
 // DOT string — convenient for static graphs
-import { parse, render } from '@knowvah/dot-engine';
 const g = parse('digraph { a -> b }');
 const svg = render(g, 'svg');
 
 // Builder — convenient when graph structure comes from code
-import { createGraph, render } from '@knowvah/dot-engine';
 const b = createGraph();
 b.addEdge('a', 'b');
 const svg2 = render(b.graph, 'svg');

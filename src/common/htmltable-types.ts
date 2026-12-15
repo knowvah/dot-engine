@@ -89,7 +89,10 @@ export interface HtmlImage {
  * @see lib/common/htmltable.c:size_html_img (line 1080)
  * @see lib/gvc/gvusershape.c:gvusershape_size
  */
-export type ImageSizer = (src: string) => { w: number; h: number } | null;
+export type ImageSizer = (src: string) => {
+  /** Intrinsic width, in pixels. */ w: number;
+  /** Intrinsic height, in pixels. */ h: number;
+} | null;
 
 /**
  * A single run of styled text within a line.

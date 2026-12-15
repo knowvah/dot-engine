@@ -37,6 +37,7 @@ export interface RenderSvgIntoOptions extends AsyncSvgOptions {
 export interface RenderSvgIntoResult {
   /** The inserted (imported) root `<svg>` element. */
   element: SVGSVGElement;
+  /** The font faces that failed to load or timed out; empty when all loaded. */
   fontIssues: FontIssue[];
 }
 

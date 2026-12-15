@@ -72,18 +72,31 @@ rather than catch an exception. See [Errors and exceptions](/guide/errors).
 ### `parse` / `ParseError`
 
 ```ts
-function parse(dotSource: string): Graph;
+function parse(dotSource: string | Uint8Array): Graph;
+function encodeBytes(text: string): Uint8Array;
 ```
 
 Parses DOT into the in-memory graph model **without** laying it out. Useful
-for inspecting or transforming the graph — or handing it to `@knowvah/dot-engine/api`'s
-`getLayout` / `@knowvah/dot-engine/render`'s `render` — before rendering.
+for inspecting the graph with [`readGraph`](#readgraph), transforming it, or
+handing it to `@knowvah/dot-engine/api`'s `getLayout` /
+`@knowvah/dot-engine/render`'s `render` — before rendering.
+
+**Byte input.** Graphviz reads bytes, and a DOT file need not be valid UTF-8
+(an old Latin-1 file, for example). Pass such a file as a `Uint8Array`: a byte
+that is part of no well-formed UTF-8 sequence is kept, measured and written as
+graphviz does it. In the strings the library returns it appears as one
+unpaired low surrogate (U+DC00 + the byte). Write such output with
+`encodeBytes`, which turns it back into that byte where `TextEncoder` would
+write U+FFFD; for valid UTF-8, `encodeBytes` equals `TextEncoder`. The
+`Uint8Array` must come from the caller's own realm (`instanceof`): copy one
+from an iframe or a `vm` context with `new Uint8Array(other)` first.
+`renderSvg`, `tryRenderSvg` and `renderSvgAsync` take strings only.
 
 - **Throws** `ParseError` for syntax errors or edge-direction violations (e.g.
   `->` in an undirected graph). `ParseError` extends `DotEngineError` and
   implements `GvError` with `type: 'syntax'`; it carries a
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE` if
-  `dotSource` is not a string. [Errors and exceptions](/guide/errors),
+  `dotSource` is neither a string nor a `Uint8Array`. [Errors and exceptions](/guide/errors),
   [Reference](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
@@ -93,14 +106,17 @@ abstract class DotEngineError extends Error implements GvError {
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
+  context?: Record<string, string>;
 }
 class RenderError extends DotEngineError {
-  readonly type: 'render' | 'semantic';
+  readonly type: GvErrorType; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE, else 'render'
   readonly code: GvErrorCode; // 'RENDER_ERROR' | 'UNKNOWN_LAYOUT' | 'UNSUPPORTED_FEATURE'
+  readonly friendlyMessage: string;
 }
 class InternalError extends DotEngineError {
   readonly type: 'render';
   readonly code: 'INTERNAL_ERROR';
+  readonly friendlyMessage: string;
 }
 function isGvError(e: unknown): e is GvError;
 ```
@@ -118,16 +134,19 @@ throw, [Types](/guide/types) for the `GvError` shape, and
 ### `setTextMeasurer` / `getTextMeasurer`
 
 ```ts
-function setTextMeasurer(measurer: TextMeasurer | null): void;
-function getTextMeasurer(): TextMeasurer;
+function setTextMeasurer(measurer: TextMeasurer | undefined): void;
+function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Registers (or clears, with `null`) the process-global text measurer consulted
-during layout to size labels. Clearing falls back to the library default
-(browser: `CanvasTextMeasurer`; headless/Node: `EstimateTextMeasurer`, unless a
-LUT measurer is wired — see [Text measurement](/guide/text-measurement) for the
-full resolution order and the `CanvasTextMeasurer` / `EstimateTextMeasurer` /
-`LutTextMeasurer` implementations exported alongside these functions).
+Registers (or clears, with `undefined`) the process-global text measurer
+consulted during layout to size labels; `null` throws a `TypeError` with `code`
+`ERR_INVALID_ARG_TYPE`. `getTextMeasurer` returns `undefined` unless the caller
+set one. Clearing falls back to the library default (browser:
+`CanvasTextMeasurer`; Worker: the same over an `OffscreenCanvas`; headless/Node:
+`EstimateTextMeasurer`, with the LUT measurer opt-in only — see
+[Text measurement](/guide/text-measurement) for the full resolution order and
+the `CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer`
+implementations exported alongside these functions).
 [Reference](/reference/).
 
 ### `setImageSizer` / `setImageResolver`
@@ -211,14 +230,14 @@ function renderSvgAsync(
   dotSource: string,
   engine: EngineName,
   opts?: AsyncSvgOptions,
-): Promise<{ svg: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncSvgResult>;
 
 function renderSvgInto(
   id: string,
   src: string,
   engine: EngineName,
   opts?: RenderSvgIntoOptions,
-): Promise<{ element: SVGSVGElement; fontIssues: FontIssue[] }>;
+): Promise<RenderSvgIntoResult>;
 
 type FontIssue = { face: string; reason: 'failed' | 'timeout' };
 type AsyncSvgOptions = Omit<AsyncRenderOptions, 'engine'>;
@@ -226,6 +245,7 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
   sanitize?: (svg: string) => string;
   trusted?: boolean;
   document?: Document;
+  domParser?: SvgParserLike;
 }
 ```
 
@@ -234,22 +254,37 @@ fonts and image data the graph needs, then lays out and renders. `renderSvgInto`
 renders and replaces the children of the element with id `id`, sanitizing the SVG
 by default (`trusted: true` skips it; `sanitize` replaces the built-in scrubber).
 Failures, including bad arguments, are promise rejections with the same error
-classes as `renderSvg`; a missing element id rejects with `ERR_INVALID_ARG_VALUE`.
+classes as `renderSvg`; a missing element id rejects with `ERR_INVALID_ARG_VALUE`,
+a non-string `id` with `ERR_INVALID_ARG_TYPE`, a missing `document` or
+`DOMParser` with `ERR_INVALID_STATE` (an `Error`, not a `TypeError`), and SVG
+that does not parse with a `RenderError`. Outside a browser, pass `document` and
+`domParser` (any object with `parseFromString(text, type)`).
 Font problems never reject; they come back in `fontIssues`. See
-[Browser usage](/guide/browser) and [Images](/guide/images), and
-[Reference](/reference/).
+[Browser usage](/guide/browser) and [Images](/guide/images),
+[Types](/guide/types) for the result shapes, and [Reference](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
 ```ts
 class GvcContext {
   constructor(measurer: TextMeasurer, options?: { debug?: DebugOptions });
-  register(plugin: LayoutEngine | RendererPlugin): void;
+  textMeasurer: TextMeasurer;
+  readonly debug: DebugOptions | undefined;
+  imageSizer?: ImageSizer;
+  imageResolver?: ImageResolver;
+  register(plugin: RendererPlugin): void;
+  register(plugin: LayoutEngine): void;
+  bestRenderer(format: string): RendererPlugin;
   layout(g: Graph, engineName: EngineName): void;
   freeLayout(g: Graph, engineName: EngineName): void;
 }
 
-function renderWithContext(ctx: GvcContext, g: Graph, format: string): string;
+function renderWithContext(
+  ctx: GvcContext,
+  g: Graph,
+  format: string,
+  inlineImages?: boolean,
+): string;
 ```
 
 Lower-level orchestration for callers that need to drive layout and rendering
@@ -259,7 +294,13 @@ construct a context, register engines/renderers, `layout`, `renderWithContext`,
 example, to register a subset of engines, add a custom `LayoutEngine` or
 `RendererPlugin`, or render the same laid-out graph to multiple formats
 without re-running layout (call `layout` once, then `renderWithContext` for
-each format, then `freeLayout`). [Reference](/reference/).
+each format, then `freeLayout`). `bestRenderer(format)` returns the
+highest-quality registered renderer for a format. `imageSizer` and
+`imageResolver` on a context take precedence over the global `setImageSizer`
+and `setImageResolver`. `inlineImages` (default `false`) does what
+`render`'s [`inlineImages`](#inlineimages) option does: the SVG renderer asks the
+resolver registered with `setImageResolver` for each image and inlines a `data:`
+URI on a hit. [Reference](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -335,13 +376,42 @@ and [Types](/guide/types) / [Reference](/reference/) for the full
 `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`, `ClusterGeometry`, and
 `BoundsGeometry` field lists.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+A read-only view of what a parsed (or built) graph holds: its nodes, edges,
+attributes and stored positions, without laying it out. Reading everything
+takes time in step with the size of the graph, so it suits very large files.
+
+- **Tell nodes apart by `index`, not `name`.** `"b"` and `<b>` are two nodes
+  that are both named `b`; `htmlName` says which one was written as `<...>`.
+  An edge names its ends by node index (`tail`, `head`).
+- **Attributes** are the item's own and the defaults in force when it was
+  created. One that was never set is absent; one set to `""` is returned as
+  `""`.
+- **A value with `html: true`** was written as `<...>` in the file. Show it as
+  text; do not insert it into a page as markup.
+- **The view is live.** `render(g, 'dot')` stores its layout in the graph, so a
+  read after it returns the new `pos`, `width` and `height`. Do not change the
+  graph while iterating over it. `position()` is the start of `pos`, in points
+  with y pointing up, or `null`.
+- **Throws** `TypeError` `ERR_INVALID_ARG_TYPE` if `g` is not an object.
+
+See [the recipe](/guide/recipes#_7b-list-the-nodes-and-edges-of-a-dot-file-without-a-layout) for a worked example and
+[Types](/guide/types#read-a-parsed-graph-readgraph) for `GraphReader`,
+`NodeView`, `EdgeView` and `AttributeView`. [Reference](/reference/).
+
 ### `Graph`
 
 Opaque handle type re-exported from the internal model. Only the *type* is
 exposed (not the mutable class) — annotate a variable holding a builder's
 `.graph` or a `parse()` result with it, but don't construct or inspect its
-fields directly; use the builder, `getLayout`, or `getDrawOps` to read state
-back out. [Reference](/reference/).
+fields directly; use [`readGraph`](#readgraph) to read the nodes, edges and
+attributes it holds, and `getLayout` or `getDrawOps` for computed geometry.
+[Reference](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -381,6 +451,7 @@ effect unless a resolver is registered via `setImageResolver` (above) — and no
 effect on non-SVG formats. Unset, output is byte-identical to before this
 option existed.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -409,13 +480,11 @@ function renderAsync(
   g:      Graph,
   format: OutputFormat,
   opts?:  AsyncRenderOptions,
-): Promise<{ output: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncRenderResult>;
 
 interface AsyncRenderOptions extends RenderOptions {
-  imageSizer?: (src: string) => Promise<{ w: number; h: number } | null>;
-  imageResolver?: (
-    src: string,
-  ) => Promise<{ bytes: Uint8Array; mime?: string } | Uint8Array | null>;
+  imageSizer?: (src: string) => Promise<AsyncImageSize>;
+  imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
   fontSet?: FontSetLike;  // default document.fonts when present
 }
@@ -423,8 +492,10 @@ interface AsyncRenderOptions extends RenderOptions {
 
 Async counterpart of `render`: same formats and `engine`/`inlineImages` options,
 plus per-call async image hooks and font prefetch. Each image hook runs at most
-once per distinct `src`; a throw or reject is a miss. Output is unsanitized
-markup for the markup formats; see the README "Security" section.
+once per distinct `src`; a throw or reject is a miss. `src` comes from the DOT
+text, so a hook that fetches or reads it should allow-list what it accepts.
+Output is unsanitized markup for the markup formats; see the README "Security"
+section.
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
 

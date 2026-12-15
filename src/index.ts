@@ -162,9 +162,11 @@ export { setImageResolver } from './gvc/image-resolver.js';
 export type { ImageResolver } from './gvc/image-resolver.js';
 
 // Text measurement: install a custom measurer (deterministic tests, or a
-// host-faithful Node measurer wired from node-canvas). The library auto-resolves
-// browser canvas → Node LUT by default and never imports `canvas` itself (zero
-// runtime deps). @see plans/fix-xcoord-position/DESIGN.md
+// host-faithful Node measurer wired from node-canvas). With no override the
+// library auto-resolves: browser canvas, Worker OffscreenCanvas, otherwise
+// EstimateTextMeasurer (LutTextMeasurer is opt-in only). It never imports
+// `canvas` itself (zero runtime deps). @see plans/fix-xcoord-position/DESIGN.md
+// @see src/common/textmeasure-factory.ts:createMeasurer
 export { setTextMeasurer, getTextMeasurer } from './common/textmeasure-factory.js';
 export {
   CanvasTextMeasurer, EstimateTextMeasurer, LutTextMeasurer,

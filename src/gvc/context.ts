@@ -227,6 +227,8 @@ function checkPlugin(p: unknown): void {
  * Counterpart of GVC_t in lib/gvc/gvcint.h.
  *
  * @see lib/gvc/gvc.h:gvContext
+ * @property textMeasurer - The measurer layout sizes labels with.
+ * @property debug - The constructor's `options.debug`, or undefined.
  */
 export class GvcContext {
   private readonly renderers: RendererPlugin[] = [];

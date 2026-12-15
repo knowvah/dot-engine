@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0
+// Code review: file is near the 500-line complexity-hook limit. Revisit
+// before adding lines; split by concern first.
 
 /**
  * Public API for the DOT-language parser.
@@ -28,14 +30,22 @@ import { decodeBytes, toWellFormed } from '../common/byte-string.js';
 /**
  * Thrown for syntax errors or edge-direction violations.
  *
- * Implements the structured {@link DotEngineError} / `GvError` contract: `location` is primary;
- * `line`/`column` are convenience getters that delegate to it.
+ * Implements the structured {@link DotEngineError} / `GvError` contract; `location` is primary.
+ * @property type - Always `'syntax'`.
+ * @property location - Where the error is in the DOT source.
+ * @property expected - What the parser would have accepted there; `SYNTAX_*` codes only, else absent.
+ * @property line - Convenience getter for `location.line`.
+ * @property column - Convenience getter for `location.column`.
  */
 export class ParseError extends DotEngineError {
   readonly type = 'syntax';
   readonly code: GvErrorCode;
   readonly friendlyMessage: string;
-  readonly location: { line: number; column: number; offset?: number };
+  readonly location: {
+    /** 1-based line. */ line: number;
+    /** 1-based column, in UTF-16 code units. */ column: number;
+    /** 0-based offset into the decoded source, in UTF-16 code units, when known. */ offset?: number;
+  };
   readonly expected?: GvExpectation[];
 
   constructor(

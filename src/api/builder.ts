@@ -25,7 +25,9 @@ import { toWellFormed } from '../common/byte-string.js';
 
 /** Options for createGraph. */
 export interface CreateGraphOptions {
+  /** `digraph` when true, `graph` when false. Omitted: true. */
   directed?: boolean;
+  /** A `strict` graph keeps one edge per (tail, head) pair. Omitted: false. */
   strict?: boolean;
   /** The graph's name. Omitted: the graph is anonymous, as `agopen(NULL)` is
    *  (written `digraph {`). An explicit `''` is a name (written `digraph "" {`). */
@@ -37,7 +39,9 @@ export interface CreateGraphOptions {
  * @see lib/cgraph/cgraph.h:Agnode_s
  */
 export interface GvNode {
+  /** The node's stored name. */
   readonly name: string;
+  /** Set attribute `k` of this node to the text `v`, as `k="v"` in DOT text. */
   setAttr(k: string, v: string): void;
   /**
    * Set an attribute to an HTML-string value (e.g. `label` to an HTML-table
@@ -47,6 +51,11 @@ export interface GvNode {
    * @see lib/cgraph/attr.c:agset_html, agxset_html, agattr_html
    */
   setHtmlAttr(k: string, v: string): void;
+  /**
+   * This node's own value for attribute `k`, or undefined if it has none. An
+   * HTML-string value comes back with the internal marker `setHtmlAttr` adds
+   * (U+0001).
+   */
   getAttr(k: string): string | undefined;
 }
 
@@ -55,14 +64,21 @@ export interface GvNode {
  * @see lib/cgraph/cgraph.h:Agedge_s
  */
 export interface GvEdge {
+  /** The stored name of the node the edge starts from. */
   readonly tail: string;
+  /** The stored name of the node the edge goes to. */
   readonly head: string;
+  /** Set attribute `k` of this edge to the text `v`, as `k="v"` in DOT text. */
   setAttr(k: string, v: string): void;
   /**
    * Set an attribute to an HTML-string value (e.g. an HTML-table edge label).
    * @see GvNode.setHtmlAttr
    */
   setHtmlAttr(k: string, v: string): void;
+  /**
+   * This edge's own value for attribute `k`, or undefined if it has none. An
+   * HTML-string value comes back with the internal marker, as `GvNode.getAttr`.
+   */
   getAttr(k: string): string | undefined;
 }
 
@@ -71,7 +87,19 @@ export interface GvEdge {
  * construction of a graph model.
  */
 export interface GvGraphBuilder {
+  /**
+   * Create the node `name`, or find it if the graph already has one by that
+   * name, and set `attrs` on it. Added through a subgraph builder, the node is
+   * also a member of that subgraph.
+   * @see lib/cgraph/node.c:agnode
+   */
   addNode(name: string, attrs?: Record<string, string>): GvNode;
+  /**
+   * Add an edge from `tail` to `head` (a handle, or a node name, created on
+   * first use) and set `attrs` on it. On a strict graph a repeated (tail, head)
+   * pair returns a handle to the existing edge.
+   * @see lib/cgraph/edge.c:agedge
+   */
   addEdge(
     tail: GvNode | string,
     head: GvNode | string,
@@ -88,6 +116,11 @@ export interface GvGraphBuilder {
    * @see lib/cgraph/attr.c:agmakeattrs
    */
   addSubgraph(name: string, attrs?: Record<string, string>): GvGraphBuilder;
+  /**
+   * Set graph attribute `k` of this (sub)graph to the text `v`, as `k="v"` in a
+   * graph statement.
+   * @see lib/cgraph/attr.c:agxset
+   */
   setAttr(k: string, v: string): void;
   /**
    * Set an attribute on this (sub)graph to an HTML-string value — the
@@ -106,6 +139,7 @@ export interface GvGraphBuilder {
    * (U+0001, `isHtmlValue` in common/html-string.ts), as `GvNode.getAttr` does.
    */
   getAttr(k: string): string | undefined;
+  /** The root graph, for `render`, `getLayout`, `getDrawOps` or `readGraph`. */
   readonly graph: Graph;
 }
 

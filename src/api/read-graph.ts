@@ -25,6 +25,7 @@ const POSITION_RE = new RegExp(`^${NUMBER},${NUMBER}`);
 
 /** One attribute of a node or edge. */
 export interface AttributeView {
+  /** The attribute's name, such as `label`. */
   readonly key: string;
   /** The value as text. For an HTML string this is the markup between `<` and `>`. */
   readonly value: string;
@@ -55,7 +56,10 @@ export interface NodeView {
    * The x and y at the start of the node's `pos`, in points, with y pointing up. Null
    * if there is no `pos` or it does not start with two finite decimal numbers.
    */
-  position(): { x: number; y: number } | null;
+  position(): {
+    /** x, in points. */ x: number;
+    /** y, in points, growing upward (graphviz's frame). */ y: number;
+  } | null;
 }
 
 /** One edge of the graph. */
@@ -77,7 +81,9 @@ export interface EdgeView {
 export interface GraphReader {
   /** True for `digraph`, false for `graph`. */
   readonly directed: boolean;
+  /** The number of nodes now in the graph. */
   readonly nodeCount: number;
+  /** The number of edges now in the graph. */
   readonly edgeCount: number;
   /** The nodes in the order they were created. */
   nodes(): Iterable<NodeView>;

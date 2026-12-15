@@ -154,6 +154,7 @@ Use the inlining API to produce one self-contained SVG string with no
 external fetch at all: `setImageResolver` supplies raw bytes, and
 `render(g, 'svg', { inlineImages: true })` embeds them.
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { render, setImageResolver } from '@knowvah/dot-engine';
 import type { ImageResolver } from '@knowvah/dot-engine';

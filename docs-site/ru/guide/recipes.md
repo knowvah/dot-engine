@@ -326,6 +326,29 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+```ts
+import { parse, readGraph } from '@knowvah/dot-engine';
+
+const reader = readGraph(parse(`digraph {
+  start [label=<<b>Start</b>>]
+  "b" -> <b>
+  start -> "b"
+}`));
+
+const names = [...reader.nodes()].map((node) => (node.htmlName ? `<${node.name}>` : node.name));
+for (const edge of reader.edges()) {
+  console.log(`${names[edge.tail]} -> ${names[edge.head]}`);
+}
+for (const node of reader.nodes()) {
+  for (const { key, value, html } of node.attributes()) {
+    console.log(node.index, key, html ? 'html' : 'text', value);
+  }
+}
+// b -> <b>
+// start -> b
+// 0 label html <b>Start</b>
+```
+
 Полную сигнатуру `addEdge` и поведение его дедупликации в строгих графах см. в
 `/reference`.
 
