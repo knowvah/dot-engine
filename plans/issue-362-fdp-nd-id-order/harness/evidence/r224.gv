@@ -1,0 +1,1 @@
+digraph G { subgraph cluster_g { a } a -> cluster_g }

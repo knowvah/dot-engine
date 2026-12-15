@@ -5,15 +5,19 @@
  * an edge joins two derived nodes when any real edge joins their
  * underlying node sets. Boundary ports transform into port nodes.
  *
- * The C derived graph is a strict digraph whose edge direction is
- * canonicalized by node POINTER comparison (`hd > tl`, layout.c:466);
- * node ids are creation-ordered here, so id comparison models it.
+ * The C derived graph is a strict digraph whose edges run from the
+ * lower `ND_id` to the higher (layout.c:454; port edges :489). `ND_id`
+ * is `id++` in creation order: clusters (:402), then real nodes (:428),
+ * then port nodes (:488). mkDeriveNode gives `.id = dg.nodes.size`, so
+ * `.id` is that counter while derived names are distinct. Exception, not
+ * modelled: agnode reuses a derived node whose name repeats and
+ * reassigns its `ND_id`; the port always builds a new node (#224).
  * agedge with a NULL name dedups on strict digraphs (cgraph
  * edge.c:262), merging parallel real edges into one derived edge.
  *
- * Spec read at the 15.0.0 tag.
+ * Spec read at 16.1.3.
  *
- * @see lib/fdpgen/layout.c:deriveGraph (15.0.0)
+ * @see lib/fdpgen/layout.c:deriveGraph (16.1.3)
  */
 
 import { Graph } from '../../model/graph.js';
@@ -61,7 +65,10 @@ export interface LayoutInfo {
 // ---------------------------------------------------------------------------
 
 /**
- * Construct a node in a derived graph, allocating its dndata.
+ * Construct a node in a derived graph, allocating its dndata. Its `.id`
+ * stands for the caller's `ND_id(dn) = id++`: the count of derived nodes
+ * created before it. C's agnode reuses a node on a repeated name; this
+ * does not (#224).
  * @see lib/fdpgen/layout.c:mkDeriveNode
  */
 export function mkDeriveNode(dg: Graph, name: string): Node {
@@ -166,7 +173,7 @@ function deriveRealNodes(g: Graph, dg: Graph): boolean {
   return true;
 }
 
-/** Derived image of one real node, sizes copied. @see layout.c:438-453 */
+/** Derived image of one real node, sizes copied. @see layout.c:429-441 */
 function mkRealDnode(dg: Graph, n: Node): Node {
   const dn = mkDeriveNode(dg, n.name);
   dn.info.width = n.info.width;
@@ -185,9 +192,12 @@ function mkRealDnode(dg: Graph, n: Node): Node {
   return dn;
 }
 
-/** Find-or-create the canonical derived edge for (tl, hd). */
+/**
+ * Find-or-create the canonical derived edge for (tl, hd), lower id first.
+ * @see layout.c:454-457 (edges) / layout.c:489-492 (ports)
+ */
 function deriveEdge(dg: Graph, byPair: Map<string, Edge>, tl: Node, hd: Node): Edge {
-  // C: if (hd > tl) agedge(dg, tl, hd) else agedge(dg, hd, tl)
+  // C: if (ND_id(hd) > ND_id(tl)) agedge(dg, tl, hd) else agedge(dg, hd, tl)
   const [t, h] = hd.id > tl.id ? [tl, hd] : [hd, tl];
   const key = `${t.id}:${h.id}`;
   let de = byPair.get(key);
@@ -236,14 +246,26 @@ function derivePorts(g: Graph, dg: Graph, byPair: Map<string, Edge>): void {
   gdata(dg).nports = pq.length;
 }
 
-/** One derived port node + its edge. @see layout.c:494-517 */
+/**
+ * Name of a derived port node: `_port_<graph>_(<ND_id tail>)_(<ND_id head>)_<AGSEQ>`.
+ * @see lib/fdpgen/layout.c:portName
+ */
+function portName(g: Graph, p: Bport): string {
+  const e = p.e;
+  // p.e is a real edge of the root graph (genPorts copies ED_to_virt's real
+  // edges), so both ends went through fdpInitNodeEdge's initNode, which sets
+  // info.id as C sets ND_id(n) = i++ (fdpinit.c:101), after
+  // processClusterEdges (fdpinit.c:90).
+  const h = e.head.info.id!;
+  const t = e.tail.info.id!;
+  return `_port_${g.name}_(${t})_(${h})_${e.seq}`;
+}
+
+/** One derived port node + its edge. @see layout.c:486-503 */
 function derivePort(
   g: Graph, dg: Graph, byPair: Map<string, Edge>, port: Bport, m: Node,
 ): Bport {
-  // C portName: _port_<graph>_(<tid>)_(<hid>)_<seq>
-  const name =
-    `_port_${g.name}_(${port.e.tail.id})_(${port.e.head.id})_${port.e.seq}`;
-  const dn = mkDeriveNode(dg, name);
+  const dn = mkDeriveNode(dg, portName(g, port));
   const de = deriveEdge(dg, byPair, m, dn);
   de.info.dist = port.e.info.dist;
   de.info.factor = port.e.info.factor;

@@ -8,6 +8,10 @@
  * @see lib/fdpgen/tlayout.c:doRep / applyRep / doNeighbor
  * @see lib/fdpgen/xlayout.c:doRep / applyAttr / adjust
  * @see lib/fdpgen/layout.c:deriveGraph
+ * @see lib/fdpgen/layout.c:genPorts
+ *
+ * The graphviz 16.1.3 #2879 suite pins tests/2879.dot, whose derived edges,
+ * port edges and port fans 16.1.3 orders by ND_id (eb0eda57c).
  */
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -81,6 +85,53 @@ describe('derived graph node order (agfstnode = node sequence)', () => {
     const ordered = `graph G { ${nodes} subgraph cluster_a { n1; n2; n3; n4 } n1--n2--n3--n4; n2--x; n4--x }`;
     const reversed = `graph G { ${nodes} subgraph cluster_a { n4; n3; n2; n1 } n1--n2--n3--n4; n2--x; n4--x }`;
     expect([...positions(reversed)]).toEqual([...positions(ordered)]);
+  });
+});
+
+describe('graphviz 16.1.3 #2879: fdp orders by ND_id', () => {
+  // tests/2879.dot: 16.1.3 (eb0eda57c) compares ND_id, not node addresses, in
+  // deriveGraph (layout.c:454, :489) and genPorts (:618). The port already
+  // ordered by its creation-order id, so these tests pass on the base too:
+  // they pin unchanged behaviour to native, not a change.
+  const SRC_2879 = `digraph target {
+  start=42;
+  subgraph cluster_a {
+    label="Cluster A";
+    a1; a2; a3;
+    a1 -> a2; a2 -> a3;
+  }
+  subgraph cluster_b {
+    label="Cluster B";
+    b1; b2; b3;
+    b1 -> b2; b2 -> b3;
+  }
+  subgraph cluster_c {
+    label="Cluster C";
+    c1; c2;
+    c1 -> c2;
+  }
+  a1 -> b1; a2 -> b2; a3 -> b1; b3 -> a1;
+  b1 -> c1; b2 -> c2; c1 -> a2; c2 -> a3;
+  ext1 -> a1; ext1 -> b2; ext2 -> c1; ext2 -> ext1;
+}`;
+
+  it('matches native 16.1.3 node positions', () => {
+    expectNative(SRC_2879,
+      'a1:3.859,0.36111 a2:3.5885,1.5557 a3:2.5911,0.87111 b1:1.5015,1.9329 '
+      + 'b2:1.3689,1.2253 b3:0.48611,1.3674 c1:1.4044,3.137 c2:0.76539,3.7653 '
+      + 'ext1:3.2455,2.6483 ext2:3.1829,4.1485');
+  });
+
+  it('renders the same after other fdp graphs in one process (no leaked state)', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const plain = (src: string) =>
+      String(render(parse(src), 'plain', { engine: 'fdp' }));
+    const OTHER = 'graph H { subgraph cluster_x { p; q; p -- q; } r -- p; r -- q; }';
+    const first = plain(SRC_2879);
+    plain(OTHER);
+    expect(plain(SRC_2879)).toBe(first);
+    plain(OTHER);
+    expect(plain(SRC_2879)).toBe(first);
   });
 });
 

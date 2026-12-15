@@ -1,0 +1,8 @@
+graph 1 1.2898 0.5
+node a 0 0 0.75 0.5 a solid ellipse black lightgrey
+node cluster_g 0.64492 0.25 1.2898 0.5 cluster_g solid ellipse black lightgrey
+edge a cluster_g 4 0.33002 0.12793 0.33064 0.12817 0.33126 0.12841 0.33188 0.12865 solid black
+stop
+
+--stderr--
+Warning: tail node a inside head cluster cluster_g

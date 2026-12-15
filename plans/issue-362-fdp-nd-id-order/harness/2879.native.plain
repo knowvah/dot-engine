@@ -1,0 +1,29 @@
+graph 1 4.3451 4.4708
+node a1 3.859 0.36111 0.75 0.5 a1 solid ellipse black lightgrey
+node a2 3.5885 1.5557 0.75 0.5 a2 solid ellipse black lightgrey
+node a3 2.5911 0.87111 0.75 0.5 a3 solid ellipse black lightgrey
+node b1 1.5015 1.9329 0.75 0.5 b1 solid ellipse black lightgrey
+node b2 1.3689 1.2253 0.75 0.5 b2 solid ellipse black lightgrey
+node b3 0.48611 1.3674 0.75 0.5 b3 solid ellipse black lightgrey
+node c1 1.4044 3.137 0.75 0.5 c1 solid ellipse black lightgrey
+node c2 0.76539 3.7653 0.75 0.5 c2 solid ellipse black lightgrey
+node ext1 3.2455 2.6483 0.76841 0.5 ext1 solid ellipse black lightgrey
+node ext2 3.1829 4.1485 0.76841 0.5 ext2 solid ellipse black lightgrey
+edge a1 a2 4 3.8017 0.61445 3.7665 0.76966 3.7207 0.97188 3.6806 1.1491 solid black
+edge a1 b1 4 3.5886 0.54142 3.1758 0.81664 2.3859 1.3433 1.9051 1.6638 solid black
+edge a2 a3 4 3.3212 1.3722 3.2167 1.3005 3.0948 1.2168 2.9808 1.1386 solid black
+edge a2 b2 4 3.217 1.5004 2.8553 1.4465 2.3021 1.3642 1.8952 1.3036 solid black
+edge a3 b1 4 2.3758 1.0809 2.2191 1.2336 2.0042 1.4431 1.8266 1.6161 solid black
+edge b1 b2 4 1.4544 1.6814 1.4513 1.6647 1.4481 1.6477 1.4449 1.6305 solid black
+edge b1 c1 4 1.4809 2.1883 1.4683 2.3447 1.4518 2.5485 1.4374 2.7272 solid black
+edge b2 b3 4 0.99966 1.2847 0.99818 1.285 0.9967 1.2852 0.99523 1.2854 solid black
+edge b2 c2 4 1.3089 1.4781 1.204 1.9193 0.98686 2.8332 0.86109 3.3625 solid black
+edge b3 a1 4 0.83437 1.2635 1.4356 1.0841 2.6699 0.71587 3.3615 0.50955 solid black
+edge c1 a2 4 1.6635 2.9494 2.0444 2.6736 2.7583 2.1567 3.2015 1.8359 solid black
+edge c1 c2 4 1.1916 3.3462 1.1596 3.3777 1.126 3.4107 1.0923 3.4439 solid black
+edge c2 a3 4 0.91171 3.5333 1.2282 3.0316 1.9784 1.8423 2.3599 1.2376 solid black
+edge ext1 a1 4 3.3123 2.3991 3.4176 2.0066 3.6232 1.2403 3.75 0.76737 solid black
+edge ext1 b2 4 2.9924 2.4563 2.6716 2.2131 2.116 1.7917 1.7454 1.5107 solid black
+edge ext2 c1 4 2.8892 3.9815 2.6004 3.8172 2.1566 3.5648 1.8293 3.3787 solid black
+edge ext2 ext1 4 3.1935 3.894 3.203 3.6666 3.217 3.3293 3.2282 3.0629 solid black
+stop
