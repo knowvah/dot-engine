@@ -12,6 +12,7 @@ function getDrawOps(g: Graph, opts?: { engine?: string }): XdotOp[];
 
 ## Basic usage
 
+<!-- ts-check: prelude declare function setFillColor(color: unknown): void; declare function setStrokeColor(color: unknown): void; declare function setFont(name: string, size: number): void; declare function fillEllipse(x: number, y: number, w: number, h: number): void; declare function strokeEllipse(x: number, y: number, w: number, h: number): void; declare function fillPolygon(pts: unknown): void; declare function strokePolygon(pts: unknown): void; declare function drawText(x: number, y: number, text: string, align: string): void; -->
 ```ts
 import { createGraph, getDrawOps } from '@knowvah/dot-engine';
 

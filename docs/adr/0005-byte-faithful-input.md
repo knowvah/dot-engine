@@ -92,6 +92,22 @@ change string input.
    `bd-job.ts` keep `renderSvg(text)` for a file that is valid UTF-8, the
    path those rows always had, and use `render(parse(bytes), 'svg', …)` for
    the rest.
+7. **U+DFFF is reserved as the html mark** (issue #385, ruled 2026-12-13;
+   mission `plans/issue-404-scan-refstr-audit/`, AD-2). The port keeps
+   cgraph's html flag as a leading U+DFFF on a name or value
+   (`HTML_STRING_MARK`, `markHtml` in `src/common/html-string.ts`). It is never
+   an input character and never an escape: string input and the builder pass
+   through `toWellFormed`, which turns every unpaired surrogate into U+FFFD, and
+   byte input makes only the escapes U+DC80 to U+DCFF of decision 1. A low
+   surrogate pairs only with a high one before it, and the mark is always a
+   string's first unit, so it never forms a pair with an escape or a character.
+   Only the sites where C asks `aghtmlstr` read it, and no render output or
+   message holds it. That holds for what `parse` and the builder put in the
+   model; a direct write to the model bypasses `toWellFormed` and is outside
+   the contract. The model itself still holds the mark: a name (`Node.name`)
+   and an attribute map iterated raw carry it where U+0001 stood before
+   (U+0001, the old mark, was a byte scan.l accepts, so `"\x01x"` was read as
+   html).
 
 ## Residual cases
 
@@ -156,6 +172,13 @@ These stay different from C after this decision.
   `-Tdot` and `-Txdot`, with native's stderr.
 - New code that needs UTF-8 bytes of graph text must use
   `src/common/byte-string.ts`, never `TextEncoder` directly.
+- Decision 7: an attribute map's `get` and `agNameOf` return a value's or a
+  name's text; `getRaw`, iteration and `Node.name` hold the mark U+DFFF where
+  they held U+0001. `Graph` is an opaque handle (the types guide), so a caller
+  reads names and values through `readGraph`, whose views are unchanged; the
+  builder's `getAttr` still reports U+0001. Internal code that reads `.name`
+  or `getRaw` for text, rather than `agNameOf` or `get`, leaks the mark, and
+  the svg writer's `gvXmlEscape` throws on it.
 
 ## Rollback
 

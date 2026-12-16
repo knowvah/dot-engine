@@ -19,8 +19,8 @@ import { buildOutEdgeIndex } from '../model/node.js';
 import type { Port } from '../model/geom.js';
 import { makePort } from '../model/edgeInfo.js';
 import type { TextMeasurer } from './textmeasure.js';
-import { makeAnyLabel, DEFAULT_FONTNAME, DEFAULT_COLOR, DEFAULT_FONTSIZE } from './make-label.js';
-import { isHtmlValue, htmlValueContent, textOf } from './html-string.js';
+import { makeValueLabel, DEFAULT_FONTNAME, DEFAULT_COLOR, DEFAULT_FONTSIZE } from './make-label.js';
+import { textOf } from './html-string.js';
 import { lateDouble } from '../common/nodeinit.js';
 import { EDGE_LABEL, EDGE_XLABEL, HEAD_LABEL, TAIL_LABEL } from '../layout/dot/rank.js';
 import { nodesInSeq } from '../layout/dot/decomp.js';
@@ -140,11 +140,9 @@ function getLabelFontInfo(e: Edge): FontInfo {
  * @see lib/common/utils.c:519 — make_label(e, str, aghtmlstr(str), false, ...)
  */
 function applyLabel(e: Edge, g: Graph, fi: FontInfo, measurer: TextMeasurer): void {
-  const str = e.attrs.get('label');
-  if (!str) return;
-  const isHtml = isHtmlValue(str);
-  const content = isHtml ? htmlValueContent(str) : str;
-  e.info.label = makeAnyLabel(content, isHtml, fi, measurer, e);
+  const label = makeValueLabel(e.attrs.getRaw('label'), fi, measurer, e);
+  if (label === null) return;
+  e.info.label = label;
   g.root.info.has_labels |= EDGE_LABEL;
   // ED_label_ontop: mapbool(late_string(e, E_label_float, "false"))
   //
@@ -170,11 +168,9 @@ function applyLabel(e: Edge, g: Graph, fi: FontInfo, measurer: TextMeasurer): vo
  * @see lib/common/utils.c:528 — make_label(e, str, aghtmlstr(str), false, ...)
  */
 function applyXLabel(e: Edge, g: Graph, fi: FontInfo, measurer: TextMeasurer): void {
-  const str = e.attrs.get('xlabel');
-  if (!str) return;
-  const isHtml = isHtmlValue(str);
-  const content = isHtml ? htmlValueContent(str) : str;
-  e.info.xlabel = makeAnyLabel(content, isHtml, fi, measurer, e);
+  const label = makeValueLabel(e.attrs.getRaw('xlabel'), fi, measurer, e);
+  if (label === null) return;
+  e.info.xlabel = label;
   // C: GD_has_labels(sg) where sg = agraphof(agtail(e)) — the true root.
   g.root.info.has_labels |= EDGE_XLABEL;
 }
@@ -189,11 +185,9 @@ function applyXLabel(e: Edge, g: Graph, fi: FontInfo, measurer: TextMeasurer): v
  * @see lib/common/utils.c:535 — make_label(e, str, aghtmlstr(str), false, ...)
  */
 function applyHeadLabel(e: Edge, g: Graph, lfi: FontInfo, measurer: TextMeasurer): void {
-  const str = e.attrs.get('headlabel');
-  if (!str) return;
-  const isHtml = isHtmlValue(str);
-  const content = isHtml ? htmlValueContent(str) : str;
-  e.info.head_label = makeAnyLabel(content, isHtml, lfi, measurer, e);
+  const label = makeValueLabel(e.attrs.getRaw('headlabel'), lfi, measurer, e);
+  if (label === null) return;
+  e.info.head_label = label;
   // C: GD_has_labels(sg) where sg = agraphof(agtail(e)) — the true root.
   g.root.info.has_labels = (g.root.info.has_labels ?? 0) | HEAD_LABEL;
 }
@@ -208,11 +202,9 @@ function applyHeadLabel(e: Edge, g: Graph, lfi: FontInfo, measurer: TextMeasurer
  * @see lib/common/utils.c:542 — make_label(e, str, aghtmlstr(str), false, ...)
  */
 function applyTailLabel(e: Edge, g: Graph, lfi: FontInfo, measurer: TextMeasurer): void {
-  const str = e.attrs.get('taillabel');
-  if (!str) return;
-  const isHtml = isHtmlValue(str);
-  const content = isHtml ? htmlValueContent(str) : str;
-  e.info.tail_label = makeAnyLabel(content, isHtml, lfi, measurer, e);
+  const label = makeValueLabel(e.attrs.getRaw('taillabel'), lfi, measurer, e);
+  if (label === null) return;
+  e.info.tail_label = label;
   // C: GD_has_labels(sg) where sg = agraphof(agtail(e)) — the true root.
   g.root.info.has_labels = (g.root.info.has_labels ?? 0) | TAIL_LABEL;
 }

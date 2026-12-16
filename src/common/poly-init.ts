@@ -7,10 +7,11 @@
  * @see lib/common/utils.c:common_init_node
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Node } from '../model/node.js';
 import type { Graph } from '../model/graph.js';
 import type { TextMeasurer } from './textmeasure.js';
-import { nodeAttr } from './attr-get.js';
+import { nodeAttr, nodeAttrRaw } from './attr-get.js';
 import type { PolygonT, ShapeDesc } from './types.js';
 import type { Point } from '../model/geom.js';
 import { ShapeKind } from './types.js';
@@ -122,10 +123,10 @@ function buildNodeLabel(n: Node, g: Graph, measurer: TextMeasurer): void {
  * @see lib/common/utils.c:common_init_node
  */
 export function makeNodeLabel(n: Node, g: Graph, measurer: TextMeasurer): void {
-  const labelAttr = nodeAttr(n, g, 'label');
+  const labelAttr = nodeAttrRaw(n, g, 'label');
   const font = readFontAttrs(n, g);
   const isHtml = labelAttr !== undefined && isHtmlValue(labelAttr);
-  const content = isHtml ? htmlValueContent(labelAttr) : (labelAttr ?? n.name);
+  const content = isHtml ? htmlValueContent(labelAttr) : (labelAttr ?? agNameOf(n));
   n.info.label = makeAnyLabel(content, isHtml, font, measurer, n);
 }
 
@@ -159,7 +160,7 @@ export function warnPolyInitImages(n: Node, g: Graph): void {
     if (shape.name !== CUSTOM_SHAPE_NAME) return;
     const shapefile = nodeAttr(n, g, 'shapefile');
     if (shapefile !== undefined && shapefile !== '' && warnShapefileOpen(g, shapefile)) return;
-    agwarningf(`No or improper shapefile="${shapefile ?? '<nil>'}" for node "${n.name}"`);
+    agwarningf(`No or improper shapefile="${shapefile ?? '<nil>'}" for node "${agNameOf(n)}"`);
     return;
   }
   const image = nodeAttr(n, g, 'image');
@@ -168,7 +169,7 @@ export function warnPolyInitImages(n: Node, g: Graph): void {
   const failure = imageOpenFailure(image, gvc?.imageSizer, gvc?.imageResolver ?? getGlobalImageResolver() ?? undefined);
   if (failure === null) return;
   agwarningf(failure);
-  agwarningf(`No or improper image="${image}" for node "${n.name}"`);
+  agwarningf(`No or improper image="${image}" for node "${agNameOf(n)}"`);
 }
 
 /** The node's bound descriptor (set by common_init_node), else bound now. */

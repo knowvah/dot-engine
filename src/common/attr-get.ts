@@ -10,6 +10,7 @@
 
 import type { Node } from '../model/node.js';
 import type { Graph } from '../model/graph.js';
+import { textOf } from './html-string.js';
 
 /**
  * Read a node attribute: the node's own value, else the node-attribute defaults
@@ -23,11 +24,8 @@ import type { Graph } from '../model/graph.js';
  * @see lib/cgraph/attr.c:agxget; src/parser/builder.ts:effectiveNodeDefaults
  */
 export function nodeAttr(n: Node, g: Graph, key: string): string | undefined {
-  const own = n.attrs.get(key);
-  if (own !== undefined) return own;
-  if (n.nodeDefaultsSnapshot !== undefined) return n.nodeDefaultsSnapshot.get(key);
-  return g.nodeDefaults.get(key)
-    ?? (g !== g.root ? g.root.nodeDefaults.get(key) : undefined);
+  const v = nodeAttrRaw(n, g, key);
+  return v === undefined ? undefined : textOf(v);
 }
 
 /**
@@ -38,6 +36,30 @@ export function nodeAttr(n: Node, g: Graph, key: string): string | undefined {
  * @see lib/common/input.c:do_graph_label
  */
 export function graphAttrInherited(sg: Graph, key: string): string | undefined {
+  const v = graphAttrInheritedRaw(sg, key);
+  return v === undefined ? undefined : textOf(v);
+}
+
+/**
+ * {@link nodeAttr} with the html mark kept: the string C asks `aghtmlstr` of
+ * (common_init_node's label and xlabel, write_plain's label). The one lookup
+ * chain: `nodeAttr` is its text.
+ * @see lib/cgraph/refstr.c:aghtmlstr ; lib/common/utils.c:common_init_node
+ */
+export function nodeAttrRaw(n: Node, g: Graph, key: string): string | undefined {
+  const own = n.attrs.getRaw(key);
+  if (own !== undefined) return own;
+  if (n.nodeDefaultsSnapshot !== undefined) return n.nodeDefaultsSnapshot.getRaw(key);
+  return g.nodeDefaults.getRaw(key)
+    ?? (g !== g.root ? g.root.nodeDefaults.getRaw(key) : undefined);
+}
+
+/**
+ * {@link graphAttrInherited} with the html mark kept: do_graph_label's label.
+ * The one lookup chain: `graphAttrInherited` is its text.
+ * @see lib/common/input.c:do_graph_label (aghtmlstr)
+ */
+export function graphAttrInheritedRaw(sg: Graph, key: string): string | undefined {
   // Own value wins, and holds the values agmakeattrs copied (seeded into
   // `attrs` by the parser after a subgraph's body, by agsubg at once);
   // otherwise the ancestor defaults the parser SNAPSHOTTED when this subgraph
@@ -45,5 +67,5 @@ export function graphAttrInherited(sg: Graph, key: string): string | undefined {
   // statement order does not retroactively apply (2184).
   // @see lib/cgraph/subg.c:agsubg
   // @see lib/cgraph/attr.c:agmakeattrs
-  return sg.attrs.get(key) ?? sg.graphDefaultsSnapshot?.get(key);
+  return sg.attrs.getRaw(key) ?? sg.graphDefaultsSnapshot?.getRaw(key);
 }

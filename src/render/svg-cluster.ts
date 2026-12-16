@@ -5,6 +5,7 @@
  * @see plugin/core/gvrender_core_svg.c:svg_begin_cluster / svg_end_cluster
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Graph } from '../model/graph.js';
 import { objIdOr, type RenderJob } from '../gvc/job.js';
 import { escapeXmlTitle } from './svg-helpers.js';
@@ -16,7 +17,7 @@ export function svgBeginCluster(sg: Graph, job: RenderJob): void {
   // @see lib/common/emit.c:getObjId; plugin/core/gvrender_core_svg.c:svg_print_id_class
   job.write('<g id="' + escapeXmlTitle(objIdOr(job, () => svgClusterId(sg, job)))
     + '" ' + svgClusterClass(sg) + '>\n');
-  job.write('<title>' + escapeXmlTitle(sg.name) + '</title>\n');
+  job.write('<title>' + escapeXmlTitle(agNameOf(sg)) + '</title>\n');
 }
 
 export function svgEndCluster(job: RenderJob): void {

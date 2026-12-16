@@ -39,7 +39,8 @@ function tryRenderSvg(dotSource: string, engine: EngineName): RenderResult;
 ### `parse` / `ParseError`
 
 ```ts
-function parse(dotSource: string): Graph;
+function parse(dotSource: string | Uint8Array): Graph;
+function encodeBytes(text: string): Uint8Array;
 ```
 
 DOT を、レイアウトを**行わずに**メモリ上のグラフモデルにパースします。レンダリングの前に、グラフを検査したり変換したり、あるいは `@knowvah/dot-engine/api` の `getLayout` や `@knowvah/dot-engine/render` の `render` に渡したりするときに便利です。
@@ -53,14 +54,17 @@ abstract class DotEngineError extends Error implements GvError {
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
+  context?: Record<string, string>;
 }
 class RenderError extends DotEngineError {
-  readonly type: 'render' | 'semantic';
+  readonly type: GvErrorType; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE, else 'render'
   readonly code: GvErrorCode; // 'RENDER_ERROR' | 'UNKNOWN_LAYOUT' | 'UNSUPPORTED_FEATURE'
+  readonly friendlyMessage: string;
 }
 class InternalError extends DotEngineError {
   readonly type: 'render';
   readonly code: 'INTERNAL_ERROR';
+  readonly friendlyMessage: string;
 }
 function isGvError(e: unknown): e is GvError;
 ```
@@ -70,8 +74,8 @@ function isGvError(e: unknown): e is GvError;
 ### `setTextMeasurer` / `getTextMeasurer`
 
 ```ts
-function setTextMeasurer(measurer: TextMeasurer | null): void;
-function getTextMeasurer(): TextMeasurer;
+function setTextMeasurer(measurer: TextMeasurer | undefined): void;
+function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
 レイアウト中にラベルのサイズを決めるために参照される、プロセスグローバルなテキスト計測器を登録します（`null` で解除）。解除すると、ライブラリのデフォルトに戻ります（ブラウザー: `CanvasTextMeasurer`、ヘッドレス / Node: LUT 計測器が結び付けられていなければ `EstimateTextMeasurer`）。解決順序の全体と、これらの関数と並んでエクスポートされている `CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` の実装については、[テキスト計測](/ja/guide/text-measurement)を参照してください。[リファレンス](/reference/)。
@@ -126,14 +130,14 @@ function renderSvgAsync(
   dotSource: string,
   engine: EngineName,
   opts?: AsyncSvgOptions,
-): Promise<{ svg: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncSvgResult>;
 
 function renderSvgInto(
   id: string,
   src: string,
   engine: EngineName,
   opts?: RenderSvgIntoOptions,
-): Promise<{ element: SVGSVGElement; fontIssues: FontIssue[] }>;
+): Promise<RenderSvgIntoResult>;
 
 type FontIssue = { face: string; reason: 'failed' | 'timeout' };
 type AsyncSvgOptions = Omit<AsyncRenderOptions, 'engine'>;
@@ -141,6 +145,7 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
   sanitize?: (svg: string) => string;
   trusted?: boolean;
   document?: Document;
+  domParser?: SvgParserLike;
 }
 ```
 
@@ -151,12 +156,23 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
 ```ts
 class GvcContext {
   constructor(measurer: TextMeasurer, options?: { debug?: DebugOptions });
-  register(plugin: LayoutEngine | RendererPlugin): void;
+  textMeasurer: TextMeasurer;
+  readonly debug: DebugOptions | undefined;
+  imageSizer?: ImageSizer;
+  imageResolver?: ImageResolver;
+  register(plugin: RendererPlugin): void;
+  register(plugin: LayoutEngine): void;
+  bestRenderer(format: string): RendererPlugin;
   layout(g: Graph, engineName: EngineName): void;
   freeLayout(g: Graph, engineName: EngineName): void;
 }
 
-function renderWithContext(ctx: GvcContext, g: Graph, format: string): string;
+function renderWithContext(
+  ctx: GvcContext,
+  g: Graph,
+  format: string,
+  inlineImages?: boolean,
+): string;
 ```
 
 レイアウトとレンダリングを別々のステップとして駆動する必要がある呼び出し側向けの、低レベルなオーケストレーションです。`renderSvg` は、まさにこれに対する便利なラッパーです。コンテキストを構築し、エンジン / レンダラーを登録し、`layout`、`renderWithContext`、`freeLayout` を行います。この制御が必要な場合にだけ、これらを直接使ってください。たとえば、エンジンの一部だけを登録する、カスタムの `LayoutEngine` や `RendererPlugin` を追加する、レイアウトを再実行せずに、同じレイアウト済みのグラフを複数の形式にレンダリングする（`layout` を一度呼び、形式ごとに `renderWithContext` を呼び、最後に `freeLayout` を呼ぶ）といった場合です。[リファレンス](/reference/)。
@@ -194,6 +210,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
+```
+
+```ts
+function readGraph(g: Graph): GraphReader;
 ```
 
 グラフの計算済みジオメトリの、プレーンで JSON シリアライズ可能なスナップショットを返します。ノードの位置、エッジのスプラインの制御点、エッジのラベル、クラスターのバウンディングボックス、グラフ全体の境界で、すべてポイント単位です。
@@ -262,13 +282,11 @@ function renderAsync(
   g:      Graph,
   format: OutputFormat,
   opts?:  AsyncRenderOptions,
-): Promise<{ output: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncRenderResult>;
 
 interface AsyncRenderOptions extends RenderOptions {
-  imageSizer?: (src: string) => Promise<{ w: number; h: number } | null>;
-  imageResolver?: (
-    src: string,
-  ) => Promise<{ bytes: Uint8Array; mime?: string } | Uint8Array | null>;
+  imageSizer?: (src: string) => Promise<AsyncImageSize>;
+  imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
   fontSet?: FontSetLike;  // default document.fonts when present
 }

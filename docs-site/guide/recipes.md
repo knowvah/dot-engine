@@ -55,6 +55,7 @@ layout side effect is what you're actually paying for.
 
 ## 3. Choose the y-axis for your renderer
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -320,6 +321,39 @@ addEdge(g, a, c);
 
 See `/reference` for the full `addEdge` signature and its strict-graph
 dedup behavior.
+
+## 7b. List the nodes and edges of a DOT file without a layout
+
+```ts
+import { parse, readGraph } from '@knowvah/dot-engine';
+
+const reader = readGraph(parse(`digraph {
+  start [label=<<b>Start</b>>]
+  "b" -> <b>
+  start -> "b"
+}`));
+
+const names = [...reader.nodes()].map((node) => (node.htmlName ? `<${node.name}>` : node.name));
+for (const edge of reader.edges()) {
+  console.log(`${names[edge.tail]} -> ${names[edge.head]}`);
+}
+for (const node of reader.nodes()) {
+  for (const { key, value, html } of node.attributes()) {
+    console.log(node.index, key, html ? 'html' : 'text', value);
+  }
+}
+// b -> <b>
+// start -> b
+// 0 label html <b>Start</b>
+```
+
+**Why:** `readGraph` reads what the file says without running a layout, so it
+costs time in step with the graph's size and suits very large files. Nodes are
+told apart by `index`, not by name: `"b"` and `<b>` are two nodes that are
+both named `b`, and edges give their ends as indices into `nodes()`. A value
+with `html: true` was written as `<...>` in the file; it is untrusted input, so
+show it as text and never insert it into a page as markup. See
+[`readGraph`](/guide/api#readgraph) for the rest of the rules.
 
 ## 8. Putting it together
 

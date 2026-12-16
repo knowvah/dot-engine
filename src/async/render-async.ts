@@ -32,10 +32,16 @@ export type { FontIssue, FontSetLike } from './fonts.js';
 export const DEFAULT_FONT_TIMEOUT_MS = 3000;
 
 /** Result of an async image-size lookup; `null` is a miss. */
-export type AsyncImageSize = { w: number; h: number } | null;
+export type AsyncImageSize = {
+  /** Intrinsic width, in pixels. */ w: number;
+  /** Intrinsic height, in pixels. */ h: number;
+} | null;
 
 /** Result of an async image-bytes lookup; `null` is a miss. */
-export type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+export type AsyncImageBytes = {
+  /** The image file's bytes. */ bytes: Uint8Array;
+  /** Its MIME type. Absent: inferred from the extension of `src`. */ mime?: string;
+} | Uint8Array | null;
 
 /** Options for {@link renderAsync}. */
 export interface AsyncRenderOptions extends RenderOptions {
@@ -54,13 +60,17 @@ export type AsyncSvgOptions = Omit<AsyncRenderOptions, 'engine'>;
 
 /** Resolved value of {@link renderAsync}. */
 export interface AsyncRenderResult {
+  /** The rendered output, in the requested format. */
   output: string;
+  /** The font faces that failed to load or timed out; empty when all loaded. */
   fontIssues: FontIssue[];
 }
 
 /** Resolved value of {@link renderSvgAsync}. */
 export interface AsyncSvgResult {
+  /** The rendered SVG. */
   svg: string;
+  /** The font faces that failed to load or timed out; empty when all loaded. */
   fontIssues: FontIssue[];
 }
 

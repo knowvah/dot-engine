@@ -7,6 +7,7 @@
  * @see lib/cgraph/cgraph.h:Agdesc_s
  */
 
+import { AttrMap } from './attr-map.js';
 import type { Edge } from './edge.js';
 import type { Node } from './node.js';
 import { type GraphInfo, makeGraphInfo } from './graphInfo.js';
@@ -96,17 +97,17 @@ export class Graph {
    * Replaces the Agattr_t / Agsym_t machinery for simple key-value access.
    * @see lib/cgraph/cgraph.h:Agattr_s ; lib/cgraph/attr.c:agattrrec
    */
-  attrs: Map<string, string>;
+  attrs: AttrMap;
 
   /**
    * Default attributes applied to all nodes in this graph scope: its own `node`
    * dictionary. The `parent` chain is C's dictionary view.
    * @see lib/cgraph/attr.c:agdatadict, agmakedatadict
    */
-  nodeDefaults: Map<string, string>;
+  nodeDefaults: AttrMap;
 
   /** Default attributes applied to all edges in this graph scope. */
-  edgeDefaults: Map<string, string>;
+  edgeDefaults: AttrMap;
 
   /**
    * Snapshot of the enclosing graphs' graph-attribute defaults (this graph ->
@@ -119,7 +120,7 @@ export class Graph {
    * @see lib/cgraph/subg.c:agsubg
    * @see lib/cgraph/attr.c:agmakeattrs
    */
-  graphDefaultsSnapshot?: Map<string, string>;
+  graphDefaultsSnapshot?: AttrMap;
 
   /**
    * Keys in `attrs` seeded by agmakeattrs rather than declared in this scope:
@@ -244,9 +245,9 @@ export class Graph {
     this.nodes = new Map();
     this.edges = [];
     this.subgraphs = new Map();
-    this.attrs = new Map();
-    this.nodeDefaults = new Map();
-    this.edgeDefaults = new Map();
+    this.attrs = new AttrMap();
+    this.nodeDefaults = new AttrMap();
+    this.edgeDefaults = new AttrMap();
     this.info = makeGraphInfo();
     this.parent = null;
     this.root = this;

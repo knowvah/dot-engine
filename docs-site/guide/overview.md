@@ -99,12 +99,14 @@ narrower import surface.
 | Parse DOT without rendering it                          | `@knowvah/dot-engine` — `parse(dot)`             |
 | Configure text measurement or image resolution globally | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Build a graph in code, no DOT text                      | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Read the nodes, edges and attributes of a DOT file without a layout | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Read back computed node/edge/cluster positions           | `@knowvah/dot-engine/api` — `getLayout`          |
 | Render to a format other than SVG (JSON, xdot, DOT, image map) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Drive a custom canvas/WebGL/PDF backend                  | `@knowvah/dot-engine/render` — `getDrawOps`      |
 
 `@knowvah/dot-engine/api` is the *build + inspect* door: construct a graph
-programmatically and read geometry off it. `@knowvah/dot-engine/render` is the
+programmatically, read what a parsed or built graph holds with `readGraph`
+(no layout), and read computed geometry off it with `getLayout` after layout. `@knowvah/dot-engine/render` is the
 *output* door: turn a graph (from either `parse()` or the builder) into a
 serialized format or a structured draw-op stream. The root `@knowvah/dot-engine`
 package re-exports both, plus the one-shot `renderSvg` convenience function

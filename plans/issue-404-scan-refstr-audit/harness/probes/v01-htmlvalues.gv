@@ -1,0 +1,1 @@
+digraph { a [width=<2> color=<red> shape=<box> fontname=<Courier> style=<filled> fillcolor=<yellow>]; a -> b [arrowhead=<dot> penwidth=<3>]; rankdir=<LR> }

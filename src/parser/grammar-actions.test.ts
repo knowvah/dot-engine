@@ -22,7 +22,7 @@ const harness = probeHarness(HARNESS);
 
 const edgesOf = (g: Graph): string[] => g.edges.map((e) => `${e.tail.name}${e.head.name}`);
 const portsOf = (g: Graph): (string | undefined)[][] =>
-  g.edges.map((e) => [e.attrs.get('tailport'), e.attrs.get('headport')]);
+  g.edges.map((e) => [e.attrs.getRaw('tailport'), e.attrs.getRaw('headport')]);
 
 describe('a probe renders as native renders it', () => {
   it.each([
@@ -95,7 +95,7 @@ describe('ports', () => {
 
 describe('concat', () => {
   const label = (text: string): string | undefined =>
-    parse(`digraph { a [label=${text}] }`).nodes.get('a')!.attrs.get('label');
+    parse(`digraph { a [label=${text}] }`).nodes.get('a')!.attrs.getRaw('label');
 
   it('gives plain text whatever the parts are', () => {
     expect(label('<x> + "y"')).toBe('xy');

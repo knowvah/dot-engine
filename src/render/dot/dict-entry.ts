@@ -10,7 +10,7 @@
 
 import { agstrcanon } from '../agstrcanon.js';
 import { encodeBytes } from '../../common/byte-string.js';
-import { HTML_STRING_MARK } from '../../common/html-string.js';
+import { markHtml } from '../../common/html-string.js';
 
 /** An attribute: the text of its name, and its raw value (an html one keeps its marker). */
 export interface DictEntry {
@@ -49,5 +49,5 @@ export function sortEntries(entries: readonly DictEntry[]): DictEntry[] {
  * the symbol's name string. @see lib/cgraph/write.c:write_canonstr
  */
 export function entryText(e: DictEntry, htmlName = false): string {
-  return agstrcanon(htmlName ? HTML_STRING_MARK + e.name : e.name) + '=' + agstrcanon(e.value);
+  return agstrcanon(htmlName ? markHtml(e.name) : e.name) + '=' + agstrcanon(e.value);
 }

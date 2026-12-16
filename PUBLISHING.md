@@ -26,7 +26,7 @@ the package to **already exist** on npm. So the very first
 
 ```sh
 git checkout main && git pull        # publish from the released tree
-npm run publish:check                # typecheck + build + `npm pack --dry-run`
+npm run publish:check                # typecheck + build + packed-types check + `npm pack --dry-run`
 npm login                            # once per machine
 npm publish                          # publishes 0.1.0; prompts for your 2FA OTP
 ```

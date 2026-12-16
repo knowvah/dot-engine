@@ -80,7 +80,8 @@ for at fange en undtagelse. Se [Fejl og undtagelser](/da/guide/errors).
 ### `parse` / `ParseError`
 
 ```ts
-function parse(dotSource: string): Graph;
+function parse(dotSource: string | Uint8Array): Graph;
+function encodeBytes(text: string): Uint8Array;
 ```
 
 Parser DOT til den hukommelsesinterne grafmodel **uden** at lægge den ud. Nyttig
@@ -102,14 +103,17 @@ abstract class DotEngineError extends Error implements GvError {
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
+  context?: Record<string, string>;
 }
 class RenderError extends DotEngineError {
-  readonly type: 'render' | 'semantic';
+  readonly type: GvErrorType; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE, else 'render'
   readonly code: GvErrorCode; // 'RENDER_ERROR' | 'UNKNOWN_LAYOUT' | 'UNSUPPORTED_FEATURE'
+  readonly friendlyMessage: string;
 }
 class InternalError extends DotEngineError {
   readonly type: 'render';
   readonly code: 'INTERNAL_ERROR';
+  readonly friendlyMessage: string;
 }
 function isGvError(e: unknown): e is GvError;
 ```
@@ -128,8 +132,8 @@ formen på `GvError` og [Reference](/reference/) for medlemslisten for
 ### `setTextMeasurer` / `getTextMeasurer`
 
 ```ts
-function setTextMeasurer(measurer: TextMeasurer | null): void;
-function getTextMeasurer(): TextMeasurer;
+function setTextMeasurer(measurer: TextMeasurer | undefined): void;
+function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
 Registrerer (eller rydder, med `null`) den proces-globale tekstmåler, som
@@ -218,14 +222,14 @@ function renderSvgAsync(
   dotSource: string,
   engine: EngineName,
   opts?: AsyncSvgOptions,
-): Promise<{ svg: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncSvgResult>;
 
 function renderSvgInto(
   id: string,
   src: string,
   engine: EngineName,
   opts?: RenderSvgIntoOptions,
-): Promise<{ element: SVGSVGElement; fontIssues: FontIssue[] }>;
+): Promise<RenderSvgIntoResult>;
 
 type FontIssue = { face: string; reason: 'failed' | 'timeout' };
 type AsyncSvgOptions = Omit<AsyncRenderOptions, 'engine'>;
@@ -233,6 +237,7 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
   sanitize?: (svg: string) => string;
   trusted?: boolean;
   document?: Document;
+  domParser?: SvgParserLike;
 }
 ```
 
@@ -252,12 +257,23 @@ aldrig; de kommer tilbage i `fontIssues`. Se
 ```ts
 class GvcContext {
   constructor(measurer: TextMeasurer, options?: { debug?: DebugOptions });
-  register(plugin: LayoutEngine | RendererPlugin): void;
+  textMeasurer: TextMeasurer;
+  readonly debug: DebugOptions | undefined;
+  imageSizer?: ImageSizer;
+  imageResolver?: ImageResolver;
+  register(plugin: RendererPlugin): void;
+  register(plugin: LayoutEngine): void;
+  bestRenderer(format: string): RendererPlugin;
   layout(g: Graph, engineName: EngineName): void;
   freeLayout(g: Graph, engineName: EngineName): void;
 }
 
-function renderWithContext(ctx: GvcContext, g: Graph, format: string): string;
+function renderWithContext(
+  ctx: GvcContext,
+  g: Graph,
+  format: string,
+  inlineImages?: boolean,
+): string;
 ```
 
 Orkestrering på lavere niveau til kaldere, der skal styre layout og rendering som
@@ -320,6 +336,10 @@ Se [Byg en graf i kode](/da/guide/build-a-graph) og
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
+```
+
+```ts
+function readGraph(g: Graph): GraphReader;
 ```
 
 Returnerer et almindeligt, JSON-serialiserbart snapshot af grafens beregnede
@@ -420,13 +440,11 @@ function renderAsync(
   g:      Graph,
   format: OutputFormat,
   opts?:  AsyncRenderOptions,
-): Promise<{ output: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncRenderResult>;
 
 interface AsyncRenderOptions extends RenderOptions {
-  imageSizer?: (src: string) => Promise<{ w: number; h: number } | null>;
-  imageResolver?: (
-    src: string,
-  ) => Promise<{ bytes: Uint8Array; mime?: string } | Uint8Array | null>;
+  imageSizer?: (src: string) => Promise<AsyncImageSize>;
+  imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
   fontSet?: FontSetLike;  // default document.fonts when present
 }

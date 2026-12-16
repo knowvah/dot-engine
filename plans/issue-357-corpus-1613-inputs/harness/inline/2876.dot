@@ -1,0 +1,1 @@
+digraph { ab [label="\Nx"]; ab -> cd [label="\Ty"]; }

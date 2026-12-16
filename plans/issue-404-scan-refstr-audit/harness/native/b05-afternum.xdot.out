@@ -1,0 +1,12 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 36 144 36 144 0 ",
+		bb="0,0,144,36",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	a	[_draw_="c 7 -#000000 e 72 18 72 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 72 13.8 0 6.21 1 -a ",
+		height=0.5,
+		pos="72,18",
+		width=2];
+}

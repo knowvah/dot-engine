@@ -6,6 +6,7 @@
  * @see lib/common/shapes.c:poly_gencode
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Node } from '../model/node.js';
 import type { Point } from '../model/geom.js';
 import type { RenderJob } from '../gvc/job.js';
@@ -101,7 +102,7 @@ function renderEllipseRing(
 ): void {
   const { renderer, job } = ctx;
   if (ctx.style.wedged && j === 0 && isMulticolor(ctx.fillcolor)) {
-    wedgedEllipse(job, af, ctx.fillcolor, renderer, () => `in node ${ctx.node.name}`);
+    wedgedEllipse(job, af, ctx.fillcolor, renderer, () => `in node ${agNameOf(ctx.node)}`);
     renderEllipse(af, renderer, job, false); // boundary unfilled
   } else {
     renderEllipse(af, renderer, job, filled);
@@ -117,7 +118,7 @@ function renderEllipseRing(
  */
 function renderStripedRing(af: Point[], j: number, ctx: RingCtx): void {
   const { renderer, job } = ctx;
-  if (j === 0) stripedBox(job, af, ctx.fillcolor, true, renderer, () => `in node ${ctx.node.name}`);
+  if (j === 0) stripedBox(job, af, ctx.fillcolor, true, renderer, () => `in node ${agNameOf(ctx.node)}`);
   renderPolygon(af, renderer, job, false);
 }
 

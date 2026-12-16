@@ -87,7 +87,8 @@ intercepteze o excepție. Consultați [Erori și excepții](/ro/guide/errors).
 ### `parse` / `ParseError`
 
 ```ts
-function parse(dotSource: string): Graph;
+function parse(dotSource: string | Uint8Array): Graph;
+function encodeBytes(text: string): Uint8Array;
 ```
 
 Analizează DOT în modelul de graf din memorie **fără** a-l aranja. Util pentru
@@ -109,14 +110,17 @@ abstract class DotEngineError extends Error implements GvError {
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
+  context?: Record<string, string>;
 }
 class RenderError extends DotEngineError {
-  readonly type: 'render' | 'semantic';
+  readonly type: GvErrorType; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE, else 'render'
   readonly code: GvErrorCode; // 'RENDER_ERROR' | 'UNKNOWN_LAYOUT' | 'UNSUPPORTED_FEATURE'
+  readonly friendlyMessage: string;
 }
 class InternalError extends DotEngineError {
   readonly type: 'render';
   readonly code: 'INTERNAL_ERROR';
+  readonly friendlyMessage: string;
 }
 function isGvError(e: unknown): e is GvError;
 ```
@@ -135,8 +139,8 @@ arunca fiecare funcție, [Tipuri](/ro/guide/types) pentru forma `GvError` și
 ### `setTextMeasurer` / `getTextMeasurer`
 
 ```ts
-function setTextMeasurer(measurer: TextMeasurer | null): void;
-function getTextMeasurer(): TextMeasurer;
+function setTextMeasurer(measurer: TextMeasurer | undefined): void;
+function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
 Înregistrează (sau șterge, cu `null`) măsurătorul de text global la nivel de
@@ -230,14 +234,14 @@ function renderSvgAsync(
   dotSource: string,
   engine: EngineName,
   opts?: AsyncSvgOptions,
-): Promise<{ svg: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncSvgResult>;
 
 function renderSvgInto(
   id: string,
   src: string,
   engine: EngineName,
   opts?: RenderSvgIntoOptions,
-): Promise<{ element: SVGSVGElement; fontIssues: FontIssue[] }>;
+): Promise<RenderSvgIntoResult>;
 
 type FontIssue = { face: string; reason: 'failed' | 'timeout' };
 type AsyncSvgOptions = Omit<AsyncRenderOptions, 'engine'>;
@@ -245,6 +249,7 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
   sanitize?: (svg: string) => string;
   trusted?: boolean;
   document?: Document;
+  domParser?: SvgParserLike;
 }
 ```
 
@@ -264,12 +269,23 @@ precum și [Referință](/reference/).
 ```ts
 class GvcContext {
   constructor(measurer: TextMeasurer, options?: { debug?: DebugOptions });
-  register(plugin: LayoutEngine | RendererPlugin): void;
+  textMeasurer: TextMeasurer;
+  readonly debug: DebugOptions | undefined;
+  imageSizer?: ImageSizer;
+  imageResolver?: ImageResolver;
+  register(plugin: RendererPlugin): void;
+  register(plugin: LayoutEngine): void;
+  bestRenderer(format: string): RendererPlugin;
   layout(g: Graph, engineName: EngineName): void;
   freeLayout(g: Graph, engineName: EngineName): void;
 }
 
-function renderWithContext(ctx: GvcContext, g: Graph, format: string): string;
+function renderWithContext(
+  ctx: GvcContext,
+  g: Graph,
+  format: string,
+  inlineImages?: boolean,
+): string;
 ```
 
 Orchestrare de nivel inferior pentru apelanții care trebuie să conducă
@@ -335,6 +351,10 @@ Consultați [Construirea unui graf în cod](/ro/guide/build-a-graph) și
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
+```
+
+```ts
+function readGraph(g: Graph): GraphReader;
 ```
 
 Returnează o instantanee simplă, serializabilă în JSON, a geometriei calculate
@@ -438,13 +458,11 @@ function renderAsync(
   g:      Graph,
   format: OutputFormat,
   opts?:  AsyncRenderOptions,
-): Promise<{ output: string; fontIssues: FontIssue[] }>;
+): Promise<AsyncRenderResult>;
 
 interface AsyncRenderOptions extends RenderOptions {
-  imageSizer?: (src: string) => Promise<{ w: number; h: number } | null>;
-  imageResolver?: (
-    src: string,
-  ) => Promise<{ bytes: Uint8Array; mime?: string } | Uint8Array | null>;
+  imageSizer?: (src: string) => Promise<AsyncImageSize>;
+  imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
   fontSet?: FontSetLike;  // default document.fonts when present
 }

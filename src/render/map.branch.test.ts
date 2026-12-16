@@ -254,7 +254,7 @@ describe('plainNodeAttrs — label branch: malformed HTML falls back to quoted r
     const g = parseAndLayout('digraph G { a [label=<<unclosed>>]; }');
     const a = g.nodes.get('a')!;
     expect((a.info.label as TextlabelT | undefined)?.u.kind).toBe('txt');
-    const raw = a.attrs.get('label')!;
+    const raw = a.attrs.getRaw('label')!;
     expect(isHtmlValue(raw)).toBe(true);
     const attrs = plainNodeAttrs(a, g);
     expect(attrs.label).toBe(agstrcanonText('<unclosed>'));

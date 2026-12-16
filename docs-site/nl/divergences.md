@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1517,7 +1517,11 @@ wijkt af van native Graphviz. Gevonden door de missie `v2-silent-gaps`
   berekend (`src/common/libm-atan2.ts`, 0 missers op 100k steekproeven); dat
   komt overeen met de macOS-libm, behalve bij de zeldzame invoer waarop macOS
   niet correct afrondt (ongeveer 0,4% van willekeurige invoer; `windows-KW91` en
-  `share-b106` treffen er een). `cos`/`sin` bij de poortplaatsing
+  `share-b106` treffen er een). De `conc_slope` van dot (`splines.c`, bij
+  `concentrate=true`; in de port `concSlope`) roept sinds
+  [#370](https://github.com/knowvah/dot-engine/issues/370) hetzelfde model aan
+  voor zijn vier `atan2`-aanroepen; elke andere `atan2`-aanroep gebruikt
+  `Math.atan2`. `cos`/`sin` bij de poortplaatsing
   (`T_Wd * cos(alpha)`) worden niet gemodelleerd (uitspraak op #209), en een
   verschil van 1 ulp daar tussen de macOS-libm en V8's `Math.cos`/`Math.sin`
   verschuift de lay-out nog steeds: op macOS ligt `cos(-2.3840764867756761)` 1

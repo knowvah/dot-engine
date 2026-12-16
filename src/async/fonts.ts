@@ -3,11 +3,20 @@ import { canvasFont } from '../common/css-font.js';
 import type { FontRequest } from './collect.js';
 
 /** A font that could not be made available before measuring. */
-export type FontIssue = { face: string; reason: 'failed' | 'timeout' };
+export type FontIssue = {
+  /** The CSS font shorthand that was loaded, such as `bold 14px "Helvetica", sans-Serif`. */
+  face: string;
+  /** `failed`: the load rejected or a face reported an error; `timeout`: the deadline passed first. */
+  reason: 'failed' | 'timeout';
+};
 
 /** Structural subset of `FontFaceSet`; the real object satisfies it. */
 export interface FontSetLike {
-  load(font: string): Promise<readonly { status?: string }[]>;
+  /** Load the faces that match the CSS font shorthand `font`, as `FontFaceSet.load` does. */
+  load(font: string): Promise<readonly {
+    /** The face's load status; `error` makes the face a `failed` issue. */
+    status?: string;
+  }[]>;
 }
 
 type Outcome = FontIssue['reason'] | 'ok';

@@ -94,7 +94,7 @@ function clustNode(
   // the counter, so index_counter never advances: every proxy for a cluster is
   // named `__0:<cluster>` and agnode create-or-get returns one shared node per
   // cluster. Replicate that (idx is retained for parity but not advanced).
-  const name = `__${idx.v}:${cg.name}`;
+  const name = `__${idx.v}:${agNameOf(cg)}`;
   const cn = agnode(root, name, true)!;
   cn.info.clustnode = true; // SET_CLUST_NODE
   agsubnode(cg, cn, true);

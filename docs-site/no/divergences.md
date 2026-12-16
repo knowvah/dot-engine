@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1506,7 +1506,11 @@ avviker fra innebygd Graphviz. Funnet av oppdraget `v2-silent-gaps`
   (`src/common/libm-atan2.ts`, 0 bom på 100k stikkprøver), noe som samsvarer med
   macOS' libm unntatt på de sjeldne inndataene der macOS ikke avrunder korrekt
   (omtrent 0,4 % av tilfeldige inndata; `windows-KW91` og `share-b106` treffer
-  ett). `cos`/`sin` ved portplasseringen (`T_Wd * cos(alpha)`) modelleres ikke
+  ett). dots `conc_slope` (`splines.c`, under `concentrate=true`; i porten
+  `concSlope`) kaller den samme modellen for sine fire `atan2`-kall siden
+  [#370](https://github.com/knowvah/dot-engine/issues/370); alle andre
+  `atan2`-kall bruker `Math.atan2`. `cos`/`sin` ved portplasseringen
+  (`T_Wd * cos(alpha)`) modelleres ikke
   (avgjørelse på #209), og et avvik på 1 ulp der mellom macOS' libm og V8s
   `Math.cos`/`Math.sin` flytter fortsatt oppsettet: på macOS ligger
   `cos(-2.3840764867756761)` 1 ulp fra V8s verdi, og fdps kraftløkke forsterker

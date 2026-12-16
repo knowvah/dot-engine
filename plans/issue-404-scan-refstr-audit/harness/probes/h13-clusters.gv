@@ -1,0 +1,1 @@
+digraph { subgraph <cluster_h> { label=<<b>t</b>>; x } subgraph "cluster_q" { y } <x2> -> x [lhead=<cluster_h>] }

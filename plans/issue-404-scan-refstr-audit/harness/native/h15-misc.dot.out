@@ -1,0 +1,17 @@
+digraph {
+	graph [bb="0,0,126,108"];
+	node [label="\N"];
+	a	[URL=<u>,
+		height=0.5,
+		label=<x>,
+		pos="27,90",
+		tooltip=<t>,
+		width=0.75];
+	"%3"	[height=0.5,
+		pos="99,90",
+		width=0.75];
+	b	[height=0.5,
+		pos="99,18",
+		width=0.75];
+	"%3" -> b	[pos="e,99,36.104 99,71.697 99,64.407 99,55.726 99,47.536"];
+}

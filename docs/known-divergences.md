@@ -150,7 +150,9 @@ solve flips the fitted spline's segment count (the other 2 ids,
 position-only delta with no piece-count flip). Accepted at the engine-track
 level via `test/corpus/accepted-divergences-engines.json`, joined into
 `PARITY-twopi.md` by `parity-report.ts` — the same join `accepted.ts` performs
-for the dot-track `PARITY-dot.md`.
+for the dot-track `PARITY-dot.md`. All nine ids now read `oracle-nondeterministic`
+on the twopi xdot track, because native itself varies on them: see the ruling
+paragraph below.
 
 The `oldarrows` RCA (2026-07-28) pinned the exact flip site of the family's
 point-count symptom. Its `i`–`Z`–`I` fan is collinear on a ring diameter, and
@@ -170,10 +172,54 @@ injecting the oracle's pre-routing `ND_pos` into the port yields 0 diffs
 
 **Native does not repeat these edges (2026-12-13, #336).** Native draws `Z->I` and
 `i->Z` in two or three ways from run to run, because GTS orders edges by allocation
-address. Since #336 the port has one edge wrong where it had two, measured against the
+address: twopi's overlap removal triangulates through `lib/neatogen/overlap.c:366`
+(`call_tri`) into `lib/neatogen/delaunay.c:delaunay_tri`, whose
+`gts_surface_foreach_edge` walk (`delaunay.c:347`) visits edges in that order.
+Since #336 the port has one edge wrong where it had two, measured against the
 drawing native makes most often; against a run that draws `Z->I` straight, the port is
-worse than before. The text above describes the state before #336. A ruling is asked in
-[#391](https://github.com/knowvah/dot-engine/issues/391).
+worse than before. The text above describes the state before #336.
+
+**Ruling (#391, Option 1, 2026-12-14).** There is no single native drawing to equal,
+so all nine ids read `oracle-nondeterministic` on the twopi xdot track. Four of them
+(`linux.x86-arrows_dot`, `macosx-arrows_dot`, `nshare-arrows_dot`,
+`tree-graphs-directed-oldarrows`) get that status from the walk's probe, which draws
+native three more times on a divergence. The probe often misses the variation on the
+other five, and its per-machine record then keeps them `diverged`. So those five are
+pinned in `test/corpus/oracle-nondeterministic.json`, which the probe reads first.
+Each pin holds its measurement: 40 runs of the carried 16.1.3 build, `-Ktwopi -Txdot`,
+on 2026-12-15, counted by distinct output with
+`bash plans/issue-391-twopi-arrows-nondeterministic/harness/measure.sh 40`. A pin's
+`nDraws` is the number of distinct outputs those runs showed, so it is a lower bound.
+Run the harness again after an oracle or carried-patch change, and update the pins
+from its output:
+
+| id | distinct | runs per output |
+|---|---:|---|
+| `graphs-arrows` | 3 | 30, 9, 1 |
+| `graphs-newarrows` | 2 | 34, 6 |
+| `graphs-arrowsize` | 3 | 32, 4, 4 |
+| `share-newarrows` | 3 | 33, 6, 1 |
+| `windows-newarrows` | 2 | 34, 6 |
+
+A pin applies only after a row diverges, so a pinned row that equals native still
+reads `pass`. Because a pin decides without drawing native, a pinned row cannot show
+a new port regression on the twopi xdot track; a change to twopi layout or routing
+needs these five ids compared with native by hand.
+
+Remove a pin only with this paragraph. To remove one: delete it from the pin file;
+re-walk its id as #391's AD-4 did (copy `parity-twopi.jsonl` without the row to
+`$TMPDIR`, run `engine-walk.ts twopi` on the copy with `XDG_CACHE_HOME` in `$TMPDIR`,
+and put the new row back where the old one sat in `parity-twopi.jsonl` and
+`parity-twopi.json`, recounting `counts`); regenerate the dashboards with
+`parity-report.ts`; and edit this paragraph and its table.
+
+The nine entries in `accepted-divergences-engines.json` stay (#391's AD-5). The
+twopi xdot track no longer reads the five pinned ones, since those rows are not
+`diverged`, and their bounds (32, 32, 64, 12 and 12 draw-op diffs) describe the rows
+before #336. What still reads them is the plain track:
+`accepted-divergences-plain.json` accepts these ids because they diverged on the
+xdot track with an accepted mechanism. Issue
+[#391](https://github.com/knowvah/dot-engine/issues/391) has the measurements.
 
 `1855` is the radial/star **mirror** variant of the same pre-routing PRISM FP
 mechanism (accepted 2026-07-11): its 31 leaves are exactly cocircular, so the
@@ -1552,12 +1598,13 @@ fallback is not routed, so neither input reaches it any more.
 `2870_3` threw in the port until [#300](https://github.com/knowvah/dot-engine/issues/300)
 ported the change that fixed it natively (`flat_edges` skips self loops in the
 `other` scan, so a labeled rank-0 loop no longer adds an empty rank); it is
-now conformant on the same six formats. The seventh, `2760`,
-is quarantined as `oracle-crash`: native 16.1.2 still dies on a segmentation
-fault on it, and upstream marks its test as an expected failure. The carried
-16.1.3 oracle renders it ([U2](#u2)) and the port equals it since [#376](https://github.com/knowvah/dot-engine/issues/376);
-its admission is left to
-[#357](https://github.com/knowvah/dot-engine/issues/357).
+now conformant on the same six formats. The seventh, `2760`, was
+quarantined as `oracle-crash`: native 16.1.2 dies on a segmentation fault on
+it, and upstream marks its test as an expected failure. The carried 16.1.3
+oracle renders it ([U2](#u2)), and the port equals it on the same six formats
+since [#376](https://github.com/knowvah/dot-engine/issues/376), so
+[#357](https://github.com/knowvah/dot-engine/issues/357) admitted it.
+Pristine 16.1.3 still dies on a segmentation fault on it.
 
 [#298](https://github.com/knowvah/dot-engine/issues/298) also admitted six
 inputs that were quarantined as `oracle-crash` but do not crash the oracle:
@@ -1589,8 +1636,38 @@ that it is ported.
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp's `deriveGraph` and `genPorts` order nodes by `ND_id` (`eb0eda57c`, upstream 2879) | 10 rows on 7 ids, all oracle-nondeterministic at 16.1.2 and deterministic now. `1652`, `2108`, `2371` and `2475_2` pass; `2475_1` diverges by solver drift; on `json`, `share-b124` is conformant and `tree-doc-infosrc-plugins` accepted. The port already orders by creation, as 16.1.3 does | `fdp` |
 | [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` weight saturation (#359: ported, with the rest of `basic_merge` and `merge_oneway`. A graph whose merged weights passed INT_MAX threw and now draws; the other weight sums still throw the 32-bit limit error where native wraps: `merge_chain` ([#397](https://github.com/knowvah/dot-engine/issues/397)), the `group` factor and newrank's `merge` ([#333](https://github.com/knowvah/dot-engine/issues/333)), and a weight above INT_MAX, which `late_int` reads as the default ([#398](https://github.com/knowvah/dot-engine/issues/398))); `_background` text ops; `parseString` escaped backslashes (#361: the parse is ported, with [#330](https://github.com/knowvah/dot-engine/issues/330); the text ops it feeds in `_background` are not drawn until #360); `pack` reads `sortv` as unsigned (#365: ported. A negative `sortv` now wraps and sorts its component last, as native does; the port used to read it as 0 and sort it first. The read follows macOS libc, which reads at most 512 characters of the number and glibc does not, so an oracle built on Linux reads a longer `sortv` differently. dot's components get a `sortv` only from a user `_cc_<n>` subgraph, which the port does not reuse yet, [#349](https://github.com/knowvah/dot-engine/issues/349)) | none in the corpus walks or the goldens | `dot`; xdot; xdot; `pack` |
 
-Graphviz 16.1.3 adds seven inputs. They are quarantined as `pending-input`
-until [#357](https://github.com/knowvah/dot-engine/issues/357) admits them.
+### 16.1.3 inputs {#inputs-16-1-3}
+
+Graphviz 16.1.3 adds seven inputs: `2750`, `2753`, `2754`, `2879`, `2880`,
+`xdot_span` and `xdot_slash_span`. They were quarantined as `pending-input`
+until [#357](https://github.com/knowvah/dot-engine/issues/357) admitted them,
+with `2760` (previous section).
+
+- **Conformant on `dot`:** six of them and `2760` equal native carried 16.1.3
+  on svg, xdot, `-Tdot`, `plain`, `json` and the imagemap.
+  - `2753` and `2754` are one input twice: `flat_edges` with `nslimit1=0`.
+  - `2880` uses `splines=ortho`.
+  - `xdot_span` and `xdot_slash_span` draw no `T` op on either side.
+    Upstream's second step for `xdot_slash_span` (`neato -n1`) waits on
+    [#399](https://github.com/knowvah/dot-engine/issues/399).
+- **`2750` on `dot`:** native exits 1 with no output. The exit comes from the
+  library, not from the `dot` command's render skip (next section):
+  `lib/common/ns.c:x_cutval` reports `Error: overflow when computing edge
+  weight sum` and exits. The port prints the same line and throws a
+  `RenderError` (`src/layout/dot/ns-range.ts:cutvalOverflow`). So its survey
+  row reads `oracle-error`.
+- **Other engines:** on the seven other engines, all eight ids equal native
+  on the same six formats, except these:
+
+| ids | engine | difference | cause | issue |
+|---|---|---|---|---|
+| `2753`, `2754` | `sfdp` | the triangle is drawn in another orientation | [A1](#a1-floating-point-determinism-force-directed-engines): `pow(dist, 2)` in `spring_electrical_embedding` rounds a near-tie differently in macOS libm and the port's `pow`; `pcp_rotate` turns the drift into a rotation | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2750` | `sfdp` | positions drift by at most 0.037 pt | A1, the same `pow` near-tie | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2760` | `fdp` | node `l` stays at the origin | two clusters named `cluster` share one derived node in `deriveGraph`; the port builds two, and `l` gets the second one's id | [#224](https://github.com/knowvah/dot-engine/issues/224), audit [#332](https://github.com/knowvah/dot-engine/issues/332) |
+
+The eight ids have no survey or walk rows yet. They enter the survey and the
+walks at the maintainer's next full run. The classification is
+`plans/issue-357-corpus-1613-inputs/classification.md`.
 
 ## 16.1.2 render skip (not ported, #299) {#render-skip-16-1-2}
 
@@ -1642,7 +1719,9 @@ The probe is `digraph { ordering=bogus; a -> b }`
 | port, with a handler set by `agseterrf` | n/a | the drawing | the handler receives `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` |
 
 With no native document there is nothing to compare, so each row below is an
-oracle error, not a divergence and not an accepted delta.
+oracle error, not a divergence and not an accepted delta. Not every
+`oracle-error` row is a render skip: `2750`'s native exit comes from the
+library ([16.1.3 inputs](#inputs-16-1-3)), so it is not in this table.
 
 **`dot` survey, 30 ids**, by the first error layout reports. 26 were in the
 survey at 16.1.1 (all conformant except `2781` and `2781_1`, which were
@@ -1826,10 +1905,13 @@ differs from native Graphviz. Found by the `v2-silent-gaps` mission
   rounded (`src/common/libm-atan2.ts`, 0 misses on 100k samples), which
   matches macOS libm except on the rare inputs where macOS is not correctly
   rounded (about 0.4% of random inputs; `windows-KW91` and `share-b106` meet
-  one). `cos`/`sin` at the port placement (`T_Wd * cos(alpha)`) are not
-  modelled (ruling on #209), and a 1-ulp gap there between macOS libm and
-  V8's `Math.cos`/`Math.sin` still moves the layout: macOS
-  `cos(-2.3840764867756761)` is 1 ulp from V8's, and fdp's force loop
+  one). dot's `conc_slope` (`splines.c`, under `concentrate=true`; port
+  `concSlope`) calls the same model for its four `atan2` calls since
+  [#370](https://github.com/knowvah/dot-engine/issues/370); every other `atan2`
+  call uses `Math.atan2`. `cos`/`sin` at the port placement
+  (`T_Wd * cos(alpha)`) are not modelled (ruling on #209), and a 1-ulp gap there
+  between macOS libm and V8's `Math.cos`/`Math.sin` still moves the layout:
+  macOS `cos(-2.3840764867756761)` is 1 ulp from V8's, and fdp's force loop
   amplifies that to about 3 in. The golden `parallel-cluster-ldbxtried`, the
   corpus rows `graphs-ldbxtried`, `tree-graphs-directed-ldbxtried`,
   `share-ldbxtried`, `graphs-b15`, `graphs-b51`, `2796`,

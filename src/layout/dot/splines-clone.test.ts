@@ -15,6 +15,7 @@
  * @see .agent-notes/path-structure-xns-residuals.md ("## F7 outcome")
  */
 
+import { AttrMap } from '../../model/attr-map.js';
 import { describe, it, expect } from 'vitest';
 import { Graph } from '../../model/graph.js';
 import { Node } from '../../model/node.js';
@@ -53,7 +54,7 @@ describe('cloneNode — fresh AGSEQ, not orign.id carried across graphs', () => 
     orign.info.coord = { x: 5, y: 7 };
     orign.info.lw = 10; orign.info.rw = 11; orign.info.ht = 12;
     orign.attrs.set('label', 'foo');
-    orign.nodeDefaultsSnapshot = new Map([['fontsize', '8']]);
+    orign.nodeDefaultsSnapshot = new AttrMap([['fontsize', '8']]);
 
     const auxg = new Graph('auxg', 'directed');
     const clone = cloneNode(auxg, orign);

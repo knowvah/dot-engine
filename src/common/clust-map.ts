@@ -11,7 +11,7 @@
  */
 
 import type { Graph } from '../model/graph.js';
-import { hasStaticName } from '../model/cgraph-ops.js';
+import { hasStaticName, agNameOf } from '../model/cgraph-ops.js';
 import { agwarningf } from './agerr.js';
 import { mapbool } from './map-bool.js';
 
@@ -35,7 +35,7 @@ function fillMap(g: Graph, st: ClustMapState): void {
   const n = g.info.n_cluster ?? 0;
   for (let c = 0; c < n; c++) {
     const cl = g.info.clust![c]!;
-    const s = cl.name;
+    const s = agNameOf(cl);
     const anon = hasStaticName(cl);
     if (st.map.has(s) || (anon && st.anonKeyed)) {
       agwarningf(`Two clusters named ${s} - the second will be ignored`);
@@ -65,6 +65,6 @@ export function mkClustMap(g: Graph): Map<string, Graph> {
  */
 export function isACluster(g: Graph): boolean {
   if (g === g.root) return true;
-  if (g.name.toLowerCase().startsWith('cluster')) return true;
+  if (agNameOf(g).toLowerCase().startsWith('cluster')) return true;
   return mapbool(g.attrs.get('cluster'));
 }

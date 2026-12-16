@@ -6,6 +6,7 @@
  * @see lib/cgraph/grammar.y
  */
 
+import { AttrMap } from '../model/attr-map.js';
 import { Graph, type GraphKind } from '../model/graph.js';
 import { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
@@ -77,8 +78,8 @@ interface EndNode { readonly node: Node; readonly port: string | null }
  * already-created node's snapshot.
  * @see lib/cgraph/attr.c:agnodeattr_init, agmakeattrs
  */
-function effectiveNodeDefaults(scope: Graph): Map<string, string> {
-  const eff = new Map<string, string>();
+function effectiveNodeDefaults(scope: Graph): AttrMap {
+  const eff = new AttrMap();
   for (let g: Graph | null = scope; g !== null; g = g.parent) {
     for (const [k, v] of g.nodeDefaults) {
       if (!eff.has(k)) eff.set(k, v);

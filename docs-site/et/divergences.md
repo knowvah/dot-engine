@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1463,7 +1463,11 @@ erineb natiivsest Graphvizist. Leitud missiooniga `v2-silent-gaps`
   korrektselt ümardatuna (`src/common/libm-atan2.ts`, 0 möödalasku 100k
   valimil), mis ühtib macOS-i libm-iga, välja arvatud harvadel sisenditel, kus
   macOS ei ümarda korrektselt (umbes 0,4% juhuslikest sisenditest;
-  `windows-KW91` ja `share-b106` satuvad ühele). Pordipaigutuse `cos`/`sin`
+  `windows-KW91` ja `share-b106` satuvad ühele). dot'i `conc_slope`
+  (`splines.c`, `concentrate=true` korral; pordis `concSlope`) kutsub alates
+  [#370](https://github.com/knowvah/dot-engine/issues/370) oma nelja
+  `atan2`-kutse jaoks sama mudelit; kõik teised `atan2`-kutsed kasutavad
+  funktsiooni `Math.atan2`. Pordipaigutuse `cos`/`sin`
   (`T_Wd * cos(alpha)`) ei modelleerita (otsus #209 kohta) ning seal nihutab
   macOS-i libm-i ja V8 `Math.cos`/`Math.sin` vaheline 1 ulp-i erinevus endiselt
   paigutust: macOS-is on `cos(-2.3840764867756761)` V8 väärtusest 1 ulp kaugusel

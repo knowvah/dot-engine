@@ -201,10 +201,11 @@ const NATIVE_EDGE_POS = {
  * on both inputs. All are the merge vnode, which has both lists: the two edges
  * that end at it, then the shared piece that starts there.
  */
-// Code review: the slope rows compare native libm atan2 values with V8's
-// atan2 bit-exactly (toBe). Revisit if a platform or V8 change moves a last
-// bit: loosen to toBeCloseTo then. (The two already differ in the last bit on
-// other inputs: see NATIVE_SMODE_CONC_SLOPES below.)
+// Code review: the slope rows compare native libm atan2 values with the
+// port's correctly rounded model (libmAtan2, ruling on #370) bit-exactly
+// (toBe). macOS libm is not correctly rounded on every input (about 0.36% of
+// random ones, .agent-notes/issue-209.md); revisit if a platform change moves
+// a last bit here: loosen to toBeCloseTo then.
 const NATIVE_CONC_SLOPES = [
   -1.2256343628802466,
   -1.2256343628802466,
@@ -375,12 +376,13 @@ describe('test_2764 (a repeated edge out of a cluster under concentrate)', () =>
 const SRC_SMODE = 'digraph{concentrate=true; a->b->c->d->e->f->g->h->i; a->i; a->h; b->i}\n';
 
 /**
- * conc_slope's three returns on SRC_SMODE, native 16.1.2 carried, in call
- * order (the same lldb probe). The port's inputs to the second and third are
- * native's, and its value is one unit in the last place away: V8's
- * `Math.atan2(-72, -3.956822370393837)` is -1.625696968152417 and its
- * `Math.atan2(-72, -27.5)` is -1.9356413338963296, where the oracle's libm
- * (macOS arm64) returns -1.6256969681524167 and -1.9356413338963294.
+ * conc_slope's three returns on SRC_SMODE, native 16.1.3 carried, in call
+ * order (the same lldb probe, re-read 2026-12-15; equal to 16.1.2's). The
+ * port's inputs are native's. V8's `Math.atan2(-72, -3.956822370393837)` is
+ * -1.625696968152417 and its `Math.atan2(-72, -27.5)` is -1.9356413338963296,
+ * one unit in the last place from the oracle's libm (macOS arm64),
+ * -1.6256969681524167 and -1.9356413338963294; the correctly rounded model
+ * the port calls (libmAtan2, ruling on #370) returns libm's values.
  */
 const NATIVE_SMODE_CONC_SLOPES = [
   -1.7532188303456131,
@@ -388,16 +390,13 @@ const NATIVE_SMODE_CONC_SLOPES = [
   -1.7806691510243731,
 ] as const;
 
-/** One unit in the last place of a double whose magnitude is in [1, 2). */
-const ULP_1_TO_2 = Number.EPSILON;
-
 // endSeg's three callers. Only finishChain under a hackflag view tests its merge
 // on a node other than the one conc_slope runs on; these pin the other calls, so
 // a change to the merge test that reached them would show.
 describe('endSeg callers whose merge test did not move (issue #301)', () => {
   collectDiagnostics();
 
-  test("finishChain and closeSmodeSeg: the merge slopes are native's, within one ulp", () => {
+  test("finishChain and closeSmodeSeg: the merge slopes are native's", () => {
     createDefaultContext().layout(parse(SRC_SMODE), 'dot');
     expect(callsOf(seen.slopes)).toEqual([
       { end: 'end', node: VNODE_NAME, virtual: true },
@@ -406,8 +405,7 @@ describe('endSeg callers whose merge test did not move (issue #301)', () => {
     ]);
     seen.slopes.forEach((s, i) => {
       const native = NATIVE_SMODE_CONC_SLOPES[i];
-      const stored = s.end === 'end' ? native + Math.PI : native;
-      expect(Math.abs(s.theta - stored)).toBeLessThanOrEqual(ULP_1_TO_2);
+      expect(s.theta).toBe(s.end === 'end' ? native + Math.PI : native);
     });
   });
 

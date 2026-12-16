@@ -3,6 +3,11 @@
   "//2": "(esbuild produces the .js bundles). rootDir=src so the entry types",
   "//3": "land at dist/index.d.ts, dist/api/index.d.ts, dist/render/index.d.ts,",
   "//4": "matching the package.json exports `types` conditions. Tests excluded.",
+  "//5": "tsc does not copy .d.ts inputs to outDir, so build:types copies the",
+  "//6": "peggy-generated src/parser/dot.d.ts: dist/errors.d.ts imports it (#380).",
+  "//7": "Code review: build:types copies src/parser/dot.d.ts, which only",
+  "//8": "parser:regen (the prebuild hook) generates. Revisit if build:types is",
+  "//9": "run standalone or from a script that skips prebuild.",
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "rootDir": "src",

@@ -35,7 +35,7 @@ export interface AttrDict {
 
 /** A graph attribute's value after the layout stored its own: C's `agxget`. */
 function recordValue(g: Graph, name: string, stored: StoredGraphAttrs): string {
-  return stored.get(g)?.get(name) ?? g.attrs.get(name) ?? '';
+  return stored.get(g)?.get(name) ?? g.attrs.getRaw(name) ?? '';
 }
 
 /** The `graph` dictionaries. A value stored on a graph gives it a local symbol. */
@@ -60,14 +60,14 @@ export const NODE_DICT: AttrDict = {
     ? new Set([...g.nodeDefaults.keys(), ...PROTO_NODE_DEFAULTS.keys()])
     : g.nodeDefaults.keys()),
   local: (g, name) =>
-    g.nodeDefaults.get(name) ?? (g.parent === null ? PROTO_NODE_DEFAULTS.get(name) : undefined),
+    g.nodeDefaults.getRaw(name) ?? (g.parent === null ? PROTO_NODE_DEFAULTS.get(name) : undefined),
   prints: (root, name) => root.printNodeAttrs?.has(name) === true,
 };
 
 /** The `edge` dictionaries. */
 export const EDGE_DICT: AttrDict = {
   names: (g) => g.edgeDefaults.keys(),
-  local: (g, name) => g.edgeDefaults.get(name),
+  local: (g, name) => g.edgeDefaults.getRaw(name),
   prints: (root, name) => root.printEdgeAttrs?.has(name) === true,
 };
 

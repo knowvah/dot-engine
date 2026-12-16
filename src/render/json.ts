@@ -495,7 +495,7 @@ function nodeEffectiveAttrs(n: Node): Map<string, string> {
 
 /** @see plugin/core/gvrender_core_json.c:write_node (top) */
 function buildNodeObject(n: Node, ctx: BuildCtx): JObj {
-  const o: JObj = { _gvid: ctx.nodeGid.get(n)!, name: n.name };
+  const o: JObj = { _gvid: ctx.nodeGid.get(n)!, name: agNameOf(n) };
   const eff = nodeEffectiveAttrs(n);
   const xd = ctx.draws?.node.get(n.name);
   if (xd === undefined) {

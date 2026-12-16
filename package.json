@@ -56,7 +56,8 @@
     "prebuild": "npm run parser:regen",
     "build": "npm run build:js && npm run build:types",
     "build:js": "esbuild src/index.ts --bundle --format=esm --sourcemap --outfile=dist/index.js && esbuild src/api/index.ts --bundle --format=esm --sourcemap --outfile=dist/api.js && esbuild src/render/index.ts --bundle --format=esm --sourcemap --outfile=dist/render.js",
-    "build:types": "tsc -p tsconfig.build.json",
+    "build:types": "tsc -p tsconfig.build.json && cp src/parser/dot.d.ts dist/parser/dot.d.ts",
+    "check:packed-types": "bash test/tools/packed-types-check.sh",
     "pretest": "npm run parser:regen",
     "test": "vitest run",
     "precoverage": "npm run parser:regen",
@@ -85,7 +86,7 @@
     "docs:build": "npm run docs:brand && npm run docs:copy-reports && npm run docs:copy-goldens && npm run docs:i18n-hashes && npm run docs:api && vitepress build docs-site",
     "docs:preview": "vitepress preview docs-site",
     "release": "semantic-release",
-    "publish:check": "npm run typecheck && npm run build && npm pack --dry-run",
+    "publish:check": "npm run typecheck && npm run build && npm run check:packed-types && npm pack --dry-run",
     "prepublishOnly": "npm run typecheck && npm run build"
   },
   "engines": {

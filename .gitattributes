@@ -5,3 +5,9 @@ test/fonts/*.ttf binary
 plans/**/harness/ledger/*.tsv -whitespace
 # A probe line's value may hold a literal tab (white space before a number).
 plans/issue-365-sortv-unsigned/harness/*probes.txt -whitespace
+# A native fixture is verbatim oracle output: native json ends a `"_draw_": `
+# line with a space before the array on the next line.
+src/**/__fixtures__/*.native-*.json -whitespace
+# Code review: harness/native/*.out is verbatim native output with trailing
+# spaces. Revisit if a whitespace check runs over plans/.
+plans/**/harness/native/* -whitespace

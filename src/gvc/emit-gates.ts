@@ -8,6 +8,7 @@
  * @see lib/common/emit.c:emit_node, emit_edge
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Box } from '../model/geom.js';
 import { boxOverlap } from '../model/geom.js';
 import type { Node } from '../model/node.js';
@@ -60,7 +61,7 @@ function gvrenderComment(renderer: RendererPlugin, job: RenderJob, str: string |
  * @see lib/common/emit.c:emit_node (gvrender_comment x2)
  */
 export function emitNodeComments(n: Node, renderer: RendererPlugin, job: RenderJob): void {
-  gvrenderComment(renderer, job, n.name);
+  gvrenderComment(renderer, job, agNameOf(n));
   gvrenderComment(renderer, job, nodeAttr(n, n.root, 'comment'));
 }
 
@@ -73,6 +74,6 @@ export function emitNodeComments(n: Node, renderer: RendererPlugin, job: RenderJ
 export function emitEdgeComments(e: Edge, renderer: RendererPlugin, job: RenderJob): void {
   const kind = e.head.root.kind; // agisdirected(agraphof(aghead(e)))
   const op = kind === 'directed' || kind === 'strict-directed' ? '->' : '--';
-  gvrenderComment(renderer, job, e.tail.name + op + e.head.name);
+  gvrenderComment(renderer, job, agNameOf(e.tail) + op + agNameOf(e.head));
   gvrenderComment(renderer, job, e.attrs.get('comment'));
 }

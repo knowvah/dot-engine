@@ -281,7 +281,7 @@ export function fillRankVlist(g: Graph, r: number, root: Graph): number {
   const rootRank = root.info.rank![r];
   if (rootRank.v[lead.info.order ?? 0] !== lead) {
     agerrorf(
-      `rebuild_vlists: rank lead ${lead.name} not in order ` +
+      `rebuild_vlists: rank lead ${agNameOf(lead)} not in order ` +
       `${lead.info.order ?? 0} of rank ${r}`,
     );
     return -1;

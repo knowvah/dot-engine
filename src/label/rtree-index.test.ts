@@ -264,6 +264,14 @@ function hitIds(rt: RTree, q: Rect): number[] {
   return rTreeSearch(rt, rt.root!, q).map((l) => (l.data as { id: number }).id);
 }
 
+/**
+ * Each test loads 1015 rects. Every split of a full node runs the C's
+ * quadratic pickSeeds and pickNext, whose uint64_t subtractions the port does
+ * as BigInt (u64sub): about 0.3 s per load locally, 4 to 5 s under v8 coverage
+ * on the CI runner, at vitest's 5 s default (PR #416's ci job failed there).
+ */
+const STREAM_TIMEOUT_MS = 60_000;
+
 describe('rTreeInsert keeps C Rect_t value semantics', () => {
   // 1015 is the shortest prefix of this stream on which the port once zeroed
   // a leaf rect (leaf 3) through a shared rect object.
@@ -273,7 +281,7 @@ describe('rTreeInsert keeps C Rect_t value semantics', () => {
     const leaves = leafRects(loadStream(rects, 1015).root!, new Map());
     expect(leaves.size).toBe(1015);
     for (const [id, b] of leaves) expect(b).toEqual(rects[id].boundary);
-  });
+  }, STREAM_TIMEOUT_MS);
 
   it('matches native RTreeSearch after 1015 inserts', () => {
     const rt = loadStream(rects, 1015);
@@ -285,5 +293,5 @@ describe('rTreeInsert keeps C Rect_t value semantics', () => {
       984, 966, 870, 812, 778, 714, 694, 642, 624, 610, 608, 580, 562, 492,
       464, 424, 384, 356, 346, 342, 258, 216, 208, 196, 182, 144, 134, 36,
     ]);
-  });
+  }, STREAM_TIMEOUT_MS);
 });

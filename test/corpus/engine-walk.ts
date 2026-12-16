@@ -558,6 +558,10 @@ async function main(): Promise<void> {
           rec.status = ORACLE_NONDETERMINISTIC;
           rec.nDraws = probe.nDraws;
         }
+        // A pin decides without drawing native; say so, as the row cannot.
+        if (probe.source === 'pin') {
+          console.error(`[${engine}] ${it.id}: ${rec.status} from oracle-nondeterministic.json (nDraws ${probe.nDraws})`);
+        }
       }
     }
     appendFileSync(OUT, JSON.stringify(rec) + '\n');

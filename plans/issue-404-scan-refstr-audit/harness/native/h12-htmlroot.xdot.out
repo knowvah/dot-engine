@@ -1,0 +1,23 @@
+digraph g {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 60.8 126 60.8 126 0 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 63 8.2 0 7 1 -g ",
+		bb="0,0,126,60.8",
+		label="\G",
+		lheight=0.23,
+		lp="63,12.4",
+		lwidth=0.10,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	<a>	[_draw_="c 7 -#000000 e 27 42.8 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 38.6 0 16.71 3 -g a ",
+		height=0.5,
+		label="\G \N",
+		pos="27,42.8",
+		width=0.75];
+	a	[_draw_="c 7 -#000000 e 99 42.8 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 99 38.6 0 6.21 1 -a ",
+		height=0.5,
+		pos="99,42.8",
+		width=0.75];
+}

@@ -1,0 +1,3 @@
+THROW Expected "#", "/*", "//", "{", or [ \t\r\n] but "3" found.
+--stderr--
+Error: syntax error in line 1 near '3.583'

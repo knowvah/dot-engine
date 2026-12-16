@@ -6,6 +6,7 @@
  * @see lib/dotgen/dotsplines.c:cloneNode, cloneEdge, cleanupCloneGraph
  */
 
+import { AttrMap } from '../../model/attr-map.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -78,7 +79,7 @@ export function cloneNode(g: Graph, orign: Node): Node {
   // flat-adj aux nodes grew ~2x, adding 33px of graph height).
   // @see lib/dotgen/dotsplines.c:cloneNode (agcopyattr)
   if (orign.nodeDefaultsSnapshot !== undefined) {
-    n.nodeDefaultsSnapshot = new Map(orign.nodeDefaultsSnapshot);
+    n.nodeDefaultsSnapshot = new AttrMap(orign.nodeDefaultsSnapshot);
   }
   return n;
 }

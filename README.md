@@ -366,6 +366,7 @@ Options, in precedence order:
 - `sanitize: (svg: string) => string` — replace the built-in scrubber with your
   own, e.g. DOMPurify:
 
+  <!-- ts-check: prelude declare const dot: string; -->
   ```ts
   import DOMPurify from 'dompurify';
   import { renderSvgInto } from '@knowvah/dot-engine';
@@ -526,6 +527,7 @@ Graphviz reads and writes bytes, and a DOT file need not be valid UTF-8 (an
 old Latin-1 file, for example). Give such a file to `parse` as a `Uint8Array`
 and write the result with `encodeBytes`:
 
+<!-- ts-check: prelude declare const file: File; -->
 ```ts
 import { parse, render, encodeBytes } from '@knowvah/dot-engine';
 

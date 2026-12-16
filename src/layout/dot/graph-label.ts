@@ -9,7 +9,7 @@
 import type { Graph } from '../../model/graph.js';
 import type { Point } from '../../model/geom.js';
 import type { TextMeasurer } from '../../common/textmeasure.js';
-import { graphAttrInherited } from '../../common/attr-get.js';
+import { graphAttrInherited, graphAttrInheritedRaw } from '../../common/attr-get.js';
 import { makeAnyLabel, DEFAULT_FONTSIZE, DEFAULT_FONTNAME, DEFAULT_COLOR } from '../../common/make-label.js';
 import { isHtmlValue, htmlValueContent } from '../../common/html-string.js';
 import { BOTTOM_IX, TOP_IX, RIGHT_IX, LEFT_IX } from './position-aux.js';
@@ -89,7 +89,7 @@ export function doGraphLabel(sg: Graph, measurer: TextMeasurer | undefined): voi
   // cluster_vfsmount's "struct vfsmount" and each render it.
   // @see lib/common/input.c:844 do_graph_label — agget(sg, "label")
   // @see lib/cgraph/attr.c:agmakeattrs — copies parent defvals at creation
-  const str = graphAttrInherited(sg, 'label');
+  const str = graphAttrInheritedRaw(sg, 'label');
   if (!str) return;
   const isHtml = isHtmlValue(str);
   const content = isHtml ? htmlValueContent(str) : str;

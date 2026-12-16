@@ -1,0 +1,1 @@
+digraph { A [label="line 1"]; B [label="line 1\nline 2"] }

@@ -1,0 +1,8 @@
+digraph G {
+	graph [bb="0,0,118.05,36"];
+	node [label="\N"];
+	"n"	[height=0.5,
+		label="x> ; evil=<y",
+		pos="59.024,18",
+		width=1.6396];
+}

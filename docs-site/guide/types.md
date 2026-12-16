@@ -17,9 +17,10 @@ y-axis note briefly wherever a type's fields are frame-dependent.
 ### `Graph`
 
 An opaque handle to the internal graph model. Returned by `parse()` and by
-`createGraph().graph`. Pass it to `render`, `getLayout`, and `getDrawOps`;
-do not construct or inspect it directly — the builder and parser are the only
-supported ways to produce one.
+`createGraph().graph`. Pass it to `readGraph`, `render`, `getLayout`, and
+`getDrawOps`; do not construct or inspect it directly — the builder and parser
+are the only supported ways to produce one, and `readGraph` is the way to read
+what it holds.
 
 ### `CreateGraphOptions`
 
@@ -86,6 +87,78 @@ Returned by `createGraph(...)`. `addSubgraph` returns a nested builder scoped
 to that subgraph; nodes added through it are also members of the root graph.
 `.graph` is the handoff point to `render`/`getLayout`/`getDrawOps`. See
 [Build a graph in code](/guide/build-a-graph).
+
+## Read a parsed graph (`readGraph`)
+
+`readGraph(g)` returns these views of a graph's nodes, edges and attributes,
+with no layout. See [`readGraph`](/guide/api#readgraph) for the rules.
+
+### `GraphReader`
+
+```ts
+interface GraphReader {
+  readonly directed: boolean;
+  readonly nodeCount: number;
+  readonly edgeCount: number;
+  nodes(): Iterable<NodeView>;
+  edges(): Iterable<EdgeView>;
+}
+```
+
+`directed` is true for `digraph`. `nodes()` and `edges()` iterate in creation
+order and start over each time they are iterated. The view is live: counts and
+iterations show the graph as it is when read.
+
+### `NodeView`
+
+```ts
+interface NodeView {
+  readonly index: number;
+  readonly name: string;
+  readonly htmlName: boolean;
+  attributes(): Iterable<AttributeView>;
+  position(): { x: number; y: number } | null;
+}
+```
+
+- `index`: the node's place in `nodes()`, from 0; this, not `name`, is its
+  identity.
+- `name`: the name as text; `htmlName` is true if it was written as `<...>`.
+- `attributes()`: its own attributes and the `node [...]` defaults in force
+  when it was created. One never set is absent; one set to `""` is `""`.
+- `position()`: the start of `pos`, in points with y pointing up, or `null` if
+  there is no `pos` or it does not start with two finite numbers.
+
+### `EdgeView`
+
+```ts
+interface EdgeView {
+  readonly index: number;
+  readonly tail: number;
+  readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+- `index`: the edge's place in `edges()`, from 0.
+- `tail` / `head`: the `NodeView.index` of the node the edge starts from and
+  goes to.
+- `attributes()`: its own attributes and the `edge [...]` defaults in force
+  when it was created, by the same rules as a node's.
+
+### `AttributeView`
+
+```ts
+interface AttributeView {
+  readonly key: string;
+  readonly value: string;
+  readonly html: boolean;
+}
+```
+
+`value` is the text; for an HTML string, the markup between `<` and `>`.
+`html` is true if the value was written as `<...>`: it comes from the file, so
+show it as text and never insert it into a page as markup.
 
 ## Geometry snapshot (`getLayout`)
 
@@ -263,6 +336,55 @@ produced by `render` carry native y-up coordinates; flip in post-processing
 if you need y-down and aren't going through `getLayout`.
 :::
 
+### Render (async): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+What `renderAsync` resolves to: the rendered `output` in the requested format,
+and the web-font faces that failed or timed out (`fontIssues`, empty when all
+loaded). Font problems never reject.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+What `renderSvgAsync` resolves to: the same, with the output named `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+What `renderSvgInto` resolves to: the root `<svg>` element it inserted into the
+page, and the font issues.
+
+### Render (async): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+What `AsyncRenderOptions.imageSizer` resolves to: an image's intrinsic size in
+pixels, or `null` for a miss (as is a throw or a rejection).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+What `AsyncRenderOptions.imageResolver` resolves to: the image bytes (with an
+optional MIME type, else inferred from the file extension), or `null` for a
+miss. Consulted only when `inlineImages` is `true`.
+
 ### `DrawOpsOptions`
 
 ```ts
@@ -382,7 +504,7 @@ the pieces native Graphviz writes to stderr. The return value is ignored.
 `agseterrf` returns the previous function; `null` restores the console. See
 [`agseterrf`](/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -390,7 +512,7 @@ interface TextMeasurer {
     text: string,
     fontname: string,
     fontsize: number,
-    flags?: { readonly bold?: boolean; readonly italic?: boolean },
+    flags?: TextVariantFlags,
   ): TextSize;
 }
 
@@ -407,6 +529,16 @@ ship: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
 `yoffsetCenterline`/`yoffsetLayout` are optional vertical metrics (baseline→
 centerline, baseline→ascent); omit them to fall back to the pango-calibrated
 defaults. See [Text measurement](/guide/text-measurement).
+
+```ts
+interface TextVariantFlags {
+  readonly bold?: boolean;
+  readonly italic?: boolean;
+}
+```
+
+The font variant a label is measured in, as graphviz's `textfont_t.flags`
+carries it; an absent field means not bold, not italic.
 
 ### `RenderResult` and errors
 
@@ -426,6 +558,7 @@ interface GvError {
   friendlyMessage: string;
   location?: { line: number; column: number; offset?: number };
   expected?: GvExpectation[];
+  context?: Record<string, string>; // named values the message refers to
 }
 ```
 
@@ -443,6 +576,7 @@ abstract class DotEngineError extends Error implements GvError {
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
+  context?: Record<string, string>;
 }
 
 class ParseError extends DotEngineError {
@@ -456,7 +590,7 @@ class ParseError extends DotEngineError {
 }
 
 class RenderError extends DotEngineError {
-  readonly type: 'render' | 'semantic'; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE
+  readonly type: GvErrorType; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE, else 'render'
   readonly code: GvErrorCode; // 'RENDER_ERROR' | 'UNKNOWN_LAYOUT' | 'UNSUPPORTED_FEATURE'
   readonly friendlyMessage: string;
 }
@@ -506,6 +640,7 @@ digraph types {
   GvGraphBuilder -> GvEdge [label="addEdge"];
   GvGraphBuilder -> "Graph" [label=".graph"];
   parse -> "Graph";
+  "Graph" -> GraphReader [label="readGraph"];
 
   "Graph" -> LayoutSnapshot [label="getLayout"];
   LayoutSnapshot -> NodeGeometry;
@@ -527,6 +662,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (nested) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

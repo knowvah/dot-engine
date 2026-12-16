@@ -21,7 +21,7 @@ import {
 import { transpose, ncross, exchange } from './mincross-cross.js';
 import { CLUSTER, isACluster } from './rank.js';
 import { installCluster, expandCluster, markLowclusters } from './cluster.js';
-import { agnode, agNamesOf, agsubg, agsubnode, agGraphAttr } from '../../model/cgraph-ops.js';
+import { agnode, agNamesOf, agsubg, agsubnode, agGraphAttr, agNameOf } from '../../model/cgraph-ops.js';
 import { nodesInSeq } from './decomp.js';
 import { nodeAttr } from '../../common/attr-get.js';
 import { agerrorf } from '../../common/agerr.js';
@@ -398,7 +398,7 @@ export function doOrderingForNodes(ctx: MincrossContext, g: Graph): void {
     if (ordering === 'out') doOrderingNode(ctx, g, n, true);
     else if (ordering === 'in') doOrderingNode(ctx, g, n, false);
     else if (ordering !== undefined && ordering !== '') {
-      agerrorf(`ordering '${ordering}' not recognized for node '${n.name}'.`);
+      agerrorf(`ordering '${ordering}' not recognized for node '${agNameOf(n)}'.`);
     }
   }
 }

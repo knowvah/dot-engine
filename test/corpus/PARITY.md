@@ -27,7 +27,7 @@ won't-fix deltas (0 for engines without an acceptance list).
 | [dot (xdot)](./PARITY-XDOT.md) | 943 | 939 | 0 | 0 | 0 | 4 | 0 | 100.0% |
 | [dot (json)](./PARITY-JSON.md) | 943 | 937 | 2 | 0 | 0 | 4 | 0 | 99.8% |
 | [circo (xdot)](./PARITY-circo.md) | 942 | 932 | 3 | 1 | 0 | 6 | 0 | 99.6% |
-| [twopi (xdot)](./PARITY-twopi.md) | 942 | 927 | 3 | 7 | 0 | 1 | 4 | 98.9% |
+| [twopi (xdot)](./PARITY-twopi.md) | 942 | 927 | 3 | 2 | 0 | 1 | 9 | 99.5% |
 | [osage (xdot)](./PARITY-osage.md) | 943 | 938 | 0 | 5 | 0 | 0 | 0 | 99.5% |
 | [patchwork (xdot)](./PARITY-patchwork.md) | 943 | 943 | 0 | 0 | 0 | 0 | 0 | 100.0% |
 | [dot (imagemap)](./PARITY-MAP.md) | 943 | 939 | 0 | 0 | 0 | 4 | 0 | 100.0% |

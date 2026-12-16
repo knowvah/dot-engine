@@ -28,6 +28,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { parse } from '../../parser/index.js';
 import { render } from '../../index.js';
+import { markHtml } from '../../common/html-string.js';
 import { deriveGraph, type LayoutInfo } from './derive.js';
 import { fdpInitGraph } from './index.js';
 import { initInfo } from './layout.js';
@@ -48,6 +49,14 @@ describe('deriveGraph — copyAttr (overlap/sep/K)', () => {
     expect(dg.attrs.get('overlap')).toBe('scale');
     expect(dg.attrs.get('sep')).toBe('+8');
     expect(dg.attrs.get('K')).toBe('0.6');
+  });
+
+  it('copies an html value with its flag, as agxset copies the refstr', () => {
+    const g = parse(`graph G { overlap=<scale>; A -- B; }`);
+    fdpInitGraph(g);
+    const dg = deriveGraph(g, freshInfo(g))!;
+    expect(dg.attrs.getRaw('overlap')).toBe(markHtml('scale'));
+    expect(dg.attrs.get('overlap')).toBe('scale');
   });
 
   it('leaves the derived graph without overlap/sep/K when unset on the source', () => {

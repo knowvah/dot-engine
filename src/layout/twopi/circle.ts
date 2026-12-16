@@ -8,6 +8,7 @@
  * @see lib/twopigen/circle.h
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import { agerrorf } from '../../common/agerr.js';
 import { fmax } from '../../common/libm-fminmax.js';
 import { scanStrtod } from '../../xdot/strtod.js';
@@ -27,7 +28,7 @@ export const MIN_RANKSEP = 0.02;
 /** Get the TwopiAlgData record for a node; throws if absent. */
 function rdata(n: Node): TwopiAlgData {
   const d = n.info.alg;
-  if (!d || d.kind !== 'twopi') throw new InternalError(`twopi: missing rdata on node ${n.name}`);
+  if (!d || d.kind !== 'twopi') throw new InternalError(`twopi: missing rdata on node ${agNameOf(n)}`);
   return d;
 }
 

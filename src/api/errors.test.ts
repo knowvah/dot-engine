@@ -6,6 +6,7 @@ import { createGraph } from './builder.js';
 import { getLayout } from './geometry.js';
 import { addEdge } from './edge-ops.js';
 import { parse } from '../parser/index.js';
+import { GETATTR_HTML_PREFIX } from '../common/html-string.js';
 
 const INVALID_TYPE = 'ERR_INVALID_ARG_TYPE';
 const INVALID_VALUE = 'ERR_INVALID_ARG_VALUE';
@@ -157,6 +158,6 @@ describe('builder argument checks', () => {
     expect(b.getAttr('rankdir')).toBe('LR');
     const n = b.addNode('a');
     n.setHtmlAttr('label', '<b>x</b>');
-    expect(n.getAttr('label')).toBe('\u0001<b>x</b>');
+    expect(n.getAttr('label')).toBe(`${GETATTR_HTML_PREFIX}<b>x</b>`);
   });
 });

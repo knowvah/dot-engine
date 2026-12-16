@@ -1,0 +1,2 @@
+Warning: syntax ambiguity - badly delimited number '1x' in line 5 of foo.gv splits into two tokens
+Error: foo.gv: syntax error in line 5 near ']'

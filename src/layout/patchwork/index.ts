@@ -14,6 +14,7 @@
  * @see lib/patchwork/tree_map.c
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { LayoutEngine } from '../../gvc/context.js';
@@ -303,7 +304,7 @@ export function walkTree(tree: TreeNode): void {
  */
 export function isCluster(g: Graph): boolean {
   if (g === g.root) return true;
-  if (g.name.toLowerCase().startsWith('cluster')) return true;
+  if (agNameOf(g).toLowerCase().startsWith('cluster')) return true;
   return mapbool(g.attrs.get('cluster'));
 }
 

@@ -21,6 +21,7 @@
  * @see plugin/core/gvrender_core_svg.c
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
 import type { Point, Bezier } from '../model/geom.js';
@@ -190,7 +191,7 @@ export function svgBeginNode(n: Node, job: RenderJob): void {
   // DOT `id` attr (and user-controlled layer names) are XML-escaped at emission.
   job.write('<g id="' + escapeXmlTitle(objIdOr(job, () => svgNodeId(n, job)) + job.idLayerSuffix())
     + '" ' + svgNodeClass(n) + '>\n');
-  job.write('<title>' + escapeXmlTitle(n.name) + '</title>\n');
+  job.write('<title>' + escapeXmlTitle(agNameOf(n)) + '</title>\n');
 }
 
 export function svgEndNode(job: RenderJob): void {
@@ -244,6 +245,8 @@ export function emitAnchorAttrs(
   if (href.length > 0) {
     // C svg_begin_anchor writes xlink:href only.
     // @see plugin/core/gvrender_core_svg.c:svg_begin_anchor
+    // Code review: URLs are emitted without scheme or line-break filtering, as
+    // C does. Revisit if output for untrusted DOT is embedded in a page.
     job.write(' xlink:href="' + escapeXml(href) + '"');
   }
   if (tooltip.length > 0) {

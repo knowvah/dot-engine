@@ -20,7 +20,8 @@ import type { Node } from '../model/node.js';
 import type { TextVariantFlags } from '../common/textmeasure.js';
 import { canvasFont } from '../common/css-font.js';
 import { isHtmlValue, htmlValueContent } from '../common/html-string.js';
-import { nodeAttr, readFontAttrs } from '../common/poly-init.js';
+import { readFontAttrs } from '../common/poly-init.js';
+import { graphAttrInheritedRaw, nodeAttr, nodeAttrRaw } from '../common/attr-get.js';
 import { initFontEdgeAttr, initFontLabelEdgeAttr } from '../common/edge-label-init.js';
 import { parseHtmlLabel } from '../common/htmltable-parse.js';
 import { isACluster } from '../layout/dot/rank.js';
@@ -144,25 +145,27 @@ function addLabel(acc: Acc, str: string | undefined, font: LabelFont): void {
 
 function collectNode(acc: Acc, n: Node, root: Graph): void {
   const { fontname, fontsize } = readFontAttrs(n, root);
-  const label = nodeAttr(n, root, 'label');
+  const label = nodeAttrRaw(n, root, 'label');
   if (label === undefined) addFont(acc, fontname, fontsize); // label defaults to \N
   else addLabel(acc, label, { fontname, fontsize });
-  addLabel(acc, nodeAttr(n, root, 'xlabel'), { fontname, fontsize });
+  addLabel(acc, nodeAttrRaw(n, root, 'xlabel'), { fontname, fontsize });
+  // Code review: image= values reach the host ImageResolver unvalidated.
+  // Revisit if a resolver fetches URLs or reads files for untrusted DOT.
   addImage(acc, nodeAttr(n, root, 'image'), false);
 }
 
 function collectEdge(acc: Acc, e: Edge): void {
   const fi = initFontEdgeAttr(e);
   const lfi = initFontLabelEdgeAttr(e, fi);
-  addLabel(acc, e.attrs.get('label'), fi);
-  addLabel(acc, e.attrs.get('xlabel'), fi);
-  addLabel(acc, e.attrs.get('headlabel'), lfi);
-  addLabel(acc, e.attrs.get('taillabel'), lfi);
+  addLabel(acc, e.attrs.getRaw('label'), fi);
+  addLabel(acc, e.attrs.getRaw('xlabel'), fi);
+  addLabel(acc, e.attrs.getRaw('headlabel'), lfi);
+  addLabel(acc, e.attrs.getRaw('taillabel'), lfi);
 }
 
 function collectGraphLabels(acc: Acc, sg: Graph, root: Graph): void {
   if (isACluster(sg)) {
-    addLabel(acc, sg.attrs.get('label') ?? sg.graphDefaultsSnapshot?.get('label'), readFontParams(sg));
+    addLabel(acc, graphAttrInheritedRaw(sg, 'label'), readFontParams(sg));
   }
   for (const child of sg.subgraphs.values()) collectGraphLabels(acc, child, root);
 }

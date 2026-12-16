@@ -19,7 +19,9 @@ export const LUT_FAMILY_COUNT = 11;
 
 /** Estimated size of a text string in points. */
 export interface TextSize {
+  /** Width of the text, in points. */
   w: number;
+  /** Line height, in points, as this measurer defines it (`fontsize × 1.2` for the estimate). */
   h: number;
   /**
    * Baseline→centerline offset in points (C textspan_t.yoffset_centerline). The
@@ -44,12 +46,19 @@ export interface TextSize {
  * @see lib/common/textspan_lut.c:estimate_textspan_size (AD2)
  */
 export interface TextVariantFlags {
+  /** Bold face. Absent: not bold. */
   readonly bold?: boolean;
+  /** Italic face. Absent: not italic. */
   readonly italic?: boolean;
 }
 
 /** Abstraction over text measurement strategies. */
 export interface TextMeasurer {
+  /**
+   * The size of one line of `text` in font `fontname` at `fontsize` points, in
+   * the variant `flags` names (absent: regular).
+   * @see lib/common/textspan.c:textspan_size
+   */
   measure(
     text: string,
     fontname: string,

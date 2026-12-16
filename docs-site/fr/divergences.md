@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1665,7 +1665,11 @@ acceptés.
   arrondi correct (`src/common/libm-atan2.ts`, 0 écart sur 100k échantillons),
   ce qui correspond à la libm de macOS sauf sur les rares entrées où macOS
   n'arrondit pas correctement (environ 0,4 % des entrées aléatoires ;
-  `windows-KW91` et `share-b106` en rencontrent une). `cos`/`sin` au placement
+  `windows-KW91` et `share-b106` en rencontrent une). Le `conc_slope` de dot
+  (`splines.c`, avec `concentrate=true` ; dans le port, `concSlope`) appelle le
+  même modèle pour ses quatre appels à `atan2` depuis
+  [#370](https://github.com/knowvah/dot-engine/issues/370) ; tous les autres
+  appels à `atan2` utilisent `Math.atan2`. `cos`/`sin` au placement
   des ports (`T_Wd * cos(alpha)`) ne sont pas modélisés (décision sur #209), et
   un écart de 1 ulp entre la libm de macOS et `Math.cos`/`Math.sin` de V8 y
   déplace encore la disposition : sous macOS, `cos(-2.3840764867756761)` est à 1

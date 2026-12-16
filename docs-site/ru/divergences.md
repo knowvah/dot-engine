@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1542,7 +1542,11 @@ Graphviz 16.1.3 сохраняет пропуск.
   округлением (`src/common/libm-atan2.ts`, 0 промахов на 100k выборок), что
   совпадает с libm macOS, кроме редких входов, на которых macOS округляет
   некорректно (около 0,4% случайных входов; `windows-KW91` и `share-b106`
-  попадают на один). `cos`/`sin` при размещении портов (`T_Wd * cos(alpha)`) не
+  попадают на один). `conc_slope` в dot (`splines.c`, при `concentrate=true`; в
+  порте `concSlope`) с [#370](https://github.com/knowvah/dot-engine/issues/370)
+  вызывает ту же модель в своих четырёх вызовах `atan2`; все остальные вызовы
+  `atan2` используют `Math.atan2`. `cos`/`sin` при размещении портов
+  (`T_Wd * cos(alpha)`) не
   моделируются (решение по #209), и расхождение в 1 ulp между libm macOS и
   `Math.cos`/`Math.sin` в V8 там по-прежнему сдвигает раскладку: в macOS
   `cos(-2.3840764867756761)` отстоит на 1 ulp от значения V8, а цикл сил fdp

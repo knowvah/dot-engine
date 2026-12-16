@@ -10,6 +10,7 @@
  * @see lib/dotgen/fastgr.c
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Node } from '../../model/node.js';
 import { Node as NodeClass } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -385,7 +386,7 @@ export function removeFromRank(g: Graph, n: Node): void {
  * @see lib/cgraph/id.c:agnameof
  */
 export function dotNodeName(n: Node): string {
-  return (n.info.node_type ?? NORMAL) !== NORMAL ? '%0' : n.name;
+  return (n.info.node_type ?? NORMAL) !== NORMAL ? '%0' : agNameOf(n);
 }
 
 /**

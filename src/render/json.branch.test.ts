@@ -12,6 +12,7 @@
  * pure-logic branches that don't need a real layout.
  */
 
+import { HTML_STRING_MARK } from '../common/html-string.js';
 import { describe, it, expect } from 'vitest';
 import { stoj, buildJson, Json0Renderer } from './json.js';
 import { parse } from '../parser/index.js';
@@ -337,7 +338,7 @@ describe('buildJson — HTML label attr surfaces as marker-stripped content', ()
     const a = findByName(root.objects, 'a');
     expect(typeof a['label']).toBe('string');
     expect(a['label']).toContain('<TABLE>');
-    expect(a['label']).not.toContain('\x01');
+    expect(a['label']).not.toContain(HTML_STRING_MARK);
   });
 });
 

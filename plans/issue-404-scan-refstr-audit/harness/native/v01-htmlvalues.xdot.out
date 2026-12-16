@@ -1,0 +1,28 @@
+digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 36 234 36 234 0 ",
+		bb="0,0,234,36",
+		rankdir=<LR>,
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	a	[_draw_="c 7 -#ff0000 C 7 -#ffff00 P 4 144 36 0 36 0 0 144 0 ",
+		_ldraw_="F 14 7 -Courier c 7 -#000000 T 72 13.8 0 8.4 1 -a ",
+		color=<red>,
+		fillcolor=<yellow>,
+		fontname=<Courier>,
+		height=0.5,
+		pos="72,18",
+		shape=<box>,
+		style=<filled>,
+		width=2];
+	b	[_draw_="c 7 -#000000 e 207 18 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 207 13.8 0 7 1 -b ",
+		height=0.5,
+		pos="207,18",
+		width=0.75];
+	a -> b	[_draw_="S 15 -setlinewidth(3) c 7 -#000000 B 4 144.17 18 152.72 18 161.17 18 168.94 18 ",
+		_hdraw_="S 15 -setlinewidth(3) S 5 -solid c 7 -#000000 C 7 -#000000 E 174.28 18 4 4 ",
+		arrowhead=<dot>,
+		penwidth=<3>,
+		pos="e,179.78,18 144.17,18 152.72,18 161.17,18 168.94,18"];
+}

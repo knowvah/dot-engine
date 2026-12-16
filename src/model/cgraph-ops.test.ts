@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { Graph } from './graph.js';
 import { Node } from './node.js';
 import { parse } from '../parser/index.js';
+import { markHtml } from '../common/html-string.js';
 import {
   agnode,
   agsubg,
@@ -15,6 +16,7 @@ import {
   agxsetGraph,
   hasLocalGraphSym,
   localGraphAttrs,
+  effectiveGraphDefaults,
 } from './cgraph-ops.js';
 
 const NEW_RANK = '_new_rank';
@@ -293,5 +295,21 @@ describe('agxsetGraph', () => {
     const g = makeRoot();
     agxsetGraph(g, 'foo', 'z');
     expect(g.attrs.get('foo')).toBe('z');
+  });
+});
+
+describe('effectiveGraphDefaults', () => {
+  it('copies a value with its html flag, as agmakeattrs copies the refstr', () => {
+    const g = new Graph('g', 'directed');
+    g.attrs.set('label', markHtml('x'));
+    const eff = effectiveGraphDefaults(g);
+    expect(eff.getRaw('label')).toBe(markHtml('x'));
+    expect(eff.get('label')).toBe('x');
+  });
+
+  it('gives a parsed subgraph the root\'s html label with its flag', () => {
+    const g = parse('digraph { label=<<b>t</b>>; subgraph s { a } }');
+    const sg = g.subgraphs.get('s')!;
+    expect(sg.graphDefaultsSnapshot?.getRaw('label')).toBe(markHtml('<b>t</b>'));
   });
 });

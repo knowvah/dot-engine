@@ -64,14 +64,14 @@ function parseFrontMatter(front: string | null): Pick<ParsedPage, 'frontMatter' 
   return { frontMatter, frontMatterLinks };
 }
 
-interface OpenFence {
+export interface OpenFence {
   marker: string;
   info: string;
   lines: string[];
 }
 
 /** Opening fence line: 3+ backticks or tildes plus an info string (none may contain a backtick). */
-function openFence(line: string): OpenFence | null {
+export function openFence(line: string): OpenFence | null {
   const m = /^\s*(`{3,}|~{3,})\s*(.*?)\s*$/.exec(line);
   if (m?.[1] === undefined) return null;
   const info = m[2] ?? '';
@@ -79,7 +79,7 @@ function openFence(line: string): OpenFence | null {
 }
 
 /** A line closes a fence of the same character and at least the opening length. */
-function closesFence(line: string, open: OpenFence): boolean {
+export function closesFence(line: string, open: OpenFence): boolean {
   const m = /^\s*(`{3,}|~{3,})\s*$/.exec(line);
   return m?.[1] !== undefined && m[1][0] === open.marker[0] && m[1].length >= open.marker.length;
 }

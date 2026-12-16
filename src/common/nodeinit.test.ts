@@ -391,3 +391,53 @@ describe('xdot output — record xlabel matches the native oracle', () => {
     expect(xdot).toContain('bb="0,0,74.221,125.8"');
   });
 });
+
+// ---------------------------------------------------------------------------
+// An empty html xlabel `<>` is "" to C: no ND_xlabel, no NODE_XLABEL.
+// @see lib/common/utils.c:common_init_node (443)
+// ---------------------------------------------------------------------------
+
+describe('commonInitNode — xlabel empty html string', () => {
+  it('leaves xlabel undefined and NODE_XLABEL unset for <>', () => {
+    const g = makeGraph();
+    const n = addNode(g, 'A', { xlabel: HTML_STRING_MARK });
+    commonInitNode(n, g);
+    expect(n.info.xlabel).toBeUndefined();
+    expect((g.info.has_labels ?? 0) & NODE_XLABEL).toBe(0);
+  });
+
+  it('renders <> head, tail and node xlabels as native does (no lp)', () => {
+    // carried 16.1.3: dot -Txdot on this graph.
+    const native = `digraph {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 108 126 108 126 0 ",
+		bb="0,0,126,108",
+		xdotversion=1.7
+	];
+	node [label="\\N"];
+	a	[_draw_="c 7 -#000000 e 27 90 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 85.8 0 6.21 1 -a ",
+		height=0.5,
+		pos="27,90",
+		width=0.75];
+	b	[_draw_="c 7 -#000000 e 27 18 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 27 13.8 0 7 1 -b ",
+		height=0.5,
+		pos="27,18",
+		width=0.75];
+	c	[_draw_="c 7 -#000000 e 99 90 27 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 99 85.8 0 6.21 1 -c ",
+		height=0.5,
+		pos="99,90",
+		width=0.75,
+		xlabel=<>];
+	a -> b	[_draw_="c 7 -#000000 B 4 27 71.7 27 64.41 27 55.73 27 47.54 ",
+		_hdraw_="S 5 -solid c 7 -#000000 C 7 -#000000 P 3 30.5 47.62 27 37.62 23.5 47.62 ",
+		headlabel=<>,
+		pos="e,27,36.104 27,71.697 27,64.407 27,55.726 27,47.536",
+		taillabel=<>];
+}
+`;
+    const src = 'digraph { a -> b [headlabel=<>, taillabel=<>]; c [xlabel=<>] }';
+    expect(render(parse(src), 'xdot', { engine: 'dot' })).toBe(native);
+  });
+});

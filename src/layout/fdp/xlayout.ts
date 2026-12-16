@@ -17,6 +17,7 @@
  * @see lib/fdpgen/xlayout.c
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import { RenderError } from '../../errors.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
@@ -349,7 +350,7 @@ function removeOverlapAs(g: Graph, flag: string): void {
   // overlaps (no supported corpus input reaches these).
   if (UNPORTED_MODES.has(mode)) {
     throw new RenderError(
-      `fdp: removeOverlapAs mode "${mode}" reached for graph "${g.name}" — ` +
+      `fdp: removeOverlapAs mode "${mode}" reached for graph "${agNameOf(g)}" — ` +
       'that adjust algorithm (voronoi/oscale/vpsc/ortho/ipsep) is not ported',
       'UNSUPPORTED_FEATURE',
     );

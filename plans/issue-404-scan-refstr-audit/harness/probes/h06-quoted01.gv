@@ -1,0 +1,1 @@
+digraph { "p" -> b [key="k"]; a:"p" -> b; "k" = 1; a ["attr"=v] }

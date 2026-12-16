@@ -17,6 +17,7 @@ import { RANKDIR_LR, RANKDIR_RL, RANKDIR_BT } from '../layout/dot/init.js';
 import { dist2 } from './spline-midpoint.js';
 import { compassPort } from './compass-port.js';
 import { makePort } from '../model/edgeInfo.js';
+import { libmAtan2 } from './libm-atan2.js';
 
 // ---------------------------------------------------------------------------
 // add_box
@@ -49,9 +50,16 @@ export function addBox(P: Path, b: Box): void {
  * the real head of the edge, which may have no out edges (upstream #2764;
  * 16.1.1 read list[0] of the empty list there and crashed). No known input
  * reaches an empty list since graphviz!5212 (issue #378); C keeps the fallback.
+ *
+ * All four angles use the correctly rounded atan2 model (libmAtan2), not the
+ * engine's built-in atan2, whose last bit differs from the reference libm's on
+ * about a tenth of inputs (ruling on #370).
  * @see lib/common/splines.c:conc_slope (16.1.2, 154365525, fe5ff99a6)
  */
 export function concSlope(n: Node): number {
+  // Code review: concSlope can now throw InternalError via libmAtan2 if the
+  // Ziv loop passes MAX_ZIV_W (an error bound would be wrong); Math.atan2
+  // never threw. Revisit if libm-atan2.ts's error bounds or MAX_ZIV_W change.
   // Code review: concSlope sits just under the complexity hook's limits
   // (28 NLOC of 30, CCN 9 of 10). Revisit if C's conc_slope gains a branch:
   // extract the in-angle and the out-angle computations then.
@@ -73,16 +81,16 @@ export function concSlope(n: Node): number {
   if (cntIn > 0) {
     const x1 = n.info.coord.x - sIn / cntIn;
     const y1 = n.info.coord.y - inE!.list[0].tail.info.coord.y;
-    mIn = Math.atan2(y1, x1);
+    mIn = libmAtan2(y1, x1);
   } else {
-    mIn = Math.atan2(n.info.coord.y, n.info.coord.x);
+    mIn = libmAtan2(n.info.coord.y, n.info.coord.x);
   }
   if (cntOut > 0) {
     const x2 = sOut / cntOut - n.info.coord.x;
     const y2 = outE!.list[0].head.info.coord.y - n.info.coord.y;
-    mOut = Math.atan2(y2, x2);
+    mOut = libmAtan2(y2, x2);
   } else {
-    mOut = Math.atan2(-n.info.coord.y, -n.info.coord.x);
+    mOut = libmAtan2(-n.info.coord.y, -n.info.coord.x);
   }
   return (mIn + mOut) / 2.0;
 }

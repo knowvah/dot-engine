@@ -1,0 +1,13 @@
+digraph G {
+	graph [_draw_="c 9 -#fffffe00 C 7 -#ffffff P 4 0 0 0 36 118.05 36 118.05 0 ",
+		bb="0,0,118.05,36",
+		xdotversion=1.7
+	];
+	node [label="\N"];
+	"n"	[_draw_="c 7 -#000000 e 59.02 18 59.02 18 ",
+		_ldraw_="F 14 11 -Times-Roman c 7 -#000000 T 59.02 13.8 0 69.57 13 -x> ; evil=<y ",
+		height=0.5,
+		label="x> ; evil=<y",
+		pos="59.024,18",
+		width=1.6396];
+}

@@ -49,5 +49,16 @@ outright leaves the class silently on the next report regen.
 
 _(none)_
 
+## Oracle-nondeterministic (1)
+
+Native output varies run to run on these ids, so they are not scored. `source`
+says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
+`probe` is the walk drawing native again on a divergence
+(`test/corpus/oracle-nondeterminism.ts`).
+
+| id | distinct native outputs | source |
+|---|---:|---|
+| [`linux.x86-neatosplines_neato`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.x86/neatosplines_neato.gv) | 2 | probe |
+
 _Passing ids (649) are omitted for brevity — the full roster is in
 `parity-sfdp.json`._

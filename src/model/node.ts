@@ -8,6 +8,7 @@
 
 import type { Edge } from './edge.js';
 import type { Graph } from './graph.js';
+import { AttrMap } from './attr-map.js';
 import { EMPTY_ATTRS } from './lazy-attrs.js';
 import { type NodeInfo, makeNodeInfo } from './nodeInfo.js';
 
@@ -39,7 +40,7 @@ export class Node {
    * String attributes (agget/agset equivalents).
    * @see lib/cgraph/cgraph.h:Agattr_s
    */
-  attrs: Map<string, string>;
+  attrs: AttrMap;
 
   /**
    * Layout-engine info; replaces ND_* macros via agbindrec (AD-1).
@@ -62,13 +63,13 @@ export class Node {
    * parser-built nodes (even when empty); undefined on programmatically created
    * nodes, which fall back to live graph defaults in `nodeAttr`.
    */
-  nodeDefaultsSnapshot?: Map<string, string>;
+  nodeDefaultsSnapshot?: AttrMap;
 
   /** @see lib/cgraph/node.c:agnode */
   constructor(id: number, name: string, root: Graph, lazyAttrs = false) {
     this.id = id;
     this.name = name;
-    this.attrs = lazyAttrs ? EMPTY_ATTRS : new Map();
+    this.attrs = lazyAttrs ? EMPTY_ATTRS : new AttrMap();
     this.info = makeNodeInfo();
     this.root = root;
   }

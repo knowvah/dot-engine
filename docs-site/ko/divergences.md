@@ -1,5 +1,5 @@
 ---
-sourceHash: 16b77e75e862e68adde17e64349f8f48e9a7ded013bd0d622a8a28e328c3edab
+sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -1320,7 +1320,7 @@ graphviz 16.1.1도 1로 끝났지만 레이아웃이 반쯤 된 문서는 썼습
   지점(`layout.c:getEdgeList`, `tlayout.c:initPositions`)의 `atan2`는 올바르게 반올림한 값으로
   계산하며(`src/common/libm-atan2.ts`, 10만 샘플에서 오차 0), 이는 macOS가 올바르게 반올림하지 않는 드문
   입력(무작위 입력의 약 0.4%; `windows-KW91`와 `share-b106`이 하나를 만납니다)을 제외하면 macOS libm과
-  일치합니다. 포트 배치의 `cos`/`sin`(`T_Wd * cos(alpha)`)은 모델링하지 않으므로(#209 결정), 그곳에서
+  일치합니다. dot의 `conc_slope`(`splines.c`, `concentrate=true`일 때; 포트에서는 `concSlope`)는 [#370](https://github.com/knowvah/dot-engine/issues/370) 이후 네 번의 `atan2` 호출에 같은 모델을 사용하며, 그 밖의 모든 `atan2` 호출은 `Math.atan2`를 사용합니다. 포트 배치의 `cos`/`sin`(`T_Wd * cos(alpha)`)은 모델링하지 않으므로(#209 결정), 그곳에서
   macOS libm과 V8의 `Math.cos`/`Math.sin` 사이의 1 ulp 차이는 여전히 레이아웃을 움직입니다. macOS의
   `cos(-2.3840764867756761)`는 V8의 값과 1 ulp 다르고, fdp의 힘 루프가 이를 약 3인치로 증폭합니다. 골든
   입력 `parallel-cluster-ldbxtried`와 코퍼스 행 `graphs-ldbxtried`,

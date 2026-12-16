@@ -19,9 +19,9 @@ import { agNamesOf } from '../model/cgraph-ops.js';
 import { fmax, fmin } from './libm-fminmax.js';
 import { lateDouble } from './scan-doubles.js';
 import { bindShape } from './shapes.js';
-import { assignShapeInfo, makeNodeLabel, nodeAttr, nodeImageSize, readFontAttrs, warnPolyInitImages } from './poly-init.js';
-import { makeAnyLabel } from './make-label.js';
-import { isHtmlValue, htmlValueContent } from './html-string.js';
+import { assignShapeInfo, makeNodeLabel, nodeImageSize, readFontAttrs, warnPolyInitImages } from './poly-init.js';
+import { nodeAttr, nodeAttrRaw } from './attr-get.js';
+import { makeValueLabel } from './make-label.js';
 import { NODE_XLABEL } from '../layout/dot/rank.js';
 import { recordInit, recordMakeLabel } from './record.js';
 import {
@@ -179,13 +179,11 @@ export const BOUND_NODE_INIT_SYMS: NodeInitSyms = { nodeXlabel: true };
  */
 function initNodeXLabel(n: Node, g: Graph, measurer: TextMeasurer, syms: NodeInitSyms): void {
   if (!syms.nodeXlabel) return; // utils.c:443 — the `N_xlabel &&` guard
-  const str = nodeAttr(n, g, 'xlabel');
-  if (!str || str.length === 0) return;
-  const font = readFontAttrs(n, g);
-  const isHtml = isHtmlValue(str);
-  const content = isHtml ? htmlValueContent(str) : str;
-  // utils.c:444 — make_label(n, str, aghtmlstr(str), false, ...)
-  n.info.xlabel = makeAnyLabel(content, isHtml, font, measurer, n);
+  // utils.c:443-444 — (str = agxget(n, N_xlabel)) && str[0], then
+  // make_label(n, str, aghtmlstr(str), false, ...)
+  const label = makeValueLabel(nodeAttrRaw(n, g, 'xlabel'), readFontAttrs(n, g), measurer, n);
+  if (label === null) return;
+  n.info.xlabel = label;
   g.root.info.has_labels = (g.root.info.has_labels ?? 0) | NODE_XLABEL;
 }
 

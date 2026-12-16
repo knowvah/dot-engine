@@ -15,6 +15,7 @@
  * @see lib/fdpgen/comp.c (15.0.0)
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
@@ -125,7 +126,7 @@ function collectPortPinnedComponent(st: CompState): boolean {
 /** Name and start the merged first component. */
 function newFirst(st: CompState): { name: string; nodes: Node[] } {
   return {
-    name: `cc${st.dg.name}_${st.cCnt++ + st.counter.value}`,
+    name: `cc${agNameOf(st.dg)}_${st.cCnt++ + st.counter.value}`,
     nodes: [],
   };
 }
@@ -155,6 +156,6 @@ function collectRemainingComponents(st: CompState): void {
     const nodes: Node[] = [];
     dfs(dg, n, nodes, marks);
     st.comps.push(
-      buildComponent(dg, `cc${dg.name}+${st.cCnt++ + st.counter.value}`, nodes));
+      buildComponent(dg, `cc${agNameOf(dg)}+${st.cCnt++ + st.counter.value}`, nodes));
   }
 }

@@ -535,3 +535,25 @@ describe('initEdgePorts — defaults and clip', () => {
     expect(portEdge('digraph { A -> B [tailclip="false"]; }').info.tail_port.clip).toBe(false);
   });
 });
+
+// ---------------------------------------------------------------------------
+// An empty html string `<>` is "" to C: `str[0]` fails, no label, no bit.
+// @see lib/common/utils.c:common_init_edge (517, 525, 533, 539)
+// ---------------------------------------------------------------------------
+
+describe('initEdgeLabels — empty html string', () => {
+  const cases = [
+    ['label', 'label', EDGE_LABEL],
+    ['xlabel', 'xlabel', EDGE_XLABEL],
+    ['headlabel', 'head_label', HEAD_LABEL],
+    ['taillabel', 'tail_label', TAIL_LABEL],
+  ] as const;
+  for (const [attr, field, bit] of cases) {
+    it(`${attr}=<> makes no label and sets no bit`, () => {
+      const { g, e } = makeEdgeInGraph(new Map([[attr, HTML_STRING_MARK]]));
+      initEdgeLabels(e, g, stubMeasurer);
+      expect(e.info[field]).toBeUndefined();
+      expect((g.info.has_labels ?? 0) & bit).toBe(0);
+    });
+  }
+});

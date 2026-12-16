@@ -10,6 +10,7 @@
  * @see lib/osage/osage.h
  */
 
+import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import type { Box } from '../../model/geom.js';
@@ -85,7 +86,7 @@ export function PARENT(n: Node): Graph | null {
  */
 export function isCluster(g: Graph): boolean {
   if (g === g.root) return true;
-  if (g.name.toLowerCase().startsWith('cluster')) return true;
+  if (agNameOf(g).toLowerCase().startsWith('cluster')) return true;
   return mapbool(g.attrs.get('cluster'));
 }
 

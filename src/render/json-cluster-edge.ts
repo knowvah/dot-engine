@@ -22,6 +22,7 @@
  * @see lib/common/output.c:403 (if (HAS_CLUST_EDGE(g)) undoClusterEdges(g))
  */
 
+import { agNameOf } from '../model/cgraph-ops.js';
 import { agwarningf } from '../common/agerr.js';
 import { undoRenderedClusterEdges } from '../gvc/layout-reset.js';
 import { nodesInSeq } from '../layout/dot/decomp.js';
@@ -96,7 +97,7 @@ export function labelSubgs(g: Graph, lbl: number, map: Map<string, number>, out:
   if (g !== g.root) {
     const gid = lbl++;
     out.push(g);
-    if (isACluster(g)) insertCluster(map, g.name, gid);
+    if (isACluster(g)) insertCluster(map, agNameOf(g), gid);
   }
   for (const [, sg] of g.subgraphs) lbl = labelSubgs(sg, lbl, map, out);
   return lbl;

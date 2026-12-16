@@ -29,7 +29,10 @@ import { invalidArgType } from '../errors.js';
  */
 export type ImageResolver = (
   src: string,
-) => { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+) => {
+  /** The image file's bytes. */ bytes: Uint8Array;
+  /** Its MIME type. Absent: inferred from the extension of `src`. */ mime?: string;
+} | Uint8Array | null;
 
 /**
  * Per-render resolver on the render job (async-api ADR-2): device.ts render()

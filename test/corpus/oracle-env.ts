@@ -95,6 +95,10 @@ export function oracleFailureFile(
   home: string = homedir(),
 ): string {
   const dir = oracleCacheRoot('failures', join(ORACLE_VERSION, key.engine, key.format), env, home);
+  // Code review: key.id is joined into the cache path unsanitised, and
+  // readOracleDraws swallows non-ENOENT errors. Revisit if ids ever come from
+  // outside the committed corpus manifest; validate with an id regex and log
+  // non-ENOENT errors.
   return join(dir, `${key.id}.json`);
 }
 

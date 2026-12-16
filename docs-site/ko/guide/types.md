@@ -83,6 +83,43 @@ interface GvGraphBuilder {
 }
 ```
 
+```ts
+interface GraphReader {
+  readonly directed: boolean;
+  readonly nodeCount: number;
+  readonly edgeCount: number;
+  nodes(): Iterable<NodeView>;
+  edges(): Iterable<EdgeView>;
+}
+```
+
+```ts
+interface NodeView {
+  readonly index: number;
+  readonly name: string;
+  readonly htmlName: boolean;
+  attributes(): Iterable<AttributeView>;
+  position(): { x: number; y: number } | null;
+}
+```
+
+```ts
+interface EdgeView {
+  readonly index: number;
+  readonly tail: number;
+  readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface AttributeView {
+  readonly key: string;
+  readonly value: string;
+  readonly html: boolean;
+}
+```
+
 `createGraph(...)`가 반환합니다. `addSubgraph`는 해당 서브그래프로 범위가 한정된
 중첩 빌더를 반환하며, 이를 통해 추가한 노드는 루트 그래프의 멤버이기도 합니다.
 `.graph`는 `render`/`getLayout`/`getDrawOps`로 넘기는 인계 지점입니다.
@@ -247,6 +284,35 @@ interface RenderOptions {
 }
 ```
 
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
 `render`의 옵션입니다. `engine`의 기본값은 `'dot'`입니다. `inlineImages`(신규)의
 기본값은 `false`이며, `true`이면 SVG 출력기가 `setImageResolver`로 등록된 리졸버를
 참조해 외부 이미지(`image=`/HTML `<IMG>`)를 `data:` URI로 인라인합니다. 리졸버가
@@ -384,7 +450,7 @@ interface TextMeasurer {
     text: string,
     fontname: string,
     fontsize: number,
-    flags?: { readonly bold?: boolean; readonly italic?: boolean },
+    flags?: TextVariantFlags,
   ): TextSize;
 }
 
@@ -393,6 +459,13 @@ interface TextSize {
   h: number;
   yoffsetCenterline?: number;
   yoffsetLayout?: number;
+}
+```
+
+```ts
+interface TextVariantFlags {
+  readonly bold?: boolean;
+  readonly italic?: boolean;
 }
 ```
 
@@ -420,6 +493,7 @@ interface GvError {
   friendlyMessage: string;
   location?: { line: number; column: number; offset?: number };
   expected?: GvExpectation[];
+  context?: Record<string, string>; // named values the message refers to
 }
 ```
 
@@ -436,6 +510,7 @@ abstract class DotEngineError extends Error implements GvError {
   abstract readonly type: GvErrorType;
   abstract readonly code: GvErrorCode;
   abstract readonly friendlyMessage: string;
+  context?: Record<string, string>;
 }
 
 class ParseError extends DotEngineError {
@@ -449,7 +524,7 @@ class ParseError extends DotEngineError {
 }
 
 class RenderError extends DotEngineError {
-  readonly type: 'render' | 'semantic'; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE
+  readonly type: GvErrorType; // 'semantic' for UNKNOWN_LAYOUT / UNSUPPORTED_FEATURE, else 'render'
   readonly code: GvErrorCode; // 'RENDER_ERROR' | 'UNKNOWN_LAYOUT' | 'UNSUPPORTED_FEATURE'
   readonly friendlyMessage: string;
 }
@@ -499,6 +574,7 @@ digraph types {
   GvGraphBuilder -> GvEdge [label="addEdge"];
   GvGraphBuilder -> "Graph" [label=".graph"];
   parse -> "Graph";
+  "Graph" -> GraphReader [label="readGraph"];
 
   "Graph" -> LayoutSnapshot [label="getLayout"];
   LayoutSnapshot -> NodeGeometry;

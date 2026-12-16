@@ -310,6 +310,29 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+```ts
+import { parse, readGraph } from '@knowvah/dot-engine';
+
+const reader = readGraph(parse(`digraph {
+  start [label=<<b>Start</b>>]
+  "b" -> <b>
+  start -> "b"
+}`));
+
+const names = [...reader.nodes()].map((node) => (node.htmlName ? `<${node.name}>` : node.name));
+for (const edge of reader.edges()) {
+  console.log(`${names[edge.tail]} -> ${names[edge.head]}`);
+}
+for (const node of reader.nodes()) {
+  for (const { key, value, html } of node.attributes()) {
+    console.log(node.index, key, html ? 'html' : 'text', value);
+  }
+}
+// b -> <b>
+// start -> b
+// 0 label html <b>Start</b>
+```
+
 `addEdge`의 전체 시그니처와 strict 그래프 중복 제거 동작은 `/reference`를
 참조하세요.
 

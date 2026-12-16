@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0
+// Code review: file is near the 500-line complexity-hook limit. Revisit
+// before adding lines; split by concern first.
 
 /**
  * Geometry snapshot API — reads computed layout geometry from an
@@ -62,10 +64,10 @@ export type GeometryOptions = { yAxis?: YAxis };
  * graph bounding box.
  */
 export interface BoundsGeometry {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
+  /** Left edge, in points: 0 with `yAxis: 'down'`, the raw lower-left x with `'up'`. */ x: number;
+  /** In points: 0 (the top edge) with `yAxis: 'down'`, the raw lower-left y with `'up'`. */ y: number;
+  /** Width of the graph's bounding box, in points. */ width: number;
+  /** Height of the graph's bounding box, in points. */ height: number;
 }
 
 /**
@@ -84,8 +86,8 @@ export interface NodeGeometry {
   // Code review: NodeGeometry.name is the stored name, so a parsed "%x" node reads back as
   // %<id>. Revisit if callers need the written name.
   name: string;
-  x: number;
-  y: number;
+  /** Centre x, in points. @see lib/common/types.h:ND_coord */ x: number;
+  /** Centre y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
   /**
    * Node width in **points** (model stores inches; multiplied by 72 here).
    * @see lib/common/types.h:ND_width
@@ -139,37 +141,58 @@ export interface NodeGeometry {
  * @see lib/common/types.h:bezier (sflag/eflag, sp/ep)
  */
 export interface EdgeGeometry {
-  tail: string;
-  head: string;
+  /** The tail node's stored name, as in {@link NodeGeometry.name}. */ tail: string;
+  /** The head node's stored name, as in {@link NodeGeometry.name}. */ head: string;
   /** Bezier control points for the edge spline, in points. */
-  points: { x: number; y: number }[];
+  points: {
+    /** x, in points. */ x: number;
+    /** y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+  }[];
   /**
    * Arrow attachment point at the tail end, if that end carries an arrow.
    * @see lib/common/types.h:bezier.sp
    */
-  sp?: { x: number; y: number };
+  sp?: {
+    /** x, in points. */ x: number;
+    /** y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+  };
   /**
    * Arrow attachment point at the head end, if that end carries an arrow.
    * @see lib/common/types.h:bezier.ep
    */
-  ep?: { x: number; y: number };
+  ep?: {
+    /** x, in points. */ x: number;
+    /** y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+  };
   /** Centre edge label position, if placed. @see lib/common/types.h:ED_label */
-  label?: { x: number; y: number };
+  label?: {
+    /** x, in points. */ x: number;
+    /** y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+  };
   /**
    * `taillabel` position, if placed.
    * @see lib/common/types.h:ED_tail_label
    */
-  tailLabel?: { x: number; y: number };
+  tailLabel?: {
+    /** x, in points. */ x: number;
+    /** y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+  };
   /**
    * `headlabel` position, if placed.
    * @see lib/common/types.h:ED_head_label
    */
-  headLabel?: { x: number; y: number };
+  headLabel?: {
+    /** x, in points. */ x: number;
+    /** y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+  };
   /**
    * `xlabel` (external label) position, if placed.
    * @see lib/common/types.h:ED_xlabel
    */
-  xlabel?: { x: number; y: number };
+  xlabel?: {
+    /** x, in points. */ x: number;
+    /** y, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+  };
 }
 
 /**
@@ -198,17 +221,22 @@ export interface EdgeGeometry {
 export interface ClusterGeometry {
   /** Cluster subgraph name (e.g. `cluster6`); encodes nesting. */
   name: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
+  /** Left edge of the cluster's box, in points. */ x: number;
+  /** In points: the box's top edge with `yAxis: 'down'`, its bottom edge with `'up'`. */ y: number;
+  /** Width of the cluster's box, in points. */ width: number;
+  /** Height of the cluster's box, in points. */ height: number;
   /**
    * Cluster label placement, if the cluster has one. `x`/`y` are the **centre**
    * of the label space (matching `EdgeGeometry.label`, not the box corner
    * `x`/`y` above); `width`/`height` are its measured size.
    * @see lib/common/postproc.c:place_graph_label
    */
-  label?: { x: number; y: number; width: number; height: number };
+  label?: {
+    /** Centre x of the label space, in points. */ x: number;
+    /** Centre y of the label space, in points; grows downward with `yAxis: 'down'`, upward with `'up'`. */ y: number;
+    /** Measured label width, in points. */ width: number;
+    /** Measured label height, in points. */ height: number;
+  };
 }
 
 /**
@@ -221,10 +249,10 @@ export interface ClusterGeometry {
  * @see lib/common/types.h:GD_bb, ND_coord, ED_spl, GD_clust
  */
 export interface LayoutSnapshot {
-  bounds: BoundsGeometry;
-  nodes: NodeGeometry[];
-  edges: EdgeGeometry[];
-  clusters: ClusterGeometry[];
+  /** The graph's bounding box. */ bounds: BoundsGeometry;
+  /** Every node, in creation order. */ nodes: NodeGeometry[];
+  /** Every edge, in creation order. */ edges: EdgeGeometry[];
+  /** Every cluster with a computed box, nested ones included; empty if none. */ clusters: ClusterGeometry[];
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,3 @@
+THROW Expected "#", "+", ",", "-", ".", "/*", "//", ":", ";", "<", "=", "[", "\"", "\u{FEFF}", "{", "}", [ \t\r\n], [0-9], [A-Za-z_\x80-\u{FFFF}], [Ee], [Gg], [Nn], [Ss], or edge operator but "\\" found.
+--stderr--
+Error: syntax error in line 17 near '\'
