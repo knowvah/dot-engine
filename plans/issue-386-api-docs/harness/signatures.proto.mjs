@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const R = process.argv[2], out = process.argv[3];
 mkdirSync(out, { recursive: true });
 const md = readFileSync(`${R}/docs-site/guide/api.md`, 'utf8');
-const re = /^```ts[^\n]*\n([\s\S]*?)^```/gm; let m, i = 0, body = '', checks = [];
+const re = /^```ts[^\n]*\n([\s\S]*?)^```/gm; let m, body = '', checks = [];
 while ((m = re.exec(md))) {
   const code = m[1]; if (/^const \w+ = /m.test(code) || /\bimport\b/.test(code) || !/^(abstract class|class|function|type|interface|const) /m.test(code)) continue;
   const line = md.slice(0, m.index).split('\n').length;

@@ -42,7 +42,10 @@ function codeText(root: string, pages: readonly string[]): string {
 
 /** Whether `name` occurs in `text` as a whole identifier. */
 function mentions(text: string, name: string): boolean {
-  return new RegExp(`(?<![\\w$])${name.replace(/\$/g, '\\$')}(?![\\w$])`).test(text);
+  // An ES2022 export name may be any string (`export { x as "a.b" }`), so
+  // escape every regex metacharacter, not only `$`.
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\w$])${escaped}(?![\\w$])`).test(text);
 }
 
 describe('every public export is documented in api.md or types.md', () => {

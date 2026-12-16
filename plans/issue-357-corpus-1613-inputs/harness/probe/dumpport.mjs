@@ -5,5 +5,5 @@
 import { readFileSync } from 'node:fs';
 const { parse, render } = await import(process.argv[4] ?? './port-instr.mjs');
 const src = readFileSync(process.argv[2], 'utf8');
-const ce = console.error, cw = console.warn; console.error = () => {}; console.warn = () => {};
+console.error = () => {}; console.warn = () => {};
 render(parse(src), 'plain', { engine: process.argv[3] });

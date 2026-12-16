@@ -7,7 +7,8 @@
 import sys
 
 src, out = sys.argv[1], sys.argv[2]
-s = open(src).read()
+with open(src) as f:
+    s = f.read()
 
 
 def rep(a, b):
@@ -67,4 +68,5 @@ rep('''  attractiveForce(ctx, i);
   const FF = moveNode2(x, dim, i, f, step);
   if (globalThis.__it === {IT}) process.stderr.write(`GVTS F ${{i}} ${{FF}}\\n`);
   return FF;''')
-open(out, 'w').write(s)
+with open(out, 'w') as f:
+    f.write(s)
