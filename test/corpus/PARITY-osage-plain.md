@@ -11,20 +11,21 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 943
+- **Surveyed:** 958
 - **Oracle:** dot 16.1.3
-- **pass:** 938 (99.5%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 5
+- **pass:** 953 (99.5%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 4
 - **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 0
 
-## Diverged (0)
+## Diverged (1)
 
-_(none)_
+| id | size | #diffs | firstDiff |
+|---|---:|---:|---|
+| [`2761`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2761.dot) | 106 | 48 | `[graph] [graph]/width: port=3.6944 native=3.8611; [graph] [graph]/height: port=1 native=1.1111; [node] 0/x: port=2.5694 native=2.7083; [node] 0/y: port=0.25 native=0.27778; [node] 00/x: port=3.3194 native=3.4861` |
 
-## Accepted (5) — documented, not chased
+## Accepted (4) — documented, not chased
 
 | id | #diffs | firstDiff | reason |
 |---|---:|---|---|
-| [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 24 | `[edge] 16->1#0/point[0].x: port=5.6781 native=5.5283; [edge] 16->1#0/point[0].y: port=3.8014 native=3.6839; [edge] 16->1#0/point[1].x: port=5.4247 native=5.1143; [edge] 16->1#0/point[1].y: port=4.0731 native=3.8148; [edge] 16->1#0/point[2].x: port=4.9612 native=4.4104` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-24. |
 | [`graphs-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/polypoly.gv) | 4 | `[node] 9000/x: port=43.29 native=2.8872; [node] 9000/y: port=2.0521 native=1.1077; [node] 9004/x: port=2.8872 native=43.29; [node] 9004/y: port=1.1077 native=2.0521` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-24. |
 | [`share-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/polypoly.gv) | 2 | `[node] 9002/x: port=2.805 native=8.2217; [node] 9004/x: port=8.2252 native=2.7947` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-24. |
 | [`tree-graphs-directed-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/polypoly.gv) | 20 | `[node] 9000/x: port=40.929 native=36.901; [node] 9001/x: port=36.893 native=31.824; [node] 9002/x: port=2.8854 native=40.927; [node] 9002/y: port=2.512 native=4.9555; [node] 9003/x: port=31.824 native=40.935` | layout geometry inherited from the osage xdot engine track: id already diverged there with an accepted mechanism (A9, same node-9004 cos(pi+theta) 1-ULP as graphs-polypoly, propagated via arrayRects acmpf raw width+height tie; engine acceptance registry / decision journal); plain re-emits the same layout. Journal 2026-07-28. |
@@ -34,5 +35,5 @@ _(none)_
 
 _(none)_
 
-_Passing ids (938) are omitted for brevity — the full roster is in
+_Passing ids (953) are omitted for brevity — the full roster is in
 `plain-parity-osage.json`._

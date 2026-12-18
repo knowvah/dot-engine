@@ -11,47 +11,41 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 942
+- **Surveyed:** 957
 - **Oracle:** dot 16.1.3
-- **pass:** 905 (97.2%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 23
-- **port-error / timeout (scored as failures):** 1 · **oracle-error (excluded from pass %):** 8
+- **pass:** 923 (97.9%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 18
+- **port-error / timeout (scored as failures):** 1 · **oracle-error (excluded from pass %):** 10
 
-## Diverged (2)
+## Diverged (1)
 
 | id | size | #diffs | firstDiff |
 |---|---:|---:|---|
-| [`2759`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759.dot) | 128 | 2 | `cluster:cluster/_draw_[missing]` |
-| [`2759_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759_1.dot) | 225 | 2 | `cluster:cluster/_draw_[missing]` |
+| [`2760`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2760.dot) | 161 | 12 | `[graph]/_draw_/op[2].P[3]` |
 
-## Accepted (23) — documented, not chased
+## Accepted (18) — documented, not chased
 
 | id | #diffs | firstDiff | reason |
 |---|---:|---|---|
 | [`1436`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1436.dot) | 435 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`2183`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2183.dot) | 1087 | `edge:c->m#0/_draw_/op[2].b[ptCount]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`2621`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2621.dot) | 79629 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
+| [`2621`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2621.dot) | 79650 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 | [`2768`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768.dot) | 30 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 | [`2768_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768_1.dot) | 42 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 | [`2768_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768_2.dot) | 30 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 | [`2769`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769.dot) | 39 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 | [`2769_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769_1.dot) | 30 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 | [`2769_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769_2.dot) | 30 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
-| [`56`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/56.dot) | 640 | `edge:ramcip_mapping_or_hector_mapping->ramcip_large_object_tracking_large_object_tracking#0/_draw_/op[1].b[ptCount]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`graphs-b103`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b103.gv) | 14727 | `[graph]/_draw_/op[2].P[4]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`graphs-b15`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b15.gv) | 5664 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`graphs-b51`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b51.gv) | 3643 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`graphs-ldbxtried`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/ldbxtried.gv) | 2163 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`graphs-mode`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/mode.gv) | 7454 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`graphs-viewport`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/viewport.gv) | 7529 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| [`graphs-b15`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b15.gv) | 5691 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| [`graphs-b51`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b51.gv) | 3632 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| [`graphs-ldbxtried`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/ldbxtried.gv) | 2158 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| [`graphs-mode`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/mode.gv) | 2 | `edge:ecdsgfpr1_1_1t_19->375557#0/_draw_/op[1].b[6]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`linux.x86-root_circo`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.x86/root_circo.gv) | 37214 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`nshare-root_circo`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/nshare/root_circo.gv) | 37214 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`share-ldbxtried`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/ldbxtried.gv) | 2070 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| [`tree-doc-dotguide-clust2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../doc/dotguide/clust2.dot) | 1168 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
-| [`tree-doc-infosrc-plugins`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../doc/infosrc/plugins.gv) | 4807 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
-| [`tree-graphs-directed-crazy`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/crazy.gv) | 1908 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
-| [`tree-graphs-directed-ldbxtried`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/ldbxtried.gv) | 2163 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
+| [`share-ldbxtried`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/ldbxtried.gv) | 2063 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| [`tree-doc-infosrc-plugins`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../doc/infosrc/plugins.gv) | 4801 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
+| [`tree-graphs-directed-ldbxtried`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/ldbxtried.gv) | 2158 | `[graph]/_draw_/op[2].P[3]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 
-## Errors and timeouts (12)
+## Errors and timeouts (15)
 
 | id | message |
 |---|---|
@@ -63,10 +57,13 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 | [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) |  |
 | [`2646`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2646.dot) | oracle exit null |
 | [`2721`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot) | Error: node "622" is contained in two non-comparable clusters "cluster_uni" and "cluster_std" |
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | oracle exit null |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | Warning: syntax ambiguity - badly delimited number '00s' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot splits into two tokens |
+| [`graphs-b143`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b143.gv) |  |
 | [`graphs-b53`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv) | Error: node "node_50" is contained in two non-comparable clusters "cluster_node_43" and "cluster_node_57" |
 | [`tree-graphs-undirected-ngk10_4`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/undirected/ngk10_4.gv) |  |
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle exit null |
 | [`windows-proc3d`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/proc3d.gv) |  |
 
-_Passing ids (905) are omitted for brevity — the full roster is in
+_Passing ids (923) are omitted for brevity — the full roster is in
 `json-parity-fdp.json`._

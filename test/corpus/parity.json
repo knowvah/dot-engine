@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-08T08:16:45.262Z",
+  "generatedAt": "2026-12-16T01:12:26.323Z",
   "generatedWith": "test/corpus/survey.ts",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
-  "total": 994,
+  "total": 1002,
   "counts": {
-    "conformant": 943,
-    "structural-match": 5,
+    "conformant": 958,
+    "structural-match": 3,
     "diverged": 0,
     "errored": 0,
     "timeout": 0,
-    "oracle-error": 46
+    "oracle-error": 41
   },
   "results": [
     {
@@ -832,8 +832,7 @@
     {
       "id": "1328",
       "path": "1328.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Error: trouble in init_rank"
+      "verdict": "conformant"
     },
     {
       "id": "1332",
@@ -928,8 +927,7 @@
     {
       "id": "1581",
       "path": "1581.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: Act_23 was already in a rankset, deleted from cluster G"
+      "verdict": "conformant"
     },
     {
       "id": "1585_0",
@@ -1580,14 +1578,29 @@
     {
       "id": "2745",
       "path": "2745.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Error: trouble in init_rank"
+      "verdict": "conformant"
     },
     {
       "id": "2746",
       "path": "2746.dot",
       "verdict": "oracle-error",
       "errMsg": "Warning: syntax ambiguity - badly delimited number '300800000000000000000000000l' in line 1 of ~/git/graphviz-16.1.3/tests/2746.dot splits into two tokens"
+    },
+    {
+      "id": "2750",
+      "path": "2750.dot",
+      "verdict": "oracle-error",
+      "errMsg": "Warning: syntax ambiguity - badly delimited number '2000000000e' in line 1 of ~/git/graphviz-16.1.3/tests/2750.dot splits into two tokens"
+    },
+    {
+      "id": "2753",
+      "path": "2753.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2754",
+      "path": "2754.dot",
+      "verdict": "conformant"
     },
     {
       "id": "2756",
@@ -1616,16 +1629,19 @@
       "verdict": "conformant"
     },
     {
+      "id": "2760",
+      "path": "2760.dot",
+      "verdict": "conformant"
+    },
+    {
       "id": "2761",
       "path": "2761.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: Act000 was already in a rankset, deleted from cluster _cc_0"
+      "verdict": "conformant"
     },
     {
       "id": "2761_1",
       "path": "2761_1.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: Act000 was already in a rankset, deleted from cluster _cc_0"
+      "verdict": "conformant"
     },
     {
       "id": "2762",
@@ -1750,18 +1766,12 @@
     {
       "id": "2783",
       "path": "2783.dot",
-      "verdict": "structural-match",
-      "maxDelta": 1255670001,
-      "maxDeltaPath": "svg/@height",
-      "clipOverflow": 891813888
+      "verdict": "conformant"
     },
     {
       "id": "2784",
       "path": "2784.dot",
-      "verdict": "structural-match",
-      "maxDelta": 1255670001,
-      "maxDeltaPath": "svg/@height",
-      "clipOverflow": 891813888
+      "verdict": "conformant"
     },
     {
       "id": "2796",
@@ -1792,8 +1802,7 @@
     {
       "id": "2825",
       "path": "2825.dot",
-      "verdict": "oracle-error",
-      "errMsg": "Warning: B was already in a rankset, deleted from cluster cluster_outer"
+      "verdict": "conformant"
     },
     {
       "id": "2834",
@@ -1859,6 +1868,16 @@
     {
       "id": "2870_3",
       "path": "2870_3.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2879",
+      "path": "2879.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "2880",
+      "path": "2880.dot",
       "verdict": "conformant"
     },
     {
@@ -5039,6 +5058,16 @@
     {
       "id": "windows-world",
       "path": "windows/world.gv",
+      "verdict": "conformant"
+    },
+    {
+      "id": "xdot_slash_span",
+      "path": "xdot_slash_span.dot",
+      "verdict": "conformant"
+    },
+    {
+      "id": "xdot_span",
+      "path": "xdot_span.dot",
       "verdict": "conformant"
     }
   ]

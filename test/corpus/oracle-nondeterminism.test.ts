@@ -180,11 +180,15 @@ describe('loadOraclePins (committed file)', () => {
   const ARROWS_IDS = [
     'graphs-arrows', 'graphs-arrowsize', 'graphs-newarrows', 'share-newarrows', 'windows-newarrows',
   ];
-  it('pins exactly the five twopi xdot arrows ids', () => {
+  /** fdp json, measured 2026-12-18 (known-divergences.md#a1-fdp-b143-json). */
+  const FDP_JSON_IDS = ['graphs-b143'];
+  it('pins exactly the five twopi xdot arrows ids and fdp json graphs-b143', () => {
     const pins = loadOraclePins();
-    expect(Object.keys(pins)).toEqual(['twopi']);
+    expect(Object.keys(pins)).toEqual(['twopi', 'fdp']);
     expect(Object.keys(pins.twopi ?? {})).toEqual(['xdot']);
     expect(Object.keys(pins.twopi?.xdot ?? {}).sort()).toEqual(ARROWS_IDS);
+    expect(Object.keys(pins.fdp ?? {})).toEqual(['json']);
+    expect(Object.keys(pins.fdp?.json ?? {})).toEqual(FDP_JSON_IDS);
   });
   it('carries checked evidence on every pin, with a ref that resolves', () => {
     const doc = readFileSync(new URL('../../docs/known-divergences.md', import.meta.url), 'utf8');
@@ -192,7 +196,7 @@ describe('loadOraclePins (committed file)', () => {
     expect(Object.keys(raw)).toContain('comment');
     expect(loadOraclePins()).not.toHaveProperty('comment');
     const entries = pinEntries(loadOraclePins());
-    expect(entries).toHaveLength(ARROWS_IDS.length);
+    expect(entries).toHaveLength(ARROWS_IDS.length + FDP_JSON_IDS.length);
     for (const { pin } of entries) {
       expect(pin.issue).toBe(391);
       const [file, anchor] = pin.ref.split('#');

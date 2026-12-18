@@ -11,10 +11,10 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 942
+- **Surveyed:** 957
 - **Oracle:** dot 16.1.3
-- **pass:** 934 (100.0%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
-- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 8
+- **pass:** 947 (100.0%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
+- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 10
 
 ## Diverged (0)
 
@@ -24,7 +24,7 @@ _(none)_
 
 _(none)_
 
-## Errors and timeouts (8)
+## Errors and timeouts (10)
 
 | id | message |
 |---|---|
@@ -33,9 +33,11 @@ _(none)_
 | [`1658`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1658.dot) | oracle exit null |
 | [`2108`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2108.dot) | oracle exit null |
 | [`2621`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2621.dot) | oracle exit null |
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | oracle exit null |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | Warning: syntax ambiguity - badly delimited number '00s' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot splits into two tokens |
 | [`graphs-b100`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b100.gv) | oracle exit null |
 | [`graphs-b103`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b103.gv) | oracle exit null |
 | [`graphs-b104`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b104.gv) | oracle exit null |
 
-_Passing ids (934) are omitted for brevity — the full roster is in
+_Passing ids (947) are omitted for brevity — the full roster is in
 `plain-parity-circo.json`._

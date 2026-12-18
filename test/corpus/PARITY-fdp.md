@@ -12,19 +12,22 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 942 (generated 2026-12-09T04:01:42.460Z)
+- **Surveyed:** 957 (generated 2026-12-16T20:06:11.020Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 907 (97.3%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 0 · **accepted (A1-drift class):** 23
-- **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 7 (excluded from pass %) · **oracle-nondeterministic:** 3 (native output varies run to run; excluded from pass %, not a regression)
+- **pass:** 924 (97.6%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 2 · **accepted (A1-drift class):** 18
+- **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 8 (excluded from pass %) · **oracle-nondeterministic:** 2 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (0) — documented, not chased
+## Accepted deltas (2) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
 [Known divergences](../../docs/known-divergences.md). Excluded from the diverged
 table below.
 
-_(none in this corpus)_
+| id | #diffs | class | bound | ref |
+|---|---:|---|---|---|
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) |  | A10 | port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) |  | A10 | port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
 
 ## Accepted class: A1-drift — computed, not enumerated
 
@@ -36,19 +39,21 @@ outright leaves the class silently on the next report regen.
 
 - **A1-drift**: **23** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
 
-## Diverged (1)
+## Diverged (2)
 
 | id | size | #diffs | firstDiff |
 |---|---:|---:|---|
 | [`1436`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1436.dot) | 2599 | 528 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 684.09 vs 637.69` |
+| [`2760`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2760.dot) | 161 | 30 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 108.09 vs 168.04` |
 
-## Errors and timeouts (8)
+## Errors and timeouts (9)
 
 | id | status | message |
 |---|---|---|
 | [`1221`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1221.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1221.dot |
 | [`1767`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1767.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1767.dot |
 | [`2239`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2239.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2239.dot |
+| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot |
 | [`2646`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2646.dot) | oracle-error | spawnSync dot ETIMEDOUT |
 | [`2721`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot |
 | [`graphs-b53`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv |
@@ -56,7 +61,7 @@ outright leaves the class silently on the next report regen.
 | [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | port-error | splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet |
 
 **oracle errors:** 7 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
-## Oracle-nondeterministic (3)
+## Oracle-nondeterministic (2)
 
 Native output varies run to run on these ids, so they are not scored. `source`
 says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
@@ -65,9 +70,8 @@ says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.j
 
 | id | distinct native outputs | source |
 |---|---:|---|
-| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | 4 | probe |
 | [`graphs-b143`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b143.gv) | 2 | probe |
 | [`windows-proc3d`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/proc3d.gv) | 2 | probe |
 
-_Passing ids (907) are omitted for brevity — the full roster is in
+_Passing ids (924) are omitted for brevity — the full roster is in
 `parity-fdp.json`._

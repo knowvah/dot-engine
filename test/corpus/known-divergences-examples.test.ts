@@ -52,6 +52,9 @@ const DOC_CLAIMS_CONFORMANT = [
   // graphviz 16.1 in the fresh sweep (T13). `2368` left this list at 16.1.1:
   // native's flat_reorder change (#158) diverges it until the port follows.
   '241_1', '2413_1', '2413_2', 'graphs-decorate', '2371', '2646',
+  // A10's ids on the `dot` survey at 16.1.3, once the port saturates the page
+  // size as 16.1.3 does (#358); they stay A10 port errors on the pack engines.
+  '2783', '2784',
 ];
 
 // Graphs the doc cites as CURRENT accepted divergences (A2/A3 examples). If one

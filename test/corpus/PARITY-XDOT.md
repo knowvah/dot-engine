@@ -12,18 +12,18 @@ canonicalized — see `test/golden/compare-xdot.ts`). Regenerate:
 ## Summary
 
 - **Oracle:** dot 16.1.3 · **corpus:** `~/git/graphviz-16.1.3/tests`
-- **Walked (conformant SVG set):** 943
-- **xdot-conformant:** 939 (100.0%)
+- **Walked (conformant SVG set):** 958
+- **xdot-conformant:** 954 (100.0%)
 - **diverged (tracked, will-fix):** 0 · **accepted (documented, won't-fix):** 0
 - **port-error:** 0 · **timeout:** 0 · **oracle-error:** 4 (excluded from pass %)
 
-## xdot-conformant (939)
+## xdot-conformant (954)
 
 Port xdot is *conformant* with the oracle: every draw-op stream matches
 op-for-op with numeric payloads within ±0.01 and canonicalized
 colors/fonts/text equal.
 
-_Conformant ids (939) are omitted for brevity — the full roster is in
+_Conformant ids (954) are omitted for brevity — the full roster is in
 [xdot-parity.json](xdot-parity.json)._
 
 ## Tracked diverged (0) — worst-first

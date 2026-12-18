@@ -11,17 +11,14 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 943
+- **Surveyed:** 958
 - **Oracle:** dot 16.1.3
-- **pass:** 941 (99.8%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 0
+- **pass:** 958 (100.0%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
 - **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 0
 
-## Diverged (2)
+## Diverged (0)
 
-| id | size | #diffs | firstDiff |
-|---|---:|---:|---|
-| [`2759`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759.dot) | 128 | 2 | `cluster:cluster/_draw_[missing]` |
-| [`2759_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759_1.dot) | 225 | 2 | `cluster:cluster/_draw_[missing]` |
+_(none)_
 
 ## Accepted (0) — documented, not chased
 
@@ -31,5 +28,5 @@ _(none)_
 
 _(none)_
 
-_Passing ids (941) are omitted for brevity — the full roster is in
+_Passing ids (958) are omitted for brevity — the full roster is in
 `json-parity-patchwork.json`._

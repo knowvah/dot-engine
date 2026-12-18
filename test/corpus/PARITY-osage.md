@@ -12,12 +12,12 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 943 (generated 2026-12-08T17:35:38.086Z)
+- **Surveyed:** 958 (generated 2026-12-16T23:23:15.963Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 938 (99.5%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 5
+- **pass:** 953 (99.5%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 4
 - **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 0 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (5) — documented, not chased
+## Accepted deltas (4) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
@@ -26,19 +26,20 @@ table below.
 
 | id | #diffs | class | bound | ref |
 |---|---:|---|---|---|
-| [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 62 | A9 | 110 xdot draw-op diffs = 3 obstacle-routed edges (6-&gt;1 B10, 16-&gt;1 B7, 30-&gt;1 B10) routed on the mirror side of the node row; X bit-exact, Y mirrored (6-&gt;1 429.120 vs 385.608). Node centers already bit-exact. Mechanism: octagon obstacle vertices (circumscribed_polygon_corner_about_ellipse) differ 3-4 ULP from C because clang -ffp-contract=on fuses the a*b+-c chains in ellipse_tangent_slope/line_intersection while V8 rounds each op; C's fused rounding collapses a gutter column of corner-x to one bit-exact double (exact collinearity), the port's splits it into two, flipping the visibility clear() tangency test so the gutter is no longer blocked -&gt; ~20 extra visibility edges -&gt; Dijkstra resolves the up/down homotopy tie to the mirror side. cos/sin injection is a no-op; C-obstacle injection A/B -&gt; 0 diffs. Full RCA: .agent-notes/osage-spline-family-rca.md. | known-divergences.md#a9-engine-track-twopi-circo |
 | [`graphs-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/polypoly.gv) | 24 | A9 | Rigid pack-cell swap of the 9000-series distorted-quad components (whole-node ±(182,338)/±2909 translations; &lt;=24 draw-op diffs per id, no shape/routing error). Mechanism: bare transcendental cos(pi+theta) — V8 Math.cos is correctly rounded while Apple libm's cos carries a 1-ULP argument-dependent error, so \|cos(pi+theta)\| != \|cos(theta)\| only under libm; the 1-ULP size delta feeds pack GRID ceil, tips a perimeter tie, and qsort swaps two components' cells. No deterministic rewrite reproduces a non-correctly-rounded libm transcendental. osage only. Full RCA: .agent-notes/patchwork-tail-rca.md. | known-divergences.md#a9-engine-track-twopi-circo |
 | [`share-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/polypoly.gv) | 12 | A9 | Rigid pack-cell swap of the 9000-series distorted-quad components (whole-node ±(182,338)/±2909 translations; &lt;=24 draw-op diffs per id, no shape/routing error). Mechanism: bare transcendental cos(pi+theta) — V8 Math.cos is correctly rounded while Apple libm's cos carries a 1-ULP argument-dependent error, so \|cos(pi+theta)\| != \|cos(theta)\| only under libm; the 1-ULP size delta feeds pack GRID ceil, tips a perimeter tie, and qsort swaps two components' cells. No deterministic rewrite reproduces a non-correctly-rounded libm transcendental. osage only. Full RCA: .agent-notes/patchwork-tail-rca.md. | known-divergences.md#a9-engine-track-twopi-circo |
 | [`tree-graphs-directed-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/polypoly.gv) | 112 | A9 | Rigid pack-cell re-order of the 9000-series distorted quads (112 draw-op diffs; 10 of 76 nodes move, the rest bit-identical; 9002/9006 swap cells with -(2739,176)/+(2449,176) translations, 8 neighbours shift in x only; no shape/routing error). Mechanism: the SAME node-9004 cos(pi+theta) 1-ULP as graphs-polypoly (C bb.x 57.754149262393340791 vs port 57.754149262393326580 - byte-identical to the patchwork-tail RCA values). Propagation on this larger input is osage arrayRects acmpf, which sorts by the RAW width+height sum: under Apple libm 9004's key is strictly 1 ULP above its rotated siblings 9000/9002/9006 and sorts first; under V8's correctly-rounded cos the four keys tie exactly and unstable qsort orders the group differently -&gt; different row-major 9x9 cells -&gt; the 9002/9006 swap plus a column-width fmax cascade. Reproduced exactly by feeding the port's own arrayRects the C sizes vs the port sizes (10 place diffs, dx byte-matching the sweep). Irreducible per the A9 controlled experiment (bare transcendental, bit-identical argument). osage only; same input passes the other engines. | known-divergences.md#a9-engine-track-twopi-circo |
 | [`windows-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/polypoly.gv) | 12 | A9 | Rigid pack-cell swap of the 9000-series distorted-quad components (whole-node ±(182,338)/±2909 translations; &lt;=24 draw-op diffs per id, no shape/routing error). Mechanism: bare transcendental cos(pi+theta) — V8 Math.cos is correctly rounded while Apple libm's cos carries a 1-ULP argument-dependent error, so \|cos(pi+theta)\| != \|cos(theta)\| only under libm; the 1-ULP size delta feeds pack GRID ceil, tips a perimeter tie, and qsort swaps two components' cells. No deterministic rewrite reproduces a non-correctly-rounded libm transcendental. osage only. Full RCA: .agent-notes/patchwork-tail-rca.md. | known-divergences.md#a9-engine-track-twopi-circo |
 
-## Diverged (0)
+## Diverged (1)
 
-_(none)_
+| id | size | #diffs | firstDiff |
+|---|---:|---:|---|
+| [`2761`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2761.dot) | 106 | 174 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 72 vs 80` |
 
 ## Errors and timeouts (0)
 
 _(none)_
 
-_Passing ids (938) are omitted for brevity — the full roster is in
+_Passing ids (953) are omitted for brevity — the full roster is in
 `parity-osage.json`._

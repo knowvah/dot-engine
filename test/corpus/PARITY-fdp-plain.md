@@ -11,10 +11,10 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 942
+- **Surveyed:** 957
 - **Oracle:** dot 16.1.3
-- **pass:** 931 (99.9%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
-- **port-error / timeout (scored as failures):** 1 · **oracle-error (excluded from pass %):** 10
+- **pass:** 943 (99.9%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
+- **port-error / timeout (scored as failures):** 1 · **oracle-error (excluded from pass %):** 13
 
 ## Diverged (0)
 
@@ -24,7 +24,7 @@ _(none)_
 
 _(none)_
 
-## Errors and timeouts (11)
+## Errors and timeouts (14)
 
 | id | message |
 |---|---|
@@ -35,10 +35,13 @@ _(none)_
 | [`2239`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2239.dot) | Warning: Warning: no hard-coded metrics for 'sans'.  Falling back to 'Times' metrics |
 | [`2371`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2371.dot) | oracle exit null |
 | [`2475_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2475_1.dot) | Warning: Two clusters named %9 - the second will be ignored |
+| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | Warning: Warning: no hard-coded metrics for 'Times-Bold'.  Falling back to 'Times' metrics |
 | [`2646`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2646.dot) | oracle exit null |
 | [`2721`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot) | Error: node "622" is contained in two non-comparable clusters "cluster_uni" and "cluster_std" |
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | oracle exit null |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | Warning: syntax ambiguity - badly delimited number '00s' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot splits into two tokens |
 | [`graphs-b53`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv) | Error: node "node_50" is contained in two non-comparable clusters "cluster_node_43" and "cluster_node_57" |
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle exit null |
 
-_Passing ids (931) are omitted for brevity — the full roster is in
+_Passing ids (943) are omitted for brevity — the full roster is in
 `plain-parity-fdp.json`._

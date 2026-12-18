@@ -11,29 +11,29 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 942
+- **Surveyed:** 957
 - **Oracle:** dot 16.1.3
-- **pass:** 937 (99.9%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 0
-- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 3
+- **pass:** 951 (100.0%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
+- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 5
 
-## Diverged (1)
+## Diverged (0)
 
-| id | size | #diffs | firstDiff |
-|---|---:|---:|---|
-| [`2759`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759.dot) | 128 | 1 | `cluster:%7/rank[missing]` |
+_(none)_
 
 ## Accepted (0) — documented, not chased
 
 _(none)_
 
-## Errors and timeouts (4)
+## Errors and timeouts (6)
 
 | id | message |
 |---|---|
 | [`2371`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2371.dot) | oracle exit null |
 | [`2646`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2646.dot) | oracle exit null |
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | oracle exit null |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | Warning: syntax ambiguity - badly delimited number '00s' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot splits into two tokens |
 | [`tree-graphs-undirected-ngk10_4`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/undirected/ngk10_4.gv) |  |
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle exit null |
 
-_Passing ids (937) are omitted for brevity — the full roster is in
+_Passing ids (951) are omitted for brevity — the full roster is in
 `json-parity-neato.json`._

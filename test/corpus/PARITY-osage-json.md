@@ -11,23 +11,21 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 943
+- **Surveyed:** 958
 - **Oracle:** dot 16.1.3
-- **pass:** 936 (99.3%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 5
+- **pass:** 953 (99.5%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 4
 - **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 0
 
-## Diverged (2)
+## Diverged (1)
 
 | id | size | #diffs | firstDiff |
 |---|---:|---:|---|
-| [`2759`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759.dot) | 128 | 2 | `cluster:cluster/_draw_[missing]` |
-| [`2759_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759_1.dot) | 225 | 2 | `cluster:cluster/_draw_[missing]` |
+| [`2761`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2761.dot) | 106 | 150 | `[graph]/_draw_/op[2].P[3]` |
 
-## Accepted (5) — documented, not chased
+## Accepted (4) — documented, not chased
 
 | id | #diffs | firstDiff | reason |
 |---|---:|---|---|
-| [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 62 | `edge:16->1#0/_draw_/op[1].b[0]` | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`graphs-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/polypoly.gv) | 24 | `node:9000/_draw_/op[1].p[0]` | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`share-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/polypoly.gv) | 12 | `node:9002/_draw_/op[1].p[0]` | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`tree-graphs-directed-polypoly`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/polypoly.gv) | 112 | `edge:9000->8000#0/_draw_/op[1].b[0]` | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (A9, same node-9004 cos(pi+theta) 1-ULP as graphs-polypoly, propagated via arrayRects acmpf raw width+height tie; engine registry + decision journal); json re-emits the same layout. Journal 2026-07-28. |
@@ -37,5 +35,5 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 _(none)_
 
-_Passing ids (936) are omitted for brevity — the full roster is in
+_Passing ids (953) are omitted for brevity — the full roster is in
 `json-parity-osage.json`._

@@ -66,5 +66,21 @@
         "issue": 391
       }
     }
+  },
+  "fdp": {
+    "json": {
+      "graphs-b143": {
+        "nDraws": 2,
+        "runs": 40,
+        "histogram": [
+          31,
+          9
+        ],
+        "oracle": "graphviz 16.1.3 carried",
+        "measured": "2026-12-18",
+        "ref": "known-divergences.md#a1-fdp-b143-json",
+        "issue": 391
+      }
+    }
   }
 }

@@ -11,16 +11,18 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 942
+- **Surveyed:** 957
 - **Oracle:** dot 16.1.3
-- **pass:** 649 (69.0%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 290
-- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 1
+- **pass:** 661 (69.3%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 290
+- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 3
 
-## Diverged (1)
+## Diverged (3)
 
 | id | size | #diffs | firstDiff |
 |---|---:|---:|---|
-| [`2759`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759.dot) | 128 | 1 | `cluster:%7/rank[missing]` |
+| [`2753`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2753.dot) | 62 | 147 | `[graph]/_draw_/op[2].P[3]` |
+| [`2754`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2754.dot) | 62 | 147 | `[graph]/_draw_/op[2].P[3]` |
+| [`2825`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2825.dot) | 312 | 3 | `edge:D->P#0/pos[4]` |
 
 ## Accepted (290) — documented, not chased
 
@@ -317,12 +319,13 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 | [`windows-viewfile`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/viewfile.gv) | 336 | `edge:chkmalloc->malloc#0/_draw_/op[1].b[6]` | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`windows-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/world.gv) | 1938 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 
-## Errors and timeouts (2)
+## Errors and timeouts (3)
 
 | id | message |
 |---|---|
 | [`2371`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2371.dot) | oracle exit null |
-| [`linux.x86-neatosplines_neato`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.x86/neatosplines_neato.gv) |  |
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | oracle exit null |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | Warning: syntax ambiguity - badly delimited number '00s' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot splits into two tokens |
 
-_Passing ids (649) are omitted for brevity — the full roster is in
+_Passing ids (661) are omitted for brevity — the full roster is in
 `json-parity-sfdp.json`._
