@@ -27,7 +27,7 @@
  * dynamic `import()` of the resulting path carries none of the "can't be
  * statically analyzed for a client bundle" risk that pattern normally warns
  * about; Node resolves it directly, and (as of Node 22.18+/24) loads the
- * `.ts` module natively. The repo pins node 26.3.1.
+ * `.ts` module natively. The repo pins node 26.15.1.
  *
  * Consequently a locale module must be loadable by Node's type stripping on
  * its own: data only, and `import type` for anything it names from here.

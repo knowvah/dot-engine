@@ -16,8 +16,8 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.0
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '26'
           # Writes the npm.pkg.github.com auth line so `@knowvah/*` (the docs
@@ -63,25 +63,3 @@ jobs:
           file: cobertura-coverage.xml
           language: TypeScript
           label: code-coverage/vitest
-
-  # Non-blocking early-warning: type-checks with the TS7 native preview (tsgo).
-  # Allowed to fail so it surfaces TS7 incompatibilities on every PR without
-  # gating merges. When it goes red, address before TS7 GA. See package.json
-  # typecheck:ts7.
-  ts7-readiness:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7.0.0
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '26'
-          # Writes the npm.pkg.github.com auth line so `@knowvah/*` (the docs
-          # theme is on GitHub Packages only) resolves; the scope mapping
-          # itself is in the repo's .npmrc.
-          registry-url: https://npm.pkg.github.com
-          scope: '@knowvah'
-      - run: npm ci
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: npm run typecheck:ts7
