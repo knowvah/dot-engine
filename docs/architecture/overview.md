@@ -27,7 +27,7 @@ graph in the DOT language, runs one of Graphviz's eight layout engines (`dot`,
 
 It has **zero runtime dependencies** and no native binary or WASM. One ESM
 bundle runs in the browser, in Web Workers, and in Node (>= 22; Volta pins
-26.3.1). `canvas` is an optional peer dependency that is never imported from
+26.15.1). `canvas` is an optional peer dependency that is never imported from
 `src/`; Node callers opt in to host-faithful text sizing explicitly.
 
 Correctness is defined as **conformance** with the native C build, not byte
@@ -67,7 +67,7 @@ theme ..> de : dev-only (docs site)
   golden repro tests here (`test/golden`, the "plantuml-tracker" missions).
   Its own version bumps and tracker updates are made in that repo, never from
   here.
-- `@hpcc-js/wasm-graphviz` 1.29.2 (graphviz 16.1.0) is a dev dependency used
+- `@hpcc-js/wasm-graphviz` 1.32.1 (graphviz 16.1.2) is a dev dependency used
   only for the speed comparison in `PERF.md`.
 
 ## Source layout (`src/`, 725 `.ts` files incl. colocated tests)
@@ -177,7 +177,7 @@ running; record every fix in the decision journal.
 
 | Repo | Language | Runtime | Framework | Database | External deps |
 |------|----------|---------|-----------|----------|---------------|
-| dot-engine | TypeScript 6 (strict, ES modules) | Node >= 22 (Volta 26.3.1) + browser/Worker | none | — | none at runtime; optional peer `canvas`; dev: esbuild, peggy, vitest 4, tsx, vitepress, typedoc, semantic-release, `@typescript/native-preview` (tsgo) |
+| dot-engine | TypeScript 7 (strict, ES modules) | Node >= 22 (Volta 26.15.1) + browser/Worker | none | — | none at runtime; optional peer `canvas`; dev: esbuild, peggy, vitest 5, tsx, vitepress, typedoc, semantic-release, `@typescript/typescript6` (compiler API for typedoc) |
 | graphviz | C | native (CMake build at `~/git/graphviz/build`) | none | — | headless plugin set (core + dot_layout [+ neato_layout]) |
 
 See [tech-health.md](./tech-health.md) for EOL and CVE status.

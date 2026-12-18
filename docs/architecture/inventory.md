@@ -8,19 +8,20 @@ required.
 
 | Repo | Language | Runtime | Framework | Database | Key Deps | Entry | Notes |
 |------|----------|---------|-----------|----------|----------|-------|-------|
-| dot-engine | TypeScript 6 (ES2022, strict) | Node >= 22 (Volta 26.3.1) + browser/Worker | none (zero runtime deps) | — | esbuild, peggy, vitest, vitepress, typedoc | `src/index.ts` → `renderSvg` / `renderSvgAsync` / `render` | This project; faithful port of C Graphviz |
+| dot-engine | TypeScript 7 (ES2022, strict) | Node >= 22 (Volta 26.15.1) + browser/Worker | none (zero runtime deps) | — | esbuild, peggy, vitest, vitepress, typedoc | `src/index.ts` → `renderSvg` / `renderSvgAsync` / `render` | This project; faithful port of C Graphviz |
 | graphviz | C | native binary | none | — | CMake, libgvc | `lib/` (cgraph, dotgen, …) | Canonical C spec and conformance oracle (gitlab upstream, 16.1.0) |
 
 ## Per-repo detail
 
 ### dot-engine (this project)
 
-- **Runtime versions**: TypeScript `^6.0.0` (6.0.3 installed), target ES2022,
+- **Runtime versions**: TypeScript `^7.1.2` (7.1.2 installed), target ES2022,
   `module: NodeNext`, `strict: true`. `engines.node` is `>=22.0.0`; Volta pins
-  Node 26.3.1. Designed to run in a browser with **zero runtime dependencies**
+  Node 26.15.1. Designed to run in a browser with **zero runtime dependencies**
   and no Node-only APIs. `canvas` is an optional peer dependency that `src/`
-  never imports. `@typescript/native-preview` (tsgo) backs the
-  `typecheck:ts7` script.
+  never imports. Two aliases install TypeScript: `@typescript/native` is
+  TypeScript 7 and provides `tsc`; `typescript` is `@typescript/typescript6`,
+  the TypeScript 6 compiler API that typedoc and `test/docs` import.
 - **Languages**: TypeScript only (plus a Peggy grammar compiled to the DOT
   parser).
 - **Key components**: eight layout engines (`dot`, `neato`, `fdp`, `sfdp`,
