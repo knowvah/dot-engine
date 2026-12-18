@@ -9,60 +9,87 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PIN_FIXTURE, pinEntries } from '../helpers/oracle-pins.js';
-import type { EngineWalkRow, EngineWalkStatus } from './engine-walk.js';
+import type { EngineWalkRow } from './engine-walk.js';
 import {
   ORACLE_NONDETERMINISTIC, loadOraclePins, type OraclePins,
 } from './oracle-nondeterminism.js';
 
-/** A committed walk row as far as the pin check is concerned. */
-type PinnedRow = Pick<EngineWalkRow, 'status' | 'nDraws'>;
+/** A committed walk row as far as the pin check is concerned. `status` is the
+ * row's status (engine walk) or verdict (json walk). */
+type PinnedRow = { status: string } & Pick<EngineWalkRow, 'nDraws'>;
 
 /** Rows of one walk track, by id. */
 type RowLookup = (engine: string, format: string) => ReadonlyMap<string, PinnedRow>;
 
-/** The walk status of a row that equals native. */
-const PASS: EngineWalkStatus = 'pass';
+/** The row field holding a walk's outcome. */
+type RowField = 'status' | 'verdict';
 
-/** The only pinned format (AD-2): the engine walk's xdot track. */
-const PINNED_FORMAT = 'xdot';
+/** How one pinned format's committed walk is read. */
+interface WalkTrack {
+  /** The walk's JSONL artifact for `engine`, named as the walk names it. */
+  readonly file: (engine: string) => string;
+  readonly field: RowField;
+  /** The outcome of a row that equals native. */
+  readonly pass: string;
+}
 
-/** The committed engine-walk artifact for a pinned engine and format; the name
- * is engine-walk.ts's own (`parity-<engine>.jsonl`, engine-walk.ts:417). */
+/** The pinned formats (AD-2, widened to json for fdp `graphs-b143`). xdot is
+ * the engine walk (`parity-<engine>.jsonl`, engine-walk.ts:417); json is the
+ * json walk, which keeps `json-parity.jsonl` as the dot alias (json-walk.ts:107). */
+const WALK_TRACKS: Readonly<Record<string, WalkTrack>> = {
+  xdot: { file: (engine) => `parity-${engine}.jsonl`, field: 'status', pass: 'pass' },
+  json: {
+    file: (engine) => (engine === 'dot' ? 'json-parity.jsonl' : `json-parity-${engine}.jsonl`),
+    field: 'verdict',
+    pass: 'conformant',
+  },
+};
+
+/** The walk track a pin's format is checked against; throws for any other format. */
+function walkTrack(engine: string, format: string): WalkTrack {
+  const track = Object.hasOwn(WALK_TRACKS, format) ? WALK_TRACKS[format] : undefined;
+  if (track === undefined) throw new Error(`oracle pin ${engine}/${format}: no walk track for format ${format}`);
+  return track;
+}
+
+/** The committed walk artifact for a pinned engine and format. */
 function walkFile(engine: string, format: string): string {
-  if (format === PINNED_FORMAT) return `parity-${engine}.jsonl`;
-  throw new Error(`oracle pin ${engine}/${format}: no walk track for format ${format}`);
+  return walkTrack(engine, format).file(engine);
 }
 
 /** One committed row; throws naming `where` (file:line) when it is not one. */
-function parseRow(ln: string, where: string): { id: string; row: PinnedRow } {
+function parseRow(ln: string, where: string, field: RowField = 'status'): { id: string; row: PinnedRow } {
   let r: unknown;
   try {
     r = JSON.parse(ln);
   } catch (cause) {
     throw new Error(`${where}: ${(cause as Error).message}`, { cause });
   }
-  const { id, status, nDraws } = (typeof r === 'object' && r !== null ? r : {}) as Record<string, unknown>;
-  if (typeof id !== 'string' || typeof status !== 'string') throw new Error(`${where}: row has no string id and status`);
-  return { id, row: { status: status as EngineWalkStatus, nDraws: typeof nDraws === 'number' ? nDraws : undefined } };
+  const o = (typeof r === 'object' && r !== null ? r : {}) as Record<string, unknown>;
+  const { id, nDraws } = o;
+  const status = o[field];
+  if (typeof id !== 'string' || typeof status !== 'string') throw new Error(`${where}: row has no string id and ${field}`);
+  return { id, row: { status, nDraws: typeof nDraws === 'number' ? nDraws : undefined } };
 }
 
-/** Read a committed engine-walk track. */
+/** Read a committed walk track. */
 function committedRows(engine: string, format: string): ReadonlyMap<string, PinnedRow> {
+  const { field } = walkTrack(engine, format);
   const file = walkFile(engine, format);
   const text = readFileSync(new URL(`./${file}`, import.meta.url), 'utf8');
   const rows = new Map<string, PinnedRow>();
   text.split('\n').forEach((ln, i) => {
     if (!ln) return;
-    const { id, row } = parseRow(ln, `${file}:${i + 1}`);
+    const { id, row } = parseRow(ln, `${file}:${i + 1}`, field);
     rows.set(id, row);
   });
   return rows;
 }
 
 /** Why the committed row does not back the pin, or null when it does. */
-function rowMismatch(row: PinnedRow | undefined, nDraws: number): string | null {
+function rowMismatch(row: PinnedRow | undefined, nDraws: number, pass: string): string | null {
   if (row === undefined) return 'no committed walk row';
-  if (row.status === PASS) return null;
+  if (row.status === pass) return null;
   if (row.status !== ORACLE_NONDETERMINISTIC) return `row reads ${row.status}`;
   if (row.nDraws !== nDraws) return `row nDraws ${row.nDraws} vs pin ${nDraws}`;
   return null;
@@ -76,7 +103,7 @@ function pinMismatches(pins: OraclePins, lookup: RowLookup): string[] {
     const track = `${engine}/${format}`;
     const rows = tracks.get(track) ?? lookup(engine, format);
     tracks.set(track, rows);
-    const why = rowMismatch(rows.get(id), pin.nDraws);
+    const why = rowMismatch(rows.get(id), pin.nDraws, walkTrack(engine, format).pass);
     if (why !== null) out.push(`${track}/${id}: ${why}`);
   }
   return out;
@@ -130,11 +157,33 @@ describe('pinMismatches', () => {
     expect(reads).toEqual(['twopi/xdot', 'neato/xdot']);
   });
   it('throws for a format with no walk track', () => {
-    for (const format of ['svg', 'json']) {
+    for (const format of ['svg', 'plain']) {
       expect(() => pinMismatches({ twopi: { [format]: { a: PIN_FIXTURE } } }, committedRows)).toThrow(
         `oracle pin twopi/${format}: no walk track for format ${format}`,
       );
     }
+  });
+  it('accepts a pinned json row that now conforms', () => {
+    const pins: OraclePins = { fdp: { json: { a: PIN_FIXTURE } } };
+    expect(pinMismatches(pins, fixture({ status: 'conformant' }))).toEqual([]);
+  });
+  it('names a json row that reads diverged', () => {
+    const pins: OraclePins = { fdp: { json: { a: PIN_FIXTURE } } };
+    expect(pinMismatches(pins, fixture({ status: 'diverged' }))).toEqual(['fdp/json/a: row reads diverged']);
+  });
+  it('does not take the xdot pass status for a json row', () => {
+    const pins: OraclePins = { fdp: { json: { a: PIN_FIXTURE } } };
+    expect(pinMismatches(pins, fixture({ status: 'pass' }))).toEqual(['fdp/json/a: row reads pass']);
+  });
+});
+
+describe('walkFile', () => {
+  it('names the engine walk file for xdot', () => {
+    expect(walkFile('twopi', 'xdot')).toBe('parity-twopi.jsonl');
+  });
+  it('names the json walk file, with dot under its alias', () => {
+    expect(walkFile('fdp', 'json')).toBe('json-parity-fdp.jsonl');
+    expect(walkFile('dot', 'json')).toBe('json-parity.jsonl');
   });
 });
 
@@ -152,11 +201,19 @@ describe('parseRow', () => {
     expect(() => parseRow('{"id":"x"}', 'f:3')).toThrow('f:3: row has no string id and status');
     expect(() => parseRow('[]', 'f:4')).toThrow('f:4: row has no string id and status');
   });
+  it('reads a json row status from its verdict field', () => {
+    expect(parseRow('{"id":"x","verdict":"oracle-nondeterministic","nDraws":2}', 'f:5', 'verdict')).toEqual({
+      id: 'x', row: nondet(2),
+    });
+    expect(() => parseRow('{"id":"x","status":"pass"}', 'f:6', 'verdict')).toThrow(
+      'f:6: row has no string id and verdict',
+    );
+  });
 });
 
 describe('committed oracle pins', () => {
   it('every pin is backed by its committed walk row', () => {
-    expect(pinEntries(loadOraclePins())).toHaveLength(5);
+    expect(pinEntries(loadOraclePins())).toHaveLength(6);
     expect(pinMismatches(loadOraclePins(), committedRows)).toEqual([]);
   });
 });

@@ -15,9 +15,9 @@ EXACTLY, coords compared exact-after-round — both sides are already
 ## Summary
 
 - **Oracle:** dot 16.1.3 · **corpus:** `~/git/graphviz-16.1.3/tests`
-- **Walked (conformant SVG set):** 943
-- **map-conformant (overall, worst-of-both-formats):** 939 (100.0%)
-- **cmapx-conformant:** 939 (100.0%) · **imap-conformant:** 939 (100.0%)
+- **Walked (conformant SVG set):** 958
+- **map-conformant (overall, worst-of-both-formats):** 954 (100.0%)
+- **cmapx-conformant:** 954 (100.0%) · **imap-conformant:** 954 (100.0%)
 - **diverged (tracked, will-fix, either format):** 0 · **accepted (documented, won't-fix):** 0
 - **port-error:** 0 · **timeout:** 0 · **oracle-error:** 4 (excluded from pass %)
 - **href-bearing ids in the surveyed set:** 38 — the substantive
@@ -72,13 +72,13 @@ reader does not have to cross-reference `map-parity.json`.
 | [`windows-b106`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/b106.gv) | `windows/b106.gv` | conformant | conformant | conformant |
 | [`windows-b29`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/b29.gv) | `windows/b29.gv` | conformant | conformant | conformant |
 
-## map-conformant (939)
+## map-conformant (954)
 
 Port output is *conformant* with the oracle in BOTH cmapx and imap: every
 area/line matches exactly (shape/href/title/alt/target) with coords equal
 after rounding.
 
-_Conformant ids (939) are omitted for brevity — the full roster is in
+_Conformant ids (954) are omitted for brevity — the full roster is in
 [map-parity.json](map-parity.json)._
 
 ## Tracked diverged (0 format-rows) — worst-first
@@ -123,6 +123,16 @@ Each is referenced in the mission decision journal with its mechanism.
 | `nshare-root_circo` | area[0].coords[0] | 5 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
 | `linux.x86-root_circo` | area[0].coords[1] | 4 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
 | `graphs-b103` | area[0].coords[0] | 92 | layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
 
 ## port-error (0)
 

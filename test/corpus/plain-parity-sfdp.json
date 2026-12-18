@@ -1,33 +1,19 @@
 {
-  "generatedAt": "2026-12-09T01:10:18.475Z",
+  "generatedAt": "2026-12-18T01:51:18.011Z",
   "generatedWith": "test/corpus/plain-walk.ts",
   "engine": "sfdp",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
-  "total": 942,
+  "total": 957,
   "counts": {
-    "pass": 941,
+    "pass": 954,
     "diverged": 0,
     "accepted": 0,
-    "oracleError": 1,
+    "oracleError": 3,
     "portError": 0,
     "timeout": 0
   },
   "results": [
-    {
-      "id": "graphs-trivial",
-      "path": "graphs/trivial.gv",
-      "size": 16,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
     {
       "id": "2285",
       "path": "2285.dot",
@@ -43,23 +29,9 @@
       }
     },
     {
-      "id": "tree-tclpkg-gv-hello",
-      "path": "../tclpkg/gv/hello.gv",
-      "size": 25,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "1909",
-      "path": "1909.dot",
-      "size": 29,
+      "id": "graphs-trivial",
+      "path": "graphs/trivial.gv",
+      "size": 16,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -85,9 +57,23 @@
       }
     },
     {
-      "id": "tree-doc-infosrc-forward",
-      "path": "../doc/infosrc/forward.dot",
-      "size": 30,
+      "id": "1909",
+      "path": "1909.dot",
+      "size": 29,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "tree-tclpkg-gv-hello",
+      "path": "../tclpkg/gv/hello.gv",
+      "size": 25,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -102,6 +88,34 @@
       "id": "graphs-ps_user_shapes",
       "path": "graphs/ps_user_shapes.gv",
       "size": 29,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "negative-dpi",
+      "path": "negative-dpi.dot",
+      "size": 33,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "tree-doc-infosrc-forward",
+      "path": "../doc/infosrc/forward.dot",
+      "size": 30,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -141,9 +155,9 @@
       }
     },
     {
-      "id": "negative-dpi",
-      "path": "negative-dpi.dot",
-      "size": 33,
+      "id": "1724",
+      "path": "1724.dot",
+      "size": 36,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -169,9 +183,9 @@
       }
     },
     {
-      "id": "1724",
-      "path": "1724.dot",
-      "size": 36,
+      "id": "2614",
+      "path": "2614.dot",
+      "size": 39,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -211,9 +225,9 @@
       }
     },
     {
-      "id": "2614",
-      "path": "2614.dot",
-      "size": 39,
+      "id": "tree-doc-infosrc-both",
+      "path": "../doc/infosrc/both.dot",
+      "size": 40,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -239,23 +253,9 @@
       }
     },
     {
-      "id": "tree-doc-infosrc-both",
-      "path": "../doc/infosrc/both.dot",
-      "size": 40,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2636",
-      "path": "2636.dot",
-      "size": 43,
+      "id": "2745",
+      "path": "2745.dot",
+      "size": 42,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -295,9 +295,9 @@
       }
     },
     {
-      "id": "1585_0",
-      "path": "1585_0.dot",
-      "size": 44,
+      "id": "2636",
+      "path": "2636.dot",
+      "size": 43,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -309,9 +309,9 @@
       }
     },
     {
-      "id": "2636_1",
-      "path": "2636_1.dot",
-      "size": 45,
+      "id": "1585_0",
+      "path": "1585_0.dot",
+      "size": 44,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -337,9 +337,9 @@
       }
     },
     {
-      "id": "1702",
-      "path": "1702.dot",
-      "size": 49,
+      "id": "2860_1",
+      "path": "2860_1.dot",
+      "size": 48,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -351,9 +351,9 @@
       }
     },
     {
-      "id": "2860_1",
-      "path": "2860_1.dot",
-      "size": 48,
+      "id": "2636_1",
+      "path": "2636_1.dot",
+      "size": 45,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -393,9 +393,9 @@
       }
     },
     {
-      "id": "2457_1",
-      "path": "2457_1.dot",
-      "size": 51,
+      "id": "1702",
+      "path": "1702.dot",
+      "size": 49,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -407,9 +407,9 @@
       }
     },
     {
-      "id": "2458",
-      "path": "2458.dot",
-      "size": 52,
+      "id": "2457_1",
+      "path": "2457_1.dot",
+      "size": 51,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -449,6 +449,20 @@
       }
     },
     {
+      "id": "graphs-in",
+      "path": "graphs/in.gv",
+      "size": 55,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-b77",
       "path": "graphs/b77.gv",
       "size": 53,
@@ -463,9 +477,9 @@
       }
     },
     {
-      "id": "graphs-in",
-      "path": "graphs/in.gv",
-      "size": 55,
+      "id": "2458",
+      "path": "2458.dot",
+      "size": 52,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -491,6 +505,20 @@
       }
     },
     {
+      "id": "xdot_slash_span",
+      "path": "xdot_slash_span.dot",
+      "size": 57,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-contrib-prune-test",
       "path": "../contrib/prune/test.gv",
       "size": 56,
@@ -505,9 +533,65 @@
       }
     },
     {
+      "id": "xdot_span",
+      "path": "xdot_span.dot",
+      "size": 55,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-b123",
       "path": "graphs/b123.gv",
       "size": 59,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2753",
+      "path": "2753.dot",
+      "size": 62,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2754",
+      "path": "2754.dot",
+      "size": 62,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2391",
+      "path": "2391.dot",
+      "size": 61,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -547,9 +631,9 @@
       }
     },
     {
-      "id": "2391",
-      "path": "2391.dot",
-      "size": 61,
+      "id": "2743",
+      "path": "2743.dot",
+      "size": 66,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -577,20 +661,6 @@
     {
       "id": "2870_0",
       "path": "2870_0.dot",
-      "size": 66,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2743",
-      "path": "2743.dot",
       "size": 66,
       "verdict": "pass",
       "formats": {
@@ -645,20 +715,6 @@
       }
     },
     {
-      "id": "2490",
-      "path": "2490.dot",
-      "size": 70,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "2168",
       "path": "2168.dot",
       "size": 70,
@@ -673,8 +729,8 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-box",
-      "path": "../doc/dotguide/box.dot",
+      "id": "2490",
+      "path": "2490.dot",
       "size": 70,
       "verdict": "pass",
       "formats": {
@@ -715,6 +771,20 @@
       }
     },
     {
+      "id": "tree-doc-dotguide-box",
+      "path": "../doc/dotguide/box.dot",
+      "size": 70,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "2682",
       "path": "2682.dot",
       "size": 71,
@@ -743,9 +813,9 @@
       }
     },
     {
-      "id": "graphs-b135",
-      "path": "graphs/b135.gv",
-      "size": 74,
+      "id": "1925",
+      "path": "1925.dot",
+      "size": 72,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -757,9 +827,9 @@
       }
     },
     {
-      "id": "1925",
-      "path": "1925.dot",
-      "size": 72,
+      "id": "graphs-b135",
+      "path": "graphs/b135.gv",
+      "size": 74,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -855,8 +925,8 @@
       }
     },
     {
-      "id": "2559",
-      "path": "2559.dot",
+      "id": "2768_2",
+      "path": "2768_2.dot",
       "size": 78,
       "verdict": "pass",
       "formats": {
@@ -869,8 +939,8 @@
       }
     },
     {
-      "id": "2768_2",
-      "path": "2768_2.dot",
+      "id": "2559",
+      "path": "2559.dot",
       "size": 78,
       "verdict": "pass",
       "formats": {
@@ -1009,6 +1079,20 @@
       }
     },
     {
+      "id": "2880",
+      "path": "2880.dot",
+      "size": 80,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-doc-dotguide-invhouse",
       "path": "../doc/dotguide/invhouse.dot",
       "size": 80,
@@ -1093,6 +1177,20 @@
       }
     },
     {
+      "id": "1328",
+      "path": "1328.dot",
+      "size": 82,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "1585_1",
       "path": "1585_1.dot",
       "size": 82,
@@ -1107,8 +1205,8 @@
       }
     },
     {
-      "id": "2564",
-      "path": "2564.dot",
+      "id": "2391_1",
+      "path": "2391_1.dot",
       "size": 82,
       "verdict": "pass",
       "formats": {
@@ -1121,8 +1219,8 @@
       }
     },
     {
-      "id": "2391_1",
-      "path": "2391_1.dot",
+      "id": "2564",
+      "path": "2564.dot",
       "size": 82,
       "verdict": "pass",
       "formats": {
@@ -1163,20 +1261,6 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-trapezium",
-      "path": "../doc/dotguide/trapezium.dot",
-      "size": 82,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-b79",
       "path": "graphs/b79.gv",
       "size": 82,
@@ -1193,6 +1277,20 @@
     {
       "id": "tree-doc-dotguide-Mrecord",
       "path": "../doc/dotguide/Mrecord.dot",
+      "size": 82,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "tree-doc-dotguide-trapezium",
+      "path": "../doc/dotguide/trapezium.dot",
       "size": 82,
       "verdict": "pass",
       "formats": {
@@ -1317,8 +1415,8 @@
       }
     },
     {
-      "id": "2168_4",
-      "path": "2168_4.dot",
+      "id": "1444-2",
+      "path": "1444-2.dot",
       "size": 87,
       "verdict": "pass",
       "formats": {
@@ -1331,8 +1429,8 @@
       }
     },
     {
-      "id": "1444-2",
-      "path": "1444-2.dot",
+      "id": "2168_4",
+      "path": "2168_4.dot",
       "size": 87,
       "verdict": "pass",
       "formats": {
@@ -1373,9 +1471,9 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-doubleoctagon",
-      "path": "../doc/dotguide/doubleoctagon.dot",
-      "size": 90,
+      "id": "tree-doc-dotguide-invtrapezium",
+      "path": "../doc/dotguide/invtrapezium.dot",
+      "size": 88,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -1387,9 +1485,9 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-invtrapezium",
-      "path": "../doc/dotguide/invtrapezium.dot",
-      "size": 88,
+      "id": "tree-doc-dotguide-doubleoctagon",
+      "path": "../doc/dotguide/doubleoctagon.dot",
+      "size": 90,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -1443,6 +1541,20 @@
       }
     },
     {
+      "id": "1644",
+      "path": "1644.dot",
+      "size": 92,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-doc-infosrc-mrecord",
       "path": "../doc/infosrc/mrecord.dot",
       "size": 92,
@@ -1460,20 +1572,6 @@
       "id": "2460",
       "path": "2460.dot",
       "size": 93,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "1644",
-      "path": "1644.dot",
-      "size": 92,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -1527,8 +1625,8 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-polygon",
-      "path": "../doc/dotguide/polygon.dot",
+      "id": "2762",
+      "path": "2762.dot",
       "size": 96,
       "verdict": "pass",
       "formats": {
@@ -1541,8 +1639,8 @@
       }
     },
     {
-      "id": "2762",
-      "path": "2762.dot",
+      "id": "tree-doc-dotguide-polygon",
+      "path": "../doc/dotguide/polygon.dot",
       "size": 96,
       "verdict": "pass",
       "formats": {
@@ -1891,6 +1989,20 @@
       }
     },
     {
+      "id": "2761",
+      "path": "2761.dot",
+      "size": 106,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-doc-dotguide-curve",
       "path": "../doc/dotguide/curve.dot",
       "size": 106,
@@ -1933,20 +2045,6 @@
       }
     },
     {
-      "id": "2870_2",
-      "path": "2870_2.dot",
-      "size": 107,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-doc-dotguide-diamondarrow",
       "path": "../doc/dotguide/diamondarrow.dot",
       "size": 107,
@@ -1963,6 +2061,20 @@
     {
       "id": "tree-doc-dotguide-icurve",
       "path": "../doc/dotguide/icurve.dot",
+      "size": 107,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2870_2",
+      "path": "2870_2.dot",
       "size": 107,
       "verdict": "pass",
       "formats": {
@@ -2087,20 +2199,6 @@
       }
     },
     {
-      "id": "graphs-b62",
-      "path": "graphs/b62.gv",
-      "size": 123,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "regression_tests-shapes-reference-plain",
       "path": "regression_tests/shapes/reference/plain.gv",
       "size": 121,
@@ -2132,6 +2230,20 @@
       "id": "2762_1",
       "path": "2762_1.dot",
       "size": 125,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-b62",
+      "path": "graphs/b62.gv",
+      "size": 123,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -2185,8 +2297,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-cds",
-      "path": "regression_tests/shapes/reference/cds.gv",
+      "id": "regression_tests-shapes-reference-tab",
+      "path": "regression_tests/shapes/reference/tab.gv",
       "size": 128,
       "verdict": "pass",
       "formats": {
@@ -2199,8 +2311,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-tab",
-      "path": "regression_tests/shapes/reference/tab.gv",
+      "id": "regression_tests-shapes-reference-cds",
+      "path": "regression_tests/shapes/reference/cds.gv",
       "size": 128,
       "verdict": "pass",
       "formats": {
@@ -2241,8 +2353,8 @@
       }
     },
     {
-      "id": "graphs-edgeclip",
-      "path": "graphs/edgeclip.gv",
+      "id": "regression_tests-shapes-reference-none",
+      "path": "regression_tests/shapes/reference/none.gv",
       "size": 129,
       "verdict": "pass",
       "formats": {
@@ -2255,8 +2367,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-none",
-      "path": "regression_tests/shapes/reference/none.gv",
+      "id": "graphs-edgeclip",
+      "path": "graphs/edgeclip.gv",
       "size": 129,
       "verdict": "pass",
       "formats": {
@@ -2325,8 +2437,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-circle",
-      "path": "regression_tests/shapes/reference/circle.gv",
+      "id": "regression_tests-shapes-reference-house",
+      "path": "regression_tests/shapes/reference/house.gv",
       "size": 130,
       "verdict": "pass",
       "formats": {
@@ -2339,8 +2451,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-house",
-      "path": "regression_tests/shapes/reference/house.gv",
+      "id": "regression_tests-shapes-reference-circle",
+      "path": "regression_tests/shapes/reference/circle.gv",
       "size": 130,
       "verdict": "pass",
       "formats": {
@@ -2605,8 +2717,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-Mdiamond",
-      "path": "regression_tests/shapes/reference/Mdiamond.gv",
+      "id": "regression_tests-shapes-reference-invhouse",
+      "path": "regression_tests/shapes/reference/invhouse.gv",
       "size": 133,
       "verdict": "pass",
       "formats": {
@@ -2619,8 +2731,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-invhouse",
-      "path": "regression_tests/shapes/reference/invhouse.gv",
+      "id": "regression_tests-shapes-reference-Mdiamond",
+      "path": "regression_tests/shapes/reference/Mdiamond.gv",
       "size": 133,
       "verdict": "pass",
       "formats": {
@@ -2773,6 +2885,20 @@
       }
     },
     {
+      "id": "regression_tests-shapes-reference-rpromoter",
+      "path": "regression_tests/shapes/reference/rpromoter.gv",
+      "size": 134,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "regression_tests-shapes-reference-plaintext",
       "path": "regression_tests/shapes/reference/plaintext.gv",
       "size": 134,
@@ -2801,36 +2927,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-rpromoter",
-      "path": "regression_tests/shapes/reference/rpromoter.gv",
-      "size": 134,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "regression_tests-shapes-reference-trapezium",
       "path": "regression_tests/shapes/reference/trapezium.gv",
-      "size": 134,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "regression_tests-shapes-reference-signature",
-      "path": "regression_tests/shapes/reference/signature.gv",
       "size": 134,
       "verdict": "pass",
       "formats": {
@@ -2857,9 +2955,9 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-point",
-      "path": "regression_tests/shapes/reference/point.gv",
-      "size": 135,
+      "id": "regression_tests-shapes-reference-signature",
+      "path": "regression_tests/shapes/reference/signature.gv",
+      "size": 134,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -2873,6 +2971,20 @@
     {
       "id": "regression_tests-shapes-reference-primersite",
       "path": "regression_tests/shapes/reference/primersite.gv",
+      "size": 135,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "regression_tests-shapes-reference-point",
+      "path": "regression_tests/shapes/reference/point.gv",
       "size": 135,
       "verdict": "pass",
       "formats": {
@@ -2941,20 +3053,6 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-proteasesite",
-      "path": "regression_tests/shapes/reference/proteasesite.gv",
-      "size": 137,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "regression_tests-shapes-reference-fivepoverhang",
       "path": "regression_tests/shapes/reference/fivepoverhang.gv",
       "size": 138,
@@ -2969,9 +3067,9 @@
       }
     },
     {
-      "id": "1425",
-      "path": "1425.dot",
-      "size": 139,
+      "id": "regression_tests-shapes-reference-proteasesite",
+      "path": "regression_tests/shapes/reference/proteasesite.gv",
+      "size": 137,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -2983,8 +3081,8 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-egg",
-      "path": "regression_tests/shapes/reference/egg.gv",
+      "id": "1425",
+      "path": "1425.dot",
       "size": 139,
       "verdict": "pass",
       "formats": {
@@ -3011,9 +3109,9 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-restrictionsite",
-      "path": "regression_tests/shapes/reference/restrictionsite.gv",
-      "size": 140,
+      "id": "regression_tests-shapes-reference-egg",
+      "path": "regression_tests/shapes/reference/egg.gv",
+      "size": 139,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3025,9 +3123,9 @@
       }
     },
     {
-      "id": "2756_1",
-      "path": "2756_1.dot",
-      "size": 141,
+      "id": "regression_tests-shapes-reference-restrictionsite",
+      "path": "regression_tests/shapes/reference/restrictionsite.gv",
+      "size": 140,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3067,9 +3165,9 @@
       }
     },
     {
-      "id": "regression_tests-shapes-reference-doublecircle",
-      "path": "regression_tests/shapes/reference/doublecircle.gv",
-      "size": 144,
+      "id": "2756_1",
+      "path": "2756_1.dot",
+      "size": 141,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3084,6 +3182,20 @@
       "id": "regression_tests-shapes-reference-doubleoctagon",
       "path": "regression_tests/shapes/reference/doubleoctagon.gv",
       "size": 145,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "regression_tests-shapes-reference-doublecircle",
+      "path": "regression_tests/shapes/reference/doublecircle.gv",
+      "size": 144,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3123,8 +3235,8 @@
       }
     },
     {
-      "id": "graphs-clust1",
-      "path": "graphs/clust1.gv",
+      "id": "graphs-clust2",
+      "path": "graphs/clust2.gv",
       "size": 146,
       "verdict": "pass",
       "formats": {
@@ -3137,8 +3249,8 @@
       }
     },
     {
-      "id": "graphs-clust2",
-      "path": "graphs/clust2.gv",
+      "id": "graphs-clust1",
+      "path": "graphs/clust1.gv",
       "size": 146,
       "verdict": "pass",
       "formats": {
@@ -3207,8 +3319,8 @@
       }
     },
     {
-      "id": "2821_1",
-      "path": "2821_1.dot",
+      "id": "tree-doc-infosrc-fill",
+      "path": "../doc/infosrc/fill.dot",
       "size": 147,
       "verdict": "pass",
       "formats": {
@@ -3221,8 +3333,8 @@
       }
     },
     {
-      "id": "tree-doc-infosrc-fill",
-      "path": "../doc/infosrc/fill.dot",
+      "id": "2821_1",
+      "path": "2821_1.dot",
       "size": 147,
       "verdict": "pass",
       "formats": {
@@ -3249,20 +3361,6 @@
       }
     },
     {
-      "id": "2821_0",
-      "path": "2821_0.dot",
-      "size": 154,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "regression_tests-shapes-reference-parallelogram",
       "path": "regression_tests/shapes/reference/parallelogram.gv",
       "size": 149,
@@ -3277,8 +3375,22 @@
       }
     },
     {
-      "id": "705",
-      "path": "705.dot",
+      "id": "2821_0",
+      "path": "2821_0.dot",
+      "size": 154,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2761_1",
+      "path": "2761_1.dot",
       "size": 155,
       "verdict": "pass",
       "formats": {
@@ -3305,8 +3417,8 @@
       }
     },
     {
-      "id": "share-Latin1",
-      "path": "share/Latin1.gv",
+      "id": "705",
+      "path": "705.dot",
       "size": 155,
       "verdict": "pass",
       "formats": {
@@ -3319,8 +3431,8 @@
       }
     },
     {
-      "id": "windows-Latin1",
-      "path": "windows/Latin1.gv",
+      "id": "share-Latin1",
+      "path": "share/Latin1.gv",
       "size": 155,
       "verdict": "pass",
       "formats": {
@@ -3347,8 +3459,22 @@
       }
     },
     {
-      "id": "graphs-ordering",
-      "path": "graphs/ordering.gv",
+      "id": "windows-Latin1",
+      "path": "windows/Latin1.gv",
+      "size": 155,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2760",
+      "path": "2760.dot",
       "size": 161,
       "verdict": "pass",
       "formats": {
@@ -3375,6 +3501,20 @@
       }
     },
     {
+      "id": "graphs-ordering",
+      "path": "graphs/ordering.gv",
+      "size": 161,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-graphs-directed-try",
       "path": "../graphs/directed/try.gv",
       "size": 163,
@@ -3389,8 +3529,8 @@
       }
     },
     {
-      "id": "2436",
-      "path": "2436.dot",
+      "id": "1514",
+      "path": "1514.dot",
       "size": 168,
       "verdict": "pass",
       "formats": {
@@ -3417,23 +3557,9 @@
       }
     },
     {
-      "id": "1514",
-      "path": "1514.dot",
+      "id": "2436",
+      "path": "2436.dot",
       "size": 168,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2639",
-      "path": "2639.dot",
-      "size": 170,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3459,9 +3585,9 @@
       }
     },
     {
-      "id": "graphs-labelclust-ndd",
-      "path": "graphs/labelclust-ndd.gv",
-      "size": 186,
+      "id": "2639",
+      "path": "2639.dot",
+      "size": 170,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3501,8 +3627,8 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-graph1",
-      "path": "../doc/dotguide/graph1.dot",
+      "id": "graphs-labelclust-ndd",
+      "path": "graphs/labelclust-ndd.gv",
       "size": 186,
       "verdict": "pass",
       "formats": {
@@ -3543,6 +3669,20 @@
       }
     },
     {
+      "id": "tree-doc-dotguide-graph1",
+      "path": "../doc/dotguide/graph1.dot",
+      "size": 186,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-labelclust-ntd",
       "path": "graphs/labelclust-ntd.gv",
       "size": 206,
@@ -3557,8 +3697,8 @@
       }
     },
     {
-      "id": "2866",
-      "path": "2866.dot",
+      "id": "2870_3",
+      "path": "2870_3.dot",
       "size": 207,
       "verdict": "pass",
       "formats": {
@@ -3571,8 +3711,8 @@
       }
     },
     {
-      "id": "2870_3",
-      "path": "2870_3.dot",
+      "id": "2866",
+      "path": "2866.dot",
       "size": 207,
       "verdict": "pass",
       "formats": {
@@ -3599,9 +3739,9 @@
       }
     },
     {
-      "id": "graphs-labelclust-ndl",
-      "path": "graphs/labelclust-ndl.gv",
-      "size": 208,
+      "id": "graphs-labelclust-nbd",
+      "path": "graphs/labelclust-nbd.gv",
+      "size": 209,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3613,9 +3753,9 @@
       }
     },
     {
-      "id": "graphs-labelclust-nbd",
-      "path": "graphs/labelclust-nbd.gv",
-      "size": 209,
+      "id": "graphs-labelclust-ndl",
+      "path": "graphs/labelclust-ndl.gv",
+      "size": 208,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3669,9 +3809,9 @@
       }
     },
     {
-      "id": "258",
-      "path": "258.dot",
-      "size": 218,
+      "id": "1879-2",
+      "path": "1879-2.dot",
+      "size": 221,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3697,9 +3837,9 @@
       }
     },
     {
-      "id": "2295",
-      "path": "2295.dot",
-      "size": 221,
+      "id": "258",
+      "path": "258.dot",
+      "size": 218,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3711,8 +3851,8 @@
       }
     },
     {
-      "id": "1879-2",
-      "path": "1879-2.dot",
+      "id": "2295",
+      "path": "2295.dot",
       "size": 221,
       "verdict": "pass",
       "formats": {
@@ -3739,20 +3879,6 @@
       }
     },
     {
-      "id": "2683",
-      "path": "2683.dot",
-      "size": 223,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-labelclust-ftd",
       "path": "graphs/labelclust-ftd.gv",
       "size": 222,
@@ -3767,9 +3893,9 @@
       }
     },
     {
-      "id": "graphs-labelclust-fdl",
-      "path": "graphs/labelclust-fdl.gv",
-      "size": 224,
+      "id": "2683",
+      "path": "2683.dot",
+      "size": 223,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -3784,6 +3910,20 @@
       "id": "2759_1",
       "path": "2759_1.dot",
       "size": 225,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-labelclust-fdl",
+      "path": "graphs/labelclust-fdl.gv",
+      "size": 224,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4019,20 +4159,6 @@
       }
     },
     {
-      "id": "graphs-clust5",
-      "path": "graphs/clust5.gv",
-      "size": 238,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "2609",
       "path": "2609.dot",
       "size": 238,
@@ -4047,8 +4173,8 @@
       }
     },
     {
-      "id": "tree-graphs-directed-clust5",
-      "path": "../graphs/directed/clust5.gv",
+      "id": "graphs-clust5",
+      "path": "graphs/clust5.gv",
       "size": 238,
       "verdict": "pass",
       "formats": {
@@ -4064,6 +4190,20 @@
       "id": "graphs-sb_box",
       "path": "graphs/sb_box.gv",
       "size": 241,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "tree-graphs-directed-clust5",
+      "path": "../graphs/directed/clust5.gv",
+      "size": 238,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4103,8 +4243,8 @@
       }
     },
     {
-      "id": "graphs-sb_circle",
-      "path": "graphs/sb_circle.gv",
+      "id": "2764",
+      "path": "2764.dot",
       "size": 244,
       "verdict": "pass",
       "formats": {
@@ -4117,8 +4257,8 @@
       }
     },
     {
-      "id": "2764",
-      "path": "2764.dot",
+      "id": "graphs-sb_circle",
+      "path": "graphs/sb_circle.gv",
       "size": 244,
       "verdict": "pass",
       "formats": {
@@ -4173,20 +4313,6 @@
       }
     },
     {
-      "id": "graphs-labelroot-ndl",
-      "path": "graphs/labelroot-ndl.gv",
-      "size": 247,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-labelclust-fbl",
       "path": "graphs/labelclust-fbl.gv",
       "size": 247,
@@ -4215,23 +4341,9 @@
       }
     },
     {
-      "id": "graphs-labelroot-nbd",
-      "path": "graphs/labelroot-nbd.gv",
-      "size": 248,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-labelclust-fbc",
-      "path": "graphs/labelclust-fbc.gv",
-      "size": 249,
+      "id": "graphs-labelroot-ndl",
+      "path": "graphs/labelroot-ndl.gv",
+      "size": 247,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4257,9 +4369,37 @@
       }
     },
     {
+      "id": "graphs-labelroot-nbd",
+      "path": "graphs/labelroot-nbd.gv",
+      "size": 248,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-p3",
       "path": "graphs/p3.gv",
       "size": 248,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-labelclust-fbc",
+      "path": "graphs/labelclust-fbc.gv",
+      "size": 249,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4313,20 +4453,6 @@
       }
     },
     {
-      "id": "graphs-clust",
-      "path": "graphs/clust.gv",
-      "size": 256,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-graphs-directed-clust",
       "path": "../graphs/directed/clust.gv",
       "size": 255,
@@ -4355,8 +4481,8 @@
       }
     },
     {
-      "id": "graphs-p2",
-      "path": "graphs/p2.gv",
+      "id": "graphs-clust",
+      "path": "graphs/clust.gv",
       "size": 256,
       "verdict": "pass",
       "formats": {
@@ -4383,9 +4509,9 @@
       }
     },
     {
-      "id": "graphs-layer",
-      "path": "graphs/layer.gv",
-      "size": 260,
+      "id": "graphs-p2",
+      "path": "graphs/p2.gv",
+      "size": 256,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4400,6 +4526,20 @@
       "id": "graphs-layers",
       "path": "graphs/layers.gv",
       "size": 258,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-layer",
+      "path": "graphs/layer.gv",
+      "size": 260,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4467,20 +4607,6 @@
       }
     },
     {
-      "id": "1622_3",
-      "path": "1622_3.dot",
-      "size": 265,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-labelroot-fbd",
       "path": "graphs/labelroot-fbd.gv",
       "size": 264,
@@ -4509,8 +4635,8 @@
       }
     },
     {
-      "id": "graphs-labelroot-fdc",
-      "path": "graphs/labelroot-fdc.gv",
+      "id": "1622_3",
+      "path": "1622_3.dot",
       "size": 265,
       "verdict": "pass",
       "formats": {
@@ -4523,9 +4649,9 @@
       }
     },
     {
-      "id": "share-a1",
-      "path": "share/a1.gv",
-      "size": 266,
+      "id": "graphs-labelroot-fdc",
+      "path": "graphs/labelroot-fdc.gv",
+      "size": 265,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4581,6 +4707,20 @@
     {
       "id": "share-a2",
       "path": "share/a2.gv",
+      "size": 266,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "share-a1",
+      "path": "share/a1.gv",
       "size": 266,
       "verdict": "pass",
       "formats": {
@@ -4649,8 +4789,8 @@
       }
     },
     {
-      "id": "graphs-color",
-      "path": "graphs/color.gv",
+      "id": "graphs-labelroot-nbc",
+      "path": "graphs/labelroot-nbc.gv",
       "size": 270,
       "verdict": "pass",
       "formats": {
@@ -4663,8 +4803,8 @@
       }
     },
     {
-      "id": "graphs-labelroot-nbc",
-      "path": "graphs/labelroot-nbc.gv",
+      "id": "graphs-color",
+      "path": "graphs/color.gv",
       "size": 270,
       "verdict": "pass",
       "formats": {
@@ -4733,9 +4873,9 @@
       }
     },
     {
-      "id": "graphs-labelroot-ftc",
-      "path": "graphs/labelroot-ftc.gv",
-      "size": 283,
+      "id": "graphs-labelroot-ftr",
+      "path": "graphs/labelroot-ftr.gv",
+      "size": 282,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4747,9 +4887,9 @@
       }
     },
     {
-      "id": "graphs-labelroot-ftr",
-      "path": "graphs/labelroot-ftr.gv",
-      "size": 282,
+      "id": "graphs-labelroot-ftc",
+      "path": "graphs/labelroot-ftc.gv",
+      "size": 283,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4831,9 +4971,9 @@
       }
     },
     {
-      "id": "graphs-colorscheme",
-      "path": "graphs/colorscheme.gv",
-      "size": 290,
+      "id": "2852",
+      "path": "2852.dot",
+      "size": 287,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4845,9 +4985,9 @@
       }
     },
     {
-      "id": "2852",
-      "path": "2852.dot",
-      "size": 287,
+      "id": "graphs-colorscheme",
+      "path": "graphs/colorscheme.gv",
+      "size": 290,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4887,6 +5027,20 @@
       }
     },
     {
+      "id": "tree-doc-dotguide-compound",
+      "path": "../doc/dotguide/compound.dot",
+      "size": 303,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-tclpkg-tcldot-examples-data-poly",
       "path": "../tclpkg/tcldot/examples/data/poly.gv",
       "size": 305,
@@ -4904,20 +5058,6 @@
       "id": "2727",
       "path": "2727.dot",
       "size": 306,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "tree-doc-dotguide-compound",
-      "path": "../doc/dotguide/compound.dot",
-      "size": 303,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -4971,6 +5111,34 @@
       }
     },
     {
+      "id": "2825",
+      "path": "2825.dot",
+      "size": 312,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2765",
+      "path": "2765.dot",
+      "size": 313,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "2521",
       "path": "2521.dot",
       "size": 320,
@@ -4988,20 +5156,6 @@
       "id": "2769",
       "path": "2769.dot",
       "size": 320,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2765",
-      "path": "2765.dot",
-      "size": 313,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5041,20 +5195,6 @@
       }
     },
     {
-      "id": "graphs-flatedge",
-      "path": "graphs/flatedge.gv",
-      "size": 330,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "2717",
       "path": "2717.dot",
       "size": 325,
@@ -5083,9 +5223,9 @@
       }
     },
     {
-      "id": "graphs-b",
-      "path": "graphs/b.gv",
-      "size": 338,
+      "id": "graphs-flatedge",
+      "path": "graphs/flatedge.gv",
+      "size": 330,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5097,9 +5237,9 @@
       }
     },
     {
-      "id": "2168_2",
-      "path": "2168_2.dot",
-      "size": 349,
+      "id": "graphs-b",
+      "path": "graphs/b.gv",
+      "size": 338,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5153,6 +5293,20 @@
       }
     },
     {
+      "id": "2168_2",
+      "path": "2168_2.dot",
+      "size": 349,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-doc-neato-inet",
       "path": "../doc/neato/inet.dot",
       "size": 349,
@@ -5181,20 +5335,6 @@
       }
     },
     {
-      "id": "graphs-colors",
-      "path": "graphs/colors.gv",
-      "size": 376,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-ZapfDingbats",
       "path": "graphs/ZapfDingbats.gv",
       "size": 360,
@@ -5209,8 +5349,36 @@
       }
     },
     {
+      "id": "graphs-colors",
+      "path": "graphs/colors.gv",
+      "size": 376,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-mike",
       "path": "graphs/mike.gv",
+      "size": 381,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "tree-graphs-directed-mike",
+      "path": "../graphs/directed/mike.gv",
       "size": 381,
       "verdict": "pass",
       "formats": {
@@ -5237,9 +5405,9 @@
       }
     },
     {
-      "id": "tree-graphs-directed-mike",
-      "path": "../graphs/directed/mike.gv",
-      "size": 381,
+      "id": "2184",
+      "path": "2184.dot",
+      "size": 393,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5254,20 +5422,6 @@
       "id": "2765_1",
       "path": "2765_1.dot",
       "size": 394,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2184",
-      "path": "2184.dot",
-      "size": 393,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5307,8 +5461,8 @@
       }
     },
     {
-      "id": "graphs-clust4",
-      "path": "graphs/clust4.gv",
+      "id": "tree-doc-dotguide-clust1",
+      "path": "../doc/dotguide/clust1.dot",
       "size": 401,
       "verdict": "pass",
       "formats": {
@@ -5321,8 +5475,8 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-clust1",
-      "path": "../doc/dotguide/clust1.dot",
+      "id": "graphs-clust4",
+      "path": "graphs/clust4.gv",
       "size": 401,
       "verdict": "pass",
       "formats": {
@@ -5349,20 +5503,6 @@
       }
     },
     {
-      "id": "graphs-clusters",
-      "path": "graphs/clusters.gv",
-      "size": 402,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-xlabels",
       "path": "graphs/xlabels.gv",
       "size": 404,
@@ -5377,9 +5517,9 @@
       }
     },
     {
-      "id": "2368_1",
-      "path": "2368_1.dot",
-      "size": 405,
+      "id": "graphs-clusters",
+      "path": "graphs/clusters.gv",
+      "size": 402,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5393,6 +5533,20 @@
     {
       "id": "share-longflat",
       "path": "share/longflat.gv",
+      "size": 405,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2368_1",
+      "path": "2368_1.dot",
       "size": 405,
       "verdict": "pass",
       "formats": {
@@ -5433,20 +5587,6 @@
       }
     },
     {
-      "id": "tree-graphs-directed-KW91",
-      "path": "../graphs/directed/KW91.gv",
-      "size": 416,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-KW91",
       "path": "graphs/KW91.gv",
       "size": 416,
@@ -5461,9 +5601,23 @@
       }
     },
     {
-      "id": "tree-graphs-directed-records",
-      "path": "../graphs/directed/records.gv",
-      "size": 417,
+      "id": "tree-graphs-directed-KW91",
+      "path": "../graphs/directed/KW91.gv",
+      "size": 416,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "linux.i386-radius_dot",
+      "path": "linux.i386/radius_dot.gv",
+      "size": 418,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5489,9 +5643,9 @@
       }
     },
     {
-      "id": "linux.i386-radius_dot",
-      "path": "linux.i386/radius_dot.gv",
-      "size": 418,
+      "id": "tree-graphs-directed-records",
+      "path": "../graphs/directed/records.gv",
+      "size": 417,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5545,6 +5699,20 @@
       }
     },
     {
+      "id": "share-record2",
+      "path": "share/record2.gv",
+      "size": 421,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "windows-radius_dot",
       "path": "windows/radius_dot.gv",
       "size": 418,
@@ -5559,8 +5727,8 @@
       }
     },
     {
-      "id": "share-record2",
-      "path": "share/record2.gv",
+      "id": "windows-record2",
+      "path": "windows/record2.gv",
       "size": 421,
       "verdict": "pass",
       "formats": {
@@ -5587,9 +5755,9 @@
       }
     },
     {
-      "id": "windows-record2",
-      "path": "windows/record2.gv",
-      "size": 421,
+      "id": "2879",
+      "path": "2879.dot",
+      "size": 423,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5603,6 +5771,20 @@
     {
       "id": "graphs-ctext",
       "path": "graphs/ctext.gv",
+      "size": 425,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "tree-graphs-directed-ctext",
+      "path": "../graphs/directed/ctext.gv",
       "size": 425,
       "verdict": "pass",
       "formats": {
@@ -5629,34 +5811,6 @@
       }
     },
     {
-      "id": "tree-graphs-directed-ctext",
-      "path": "../graphs/directed/ctext.gv",
-      "size": 425,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2258",
-      "path": "2258.dot",
-      "size": 460,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-doc-dotguide-graph2",
       "path": "../doc/dotguide/graph2.dot",
       "size": 434,
@@ -5671,9 +5825,9 @@
       }
     },
     {
-      "id": "windows-b491",
-      "path": "windows/b491.gv",
-      "size": 486,
+      "id": "2258",
+      "path": "2258.dot",
+      "size": 460,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5702,6 +5856,20 @@
       "id": "2556",
       "path": "2556.dot",
       "size": 469,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "windows-b491",
+      "path": "windows/b491.gv",
+      "size": 486,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5797,9 +5965,9 @@
       }
     },
     {
-      "id": "graphs-grdlinear_node",
-      "path": "graphs/grdlinear_node.gv",
-      "size": 523,
+      "id": "graphs-grdradial_node",
+      "path": "graphs/grdradial_node.gv",
+      "size": 519,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5811,9 +5979,9 @@
       }
     },
     {
-      "id": "graphs-grdradial_node",
-      "path": "graphs/grdradial_node.gv",
-      "size": 519,
+      "id": "graphs-russian",
+      "path": "graphs/russian.gv",
+      "size": 520,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5839,9 +6007,9 @@
       }
     },
     {
-      "id": "graphs-russian",
-      "path": "graphs/russian.gv",
-      "size": 520,
+      "id": "graphs-grdlinear_node",
+      "path": "graphs/grdlinear_node.gv",
+      "size": 523,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5909,6 +6077,20 @@
       }
     },
     {
+      "id": "graphs-nul_nul",
+      "path": "graphs/nul_nul.gv",
+      "size": 576,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "2854_1",
       "path": "2854_1.dot",
       "size": 568,
@@ -5923,9 +6105,9 @@
       }
     },
     {
-      "id": "graphs-nul_nul",
-      "path": "graphs/nul_nul.gv",
-      "size": 576,
+      "id": "241_0",
+      "path": "241_0.dot",
+      "size": 578,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -5979,37 +6161,9 @@
       }
     },
     {
-      "id": "241_0",
-      "path": "241_0.dot",
-      "size": 578,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-tree",
       "path": "graphs/tree.gv",
       "size": 588,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "tree-doc-dotguide-fsm",
-      "path": "../doc/dotguide/fsm.dot",
-      "size": 592,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6049,6 +6203,20 @@
       }
     },
     {
+      "id": "tree-doc-dotguide-fsm",
+      "path": "../doc/dotguide/fsm.dot",
+      "size": 592,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-graphs-directed-arr_none",
       "path": "../graphs/directed/arr_none.gv",
       "size": 591,
@@ -6077,8 +6245,8 @@
       }
     },
     {
-      "id": "windows-labelclust-fdd",
-      "path": "windows/labelclust-fdd.gv",
+      "id": "share-labelclust-fdd",
+      "path": "share/labelclust-fdd.gv",
       "size": 595,
       "verdict": "pass",
       "formats": {
@@ -6091,8 +6259,8 @@
       }
     },
     {
-      "id": "share-labelclust-fdd",
-      "path": "share/labelclust-fdd.gv",
+      "id": "windows-labelclust-fdd",
+      "path": "windows/labelclust-fdd.gv",
       "size": 595,
       "verdict": "pass",
       "formats": {
@@ -6175,8 +6343,8 @@
       }
     },
     {
-      "id": "share-labelclust-ndl",
-      "path": "share/labelclust-ndl.gv",
+      "id": "graphs-fsm",
+      "path": "graphs/fsm.gv",
       "size": 605,
       "verdict": "pass",
       "formats": {
@@ -6189,8 +6357,8 @@
       }
     },
     {
-      "id": "graphs-fsm",
-      "path": "graphs/fsm.gv",
+      "id": "share-labelclust-ndl",
+      "path": "share/labelclust-ndl.gv",
       "size": 605,
       "verdict": "pass",
       "formats": {
@@ -6231,9 +6399,9 @@
       }
     },
     {
-      "id": "share-labelclust-ndc",
-      "path": "share/labelclust-ndc.gv",
-      "size": 607,
+      "id": "share-labelclust-ndr",
+      "path": "share/labelclust-ndr.gv",
+      "size": 606,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6245,9 +6413,9 @@
       }
     },
     {
-      "id": "share-labelclust-ndr",
-      "path": "share/labelclust-ndr.gv",
-      "size": 606,
+      "id": "share-labelclust-ndc",
+      "path": "share/labelclust-ndc.gv",
+      "size": 607,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6287,6 +6455,20 @@
       }
     },
     {
+      "id": "share-labelclust-nbd",
+      "path": "share/labelclust-nbd.gv",
+      "size": 611,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "1990",
       "path": "1990.dot",
       "size": 610,
@@ -6303,20 +6485,6 @@
     {
       "id": "windows-labelclust-nbd",
       "path": "windows/labelclust-nbd.gv",
-      "size": 611,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "share-labelclust-nbd",
-      "path": "share/labelclust-nbd.gv",
       "size": 611,
       "verdict": "pass",
       "formats": {
@@ -6371,9 +6539,9 @@
       }
     },
     {
-      "id": "share-labelclust-fbd",
-      "path": "share/labelclust-fbd.gv",
-      "size": 615,
+      "id": "windows-labelclust-fdl",
+      "path": "windows/labelclust-fdl.gv",
+      "size": 614,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6385,9 +6553,9 @@
       }
     },
     {
-      "id": "windows-labelclust-fdl",
-      "path": "windows/labelclust-fdl.gv",
-      "size": 614,
+      "id": "share-labelclust-fbd",
+      "path": "share/labelclust-fbd.gv",
+      "size": 615,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6469,20 +6637,6 @@
       }
     },
     {
-      "id": "tree-doc-neato-fancy",
-      "path": "../doc/neato/fancy.dot",
-      "size": 617,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-inv_inv",
       "path": "graphs/inv_inv.gv",
       "size": 618,
@@ -6497,9 +6651,9 @@
       }
     },
     {
-      "id": "linux.x86-rowcolsep_dot1",
-      "path": "linux.x86/rowcolsep_dot1.gv",
-      "size": 619,
+      "id": "tree-doc-neato-fancy",
+      "path": "../doc/neato/fancy.dot",
+      "size": 617,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6511,8 +6665,8 @@
       }
     },
     {
-      "id": "share-labelroot-ntd",
-      "path": "share/labelroot-ntd.gv",
+      "id": "linux.x86-rowcolsep_dot1",
+      "path": "linux.x86/rowcolsep_dot1.gv",
       "size": 619,
       "verdict": "pass",
       "formats": {
@@ -6553,6 +6707,20 @@
       }
     },
     {
+      "id": "share-labelroot-ntd",
+      "path": "share/labelroot-ntd.gv",
+      "size": 619,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "windows-labelroot-ntd",
       "path": "windows/labelroot-ntd.gv",
       "size": 619,
@@ -6581,9 +6749,9 @@
       }
     },
     {
-      "id": "linux.x86-rowcolsep_dot",
-      "path": "linux.x86/rowcolsep_dot.gv",
-      "size": 622,
+      "id": "1856",
+      "path": "1856.dot",
+      "size": 621,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6595,9 +6763,9 @@
       }
     },
     {
-      "id": "1856",
-      "path": "1856.dot",
-      "size": 621,
+      "id": "linux.x86-rowcolsep_dot",
+      "path": "linux.x86/rowcolsep_dot.gv",
+      "size": 622,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -6735,8 +6903,8 @@
       }
     },
     {
-      "id": "windows-labelroot-nbd",
-      "path": "windows/labelroot-nbd.gv",
+      "id": "share-labelroot-nbd",
+      "path": "share/labelroot-nbd.gv",
       "size": 625,
       "verdict": "pass",
       "formats": {
@@ -6749,8 +6917,8 @@
       }
     },
     {
-      "id": "share-labelroot-nbd",
-      "path": "share/labelroot-nbd.gv",
+      "id": "windows-labelroot-nbd",
+      "path": "windows/labelroot-nbd.gv",
       "size": 625,
       "verdict": "pass",
       "formats": {
@@ -6819,8 +6987,8 @@
       }
     },
     {
-      "id": "share-labelroot-fbd",
-      "path": "share/labelroot-fbd.gv",
+      "id": "graphs-hashtable",
+      "path": "graphs/hashtable.gv",
       "size": 629,
       "verdict": "pass",
       "formats": {
@@ -6833,8 +7001,8 @@
       }
     },
     {
-      "id": "graphs-hashtable",
-      "path": "graphs/hashtable.gv",
+      "id": "share-labelroot-fbd",
+      "path": "share/labelroot-fbd.gv",
       "size": 629,
       "verdict": "pass",
       "formats": {
@@ -6959,8 +7127,8 @@
       }
     },
     {
-      "id": "windows-labelclust-ftl",
-      "path": "windows/labelclust-ftl.gv",
+      "id": "windows-labelclust-nbr",
+      "path": "windows/labelclust-nbr.gv",
       "size": 631,
       "verdict": "pass",
       "formats": {
@@ -6973,8 +7141,8 @@
       }
     },
     {
-      "id": "windows-labelclust-nbr",
-      "path": "windows/labelclust-nbr.gv",
+      "id": "windows-labelclust-ftl",
+      "path": "windows/labelclust-ftl.gv",
       "size": 631,
       "verdict": "pass",
       "formats": {
@@ -7029,9 +7197,9 @@
       }
     },
     {
-      "id": "share-labelclust-ftc",
-      "path": "share/labelclust-ftc.gv",
-      "size": 633,
+      "id": "windows-labelroot-fdd",
+      "path": "windows/labelroot-fdd.gv",
+      "size": 632,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -7043,9 +7211,9 @@
       }
     },
     {
-      "id": "windows-labelroot-fdd",
-      "path": "windows/labelroot-fdd.gv",
-      "size": 632,
+      "id": "share-labelclust-ftc",
+      "path": "share/labelclust-ftc.gv",
+      "size": 633,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -7085,8 +7253,8 @@
       }
     },
     {
-      "id": "windows-labelclust-fbl",
-      "path": "windows/labelclust-fbl.gv",
+      "id": "share-labelclust-fbl",
+      "path": "share/labelclust-fbl.gv",
       "size": 634,
       "verdict": "pass",
       "formats": {
@@ -7113,8 +7281,8 @@
       }
     },
     {
-      "id": "share-labelclust-fbl",
-      "path": "share/labelclust-fbl.gv",
+      "id": "windows-labelclust-fbl",
+      "path": "windows/labelclust-fbl.gv",
       "size": 634,
       "verdict": "pass",
       "formats": {
@@ -7309,8 +7477,8 @@
       }
     },
     {
-      "id": "share-labelroot-nbc",
-      "path": "share/labelroot-nbc.gv",
+      "id": "share-labelroot-ftl",
+      "path": "share/labelroot-ftl.gv",
       "size": 643,
       "verdict": "pass",
       "formats": {
@@ -7323,8 +7491,8 @@
       }
     },
     {
-      "id": "share-labelroot-ftl",
-      "path": "share/labelroot-ftl.gv",
+      "id": "share-labelroot-nbc",
+      "path": "share/labelroot-nbc.gv",
       "size": 643,
       "verdict": "pass",
       "formats": {
@@ -7421,20 +7589,6 @@
       }
     },
     {
-      "id": "share-labelroot-fbl",
-      "path": "share/labelroot-fbl.gv",
-      "size": 645,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "share-labelroot-ftc",
       "path": "share/labelroot-ftc.gv",
       "size": 645,
@@ -7449,8 +7603,8 @@
       }
     },
     {
-      "id": "windows-labelroot-ftc",
-      "path": "windows/labelroot-ftc.gv",
+      "id": "share-labelroot-fbl",
+      "path": "share/labelroot-fbl.gv",
       "size": 645,
       "verdict": "pass",
       "formats": {
@@ -7465,6 +7619,20 @@
     {
       "id": "windows-labelroot-fbl",
       "path": "windows/labelroot-fbl.gv",
+      "size": 645,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "windows-labelroot-ftc",
+      "path": "windows/labelroot-ftc.gv",
       "size": 645,
       "verdict": "pass",
       "formats": {
@@ -7505,8 +7673,8 @@
       }
     },
     {
-      "id": "windows-labelroot-ndc",
-      "path": "windows/labelroot-ndc.gv",
+      "id": "windows-labelroot-ndr",
+      "path": "windows/labelroot-ndr.gv",
       "size": 646,
       "verdict": "pass",
       "formats": {
@@ -7519,8 +7687,8 @@
       }
     },
     {
-      "id": "windows-labelroot-ndr",
-      "path": "windows/labelroot-ndr.gv",
+      "id": "windows-labelroot-ndc",
+      "path": "windows/labelroot-ndc.gv",
       "size": 646,
       "verdict": "pass",
       "formats": {
@@ -7547,8 +7715,8 @@
       }
     },
     {
-      "id": "share-labelroot-ftr",
-      "path": "share/labelroot-ftr.gv",
+      "id": "windows-labelroot-fbc",
+      "path": "windows/labelroot-fbc.gv",
       "size": 647,
       "verdict": "pass",
       "formats": {
@@ -7561,8 +7729,8 @@
       }
     },
     {
-      "id": "windows-labelroot-fbc",
-      "path": "windows/labelroot-fbc.gv",
+      "id": "share-labelroot-ftr",
+      "path": "share/labelroot-ftr.gv",
       "size": 647,
       "verdict": "pass",
       "formats": {
@@ -7589,8 +7757,8 @@
       }
     },
     {
-      "id": "share-labelroot-fdl",
-      "path": "share/labelroot-fdl.gv",
+      "id": "windows-labelroot-fdl",
+      "path": "windows/labelroot-fdl.gv",
       "size": 648,
       "verdict": "pass",
       "formats": {
@@ -7603,8 +7771,8 @@
       }
     },
     {
-      "id": "windows-labelroot-fdl",
-      "path": "windows/labelroot-fdl.gv",
+      "id": "share-labelroot-fdl",
+      "path": "share/labelroot-fdl.gv",
       "size": 648,
       "verdict": "pass",
       "formats": {
@@ -7645,20 +7813,6 @@
       }
     },
     {
-      "id": "share-labelroot-fdc",
-      "path": "share/labelroot-fdc.gv",
-      "size": 650,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-ER",
       "path": "graphs/ER.gv",
       "size": 650,
@@ -7673,8 +7827,8 @@
       }
     },
     {
-      "id": "tree-graphs-undirected-ER",
-      "path": "../graphs/undirected/ER.gv",
+      "id": "share-labelroot-fdc",
+      "path": "share/labelroot-fdc.gv",
       "size": 650,
       "verdict": "pass",
       "formats": {
@@ -7701,9 +7855,37 @@
       }
     },
     {
+      "id": "tree-graphs-undirected-ER",
+      "path": "../graphs/undirected/ER.gv",
+      "size": 650,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "2801",
       "path": "2801.dot",
       "size": 651,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "share-labelroot-fdr",
+      "path": "share/labelroot-fdr.gv",
+      "size": 652,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -7743,20 +7925,6 @@
       }
     },
     {
-      "id": "share-labelroot-fdr",
-      "path": "share/labelroot-fdr.gv",
-      "size": 652,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-val_inv",
       "path": "graphs/val_inv.gv",
       "size": 660,
@@ -7785,6 +7953,20 @@
       }
     },
     {
+      "id": "graphs-b786",
+      "path": "graphs/b786.gv",
+      "size": 667,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-b85",
       "path": "graphs/b85.gv",
       "size": 668,
@@ -7802,20 +7984,6 @@
       "id": "2855",
       "path": "2855.dot",
       "size": 668,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-b786",
-      "path": "graphs/b786.gv",
-      "size": 667,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -7858,6 +8026,20 @@
       "id": "graphs-sides",
       "path": "graphs/sides.gv",
       "size": 680,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "1581",
+      "path": "1581.dot",
+      "size": 695,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -7925,9 +8107,9 @@
       }
     },
     {
-      "id": "graphs-b3",
-      "path": "graphs/b3.gv",
-      "size": 754,
+      "id": "graphs-html",
+      "path": "graphs/html.gv",
+      "size": 738,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -7939,9 +8121,9 @@
       }
     },
     {
-      "id": "graphs-html",
-      "path": "graphs/html.gv",
-      "size": 738,
+      "id": "graphs-b3",
+      "path": "graphs/b3.gv",
+      "size": 754,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -7981,20 +8163,6 @@
       }
     },
     {
-      "id": "2168_5",
-      "path": "2168_5.dot",
-      "size": 777,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-graphs-directed-rowe",
       "path": "../graphs/directed/rowe.gv",
       "size": 765,
@@ -8009,8 +8177,8 @@
       }
     },
     {
-      "id": "tree-graphs-directed-abstract",
-      "path": "../graphs/directed/abstract.gv",
+      "id": "graphs-abstract",
+      "path": "graphs/abstract.gv",
       "size": 770,
       "verdict": "pass",
       "formats": {
@@ -8023,8 +8191,22 @@
       }
     },
     {
-      "id": "graphs-abstract",
-      "path": "graphs/abstract.gv",
+      "id": "2168_5",
+      "path": "2168_5.dot",
+      "size": 777,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "tree-graphs-directed-abstract",
+      "path": "../graphs/directed/abstract.gv",
       "size": 770,
       "verdict": "pass",
       "formats": {
@@ -8079,20 +8261,6 @@
       }
     },
     {
-      "id": "graphs-japanese",
-      "path": "graphs/japanese.gv",
-      "size": 789,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-graphs-directed-jcctree",
       "path": "../graphs/directed/jcctree.gv",
       "size": 778,
@@ -8107,9 +8275,37 @@
       }
     },
     {
+      "id": "graphs-japanese",
+      "path": "graphs/japanese.gv",
+      "size": 789,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-graphs-directed-japanese",
       "path": "../graphs/directed/japanese.gv",
       "size": 789,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-Heawood",
+      "path": "graphs/Heawood.gv",
+      "size": 790,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8138,20 +8334,6 @@
       "id": "graphs-b34",
       "path": "graphs/b34.gv",
       "size": 814,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-Heawood",
-      "path": "graphs/Heawood.gv",
-      "size": 790,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8247,9 +8429,9 @@
       }
     },
     {
-      "id": "linux.x86-nestedclust_dot",
-      "path": "linux.x86/nestedclust_dot.gv",
-      "size": 907,
+      "id": "tree-graphs-undirected-Petersen",
+      "path": "../graphs/undirected/Petersen.gv",
+      "size": 904,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8263,6 +8445,20 @@
     {
       "id": "macosx-nestedclust_dot",
       "path": "macosx/nestedclust_dot.gv",
+      "size": 907,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "linux.x86-nestedclust_dot",
+      "path": "linux.x86/nestedclust_dot.gv",
       "size": 907,
       "verdict": "pass",
       "formats": {
@@ -8289,9 +8485,9 @@
       }
     },
     {
-      "id": "tree-graphs-undirected-Petersen",
-      "path": "../graphs/undirected/Petersen.gv",
-      "size": 904,
+      "id": "share-flatedge",
+      "path": "share/flatedge.gv",
+      "size": 918,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8303,9 +8499,9 @@
       }
     },
     {
-      "id": "share-flatedge",
-      "path": "share/flatedge.gv",
-      "size": 918,
+      "id": "graphs-Symbol",
+      "path": "graphs/Symbol.gv",
+      "size": 924,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8331,20 +8527,6 @@
       }
     },
     {
-      "id": "graphs-alf",
-      "path": "graphs/alf.gv",
-      "size": 958,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "share-nhg",
       "path": "share/nhg.gv",
       "size": 938,
@@ -8359,9 +8541,9 @@
       }
     },
     {
-      "id": "graphs-Symbol",
-      "path": "graphs/Symbol.gv",
-      "size": 924,
+      "id": "graphs-alf",
+      "path": "graphs/alf.gv",
+      "size": 958,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8401,8 +8583,8 @@
       }
     },
     {
-      "id": "tree-graphs-directed-dfa",
-      "path": "../graphs/directed/dfa.gv",
+      "id": "graphs-dfa",
+      "path": "graphs/dfa.gv",
       "size": 959,
       "verdict": "pass",
       "formats": {
@@ -8415,8 +8597,8 @@
       }
     },
     {
-      "id": "graphs-dfa",
-      "path": "graphs/dfa.gv",
+      "id": "tree-graphs-directed-dfa",
+      "path": "../graphs/directed/dfa.gv",
       "size": 959,
       "verdict": "pass",
       "formats": {
@@ -8457,48 +8639,6 @@
       }
     },
     {
-      "id": "linux.x86-html_dot",
-      "path": "linux.x86/html_dot.gv",
-      "size": 1057,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-dd",
-      "path": "graphs/dd.gv",
-      "size": 1053,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "nshare-html_dot",
-      "path": "nshare/html_dot.gv",
-      "size": 1058,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-graphs-directed-world",
       "path": "../graphs/directed/world.gv",
       "size": 980,
@@ -8527,9 +8667,37 @@
       }
     },
     {
-      "id": "2413_1",
-      "path": "2413_1.dot",
-      "size": 1076,
+      "id": "graphs-dd",
+      "path": "graphs/dd.gv",
+      "size": 1053,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "linux.x86-html_dot",
+      "path": "linux.x86/html_dot.gv",
+      "size": 1057,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "nshare-html_dot",
+      "path": "nshare/html_dot.gv",
+      "size": 1058,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8555,6 +8723,20 @@
       }
     },
     {
+      "id": "2413_1",
+      "path": "2413_1.dot",
+      "size": 1076,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-grdangles",
       "path": "graphs/grdangles.gv",
       "size": 1076,
@@ -8569,8 +8751,8 @@
       }
     },
     {
-      "id": "tree-graphs-directed-shells",
-      "path": "../graphs/directed/shells.gv",
+      "id": "graphs-shells",
+      "path": "graphs/shells.gv",
       "size": 1102,
       "verdict": "pass",
       "formats": {
@@ -8583,8 +8765,8 @@
       }
     },
     {
-      "id": "graphs-shells",
-      "path": "graphs/shells.gv",
+      "id": "tree-graphs-directed-shells",
+      "path": "../graphs/directed/shells.gv",
       "size": 1102,
       "verdict": "pass",
       "formats": {
@@ -8611,20 +8793,6 @@
       }
     },
     {
-      "id": "windows-try",
-      "path": "windows/try.gv",
-      "size": 1142,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "share-try",
       "path": "share/try.gv",
       "size": 1141,
@@ -8639,9 +8807,9 @@
       }
     },
     {
-      "id": "windows-ctext",
-      "path": "windows/ctext.gv",
-      "size": 1171,
+      "id": "windows-try",
+      "path": "windows/try.gv",
+      "size": 1142,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8667,9 +8835,9 @@
       }
     },
     {
-      "id": "nshare-flatedge_dot",
-      "path": "nshare/flatedge_dot.gv",
-      "size": 1182,
+      "id": "windows-ctext",
+      "path": "windows/ctext.gv",
+      "size": 1171,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8695,8 +8863,36 @@
       }
     },
     {
+      "id": "nshare-flatedge_dot",
+      "path": "nshare/flatedge_dot.gv",
+      "size": 1182,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "share-clust3",
       "path": "share/clust3.gv",
+      "size": 1195,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "windows-clust3",
+      "path": "windows/clust3.gv",
       "size": 1195,
       "verdict": "pass",
       "formats": {
@@ -8712,20 +8908,6 @@
       "id": "share-clust2",
       "path": "share/clust2.gv",
       "size": 1200,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "windows-clust3",
-      "path": "windows/clust3.gv",
-      "size": 1195,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8765,9 +8947,9 @@
       }
     },
     {
-      "id": "windows-clust",
-      "path": "windows/clust.gv",
-      "size": 1218,
+      "id": "graphs-grdshapes",
+      "path": "graphs/grdshapes.gv",
+      "size": 1204,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8779,9 +8961,9 @@
       }
     },
     {
-      "id": "graphs-grdshapes",
-      "path": "graphs/grdshapes.gv",
-      "size": 1204,
+      "id": "windows-clust",
+      "path": "windows/clust.gv",
+      "size": 1218,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8807,9 +8989,9 @@
       }
     },
     {
-      "id": "1896",
-      "path": "1896.dot",
-      "size": 1261,
+      "id": "graphs-url",
+      "path": "graphs/url.gv",
+      "size": 1242,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8821,9 +9003,9 @@
       }
     },
     {
-      "id": "graphs-url",
-      "path": "graphs/url.gv",
-      "size": 1242,
+      "id": "1896",
+      "path": "1896.dot",
+      "size": 1261,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8849,6 +9031,20 @@
       }
     },
     {
+      "id": "graphs-grammar",
+      "path": "graphs/grammar.gv",
+      "size": 1302,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-graphs-directed-grammar",
       "path": "../graphs/directed/grammar.gv",
       "size": 1302,
@@ -8863,9 +9059,9 @@
       }
     },
     {
-      "id": "graphs-grammar",
-      "path": "graphs/grammar.gv",
-      "size": 1302,
+      "id": "1855",
+      "path": "1855.dot",
+      "size": 1335,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8905,34 +9101,6 @@
       }
     },
     {
-      "id": "tree-graphs-directed-biological",
-      "path": "../graphs/directed/biological.gv",
-      "size": 1360,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "1855",
-      "path": "1855.dot",
-      "size": 1335,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-overlap",
       "path": "graphs/overlap.gv",
       "size": 1357,
@@ -8947,9 +9115,9 @@
       }
     },
     {
-      "id": "windows-records",
-      "path": "windows/records.gv",
-      "size": 1416,
+      "id": "tree-graphs-directed-biological",
+      "path": "../graphs/directed/biological.gv",
+      "size": 1360,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -8975,20 +9143,6 @@
       }
     },
     {
-      "id": "graphs-html2",
-      "path": "graphs/html2.gv",
-      "size": 1414,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-doc-dotguide-clust2",
       "path": "../doc/dotguide/clust2.dot",
       "size": 1407,
@@ -9003,37 +9157,37 @@
       }
     },
     {
+      "id": "graphs-html2",
+      "path": "graphs/html2.gv",
+      "size": 1414,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "windows-records",
+      "path": "windows/records.gv",
+      "size": 1416,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "2361",
       "path": "2361.dot",
       "size": 1419,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-Bookman",
-      "path": "graphs/Bookman.gv",
-      "size": 1454,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-Times",
-      "path": "graphs/Times.gv",
-      "size": 1437,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9073,6 +9227,20 @@
       }
     },
     {
+      "id": "graphs-Times",
+      "path": "graphs/Times.gv",
+      "size": 1437,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-graphs-directed-unix",
       "path": "../graphs/directed/unix.gv",
       "size": 1433,
@@ -9087,37 +9255,9 @@
       }
     },
     {
-      "id": "graphs-Palatino",
-      "path": "graphs/Palatino.gv",
-      "size": 1462,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "241_1",
-      "path": "241_1.dot",
-      "size": 1464,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-lsunix2",
-      "path": "graphs/lsunix2.gv",
-      "size": 1456,
+      "id": "graphs-Bookman",
+      "path": "graphs/Bookman.gv",
+      "size": 1454,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9143,6 +9283,62 @@
       }
     },
     {
+      "id": "graphs-Palatino",
+      "path": "graphs/Palatino.gv",
+      "size": 1462,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-lsunix2",
+      "path": "graphs/lsunix2.gv",
+      "size": 1456,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "241_1",
+      "path": "241_1.dot",
+      "size": 1464,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-AvantGarde",
+      "path": "graphs/AvantGarde.gv",
+      "size": 1484,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-lsunix3",
       "path": "graphs/lsunix3.gv",
       "size": 1465,
@@ -9157,8 +9353,8 @@
       }
     },
     {
-      "id": "graphs-AvantGarde",
-      "path": "graphs/AvantGarde.gv",
+      "id": "graphs-trapeziumlr",
+      "path": "graphs/trapeziumlr.gv",
       "size": 1484,
       "verdict": "pass",
       "formats": {
@@ -9185,20 +9381,6 @@
       }
     },
     {
-      "id": "macosx-compound_dot",
-      "path": "macosx/compound_dot.gv",
-      "size": 1496,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-graphs-directed-trapeziumlr",
       "path": "../graphs/directed/trapeziumlr.gv",
       "size": 1484,
@@ -9213,22 +9395,8 @@
       }
     },
     {
-      "id": "graphs-trapeziumlr",
-      "path": "graphs/trapeziumlr.gv",
-      "size": 1484,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "nshare-compound_dot",
-      "path": "nshare/compound_dot.gv",
+      "id": "macosx-compound_dot",
+      "path": "macosx/compound_dot.gv",
       "size": 1496,
       "verdict": "pass",
       "formats": {
@@ -9244,6 +9412,20 @@
       "id": "windows-process",
       "path": "windows/process.gv",
       "size": 1511,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "nshare-compound_dot",
+      "path": "nshare/compound_dot.gv",
+      "size": 1496,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9339,9 +9521,9 @@
       }
     },
     {
-      "id": "graphs-grdcolors",
-      "path": "graphs/grdcolors.gv",
-      "size": 1704,
+      "id": "share-clust5",
+      "path": "share/clust5.gv",
+      "size": 1698,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9353,9 +9535,9 @@
       }
     },
     {
-      "id": "share-clust5",
-      "path": "share/clust5.gv",
-      "size": 1698,
+      "id": "graphs-grdcolors",
+      "path": "graphs/grdcolors.gv",
+      "size": 1704,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9409,9 +9591,9 @@
       }
     },
     {
-      "id": "graphs-unix2",
-      "path": "graphs/unix2.gv",
-      "size": 1719,
+      "id": "graphs-ngk10_4",
+      "path": "graphs/ngk10_4.gv",
+      "size": 1718,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9423,9 +9605,9 @@
       }
     },
     {
-      "id": "graphs-ngk10_4",
-      "path": "graphs/ngk10_4.gv",
-      "size": 1718,
+      "id": "graphs-unix2",
+      "path": "graphs/unix2.gv",
+      "size": 1719,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9465,20 +9647,6 @@
       }
     },
     {
-      "id": "linux.i386-hashtable",
-      "path": "linux.i386/hashtable.gv",
-      "size": 1756,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-weight",
       "path": "graphs/weight.gv",
       "size": 1720,
@@ -9493,8 +9661,8 @@
       }
     },
     {
-      "id": "share-hashtable",
-      "path": "share/hashtable.gv",
+      "id": "linux.i386-hashtable",
+      "path": "linux.i386/hashtable.gv",
       "size": 1756,
       "verdict": "pass",
       "formats": {
@@ -9521,6 +9689,20 @@
       }
     },
     {
+      "id": "share-hashtable",
+      "path": "share/hashtable.gv",
+      "size": 1756,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "windows-hashtable",
       "path": "windows/hashtable.gv",
       "size": 1756,
@@ -9535,8 +9717,8 @@
       }
     },
     {
-      "id": "graphs-viewfile",
-      "path": "graphs/viewfile.gv",
+      "id": "tree-graphs-directed-viewfile",
+      "path": "../graphs/directed/viewfile.gv",
       "size": 1767,
       "verdict": "pass",
       "formats": {
@@ -9549,8 +9731,8 @@
       }
     },
     {
-      "id": "tree-graphs-directed-viewfile",
-      "path": "../graphs/directed/viewfile.gv",
+      "id": "graphs-viewfile",
+      "path": "graphs/viewfile.gv",
       "size": 1767,
       "verdict": "pass",
       "formats": {
@@ -9731,6 +9913,20 @@
       }
     },
     {
+      "id": "tree-graphs-directed-oldarrows",
+      "path": "../graphs/directed/oldarrows.gv",
+      "size": 1998,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-pm2way",
       "path": "graphs/pm2way.gv",
       "size": 2020,
@@ -9759,9 +9955,23 @@
       }
     },
     {
-      "id": "tree-graphs-directed-oldarrows",
-      "path": "../graphs/directed/oldarrows.gv",
-      "size": 1998,
+      "id": "graphs-arrows",
+      "path": "graphs/arrows.gv",
+      "size": 2029,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-arrowsize",
+      "path": "graphs/arrowsize.gv",
+      "size": 2039,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9801,6 +10011,20 @@
       }
     },
     {
+      "id": "graphs-rd_rules",
+      "path": "graphs/rd_rules.gv",
+      "size": 2043,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "nshare-ordering_dot1",
       "path": "nshare/ordering_dot1.gv",
       "size": 2042,
@@ -9815,37 +10039,9 @@
       }
     },
     {
-      "id": "graphs-arrowsize",
-      "path": "graphs/arrowsize.gv",
-      "size": 2039,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-arrows",
-      "path": "graphs/arrows.gv",
-      "size": 2029,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-rd_rules",
-      "path": "graphs/rd_rules.gv",
-      "size": 2043,
+      "id": "graphs-newarrows",
+      "path": "graphs/newarrows.gv",
+      "size": 2045,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -9888,20 +10084,6 @@
       "id": "graphs-st_circle",
       "path": "graphs/st_circle.gv",
       "size": 2071,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-newarrows",
-      "path": "graphs/newarrows.gv",
-      "size": 2045,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10067,9 +10249,9 @@
       }
     },
     {
-      "id": "share-b786",
-      "path": "share/b786.gv",
-      "size": 2198,
+      "id": "graphs-sl_circle",
+      "path": "graphs/sl_circle.gv",
+      "size": 2159,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10081,9 +10263,9 @@
       }
     },
     {
-      "id": "graphs-sl_circle",
-      "path": "graphs/sl_circle.gv",
-      "size": 2159,
+      "id": "share-b786",
+      "path": "share/b786.gv",
+      "size": 2198,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10207,9 +10389,9 @@
       }
     },
     {
-      "id": "linux.i386-dfa",
-      "path": "linux.i386/dfa.gv",
-      "size": 2651,
+      "id": "tree-graphs-directed-pgram",
+      "path": "../graphs/directed/pgram.gv",
+      "size": 2614,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10235,9 +10417,9 @@
       }
     },
     {
-      "id": "tree-graphs-directed-pgram",
-      "path": "../graphs/directed/pgram.gv",
-      "size": 2614,
+      "id": "linux.i386-dfa",
+      "path": "linux.i386/dfa.gv",
+      "size": 2651,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10291,20 +10473,6 @@
       }
     },
     {
-      "id": "linux.x86-pack_neato",
-      "path": "linux.x86/pack_neato.gv",
-      "size": 2867,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-graphs-directed-NaN",
       "path": "../graphs/directed/NaN.gv",
       "size": 2672,
@@ -10322,6 +10490,20 @@
       "id": "graphs-b71",
       "path": "graphs/b71.gv",
       "size": 2748,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "linux.x86-pack_neato",
+      "path": "linux.x86/pack_neato.gv",
+      "size": 2867,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10445,9 +10627,9 @@
       }
     },
     {
-      "id": "graphs-biglabel",
-      "path": "graphs/biglabel.gv",
-      "size": 3246,
+      "id": "share-train11",
+      "path": "share/train11.gv",
+      "size": 3220,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10459,9 +10641,9 @@
       }
     },
     {
-      "id": "share-train11",
-      "path": "share/train11.gv",
-      "size": 3220,
+      "id": "graphs-biglabel",
+      "path": "graphs/biglabel.gv",
+      "size": 3246,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10515,8 +10697,8 @@
       }
     },
     {
-      "id": "windows-pmpipe",
-      "path": "windows/pmpipe.gv",
+      "id": "share-pmpipe",
+      "path": "share/pmpipe.gv",
       "size": 3346,
       "verdict": "pass",
       "formats": {
@@ -10529,8 +10711,8 @@
       }
     },
     {
-      "id": "share-pmpipe",
-      "path": "share/pmpipe.gv",
+      "id": "windows-pmpipe",
+      "path": "windows/pmpipe.gv",
       "size": 3346,
       "verdict": "pass",
       "formats": {
@@ -10585,9 +10767,9 @@
       }
     },
     {
-      "id": "graphs-pmpipe",
-      "path": "graphs/pmpipe.gv",
-      "size": 3499,
+      "id": "nshare-ports_dot",
+      "path": "nshare/ports_dot.gv",
+      "size": 3493,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10599,9 +10781,9 @@
       }
     },
     {
-      "id": "nshare-ports_dot",
-      "path": "nshare/ports_dot.gv",
-      "size": 3493,
+      "id": "graphs-pmpipe",
+      "path": "graphs/pmpipe.gv",
+      "size": 3499,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10627,9 +10809,9 @@
       }
     },
     {
-      "id": "share-alf",
-      "path": "share/alf.gv",
-      "size": 3629,
+      "id": "tree-doc-infosrc-sdlshapes",
+      "path": "../doc/infosrc/sdlshapes.dot",
+      "size": 3557,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10655,6 +10837,20 @@
       }
     },
     {
+      "id": "share-alf",
+      "path": "share/alf.gv",
+      "size": 3629,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "graphs-st_box_dbl",
       "path": "graphs/st_box_dbl.gv",
       "size": 3640,
@@ -10669,9 +10865,9 @@
       }
     },
     {
-      "id": "tree-doc-infosrc-sdlshapes",
-      "path": "../doc/infosrc/sdlshapes.dot",
-      "size": 3557,
+      "id": "graphs-st_circle_dbl",
+      "path": "graphs/st_circle_dbl.gv",
+      "size": 3643,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10683,9 +10879,23 @@
       }
     },
     {
-      "id": "graphs-st_circle_dbl",
-      "path": "graphs/st_circle_dbl.gv",
-      "size": 3643,
+      "id": "2476",
+      "path": "2476.dot",
+      "size": 3653,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-sr_box_dbl",
+      "path": "graphs/sr_box_dbl.gv",
+      "size": 3777,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10725,34 +10935,6 @@
       }
     },
     {
-      "id": "graphs-sr_box_dbl",
-      "path": "graphs/sr_box_dbl.gv",
-      "size": 3777,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2476",
-      "path": "2476.dot",
-      "size": 3653,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-sl_circle_dbl",
       "path": "graphs/sl_circle_dbl.gv",
       "size": 3795,
@@ -10781,37 +10963,9 @@
       }
     },
     {
-      "id": "graphs-grdlinear",
-      "path": "graphs/grdlinear.gv",
-      "size": 4071,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "windows-triedds",
       "path": "windows/triedds.gv",
       "size": 3948,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-grdfillcolor",
-      "path": "graphs/grdfillcolor.gv",
-      "size": 4075,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10837,9 +10991,37 @@
       }
     },
     {
-      "id": "56",
-      "path": "56.dot",
-      "size": 4247,
+      "id": "graphs-grdlinear",
+      "path": "graphs/grdlinear.gv",
+      "size": 4071,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-grdfillcolor",
+      "path": "graphs/grdfillcolor.gv",
+      "size": 4075,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "share-mike",
+      "path": "share/mike.gv",
+      "size": 4090,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -10865,9 +11047,9 @@
       }
     },
     {
-      "id": "share-mike",
-      "path": "share/mike.gv",
-      "size": 4090,
+      "id": "56",
+      "path": "56.dot",
+      "size": 4247,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11005,9 +11187,9 @@
       }
     },
     {
-      "id": "1898",
-      "path": "1898.dot",
-      "size": 5067,
+      "id": "2095",
+      "path": "2095.dot",
+      "size": 4865,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11033,23 +11215,9 @@
       }
     },
     {
-      "id": "2095",
-      "path": "2095.dot",
-      "size": 4865,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-grdradial",
-      "path": "graphs/grdradial.gv",
-      "size": 5370,
+      "id": "1898",
+      "path": "1898.dot",
+      "size": 5067,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11064,6 +11232,20 @@
       "id": "tree-graphs-directed-ldbxtried",
       "path": "../graphs/directed/ldbxtried.gv",
       "size": 5155,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-grdradial",
+      "path": "graphs/grdradial.gv",
+      "size": 5370,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11117,20 +11299,6 @@
       }
     },
     {
-      "id": "windows-shells",
-      "path": "windows/shells.gv",
-      "size": 5589,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-crazy",
       "path": "graphs/crazy.gv",
       "size": 5556,
@@ -11159,9 +11327,9 @@
       }
     },
     {
-      "id": "windows-grammar",
-      "path": "windows/grammar.gv",
-      "size": 5612,
+      "id": "windows-shells",
+      "path": "windows/shells.gv",
+      "size": 5589,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11173,9 +11341,9 @@
       }
     },
     {
-      "id": "graphs-grdlinear_angle",
-      "path": "graphs/grdlinear_angle.gv",
-      "size": 5758,
+      "id": "windows-grammar",
+      "path": "windows/grammar.gv",
+      "size": 5612,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11204,6 +11372,20 @@
       "id": "1949",
       "path": "1949.dot",
       "size": 5632,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-grdlinear_angle",
+      "path": "graphs/grdlinear_angle.gv",
+      "size": 5758,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11257,6 +11439,20 @@
       }
     },
     {
+      "id": "graphs-proc3d",
+      "path": "graphs/proc3d.gv",
+      "size": 6121,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-graphs-directed-proc3d",
       "path": "../graphs/directed/proc3d.gv",
       "size": 6121,
@@ -11285,20 +11481,6 @@
       }
     },
     {
-      "id": "graphs-proc3d",
-      "path": "graphs/proc3d.gv",
-      "size": 6121,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "tree-graphs-directed-jsort",
       "path": "../graphs/directed/jsort.gv",
       "size": 6189,
@@ -11315,6 +11497,20 @@
     {
       "id": "share-newarrows",
       "path": "share/newarrows.gv",
+      "size": 6364,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "windows-newarrows",
+      "path": "windows/newarrows.gv",
       "size": 6364,
       "verdict": "pass",
       "formats": {
@@ -11355,34 +11551,6 @@
       }
     },
     {
-      "id": "windows-newarrows",
-      "path": "windows/newarrows.gv",
-      "size": 6364,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-grdradial_angle",
-      "path": "graphs/grdradial_angle.gv",
-      "size": 6918,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "windows-unix",
       "path": "windows/unix.gv",
       "size": 6603,
@@ -11411,20 +11579,6 @@
       }
     },
     {
-      "id": "1367",
-      "path": "1367.dot",
-      "size": 6847,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "1447",
       "path": "1447.dot",
       "size": 6707,
@@ -11439,9 +11593,23 @@
       }
     },
     {
-      "id": "share-trapeziumlr",
-      "path": "share/trapeziumlr.gv",
-      "size": 7233,
+      "id": "1367",
+      "path": "1367.dot",
+      "size": 6847,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-grdradial_angle",
+      "path": "graphs/grdradial_angle.gv",
+      "size": 6918,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11456,6 +11624,20 @@
       "id": "windows-trapeziumlr",
       "path": "windows/trapeziumlr.gv",
       "size": 7229,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "share-trapeziumlr",
+      "path": "share/trapeziumlr.gv",
+      "size": 7233,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11509,9 +11691,9 @@
       }
     },
     {
-      "id": "share-unix2",
-      "path": "share/unix2.gv",
-      "size": 7421,
+      "id": "graphs-awilliams",
+      "path": "graphs/awilliams.gv",
+      "size": 7305,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11537,9 +11719,9 @@
       }
     },
     {
-      "id": "graphs-awilliams",
-      "path": "graphs/awilliams.gv",
-      "size": 7305,
+      "id": "share-unix2",
+      "path": "share/unix2.gv",
+      "size": 7421,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11565,8 +11747,8 @@
       }
     },
     {
-      "id": "windows-unix2",
-      "path": "windows/unix2.gv",
+      "id": "windows-unix2k",
+      "path": "windows/unix2k.gv",
       "size": 7421,
       "verdict": "pass",
       "formats": {
@@ -11579,8 +11761,8 @@
       }
     },
     {
-      "id": "windows-unix2k",
-      "path": "windows/unix2k.gv",
+      "id": "windows-unix2",
+      "path": "windows/unix2.gv",
       "size": 7421,
       "verdict": "pass",
       "formats": {
@@ -11621,8 +11803,8 @@
       }
     },
     {
-      "id": "windows-fig6",
-      "path": "windows/fig6.gv",
+      "id": "share-fig6",
+      "path": "share/fig6.gv",
       "size": 7553,
       "verdict": "pass",
       "formats": {
@@ -11635,8 +11817,8 @@
       }
     },
     {
-      "id": "share-fig6",
-      "path": "share/fig6.gv",
+      "id": "windows-fig6",
+      "path": "windows/fig6.gv",
       "size": 7553,
       "verdict": "pass",
       "formats": {
@@ -11663,34 +11845,6 @@
       }
     },
     {
-      "id": "windows-abstract",
-      "path": "windows/abstract.gv",
-      "size": 7664,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "share-world",
-      "path": "share/world.gv",
-      "size": 8062,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "share-abstract",
       "path": "share/abstract.gv",
       "size": 7614,
@@ -11705,9 +11859,37 @@
       }
     },
     {
+      "id": "windows-abstract",
+      "path": "windows/abstract.gv",
+      "size": 7664,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "tree-contrib-dirgraph-bsdkernel",
       "path": "../contrib/dirgraph/bsdkernel.dot",
       "size": 7803,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "share-world",
+      "path": "share/world.gv",
+      "size": 8062,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11747,9 +11929,9 @@
       }
     },
     {
-      "id": "graphs-b15",
-      "path": "graphs/b15.gv",
-      "size": 8774,
+      "id": "graphs-b57",
+      "path": "graphs/b57.gv",
+      "size": 8472,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11761,9 +11943,9 @@
       }
     },
     {
-      "id": "graphs-b57",
-      "path": "graphs/b57.gv",
-      "size": 8472,
+      "id": "graphs-b15",
+      "path": "graphs/b15.gv",
+      "size": 8774,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11803,9 +11985,9 @@
       }
     },
     {
-      "id": "graphs-big",
-      "path": "graphs/big.gv",
-      "size": 9231,
+      "id": "windows-polypoly",
+      "path": "windows/polypoly.gv",
+      "size": 8872,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11817,9 +11999,9 @@
       }
     },
     {
-      "id": "windows-polypoly",
-      "path": "windows/polypoly.gv",
-      "size": 8872,
+      "id": "graphs-big",
+      "path": "graphs/big.gv",
+      "size": 9231,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11873,20 +12055,6 @@
       }
     },
     {
-      "id": "share-b94",
-      "path": "share/b94.gv",
-      "size": 9831,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "nshare-weight_dot",
       "path": "nshare/weight_dot.gv",
       "size": 9391,
@@ -11904,6 +12072,20 @@
       "id": "2413_2",
       "path": "2413_2.dot",
       "size": 9721,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "share-b94",
+      "path": "share/b94.gv",
+      "size": 9831,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -11971,8 +12153,8 @@
       }
     },
     {
-      "id": "share-crazy",
-      "path": "share/crazy.gv",
+      "id": "linux.i386-crazy",
+      "path": "linux.i386/crazy.gv",
       "size": 10433,
       "verdict": "pass",
       "formats": {
@@ -11985,8 +12167,8 @@
       }
     },
     {
-      "id": "linux.i386-crazy",
-      "path": "linux.i386/crazy.gv",
+      "id": "share-crazy",
+      "path": "share/crazy.gv",
       "size": 10433,
       "verdict": "pass",
       "formats": {
@@ -12153,20 +12335,6 @@
       }
     },
     {
-      "id": "windows-ldbxtried",
-      "path": "windows/ldbxtried.gv",
-      "size": 11805,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "linux.x86-neatosplines_neato",
       "path": "linux.x86/neatosplines_neato.gv",
       "size": 11690,
@@ -12181,9 +12349,9 @@
       }
     },
     {
-      "id": "share-ngk10_4",
-      "path": "share/ngk10_4.gv",
-      "size": 11842,
+      "id": "windows-ldbxtried",
+      "path": "windows/ldbxtried.gv",
+      "size": 11805,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12198,6 +12366,20 @@
       "id": "nshare-neatosplines_neato",
       "path": "nshare/neatosplines_neato.gv",
       "size": 11700,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "share-ngk10_4",
+      "path": "share/ngk10_4.gv",
+      "size": 11842,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12237,9 +12419,9 @@
       }
     },
     {
-      "id": "698066",
-      "path": "698066.dot",
-      "size": 12438,
+      "id": "nshare-neatosplines_neato1",
+      "path": "nshare/neatosplines_neato1.gv",
+      "size": 12051,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12251,9 +12433,9 @@
       }
     },
     {
-      "id": "nshare-neatosplines_neato1",
-      "path": "nshare/neatosplines_neato1.gv",
-      "size": 12051,
+      "id": "698066",
+      "path": "698066.dot",
+      "size": 12438,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12377,37 +12559,9 @@
       }
     },
     {
-      "id": "windows-b94",
-      "path": "windows/b94.gv",
-      "size": 14509,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "share-jsort",
       "path": "share/jsort.gv",
       "size": 14030,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "windows-jsort",
-      "path": "windows/jsort.gv",
-      "size": 14425,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12433,37 +12587,37 @@
       }
     },
     {
+      "id": "windows-jsort",
+      "path": "windows/jsort.gv",
+      "size": 14425,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "windows-b94",
+      "path": "windows/b94.gv",
+      "size": 14509,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "1447_1",
       "path": "1447_1.dot",
       "size": 14827,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "windows-b36",
-      "path": "windows/b36.gv",
-      "size": 15050,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "linux.i386-b36",
-      "path": "linux.i386/b36.gv",
-      "size": 15051,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12492,6 +12646,34 @@
       "id": "graphs-mode",
       "path": "graphs/mode.gv",
       "size": 14907,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "windows-b36",
+      "path": "windows/b36.gv",
+      "size": 15050,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "linux.i386-b36",
+      "path": "linux.i386/b36.gv",
+      "size": 15051,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12657,9 +12839,9 @@
       }
     },
     {
-      "id": "2239",
-      "path": "2239.dot",
-      "size": 48090,
+      "id": "tree-contrib-dirgraph-bsdarch",
+      "path": "../contrib/dirgraph/bsdarch.dot",
+      "size": 30782,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12685,9 +12867,9 @@
       }
     },
     {
-      "id": "tree-contrib-dirgraph-bsdarch",
-      "path": "../contrib/dirgraph/bsdarch.dot",
-      "size": 30782,
+      "id": "2239",
+      "path": "2239.dot",
+      "size": 48090,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12716,6 +12898,34 @@
       "id": "graphs-b143",
       "path": "graphs/b143.gv",
       "size": 62055,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-badvoro",
+      "path": "graphs/badvoro.gv",
+      "size": 33949,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "2343",
+      "path": "2343.dot",
+      "size": 59368,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12783,37 +12993,9 @@
       }
     },
     {
-      "id": "2343",
-      "path": "2343.dot",
-      "size": 59368,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "windows-b106",
       "path": "windows/b106.gv",
       "size": 95634,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "graphs-badvoro",
-      "path": "graphs/badvoro.gv",
-      "size": 33949,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -12895,6 +13077,34 @@
       }
     },
     {
+      "id": "2095_1",
+      "path": "2095_1.dot",
+      "size": 105083,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "id": "graphs-root",
+      "path": "graphs/root.gv",
+      "size": 128221,
+      "verdict": "pass",
+      "formats": {
+        "plain": {
+          "verdict": "pass"
+        },
+        "plain-ext": {
+          "verdict": "pass"
+        }
+      }
+    },
+    {
       "id": "linux.i386-b102",
       "path": "linux.i386/b102.gv",
       "size": 161479,
@@ -12923,20 +13133,6 @@
       }
     },
     {
-      "id": "windows-b102",
-      "path": "windows/b102.gv",
-      "size": 184125,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
       "id": "graphs-b81",
       "path": "graphs/b81.gv",
       "size": 191024,
@@ -12951,23 +13147,9 @@
       }
     },
     {
-      "id": "graphs-root",
-      "path": "graphs/root.gv",
-      "size": 128221,
-      "verdict": "pass",
-      "formats": {
-        "plain": {
-          "verdict": "pass"
-        },
-        "plain-ext": {
-          "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2095_1",
-      "path": "2095_1.dot",
-      "size": 105083,
+      "id": "windows-b102",
+      "path": "windows/b102.gv",
+      "size": 184125,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -13049,9 +13231,9 @@
       }
     },
     {
-      "id": "graphs-b103",
-      "path": "graphs/b103.gv",
-      "size": 377525,
+      "id": "1652",
+      "path": "1652.dot",
+      "size": 240391,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -13063,9 +13245,9 @@
       }
     },
     {
-      "id": "1652",
-      "path": "1652.dot",
-      "size": 240391,
+      "id": "graphs-b103",
+      "path": "graphs/b103.gv",
+      "size": 377525,
       "verdict": "pass",
       "formats": {
         "plain": {
@@ -13105,6 +13287,22 @@
       }
     },
     {
+      "id": "2371",
+      "path": "2371.dot",
+      "size": 1705517,
+      "verdict": "oracleError",
+      "formats": {
+        "plain": {
+          "verdict": "oracleError",
+          "errMsg": "oracle exit null"
+        },
+        "plain-ext": {
+          "verdict": "oracleError",
+          "errMsg": "oracle exit null"
+        }
+      }
+    },
+    {
       "id": "graphs-b104",
       "path": "graphs/b104.gv",
       "size": 782464,
@@ -13133,6 +13331,38 @@
       }
     },
     {
+      "id": "2783",
+      "path": "2783.dot",
+      "size": 59,
+      "verdict": "oracleError",
+      "formats": {
+        "plain": {
+          "verdict": "oracleError",
+          "errMsg": "oracle exit null"
+        },
+        "plain-ext": {
+          "verdict": "oracleError",
+          "errMsg": "oracle exit null"
+        }
+      }
+    },
+    {
+      "id": "2784",
+      "path": "2784.dot",
+      "size": 78,
+      "verdict": "oracleError",
+      "formats": {
+        "plain": {
+          "verdict": "oracleError",
+          "errMsg": "Warning: syntax ambiguity - badly delimited number '00s' in line 1 of ~/git/graphviz-16.1.3/tests/2784.dot splits into two tokens"
+        },
+        "plain-ext": {
+          "verdict": "oracleError",
+          "errMsg": "Warning: syntax ambiguity - badly delimited number '00s' in line 1 of ~/git/graphviz-16.1.3/tests/2784.dot splits into two tokens"
+        }
+      }
+    },
+    {
       "id": "2646",
       "path": "2646.dot",
       "size": 2975897,
@@ -13143,22 +13373,6 @@
         },
         "plain-ext": {
           "verdict": "pass"
-        }
-      }
-    },
-    {
-      "id": "2371",
-      "path": "2371.dot",
-      "size": 1705517,
-      "verdict": "oracleError",
-      "formats": {
-        "plain": {
-          "verdict": "oracleError",
-          "errMsg": "oracle exit null"
-        },
-        "plain-ext": {
-          "verdict": "oracleError",
-          "errMsg": "oracle exit null"
         }
       }
     },

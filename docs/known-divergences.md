@@ -221,6 +221,21 @@ before #336. What still reads them is the plain track:
 xdot track with an accepted mechanism. Issue
 [#391](https://github.com/knowvah/dot-engine/issues/391) has the measurements.
 
+**fdp json pin: `graphs-b143`.** <a id="a1-fdp-b143-json"></a> Native fdp gives two
+json outputs for `graphs/b143.gv`: 40 runs of the carried 16.1.3 build
+(`-Kfdp -Tjson`, from the corpus root, 2026-12-18) showed one 31 times and the other
+9 times. The two differ only in edge-label positions: 102 `lp` and `_ldraw_` values,
+each 24pt apart. The port equals the 9-run output exactly (0 diffs at the 0.5pt fdp
+bar). Which native drawing the walk caches is chance, and the probe's three extra
+draws often miss the rarer one, so the row read `conformant` at `00f44d45` and
+`diverged` on the 2026-12-16 sweep with no port change. The pin in
+`test/corpus/oracle-nondeterministic.json` makes it read `oracle-nondeterministic`;
+the fdp xdot track already reads that from the probe. Why native varies here is not
+traced. `measure.sh` covers only the twopi ids; re-measure this pin by hand after an
+oracle or carried-patch change (40 runs, count distinct outputs), and remove it as
+the paragraph above says, with `json-walk.ts fdp` and `json-parity-fdp.jsonl` in
+place of the engine walk and its files.
+
 `1855` is the radial/star **mirror** variant of the same pre-routing PRISM FP
 mechanism (accepted 2026-07-11): its 31 leaves are exactly cocircular, so the
 star layout is reflection-symmetric and PRISM's overlap removal sits on a
@@ -1208,7 +1223,7 @@ as twopi `1855`. Accepted 2026-07-11; full RCA:
 morning "pass" was an artifact of a stale oracle binary, not a port
 regression).
 
-**osage `1855` — obstacle-vertex fp-contract smear.** Distinct from the twopi
+**osage `1855` — obstacle-vertex fp-contract smear (osage, fixed).** Distinct from the twopi
 `1855` radial-mirror entry above: under osage the node centers are bit-exact
 to the oracle, and the 110 draw-op diffs are three obstacle-routed edges
 placed on the mirror side of a node row (X bit-exact, Y mirrored). The
@@ -1225,7 +1240,11 @@ mirror side. Controlled experiment: injecting C's exact obstacle
 coordinates into the otherwise-untouched port yields **zero** diverging
 edges, exonerating the legal-arrangement, visibility, Dijkstra, and spline
 chain entirely; injecting C's libm `cos`/`sin` alone is a no-op. Accepted
-2026-07-11; full RCA: `.agent-notes/osage-spline-family-rca.md`.
+2026-07-11; full RCA: `.agent-notes/osage-spline-family-rca.md`. Fixed by
+`af7e291b`, which models the oracle's fused multiply-adds: the 2026-12-16
+sweep has osage `1855` passing on xdot, json and plain, so its engines, json
+and plain entries are retired. The same sweep retires the json entries for
+fdp `2183`, `56` and `graphs-viewport`, which now conform.
 
 **b29 family (twopi, fixed).** The four b29 variants shared one knife-edge:
 the `EqmtTyp` edge label (`Node14732->Node14731`) sat on an exact placeLabels
@@ -1370,26 +1389,28 @@ injector confirmed it also injects to 0, and its accept was removed (see the
 
 ### A10. V8 `Map` size limit in polyomino packing (`2784`, five pack-based engines)
 
-**Status at graphviz 16.1.3: no live entry.** 16.1.3 saturates the page size
+**Status at graphviz 16.1.3: live, 30 entries.** 16.1.3 saturates the page size
 ([#358](https://github.com/knowvah/dot-engine/issues/358),
-`lib/common/emit.c:init_job_pagination`), which made `2783` and `2784`
-structural matches on the `dot` survey. They left its conformant set and every
-walk, and `2784`'s registry entries were retired in `1ac8efd5` (`2783` never had
-any). The port now saturates as 16.1.3 does and equals it on `dot` for both ids,
-but the parity tables are older than that fix. At the next `dot` survey both ids
-rejoin the walks. The limit itself is unchanged: with #358 ported, the port still
-throws `Map maximum size exceeded` on both ids, all five engines, and xdot,
-`json` and imagemap (30 of 30 runs, 2026-12-14). So the entries are needed again:
+`lib/common/emit.c:init_job_pagination`), which for a while made `2783` and
+`2784` structural matches on the `dot` survey, took them out of every walk and
+retired `2784`'s registry entries in `1ac8efd5`. The port now saturates as
+16.1.3 does: both ids are conformant on the `dot` survey (2026-12-15) and are
+back in the walks. The limit itself is unchanged. The port still throws
+`Map maximum size exceeded` on both ids, on all five engines, in xdot, `json`
+and imagemap (30 of 30 runs, 2026-12-14). The carried 16.1.3 oracle completes:
+on `2783` with `circo` it prints step 2147483647 and 2,011,656,764 cells, the
+same numbers the port reaches, at 68.4 GB resident (2026-12-15). Each of the
+30 rows has an entry:
 
-- `2784`: put back the 11 that `1ac8efd5` removed (5 in
+- `2784`: the 11 that `1ac8efd5` removed are back (5 in
   `accepted-divergences-engines.json`, 5 in `accepted-divergences-map.json`, and
-  `circo` in `accepted-divergences-json.json`), and add `json` on `twopi`,
-  `neato`, `fdp` and `sfdp`, which never had one;
-- `2783`: 15 new ones.
+  `circo` in `accepted-divergences-json.json`), and `json` on `twopi`, `neato`,
+  `fdp` and `sfdp` has one for the first time;
+- `2783`: 15, 5 in each of the three registries, all new.
 
-Do not revert `1ac8efd5` as a whole. It also removed three `json` entries of
+`1ac8efd5` was not reverted as a whole. It also removed three `json` entries of
 `fdp` (`1652`, `2108`, `2475_2`) that have nothing to do with A10 (#362), and
-`registry-staleness.test.ts` would reject them.
+those stay out.
 
 The rest of this section describes graphviz 16.1.2.
 
@@ -1404,7 +1425,8 @@ when the machine is loaded. On `dot`, `osage` and `patchwork` both pass.
 `2783` has the same shape as `2784` and entered the walks at graphviz 16.1.2. At
 16.1.2 its 15 port-error rows had no registry entry, so the dashboards showed them
 as unaccepted port errors, and so they did `2784`'s `json` rows on `twopi`,
-`neato`, `fdp` and `sfdp`. Since `1ac8efd5` none of the 30 rows has one.
+`neato`, `fdp` and `sfdp`. From `1ac8efd5` until the 16.1.3 entries above,
+none of the 30 rows had one.
 
 **What happens.** `lib/pack/pack.c` records the cells a component occupies in
 a `PointSet`. For `2784` (a single node 3e16 pt tall, `splines="ortho"`) the

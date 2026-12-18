@@ -1,32 +1,19 @@
 {
-  "generatedAt": "2026-12-09T14:38:03.167Z",
+  "generatedAt": "2026-12-18T17:09:21.998Z",
   "generatedWith": "test/corpus/map-walk.ts <engine>",
   "engine": "sfdp",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
-  "total": 942,
+  "total": 957,
   "counts": {
-    "conformant": 910,
+    "conformant": 922,
     "diverged": 0,
     "accepted": 31,
     "port-error": 0,
-    "oracle-error": 1,
-    "timeout": 0
+    "oracle-error": 3,
+    "timeout": 1
   },
   "results": [
-    {
-      "id": "2285",
-      "path": "2285.dot",
-      "size": 11,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
     {
       "id": "graphs-trivial",
       "path": "graphs/trivial.gv",
@@ -67,6 +54,19 @@
       "hasHref": false
     },
     {
+      "id": "2285",
+      "path": "2285.dot",
+      "size": 11,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "1909",
       "path": "1909.dot",
       "size": 29,
@@ -93,35 +93,9 @@
       "hasHref": false
     },
     {
-      "id": "2699",
-      "path": "2699.dot",
-      "size": 35,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-doc-infosrc-forward",
       "path": "../doc/infosrc/forward.dot",
       "size": 30,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "negative-dpi",
-      "path": "negative-dpi.dot",
-      "size": 33,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -145,8 +119,60 @@
       "hasHref": false
     },
     {
+      "id": "2699",
+      "path": "2699.dot",
+      "size": 35,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "negative-dpi",
+      "path": "negative-dpi.dot",
+      "size": 33,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "1724",
+      "path": "1724.dot",
+      "size": 36,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "813",
       "path": "813.dot",
+      "size": 39,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2614",
+      "path": "2614.dot",
       "size": 39,
       "verdict": "conformant",
       "cmapx": {
@@ -171,61 +197,9 @@
       "hasHref": false
     },
     {
-      "id": "2614",
-      "path": "2614.dot",
-      "size": 39,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "1724",
-      "path": "1724.dot",
-      "size": 36,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-doc-infosrc-back",
       "path": "../doc/infosrc/back.dot",
       "size": 40,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-doc-infosrc-nohead",
-      "path": "../doc/infosrc/nohead.dot",
-      "size": 40,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "2636",
-      "path": "2636.dot",
-      "size": 43,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -249,9 +223,22 @@
       "hasHref": false
     },
     {
-      "id": "graphs-center",
-      "path": "graphs/center.gv",
+      "id": "2745",
+      "path": "2745.dot",
       "size": 42,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-doc-infosrc-nohead",
+      "path": "../doc/infosrc/nohead.dot",
+      "size": 40,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -275,9 +262,35 @@
       "hasHref": false
     },
     {
+      "id": "graphs-center",
+      "path": "graphs/center.gv",
+      "size": 42,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "2636_1",
       "path": "2636_1.dot",
       "size": 45,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2636",
+      "path": "2636.dot",
+      "size": 43,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -327,8 +340,8 @@
       "hasHref": false
     },
     {
-      "id": "1702",
-      "path": "1702.dot",
+      "id": "graphs-a",
+      "path": "graphs/a.gv",
       "size": 49,
       "verdict": "conformant",
       "cmapx": {
@@ -340,8 +353,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-a",
-      "path": "graphs/a.gv",
+      "id": "1702",
+      "path": "1702.dot",
       "size": 49,
       "verdict": "conformant",
       "cmapx": {
@@ -356,19 +369,6 @@
       "id": "2502",
       "path": "2502.dot",
       "size": 50,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "2458",
-      "path": "2458.dot",
-      "size": 52,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -405,9 +405,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b77",
-      "path": "graphs/b77.gv",
-      "size": 53,
+      "id": "2458",
+      "path": "2458.dot",
+      "size": 52,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -431,6 +431,32 @@
       "hasHref": false
     },
     {
+      "id": "graphs-b77",
+      "path": "graphs/b77.gv",
+      "size": 53,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-in",
+      "path": "graphs/in.gv",
+      "size": 55,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-ps",
       "path": "graphs/ps.gv",
       "size": 55,
@@ -444,8 +470,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-in",
-      "path": "graphs/in.gv",
+      "id": "xdot_span",
+      "path": "xdot_span.dot",
       "size": 55,
       "verdict": "conformant",
       "cmapx": {
@@ -470,9 +496,35 @@
       "hasHref": false
     },
     {
+      "id": "xdot_slash_span",
+      "path": "xdot_slash_span.dot",
+      "size": 57,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-b123",
       "path": "graphs/b123.gv",
       "size": 59,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2753",
+      "path": "2753.dot",
+      "size": 62,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -496,6 +548,19 @@
       "hasHref": false
     },
     {
+      "id": "2754",
+      "path": "2754.dot",
+      "size": 62,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "2860",
       "path": "2860.dot",
       "size": 62,
@@ -509,8 +574,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-plaintext",
-      "path": "../doc/dotguide/plaintext.dot",
+      "id": "2756",
+      "path": "2756.dot",
       "size": 64,
       "verdict": "conformant",
       "cmapx": {
@@ -522,8 +587,8 @@
       "hasHref": false
     },
     {
-      "id": "2756",
-      "path": "2756.dot",
+      "id": "tree-doc-dotguide-plaintext",
+      "path": "../doc/dotguide/plaintext.dot",
       "size": 64,
       "verdict": "conformant",
       "cmapx": {
@@ -561,19 +626,6 @@
       "hasHref": false
     },
     {
-      "id": "graphs-bad",
-      "path": "graphs/bad.gv",
-      "size": 68,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-b76",
       "path": "graphs/b76.gv",
       "size": 69,
@@ -600,6 +652,19 @@
       "hasHref": false
     },
     {
+      "id": "graphs-bad",
+      "path": "graphs/bad.gv",
+      "size": 68,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "2168",
       "path": "2168.dot",
       "size": 70,
@@ -615,6 +680,19 @@
     {
       "id": "2490",
       "path": "2490.dot",
+      "size": 70,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-doc-dotguide-egg",
+      "path": "../doc/dotguide/egg.dot",
       "size": 70,
       "verdict": "conformant",
       "cmapx": {
@@ -652,9 +730,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-egg",
-      "path": "../doc/dotguide/egg.dot",
-      "size": 70,
+      "id": "2682",
+      "path": "2682.dot",
+      "size": 71,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -665,9 +743,9 @@
       "hasHref": false
     },
     {
-      "id": "2682",
-      "path": "2682.dot",
-      "size": 71,
+      "id": "graphs-b135",
+      "path": "graphs/b135.gv",
+      "size": 74,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -704,32 +782,6 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b135",
-      "path": "graphs/b135.gv",
-      "size": 74,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-radius",
-      "path": "graphs/radius.gv",
-      "size": 74,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-doc-dotguide-diamond",
       "path": "../doc/dotguide/diamond.dot",
       "size": 74,
@@ -756,9 +808,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-circle",
-      "path": "../doc/dotguide/circle.dot",
-      "size": 76,
+      "id": "graphs-radius",
+      "path": "graphs/radius.gv",
+      "size": 74,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -782,6 +834,19 @@
       "hasHref": false
     },
     {
+      "id": "tree-doc-dotguide-circle",
+      "path": "../doc/dotguide/circle.dot",
+      "size": 76,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "tree-doc-neato-G4_orig",
       "path": "../doc/neato/G4_orig.dot",
       "size": 76,
@@ -795,8 +860,8 @@
       "hasHref": false
     },
     {
-      "id": "2768_2",
-      "path": "2768_2.dot",
+      "id": "2559",
+      "path": "2559.dot",
       "size": 78,
       "verdict": "conformant",
       "cmapx": {
@@ -808,8 +873,8 @@
       "hasHref": false
     },
     {
-      "id": "2559",
-      "path": "2559.dot",
+      "id": "2768_2",
+      "path": "2768_2.dot",
       "size": 78,
       "verdict": "conformant",
       "cmapx": {
@@ -834,19 +899,6 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-ellipse",
-      "path": "../doc/dotguide/ellipse.dot",
-      "size": 78,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-clustlabel",
       "path": "graphs/clustlabel.gv",
       "size": 78,
@@ -860,8 +912,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-Mcircle",
-      "path": "../doc/dotguide/Mcircle.dot",
+      "id": "tree-doc-dotguide-ellipse",
+      "path": "../doc/dotguide/ellipse.dot",
       "size": 78,
       "verdict": "conformant",
       "cmapx": {
@@ -886,8 +938,34 @@
       "hasHref": false
     },
     {
+      "id": "tree-doc-dotguide-Mcircle",
+      "path": "../doc/dotguide/Mcircle.dot",
+      "size": 78,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "tree-doc-dotguide-Msquare",
       "path": "../doc/dotguide/Msquare.dot",
+      "size": 78,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-doc-dotguide-octagon",
+      "path": "../doc/dotguide/octagon.dot",
       "size": 78,
       "verdict": "conformant",
       "cmapx": {
@@ -912,9 +990,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-octagon",
-      "path": "../doc/dotguide/octagon.dot",
-      "size": 78,
+      "id": "2619",
+      "path": "2619.dot",
+      "size": 79,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -938,9 +1016,9 @@
       "hasHref": false
     },
     {
-      "id": "2619",
-      "path": "2619.dot",
-      "size": 79,
+      "id": "2880",
+      "path": "2880.dot",
+      "size": 80,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -964,8 +1042,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-record",
-      "path": "../doc/dotguide/record.dot",
+      "id": "tree-doc-dotguide-triangle",
+      "path": "../doc/dotguide/triangle.dot",
       "size": 80,
       "verdict": "conformant",
       "cmapx": {
@@ -977,8 +1055,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-triangle",
-      "path": "../doc/dotguide/triangle.dot",
+      "id": "tree-doc-dotguide-record",
+      "path": "../doc/dotguide/record.dot",
       "size": 80,
       "verdict": "conformant",
       "cmapx": {
@@ -1016,6 +1094,19 @@
       "hasHref": false
     },
     {
+      "id": "1328",
+      "path": "1328.dot",
+      "size": 82,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "1585_1",
       "path": "1585_1.dot",
       "size": 82,
@@ -1029,8 +1120,8 @@
       "hasHref": false
     },
     {
-      "id": "2564",
-      "path": "2564.dot",
+      "id": "2391_1",
+      "path": "2391_1.dot",
       "size": 82,
       "verdict": "conformant",
       "cmapx": {
@@ -1042,8 +1133,8 @@
       "hasHref": false
     },
     {
-      "id": "2391_1",
-      "path": "2391_1.dot",
+      "id": "2564",
+      "path": "2564.dot",
       "size": 82,
       "verdict": "conformant",
       "cmapx": {
@@ -1198,9 +1289,9 @@
       "hasHref": false
     },
     {
-      "id": "1444",
-      "path": "1444.dot",
-      "size": 87,
+      "id": "tree-graphs-directed-longflat",
+      "path": "../graphs/directed/longflat.gv",
+      "size": 86,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -1211,9 +1302,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-longflat",
-      "path": "../graphs/directed/longflat.gv",
-      "size": 86,
+      "id": "1444",
+      "path": "1444.dot",
+      "size": 87,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -1250,8 +1341,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-doublecircle",
-      "path": "../doc/dotguide/doublecircle.dot",
+      "id": "165_2",
+      "path": "165_2.dot",
       "size": 88,
       "verdict": "conformant",
       "cmapx": {
@@ -1263,8 +1354,8 @@
       "hasHref": false
     },
     {
-      "id": "165_2",
-      "path": "165_2.dot",
+      "id": "tree-doc-dotguide-doublecircle",
+      "path": "../doc/dotguide/doublecircle.dot",
       "size": 88,
       "verdict": "conformant",
       "cmapx": {
@@ -1380,6 +1471,19 @@
       "hasHref": false
     },
     {
+      "id": "tree-doc-infosrc-constraint",
+      "path": "../doc/infosrc/constraint.dot",
+      "size": 93,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "tree-doc-dotguide-constraint",
       "path": "../doc/dotguide/constraint.dot",
       "size": 93,
@@ -1396,19 +1500,6 @@
       "id": "tree-doc-dotguide-point",
       "path": "../doc/dotguide/point.dot",
       "size": 95,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-doc-infosrc-constraint",
-      "path": "../doc/infosrc/constraint.dot",
-      "size": 93,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -1536,9 +1627,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-crow",
-      "path": "../doc/dotguide/crow.dot",
-      "size": 102,
+      "id": "tree-doc-dotguide-boxarrow",
+      "path": "../doc/dotguide/boxarrow.dot",
+      "size": 103,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -1549,9 +1640,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-boxarrow",
-      "path": "../doc/dotguide/boxarrow.dot",
-      "size": 103,
+      "id": "tree-doc-dotguide-crow",
+      "path": "../doc/dotguide/crow.dot",
+      "size": 102,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -1575,8 +1666,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-inv",
-      "path": "../doc/dotguide/inv.dot",
+      "id": "tree-doc-dotguide-tee",
+      "path": "../doc/dotguide/tee.dot",
       "size": 103,
       "verdict": "conformant",
       "cmapx": {
@@ -1588,8 +1679,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-tee",
-      "path": "../doc/dotguide/tee.dot",
+      "id": "tree-doc-dotguide-inv",
+      "path": "../doc/dotguide/inv.dot",
       "size": 103,
       "verdict": "conformant",
       "cmapx": {
@@ -1692,8 +1783,8 @@
       "hasHref": false
     },
     {
-      "id": "linux.i386-trivial_dot",
-      "path": "linux.i386/trivial_dot.gv",
+      "id": "linux.x86-trivial_dot",
+      "path": "linux.x86/trivial_dot.gv",
       "size": 105,
       "verdict": "conformant",
       "cmapx": {
@@ -1705,8 +1796,8 @@
       "hasHref": false
     },
     {
-      "id": "linux.x86-trivial_dot",
-      "path": "linux.x86/trivial_dot.gv",
+      "id": "linux.i386-trivial_dot",
+      "path": "linux.i386/trivial_dot.gv",
       "size": 105,
       "verdict": "conformant",
       "cmapx": {
@@ -1757,8 +1848,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-curve",
-      "path": "../doc/dotguide/curve.dot",
+      "id": "2761",
+      "path": "2761.dot",
       "size": 106,
       "verdict": "conformant",
       "cmapx": {
@@ -1772,6 +1863,19 @@
     {
       "id": "tree-doc-dotguide-invdot",
       "path": "../doc/dotguide/invdot.dot",
+      "size": 106,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-doc-dotguide-curve",
+      "path": "../doc/dotguide/curve.dot",
       "size": 106,
       "verdict": "conformant",
       "cmapx": {
@@ -1900,8 +2004,8 @@
       "hasHref": false
     },
     {
-      "id": "2087",
-      "path": "2087.dot",
+      "id": "graphs-b993",
+      "path": "graphs/b993.gv",
       "size": 118,
       "verdict": "conformant",
       "cmapx": {
@@ -1913,8 +2017,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b993",
-      "path": "graphs/b993.gv",
+      "id": "2087",
+      "path": "2087.dot",
       "size": 118,
       "verdict": "conformant",
       "cmapx": {
@@ -1939,9 +2043,9 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-plain",
-      "path": "regression_tests/shapes/reference/plain.gv",
-      "size": 121,
+      "id": "graphs-b62",
+      "path": "graphs/b62.gv",
+      "size": 123,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -1952,9 +2056,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b62",
-      "path": "graphs/b62.gv",
-      "size": 123,
+      "id": "regression_tests-shapes-reference-plain",
+      "path": "regression_tests/shapes/reference/plain.gv",
+      "size": 121,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -2004,8 +2108,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-box",
-      "path": "regression_tests/shapes/reference/box.gv",
+      "id": "2759",
+      "path": "2759.dot",
       "size": 128,
       "verdict": "conformant",
       "cmapx": {
@@ -2017,8 +2121,8 @@
       "hasHref": false
     },
     {
-      "id": "2759",
-      "path": "2759.dot",
+      "id": "regression_tests-shapes-reference-box",
+      "path": "regression_tests/shapes/reference/box.gv",
       "size": 128,
       "verdict": "conformant",
       "cmapx": {
@@ -2069,8 +2173,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-edgeclip",
-      "path": "graphs/edgeclip.gv",
+      "id": "162",
+      "path": "162.dot",
       "size": 129,
       "verdict": "conformant",
       "cmapx": {
@@ -2082,8 +2186,8 @@
       "hasHref": false
     },
     {
-      "id": "162",
-      "path": "162.dot",
+      "id": "graphs-edgeclip",
+      "path": "graphs/edgeclip.gv",
       "size": 129,
       "verdict": "conformant",
       "cmapx": {
@@ -2134,9 +2238,9 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-box3d",
-      "path": "regression_tests/shapes/reference/box3d.gv",
-      "size": 130,
+      "id": "regression_tests-shapes-reference-rect",
+      "path": "regression_tests/shapes/reference/rect.gv",
+      "size": 129,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -2147,9 +2251,9 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-rect",
-      "path": "regression_tests/shapes/reference/rect.gv",
-      "size": 129,
+      "id": "regression_tests-shapes-reference-box3d",
+      "path": "regression_tests/shapes/reference/box3d.gv",
+      "size": 130,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -2199,6 +2303,19 @@
       "hasHref": false
     },
     {
+      "id": "graphs-pack",
+      "path": "graphs/pack.gv",
+      "size": 131,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "regression_tests-shapes-reference-folder",
       "path": "regression_tests/shapes/reference/folder.gv",
       "size": 131,
@@ -2225,8 +2342,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-pack",
-      "path": "graphs/pack.gv",
+      "id": "regression_tests-shapes-reference-Mcircle",
+      "path": "regression_tests/shapes/reference/Mcircle.gv",
       "size": 131,
       "verdict": "conformant",
       "cmapx": {
@@ -2240,19 +2357,6 @@
     {
       "id": "regression_tests-shapes-reference-Msquare",
       "path": "regression_tests/shapes/reference/Msquare.gv",
-      "size": 131,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "regression_tests-shapes-reference-Mcircle",
-      "path": "regression_tests/shapes/reference/Mcircle.gv",
       "size": 131,
       "verdict": "conformant",
       "cmapx": {
@@ -2303,8 +2407,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-hexagon",
-      "path": "regression_tests/shapes/reference/hexagon.gv",
+      "id": "regression_tests-shapes-reference-ellipse",
+      "path": "regression_tests/shapes/reference/ellipse.gv",
       "size": 132,
       "verdict": "conformant",
       "cmapx": {
@@ -2316,8 +2420,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-ellipse",
-      "path": "regression_tests/shapes/reference/ellipse.gv",
+      "id": "regression_tests-shapes-reference-hexagon",
+      "path": "regression_tests/shapes/reference/hexagon.gv",
       "size": 132,
       "verdict": "conformant",
       "cmapx": {
@@ -2407,8 +2511,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-invhouse",
-      "path": "regression_tests/shapes/reference/invhouse.gv",
+      "id": "regression_tests-shapes-reference-cylinder",
+      "path": "regression_tests/shapes/reference/cylinder.gv",
       "size": 133,
       "verdict": "conformant",
       "cmapx": {
@@ -2420,8 +2524,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-cylinder",
-      "path": "regression_tests/shapes/reference/cylinder.gv",
+      "id": "regression_tests-shapes-reference-invhouse",
+      "path": "regression_tests/shapes/reference/invhouse.gv",
       "size": 133,
       "verdict": "conformant",
       "cmapx": {
@@ -2459,6 +2563,19 @@
       "hasHref": false
     },
     {
+      "id": "regression_tests-shapes-reference-ribosite",
+      "path": "regression_tests/shapes/reference/ribosite.gv",
+      "size": 133,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "regression_tests-shapes-reference-promoter",
       "path": "regression_tests/shapes/reference/promoter.gv",
       "size": 133,
@@ -2485,9 +2602,9 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-ribosite",
-      "path": "regression_tests/shapes/reference/ribosite.gv",
-      "size": 133,
+      "id": "graphs-b73a",
+      "path": "graphs/b73a.gv",
+      "size": 134,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -2524,8 +2641,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b73a",
-      "path": "graphs/b73a.gv",
+      "id": "regression_tests-shapes-reference-insulator",
+      "path": "regression_tests/shapes/reference/insulator.gv",
       "size": 134,
       "verdict": "conformant",
       "cmapx": {
@@ -2539,19 +2656,6 @@
     {
       "id": "regression_tests-shapes-reference-lpromoter",
       "path": "regression_tests/shapes/reference/lpromoter.gv",
-      "size": 134,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "regression_tests-shapes-reference-insulator",
-      "path": "regression_tests/shapes/reference/insulator.gv",
       "size": 134,
       "verdict": "conformant",
       "cmapx": {
@@ -2602,19 +2706,6 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-signature",
-      "path": "regression_tests/shapes/reference/signature.gv",
-      "size": 134,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "regression_tests-shapes-reference-rpromoter",
       "path": "regression_tests/shapes/reference/rpromoter.gv",
       "size": 134,
@@ -2641,8 +2732,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-underline",
-      "path": "regression_tests/shapes/reference/underline.gv",
+      "id": "regression_tests-shapes-reference-signature",
+      "path": "regression_tests/shapes/reference/signature.gv",
       "size": 134,
       "verdict": "conformant",
       "cmapx": {
@@ -2667,9 +2758,9 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-terminator",
-      "path": "regression_tests/shapes/reference/terminator.gv",
-      "size": 135,
+      "id": "regression_tests-shapes-reference-underline",
+      "path": "regression_tests/shapes/reference/underline.gv",
+      "size": 134,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -2682,6 +2773,19 @@
     {
       "id": "regression_tests-shapes-reference-primersite",
       "path": "regression_tests/shapes/reference/primersite.gv",
+      "size": 135,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "regression_tests-shapes-reference-terminator",
+      "path": "regression_tests/shapes/reference/terminator.gv",
       "size": 135,
       "verdict": "conformant",
       "cmapx": {
@@ -2706,35 +2810,9 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-invtrapezium",
-      "path": "regression_tests/shapes/reference/invtrapezium.gv",
-      "size": 137,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "regression_tests-shapes-reference-proteinstab",
       "path": "regression_tests/shapes/reference/proteinstab.gv",
       "size": 136,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "regression_tests-shapes-reference-fivepoverhang",
-      "path": "regression_tests/shapes/reference/fivepoverhang.gv",
-      "size": 138,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -2758,6 +2836,32 @@
       "hasHref": false
     },
     {
+      "id": "regression_tests-shapes-reference-invtrapezium",
+      "path": "regression_tests/shapes/reference/invtrapezium.gv",
+      "size": 137,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "regression_tests-shapes-reference-fivepoverhang",
+      "path": "regression_tests/shapes/reference/fivepoverhang.gv",
+      "size": 138,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "1425",
       "path": "1425.dot",
       "size": 139,
@@ -2771,8 +2875,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-threepoverhang",
-      "path": "regression_tests/shapes/reference/threepoverhang.gv",
+      "id": "regression_tests-shapes-reference-egg",
+      "path": "regression_tests/shapes/reference/egg.gv",
       "size": 139,
       "verdict": "conformant",
       "cmapx": {
@@ -2784,8 +2888,8 @@
       "hasHref": false
     },
     {
-      "id": "regression_tests-shapes-reference-egg",
-      "path": "regression_tests/shapes/reference/egg.gv",
+      "id": "regression_tests-shapes-reference-threepoverhang",
+      "path": "regression_tests/shapes/reference/threepoverhang.gv",
       "size": 139,
       "verdict": "conformant",
       "cmapx": {
@@ -2888,6 +2992,19 @@
       "hasHref": false
     },
     {
+      "id": "graphs-clust1",
+      "path": "graphs/clust1.gv",
+      "size": 146,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "2342",
       "path": "2342.dot",
       "size": 146,
@@ -2903,19 +3020,6 @@
     {
       "id": "graphs-clust2",
       "path": "graphs/clust2.gv",
-      "size": 146,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-clust1",
-      "path": "graphs/clust1.gv",
       "size": 146,
       "verdict": "conformant",
       "cmapx": {
@@ -2992,19 +3096,6 @@
       "hasHref": false
     },
     {
-      "id": "1221",
-      "path": "1221.dot",
-      "size": 149,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-doc-infosrc-fill",
       "path": "../doc/infosrc/fill.dot",
       "size": 147,
@@ -3031,9 +3122,35 @@
       "hasHref": false
     },
     {
+      "id": "1221",
+      "path": "1221.dot",
+      "size": 149,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "2821_0",
       "path": "2821_0.dot",
       "size": 154,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2761_1",
+      "path": "2761_1.dot",
+      "size": 155,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3109,6 +3226,19 @@
       "hasHref": false
     },
     {
+      "id": "2760",
+      "path": "2760.dot",
+      "size": 161,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-ordering",
       "path": "graphs/ordering.gv",
       "size": 161,
@@ -3122,8 +3252,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-try",
-      "path": "../graphs/directed/try.gv",
+      "id": "graphs-try",
+      "path": "graphs/try.gv",
       "size": 163,
       "verdict": "conformant",
       "cmapx": {
@@ -3135,8 +3265,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-try",
-      "path": "graphs/try.gv",
+      "id": "tree-graphs-directed-try",
+      "path": "../graphs/directed/try.gv",
       "size": 163,
       "verdict": "conformant",
       "cmapx": {
@@ -3187,6 +3317,19 @@
       "hasHref": false
     },
     {
+      "id": "2639",
+      "path": "2639.dot",
+      "size": 170,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "2615",
       "path": "2615.dot",
       "size": 173,
@@ -3203,19 +3346,6 @@
       "id": "2484",
       "path": "2484.dot",
       "size": 182,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "2639",
-      "path": "2639.dot",
-      "size": 170,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3265,19 +3395,6 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelclust-fdd",
-      "path": "graphs/labelclust-fdd.gv",
-      "size": 202,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-b58",
       "path": "graphs/b58.gv",
       "size": 194,
@@ -3304,9 +3421,9 @@
       "hasHref": false
     },
     {
-      "id": "2866",
-      "path": "2866.dot",
-      "size": 207,
+      "id": "graphs-labelclust-fdd",
+      "path": "graphs/labelclust-fdd.gv",
+      "size": 202,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3317,9 +3434,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelclust-ndl",
-      "path": "graphs/labelclust-ndl.gv",
-      "size": 208,
+      "id": "2866",
+      "path": "2866.dot",
+      "size": 207,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3356,6 +3473,19 @@
       "hasHref": false
     },
     {
+      "id": "graphs-labelclust-ndl",
+      "path": "graphs/labelclust-ndl.gv",
+      "size": 208,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-labelclust-nbd",
       "path": "graphs/labelclust-nbd.gv",
       "size": 209,
@@ -3382,9 +3512,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelclust-ndc",
-      "path": "graphs/labelclust-ndc.gv",
-      "size": 210,
+      "id": "tree-doc-infosrc-round",
+      "path": "../doc/infosrc/round.dot",
+      "size": 209,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3395,9 +3525,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-infosrc-round",
-      "path": "../doc/infosrc/round.dot",
-      "size": 209,
+      "id": "graphs-labelclust-ndc",
+      "path": "graphs/labelclust-ndc.gv",
+      "size": 210,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3460,8 +3590,8 @@
       "hasHref": true
     },
     {
-      "id": "graphs-labelclust-ftd",
-      "path": "graphs/labelclust-ftd.gv",
+      "id": "graphs-b7",
+      "path": "graphs/b7.gv",
       "size": 222,
       "verdict": "conformant",
       "cmapx": {
@@ -3473,8 +3603,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b7",
-      "path": "graphs/b7.gv",
+      "id": "graphs-labelclust-ftd",
+      "path": "graphs/labelclust-ftd.gv",
       "size": 222,
       "verdict": "conformant",
       "cmapx": {
@@ -3863,19 +3993,6 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelclust-fbl",
-      "path": "graphs/labelclust-fbl.gv",
-      "size": 247,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-labelclust-ftc",
       "path": "graphs/labelclust-ftc.gv",
       "size": 246,
@@ -3889,8 +4006,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-ndl",
-      "path": "graphs/labelroot-ndl.gv",
+      "id": "graphs-labelclust-fbl",
+      "path": "graphs/labelclust-fbl.gv",
       "size": 247,
       "verdict": "conformant",
       "cmapx": {
@@ -3905,6 +4022,19 @@
       "id": "graphs-labelclust-fbr",
       "path": "graphs/labelclust-fbr.gv",
       "size": 248,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-labelroot-ndl",
+      "path": "graphs/labelroot-ndl.gv",
+      "size": 247,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3941,9 +4071,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-p3",
-      "path": "graphs/p3.gv",
-      "size": 248,
+      "id": "121",
+      "path": "121.dot",
+      "size": 249,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3954,9 +4084,9 @@
       "hasHref": false
     },
     {
-      "id": "121",
-      "path": "121.dot",
-      "size": 249,
+      "id": "graphs-p3",
+      "path": "graphs/p3.gv",
+      "size": 248,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -3993,9 +4123,9 @@
       "hasHref": false
     },
     {
-      "id": "925",
-      "path": "925.dot",
-      "size": 256,
+      "id": "tree-graphs-directed-clust",
+      "path": "../graphs/directed/clust.gv",
+      "size": 255,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4006,9 +4136,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-clust",
-      "path": "../graphs/directed/clust.gv",
-      "size": 255,
+      "id": "925",
+      "path": "925.dot",
+      "size": 256,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4058,9 +4188,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-layers",
-      "path": "graphs/layers.gv",
-      "size": 258,
+      "id": "144_ortho",
+      "path": "144_ortho.dot",
+      "size": 257,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4071,9 +4201,9 @@
       "hasHref": false
     },
     {
-      "id": "144_ortho",
-      "path": "144_ortho.dot",
-      "size": 257,
+      "id": "graphs-layers",
+      "path": "graphs/layers.gv",
+      "size": 258,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4123,19 +4253,6 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-fdl",
-      "path": "graphs/labelroot-fdl.gv",
-      "size": 263,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "2851",
       "path": "2851.dot",
       "size": 263,
@@ -4149,9 +4266,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-fbd",
-      "path": "graphs/labelroot-fbd.gv",
-      "size": 264,
+      "id": "graphs-labelroot-fdl",
+      "path": "graphs/labelroot-fdl.gv",
+      "size": 263,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4162,8 +4279,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-fdr",
-      "path": "graphs/labelroot-fdr.gv",
+      "id": "graphs-labelroot-fbd",
+      "path": "graphs/labelroot-fbd.gv",
       "size": 264,
       "verdict": "conformant",
       "cmapx": {
@@ -4201,9 +4318,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-ntl",
-      "path": "graphs/labelroot-ntl.gv",
-      "size": 265,
+      "id": "graphs-labelroot-fdr",
+      "path": "graphs/labelroot-fdr.gv",
+      "size": 264,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4227,8 +4344,8 @@
       "hasHref": false
     },
     {
-      "id": "share-a1",
-      "path": "share/a1.gv",
+      "id": "graphs-labelroot-ntr",
+      "path": "graphs/labelroot-ntr.gv",
       "size": 266,
       "verdict": "conformant",
       "cmapx": {
@@ -4240,9 +4357,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-ntr",
-      "path": "graphs/labelroot-ntr.gv",
-      "size": 266,
+      "id": "graphs-labelroot-ntl",
+      "path": "graphs/labelroot-ntl.gv",
+      "size": 265,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4279,9 +4396,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-ntc",
-      "path": "graphs/labelroot-ntc.gv",
-      "size": 267,
+      "id": "share-a1",
+      "path": "share/a1.gv",
+      "size": 266,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4292,9 +4409,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-nbl",
-      "path": "graphs/labelroot-nbl.gv",
-      "size": 268,
+      "id": "graphs-labelroot-ntc",
+      "path": "graphs/labelroot-ntc.gv",
+      "size": 267,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4318,9 +4435,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-color",
-      "path": "graphs/color.gv",
-      "size": 270,
+      "id": "graphs-labelroot-nbl",
+      "path": "graphs/labelroot-nbl.gv",
+      "size": 268,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4333,6 +4450,19 @@
     {
       "id": "graphs-labelroot-nbc",
       "path": "graphs/labelroot-nbc.gv",
+      "size": 270,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-color",
+      "path": "graphs/color.gv",
       "size": 270,
       "verdict": "conformant",
       "cmapx": {
@@ -4370,9 +4500,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-neato-process",
-      "path": "../doc/neato/process.dot",
-      "size": 274,
+      "id": "graphs-labelroot-ftl",
+      "path": "graphs/labelroot-ftl.gv",
+      "size": 281,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4383,9 +4513,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-ftl",
-      "path": "graphs/labelroot-ftl.gv",
-      "size": 281,
+      "id": "tree-doc-neato-process",
+      "path": "../doc/neato/process.dot",
+      "size": 274,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4409,9 +4539,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-ftc",
-      "path": "graphs/labelroot-ftc.gv",
-      "size": 283,
+      "id": "graphs-labelroot-fbl",
+      "path": "graphs/labelroot-fbl.gv",
+      "size": 284,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4422,9 +4552,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-labelroot-fbl",
-      "path": "graphs/labelroot-fbl.gv",
-      "size": 284,
+      "id": "graphs-labelroot-ftc",
+      "path": "graphs/labelroot-ftc.gv",
+      "size": 283,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4448,19 +4578,6 @@
       "hasHref": false
     },
     {
-      "id": "graphs-compound",
-      "path": "graphs/compound.gv",
-      "size": 286,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-labelroot-fbc",
       "path": "graphs/labelroot-fbc.gv",
       "size": 286,
@@ -4474,9 +4591,9 @@
       "hasHref": false
     },
     {
-      "id": "2852",
-      "path": "2852.dot",
-      "size": 287,
+      "id": "graphs-compound",
+      "path": "graphs/compound.gv",
+      "size": 286,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4503,6 +4620,19 @@
       "id": "graphs-colorscheme",
       "path": "graphs/colorscheme.gv",
       "size": 290,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2852",
+      "path": "2852.dot",
+      "size": 287,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4560,19 +4690,6 @@
       "hasHref": false
     },
     {
-      "id": "tree-tclpkg-tcldot-examples-data-poly",
-      "path": "../tclpkg/tcldot/examples/data/poly.gv",
-      "size": 305,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": true
-    },
-    {
       "id": "2727",
       "path": "2727.dot",
       "size": 306,
@@ -4586,9 +4703,35 @@
       "hasHref": false
     },
     {
+      "id": "tree-tclpkg-tcldot-examples-data-poly",
+      "path": "../tclpkg/tcldot/examples/data/poly.gv",
+      "size": 305,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": true
+    },
+    {
       "id": "2768_1",
       "path": "2768_1.dot",
       "size": 306,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "1622_1",
+      "path": "1622_1.dot",
+      "size": 311,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4612,9 +4755,9 @@
       "hasHref": false
     },
     {
-      "id": "1622_1",
-      "path": "1622_1.dot",
-      "size": 311,
+      "id": "2825",
+      "path": "2825.dot",
+      "size": 312,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4664,9 +4807,9 @@
       "hasHref": false
     },
     {
-      "id": "2168_3",
-      "path": "2168_3.dot",
-      "size": 322,
+      "id": "2764_1",
+      "path": "2764_1.dot",
+      "size": 321,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4677,9 +4820,9 @@
       "hasHref": false
     },
     {
-      "id": "2764_1",
-      "path": "2764_1.dot",
-      "size": 321,
+      "id": "2168_3",
+      "path": "2168_3.dot",
+      "size": 322,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4703,19 +4846,6 @@
       "hasHref": false
     },
     {
-      "id": "1767",
-      "path": "1767.dot",
-      "size": 326,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-flatedge",
       "path": "graphs/flatedge.gv",
       "size": 330,
@@ -4729,9 +4859,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b117",
-      "path": "graphs/b117.gv",
-      "size": 338,
+      "id": "1767",
+      "path": "1767.dot",
+      "size": 326,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4744,6 +4874,19 @@
     {
       "id": "graphs-b",
       "path": "graphs/b.gv",
+      "size": 338,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-b117",
+      "path": "graphs/b117.gv",
       "size": 338,
       "verdict": "conformant",
       "cmapx": {
@@ -4807,9 +4950,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-ZapfDingbats",
-      "path": "graphs/ZapfDingbats.gv",
-      "size": 360,
+      "id": "tree-doc-neato-inet",
+      "path": "../doc/neato/inet.dot",
+      "size": 349,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4820,9 +4963,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-neato-inet",
-      "path": "../doc/neato/inet.dot",
-      "size": 349,
+      "id": "graphs-ZapfDingbats",
+      "path": "graphs/ZapfDingbats.gv",
+      "size": 360,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4872,9 +5015,9 @@
       "hasHref": false
     },
     {
-      "id": "2184",
-      "path": "2184.dot",
-      "size": 393,
+      "id": "tree-graphs-directed-mike",
+      "path": "../graphs/directed/mike.gv",
+      "size": 381,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -4885,9 +5028,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-mike",
-      "path": "../graphs/directed/mike.gv",
-      "size": 381,
+      "id": "2184",
+      "path": "2184.dot",
+      "size": 393,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5015,9 +5158,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-longflat",
-      "path": "windows/longflat.gv",
-      "size": 409,
+      "id": "share-longflat",
+      "path": "share/longflat.gv",
+      "size": 405,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5028,9 +5171,9 @@
       "hasHref": false
     },
     {
-      "id": "share-longflat",
-      "path": "share/longflat.gv",
-      "size": 405,
+      "id": "windows-longflat",
+      "path": "windows/longflat.gv",
+      "size": 409,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5210,9 +5353,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-ctext",
-      "path": "../graphs/directed/ctext.gv",
-      "size": 425,
+      "id": "2879",
+      "path": "2879.dot",
+      "size": 423,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5225,6 +5368,19 @@
     {
       "id": "graphs-ctext",
       "path": "graphs/ctext.gv",
+      "size": 425,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-graphs-directed-ctext",
+      "path": "../graphs/directed/ctext.gv",
       "size": 425,
       "verdict": "conformant",
       "cmapx": {
@@ -5288,9 +5444,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-b491",
-      "path": "windows/b491.gv",
-      "size": 486,
+      "id": "2556",
+      "path": "2556.dot",
+      "size": 469,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5301,9 +5457,9 @@
       "hasHref": false
     },
     {
-      "id": "2556",
-      "path": "2556.dot",
-      "size": 469,
+      "id": "windows-b491",
+      "path": "windows/b491.gv",
+      "size": 486,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5366,9 +5522,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-grdcluster",
-      "path": "graphs/grdcluster.gv",
-      "size": 497,
+      "id": "tree-doc-infosrc-tee",
+      "path": "../doc/infosrc/tee.gv",
+      "size": 506,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5379,9 +5535,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-infosrc-tee",
-      "path": "../doc/infosrc/tee.gv",
-      "size": 506,
+      "id": "graphs-grdcluster",
+      "path": "graphs/grdcluster.gv",
+      "size": 497,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5405,8 +5561,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-russian",
-      "path": "graphs/russian.gv",
+      "id": "tree-graphs-directed-russian",
+      "path": "../graphs/directed/russian.gv",
       "size": 520,
       "verdict": "conformant",
       "cmapx": {
@@ -5418,8 +5574,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-russian",
-      "path": "../graphs/directed/russian.gv",
+      "id": "graphs-russian",
+      "path": "graphs/russian.gv",
       "size": 520,
       "verdict": "conformant",
       "cmapx": {
@@ -5496,9 +5652,9 @@
       "hasHref": true
     },
     {
-      "id": "graphs-nul_nul",
-      "path": "graphs/nul_nul.gv",
-      "size": 576,
+      "id": "2854_1",
+      "path": "2854_1.dot",
+      "size": 568,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5509,9 +5665,9 @@
       "hasHref": false
     },
     {
-      "id": "2854_1",
-      "path": "2854_1.dot",
-      "size": 568,
+      "id": "graphs-nul_nul",
+      "path": "graphs/nul_nul.gv",
+      "size": 576,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5613,9 +5769,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-fsm",
-      "path": "../doc/dotguide/fsm.dot",
-      "size": 592,
+      "id": "tree-graphs-directed-arr_none",
+      "path": "../graphs/directed/arr_none.gv",
+      "size": 591,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5626,9 +5782,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-arr_none",
-      "path": "../graphs/directed/arr_none.gv",
-      "size": 591,
+      "id": "tree-doc-dotguide-fsm",
+      "path": "../doc/dotguide/fsm.dot",
+      "size": 592,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5769,8 +5925,8 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-ndl",
-      "path": "windows/labelclust-ndl.gv",
+      "id": "tree-graphs-directed-fsm",
+      "path": "../graphs/directed/fsm.gv",
       "size": 605,
       "verdict": "conformant",
       "cmapx": {
@@ -5782,8 +5938,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-fsm",
-      "path": "../graphs/directed/fsm.gv",
+      "id": "windows-labelclust-ndl",
+      "path": "windows/labelclust-ndl.gv",
       "size": 605,
       "verdict": "conformant",
       "cmapx": {
@@ -5873,9 +6029,9 @@
       "hasHref": false
     },
     {
-      "id": "share-labelclust-ftd",
-      "path": "share/labelclust-ftd.gv",
-      "size": 612,
+      "id": "windows-labelclust-nbd",
+      "path": "windows/labelclust-nbd.gv",
+      "size": 611,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5886,9 +6042,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-nbd",
-      "path": "windows/labelclust-nbd.gv",
-      "size": 611,
+      "id": "share-labelclust-ftd",
+      "path": "share/labelclust-ftd.gv",
+      "size": 612,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5951,9 +6107,9 @@
       "hasHref": false
     },
     {
-      "id": "share-labelclust-fdc",
-      "path": "share/labelclust-fdc.gv",
-      "size": 616,
+      "id": "windows-labelclust-fbd",
+      "path": "windows/labelclust-fbd.gv",
+      "size": 615,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -5964,9 +6120,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-fbd",
-      "path": "windows/labelclust-fbd.gv",
-      "size": 615,
+      "id": "share-labelclust-fdc",
+      "path": "share/labelclust-fdc.gv",
+      "size": 616,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6003,6 +6159,19 @@
       "hasHref": false
     },
     {
+      "id": "windows-labelclust-fdr",
+      "path": "windows/labelclust-fdr.gv",
+      "size": 616,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-inv_inv",
       "path": "graphs/inv_inv.gv",
       "size": 618,
@@ -6016,9 +6185,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-fdr",
-      "path": "windows/labelclust-fdr.gv",
-      "size": 616,
+      "id": "tree-doc-neato-fancy",
+      "path": "../doc/neato/fancy.dot",
+      "size": 617,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6055,9 +6224,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-neato-fancy",
-      "path": "../doc/neato/fancy.dot",
-      "size": 617,
+      "id": "nshare-rowcolsep_dot1",
+      "path": "nshare/rowcolsep_dot1.gv",
+      "size": 619,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6081,9 +6250,9 @@
       "hasHref": false
     },
     {
-      "id": "nshare-rowcolsep_dot1",
-      "path": "nshare/rowcolsep_dot1.gv",
-      "size": 619,
+      "id": "graphs-nul_inv",
+      "path": "graphs/nul_inv.gv",
+      "size": 620,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6097,19 +6266,6 @@
       "id": "windows-labelroot-ntd",
       "path": "windows/labelroot-ntd.gv",
       "size": 619,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-nul_inv",
-      "path": "graphs/nul_inv.gv",
-      "size": 620,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6211,8 +6367,8 @@
       "hasHref": false
     },
     {
-      "id": "share-labelclust-ntr",
-      "path": "share/labelclust-ntr.gv",
+      "id": "windows-labelclust-ntr",
+      "path": "windows/labelclust-ntr.gv",
       "size": 623,
       "verdict": "conformant",
       "cmapx": {
@@ -6224,8 +6380,8 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-ntr",
-      "path": "windows/labelclust-ntr.gv",
+      "id": "share-labelclust-ntr",
+      "path": "share/labelclust-ntr.gv",
       "size": 623,
       "verdict": "conformant",
       "cmapx": {
@@ -6250,9 +6406,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-ntc",
-      "path": "windows/labelclust-ntc.gv",
-      "size": 624,
+      "id": "share-labelroot-nbd",
+      "path": "share/labelroot-nbd.gv",
+      "size": 625,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6263,9 +6419,9 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-nbd",
-      "path": "share/labelroot-nbd.gv",
-      "size": 625,
+      "id": "windows-labelclust-ntc",
+      "path": "windows/labelclust-ntc.gv",
+      "size": 624,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6302,9 +6458,9 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-ndd",
-      "path": "share/labelroot-ndd.gv",
-      "size": 628,
+      "id": "windows-labelroot-ftd",
+      "path": "windows/labelroot-ftd.gv",
+      "size": 627,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6315,9 +6471,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-ftd",
-      "path": "windows/labelroot-ftd.gv",
-      "size": 627,
+      "id": "share-labelroot-ndd",
+      "path": "share/labelroot-ndd.gv",
+      "size": 628,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6497,8 +6653,8 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-fdd",
-      "path": "share/labelroot-fdd.gv",
+      "id": "share-labelclust-nbc",
+      "path": "share/labelclust-nbc.gv",
       "size": 632,
       "verdict": "conformant",
       "cmapx": {
@@ -6510,8 +6666,8 @@
       "hasHref": false
     },
     {
-      "id": "share-labelclust-nbc",
-      "path": "share/labelclust-nbc.gv",
+      "id": "share-labelroot-fdd",
+      "path": "share/labelroot-fdd.gv",
       "size": 632,
       "verdict": "conformant",
       "cmapx": {
@@ -6640,9 +6796,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-ntl",
-      "path": "windows/labelroot-ntl.gv",
-      "size": 635,
+      "id": "graphs-inv_val",
+      "path": "graphs/inv_val.gv",
+      "size": 636,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6653,9 +6809,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-inv_val",
-      "path": "graphs/inv_val.gv",
-      "size": 636,
+      "id": "windows-labelroot-ntl",
+      "path": "windows/labelroot-ntl.gv",
+      "size": 635,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6692,8 +6848,8 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-fbr",
-      "path": "windows/labelclust-fbr.gv",
+      "id": "windows-labelclust-fbc",
+      "path": "windows/labelclust-fbc.gv",
       "size": 636,
       "verdict": "conformant",
       "cmapx": {
@@ -6705,8 +6861,8 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelclust-fbc",
-      "path": "windows/labelclust-fbc.gv",
+      "id": "windows-labelclust-fbr",
+      "path": "windows/labelclust-fbr.gv",
       "size": 636,
       "verdict": "conformant",
       "cmapx": {
@@ -6757,9 +6913,9 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-nbl",
-      "path": "share/labelroot-nbl.gv",
-      "size": 641,
+      "id": "windows-labelroot-ntr",
+      "path": "windows/labelroot-ntr.gv",
+      "size": 637,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6770,9 +6926,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-ntr",
-      "path": "windows/labelroot-ntr.gv",
-      "size": 637,
+      "id": "share-labelroot-nbl",
+      "path": "share/labelroot-nbl.gv",
+      "size": 641,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6822,8 +6978,8 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-ftl",
-      "path": "windows/labelroot-ftl.gv",
+      "id": "share-labelroot-nbr",
+      "path": "share/labelroot-nbr.gv",
       "size": 643,
       "verdict": "conformant",
       "cmapx": {
@@ -6835,8 +6991,8 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-nbr",
-      "path": "share/labelroot-nbr.gv",
+      "id": "windows-labelroot-ftl",
+      "path": "windows/labelroot-ftl.gv",
       "size": 643,
       "verdict": "conformant",
       "cmapx": {
@@ -6887,9 +7043,9 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-fbl",
-      "path": "share/labelroot-fbl.gv",
-      "size": 645,
+      "id": "windows-labelroot-ndl",
+      "path": "windows/labelroot-ndl.gv",
+      "size": 644,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6900,9 +7056,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-ndl",
-      "path": "windows/labelroot-ndl.gv",
-      "size": 644,
+      "id": "share-labelroot-fbl",
+      "path": "share/labelroot-fbl.gv",
+      "size": 645,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -6978,19 +7134,6 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-ndr",
-      "path": "windows/labelroot-ndr.gv",
-      "size": 646,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "windows-labelroot-ndc",
       "path": "windows/labelroot-ndc.gv",
       "size": 646,
@@ -7004,8 +7147,47 @@
       "hasHref": false
     },
     {
+      "id": "windows-labelroot-ndr",
+      "path": "windows/labelroot-ndr.gv",
+      "size": 646,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "share-labelroot-ftr",
+      "path": "share/labelroot-ftr.gv",
+      "size": 647,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "share-labelroot-fbc",
       "path": "share/labelroot-fbc.gv",
+      "size": 647,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "windows-labelroot-ftr",
+      "path": "windows/labelroot-ftr.gv",
       "size": 647,
       "verdict": "conformant",
       "cmapx": {
@@ -7030,35 +7212,9 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-ftr",
-      "path": "share/labelroot-ftr.gv",
-      "size": 647,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "share-labelroot-fdl",
       "path": "share/labelroot-fdl.gv",
       "size": 648,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "windows-labelroot-ftr",
-      "path": "windows/labelroot-ftr.gv",
-      "size": 647,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7082,8 +7238,8 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-fbr",
-      "path": "windows/labelroot-fbr.gv",
+      "id": "share-labelroot-fbr",
+      "path": "share/labelroot-fbr.gv",
       "size": 649,
       "verdict": "conformant",
       "cmapx": {
@@ -7095,8 +7251,8 @@
       "hasHref": false
     },
     {
-      "id": "share-labelroot-fbr",
-      "path": "share/labelroot-fbr.gv",
+      "id": "windows-labelroot-fbr",
+      "path": "windows/labelroot-fbr.gv",
       "size": 649,
       "verdict": "conformant",
       "cmapx": {
@@ -7186,9 +7342,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-nul_val",
-      "path": "graphs/nul_val.gv",
-      "size": 659,
+      "id": "windows-labelroot-fdr",
+      "path": "windows/labelroot-fdr.gv",
+      "size": 652,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7199,9 +7355,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-labelroot-fdr",
-      "path": "windows/labelroot-fdr.gv",
-      "size": 652,
+      "id": "graphs-nul_val",
+      "path": "graphs/nul_val.gv",
+      "size": 659,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7251,6 +7407,19 @@
       "hasHref": false
     },
     {
+      "id": "2855",
+      "path": "2855.dot",
+      "size": 668,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-b85",
       "path": "graphs/b85.gv",
       "size": 668,
@@ -7264,9 +7433,9 @@
       "hasHref": true
     },
     {
-      "id": "2855",
-      "path": "2855.dot",
-      "size": 668,
+      "id": "graphs-ports",
+      "path": "graphs/ports.gv",
+      "size": 677,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7290,9 +7459,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-ports",
-      "path": "graphs/ports.gv",
-      "size": 677,
+      "id": "graphs-sides",
+      "path": "graphs/sides.gv",
+      "size": 680,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7303,9 +7472,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-sides",
-      "path": "graphs/sides.gv",
-      "size": 680,
+      "id": "1581",
+      "path": "1581.dot",
+      "size": 695,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7342,9 +7511,9 @@
       "hasHref": false
     },
     {
-      "id": "2168_1",
-      "path": "2168_1.dot",
-      "size": 729,
+      "id": "windows-structs",
+      "path": "windows/structs.gv",
+      "size": 728,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7355,9 +7524,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-structs",
-      "path": "windows/structs.gv",
-      "size": 728,
+      "id": "2168_1",
+      "path": "2168_1.dot",
+      "size": 729,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7407,22 +7576,9 @@
       "hasHref": false
     },
     {
-      "id": "2168_5",
-      "path": "2168_5.dot",
-      "size": 777,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-rowe",
-      "path": "graphs/rowe.gv",
-      "size": 765,
+      "id": "graphs-abstract",
+      "path": "graphs/abstract.gv",
+      "size": 770,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7446,9 +7602,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-abstract",
-      "path": "graphs/abstract.gv",
-      "size": 770,
+      "id": "graphs-rowe",
+      "path": "graphs/rowe.gv",
+      "size": 765,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7459,9 +7615,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-abstract",
-      "path": "../graphs/directed/abstract.gv",
-      "size": 770,
+      "id": "2168_5",
+      "path": "2168_5.dot",
+      "size": 777,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7485,9 +7641,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-japanese",
-      "path": "graphs/japanese.gv",
-      "size": 789,
+      "id": "tree-graphs-directed-abstract",
+      "path": "../graphs/directed/abstract.gv",
+      "size": 770,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7511,6 +7667,19 @@
       "hasHref": false
     },
     {
+      "id": "tree-graphs-directed-jcctree",
+      "path": "../graphs/directed/jcctree.gv",
+      "size": 778,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-jcctree",
       "path": "graphs/jcctree.gv",
       "size": 778,
@@ -7524,9 +7693,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-jcctree",
-      "path": "../graphs/directed/jcctree.gv",
-      "size": 778,
+      "id": "graphs-japanese",
+      "path": "graphs/japanese.gv",
+      "size": 789,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7602,32 +7771,6 @@
       "hasHref": false
     },
     {
-      "id": "share-states",
-      "path": "share/states.gv",
-      "size": 858,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "windows-states",
-      "path": "windows/states.gv",
-      "size": 878,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-shapes",
       "path": "graphs/shapes.gv",
       "size": 840,
@@ -7654,8 +7797,47 @@
       "hasHref": false
     },
     {
+      "id": "share-states",
+      "path": "share/states.gv",
+      "size": 858,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "windows-states",
+      "path": "windows/states.gv",
+      "size": 878,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-Petersen",
       "path": "graphs/Petersen.gv",
+      "size": 904,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-graphs-undirected-Petersen",
+      "path": "../graphs/undirected/Petersen.gv",
       "size": 904,
       "verdict": "conformant",
       "cmapx": {
@@ -7670,19 +7852,6 @@
       "id": "linux.x86-nestedclust_dot",
       "path": "linux.x86/nestedclust_dot.gv",
       "size": 907,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-graphs-undirected-Petersen",
-      "path": "../graphs/undirected/Petersen.gv",
-      "size": 904,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7732,6 +7901,19 @@
       "hasHref": false
     },
     {
+      "id": "graphs-Symbol",
+      "path": "graphs/Symbol.gv",
+      "size": 924,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "windows-nhg",
       "path": "windows/nhg.gv",
       "size": 926,
@@ -7748,19 +7930,6 @@
       "id": "share-nhg",
       "path": "share/nhg.gv",
       "size": 938,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-Symbol",
-      "path": "graphs/Symbol.gv",
-      "size": 924,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7797,9 +7966,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-dfa",
-      "path": "graphs/dfa.gv",
-      "size": 959,
+      "id": "tree-graphs-directed-alf",
+      "path": "../graphs/directed/alf.gv",
+      "size": 958,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7810,9 +7979,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-alf",
-      "path": "../graphs/directed/alf.gv",
-      "size": 958,
+      "id": "graphs-dfa",
+      "path": "graphs/dfa.gv",
+      "size": 959,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7862,6 +8031,32 @@
       "hasHref": false
     },
     {
+      "id": "tree-graphs-directed-world",
+      "path": "../graphs/directed/world.gv",
+      "size": 980,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-style",
+      "path": "graphs/style.gv",
+      "size": 983,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-dd",
       "path": "graphs/dd.gv",
       "size": 1053,
@@ -7888,35 +8083,22 @@
       "hasHref": false
     },
     {
-      "id": "graphs-style",
-      "path": "graphs/style.gv",
-      "size": 983,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-graphs-directed-world",
-      "path": "../graphs/directed/world.gv",
-      "size": 980,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "nshare-html_dot",
       "path": "nshare/html_dot.gv",
       "size": 1058,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2521_1",
+      "path": "2521_1.dot",
+      "size": 1062,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -7938,19 +8120,6 @@
         "verdict": "conformant"
       },
       "hasHref": true
-    },
-    {
-      "id": "2521_1",
-      "path": "2521_1.dot",
-      "size": 1062,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
     },
     {
       "id": "graphs-grdangles",
@@ -8135,9 +8304,9 @@
       "hasHref": false
     },
     {
-      "id": "share-clust",
-      "path": "share/clust.gv",
-      "size": 1218,
+      "id": "graphs-grdshapes",
+      "path": "graphs/grdshapes.gv",
+      "size": 1204,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8148,9 +8317,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-grdshapes",
-      "path": "graphs/grdshapes.gv",
-      "size": 1204,
+      "id": "share-clust",
+      "path": "share/clust.gv",
+      "size": 1218,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8187,19 +8356,6 @@
       "hasHref": false
     },
     {
-      "id": "1896",
-      "path": "1896.dot",
-      "size": 1261,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-url",
       "path": "graphs/url.gv",
       "size": 1242,
@@ -8219,6 +8375,19 @@
         "maxDeltaPath": "imap/line[4].coords[5]"
       },
       "hasHref": true
+    },
+    {
+      "id": "1896",
+      "path": "1896.dot",
+      "size": 1261,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
     },
     {
       "id": "windows-clust1",
@@ -8260,9 +8429,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-dpd",
-      "path": "graphs/dpd.gv",
-      "size": 1357,
+      "id": "1855",
+      "path": "1855.dot",
+      "size": 1335,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8286,22 +8455,9 @@
       "hasHref": false
     },
     {
-      "id": "1855",
-      "path": "1855.dot",
-      "size": 1335,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-graphs-directed-biological",
-      "path": "../graphs/directed/biological.gv",
-      "size": 1360,
+      "id": "graphs-dpd",
+      "path": "graphs/dpd.gv",
+      "size": 1357,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8338,9 +8494,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-html2",
-      "path": "graphs/html2.gv",
-      "size": 1414,
+      "id": "tree-graphs-directed-biological",
+      "path": "../graphs/directed/biological.gv",
+      "size": 1360,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8348,7 +8504,7 @@
       "imap": {
         "verdict": "conformant"
       },
-      "hasHref": true
+      "hasHref": false
     },
     {
       "id": "tree-doc-dotguide-clust2",
@@ -8362,6 +8518,19 @@
         "verdict": "conformant"
       },
       "hasHref": false
+    },
+    {
+      "id": "graphs-html2",
+      "path": "graphs/html2.gv",
+      "size": 1414,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": true
     },
     {
       "id": "windows-records",
@@ -8455,35 +8624,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-lsunix1",
-      "path": "graphs/lsunix1.gv",
-      "size": 1456,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-Palatino",
       "path": "graphs/Palatino.gv",
       "size": 1462,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "241_1",
-      "path": "241_1.dot",
-      "size": 1464,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8507,9 +8650,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-lsunix3",
-      "path": "graphs/lsunix3.gv",
-      "size": 1465,
+      "id": "graphs-lsunix1",
+      "path": "graphs/lsunix1.gv",
+      "size": 1456,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8533,8 +8676,47 @@
       "hasHref": false
     },
     {
+      "id": "241_1",
+      "path": "241_1.dot",
+      "size": 1464,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-lsunix3",
+      "path": "graphs/lsunix3.gv",
+      "size": 1465,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-trapeziumlr",
       "path": "graphs/trapeziumlr.gv",
+      "size": 1484,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-graphs-directed-trapeziumlr",
+      "path": "../graphs/directed/trapeziumlr.gv",
       "size": 1484,
       "verdict": "conformant",
       "cmapx": {
@@ -8549,19 +8731,6 @@
       "id": "linux.x86-compound_dot",
       "path": "linux.x86/compound_dot.gv",
       "size": 1496,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-graphs-directed-trapeziumlr",
-      "path": "../graphs/directed/trapeziumlr.gv",
-      "size": 1484,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8637,9 +8806,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-triedds",
-      "path": "graphs/triedds.gv",
-      "size": 1610,
+      "id": "2183",
+      "path": "2183.dot",
+      "size": 1601,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8650,9 +8819,9 @@
       "hasHref": false
     },
     {
-      "id": "2183",
-      "path": "2183.dot",
-      "size": 1601,
+      "id": "graphs-triedds",
+      "path": "graphs/triedds.gv",
+      "size": 1610,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8689,9 +8858,9 @@
       "hasHref": false
     },
     {
-      "id": "share-clust5",
-      "path": "share/clust5.gv",
-      "size": 1698,
+      "id": "graphs-grdcolors",
+      "path": "graphs/grdcolors.gv",
+      "size": 1704,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8702,9 +8871,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-grdcolors",
-      "path": "graphs/grdcolors.gv",
-      "size": 1704,
+      "id": "share-clust5",
+      "path": "share/clust5.gv",
+      "size": 1698,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8728,8 +8897,8 @@
       "hasHref": false
     },
     {
-      "id": "share-clust4",
-      "path": "share/clust4.gv",
+      "id": "windows-clust4",
+      "path": "windows/clust4.gv",
       "size": 1709,
       "verdict": "conformant",
       "cmapx": {
@@ -8741,8 +8910,8 @@
       "hasHref": false
     },
     {
-      "id": "windows-clust4",
-      "path": "windows/clust4.gv",
+      "id": "share-clust4",
+      "path": "share/clust4.gv",
       "size": 1709,
       "verdict": "conformant",
       "cmapx": {
@@ -8858,9 +9027,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-viewfile",
-      "path": "graphs/viewfile.gv",
-      "size": 1767,
+      "id": "tree-graphs-undirected-ngk10_4",
+      "path": "../graphs/undirected/ngk10_4.gv",
+      "size": 1754,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8871,8 +9040,8 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-viewfile",
-      "path": "../graphs/directed/viewfile.gv",
+      "id": "graphs-viewfile",
+      "path": "graphs/viewfile.gv",
       "size": 1767,
       "verdict": "conformant",
       "cmapx": {
@@ -8897,9 +9066,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-Petersen",
-      "path": "windows/Petersen.gv",
-      "size": 1768,
+      "id": "tree-graphs-directed-viewfile",
+      "path": "../graphs/directed/viewfile.gv",
+      "size": 1767,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -8910,9 +9079,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-undirected-ngk10_4",
-      "path": "../graphs/undirected/ngk10_4.gv",
-      "size": 1754,
+      "id": "windows-Petersen",
+      "path": "windows/Petersen.gv",
+      "size": 1768,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9069,6 +9238,19 @@
       "hasHref": false
     },
     {
+      "id": "tree-graphs-directed-oldarrows",
+      "path": "../graphs/directed/oldarrows.gv",
+      "size": 1998,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-pm2way",
       "path": "graphs/pm2way.gv",
       "size": 2020,
@@ -9095,32 +9277,6 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-oldarrows",
-      "path": "../graphs/directed/oldarrows.gv",
-      "size": 1998,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "linux.x86-ordering_dot1",
-      "path": "linux.x86/ordering_dot1.gv",
-      "size": 2042,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-arrows",
       "path": "graphs/arrows.gv",
       "size": 2029,
@@ -9134,21 +9290,8 @@
       "hasHref": false
     },
     {
-      "id": "macosx-ordering_dot1",
-      "path": "macosx/ordering_dot1.gv",
-      "size": 2042,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "nshare-ordering_dot1",
-      "path": "nshare/ordering_dot1.gv",
+      "id": "linux.x86-ordering_dot1",
+      "path": "linux.x86/ordering_dot1.gv",
       "size": 2042,
       "verdict": "conformant",
       "cmapx": {
@@ -9186,6 +9329,32 @@
       "hasHref": false
     },
     {
+      "id": "macosx-ordering_dot1",
+      "path": "macosx/ordering_dot1.gv",
+      "size": 2042,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "nshare-ordering_dot1",
+      "path": "nshare/ordering_dot1.gv",
+      "size": 2042,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "windows-ER",
       "path": "windows/ER.gv",
       "size": 2051,
@@ -9212,9 +9381,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-st_circle",
-      "path": "graphs/st_circle.gv",
-      "size": 2071,
+      "id": "graphs-newarrows",
+      "path": "graphs/newarrows.gv",
+      "size": 2045,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9225,9 +9394,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-newarrows",
-      "path": "graphs/newarrows.gv",
-      "size": 2045,
+      "id": "graphs-st_circle",
+      "path": "graphs/st_circle.gv",
+      "size": 2071,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9381,9 +9550,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-sl_circle",
-      "path": "graphs/sl_circle.gv",
-      "size": 2159,
+      "id": "share-b786",
+      "path": "share/b786.gv",
+      "size": 2198,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9394,9 +9563,9 @@
       "hasHref": false
     },
     {
-      "id": "share-b786",
-      "path": "share/b786.gv",
-      "size": 2198,
+      "id": "graphs-sl_circle",
+      "path": "graphs/sl_circle.gv",
+      "size": 2159,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9420,19 +9589,6 @@
       "hasHref": false
     },
     {
-      "id": "share-Heawood",
-      "path": "share/Heawood.gv",
-      "size": 2340,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "windows-Heawood",
       "path": "windows/Heawood.gv",
       "size": 2340,
@@ -9446,9 +9602,9 @@
       "hasHref": false
     },
     {
-      "id": "1436",
-      "path": "1436.dot",
-      "size": 2599,
+      "id": "share-Heawood",
+      "path": "share/Heawood.gv",
+      "size": 2340,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9485,6 +9641,19 @@
       "hasHref": false
     },
     {
+      "id": "1436",
+      "path": "1436.dot",
+      "size": 2599,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "windows-jcctree",
       "path": "windows/jcctree.gv",
       "size": 2612,
@@ -9511,35 +9680,9 @@
       "hasHref": false
     },
     {
-      "id": "linux.i386-dfa",
-      "path": "linux.i386/dfa.gv",
-      "size": 2651,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-graphs-directed-pgram",
       "path": "../graphs/directed/pgram.gv",
       "size": 2614,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "share-dfa",
-      "path": "share/dfa.gv",
-      "size": 2651,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9563,6 +9706,32 @@
       "hasHref": false
     },
     {
+      "id": "linux.i386-dfa",
+      "path": "linux.i386/dfa.gv",
+      "size": 2651,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "share-dfa",
+      "path": "share/dfa.gv",
+      "size": 2651,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "windows-dfa",
       "path": "windows/dfa.gv",
       "size": 2714,
@@ -9576,8 +9745,8 @@
       "hasHref": false
     },
     {
-      "id": "graphs-NaN",
-      "path": "graphs/NaN.gv",
+      "id": "tree-graphs-directed-NaN",
+      "path": "../graphs/directed/NaN.gv",
       "size": 2672,
       "verdict": "conformant",
       "cmapx": {
@@ -9589,21 +9758,8 @@
       "hasHref": false
     },
     {
-      "id": "linux.x86-pack_neato",
-      "path": "linux.x86/pack_neato.gv",
-      "size": 2867,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-graphs-directed-NaN",
-      "path": "../graphs/directed/NaN.gv",
+      "id": "graphs-NaN",
+      "path": "graphs/NaN.gv",
       "size": 2672,
       "verdict": "conformant",
       "cmapx": {
@@ -9628,9 +9784,9 @@
       "hasHref": false
     },
     {
-      "id": "linux.x86-pack_neato1",
-      "path": "linux.x86/pack_neato1.gv",
-      "size": 2881,
+      "id": "nshare-pack_neato",
+      "path": "nshare/pack_neato.gv",
+      "size": 2870,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9641,9 +9797,22 @@
       "hasHref": false
     },
     {
-      "id": "nshare-pack_neato",
-      "path": "nshare/pack_neato.gv",
-      "size": 2870,
+      "id": "linux.x86-pack_neato",
+      "path": "linux.x86/pack_neato.gv",
+      "size": 2867,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "linux.x86-pack_neato1",
+      "path": "linux.x86/pack_neato1.gv",
+      "size": 2881,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9771,9 +9940,9 @@
       "hasHref": false
     },
     {
-      "id": "2734",
-      "path": "2734.dot",
-      "size": 3272,
+      "id": "1622_2",
+      "path": "1622_2.dot",
+      "size": 3299,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9784,9 +9953,9 @@
       "hasHref": false
     },
     {
-      "id": "1622_2",
-      "path": "1622_2.dot",
-      "size": 3299,
+      "id": "2734",
+      "path": "2734.dot",
+      "size": 3272,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9823,6 +9992,19 @@
       "hasHref": false
     },
     {
+      "id": "tree-doc-dotguide-asde91",
+      "path": "../doc/dotguide/asde91.dot",
+      "size": 3383,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "1880",
       "path": "1880.dot",
       "size": 3451,
@@ -9839,19 +10021,6 @@
       "id": "linux.x86-ports_dot",
       "path": "linux.x86/ports_dot.gv",
       "size": 3470,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "tree-doc-dotguide-asde91",
-      "path": "../doc/dotguide/asde91.dot",
-      "size": 3383,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9914,6 +10083,19 @@
       "hasHref": false
     },
     {
+      "id": "tree-doc-infosrc-sdlshapes",
+      "path": "../doc/infosrc/sdlshapes.dot",
+      "size": 3557,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "share-alf",
       "path": "share/alf.gv",
       "size": 3629,
@@ -9940,9 +10122,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-infosrc-sdlshapes",
-      "path": "../doc/infosrc/sdlshapes.dot",
-      "size": 3557,
+      "id": "graphs-st_circle_dbl",
+      "path": "graphs/st_circle_dbl.gv",
+      "size": 3643,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9953,9 +10135,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-st_circle_dbl",
-      "path": "graphs/st_circle_dbl.gv",
-      "size": 3643,
+      "id": "2476",
+      "path": "2476.dot",
+      "size": 3653,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -9992,19 +10174,6 @@
       "hasHref": false
     },
     {
-      "id": "2476",
-      "path": "2476.dot",
-      "size": 3653,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-sl_box_dbl",
       "path": "graphs/sl_box_dbl.gv",
       "size": 3792,
@@ -10021,19 +10190,6 @@
       "id": "graphs-sl_circle_dbl",
       "path": "graphs/sl_circle_dbl.gv",
       "size": 3795,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-grdlinear",
-      "path": "graphs/grdlinear.gv",
-      "size": 4071,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10070,9 +10226,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-grdfillcolor",
-      "path": "graphs/grdfillcolor.gv",
-      "size": 4075,
+      "id": "graphs-grdlinear",
+      "path": "graphs/grdlinear.gv",
+      "size": 4071,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10083,9 +10239,22 @@
       "hasHref": false
     },
     {
-      "id": "56",
-      "path": "56.dot",
-      "size": 4247,
+      "id": "2669",
+      "path": "2669.dot",
+      "size": 3835,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-grdfillcolor",
+      "path": "graphs/grdfillcolor.gv",
+      "size": 4075,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10109,19 +10278,6 @@
       "hasHref": false
     },
     {
-      "id": "linux.x86-record_dot",
-      "path": "linux.x86/record_dot.gv",
-      "size": 4541,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "windows-mike",
       "path": "windows/mike.gv",
       "size": 4090,
@@ -10135,9 +10291,35 @@
       "hasHref": false
     },
     {
-      "id": "2669",
-      "path": "2669.dot",
-      "size": 3835,
+      "id": "56",
+      "path": "56.dot",
+      "size": 4247,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "linux.x86-record_dot",
+      "path": "linux.x86/record_dot.gv",
+      "size": 4541,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-contrib-dirgraph-apache",
+      "path": "../contrib/dirgraph/apache.dot",
+      "size": 4584,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10187,9 +10369,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-contrib-dirgraph-apache",
-      "path": "../contrib/dirgraph/apache.dot",
-      "size": 4584,
+      "id": "linux.x86-shapes_dot",
+      "path": "linux.x86/shapes_dot.gv",
+      "size": 4861,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10203,19 +10385,6 @@
       "id": "tree-graphs-directed-arrows",
       "path": "../graphs/directed/arrows.gv",
       "size": 4766,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "linux.x86-shapes_dot",
-      "path": "linux.x86/shapes_dot.gv",
-      "size": 4861,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10242,6 +10411,19 @@
       "id": "windows-viewfile",
       "path": "windows/viewfile.gv",
       "size": 4916,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2095",
+      "path": "2095.dot",
+      "size": 4865,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10291,19 +10473,6 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-polypoly",
-      "path": "../graphs/directed/polypoly.gv",
-      "size": 5155,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-grdradial",
       "path": "graphs/grdradial.gv",
       "size": 5370,
@@ -10317,9 +10486,9 @@
       "hasHref": false
     },
     {
-      "id": "2095",
-      "path": "2095.dot",
-      "size": 4865,
+      "id": "tree-graphs-directed-polypoly",
+      "path": "../graphs/directed/polypoly.gv",
+      "size": 5155,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10343,19 +10512,6 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-sdh",
-      "path": "../graphs/directed/sdh.gv",
-      "size": 5428,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-crazy",
       "path": "graphs/crazy.gv",
       "size": 5556,
@@ -10369,9 +10525,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-shells",
-      "path": "windows/shells.gv",
-      "size": 5589,
+      "id": "tree-graphs-directed-sdh",
+      "path": "../graphs/directed/sdh.gv",
+      "size": 5428,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10395,9 +10551,9 @@
       "hasHref": false
     },
     {
-      "id": "1949",
-      "path": "1949.dot",
-      "size": 5632,
+      "id": "windows-shells",
+      "path": "windows/shells.gv",
+      "size": 5589,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10411,6 +10567,32 @@
       "id": "windows-grammar",
       "path": "windows/grammar.gv",
       "size": 5612,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "1949",
+      "path": "1949.dot",
+      "size": 5632,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "share-grammar",
+      "path": "share/grammar.gv",
+      "size": 5613,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10437,19 +10619,6 @@
       "id": "graphs-cairo",
       "path": "graphs/cairo.gv",
       "size": 5866,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "share-grammar",
-      "path": "share/grammar.gv",
-      "size": 5613,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10551,9 +10720,9 @@
       "hasHref": false
     },
     {
-      "id": "2193",
-      "path": "2193.dot",
-      "size": 6399,
+      "id": "windows-newarrows",
+      "path": "windows/newarrows.gv",
+      "size": 6364,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10564,9 +10733,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-newarrows",
-      "path": "windows/newarrows.gv",
-      "size": 6364,
+      "id": "2193",
+      "path": "2193.dot",
+      "size": 6399,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10603,9 +10772,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-grdradial_angle",
-      "path": "graphs/grdradial_angle.gv",
-      "size": 6918,
+      "id": "graphs-polypoly",
+      "path": "graphs/polypoly.gv",
+      "size": 6617,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10619,19 +10788,6 @@
       "id": "1367",
       "path": "1367.dot",
       "size": 6847,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-polypoly",
-      "path": "graphs/polypoly.gv",
-      "size": 6617,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10663,9 +10819,9 @@
       "hasHref": true
     },
     {
-      "id": "windows-trapeziumlr",
-      "path": "windows/trapeziumlr.gv",
-      "size": 7229,
+      "id": "graphs-grdradial_angle",
+      "path": "graphs/grdradial_angle.gv",
+      "size": 6918,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10679,6 +10835,19 @@
       "id": "share-trapeziumlr",
       "path": "share/trapeziumlr.gv",
       "size": 7233,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "windows-trapeziumlr",
+      "path": "windows/trapeziumlr.gv",
+      "size": 7229,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10741,9 +10910,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-graphs-directed-awilliams",
-      "path": "../graphs/directed/awilliams.gv",
-      "size": 7305,
+      "id": "share-unix2",
+      "path": "share/unix2.gv",
+      "size": 7421,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10754,9 +10923,9 @@
       "hasHref": false
     },
     {
-      "id": "share-unix2",
-      "path": "share/unix2.gv",
-      "size": 7421,
+      "id": "tree-graphs-directed-awilliams",
+      "path": "../graphs/directed/awilliams.gv",
+      "size": 7305,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10845,9 +11014,9 @@
       "hasHref": false
     },
     {
-      "id": "windows-fig6",
-      "path": "windows/fig6.gv",
-      "size": 7553,
+      "id": "graphs-decorate",
+      "path": "graphs/decorate.gv",
+      "size": 7561,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10858,9 +11027,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-decorate",
-      "path": "graphs/decorate.gv",
-      "size": 7561,
+      "id": "windows-fig6",
+      "path": "windows/fig6.gv",
+      "size": 7553,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10910,19 +11079,6 @@
       "hasHref": false
     },
     {
-      "id": "windows-world",
-      "path": "windows/world.gv",
-      "size": 8172,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-contrib-dirgraph-bsdkernel",
       "path": "../contrib/dirgraph/bsdkernel.dot",
       "size": 7803,
@@ -10936,9 +11092,9 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b57",
-      "path": "graphs/b57.gv",
-      "size": 8472,
+      "id": "windows-world",
+      "path": "windows/world.gv",
+      "size": 8172,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10962,6 +11118,19 @@
       "hasHref": false
     },
     {
+      "id": "graphs-b57",
+      "path": "graphs/b57.gv",
+      "size": 8472,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-b15",
       "path": "graphs/b15.gv",
       "size": 8774,
@@ -10975,9 +11144,9 @@
       "hasHref": false
     },
     {
-      "id": "nshare-dotsplines_dot",
-      "path": "nshare/dotsplines_dot.gv",
-      "size": 8836,
+      "id": "share-polypoly",
+      "path": "share/polypoly.gv",
+      "size": 8872,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -10988,9 +11157,9 @@
       "hasHref": false
     },
     {
-      "id": "share-polypoly",
-      "path": "share/polypoly.gv",
-      "size": 8872,
+      "id": "nshare-dotsplines_dot",
+      "path": "nshare/dotsplines_dot.gv",
+      "size": 8836,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11066,9 +11235,9 @@
       "hasHref": false
     },
     {
-      "id": "share-b94",
-      "path": "share/b94.gv",
-      "size": 9831,
+      "id": "nshare-weight_dot",
+      "path": "nshare/weight_dot.gv",
+      "size": 9391,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11079,9 +11248,9 @@
       "hasHref": false
     },
     {
-      "id": "nshare-weight_dot",
-      "path": "nshare/weight_dot.gv",
-      "size": 9391,
+      "id": "share-b94",
+      "path": "share/b94.gv",
+      "size": 9831,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11191,19 +11360,6 @@
       "hasHref": false
     },
     {
-      "id": "graphs-b94",
-      "path": "graphs/b94.gv",
-      "size": 10503,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "windows-crazy",
       "path": "windows/crazy.gv",
       "size": 10433,
@@ -11220,6 +11376,19 @@
       "id": "windows-proc3d",
       "path": "windows/proc3d.gv",
       "size": 10446,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-b94",
+      "path": "graphs/b94.gv",
+      "size": 10503,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11256,19 +11425,6 @@
       "hasHref": false
     },
     {
-      "id": "share-pgram",
-      "path": "share/pgram.gv",
-      "size": 10942,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "linux.x86-overlap_neato",
       "path": "linux.x86/overlap_neato.gv",
       "size": 10562,
@@ -11295,9 +11451,35 @@
       "hasHref": false
     },
     {
+      "id": "share-pgram",
+      "path": "share/pgram.gv",
+      "size": 10942,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "windows-pgram",
       "path": "windows/pgram.gv",
       "size": 11001,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "tree-doc-infosrc-plugins",
+      "path": "../doc/infosrc/plugins.gv",
+      "size": 11343,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11321,9 +11503,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-infosrc-plugins",
-      "path": "../doc/infosrc/plugins.gv",
-      "size": 11343,
+      "id": "linux.x86-neatosplines_neato",
+      "path": "linux.x86/neatosplines_neato.gv",
+      "size": 11690,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11360,35 +11542,9 @@
       "hasHref": false
     },
     {
-      "id": "linux.x86-neatosplines_neato",
-      "path": "linux.x86/neatosplines_neato.gv",
-      "size": 11690,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "share-ngk10_4",
       "path": "share/ngk10_4.gv",
       "size": 11842,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "windows-ngk10_4",
-      "path": "windows/ngk10_4.gv",
-      "size": 12029,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11412,22 +11568,9 @@
       "hasHref": false
     },
     {
-      "id": "698066",
-      "path": "698066.dot",
-      "size": 12438,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "linux.x86-rankdir_dot1",
-      "path": "linux.x86/rankdir_dot1.gv",
-      "size": 12673,
+      "id": "windows-ngk10_4",
+      "path": "windows/ngk10_4.gv",
+      "size": 12029,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11451,9 +11594,9 @@
       "hasHref": false
     },
     {
-      "id": "nshare-rankdir_dot1",
-      "path": "nshare/rankdir_dot1.gv",
-      "size": 12675,
+      "id": "698066",
+      "path": "698066.dot",
+      "size": 12438,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11477,9 +11620,9 @@
       "hasHref": false
     },
     {
-      "id": "linux.x86-rankdir_dot",
-      "path": "linux.x86/rankdir_dot.gv",
-      "size": 12792,
+      "id": "linux.x86-rankdir_dot1",
+      "path": "linux.x86/rankdir_dot1.gv",
+      "size": 12673,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11490,9 +11633,22 @@
       "hasHref": false
     },
     {
-      "id": "nshare-rankdir_dot2",
-      "path": "nshare/rankdir_dot2.gv",
-      "size": 12795,
+      "id": "nshare-rankdir_dot1",
+      "path": "nshare/rankdir_dot1.gv",
+      "size": 12675,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "linux.x86-rankdir_dot",
+      "path": "linux.x86/rankdir_dot.gv",
+      "size": 12792,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11516,9 +11672,35 @@
       "hasHref": false
     },
     {
+      "id": "nshare-rankdir_dot2",
+      "path": "nshare/rankdir_dot2.gv",
+      "size": 12795,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "linux.x86-rankdir_dot2",
       "path": "linux.x86/rankdir_dot2.gv",
       "size": 12815,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "share-jsort",
+      "path": "share/jsort.gv",
+      "size": 14030,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11542,9 +11724,9 @@
       "hasHref": false
     },
     {
-      "id": "share-jsort",
-      "path": "share/jsort.gv",
-      "size": 14030,
+      "id": "tree-doc-dotguide-smlred",
+      "path": "../doc/dotguide/smlred.dot",
+      "size": 14247,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11581,9 +11763,43 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-dotguide-smlred",
-      "path": "../doc/dotguide/smlred.dot",
-      "size": 14247,
+      "id": "1447_1",
+      "path": "1447_1.dot",
+      "size": 14827,
+      "verdict": "accepted",
+      "cmapx": {
+        "verdict": "accepted",
+        "diffCount": 590,
+        "firstDiff": "area[0].coords[1]",
+        "maxDelta": 86,
+        "maxDeltaPath": "area[95].coords[0]"
+      },
+      "imap": {
+        "verdict": "accepted",
+        "diffCount": 590,
+        "firstDiff": "imap/line[1].coords[1]",
+        "maxDelta": 86,
+        "maxDeltaPath": "imap/line[96].coords[0]"
+      },
+      "hasHref": true
+    },
+    {
+      "id": "tree-doc-neato-jho",
+      "path": "../doc/neato/jho.dot",
+      "size": 14828,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-mode",
+      "path": "graphs/mode.gv",
+      "size": 14907,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11607,27 +11823,6 @@
       "hasHref": false
     },
     {
-      "id": "1447_1",
-      "path": "1447_1.dot",
-      "size": 14827,
-      "verdict": "accepted",
-      "cmapx": {
-        "verdict": "accepted",
-        "diffCount": 590,
-        "firstDiff": "area[0].coords[1]",
-        "maxDelta": 86,
-        "maxDeltaPath": "area[95].coords[0]"
-      },
-      "imap": {
-        "verdict": "accepted",
-        "diffCount": 590,
-        "firstDiff": "imap/line[1].coords[1]",
-        "maxDelta": 86,
-        "maxDeltaPath": "imap/line[96].coords[0]"
-      },
-      "hasHref": true
-    },
-    {
       "id": "linux.i386-b36",
       "path": "linux.i386/b36.gv",
       "size": 15051,
@@ -11641,35 +11836,9 @@
       "hasHref": false
     },
     {
-      "id": "tree-doc-neato-jho",
-      "path": "../doc/neato/jho.dot",
-      "size": 14828,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "share-b36",
       "path": "share/b36.gv",
       "size": 15051,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-mode",
-      "path": "graphs/mode.gv",
-      "size": 14907,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11719,19 +11888,6 @@
       "hasHref": false
     },
     {
-      "id": "tree-contrib-dirgraph-linux",
-      "path": "../contrib/dirgraph/linux.dot",
-      "size": 21860,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "windows-b124",
       "path": "windows/b124.gv",
       "size": 28038,
@@ -11745,9 +11901,22 @@
       "hasHref": false
     },
     {
-      "id": "share-b51",
-      "path": "share/b51.gv",
-      "size": 29420,
+      "id": "tree-contrib-dirgraph-linux",
+      "path": "../contrib/dirgraph/linux.dot",
+      "size": 21860,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "1718",
+      "path": "1718.dot",
+      "size": 22038,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11771,9 +11940,9 @@
       "hasHref": false
     },
     {
-      "id": "1718",
-      "path": "1718.dot",
-      "size": 22038,
+      "id": "share-b51",
+      "path": "share/b51.gv",
+      "size": 29420,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11810,19 +11979,6 @@
       "hasHref": false
     },
     {
-      "id": "2239",
-      "path": "2239.dot",
-      "size": 48090,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-contrib-dirgraph-bsdarch",
       "path": "../contrib/dirgraph/bsdarch.dot",
       "size": 30782,
@@ -11839,6 +11995,19 @@
       "id": "graphs-viewport",
       "path": "graphs/viewport.gv",
       "size": 37292,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2239",
+      "path": "2239.dot",
+      "size": 48090,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11891,6 +12060,19 @@
       "hasHref": true
     },
     {
+      "id": "2343",
+      "path": "2343.dot",
+      "size": 59368,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-b29",
       "path": "graphs/b29.gv",
       "size": 62931,
@@ -11912,9 +12094,9 @@
       "hasHref": true
     },
     {
-      "id": "2620",
-      "path": "2620.dot",
-      "size": 64908,
+      "id": "graphs-badvoro",
+      "path": "graphs/badvoro.gv",
+      "size": 33949,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"
@@ -11944,6 +12126,19 @@
         "maxDeltaPath": "imap/line[52].coords[1]"
       },
       "hasHref": true
+    },
+    {
+      "id": "2620",
+      "path": "2620.dot",
+      "size": 64908,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
     },
     {
       "id": "share-b106",
@@ -11988,19 +12183,6 @@
       "hasHref": true
     },
     {
-      "id": "2343",
-      "path": "2343.dot",
-      "size": 59368,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-b102",
       "path": "graphs/b102.gv",
       "size": 102329,
@@ -12041,19 +12223,6 @@
         "maxDeltaPath": "imap/line[300].coords[3]"
       },
       "hasHref": true
-    },
-    {
-      "id": "graphs-badvoro",
-      "path": "graphs/badvoro.gv",
-      "size": 33949,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
     },
     {
       "id": "linux.i386-b29",
@@ -12140,6 +12309,53 @@
       "hasHref": true
     },
     {
+      "id": "2095_1",
+      "path": "2095_1.dot",
+      "size": 105083,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "graphs-root",
+      "path": "graphs/root.gv",
+      "size": 128221,
+      "verdict": "accepted",
+      "cmapx": {
+        "verdict": "accepted",
+        "diffCount": 8,
+        "firstDiff": "area[0].coords[1]",
+        "maxDelta": 2,
+        "maxDeltaPath": "area[0].coords[1]"
+      },
+      "imap": {
+        "verdict": "accepted",
+        "diffCount": 8,
+        "firstDiff": "imap/line[1].coords[1]",
+        "maxDelta": 2,
+        "maxDeltaPath": "imap/line[1].coords[1]"
+      },
+      "hasHref": true
+    },
+    {
+      "id": "graphs-b81",
+      "path": "graphs/b81.gv",
+      "size": 191024,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "share-b102",
       "path": "share/b102.gv",
       "size": 161479,
@@ -12182,51 +12398,25 @@
       "hasHref": true
     },
     {
-      "id": "graphs-b81",
-      "path": "graphs/b81.gv",
-      "size": 191024,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "graphs-root",
-      "path": "graphs/root.gv",
-      "size": 128221,
+      "id": "1879",
+      "path": "1879.dot",
+      "size": 287816,
       "verdict": "accepted",
       "cmapx": {
         "verdict": "accepted",
-        "diffCount": 8,
-        "firstDiff": "area[0].coords[1]",
-        "maxDelta": 2,
-        "maxDeltaPath": "area[0].coords[1]"
+        "diffCount": 2118,
+        "firstDiff": "area[0].coords[0]",
+        "maxDelta": 10044,
+        "maxDeltaPath": "area[329].coords[1]"
       },
       "imap": {
         "verdict": "accepted",
-        "diffCount": 8,
-        "firstDiff": "imap/line[1].coords[1]",
-        "maxDelta": 2,
-        "maxDeltaPath": "imap/line[1].coords[1]"
+        "diffCount": 2118,
+        "firstDiff": "imap/line[1].coords[0]",
+        "maxDelta": 10044,
+        "maxDeltaPath": "imap/line[330].coords[1]"
       },
       "hasHref": true
-    },
-    {
-      "id": "2095_1",
-      "path": "2095_1.dot",
-      "size": 105083,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
     },
     {
       "id": "linux.x86-root_twopi",
@@ -12271,27 +12461,6 @@
       "hasHref": true
     },
     {
-      "id": "linux.x86-root_circo",
-      "path": "linux.x86/root_circo.gv",
-      "size": 313168,
-      "verdict": "accepted",
-      "cmapx": {
-        "verdict": "accepted",
-        "diffCount": 14,
-        "firstDiff": "area[0].coords[1]",
-        "maxDelta": 4,
-        "maxDeltaPath": "area[0].coords[1]"
-      },
-      "imap": {
-        "verdict": "accepted",
-        "diffCount": 14,
-        "firstDiff": "imap/line[1].coords[1]",
-        "maxDelta": 4,
-        "maxDeltaPath": "imap/line[1].coords[1]"
-      },
-      "hasHref": true
-    },
-    {
       "id": "nshare-root_circo",
       "path": "nshare/root_circo.gv",
       "size": 313126,
@@ -12313,6 +12482,40 @@
       "hasHref": true
     },
     {
+      "id": "linux.x86-root_circo",
+      "path": "linux.x86/root_circo.gv",
+      "size": 313168,
+      "verdict": "accepted",
+      "cmapx": {
+        "verdict": "accepted",
+        "diffCount": 14,
+        "firstDiff": "area[0].coords[1]",
+        "maxDelta": 4,
+        "maxDeltaPath": "area[0].coords[1]"
+      },
+      "imap": {
+        "verdict": "accepted",
+        "diffCount": 14,
+        "firstDiff": "imap/line[1].coords[1]",
+        "maxDelta": 4,
+        "maxDeltaPath": "imap/line[1].coords[1]"
+      },
+      "hasHref": true
+    },
+    {
+      "id": "1652",
+      "path": "1652.dot",
+      "size": 240391,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
       "id": "graphs-b103",
       "path": "graphs/b103.gv",
       "size": 377525,
@@ -12332,19 +12535,6 @@
         "maxDeltaPath": "imap/line[778].coords[1]"
       },
       "hasHref": true
-    },
-    {
-      "id": "1652",
-      "path": "1652.dot",
-      "size": 240391,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
     },
     {
       "id": "2621",
@@ -12387,6 +12577,21 @@
         "maxDeltaPath": "imap/line[1347].coords[0]"
       },
       "hasHref": true
+    },
+    {
+      "id": "2371",
+      "path": "2371.dot",
+      "size": 1705517,
+      "verdict": "oracle-error",
+      "cmapx": {
+        "verdict": "oracle-error",
+        "errMsg": "oracle exit null"
+      },
+      "imap": {
+        "verdict": "oracle-error",
+        "errMsg": "oracle exit null"
+      },
+      "hasHref": false
     },
     {
       "id": "graphs-b104",
@@ -12436,9 +12641,9 @@
       "hasHref": false
     },
     {
-      "id": "2371",
-      "path": "2371.dot",
-      "size": 1705517,
+      "id": "2783",
+      "path": "2783.dot",
+      "size": 59,
       "verdict": "oracle-error",
       "cmapx": {
         "verdict": "oracle-error",
@@ -12447,6 +12652,21 @@
       "imap": {
         "verdict": "oracle-error",
         "errMsg": "oracle exit null"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2784",
+      "path": "2784.dot",
+      "size": 78,
+      "verdict": "oracle-error",
+      "cmapx": {
+        "verdict": "oracle-error",
+        "errMsg": "Warning: syntax ambiguity - badly delimited number '00s' in line 1 of ~/git/graphviz-16.1.3/tests/2784.dot splits into two tokens"
+      },
+      "imap": {
+        "verdict": "oracle-error",
+        "errMsg": "Warning: syntax ambiguity - badly delimited number '00s' in line 1 of ~/git/graphviz-16.1.3/tests/2784.dot splits into two tokens"
       },
       "hasHref": false
     },
@@ -12480,35 +12700,16 @@
       "id": "tree-share-examples-world",
       "path": "../share/examples/world.gv",
       "size": 16326502,
-      "verdict": "conformant",
+      "verdict": "timeout",
       "cmapx": {
-        "verdict": "conformant"
+        "verdict": "timeout",
+        "errMsg": ""
       },
       "imap": {
-        "verdict": "conformant"
+        "verdict": "timeout",
+        "errMsg": ""
       },
       "hasHref": false
-    },
-    {
-      "id": "1879",
-      "path": "1879.dot",
-      "size": 287816,
-      "verdict": "accepted",
-      "cmapx": {
-        "verdict": "accepted",
-        "diffCount": 2118,
-        "firstDiff": "area[0].coords[0]",
-        "maxDelta": 10044,
-        "maxDeltaPath": "area[329].coords[1]"
-      },
-      "imap": {
-        "verdict": "accepted",
-        "diffCount": 2118,
-        "firstDiff": "imap/line[1].coords[0]",
-        "maxDelta": 10044,
-        "maxDeltaPath": "imap/line[330].coords[1]"
-      },
-      "hasHref": true
     }
   ]
 }

@@ -11,9 +11,9 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 943
+- **Surveyed:** 958
 - **Oracle:** dot 16.1.3
-- **pass:** 943 (100.0%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
+- **pass:** 958 (100.0%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0
 - **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 0
 
 ## Diverged (0)
@@ -28,5 +28,5 @@ _(none)_
 
 _(none)_
 
-_Passing ids (943) are omitted for brevity — the full roster is in
+_Passing ids (958) are omitted for brevity — the full roster is in
 `map-parity-patchwork.json`._

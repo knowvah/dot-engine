@@ -55,6 +55,20 @@
       "class": "A9",
       "bound": "6 draw-op diffs, ALL edge-label placement on 2 of ~50 labelled edges: lcrow->lcrowlcrow lp/_ldraw_ text by (+22.77 x, -12.00 y) and onormal->onormalonormal by (-12.00 y). Each delta is exactly ONE xlabel candidate step - 22.77 = half the 45.54pt label width, 12.00 = 1.2 x fontsize 10 line height (cf. 2470 16.8 at fontsize 14). Label WIDTH field identical (45.54) on both sides and zero node/spline/bbox diffs in 54KB of xdot, so layout is unchanged and only the candidate choice flips. Knife edge DEMONSTRATED 2026-07-30: nudging the point-node width by 0.0001in (0.0072pt) flips the port OWN placement onto the oracle candidate (695.22,360.51 vs oracle 695.21,360.51), so the placement algorithm agrees and only the boundary side differs.",
       "ref": "known-divergences.md#a9-engine-track-twopi-circo"
+    },
+    "2783": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "2784": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
     }
   },
   "circo": {
@@ -62,6 +76,20 @@
       "class": "A1",
       "bound": "599 xdot draw-op diffs; the 31-leaf star settles in the mirror basin of the oracle's layout (node draw ops within 0.12pt, routed splines within 0.71pt; all 599 numeric). Mechanism: with circpos.c's fma contraction and evaluation order mirrored, 31/32 pre-adjust positions are bit-exact; node 22 differs by 1 ULP because V8 and Apple libm round cos/sin differently at 3 positionChildren angles (cos 0x1.c7bd892b3aa91p+1, sin 0x1.fd5b5d123280bp+1, cos 0x1.0c152382d7364p+2). PRISM's Delaunay then flips one near-cocircular diagonal on the mirror axis (prism iteration 1: edge 15-17 vs 16-18). Injection A/B: native cos/sin fed to the port -> every pre-adjust position bit-exact, 0 diffs; V8 cos/sin fed to the native build -> the oracle's layout in 22/30 runs, the port's in 8/30 (GTS edge order depends on allocation addresses).",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
+    },
+    "2783": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "2784": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
     }
   },
   "osage": {
@@ -84,11 +112,6 @@
       "class": "A9",
       "bound": "Rigid pack-cell swap of the 9000-series distorted-quad components (whole-node \u00b1(182,338)/\u00b12909 translations; <=24 draw-op diffs per id, no shape/routing error). Mechanism: bare transcendental cos(pi+theta) \u2014 V8 Math.cos is correctly rounded while Apple libm's cos carries a 1-ULP argument-dependent error, so |cos(pi+theta)| != |cos(theta)| only under libm; the 1-ULP size delta feeds pack GRID ceil, tips a perimeter tie, and qsort swaps two components' cells. No deterministic rewrite reproduces a non-correctly-rounded libm transcendental. osage only. Full RCA: .agent-notes/patchwork-tail-rca.md.",
       "ref": "known-divergences.md#a9-engine-track-twopi-circo"
-    },
-    "1855": {
-      "class": "A9",
-      "bound": "110 xdot draw-op diffs = 3 obstacle-routed edges (6->1 B10, 16->1 B7, 30->1 B10) routed on the mirror side of the node row; X bit-exact, Y mirrored (6->1 429.120 vs 385.608). Node centers already bit-exact. Mechanism: octagon obstacle vertices (circumscribed_polygon_corner_about_ellipse) differ 3-4 ULP from C because clang -ffp-contract=on fuses the a*b+-c chains in ellipse_tangent_slope/line_intersection while V8 rounds each op; C's fused rounding collapses a gutter column of corner-x to one bit-exact double (exact collinearity), the port's splits it into two, flipping the visibility clear() tangency test so the gutter is no longer blocked -> ~20 extra visibility edges -> Dijkstra resolves the up/down homotopy tie to the mirror side. cos/sin injection is a no-op; C-obstacle injection A/B -> 0 diffs. Full RCA: .agent-notes/osage-spline-family-rca.md.",
-      "ref": "known-divergences.md#a9-engine-track-twopi-circo"
     }
   },
   "neato": {
@@ -96,6 +119,20 @@
       "class": true,
       "attributionFile": "attribution-neato.json",
       "ref": "known-divergences.md#a1-drift-iterative-engines"
+    },
+    "2783": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "2784": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
     }
   },
   "fdp": {
@@ -108,6 +145,20 @@
       "class": "A1",
       "bound": "up to 5.4kpt, 30/30 nodes",
       "ref": "plans/decision-journal.md 2026-07-24 T4b: chaos proven \u2014 node width +0.001in moves port-own layout max 3390pt"
+    },
+    "2783": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "2784": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
     }
   },
   "sfdp": {
@@ -125,6 +176,20 @@
       "class": "A1",
       "bound": "7 draw-op diffs on edge 1->2 (unfilled_bezier[ptCount] 8 vs 20). Re-diagnosed by T28 (23a0cfc7) with an instrumented native sfdp: macOS libm pow(dist, 2) returns 1 ulp below correct rounding at dist 0x1.68ee9440310f3p+0 (spring_electrical.c:634, coarsest level, iteration 22); adaptive cooling amplifies it into knife-edge positions on which edge 1->2 routes differently. Injecting native pow values makes the trace and final xdot identical. The CDT-tie attribution was wrong.",
       "ref": "known-divergences.md#a9-sfdp-fp-ties"
+    },
+    "2783": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "2784": {
+      "class": "A10",
+      "verdict": "port-error",
+      "errIncludes": "Map maximum size exceeded",
+      "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
+      "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
     }
   }
 }

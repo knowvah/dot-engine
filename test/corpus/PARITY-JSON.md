@@ -15,32 +15,28 @@ numeric-tolerant — see `test/golden/compare-json.ts`). Regenerate:
 ## Summary
 
 - **Oracle:** dot 16.1.3 (`-Tjson`) · **corpus:** `~/git/graphviz-16.1.3/tests`
-- **Walked (conformant SVG set):** 943
-- **json-conformant:** 937 (99.8%)
-- **diverged (tracked, will-fix):** 2 · **accepted (documented, won't-fix):** 0
+- **Walked (conformant SVG set):** 958
+- **json-conformant:** 954 (100.0%)
+- **diverged (tracked, will-fix):** 0 · **accepted (documented, won't-fix):** 0
 - **port-error:** 0 · **timeout:** 0 · **oracle-error:** 4 (excluded from pass %) · **oracle-nondeterministic:** 0 (excluded from pass %, not a regression)
 
-## json-conformant (937)
+## json-conformant (954)
 
 Port json is *conformant* with the oracle: every object/attr/draw-op
 matches, numeric payloads within ±0.01 and canonicalized
 colors/fonts/text equal.
 
-_Conformant ids (937) are omitted for brevity — the full roster is in
+_Conformant ids (954) are omitted for brevity — the full roster is in
 [json-parity.json](json-parity.json)._
 
-## Tracked diverged (2) — worst-first
+## Tracked diverged (0) — worst-first
 
 | id | size | maxΔ | #diffs | firstDiff |
 |---|---:|---:|---:|---|
-| [`2759`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759.dot) | 128 | 0.00 | 2 | `cluster:cluster/_draw_[missing]` |
-| [`2759_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2759_1.dot) | 225 | 0.00 | 2 | `cluster:cluster/_draw_[missing]` |
 
 ### Diverged buckets — by (object · attr · shape)
 
-| bucket | count | examples | hypothesis |
-|---|---:|---|---|
-| `cluster · _draw_ · missing-attr` | 2 | `2759`, `2759_1` | an attribute is present on one side only (graph attrs, xdotversion, ...) |
+_(none)_
 
 ## Accepted divergences (0) — documented, not chased
 
@@ -50,16 +46,13 @@ mission decision journal with its mechanism.
 
 | id | opClass | delta | rationale |
 |---|---|---:|---|
-| `2183` | edge:a-&gt;b#0/_draw_/op[1].b[ptCount] | 55.450000000000045 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `1436` | [graph]/_draw_/op[2].P[3] | 912.23 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| `56` | edge:kinect2_bridge_launch-&gt;ramcip_some_other_ros_node#0/_draw_/op[1].b[ptCount] | 445.8599999999999 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-ldbxtried` | [graph]/_draw_/op[2].P[3] | 230.78 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-b15` | [graph]/_draw_/op[2].P[3] | 593.09 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `windows-proc3d` | edge:22316-&gt;22324#0/pos[1] | 1 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `share-ldbxtried` | [graph]/_draw_/op[2].P[3] | 165 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-b51` | [graph]/_draw_/op[2].P[3] | 3569.6900000000005 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-mode` | [graph]/_draw_/op[2].P[3] | 836.09 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
-| `graphs-viewport` | [graph]/_draw_/op[2].P[3] | 8500.029999999999 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `nshare-root_circo` | [graph]/_draw_/op[2].P[3] | 76396429.32 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `linux.x86-root_circo` | [graph]/_draw_/op[2].P[3] | 75388750.42999999 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-b103` | [graph]/_draw_/op[2].P[3] | 2659.61 | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
@@ -286,7 +279,16 @@ mission decision journal with its mechanism.
 | `windows-polypoly` | node:9002/_draw_/op[1].p[0] | 393.00000000000006 | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `graphs-polypoly` | node:9000/_draw_/op[1].p[0] | 2909.02 | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | `tree-graphs-directed-polypoly` | node:9002/pos[0] | 2739.05 | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (A9, same node-9004 cos(pi+theta) 1-ULP as graphs-polypoly, propagated via arrayRects acmpf raw width+height tie; engine registry + decision journal); json re-emits the same layout. Journal 2026-07-28. |
-| `1855` | edge:16-&gt;1#0/_draw_/op[1].b[0] | 62.629999999999995 | layout drift inherited from the osage xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2783` | port-error | Map maximum size exceeded | A10: same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident; carried 16.1.3 circo on 2783, 2026-12-15: 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
+| `2784` | port-error | Map maximum size exceeded | A10: faithful pack.c int step/placement arithmetic (97fcccd8) needs 2,011,656,764 PointSet cells for this 3e16pt-tall node (native 16.1.0 completes in 482 s at 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries, so the render throws. A runtime limit below the code, not a logic gap; accepted as a port-error row (verdict/errIncludes). Evidence: comparisons/2784-pack-cells.md. |
 | `1855` | edge:10-&gt;1#0/_draw_/op[1].b[3] | 0.72 | layout drift inherited from the circo xdot engine track: 1855 is accepted there as an A1 libm cos/sin divergence (forcing-proved, post-16.1 follow-ups mission T12); json re-emits the same layout (599 diffs, max 0.711). Journal 2026-10-18. |
 
 ## port-error (0)
