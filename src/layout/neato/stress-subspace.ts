@@ -230,12 +230,11 @@ function buildSparseLaplacian(distances: readonly DistData[], n: number, exp: nu
  * @see lib/neatogen/stress.c:sparse_stress_subspace_majorization_kD
  */
 function initialDirections(subspace: readonly Float64Array[], subspaceDim: number, n: number, dim: number): Float64Array[] {
-  // one block, as C: with fewer nodes than dimensions `directions[k][k]` lands in a later row
-  const storage = new Float64Array(dim * subspaceDim);
-  const directions = Array.from({ length: dim }, (_, k) => storage.subarray(k * subspaceDim, (k + 1) * subspaceDim));
+  const directions = Array.from({ length: dim }, () => new Float64Array(subspaceDim));
   if (dim !== 2) {
-    // use the first vectors in the eigenspace: each direction points to its principal axis
-    for (let k = 0; k < dim; k++) storage[k * subspaceDim + k] = 1;
+    // use the first vectors in the eigenspace: each direction points to its principal axis;
+    // there are only `subspaceDim` axes to point to (graphviz#2888, oracle patch 0010)
+    for (let k = 0; k < dim && k < subspaceDim; k++) directions[k]![k] = 1;
     return directions;
   }
   // for the frequent 2-D case we prefer iterative-PCA over PCA

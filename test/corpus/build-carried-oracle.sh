@@ -133,7 +133,8 @@ build() {
   done <"$CARRIED_DIR/carried-cmake-keys.txt"
   # Regenerate the scanners every build so a flex change cannot leave a stale one.
   rm -f "$CARRIED_DIR/build/lib/cgraph/scan.c" "$CARRIED_DIR/build/cmd/tools/gmlscan.c"
-  cmake -S "$CARRIED_DIR" -B "$CARRIED_DIR/build" "${args[@]}" \
+  # --fresh: a Homebrew upgrade leaves versioned include paths in an old cache.
+  cmake --fresh -S "$CARRIED_DIR" -B "$CARRIED_DIR/build" "${args[@]}" \
     "-DBISON_EXECUTABLE=$BISON" "-DFLEX_EXECUTABLE=$FLEX"
   cmake --build "$CARRIED_DIR/build" -j "$JOBS"
 }

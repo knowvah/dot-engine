@@ -1,0 +1,32 @@
+From c5c0255f9a9fb675a5cf4b7559b3c59ed9ca5a7d Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 9 Dec 2026 08:58:53 -0600
+Subject: [PATCH 15/19] fdpgen layout: fix: free the derived graph when a
+ cluster layout fails
+
+When laying out a cluster failed, `layout` returned without freeing its
+derived graph or the list of its components, so every level of the recursion
+leaked them. Free them, and clear `DNODE` as on success.
+
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/fdpgen/layout.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/fdpgen/layout.c b/lib/fdpgen/layout.c
+index 305605f00..cfc84f29d 100644
+--- a/lib/fdpgen/layout.c
++++ b/lib/fdpgen/layout.c
+@@ -830,6 +830,9 @@ static int layout(graph_t *g, layout_info *infop, size_t *counter) {
+         sg = expandCluster(n, cg); /* attach ports to sg */
+         int r = layout(sg, infop, counter);
+         if (r != 0) {
++          freeDerivedGraph(dg, &cc);
++          LIST_FREE(&cc);
++          clearDNodes(g);
+           return r;
+         }
+         ND_width(n) = BB(sg).UR.x;
+-- 
+2.54.0 (Apple Git-157)
+

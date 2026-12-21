@@ -1,0 +1,1 @@
+graph { mode=hier; dim=4; dimen=4; a -- b; }

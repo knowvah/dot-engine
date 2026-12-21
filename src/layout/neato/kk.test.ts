@@ -148,32 +148,25 @@ describe('KK warnings (C text)', () => {
 describe('kkNeato model dispatch', () => {
   const CHAIN = 'a--b--c--d; a--c';
 
-  it('circuit warns under the graph name on a connected graph and uses shortest paths', () => {
+  it('circuit lays out a connected graph by resistance, without a warning (graphviz#2889)', () => {
     const lines = warnings();
     const out = plain(`graph g { mode=KK; model=circuit; ${CHAIN} }`);
+    expect(lines).toEqual([]);
+    expect(out).not.toBe(plain(`graph g { mode=KK; model=shortpath; ${CHAIN} }`));
+  });
+
+  it('circuit warns under the graph name on a disconnected graph and uses shortest paths by len', () => {
+    const lines = warnings();
+    const body = 'a--b[len=3]; c--d[len=2]; b--e';
+    const out = plain(`graph g { mode=KK; model=circuit; ${body} }`);
     expect(lines).toEqual(circuitWarning('g'));
-    expect(out).toBe(plain(`graph g { mode=KK; model=shortpath; ${CHAIN} }`));
+    expect(out).toBe(plain(`graph g { mode=KK; ${body} }`));
   });
 
-  it('circuit uses the edge lens for the fallback (ED_dist, not 1)', () => {
-    warnings();
-    const body = 'a--b[len=3]; b--c; c--d[len=2]; a--c';
-    expect(plain(`graph g { mode=KK; model=circuit; ${body} }`))
-      .toBe(plain(`graph g { mode=KK; ${body} }`));
-  });
-
-  it('circuit under pack warns once per component, under the component name', () => {
+  it.each(['a--b; c--d; e--f', 'a--b; c'])('circuit under pack is silent: every component of %s is connected', (body) => {
     const lines = warnings();
-    plain('graph G { mode=KK; model=circuit; pack=true; a--b; c--d; e--f }');
-    expect(lines).toEqual([
-      ...circuitWarning('_neato_cc0'), ...circuitWarning('_neato_cc1'), ...circuitWarning('_neato_cc2'),
-    ]);
-  });
-
-  it('a one-node pack component stays silent: nG < 2 never reaches circuit_model', () => {
-    const lines = warnings();
-    plain('graph G { mode=KK; model=circuit; pack=true; a--b; c }');
-    expect(lines).toEqual(circuitWarning('_neato_cc0'));
+    plain(`graph G { mode=KK; model=circuit; pack=true; ${body} }`);
+    expect(lines).toEqual([]);
   });
 
   it('circuit stays silent when nG < 2 or maxiter is negative', () => {
@@ -183,7 +176,7 @@ describe('kkNeato model dispatch', () => {
     expect(lines).toEqual([]);
   });
 
-  // Native: dot -Kneato on these sources (graphviz 16.1.0, stable over 3 runs).
+  // Native: dot -Kneato on these sources (carried graphviz 16.1.3).
   it('start=self warns after the circuit warning, as initial_positions follows the model', () => {
     const lines = warnings();
     plain('graph G { mode=KK; model=circuit; start=self; a--b; b--c; c--a; z }');
@@ -196,11 +189,10 @@ describe('kkNeato model dispatch', () => {
     expect(lines).toEqual(['Warning: node positions are ignored unless start=random', START_SELF]);
   });
 
-  it('start=self warns once across pack components, after the first model warning', () => {
+  it('start=self warns once across pack components', () => {
     const lines = warnings();
     plain('graph G { mode=KK; model=circuit; start=self; pack=true; a--b; c--d }');
-    // Native prints the first five lines, then crashes on _neato_cc1.
-    expect(lines).toEqual([...circuitWarning('_neato_cc0'), START_SELF, ...circuitWarning('_neato_cc1')]);
+    expect(lines).toEqual([START_SELF]);
   });
 
   it('a bad len warns under the component name', () => {
@@ -211,7 +203,7 @@ describe('kkNeato model dispatch', () => {
 
   it('kkNeato itself prints the circuit warning', () => {
     const lines = warnings();
-    const g = parse('graph g { a--b--c }');
+    const g = parse('graph g { a--b; c }');
     for (const n of g.nodes.values()) n.info.pos = [0, 0];
     kkNeato(g, 3, MODEL_CIRCUIT);
     expect(lines).toEqual(circuitWarning('g'));
@@ -277,7 +269,7 @@ describe('kkNeato', () => {
     expect(Math.hypot(bx!, by!)).toBeCloseTo(1, 2);
   });
 
-  it('runs the mds model (C overruns GD_dist here; the port drops those cells)', () => {
+  it('runs the mds model', () => {
     const g = root('graph g { a--b[len=2]; b--c; c--a }');
     seed(g);
     g.nodes.forEach((n, k) => { n.info.pos = [k === 'a' ? 0.1 : k === 'b' ? 0.9 : 0.4, 0.3]; });
@@ -379,15 +371,15 @@ describe('shortestPath and mdsModel', () => {
     expect(dist[0 * n + 3]).toBe(3);
   });
 
-  it('mdsModel writes both triangles by 1-based AGSEQ and drops out-of-range cells', () => {
-    const n = 2;
+  it('mdsModel writes both triangles by node id and skips self-loops', () => {
+    const n = 3;
     const dist = new Float64Array(n * n).fill(7);
     mdsModel(dist, n, [
-      { tailSeq: 1, headSeq: 1, len: 5 },
-      { tailSeq: 0, headSeq: 1, len: 3 },
-      { tailSeq: 2, headSeq: 1, len: 4 },
+      { tail: 1, head: 1, len: 5 },
+      { tail: 0, head: 1, len: 3 },
+      { tail: 2, head: 1, len: 4 },
     ]);
-    expect([...dist]).toEqual([7, 3, 3, 7]);
+    expect([...dist]).toEqual([7, 3, 7, 3, 7, 4, 7, 4, 7]);
   });
 });
 

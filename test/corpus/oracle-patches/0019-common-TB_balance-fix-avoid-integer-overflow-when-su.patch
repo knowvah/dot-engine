@@ -1,0 +1,40 @@
+From 7f30572c5db88edf53182a220b6226c2a66a2ffa Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 16 Dec 2026 11:26:28 -0600
+Subject: [PATCH 19/19] common TB_balance: fix: avoid integer overflow when
+ summing edge weights
+
+`TB_balance` adds up the weights of a node's in-edges, and of its out-edges, in
+an `int`. Two edges of weight 1073741824 overflow it.
+
+The sums are only compared with each other, so hold them in `int64_t`. A sum
+of `int` weights cannot overflow that unless a node has 2^32 edges, and every
+sum that fitted in an `int` compares as before.
+
+The sums date from the initial revision (256ef6666, pre-GitLab).
+
+Gitlab: fixes #2899
+Co-Authored-By: Claude Opus 5.5
+Reviewed-by: Matthew Fernandez <matthew.fernandez@gmail.com>
+---
+ lib/common/ns.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/common/ns.c b/lib/common/ns.c
+index 0b98315e9..59e44069d 100644
+--- a/lib/common/ns.c
++++ b/lib/common/ns.c
+@@ -923,8 +923,8 @@ static void TB_balance(network_simplex_ctx_t *ctx) {
+     node_t *const n = LIST_GET(&Tree_node, ii);
+     if (ND_node_type(n) != NORMAL)
+       continue;
+-    int inweight = 0;
+-    int outweight = 0;
++    int64_t inweight = 0;
++    int64_t outweight = 0;
+     int low = 0;
+     int high = Maxrank;
+     for (size_t i = 0; (e = ND_in(n).list[i]); i++) {
+-- 
+2.54.0 (Apple Git-157)
+

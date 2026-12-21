@@ -8,7 +8,7 @@
  * generated the golden refs) via a C probe reading ND_pos directly.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { Graph } from '../../model/graph.js';
 import { parse } from '../../parser/index.js';
 import { Grid } from './grid.js';
@@ -26,7 +26,7 @@ import {
 import { deriveGraph, type LayoutInfo } from './derive.js';
 import { findCComp } from './comp.js';
 import { fdpTLayout } from './tlayout.js';
-import { initInfo, mkClusters } from './layout.js';
+import { fdpLayout, initInfo, mkClusters } from './layout.js';
 import { fdpInitGraph, fdpLayoutEngine } from './index.js';
 import { fdpInitNodeEdge } from './init.js';
 import { gdata, dndata, getDnode, realEdges } from './fdp-model.js';
@@ -168,6 +168,27 @@ describe('deriveGraph', () => {
     expect(dg.edges.length).toBe(1);
     expect(dg.edges[0]!.info.count).toBe(2);
     expect(realEdges(dg.edges[0]!).length).toBe(2);
+  });
+});
+
+describe('fdpLayout clears DNODE when it frees the derived graph (graphviz#2891)', () => {
+  const dnodesAfter = (src: string): { rc: number; live: string[] } => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const g = parse(src);
+    fdpInitGraph(g);
+    const rc = fdpLayout(g);
+    return { rc, live: [...g.nodes.values()].filter((n) => getDnode(n) !== null).map((n) => n.name) };
+  };
+
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('after a layout with clusters', () => {
+    expect(dnodesAfter(CLUSTERED)).toEqual({ rc: 0, live: [] });
+  });
+
+  it('when a cluster layout fails on a node of two non-comparable clusters', () => {
+    expect(dnodesAfter('graph { subgraph cluster_a { x; a } subgraph cluster_b { x; b } z }'))
+      .toEqual({ rc: -1, live: [] });
   });
 });
 

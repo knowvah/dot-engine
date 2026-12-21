@@ -1,0 +1,71 @@
+From e1a1b925f63902c7228101c12bccf6ab547243fc Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Mon, 7 Dec 2026 11:24:38 -0600
+Subject: [PATCH 12/19] neatogen: fix: index the circuit and MDS models by node
+ ID
+
+In `mode=KK`, `circuit_model` and `mds_model` fill `nG` by `nG` matrices,
+indexed by `AGSEQ` of each edge's endpoints. `AGSEQ` is not a position in
+the graph being laid out: it starts at 1, so the last node indexes row and
+column `nG`, past the end of the matrix, and row and column 0 are never
+written. With `pack=true` each component is laid out as a subgraph, where
+`AGSEQ` keeps its value from the root graph and runs further out of range.
+AddressSanitizer reports a heap-buffer-overflow in both functions.
+
+Because row 0 is never written, the conductance matrix is always singular,
+so `model=circuit` printed the "disconnected" warning and fell back to the
+shortest path model even on connected graphs.
+
+`scan_graph_mode` numbers the nodes of the graph from 0 in `ND_id`, as the
+rest of neatogen uses, so index by that.
+
+The `AGSEQ` indexing dates from 7b85a69b9 (pre-GitLab), which replaced the
+earlier `AGID` indexing.
+
+Gitlab: fixes #2889
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/neatogen/circuit.c   | 4 ++--
+ lib/neatogen/neatoinit.c | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/lib/neatogen/circuit.c b/lib/neatogen/circuit.c
+index b805690b4..f9117d6f8 100644
+--- a/lib/neatogen/circuit.c
++++ b/lib/neatogen/circuit.c
+@@ -43,8 +43,8 @@ int circuit_model(graph_t * g, int nG)
+     /* set non-diagonal entries */
+     for (node_t *v = agfstnode(g); v; v = agnxtnode(g, v)) {
+ 	for (edge_t *e = agfstedge(g, v); e; e = agnxtedge(g, e, v)) {
+-	    const long i = AGSEQ(agtail(e));
+-	    const long j = AGSEQ(aghead(e));
++	    const int i = ND_id(agtail(e));
++	    const int j = ND_id(aghead(e));
+ 	    if (i == j)
+ 		continue;
+ 	    /* conductance is 1/resistance */
+diff --git a/lib/neatogen/neatoinit.c b/lib/neatogen/neatoinit.c
+index f27a5bcac..4a637b977 100644
+--- a/lib/neatogen/neatoinit.c
++++ b/lib/neatogen/neatoinit.c
+@@ -1222,14 +1222,14 @@ static void subset_model(Agraph_t * G, int nG)
+  */
+ static void mds_model(graph_t * g)
+ {
+-    long i, j;
++    int i, j;
+     node_t *v;
+     edge_t *e;
+ 
+     for (v = agfstnode(g); v; v = agnxtnode(g, v)) {
+ 	for (e = agfstout(g, v); e; e = agnxtout(g, e)) {
+-	    i = AGSEQ(agtail(e));
+-	    j = AGSEQ(aghead(e));
++	    i = ND_id(agtail(e));
++	    j = ND_id(aghead(e));
+ 	    if (i == j)
+ 		continue;
+ 	    GD_dist(g)[i][j] = GD_dist(g)[j][i] = ED_dist(e);
+-- 
+2.54.0 (Apple Git-157)
+

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T20:18:20.277Z",
+  "generatedAt": "2026-12-19T00:03:21.593Z",
   "generatedWith": "test/corpus/json-walk.ts --survey",
   "engine": "fdp",
   "oracleVersion": "dot 16.1.3",
@@ -8,9 +8,9 @@
   "counts": {
     "conformant": 923,
     "diverged": 1,
-    "accepted": 18,
+    "accepted": 19,
     "port-error": 1,
-    "oracle-error": 10,
+    "oracle-error": 9,
     "timeout": 0,
     "oracle-nondeterministic": 4
   },
@@ -5621,8 +5621,11 @@
       "id": "2239",
       "path": "2239.dot",
       "size": 48090,
-      "verdict": "oracle-error",
-      "errMsg": "Warning: Warning: no hard-coded metrics for 'sans'.  Falling back to 'Times' metrics"
+      "verdict": "accepted",
+      "diffCount": 4193,
+      "firstDiff": "[graph]/_draw_/op[2].P[3]",
+      "maxDelta": 92.49000000000001,
+      "maxDeltaPath": "edge:composition_publisher_video_src_ad3238ef_b57f_4c1c_876b_20d5403c9352_0x5641244d3480_src_0x5641244b7660->vp8enc0_0x5641244c5c60_sink_0x5641244b6d20#0/lp[0]"
     },
     {
       "id": "graphs-b106",
@@ -5658,7 +5661,7 @@
       "path": "2620.dot",
       "size": 64908,
       "verdict": "oracle-nondeterministic",
-      "nDraws": 3,
+      "nDraws": 4,
       "diffCount": 10593,
       "firstDiff": "edge:agreement_objecthasbeensigned_agreementfortreatment->crm#0/_draw_/op[1].b[ptCount]",
       "maxDelta": 4935.049999999999,

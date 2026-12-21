@@ -153,16 +153,15 @@ export function subsetModel(g: Graph, nG: number, dist: Float64Array): void {
 }
 
 /**
- * Overwrite `GD_dist` with edge lengths. C indexes the matrix with `AGSEQ`
- * (1-based), so the last node's row falls outside the n*n allocation (heap
- * overflow in C); out-of-range writes are dropped here.
+ * Overwrite `GD_dist` with edge lengths, indexed by `ND_id` (graphviz#2889, oracle
+ * patch 0012; 16.1.3 indexed by `AGSEQ`).
  * @see lib/neatogen/neatoinit.c:mds_model
  */
 export function mdsModel(
-  dist: Float64Array, n: number, edges: readonly { tailSeq: number; headSeq: number; len: number }[],
+  dist: Float64Array, n: number, edges: readonly { tail: number; head: number; len: number }[],
 ): void {
-  for (const { tailSeq: i, headSeq: j, len } of edges) {
+  for (const { tail: i, head: j, len } of edges) {
     if (i === j) continue;
-    for (const k of [i * n + j, j * n + i]) if (k < dist.length) dist[k] = len;
+    dist[i * n + j] = dist[j * n + i] = len;
   }
 }

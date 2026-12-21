@@ -35,28 +35,21 @@ export function solveCircuit(nG: number, Gm: Float64Array[], GmInv: Float64Array
 }
 
 /**
- * The conductances `circuit_model` gives `solveCircuit`. C indexes `Gm` by the
- * 1-based `AGSEQ` (`node.id + 1`). `new_array` is one contiguous block behind row
- * pointers, so `Gm[i][j]` is flat cell `i*nG+j`: j == nG lands in row i+1 column
- * 0, and a seq past nG (a pack=true component) can land anywhere in the block.
- * A cell past the block is dropped, the model `kk-paths.ts:mdsModel` uses for
- * the same overflow: i >= nG reads past C's row pointers and usually crashes
- * (exit 139), and a run that survives writes outside the block. Row 0 is never
- * written, which is why `solveCircuit` fails on every graph.
+ * The conductances `circuit_model` gives `solveCircuit`, indexed by `ND_id`: the
+ * caller numbers the nodes of `g` from 0, as `scan_graph_mode` does. 16.1.3
+ * indexed by `AGSEQ`; graphviz#2889 (oracle patch 0012) fixed it.
  * @see lib/neatogen/circuit.c:circuit_model (circuit.c:40, 43-53)
  */
 export function circuitConductances(g: Graph, nG: number, lens: ReadonlyMap<Edge, number>): Float64Array[] {
   const Gm = newArray(nG, nG, 0.0);
-  const cells = new Float64Array(Gm[0]!.buffer);
   /* set non-diagonal entries */
   for (const v of g.nodes.values()) {
     for (const e of [...v.outEdges(g), ...v.inEdges(g)]) { // agfstedge order
-      const i = e.tail.id + 1;
-      const j = e.head.id + 1;
+      const i = e.tail.info.id!;
+      const j = e.head.info.id!;
       if (i === j) continue;
       /* conductance is 1/resistance */
-      const conductance = -1.0 / lens.get(e)!; /* negate */
-      for (const k of [j * nG + i, i * nG + j]) if (k < cells.length) cells[k] = conductance;
+      Gm[i]![j] = Gm[j]![i] = -1.0 / lens.get(e)!; /* negate */
     }
   }
   return Gm;
@@ -76,10 +69,8 @@ export function circuitDistances(GmInv: readonly Float64Array[], nG: number, dis
 
 /**
  * Overwrite `GD_dist` with resistance distances; true on success, false with
- * `dist` untouched when `solveCircuit` fails. It always fails for nG >= 2 because
- * row 0 of `Gm` is never written (see {@link circuitConductances}), so native KK
- * `model=circuit` always falls back to shortest paths. kkNeato's guard keeps
- * nG = 1 out (`lu_decompose` with n = 0 is undefined behaviour in C).
+ * `dist` untouched when `solveCircuit` fails (a disconnected graph). kkNeato's
+ * guard keeps nG = 1 out (`lu_decompose` with n = 0 is undefined behaviour in C).
  *
  * `dist` and `lens` are parameters, not C's `GD_dist(g)` and `ED_dist(e)`:
  * `kk.ts` holds both per run (`KkState.dist`, `setEdgeLens`), not on the graph.

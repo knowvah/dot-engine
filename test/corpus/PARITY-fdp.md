@@ -12,10 +12,10 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 957 (generated 2026-12-16T20:06:11.020Z)
+- **Surveyed:** 957 (generated 2026-12-18T22:58:00.447Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 924 (97.6%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 2 · **accepted (A1-drift class):** 18
-- **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 8 (excluded from pass %) · **oracle-nondeterministic:** 2 (native output varies run to run; excluded from pass %, not a regression)
+- **pass:** 924 (97.5%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 2 · **accepted (A1-drift class):** 20
+- **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 6 (excluded from pass %) · **oracle-nondeterministic:** 3 (native output varies run to run; excluded from pass %, not a regression)
 
 ## Accepted deltas (2) — documented, not chased
 
@@ -37,31 +37,28 @@ exonerates it (`verdict: drift-exonerated`) is subtracted from the
 Diverged table below and counted in Summary; an id that starts passing
 outright leaves the class silently on the next report regen.
 
-- **A1-drift**: **23** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
+- **A1-drift**: **20** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
 
-## Diverged (2)
+## Diverged (1)
 
 | id | size | #diffs | firstDiff |
 |---|---:|---:|---|
 | [`1436`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1436.dot) | 2599 | 528 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 684.09 vs 637.69` |
-| [`2760`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2760.dot) | 161 | 30 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 108.09 vs 168.04` |
 
-## Errors and timeouts (9)
+## Errors and timeouts (7)
 
 | id | status | message |
 |---|---|---|
 | [`1221`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1221.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1221.dot |
 | [`1767`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1767.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1767.dot |
-| [`2239`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2239.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2239.dot |
-| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot |
 | [`2646`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2646.dot) | oracle-error | spawnSync dot ETIMEDOUT |
 | [`2721`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot |
 | [`graphs-b53`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv) | oracle-error | Command failed: dot -K fdp -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv |
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle-error | spawnSync dot ETIMEDOUT |
 | [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | port-error | splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet |
 
-**oracle errors:** 7 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
-## Oracle-nondeterministic (2)
+**oracle errors:** 6 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
+## Oracle-nondeterministic (3)
 
 Native output varies run to run on these ids, so they are not scored. `source`
 says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
@@ -70,6 +67,7 @@ says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.j
 
 | id | distinct native outputs | source |
 |---|---:|---|
+| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | 3 | probe |
 | [`graphs-b143`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b143.gv) | 2 | probe |
 | [`windows-proc3d`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/proc3d.gv) | 2 | probe |
 

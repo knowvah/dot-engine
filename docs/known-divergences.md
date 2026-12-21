@@ -118,10 +118,10 @@ input under its own engine instead of `dot`. The honest ceiling on that work is
 to **narrow** A1 to "no active divergence on the reference platform," never to
 eliminate the cross-platform caveat; the results so far (below) hold to that
 ceiling: `circo`/`twopi`/`osage` have each surfaced and root-caused a handful of
-genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 99.9/97.3/69.0%
-within 0.5pt of native over the 942-item universe (graphviz 16.1.3, measured before #336), meaning
+genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 99.8/97.5/69.0%
+within 0.5pt of native over the 957-item universe (graphviz 16.1.3), meaning
 the ported arithmetic (`fma.ts`, `arm-pow.ts`, matched PRNG) holds for most
-graphs — and every diverged id of the 942-item universe is individually
+graphs — and all but three diverged ids of the 957-item universe are individually
 attributed by injection (solver drift vs. port defect) rather than left as
 untriaged drift. See the iterative-engine characterization below.
 
@@ -268,40 +268,42 @@ field for these three and `parity-report.ts` renders them in a separate
 "Iterative engines (±0.5 characterization)" section of
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 explicitly **not** comparable to the ±0.01 deterministic pass rates elsewhere
-in this document. Current counts against graphviz 16.1.3 (942-item
+in this document. Current counts against graphviz 16.1.3 (957-item
 universe; pass % leaves out inputs the C oracle cannot render and inputs whose
 native output varies from run to run, per [Conformance](./conformance.md)):
 
 | engine | surveyed | within ±0.5pt | non-conformant | port error / timeout | oracle error | oracle nondeterministic |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
-| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
-| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
+| `neato` | 957 | 953 (99.8%) | 0 | 2 | 1 | 1 |
+| `fdp`   | 957 | 924 (97.5%) | 21 | 3 | 6 | 3 |
+| `sfdp`  | 957 | 660 (69.0%) | 294 | 2 | 0 | 1 |
 
 The nondeterministic inputs, where native output varies from run to run, are
 left out of each pass %: 3 on `fdp`, 1 each on `neato` and `sfdp`. Graphviz
 16.1.3 orders fdp's nodes by creation
 ([#362](https://github.com/knowvah/dot-engine/issues/362)), which made five of
 `fdp`'s eight at 16.1.2 deterministic. Four of them now pass, and `2475_1`
-diverges by solver drift. `fdp`'s port error is `1879` (`splines=compound`:
-cluster-avoiding edge routing is not ported,
-[#354](https://github.com/knowvah/dot-engine/issues/354)). It rejoined the
-walks when the survey re-ran at 16.1.3: since
-[#314](https://github.com/knowvah/dot-engine/issues/314), native runs from the
-corpus root, where its image is found. `neato` and `sfdp` have no port error.
-`2783`, the port error on each engine at 16.1.2
+diverges by solver drift. The two port errors on each engine are `2783` and
+`2784`
 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)),
-left every walk at 16.1.3
-([#358](https://github.com/knowvah/dot-engine/issues/358)). That change is
-ported now, and `2783` and `2784` rejoin the walks when the `dot` survey is next
-run. Four of `fdp`'s seven oracle errors are the
-[render skip](#render-skip-16-1-2) on `fdp` itself.
+which left the walks at 16.1.3 and returned once
+[#358](https://github.com/knowvah/dot-engine/issues/358) was ported. `fdp`'s
+third is `1879` (`splines=compound`: cluster-avoiding edge routing is not
+ported, [#354](https://github.com/knowvah/dot-engine/issues/354)). Four of
+`fdp`'s six oracle errors are the [render skip](#render-skip-16-1-2) on `fdp`
+itself.
+
+(Native fdp used to crash on `2239` and, in some runs, on `2620`. Patch `0011`
+([U8](#u8)) ends both crashes. `2239` now renders the same way every
+time and the port differs only by solver drift; `2620` varies from run to run.)
+
+(The universe grew from 942 to 957 with the full walks of 2026-12-16 to 12-18:
+15 ids joined the `dot` survey's conformant set, `2783` and `2784` among them.)
 
 (The universe grew from 933 to 942 at graphviz 16.1.3 without a port change.
 11 ids joined the `dot` survey's conformant set: `1367` (byte-faithful input,
 `678646ad`), the five #314 ids whose images native now finds, and five inputs
-#298 admitted. `2783` and `2784` left it; #358 is ported since, so they return
-at the next `dot` survey.)
+#298 admitted. `2783` and `2784` left it.)
 
 (The universe grew from 898 to 933 at graphviz 16.1.2 without a port change:
 53 ids that earlier port fixes had already made conformant entered the walks
@@ -322,23 +324,23 @@ is the only one.)
 chiefly neato's unported `user_pos`/`P_SET` handling, the engine-init
 consolidation, and the `setEdgeType` macro-vs-function fix.)
 
-Unlike at first sweep, every diverged row of the 942-item universe is
-individually attributed against graphviz 16.1.3: the injection harness
+Unlike at first sweep, the diverged rows of the 957-item universe are
+individually attributed against graphviz 16.1.3, except the sfdp newcomers
+`2753` and `2754` ([#257](https://github.com/knowvah/dot-engine/issues/257)) and
+`2825` ([#421](https://github.com/knowvah/dot-engine/issues/421)): the injection harness
 (`test/corpus/attribute-divergence.ts`) feeds the native oracle's
-pre-routing `ND_pos` into the port and re-compares, and every current
+pre-routing `ND_pos` into the port and re-compares, and every other
 diverged id is `drift-exonerated` (the port's routing and emission
 reproduce the oracle exactly once the solver drift is removed) except
 fdp `1436`
 ([#211](https://github.com/knowvah/dot-engine/issues/211): seven of its
-subgraphs share one name, so the harness cannot place their boxes) and sfdp
-`graphs-clustlabel`
-([#315](https://github.com/knowvah/dot-engine/issues/315)). fdp `2717` was a
+subgraphs share one name, so the harness cannot place their boxes). fdp `2717` was a
 third exception until [#303](https://github.com/knowvah/dot-engine/issues/303)
 ported 16.1.2's `mapc` (see [16.1.2 ports](#pending-16-1-2-ports)): the port
 now gives native's majority layout. At graphviz 16.1.2 native's own output for
 `2717` varied between two layouts (the majority in 13 to 18 of 20 draws, by
 format); 16.1.3 gives only the majority layout, and `2717` passes on every
-walk. The six fdp rows `2768`, `2768_1`,
+walk. The seven fdp rows `2760`, `2768`, `2768_1`,
 `2768_2`, `2769`, `2769_1` and `2769_2` read
 `drift-exonerated` but are the deterministic defect
 [#224](https://github.com/knowvah/dot-engine/issues/224); they are not accepted
@@ -379,8 +381,8 @@ measures the oracle's `pow` and is not something the library can do on every
 host. `Math.pow` in the repulsive force passes 153 of the 292 but regresses 6
 ids that pass today, so it was not applied. The table's sfdp row equals
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)'s:
-1 diverged plus 291 accepted gives the 292 at graphviz 16.1.3, and one id
-(`linux.x86-neatosplines_neato`) is listed there as oracle-nondeterministic.
+3 diverged plus 291 accepted gives the 294 at graphviz 16.1.3, and one id
+(`linux.x86-neatosplines_neato1`) is listed there as oracle-nondeterministic.
 
 The class acceptance below formalizes the exonerated set; live counts in
 the per-engine dashboards
@@ -1533,9 +1535,15 @@ since [#376](https://github.com/knowvah/dot-engine/issues/376), U3 since
 | U# | Fix | Upstream (MR/issue) | Patch | Status | Drop when |
 |---|---|---|---|---|---|
 | U1 {#u1} | `canon` in `-Tplain` and `-Tplain-ext` no longer reads freed memory when it prints a label that needs no quoting ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | merged upstream (17.0.0), carried onto 16.1.3 | at the pin move to a release that contains `e0c59b69a` |
-| U2 {#u2} | A node in both a cluster and a rank set leaves the cluster whichever of the two comes first in the input, so clusters and rank sets are no longer joined: `rank.c:collapse_sets` runs the rank sets before the clusters. Changes 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 and 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (`7bc51aef8`) | filed, carried onto 16.1.3; the port follows it since [#376](https://github.com/knowvah/dot-engine/issues/376) | at the pin move to a release that contains the merged fix |
-| U3 {#u3} | A set that is constrained to both the first and the last rank stays on the first, with a warning, instead of making a cycle (`trouble in init_rank`): `rank.c:minmax_edges`. A set is on the first rank as `min` or `source`, and on the last as `max` or `sink`. Changes 1328 and 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (`c984e7c83`) | filed, carried onto 16.1.3; the port follows it since [#377](https://github.com/knowvah/dot-engine/issues/377) | at the pin move to a release that contains the merged fix |
-| U4 {#u4} | `concentrate=true`: heads of merged edges are clipped to their own node, repeated edges to and from clusters are drawn once, and edges to different ports of a node are no longer dropped. Changes 2764, 2764_1, 2765, 2765_1 and graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (head `1aa6a9722`) | filed, carried onto 16.1.3; the port follows it since [#378](https://github.com/knowvah/dot-engine/issues/378) | at the pin move to a release that contains the merged fix |
+| U2 {#u2} | A node in both a cluster and a rank set leaves the cluster whichever of the two comes first in the input, so clusters and rank sets are no longer joined: `rank.c:collapse_sets` runs the rank sets before the clusters. Changes 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 and 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (upstream `7bc51aef8`) | merged upstream, carried onto 16.1.3; the port follows it since [#376](https://github.com/knowvah/dot-engine/issues/376) | at the pin move to a release that contains the merged fix |
+| U3 {#u3} | A set that is constrained to both the first and the last rank stays on the first, with a warning, instead of making a cycle (`trouble in init_rank`): `rank.c:minmax_edges`. A set is on the first rank as `min` or `source`, and on the last as `max` or `sink`. Changes 1328 and 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (upstream `4807dd738`) | merged upstream, carried onto 16.1.3; the port follows it since [#377](https://github.com/knowvah/dot-engine/issues/377) | at the pin move to a release that contains the merged fix |
+| U4 {#u4} | `concentrate=true`: heads of merged edges are clipped to their own node, repeated edges to and from clusters are drawn once, and edges to different ports of a node are no longer dropped. Changes 2764, 2764_1, 2765, 2765_1 and graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (upstream `864ff4d98`, `9d92fadfd`, `8ef1a9aee`) | merged upstream, carried onto 16.1.3; the port follows it since [#378](https://github.com/knowvah/dot-engine/issues/378) | at the pin move to a release that contains the merged fix |
+| U5 {#u5} | neato no longer frees a polygon twice, or leaks, when routing a single edge fails: `multispline.c:genroute`, `neatosplines.c:makeSpline` | [graphviz!5184](https://gitlab.com/graphviz/graphviz/-/merge_requests/5184) / [graphviz#2883](https://gitlab.com/graphviz/graphviz/-/issues/2883) | `0007`, `0008`, `0009` (upstream `6ff8b0fc9` without its plugin revision bump, `842a7cf1f`, `54fcdfaab`) | merged upstream, carried onto 16.1.3; memory only, nothing to port | at the pin move to a release that contains the merged fix |
+| U6 {#u6} | `mode=hier` with more dimensions than nodes no longer writes past the direction vectors: `stress.c:sparse_stress_subspace_majorization_kD` | [graphviz!5193](https://gitlab.com/graphviz/graphviz/-/merge_requests/5193) / [graphviz#2888](https://gitlab.com/graphviz/graphviz/-/issues/2888) | `0010` (upstream `7ca2a9cbe`) | merged upstream, carried onto 16.1.3; the port follows it | at the pin move to a release that contains the merged fix |
+| U7 {#u7} | `mode=KK` with `model=circuit` or `model=mds` indexes its matrices by node id, not by sequence number. `model=circuit` now gives a circuit layout on a connected graph; before, it always warned and used shortest paths: `circuit.c:circuit_model`, `neatoinit.c:mds_model` | [graphviz!5194](https://gitlab.com/graphviz/graphviz/-/merge_requests/5194) / [graphviz#2889](https://gitlab.com/graphviz/graphviz/-/issues/2889) | `0012` (upstream `4e1ec91f8`) | merged upstream, carried onto 16.1.3; the port follows it | at the pin move to a release that contains the merged fix |
+| U8 {#u8} | fdp clears the derived-node pointers when it frees the derived graph, and frees it when a cluster layout fails: `fdpgen/layout.c` | [graphviz!5198](https://gitlab.com/graphviz/graphviz/-/merge_requests/5198), [graphviz!5200](https://gitlab.com/graphviz/graphviz/-/merge_requests/5200) / [graphviz#2891](https://gitlab.com/graphviz/graphviz/-/issues/2891) | `0011`, `0013`, `0014`, `0015` (upstream `e1cdadf8f`, `5d3e7ce8d`, `a8503da7c`, `92b342996`) | merged upstream, carried onto 16.1.3; the port clears them too, with no change in output | at the pin move to a release that contains the merged fix |
+| U9 {#u9} | `gvpack` keeps its cluster clones out of the input records, and stops only on errors, not warnings | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (upstream `9f697e4cc`, `b257aea96`, `ff376b9dd`) | merged upstream, carried onto 16.1.3; `gvpack` is not ported | at the pin move to a release that contains the merged fix |
+| U10 {#u10} | `TB_balance` sums edge weights in 64 bits: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | merged upstream, carried onto 16.1.3; nothing to port: the port adds weights as doubles, which do not wrap | at the pin move to a release that contains the merged fix |
 
 **U1 history.** Until patch 0001 the freed label was an accepted oracle bug
 (class A4, "canon() use-after-free"). `canon` (`lib/common/output.c`) released
@@ -1940,24 +1948,6 @@ differs from native Graphviz. Found by the `v2-silent-gaps` mission
   `tree-doc-infosrc-plugins` and `tree-doc-dotguide-compound` (one cluster `bb`
   off by 1.6e-14) differ for that reason alone: with macOS's values injected
   they equal native (graphviz 16.1.3).
-- **Native crashes the port defines.** Native Graphviz exits 139 on neato
-  `mode=KK` with `model=mds` and an edge `len` in nearly every run (1 survivor
-  in about 1500; `mds_model` indexes `GD_dist` by a 1-based sequence number:
-  heap overflow). The port drops out-of-range cells, and its result matches
-  that survivor at 0.01. `circuit_model` indexes by the 1-based `AGSEQ`
-  (`circuit.c:46`), so row 0 of its matrix is never written and the matrix is
-  singular on every graph, connected or not: native `mode=KK` `model=circuit`
-  never produces a circuit layout. When the process survives, it prints
-  `Warning: graph <name> is disconnected. Hence, the circuit model` and falls
-  back to shortest paths; the same bug reads past the row-pointer array when
-  the last-created node has an edge, so native usually exits 139 (about 3 runs
-  in 4 on the probe graph). The port always takes the surviving path: the
-  warning, then shortest paths, connected or not. With `pack=true` native
-  crashed on every run (0 survivors in 3000+ on each of two graphs); by
-  decision the port warns per component under its own name (`_neato_cc0`,
-  `_neato_cc1`, ...), uses shortest paths and packs. There is no native output
-  for that combination; the layout equals native's `model=shortpath` for the
-  same graph.
 - **VPSC tie order follows creation order, not heap address.** Native
   `IncVPSC::splitBlocks` walks a `std::set<Block*>` ordered by heap address
   while inserting into it, and `CmpNodePos` breaks position ties by address,
@@ -1993,9 +1983,6 @@ device that draws z, and no device here does.
 
 Each item states what native does and what the port does.
 
-- **`mode=hier dim=4` on two nodes.** Native writes past `directions`
-  (`lib/neatogen/stress.c:514`) and, in some runs, aborts (exit 133 in 5 of 16 runs). The port renders.
-  Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/3 (branch `fix/stress-directions-oob`).
 - **`mode=hier dim=3` with `len=0.001`.** Native dies by signal: 3 of 8 runs at
   19 nodes (SIGBUS) and 8 of 8 at 27 nodes (SIGBUS, SIGSEGV, SIGTRAP). The
   stack is `mfm_alloc` under `stress_majorization_kD_mkernel`, which shows heap

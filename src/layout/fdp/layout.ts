@@ -416,6 +416,16 @@ function recordPositions(dg: Graph, g: Graph): void {
 }
 
 /**
+ * Do not leave the nodes of `g` pointing at the freed derived nodes. C compares
+ * `DNODE` addresses, so a stale one could match a later allocation; here it would
+ * only keep the derived graph alive.
+ * @see lib/fdpgen/layout.c:clearDNodes (graphviz#2891, oracle patches 0011, 0013-0015)
+ */
+function clearDNodes(g: Graph): void {
+  for (const n of g.nodes.values()) setDnode(n, null);
+}
+
+/**
  * Lay out g: derive, split into components, tLayout each, expand
  * clusters recursively, remove overlaps, pack, and finalize.
  * @returns 0 on success
@@ -428,11 +438,17 @@ export function layout(
   for (const n of g.nodes.values()) setDnode(n, null);
 
   const dg = deriveGraph(g, infop);
-  if (dg === null) return -1;
+  if (dg === null) {
+    clearDNodes(g);
+    return -1;
+  }
   const { comps: cc, pinned } = findCComp(dg, counter);
 
   const r = layoutComponents(g, cc, infop, counter);
-  if (r !== 0) return r;
+  if (r !== 0) {
+    clearDNodes(g);
+    return r;
+  }
 
   /* Pack connected components, then set the bb and reposition nodes */
   const pts = packComponents(cc, dg, pinned, infop);
@@ -440,6 +456,8 @@ export function layout(
 
   /* record positions from derived graph to input graph */
   recordPositions(dg, g);
+
+  clearDNodes(g);
 
   return 0;
 }

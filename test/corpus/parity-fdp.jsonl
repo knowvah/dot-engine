@@ -919,12 +919,12 @@
 {"id":"graphs-b69","size":33033,"status":"pass","oracleMs":143,"portMs":1049}
 {"id":"graphs-badvoro","size":33949,"status":"pass","oracleMs":78990,"portMs":167441}
 {"id":"graphs-viewport","size":37292,"status":"pass","oracleMs":883,"portMs":5365}
-{"id":"2239","size":48090,"status":"oracle-error","oracleMs":31,"err":"Command failed: /Users/scottseely/git/sseely/graphviz-carried-1613/build/cmd/dot/dot -K fdp -Txdot /Users/scottseely/git/graphviz-16.1.3/tests/2239.dot"}
+{"id":"2239","size":48090,"status":"diverged","oracleMs":50,"portMs":1982,"nDiffs":4589,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 3032.25 vs 3063.73"}
 {"id":"graphs-b106","size":48933,"status":"pass","oracleMs":482,"portMs":2470}
 {"id":"2343","size":59368,"status":"pass","oracleMs":10505,"portMs":41581}
 {"id":"graphs-b143","size":62055,"status":"oracle-nondeterministic","oracleMs":2071,"portMs":5096,"nDiffs":102,"firstDiff":"edge:Node3038->Node3036#0 _ldraw_ edge:Node3038->Node3036#0/_ldraw_/op[2].text[1]: 505.51 vs 529.51","nDraws":2}
 {"id":"graphs-b29","size":62931,"status":"pass","oracleMs":496,"portMs":3121}
-{"id":"2620","size":64908,"status":"oracle-error","oracleMs":118,"err":"Command failed: /Users/scottseely/git/sseely/graphviz-carried-1613/build/cmd/dot/dot -K fdp -Txdot /Users/scottseely/git/graphviz-16.1.3/tests/2620.dot"}
+{"id":"2620","size":64908,"status":"oracle-nondeterministic","oracleMs":894,"portMs":6202,"nDiffs":10593,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[0]: 0 vs -25.43","nDraws":3}
 {"id":"linux.i386-b106","size":92005,"status":"pass","oracleMs":34,"portMs":1369}
 {"id":"share-b106","size":92301,"status":"pass","oracleMs":67,"portMs":1111}
 {"id":"windows-b106","size":95634,"status":"pass","oracleMs":30,"portMs":1052}

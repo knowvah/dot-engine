@@ -1,0 +1,42 @@
+From 0bd1f7e81d0123191950248a432814fcbd311686 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 9 Dec 2026 08:58:53 -0600
+Subject: [PATCH 14/19] fdpgen deriveGraph: fix: free the derived graph on
+ error
+
+When a node is in two non-comparable clusters, `deriveGraph` returned NULL
+without freeing the derived graph it had started, its `GD_alg`, or the
+derived nodes created so far. No edges or ports exist yet at that point, so
+`freeDerivedGraph` with no components frees all of it.
+
+The nodes of `g` were left pointing at the derived nodes, so `layout` clears
+`DNODE` once they are freed, as it does on success.
+
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/fdpgen/layout.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/lib/fdpgen/layout.c b/lib/fdpgen/layout.c
+index afabafafd..305605f00 100644
+--- a/lib/fdpgen/layout.c
++++ b/lib/fdpgen/layout.c
+@@ -418,6 +418,7 @@ static graph_t *deriveGraph(graph_t *g, layout_info *infop) {
+         agerrorf("node \"%s\" is contained in two non-comparable clusters "
+                  "\"%s\" and \"%s\"\n",
+                  agnameof(n), agnameof(g), agnameof(PARENT(n)));
++        freeDerivedGraph(dg, &(graphs_t){0});
+         return NULL;
+       }
+       PARENT(n) = g;
+@@ -812,6 +813,7 @@ static int layout(graph_t *g, layout_info *infop, size_t *counter) {
+ 
+   dg = deriveGraph(g, infop);
+   if (dg == NULL) {
++    clearDNodes(g);
+     return -1;
+   }
+   bool pinned;
+-- 
+2.54.0 (Apple Git-157)
+

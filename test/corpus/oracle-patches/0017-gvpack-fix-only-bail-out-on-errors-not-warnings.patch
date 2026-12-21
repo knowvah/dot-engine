@@ -1,0 +1,86 @@
+From b9935e93470084249ef82b1547687e99c8c190ba Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 9 Dec 2026 09:52:18 -0600
+Subject: [PATCH 17/19] gvpack: fix: only bail out on errors, not warnings
+
+2b4091dfe made gvpack install an error callback that set `errored`, and
+71827ec85 exits when it is set. libcgraph passes warnings through the same
+callback, so any warning, e.g. for an unsupported `charset` or a font without
+hard-coded metrics, made gvpack exit 1 without writing output. Check
+`agerrors()`, which only counts errors, and drop the callback, which
+duplicated the default one.
+
+Gitlab: fixes #2892
+Co-Authored-By: Claude Opus 5.5
+---
+ cmd/tools/gvpack.cpp | 33 +--------------------------------
+ 1 file changed, 1 insertion(+), 32 deletions(-)
+
+diff --git a/cmd/tools/gvpack.cpp b/cmd/tools/gvpack.cpp
+index 4afdac450..10750f56b 100644
+--- a/cmd/tools/gvpack.cpp
++++ b/cmd/tools/gvpack.cpp
+@@ -40,7 +40,6 @@
+ #include <string>
+ #include <util/alloc.h>
+ #include <util/exit.h>
+-#include <util/gv_ctype.h>
+ #include <utility>
+ #include <vector>
+ 
+@@ -74,34 +73,6 @@ static FILE *outfp;                /* output; stdout by default */
+ static std::vector<attr_t> G_args; // Storage for -G arguments
+ static bool doPack;                /* Do packing if true */
+ static char *gname = const_cast<char *>("root");
+-static bool errored; ///< have we seen an error from libcgraph?
+-
+-/// print an error message and note that we saw it
+-///
+-/// This function replicates ../../lib/cgraph/agerror.c:default_usererrf but
+-/// also sets our flag to observe it has been called.
+-static int handle_error(char *message) {
+-
+-  errored = true;
+-
+-  // `fputs`, escaping characters that may interfere with a terminal
+-  for (const char *p = message; *p != '\0'; ++p) {
+-
+-    if (gv_iscntrl(*p) && !gv_isspace(*p)) {
+-      const int rc = fprintf(stderr, "\\%03o", (unsigned)*p);
+-      if (rc < 0) {
+-        return rc;
+-      }
+-      continue;
+-    }
+-
+-    const int rc = putc(*p, stderr);
+-    if (rc < 0) {
+-      return rc;
+-    }
+-  }
+-  return 0;
+-}
+ 
+ #define NEWNODE(n) ((node_t *)ND_alg(n))
+ 
+@@ -272,7 +243,7 @@ static void init_graph(Agraph_t *g, bool fill, GVC_t *gvc) {
+   aginit(g, AGNODE, "Agnodeinfo_t", sizeof(Agnodeinfo_t), true);
+   aginit(g, AGEDGE, "Agedgeinfo_t", sizeof(Agedgeinfo_t), true);
+   GD_gvc(g) = gvc;
+-  if (errored)
++  if (agerrors() != 0) // stop if an error, not just a warning, was reported
+     graphviz_exit(1);
+   graph_init(g, false);
+   d = late_int(g, agfindgraphattr(g, const_cast<char *>("dim")), 2, 2);
+@@ -697,8 +668,6 @@ int main(int argc, char *argv[]) {
+ 
+   init(argc, argv, &pinfo);
+ 
+-  (void)agseterrf(handle_error);
+-
+   doPack = (pinfo.mode != l_undef);
+ 
+   lt_preloaded_symbols[0].address = &gvplugin_neato_layout_LTX_library;
+-- 
+2.54.0 (Apple Git-157)
+

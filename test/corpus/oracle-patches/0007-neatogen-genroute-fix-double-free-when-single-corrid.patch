@@ -1,0 +1,50 @@
+From 3dc303daa6a4c40964447ee9ce42ae2399905da6 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 3 Dec 2026 16:11:50 -0600
+Subject: [PATCH 07/19] neatogen genroute: fix double free when single-corridor
+ routing fails
+
+In the `mult == 1 || Concentrate` branch, `poly` was set to `trip->poly`, a
+polygon owned by the caller. When `Proutespline` failed, the `goto finish` path
+freed `poly.ps` and the caller, `makeMultiSpline`, then freed it again through
+`freeTripoly`. Use a separate local for the borrowed polygon so `finish:` only
+frees what this function allocated.
+
+Gitlab: fixes #2883
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/neatogen/multispline.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/lib/neatogen/multispline.c b/lib/neatogen/multispline.c
+index 91f1c06d7..4708c1d1e 100644
+--- a/lib/neatogen/multispline.c
++++ b/lib/neatogen/multispline.c
+@@ -711,15 +711,17 @@ static int genroute(tripoly_t *trip, int t, edge_t *e, int doPolyline) {
+     }
+ 
+     if (mult == 1 || Concentrate) {
+-	poly = trip->poly;
+-	Pedge_t *medges = gv_calloc(poly.pn, sizeof(Pedge_t));
+-	for (size_t j = 0; j < poly.pn; j++) {
+-	    medges[j].a = poly.ps[j];
+-	    medges[j].b = poly.ps[(j + 1) % poly.pn];
++	// `trip` owns this polygon, so use a separate copy rather than `poly`, which
++	// is freed on exit
++	const Ppoly_t corridor = trip->poly;
++	Pedge_t *medges = gv_calloc(corridor.pn, sizeof(Pedge_t));
++	for (size_t j = 0; j < corridor.pn; j++) {
++	    medges[j].a = corridor.ps[j];
++	    medges[j].b = corridor.ps[(j + 1) % corridor.pn];
+ 	}
+ 	assert(t >= 0);
+-	tweakPath(poly, (size_t)t, pl);
+-	if (Proutespline(medges, poly.pn, pl, (Pvector_t[2]){0}, &spl) < 0) {
++	tweakPath(corridor, (size_t)t, pl);
++	if (Proutespline(medges, corridor.pn, pl, (Pvector_t[2]){0}, &spl) < 0) {
+ 	    agwarningf("Could not create control points for multiple spline for edge (%s,%s)\n", agnameof(agtail(e)), agnameof(aghead(e)));
+ 	    rv = 1;
+ 	    goto finish;
+-- 
+2.54.0 (Apple Git-157)
+

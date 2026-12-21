@@ -12,23 +12,10 @@
 //   `*-disc-circuit` is split into connected components and never warns.
 //   `*-pin-disc-circuit` keeps pinned nodes in one component (pccomps), which
 //   is what reaches stress.c's disconnected warning.
-// - KK `circuit_model` indexes by the 1-based AGSEQ (circuit.c:46), so row 0 of
-//   Gm is never written and lu_decompose reports a zero row on every graph,
-//   connected or not: native KK circuit always warns and falls back to shortest
-//   paths. When the last-created node has an edge C also reads past the row
-//   pointers and usually exits 139 (regen.sh keeps the first run that survives).
-//   `kk-iso-*` end in an isolated node, so nothing overflows and native is
-//   deterministic.
-// - KK mds has the same overflow on GD_dist (neatoinit.c:1231). `kk-len-mds`
-//   survived about 1 run in 1500; the port drops the out-of-range cells and
-//   matches that run at 0.01.
-// - A case with a `.native-crash` marker never survived (0 of 3000 runs for both
-//   pack cases): there is no native output, so the port defines the result
-//   (docs/known-divergences.md). Its stderr fixture holds what native printed
-//   before crashing. The port runs C's mechanism per component: each
-//   `circuit_model` fails, warns under the component's name, and falls back to
-//   shortest paths, so the layout is native's for the `model=shortpath` twin
-//   (`kk-disc-shortpath-pack`, `kk-disc4-shortpath-pack`), which does not crash.
+// - KK `circuit_model` and `mds_model` index by ND_id since graphviz#2889 (oracle
+//   patch 0012), so a connected graph gets a real circuit layout and only a
+//   disconnected one (`kk-disc-circuit`) warns and falls back to shortest paths.
+//   The KK circuit and mds cases are captures of the carried 16.1.3 build.
 // - KK calls pow(sq, 1.5) per move, and Math.pow is the platform's libm (V8's
 //   --use-std-math-pow). On a graph as large as `kk-large`, a last-bit difference
 //   moves the `max < Epsilon2` stop by whole moves, so the layout depends on the
@@ -61,13 +48,11 @@ const HIER = [
   'hier-long-mds', 'hier-mds-nolen', 'hier-pin-disc-circuit', 'hier-shortpath', 'hier-subset',
 ] as const;
 const KK = [
-  'kk-circuit', 'kk-default', 'kk-disc-circuit', 'kk-disc-shortpath-pack', 'kk-disc4-shortpath-pack',
+  'kk-circuit', 'kk-default', 'kk-disc-circuit', 'kk-disc-circuit-pack', 'kk-disc-shortpath-pack',
+  'kk-disc4-circuit-pack', 'kk-disc4-shortpath-pack',
   'kk-iso-circuit', 'kk-iso-len-circuit', 'kk-iso-len-mds', 'kk-iso-long-mds', 'kk-len-circuit',
   'kk-len-mds', 'kk-len-subset', 'kk-mds-nolen', 'kk-shortpath', 'kk-subset',
 ] as const;
-
-/** Native exits 139 on every run: no output to compare with. */
-const KK_NATIVE_CRASH = ['kk-disc-circuit-pack', 'kk-disc4-circuit-pack'] as const;
 
 const read = (name: string): string => readFileSync(new URL(name, FIXTURES), 'utf8');
 
@@ -116,21 +101,5 @@ describe('KK solver against the oracle libm', () => {
     } finally {
       Math.pow = realPow;
     }
-  }, 60_000);
-});
-
-describe('KK pack cases native cannot finish', () => {
-  it.each(KK_NATIVE_CRASH)('%s has no native output', (id) => {
-    expect(read(`${id}.native-crash`)).toMatch(/^exit 139 on all \d+ runs\n$/);
-    expect(read(`${id}.xdot`)).toBe('');
-  });
-
-  it.each(KK_NATIVE_CRASH)('%s warns per component and lays out as its shortpath twin', (id) => {
-    const r = neatoXdot(id);
-    const cc0 = read('kk-disc4-circuit-pack.xdot.stderr');
-    expect(r.stderr).toBe(cc0 + cc0.replace('_neato_cc0', '_neato_cc1'));
-    expect(r.stderr.startsWith(read(`${id}.xdot.stderr`))).toBe(true);
-    const twin = id.replace('-circuit-', '-shortpath-');
-    expect(compareXdot(r.xdot, read(`${twin}.xdot`), POSITION_TOLERANCE).diffs).toEqual([]);
   }, 60_000);
 });
