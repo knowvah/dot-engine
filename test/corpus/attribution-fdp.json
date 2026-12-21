@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T09:55:29.319Z",
-  "oracleSha1": "c8fe558f62cec55390f60e7c92cff3370dc3bdc2",
+  "generatedAt": "2026-12-19T00:03:07.942Z",
+  "oracleSha1": "747aaf0e9ed207d774b97eb09a4a6c5cc90dafcb",
   "tolerance": 0.5,
   "results": [
     {
@@ -29,6 +29,17 @@
       "id": "2768",
       "verdict": "drift-exonerated",
       "baseDiffs": 42,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "graph/_draw_/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
+      "id": "2760",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 30,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -70,28 +81,6 @@
       }
     },
     {
-      "id": "tree-doc-dotguide-clust2",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 1168,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
-      "id": "2183",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 1087,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
       "id": "1436",
       "verdict": "not-cleared",
       "baseDiffs": 528,
@@ -103,20 +92,9 @@
       }
     },
     {
-      "id": "56",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 640,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
       "id": "graphs-ldbxtried",
       "verdict": "drift-exonerated",
-      "baseDiffs": 2163,
+      "baseDiffs": 2158,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -127,18 +105,7 @@
     {
       "id": "tree-graphs-directed-ldbxtried",
       "verdict": "drift-exonerated",
-      "baseDiffs": 2163,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
-      "id": "tree-graphs-directed-crazy",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 1908,
+      "baseDiffs": 2158,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -149,7 +116,7 @@
     {
       "id": "graphs-b15",
       "verdict": "drift-exonerated",
-      "baseDiffs": 5664,
+      "baseDiffs": 5691,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -160,7 +127,7 @@
     {
       "id": "tree-doc-infosrc-plugins",
       "verdict": "drift-exonerated",
-      "baseDiffs": 5075,
+      "baseDiffs": 5069,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -171,7 +138,7 @@
     {
       "id": "share-ldbxtried",
       "verdict": "drift-exonerated",
-      "baseDiffs": 2070,
+      "baseDiffs": 2063,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -182,10 +149,10 @@
     {
       "id": "graphs-mode",
       "verdict": "drift-exonerated",
-      "baseDiffs": 7454,
+      "baseDiffs": 2,
       "injectedDiffs": 0,
       "bucket": {
-        "shape": "graph/_draw_/unknown",
+        "shape": "edge/_draw_/unknown",
         "kind": "position",
         "signature": "none"
       }
@@ -193,7 +160,7 @@
     {
       "id": "graphs-b51",
       "verdict": "drift-exonerated",
-      "baseDiffs": 3643,
+      "baseDiffs": 3632,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -202,9 +169,9 @@
       }
     },
     {
-      "id": "graphs-viewport",
+      "id": "2239",
       "verdict": "drift-exonerated",
-      "baseDiffs": 7529,
+      "baseDiffs": 4589,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -248,7 +215,7 @@
     {
       "id": "2621",
       "verdict": "drift-exonerated",
-      "baseDiffs": 80517,
+      "baseDiffs": 80538,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",

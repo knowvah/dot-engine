@@ -298,21 +298,19 @@ function solveModel(g: Graph, st: KkState): void {
   }
 }
 
-/** `mds_model` inputs: out-edges with their 1-based `AGSEQ` ends and length. */
+/** `mds_model` inputs: out-edges with the `ND_id` of their ends and length. */
 function mdsEdges(
   g: Graph, nodes: readonly Node[], lens: Map<Edge, number>,
-): { tailSeq: number; headSeq: number; len: number }[] {
+): { tail: number; head: number; len: number }[] {
   const out = buildOutEdgeIndex(g);
   return nodes.flatMap((v) => (out.get(v) ?? []).map((e) => (
-    { tailSeq: e.tail.id + 1, headSeq: e.head.id + 1, len: lens.get(e)! }
+    { tail: e.tail.info.id!, head: e.head.info.id!, len: lens.get(e)! }
   )));
 }
 
 /**
- * The distance-model dispatch at the head of `kkNeato`. The warning comes from
- * `circuit_model`'s failure, which on the 1-based `AGSEQ` is every graph (see
- * `circuit.ts`), so a connected graph prints "is disconnected" too; and under
- * `pack` it prints once per component, under the component's own name.
+ * The distance-model dispatch at the head of `kkNeato`. `circuit_model` fails,
+ * and warns, only on a disconnected graph.
  * @see lib/neatogen/neatoinit.c:kkNeato (neatoinit.c:1243-1261)
  */
 function kkModel(g: Graph, nG: number, model: number, run: ReturnType<typeof scanGraphMode>): void {

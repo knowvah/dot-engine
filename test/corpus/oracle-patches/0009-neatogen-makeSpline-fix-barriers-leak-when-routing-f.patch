@@ -1,0 +1,47 @@
+From a2090990d9664ef6f9737b9dda8d0d5459b4c96b Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 3 Dec 2026 16:13:40 -0600
+Subject: [PATCH 09/19] neatogen makeSpline: fix 'barriers' leak when routing
+ fails
+
+cbb0ff956 added an early return for `Proutespline` failure, but `barriers` was
+only freed on the success path. Free it before checking the result. The routed
+spline lives in `Proutespline`'s own static storage, not in `barriers`, so this
+is safe on success too.
+
+This path is reachable after `genroute` fails, because neato then falls back to
+`makeSpline`.
+
+Gitlab: #2883
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/neatogen/neatosplines.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/neatogen/neatosplines.c b/lib/neatogen/neatosplines.c
+index da72c7d8f..2b3c20b1f 100644
+--- a/lib/neatogen/neatosplines.c
++++ b/lib/neatogen/neatosplines.c
+@@ -557,7 +557,10 @@ void makeSpline(edge_t *e, Ppoly_t **obs, int npoly, bool chkPts) {
+ 
+     size_t n_barriers;
+     make_barriers(obs, npoly, pp, qp, &barriers, &n_barriers);
+-    if (Proutespline(barriers, n_barriers, line, (Pvector_t[2]){0}, &spline) < 0) {
++    const bool failed_routing =
++      Proutespline(barriers, n_barriers, line, (Pvector_t[2]){0}, &spline) < 0;
++    free(barriers);
++    if (failed_routing) {
+ 	agerrorf("makeSpline: failed to make spline edge (%s,%s)\n", agnameof(agtail(e)), agnameof(aghead(e)));
+ 	return;
+     }
+@@ -566,7 +569,6 @@ void makeSpline(edge_t *e, Ppoly_t **obs, int npoly, bool chkPts) {
+     if (Verbose > 1)
+ 	fprintf(stderr, "spline %s %s\n", agnameof(agtail(e)), agnameof(aghead(e)));
+     clip_and_install(e, aghead(e), spline.ps, spline.pn, &sinfo);
+-    free(barriers);
+     addEdgeLabels(e);
+ }
+ 
+-- 
+2.54.0 (Apple Git-157)
+

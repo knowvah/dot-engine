@@ -98,9 +98,8 @@ describe('sparse_stress_subspace_majorization_kD', () => {
     expect(coords.every((c) => c.some((v) => v !== 0))).toBe(true);
   });
 
-  it('with fewer nodes than dimensions lets an out-of-range direction drop', () => {
-    // C writes one double past its block here and native aborts in 5 of 8 runs
-    // (`mode=hier dim=4` on two nodes): there is no native output to match.
+  it('with fewer nodes than dimensions leaves the directions past the subspace at 0', () => {
+    // graphviz#2888: there are only `subspace_dim` (here 2) principal axes to point to
     csrand(1);
     const coords = zeros(3, 2);
     expect(sparseStressSubspaceMajorizationKD(path(2), 2, coords, { ...OPTS, dim: 3, nIterations: 0 })).toBe(0);

@@ -915,12 +915,12 @@
 {"id":"graphs-b69","path":"graphs/b69.gv","size":33033,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"1718","path":"1718.dot","size":22038,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-viewport","path":"graphs/viewport.gv","size":37292,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2239","path":"2239.dot","size":48090,"verdict":"oracle-error","cmapx":{"verdict":"oracle-error","errMsg":"Warning: Warning: no hard-coded metrics for 'sans'.  Falling back to 'Times' metrics"},"imap":{"verdict":"oracle-error","errMsg":"Warning: Warning: no hard-coded metrics for 'sans'.  Falling back to 'Times' metrics"},"hasHref":false}
+{"id":"2239","path":"2239.dot","size":48090,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-b106","path":"graphs/b106.gv","size":48933,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":true}
 {"id":"tree-contrib-dirgraph-bsdarch","path":"../contrib/dirgraph/bsdarch.dot","size":30782,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-b143","path":"graphs/b143.gv","size":62055,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":true}
 {"id":"graphs-b29","path":"graphs/b29.gv","size":62931,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":true}
-{"id":"2620","path":"2620.dot","size":64908,"verdict":"oracle-error","cmapx":{"verdict":"oracle-error","errMsg":"Warning: Warning: no hard-coded metrics for 'Times-Bold'.  Falling back to 'Times' metrics"},"imap":{"verdict":"oracle-error","errMsg":"Warning: Warning: no hard-coded metrics for 'Times-Bold'.  Falling back to 'Times' metrics"},"hasHref":false}
+{"id":"2620","path":"2620.dot","size":64908,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"linux.i386-b106","path":"linux.i386/b106.gv","size":92005,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":true}
 {"id":"share-b106","path":"share/b106.gv","size":92301,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":true}
 {"id":"windows-b106","path":"windows/b106.gv","size":95634,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":true}

@@ -1,0 +1,45 @@
+From d35ecd64dc526e030ab00bd4b73e292e0df3406d Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Mon, 7 Dec 2026 10:50:09 -0600
+Subject: [PATCH 10/19] neatogen stress: fix: bound the initial directions by
+ the subspace size
+
+The layout is the product of the subspace and `directions`, a `dim` by
+`subspace_dim` matrix, and `subspace_dim` is `MIN(stress_pca_dim, n)`. For
+`dim != 2` the smart initialization set `directions[k][k]` for every
+`k < dim`. When the stress majorization lays out more dimensions than the
+graph has nodes, `k` reaches `subspace_dim` and the write falls outside its
+row, and for the highest values of `k` outside the allocation.
+AddressSanitizer reports this as a heap-buffer-overflow.
+
+Two ways in: `start=self` lays out `dim` dimensions this way, so `dim=3` on
+two nodes overflows; `mode=hier` lays out `dim - 1`, so `dim=4` on two nodes
+does. In the latter case the allocation is 6 doubles and the write is to
+index 6.
+
+The loop has been this way since the initial revision (256ef6666,
+pre-GitLab).
+
+Gitlab: fixes #2888
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/neatogen/stress.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/neatogen/stress.c b/lib/neatogen/stress.c
+index d4a9d81a5..b2aa5e78a 100644
+--- a/lib/neatogen/stress.c
++++ b/lib/neatogen/stress.c
+@@ -509,7 +509,8 @@ static int sparse_stress_subspace_majorization_kD(vtx_data * graph,	/* Input gra
+ 	if (dim != 2) {
+ 	    /* use the first vectors in the eigenspace */
+ 	    /* each direction points to its "principal axes" */
+-	    for (k = 0; k < dim; k++) {
++	    /* there are only `subspace_dim` axes to point to */
++	    for (k = 0; k < dim && k < subspace_dim; k++) {
+ 		directions[k][k] = 1;
+ 	    }
+ 	} else {
+-- 
+2.54.0 (Apple Git-157)
+

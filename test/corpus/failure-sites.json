@@ -5633,29 +5633,6 @@
       "note": "test: src/layout/neato/sgd.test.ts"
     },
     {
-      "id": "lib/neatogen/stress.c#sparse_stress_subspace_majorization_kD#native-crash#1",
-      "c": {
-        "file": "lib/neatogen/stress.c",
-        "function": "sparse_stress_subspace_majorization_kD",
-        "kind": "native-crash",
-        "line": 514,
-        "message": null
-      },
-      "port": {
-        "file": "src/layout/neato/stress-subspace.ts",
-        "symbol": "initialDirections",
-        "behaviour": "renders"
-      },
-      "class": "graceful",
-      "status": "none",
-      "links": {
-        "divergence": "docs/known-divergences.md#native-crashes-and-heap-address-variation-part-10",
-        "forkIssue": "https://gitlab.com/sseely/graphviz/-/work_items/3",
-        "forkBranch": "https://gitlab.com/sseely/graphviz/-/tree/fix/stress-directions-oob"
-      },
-      "note": "mode=hier dim=4 on two nodes: native writes past directions (stress.c:514) and aborts in 5 of 16 runs (exit 133). Port renders. Site proven (part 10, item 1)."
-    },
-    {
       "id": "lib/neatogen/stress.c#stress_majorization_kD_mkernel#agerr-prev#1",
       "c": {
         "file": "lib/neatogen/stress.c",

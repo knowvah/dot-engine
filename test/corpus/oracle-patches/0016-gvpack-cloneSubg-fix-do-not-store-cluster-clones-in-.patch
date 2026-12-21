@@ -1,0 +1,136 @@
+From d42fc7826379ab93d649e046b46c709eea0eaec3 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 9 Dec 2026 09:45:03 -0600
+Subject: [PATCH 16/19] gvpack cloneSubg: fix: do not store cluster clones in
+ input records
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+`cloneSubg` remembered each cluster's clone with `GD_alg(subg) = nsubg`, but
+an input subgraph only has an `Agraphinfo_t` record if `init_nop` bound one,
+which it does for clusters with a valid `bb` and only when packing. With
+`-u`, or a cluster without `bb`, `AGDATA(subg)` is whichever attribute record
+was last looked up, an `Agdatadict_t` or `Agattr_t` of 32–48 bytes, and the
+store to `alg` at offset 160 overwrites a neighbouring heap object. Which
+object that is depends on the allocator: a node's record pointer on macOS, a
+cdt dictionary on Linux, an attribute symbol under ASan (hence no report), or
+a string, which garbles `bb` values in the output while exiting 0.
+
+Keep the mapping in a `std::map` instead, so cloning no longer writes to the
+input graph's records.
+
+Gitlab: fixes #2239
+Co-Authored-By: Claude Opus 5.5
+---
+ cmd/tools/gvpack.cpp | 38 +++++++++++++++++++++++---------------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
+
+diff --git a/cmd/tools/gvpack.cpp b/cmd/tools/gvpack.cpp
+index bf24e2e6c..4afdac450 100644
+--- a/cmd/tools/gvpack.cpp
++++ b/cmd/tools/gvpack.cpp
+@@ -448,6 +448,16 @@ static void cloneGraphAttr(Agraph_t *g, Agraph_t *ng) {
+ /// names that have already been used during generation
+ using used_t = std::multiset<std::string>;
+ 
++/// input cluster → its clone in the output graph
++///
++/// `cloneSubg` records every subgraph it clones that `is_a_cluster`. A
++/// `GD_clust` array only holds such subgraphs from below its own graph, not
++/// always direct children (see `dfs` in lib/neatogen/neatoinit.c), and all of
++/// them are cloned before any lookup, so lookups do not miss. If one ever did,
++/// the uncaught `std::out_of_range` from `.at()` would abort gvpack rather than
++/// dereference a bad pointer.
++using clusters_t = std::map<Agraph_t *, Agraph_t *>;
++
+ /* Create a name for an object in the new graph using the
+  * dictionary names and the old name. If the old name has not
+  * been used, use it and add it to names. If it has been used,
+@@ -465,14 +475,12 @@ static std::string xName(used_t &names, char *oldname) {
+ 
+ #define MARK(e) (ED_alg(e) = e)
+ #define MARKED(e) (ED_alg(e))
+-#define SETCLUST(g, h) (GD_alg(g) = h)
+-#define GETCLUST(g) ((Agraph_t *)GD_alg(g))
+ 
+ /* Create a copy of g in ng, copying attributes, inserting nodes
+  * and adding edges.
+  */
+-static void cloneSubg(Agraph_t *g, Agraph_t *ng, Agsym_t *G_bb,
+-                      used_t &gnames) {
++static void cloneSubg(Agraph_t *g, Agraph_t *ng, Agsym_t *G_bb, used_t &gnames,
++                      clusters_t &clusters) {
+   node_t *n;
+   node_t *nn;
+   edge_t *e;
+@@ -490,12 +498,10 @@ static void cloneSubg(Agraph_t *g, Agraph_t *ng, Agsym_t *G_bb,
+   for (subg = agfstsubg(g); subg; subg = agnxtsubg(subg)) {
+     nsubg = agsubg(ng, xName(gnames, agnameof(subg)).data(), 1);
+     agbindrec(nsubg, "Agraphinfo_t", sizeof(Agraphinfo_t), true);
+-    cloneSubg(subg, nsubg, G_bb, gnames);
+-    /* if subgraphs are clusters, point to the new
+-     * one so we can find it later.
+-     */
++    cloneSubg(subg, nsubg, G_bb, gnames, clusters);
++    // if subgraphs are clusters, remember the new one so we can find it later
+     if (is_a_cluster(subg))
+-      SETCLUST(subg, nsubg);
++      clusters[subg] = nsubg;
+   }
+ 
+   /* add remaining nodes */
+@@ -525,7 +531,8 @@ static void cloneSubg(Agraph_t *g, Agraph_t *ng, Agsym_t *G_bb,
+  * clusters, recursively create the subtree of clusters
+  * under ng using the subtree of clusters under g.
+  */
+-static void cloneClusterTree(Agraph_t *g, Agraph_t *ng) {
++static void cloneClusterTree(Agraph_t *g, Agraph_t *ng,
++                             const clusters_t &clusters) {
+   int i;
+ 
+   cloneCluster(g, ng);
+@@ -535,9 +542,9 @@ static void cloneClusterTree(Agraph_t *g, Agraph_t *ng) {
+     void *const p = gv_calloc(1 + GD_n_cluster(g), sizeof(Agraph_t *));
+     GD_clust(ng) = new (p) Agraph_t *[1 + GD_n_cluster(g)]{};
+     for (i = 1; i <= GD_n_cluster(g); i++) {
+-      Agraph_t *c = GETCLUST(GD_clust(g)[i]);
++      Agraph_t *c = clusters.at(GD_clust(g)[i]);
+       GD_clust(ng)[i] = c;
+-      cloneClusterTree(GD_clust(g)[i], c);
++      cloneClusterTree(GD_clust(g)[i], c, clusters);
+     }
+   }
+ }
+@@ -575,6 +582,7 @@ static Agraph_t *cloneGraph(std::vector<Agraph_t *> &gs, GVC_t *gvc,
+ 
+   used_t gnames; // dict of used subgraph names
+   used_t nnames; // dict of used node names
++  clusters_t clusters;
+   for (size_t i = 0; i < gs.size(); i++) {
+     Agraph_t *g = gs[i];
+     if (verbose)
+@@ -599,7 +607,7 @@ static Agraph_t *cloneGraph(std::vector<Agraph_t *> &gs, GVC_t *gvc,
+     /* wrap the clone of g in a subgraph of root */
+     subg = agsubg(root, xName(gnames, agnameof(g)).data(), 1);
+     agbindrec(subg, "Agraphinfo_t", sizeof(Agraphinfo_t), true);
+-    cloneSubg(g, subg, G_bb, gnames);
++    cloneSubg(g, subg, G_bb, gnames, clusters);
+   }
+ 
+   /* set up cluster tree */
+@@ -611,9 +619,9 @@ static Agraph_t *cloneGraph(std::vector<Agraph_t *> &gs, GVC_t *gvc,
+     idx = 1;
+     for (Agraph_t *g : gs) {
+       for (j = 1; j <= GD_n_cluster(g); j++) {
+-        Agraph_t *c = GETCLUST(GD_clust(g)[j]);
++        Agraph_t *c = clusters.at(GD_clust(g)[j]);
+         GD_clust(root)[idx++] = c;
+-        cloneClusterTree(GD_clust(g)[j], c);
++        cloneClusterTree(GD_clust(g)[j], c, clusters);
+       }
+     }
+   }
+-- 
+2.54.0 (Apple Git-157)
+

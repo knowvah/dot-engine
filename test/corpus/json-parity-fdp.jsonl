@@ -915,11 +915,11 @@
 {"id":"graphs-b69","path":"graphs/b69.gv","size":33033,"verdict":"conformant"}
 {"id":"1718","path":"1718.dot","size":22038,"verdict":"conformant"}
 {"id":"graphs-viewport","path":"graphs/viewport.gv","size":37292,"verdict":"conformant"}
-{"id":"2239","path":"2239.dot","size":48090,"verdict":"oracle-error","errMsg":"Warning: Warning: no hard-coded metrics for 'sans'.  Falling back to 'Times' metrics"}
+{"id":"2239","path":"2239.dot","size":48090,"verdict":"accepted","diffCount":4193,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":92.49000000000001,"maxDeltaPath":"edge:composition_publisher_video_src_ad3238ef_b57f_4c1c_876b_20d5403c9352_0x5641244d3480_src_0x5641244b7660->vp8enc0_0x5641244c5c60_sink_0x5641244b6d20#0/lp[0]"}
 {"id":"graphs-b106","path":"graphs/b106.gv","size":48933,"verdict":"conformant"}
 {"id":"tree-contrib-dirgraph-bsdarch","path":"../contrib/dirgraph/bsdarch.dot","size":30782,"verdict":"conformant"}
 {"id":"graphs-b29","path":"graphs/b29.gv","size":62931,"verdict":"conformant"}
-{"id":"2620","path":"2620.dot","size":64908,"verdict":"oracle-nondeterministic","nDraws":3,"diffCount":10593,"firstDiff":"edge:agreement_objecthasbeensigned_agreementfortreatment->crm#0/_draw_/op[1].b[ptCount]","maxDelta":4935.049999999999,"maxDeltaPath":"edge:visualcron->bankpain_getdocuments_scheduler#0/_draw_/op[1].b[4]"}
+{"id":"2620","path":"2620.dot","size":64908,"verdict":"oracle-nondeterministic","nDraws":4,"diffCount":10593,"firstDiff":"edge:agreement_objecthasbeensigned_agreementfortreatment->crm#0/_draw_/op[1].b[ptCount]","maxDelta":4935.049999999999,"maxDeltaPath":"edge:visualcron->bankpain_getdocuments_scheduler#0/_draw_/op[1].b[4]"}
 {"id":"linux.i386-b106","path":"linux.i386/b106.gv","size":92005,"verdict":"conformant"}
 {"id":"share-b106","path":"share/b106.gv","size":92301,"verdict":"conformant"}
 {"id":"windows-b106","path":"windows/b106.gv","size":95634,"verdict":"conformant"}

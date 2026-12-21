@@ -68,6 +68,10 @@ const CASES: Readonly<Record<string, Case>> = {
   'hier-circuit-dim3': { coords: 3, path: seed3 },
   'hier-len-dim3': { coords: 3, path: seed3 },
   'hier-two-dim3': { coords: 3, path: seed3 },
+  // fewer nodes than dimensions: graphviz test_2888, carried 16.1.3 captures (patch 0010)
+  'hier-two-dim4': { coords: 4, path: seed4 },
+  'hier-two-dim6': { coords: 6, path: seed4 },
+  'hier-three-dim5': { coords: 5, path: seed4 },
   'hier-ring-dim3': { coords: 3, path: seed3 },
   'hier-star-dim3': { coords: 3, path: seed3 },
   'hier-pack-dim3': { coords: 3, path: { embed: 3, ipca: 3, imds: 0 } },

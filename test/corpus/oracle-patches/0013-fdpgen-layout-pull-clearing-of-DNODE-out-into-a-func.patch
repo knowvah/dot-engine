@@ -1,0 +1,53 @@
+From b730eb5405bb33cfdd2fa4188e5062eb8e11ee8f Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 9 Dec 2026 08:58:53 -0600
+Subject: [PATCH 13/19] fdpgen layout: pull clearing of 'DNODE' out into a
+ function
+
+The following commits clear `DNODE` on error paths too.
+
+Gitlab: #2891
+Co-Authored-By: Claude Opus 5.5
+---
+ lib/fdpgen/layout.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/lib/fdpgen/layout.c b/lib/fdpgen/layout.c
+index 8be52bdf0..afabafafd 100644
+--- a/lib/fdpgen/layout.c
++++ b/lib/fdpgen/layout.c
+@@ -751,6 +751,16 @@ static void setClustNodes(graph_t *root) {
+   }
+ }
+ 
++/* Do not leave the nodes of `g` pointing at the freed derived nodes.
++ * `genPorts` compares `DNODE` of nodes outside the cluster being expanded
++ * against a live derived node, which a later allocation can place at a freed
++ * one's address.
++ */
++static void clearDNodes(graph_t *g) {
++  for (node_t *n = agfstnode(g); n; n = agnxtnode(g, n))
++    DNODE(n) = NULL;
++}
++
+ /* Given g with ports:
+  *  Derive g' from g by reducing clusters to points (deriveGraph)
+  *  Compute connected components of g' (findCComp)
+@@ -891,13 +901,7 @@ static int layout(graph_t *g, layout_info *infop, size_t *counter) {
+   /* clean up temp graphs */
+   freeDerivedGraph(dg, &cc);
+   LIST_FREE(&cc);
+-  /* Do not leave the nodes pointing at the freed derived nodes. `genPorts`
+-   * compares `DNODE` of nodes outside the cluster being expanded against a
+-   * live derived node, which a later allocation can place at a freed one's
+-   * address.
+-   */
+-  for (n = agfstnode(g); n; n = agnxtnode(g, n))
+-    DNODE(n) = NULL;
++  clearDNodes(g);
+   if (Verbose) {
+ #ifdef DEBUG
+     prIndent();
+-- 
+2.54.0 (Apple Git-157)
+

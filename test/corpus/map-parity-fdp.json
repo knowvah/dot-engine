@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-17T18:33:13.334Z",
+  "generatedAt": "2026-12-18T22:58:23.177Z",
   "generatedWith": "test/corpus/map-walk.ts <engine>",
   "engine": "fdp",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
   "total": 957,
   "counts": {
-    "conformant": 940,
+    "conformant": 942,
     "diverged": 0,
     "accepted": 4,
     "port-error": 1,
-    "oracle-error": 12,
+    "oracle-error": 10,
     "timeout": 0
   },
   "results": [
@@ -11947,14 +11947,12 @@
       "id": "2239",
       "path": "2239.dot",
       "size": 48090,
-      "verdict": "oracle-error",
+      "verdict": "conformant",
       "cmapx": {
-        "verdict": "oracle-error",
-        "errMsg": "Warning: Warning: no hard-coded metrics for 'sans'.  Falling back to 'Times' metrics"
+        "verdict": "conformant"
       },
       "imap": {
-        "verdict": "oracle-error",
-        "errMsg": "Warning: Warning: no hard-coded metrics for 'sans'.  Falling back to 'Times' metrics"
+        "verdict": "conformant"
       },
       "hasHref": false
     },
@@ -12014,14 +12012,12 @@
       "id": "2620",
       "path": "2620.dot",
       "size": 64908,
-      "verdict": "oracle-error",
+      "verdict": "conformant",
       "cmapx": {
-        "verdict": "oracle-error",
-        "errMsg": "Warning: Warning: no hard-coded metrics for 'Times-Bold'.  Falling back to 'Times' metrics"
+        "verdict": "conformant"
       },
       "imap": {
-        "verdict": "oracle-error",
-        "errMsg": "Warning: Warning: no hard-coded metrics for 'Times-Bold'.  Falling back to 'Times' metrics"
+        "verdict": "conformant"
       },
       "hasHref": false
     },

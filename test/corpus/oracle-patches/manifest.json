@@ -15,7 +15,7 @@
       "forkBranch": "carried/rank-sets-before-clusters",
       "upstreamMr": 5195,
       "upstreamIssue": 2760,
-      "status": "filed",
+      "status": "merged",
       "dotEngineIssue": 376
     },
     {
@@ -24,7 +24,7 @@
       "forkBranch": "carried/min-max-one-set",
       "upstreamMr": 5211,
       "upstreamIssue": 2745,
-      "status": "filed",
+      "status": "merged",
       "dotEngineIssue": 377
     },
     {
@@ -33,7 +33,7 @@
       "forkBranch": "carried/concentrate-clip-heads",
       "upstreamMr": 5212,
       "upstreamIssue": 732,
-      "status": "filed",
+      "status": "merged",
       "dotEngineIssue": 378
     },
     {
@@ -42,7 +42,7 @@
       "forkBranch": "carried/concentrate-repeated-cluster-edges",
       "upstreamMr": 5212,
       "upstreamIssue": 695,
-      "status": "filed",
+      "status": "merged",
       "dotEngineIssue": 378
     },
     {
@@ -51,8 +51,125 @@
       "forkBranch": "carried/concentrate-mergevirtual-ports",
       "upstreamMr": 5212,
       "upstreamIssue": 449,
-      "status": "filed",
+      "status": "merged",
       "dotEngineIssue": 378
+    },
+    {
+      "patch": "0007-neatogen-genroute-fix-double-free-when-single-corrid.patch",
+      "slug": "genroute-double-free",
+      "forkBranch": "carried/genroute-double-free",
+      "upstreamMr": 5184,
+      "upstreamIssue": 2883,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0008-neatogen-genroute-fix-medges-leak-when-single-corrid.patch",
+      "slug": "genroute-medges-leak",
+      "forkBranch": "carried/genroute-medges-leak",
+      "upstreamMr": 5184,
+      "upstreamIssue": 2883,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0009-neatogen-makeSpline-fix-barriers-leak-when-routing-f.patch",
+      "slug": "make-spline-barriers-leak",
+      "forkBranch": "carried/make-spline-barriers-leak",
+      "upstreamMr": 5184,
+      "upstreamIssue": 2883,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0010-neatogen-stress-fix-bound-the-initial-directions-by-.patch",
+      "slug": "stress-directions-bound",
+      "forkBranch": "carried/stress-directions-bound",
+      "upstreamMr": 5193,
+      "upstreamIssue": 2888,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0011-fdpgen-layout-fix-clear-DNODE-after-freeing-the-deri.patch",
+      "slug": "fdp-clear-dnode",
+      "forkBranch": "carried/fdp-clear-dnode",
+      "upstreamMr": 5198,
+      "upstreamIssue": 2891,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0012-neatogen-fix-index-the-circuit-and-MDS-models-by-nod.patch",
+      "slug": "circuit-mds-node-id",
+      "forkBranch": "carried/circuit-mds-node-id",
+      "upstreamMr": 5194,
+      "upstreamIssue": 2889,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0013-fdpgen-layout-pull-clearing-of-DNODE-out-into-a-func.patch",
+      "slug": "fdp-clear-dnodes-function",
+      "forkBranch": "carried/fdp-clear-dnodes-function",
+      "upstreamMr": 5200,
+      "upstreamIssue": 2891,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0014-fdpgen-deriveGraph-fix-free-the-derived-graph-on-err.patch",
+      "slug": "fdp-derive-graph-free-on-error",
+      "forkBranch": "carried/fdp-derive-graph-free-on-error",
+      "upstreamMr": 5200,
+      "upstreamIssue": null,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0015-fdpgen-layout-fix-free-the-derived-graph-when-a-clus.patch",
+      "slug": "fdp-cluster-failure-free",
+      "forkBranch": "carried/fdp-cluster-failure-free",
+      "upstreamMr": 5200,
+      "upstreamIssue": null,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0016-gvpack-cloneSubg-fix-do-not-store-cluster-clones-in-.patch",
+      "slug": "gvpack-cluster-clone-records",
+      "forkBranch": "carried/gvpack-cluster-clone-records",
+      "upstreamMr": 5202,
+      "upstreamIssue": 2239,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0017-gvpack-fix-only-bail-out-on-errors-not-warnings.patch",
+      "slug": "gvpack-bail-on-errors-only",
+      "forkBranch": "carried/gvpack-bail-on-errors-only",
+      "upstreamMr": 5203,
+      "upstreamIssue": 2892,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0018-gvpack-use-an-unordered-map-for-cluster-clones.patch",
+      "slug": "gvpack-clone-map",
+      "forkBranch": "carried/gvpack-clone-map",
+      "upstreamMr": 5221,
+      "upstreamIssue": null,
+      "status": "merged",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0019-common-TB_balance-fix-avoid-integer-overflow-when-su.patch",
+      "slug": "tb-balance-int64",
+      "forkBranch": "carried/tb-balance-int64",
+      "upstreamMr": 5230,
+      "upstreamIssue": 2899,
+      "status": "merged",
+      "dotEngineIssue": null
     }
   ]
 }

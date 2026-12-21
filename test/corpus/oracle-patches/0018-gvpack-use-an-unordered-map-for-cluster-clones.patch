@@ -1,0 +1,38 @@
+From 68730fcf441162ee92a064555a37d98ce9ae12db Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Tue, 15 Dec 2026 07:46:59 -0600
+Subject: [PATCH 18/19] gvpack: use an unordered map for cluster clones
+
+`clusters_t` is only written with `[]` and read with `.at()`, never iterated,
+so it has no need for ordered keys.
+
+Co-Authored-By: Claude Opus 5.5
+Reviewed-by: Matthew Fernandez <matthew.fernandez@gmail.com>
+---
+ cmd/tools/gvpack.cpp | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/cmd/tools/gvpack.cpp b/cmd/tools/gvpack.cpp
+index 10750f56b..d4bb8146c 100644
+--- a/cmd/tools/gvpack.cpp
++++ b/cmd/tools/gvpack.cpp
+@@ -38,6 +38,7 @@
+ #include <set>
+ #include <stddef.h>
+ #include <string>
++#include <unordered_map>
+ #include <util/alloc.h>
+ #include <util/exit.h>
+ #include <utility>
+@@ -427,7 +428,7 @@ using used_t = std::multiset<std::string>;
+ /// them are cloned before any lookup, so lookups do not miss. If one ever did,
+ /// the uncaught `std::out_of_range` from `.at()` would abort gvpack rather than
+ /// dereference a bad pointer.
+-using clusters_t = std::map<Agraph_t *, Agraph_t *>;
++using clusters_t = std::unordered_map<Agraph_t *, Agraph_t *>;
+ 
+ /* Create a name for an object in the new graph using the
+  * dictionary names and the old name. If the old name has not
+-- 
+2.54.0 (Apple Git-157)
+
