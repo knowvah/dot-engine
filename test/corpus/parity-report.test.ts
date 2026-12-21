@@ -78,6 +78,19 @@ describe('resolveClassAcceptance (real file I/O against the fixture)', () => {
   });
 });
 
+describe('resolveClassAcceptance with exclusions', () => {
+  it('drops excluded ids from the class and records them with their ref', () => {
+    const r = resolveClassAcceptance(
+      'A1-drift',
+      { class: true, attributionFile: FIXTURE_FILE, ref: 'known-divergences.md#a1-drift-iterative-engines' },
+      new Map([['fixture-drift-b', '#224'], ['fixture-not-cleared', '#9'], ['absent', '#9']]),
+    );
+    expect(r.exonerated).toEqual(new Set(['fixture-drift-a']));
+    // only ids the harness exonerated are listed: excluding a non-member changes nothing
+    expect(r.excluded).toEqual([{ id: 'fixture-drift-b', ref: '#224' }]);
+  });
+});
+
 describe('splitAcceptedMap', () => {
   const raw: Record<string, EngineAcceptedRegistryEntry> = {
     'some-id': { class: 'A9', bound: 'x', ref: 'known-divergences.md#a9' },

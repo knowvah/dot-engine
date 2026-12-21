@@ -344,7 +344,8 @@ walk. The seven fdp rows `2760`, `2768`, `2768_1`,
 `2768_2`, `2769`, `2769_1` and `2769_2` read
 `drift-exonerated` but are the deterministic defect
 [#224](https://github.com/knowvah/dot-engine/issues/224); they are not accepted
-under A1. One is a separately accepted per-id residual: sfdp `241_0`'s
+under A1. `test/corpus/drift-class-exclusions.json` keeps them out of the
+computed class, so the fdp xdot and json reports list them as diverged. One is a separately accepted per-id residual: sfdp `241_0`'s
 host-libm `pow` drift (re-diagnosed by T28; its injection row reads
 `drift-exonerated` since `12dddc48`). sfdp `2556`'s NaN layout was a second
 one; it equals native since

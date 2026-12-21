@@ -20,6 +20,8 @@ import {
   acceptsOutcome,
   classAcceptedIds,
   declaredVerdict,
+  driftClassExclusions,
+  type DriftExclusions,
   validateFaultFields,
   type FaultAcceptance,
   type FormatAcceptedRegistry,
@@ -67,6 +69,8 @@ describe('format registry class acceptance', () => {
           const exonerated = new Set(
             report.results.filter((r) => r.verdict === 'drift-exonerated').map((r) => r.id),
           );
+          // less the ids drift-class-exclusions.json names as port defects
+          for (const id of driftClassExclusions(engine).keys()) exonerated.delete(id);
           expect(resolved, `${surface}/${engine} class membership`).toEqual(exonerated);
           // Every attribution verdict is one the harness actually emits — a typo
           // would silently shrink the class rather than fail.
@@ -130,6 +134,31 @@ describe('format registry class acceptance', () => {
       expect(classAcceptedIds(url, 'fdp').size).toBe(0);
     });
 
+    it('subtracts the ids an exclusions file names for the engine', () => {
+      writeFileSync(
+        join(scratch, 'attribution-excl.json'),
+        JSON.stringify({
+          results: [
+            { id: 'drift', verdict: 'drift-exonerated' },
+            { id: 'defect', verdict: 'drift-exonerated' },
+          ],
+        }),
+      );
+      const url = registryAt('excl.json', {
+        classes: [{ class: true, engine: 'fdp', attributionFile: 'attribution-excl.json', ref: 'x' }],
+      });
+      const exclusions = registryAt('excl-list.json', {
+        fdp: [{ ids: ['defect'], ref: '#1', reason: 'r' }],
+        neato: [{ ids: ['drift'], ref: '#2', reason: 'r' }],
+      });
+      expect(classAcceptedIds(url, 'fdp', exclusions)).toEqual(new Set(['drift']));
+    });
+
+    it('excludes nothing when the exclusions file is absent', () => {
+      const missing = pathToFileURL(join(scratch, 'no-such-exclusions.json'));
+      expect(driftClassExclusions('fdp', missing).size).toBe(0);
+    });
+
     it('admits only drift-exonerated rows from a present attribution file', () => {
       writeFileSync(
         join(scratch, 'attribution-mixed.json'),
@@ -146,6 +175,51 @@ describe('format registry class acceptance', () => {
       });
       expect(classAcceptedIds(url, 'fdp')).toEqual(new Set(['ok']));
     });
+  });
+});
+
+// drift-class-exclusions.json: ids the harness exonerates that are deterministic
+// port defects (#224). Each must still read drift-exonerated, so a fixed defect
+// (its row passes or the harness stops exonerating it) fails here until its
+// group is removed.
+describe('drift-class-exclusions.json', () => {
+  const exclusions = readJson<DriftExclusions & { comment?: string }>('./drift-class-exclusions.json');
+  const engines = Object.keys(exclusions).filter((k) => k !== 'comment');
+
+  it('names only iterative engines', () => {
+    for (const engine of engines) expect(ITERATIVE.has(engine), engine).toBe(true);
+  });
+
+  it('gives every group ids, an issue ref and a reason', () => {
+    for (const engine of engines) {
+      for (const g of exclusions[engine]!) {
+        expect(g.ids.length, `${engine} group ${g.ref}`).toBeGreaterThan(0);
+        expect(g.ref).toMatch(/^https:\/\/github\.com\/knowvah\/dot-engine\/issues\/\d+$/);
+        expect(g.reason.length, `${engine} group ${g.ref} reason`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('lists only ids the engine\'s attribution still reads drift-exonerated', () => {
+    for (const engine of engines) {
+      const report = readJson<{ results: Array<{ id: string; verdict: string }> }>(
+        `./attribution-${engine}.json`,
+      );
+      const exonerated = new Set(
+        report.results.filter((r) => r.verdict === 'drift-exonerated').map((r) => r.id),
+      );
+      for (const id of driftClassExclusions(engine).keys()) {
+        expect(exonerated.has(id), `${engine}/${id} is no longer drift-exonerated`).toBe(true);
+      }
+    }
+  });
+
+  it('maps the seven #224 fdp ids to the issue', () => {
+    const fdp = driftClassExclusions('fdp');
+    expect([...fdp.keys()].sort()).toEqual(
+      ['2760', '2768', '2768_1', '2768_2', '2769', '2769_1', '2769_2'],
+    );
+    expect(new Set(fdp.values())).toEqual(new Set(['https://github.com/knowvah/dot-engine/issues/224']));
   });
 });
 

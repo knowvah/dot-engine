@@ -32,6 +32,7 @@ import { loadAccepted, matchAccepted } from './accepted.js';
 import {
   acceptsOutcome,
   classAcceptedIds,
+  driftClassExclusions,
   type FaultAcceptance,
   type FormatAcceptedClassEntry,
   type FormatAcceptedRegistry,
@@ -180,16 +181,32 @@ interface ClassAcceptance {
   ref: string;
   status: 'pending' | 'loaded';
   exonerated: Set<string>;
+  /** Exonerated ids kept out of the class as port defects
+   * (drift-class-exclusions.json), with their issue. */
+  excluded: Array<{ id: string; ref: string }>;
 }
 
-function resolveClassAcceptance(name: string, entry: EngineAcceptedClassEntry): ClassAcceptance {
+/** `exclusions` (id -> issue, accepted-class.ts driftClassExclusions) are
+ * subtracted from the harness's exonerated set; those it did exonerate are
+ * kept in `excluded` for the report to name. */
+function resolveClassAcceptance(
+  name: string,
+  entry: EngineAcceptedClassEntry,
+  exclusions: ReadonlyMap<string, string> = new Map(),
+): ClassAcceptance {
   const report = loadAttribution(entry.attributionFile);
+  const exonerated = exoneratedIds(report);
+  const excluded: ClassAcceptance['excluded'] = [];
+  for (const [id, ref] of exclusions) {
+    if (exonerated.delete(id)) excluded.push({ id, ref });
+  }
   return {
     name,
     attributionFile: entry.attributionFile,
     ref: entry.ref,
     status: report ? 'loaded' : 'pending',
-    exonerated: exoneratedIds(report),
+    exonerated,
+    excluded,
   };
 }
 
@@ -198,11 +215,12 @@ function resolveClassAcceptance(name: string, entry: EngineAcceptedClassEntry): 
  * against their attribution files. */
 function splitAcceptedMap(
   raw: Record<string, EngineAcceptedRegistryEntry>,
+  exclusions: ReadonlyMap<string, string> = new Map(),
 ): { perId: Record<string, EngineAcceptedEntry>; classes: ClassAcceptance[] } {
   const perId: Record<string, EngineAcceptedEntry> = {};
   const classes: ClassAcceptance[] = [];
   for (const [key, entry] of Object.entries(raw)) {
-    if (isClassEntry(entry)) classes.push(resolveClassAcceptance(key, entry));
+    if (isClassEntry(entry)) classes.push(resolveClassAcceptance(key, entry, exclusions));
     else perId[key] = entry;
   }
   return { perId, classes };
@@ -447,7 +465,7 @@ function engineRow(
     { pass: 0, diverged: 0, 'oracle-error': 0, 'port-error': 0, timeout: 0, 'oracle-nondeterministic': 0 },
     report.counts,
   );
-  const { perId, classes } = splitAcceptedMap(rawAcceptedMap);
+  const { perId, classes } = splitAcceptedMap(rawAcceptedMap, driftClassExclusions(engine));
   const acceptedIds = computeAcceptedIds(report, perId, classes);
   const accepted = acceptedIds.size;
   // Accepted fault rows come out of portFaults, accepted divergences out of
@@ -549,6 +567,23 @@ function engineAcceptedTable(
   return ['| id | #diffs | class | bound | ref |', '|---|---:|---|---|---|', ...body, ''].join('\n');
 }
 
+/** The sentence naming exonerated ids kept out of a class as port defects,
+ * grouped by issue; '' when none are. */
+function excludedNote(excluded: ClassAcceptance['excluded']): string {
+  if (excluded.length === 0) return '';
+  const byRef = new Map<string, string[]>();
+  for (const { id, ref } of excluded) byRef.set(ref, [...(byRef.get(ref) ?? []), id]);
+  const groups = [...byRef].map(([ref, ids]) => {
+    const issue = /\/issues\/(\d+)$/.exec(ref)?.[1];
+    const label = issue === undefined ? ref : `[#${issue}](${ref})`;
+    return `${ids.sort().map((id) => `\`${id}\``).join(', ')} (${label})`;
+  });
+  const n = excluded.length;
+  return ` Not members: ${n} id${n === 1 ? '' : 's'} the harness exonerates but which are ` +
+    `deterministic port defects, kept in the Diverged table ` +
+    `([\`drift-class-exclusions.json\`](./drift-class-exclusions.json)): ${groups.join('; ')}.`;
+}
+
 /** Class-acceptance section for a PARITY-<engine>.md page (D2). Deliberately
  * NOT a per-id table — roster-brevity convention (2026-07-11 journal entry):
  * link the attribution JSON, don't enumerate members. Renders "attribution
@@ -563,7 +598,7 @@ function classAcceptanceSection(classes: ClassAcceptance[]): string {
       : `**${n}** member${n === 1 ? '' : 's'} — full per-id evidence in ` +
         `[\`${c.attributionFile}\`](./${c.attributionFile})`;
     return `- **${c.name}**: ${status}. Rationale: ` +
-      `[Known divergences](../../docs/${c.ref}).`;
+      `[Known divergences](../../docs/${c.ref}).` + excludedNote(c.excluded);
   });
   return [
     `## Accepted class: A1-drift — computed, not enumerated`,
@@ -622,7 +657,7 @@ function engineMarkdown(
     { pass: 0, diverged: 0, 'oracle-error': 0, 'port-error': 0, timeout: 0, 'oracle-nondeterministic': 0 },
     report.counts,
   );
-  const { perId: acceptedMap, classes } = splitAcceptedMap(rawAcceptedMap);
+  const { perId: acceptedMap, classes } = splitAcceptedMap(rawAcceptedMap, driftClassExclusions(engine));
   const classExonerated = new Set(classes.flatMap((cl) => [...cl.exonerated]));
   const allDiverged = report.results
     .filter((r) => r.status === 'diverged')
