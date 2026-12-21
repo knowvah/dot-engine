@@ -62,6 +62,12 @@ const NATIVE_JSON = readFileSync(
 /** Upstream's count of repeated renders after the reference one. */
 const REPEATS = 30;
 
+/**
+ * 31 fdp layouts take 2.8-5.2 s under CI coverage, over vitest's 5 s
+ * default (failed on main at 8228eeff and on #424).
+ */
+const REPEAT_TIMEOUT_MS = 60_000;
+
 /** The corpus file `SRC_2879` copies, in the oracle checkout. */
 const CORPUS_2879 = join(ORACLE_CORPUS_ROOT, '2879.dot');
 
@@ -96,7 +102,7 @@ describe('upstream test_2879: fdp with a fixed seed is deterministic', () => {
     // the runs are a layout, not the same empty or broken text each time:
     // native's 13 objects (3 clusters, 10 nodes) and 17 edges
     expect(shape(first)).toEqual(shape(NATIVE_JSON));
-  });
+  }, REPEAT_TIMEOUT_MS);
 
   it('equals native carried 16.1.3 by compareJson', () => {
     const r = compareJson(reference(), NATIVE_JSON, JSON_TOLERANCE);
