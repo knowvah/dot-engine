@@ -14,7 +14,7 @@ test/corpus/parity-report.ts`.
 
 - **Surveyed:** 957 (generated 2026-12-18T22:58:00.447Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 924 (97.5%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 2 · **accepted (A1-drift class):** 20
+- **pass:** 924 (97.5%) · **diverged (tracked):** 8 · **accepted (documented, won't-fix):** 2 · **accepted (A1-drift class):** 13
 - **port-error:** 1 · **timeout:** 0 (scored as failures) · **oracle-error:** 6 (excluded from pass %) · **oracle-nondeterministic:** 3 (native output varies run to run; excluded from pass %, not a regression)
 
 ## Accepted deltas (2) — documented, not chased
@@ -37,13 +37,20 @@ exonerates it (`verdict: drift-exonerated`) is subtracted from the
 Diverged table below and counted in Summary; an id that starts passing
 outright leaves the class silently on the next report regen.
 
-- **A1-drift**: **20** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
+- **A1-drift**: **13** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines). Not members: 7 ids the harness exonerates but which are deterministic port defects, kept in the Diverged table ([`drift-class-exclusions.json`](./drift-class-exclusions.json)): `2760`, `2768`, `2768_1`, `2768_2`, `2769`, `2769_1`, `2769_2` ([#224](https://github.com/knowvah/dot-engine/issues/224)).
 
-## Diverged (1)
+## Diverged (8)
 
 | id | size | #diffs | firstDiff |
 |---|---:|---:|---|
 | [`1436`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1436.dot) | 2599 | 528 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 684.09 vs 637.69` |
+| [`2769`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769.dot) | 320 | 60 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 92` |
+| [`2768_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768_1.dot) | 306 | 48 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 76 vs 92` |
+| [`2768`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768.dot) | 104 | 42 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52` |
+| [`2769_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769_1.dot) | 277 | 36 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52` |
+| [`2760`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2760.dot) | 161 | 30 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 108.09 vs 168.04` |
+| [`2768_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768_2.dot) | 78 | 30 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52` |
+| [`2769_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769_2.dot) | 78 | 30 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52` |
 
 ## Errors and timeouts (7)
 

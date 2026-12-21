@@ -62,10 +62,10 @@
 {"id":"167","path":"167.dot","size":75,"verdict":"conformant"}
 {"id":"graphs-radius","path":"graphs/radius.gv","size":74,"verdict":"conformant"}
 {"id":"tree-doc-dotguide-circle","path":"../doc/dotguide/circle.dot","size":76,"verdict":"conformant"}
-{"id":"2768_2","path":"2768_2.dot","size":78,"verdict":"accepted","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:b/_draw_/op[1].e[0]"}
+{"id":"2768_2","path":"2768_2.dot","size":78,"verdict":"diverged","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:b/_draw_/op[1].e[0]"}
 {"id":"tree-doc-neato-G4_orig","path":"../doc/neato/G4_orig.dot","size":76,"verdict":"conformant"}
 {"id":"2559","path":"2559.dot","size":78,"verdict":"conformant"}
-{"id":"2769_2","path":"2769_2.dot","size":78,"verdict":"accepted","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:b/_draw_/op[1].e[0]"}
+{"id":"2769_2","path":"2769_2.dot","size":78,"verdict":"diverged","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:b/_draw_/op[1].e[0]"}
 {"id":"tree-doc-dotguide-ellipse","path":"../doc/dotguide/ellipse.dot","size":78,"verdict":"conformant"}
 {"id":"graphs-clustlabel","path":"graphs/clustlabel.gv","size":78,"verdict":"conformant"}
 {"id":"tree-doc-dotguide-Msquare","path":"../doc/dotguide/Msquare.dot","size":78,"verdict":"conformant"}
@@ -129,7 +129,7 @@
 {"id":"tree-doc-dotguide-tee","path":"../doc/dotguide/tee.dot","size":103,"verdict":"conformant"}
 {"id":"tree-doc-dotguide-vee","path":"../doc/dotguide/vee.dot","size":103,"verdict":"conformant"}
 {"id":"1308","path":"1308.dot","size":104,"verdict":"conformant"}
-{"id":"2768","path":"2768.dot","size":104,"verdict":"accepted","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":70,"maxDeltaPath":"cluster:cluster0b0/_draw_/op[1].p[4]"}
+{"id":"2768","path":"2768.dot","size":104,"verdict":"diverged","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":70,"maxDeltaPath":"cluster:cluster0b0/_draw_/op[1].p[4]"}
 {"id":"tree-doc-dotguide-no_arrow","path":"../doc/dotguide/no_arrow.dot","size":104,"verdict":"conformant"}
 {"id":"graphs-b545","path":"graphs/b545.gv","size":104,"verdict":"conformant"}
 {"id":"linux.i386-trivial_dot","path":"linux.i386/trivial_dot.gv","size":105,"verdict":"conformant"}
@@ -343,7 +343,7 @@
 {"id":"graphs-labelroot-nbc","path":"graphs/labelroot-nbc.gv","size":270,"verdict":"conformant"}
 {"id":"graphs-layer2","path":"graphs/layer2.gv","size":274,"verdict":"conformant"}
 {"id":"tree-doc-neato-process","path":"../doc/neato/process.dot","size":274,"verdict":"conformant"}
-{"id":"2769_1","path":"2769_1.dot","size":277,"verdict":"accepted","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:xyz/_draw_/op[1].e[0]"}
+{"id":"2769_1","path":"2769_1.dot","size":277,"verdict":"diverged","diffCount":30,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:xyz/_draw_/op[1].e[0]"}
 {"id":"graphs-labelroot-ftl","path":"graphs/labelroot-ftl.gv","size":281,"verdict":"conformant"}
 {"id":"graphs-labelroot-ftr","path":"graphs/labelroot-ftr.gv","size":282,"verdict":"conformant"}
 {"id":"graphs-labelroot-ftc","path":"graphs/labelroot-ftc.gv","size":283,"verdict":"conformant"}
@@ -358,13 +358,13 @@
 {"id":"graphs-nojustify","path":"graphs/nojustify.gv","size":298,"verdict":"conformant"}
 {"id":"tree-tclpkg-tcldot-examples-data-poly","path":"../tclpkg/tcldot/examples/data/poly.gv","size":305,"verdict":"conformant"}
 {"id":"tree-doc-dotguide-compound","path":"../doc/dotguide/compound.dot","size":303,"verdict":"conformant"}
-{"id":"2768_1","path":"2768_1.dot","size":306,"verdict":"accepted","diffCount":42,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:a/_draw_/op[1].e[0]"}
+{"id":"2768_1","path":"2768_1.dot","size":306,"verdict":"diverged","diffCount":42,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":101,"maxDeltaPath":"node:a/_draw_/op[1].e[0]"}
 {"id":"2727","path":"2727.dot","size":306,"verdict":"conformant"}
 {"id":"graphs-p4","path":"graphs/p4.gv","size":309,"verdict":"conformant"}
 {"id":"1622_1","path":"1622_1.dot","size":311,"verdict":"conformant"}
 {"id":"2825","path":"2825.dot","size":312,"verdict":"conformant"}
 {"id":"2765","path":"2765.dot","size":313,"verdict":"conformant"}
-{"id":"2769","path":"2769.dot","size":320,"verdict":"accepted","diffCount":39,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":92,"maxDeltaPath":"cluster:cluster_b2/_draw_/op[1].p[3]"}
+{"id":"2769","path":"2769.dot","size":320,"verdict":"diverged","diffCount":39,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":92,"maxDeltaPath":"cluster:cluster_b2/_draw_/op[1].p[3]"}
 {"id":"2521","path":"2521.dot","size":320,"verdict":"conformant"}
 {"id":"2764_1","path":"2764_1.dot","size":321,"verdict":"conformant"}
 {"id":"1767","path":"1767.dot","size":326,"verdict":"oracle-error","errMsg":"Error: node \"a\" is contained in two non-comparable clusters \"cluster_1\" and \"cluster_0\""}

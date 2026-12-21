@@ -26,6 +26,11 @@
 // A missing attribution file exonerates nothing (the "attribution pending"
 // state), mirroring parity-report.ts's loadAttribution — a class entry is
 // allowed to precede the data it will be computed from.
+//
+// drift-class-exclusions.json names ids the harness exonerates that are not
+// drift: a deterministic port defect upstream of the injected positions (#224's
+// derived-node name collisions). They are subtracted from every class here and
+// in parity-report.ts, so they stay diverged until their issue is fixed.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -97,6 +102,38 @@ export function validateFaultFields(e: FaultAcceptance): string | null {
   return e.errIncludes === undefined ? null : 'errIncludes is only allowed with verdict "port-error"';
 }
 
+/** One group of ids kept out of an engine's computed A1-drift class. */
+export interface DriftExclusionGroup {
+  ids: string[];
+  /** The open issue for the defect. */
+  ref: string;
+  reason: string;
+}
+
+/** drift-class-exclusions.json: engine -> groups. */
+export type DriftExclusions = Record<string, DriftExclusionGroup[]>;
+
+/** The committed exclusions file, next to this module. */
+export const DRIFT_EXCLUSIONS_URL = new URL('./drift-class-exclusions.json', import.meta.url);
+
+/**
+ * id -> issue ref of the ids excluded from `engine`'s A1-drift class. An
+ * absent file excludes nothing; a malformed one throws, since silently
+ * excluding nothing would accept the defects it lists.
+ */
+export function driftClassExclusions(
+  engine: string,
+  exclusionsUrl: URL = DRIFT_EXCLUSIONS_URL,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!existsSync(exclusionsUrl)) return out;
+  const all = JSON.parse(readFileSync(fileURLToPath(exclusionsUrl), 'utf8')) as DriftExclusions;
+  for (const group of all[engine] ?? []) {
+    for (const id of group.ids) out.set(id, group.ref);
+  }
+  return out;
+}
+
 interface AttributionRow {
   id: string;
   verdict: 'drift-exonerated' | 'not-cleared' | 'harness-error';
@@ -104,10 +141,14 @@ interface AttributionRow {
 
 /**
  * Ids the injection-attribution harness exonerated as A1 drift for `engine`,
- * per the registry's class entries. Never throws: an unreadable or absent
- * attribution file contributes no members.
+ * per the registry's class entries, less `driftClassExclusions`. An unreadable
+ * or absent attribution file contributes no members.
  */
-export function classAcceptedIds(registryUrl: URL, engine: string): Set<string> {
+export function classAcceptedIds(
+  registryUrl: URL,
+  engine: string,
+  exclusionsUrl: URL = DRIFT_EXCLUSIONS_URL,
+): Set<string> {
   const ids = new Set<string>();
   let registry: FormatAcceptedRegistry;
   try {
@@ -128,5 +169,6 @@ export function classAcceptedIds(registryUrl: URL, engine: string): Set<string> 
       // Unreadable attribution data exonerates nothing — same as absent.
     }
   }
+  for (const id of driftClassExclusions(engine, exclusionsUrl).keys()) ids.delete(id);
   return ids;
 }
