@@ -63,3 +63,6 @@ jobs:
           file: cobertura-coverage.xml
           language: TypeScript
           label: code-coverage/vitest
+          # GitHub seems to reject a PR's report once the PR is merged, which can
+          # happen while this job starts. On main an upload error still fails.
+          fail-on-error: ${{ github.event_name != 'pull_request' }}
