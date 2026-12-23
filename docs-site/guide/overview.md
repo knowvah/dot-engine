@@ -5,7 +5,7 @@ DOT source (or a graph built in code) goes in, SVG — or JSON, xdot, DOT, or an
 image map — comes out, computed entirely in TypeScript with no native
 Graphviz binary and no WASM. If you haven't rendered anything yet, start at
 [Getting started](/guide/getting-started); this page is the map that sits
-above it — what the library is doing, and which of its three entry points to
+above it — what the library is doing, and which of its entry points to
 reach for.
 
 ## What is DOT? What is Graphviz?
@@ -103,6 +103,7 @@ narrower import surface.
 | Read back computed node/edge/cluster positions           | `@knowvah/dot-engine/api` — `getLayout`          |
 | Render to a format other than SVG (JSON, xdot, DOT, image map) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Drive a custom canvas/WebGL/PDF backend                  | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Show a very large graph with detail around one node      | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` is the *build + inspect* door: construct a graph
 programmatically, read what a parsed or built graph holds with `readGraph`
@@ -111,7 +112,8 @@ programmatically, read what a parsed or built graph holds with `readGraph`
 serialized format or a structured draw-op stream. The root `@knowvah/dot-engine`
 package re-exports both, plus the one-shot `renderSvg` convenience function
 and the global configuration hooks — most projects only ever import from
-the root.
+the root. `@knowvah/dot-engine/topfish` stands apart: it takes positions as numbers,
+and the root does not re-export it.
 
 ## Coordinate frames, briefly
 

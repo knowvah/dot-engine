@@ -70,11 +70,12 @@ JSON
 
 cat > "$CONSUMER/consumer.ts" <<'TS'
 // Code review: the consumer imports a hand-written list of `exports` entries
-// (., ./api, ./render). Revisit if a new entry is added to package.json
+// (., ./api, ./render, ./topfish). Revisit if a new entry is added to package.json
 // `exports`.
 import { parse, type GvExpectation } from '@knowvah/dot-engine';
 import * as api from '@knowvah/dot-engine/api';
 import * as render from '@knowvah/dot-engine/render';
+import { createFisheye, type FisheyeView } from '@knowvah/dot-engine/topfish';
 
 parse('graph{}');
 const ok: GvExpectation = { type: 'literal', text: 'x', ignoreCase: false };
@@ -84,6 +85,9 @@ void ok;
 void bad;
 void api;
 void render;
+const view: FisheyeView = createFisheye({ positions: new Float32Array(2), edges: new Uint32Array(0) })
+  .focus(0, { width: 1, height: 1 });
+void view;
 TS
 
 if ! (cd "$CONSUMER" && "$TSC" -p tsconfig.json); then

@@ -36,7 +36,8 @@
   "files": [
     "dist",
     "src",
-    "!src/**/*.test.ts"
+    "!src/**/*.test.ts",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -50,12 +51,16 @@
     "./render": {
       "types": "./dist/render/index.d.ts",
       "default": "./dist/render.js"
+    },
+    "./topfish": {
+      "types": "./dist/topfish/index.d.ts",
+      "default": "./dist/topfish.js"
     }
   },
   "scripts": {
     "prebuild": "npm run parser:regen",
     "build": "npm run build:js && npm run build:types",
-    "build:js": "esbuild src/index.ts --bundle --format=esm --sourcemap --outfile=dist/index.js && esbuild src/api/index.ts --bundle --format=esm --sourcemap --outfile=dist/api.js && esbuild src/render/index.ts --bundle --format=esm --sourcemap --outfile=dist/render.js",
+    "build:js": "esbuild src/index.ts --bundle --format=esm --sourcemap --outfile=dist/index.js && esbuild src/api/index.ts --bundle --format=esm --sourcemap --outfile=dist/api.js && esbuild src/render/index.ts --bundle --format=esm --sourcemap --outfile=dist/render.js && esbuild src/topfish/index.ts --bundle --format=esm --sourcemap --outfile=dist/topfish.js",
     "build:types": "tsc -p tsconfig.build.json && cp src/parser/dot.d.ts dist/parser/dot.d.ts",
     "check:packed-types": "bash test/tools/packed-types-check.sh",
     "pretest": "npm run parser:regen",
@@ -112,6 +117,7 @@
     "@typescript/native": "npm:typescript@^7.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@xmldom/xmldom": "^0.9.12",
+    "delaunator": "5.1.0",
     "esbuild": "^0.28.1",
     "fontkit": "^3.1.1",
     "peggy": "^5.0.0",

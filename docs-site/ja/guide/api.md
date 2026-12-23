@@ -307,3 +307,62 @@ function getDrawOps(g: Graph, opts?: { engine?: EngineName }): XdotOp[];
 - **例外** 中間の xdot 出力を再パースできない場合は `ParseError`（dot-engine のバグで、実際には想定されません）。レイアウト / レンダリングの失敗には `RenderError`、それ以外の dot-engine のバグには `InternalError`、無効な引数には `code` 付きの `TypeError`。[エラーと例外](/ja/guide/errors)を参照してください。
 
 オペレーションの種類の一覧と canvas の実例は[xdot による独自レンダリング](/ja/guide/xdot-drawops)、`XdotOp` ユニオン、および `Xdot` / `XdotColor` の形の全体については[型](/ja/guide/types) / [リファレンス](/reference/)を参照してください。
+
+## `@knowvah/dot-engine/topfish`
+
+### `createFisheye`
+
+```ts
+function createFisheye(graph: FisheyeGraph, options?: FisheyeOptions): Fisheye;
+
+interface FisheyeGraph {
+  readonly positions: Float32Array | Float64Array; // x, y of each node
+  readonly edges: Uint32Array;                     // tail, head node index of each edge
+}
+
+interface FisheyeOptions {
+  readonly fineNodes?: number;    // default 50
+  readonly coarsening?: number;   // default 2.5
+  readonly distortion?: number;   // default 1
+  readonly dist2Limit?: boolean;  // default true
+}
+
+interface Fisheye {
+  focus(node: number, size: FisheyeSize): FisheyeView;
+}
+
+interface FisheyeSize {
+  readonly width: number;
+  readonly height: number;
+}
+
+interface FisheyeView {
+  readonly ids: Uint32Array;
+  readonly positions: Float32Array;
+  readonly counts: Uint32Array;
+  readonly representatives: Uint32Array;
+  readonly itemOf: Uint32Array;
+  readonly edges: Uint32Array;
+}
+```
+
+```ts
+import { parse, readGraph } from '@knowvah/dot-engine';
+import { createFisheye } from '@knowvah/dot-engine/topfish';
+
+const reader = readGraph(parse('graph { a [pos="0,0"]; b [pos="50,0"]; c [pos="0,80"]; a -- b -- c }'));
+const positions = [...reader.nodes()].flatMap((node) => {
+  const { x, y } = node.position() ?? { x: 0, y: 0 };
+  return [x, y];
+});
+const edges = [...reader.edges()].flatMap(({ tail, head }) => [tail, head]);
+
+const fisheye = createFisheye({
+  positions: Float64Array.from(positions),
+  edges: Uint32Array.from(edges),
+});
+const view = fisheye.focus(0, { width: 800, height: 600 });
+view.ids.forEach((id, i) => {
+  console.log(id, view.counts[i], view.positions[2 * i], view.positions[2 * i + 1]);
+});
+```

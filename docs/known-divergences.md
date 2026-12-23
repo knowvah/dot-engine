@@ -1509,6 +1509,14 @@ Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Why accepted.** Maintainer ruling on [#330](https://github.com/knowvah/dot-engine/issues/330): the op stream follows C, and the partial character is dropped. `src/xdot/parse-string-bytes.test.ts` pins it against libxdot's output.
 
+### A17. Topological fisheye: finite positions where C divides by zero {#a17-topological-fisheye}
+
+**Affected:** `@knowvah/dot-engine/topfish` only, for a graph of one node, one whose nodes all lie at one place or on one line, or one with so many nodes at one place that a whole neighbourhood (up to 41 items) has no extent.
+
+**What differs.** Smyrna's `rescale_layout_polar` (`lib/topfish/rescale_layout.c`) divides by the height of the layout and by the average edge length around each item, and gives NaN or infinity when one is 0. The port always gives finite positions inside the area. It also shows the focus as an item of its own when more than `fineNodes` nodes lie on it, where C can merge it. Four things have no effect on which pictures are right, but make the port's differ from a given run of Smyrna: the order of neighbours (C's follows memory addresses), the choice between two diagonals of points on a circle, the random numbers (fixed here), and the area, which is not cut to whole numbers.
+
+**Why accepted.** A viewer cannot draw a node at NaN. [ADR-0009](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0009-topological-fisheye.md) lists every difference with its reason. `test/topfish/oracle.test.ts` compares every step with C's and pins for which graphs C gives no finite position; `src/topfish/topfish.test.ts` checks the port's on the same graphs.
+
 ---
 
 ## Upstream fixes carried (U-series) {#u-series}

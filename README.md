@@ -49,7 +49,8 @@ npm i @knowvah/dot-engine
 
 Ships as ESM bundles with TypeScript declarations, zero runtime dependencies.
 Entry points: `@knowvah/dot-engine` (core), `@knowvah/dot-engine/api` (graph-building API),
-`@knowvah/dot-engine/render` (renderers).
+`@knowvah/dot-engine/render` (renderers), `@knowvah/dot-engine/topfish` (a fisheye view of
+very large graphs).
 
 To build from source instead: clone, `npm install`, `npm run build`
 (esbuild bundles + `.d.ts` declarations into `dist/`).
