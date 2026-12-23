@@ -1298,7 +1298,7 @@ Evidencia: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Qué difiere.** En svg, un nombre de color conocido conserva la cadena completa de la lista, y el nativo la escribe sin procesar en el atributo (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), de modo que `"` cierra el atributo y `onclick="x"` pasa a ser un atributo propio: `<ellipse fill="red:" onclick="x" …>`. El port escapa la cadena como XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. El relleno del texto (`svg_textspan`) se escapa igual. Una cadena de color sin esos cuatro caracteres se escribe byte a byte como la escribe el nativo.
 
-**Por qué se acepta.** Es una corrección de seguridad, tomada por decisión del mantenedor (#319, 2026-12-11) en lugar de la regla de ADR-0003 según la cual solo una corrección upstream incorporada puede cambiar el comportamiento del port: la salida del nativo permite que DOT no confiable añada atributos, como manejadores de eventos, al SVG. Issue upstream: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fija la salida escapada para la sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Por qué se acepta.** Es una corrección de seguridad, tomada por decisión del mantenedor (#319, 2026-12-11) en lugar de la regla de ADR-0003 según la cual solo una corrección upstream incorporada puede cambiar el comportamiento del port: la salida del nativo permite que DOT no confiable añada atributos, como manejadores de eventos, al SVG. Issue upstream: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fija la salida escapada para la sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

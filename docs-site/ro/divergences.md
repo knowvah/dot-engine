@@ -1308,7 +1308,7 @@ Dovezi: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Ce diferă.** Pentru svg, un nume de culoare cunoscut păstrează întregul șir al listei, iar nativul îl scrie brut în atribut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), astfel că `"` încheie atributul și `onclick="x"` devine un atribut de sine stătător: `<ellipse fill="red:" onclick="x" …>`. Portul aplică șirului escape XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Umplerea textului (`svg_textspan`) primește același escape. Un șir de culoare fără aceste patru caractere este scris octet cu octet așa cum îl scrie nativul.
 
-**De ce este acceptată.** Aceasta este o remediere de securitate, făcută prin decizia mentenanței (#319, 2026-12-11) în locul regulii ADR-0003 potrivit căreia doar o remediere upstream preluată poate schimba comportamentul portului: ieșirea nativului lasă un DOT nesigur să adauge atribute, precum gestionari de evenimente, la SVG. Issue upstream: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fixează ieșirea cu escape pentru sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**De ce este acceptată.** Aceasta este o remediere de securitate, făcută prin decizia mentenanței (#319, 2026-12-11) în locul regulii ADR-0003 potrivit căreia doar o remediere upstream preluată poate schimba comportamentul portului: ieșirea nativului lasă un DOT nesigur să adauge atribute, precum gestionari de evenimente, la SVG. Issue upstream: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fixează ieșirea cu escape pentru sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 
