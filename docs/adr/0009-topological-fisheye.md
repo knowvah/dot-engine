@@ -4,8 +4,8 @@
 
 ## Status
 
-Proposed 2026-12-23. The maintainer chose to bundle Delaunator the same day. It names no
-oracle: ADR-0006 stays the one that does. (ADR-0008 is the one on speed patches.)
+Accepted 2026-12-23 by the maintainer, who chose to bundle Delaunator the same day. It
+names no oracle: ADR-0006 stays the one that does. (ADR-0008 is the one on speed patches.)
 
 ## Context
 
