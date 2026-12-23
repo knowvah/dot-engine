@@ -3,8 +3,11 @@
 ## Mission
 
 A faithful TypeScript port of [Graphviz](https://gitlab.com/graphviz/graphviz).
-The C source at `~/git/graphviz` is the **canonical specification**. The port is
-consumed as a library and must run in a browser (no Node.js-only APIs).
+The **canonical specification** is the C of the carried build: graphviz 16.1.3
+plus the fixes and speed patches carried in `test/corpus/oracle-patches/`
+([ADR-0008](docs/adr/0008-perf-patches-on-the-oracle.md)), checked out at
+`~/git/sseely/graphviz-carried-1613`. The port is consumed as a library and
+must run in a browser (no Node.js-only APIs).
 
 Keep the `plans/` contents — they are the archaeology of this effort.
 
@@ -13,7 +16,8 @@ Keep the `plans/` contents — they are the archaeology of this effort.
 Decades of user-reported bugs and layout quirks are encoded in the C. Rules:
 
 - **Do not optimize or simplify algorithms.** If the C looks redundant or odd,
-  preserve it exactly — the oddity is almost certainly load-bearing.
+  preserve it exactly — the oddity is almost certainly load-bearing. A speed
+  change reaches the port only as a carried speed patch (ADR-0008).
 - **Port every branch.** Special cases exist because someone hit them.
 - **Keep function boundaries.** Split or merge only where TypeScript forces it
   (e.g., no pointer arithmetic).
@@ -25,22 +29,30 @@ When in doubt, read the C. Still in doubt: keep the C behavior and document the
 question. On any divergence, instrument the C and dump actual values before
 hypothesizing — the default stance is "my port differs — find where."
 
-Carve-out ([ADR-0003](docs/adr/0003-upstream-fix-forward.md)): only a fix whose
-upstream MR has been filed, and which is carried in
+Carve-out ([ADR-0003](docs/adr/0003-upstream-fix-forward.md),
+[ADR-0008](docs/adr/0008-perf-patches-on-the-oracle.md)): only a fix or a speed
+patch whose upstream MR has been filed, and which is carried in
 `test/corpus/oracle-patches/`, may change port behaviour. Until then keep the
-C behavior. The maintainer reads every line and files every MR.
+C behavior. Once it is carried, port all of it, including a speed patch's
+changed order and number of random-number calls. Plan as though each filed
+MR merges. If upstream declines one, the maintainer decides case by case
+whether to rework it as a new MR or drop it and revert its port; it is never
+kept carried.
+There is one graphviz fork, used only to send work upstream. The maintainer
+reads every line and files every MR.
 
 ## Verification
 
 - Oracle = the **carried build**: graphviz 16.1.3 plus
-  `test/corpus/oracle-patches/*.patch`, binary
+  `test/corpus/oracle-patches/*.patch` (fixes and speed patches), binary
   `/Users/scottseely/git/sseely/graphviz-carried-1613/build/cmd/dot/dot` with
   `GVBINDIR=/tmp/ghl1613-carried` for dot and `/tmp/ghl1613-carried-all` for
   the other engines, built by `test/corpus/build-carried-oracle.sh` (never
   WASM; homebrew dot is only a cross-check, never the oracle — ABI mismatch).
   Locations live in `test/corpus/oracle-paths.mjs`. See
   `docs/adr/0006-graphviz-16.1.3-oracle.md` (the version) and
-  `docs/adr/0003-upstream-fix-forward.md` (the carried patches). Pristine
+  `docs/adr/0003-upstream-fix-forward.md` and
+  `docs/adr/0008-perf-patches-on-the-oracle.md` (the carried patches). Pristine
   16.1.3, `~/git/graphviz-16.1.3/build/cmd/dot/dot` (branch `oracle/16.1.3`,
   `GVBINDIR=/tmp/ghl1613` and `/tmp/ghl1613-all`), is the bisect build for a
   suspected patch effect. Attribution needs the env-gated `GVTS_POS_DUMP`
@@ -95,7 +107,7 @@ truncates; `round()` is half-away-from-zero, not `Math.round`.
 - **YAGNI, strictly**: no new patterns, options, or "improved APIs" the C does
   not have. Idiomatic wrappers are a separate layer.
 
-## C Source Map (`~/git/graphviz/lib/`)
+## C Source Map (`~/git/sseely/graphviz-carried-1613/lib/`)
 
 `cgraph` core graph · `dotgen` dot · `neatogen` neato/fdp · `circogen` circo ·
 `osage` osage · `sfdpgen` sfdp · `pathplan` edge routing · `common` shared
