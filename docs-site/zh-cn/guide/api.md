@@ -308,3 +308,62 @@ function getDrawOps(g: Graph, opts?: { engine?: EngineName }): XdotOp[];
 - **抛出**：如果中间生成的 xdot 输出无法重新解析，抛出 `ParseError`（dot-engine 的缺陷；实际中不应出现）；布局/渲染失败时抛出 `RenderError`；任何其他 dot-engine 缺陷抛出 `InternalError`；参数无效时抛出带 `code` 的 `TypeError`。参见[错误与异常](/zh-cn/guide/errors)。
 
 操作类型列表和完整的 canvas 示例参见[用 xdot 自定义渲染](/zh-cn/guide/xdot-drawops)，完整的 `XdotOp` 联合类型以及 `Xdot`/`XdotColor` 结构参见[类型](/zh-cn/guide/types) / [参考](/reference/)。
+
+## `@knowvah/dot-engine/topfish`
+
+### `createFisheye`
+
+```ts
+function createFisheye(graph: FisheyeGraph, options?: FisheyeOptions): Fisheye;
+
+interface FisheyeGraph {
+  readonly positions: Float32Array | Float64Array; // x, y of each node
+  readonly edges: Uint32Array;                     // tail, head node index of each edge
+}
+
+interface FisheyeOptions {
+  readonly fineNodes?: number;    // default 50
+  readonly coarsening?: number;   // default 2.5
+  readonly distortion?: number;   // default 1
+  readonly dist2Limit?: boolean;  // default true
+}
+
+interface Fisheye {
+  focus(node: number, size: FisheyeSize): FisheyeView;
+}
+
+interface FisheyeSize {
+  readonly width: number;
+  readonly height: number;
+}
+
+interface FisheyeView {
+  readonly ids: Uint32Array;
+  readonly positions: Float32Array;
+  readonly counts: Uint32Array;
+  readonly representatives: Uint32Array;
+  readonly itemOf: Uint32Array;
+  readonly edges: Uint32Array;
+}
+```
+
+```ts
+import { parse, readGraph } from '@knowvah/dot-engine';
+import { createFisheye } from '@knowvah/dot-engine/topfish';
+
+const reader = readGraph(parse('graph { a [pos="0,0"]; b [pos="50,0"]; c [pos="0,80"]; a -- b -- c }'));
+const positions = [...reader.nodes()].flatMap((node) => {
+  const { x, y } = node.position() ?? { x: 0, y: 0 };
+  return [x, y];
+});
+const edges = [...reader.edges()].flatMap(({ tail, head }) => [tail, head]);
+
+const fisheye = createFisheye({
+  positions: Float64Array.from(positions),
+  edges: Uint32Array.from(edges),
+});
+const view = fisheye.focus(0, { width: 800, height: 600 });
+view.ids.forEach((id, i) => {
+  console.log(id, view.counts[i], view.positions[2 * i], view.positions[2 * i + 1]);
+});
+```

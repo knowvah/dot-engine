@@ -1,6 +1,6 @@
 {
   "$schema": "https://typedoc.org/schema.json",
-  "entryPoints": ["src/index.ts", "src/api/index.ts", "src/render/index.ts"],
+  "entryPoints": ["src/index.ts", "src/api/index.ts", "src/render/index.ts", "src/topfish/index.ts"],
   "tsconfig": "tsconfig.build.json",
   "plugin": ["typedoc-plugin-markdown", "typedoc-vitepress-theme"],
   "out": "docs-site/reference",
