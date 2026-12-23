@@ -90,8 +90,8 @@ to that subgraph; nodes added through it are also members of the root graph.
 
 ## Read a parsed graph (`readGraph`)
 
-`readGraph(g)` returns these views of a graph's nodes, edges and attributes,
-with no layout. See [`readGraph`](/guide/api#readgraph) for the rules.
+`readGraph(g)` returns these views of a graph's nodes, edges, subgraphs and
+attributes, with no layout. See [`readGraph`](/guide/api#readgraph) for the rules.
 
 ### `GraphReader`
 
@@ -100,13 +100,16 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
-`directed` is true for `digraph`. `nodes()` and `edges()` iterate in creation
-order and start over each time they are iterated. The view is live: counts and
+`directed` is true for `digraph`. `attributes()` gives the attributes set for
+the graph itself, such as `bgcolor`. `nodes()`, `edges()` and `subgraphs()`
+iterate in creation order. All four start over each time they are iterated. The view is live: counts and
 iterations show the graph as it is when read.
 
 ### `NodeView`
@@ -145,6 +148,26 @@ interface EdgeView {
   goes to.
 - `attributes()`: its own attributes and the `edge [...]` defaults in force
   when it was created, by the same rules as a node's.
+
+### `SubgraphView`
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+- `index`: the subgraph's place in `subgraphs()`, from 0; this, not `name`, is
+  its identity.
+- `name`: the name as text. One written without a name has the name graphviz
+  gives it, `%` and a number.
+- `parent`: the `SubgraphView.index` of the subgraph that holds this one, or
+  `null` if the graph itself does.
+- `attributes()`: only what was set in this subgraph. A value it copied from
+  the graph around it is absent.
 
 ### `AttributeView`
 
@@ -662,7 +685,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (nested) |
 | `parse(dotSource)` | `Graph` |
-| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `attributes()` → `AttributeView`) |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

@@ -27,7 +27,7 @@ const TIMEOUT_MS = 60_000;
  */
 const CHECKED_FENCES: Record<string, number> = {
   'docs-site/guide/api.md': 16,
-  'docs-site/guide/types.md': 33,
+  'docs-site/guide/types.md': 34,
 };
 
 /**
