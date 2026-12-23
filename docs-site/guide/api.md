@@ -383,7 +383,7 @@ function readGraph(g: Graph): GraphReader;
 ```
 
 A read-only view of what a parsed (or built) graph holds: its nodes, edges,
-attributes and stored positions, without laying it out. Reading everything
+subgraphs, attributes and stored positions, without laying it out. Reading everything
 takes time in step with the size of the graph, so it suits very large files.
 
 - **Tell nodes apart by `index`, not `name`.** `"b"` and `<b>` are two nodes
@@ -392,6 +392,13 @@ takes time in step with the size of the graph, so it suits very large files.
 - **Attributes** are the item's own and the defaults in force when it was
   created. One that was never set is absent; one set to `""` is returned as
   `""`.
+- **Subgraphs** come from `subgraphs()`, clusters and others at any depth, each
+  after the one that holds it. `parent` is the index of that one, or `null` for
+  the graph itself.
+- **A subgraph's attributes** are only those set in that subgraph. Values it
+  copied from the graph around it are absent, so in `xdot` text the page's
+  `_draw_` is not repeated on a plain `{ ... }`. The graph's own attributes,
+  such as `bgcolor`, come from the reader's `attributes()`.
 - **A value with `html: true`** was written as `<...>` in the file. Show it as
   text; do not insert it into a page as markup.
 - **The view is live.** `render(g, 'dot')` stores its layout in the graph, so a
@@ -402,15 +409,15 @@ takes time in step with the size of the graph, so it suits very large files.
 
 See [the recipe](/guide/recipes#_7b-list-the-nodes-and-edges-of-a-dot-file-without-a-layout) for a worked example and
 [Types](/guide/types#read-a-parsed-graph-readgraph) for `GraphReader`,
-`NodeView`, `EdgeView` and `AttributeView`. [Reference](/reference/).
+`NodeView`, `EdgeView`, `SubgraphView` and `AttributeView`. [Reference](/reference/).
 
 ### `Graph`
 
 Opaque handle type re-exported from the internal model. Only the *type* is
 exposed (not the mutable class) — annotate a variable holding a builder's
 `.graph` or a `parse()` result with it, but don't construct or inspect its
-fields directly; use [`readGraph`](#readgraph) to read the nodes, edges and
-attributes it holds, and `getLayout` or `getDrawOps` for computed geometry.
+fields directly; use [`readGraph`](#readgraph) to read the nodes, edges,
+subgraphs and attributes it holds, and `getLayout` or `getDrawOps` for computed geometry.
 [Reference](/reference/).
 
 ## `@knowvah/dot-engine/render`

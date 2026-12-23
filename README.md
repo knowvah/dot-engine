@@ -463,8 +463,8 @@ function createGraph(opts?: CreateGraphOptions): GvGraphBuilder;
 function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
 
-// Read a parsed graph's nodes, edges, attributes and stored positions, without
-// laying it out (same two entries).
+// Read a parsed graph's nodes, edges, subgraphs, attributes and stored
+// positions, without laying it out (same two entries).
 function readGraph(g: Graph): GraphReader;
 
 // Lower-level orchestration, for callers that need engine/render control.
@@ -513,6 +513,10 @@ for (const edge of reader.edges()) {
 - **Attributes** are the item's own and the defaults in force when it was
   created. One that was never set is absent; one set to `""` is returned as
   `""`.
+- **`subgraphs()`** gives every subgraph at any depth, each after the one that
+  holds it (`parent`, an index, or `null` for the graph itself). Its
+  attributes are only those set in it, not the values it copied from the graph
+  around it. The graph's own attributes come from `reader.attributes()`.
 - **A value with `html: true`** was written as `<...>` in the file. Show it as
   text; do not insert it into a page as markup.
 - **`position()`** is the start of the node's `pos`, in points with y pointing

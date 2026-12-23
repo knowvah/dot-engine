@@ -13,6 +13,7 @@ import { ORACLE_VERSION } from '../corpus/oracle-paths.mjs';
 
 interface Contents {
   directed: boolean;
+  attributes: AttributeView[];
   nodes: {
     name: string;
     htmlName: boolean;
@@ -20,6 +21,7 @@ interface Contents {
     position: { x: number; y: number } | null;
   }[];
   edges: { tail: number; head: number; attributes: AttributeView[] }[];
+  subgraphs: { name: string; parent: number | null; attributes: AttributeView[] }[];
 }
 
 interface Expected {
@@ -38,11 +40,13 @@ function comparable(attributes: Iterable<AttributeView>): Record<string, [string
   return Object.fromEntries(set.map(({ key, value, html }) => [key, [value, html]]));
 }
 
-function fromGraphviz({ directed, nodes, edges }: Contents) {
+function fromGraphviz({ directed, attributes, nodes, edges, subgraphs }: Contents) {
   return {
     directed,
+    attributes: comparable(attributes),
     nodes: nodes.map((node) => ({ ...node, attributes: comparable(node.attributes) })),
     edges: edges.map((edge) => ({ ...edge, attributes: comparable(edge.attributes) })),
+    subgraphs: subgraphs.map((sub) => ({ ...sub, attributes: comparable(sub.attributes) })),
   };
 }
 
@@ -50,6 +54,7 @@ function fromReader(dot: string) {
   const reader = readGraph(parse(dot));
   return {
     directed: reader.directed,
+    attributes: comparable(reader.attributes()),
     nodes: [...reader.nodes()].map((node) => ({
       name: node.name,
       htmlName: node.htmlName,
@@ -60,6 +65,11 @@ function fromReader(dot: string) {
       tail: edge.tail,
       head: edge.head,
       attributes: comparable(edge.attributes()),
+    })),
+    subgraphs: [...reader.subgraphs()].map((sub) => ({
+      name: sub.name,
+      parent: sub.parent,
+      attributes: comparable(sub.attributes()),
     })),
   };
 }

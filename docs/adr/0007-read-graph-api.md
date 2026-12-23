@@ -8,6 +8,10 @@ Accepted 2026-12-13 by the maintainer, as proposed on 2026-12-12 (mission
 `plans/read-graph-api/`, decisions 1 to 8 in its `decisions.md`). It names no
 oracle: ADR-0006 stays the one that does.
 
+Extended 2026-12-23 with subgraphs and the graph's own attributes (items 2, 9
+and 10), because dot-explorer needs them to draw clusters, their labels, the
+background and rotated pages. Nothing that existed changed.
+
 ## Context
 
 `parse()` returns a `Graph` whose type is public but opaque. A caller that
@@ -25,11 +29,11 @@ loop over all nodes takes time proportional to nodes times edges.
 
 `@knowvah/dot-engine/api`, and so the root entry, exports
 `readGraph(graph: Graph): GraphReader` and the types `GraphReader`, `NodeView`,
-`EdgeView` and `AttributeView`.
+`EdgeView`, `SubgraphView` and `AttributeView`.
 
 1. **It reads; it does not write.** The model classes stay private.
-2. **It covers nodes and edges.** Clusters and graph attributes are left out
-   until a caller needs them. Adding them later breaks nothing.
+2. **It covers nodes, edges, subgraphs and the graph's own attributes.** The
+   last two were left out until a caller needed them.
 3. **A node's identity is its `index`,** its place in creation order, which is
    also the order of `nodes()`. Edges name their ends by index. The name is
    not an identity: `"b"` and `<b>` are two nodes, both named `b`.
@@ -49,6 +53,18 @@ loop over all nodes takes time proportional to nodes times edges.
    graph while reading it is not supported.
 8. **Reading everything takes time proportional to the graph's size.** A test
    in CI fails if that stops being true.
+9. **`subgraphs()` gives every subgraph at any depth, in creation order.** Each
+   comes after the one that holds it, and `parent` is the holder's index, or
+   null for the graph itself. As with nodes, `index` is the identity and the
+   name is not: two holders can each have a subgraph `s`. A subgraph added
+   later goes last, so the indices already given stay valid. A nameless
+   subgraph has the name cgraph gives it, such as `%3`.
+10. **A subgraph's `attributes()` gives only what was set in that subgraph,**
+    also when that is the text its parent has. cgraph copies the parent's
+    values into a new subgraph. Returning those too would give a plain `{ c }`
+    in `xdot` text the page's `_draw_`, and a caller would paint the
+    background a second time. The graph's own `attributes()` gives what was
+    set on the graph itself.
 
 An argument that is not an object throws `ERR_INVALID_ARG_TYPE`, as the other
 functions of this entry do. A malformed `pos` is data, not an error.
@@ -60,6 +76,10 @@ functions of this entry do. A malformed `pos` is data, not an error.
   caller that shows attributes wants the ones that were set.
 - `%lf` also reads `inf`, `nan` and hexadecimal numbers. `position()` returns
   `null` for those.
+- When a graph changes an attribute that it already set, cgraph first gives
+  each of its direct subgraphs a symbol of its own with the old value
+  (`unviewsubgraphsattr`), and the DOT writer then prints it there. The reader
+  leaves that value out: the file did not set it in the subgraph.
 
 As in C, `key` in an edge statement names the edge and is not one of its
 attributes, so `attributes()` does not return it. (2.14.0 did, because its
@@ -79,6 +99,9 @@ parser stored `key` as an attribute: #379.)
 ## Consequences
 
 - The release is a minor version; nothing that exists changes.
+- A subgraph's view does not show the values it inherits. A caller that wants
+  those cannot rebuild them from the parents' views either, since a copy is
+  made when the subgraph opens; it would need an addition to this API.
 - A caller must keep nodes apart by index. The README says so.
 - Strings from `parse(Uint8Array)` can hold lone surrogates (ADR-0005). The
   reader passes them on unchanged.
