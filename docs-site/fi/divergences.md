@@ -1300,7 +1300,7 @@ Todiste: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Mikä eroaa.** svg:ssä tunnettu värinimi säilyttää koko listamerkkijonon, ja natiivi kirjoittaa sen raakana attribuuttiin (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), joten `"` päättää attribuutin ja `onclick="x"` muuttuu omaksi attribuutikseen: `<ellipse fill="red:" onclick="x" …>`. Portti XML-escapaa merkkijonon: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Tekstin täyttö (`svg_textspan`) escapataan samoin. Värimerkkijono ilman näitä neljää merkkiä kirjoitetaan tavu tavulta samoin kuin natiivi sen kirjoittaa.
 
-**Miksi hyväksytty.** Tämä on tietoturvakorjaus, joka tehtiin ylläpitäjän ratkaisulla (#319, 2026-12-11) säännön ADR-0003 sijaan, jonka mukaan vain mukana kannettu upstream-korjaus saa muuttaa portin käyttäytymistä: natiivin tuloste antaa epäluotettavan DOT:n lisätä SVG:hen attribuutteja, kuten tapahtumankäsittelijöitä. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` lukitsee escapatun tulosteen koettimelle `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Miksi hyväksytty.** Tämä on tietoturvakorjaus, joka tehtiin ylläpitäjän ratkaisulla (#319, 2026-12-11) säännön ADR-0003 sijaan, jonka mukaan vain mukana kannettu upstream-korjaus saa muuttaa portin käyttäytymistä: natiivin tuloste antaa epäluotettavan DOT:n lisätä SVG:hen attribuutteja, kuten tapahtumankäsittelijöitä. Upstream-issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` lukitsee escapatun tulosteen koettimelle `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

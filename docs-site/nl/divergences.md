@@ -1291,7 +1291,7 @@ Bewijs: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Wat afwijkt.** Voor svg behoudt een bekende kleurnaam de hele lijststring, en native schrijft die ongewijzigd in het attribuut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), zodat de `"` het attribuut beëindigt en `onclick="x"` een eigen attribuut wordt: `<ellipse fill="red:" onclick="x" …>`. De port XML-escaped de string: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. De tekstvulling (`svg_textspan`) wordt op dezelfde manier geëscaped. Een kleurstring zonder die vier tekens wordt byte voor byte geschreven zoals native hem schrijft.
 
-**Waarom geaccepteerd.** Dit is een beveiligingsfix, genomen op beslissing van de maintainer (#319, 2026-12-11) in plaats van de ADR-0003-regel dat alleen een meegedragen upstream-fix het gedrag van de port mag wijzigen: de uitvoer van native laat niet-vertrouwde DOT attributen, zoals event handlers, aan de SVG toevoegen. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` legt de geëscapete uitvoer vast voor de probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Waarom geaccepteerd.** Dit is een beveiligingsfix, genomen op beslissing van de maintainer (#319, 2026-12-11) in plaats van de ADR-0003-regel dat alleen een meegedragen upstream-fix het gedrag van de port mag wijzigen: de uitvoer van native laat niet-vertrouwde DOT attributen, zoals event handlers, aan de SVG toevoegen. Upstream-issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` legt de geëscapete uitvoer vast voor de probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

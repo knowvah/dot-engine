@@ -1169,7 +1169,7 @@ plain と stderr は一致）、`accepted-divergences-engines.json` と
 
 **何が異なるか。** svg では、既知の色名はリスト文字列全体を保持し、ネイティブはそれを属性にそのまま書き出します（`svg_print_paint`、`plugin/core/gvrender_core_svg.c:126`）。そのため `"` が属性を終わらせ、`onclick="x"` が独立した属性になります：`<ellipse fill="red:" onclick="x" …>`。ポートは文字列を XML エスケープします：`<ellipse fill="red:&quot; onclick=&quot;x" …>`。テキストの塗りつぶし（`svg_textspan`）も同じようにエスケープされます。これら 4 文字を含まない色文字列は、ネイティブと同じくバイト単位でそのまま書き出されます。
 
-**受け入れる理由。** これはセキュリティ修正で、持ち込んだ upstream の修正だけがポートの挙動を変えてよいとする ADR-0003 の規則の代わりに、メンテナーの裁定（#319、2026-12-11）で行いました。ネイティブの出力では、信頼できない DOT がイベントハンドラーなどの属性を SVG に追加できてしまいます。upstream の issue：https://gitlab.com/sseely/graphviz/-/work_items/20。`src/render/svg-color-sink.test.ts` は、プローブ `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` についてエスケープ後の出力を固定します。
+**受け入れる理由。** これはセキュリティ修正で、持ち込んだ upstream の修正だけがポートの挙動を変えてよいとする ADR-0003 の規則の代わりに、メンテナーの裁定（#319、2026-12-11）で行いました。ネイティブの出力では、信頼できない DOT がイベントハンドラーなどの属性を SVG に追加できてしまいます。upstream の issue：https://gitlab.com/knowvah/graphviz/-/work_items/20。`src/render/svg-color-sink.test.ts` は、プローブ `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` についてエスケープ後の出力を固定します。
 
 ---
 

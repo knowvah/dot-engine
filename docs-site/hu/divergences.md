@@ -1290,7 +1290,7 @@ Bizonyíték: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Mi tér el.** Az svg esetében az ismert színnév megtartja a teljes listaláncot, a natív pedig nyersen írja az attribútumba (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), így a `"` lezárja az attribútumot, és `onclick="x"` önálló attribútummá válik: `<ellipse fill="red:" onclick="x" …>`. A port XML-escape-eli a láncot: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. A szöveg kitöltése (`svg_textspan`) ugyanígy escape-elt. Az a színlánc, amely nem tartalmazza ezt a négy karaktert, bájtról bájtra úgy íródik ki, ahogy a natív kiírja.
 
-**Miért elfogadott.** Ez biztonsági javítás, karbantartói döntéssel hozták (#319, 2026-12-11) az ADR-0003 szabálya helyett, amely szerint csak egy átvitt upstream-javítás változtathatja meg a port viselkedését: a natív kimenet lehetővé teszi, hogy a nem megbízható DOT attribútumokat, például eseménykezelőket adjon az SVG-hez. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. A `src/render/svg-color-sink.test.ts` rögzíti az escape-elt kimenetet a `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` próbához.
+**Miért elfogadott.** Ez biztonsági javítás, karbantartói döntéssel hozták (#319, 2026-12-11) az ADR-0003 szabálya helyett, amely szerint csak egy átvitt upstream-javítás változtathatja meg a port viselkedését: a natív kimenet lehetővé teszi, hogy a nem megbízható DOT attribútumokat, például eseménykezelőket adjon az SVG-hez. Upstream issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. A `src/render/svg-color-sink.test.ts` rögzíti az escape-elt kimenetet a `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` próbához.
 
 ---
 

@@ -1474,7 +1474,7 @@ stale. Evidence:
 
 **Why accepted.** `emit_background` frees `clrs[0]` (`lib/common/emit.c:1518`) while svg's fill state still points at it (`gvrender_resolve_color` keeps `color->u.string = name`, `lib/gvc/gvrender.c:193`), so native's output is freed memory, not a colour; it was `fill=""` in 8 of 8 measured runs. The port prints the colour C meant. No corpus input reaches this; `src/gvc/emit-xdot.test.ts` pins it.
 
-Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/2 (branch `fix/background-freed-fill`).
+Fork issue: https://gitlab.com/knowvah/graphviz/-/work_items/2 (branch `fix/background-freed-fill`).
 
 ### A14. One auxiliary edge per pair of sibling clusters (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
@@ -1499,7 +1499,7 @@ Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **What differs.** For svg, a known colour name keeps the whole list string, and native writes it raw into the attribute (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), so the `"` ends the attribute and `onclick="x"` becomes an attribute of its own: `<ellipse fill="red:" onclick="x" …>`. The port XML-escapes the string: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. The text fill (`svg_textspan`) is escaped the same way. A colour string without those four characters is written byte-for-byte as native writes it.
 
-**Why accepted.** This is a security fix, made by maintainer ruling (#319, 2026-12-11) in place of the ADR-0003 rule that only a carried upstream fix may change port behaviour: native's output lets untrusted DOT add attributes, such as event handlers, to the SVG. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` pins the escaped output for the probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Why accepted.** This is a security fix, made by maintainer ruling (#319, 2026-12-11) in place of the ADR-0003 rule that only a carried upstream fix may change port behaviour: native's output lets untrusted DOT add attributes, such as event handlers, to the SVG. Upstream issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` pins the escaped output for the probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ### A16. A partial character at the end of an xdot string is dropped {#a16-partial-character-in-an-xdot-string}
 
@@ -2008,7 +2008,7 @@ Each item states what native does and what the port does.
   (`lib/common/output.c:403-404`). The port's `json` and `json0` writers undo
   the proxies before writing, as C does; its `dot` and `xdot` writers read the
   `__0:` proxies, so for them the undo runs at the next layout, not at render.
-  Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
+  Fork issue: https://gitlab.com/knowvah/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
 - **neato on a subgraph.** Native exited 139 laying out either subgraph of the one graph tested, a plain
   subgraph and a cluster. The port returns output.
 - **`sep` or `esep` without a number.** For an empty value, blanks or a lone `+`,

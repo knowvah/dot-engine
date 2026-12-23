@@ -480,7 +480,7 @@ describe('mergeRows / buildRegistry', () => {
       id: 'a',
       class: 'mirror',
       status: 'filed',
-      links: { forkIssue: 'sseely/graphviz#1', divergence: 'd' },
+      links: { forkIssue: 'knowvah/graphviz#1', divergence: 'd' },
       note: 'hand',
     });
     const merged = mergeRows([hand], scanned);

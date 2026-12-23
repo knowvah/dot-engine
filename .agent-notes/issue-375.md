@@ -1,7 +1,7 @@
 # issue-375 mission (mincross `reorder` speed): observations (2026-12-12)
 
 ## Observation: the fork's `reorder_chain` can leave a rank valid that the bubble sort invalidates
-- **Context**: porting sseely/graphviz!3 (`ef7eb456d:lib/dotgen/mincross.c`) and comparing it with the
+- **Context**: porting knowvah/graphviz!3 (`ef7eb456d:lib/dotgen/mincross.c`) and comparing it with the
   old sort on generated ranks.
 - **Finding**: the old sort sets `valid = false` when any pass exchanged a pair. `reorder_chain` sets it
   only when a node ended somewhere else. With `reverse`, the closing rotation can bring every run of equal
@@ -15,7 +15,7 @@
   `mincross-reorder.test.ts` and `mincross-reorder-equiv.test.ts`)
 
 ## Observation: the port is ahead of the oracle in speed here, not in output
-- **Context**: the carried 16.1.3 oracle has neither graphviz!5213 nor sseely/graphviz!3.
+- **Context**: the carried 16.1.3 oracle has neither graphviz!5213 nor knowvah/graphviz!3.
 - **Finding**: port-to-native time ratios in `test/corpus/PERF.md` were measured before this change, so they
   are stale for graphs that spend their time in mincross, and a new bench compares a port with the change
   against a native build without it.

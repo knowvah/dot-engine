@@ -410,8 +410,8 @@
       "status": "none",
       "links": {
         "divergence": "docs/known-divergences.md#a13-freed-fill-in-the-background-replay",
-        "forkIssue": "https://gitlab.com/sseely/graphviz/-/work_items/2",
-        "forkBranch": "https://gitlab.com/sseely/graphviz/-/tree/fix/background-freed-fill"
+        "forkIssue": "https://gitlab.com/knowvah/graphviz/-/work_items/2",
+        "forkBranch": "https://gitlab.com/knowvah/graphviz/-/tree/fix/background-freed-fill"
       },
       "note": "emit_background frees clrs[0] (emit.c:1518) while svg fill state still points at it, so native prints freed memory (fill=\"\" in 8 of 8 runs). Port prints the colour C meant. Site proven (A13)."
     },
@@ -1865,7 +1865,7 @@
         "divergence": "https://github.com/knowvah/dot-engine/issues/266",
         "dotEngineIssue": "https://github.com/knowvah/dot-engine/issues/266",
         "upstreamMr": "https://gitlab.com/graphviz/graphviz/-/merge_requests/5152",
-        "forkBranch": "https://gitlab.com/sseely/graphviz/-/tree/carried/plain-canon-use-after-free"
+        "forkBranch": "https://gitlab.com/knowvah/graphviz/-/tree/carried/plain-canon-use-after-free"
       },
       "note": "-Tplain: canon() agstrdups the label, agstrcanon returns the same pointer when no quoting is needed, agstrfree frees it, printstring reads freed memory (output.c:103-108; graphviz#2876, upstream MR graphviz!5152 filed). Port prints the right text. Site proven (#266). Carried as oracle patch 0001 (U1, docs/known-divergences.md#u1); the MR is open, so status stays at the seeded value until the maintainer rules."
     },
@@ -3741,8 +3741,8 @@
       "status": "none",
       "links": {
         "divergence": "docs/known-divergences.md#native-crashes-and-heap-address-variation-part-10",
-        "forkIssue": "https://gitlab.com/sseely/graphviz/-/work_items/4",
-        "forkBranch": "https://gitlab.com/sseely/graphviz/-/tree/fix/fdp-pointer-compare"
+        "forkIssue": "https://gitlab.com/knowvah/graphviz/-/work_items/4",
+        "forkBranch": "https://gitlab.com/knowvah/graphviz/-/tree/fix/fdp-pointer-compare"
       },
       "note": "fdp layouts vary with heap addresses: deriveGraph and genPorts compare node pointers (layout.c:466,501,637). Row is keyed on deriveGraph; genPorts (port src/layout/fdp/ports.ts) shares the cause. Port is deterministic. Site proven (part 10, item 3)."
     },

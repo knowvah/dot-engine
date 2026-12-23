@@ -1286,7 +1286,7 @@ Sönnunargögn: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Hvað er ólíkt.** Fyrir svg heldur þekkt litaheiti öllum listastrengnum og upprunalega útgáfan skrifar hann óunninn í eigindina (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), svo `"` lýkur eigindinni og `onclick="x"` verður sjálfstæð eigind: `<ellipse fill="red:" onclick="x" …>`. Gáttin XML-escape-ar strenginn: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Textafylling (`svg_textspan`) er escape-uð á sama hátt. Litastrengur án þessara fjögurra stafa er skrifaður bæti fyrir bæti eins og upprunalega útgáfan skrifar hann.
 
-**Hvers vegna samþykkt.** Þetta er öryggisleiðrétting, gerð með úrskurði umsjónarmanns (#319, 2026-12-11) í stað reglu ADR-0003 um að aðeins flutt upstream-leiðrétting megi breyta hegðun gáttarinnar: úttak upprunalegu útgáfunnar leyfir ótraustu DOT að bæta eigindum, svo sem atburðameðhöndlurum, við SVG. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` festir escape-aða úttakið fyrir könnunina `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Hvers vegna samþykkt.** Þetta er öryggisleiðrétting, gerð með úrskurði umsjónarmanns (#319, 2026-12-11) í stað reglu ADR-0003 um að aðeins flutt upstream-leiðrétting megi breyta hegðun gáttarinnar: úttak upprunalegu útgáfunnar leyfir ótraustu DOT að bæta eigindum, svo sem atburðameðhöndlurum, við SVG. Upstream-issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` festir escape-aða úttakið fyrir könnunina `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

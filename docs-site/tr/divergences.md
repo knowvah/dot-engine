@@ -1284,7 +1284,7 @@ Kanıt: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Ne farklı.** svg için bilinen bir renk adı listenin tüm dizgesini korur ve yerel, onu ham olarak özniteliğe yazar (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`); böylece `"` özniteliği sonlandırır ve `onclick="x"` ayrı bir öznitelik olur: `<ellipse fill="red:" onclick="x" …>`. Port dizgeyi XML olarak kaçışlar: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Metin dolgusu (`svg_textspan`) da aynı şekilde kaçışlanır. Bu dört karakteri içermeyen bir renk dizgesi, yerelin yazdığı gibi bayt bayt yazılır.
 
-**Neden kabul edildi.** Bu bir güvenlik düzeltmesidir; yalnızca taşınan bir upstream düzeltmesinin portun davranışını değiştirebileceğini söyleyen ADR-0003 kuralı yerine bakımcı kararıyla (#319, 2026-12-11) yapılmıştır: yerelin çıktısı güvenilmeyen DOT'un SVG'ye olay işleyicileri gibi öznitelikler eklemesine izin verir. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`, `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` probu için kaçışlanmış çıktıyı sabitler.
+**Neden kabul edildi.** Bu bir güvenlik düzeltmesidir; yalnızca taşınan bir upstream düzeltmesinin portun davranışını değiştirebileceğini söyleyen ADR-0003 kuralı yerine bakımcı kararıyla (#319, 2026-12-11) yapılmıştır: yerelin çıktısı güvenilmeyen DOT'un SVG'ye olay işleyicileri gibi öznitelikler eklemesine izin verir. Upstream issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`, `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` probu için kaçışlanmış çıktıyı sabitler.
 
 ---
 
