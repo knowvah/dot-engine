@@ -11,7 +11,6 @@
  * @see lib/neatogen/overlap.c:remove_overlap (15.0.0)
  */
 
-import { RenderError } from '../../errors.js';
 import { fma } from '../../common/fma.js';
 import { cdrand } from '../../common/crand.js';
 import {
@@ -33,35 +32,33 @@ import {
   AUTOP,
   QUAD_TREE_NONE,
   QUAD_TREE_FAST,
+  QUAD_TREE_HYBRID,
+  QUAD_TREE_HYBRID_SIZE,
   springElectricalEmbedding,
 } from './spring-electrical.js';
+import { springElectricalEmbeddingFast, springElectricalEmbeddingSlow } from './spring-electrical-batch.js';
+import {
+  attachEdgeLabelCoordinates, type EdgeLabelNodes, isStraightLineScheme, shortingEdgeLabelNodes,
+} from './edge-label-nodes.js';
 import { postProcessSmoothing } from './post-process.js';
 import { removeOverlapPrism } from '../neato/overlap-prism.js';
 
-// ---------------------------------------------------------------------------
-// Quadtree scheme dispatch (loud for the unported embeddings)
-// ---------------------------------------------------------------------------
-
 /**
- * Mirror of the per-level dispatch: NONE -> _slow, FAST (or HYBRID above
- * QUAD_TREE_HYBRID_SIZE) -> _fast, else the NORMAL embedding. The first two
- * are not ported. HYBRID is unreachable here: sfdp's quadtree parser only
- * yields NONE/NORMAL/FAST (sfdpinit.c:late_quadtree_scheme).
+ * One level, by quadtree scheme.
  * @see lib/sfdpgen/spring_electrical.c:multilevel_spring_electrical_embedding (1140-1148)
  */
 function embedLevel(
   dim: number, A: SpMatrix, ctrl: SpringElectricalControl, xc: number[],
 ): void {
-  if (ctrl.tscheme === QUAD_TREE_NONE || ctrl.tscheme === QUAD_TREE_FAST) {
-    // Name the resolved scheme: "0"/"false" select none, "2" selects fast.
-    const [value, what] = ctrl.tscheme === QUAD_TREE_NONE
-      ? ['none', 'spring_electrical_embedding_slow']
-      : ['fast', 'spring_electrical_embedding_fast'];
-    throw new RenderError(
-      `quadtree=${value}: ${what} is not supported yet`,
-      'UNSUPPORTED_FEATURE');
+  const { tscheme } = ctrl;
+  if (tscheme === QUAD_TREE_NONE) {
+    springElectricalEmbeddingSlow(dim, A, ctrl, xc);
+  } else if (tscheme === QUAD_TREE_FAST
+    || (tscheme === QUAD_TREE_HYBRID && A.m > QUAD_TREE_HYBRID_SIZE)) {
+    springElectricalEmbeddingFast(dim, A, ctrl, xc);
+  } else {
+    springElectricalEmbedding(dim, A, ctrl, xc);
   }
-  springElectricalEmbedding(dim, A, ctrl, xc);
 }
 
 // ---------------------------------------------------------------------------
@@ -117,6 +114,28 @@ function pcpCovariance(n: number, dim: number, x: number[], y: number[]): void {
   }
 }
 
+/** Both rotations start with this. */
+function moveCentreToOrigin(n: number, dim: number, x: number[]): void {
+  const center = [0, 0];
+  for (let i = 0; i < n; i++) {
+    for (let k = 0; k < dim; k++) center[k]! += x[i * dim + k]!;
+  }
+  for (let i = 0; i < dim; i++) center[i]! /= n;
+  for (let i = 0; i < n; i++) {
+    for (let k = 0; k < dim; k++) x[dim * i + k]! -= center[k]!;
+  }
+}
+
+/** Both rotations end with this. */
+function turnToAxis(n: number, dim: number, x: number[], axis: number[]): void {
+  for (let i = 0; i < n; i++) {
+    const x0 = fma(x[dim * i]!, axis[0]!, x[dim * i + 1]! * axis[1]!);
+    const x1 = fma(-x[dim * i]!, axis[1]!, x[dim * i + 1]! * axis[0]!);
+    x[dim * i] = x0;
+    x[dim * i + 1] = x1;
+  }
+}
+
 /**
  * Principal-component rotation about the centroid.
  *
@@ -129,14 +148,7 @@ function pcpCovariance(n: number, dim: number, x: number[], y: number[]): void {
  */
 export function pcpRotate(n: number, dim: number, x: number[]): void {
   const y = [0, 0, 0, 0];
-  const center = [0, 0];
-  for (let i = 0; i < n; i++) {
-    for (let k = 0; k < dim; k++) center[k]! += x[i * dim + k]!;
-  }
-  for (let i = 0; i < dim; i++) center[i]! /= n;
-  for (let i = 0; i < n; i++) {
-    for (let k = 0; k < dim; k++) x[dim * i + k]! -= center[k]!;
-  }
+  moveCentreToOrigin(n, dim, x);
   pcpCovariance(n, dim, x, y);
   const axis = [0, 1];
   if (y[1] !== 0) {
@@ -148,12 +160,17 @@ export function pcpRotate(n: number, dim: number, x: number[]): void {
   const dist = Math.sqrt(fma(axis[0]!, axis[0]!, 1));
   axis[0] = axis[0]! / dist;
   axis[1] = axis[1]! / dist;
-  for (let i = 0; i < n; i++) {
-    const x0 = fma(x[dim * i]!, axis[0]!, x[dim * i + 1]! * axis[1]!);
-    const x1 = fma(-x[dim * i]!, axis[1]!, x[dim * i + 1]! * axis[0]!);
-    x[dim * i] = x0;
-    x[dim * i + 1] = x1;
-  }
+  turnToAxis(n, dim, x, axis);
+}
+
+/** As in C: pi has six digits. */
+const RADIANS_PER_DEGREE = 3.14159 / 180;
+
+/** Turns the layout by `rotation` degrees. @see lib/sfdpgen/spring_electrical.c:rotate */
+function rotate(n: number, dim: number, x: number[], angle: number): void {
+  moveCentreToOrigin(n, dim, x);
+  const radians = -angle * RADIANS_PER_DEGREE;
+  turnToAxis(n, dim, x, [Math.cos(radians), Math.sin(radians)]);
 }
 
 /** Pull each node halfway toward its neighbor average. @see spring_electrical.c:interpolate_coord */
@@ -210,13 +227,11 @@ function prolongate(
 /**
  * Coarsen, embed coarsest-to-finest with prolongation, rotate to the
  * principal axis, and apply the overlap scaling.
- * The edge-label-scheme path is not ported (no |edgelabel| nodes in
- * any supported input).
  * @see lib/sfdpgen/spring_electrical.c:multilevel_spring_electrical_embedding
  */
 export function multilevelSpringElectricalEmbedding(
   dim: number, A0: SpMatrix, ctrl: SpringElectricalControl,
-  labelSizes: number[] | null, x: number[],
+  labelSizes: number[] | null, x: number[], labels?: EdgeLabelNodes,
 ): void {
   const ctrl0 = { ...ctrl };
   const n = A0.n;
@@ -227,6 +242,18 @@ export function multilevelSpringElectricalEmbedding(
     A = smGetRealAdjacencySymmetrized(A);
   } else {
     A = smRemoveDiagonal(A);
+  }
+
+  if (labels !== undefined && labels.nodes.length > 0 && isStraightLineScheme(labels.scheme)) {
+    // Lay the graph out with an edge for each label node, then put the label
+    // nodes at the average of their neighbours.
+    const x2 = new Array<number>(A.m * dim).fill(0);
+    multilevelSpringElectricalEmbedding(
+      dim, shortingEdgeLabelNodes(A, labels.nodes), ctrl, null, x2);
+    attachEdgeLabelCoordinates(dim, A, labels.nodes, x, x2);
+    removeOverlapPrism(
+      dim, A, x, labelSizes, ctrl.overlap, ctrl.initialScaling, ctrl.doShrinking, labels);
+    return;
   }
 
   const grid0 = multilevelNew(A, ctrl.multilevels);
@@ -259,13 +286,13 @@ export function multilevelSpringElectricalEmbedding(
 
   /* rotation has to be done before overlap removal */
   if (dim === 2) pcpRotate(n, dim, x);
-  // ctrl.rotation === 0 for all supported inputs (rotate() not ported)
+  if (ctrl.rotation !== 0) rotate(n, dim, x, ctrl.rotation);
 
   // remove_overlap: initial scaling, then (ntry>0) the PRISM OverlapSmoother.
   // labelSizes is null unless ctrl.overlap >= 0 (AM_PRISM), so non-prism modes
   // no-op here; the scale/none family runs post-layout via removeOverlapWith.
   removeOverlapPrism(
-    dim, A, x, labelSizes, ctrl.overlap, ctrl.initialScaling, ctrl.doShrinking);
+    dim, A, x, labelSizes, ctrl.overlap, ctrl.initialScaling, ctrl.doShrinking, labels);
 
   Object.assign(ctrl, ctrl0); // C: *ctrl = ctrl0
 }

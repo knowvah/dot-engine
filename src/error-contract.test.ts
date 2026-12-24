@@ -16,7 +16,8 @@ import type { Graph } from './index.js';
 import { DOT_LAYOUT_ENGINE } from './layout/dot/index.js';
 
 const VALID = 'digraph { a -> b }';
-const UNSUPPORTED = 'graph{rotation=45; a--b}';
+/** Native crashes on this one, so it stays unsupported. */
+const UNSUPPORTED = 'graph{label_scheme=1; overlap=prism; a--"|edgelabel|1"--b}';
 const UNKNOWN_LAYOUT = 'graph{layout=nope; a--b}';
 const NULL = null as never;
 
@@ -65,7 +66,7 @@ describe.each(DOT_ENTRY_POINTS)('$name error contract', ({ run }) => {
     expect(err).toBeInstanceOf(DotEngineError);
   });
 
-  it('throws RenderError UNSUPPORTED_FEATURE for sfdp rotation', () => {
+  it('throws RenderError UNSUPPORTED_FEATURE for sfdp label_scheme=1 with prism', () => {
     const err = thrownBy(() => run(UNSUPPORTED, 'sfdp'));
     expectCode(err, RenderError, 'UNSUPPORTED_FEATURE');
     expect((err as RenderError).type).toBe('semantic');

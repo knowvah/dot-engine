@@ -2,13 +2,13 @@
 
 /**
  * Stress majorization on a sparse set of pairs: the step that prism overlap removal and
- * sfdp's `smoothing` share. Only `SM_SCHEME_NORMAL` is here: the edge-label schemes need
- * `ELSCHEME` constraints, which only `remove_overlap` sets (see `init.ts`).
+ * sfdp's `smoothing` share. Only `remove_overlap` sets edge-label constraints.
  * @see lib/sfdpgen/post_process.c
  */
 
 import type { SpMatrix } from './sparse-matrix.js';
-import { smCopy, smMultiplyDense } from './sparse-matrix.js';
+import type { LabelConstraints } from './edge-label-nodes.js';
+import { smAdd, smCopy, smMultiplyDense } from './sparse-matrix.js';
 import { smSolve, vectorProduct } from './sparse-solve.js';
 import { distance } from './spring-electrical.js';
 import { cdrand } from '../../common/crand.js';
@@ -25,6 +25,8 @@ export interface StressMajorizationSmoother {
   lambda: number[];
   tolCg: number;
   maxitCg: number;
+  /** What `SM_SCHEME_NORMAL_ELABEL` adds; C works it out from the positions in each call. */
+  labels?: (x: number[]) => LabelConstraints;
 }
 
 /** @see lib/sfdpgen/post_process.c:total_distance */
@@ -81,7 +83,9 @@ function refreshRow(
 export function stressMajorizationSmooth(
   sm: StressMajorizationSmoother, dim: number, x: number[], maxitSm: number,
 ): number {
-  const { Lw, lambda } = sm;
+  const { lambda } = sm;
+  const labels = sm.labels?.(x);
+  const Lw = labels === undefined ? sm.Lw : smAdd(sm.Lw, labels.Lc);
   const Lwdd = smCopy(sm.Lwd);
   const m = Lw.m;
   let iter = 0;
@@ -103,6 +107,8 @@ export function stressMajorizationSmooth(
         y[i * dim + j] = fma(lambda[i]!, x0[i * dim + j]!, y[i * dim + j]!);
       }
     }
+
+    if (labels !== undefined) for (let i = 0; i < m * dim; i++) y[i]! += labels.rhs[i]!;
 
     smSolve(Lw, dim, x, y, sm.tolCg, sm.maxitCg);
 

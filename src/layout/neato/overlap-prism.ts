@@ -22,6 +22,7 @@ import {
   MATRIX_TYPE_REAL, FORMAT_COORD,
 } from '../sfdp/sparse-matrix.js';
 import { stressMajorizationSmooth, type StressMajorizationSmoother } from '../sfdp/stress-smoother.js';
+import { edgeLabelConstraints, type EdgeLabelNodes } from '../sfdp/edge-label-nodes.js';
 import { distance, averageEdgeLength } from '../sfdp/spring-electrical.js';
 import { fmax, fmin } from '../../common/libm-fminmax.js';
 import { libmHypot } from '../../common/libm-hypot.js';
@@ -329,13 +330,24 @@ function scaleToEdgeLength(dim: number, A: SpMatrix, x: number[], avgLabelSize: 
   for (let i = 0; i < dim * A.m; i++) x[i]! *= dist;
 }
 
+/** Below this change of the layout, a loop with label nodes has converged. */
+const PENALTY_EPSILON = 0.005;
+/** The change before the first step. */
+const LARGE = 100000;
+
+/** @see lib/neatogen/overlap.c:check_convergence */
+function hasConverged(maxOverlap: number, res: number, hasPenaltyTerms: boolean): boolean {
+  return hasPenaltyTerms ? res < PENALTY_EPSILON : maxOverlap <= 1;
+}
+
 /**
- * The full PRISM overlap-removal loop (ELSCHEME_NONE path).
+ * The PRISM overlap-removal loop. With label nodes it runs once more without
+ * them at the end.
  * @see lib/neatogen/overlap.c:remove_overlap
  */
 export function removeOverlapPrism(
   dim: number, A: SpMatrix, x: number[], labelSizes: number[] | null,
-  ntry: number, initialScaling: number, doShrinking: boolean,
+  ntry: number, initialScaling: number, doShrinking: boolean, labels?: EdgeLabelNodes,
 ): void {
   if (!labelSizes) return;
 
@@ -354,14 +366,18 @@ export function removeOverlapPrism(
 
   let neighborhoodOnly = true;
   let shrink = false;
+  let res = LARGE;
+  const labelNodes = labels?.nodes ?? [];
+  const hasPenaltyTerms = labelNodes.length > 0;
 
   for (let i = 0; i < ntry; i++) {
     const { sm, maxOverlap } = overlapSmootherNew(
       A.m, dim, x, labelSizes, neighborhoodOnly, shrink);
-    if (maxOverlap <= 1) {
+    if (hasConverged(maxOverlap, res, hasPenaltyTerms)) {
       if (!neighborhoodOnly) {
         break;
       }
+      res = LARGE;
       neighborhoodOnly = false;
       if (doShrinking) {
         shrink = true;
@@ -370,6 +386,9 @@ export function removeOverlapPrism(
     }
     // OverlapSmoother_smooth: a single stress-majorization iteration is
     // found to give better results and save time (C comment).
-    stressMajorizationSmooth(sm, dim, x, 1);
+    if (hasPenaltyTerms) sm.labels = (at) => edgeLabelConstraints(A, labelNodes, dim, at);
+    res = stressMajorizationSmooth(sm, dim, x, 1);
   }
+
+  if (hasPenaltyTerms) removeOverlapPrism(dim, A, x, labelSizes, ntry, 0, doShrinking);
 }
