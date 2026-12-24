@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parseLandscape, parseGraphPad, parseGraphMargin, initJobViewport } from './viewport.js';
+import { parseLandscape, parseGraphPad, parseGraphMargin, initJobViewport, canvasOriginOf } from './viewport.js';
 import { SVG_PAD, SVG_MARGIN } from '../render/svg-helpers.js';
 import { Graph as GraphClass } from '../model/graph.js';
 import type { Graph } from '../model/graph.js';
@@ -177,5 +177,22 @@ describe('parseGraphMargin — sscanf("%lf,%lf") + init_job_margin fallback', ()
 
   it('distinct default from parseGraphPad (0 vs 4)', () => {
     expect(parseGraphMargin(undefined)).not.toEqual(parseGraphPad(undefined, SVG_PAD));
+  });
+});
+
+describe('canvasOriginOf (center=)', () => {
+  const view = { x: 60, y: 100 };
+  const centered = graphWith('center', 'true');
+
+  it('is the margin without center, and with it when both are positive', () => {
+    const margin = { x: 72, y: 36 };
+    expect(canvasOriginOf(graphWith('center', 'false'), view, { x: -72, y: -36 }, false)).toEqual({ x: -72, y: -36 });
+    expect(canvasOriginOf(centered, view, margin, false)).toEqual(margin);
+  });
+
+  it('adds half of what a negative margin leaves over, per side of the turned page', () => {
+    // page 144 x 144 around 60 x 100, then around 100 x 60
+    expect(canvasOriginOf(centered, view, { x: -72, y: -72 }, false)).toEqual({ x: -30, y: -50 });
+    expect(canvasOriginOf(centered, view, { x: -72, y: -72 }, true)).toEqual({ x: -50, y: -30 });
   });
 });

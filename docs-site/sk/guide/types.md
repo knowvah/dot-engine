@@ -298,6 +298,7 @@ Pozrite [Vykreslenie do iných formátov](/sk/guide/render-formats).
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }

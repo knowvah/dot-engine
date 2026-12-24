@@ -13,7 +13,7 @@ import type { Edge } from '../../model/edge.js';
 import { IGNORED } from '../../layout/dot/rank.js';
 import { POINTS_PER_INCH } from '../../model/geom.js';
 import type { FieldT } from '../../common/types.js';
-import { gfmt5 } from './xdot-ops.js';
+import { gfmt5, lpStr } from './xdot-ops.js';
 
 /**
  * C's `attach_attrs` edge loop skips IGNORED edges and edges with no spline
@@ -34,7 +34,7 @@ export function edgeAttrsAttached(e: Edge): boolean {
  */
 export function nodePosRaw(n: Node): string {
   const c = n.info.coord;
-  let raw = gfmt5(c.x) + ',' + gfmt5(c.y);
+  let raw = lpStr(c);
   const odim = n.root.info.odim ?? 2;
   for (let k = 2; odim >= 3 && k < odim; k++) {
     raw += ',' + gfmt5(POINTS_PER_INCH * (n.info.pos?.[k] ?? 0));
@@ -54,8 +54,8 @@ export function appendRecordRects(n: Node, f: FieldT, out: string[]): void {
   const c = n.info.coord;
   if (f.n_flds === 0) {
     out.push(
-      gfmt5(f.b.ll.x + c.x) + ',' + gfmt5(f.b.ll.y + c.y) + ',' +
-      gfmt5(f.b.ur.x + c.x) + ',' + gfmt5(f.b.ur.y + c.y),
+      lpStr({ x: f.b.ll.x + c.x, y: f.b.ll.y + c.y }) + ',' +
+      lpStr({ x: f.b.ur.x + c.x, y: f.b.ur.y + c.y }),
     );
   }
   for (let i = 0; i < f.n_flds; i++) appendRecordRects(n, f.fld![i], out);
@@ -86,12 +86,11 @@ export function edgePosRaw(e: Edge): string | null {
   for (let i = 0; i < spl.size; i++) {
     const bez = spl.list[i];
     if (i > 0) out += ';';
-    if (bez.sflag) out += 's,' + gfmt5(bez.sp.x) + ',' + gfmt5(bez.sp.y) + ' ';
-    if (bez.eflag) out += 'e,' + gfmt5(bez.ep.x) + ',' + gfmt5(bez.ep.y) + ' ';
+    if (bez.sflag) out += 's,' + lpStr(bez.sp) + ' ';
+    if (bez.eflag) out += 'e,' + lpStr(bez.ep) + ' ';
     for (let j = 0; j < bez.size; j++) {
       if (j > 0) out += ' ';
-      const p = bez.list[j];
-      out += gfmt5(p.x) + ',' + gfmt5(p.y);
+      out += lpStr(bez.list[j]);
     }
   }
   return out;

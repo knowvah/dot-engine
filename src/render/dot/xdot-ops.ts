@@ -10,6 +10,7 @@
 import type { Point } from '../../model/geom.js';
 import type { GVColor } from '../../common/color.js';
 import { colorxlate } from '../../common/color.js';
+import { yDir } from '../../common/y-invert.js';
 import { fma } from '../../common/fma.js';
 import { getGradientPoints } from '../svg-gradient.js';
 import { EmitState, toFixed2HalfEven } from '../../gvc/job.js';
@@ -21,8 +22,6 @@ import { byteLength } from '../../common/byte-string.js';
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-export const XDOT_VERSION = '1.7';
 
 /** Max magnitude cap — matches maxnegnum in C source. */
 export const MAX_NEGNUM = 999999999999999.99;
@@ -130,13 +129,11 @@ export function xdotNum(v: number): string {
 }
 
 /**
- * Format a single xdot point "x y ". xdot is y-up: `Y_invert` defaults false, so
- * `yDir(y, yOff)` returns `y` unchanged for xdot (only `-Ty` plain/dot invert).
- * The layout coordinate passes through with NO inversion — unlike the SVG path.
+ * Format a single xdot point "x y ". xdot is y-up unless the render inverts y.
  * @see lib/common/output.c:36 yDir · plugin/core/gvrender_core_dot.c:132 xdot_point
  */
 export function xdotPoint(p: Point): string {
-  return xdotNum(p.x) + ' ' + xdotNum(p.y) + ' ';
+  return xdotNum(p.x) + ' ' + xdotNum(yDir(p.y)) + ' ';
 }
 
 /** Format N points preceded by opcode and count: "<c> <n> x0 y0 x1 y1 …". */
@@ -217,8 +214,7 @@ export function linearGradientOp(
   // for the xdot device path (the SVG path uses isRHS=false + a container flip).
   const { g0, g1 } = getGradientPoints(pts, (angleDeg * Math.PI) / 180, false, true);
   const inner =
-    '[' + xdotNum(g0.x) + ' ' + xdotNum(g0.y) + ' ' + xdotNum(g1.x) + ' ' + xdotNum(g1.y) +
-    ' 2 ' + gradientStops(fillColor, stopColor, frac) + ']';
+    '[' + xdotPoint(g0) + xdotPoint(g1) + '2 ' + gradientStops(fillColor, stopColor, frac) + ']';
   return 'C ' + String(utf8Len(inner)) + ' -' + inner + ' ';
 }
 
@@ -255,8 +251,7 @@ export function radialGradientOp(
   const c1x = angleDeg === 0 ? cx : fma(r1, Math.cos(rad), cx);
   const c1y = angleDeg === 0 ? cy : fma(r1, Math.sin(rad), cy);
   const inner =
-    '(' + xdotNum(c1x) + ' ' + xdotNum(c1y) + ' ' + xdotNum(r1) + ' ' +
-    xdotNum(cx) + ' ' + xdotNum(cy) + ' ' + xdotNum(r2) + ' 2 ' +
+    '(' + xdotPoint({ x: c1x, y: c1y }) + xdotNum(r1) + ' ' + xdotPoint(gp.g0) + xdotNum(r2) + ' 2 ' +
     gradientStops(fillColor, stopColor, frac) + ')';
   return 'C ' + String(utf8Len(inner)) + ' -' + inner + ' ';
 }
@@ -363,14 +358,11 @@ export function gfmt2(v: number): string {
 
 /**
  * Format a label position as the `x,y` pair every computed `*_lp` attribute
- * uses: both coordinates at `%.5g`. C passes y through `yDir()`, which is the
- * identity unless `Y_invert` — and `Y_invert` is only set by `-Ty` (plain/dot),
- * never for xdot — so no inversion is applied here, exactly as the existing
- * `pos`/`bb` emission does.
+ * uses, and every other point of dot output: both coordinates at `%.5g`.
  * @see lib/common/output.c:35 yDir · lib/common/output.c:241 (agxbprint "%.5g,%.5g")
  */
 export function lpStr(p: Point): string {
-  return gfmt5(p.x) + ',' + gfmt5(p.y);
+  return gfmt5(p.x) + ',' + gfmt5(yDir(p.y));
 }
 
 /**

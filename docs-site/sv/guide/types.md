@@ -301,6 +301,7 @@ Sluten union av format som `render(g, format, opts?)` accepterar. Se
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }

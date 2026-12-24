@@ -12,6 +12,7 @@
  * @see lib/common/arrows.c:arrow_gen (emit sequence)
  */
 
+import { alignedPathId } from './svg-id.js';
 import type { Point } from '../model/geom.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { ArrowDrawOp } from '../common/arrows-types.js';
@@ -94,7 +95,7 @@ function emitPolylineOp(points: Point[], penColor: string, job: RenderJob, pw: n
 /** `<path>` cubic Bézier (curve/icurve arms) — never filled. */
 function emitBezierOp(points: Point[], penColor: string, job: RenderJob, pw: number, opacity: string | null): void {
   const pts = points.map((p) => transformPoint(p, job));
-  job.write('<path fill="none" stroke="' + penColor + '"');
+  job.write('<path' + alignedPathId(job) + ' fill="none" stroke="' + penColor + '"');
   emitArrowPenWidth(job, pw);
   emitArrowOpacity(job, 'stroke-opacity', opacity);
   job.write(' d="');

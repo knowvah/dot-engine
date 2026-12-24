@@ -306,6 +306,7 @@ Geschlossene Union der Formate, die `render(g, format, opts?)` akzeptiert. Siehe
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }

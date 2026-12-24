@@ -303,6 +303,7 @@ A `render(g, format, opts?)` által elfogadott formátumok zárt uniója. Lásd:
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }
