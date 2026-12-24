@@ -33,7 +33,7 @@ import type { DirectedVtxData } from './opt-arrangement.js';
 import { stressMajorizationWithHierarchy } from './constrained-majorization.js';
 import { stressMajorizationCola } from './stress-cola.js';
 import { ipsepOptions } from './ipsep-opts.js';
-import { AM_NONE, type AdjustData } from './fdp-adjust.js';
+import { AM_NONE, type AdjustData } from './adjust-modes.js';
 import { agerr } from '../../common/agerr.js';
 
 export { makeGraphDataC, graphHasLen, checkStart };

@@ -30,18 +30,12 @@ import { d2i } from '../../util/math.js';
 import { rank } from '../dot/ns.js';
 import { elistAppend } from '../dot/fastgr.js';
 import { nodesInSeq } from '../dot/decomp.js';
+import {
+  AM_ORTHO, AM_ORTHO_YX, AM_ORTHOXY, AM_ORTHOYX,
+  AM_PORTHO, AM_PORTHO_YX, AM_PORTHOXY, AM_PORTHOYX,
+} from './adjust-modes.js';
 import { sepFactor } from './sep-factor.js';
 import type { ExpandT } from './sep-factor.js';
-
-/** @see lib/neatogen/adjust.h:adjust_mode */
-export const AM_ORTHO = 5;
-export const AM_ORTHO_YX = 6;
-export const AM_ORTHOXY = 7;
-export const AM_ORTHOYX = 8;
-export const AM_PORTHO = 9;
-export const AM_PORTHO_YX = 10;
-export const AM_PORTHOXY = 11;
-export const AM_PORTHOYX = 12;
 
 /** For precision, scale up before the algorithms, then scale down. */
 const SCALE = 10;

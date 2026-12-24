@@ -20,7 +20,12 @@ import { removeOverlapPrism } from './overlap-prism.js';
 import { scAdjust } from './sc-adjust.js';
 import { simpleScale } from './simple-scale.js';
 import { normalizeG } from '../fdp/normalize.js';
-import { AM_ORTHO, AM_ORTHO_YX, AM_ORTHOXY, AM_ORTHOYX, AM_PORTHO, AM_PORTHO_YX, AM_PORTHOXY, AM_PORTHOYX, cAdjust } from './constraint-adjust.js';
+import { cAdjust } from './constraint-adjust.js';
+import {
+  AM_NONE, AM_VOR, AM_SCALE, AM_NSCALE, AM_SCALEXY, AM_COMPRESS, AM_VPSC, AM_IPSEP, AM_PRISM,
+  AM_ORTHO, AM_ORTHO_YX, AM_ORTHOXY, AM_ORTHOYX,
+  AM_PORTHO, AM_PORTHO_YX, AM_PORTHOXY, AM_PORTHOYX, type AdjustData,
+} from './adjust-modes.js';
 import { sAdjustGraph } from './adjust-info.js';
 import { vAdjustGraph } from './voronoi-adjust.js';
 import { vpscAdjust } from './vpsc-adjust.js';
@@ -110,25 +115,6 @@ export function fdpAdjust(g: Graph, ntry: number): void {
     if (!n.info.pos) n.info.pos = [0, 0];
     for (let k = 0; k < ndim; k++) n.info.pos[k] = pos[i * ndim + k]!;
   }
-}
-
-/** Adjust modes, in C's enum order (modes above AM_SCALE take the early switch).
- * @see lib/neatogen/adjust.h:AM_NONE */
-export const AM_NONE = 0;
-export const AM_VOR = 1;
-export const AM_SCALE = 2;
-export const AM_NSCALE = 3;
-export const AM_SCALEXY = 4;
-export const AM_COMPRESS = 13;
-export const AM_VPSC = 14;
-export const AM_IPSEP = 15;
-export const AM_PRISM = 16;
-
-/** @see lib/neatogen/adjust.h:adjust_data (mode, print, value) */
-export interface AdjustData {
-  mode: number;
-  print: string;
-  value: number;
 }
 
 /** `overlap` value (lowercase) to mode and print string.

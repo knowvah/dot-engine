@@ -30,7 +30,8 @@ import { neatoMode } from './start.js';
 import { neatoInitGraphDim, addZ } from './init-dim.js';
 import { agerr, agwarningf } from '../../common/agerr.js';
 import { agNameOf } from '../../model/cgraph-ops.js';
-import { removeOverlapWith, graphAdjustMode, type AdjustData } from './fdp-adjust.js';
+import type { AdjustData } from './adjust-modes.js';
+import { removeOverlapWith, graphAdjustMode } from './fdp-adjust.js';
 import { splineEdgesShifted, EDGETYPE_LINE } from './splines.js';
 import { setEdgeTypeFromAttr } from '../dot/index.js';
 import {
