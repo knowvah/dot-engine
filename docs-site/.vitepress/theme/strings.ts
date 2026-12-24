@@ -31,7 +31,7 @@ export interface ComponentStrings {
   clickToEnlarge: string;
   /** GoldenGallery placeholder while a golden renders; also the large viewer's while it loads. */
   rendering: string;
-  /** Close-button aria-label of the GoldenGallery modal and the large viewer. */
+  /** Close-button aria-label of the large viewer. */
   close: string;
   /** Stale-translation banner body. */
   staleNotice: string;

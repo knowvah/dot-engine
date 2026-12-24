@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup lang="ts">
 /**
- * A dialog that fills most of the window with the playground's graph in
+ * A dialog that fills most of the window with one graph in
  * @knowvah/dot-explorer: pan, zoom, search and details. The viewer (WebGL) and its worker
  * load only when this opens, so readers who never explore do not download them.
  */
