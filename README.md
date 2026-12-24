@@ -407,7 +407,8 @@ function isGvError(e: unknown): e is GvError;
 // Parse DOT into the in-memory graph model (without laying it out). Bytes are
 // read as graphviz reads a file: see "Byte input" below.
 function parse(dotSource: string | Uint8Array): Graph;
-// The bytes of a render's output; pairs with parse(Uint8Array).
+// The bytes of a render's output or of an agseterrf message; pairs with
+// parse(Uint8Array).
 function encodeBytes(text: string): Uint8Array;
 
 // Supply intrinsic dimensions for external image references (browser/Node).
@@ -539,11 +540,11 @@ A byte that is part of no well-formed UTF-8 sequence is kept, measured and
 written as graphviz does it. In the strings the library returns it appears as
 one unpaired low surrogate (U+DC00 + the byte); `encodeBytes` writes it back
 as that byte, where `TextEncoder` would write U+FFFD. For valid UTF-8 the
-result is the same as for the decoded string, and `encodeBytes` equals
-`TextEncoder`. A string that holds such a surrogate is not well-formed:
-`TextEncoder`, `Blob` and `Response` write U+FFFD for it, `JSON.stringify`
-spells it `\udcXX`, and `encodeURIComponent` throws. Write it with
-`encodeBytes`.
+result is the same as for the decoded string, and `encodeBytes` of a render's
+output equals `TextEncoder`. A string that holds such a surrogate is not
+well-formed: `TextEncoder`, `Blob` and `Response` write U+FFFD for it,
+`JSON.stringify` spells it `\udcXX`, and `encodeURIComponent` throws. Write it
+with `encodeBytes`.
 
 A well-formed string is read as before. An unpaired surrogate in a string is
 read as U+FFFD, the character `TextEncoder` always wrote for it, so names
@@ -553,6 +554,14 @@ a string change (the xdot `T` byte count and json; ADR-0005, decision 2).
 `Uint8Array` must be of the caller's own realm (`instanceof`); copy one from
 an iframe or a `vm` context with `new Uint8Array(other)` first. See
 [ADR-0005](docs/adr/0005-byte-faithful-input.md).
+
+Two messages can hold a surrogate that stands for a byte for string input too,
+because graphviz cuts their text inside a character: the warning about a number
+that runs into a name (for `2é`, the text is `2` and U+DCC3, the first byte of
+`é`), and the 80-byte excerpt in the error about an unterminated string or HTML
+string. Write a message that
+[`agseterrf`](docs-site/guide/api.md#agseterrf) gives you with `encodeBytes`,
+which gives the bytes native `dot` prints; a console shows U+FFFD there.
 
 ## Development
 

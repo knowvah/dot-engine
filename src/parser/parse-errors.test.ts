@@ -10,13 +10,14 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { encodeBytes } from '../common/byte-string.js';
 import { parse, ParseError } from './index.js';
 
 const QSTR_NOTE = ' scanning a quoted string (missing endquote? longer than 16384?)';
 const HSTR_NOTE = " scanning a HTML string (missing '>'? bad nesting? longer than 16384?)";
 const COMMENT_NOTE = " scanning a /*...*/ comment (missing '*/? longer than 16384?)";
 
-function errorLines(src: string): unknown[] {
+function errorLines(src: string | Uint8Array): unknown[] {
   const lines: unknown[] = [];
   vi.spyOn(console, 'warn').mockImplementation((m) => void lines.push(m));
   const spy = vi.spyOn(console, 'error').mockImplementation((m) => void lines.push(m));
@@ -77,6 +78,18 @@ describe('aagerror line for DOT syntax errors', () => {
     expect(errorLines(`digraph { a [label="${body}\n`)).toEqual([
       syntaxError(2, `${QSTR_NOTE}\nString starting:"${'x'.repeat(80)}`),
     ]);
+  });
+
+  // Native (carried 16.1.3): probes s08 and s09 of
+  // plans/issue-415-chknum-string-input.
+  it.each([
+    ['quoted', '"', QSTR_NOTE],
+    ['HTML', '<', HSTR_NOTE],
+  ])('cuts an open %s string inside a character, for string and byte input', (_name, open, note) => {
+    const src = `digraph { a [label=${open}${'x'.repeat(79)}\u00e9 tail\n`;
+    const expected = [syntaxError(2, `${note}\nString starting:${open}${'x'.repeat(79)}\udcc3`)];
+    expect(errorLines(src)).toEqual(expected);
+    expect(errorLines(encodeBytes(src))).toEqual(expected);
   });
 
   it('prints only the first 80 bytes of an open HTML string', () => {

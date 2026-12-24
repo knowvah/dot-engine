@@ -208,10 +208,11 @@ export function scanDirectives(src: string): PlacedDirective[] {
 }
 
 /** `%.80s`: the first 80 bytes (UTF-8) of the string buffer. */
-// Code review: a ParseError message can hold unpaired low surrogates
-// (escaped input bytes) when parse() is given bytes that are not valid
-// UTF-8. Revisit if a consumer serialises the message with
-// encodeURIComponent or JSON, or shows it in a UI.
+// Code review: the message agseterrf gets can hold unpaired low surrogates
+// (ADR-0005, decision 8): an escaped input byte, or, for string and byte input
+// alike, the bytes of a character that byte 80 falls inside. Revisit if a
+// consumer serialises the message with encodeURIComponent or JSON, or shows it
+// in a UI.
 function firstBytes(s: string): string {
   const bytes = encodeBytes(s);
   if (bytes.length <= STRING_STARTING_BYTES) return s;

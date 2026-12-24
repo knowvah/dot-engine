@@ -140,6 +140,8 @@ export { parse } from './parser/index.js';
  * the output string as one unpaired low surrogate; `encodeBytes` writes it
  * back as that one byte, where `TextEncoder` would write `EF BF BD`. For a
  * graph from string input it equals `new TextEncoder().encode(text)`.
+ * It also gives the bytes of a message that `agseterrf` passes on, which can
+ * hold such a surrogate for string input too.
  */
 export { encodeBytes } from './common/byte-string.js';
 export { ParseError } from './parser/index.js';

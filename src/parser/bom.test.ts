@@ -65,7 +65,7 @@ describe('scan.l BOM rule', () => {
     const g = parse(`graph { a [width=2${BOM}] }`);
     expect(g.nodes.get('a')!.attrs.get('width')).toBe('2');
     expect(warn.mock.calls.map((c) => c[0])).toEqual([
-      `Warning: syntax ambiguity - badly delimited number '2${BOM}' in line 1 of input splits into two tokens`,
+      `Warning: syntax ambiguity - badly delimited number '2\udcef' in line 1 of input splits into two tokens`,
     ]);
   });
 

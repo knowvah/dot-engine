@@ -87,7 +87,8 @@ that is part of no well-formed UTF-8 sequence is kept, measured and written as
 graphviz does it. In the strings the library returns it appears as one
 unpaired low surrogate (U+DC00 + the byte). Write such output with
 `encodeBytes`, which turns it back into that byte where `TextEncoder` would
-write U+FFFD; for valid UTF-8, `encodeBytes` equals `TextEncoder`. The
+write U+FFFD; for valid UTF-8, `encodeBytes` of a render's output equals
+`TextEncoder`. The
 `Uint8Array` must come from the caller's own realm (`instanceof`): copy one
 from an iframe or a `vm` context with `new Uint8Array(other)` first.
 `renderSvg`, `tryRenderSvg` and `renderSvgAsync` take strings only.
@@ -208,10 +209,26 @@ the console.
 The function gets each message in the pieces Graphviz writes: `"Warning"` or
 `"Error"`, then `": "`, then the text with its line end. A continuation line
 has no prefix. Joining the pieces gives the text native `dot` prints on
-stderr. The text is passed unescaped; only the console path escapes control
-characters. The setting is process-wide and lasts across renders. Messages
-native Graphviz writes outside its error API, such as ortho's trapezoid
-failures, still go to the console.
+stderr. Write that text with `encodeBytes`: a message can hold an unpaired low
+surrogate that stands for one byte, as described for byte input under
+[`parse`](#parse-parseerror). Two messages can hold one for string input too,
+because Graphviz cuts their text inside a character: the warning about a number
+that runs into a name (for `2é`, the text is `2` and U+DCC3, the first byte of
+`é`), and the 80-byte excerpt in the error about an unterminated string or HTML
+string. A console shows U+FFFD for it, `JSON.stringify` spells it `\udcXX`, and
+`encodeURIComponent` throws. If your function throws, the `parse` or render that
+printed the message fails.
+
+The text is passed unescaped; only the console path escapes control characters.
+A message can carry strings from the DOT source, so escape control characters
+yourself before you write one from an untrusted source to a terminal or a log.
+The setting is process-wide and lasts across renders. Messages native Graphviz
+writes outside its error API, such as ortho's trapezoid failures, still go to
+the console.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];

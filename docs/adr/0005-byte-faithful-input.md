@@ -56,8 +56,10 @@ change string input.
    replace every unpaired surrogate with U+FFFD. `TextEncoder` already wrote
    such a surrogate as `EF BF BD`, so layout and the UTF-8 bytes of dot, svg,
    plain and cmapx output are what they were. A well-formed string is
-   untouched. Only `parse(Uint8Array)` creates escapes. Internal re-parses of
-   the port's own output use `parseDecoded`, which takes its text as given.
+   untouched. Only `parse(Uint8Array)` creates escapes (2026-12-22: in the
+   graph and in a render's output; two messages can hold one for string input
+   too, see decision 8). Internal re-parses of the port's own output use
+   `parseDecoded`, which takes its text as given.
    For a string that holds an unpaired surrogate, two outputs do change, and
    both now equal what native writes for the string's UTF-8 bytes (#343 asks
    the maintainer to confirm): the xdot `T` byte count after an unpaired
@@ -108,6 +110,19 @@ change string input.
    and an attribute map iterated raw carry it where U+0001 stood before
    (U+0001, the old mark, was a byte scan.l accepts, so `"\x01x"` was read as
    html).
+8. **chkNum's warning names `yytext`, for every input** (issue #415, ruled
+   2026-12-18, option A; mission `plans/issue-415-chknum-string-input/`). The
+   NUMBER rule takes one LETTER *byte*, so when a number runs into a character
+   that is not ASCII (`2é`), the number that `badly delimited number '…'`
+   prints ends in that character's first byte (`32 C3`). The port writes that
+   byte as its escape, for string input as for byte input, so `encodeBytes` of
+   the message gives the bytes native prints for the string's UTF-8 form. The
+   escape is in the message, never in the graph or in a render's output. One
+   other message makes an escape from string input, and did before this
+   decision: the `String starting:` excerpt of a string or HTML string that is
+   not closed (`%.80s`, decision 1), when byte 80 falls inside a character. A
+   U+FFFD in the string is a character like any other: its first byte is `EF`,
+   even where a caller's own decode put it there for another byte.
 
 ## Residual cases
 
@@ -138,11 +153,14 @@ These stay different from C after this decision.
   partial character is dropped and no escape is made for its bytes, on string
   and byte input alike (A16 in `docs/known-divergences.md`). An escape that is
   already in the input is one byte, and is counted and kept.
-- **Messages.** A warning that names input bytes (a graph name, a badly
-  delimited number) holds the escape. `agseterrf` hands the caller the
-  string, which `encodeBytes` turns into native's bytes; the default sink is
-  the console, which writes U+FFFD. Where flex's `yytext` ends inside a
-  well-formed character the port still prints the whole character (#342).
+- **Messages.** A warning or error that names input bytes (a graph name, a
+  badly delimited number, the start of a string that is not closed) holds the
+  escape. `agseterrf` hands the caller the string, which `encodeBytes` turns
+  into native's bytes; the default sink is the console, which writes U+FFFD.
+  Only that console text differs from C. Where flex's `yytext` ends inside a well-formed
+  character (chkNum's warning), the message holds the escape of the
+  character's first byte, as C holds that byte, for string and byte input
+  alike (decision 8; #342, #415).
 - **Found on the way, not part of this decision** (each changes string input
   too): `stoj`'s entity translation under `charset=latin1` (#340), and the
   scanner's byte-order-mark rule (#341). `decodeBytes` keeps a BOM, so a file
@@ -152,7 +170,8 @@ These stay different from C after this decision.
 
 - A caller that has a file gives `parse` its bytes and gets graphviz's layout
   and, through `encodeBytes`, graphviz's output bytes. A caller that has a
-  well-formed string sees no change.
+  well-formed string sees no change (2026-12-22: except in the text of
+  the two messages of decision 8).
 - A string that holds an unpaired surrogate is read with U+FFFD in its place
   (decision 2). Its layout and its dot, svg, plain and cmapx bytes are what
   they were; its xdot `T` byte count after an unpaired high surrogate and its
@@ -161,9 +180,10 @@ These stay different from C after this decision.
   node, in DOT text and through the builder, and the graph model and
   `getLayout` return the name with U+FFFD.
 - A string the library returns for byte input (an attribute value, a render's
-  output, a `ParseError` message) can hold unpaired low surrogates. It is not
-  a well-formed string: `TextEncoder`, `Blob` and `Response` write U+FFFD for
-  each, `JSON.stringify` spells each `\udcXX`, and `encodeURIComponent`
+  output, a `ParseError` message) can hold unpaired low surrogates. So can
+  the two messages of decision 8, as `agseterrf` gets them, for any input. Such
+  a string is not well-formed: `TextEncoder`, `Blob` and `Response` write U+FFFD
+  for each, `JSON.stringify` spells each `\udcXX`, and `encodeURIComponent`
   throws. The README says to write it with `encodeBytes`.
 - Accepted divergences that rested on "the representation layer cannot hold
   the byte" are re-measured, and each row that now equals native loses its

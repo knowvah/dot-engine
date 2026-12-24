@@ -18,8 +18,6 @@ export interface LexedText {
   readonly stripped: string;
   /** The offset just past each attribute statement with a macro name, ascending. */
   readonly macroEnds: ReadonlySet<number>;
-  /** The text was decoded from bytes (`parse(Uint8Array)`): messages cut as yytext is. */
-  readonly fromBytes: boolean;
 }
 
 const MACROS_NOT_IMPLEMENTED = 'attribute macros not implemented';
@@ -57,7 +55,7 @@ export function warnLexed(lexed: LexedText, upTo: number): void {
   let done = 0;
   const warnNumbers = (last: number): void => {
     for (; done < numbers.length && numbers[done]!.offset <= last; done++) {
-      agwarningf(numberAmbiguityMessage(numbers[done]!, lexed));
+      agwarningf(numberAmbiguityMessage(numbers[done]!));
     }
   };
   for (const end of macroEnds) {
