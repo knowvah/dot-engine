@@ -305,7 +305,9 @@ Uniune închisă a formatelor acceptate de `render(g, format, opts?)`. Consulta�
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -421,7 +423,8 @@ liniar/radial (`XdotLinearGrad`/`XdotRadialGrad` poartă fiecare
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

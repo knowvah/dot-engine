@@ -23,7 +23,7 @@ function laidOut(src: string): Graph {
 }
 
 /** A render that drew `draws` on every object asked for, and these clusters. */
-const runOf = (draws: XdotDraws | undefined, clusters: Graph[] = []): XdotRun => ({ drawsOf: () => draws, clusters });
+const runOf = (draws: XdotDraws | undefined, clusters: Graph[] = []): XdotRun => ({ drawsOf: () => draws, clusters, version: '1.7' });
 
 describe('storedNodeAttrs', () => {
   const nodeOf = (src: string, name: string): Node => laidOut(src).nodes.get(name)!;

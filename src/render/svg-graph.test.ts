@@ -225,6 +225,7 @@ function viewJob(
   const job = b68Job(rotation);
   job.view = view;
   job.margin = typeof margin === 'number' ? { x: margin, y: margin } : margin;
+  job.canvasOrigin = job.margin;
   return job;
 }
 

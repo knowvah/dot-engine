@@ -308,7 +308,9 @@ Union fermée des formats acceptés par `render(g, format, opts?)`. Voir
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -426,7 +428,8 @@ dégradé linéaire/radial (`XdotLinearGrad`/`XdotRadialGrad` portent chacun
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

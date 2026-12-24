@@ -299,7 +299,9 @@ Vt [Renderdamine teistesse vormingutesse](/et/guide/render-formats).
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -413,7 +415,8 @@ massiivi `stops: { frac: number; color: string }[]`).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

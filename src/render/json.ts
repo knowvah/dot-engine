@@ -45,7 +45,7 @@ import type { RenderJob } from '../gvc/job.js';
 import type { XdotOp, XdotColor } from '../xdot/types.js';
 import type { TextlabelT, FieldT } from '../common/types.js';
 import { HEADPORT, TAILPORT } from './dot/obj-record.js';
-import { gfmt5, XdotRenderer, type XdotDraws } from './dot.js';
+import { lpStr, XdotRenderer, type XdotDraws } from './dot.js';
 import { attachAttrs, DRAW_ATTRS, nodeLayoutAttrs } from './dot/write-back.js';
 import { pairWrittenSubgraphs } from './json-written-subgraphs.js';
 import { attachBeforeWriteWithClusterEdges as attachFirst, jsonNodes, labelSubgs, lookupCluster, nodesInSeq } from './json-cluster-edge.js';
@@ -418,9 +418,9 @@ function graphLabel(info: { label?: unknown }): TextlabelT | undefined {
   return undefined;
 }
 
-/** Format a label position as `x,y`. @see attach_attrs (yDir identity). */
+/** Format a label position as `x,y`. @see attach_attrs */
 function labelPos(l: TextlabelT): string {
-  return gfmt5(l.pos.x) + ',' + gfmt5(l.pos.y);
+  return lpStr(l.pos);
 }
 
 /** Attach edge label positions the port's xdot writer omits: `lp` (center
@@ -450,7 +450,7 @@ function attachNodeXlp(o: JObj, n: Node): void {
 function attachGraphLabelGeom(o: JObj, g: Graph): void {
   const lbl = graphLabel(g.info);
   if (lbl !== undefined && lbl.text !== '') {
-    o.lp = gfmt5(lbl.pos.x) + ',' + gfmt5(lbl.pos.y);
+    o.lp = lpStr(lbl.pos);
     o.lwidth = (lbl.dimen.x / 72).toFixed(2);
     o.lheight = (lbl.dimen.y / 72).toFixed(2);
   }
@@ -461,8 +461,8 @@ function attachGraphLabelGeom(o: JObj, g: Graph): void {
 function setRecordRects(f: FieldT, coord: Point, out: string[]): void {
   if (f.n_flds === 0) {
     out.push(
-      gfmt5(f.b.ll.x + coord.x) + ',' + gfmt5(f.b.ll.y + coord.y) + ',' +
-      gfmt5(f.b.ur.x + coord.x) + ',' + gfmt5(f.b.ur.y + coord.y),
+      lpStr({ x: f.b.ll.x + coord.x, y: f.b.ll.y + coord.y }) + ',' +
+      lpStr({ x: f.b.ur.x + coord.x, y: f.b.ur.y + coord.y }),
     );
   } else if (f.fld !== null) {
     for (const sub of f.fld) setRecordRects(sub, coord, out);

@@ -99,7 +99,8 @@ export function renderOneLabel(
     return;
   }
   if (lp.u.kind !== 'txt' || lp.u.nspans < 1) return;
-  let y = labelFirstSpanY(lp);
+  // A label along its edge is placed by the path, so its y is only the offset from it.
+  let y = labelFirstSpanY(lp) - (job.obj?.labelEdgeAligned ? lp.pos.y : 0);
   for (let i = 0; i < lp.u.nspans; i++) {
     const span = lp.u.span[i] as TextSpan | undefined;
     if (!span) break;

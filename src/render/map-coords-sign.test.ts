@@ -110,6 +110,7 @@ describe('mapTransform — gvrender_ptf_A with a negative y scale', () => {
     job.bb = { ll: { x: 0, y: 0 }, ur: { x: 54, y: 36 } };
     job.pad = { x: 4, y: 4 };
     job.margin = margin;
+    job.canvasOrigin = margin;
     return buildMapCtx(makeGraph(), job, true);
   };
 

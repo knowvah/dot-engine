@@ -9,7 +9,7 @@
  * macOS, where the reference SVGs were generated).
  *
  * The smart initial layout (sparse subspace estimation) is stress-subspace.ts;
- * mode=hier reaches it. The default solver's start=self stays loud (start.ts).
+ * mode=hier and start=self reach it.
  *
  * @see lib/neatogen/stress.c:stress_majorization_kD_mkernel
  * @see lib/neatogen/conjgrad.c:conjugate_gradient_mkernel
@@ -263,7 +263,7 @@ export interface StressOpts {
   /** MODEL_* — only the resulting Dij matters here; pass it in. */
   maxi: number;
   epsilon: number;
-  /** Set by the callers whose C path reaches `opt_smart_init` (mode=hier). */
+  /** Set by the callers whose C path can reach `opt_smart_init`. */
   smart?: SmartInit;
 }
 

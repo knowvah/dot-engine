@@ -12,7 +12,9 @@
  */
 
 import type { Graph } from '../../model/graph.js';
-import type { LayoutEngine } from '../../gvc/context.js';
+import type { BuiltinEngine, LayoutEngine } from '../../gvc/context.js';
+import { getNop, requestedNop, withNop, type NopLevel } from '../../common/nop.js';
+import { initNop } from './nop.js';
 import {
   MODE_KK,
   neatoInitNode,
@@ -179,9 +181,6 @@ function neatoInitNodeEdge(g: Graph, ndim: number): void {
  * @see lib/neatogen/neatoinit.c:neato_layout
  */
 export function neatoLayout(g: Graph): void {
-  // Code review: the neato -n (no-op layout) mode and its init_nop/user_spline
-  // diagnostics are marked "not needed" because the port has no such mode.
-  // Revisit if -n or pos-preserving layout is ever ported.
   // C runs graph_init(g, LAYOUT_USES_RANKDIR) for EVERY engine from
   // gvLayoutJobs (gvlayout.c:81) before the engine's layout(). neato does not
   // set LAYOUT_USES_RANKDIR, so useRankdir=false: the real rankdir lands in
@@ -198,6 +197,13 @@ export function neatoLayout(g: Graph): void {
   commonInitNodeEdge(g);
   // neato_init_graph reads dim/dimen first, so ND_pos has GD_ndim entries.
   neatoInitNodeEdge(g, neatoInitGraphDim(g));
+  if (getNop() !== 0) {
+    addZ(g);
+    initNop(g);
+    placeGraphLabel(g);
+    gvPostprocess(g, false);
+    return;
+  }
 
   const mode = parseMode(g);
   // C resolves the overlap mode once, before any component. @see neatoinit.c:1369
@@ -330,6 +336,18 @@ function layoutComponents(
  */
 export const NEATO_LAYOUT_ENGINE: LayoutEngine = {
   type: 'neato',
-  layout: neatoLayout,
+  layout: (g) => withNop(requestedNop(), () => neatoLayout(g)),
   cleanup: neatoCleanup,
 };
+
+function nopEngine(type: BuiltinEngine, level: NopLevel): LayoutEngine {
+  return { type, layout: (g) => withNop(level, () => neatoLayout(g)), cleanup: neatoCleanup };
+}
+
+/**
+ * neato without the layout: see src/common/nop.ts for what each keeps.
+ * @see plugin/neato_layout/gvlayout_neato_layout.c:gvlayout_neato_types
+ */
+export const NOP_LAYOUT_ENGINES: readonly LayoutEngine[] = [
+  nopEngine('nop', 1), nopEngine('nop1', 1), nopEngine('nop2', 2),
+];

@@ -1,18 +1,12 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * Neato `start` handling (setSeed / initRegular / checkStart) and the
- * fail-loud check for the neato init feature this port does not have (smart
- * init for the stress path). mode=hier runs `stress_majorization_with_hierarchy`,
- * whose smart init is ported (stress-subspace.ts). mode=ipsep runs
- * `stress_majorization_cola`, which takes no smart init.
- *
- * The loud check sits where neato's C branches into the unported code and
- * fires only for the mode whose C path reaches it (ADR-3).
+ * Neato `start` handling (setSeed / initRegular / checkStart) and `mode`.
+ * start=self is the smart init of stress-subspace.ts, for mode=major and hier.
+ * mode=ipsep runs `stress_majorization_cola`, which takes no smart init.
  *
  * @see lib/neatogen/neatoinit.c
  */
 
-import { RenderError } from '../../errors.js';
 import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Graph } from '../../model/graph.js';
 import { srand48 } from '../../common/random.js';
@@ -115,18 +109,6 @@ export function checkStart(
   return init;
 }
 
-function unsupported(attr: string, value: string, what: string): never {
-  throw new RenderError(`${attr}=${value}: ${what} is not supported yet`, 'UNSUPPORTED_FEATURE');
-}
-
-/** @see lib/neatogen/neatoinit.c:1290 (MaxIter < 0 returns before any solver) */
-function maxIterNegative(g: Graph): boolean {
-  const v = g.attrs.get('maxiter') ?? g.root.attrs.get('maxiter');
-  if (v === undefined) return false;
-  const n = parseInt(v, 10);
-  return !Number.isNaN(n) && n < 0;
-}
-
 /** @see lib/neatogen/neatoinit.c:neatoMode (DIGCOLA + IPSEPCOLA builds) */
 // A function, not a constant: init.ts and start.ts import each other, so the
 // MODE_* values are not yet initialised when this module body runs.
@@ -147,25 +129,4 @@ export function neatoMode(g: Graph): number {
   if (mode !== undefined) return mode;
   agwarningf(`Illegal value ${str} for attribute "mode" in graph ${agNameOf(g.root)} - ignored`);
   return MODE_MAJOR;
-}
-
-function checkStartAttr(g: Graph, mode: number): void {
-  const value = g.root.attrs.get('start');
-  if (parseStart(value, INIT_RANDOM).init !== INIT_SELF) return;
-  // @see lib/neatogen/neatoinit.c:1095, lib/neatogen/stress.c:884 (smart_ini).
-  // mode=ipsep is not here: stress_majorization_cola takes no `opts`, so C
-  // lays start=self out from the random init, silently (T0 start-self fixtures).
-  if (mode === MODE_MAJOR) unsupported('start', value ?? '', 'smart initialisation');
-  // KK warns at kk.ts:initialPositions, after its distance model, as C does.
-  if (mode === MODE_SGD) warnStartSelfOnce();
-}
-
-/**
- * Throw UNSUPPORTED_FEATURE where neato's C would run unported init code for
- * this mode/start. Call after the nG < 2 guard.
- * @see lib/neatogen/neatoinit.c:neatoLayout
- */
-export function assertSupported(g: Graph, mode: number): void {
-  if (maxIterNegative(g)) return;
-  checkStartAttr(g, mode);
 }

@@ -1,0 +1,1 @@
+digraph G { splines=ortho; a -> b [label="along" labelaligned=true style=rounded]; a->c [label=w labelaligned=yes radius=8]; b->c }

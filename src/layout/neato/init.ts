@@ -25,7 +25,7 @@ import {
 import { sgdLayout } from './sgd.js';
 import { kkNeato } from './kk.js';
 import {
-  checkStart, assertSupported, parseStart, INIT_RANDOM, INIT_REGULAR, INIT_SELF,
+  checkStart, parseStart, INIT_RANDOM, INIT_REGULAR, INIT_SELF, warnStartSelfOnce,
 } from './start.js';
 import { setEdgeLen } from './edge-len.js';
 import { makeGraphDataC, graphHasLen } from './make-graph-data.js';
@@ -331,6 +331,7 @@ function solveStress(
   const Dij = stressModelDij(vtx, n, model); // inside kD_mkernel in C (AD-2)
   return stressMajorizationKDMkernel(Dij, n, dCoords, nodeList, {
     dim, opts, maxi, epsilon,
+    smart: { graph: vtx, reweightGraph: model === MODEL_SUBSET },
   });
 }
 
@@ -365,11 +366,12 @@ export function solveModel(
 ): void {
   const nG = g.nodes.size;
   if (nG < 2 || neatoMaxIter(g.attrs.get('maxiter'), mode, nG) < 0) return; // neatoinit.c:1290
-  assertSupported(g, mode);
   if (mode === MODE_KK) return kkNeato(g, g.nodes.size, model);
   if (mode === MODE_SGD) {
+    const { init } = parseStart(g.root.attrs.get('start'), INIT_RANDOM);
+    if (init === INIT_SELF) warnStartSelfOnce();
     // C initial_positions -> checkStart: regular positions are kept
-    if (parseStart(g.root.attrs.get('start'), INIT_RANDOM).init === INIT_REGULAR) checkStart(g);
+    if (init === INIT_REGULAR) checkStart(g);
     sgdLayout(g, model);
     return;
   }
@@ -426,14 +428,15 @@ export function neatoTranslate(g: Graph): void {
 /**
  * Copy position (inches) to coord (points, multiply by 72).
  *
+ * @returns true if a node moved
  * @see lib/neatogen/neatoinit.c (position-to-coord conversion)
  */
-export function neatoSetAspect(g: Graph): void {
+export function neatoSetAspect(g: Graph): boolean {
   // C neato_set_aspect: reshape per ratio/size FIRST (fill/expand/value),
   // then copy internal ND_pos (inches) to ND_coord (points).
   // @see lib/neatogen/neatosplines.c:1105
   parseNeatoDrawing(g);
-  neatoSetAspectRatio(g);
+  const moved = neatoSetAspectRatio(g);
   for (const [, n] of g.nodes) {
     const pos = n.info.pos;
     if (!pos) continue;
@@ -442,6 +445,7 @@ export function neatoSetAspect(g: Graph): void {
       y: (pos[1] ?? 0) * POINTS_PER_INCH,
     };
   }
+  return moved;
 }
 
 // ---------------------------------------------------------------------------

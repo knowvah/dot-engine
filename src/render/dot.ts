@@ -26,6 +26,7 @@ import { attachAttrs, type XdotRun } from './dot/write-back.js';
 export * from './dot/types.js';
 export type { XdotDraws, SerCtx } from './dot/types.js';
 import type { XdotDraws } from './dot/types.js';
+import { LATEST_XDOT, xdotVersionOf, type XdotVersion } from './dot/xdot-version.js';
 import { PenType, FillType } from '../gvc/context.js';
 import type { RenderJob } from '../gvc/job.js';
 import { EmitState } from '../gvc/job.js';
@@ -53,8 +54,7 @@ import {
  * lets the graph-level `_draw_` (canvas background, cluster boxes) precede `bb`
  * even though it is only known after the body has been drawn.
  *
- * xdot is y-up (no coordinate inversion); colors come from the resolved
- * graphics state (`job.obj.penColor`/`fillColor`), not hardcoded black.
+ * Colors come from the resolved graphics state (`job.obj.penColor`/`fillColor`).
  *
  * @see plugin/core/gvrender_core_dot.c xdot_begin_graph / xdot_end_graph
  */
@@ -80,7 +80,8 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
 
   /** This render's draw strings and clusters; undefined for `-Tdot`, which stores none. */
   protected xdotRun(): XdotRun | undefined {
-    return this.emitDraws ? { drawsOf: (o) => this.draws.get(o), clusters: this.clusters } : undefined;
+    if (!this.emitDraws) return undefined;
+    return { drawsOf: (o) => this.draws.get(o), clusters: this.clusters, version: this.version.text };
   }
 
   /** Per-render draw buffers. Indices 8/9 alias 1; 10/11 alias 5. */
@@ -89,12 +90,14 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
   private textflags: number[] = new Array(12).fill(0);
   /** Accumulated draw strings keyed by model object (C: agset on the object). */
   private draws = new Map<Node | Edge | Graph, XdotDraws>();
+  private version: XdotVersion = LATEST_XDOT;
   /** edge_in_box gate for the current edge: emit_edge draws nothing (spline OR
    *  label) for an edge whose content is outside job->clip. Mirrors svg.ts's
    *  edgeGroupOpen. @see lib/common/emit.c:emit_edge (3039) */
   private edgeDrawable = true;
 
-  beginGraph(_g: Graph, _job: RenderJob): void {
+  beginGraph(g: Graph, _job: RenderJob): void {
+    if (this.emitDraws) this.version = xdotVersionOf(g);
     this.bufs = makeXbufs();
     this.penwidth = new Array(12).fill(1);
     this.textflags = new Array(12).fill(0);
@@ -156,6 +159,7 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
   private backgroundFillOp(g: Graph, fillSpec: string, corners: Point[]): string {
     const stop = fillSpec.includes(':') ? findStopColor(fillSpec) : null;
     if (stop === null) return xdotFillColor(resolveRenderColor(fillSpec));
+    if (!this.version.gradients) return xdotFillColor(resolveRenderColor(stop.fillColor));
     const angle = Number(g.attrs.get('gradientangle') ?? 0) || 0;
     const op = parseStyleFlags(g.attrs.get('style')).radial ? radialGradientOp : linearGradientOp;
     return op(
@@ -235,12 +239,6 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
     this.emitArrows(this.bufs[EmitState.HDraw]!, e.info.headArrowOps, job, EmitState.HDraw, headArrowColor);
   }
 
-  /**
-   * Emit a tapered edge's first bezier as a filled taper polygon: `S <n>
-   * -tapered` (the style), a transparent pen, the edge-color fill, then the
-   * polygon vertices from `taper()` (y-up). @see lib/common/emit.c:2422
-   */
-
   endEdge(e: Edge, job: RenderJob): void {
     // edge_in_box gate (set in beginEdge): a content-less / off-box edge draws
     // nothing, matching native's emit_edge early return. @see emit.c:emit_edge
@@ -316,10 +314,10 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
     const p = { x: pos.x, y: pos.y + span.yoffset_centerline };
     buf.push(xdotFont(span.fontSize, span.fontName ?? ''));
     buf.push(xdotPenColor(resolveRenderColor(span.fontColor ?? 'black')));
-    // Text flags (xdot version >= 15): emit `t <bits>` only when they change.
-    // @see gvrender_core_dot.c:520 xdot_textspan
-    const bits = (span.fontFlags ?? 0) & 0x7f;
-    if (this.textflags[st] !== bits) {
+    // Text flags: emit `t <bits>` only when they change. @see gvrender_core_dot.c:520 xdot_textspan
+    const mask = this.version.flagMask;
+    const bits = (span.fontFlags ?? 0) & (mask ?? 0);
+    if (mask !== null && this.textflags[st] !== bits) {
       buf.push('t ' + String(bits) + ' ');
       this.textflags[st] = bits;
     }
@@ -378,16 +376,16 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
   /**
    * Fill op from the resolved graphics state. A linear gradient emits the
    * bracketed `C len -[G0 G1 2 <stops>]` form (xdot_gradient_fillcolor); a plain
-   * fill emits `C len -#hex`. `pts` are the shape points the gradient endpoints
-   * derive from. Radial gradients are deferred (emit the base fill).
+   * fill emits `C len -#hex`. The gradient endpoints derive from `pts`.
    * @see plugin/core/gvrender_core_dot.c:544 xdot_gradient_fillcolor
    */
   private fillOp(job: RenderJob, pts: Point[]): string {
     const obj = job.obj;
-    if (obj && obj.fill === FillType.Linear) {
+    const { gradients } = this.version;
+    if (gradients && obj && obj.fill === FillType.Linear) {
       return linearGradientOp(pts, obj.fillColor, obj.stopColor, obj.gradientFrac, obj.gradientAngle);
     }
-    if (obj && obj.fill === FillType.Radial) {
+    if (gradients && obj && obj.fill === FillType.Radial) {
       return radialGradientOp(pts, obj.fillColor, obj.stopColor, obj.gradientFrac, obj.gradientAngle);
     }
     return xdotFillColor(obj?.fillColor ?? { type: 'string', s: 'black' });

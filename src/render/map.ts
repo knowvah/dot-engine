@@ -38,6 +38,7 @@ import {
 import { escapeXml } from './svg-helpers.js';
 import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import { escapeXmlTitle } from './xml-escape.js';
+import { yDir } from '../common/y-invert.js';
 import { agstrcanon, agstrcanonText } from './agstrcanon.js';
 
 // ---------------------------------------------------------------------------
@@ -147,7 +148,7 @@ export function plainNodeAttrs(n: Node, g: Graph): PlainNodeAttrs {
 /** Write one node line: `node name x y w h label style shape color fill\n` */
 export function writePlainNode(n: Node, g: Graph, out: string[]): void {
   const x = plainCoord(n.info.coord.x);
-  const y = plainCoord(n.info.coord.y);
+  const y = plainCoord(yDir(n.info.coord.y));
   const w = printG5(n.info.width);
   const h = printG5(n.info.height);
   const a = plainNodeAttrs(n, g);
@@ -196,7 +197,7 @@ export function writePlainEdgeHead(
   writeNodeAndPort(e.head, hport, out);
   out.push(' ' + String(pts.length));
   for (const pt of pts) {
-    out.push(' ' + plainCoord(pt.x) + ' ' + plainCoord(pt.y));
+    out.push(' ' + plainCoord(pt.x) + ' ' + plainCoord(yDir(pt.y)));
   }
 }
 
@@ -215,7 +216,7 @@ export function writePlainEdge(e: Edge, extend: boolean, out: string[]): void {
   const lbl = e.info.label;
   if (lbl !== undefined) {
     out.push(' ' + agstrcanonText(lbl.text)
-      + ' ' + plainCoord(lbl.pos.x) + ' ' + plainCoord(lbl.pos.y));
+      + ' ' + plainCoord(lbl.pos.x) + ' ' + plainCoord(yDir(lbl.pos.y)));
   }
   const style = lateNN(e.attrs.get('style'), 'solid');
   const color = lateNN(e.attrs.get('color'), 'black');
@@ -409,7 +410,7 @@ export function mapGraphName(g: Graph): string {
 
 /** The imagemap coordinate context: setup_page's pageBox and translation
  * (both rotation branches, GVRENDER_Y_GOES_DOWN arm; canvasBox.LL is `margin=`
- * in page orientation, no default page to centre in), job->rotation, and
+ * and `center=` in page orientation), job->rotation, and
  * emit_graph's devscale, negated on y. Default dpi 96 (dpi/resolution
  * override); zoom fits `size=`, or is viewport='s Z.
  * @see lib/common/emit.c:setup_page (1515-1555) ; emit_graph (3631-3633) */
@@ -420,8 +421,8 @@ export function buildMapCtx(g: Graph, job: RenderJob, mapPolygon: boolean): MapC
   const z = vp.zoom;
   const clip = setupPageClip(vp);
   const pageBox = setupPageBox(setupPageSize(vp), job.pad);
-  const tx = job.rotation !== 0 ? -clip.ur.x - job.margin.x / z : -clip.ll.x + job.margin.x / z;
-  const translation = { x: tx, y: -clip.ur.y - job.margin.y / z };
+  const tx = job.rotation !== 0 ? -clip.ur.x - job.canvasOrigin.x / z : -clip.ll.x + job.canvasOrigin.x / z;
+  const translation = { x: tx, y: -clip.ur.y - job.canvasOrigin.y / z };
   return { pageBox, translation, scale: { x: z * devscale, y: z * -devscale }, mapPolygon, rotation: job.rotation };
 }
 

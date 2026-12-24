@@ -25,6 +25,9 @@ import { fma, fms } from '../../common/fma.js';
 import { expandbbf, expandbp, startBounds } from '../../common/compute-bb.js';
 import { ShapeKind } from '../../common/types.js';
 import { setState, GVSPLINES } from '../../common/layout-state.js';
+import { agwarningf } from '../../common/agerr.js';
+import { getNop } from '../../common/nop.js';
+import { agNameOf } from '../../model/cgraph-ops.js';
 import { esepFactor, type ExpandT } from './sep-factor.js';
 import { libmCos, libmSin } from '../../common/libm-trig.js';
 import type { Poly, VConfig } from '../../pathplan/types.js';
@@ -362,7 +365,7 @@ class EdgeHelper {
  * default 18 regardless of the attr (1949 sets nodesep=0.4 -> 29).
  * Parses on demand and caches in root.info, mirroring C's assignment.
  */
-function graphNodesep(g: Graph): number {
+export function graphNodesep(g: Graph): number {
   const root = g.root;
   if (root.info.nodesep === undefined) {
     const inches = lateDouble(root.attrs.get('nodesep'), 0.25, 0.02);
@@ -449,6 +452,11 @@ export function coalesceEdges(g: Graph): void {
   const map = new Map<string, Edge>();
   for (const n of nodesInSeq(g)) {
     for (const e of n.outEdges(g)) {
+      if (getNop() > 1 && e.info.spl != null) {
+        // A given edge is in a class of its own.
+        e.info.count = 1;
+        continue;
+      }
       const key = equivKey(e);
       const leader = map.get(key);
       if (leader === undefined) {
@@ -505,7 +513,7 @@ class SplineHelper {
    * no clip_and_install, no addEdgeLabels, and the edge keeps no spline.
    * @see lib/neatogen/neatosplines.c:makeSpline
    */
-  static installSpline(e: Edge, obstacles: Poly[], route: Point[]): void {
+  static installSpline(e: Edge, obstacles: Poly[], route: Point[], chkPts: boolean): void {
     // C makeSpline re-derives the endpoint-containing polys from the PATH
     // endpoints via in_poly (neatosplines.c:554-562) rather than reusing
     // ND_lim: a boundary port point (e.g. a compass port) is NOT strictly
@@ -515,7 +523,7 @@ class SplineHelper {
     const q = route[route.length - 1];
     let pp = POLYID_NONE;
     let qp = POLYID_NONE;
-    for (let i = 0; i < obstacles.length; i++) {
+    for (let i = 0; chkPts && i < obstacles.length; i++) {
       if (pp === POLYID_NONE && inPoly(obstacles[i].ps, p)) pp = i;
       if (qp === POLYID_NONE && inPoly(obstacles[i].ps, q)) qp = i;
     }
@@ -537,12 +545,13 @@ class SplineHelper {
 
 /**
  * The pathfinding half of C's two passes: ED_path(e) = getPath(e, vconfig).
+ * With `chkPts` the obstacles of the two end nodes do not block the path.
  * @see lib/neatogen/neatosplines.c:getPath
  */
-export function edgePath(e: Edge, vconfig: VisConfig): Point[] {
+export function edgePath(e: Edge, vconfig: VisConfig, chkPts = true): Point[] {
   const p = EdgeHelper.endpoint(e.tail.info.coord, e.info.tail_port.p);
-  const pp = e.tail.info.lim ?? POLYID_NONE;
-  const qp = e.head.info.lim ?? POLYID_NONE;
+  const pp = chkPts ? e.tail.info.lim ?? POLYID_NONE : POLYID_NONE;
+  const qp = chkPts ? e.head.info.lim ?? POLYID_NONE : POLYID_NONE;
   const q = EdgeHelper.endpoint(e.head.info.coord, e.info.head_port.p);
   // C: Pobspath(vconfig, p, pp, q, qp, &line) — poly id comes before end-point
   return obsPath(vconfig, p, pp, q, qp);
@@ -550,11 +559,11 @@ export function edgePath(e: Edge, vconfig: VisConfig): Point[] {
 
 /** @see lib/neatogen/neatosplines.c:makeSpline */
 export function makeSplineEdge(
-  e: Edge, obstacles: Poly[], vconfig: VisConfig, edgetype: number,
+  e: Edge, obstacles: Poly[], vconfig: VisConfig, edgetype: number, chkPts = true,
 ): void {
-  const route = edgePath(e, vconfig);
+  const route = edgePath(e, vconfig, chkPts);
   if (edgetype === EDGETYPE_PLINE) { SplineHelper.installPline(e, route); return; }
-  SplineHelper.installSpline(e, obstacles, route);
+  SplineHelper.installSpline(e, obstacles, route, chkPts);
 }
 
 // ---------------------------------------------------------------------------
@@ -595,6 +604,7 @@ class OrthoHelper {
     const edges: TaggedOrthoEdge[] = [];
     for (const n of nodesInSeq(g)) {
       for (const e of n.outEdges(g)) {
+        if (getNop() === 2 && e.info.spl != null) continue;
         if (ps && isConcentrateDup(ps, e)) continue;
         // C attachOrthoEdges endpoints: p1 = ND_coord(tail) + ED_tail_port.p,
         // q1 = ND_coord(head) + ED_head_port.p (ortho.c:1075-1076). Plumb the
@@ -640,6 +650,27 @@ class OrthoHelper {
 // ---------------------------------------------------------------------------
 
 class RoutingHelper {
+  /**
+   * C's `useEdges && ED_spl(e)`: an edge that has a spline, from its `pos` or
+   * from the maze, keeps it and still gets its port labels. Nop 3 clips the
+   * first bezier at the nodes again.
+   * @see lib/neatogen/neatosplines.c:spline_edges_
+   */
+  static keepGiven(e: Edge): boolean {
+    const spl = e.info.spl;
+    if (spl == null) return false;
+    addEdgeLabels(e);
+    if (getNop() === 3 && spl.size > 0) {
+      if (spl.size > 1) {
+        agwarningf(`edge ${agNameOf(e.tail)} -> ${agNameOf(e.head)} : set more than one spline. First used, other dropped.`);
+      }
+      const { list, size } = spl.list[0]!;
+      e.info.spl = undefined;
+      clipAndInstall(e, e.head, list, size, SINFO);
+    }
+    return true;
+  }
+
   static buildObstacles(g: Graph, pmargin: ExpandT, edgetype: number): Poly[] {
     const obstacles: Poly[] = [];
     let idx = 0;
@@ -672,6 +703,7 @@ class RoutingHelper {
     let rtr: Router | null = null;
     for (const n of nodesInSeq(g)) {
       for (const e of n.outEdges(g)) {
+        if (getNop() > 1 && RoutingHelper.keepGiven(e)) continue;
         // C spline_edges_: ED_count==0 -> continue (only do representative).
         if ((e.info.count ?? 0) === 0) continue;
         if (e.tail === e.head) { makeSelfArcs(e, stepx); continue; }
@@ -721,6 +753,7 @@ class RoutingHelper {
     const stepx = graphNodesep(g);
     for (const n of nodesInSeq(g)) {
       for (const e of n.outEdges(g)) {
+        if (getNop() > 1 && RoutingHelper.keepGiven(e)) continue;
         // C spline_edges_: ED_count==0 -> continue (only do representative).
         if ((e.info.count ?? 0) === 0) continue;
         if (e.tail === e.head) { makeSelfArcs(e, stepx); continue; }
@@ -746,12 +779,7 @@ class RoutingHelper {
     const stepx = graphNodesep(g);
     for (const n of nodesInSeq(g)) {
       for (const e of n.outEdges(g)) {
-        if (e.info.spl != null) {
-          // C: `useEdges && ED_spl(e)` — maze-routed edges still get their
-          // head/tail port labels. @see neatosplines.c:655
-          addEdgeLabels(e);
-          continue;
-        }
+        if (RoutingHelper.keepGiven(e)) continue; // useEdges = 1 after the maze
         if ((e.info.count ?? 0) === 0) continue; // only do representative
         if (e.tail === e.head) { makeSelfArcs(e, stepx); continue; }
         const chain = RoutingHelper.chainList(e);
@@ -790,39 +818,49 @@ export function splineEdgesImpl(g: Graph, sep: ExpandT, edgetype: number): void 
 // splineEdges — public entry point
 // ---------------------------------------------------------------------------
 
+/** Routes the edges; true when it could not and the caller must fall back. */
+export type EdgeRouter = (g: Graph, margin: ExpandT, edgetype: number) => boolean;
+
+/** `spline_edges_` behind C's edge-type dispatch. @see lib/neatogen/neatosplines.c:spline_edges_ */
+const routeByType: EdgeRouter = (g, margin, edgetype) => {
+  if (edgetype === EDGETYPE_LINE) RoutingHelper.straight(g, edgetype);
+  else splineEdgesImpl(g, margin, edgetype);
+  return false;
+};
+
 /**
- * Main spline routing entry point for neato layout.
- *
- * Dispatch:
- * 1. EDGETYPE_NONE  → skip
- * 2. EDGETYPE_LINE  → straight lines for all edges
- * 3. EDGETYPE_ORTHO → orthoEdges (if obstacles legal, else straight)
- * 4. EDGETYPE_SPLINE / EDGETYPE_PLINE → pathplan routing with straight fallback
- *
- * @see lib/neatogen/neatosplines.c:spline_edges0, spline_edges1, splineEdges
+ * C's splineEdges: resolve the ports, group equal edges, then run `edgefn`.
+ * True when `edgefn` failed, which leaves State alone.
+ * @see lib/neatogen/neatosplines.c:splineEdges
  */
-export function splineEdges(g: Graph): void {
-  const edgetype = g.info.flags & 0xf;
-  if (edgetype === EDGETYPE_NONE) return;
+export function splineEdgesWith(g: Graph, edgefn: EdgeRouter, edgetype: number): boolean {
   // C graph_init caches Concentrate for every engine (input.c:708-709); the
   // routing gates (spline_edges_, makeSelfArcs, makeStraightEdges) read it.
   g.root.info.concentrate = mapbool(g.root.attrs.get('concentrate'));
-  // C splineEdges wrapper: resolve dynamic ports first (neatosplines.c:748) —
-  // a record/compass port stays .dyna until fixed against the OTHER endpoint;
-  // equivEdge then keys on the resolved port points.
+  // A record/compass port stays .dyna until fixed against the OTHER endpoint;
+  // equivEdge then keys on the resolved port points. @see neatosplines.c:748
   for (const n of nodesInSeq(g)) {
     for (const e of n.outEdges(g)) {
       if (e.info.tail_port.dyna) e.info.tail_port = resolvePort(e.tail, e.head, e.info.tail_port);
       if (e.info.head_port.dyna) e.info.head_port = resolvePort(e.head, e.tail, e.info.head_port);
     }
   }
-  // C splineEdges wrapper: coalesce equivalent edges before routing.
   coalesceEdges(g);
-  if (edgetype === EDGETYPE_LINE) { RoutingHelper.straight(g, edgetype); setState(GVSPLINES); return; }
-  // C: margin = esepFactor(g) — the edge separation, default {3.2, 3.2, add}.
-  // @see lib/neatogen/neatosplines.c:746
-  splineEdgesImpl(g, esepFactor(g), edgetype);
-  setState(GVSPLINES); // State = GVSPLINES, neatosplines.c:778 (also the LINE path)
+  if (edgefn(g, esepFactor(g), edgetype)) return true;
+  setState(GVSPLINES);
+  return false;
+}
+
+/**
+ * Main spline routing entry point for neato layout, by the graph's edge type:
+ * none, straight lines, ortho (straight if the obstacles are illegal), or
+ * pathplan routing with the same fallback.
+ *
+ * @see lib/neatogen/neatosplines.c:spline_edges0, spline_edges1
+ */
+export function splineEdges(g: Graph): void {
+  const edgetype = g.info.flags & 0xf;
+  if (edgetype !== EDGETYPE_NONE) splineEdgesWith(g, routeByType, edgetype);
 }
 
 // ---------------------------------------------------------------------------

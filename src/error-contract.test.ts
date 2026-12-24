@@ -16,7 +16,8 @@ import type { Graph } from './index.js';
 import { DOT_LAYOUT_ENGINE } from './layout/dot/index.js';
 
 const VALID = 'digraph { a -> b }';
-const UNSUPPORTED = 'graph{rotation=45; a--b}';
+/** Native crashes on this one, so it stays unsupported. */
+const UNSUPPORTED = 'graph{label_scheme=1; overlap=prism; a--"|edgelabel|1"--b}';
 const UNKNOWN_LAYOUT = 'graph{layout=nope; a--b}';
 const NULL = null as never;
 
@@ -65,7 +66,7 @@ describe.each(DOT_ENTRY_POINTS)('$name error contract', ({ run }) => {
     expect(err).toBeInstanceOf(DotEngineError);
   });
 
-  it('throws RenderError UNSUPPORTED_FEATURE for sfdp rotation', () => {
+  it('throws RenderError UNSUPPORTED_FEATURE for sfdp label_scheme=1 with prism', () => {
     const err = thrownBy(() => run(UNSUPPORTED, 'sfdp'));
     expectCode(err, RenderError, 'UNSUPPORTED_FEATURE');
     expect((err as RenderError).type).toBe('semantic');
@@ -207,7 +208,7 @@ const OVERFLOW_VIRTUAL_DOT = 'digraph{a->b->c->d; a->d[weight=600000000]}';
 const AGERR_SUM = 'Error: overflow when computing edge weight sum';
 const AGERR_VIRTUAL = 'Error: overflow when calculating virtual weight of edge';
 const AGERR_LAYOUT =
-  'Error: Layout type: "nope" not recognized. Use one of: circo dot fdp neato osage patchwork sfdp twopi';
+  'Error: Layout type: "nope" not recognized. Use one of: circo dot fdp neato nop nop1 nop2 osage patchwork sfdp twopi';
 
 describe('mirror pilot sites via tryRenderSvg', () => {
   it('x_cutval overflow: RENDER_ERROR with node context and the C agerr line', () => {
@@ -239,7 +240,7 @@ describe('mirror pilot sites via tryRenderSvg', () => {
     expect(e?.code).toBe('UNKNOWN_LAYOUT');
     expect(e?.type).toBe('semantic');
     expect(e?.message).toBe(
-      'Layout type: "nope" not recognized. Use one of: circo dot fdp neato osage patchwork sfdp twopi.',
+      'Layout type: "nope" not recognized. Use one of: circo dot fdp neato nop nop1 nop2 osage patchwork sfdp twopi.',
     );
     expect(e?.context).toEqual({ layout: 'nope' });
     expect(err.mock.calls).toEqual([[AGERR_LAYOUT]]);

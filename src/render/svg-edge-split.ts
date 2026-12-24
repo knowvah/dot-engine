@@ -16,6 +16,7 @@
  * @see lib/common/utils.c:175 Bezier (de Casteljau split)
  */
 
+import { alignedPathId } from './svg-id.js';
 import type { Edge } from '../model/edge.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { Point, Bezier } from '../model/geom.js';
@@ -84,7 +85,7 @@ function emitCurve(list: Point[], color: string, job: RenderJob): void {
   const pts = list.map((p) => transformPoint(p, job));
   // Resolve the segment color through the SVG known-color gate (C's
   // gvrender_set_pencolor per multicolor segment) before it reaches stroke=".
-  job.write('<path fill="none" stroke="' + colorPaint(resolveRenderColor(color)) + '"');
+  job.write('<path' + alignedPathId(job) + ' fill="none" stroke="' + colorPaint(resolveRenderColor(color)) + '"');
   if (obj !== null && Math.abs(obj.penWidth - PENWIDTH_NORMAL) >= PENWIDTH_THRESHOLD) {
     emitPenWidth(job, obj.penWidth);
   }

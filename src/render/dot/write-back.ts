@@ -21,7 +21,7 @@ import type { Node } from '../../model/node.js';
 import { ownAttrs } from '../../model/lazy-attrs.js';
 import type { FieldT, ShapeDesc, TextlabelT } from '../../common/types.js';
 import { appendRecordRects, edgeAttrsAttached, edgePosRaw, nodePosRaw } from './attrs.js';
-import { gfmt2, gfmt5, lpStr, XDOT_VERSION } from './xdot-ops.js';
+import { gfmt2, gfmt5, lpStr } from './xdot-ops.js';
 import type { XdotDraws } from './types.js';
 import { agxsetGraph } from '../../model/cgraph-ops.js';
 
@@ -33,6 +33,8 @@ export interface XdotRun {
   drawsOf(obj: Node | Edge | Graph): XdotDraws | undefined;
   /** The clusters xdot_end_cluster ran for. */
   readonly clusters: readonly Graph[];
+  /** The `xdotversion` it wrote. */
+  readonly version: string;
 }
 
 /** The three strings attach_attrs writes on every node. */
@@ -139,7 +141,7 @@ export type StoredGraphAttrs = ReadonlyMap<Graph, ReadonlyMap<string, string>>;
 /** `bb`, and the label triple when the label has text. @see lib/common/output.c:rec_attach_bb */
 function bbAttrs(g: Graph): Map<string, string> {
   const { ll, ur } = g.info.bb;
-  const values = new Map([['bb', [ll.x, ll.y, ur.x, ur.y].map(gfmt5).join(',')]]);
+  const values = new Map([['bb', `${lpStr(ll)},${lpStr(ur)}`]]);
   const label = g.info.label as TextlabelT | undefined;
   if (label && label.text.length > 0) {
     values.set('lp', lpStr(label.pos));
@@ -166,7 +168,7 @@ function addXdotGraphAttrs(top: Graph, run: XdotRun, out: Map<Graph, Map<string,
   const root = run.drawsOf(top);
   if (root?.draw) valuesOf(top).set('_draw_', root.draw);
   if (root?.ldraw !== undefined) valuesOf(top).set('_ldraw_', root.ldraw);
-  valuesOf(top).set('xdotversion', XDOT_VERSION);
+  valuesOf(top).set('xdotversion', run.version);
   for (const sg of run.clusters) {
     const d = run.drawsOf(sg);
     valuesOf(sg).set('_draw_', d?.draw ?? '');

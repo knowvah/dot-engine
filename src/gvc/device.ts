@@ -14,7 +14,9 @@
 
 import { POINTS_PER_INCH } from '../model/geom.js';
 import { lateDouble } from '../common/nodeinit.js';
-import { parseDrawingSize, jobViewport, parseLandscape, parseGraphPad, parseGraphMargin, DEFAULT_GRAPH_PAD } from './viewport.js';
+import { flushPending } from '../common/agerr.js';
+import { labelAligned } from './edge-labels.js';
+import { parseDrawingSize, jobViewport, parseLandscape, parseGraphPad, parseGraphMargin, canvasOriginOf, DEFAULT_GRAPH_PAD } from './viewport.js';
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
@@ -181,6 +183,7 @@ export function renderEdge(e: Edge, renderer: RendererPlugin, job: RenderJob): v
   // push_obj_state in emit_begin_edge (line 2715)
   const obj = createObjState(ObjType.Edge);
   obj.emitState = EmitState.EDraw;
+  obj.labelEdgeAligned = labelAligned(e);
   job.pushObj(obj);
   setEdgePen(e, job, styles);
   try {
@@ -503,9 +506,12 @@ export function render(ctx: GvcContext, g: Graph, format: string, inlineImages =
   // transform + dim swap (T2), never layout/routing (ADR-1; ptf guard: ADR-2).
   // @see lib/common/emit.c:3260 (gvc->rotation=90); :3390 (job->rotation)
   job.rotation = parseLandscape(g) ? 90 : 0;
+  job.canvasOrigin = canvasOriginOf(g, view, job.margin, job.rotation !== 0);
   job.renderer = renderer;
   job.drawingId = drawingIdOf(g); // GD_drawing(g)->id. @see lib/common/input.c:graph_init
   setRendererKnownColors(renderer.type === 'svg'); // svg_knowncolors; others have none
   for (const n of g.nodes.values()) polyInit(n, g, job.measurer);
-  return renderGraph(g, job, renderer);
+  const output = renderGraph(g, job, renderer);
+  flushPending(); // a warning without a line end that nothing followed
+  return output;
 }
