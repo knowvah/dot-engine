@@ -29,7 +29,8 @@ import { POINTS_PER_INCH } from '../model/geom.js';
 import { SVG_MARGIN } from '../render/svg-helpers.js';
 import type { Graph } from '../model/graph.js';
 import { cround } from '../common/arith.js';
-import { fmin } from '../common/libm-fminmax.js';
+import { mapbool } from '../common/map-bool.js';
+import { fmax, fmin } from '../common/libm-fminmax.js';
 import { scanCommaDoubles } from '../common/scan-doubles.js';
 
 /** Parsed `size=` drawing size in points, plus the *filled* flag. */
@@ -251,6 +252,28 @@ export function applyViewportAttr(vp: JobViewport, g: Graph): JobViewport {
  */
 export function jobViewport(g: Graph, bb: Box, size: DrawingSize | null, pad: Point): JobViewport {
   return applyViewportAttr(initJobViewport(bb, size, pad), g);
+}
+
+/**
+ * How far `center=true` moves the drawing in from the lower left margin, in page
+ * orientation. The svg and map devices have no page size of their own, so the page
+ * is larger than the drawing only when a side of the view or a margin is negative.
+ * @see lib/common/emit.c:init_job_pagination
+ */
+function pageCentering(centered: boolean, view: Point, margin: Point, rotated: boolean): Point {
+  if (!centered) return { x: 0, y: 0 };
+  const image = rotated ? { x: view.y, y: view.x } : view;
+  const by = (size: number, m: number): number => {
+    const page = fmax(fmax(0 - 2 * m, 0), size);
+    return page > size ? (page - size) / 2 : 0;
+  };
+  return { x: by(image.x, margin.x), y: by(image.y, margin.y) };
+}
+
+/** canvasBox.LL in page orientation. @see lib/common/emit.c:init_job_pagination */
+export function canvasOriginOf(g: Graph, view: Point, margin: Point, rotated: boolean): Point {
+  const by = pageCentering(mapbool(g.attrs.get('center')), view, margin, rotated);
+  return { x: margin.x + by.x, y: margin.y + by.y };
 }
 
 /**

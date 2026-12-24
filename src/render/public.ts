@@ -15,8 +15,9 @@ import { createDefaultContext } from '../gvc/default-context.js';
 import { render as deviceRender } from '../gvc/device.js';
 import { invalidArgType, invalidArgValue, rethrowAtBoundary } from '../errors.js';
 import { resetRenderState } from '../common/render-state.js';
-import type { EngineName } from '../gvc/context.js';
+import type { EngineName, GvcContext } from '../gvc/context.js';
 import { withRequestedNop, type NopLevel } from '../common/nop.js';
+import { withYInvert } from '../common/y-invert.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -42,12 +43,16 @@ export type OutputFormat =
 export interface RenderOptions {
   /**
    * Layout engine to use. Defaults to `'dot'`.
-   *
-   * yAxis is intentionally absent: coordinate orientation is a `getLayout`
-   * concern (ADR-5). The raw format strings produced here carry native
-   * y-up coordinates; callers that need y-down must flip in post-processing.
    */
   engine?: EngineName;
+
+  /**
+   * Count y from the top in `dot`, `xdot`, `json` and `plain` output, as
+   * `dot -y` does. Defaults to `false`: there y goes up. `svg`, `cmapx` and
+   * `imap` always count from the top and do not change. A `getLayout` result
+   * has its own `yAxis` option (ADR-5).
+   */
+  yInvert?: boolean;
 
   /**
    * Inline external images as `data:` URIs (AD-1, additive). Defaults to
@@ -100,6 +105,17 @@ export function checkRenderArgs(g: unknown, format: unknown, opts: unknown): voi
   }
 }
 
+/**
+ * Writes a laid-out graph in the requested format.
+ * @internal shared with src/async/render-async.ts; not part of the public API.
+ */
+export function writeOutput(
+  ctx: GvcContext, g: Graph, format: OutputFormat, opts: RenderOptions | undefined,
+): string {
+  const write = (): string => deviceRender(ctx, g, format, opts?.inlineImages ?? false);
+  return opts?.yInvert ? withYInvert(g.info.bb, write) : write();
+}
+
 // ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
@@ -141,11 +157,10 @@ export function render(
   checkRenderArgs(g, format, opts);
   resetRenderState(); // AD-4: one render = one native process
   const engine: EngineName = opts?.engine ?? 'dot';
-  const inlineImages = opts?.inlineImages ?? false;
   const ctx = createDefaultContext();
   try {
     withRequestedNop(opts?.nop, () => ctx.layout(g, engine));
-    const result = deviceRender(ctx, g, format, inlineImages);
+    const result = writeOutput(ctx, g, format, opts);
     ctx.freeLayout(g, engine);
     return result;
   } catch (err: unknown) {

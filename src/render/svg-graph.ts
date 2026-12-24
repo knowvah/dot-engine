@@ -106,10 +106,10 @@ export function emitSvgTag(job: RenderJob, svgid: string | undefined = ''): void
   // for UR, which ends up paired with the page-oriented (rotation-swapped)
   // view extent -- i.e. the same `pageX`/`pageY` used for width/height above.
   // Each value is d2i(round(...)), clamped to the int range.
-  const vbLLx = croundInt(job.margin.x);
-  const vbLLy = croundInt(job.margin.y);
-  const vbURx = croundInt(job.margin.x + pageX);
-  const vbURy = croundInt(job.margin.y + pageY);
+  const vbLLx = croundInt(job.canvasOrigin.x);
+  const vbLLy = croundInt(job.canvasOrigin.y);
+  const vbURx = croundInt(job.canvasOrigin.x + pageX);
+  const vbURy = croundInt(job.canvasOrigin.y + pageY);
   job.write('     viewBox="' + String(vbLLx) + '.00 ' + String(vbLLy) + '.00 ' +
     String(vbURx) + '.00 ' + String(vbURy) + '.00"\n');
   job.write('     xmlns="http://www.w3.org/2000/svg"');
@@ -412,9 +412,9 @@ export function svgBeginPage(g: Graph, job: RenderJob): void {
   // @see lib/common/emit.c:1566-1582 setup_page (CAUTION comment there)
   const z = job.scale.x;
   const tx = job.rotation !== 0
-    ? -clip.ur.x - job.margin.x / z
-    : -clip.ll.x + job.margin.x / z;
-  const ty = clip.ur.y + job.margin.y / z;
+    ? -clip.ur.x - job.canvasOrigin.x / z
+    : -clip.ll.x + job.canvasOrigin.x / z;
+  const ty = clip.ur.y + job.canvasOrigin.y / z;
   emitGraphGroupOpen(
     objIdOr(job, () => svgGraphId(g, job)),
     svgGraphClass(g),

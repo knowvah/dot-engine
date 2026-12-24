@@ -368,7 +368,7 @@ export function graphInit(g: Graph, useRankdir: boolean): void {
   // (input.c:699-704): all three are *output* concerns the port derives at
   // render time from the same attrs — gvc/viewport.ts:163-169 (parseLandscape
   // applies C's exact precedence: rotate=90, else orientation[0] in {l,L}, else
-  // mapbool(landscape)), parseGraphPad/parseGraphMargin, and
+  // mapbool(landscape)), parseGraphPad/parseGraphMargin, pageCentering, and
   // jobViewport (size + `!` filled flag). Storing them in GD_drawing
   // here would require allocating `drawing` unconditionally (see above).
 

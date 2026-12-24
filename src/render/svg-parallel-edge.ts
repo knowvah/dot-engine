@@ -20,6 +20,7 @@
  * @see lib/common/emit.c:2481-2496 (headcolor/tailcolor assignment)
  */
 
+import { alignedPathId } from './svg-id.js';
 import type { Edge } from '../model/edge.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { Point, Bezier } from '../model/geom.js';
@@ -50,7 +51,7 @@ function emitOffsetBezier(tmplist: Point[], job: RenderJob, color: string): void
   if (obj !== null) {
     obj.penColor = resolved;
   }
-  job.write('<path fill="none" stroke="' + colorPaint(resolved) + '"');
+  job.write('<path' + alignedPathId(job) + ' fill="none" stroke="' + colorPaint(resolved) + '"');
   if (obj !== null && Math.abs(obj.penWidth - PENWIDTH_NORMAL) >= PENWIDTH_THRESHOLD) {
     emitPenWidth(job, obj.penWidth);
   }

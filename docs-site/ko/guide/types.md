@@ -291,6 +291,7 @@ type OutputFormat =
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }

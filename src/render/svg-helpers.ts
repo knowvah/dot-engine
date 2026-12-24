@@ -68,7 +68,7 @@ export const SVG_MARGIN = 0;
 // local use and re-exported so existing import sites keep resolving here.
 import { escapeXml, escapeXmlText, escapeXmlTitle } from './xml-escape.js';
 export { escapeXml, escapeXmlText, escapeXmlTitle };
-import { svgNodeId, svgEdgeId, svgNodeClass, svgEdgeClass } from './svg-id.js';
+import { alignedPathId, svgNodeId, svgEdgeId, svgNodeClass, svgEdgeClass } from './svg-id.js';
 import { orthoRoundedPolylines } from './svg-edge-ortho-radius.js';
 import { emitBezierEndArrow, emitRemainingArrows } from './svg-edge-arrows.js';
 import type { ArrowPaint } from './svg-edge-arrows.js';
@@ -328,18 +328,27 @@ export function svgTextspan(pos: Point, span: TextSpan, job: RenderJob): void {
   // C: p.y += yoffset_centerline; gvprintdouble(-p.y) → SVG y = -(y + offset)
   const y = -(pos.y + span.yoffset_centerline);
   job.write('<text xml:space="preserve" text-anchor="' + anchor + '"');
-  job.write(' x="');
-  job.printDouble(pos.x);
-  job.write('" y="');
-  job.printDouble(y);
-  job.write('"');
+  const aligned = job.obj?.labelEdgeAligned === true;
+  if (!aligned) {
+    job.write(' x="');
+    job.printDouble(pos.x);
+    job.write('" y="');
+    job.printDouble(y);
+    job.write('"');
+  }
   const ff = fontFamilyAttrs(span.fontName, job.fontnames);
   if (ff !== null) job.write(ff.attrs);
   else job.write(' font-family="' + escapeXml(span.fontName ?? 'Times,serif') + '"');
   emitFontAttrs(span.fontFlags, job, ff ?? { weight: false, style: false });
   job.write(' font-size="' + span.fontSize.toFixed(2) + '"');
   job.write(textFillAttrs(span.fontColor));
-  job.write('>' + escapeXmlText(span.str) + '</text>\n');
+  job.write('>');
+  if (aligned) {
+    job.write('<textPath xlink:href="#' + escapeXmlTitle(job.obj!.id ?? '') + '_p" startOffset="50%"><tspan x="0" dy="');
+    job.printDouble(y);
+    job.write('">');
+  }
+  job.write(escapeXmlText(span.str) + (aligned ? '</tspan></textPath>' : '') + '</text>\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -410,7 +419,7 @@ export function svgPolygon(pts: Point[], filled: boolean, job: RenderJob): void 
 export function svgBezier(pts: Point[], filled: boolean, job: RenderJob): void {
   const ptsUp = pts.map((p) => ({ x: p.x, y: -p.y }));
   const gradUrl = emitGradientDefs(job, ptsUp, filled);
-  job.write('<path');
+  job.write('<path' + alignedPathId(job));
   emitStyle(job, filled, gradUrl);
   job.write(' d="');
   emitBezierPath(job, pts);
@@ -469,7 +478,7 @@ function emitOneBezierPath(bz: Bezier, stroke: string, job: RenderJob): void {
   // Emit exactly bz.size points: list is over-allocated (calloc'd) to the
   // pre-clip length; the zeroed tail is never emitted. @see splines.c:new_spline
   const pts = bz.list.slice(0, bz.size).map((p) => transformPoint(p, job));
-  job.write('<path fill="none" stroke="' + stroke + '"');
+  job.write('<path' + alignedPathId(job) + ' fill="none" stroke="' + stroke + '"');
   if (obj !== null && Math.abs(obj.penWidth - PENWIDTH_NORMAL) >= PENWIDTH_THRESHOLD) {
     emitPenWidth(job, obj.penWidth);
   }

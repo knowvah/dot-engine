@@ -305,6 +305,7 @@ Unión cerrada de los formatos que acepta `render(g, format, opts?)`. Consulta
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }

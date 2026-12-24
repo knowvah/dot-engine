@@ -6647,11 +6647,15 @@
         "line": 301,
         "message": "xdot version \\\"%s\\\" too long"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/render/dot/xdot-version.ts",
+        "symbol": "versionNumber",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "deferred: #318 group plugins"
+      "note": "test: src/render/dot/xdot-version.test.ts"
     },
     {
       "id": "plugin/core/gvrender_core_fig.c#fig_resolve_color#UNREACHABLE#1",

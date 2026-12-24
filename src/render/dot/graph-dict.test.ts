@@ -32,9 +32,8 @@ describe.each(GRAPH_PROBES)('%s', (id) => {
   });
 });
 
-it("y12: a pinned xdotversion prints; native's version rule is gvrender_core_dot.c's", () => {
-  const native = nativeProbe('dot-y12-anonxdot', 'xdot').replace('xdotversion=1.5', 'xdotversion=1.7');
-  expect(portProbe('dot-y12-anonxdot', 'xdot').out).toBe(native);
+it('y12: a pinned xdotversion prints', () => {
+  expect(portProbe('dot-y12-anonxdot', 'xdot').out).toBe(nativeProbe('dot-y12-anonxdot', 'xdot'));
 });
 
 /** The subgraph of `src` at this path of names, or the root. */

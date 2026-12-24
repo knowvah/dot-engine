@@ -302,6 +302,7 @@ Zamknięta unia formatów akceptowanych przez `render(g, format, opts?)`. Zobacz
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }

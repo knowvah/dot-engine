@@ -298,6 +298,7 @@ Lukket union av formater som godtas av `render(g, format, opts?)`. Se
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
   nop?: 1 | 2 | 3;
 }
