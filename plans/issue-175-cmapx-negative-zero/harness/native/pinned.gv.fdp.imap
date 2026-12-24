@@ -1,5 +1,5 @@
 base referer
-rect u 0,176 36,212
-rect u 198,-0 234,36
-circle u 108,165,18
-rect u 140,76 158,94
+rect u 0,92 36,128
+rect u 103,-0 139,36
+circle u 65,95,18
+rect u 77,44 95,62

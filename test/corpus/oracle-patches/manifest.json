@@ -170,6 +170,24 @@
       "upstreamIssue": 2899,
       "status": "merged",
       "dotEngineIssue": null
+    },
+    {
+      "patch": "0025-neatogen-comp_scan_points-fix-order-NaN-after-all-ot.patch",
+      "slug": "scan-points-nan",
+      "forkBranch": "carried/scan-points-nan",
+      "upstreamMr": 5263,
+      "upstreamIssue": 2556,
+      "status": "filed",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0026-neatogen-get_overlap_graph-fix-remove-both-ends-of-a.patch",
+      "slug": "overlap-graph-stale-entries",
+      "forkBranch": "carried/overlap-graph-stale-entries",
+      "upstreamMr": 5263,
+      "upstreamIssue": 2919,
+      "status": "filed",
+      "dotEngineIssue": null
     }
   ]
 }
