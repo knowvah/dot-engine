@@ -31,17 +31,6 @@ describe('C-port throw sites (group B): end to end via renderSvg', () => {
     expect((e as RenderError).type).toBe('semantic');
     expect((e as RenderError).message).toContain('sfdp rotation="45"');
   });
-
-  it('fdp overlap=voronoi -> UNSUPPORTED_FEATURE', () => {
-    const e = caught(() =>
-      renderSvg('graph G { overlap=voronoi; a -- b; b -- c }', 'fdp'),
-    );
-    expect(e).toBeInstanceOf(RenderError);
-    expect((e as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-    expect((e as RenderError).message).toContain(
-      'removeOverlapAs mode "voronoi"',
-    );
-  });
 });
 
 describe('C-port throw sites (group B): direct calls', () => {

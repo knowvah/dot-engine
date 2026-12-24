@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * Guard tests for unported fdp surfaces.
+ * fdp surfaces that once were guards for unported code.
  *
- * fdp overlap (removeOverlapAs): reachable from public API — fdpLayoutEngine
- *   with overlap="voronoi" parses as tries=0, rest="voronoi" and calls
- *   removeOverlapAs directly (no xLayout attempt).
+ * fdp overlap (removeOverlapAs): fdpLayoutEngine with overlap="voronoi" parses
+ *   as tries=0, rest="voronoi" and calls removeOverlapAs directly (no xLayout
+ *   attempt). test/voronoi compares every mode with native.
  *
  * fdp processClusterEdges / setClustNodes (compound): reachable from the public
  *   API when an edge endpoint names a cluster (e.g. `c -- clusterX`). fdp
@@ -31,23 +31,13 @@ const FDP_SIMPLE = `graph G {
 // ---------------------------------------------------------------------------
 // Guard 1: fdp removeOverlapAs dispatch  (public API — via fdpLayoutEngine)
 //
-// Setting a bare mode (e.g. overlap="voronoi") produces tries=0 in
+// Setting a bare mode (e.g. overlap="scale") produces tries=0 in
 // parseOverlapTries, so xLayout is skipped and removeOverlapAs(mode) runs
-// immediately. Ported modes render; genuinely-unported adjust algorithms
-// (voronoi/oscale/vpsc/ortho/ipsep) still throw rather than silently leave
-// overlaps. On the GTS reference build overlap="false" resolves to AM_PRISM.
+// immediately. On the GTS reference build overlap="false" resolves to AM_PRISM.
 // @see lib/neatogen/adjust.c:removeOverlapWith / getAdjustMode
 // ---------------------------------------------------------------------------
 
 describe('fdp removeOverlapAs dispatch', () => {
-  it('throws when overlap="voronoi" is set (unported algorithm)', () => {
-    const g = parse(FDP_SIMPLE);
-    g.attrs.set('overlap', 'voronoi');
-    expect(() => fdpLayoutEngine(g)).toThrow(
-      'fdp: removeOverlapAs mode "voronoi" reached',
-    );
-  });
-
   for (const mode of ['false', 'scale', 'scalexy', 'compress']) {
     it(`renders (no throw) with overlap="${mode}"`, () => {
       const g = parse(FDP_SIMPLE);

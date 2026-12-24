@@ -4,9 +4,8 @@
  * The Info_t machinery of neatogen's adjust.c shared by the Voronoi and
  * oscale (`AM_SCALE`, "old scaling") adjusters: per-node polygons and site
  * coordinates, the clipping bounding box, site sorting, coincident-node
- * separation, the exact overlap count, and `sAdjust`. Voronoi-only functions
- * (`vAdjust`, `newPos`, `addCorners`, `increaseBoundBox`, `nextOne`) are not
- * ported.
+ * separation, the exact overlap count, and `sAdjust`. The Voronoi adjuster is
+ * in `voronoi-adjust.ts`.
  *
  * C keeps `nodeInfo`, `nsites`, `pxmin..pymax`, `xmin..deltax` as file
  * statics and `state_t` for the rest; here they are one `InfoState` created
@@ -32,8 +31,8 @@ import { sepFactor } from './sep-factor.js';
 
 /** Default `voro_margin`. @see lib/neatogen/adjust.c:chkBoundBox */
 const DEFAULT_VORO_MARGIN = 0.05;
-/** Growth per oscale iteration. @see lib/neatogen/adjust.c:incr */
-const INCR = 0.05;
+/** Growth per oscale iteration, and of the Voronoi window. @see lib/neatogen/adjust.c:incr */
+export const INCR = 0.05;
 /** @see lib/common/geom.h:POINTS_PER_INCH */
 const POINTS_PER_INCH = 72;
 
@@ -43,12 +42,14 @@ export interface Site {
   sitenbr: number;
 }
 
-/** @see lib/neatogen/info.h:Info_t (Voronoi `verts` fields omitted) */
+/** @see lib/neatogen/info.h:Info_t */
 export interface InfoT {
   site: Site;
   overlaps: boolean;
   poly: Poly;
   node: Node;
+  /** The corners of its Voronoi polygon, by angle around the site. */
+  verts: Point[];
 }
 
 /**
@@ -85,7 +86,7 @@ export function newInfoState(): InfoState {
 }
 
 /** @see lib/neatogen/adjust.c:setBoundBox */
-function setBoundBox(st: InfoState, ll: Point, ur: Point): void {
+export function setBoundBox(st: InfoState, ll: Point, ur: Point): void {
   st.pxmin = ll.x;
   st.pxmax = ur.x;
   st.pymin = ll.y;
@@ -144,7 +145,7 @@ export function makeInfo(st: InfoState, graph: Graph): boolean {
     const pos = node.info.pos ?? [0, 0];
     info.push({
       site: { coord: { x: pos[0], y: pos[1] }, sitenbr: info.length },
-      overlaps: false, poly, node,
+      overlaps: false, poly, node, verts: [],
     });
   }
   st.nodeInfo = info;
@@ -166,6 +167,7 @@ function scomp(s1: Site, s2: Site): number {
  */
 export function sortSites(st: InfoState): void {
   st.sites = st.nodeInfo.map((ip) => ip.site);
+  for (const ip of st.nodeInfo) ip.verts = [];
   st.sites.sort(scomp);
 }
 
@@ -303,17 +305,6 @@ export function updateGraph(st: InfoState): void {
   for (const ip of st.nodeInfo) {
     ip.node.info.pos = [ip.site.coord.x, ip.site.coord.y];
   }
-}
-
-/**
- * Exact overlap count of the graph's nodes (`makeInfo` + `countOverlap(0)`);
- * 0 when `makeInfo` fails.
- * @see lib/neatogen/adjust.c:countOverlap
- */
-export function countOverlapIn(g: Graph): number {
-  const st = newInfoState();
-  if (!makeInfo(st, g)) return 0;
-  return countOverlap(st, 0);
 }
 
 /**

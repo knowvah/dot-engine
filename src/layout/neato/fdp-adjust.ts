@@ -21,12 +21,12 @@ import { scAdjust } from './sc-adjust.js';
 import { simpleScale } from './simple-scale.js';
 import { normalizeG } from '../fdp/normalize.js';
 import { AM_ORTHO, AM_ORTHO_YX, AM_ORTHOXY, AM_ORTHOYX, AM_PORTHO, AM_PORTHO_YX, AM_PORTHOXY, AM_PORTHOYX, cAdjust } from './constraint-adjust.js';
-import { countOverlapIn, sAdjustGraph } from './adjust-info.js';
+import { sAdjustGraph } from './adjust-info.js';
+import { vAdjustGraph } from './voronoi-adjust.js';
 import { vpscAdjust } from './vpsc-adjust.js';
 import { sepFactor } from './sep-factor.js';
 import { ndimOf } from './init-dim.js';
 import { lateDouble } from '../../common/nodeinit.js';
-import { RenderError } from '../../errors.js';
 import { agwarningf } from '../../common/agerr.js';
 
 /** @see lib/neatogen/adjust.c:DFLT_MARGIN (points) */
@@ -49,7 +49,7 @@ function prismValue(suffix: string): number {
   return Number.isInteger(v) && v >= 0 ? v : 1000;
 }
 
-/** Named modes handled elsewhere or as no-ops; PRISM/scale handled here. */
+/** The mode names other than prism. */
 const NAMED_MODES = new Set([
   'voronoi', 'scale', 'compress', 'vpsc', 'ipsep', 'oscale', 'scalexy',
   'ortho', 'ortho_yx', 'orthoxy', 'orthoyx',
@@ -58,7 +58,7 @@ const NAMED_MODES = new Set([
 
 /**
  * Resolved PRISM try count for `flag`, or null when the mode is not PRISM
- * (AM_NONE, a scale-family mode, or an unported named mode). Note
+ * (AM_NONE or another named mode). Note
  * "prism0" IS prism with ntry=0 — remove_overlap still applies the
  * initial scaling before its `if (!ntry) return`.
  * @see adjust.c:getAdjustMode
@@ -67,7 +67,7 @@ export function overlapPrismTries(flag: string | undefined): number | null {
   if (flag === undefined || flag === '') return null; // AM_NONE
   const s = flag.toLowerCase();
   if (s.startsWith('prism')) return prismValue(flag.slice('prism'.length));
-  if (NAMED_MODES.has(s)) return null; // dispatched elsewhere (or unported)
+  if (NAMED_MODES.has(s)) return null; // dispatched elsewhere
   // boolean fallback: true → AM_NONE; false or unrecognized → AM_PRISM
   const v = mapBoolDflt(flag, false);
   const unmappable = v !== mapBoolDflt(flag, true);
@@ -209,20 +209,6 @@ function adjustLate(g: Graph, am: AdjustData): number {
 }
 
 /**
- * AM_VOR (`overlap=voronoi`) is vAdjust: it returns 0 when countOverlap finds
- * nothing, otherwise runs the Voronoi adjuster, which is not ported (loud).
- * @see lib/neatogen/adjust.c:vAdjust
- */
-function adjustVoronoi(g: Graph, am: AdjustData): number {
-  if (countOverlapIn(g) === 0) return 0;
-  throw new RenderError(
-    `overlap=${(g.attrs.get('overlap') ?? g.root.attrs.get('overlap')) ?? am.print}: ` +
-      'Voronoi overlap removal is not supported yet',
-    'UNSUPPORTED_FEATURE',
-  );
-}
-
-/**
  * Use `am` to decide if and how to remove node overlaps. normalize and
  * simpleScale run first, whatever the mode (the `normalize` / `scale`
  * attributes); returns non-zero if nodes moved.
@@ -233,7 +219,7 @@ export function removeOverlapWith(g: Graph, am: AdjustData): number {
   const nret = normalizeG(g) + simpleScale(g);
   if (am.mode === AM_NONE) return nret;
   if (am.mode > AM_SCALE) return nret + adjustLate(g, am);
-  return nret + (am.mode === AM_SCALE ? sAdjustGraph(g) : adjustVoronoi(g, am));
+  return nret + (am.mode === AM_SCALE ? sAdjustGraph(g) : vAdjustGraph(g));
 }
 
 /**

@@ -15,7 +15,7 @@ import { parse } from '../../index.js';
 import { createDefaultContext } from '../../gvc/default-context.js';
 import type { Graph } from '../../model/graph.js';
 import {
-  chkBoundBox, countOverlap, countOverlapIn, geomUpdate, makeInfo, newInfoState,
+  chkBoundBox, countOverlap, geomUpdate, makeInfo, newInfoState,
   rePos, rmEquality, sAdjust, sAdjustGraph, sortSites,
 } from './adjust-info.js';
 
@@ -32,6 +32,12 @@ function prepared(src: string, points: [number, number][]): Graph {
     n.info.pos = [points[i]![0] / PT, points[i]![1] / PT];
   });
   return g;
+}
+
+/** The overlap count of the graph's nodes; 0 if a polygon cannot be made. */
+function countOverlapIn(g: Graph): number {
+  const st = newInfoState();
+  return makeInfo(st, g) ? countOverlap(st, 0) : 0;
 }
 
 function normalised(g: Graph): [number, number][] {

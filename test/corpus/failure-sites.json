@@ -4750,8 +4750,8 @@
         "message": "Unhandled adjust option %s\\n"
       },
       "port": {
-        "file": "src/layout/fdp/xlayout.ts",
-        "symbol": "UNPORTED_MODES",
+        "file": "src/layout/neato/fdp-adjust.ts",
+        "symbol": "adjustLate",
         "behaviour": "renders"
       },
       "class": "mirror",
@@ -8833,19 +8833,6 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/fdp/xlayout.ts#removeOverlapAs#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/fdp/xlayout.ts",
-        "symbol": "removeOverlapAs",
-        "behaviour": "throws-render"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
       "id": "port#src/layout/neato/cdt-surface.crossing.test.ts#sortedFaces#1",
       "c": null,
       "port": {
@@ -8969,19 +8956,6 @@
         "file": "src/layout/neato/constraint-adjust.ts",
         "symbol": "listOf",
         "behaviour": "throws-error"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
-      "id": "port#src/layout/neato/fdp-adjust.ts#adjustVoronoi#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/fdp-adjust.ts",
-        "symbol": "adjustVoronoi",
-        "behaviour": "throws-render"
       },
       "class": "port-only",
       "status": "none",

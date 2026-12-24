@@ -145,9 +145,7 @@ export function finaliseCoords(g: Graph): void {
 }
 
 /**
- * Overlap adjustment: scale-family modes via scAdjust, PRISM (the GTS
- * build's resolution of overlap=false / unrecognized values) via
- * fdpAdjust; remaining modes (voronoi, vpsc, ortho*) are unported no-ops.
+ * Overlap adjustment by the `overlap` attribute.
  *
  * @see lib/neatogen/adjust.c:adjustNodes
  * @see lib/neatogen/constraint.c:scAdjust
