@@ -1,11 +1,14 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Mänguväljak
 
 Muutke vasakul DOT-i ja SVG uueneb reaalajas. Kõik töötab teie brauseris —
 serverit ei ole. Vahetage paigutusmootoreid rippmenüüst ja kasutage nuppe
 **Ekspordi SVG** / **Ekspordi PNG**, et praegune renderdus alla laadida.
+
+**Uuri** avab graafi suures vaates, kus saate seda nihutada, suumida ja sealt
+otsida.
 
 <Playground height="600px" />
 

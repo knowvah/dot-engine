@@ -1,5 +1,5 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Ihrisko
 
@@ -7,6 +7,9 @@ Upravujte DOT vľavo a SVG sa aktualizuje naživo. Všetko beží vo vašom
 prehliadači — žiadny server neexistuje. Moduly prepínate v rozbaľovacom zozname
 (**Modul rozloženia**) a pomocou **Exportovať SVG** / **Exportovať PNG** si
 stiahnete aktuálne vykreslenie.
+
+Tlačidlo **Preskúmať** otvorí graf vo veľkom zobrazení, kde ho môžete posúvať,
+približovať a prehľadávať.
 
 <Playground height="600px" />
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Zonă de testare
 
@@ -7,6 +7,9 @@ Editați DOT-ul din stânga, iar SVG-ul se actualizează live. Totul rulează î
 browserul dumneavoastră — nu există server. Schimbați motoarele din lista
 derulantă și folosiți **Exportați SVG** / **Exportați PNG** pentru a descărca
 randarea curentă.
+
+**Explorați** deschide graful într-o vizualizare mare, în care îl puteți
+deplasa, mări și căuta.
 
 <Playground height="600px" />
 

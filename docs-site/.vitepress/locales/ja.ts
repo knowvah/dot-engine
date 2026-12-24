@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'レイアウトエンジン',
+    explore: '詳しく見る',
     exportSvg: 'SVG をエクスポート',
     exportPng: 'PNG をエクスポート',
     dotSource: 'DOT ソース',

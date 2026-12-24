@@ -41,6 +41,7 @@ describe('Playground strings', () => {
       'pickStrings(lang.value, theme.value.componentsByLang)',
     );
     expect(TEMPLATE).toContain('{{ t.engineLabel }}:');
+    expect(TEMPLATE).toContain('{{ t.explore }}');
     expect(TEMPLATE).toContain('{{ t.exportSvg }}');
     expect(TEMPLATE).toContain('{{ t.exportPng }}');
     expect(TEMPLATE).toContain(':aria-label="t.dotSource"');

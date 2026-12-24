@@ -106,6 +106,7 @@
   "devDependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@hpcc-js/wasm-graphviz": "1.32.1",
+    "@knowvah/dot-explorer": "4.7.0",
     "@knowvah/theme": "0.3.0",
     "@knowvah/vitepress-plugin-dot": "^4.0.0",
     "@semantic-release/commit-analyzer": "^14.0.0",
@@ -136,7 +137,7 @@
     "vitepress": {
       "vite": "^6.4.6"
     },
-    "@knowvah/dot-engine": "https://registry.npmjs.org/@knowvah/dot-engine/-/dot-engine-2.14.3.tgz",
+    "@knowvah/dot-engine": "https://registry.npmjs.org/@knowvah/dot-engine/-/dot-engine-2.17.0.tgz",
     "cross-spawn@<7.1.0": "^7.1.2"
   },
   "volta": {

@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Asettelumoottori',
+    explore: 'Tutki',
     exportSvg: 'Vie SVG',
     exportPng: 'Vie PNG',
     dotSource: 'DOT-lähdekoodi',
