@@ -300,7 +300,7 @@ export function mergeTrees(ctx: NsCtx, e: Edge, nodeMap: Map<Node, Subtree>): Su
     const d = nsSlack(e);
     if (d !== 0) treeAdjust(t0.rep, undefined, d);
   } else {
-    const d = -nsSlack(e);
+    const d = -nsSlack(e) | 0;
     if (d !== 0) treeAdjust(t1.rep, undefined, d);
   }
   if (addTreeEdge(ctx, e) !== 0) return null;

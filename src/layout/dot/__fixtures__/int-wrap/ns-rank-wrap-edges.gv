@@ -1,0 +1,2 @@
+// engine: dot
+digraph { nodesep=12000000; a; b; c; d; e; f; a -> f [weight=9]; b -> e; c -> a }

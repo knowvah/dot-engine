@@ -2035,6 +2035,11 @@ Each item states what native does and what the port does.
   Native never ends: `Pobspath` (`lib/pathplan/cvt.c`) walks back from a
   node that has no predecessor and reads `dad[-1]`. The port ends that walk and
   draws the edge.
+- **Edge weights whose cut values pass 2147483647 (dot).** Native adds cut values
+  in an `int` (`treeupdate`, `lib/common/ns.c`). When such a sum wraps, native
+  often loops forever or crashes. The port keeps the exact sum and draws the
+  graph. Where native draws one too, the two were equal
+  ([#403](https://github.com/knowvah/dot-engine/issues/403)).
 - **`ratio` with edge labels under `neato -n2` or `-n3`.** Native reads label text
   that it has already freed, and crashes. The port keeps the labels.
 

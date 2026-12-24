@@ -8,10 +8,16 @@ import { SEARCHSIZE, NORMAL, nsSlack, seq, invalidatePath, exchangeTreeEdges } f
 import { dfsRange } from './ns-range.js';
 import { feasibleTree } from './ns-subtree.js';
 import { gvQsort } from '../../util/bsd-qsort.js';
-import { reportMismatchedLca } from './ns-diagnostics.js';
+import { rankTableOverflow, reportMismatchedLca } from './ns-diagnostics.js';
 import { initRank } from './ns-init-rank.js';
 
+const INT_MAX = 2147483647;
+const INT_MIN = -2147483648;
+
 export { initRank, initRankIn, initRankOut } from './ns-init-rank.js';
+
+// C keeps ranks and slacks in an `int`, which wraps on the oracle. `| 0` marks
+// each place where C stores or compares such a sum (#403).
 
 // ---------------------------------------------------------------------------
 // Node / Edge accessor helpers — eliminate ?? from callers (each ?? is +1 CCN)
@@ -99,7 +105,7 @@ export function dfsEnterOutScan(
     } else {
       const hLim = hInfo.lim!;
       if (hLim < low || hLim > lim) {
-        const s = (hInfo.rank ?? 0) - (e.tail.info.rank ?? 0) - (ei.minlen ?? 1);
+        const s = ((hInfo.rank ?? 0) - (e.tail.info.rank ?? 0) - (ei.minlen ?? 1)) | 0;
         if (best.e === undefined || s < best.slack) { best.e = e; best.slack = s; }
       }
     }
@@ -156,7 +162,7 @@ export function dfsEnterInScan(
     } else {
       const tLim = tInfo.lim!;
       if (tLim < low || tLim > lim) {
-        const s = (e.head.info.rank ?? 0) - (tInfo.rank ?? 0) - (ei.minlen ?? 1);
+        const s = ((e.head.info.rank ?? 0) - (tInfo.rank ?? 0) - (ei.minlen ?? 1)) | 0;
         if (best.e === undefined || s < best.slack) { best.e = e; best.slack = s; }
       }
     }
@@ -197,7 +203,12 @@ export function enterEdge(e: Edge): Edge | undefined {
 // treeupdate / rerank / update
 // ---------------------------------------------------------------------------
 
-/** @see lib/common/ns.c:treeupdate */
+/**
+ * Deviation: C adds in an `int`, and the port keeps the exact sum. After such a
+ * sum wraps, native loops forever, crashes, or draws what the exact sum draws
+ * (#403).
+ * @see lib/common/ns.c:treeupdate
+ */
 export function treeupdate(v: Node, w: Node, cutvalue: number, dir: boolean): Node {
   let n = v;
   while (!seq(nodeLow(n), nodeLim(w), nodeLim(n))) {
@@ -223,7 +234,7 @@ export function rerank(v: Node, delta: number): void {
   while (todo.length > 0) {
     const n = todo.pop()!;
     const ni = n.info; // hot loop: read n.info once (same fusion as dfsEnterInScan)
-    ni.rank = (ni.rank ?? 0) - delta;
+    ni.rank = ((ni.rank ?? 0) - delta) | 0;
     const par = ni.par;
     const to = ni.tree_out;
     if (to) for (let i = 0; i < to.size; i++) {
@@ -268,8 +279,8 @@ export function nsUpdate(ctx: NsCtx, e: Edge, f: Edge): number {
 
 /** @see lib/common/ns.c:scan_and_normalize */
 export function scanAndNormalize(ctx: NsCtx): number {
-  let min = Number.MAX_SAFE_INTEGER;
-  let max = Number.MIN_SAFE_INTEGER;
+  let min = INT_MAX;
+  let max = INT_MIN;
   for (let n = ctx.g.info.nlist; n; n = n.info.next) {
     if (nodeType(n) === NORMAL) {
       const r = nodeRank(n);
@@ -277,8 +288,8 @@ export function scanAndNormalize(ctx: NsCtx): number {
       if (r > max) max = r;
     }
   }
-  for (let n = ctx.g.info.nlist; n; n = n.info.next) n.info.rank = nodeRank(n) - min;
-  return max - min;
+  for (let n = ctx.g.info.nlist; n; n = n.info.next) n.info.rank = (nodeRank(n) - min) | 0;
+  return (max - min) | 0;
 }
 
 export function freeTreeNode(n: Node): void {
@@ -360,14 +371,14 @@ export function tbComputeBounds(n: Node, maxrank: number): [number, number, numb
   if (ni) for (let i = 0; i < ni.size; i++) {
     const e = ni.list[i];
     inw += edgeWeight(e);
-    const r = nodeRank(e.tail) + edgeMinlen(e);
+    const r = (nodeRank(e.tail) + edgeMinlen(e)) | 0;
     if (r > low) low = r;
   }
   const no = n.info.out;
   if (no) for (let i = 0; i < no.size; i++) {
     const e = no.list[i];
     outw += edgeWeight(e);
-    const r = nodeRank(e.head) - edgeMinlen(e);
+    const r = (nodeRank(e.head) - edgeMinlen(e)) | 0;
     if (r < high) high = r;
   }
   if (low < 0) low = 0;
@@ -388,6 +399,7 @@ export function tbMoveNode(n: Node, low: number, high: number, nrank: number[], 
 /** @see lib/common/ns.c:TB_balance */
 export function tbBalance(ctx: NsCtx): void {
   const maxrank = scanAndNormalize(ctx);
+  if (maxrank + 1 < 0) throw rankTableOverflow(maxrank);
   const nrank = new Array<number>(maxrank + 1).fill(0);
   const adj = tbGetAdj(ctx.g);
   tbForceAdj(ctx, adj, maxrank);
@@ -408,7 +420,7 @@ export function tbBalance(ctx: NsCtx): void {
 export function initGraphEdge(n: Node, e: Edge): boolean {
   n.info.priority = (n.info.priority ?? 0) + 1;
   e.info.cutvalue = 0; e.info.tree_index = -1;
-  return nodeRank(e.head) - nodeRank(e.tail) < edgeMinlen(e);
+  return ((nodeRank(e.head) - nodeRank(e.tail)) | 0) < edgeMinlen(e);
 }
 
 /** @see lib/common/ns.c:init_graph */

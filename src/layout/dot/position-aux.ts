@@ -376,7 +376,7 @@ export function addEdgePair(g: Graph, e: Edge): number {
   const m1 = Math.max(0, -d);
   if (makeAuxEdge(sn, e.tail, m0 + 1, edgeWeight(e)) === null) return -1;
   if (makeAuxEdge(sn, e.head, m1 + 1, edgeWeight(e)) === null) return -1;
-  sn.info.rank = Math.min(nodeRank(e.tail) - m0 - 1, nodeRank(e.head) - m1 - 1);
+  sn.info.rank = Math.min((nodeRank(e.tail) - m0 - 1) | 0, (nodeRank(e.head) - m1 - 1) | 0);
   return 0;
 }
 

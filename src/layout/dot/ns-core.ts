@@ -40,7 +40,7 @@ export function nsLength(e: Edge): number {
 }
 
 /** SLACK(e) = LENGTH(e) - minlen(e). @see lib/common/ns.c */
-export function nsSlack(e: Edge): number { return nsLength(e) - (e.info.minlen ?? 1); }
+export function nsSlack(e: Edge): number { return (nsLength(e) - (e.info.minlen ?? 1)) | 0; }
 
 /** TREE_EDGE(e): tree_index >= 0. @see lib/common/ns.c */
 export function isTreeEdge(e: Edge): boolean { return (e.info.tree_index ?? -1) >= 0; }

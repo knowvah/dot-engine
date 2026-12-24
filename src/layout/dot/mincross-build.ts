@@ -23,6 +23,7 @@ import { CLUSTER, isACluster } from './rank.js';
 import { installCluster, expandCluster, markLowclusters } from './cluster.js';
 import { agnode, agNamesOf, agsubg, agsubnode, agGraphAttr, agNameOf } from '../../model/cgraph-ops.js';
 import { nodesInSeq } from './decomp.js';
+import { NORMAL } from './ns-core.js';
 import { nodeAttr } from '../../common/attr-get.js';
 import { agerrorf } from '../../common/agerr.js';
 
@@ -119,6 +120,8 @@ function makeFillNode(sg: Graph, rank: number, seq: number): Node {
   // T1's agnode registers in root.nodes only; explicitly add to _new_rank so
   // removeFill (T4) — which iterates the _new_rank subgraph — can find it.
   agsubnode(sg, n, true);
+  // C's record is zeroed, and 0 is NORMAL: dot_compute_bb counts a fill node.
+  n.info.node_type = NORMAL;
   n.info.rank = rank;
   n.info.lw = 0.5;
   n.info.rw = 0.5;

@@ -1,0 +1,1 @@
+digraph { nodesep=10969862; newrank=true; a; b; c; d; e; f; g; c -> d; g -> g; d -> g; subgraph cluster_0 { g; c } }

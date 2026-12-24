@@ -27,9 +27,31 @@
   difference.
 - **Confidence**: High
 
-## Observation: positions past INT_MAX still differ
-- **Context**: `digraph{nodesep=20000000 a;b;c}` under dot.
-- **Finding**: Each separation fits an `int`, but their sum does not. The port's x ranks go past
-  INT_MAX; native's do not. Not traced; the network simplex keeps `ND_rank` in an `int` (`ns.c`).
-- **Impact**: Listed on #403.
+## Observation: ranks wrap, cut values must not
+- **Context**: Porting the `int` arithmetic of `lib/common/ns.c`.
+- **Finding**: Wrapping ranks and slacks (`| 0`) gives native's layout when x passes INT_MAX.
+  Wrapping cut values in `treeupdate` makes the simplex loop forever, as native does: of 283
+  graphs with such a wrap, native looped on 81, failed on 169 (mostly SIGSEGV) and drew 33, each
+  as the exact sum draws it.
+- **Impact**: `treeupdate` and `nsUpdate` keep the exact sum on purpose. Do not add `| 0` there.
+- **Confidence**: High
+
+## Observation: a field C leaves zeroed can fail a `=== NORMAL` test
+- **Context**: Two wide `newrank` graphs were shifted by 54 pt after the rank fix.
+- **Finding**: The fill node's `node_type` was `undefined`, so `dot_compute_bb` skipped it. About
+  0.4% of random ordinary `newrank` graphs with clusters were drawn wrong for the same reason.
+- **Impact**: Set such fields where the node is made; `NORMAL` is 0.
+- **Confidence**: High
+
+## Observation: long edges differ slightly without any wrap
+- **Context**: Fuzzing layouts just under INT_MAX points wide.
+- **Finding**: In 1.7% of them a few control points of an edge differ from native. Every node is
+  equal. The cause is not traced.
+- **Impact**: Compare node lines first when a very wide layout differs.
 - **Confidence**: Medium
+
+## Observation: macOS `printf("%.5g")` keeps a zero on an exact tie
+- **Context**: Comparing `-Tplain` output.
+- **Finding**: `1441050` prints as `1.4410e+06`; `1441049` prints as `1.441e+06`.
+- **Impact**: Not a port difference.
+- **Confidence**: High
