@@ -61,7 +61,7 @@ function infoState(pos: [number, number][]): InfoState {
   const { nodes } = graphOf(pos);
   st.nodeInfo = nodes.map((node, i) => ({
     site: { coord: { x: pos[i]![0], y: pos[i]![1] }, sitenbr: i },
-    overlaps: false, node,
+    verts: [], overlaps: false, node,
     poly: { origin: { x: 0, y: 0 }, corner: { x: 1, y: 1 }, verts: [], kind: 0 },
   }));
   return st;

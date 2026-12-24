@@ -3,13 +3,12 @@
 /**
  * sfdp non-prism overlap modes: after layout C runs removeOverlapWith
  * (single component and per component), so every adjuster adjustNodesFull
- * dispatches must be reachable from sfdp.
+ * dispatches must be reachable from sfdp. test/voronoi covers voronoi.
  * @see lib/sfdpgen/sfdpinit.c:sfdp_layout (:272, :283)
  */
 
 import { describe, it, expect } from 'vitest';
 import { parse } from '../../parser/index.js';
-import { RenderError } from '../../errors.js';
 import { render } from '../../index.js';
 
 const BIG_NODES = 'node [shape=box, width=3, height=2];';
@@ -28,27 +27,6 @@ function nodeCoords(plain: string): Map<string, [number, number]> {
       return [f[1]!, [Number(f[2]), Number(f[3])] as [number, number]];
     }));
 }
-
-describe('sfdp overlap=voronoi', () => {
-  it.each([
-    ['single component', SINGLE],
-    ['multi component', MULTI],
-  ])('throws UNSUPPORTED_FEATURE with overlapping nodes (%s)', (_l, body) => {
-    expect(() => plainOf('voronoi', body)).toThrowError(RenderError);
-    try {
-      plainOf('voronoi', body);
-    } catch (e) {
-      expect((e as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-    }
-  });
-
-  it('does not throw when no pair of nodes overlaps', () => {
-    const plain = render(
-      parse('graph G { overlap=voronoi; node[shape=box,width=0.2,height=0.2]; a -- b; }'),
-      'plain', { engine: 'sfdp' });
-    expect(nodeCoords(plain).size).toBe(2);
-  });
-});
 
 /** Native sfdp -Tplain node x/y (inches) for `overlap=scale` + MULTI. */
 const NATIVE_SCALE_MULTI: Record<string, [number, number]> = {

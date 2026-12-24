@@ -10,20 +10,16 @@
  * The default overlap attribute is "9:prism": up to 9 x_layout tries,
  * then removeOverlapAs with the remaining mode. x_layout does NOT always
  * converge (many cluster/derived graphs reach the mode dispatch), so
- * removeOverlapAs wires the ported neato adjust machinery: AM_PRISM via
- * fdpAdjust, the scale family via scAdjust. On the GTS reference build
- * overlap=false resolves to AM_PRISM (value 1000), not a no-op.
+ * removeOverlapAs hands the mode to neato's removeOverlapWith. On the GTS
+ * reference build overlap=false resolves to AM_PRISM (value 1000), not a no-op.
  *
  * @see lib/fdpgen/xlayout.c
  */
 
-import { agNameOf } from '../../model/cgraph-ops.js';
-import { RenderError } from '../../errors.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
 import { sepFactor, type ExpandT } from '../neato/sep-factor.js';
-import { fdpAdjust, overlapPrismTries, warnUnrecognizedOverlap } from '../neato/fdp-adjust.js';
-import { scAdjust } from '../neato/sc-adjust.js';
+import { getAdjustMode, removeOverlapWith } from '../neato/fdp-adjust.js';
 import {
   type XParams,
   dndata,
@@ -35,8 +31,6 @@ import { coincidentDelta } from './tlayout.js';
 import { fdpParms } from './tlayout-parms.js';
 import { libmHypot } from '../../common/libm-hypot.js';
 import { fma, fms } from '../../common/fma.js';
-import { normalizeG } from './normalize.js';
-import { simpleScale } from '../neato/simple-scale.js';
 import { registerRenderState } from '../../common/render-state.js';
 
 /** @see lib/fdpgen/xlayout.c:DFLT_overlap */
@@ -319,49 +313,8 @@ export function fdpXLayout(g: Graph, xpms: XParams): void {
   removeOverlapAs(g, rest);
 }
 
-/**
- * Mode-based overlap removal, mirroring C removeOverlapAs → getAdjustMode →
- * removeOverlapWith with the flag passed explicitly (the parsed "n:mode"
- * suffix, not the raw overlap attr). removeOverlapWith runs normalize +
- * simpleScale first, then dispatches on the resolved mode:
- *   AM_PRISM (prism*, or the boolean/false fallback on GTS) → fdpAdjust;
- *   scale family (scale/scalexy/compress) → scAdjust;
- *   AM_NONE ('' / 'true') and unported modes (voronoi) → no-op.
- * normalize reads "normalize" and simpleScale reads "scale"; deriveGraph
- * copies only overlap/sep/K, so both are faithfully dead here unless set on
- * the derived chain (native fdp ignores both attributes).
- * @see lib/neatogen/adjust.c:removeOverlapAs / removeOverlapWith / getAdjustMode
- */
+/** @see lib/neatogen/adjust.c:removeOverlapAs */
 function removeOverlapAs(g: Graph, flag: string): void {
-  if (g.nodes.size < 2) return; // removeOverlapWith: <2 nodes short-circuits
-  warnUnrecognizedOverlap(flag); // getAdjustMode
-  normalizeG(g); // removeOverlapWith runs normalize + simpleScale first
-  simpleScale(g);
-  const ntry = overlapPrismTries(flag);
-  if (ntry !== null) {
-    fdpAdjust(g, ntry); // AM_PRISM
-    return;
-  }
-  const mode = flag.toLowerCase();
-  if (mode === 'scale') return void scAdjust(g, 1); // AM_NSCALE
-  if (mode === 'scalexy') return void scAdjust(g, 0); // AM_SCALEXY
-  if (mode === 'compress') return void scAdjust(g, -1); // AM_COMPRESS
-  // Genuinely unported adjust algorithms: throw rather than silently leave
-  // overlaps (no supported corpus input reaches these).
-  if (UNPORTED_MODES.has(mode)) {
-    throw new RenderError(
-      `fdp: removeOverlapAs mode "${mode}" reached for graph "${agNameOf(g)}" — ` +
-      'that adjust algorithm (voronoi/oscale/vpsc/ortho/ipsep) is not ported',
-      'UNSUPPORTED_FEATURE',
-    );
-  }
-  // AM_NONE ('', 'true', any boolean-true) → no overlap removal.
+  if (g.nodes.size < 2) return;
+  removeOverlapWith(g, getAdjustMode(flag));
 }
-
-/** Named adjust modes whose C algorithm is not ported (would silently
- * leave overlaps). @see lib/neatogen/adjust.c:removeOverlapWith switch */
-const UNPORTED_MODES = new Set([
-  'voronoi', 'oscale', 'vpsc', 'ipsep',
-  'ortho', 'ortho_yx', 'orthoxy', 'orthoyx',
-  'portho', 'portho_yx', 'porthoxy', 'porthoyx',
-]);
