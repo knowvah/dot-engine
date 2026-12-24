@@ -51,7 +51,7 @@
 - **Impact**: budget a helper extraction into any mission that adds code to those four files.
 - **Confidence**: High
 
-## Observation: native SVG colour lists are an attribute-injection sink (review F50; ruled 2026-12-11: escape in the port, upstream sseely/graphviz#20)
+## Observation: native SVG colour lists are an attribute-injection sink (review F50; ruled 2026-12-11: escape in the port, upstream knowvah/graphviz#20)
 - **Context**: the #319 code review's security pass. Probe: `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 - **Finding**: `gvrender_set_fillcolor`/`_pencolor` cut a colour list at `:` for the lookup and then
   restore the colon; `svg_print_paint` prints the whole string with `gvputs`. So
@@ -62,7 +62,7 @@
   this sink. `color-resolve.ts:colorPaint` and `textFillAttrs` XML-escape a colour string that
   holds `"`, `&`, `<` or `>` and leave every other string byte-identical; documented as
   `docs/known-divergences.md` A15 and in README Security; pinned by
-  `src/render/svg-color-sink.test.ts`. Upstream: https://gitlab.com/sseely/graphviz/-/work_items/20.
+  `src/render/svg-color-sink.test.ts`. Upstream: https://gitlab.com/knowvah/graphviz/-/work_items/20.
 - **Confidence**: High
 
 ## Observation: bytediff's `.d/<n>` files are not numbered in the report's key order

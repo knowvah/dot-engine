@@ -1474,7 +1474,7 @@ stale. Evidence:
 
 **Why accepted.** `emit_background` frees `clrs[0]` (`lib/common/emit.c:1518`) while svg's fill state still points at it (`gvrender_resolve_color` keeps `color->u.string = name`, `lib/gvc/gvrender.c:193`), so native's output is freed memory, not a colour; it was `fill=""` in 8 of 8 measured runs. The port prints the colour C meant. No corpus input reaches this; `src/gvc/emit-xdot.test.ts` pins it.
 
-Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/2 (branch `fix/background-freed-fill`).
+Fork issue: https://gitlab.com/knowvah/graphviz/-/work_items/2 (branch `fix/background-freed-fill`).
 
 ### A14. One auxiliary edge per pair of sibling clusters (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
@@ -1499,7 +1499,7 @@ Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **What differs.** For svg, a known colour name keeps the whole list string, and native writes it raw into the attribute (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), so the `"` ends the attribute and `onclick="x"` becomes an attribute of its own: `<ellipse fill="red:" onclick="x" …>`. The port XML-escapes the string: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. The text fill (`svg_textspan`) is escaped the same way. A colour string without those four characters is written byte-for-byte as native writes it.
 
-**Why accepted.** This is a security fix, made by maintainer ruling (#319, 2026-12-11) in place of the ADR-0003 rule that only a carried upstream fix may change port behaviour: native's output lets untrusted DOT add attributes, such as event handlers, to the SVG. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` pins the escaped output for the probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Why accepted.** This is a security fix, made by maintainer ruling (#319, 2026-12-11) in place of the ADR-0003 rule that only a carried upstream fix may change port behaviour: native's output lets untrusted DOT add attributes, such as event handlers, to the SVG. Upstream issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` pins the escaped output for the probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ### A16. A partial character at the end of an xdot string is dropped {#a16-partial-character-in-an-xdot-string}
 
@@ -1561,6 +1561,7 @@ since [#376](https://github.com/knowvah/dot-engine/issues/376), U3 since
 | U8 {#u8} | fdp clears the derived-node pointers when it frees the derived graph, and frees it when a cluster layout fails: `fdpgen/layout.c` | [graphviz!5198](https://gitlab.com/graphviz/graphviz/-/merge_requests/5198), [graphviz!5200](https://gitlab.com/graphviz/graphviz/-/merge_requests/5200) / [graphviz#2891](https://gitlab.com/graphviz/graphviz/-/issues/2891) | `0011`, `0013`, `0014`, `0015` (upstream `e1cdadf8f`, `5d3e7ce8d`, `a8503da7c`, `92b342996`) | merged upstream, carried onto 16.1.3; the port clears them too, with no change in output | at the pin move to a release that contains the merged fix |
 | U9 {#u9} | `gvpack` keeps its cluster clones out of the input records, and stops only on errors, not warnings | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (upstream `9f697e4cc`, `b257aea96`, `ff376b9dd`) | merged upstream, carried onto 16.1.3; `gvpack` is not ported | at the pin move to a release that contains the merged fix |
 | U10 {#u10} | `TB_balance` sums edge weights in 64 bits: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | merged upstream, carried onto 16.1.3; nothing to port: the port adds weights as doubles, which do not wrap | at the pin move to a release that contains the merged fix |
+| U11 {#u11} | Prism overlap removal takes two nodes to overlap only when they do. Since Graphviz 12.0.0 any two nodes at a similar height counted, however far apart, so prism kept them apart and could not shrink a layout that had room. A NaN position no longer crashes the sweep: `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | filed | a release that contains it is pinned |
 
 **U1 history.** Until patch 0001 the freed label was an accepted oracle bug
 (class A4, "canon() use-after-free"). `canon` (`lib/common/output.c`) released
@@ -2016,7 +2017,7 @@ Each item states what native does and what the port does.
   (`lib/common/output.c:403-404`). The port's `json` and `json0` writers undo
   the proxies before writing, as C does; its `dot` and `xdot` writers read the
   `__0:` proxies, so for them the undo runs at the next layout, not at render.
-  Fork issue: https://gitlab.com/sseely/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
+  Fork issue: https://gitlab.com/knowvah/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
 - **neato on a subgraph.** Native exited 139 laying out either subgraph of the one graph tested, a plain
   subgraph and a cluster. The port returns output.
 - **`sep` or `esep` without a number.** For an empty value, blanks or a lone `+`,

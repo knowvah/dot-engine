@@ -1,0 +1,58 @@
+From 1224052bece611ee4e9b52efed814739945ae73c Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 23 Dec 2026 16:14:36 -0600
+Subject: [PATCH 26/26] neatogen get_overlap_graph: fix: remove both ends of a
+ box from the tree
+
+The sweep over x puts both ends of a box's y range into a tree when the box
+opens. Since 369621c212a5cb7407b2ac663bbff072615d7362 it has removed only the
+upper end when the box closes. A box that closes later walks over every lower
+key in the tree. It met the lower ends of all boxes that closed before it, and
+compared only their y ranges with its own. As a result:
+
+  - Each box was reported to overlap every earlier box at a similar height.
+    `OverlapSmoother_new` adds a term for each such pair, and
+    `overlap_scaling` could not shrink a layout that had room.
+  - The walk was over all earlier boxes instead of the open ones. For a random
+    graph of 30000 nodes, one scan took 225 million steps and reported 3.3
+    million pairs, 4 of which overlap. It now takes 4 million steps, and sfdp
+    lays that graph out in 151 MB instead of 850 MB.
+
+That commit removed the second `RBDelete` to fix a use after free. The node
+it deleted, `newNode2`, was only set when the walk met the lower end of the
+closing box, and was not reset for each box. With NaN coordinates, as in
+tests/2556.dot, the two ends of a box compare equal and the walk can miss the
+lower end. The node of the box before was then deleted a second time.
+
+Look the other end up after deleting the upper one, which does not depend on
+the walk. With equal ends the first lookup may have found either of them, so
+the second has to come after the first deletion.
+
+Gitlab: fixes #2919
+Co-Authored-By: Claude Fable 5.2
+---
+ lib/neatogen/overlap.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/lib/neatogen/overlap.c b/lib/neatogen/overlap.c
+index 4517d2de5..b9e422db8 100644
+--- a/lib/neatogen/overlap.c
++++ b/lib/neatogen/overlap.c
+@@ -204,7 +204,13 @@ static SparseMatrix get_overlap_graph(int dim, int n, double *x, double *width,
+       treey->PrintKey(newNode0->key);
+ #endif
+ 
+-      if (newNode0) RBDelete(treey,newNode0);
++      // Remove both ends of the box's y range. Look the second one up only
++      // after deleting the first: the two compare equal for a box of no height,
++      // and the first lookup may have found either.
++      RBDelete(treey, newNode0);
++      rb_red_blk_node *const other_end = RBExactQuery(treey, &scanpointsy[k]);
++      assert(other_end != NULL);
++      RBDelete(treey, other_end);
+     }
+   }
+ 
+-- 
+2.54.0 (Apple Git-157)
+

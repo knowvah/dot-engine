@@ -1104,7 +1104,7 @@ fdp `241_0`은 모든 트랙에서 네이티브와 일치하며(xdot 통과, jso
 
 **무엇이 다른가.** svg에서 알려진 색 이름은 목록 문자열 전체를 유지하며, 네이티브는 이를 속성에 가공 없이 그대로 씁니다(`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`). 그래서 `"`가 속성을 끝내고 `onclick="x"`가 별도의 속성이 됩니다: `<ellipse fill="red:" onclick="x" …>`. 포트는 문자열을 XML 이스케이프합니다: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. 텍스트 채우기(`svg_textspan`)도 같은 방식으로 이스케이프됩니다. 이 네 문자가 없는 색 문자열은 네이티브가 쓰는 것과 바이트 단위로 똑같이 출력됩니다.
 
-**수용하는 이유.** 이는 보안 수정으로, 반입한 upstream 수정만 포트의 동작을 바꿀 수 있다는 ADR-0003의 규칙 대신 메인테이너의 결정(#319, 2026-12-11)으로 이루어졌습니다. 네이티브의 출력은 신뢰할 수 없는 DOT가 이벤트 핸들러 같은 속성을 SVG에 추가하게 합니다. upstream 이슈: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`는 프로브 `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`에 대한 이스케이프된 출력을 고정합니다.
+**수용하는 이유.** 이는 보안 수정으로, 반입한 upstream 수정만 포트의 동작을 바꿀 수 있다는 ADR-0003의 규칙 대신 메인테이너의 결정(#319, 2026-12-11)으로 이루어졌습니다. 네이티브의 출력은 신뢰할 수 없는 DOT가 이벤트 핸들러 같은 속성을 SVG에 추가하게 합니다. upstream 이슈: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`는 프로브 `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`에 대한 이스케이프된 출력을 고정합니다.
 
 ---
 

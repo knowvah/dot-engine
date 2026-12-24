@@ -6,7 +6,7 @@
  * Ported with two upstream speed changes that the maintainer ruled on #375
  * count as implemented: stop at the first pass that exchanges nothing
  * (graphviz!5213), and work out the result of the remaining `reverse` passes
- * instead of running them (sseely/graphviz!3). Neither changes a layout.
+ * instead of running them (knowvah/graphviz!3). Neither changes a layout.
  *
  * The C is the fork's `ef7eb456d:lib/dotgen/mincross.c`. Of the functions named
  * in the `@see` tags below, graphviz 16.1.3 has only `reorder`, with all of this

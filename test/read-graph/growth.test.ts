@@ -5,6 +5,10 @@
  * 8 times larger takes about 8 times as long; a scan of all edges per node would take
  * about 64 times as long. The time is the process's CPU time: on a busy machine the wall
  * clock also counts the waiting, which was seen to pass the limit of 20 on its own.
+ *
+ * Both sizes are timed over the same amount of reading, in turns. One read of the small
+ * graph can take 0.2 ms, which fits between two garbage collections, while a read of the
+ * large one pays for them: that alone was seen to pass the limit too.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -17,6 +21,8 @@ const SMALL_SUBGRAPHS = 500;
 const GROWTH = 8;
 const LIMIT = 20;
 const ROUNDS = 5;
+/** A subgraph read is short, so one sample holds several reads of the large graph. */
+const SUBGRAPH_READS = 10;
 
 function generate(nodes: number): Graph {
   const lines = ['digraph {', 'node [shape=box, color=red]; edge [weight=2]'];
@@ -56,30 +62,40 @@ function readAll(graph: Graph): number {
   return total;
 }
 
-/** CPU time of the fastest of {@link ROUNDS} reads, in microseconds. */
-function bestTime(graph: Graph): number {
-  let best = Infinity;
+/** CPU time of reading the graph `reads` times, in microseconds. */
+function readTime(graph: Graph, reads: number): number {
+  const start = process.cpuUsage();
+  for (let i = 0; i < reads; i++) expect(readAll(graph)).toBeGreaterThan(0);
+  const { user, system } = process.cpuUsage(start);
+  return user + system;
+}
+
+/**
+ * How many times as long one read of `large` takes as one read of `small`, from the fastest
+ * of {@link ROUNDS} samples of each. A sample is `reads` reads of `large`, or
+ * {@link GROWTH} times as many of `small`.
+ */
+function growth(small: Graph, large: Graph, reads: number): number {
+  let bestSmall = Infinity;
+  let bestLarge = Infinity;
+  readTime(small, reads * GROWTH); // warm up
   for (let round = 0; round < ROUNDS; round++) {
-    const start = process.cpuUsage();
-    expect(readAll(graph)).toBeGreaterThan(0);
-    const { user, system } = process.cpuUsage(start);
-    best = Math.min(best, user + system);
+    bestLarge = Math.min(bestLarge, readTime(large, reads));
+    bestSmall = Math.min(bestSmall, readTime(small, reads * GROWTH));
   }
-  return best;
+  return (bestLarge / bestSmall) * GROWTH;
 }
 
 describe('readGraph growth', () => {
   it(`takes less than ${LIMIT} times as long for a graph ${GROWTH} times larger`, () => {
     const small = generate(SMALL);
     const large = generate(SMALL * GROWTH);
-    bestTime(small); // warm up
-    expect(bestTime(large) / bestTime(small)).toBeLessThan(LIMIT);
+    expect(growth(small, large, 1)).toBeLessThan(LIMIT);
   }, 60_000);
 
   it(`does so for a graph with ${GROWTH} times as many subgraphs, half of them nested`, () => {
     const small = generateSubgraphs(SMALL_SUBGRAPHS);
     const large = generateSubgraphs(SMALL_SUBGRAPHS * GROWTH);
-    bestTime(small); // warm up
-    expect(bestTime(large) / bestTime(small)).toBeLessThan(LIMIT);
+    expect(growth(small, large, SUBGRAPH_READS)).toBeLessThan(LIMIT);
   }, 60_000);
 });

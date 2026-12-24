@@ -1,0 +1,41 @@
+From af68570fdf8eb3a3ad959899989541d6a09a3616 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 23 Dec 2026 16:14:32 -0600
+Subject: [PATCH 25/26] neatogen comp_scan_points: fix: order NaN after all
+ other values
+
+`get_overlap_graph` sorts the ends of the boxes' x ranges with this function,
+and keeps the ends of their y ranges in a red-black tree ordered by it. For a
+NaN, both comparisons are false, so it fell through to comparing node numbers.
+A NaN was then less than some values and greater than others by node number,
+while those values were ordered among themselves by coordinate. That is not an
+order, and a tree built with it cannot be searched: `RBExactQuery` failed to
+find an entry that was in the tree, and its null result was dereferenced.
+
+Of 600 random graphs of 3 to 7 boxes with one NaN coordinate, 20 crashed.
+
+Gitlab: #2556
+Co-Authored-By: Claude Fable 5.2
+---
+ lib/neatogen/overlap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/neatogen/overlap.c b/lib/neatogen/overlap.c
+index 83144e359..4517d2de5 100644
+--- a/lib/neatogen/overlap.c
++++ b/lib/neatogen/overlap.c
+@@ -86,6 +86,11 @@ typedef struct {
+ static int comp_scan_points(const void *p, const void *q){
+   const scan_point *pp = p;
+   const scan_point *qq = q;
++  // NaN is neither less nor greater than anything. Order it after every other
++  // value, so that this remains a total order.
++  if (isnan(pp->x) != isnan(qq->x)) {
++    return isnan(pp->x) ? 1 : -1;
++  }
+   if (pp->x > qq->x) {
+     return 1;
+   }
+-- 
+2.54.0 (Apple Git-157)
+

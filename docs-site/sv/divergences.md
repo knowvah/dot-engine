@@ -1301,7 +1301,7 @@ Belägg: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Vad som skiljer sig.** För svg behåller ett känt färgnamn hela liststrängen, och native skriver den rå i attributet (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), så `"` avslutar attributet och `onclick="x"` blir ett eget attribut: `<ellipse fill="red:" onclick="x" …>`. Porten XML-escapar strängen: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Textfyllningen (`svg_textspan`) escapas på samma sätt. En färgsträng utan de fyra tecknen skrivs byte för byte som native skriver den.
 
-**Varför godkänd.** Detta är en säkerhetsfix, gjord genom underhållarens beslut (#319, 2026-12-11) i stället för ADR-0003-regeln att bara en medburen upstream-fix får ändra portens beteende: natives utdata låter ej betrodd DOT lägga till attribut, till exempel händelsehanterare, i SVG:n. Upstream-issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` låser den escapade utdatan för proben `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Varför godkänd.** Detta är en säkerhetsfix, gjord genom underhållarens beslut (#319, 2026-12-11) i stället för ADR-0003-regeln att bara en medburen upstream-fix får ändra portens beteende: natives utdata låter ej betrodd DOT lägga till attribut, till exempel händelsehanterare, i SVG:n. Upstream-issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` låser den escapade utdatan för proben `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

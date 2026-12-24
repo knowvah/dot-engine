@@ -88,6 +88,9 @@ interface ScanPoint {
 function compScanPoints(p: unknown, q: unknown): number {
   const pp = p as ScanPoint;
   const qq = q as ScanPoint;
+  // NaN is neither less nor greater than anything. Order it after every other
+  // value, so that this remains a total order.
+  if (Number.isNaN(pp.x) !== Number.isNaN(qq.x)) return Number.isNaN(pp.x) ? 1 : -1;
   if (pp.x > qq.x) return 1;
   if (pp.x < qq.x) return -1;
   if (pp.node > qq.node) return 1;
@@ -97,13 +100,12 @@ function compScanPoints(p: unknown, q: unknown): number {
 
 /**
  * Sweep x; an interval leaving the sweep is tested for y-overlap against
- * every tree predecessor of its close key. The departed interval's OPEN
- * key is never removed from the tree — that is the C behavior (only the
- * close key is deleted), and the stale keys are load-bearing for the
- * emitted clash set. Port exactly.
+ * every tree predecessor of its close key, and then both its keys leave the
+ * tree. Before graphviz!5263 the open key stayed, so any two boxes at a similar
+ * height were reported, however far apart (graphviz#2919).
  * @see lib/neatogen/overlap.c:get_overlap_graph
  */
-function getOverlapGraph(
+export function getOverlapGraph(
   dim: number, n: number, x: number[], width: number[], checkOverlapOnly: boolean,
 ): SpMatrix {
   let A = smNew(n, n, MATRIX_TYPE_REAL, FORMAT_COORD);
@@ -152,7 +154,11 @@ function getOverlapGraph(
         }
       }
 
-      if (newNode0) rbDelete(treey, newNode0);
+      // Remove both ends of the box's y range. Look the second one up only
+      // after deleting the first: the two compare equal for a box of no height,
+      // and the first lookup may have found either.
+      rbDelete(treey, newNode0!);
+      rbDelete(treey, rbExactQuery(treey, scanpointsy[k]!)!);
     }
   }
 

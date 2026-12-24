@@ -19,7 +19,7 @@ import { parse, render } from '../../index.js';
 import { fdpParms } from './tlayout-parms.js';
 
 /** Native positions for two pinned coincident boxes plus c. */
-const PINNED_COINCIDENT = 'a:4.1215,0.5 b:4.2274,2.0671 c:0.5,0.91797';
+const PINNED_COINCIDENT = 'a:3.0681,0.5 b:3.1432,1.6112 c:0.5,0.79639';
 
 /** -Tplain prints 5 significant digits. */
 const TOL = 0.0001;
