@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ gång når dig identifierar
 | `type` | `render` för `RENDER_ERROR`; `semantic` för `UNKNOWN_LAYOUT` och `UNSUPPORTED_FEATURE` |
 | Koder | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Fält | `cause` när felet omslöt ett annat fel. Inget `location` |
-| Anroparens åtgärd | `RENDER_ERROR`: ändra grafen. `UNKNOWN_LAYOUT`: rätta attributet `layout=`. `UNSUPPORTED_FEATURE`: undvik funktionen (till exempel sfdp med `rotation=45`; se [tabellen](#unsupported-feature-reference)) |
+| Anroparens åtgärd | `RENDER_ERROR`: ändra grafen. `UNKNOWN_LAYOUT`: rätta attributet `layout=`. `UNSUPPORTED_FEATURE`: undvik funktionen (till exempel sfdp med `label_scheme=1`; se [tabellen](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -103,7 +103,7 @@ Ingenting som DOT-författaren kan ändra undviker pålitligt ett `InternalError
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Felformad HTML-liknande etikett | Okänt element, felaktigt attribut | Ingen: etiketten renderas tom | Ingen (fångas internt) |
 | `RENDER_ERROR` | `RenderError` | `render` | Ett ödesdigert layout- eller renderingsfel som Graphviz också skulle rapportera | Felformad indata för ett layoutsteg | Ändra grafen | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Grafens attribut `layout=` namnger ingen registrerad motor | `layout="foo"` | Rätta attributet | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Grafen begär en Graphviz-funktion som dot-engine inte har portat | sfdp med `rotation=45` | Undvik funktionen | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Grafen begär en Graphviz-funktion som dot-engine inte har portat | sfdp med `label_scheme=1` | Undvik funktionen | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Fel i dot-engine | Misslyckad assertion, främmande throw | Rapportera en bugg | `renderSvg`, `render`, `getDrawOps`, byggarmetoder, `GvcContext.layout` (ej omsluten) |
 
 ### `UsageErrorCode`
@@ -130,27 +130,10 @@ stöds.
 
 | Motor | Attribut och värde | Utlöses när | Graphviz-funktion som behövs |
 |--------|--------------------|-------------|------------------------------|
-| neato | `start=self` | `mode` är `major` (standard). Under `mode=ipsep` accepteras det tyst och layouten använder slumpstarten, som Graphviz | Smart initiering (`smart_ini`). Under `mode=KK` eller `mode=sgd` loggar den `Warning: start=0 not supported with mode=self - ignored` en gång per rendering, som Graphviz gör |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (skiftlägesokänsligt) | Grafen (för twopi en komponent; för sfdp hela grafen eller en komponent) har 2+ noder och Graphviz egen överlappsräkning (`countOverlap`, som testar nodpolygoner) är över 0. Noder som bara rör vid varandra med begränsningsrutan utlöser den inte. circo når den bara för en graf med en enda komponent (vid flera komponenter ignorerar Graphviz också `overlap`). sfdp når den bara när `overlap` inte är ett prismaläge | Voronoi-borttagning av överlapp (`vAdjust`) |
-| fdp | `overlap=` ett av `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Läget nås efter försöken med `N:` kraftiterationer, vilket är när de försöken inte tar bort alla överlapp (eller `N` är 0 eller saknas). Prefixet `N:` är tillåtet, till exempel `3:voronoi` | Motsvarande justeringsalgoritm i `removeOverlapWith` |
-| fdp | `splines=compound` | Alltid, med eller utan kluster | Klusterundvikande kantdragning (`compoundEdges`) |
-| sfdp | `smoothing=` allt utom `none` eller `0` | Alltid | `post_process_smoothing` |
-| sfdp | `rotation=` valfritt tal skilt från noll | Alltid | `rotate()` före borttagning av överlapp |
-| sfdp | `label_scheme=1` till `4` | En nod med namnet `|edgelabel|...` finns, `overlap` blir läget `prism`, och antingen är schemat 3 eller 4, eller är schemat 1 eller 2 och prismaförsöken är över 0 (`overlap=prism` med ett tal, inte standardvärdet `prism0`). Värden över 4 räknas som 0. Vanliga kantetiketter utlöser den aldrig | Hantering av kantetikettnoder (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (även `0`, `false`) | Valfri graf med minst en nod. Meddelandet namnger det upplösta schemat | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (även `2`) | Valfri graf med minst en nod. Meddelandet namnger det upplösta schemat | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` eller `3` | En nod med namnet `|edgelabel|...` finns och `overlap` är `prism` eller `false`, inte standardvärdet `prism0`. Ursprungliga Graphviz kraschar på en sådan graf | Hantering av kantetikettnoder (`edge_labeling_scheme`) |
 | alla motorer | En nodform som ritas av ett särskilt `round_corners`-fall som inte är portat | Noden använder den formen. Meddelande: `special shape N not yet ported` | Formens ritgren i `round_corners`. Det här är ett internt skydd mot ett formnummer utan ritfall; ingen namngiven form är känd för att nå det |
 
-De flesta meddelanden har formen `<attribute>=<value>: <what> is not supported yet`.
-Undantagen är `smoothing` och `rotation` (som namnger den saknade rutinen),
-fdp-raderna och formraden, som använder formuleringarna ovan. Förgrena på
-`err.code === 'UNSUPPORTED_FEATURE'`, inte på texten.
-
-Värden som väljer standardvärdet (till exempel `quadtree=normal`, `true`, `yes`,
-`1`) och de av Graphviz godtagna värden som är portade (till exempel
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, familjen `scale` och, på neato, twopi, circo och sfdp,
-`overlap=oscale`, `vpsc` och lägena `ortho*` / `portho*`) renderas normalt.
+Förgrena på `err.code === 'UNSUPPORTED_FEATURE'`, inte på texten.
 
 ## Referens per funktion
 

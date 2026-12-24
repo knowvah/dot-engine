@@ -43,6 +43,23 @@ jobs:
           path: coverage/cobertura-coverage.xml
           retention-days: 7
 
+  # Builds the docs site, which bundles src/ in its own way: a change can pass
+  # every other check and still break it. On main, docs.yml builds and deploys it.
+  docs:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          registry-url: https://npm.pkg.github.com
+          scope: '@knowvah'
+      - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run docs:build
+
   # Publishes line coverage to GitHub Code Quality (PR comment + default-branch
   # baseline). Kept in its own job so code-quality:write is never exposed to
   # the job that runs npm ci / third-party install scripts. Fork PRs are skipped
@@ -63,3 +80,6 @@ jobs:
           file: cobertura-coverage.xml
           language: TypeScript
           label: code-coverage/vitest
+          # GitHub seems to reject a PR's report once the PR is merged, which can
+          # happen while this job starts. On main an upload error still fails.
+          fail-on-error: ${{ github.event_name != 'pull_request' }}

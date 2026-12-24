@@ -92,8 +92,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -112,6 +114,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -291,7 +302,9 @@ União fechada dos formatos aceitos por `render(g, format, opts?)`. Veja
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -331,11 +344,18 @@ como padrão `false`; quando `true`, o emissor de SVG incorpora imagens externas
 passagem direta de `src`. Não tem efeito em formatos que não sejam SVG. Veja
 [Trabalhar com imagens](/pt-br/guide/images).
 
+`yInvert` é `false` por padrão; quando `true`, os formatos `dot`, `xdot`, `json`
+e `plain` contam y a partir do topo do desenho, como faz `dot -y`. `svg`,
+`cmapx` e `imap` sempre fazem isso e não mudam.
+
+`nop` desenha um grafo que já tem posições, como faz `neato -n`. Só o motor
+`neato` a lê. `1` mantém as posições dos nós, `2` também as das arestas, e `3`
+recorta essas arestas novamente nos nós. Um nó sem posição gera `RENDER_ERROR`.
+Os motores `nop` e `nop2` fazem o mesmo que `1` e `2`.
+
 ::: warning `yAxis` não é um campo de `RenderOptions`
-A orientação das coordenadas é uma preocupação exclusiva de `getLayout`. As
-strings de formato brutas produzidas por `render` carregam coordenadas nativas
-com y para cima; inverta no pós-processamento se você precisar de y para baixo e
-não estiver passando por `getLayout`.
+`yAxis` pertence a `getLayout`. `render` escreve em seus formatos de texto
+coordenadas nativas com y para cima, a menos que você defina `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -408,7 +428,8 @@ linear/radial (`XdotLinearGrad`/`XdotRadialGrad` carregam, cada um,
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

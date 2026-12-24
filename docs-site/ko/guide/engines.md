@@ -1,5 +1,5 @@
 ---
-sourceHash: 616f97a2fa8ffcabcf858e44e35372f1ed973566855990ca52be0169f39c9cb1
+sourceHash: b7c01296ba6d764de602f0d4f4f26c67d1fc32284040f28d8ef5a5d1719a333a
 ---
 # 레이아웃 엔진
 
@@ -20,6 +20,7 @@ renderSvg(dot, 'neato');
 | `twopi`      | 방사형                                         |
 | `osage`      | 클러스터형                                     |
 | `patchwork`  | 스콰리파이드 트리맵                             |
+| `nop`, `nop2` | 그래프에 이미 있는 위치를 유지 (`neato -n`, `-n2`) |
 
 ## 충실도에 관한 참고 {#fidelity-note}
 

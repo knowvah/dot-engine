@@ -49,7 +49,8 @@ npm i @knowvah/dot-engine
 
 Ships as ESM bundles with TypeScript declarations, zero runtime dependencies.
 Entry points: `@knowvah/dot-engine` (core), `@knowvah/dot-engine/api` (graph-building API),
-`@knowvah/dot-engine/render` (renderers).
+`@knowvah/dot-engine/render` (renderers), `@knowvah/dot-engine/topfish` (a fisheye view of
+very large graphs).
 
 To build from source instead: clone, `npm install`, `npm run build`
 (esbuild bundles + `.d.ts` declarations into `dist/`).
@@ -140,26 +141,13 @@ only the class changes:
 |-------|--------|-------|
 | C `assert` / uncaught C++ `throw` sites (neato gts triangulation and multispline router, vpsc solver, ortho, label index, pack-components, fdp ports, twopi circle, gvc job) | `Error` | `InternalError` `INTERNAL_ERROR` |
 | C `agerr` + `exit` sites (label rectangle-tree overflow, XML escape of malformed UTF-8) | `Error` | `RenderError` `RENDER_ERROR` |
-| Graphviz features the port has not implemented (fdp overlap modes, sfdp `smoothing=` / `rotation=`, special shapes) | `Error` | `RenderError` `UNSUPPORTED_FEATURE` (`type: 'semantic'`) |
+| Graphviz features the port has not implemented (sfdp `label_scheme=1` or `3` with some graphs, special shapes) | `Error` | `RenderError` `UNSUPPORTED_FEATURE` (`type: 'semantic'`) |
 | gts constrained-Delaunay paths where C continues instead of failing | `Error` | No throw; behaviour now matches C |
 
-Attributes that rendered an approximation in 1.x and now throw
-`RenderError` `UNSUPPORTED_FEATURE`. The conditions are exact; the full list,
-with every message, is the table in
-[Errors and exceptions](./docs-site/guide/errors.md#unsupported-feature-reference):
-
-| Engine | Attribute | Throws when |
-|--------|-----------|-------------|
-| neato | `mode=hier` | `model` is `subset` or `circuit` |
-| neato | `mode=ipsep` | Only when Graphviz builds constraints (`diredgeconstraints`, `overlap=ipsep`, or a top-level cluster); otherwise unchanged |
-| neato | `start=self` | `mode` is `major` or `ipsep` |
-| neato | `model=subset` | `mode` is `major` or `KK` |
-| neato | `model=circuit` | `mode` is `major`, or `KK` on a connected graph |
-| neato, twopi, circo, sfdp | `overlap=voronoi` | 2+ nodes and Graphviz's own overlap count (node polygons, not bounding boxes) is above 0. circo: single-component graphs; sfdp: new in 2.0 (the mode was previously ignored); only when `overlap` is not a prism mode |
-| fdp | `splines=compound` | Always |
-| fdp | `overlap=` `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho*`, `portho*` | The mode is reached after the force-iteration tries |
-| sfdp | `label_scheme=1`..`4` | A `\|edgelabel\|` node exists and Graphviz takes the edge-label path |
-| sfdp | `quadtree=none` or `quadtree=fast` | Always |
+Attributes that rendered an approximation in 1.x now render as Graphviz does,
+except the few in the table in
+[Errors and exceptions](./docs-site/guide/errors.md#unsupported-feature-reference),
+which throw `RenderError` `UNSUPPORTED_FEATURE`.
 
 Behaviour fixes. These render differently from 1.x because 1.x did not match
 Graphviz; no code change is needed:
@@ -175,9 +163,8 @@ Graphviz; no code change is needed:
 | neato unknown `mode` value | Ignored without a message | Warns `Illegal value X for attribute "mode" in graph G - ignored` and runs `major`, as Graphviz |
 | neato, twopi, circo, sfdp `overlap=oscale`, `ortho*`, `portho*` | Ignored; overlaps left in place | Removed, as Graphviz (`oscale` scales, the others run constraint-based removal) |
 | neato `overlap=vpsc` | Gap of `nodesep/2` between nodes | Gap of `2*sep` (additive) or 2 x 4 pt, as Graphviz; output changes on every graph using this mode |
-| sfdp `overlap=` any non-prism mode other than `voronoi` | Ignored except `scale` | Runs Graphviz's removal after layout (`voronoi` with overlapping nodes is now an error; see above) |
+| sfdp `overlap=` any non-prism mode | Ignored except `scale` | Runs Graphviz's removal after layout |
 | fdp cluster `coords` set only on a subgraph | Ignored | Honoured, as Graphviz |
-| `overlap=voronoi` with nodes that only touch by bounding box | `UNSUPPORTED_FEATURE` | Renders: the overlap test now uses node polygons, as Graphviz |
 | `ctx.freeLayout(g, engine)` | Cleaned up with the engine argument | Cleans up with the engine that ran the layout |
 | XML escaping in UTF-8 mode (no public API sets this mode) | Decoded UTF-16 units as UTF-8 bytes, so a character such as U+00FF raised `RENDER_ERROR` | Escapes by code point (`&#x1f600;`), matching Graphviz; a lone surrogate still raises `RENDER_ERROR` |
 | fdp edges to cluster endpoints under spline routing (for example `splines=true`) | Drew line segments silently | Also prints the Graphviz warning (`splines and cluster edges not supported - using line segments`) |
@@ -203,7 +190,8 @@ argument to `renderSvg`:
 | `patchwork`  | Squarified treemap                            |
 
 `dot` receives the most fidelity attention because the primary consumer is
-DOT-centric. Per-engine coverage against the C source is tracked in the
+DOT-centric. `nop`, `nop1` and `nop2` draw a graph that already has positions, as
+`neato -n` does. Per-engine coverage against the C source is tracked in the
 [port catalog](./plans/port-catalog/README.md).
 
 ## Browser usage
@@ -464,8 +452,8 @@ function createGraph(opts?: CreateGraphOptions): GvGraphBuilder;
 function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
 
-// Read a parsed graph's nodes, edges, attributes and stored positions, without
-// laying it out (same two entries).
+// Read a parsed graph's nodes, edges, subgraphs, attributes and stored
+// positions, without laying it out (same two entries).
 function readGraph(g: Graph): GraphReader;
 
 // Lower-level orchestration, for callers that need engine/render control.
@@ -514,6 +502,10 @@ for (const edge of reader.edges()) {
 - **Attributes** are the item's own and the defaults in force when it was
   created. One that was never set is absent; one set to `""` is returned as
   `""`.
+- **`subgraphs()`** gives every subgraph at any depth, each after the one that
+  holds it (`parent`, an index, or `null` for the graph itself). Its
+  attributes are only those set in it, not the values it copied from the graph
+  around it. The graph's own attributes come from `reader.attributes()`.
 - **A value with `html: true`** was written as `<...>` in the file. Show it as
   text; do not insert it into a page as markup.
 - **`position()`** is the start of the node's `pos`, in points with y pointing

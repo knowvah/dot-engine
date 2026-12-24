@@ -22,5 +22,15 @@
   { "id": "quotes and line breaks", "dot": "digraph { a [q=\"say \\\"hi\\\"\", n=\"one\ntwo\", j=\"one\\\ntwo\", e=\"a\\nb\", c=\"x\" + \"y\"] }" },
   { "id": "positions", "dot": "digraph { p0 [pos=\"1,2\"]; p1 [pos=\"1,2!\"]; p2 [pos=\"1,2,3\"]; p3 [pos=\".5,+1\"]; p4 [pos=\"-1e2,3\"]; p5 [pos=\" 1 , 2\"]; p6 [pos=\"1 2\"]; p7 [pos=\"abc\"]; p8 [pos=\"\"]; p9; p10 [pos=\"1, 2\"]; p11 [pos=\"1.,2.\"]; p12 [pos=\"1,\"]; p13 [pos=\"1,2 text\"]; p14 [pos=\"1e,2\"]; p15 [pos=\"1,2e\"]; p16 [pos=\"27.5,-18.25\"] }" },
   { "id": "position from a default", "dot": "digraph { node [pos=\"3,4\"]; a; b [pos=\"5,6\"] }" },
-  { "id": "repeated edge key", "dot": "digraph { a -> b [key=k]; a -> b [key=k, z=2]; a -> b }" }
+  { "id": "repeated edge key", "dot": "digraph { a -> b [key=k]; a -> b [key=k, z=2]; a -> b }" },
+  { "id": "graph attributes", "dot": "digraph { bgcolor=red; graph [rotate=90, label=<<i>x</i>>]; a }" },
+  { "id": "graph attribute set only in a subgraph", "dot": "digraph { subgraph s { x=1 } a }" },
+  { "id": "nested clusters", "dot": "digraph { label=page; color=red; subgraph cluster_a { label=A; subgraph cluster_b { style=filled; subgraph cluster_c { c } } } subgraph cluster_d { d } }" },
+  { "id": "subgraph sets the value its parent has", "dot": "digraph { x=1; subgraph s { x=1; a } subgraph t { graph [x=1]; b } subgraph u { c } }" },
+  { "id": "subgraph sets the parent value when opened again", "dot": "digraph { x=1; subgraph s { a } subgraph s { x=1 } }" },
+  { "id": "subgraph opened again gets a child", "dot": "digraph { subgraph a { x } subgraph b { y } subgraph a { subgraph c { z } } }" },
+  { "id": "one subgraph name in two holders", "dot": "digraph { subgraph a { subgraph s { x=1; n } } subgraph b { subgraph s { x=2; m } } }" },
+  { "id": "nameless subgraphs", "dot": "digraph g { { a } { b; { c } } x -> { y z } }" },
+  { "id": "HTML subgraph name and label", "dot": "digraph { subgraph <s> { label=<<b>x</b>>; a } }" },
+  { "id": "drawing attributes as xdot writes them", "dot": "digraph { graph [_draw_=\"c 7 -#ffffff\", bb=\"0,0,9,9\"]; subgraph cluster_a { graph [_draw_=\"c 7 -#000000\", bb=\"1,1,8,8\"]; { b } } { c } }" }
 ]

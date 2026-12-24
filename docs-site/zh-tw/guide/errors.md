@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -61,7 +61,7 @@ HTML 類標籤剖析器遇到未知元素、格式錯誤的屬性，或位置不
 | `type` | `RENDER_ERROR` 為 `render`；`UNKNOWN_LAYOUT` 與 `UNSUPPORTED_FEATURE` 為 `semantic` |
 | 代碼 | `RENDER_ERROR`、`UNKNOWN_LAYOUT`、`UNSUPPORTED_FEATURE` |
 | 欄位 | 當失敗包裝了另一個錯誤時有 `cause`。沒有 `location` |
-| 呼叫者的處理 | `RENDER_ERROR`：修改圖。`UNKNOWN_LAYOUT`：修正 `layout=` 屬性。`UNSUPPORTED_FEATURE`：避免使用該功能（例如 sfdp 搭配 `rotation=45`；請見[表格](#unsupported-feature-reference)） |
+| 呼叫者的處理 | `RENDER_ERROR`：修改圖。`UNKNOWN_LAYOUT`：修正 `layout=` 屬性。`UNSUPPORTED_FEATURE`：避免使用該功能（例如 sfdp 搭配 `label_scheme=1`；請見[表格](#unsupported-feature-reference)） |
 
 ### `InternalError`
 
@@ -89,7 +89,7 @@ DOT 作者能做的任何修改，都無法可靠地避開 `InternalError`。
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | 格式錯誤的 HTML 類標籤 | 未知元素、錯誤的屬性 | 無：標籤會以空白轉譯 | 無（內部已捕捉） |
 | `RENDER_ERROR` | `RenderError` | `render` | Graphviz 也會回報的致命版面配置或轉譯錯誤 | 某個版面配置階段的輸入格式不正確 | 修改圖 | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | 圖的 `layout=` 屬性所指名的引擎未註冊 | `layout="foo"` | 修正該屬性 | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | 圖要求了 dot-engine 尚未移植的 Graphviz 功能 | sfdp 搭配 `rotation=45` | 避免使用該功能 | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | 圖要求了 dot-engine 尚未移植的 Graphviz 功能 | sfdp 搭配 `label_scheme=1` | 避免使用該功能 | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | dot-engine 本身的錯誤 | 斷言失敗、外來的擲出 | 回報錯誤 | `renderSvg`、`render`、`getDrawOps`、建構器方法、`GvcContext.layout`（未包裝） |
 
 ### `UsageErrorCode`
@@ -109,20 +109,10 @@ DOT 作者能做的任何修改，都無法可靠地避開 `InternalError`。
 
 | 引擎 | 屬性與值 | 觸發條件 | 所需的 Graphviz 功能 |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` 為 `major`（預設值）。在 `mode=ipsep` 下會被靜默接受，版面配置與 Graphviz 一樣使用隨機起點 | 智慧初始化（`smart_ini`）。在 `mode=KK` 或 `mode=sgd` 下，每次轉譯會記錄一次 `Warning: start=0 not supported with mode=self - ignored`，與 Graphviz 相同 |
-| neato、twopi、circo、sfdp | `overlap=voronoi`（不分大小寫） | 圖（twopi 為一個元件；sfdp 為整個圖或一個元件）有 2 個以上節點，且 Graphviz 自己的重疊計數（`countOverlap`，測試節點多邊形）大於 0。僅以邊界框相接的節點不會觸發。circo 只有在單一元件的圖才會走到這裡（在多個元件時，Graphviz 也會忽略 `overlap`）。sfdp 只有在 `overlap` 不是 prism 模式時才會走到這裡 | Voronoi 重疊移除（`vAdjust`） |
-| fdp | `overlap=` 為 `voronoi`、`oscale`、`vpsc`、`ipsep`、`ortho`、`ortho_yx`、`orthoxy`、`orthoyx`、`portho`、`portho_yx`、`porthoxy`、`porthoyx` 之一 | 在 `N:` 力導向迭代嘗試之後才走到該模式，也就是這些嘗試未能移除所有重疊時（或 `N` 為 0 或未指定）。允許使用 `N:` 前綴，例如 `3:voronoi` | 對應的 `removeOverlapWith` 調整演算法 |
-| fdp | `splines=compound` | 一律觸發，無論有無叢集 | 避開叢集的邊繞線（`compoundEdges`） |
-| sfdp | `smoothing=` 除 `none` 或 `0` 以外的任何值 | 一律觸發 | `post_process_smoothing` |
-| sfdp | `rotation=` 任何非零數字 | 一律觸發 | 重疊移除之前的 `rotate()` |
-| sfdp | `label_scheme=1` 到 `4` | 存在名為 `|edgelabel|...` 的節點、`overlap` 解析為 `prism` 模式，且該 scheme 為 3 或 4，或該 scheme 為 1 或 2 且 prism 嘗試次數大於 0（`overlap=prism` 帶有計數，而不是預設的 `prism0`）。大於 4 的值視為 0。一般的邊標籤絕不會觸發它 | 邊標籤節點處理（`edge_labeling_scheme`） |
-| sfdp | `quadtree=none`（也包括 `0`、`false`） | 任何至少有一個節點的圖。訊息會指出解析後的 scheme | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast`（也包括 `2`） | 任何至少有一個節點的圖。訊息會指出解析後的 scheme | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` 或 `3` | 存在名為 `|edgelabel|...` 的節點，且 `overlap` 是 `prism` 或 `false`，而不是預設的 `prism0`。原生 Graphviz 遇到這樣的圖會當機 | 邊標籤節點處理（`edge_labeling_scheme`） |
 | 所有引擎 | 由尚未移植的特殊 `round_corners` 情況所繪製的節點形狀 | 節點使用該形狀。訊息：`special shape N not yet ported` | 該形狀的 `round_corners` 繪製分支。這是針對沒有對應繪製情況的形狀編號的內部防護；目前不知道有任何具名形狀會走到這裡 |
 
-多數訊息的形式為 `<attribute>=<value>: <what> is not supported yet`。例外是 `smoothing` 與 `rotation`（它們會指出缺少的常式）、fdp 各列，以及形狀那一列，它們使用上述的措辭。請依 `err.code === 'UNSUPPORTED_FEATURE'` 分支，不要依文字分支。
-
-選擇預設值的值（例如 `quadtree=normal`、`true`、`yes`、`1`），以及 Graphviz 接受且已移植的值（例如 `start=regular`、`start=random`、`mode=hier`、`model=mds`、`model=subset`、`model=circuit`、`mode=KK`、`mode=sgd`、`overlap=prism`、`scale` 系列，以及在 neato、twopi、circo 和 sfdp 上的 `overlap=oscale`、`vpsc` 與 `ortho*` / `portho*` 模式），都會正常轉譯。
+請依 `err.code === 'UNSUPPORTED_FEATURE'` 分支，不要依文字分支。
 
 ## 各函式參考
 

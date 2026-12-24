@@ -201,43 +201,37 @@ describe('tuneControl — sfdp only supports start=random (native stderr)', () =
   });
 });
 
-describe('tuneControl — smoothing (unported-feature guard)', () => {
-  it('smoothing unset does not throw', () => {
+describe('tuneControl — smoothing', () => {
+  it.each([
+    ['unset', undefined, 0],
+    ['empty', '', 0],
+    ['none', 'none', 0],
+    ['graph_dist', 'graph_dist', 1],
+    ['avg_dist', 'avg_dist', 2],
+    ['power_dist', 'power_dist', 3],
+    ['spring', 'spring', 4],
+    ['triangle', 'triangle', 5],
+    ['rng', 'rng', 6],
+    ['any case', 'TriAngle', 5],
+    ['a number', '4', 4],
+    ['a number too large', '7', 0],
+    ['an unknown word', 'smooth', 0],
+    ['the name of an Object member', 'constructor', 0],
+    ['neither a letter nor a digit', '-1', 0],
+  ])('%s', (_, value, expected) => {
     const g = parse(SIMPLE);
+    if (value !== undefined) g.attrs.set('smoothing', value);
     const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).not.toThrow();
-  });
-
-  it('smoothing="none" does not throw', () => {
-    const g = parse(`graph G { smoothing=none; a -- b; }`);
-    const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).not.toThrow();
-  });
-
-  it('smoothing="0" (String(SMOOTHING_NONE)) does not throw', () => {
-    const g = parse(`graph G { smoothing="0"; a -- b; }`);
-    const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).not.toThrow();
-  });
-
-  it('an unported smoothing value throws', () => {
-    const g = parse(`graph G { smoothing=avg_dist; a -- b; }`);
-    const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).toThrow(/smoothing/);
+    tuneControl(g, ctrl);
+    expect(ctrl.smoothing).toBe(expected);
   });
 });
 
-describe('tuneControl — rotation (unported-feature guard)', () => {
-  it('rotation=0 (default) does not throw', () => {
-    const g = parse(SIMPLE);
+describe('tuneControl — rotation', () => {
+  it.each([['', 0], ['rotation=45;', 45], ['rotation=-12.5;', -12.5]])('%s sets %d degrees', (attr, degrees) => {
     const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).not.toThrow();
-  });
-
-  it('a nonzero rotation throws', () => {
-    const g = parse(`graph G { rotation=45; a -- b; }`);
-    const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).toThrow(/rotation/);
+    tuneControl(parse(`graph G { ${attr} a -- b; }`), ctrl);
+    expect(ctrl.rotation).toBe(degrees);
   });
 });
 

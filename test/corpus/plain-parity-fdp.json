@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T22:58:33.394Z",
+  "generatedAt": "2026-12-24T05:16:04.519Z",
   "generatedWith": "test/corpus/plain-walk.ts",
   "engine": "fdp",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
   "total": 957,
   "counts": {
-    "pass": 945,
+    "pass": 947,
     "diverged": 0,
     "accepted": 0,
-    "oracleError": 11,
+    "oracleError": 9,
     "portError": 1,
     "timeout": 0
   },
@@ -13148,15 +13148,13 @@
       "id": "1652",
       "path": "1652.dot",
       "size": 240391,
-      "verdict": "oracleError",
+      "verdict": "pass",
       "formats": {
         "plain": {
-          "verdict": "oracleError",
-          "errMsg": "oracle exit null"
+          "verdict": "pass"
         },
         "plain-ext": {
-          "verdict": "oracleError",
-          "errMsg": "oracle exit null"
+          "verdict": "pass"
         }
       }
     },
@@ -13352,15 +13350,13 @@
       "id": "2475_1",
       "path": "2475_1.dot",
       "size": 9735186,
-      "verdict": "oracleError",
+      "verdict": "pass",
       "formats": {
         "plain": {
-          "verdict": "oracleError",
-          "errMsg": "Warning: Two clusters named %9 - the second will be ignored"
+          "verdict": "pass"
         },
         "plain-ext": {
-          "verdict": "oracleError",
-          "errMsg": "Warning: Two clusters named %9 - the second will be ignored"
+          "verdict": "pass"
         }
       }
     },

@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ dostane, identifikuje jej
 | `type` | `render` pro `RENDER_ERROR`; `semantic` pro `UNKNOWN_LAYOUT` a `UNSUPPORTED_FEATURE` |
 | Kódy | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Pole | `cause`, pokud selhání obalilo jinou chybu. Žádné `location` |
-| Postup volajícího | `RENDER_ERROR`: změňte graf. `UNKNOWN_LAYOUT`: opravte atribut `layout=`. `UNSUPPORTED_FEATURE`: funkci nepoužívejte (například sfdp s `rotation=45`; viz [tabulka](#unsupported-feature-reference)) |
+| Postup volajícího | `RENDER_ERROR`: změňte graf. `UNKNOWN_LAYOUT`: opravte atribut `layout=`. `UNSUPPORTED_FEATURE`: funkci nepoužívejte (například sfdp s `label_scheme=1`; viz [tabulka](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -103,7 +103,7 @@ Nic, co může autor DOT změnit, `InternalError` spolehlivě neodstraní.
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Chybně utvořený popisek podobný HTML | Neznámý element, chybný atribut | Žádný: popisek se vykreslí prázdný | Žádná (zachytává se interně) |
 | `RENDER_ERROR` | `RenderError` | `render` | Fatální chyba rozvržení nebo vykreslení, kterou by ohlásil i Graphviz | Chybný vstup pro fázi rozvržení | Změňte graf | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Atribut `layout=` grafu neuvádí žádný registrovaný modul | `layout="foo"` | Opravte atribut | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graf požaduje funkci Graphviz, kterou dot-engine neportoval | sfdp s `rotation=45` | Funkci nepoužívejte | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graf požaduje funkci Graphviz, kterou dot-engine neportoval | sfdp s `label_scheme=1` | Funkci nepoužívejte | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Chyba v dot-engine | Neúspěšná aserce, cizí throw | Nahlaste chybu | `renderSvg`, `render`, `getDrawOps`, metody builderu, `GvcContext.layout` (neobalené) |
 
 ### `UsageErrorCode`
@@ -130,27 +130,10 @@ podporovanou hodnotu.
 
 | Modul | Atribut a hodnota | Spustí se, když | Potřebná funkce Graphviz |
 |-------|-------------------|-----------------|--------------------------|
-| neato | `start=self` | `mode` je `major` (výchozí). Při `mode=ipsep` se přijme beze zprávy a layout použije náhodný start, stejně jako Graphviz | Chytrá inicializace (`smart_ini`). Pod `mode=KK` nebo `mode=sgd` jednou za vykreslení zaloguje `Warning: start=0 not supported with mode=self - ignored`, stejně jako Graphviz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (bez ohledu na velikost písmen) | Graf (u twopi komponenta; u sfdp celý graf nebo komponenta) má 2+ uzlů a vlastní počet překryvů Graphviz (`countOverlap`, který testuje mnohoúhelníky uzlů) je nad 0. Uzly, které se dotýkají jen ohraničujícími rámečky, jej nespustí. circo se k němu dostane jen u grafu s jedinou komponentou (u více komponent Graphviz `overlap` také ignoruje). sfdp se k němu dostane jen tehdy, když `overlap` není režim prism | Odstranění překryvů pomocí Voronoiova diagramu (`vAdjust`) |
-| fdp | `overlap=` jedna z hodnot `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Režim je dosažen po `N:` pokusech silových iterací, tedy když tyto pokusy neodstraní všechny překryvy (nebo je `N` nula či chybí). Předpona `N:` je povolena, například `3:voronoi` | Odpovídající algoritmus úpravy `removeOverlapWith` |
-| fdp | `splines=compound` | Vždy, s clustery i bez nich | Vedení hran vyhýbající se clusterům (`compoundEdges`) |
-| sfdp | `smoothing=` cokoli kromě `none` nebo `0` | Vždy | `post_process_smoothing` |
-| sfdp | `rotation=` libovolné nenulové číslo | Vždy | `rotate()` před odstraněním překryvů |
-| sfdp | `label_scheme=1` až `4` | Existuje uzel s názvem `|edgelabel|...`, `overlap` se vyhodnotí na režim `prism` a buď je schéma 3 nebo 4, nebo je schéma 1 nebo 2 a počet pokusů prism je nad 0 (`overlap=prism` s číslem, ne výchozí `prism0`). Hodnoty nad 4 se počítají jako 0. Běžné popisky hran jej nikdy nespustí | Zpracování uzlů popisků hran (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (také `0`, `false`) | Libovolný graf s alespoň jedním uzlem. Zpráva uvádí vyhodnocené schéma | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (také `2`) | Libovolný graf s alespoň jedním uzlem. Zpráva uvádí vyhodnocené schéma | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` nebo `3` | Existuje uzel s názvem `|edgelabel|...` a `overlap` je `prism` nebo `false`, ne výchozí `prism0`. Na takovém grafu nativní Graphviz spadne | Zpracování uzlů popisků hran (`edge_labeling_scheme`) |
 | všechny moduly | Tvar uzlu kreslený zvláštním případem `round_corners`, který není portován | Uzel tento tvar používá. Zpráva: `special shape N not yet ported` | Kreslicí větev `round_corners` pro daný tvar. Jde o interní pojistku proti číslu tvaru bez kreslicího případu; není znám žádný pojmenovaný tvar, který by se k ní dostal |
 
-Většina zpráv má tvar `<atribut>=<hodnota>: <co> is not supported yet`.
-Výjimkou jsou `smoothing` a `rotation` (které uvádějí chybějící rutinu),
-řádky fdp a řádek s tvarem, které používají výše uvedená znění. Větvěte podle
-`err.code === 'UNSUPPORTED_FEATURE'`, ne podle textu.
-
-Hodnoty, které volí výchozí variantu (například `quadtree=normal`, `true`,
-`yes`, `1`), a hodnoty přijímané Graphviz, které jsou portovány (například
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, rodina `scale` a u neato, twopi, circo a sfdp
-`overlap=oscale`, `vpsc` a režimy `ortho*` / `portho*`), se vykreslí normálně.
+Větvěte podle `err.code === 'UNSUPPORTED_FEATURE'`, ne podle textu.
 
 ## Reference po jednotlivých funkcích
 

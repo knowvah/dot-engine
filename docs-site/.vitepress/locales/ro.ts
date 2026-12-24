@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Motor de aranjare',
+    explore: 'Explorați',
     exportSvg: 'Exportați SVG',
     exportPng: 'Exportați PNG',
     dotSource: 'Codul sursă DOT',

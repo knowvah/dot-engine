@@ -16,6 +16,7 @@ import githubDark from '@shikijs/themes/github-dark';
 import { dotLang } from '../dot.tmLanguage';
 import { pickStrings } from './strings';
 import { svgToPng } from './svg-to-png';
+import ExploreOverlay from './ExploreOverlay.vue';
 
 const ENGINES = [
   'dot', 'neato', 'fdp', 'sfdp', 'circo', 'twopi', 'osage', 'patchwork',
@@ -43,6 +44,7 @@ const source = ref(props.initial ?? DEFAULT_DOT);
 const engine = ref(props.engine ?? 'dot');
 const svg = ref('');
 const error = ref('');
+const exploring = ref(false);
 
 // --- syntax-highlight overlay ---
 const highlighted = ref('');
@@ -150,6 +152,9 @@ watch(engine, scheduleRender);
         </select>
       </label>
       <div class="gv-export">
+        <button type="button" :disabled="!svg || !!error" @click="exploring = true">
+          {{ t.explore }}
+        </button>
         <button type="button" :disabled="!svg || !!error" @click="exportSvg">
           {{ t.exportSvg }}
         </button>
@@ -182,6 +187,15 @@ watch(engine, scheduleRender);
         <div v-else class="gv-svg" v-html="svg"></div>
       </div>
     </div>
+    <ExploreOverlay
+      v-if="exploring"
+      :source="source"
+      :engine="engine"
+      :label="t.explore"
+      :close-label="t.close"
+      :loading-label="t.rendering"
+      @close="exploring = false"
+    />
   </div>
 </template>
 

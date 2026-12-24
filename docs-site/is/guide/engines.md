@@ -1,5 +1,5 @@
 ---
-sourceHash: 616f97a2fa8ffcabcf858e44e35372f1ed973566855990ca52be0169f39c9cb1
+sourceHash: b7c01296ba6d764de602f0d4f4f26c67d1fc32284040f28d8ef5a5d1719a333a
 ---
 # Uppsetningarvélar
 
@@ -20,6 +20,7 @@ renderSvg(dot, 'neato');
 | `twopi`      | Geislalaga                                    |
 | `osage`      | Klasað                                        |
 | `patchwork`  | Ferningað trjákort (squarified treemap)       |
+| `nop`, `nop2` | Heldur staðsetningum sem netið hefur þegar (`neato -n`, `-n2`) |
 
 ## Athugasemd um trúfesti
 

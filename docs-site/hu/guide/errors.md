@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ azonosítja.
 | `type` | `render` a `RENDER_ERROR` esetén; `semantic` az `UNKNOWN_LAYOUT` és az `UNSUPPORTED_FEATURE` esetén |
 | Kódok | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Mezők | `cause`, ha a hiba más hibát csomagolt. Nincs `location` |
-| A hívó teendője | `RENDER_ERROR`: változtassa meg a gráfot. `UNKNOWN_LAYOUT`: javítsa a `layout=` attribútumot. `UNSUPPORTED_FEATURE`: kerülje a funkciót (például sfdp `rotation=45`-tel; lásd a [táblázatot](#unsupported-feature-reference)) |
+| A hívó teendője | `RENDER_ERROR`: változtassa meg a gráfot. `UNKNOWN_LAYOUT`: javítsa a `layout=` attribútumot. `UNSUPPORTED_FEATURE`: kerülje a funkciót (például sfdp `label_scheme=1`-tel; lásd a [táblázatot](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -104,7 +104,7 @@ Semmi, amit a DOT szerzője változtathat, nem kerüli el megbízhatóan az
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Hibás HTML-szerű felirat | Ismeretlen elem, hibás attribútum | Nincs: a felirat üresen renderelődik | Egyik sem (belsőleg elkapva) |
 | `RENDER_ERROR` | `RenderError` | `render` | Végzetes elrendezési vagy renderelési hiba, amelyet a Graphviz is jelentene | Hibás bemenet egy elrendezési szakaszhoz | Változtassa meg a gráfot | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | A gráf `layout=` attribútuma nem regisztrált motort nevez meg | `layout="foo"` | Javítsa az attribútumot | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | A gráf olyan Graphviz-funkciót kér, amelyet a dot-engine nem portolt | sfdp `rotation=45`-tel | Kerülje a funkciót | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | A gráf olyan Graphviz-funkciót kér, amelyet a dot-engine nem portolt | sfdp `label_scheme=1`-tel | Kerülje a funkciót | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | dot-engine-hiba | Megbukott állítás, idegen dobás | Jelentsen hibát | `renderSvg`, `render`, `getDrawOps`, építő metódusok, `GvcContext.layout` (becsomagolatlanul) |
 
 ### `UsageErrorCode`
@@ -131,27 +131,10 @@ elkerüléséhez távolítsa el az attribútumot, vagy változtassa támogatott 
 
 | Motor | Attribútum és érték | Mikor lép működésbe | Szükséges Graphviz-funkció |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | a `mode` értéke `major` (az alapértelmezett). `mode=ipsep` esetén csendben elfogadja, és az elrendezés a véletlenszerű kezdést használja, mint a Graphviz | Okos inicializálás (`smart_ini`). `mode=KK` vagy `mode=sgd` alatt renderelésenként egyszer naplózza: `Warning: start=0 not supported with mode=self - ignored`, ahogy a Graphviz teszi |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (kis- és nagybetűre érzéketlen) | A gráfnak (a twopi-nál egy komponensnek; az sfdp-nél a teljes gráfnak vagy egy komponensnek) 2+ csúcsa van, és a Graphviz saját átfedésszámlálója (`countOverlap`, amely a csúcssokszögeket teszteli) 0 fölött van. Azok a csúcsok, amelyek csak befoglaló dobozukkal érintkeznek, nem váltják ki. A circo csak egykomponensű gráfnál éri el (több komponensnél a Graphviz az `overlap`-et is figyelmen kívül hagyja). Az sfdp csak akkor éri el, ha az `overlap` nem prizma módú | Voronoi-alapú átfedéseltávolítás (`vAdjust`) |
-| fdp | `overlap=` a következők egyike: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | A módot az `N:` erőiterációs próbálkozások után éri el, vagyis amikor ezek a próbálkozások nem távolítanak el minden átfedést (vagy az `N` 0 vagy hiányzik). Az `N:` előtag megengedett, például `3:voronoi` | A megfelelő `removeOverlapWith` igazító algoritmus |
-| fdp | `splines=compound` | Mindig, klaszterekkel vagy anélkül | Klasztert elkerülő élvezetés (`compoundEdges`) |
-| sfdp | `smoothing=` bármi, kivéve `none` vagy `0` | Mindig | `post_process_smoothing` |
-| sfdp | `rotation=` bármely nem nulla szám | Mindig | `rotate()` az átfedéseltávolítás előtt |
-| sfdp | `label_scheme=1` – `4` | Létezik `|edgelabel|...` nevű csúcs, az `overlap` `prism` módra oldódik fel, és vagy a séma 3 vagy 4, vagy a séma 1 vagy 2, és a prizmapróbálkozások száma 0 fölött van (`overlap=prism` számmal, nem az alapértelmezett `prism0`). A 4 fölötti értékek 0-nak számítanak. A szokásos élfeliratok sosem váltják ki | Élfelirat-csúcsok kezelése (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (és `0`, `false`) | Bármely gráf, amelyben van legalább egy csúcs. Az üzenet megnevezi a feloldott sémát | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (és `2`) | Bármely gráf, amelyben van legalább egy csúcs. Az üzenet megnevezi a feloldott sémát | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` vagy `3` | Létezik `|edgelabel|...` nevű csúcs, és az `overlap` értéke `prism` vagy `false`, nem az alapértelmezett `prism0`. A natív Graphviz összeomlik egy ilyen gráfon | Élfelirat-csúcsok kezelése (`edge_labeling_scheme`) |
 | minden motor | Egy portolatlan, különleges `round_corners` esettel rajzolt csúcsalakzat | A csúcs azt az alakzatot használja. Üzenet: `special shape N not yet ported` | Az alakzat `round_corners` rajzolási ága. Ez belső védőkorlát az olyan alakzatszám ellen, amelyhez nincs rajzolási eset; nem ismert névvel rendelkező alakzat, amely eljutna idáig |
 
-A legtöbb üzenet alakja `<attribútum>=<érték>: <mi> is not supported yet`. A
-kivételek a `smoothing` és a `rotation` (amelyek a hiányzó rutint nevezik meg),
-az fdp sorok és az alakzatsor, amelyek a fenti megfogalmazásokat használják. Az
-`err.code === 'UNSUPPORTED_FEATURE'` alapján ágazzon el, ne a szöveg alapján.
-
-Az alapértelmezést kiválasztó értékek (például `quadtree=normal`, `true`, `yes`,
-`1`) és a Graphviz által elfogadott, portolt értékek (például `start=regular`,
-`start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`, `overlap=prism`, a `scale`
-család, valamint a neato, a twopi, a circo és az sfdp esetén az `overlap=oscale`,
-`vpsc` és az `ortho*` / `portho*` módok) normálisan renderelődnek.
+Az `err.code === 'UNSUPPORTED_FEATURE'` alapján ágazzon el, ne a szöveg alapján.
 
 ## Függvényenkénti referencia
 

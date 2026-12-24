@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: EPL-2.0
 //
 // T3b (coverage-90, batch-3): branch coverage for layout/neato/overlap-prism.ts.
-// Only callTri and removeOverlapPrism are exported; every other helper
-// (get_overlap_graph's scan-line clash detection, ideal_distance_avoid_overlap,
+// Only callTri, getOverlapGraph and removeOverlapPrism are exported; every other
+// helper (ideal_distance_avoid_overlap,
 // overlap_scaling's bisection, OverlapSmoother_new/smooth) is reached only
 // through removeOverlapPrism's pipeline. Scenarios below vary node count,
 // initial spacing, and label sizes to walk that pipeline through its
@@ -13,8 +13,9 @@
 // @see lib/neatogen/overlap.c
 
 import { describe, it, expect } from 'vitest';
-import { csrand } from '../../common/crand.js';
-import { callTri, removeOverlapPrism } from './overlap-prism.js';
+import { crand, csrand } from '../../common/crand.js';
+import { callTri } from './call-tri.js';
+import { getOverlapGraph, removeOverlapPrism } from './overlap-prism.js';
 
 // ---------------------------------------------------------------------------
 // callTri — n=0/1/2/3+ branches (L52 cond-expr, L58 n===2 special case)
@@ -113,12 +114,13 @@ describe('removeOverlapPrism: no-overlap layouts', () => {
     removeOverlapPrism(2, A, x, sizes, 3, -4, true);
     expect(x[0]).toBeCloseTo(0, 6);
     expect(x[1]).toBeCloseTo(0, 6);
-    expect(x[2]).toBeCloseTo(1.91585336, 6);
+    // shrunk until the rows, of height 0.4, almost touch (graphviz!5263)
+    expect(x[2]).toBeCloseTo(0.47063529, 6);
     expect(x[3]).toBeCloseTo(0, 6);
-    expect(x[4]).toBeCloseTo(0.95792668, 6);
-    expect(x[5]).toBeCloseTo(1.62847536, 6);
-    expect(x[6]).toBeCloseTo(2.87378004, 6);
-    expect(x[7]).toBeCloseTo(1.62847536, 6);
+    expect(x[4]).toBeCloseTo(0.23531765, 6);
+    expect(x[5]).toBeCloseTo(0.40004, 6);
+    expect(x[6]).toBeCloseTo(0.70595294, 6);
+    expect(x[7]).toBeCloseTo(0.40004, 6);
   });
 
   it('doShrinking=false, ntry=3: shrink stays false, "no overlap" scaling branch skipped', () => {
@@ -189,7 +191,7 @@ describe('removeOverlapPrism: overlapping layouts', () => {
     const x = x0.slice();
     const sizes = [1, 1, 1, 1];
     removeOverlapPrism(2, A, x, sizes, 3, -4, true);
-    expect(x[0]).toBeCloseTo(9.372583002030483, 9);
+    expect(x[0]).toBeCloseTo(2.0002, 9);
     expect(x[1]).toBeCloseTo(0, 10);
     expect(x[2]).toBeCloseTo(0, 10);
     expect(x[3]).toBeCloseTo(0, 10);
@@ -221,12 +223,61 @@ describe('removeOverlapPrism: overlapping layouts', () => {
     const sizes = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
     removeOverlapPrism(2, A, x, sizes, 4, -4, true);
     expect(x[0]).toBeCloseTo(0, 6);
-    expect(x[2]).toBeCloseTo(3.61761478, 6);
-    expect(x[4]).toBeCloseTo(7.23522955, 6);
-    expect(x[6]).toBeCloseTo(10.85284433, 6);
-    expect(x[8]).toBeCloseTo(14.4704591, 6);
+    expect(x[2]).toBeCloseTo(2.0002, 6);
+    expect(x[4]).toBeCloseTo(4.0004, 6);
+    expect(x[6]).toBeCloseTo(6.0006, 6);
+    expect(x[8]).toBeCloseTo(8.0008, 6);
     // Strictly increasing x order preserved and separated.
     expect(x[2]!).toBeGreaterThan(x[0]!);
     expect(x[4]!).toBeGreaterThan(x[2]!);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// getOverlapGraph — graphviz!5263 (graphviz#2919): only boxes that overlap
+// ---------------------------------------------------------------------------
+
+describe('getOverlapGraph', () => {
+  /** The pairs reported for boxes given as centre and half size, lower index first. */
+  function clashes(boxes: readonly (readonly [number, number, number, number])[]): string[] {
+    const A = getOverlapGraph(2, boxes.length, boxes.flatMap(([x, y]) => [x, y]), boxes.flatMap(([, , w, h]) => [w, h]), false);
+    const pairs: string[] = [];
+    for (let i = 0; i < A.m; i++) {
+      for (let k = A.ia![i]!; k < A.ia![i + 1]!; k++) if (i < A.ja![k]!) pairs.push(`${i}-${A.ja![k]!}`);
+    }
+    return pairs.sort();
+  }
+
+  it('reports nothing for boxes far apart in one row', () => {
+    expect(clashes([[0, 0, 27, 18], [1000, 0, 27, 18], [2000, 5, 27, 18]])).toEqual([]);
+  });
+
+  it('reports a box that closes before a taller one that it overlaps', () => {
+    expect(clashes([[0, 0, 27, 18], [10, 0, 27, 72], [2000, 5, 27, 18]])).toEqual(['0-1']);
+  });
+
+  it('removes both ends of a box of no height, which compare equal but for the kind', () => {
+    expect(clashes([[0, 0, 5, 0], [100, 0, 5, 1], [101, 0, 5, 0]])).toEqual(['1-2']);
+  });
+
+  it('reports exactly the overlapping pairs of random boxes', () => {
+    csrand(7);
+    const boxes = Array.from({ length: 300 }, () => [crand() % 2000, crand() % 2000, 10 + (crand() % 40), 5 + (crand() % 40)] as const);
+    const expected: string[] = [];
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const [a, b] = [boxes[i]!, boxes[j]!];
+        // boxes that touch in x count, as in C: at one x the sweep opens before it closes
+        if (Math.abs(a[0] - b[0]) <= a[2] + b[2] && Math.abs(a[1] - b[1]) < a[3] + b[3]) expected.push(`${i}-${j}`);
+      }
+    }
+    expect(expected.length).toBeGreaterThan(20);
+    expect(clashes(boxes)).toEqual(expected.sort());
+  });
+
+  it.each([1, 2])('handles a position that is NaN (node %i)', (node) => {
+    const boxes: [number, number, number, number][] = [[0, 72, 18, 12], [36, 36, 18, 12], [72, 0, 18, 12], [108, 108, 18, 12]];
+    boxes[node]![1] = NaN;
+    expect(clashes(boxes)).toEqual([]);
   });
 });

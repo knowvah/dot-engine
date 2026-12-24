@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * QuadTree for Barnes–Hut supernode approximation (the NORMAL
- * tscheme path: per-node QuadTree_get_supernodes; the FAST scheme's
- * force accumulation is unreachable at sfdp defaults and not ported).
+ * QuadTree for Barnes–Hut supernode approximation, and the NORMAL
+ * tscheme's per-node QuadTree_get_supernodes. The FAST scheme's forces are
+ * in quadtree-force.ts.
  *
  * The off-by-one in the leaf-list average update (n incremented
  * BEFORE the running average in the max-level branch, but AFTER it in
@@ -50,7 +50,7 @@ export interface Supernodes {
 }
 
 /** Euclidean distance. @see lib/sparse/general.c:point_distance */
-function pointDistance(p1: number[], o1: number, p2: number[], o2: number, dim: number): number {
+export function pointDistance(p1: number[], o1: number, p2: number[], o2: number, dim: number): number {
   return Math.sqrt(squareDistance(p1, o1, p2, o2, dim));
 }
 

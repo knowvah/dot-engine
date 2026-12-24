@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Uppsetningarvél',
+    explore: 'Skoða',
     exportSvg: 'Flytja út SVG',
     exportPng: 'Flytja út PNG',
     dotSource: 'DOT-frumkóði',

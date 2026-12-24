@@ -1,0 +1,1 @@
+graph { splines=compound; esep="+30"; subgraph cluster_a { label=A a1--a2--a3 subgraph cluster_b { b1--b2 } } subgraph cluster_c { c1--c2--c3--c1 } a1--c1 b1--c2 b2--d d--a3 e--c3 e--b1 a1--e d--cluster_a cluster_c--cluster_b }

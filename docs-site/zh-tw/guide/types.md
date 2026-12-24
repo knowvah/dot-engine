@@ -76,8 +76,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -96,6 +98,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -231,7 +242,9 @@ type OutputFormat =
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -266,8 +279,12 @@ type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
 
 `render` 的選項。`engine` 預設為 `'dot'`。`inlineImages`（新功能）預設為 `false`；為 `true` 時，SVG 輸出器會參照透過 `setImageResolver` 註冊的解析器，將外部影像（`image=`/HTML `<IMG>`）內嵌為 `data:` URI——解析器未命中或未註冊時，會退回原樣輸出 `src`。對非 SVG 格式沒有效果。請見[使用圖片](/zh-tw/guide/images)。
 
+`yInvert` 預設為 `false`；為 `true` 時，`dot`、`xdot`、`json` 和 `plain` 格式從圖的頂端計算 y，與 `dot -y` 相同。`svg`、`cmapx` 和 `imap` 一律如此，不會改變。
+
+`nop` 繪製已有位置的圖，與 `neato -n` 相同。只有 `neato` 引擎會讀取它。`1` 保留節點位置，`2` 也保留邊的位置，`3` 會在節點處重新裁剪這些邊。沒有位置的節點會導致 `RENDER_ERROR`。引擎 `nop` 和 `nop2` 的作用與 `1` 和 `2` 相同。
+
 ::: warning `yAxis` 不是 `RenderOptions` 的欄位
-座標方向僅與 `getLayout` 有關。`render` 產生的原始格式字串帶有原生的 y 軸朝上座標；如果您需要 y 軸朝下，且不是透過 `getLayout`，請在後處理時翻轉。
+`yAxis` 屬於 `getLayout`。除非設定 `yInvert`，否則 `render` 在文字格式中寫入 y 軸向上的原生座標。
 :::
 
 ### `DrawOpsOptions`
@@ -327,7 +344,8 @@ type XdotColor =
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

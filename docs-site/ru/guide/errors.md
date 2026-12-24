@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ dot-engine выбрасывает ошибки двух видов. То, как
 | `type` | `render` для `RENDER_ERROR`; `semantic` для `UNKNOWN_LAYOUT` и `UNSUPPORTED_FEATURE` |
 | Коды | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Поля | `cause`, если сбой обернул другую ошибку. Без `location` |
-| Действие вызывающего | `RENDER_ERROR`: измените граф. `UNKNOWN_LAYOUT`: исправьте атрибут `layout=`. `UNSUPPORTED_FEATURE`: избегайте этой возможности (например, sfdp с `rotation=45`; см. [таблицу](#unsupported-feature-reference)) |
+| Действие вызывающего | `RENDER_ERROR`: измените граф. `UNKNOWN_LAYOUT`: исправьте атрибут `layout=`. `UNSUPPORTED_FEATURE`: избегайте этой возможности (например, sfdp с `label_scheme=1`; см. [таблицу](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -104,7 +104,7 @@ dot-engine выбрасывает ошибки двух видов. То, как
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Некорректная HTML-подобная метка | Неизвестный элемент, неверный атрибут | Нет: метка отрисовывается пустой | Нет (перехватывается внутри) |
 | `RENDER_ERROR` | `RenderError` | `render` | Фатальная ошибка компоновки или рендеринга, о которой сообщил бы и Graphviz | Некорректный вход для этапа компоновки | Измените граф | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Атрибут `layout=` графа называет незарегистрированный механизм | `layout="foo"` | Исправьте атрибут | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Граф запрашивает возможность Graphviz, не портированную в dot-engine | sfdp с `rotation=45` | Избегайте этой возможности | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Граф запрашивает возможность Graphviz, не портированную в dot-engine | sfdp с `label_scheme=1` | Избегайте этой возможности | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Баг dot-engine | Не выполнившаяся проверка, чужое исключение | Сообщите об ошибке | `renderSvg`, `render`, `getDrawOps`, методы построителя, `GvcContext.layout` (без обёртки) |
 
 ### `UsageErrorCode`
@@ -131,28 +131,10 @@ dot-engine выбрасывает ошибки двух видов. То, как
 
 | Механизм | Атрибут и значение | Срабатывает, когда | Необходимая возможность Graphviz |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` равен `major` (по умолчанию). При `mode=ipsep` оно молча принимается, а раскладка использует случайный старт, как в Graphviz | Умная инициализация (`smart_ini`). При `mode=KK` или `mode=sgd` один раз за рендер пишет в лог `Warning: start=0 not supported with mode=self - ignored`, как Graphviz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (без учёта регистра) | В графе (для twopi — в компоненте; для sfdp — во всём графе или в компоненте) 2+ узлов, и собственный подсчёт перекрытий Graphviz (`countOverlap`, проверяющий многоугольники узлов) больше 0. Узлы, которые лишь касаются по ограничивающему прямоугольнику, срабатывания не вызывают. circo доходит до него только для графа из одной компоненты (при нескольких компонентах Graphviz также игнорирует `overlap`). sfdp доходит до него, только если `overlap` не является режимом prism | Устранение перекрытий методом Вороного (`vAdjust`) |
-| fdp | `overlap=` одно из `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Режим достигается после `N:` попыток силовых итераций, то есть когда эти попытки не устраняют все перекрытия (или `N` равно 0 либо отсутствует). Префикс `N:` допустим, например `3:voronoi` | Соответствующий алгоритм корректировки `removeOverlapWith` |
-| fdp | `splines=compound` | Всегда, с кластерами или без | Трассировка рёбер в обход кластеров (`compoundEdges`) |
-| sfdp | `smoothing=` что угодно, кроме `none` или `0` | Всегда | `post_process_smoothing` |
-| sfdp | `rotation=` любое ненулевое число | Всегда | `rotate()` перед устранением перекрытий |
-| sfdp | `label_scheme=1` до `4` | Существует узел с именем `|edgelabel|...`, `overlap` разрешается в режим `prism`, и либо схема равна 3 или 4, либо схема равна 1 или 2, а попыток prism больше 0 (`overlap=prism` со счётчиком, а не `prism0` по умолчанию). Значения больше 4 считаются 0. Обычные метки рёбер срабатывания не вызывают | Обработка узлов меток рёбер (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (также `0`, `false`) | Любой граф хотя бы с одним узлом. Сообщение называет разрешённую схему | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (также `2`) | Любой граф хотя бы с одним узлом. Сообщение называет разрешённую схему | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` или `3` | Существует узел с именем `|edgelabel|...`, а `overlap` равен `prism` или `false`, а не `prism0` по умолчанию. Исходный Graphviz аварийно завершается на таком графе | Обработка узлов меток рёбер (`edge_labeling_scheme`) |
 | все механизмы | Форма узла, рисуемая особым случаем `round_corners`, который не портирован | Узел использует эту форму. Сообщение: `special shape N not yet ported` | Ветка рисования `round_corners` для этой формы. Это внутренняя защита от номера формы без случая рисования; не известно ни одной именованной формы, которая бы до неё доходила |
 
-У большинства сообщений вид `<attribute>=<value>: <what> is not supported yet`.
-Исключения — `smoothing` и `rotation` (в них названа недостающая процедура),
-строки fdp и строка про формы, где используются формулировки, приведённые
-выше. Ветвитесь по `err.code === 'UNSUPPORTED_FEATURE'`, а не по тексту.
-
-Значения, выбирающие вариант по умолчанию (например, `quadtree=normal`, `true`,
-`yes`, `1`), и принимаемые Graphviz значения, которые портированы (например,
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, семейство `scale` и, для neato, twopi, circo и sfdp,
-`overlap=oscale`, `vpsc` и режимы `ortho*` / `portho*`), отрисовываются как
-обычно.
+Ветвитесь по `err.code === 'UNSUPPORTED_FEATURE'`, а не по тексту.
 
 ## Справочник по функциям
 

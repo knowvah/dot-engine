@@ -91,8 +91,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -111,6 +113,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -287,7 +298,9 @@ Lokað samband sniða sem `render(g, format, opts?)` tekur við. Sjá
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -327,10 +340,19 @@ með `setImageResolver` — missir hjá leysi eða engin skráning fellur aftur 
 hráa `src`-umferð. Hefur engin áhrif á snið sem eru ekki SVG. Sjá
 [Unnið með myndir](/is/guide/images).
 
+`yInvert` er sjálfgefið `false`; þegar það er `true` telja sniðin `dot`, `xdot`,
+`json` og `plain` y frá efri brún teikningarinnar, eins og `dot -y` gerir.
+`svg`, `cmapx` og `imap` gera það alltaf og breytast ekki.
+
+`nop` teiknar net sem hefur þegar staðsetningar, eins og `neato -n` gerir.
+Aðeins vélin `neato` les það. `1` heldur staðsetningum hnúta, `2` líka
+staðsetningum leggja og `3` klippir þá leggi aftur við hnútana. Hnútur án
+staðsetningar veldur `RENDER_ERROR`. Vélarnar `nop` og `nop2` gera það sama og
+`1` og `2`.
+
 ::: warning `yAxis` er ekki reitur í `RenderOptions`
-Stefna hnita er aðeins mál `getLayout`. Hráu sniðstrengirnir sem `render`
-býr til bera upprunaleg y-upp hnit; speglaðu í eftirvinnslu
-ef þú þarft y-niður og ferð ekki í gegnum `getLayout`.
+`yAxis` tilheyrir `getLayout`. `render` skrifar upprunaleg hnit með y upp á við
+í textasniðum sínum nema þú stillir `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -400,7 +422,8 @@ Leystur xdot-fyllilitur/línulitur: heilsteyptur litur, eða línulegur/geislala
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

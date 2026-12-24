@@ -52,6 +52,7 @@ export type {
   GraphReader,
   NodeView,
   EdgeView,
+  SubgraphView,
   AttributeView,
 } from './read-graph.js';
 

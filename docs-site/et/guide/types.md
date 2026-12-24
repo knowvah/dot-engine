@@ -91,8 +91,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -111,6 +113,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -288,7 +299,9 @@ Vt [Renderdamine teistesse vormingutesse](/et/guide/render-formats).
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -328,10 +341,19 @@ registreeritud resolverilt — resolveri möödalask või registreerimata jätmi
 taandub toorele `src`-i läbilaskele. Ei mõjuta mitte-SVG vorminguid. Vt
 [Piltidega töötamine](/et/guide/images).
 
+`yInvert` on vaikimisi `false`; kui see on `true`, loevad vormingud `dot`,
+`xdot`, `json` ja `plain` y-koordinaati joonise ülaservast, nagu teeb `dot -y`.
+`svg`, `cmapx` ja `imap` teevad seda alati ega muutu.
+
+`nop` joonistab graafi, millel on asukohad juba olemas, nagu teeb `neato -n`.
+Seda loeb ainult mootor `neato`. `1` säilitab sõlmede asukohad, `2` ka servade
+omad ja `3` lõikab need servad sõlmede juures uuesti. Asukohata sõlm annab vea
+`RENDER_ERROR`. Mootorid `nop` ja `nop2` teevad sama mis `1` ja `2`.
+
 ::: warning `yAxis` ei ole `RenderOptions` väli
-Koordinaatide orientatsioon on ainult `getLayout`-i mure. `render`-i toodetud
-toorvormingusõned kannavad natiivseid y-teljega ülespoole koordinaate; pöörake
-järeltöötluses ümber, kui vajate y-telge allapoole ega kasuta `getLayout`-i.
+`yAxis` kuulub funktsioonile `getLayout`. `render` kirjutab oma
+tekstivormingutes algupärased koordinaadid, kus y kasvab üles, kui te ei määra
+`yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -402,7 +424,8 @@ massiivi `stops: { frac: number; color: string }[]`).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

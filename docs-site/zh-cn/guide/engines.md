@@ -1,5 +1,5 @@
 ---
-sourceHash: 616f97a2fa8ffcabcf858e44e35372f1ed973566855990ca52be0169f39c9cb1
+sourceHash: b7c01296ba6d764de602f0d4f4f26c67d1fc32284040f28d8ef5a5d1719a333a
 ---
 # 布局引擎
 
@@ -19,6 +19,7 @@ renderSvg(dot, 'neato');
 | `twopi`      | 径向 |
 | `osage`      | 簇式 |
 | `patchwork`  | 方形化树图（Squarified Treemap） |
+| `nop`, `nop2` | 保留图中已有的位置 (`neato -n`, `-n2`) |
 
 ## 保真度说明
 

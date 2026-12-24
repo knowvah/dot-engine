@@ -689,7 +689,7 @@
 {"id":"graphs-unix2k","size":1719,"status":"pass","oracleMs":16,"oracleWallMs":17,"portMs":495}
 {"id":"tree-graphs-directed-unix2","size":1719,"status":"pass","oracleMs":16,"oracleWallMs":17,"portMs":502}
 {"id":"graphs-weight","size":1720,"status":"pass","oracleMs":17,"portMs":513}
-{"id":"tree-graphs-undirected-ngk10_4","size":1754,"status":"pass","oracleMs":161,"portMs":600}
+{"id":"tree-graphs-undirected-ngk10_4","size":1754,"status":"diverged","oracleMs":184,"portMs":1207,"nDiffs":109,"firstDiff":"edge:1->30#0 _draw_ edge:1->30#0/_draw_/op[1].unfilled_bezier[1]: 412.84 vs 412.85"}
 {"id":"linux.i386-hashtable","size":1756,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":480}
 {"id":"share-hashtable","size":1756,"status":"pass","oracleMs":11,"portMs":480}
 {"id":"windows-hashtable","size":1756,"status":"pass","oracleMs":13,"oracleWallMs":14,"portMs":491}

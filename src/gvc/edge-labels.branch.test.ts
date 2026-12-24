@@ -6,7 +6,7 @@
 // emitAttachment's own set/whitespace guards plus the fontcolor fallback.
 
 import { describe, it, expect } from "vitest";
-import { renderEdgeLabels } from "./edge-labels.js";
+import { labelAligned, renderEdgeLabels } from "./edge-labels.js";
 import { XdotRenderer } from "../render/dot.js";
 import { RenderJob, createObjState, ObjType } from "./job.js";
 import type { RendererPlugin } from "./context.js";
@@ -120,5 +120,21 @@ describe("renderEdgeLabels — non-null obj with id=null uses the '' fallback", 
     const e = makeEdge();
     r.beginGraph(new Graph("G", "directed"), job);
     expect(() => renderEdgeLabels(e, r, job)).not.toThrow();
+  });
+});
+
+describe("labelAligned", () => {
+  const withLabel = (value: string, label?: Partial<TextlabelT>): Edge => {
+    const e = makeEdge();
+    e.attrs.set("labelaligned", value);
+    if (label !== undefined) e.info.label = makeLabel("x", label);
+    return e;
+  };
+
+  it("needs the attribute and a label that is not html", () => {
+    expect(labelAligned(withLabel("true", {}))).toBe(true);
+    expect(labelAligned(withLabel("false", {}))).toBe(false);
+    expect(labelAligned(withLabel("true", { html: true }))).toBe(false);
+    expect(labelAligned(withLabel("true"))).toBe(false);
   });
 });

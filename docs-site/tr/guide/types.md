@@ -93,8 +93,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -113,6 +115,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -291,7 +302,9 @@ Bkz. [Diğer biçimlere işleme](/tr/guide/render-formats).
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -332,11 +345,19 @@ görselleri (`image=`/HTML `<IMG>`) `data:` URI olarak satır içine yerleştiri
 SVG olmayan biçimler üzerinde etkisizdir. Bkz.
 [Görsellerle çalışma](/tr/guide/images).
 
+`yInvert` varsayılan olarak `false` değerindedir; `true` olduğunda `dot`,
+`xdot`, `json` ve `plain` biçimleri, `dot -y` gibi, y'yi çizimin üstünden sayar.
+`svg`, `cmapx` ve `imap` bunu her zaman yapar ve değişmez.
+
+`nop`, `neato -n` gibi, konumları zaten olan bir grafı çizer. Yalnızca `neato`
+motoru okur. `1` düğüm konumlarını, `2` kenar konumlarını da korur, `3` ise bu
+kenarları düğümlerde yeniden kırpar. Konumu olmayan bir düğüm `RENDER_ERROR`
+verir. `nop` ve `nop2` motorları `1` ve `2` ile aynı işi yapar.
+
 ::: warning `yAxis` bir `RenderOptions` alanı değildir
-Koordinat yönelimi yalnızca `getLayout` ile ilgilidir. `render` tarafından
-üretilen ham biçim dizeleri yerel, y ekseni yukarı olan koordinatlar taşır;
-y ekseninin aşağı olmasını istiyor ve `getLayout` üzerinden geçmiyorsanız son
-işlemede çevirin.
+`yAxis`, `getLayout` için bir seçenektir. `yInvert` ayarlamadığınız sürece
+`render`, metin biçimlerinde y'nin yukarı doğru arttığı yerel koordinatları
+yazar.
 :::
 
 ### `DrawOpsOptions`
@@ -407,7 +428,8 @@ bir `stops: { frac: number; color: string }[]` dizisi taşır).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

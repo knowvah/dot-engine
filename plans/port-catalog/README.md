@@ -42,7 +42,8 @@ verified, not assumed.
 Status reflects an agent-assisted survey on **2026-06-18**, with a targeted
 refresh on **2026-07-11** (branch `feature/xdot-conformance`) covering the
 neato/fdp/sfdp overlap dispatch, multispline/CDT, legal.c, taper.c, edge-xlabel
-placement, the ortho fidelity fixes, and the parity dashboards. Verify the live
+placement, the ortho fidelity fixes, and the parity dashboards, and one on
+**2026-12-24** covering neatogen, sfdpgen, fdpgen and topfish. Verify the live
 symbol before acting on any row.
 
 ---
@@ -148,20 +149,19 @@ attempts broke. The remaining `[ ]` / `[~]` work, by area:
 ### neato / sgd (still the largest gap cluster — non-default models & modes)
 6. overlap modes: **prism DONE** (`overlap-prism.ts` + `fdp-adjust.ts`, Delaunay
    via `delaunay.ts`), **scale family DONE** (`scalexy`/`compress`/`nscale` →
-   `sc-adjust.ts`). **voronoi** is now **loud** (`UNSUPPORTED_FEATURE`, see
-   [Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference)); **oscale** (`adjust-info.ts` `sAdjust`),
+   `sc-adjust.ts`). **voronoi** is **DONE**
+   (`voronoi-adjust.ts`); **oscale** (`adjust-info.ts` `sAdjust`),
    **ortho\*/portho\*** (`constraint-adjust.ts` `cAdjust`) and **vpsc**
    (`vpsc-adjust.ts`) are **DONE** for neato/twopi/circo/sfdp via one
-   `removeOverlapWith` dispatch (v2-silent-gaps); still open: **scan**.
+   `removeOverlapWith` dispatch (v2-silent-gaps).
 7. distance models: **mds** is ported (native Δ0, uniform and varied `len`);
-   **circuit** and **subset** are **loud** ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference)); **closest-pair**
-   still open.
+   **circuit** (`circuit.ts`), **subset** (`stress-models.ts`) and
+   **closest-pair** (`closest.ts`) are **DONE**.
 8. init: **start=regular** — **DONE** (`start.ts:initRegular`); `start=randomN`
-   now seeds N as C does; **start=self** (`smart_init`, sparse-subspace PCA) is
-   **loud** for `mode=major`/`ipsep` and warns-and-ignores under KK/sgd, as C.
-9. **`mode=hier`** (digcola) is **loud**; **`mode=ipsep`** is **loud** only when
-   C builds constraints (`diredgeconstraints`, `overlap=ipsep`, top-level
-   cluster) and otherwise runs majorization as C does. The `mode` attribute is
+   now seeds N as C does; **start=self** (`smart-ini-x.ts`) is
+   **DONE** for `mode=major`; the other modes ignore it, as C does.
+9. **`mode=hier`** (digcola) and **`mode=ipsep`** are **DONE**
+   (`constrained-majorization.ts`, `stress-cola.ts`). The `mode` attribute is
    now read (`neatoMode` in `start.ts`): **`mode=KK`** (`kk.ts`, `kk-paths.ts`,
    `kk-solve.ts`) and **`mode=sgd`** (native-exact; `start`, `len`) are
    **DONE**; an unknown value warns and runs `major`, as C.
@@ -169,14 +169,15 @@ attempts broke. The remaining `[ ]` / `[~]` work, by area:
     `multispline-router.ts`, GTS-faithful CDT via `cdt-surface.ts`, 2026-07-10);
     edge `xlabel` placement (NEA-5) — **DONE**, live corpus-wide
     (`src/common/xlabels-place.ts` + `src/label/xlabels.ts`).
-11. supporting solvers the still-open models need: LU, matrix-inverse, QP, embed/PCA
+11. supporting solvers (LU, matrix-inverse, QP, embed/PCA) — **DONE**
 
 ### sfdp / sparse / topfish
 12. `post_process` smoothers — the PRISM `OverlapSmoother` path is **wired**
-    (`spring-driver.ts` → `removeOverlapPrism`); Triangle / StressMajorization
-    smoothers still open.
-13. `edge_labeling_scheme > 0`; topfish multilevel coord rescale; sparse
-    modularity clustering (`clustering.c`/`mq.c`)
+    (`spring-driver.ts` → `removeOverlapPrism`), and every `smoothing=` scheme is
+    **DONE** (`post-process.ts`).
+13. `label_scheme=1` and `3` with an iterating prism, on which native crashes
+    (**loud**; the rest is **DONE**, `edge-label-nodes.ts`); sparse modularity
+    clustering (`clustering.c`/`mq.c`)
 
 ### common rendering
 14. `taper.c` tapered edges (`style=tapered`) — **DONE** (`src/common/taper.ts`
@@ -369,38 +370,37 @@ Everything below is the full per-module catalog backing this list.
   - [x] edge `xlabel` post-routing placement (NEA-5) → `src/common/xlabels-place.ts`
     (`addXLabels`, `nodesInSeq × outEdges` order) + `src/label/xlabels.ts`, live
     corpus-wide via `postproc.ts`
-- [~] adjust.c / overlap.c → `overlap.ts`, `sep-factor.ts`, `fdp-adjust.ts`,
+- [x] adjust.c / overlap.c → `overlap.ts`, `sep-factor.ts`, `fdp-adjust.ts`,
   `sc-adjust.ts` — **modes none/vpsc DONE; PRISM DONE** (`overlap-prism.ts`);
   **scale family DONE** (`scalexy`/`compress`/`nscale` → `sc-adjust.ts`). The
-  overlap-removal *ipsep-cola* mode and scan remain unported; `voronoi` is
-  loud ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference)). **oscale** (`adjust-info.ts`),
+  **voronoi** (`voronoi-adjust.ts`),
+  **oscale** (`adjust-info.ts`),
   **ortho\*/portho\*** (`constraint-adjust.ts`) and **vpsc** (`vpsc-adjust.ts`) are
   **DONE**; the overlap test is poly.c (`poly.ts`). `normalize`/`simpleScale`
   run first, as C does (`simple-scale.ts`, `fdp/normalize.ts`). (Do not confuse with
   `mode=ipsep` layout, below.)
 
 **Real gaps (reachable; previously mislabeled "unused"):**
-- [~] **overlap modes** — prism + scale family (scalexy/nscale/compress) DONE
-  (see adjust.c row). Still open: **voronoi** (now loud, [Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference)),
-  **scan** (need the Fortune stack). oscale, ortho\*/portho\* and vpsc are
+- [x] **overlap modes** — prism + scale family (scalexy/nscale/compress) DONE
+  (see adjust.c row). voronoi, oscale, ortho\*/portho\* and vpsc are
   DONE (see adjust.c row).
-- [~] **Voronoi/Delaunay stack**: delaunay.c → `delaunay.ts` and legal.c
+- [x] **Voronoi/Delaunay stack**: delaunay.c → `delaunay.ts` and legal.c
   (`Plegal_arrangement`) → `legal.ts` **DONE** (2026-07-10, back PRISM's
-  triangulation). Still open for `overlap=voronoi`: voronoi.c, hedges.c, heap.c,
-  geometry.c, edges.c, site.c, call_tri.c.
-- [ ] **constraint layout**: constrained_majorization.c,
+  triangulation); voronoi.c, hedges.c, heap.c, geometry.c, edges.c, site.c →
+  `voronoi.ts`, `voronoi-hedges.ts`, `voronoi-heap.ts`; call_tri.c → `call-tri.ts`
+- [x] **constraint layout**: constrained_majorization.c,
   quad_prog_vpsc.c, compute_hierarchy.c — back **`mode=hier`** and constrained
-  **`mode=ipsep`**, both now **loud** ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference))
-- [~] **distance models**: embed_graph.c (`model=mds`) **[x] ported**;
-  circuit.c (`model=circuit`) and the subset model **[ ] unported, loud**
-  ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference)); closest.c (closest-pair) [ ] open
-- [~] **init**: `start=regular` **[x] ported** (`start.ts`); smart_ini_x.c +
-  pca.c (`start=self`) **[ ] unported, loud** ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference))
+  **`mode=ipsep`** → `constrained-majorization.ts`, `quad-prog-vpsc.ts`,
+  `compute-hierarchy.ts`
+- [x] **distance models**: embed_graph.c (`model=mds`), circuit.c
+  (`model=circuit`), the subset model and closest.c (closest-pair)
+- [x] **init**: `start=regular` (`start.ts`); smart_ini_x.c + pca.c
+  (`start=self`) → `smart-ini-x.ts`, `pca.ts`; `init_nop` (`neato -n`, the `nop`
+  engines) → `nop.ts`
 - [x] **edge routing**: multispline.c — multi-obstacle spline routing →
   `multispline.ts` + `multispline-router.ts`, GTS-faithful CDT via
   `cdt-surface.ts` (2026-07-10)
-- [~] **solver deps** the still-open models need: lu.c, matinv.c,
-  opt_arrangement.c [ ] open; **solve.c** [x] (`kk-solve.ts`), **poly.c** [x]
+- [x] **solver deps**: lu.c, matinv.c, opt_arrangement.c [x]; **solve.c** [x] (`kk-solve.ts`), **poly.c** [x]
   (`poly.ts`), constraint.c (`cAdjust`) [x] (`constraint-adjust.ts`)
 - [x] **Kamada-Kawai** (`mode=KK`): kkNeato + stuff.c KK path →
   `kk.ts`, `kk-paths.ts`, `kk-solve.ts` (v2-silent-gaps)
@@ -415,13 +415,15 @@ Everything below is the full per-module catalog backing this list.
   (`spring-driver.ts` routes overlap through `overlap-prism.ts:removeOverlapPrism`,
   with `resolveControl` in `index.ts` selecting in-layout vs post-layout
   `adjustNodesScale`); `beautify` is ported (native-exact); the
-  Triangle/StressMajorization smoothers (`smoothing=`) are unported and loud
-  ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference))
+  smoothers (`smoothing=`) are in `post-process.ts` and `stress-smoother.ts`
 - [x] sparse_solve.c → `src/layout/sfdp/sparse-solve.ts` (`diag_precon_new`,
   `conjugate_gradient`, `SparseMatrix_solve`)
-- [ ] sfdpinit `edge_labeling_scheme > 0` — the `|edgelabel|` branch is unported
-  and **loud** when C would take it ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference)); `quadtree=none`/`fast`
-  (`spring_electrical_embedding_slow`/`_fast`) and `rotation` likewise; stress_model.c
+- [x] `quadtree=none`/`fast` (`spring_electrical_embedding_slow`/`_fast`) and
+  `rotation` → `spring-electrical-batch.ts`, `quadtree-force.ts`
+- [~] sfdpinit `edge_labeling_scheme > 0` → `edge-label-nodes.ts`; schemes 1 and 3
+  with an iterating prism crash native and are **loud**
+  ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference))
+- [ ] stress_model.c
 - **`lib/sparse/`**: [x] SparseMatrix.c, QuadTree.c (Barnes-Hut), general.c → `src/layout/sfdp/{sparse-matrix*,quadtree}.ts`
   - [x] brewer color tables — ported in `src/common/colorData.ts`
   - [ ] clustering.c (modularity_clustering), mq.c — used by clustering/coloring & mingle
@@ -430,14 +432,13 @@ Everything below is the full per-module catalog backing this list.
     and no DOT→SVG path reaches it.
   - `N/A (scope)` DotIO.c — matrix dot-I/O, reached only from gvmap/sparse
     tooling (confirmed by caller scan, not assumed).
-- **`lib/topfish/`**: [ ] hierarchy.c, rescale_layout.c — multilevel coordinate
-  rescaling; verify whether neato multilevel / `mode=hier` reaches it
+- **`lib/topfish/`**: [x] hierarchy.c, rescale_layout.c → `src/topfish/`, the
+  `/topfish` entry point (ADR-0009)
 
 ### `lib/fdpgen/` — **fdp** → `src/layout/fdp/`
 - [x] layout.c, tlayout.c, xlayout.c, grid.c, fdpinit.c, comp.c
-- [ ] clusteredges.c (`compoundEdges`) — cluster-avoiding edge routing in fdp.
-  Its trigger is `splines=compound` (`fdpSplines` dispatch, ported); that value
-  is **loud** ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference)). With cluster-endpoint edges under other spline
+- [x] clusteredges.c (`compoundEdges`) — cluster-avoiding edge routing for
+  `splines=compound` → `clusteredges.ts`. With cluster-endpoint edges under other spline
   types the port now prints C's warning and draws line segments.
 - [x] `inputscale` (neato user positions, fdp `pos` and cluster `coords`)
 - `N/A (debug)` dbg.c
@@ -727,6 +728,7 @@ Actions, in dependence order:
      the slow and fast embeddings are unported (v2-fidelity T5).
    - `smoothing` — already threw before this work (post_process_smoothing
      unported). Native moves 11.01pt at `smoothing=rng`.
+     **Ported 2026-12-24**, all six schemes.
    - Vacuous on both sides, so unmeasurable rather than wrong: sfdp `levels`;
      fdp `normalize`. sfdp `label_scheme` is vacuous except on graphs with
      user `|edgelabel|` nodes, where it is now loud (v2-fidelity T5). fdp `T0` moves both sides but the engine

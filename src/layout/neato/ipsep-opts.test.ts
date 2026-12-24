@@ -8,7 +8,8 @@ import { describe, expect, it } from 'vitest';
 import { parse } from '../../parser/index.js';
 import type { Graph } from '../../model/graph.js';
 import type { Node } from '../../model/node.js';
-import { AM_IPSEP, AM_NONE, AM_VPSC, getAdjustMode, type AdjustData } from './fdp-adjust.js';
+import { AM_IPSEP, AM_NONE, AM_VPSC, type AdjustData } from './adjust-modes.js';
+import { getAdjustMode } from './fdp-adjust.js';
 import { clusterMap, ipsepOptions } from './ipsep-opts.js';
 
 const NONE: AdjustData = { mode: AM_NONE, print: 'none', value: 0 };

@@ -91,8 +91,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -111,6 +113,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -285,7 +296,9 @@ Uzavřené sjednocení formátů, které přijímá `render(g, format, opts?)`. 
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -325,11 +338,18 @@ má výchozí hodnotu `false`; je-li `true`, emitor SVG vkládá externí obráz
 surovému průchodu `src`. Na formáty jiné než SVG nemá žádný účinek. Viz
 [Práce s obrázky](/cs/guide/images).
 
+`yInvert` má výchozí hodnotu `false`; je-li `true`, formáty `dot`, `xdot`,
+`json` a `plain` počítají y od horního okraje kresby, stejně jako `dot -y`.
+`svg`, `cmapx` a `imap` to dělají vždy a nemění se.
+
+`nop` vykreslí graf, který už má pozice, stejně jako `neato -n`. Čte ji jen
+modul `neato`. `1` zachová pozice uzlů, `2` také pozice hran a `3` tyto hrany
+znovu ořízne u uzlů. Uzel bez pozice způsobí `RENDER_ERROR`. Moduly `nop` a
+`nop2` dělají totéž co `1` a `2`.
+
 ::: warning `yAxis` není polem `RenderOptions`
-Orientace souřadnic je záležitostí pouze `getLayout`. Surové řetězce formátů,
-které `render` vytváří, nesou nativní souřadnice s osou y nahoru; pokud
-potřebujete osu y dolů a nejdete přes `getLayout`, převraťte je při
-následném zpracování.
+`yAxis` patří ke `getLayout`. `render` zapisuje v textových formátech nativní
+souřadnice s osou y nahoru, pokud nenastavíte `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -400,7 +420,8 @@ Vyřešená barva výplně/tahu xdot: plná barva nebo lineární/radiální př
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

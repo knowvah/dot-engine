@@ -91,8 +91,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -111,6 +113,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -287,7 +298,9 @@ Pozrite [Vykreslenie do iných formátov](/sk/guide/render-formats).
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -327,11 +340,18 @@ zaregistrovaného cez `setImageResolver` — netrafenie resolvera alebo chýbaj�
 registrácia sa vráti k surovému prepusteniu `src`. Na formáty iné než SVG nemá
 žiadny účinok. Pozrite [Práca s obrázkami](/sk/guide/images).
 
+`yInvert` má predvolenú hodnotu `false`; ak je `true`, formáty `dot`, `xdot`,
+`json` a `plain` počítajú y od horného okraja kresby, rovnako ako `dot -y`.
+`svg`, `cmapx` a `imap` to robia vždy a nemenia sa.
+
+`nop` vykreslí graf, ktorý už má pozície, rovnako ako `neato -n`. Číta ju iba
+modul `neato`. `1` zachová pozície uzlov, `2` aj pozície hrán a `3` tieto hrany
+znova oreže pri uzloch. Uzol bez pozície spôsobí `RENDER_ERROR`. Moduly `nop` a
+`nop2` robia to isté ako `1` a `2`.
+
 ::: warning `yAxis` nie je pole `RenderOptions`
-Orientácia súradníc je záležitosť iba pre `getLayout`. Surové reťazce
-formátov, ktoré vytvára `render`, nesú natívne súradnice s osou y nahor;
-ak potrebujete os y nadol a nejdete cez `getLayout`, preklopte ju pri
-následnom spracovaní.
+`yAxis` patrí k `getLayout`. `render` zapisuje v textových formátoch natívne
+súradnice s osou y nahor, pokiaľ nenastavíte `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -402,7 +422,8 @@ plus pole `stops: { frac: number; color: string }[]`).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

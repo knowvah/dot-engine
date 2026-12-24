@@ -443,6 +443,20 @@ class SplineClipHelper {
   }
 }
 
+/** The arrows at the tail and the head of `e`. @see lib/common/arrows.c:arrow_flags */
+export function edgeArrowFlags(e: Edge): [sflag: number, eflag: number] {
+  return SplineClipHelper.arrowFlags(e);
+}
+
+/**
+ * Makes the arrows of a spline that was not clipped, but came with its tips.
+ * @see lib/common/emit.c:emit_edge_graphics (arrow_gen)
+ */
+export function stashBezierArrows(e: Edge, bz: Bezier): void {
+  if (bz.sflag) SplineClipHelper.stashArrow(e, bz, bz.sp, bz.list[0]!, true);
+  if (bz.eflag) SplineClipHelper.stashArrow(e, bz, bz.ep, bz.list[bz.size - 1]!, false);
+}
+
 // ---------------------------------------------------------------------------
 // newSpline
 // ---------------------------------------------------------------------------

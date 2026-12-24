@@ -35,7 +35,7 @@ git format-patch -o test/corpus/oracle-patches --start-number N <tag>..
 Run `format-patch` from the fork checkout, with an absolute `-o` path. Add the
 manifest entry (`patch`, `slug`, `forkBranch: "carried/<slug>"`, `upstreamMr`,
 `upstreamIssue`, `status`, `dotEngineIssue`), then rebuild with
-`sh test/corpus/build-carried-oracle.sh`.
+`bash test/corpus/build-carried-oracle.sh`.
 
 ## Filed MR recipe
 
@@ -46,7 +46,9 @@ merged fix, no fork branch is created or moved: in a detached worktree at
 with `-C <commit>`, and run `format-patch` once over the whole series so the
 patches number on from the last one. An MR of several commits gives several
 patches with the same `upstreamMr`. If the MR changes before it merges, export
-it again. No current case: !5195, !5211 and !5212 (#374) merged unchanged.
+it again. Current case: !5263 (prism overlaps, graphviz#2919), patches 0025 and
+0026. Its two test commits are left out. The numbers 0020 to 0024 are taken by
+patches on another branch.
 
 ## Merged upstream fix recipe
 

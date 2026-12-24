@@ -28,7 +28,7 @@ import { lateDouble } from '../../common/nodeinit.js';
 import { mapbool, isACluster } from '../dot/rank.js';
 import { nodesInSeq } from '../dot/decomp.js';
 import { aggetGraph } from '../fdp/fdp-model.js';
-import { AM_IPSEP, AM_VPSC, type AdjustData } from './fdp-adjust.js';
+import { AM_IPSEP, AM_VPSC, type AdjustData } from './adjust-modes.js';
 import { DFLT_MARGIN, sepFactor } from './sep-factor.js';
 import type { ClusterData, IpsepOptions } from './quad-prog-vpsc.js';
 

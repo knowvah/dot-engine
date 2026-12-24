@@ -93,8 +93,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -113,6 +115,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -290,7 +301,9 @@ Sluten union av format som `render(g, format, opts?)` accepterar. Se
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -330,10 +343,18 @@ som registrerats via `setImageResolver` — en miss i resolvern eller utebliven
 registrering faller tillbaka på rå vidareförmedling av `src`. Har ingen effekt
 på format som inte är SVG. Se [Arbeta med bilder](/sv/guide/images).
 
+`yInvert` är `false` som standard; när det är `true` räknar formaten `dot`,
+`xdot`, `json` och `plain` y från ritningens överkant, som `dot -y` gör. `svg`,
+`cmapx` och `imap` gör det alltid och ändras inte.
+
+`nop` ritar en graf som redan har positioner, som `neato -n` gör. Bara motorn
+`neato` läser det. `1` behåller nodernas positioner, `2` även kanternas, och `3`
+klipper de kanterna vid noderna på nytt. En nod utan position ger
+`RENDER_ERROR`. Motorerna `nop` och `nop2` gör samma sak som `1` och `2`.
+
 ::: warning `yAxis` är inte ett fält i `RenderOptions`
-Koordinatorientering rör bara `getLayout`. De råa formatsträngarna som
-`render` producerar har Graphviz egna koordinater med y uppåt; vänd i
-efterbearbetning om du behöver y nedåt och inte går via `getLayout`.
+`yAxis` hör till `getLayout`. `render` skriver ursprungliga koordinater med y
+uppåt i sina textformat, om du inte anger `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -404,7 +425,8 @@ plus en array `stops: { frac: number; color: string }[]`).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

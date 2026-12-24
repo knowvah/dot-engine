@@ -11,6 +11,7 @@ import type { Graph } from '../../model/graph.js';
 import { agNameOf } from '../../model/cgraph-ops.js';
 import type { Edge } from '../../model/edge.js';
 import { agwarningf } from '../../common/agerr.js';
+import { getNop } from '../../common/nop.js';
 import { buildOutEdgeIndex } from '../../model/node.js';
 
 /** `dfltlen` passed by scan_graph_mode. @see lib/neatogen/stuff.c:scan_graph_mode */
@@ -44,7 +45,7 @@ export function lenattr(ep: Edge, g: Graph): number {
   const s = ep.attrs.get('len');
   if (s === undefined || s === '') return DEFAULT_EDGE_LEN;
   const len = scanDouble(s);
-  if (len === null || len < 0 || len === 0) {
+  if (len === null || len < 0 || (len === 0 && getNop() === 0)) {
     agwarningf(`bad edge len "${s}" in ${agNameOf(g)} - setting to ${DEFAULT_EDGE_LEN.toFixed(2)}`);
     return DEFAULT_EDGE_LEN;
   }

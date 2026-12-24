@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -76,7 +76,7 @@ einer bei Ihnen ankommen, identifiziert ihn
 | `type` | `render` bei `RENDER_ERROR`; `semantic` bei `UNKNOWN_LAYOUT` und `UNSUPPORTED_FEATURE` |
 | Codes | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Felder | `cause`, wenn der Fehler einen anderen Fehler umhüllt. Kein `location` |
-| Maßnahme des Aufrufers | `RENDER_ERROR`: den Graphen ändern. `UNKNOWN_LAYOUT`: das Attribut `layout=` korrigieren. `UNSUPPORTED_FEATURE`: das Feature vermeiden (zum Beispiel sfdp mit `rotation=45`; siehe die [Tabelle](#unsupported-feature-referenz)) |
+| Maßnahme des Aufrufers | `RENDER_ERROR`: den Graphen ändern. `UNKNOWN_LAYOUT`: das Attribut `layout=` korrigieren. `UNSUPPORTED_FEATURE`: das Feature vermeiden (zum Beispiel sfdp mit `label_scheme=1`; siehe die [Tabelle](#unsupported-feature-referenz)) |
 
 ### `InternalError`
 
@@ -105,7 +105,7 @@ Nichts, was die DOT-Autorin bzw. der DOT-Autor ändern kann, vermeidet einen
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Fehlerhaftes HTML-artiges Label | Unbekanntes Element, fehlerhaftes Attribut | Keine: das Label wird leer gerendert | Keine (intern abgefangen) |
 | `RENDER_ERROR` | `RenderError` | `render` | Ein fataler Layout- oder Renderfehler, den auch Graphviz melden würde | Fehlerhafte Eingabe für eine Layout-Stufe | Den Graphen ändern | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Das Attribut `layout=` des Graphen nennt keine registrierte Engine | `layout="foo"` | Das Attribut korrigieren | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Der Graph verlangt ein Graphviz-Feature, das dot-engine nicht portiert hat | sfdp mit `rotation=45` | Das Feature vermeiden | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Der Graph verlangt ein Graphviz-Feature, das dot-engine nicht portiert hat | sfdp mit `label_scheme=1` | Das Feature vermeiden | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Fehler in dot-engine | Fehlgeschlagene Assertion, fremder Throw | Einen Fehler melden | `renderSvg`, `render`, `getDrawOps`, Builder-Methoden, `GvcContext.layout` (nicht umhüllt) |
 
 ### `UsageErrorCode`
@@ -134,28 +134,10 @@ Wert.
 
 | Engine | Attribut und Wert | Löst aus, wenn | Benötigtes Graphviz-Feature |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` ist `major` (der Standardwert). Unter `mode=ipsep` wird es stillschweigend akzeptiert und das Layout verwendet wie Graphviz den zufälligen Start | Intelligente Initialisierung (`smart_ini`). Unter `mode=KK` oder `mode=sgd` protokolliert es wie Graphviz einmal pro Rendervorgang `Warning: start=0 not supported with mode=self - ignored` |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (Groß-/Kleinschreibung egal) | Der Graph (bei twopi eine Komponente; bei sfdp der ganze Graph oder eine Komponente) hat 2+ Knoten, und Graphvizs eigene Überlappungszählung (`countOverlap`, die Knotenpolygone prüft) liegt über 0. Knoten, die sich nur durch ihre Begrenzungsbox berühren, lösen es nicht aus. circo erreicht es nur bei einem Graphen mit einer einzigen Komponente (bei mehreren Komponenten ignoriert Graphviz `overlap` ebenfalls). sfdp erreicht es nur, wenn `overlap` kein Prism-Modus ist | Voronoi-Überlappungsentfernung (`vAdjust`) |
-| fdp | `overlap=` eines von `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Der Modus wird nach den `N:`-Kräfteiterationsversuchen erreicht, also wenn diese Versuche nicht jede Überlappung beseitigen (oder `N` 0 ist oder fehlt). Das Präfix `N:` ist erlaubt, zum Beispiel `3:voronoi` | Der passende Adjust-Algorithmus von `removeOverlapWith` |
-| fdp | `splines=compound` | Immer, mit oder ohne Cluster | Clustervermeidende Kantenführung (`compoundEdges`) |
-| sfdp | `smoothing=` alles außer `none` oder `0` | Immer | `post_process_smoothing` |
-| sfdp | `rotation=` jede Zahl ungleich null | Immer | `rotate()` vor der Überlappungsentfernung |
-| sfdp | `label_scheme=1` bis `4` | Ein Knoten namens `|edgelabel|...` existiert, `overlap` löst zum Modus `prism` auf, und entweder ist das Schema 3 oder 4, oder das Schema ist 1 oder 2 und die Prism-Versuche liegen über 0 (`overlap=prism` mit einer Zahl, nicht das Standard-`prism0`). Werte über 4 zählen als 0. Gewöhnliche Kantenbeschriftungen lösen es nie aus | Behandlung von Kantenbeschriftungsknoten (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (auch `0`, `false`) | Jeder Graph mit mindestens einem Knoten. Die Meldung nennt das aufgelöste Schema | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (auch `2`) | Jeder Graph mit mindestens einem Knoten. Die Meldung nennt das aufgelöste Schema | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` oder `3` | Ein Knoten namens `|edgelabel|...` existiert, und `overlap` ist `prism` oder `false`, nicht das Standard-`prism0`. Natives Graphviz stürzt bei einem solchen Graphen ab | Behandlung von Kantenbeschriftungsknoten (`edge_labeling_scheme`) |
 | alle Engines | Eine Knotenform, die von einem nicht portierten Sonderfall von `round_corners` gezeichnet wird | Der Knoten verwendet diese Form. Meldung: `special shape N not yet ported` | Der Zeichenzweig `round_corners` der Form. Das ist ein interner Wächter gegen eine Formnummer ohne Zeichenfall; von keiner benannten Form ist bekannt, dass sie ihn erreicht |
 
-Die meisten Meldungen haben die Form `<attribute>=<value>: <what> is not supported yet`.
-Ausnahmen sind `smoothing` und `rotation` (die die fehlende Routine nennen), die
-fdp-Zeilen und die Zeile zur Form, die die oben genannten Formulierungen
-verwenden. Verzweigen Sie über `err.code === 'UNSUPPORTED_FEATURE'`, nicht über
-den Text.
-
-Werte, die den Standard auswählen (zum Beispiel `quadtree=normal`, `true`,
-`yes`, `1`), und die von Graphviz akzeptierten Werte, die portiert sind (zum
-Beispiel `start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, die Familie `scale` und, bei neato, twopi, circo und sfdp,
-`overlap=oscale`, `vpsc` und die Modi `ortho*` / `portho*`), rendern normal.
+Verzweigen Sie über `err.code === 'UNSUPPORTED_FEATURE'`, nicht über den Text.
 
 ## Referenz pro Funktion
 

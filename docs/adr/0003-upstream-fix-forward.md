@@ -19,7 +19,7 @@ reproduce a use-after-free that shows on macOS only because libmalloc zeroes
 freed blocks.
 
 Exception, ruled by the maintainer 2026-12-12 on #375: the two speed changes to
-`lib/dotgen/mincross.c:reorder` (graphviz!5213 and sseely/graphviz!3) count as
+`lib/dotgen/mincross.c:reorder` (graphviz!5213 and knowvah/graphviz!3) count as
 implemented upstream, without a carried patch or, for the second, a filed MR.
 They change no layout. The exception covers these two changes only; see
 `plans/issue-375-mincross-reorder-speed/`.
@@ -77,7 +77,7 @@ every MR.
 
    In the graceful-failure mission only `mirror` sites and the pilot patch
    change `src/`.
-4. **Fork actions** (D7). Issues go on gitlab.com/sseely/graphviz. Fix work
+4. **Fork actions** (D7). Issues go on gitlab.com/knowvah/graphviz. Fix work
    goes on pushed `fix/<slug>` branches: an xfail test commit, then a fix
    commit with a CHANGELOG entry. **Agents never open an MR.** Each issue
    meets the elk-engine fork-issue standard:
@@ -118,7 +118,7 @@ end note
 | State | Where it lives | Port behaviour |
 | --- | --- | --- |
 | Draft | `fix/<slug>` branch in a fork worktree | C behaviour |
-| `proposed` | Fork issue on gitlab.com/sseely/graphviz; `fix/<slug>` pushed | C behaviour |
+| `proposed` | Fork issue on gitlab.com/knowvah/graphviz; `fix/<slug>` pushed | C behaviour |
 | Carried | `NNNN-<slug>.patch` in `test/corpus/oracle-patches/`, exported from `carried/<slug>` at 16.1.1; upstream MR filed | Follows the fix |
 | Dropped | Patch deleted at the pin move that includes the merge | Follows upstream |
 

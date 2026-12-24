@@ -246,7 +246,7 @@ const PAINT_UNSAFE = /["&<>]/;
  * divergence by maintainer ruling (#319, 2026-12-11; docs/known-divergences.md
  * A15): C writes the raw bytes, so a colour list such as
  * `fillcolor="red:\" onclick=\"x"` adds an attribute. Upstream:
- * https://gitlab.com/sseely/graphviz/-/work_items/20.
+ * https://gitlab.com/knowvah/graphviz/-/work_items/20.
  * @see plugin/core/gvrender_core_svg.c:svg_print_paint, svg_textspan
  */
 function escapePaint(s: string): string {

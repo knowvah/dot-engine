@@ -22,34 +22,14 @@ function caught(fn: () => unknown): unknown {
 }
 
 describe('C-port throw sites (group B): end to end via renderSvg', () => {
-  it('sfdp rotation=45 -> UNSUPPORTED_FEATURE', () => {
+  it('sfdp label_scheme=1 -> UNSUPPORTED_FEATURE', () => {
     const e = caught(() =>
-      renderSvg('graph G { rotation=45; a -- b; b -- c; c -- a }', 'sfdp'),
+      renderSvg('graph G { label_scheme=1; overlap=prism; a -- "|edgelabel|1" -- b }', 'sfdp'),
     );
     expect(e).toBeInstanceOf(RenderError);
     expect((e as RenderError).code).toBe('UNSUPPORTED_FEATURE');
     expect((e as RenderError).type).toBe('semantic');
-    expect((e as RenderError).message).toContain('sfdp rotation="45"');
-  });
-
-  it('sfdp smoothing=spring -> UNSUPPORTED_FEATURE', () => {
-    const e = caught(() =>
-      renderSvg('graph G { smoothing=spring; a -- b; b -- c }', 'sfdp'),
-    );
-    expect(e).toBeInstanceOf(RenderError);
-    expect((e as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-    expect((e as RenderError).message).toContain('sfdp smoothing="spring"');
-  });
-
-  it('fdp overlap=voronoi -> UNSUPPORTED_FEATURE', () => {
-    const e = caught(() =>
-      renderSvg('graph G { overlap=voronoi; a -- b; b -- c }', 'fdp'),
-    );
-    expect(e).toBeInstanceOf(RenderError);
-    expect((e as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-    expect((e as RenderError).message).toContain(
-      'removeOverlapAs mode "voronoi"',
-    );
+    expect((e as RenderError).message).toContain('label_scheme=1');
   });
 });
 

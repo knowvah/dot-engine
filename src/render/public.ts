@@ -13,9 +13,11 @@
 import type { Graph } from '../model/graph.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { render as deviceRender } from '../gvc/device.js';
-import { invalidArgType, rethrowAtBoundary } from '../errors.js';
+import { invalidArgType, invalidArgValue, rethrowAtBoundary } from '../errors.js';
 import { resetRenderState } from '../common/render-state.js';
-import type { EngineName } from '../gvc/context.js';
+import type { EngineName, GvcContext } from '../gvc/context.js';
+import { withRequestedNop, type NopLevel } from '../common/nop.js';
+import { withYInvert } from '../common/y-invert.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -41,12 +43,16 @@ export type OutputFormat =
 export interface RenderOptions {
   /**
    * Layout engine to use. Defaults to `'dot'`.
-   *
-   * yAxis is intentionally absent: coordinate orientation is a `getLayout`
-   * concern (ADR-5). The raw format strings produced here carry native
-   * y-up coordinates; callers that need y-down must flip in post-processing.
    */
   engine?: EngineName;
+
+  /**
+   * Count y from the top in `dot`, `xdot`, `json` and `plain` output, as
+   * `dot -y` does. Defaults to `false`: there y goes up. `svg`, `cmapx` and
+   * `imap` always count from the top and do not change. A `getLayout` result
+   * has its own `yAxis` option (ADR-5).
+   */
+  yInvert?: boolean;
 
   /**
    * Inline external images as `data:` URIs (AD-1, additive). Defaults to
@@ -58,11 +64,26 @@ export interface RenderOptions {
    * back to the raw src passthrough. Has no effect on non-SVG formats.
    */
   inlineImages?: boolean;
+
+  /**
+   * Draw a graph that already has positions, such as the output of
+   * `render(g, 'dot')`, as `neato -n` does. Only the `neato` engine reads it.
+   *
+   * - `1`: keep the node positions; remove overlaps if the graph asks for it, and
+   *   route all edges. The engine `nop` (or `nop1`) is the same.
+   * - `2`: keep the edges that have a position as well. The engine `nop2` is the same.
+   * - `3`: as `2`, but clip those edges at the nodes again.
+   *
+   * A node without a position is a `RENDER_ERROR`.
+   */
+  nop?: 1 | 2 | 3;
 }
 
 // ---------------------------------------------------------------------------
 // Argument validation (shared with the async entry points)
 // ---------------------------------------------------------------------------
+
+const NOP_LEVELS: readonly NopLevel[] = [1, 2, 3];
 
 /**
  * Reject a bad `g` / `format` / `opts` before any work starts.
@@ -78,6 +99,21 @@ export function checkRenderArgs(g: unknown, format: unknown, opts: unknown): voi
   if (opts !== undefined && (typeof opts !== 'object' || opts === null)) {
     throw invalidArgType('opts', 'object or undefined', opts);
   }
+  const nop: unknown = (opts as { nop?: unknown } | undefined)?.nop;
+  if (nop !== undefined && !NOP_LEVELS.includes(nop as NopLevel)) {
+    throw invalidArgValue('opts.nop', nop, NOP_LEVELS.map(String));
+  }
+}
+
+/**
+ * Writes a laid-out graph in the requested format.
+ * @internal shared with src/async/render-async.ts; not part of the public API.
+ */
+export function writeOutput(
+  ctx: GvcContext, g: Graph, format: OutputFormat, opts: RenderOptions | undefined,
+): string {
+  const write = (): string => deviceRender(ctx, g, format, opts?.inlineImages ?? false);
+  return opts?.yInvert ? withYInvert(g.info.bb, write) : write();
 }
 
 // ---------------------------------------------------------------------------
@@ -106,7 +142,7 @@ export function checkRenderArgs(g: unknown, format: unknown, opts: unknown): voi
  * @throws TypeError `ERR_INVALID_ARG_TYPE` if `g` is not an object, `format`
  *   is not a string, or `opts` is neither undefined nor an object
  * @throws TypeError `ERR_INVALID_ARG_VALUE` if the engine or format is not
- *   registered
+ *   registered, or `opts.nop` is not 1, 2 or 3
  * @throws RenderError `RENDER_ERROR`, `UNKNOWN_LAYOUT` or `UNSUPPORTED_FEATURE`
  *   on layout or render failure
  * @throws InternalError `INTERNAL_ERROR` on a dot-engine bug
@@ -121,11 +157,10 @@ export function render(
   checkRenderArgs(g, format, opts);
   resetRenderState(); // AD-4: one render = one native process
   const engine: EngineName = opts?.engine ?? 'dot';
-  const inlineImages = opts?.inlineImages ?? false;
   const ctx = createDefaultContext();
   try {
-    ctx.layout(g, engine);
-    const result = deviceRender(ctx, g, format, inlineImages);
+    withRequestedNop(opts?.nop, () => ctx.layout(g, engine));
+    const result = writeOutput(ctx, g, format, opts);
     ctx.freeLayout(g, engine);
     return result;
   } catch (err: unknown) {

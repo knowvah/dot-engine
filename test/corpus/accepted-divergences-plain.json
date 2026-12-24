@@ -75,6 +75,11 @@
       "id": "2108",
       "engine": "circo",
       "reason": "A1 micro-drift amplified by plain's print quantum (RCA 2026-07-28): raw ND_coord dumps over all 27547 nodes show max |delta| 5.8e-11pt (~6 ULP accumulation; e.g. y 7795.799999999998 vs 7795.800000000007) - circo json is CONFORMANT on the identical layout. The 118 plain diffs are the subset of coordinates landing on a %.5g 5th-significant-digit rounding boundary: y/72 = 108.27499999999998 vs 108.27500000000009 straddles the 108.275 tie, printing 108.27 vs 108.28. At magnitudes >= 100in the %.5g quantum (0.01) equals PLAIN_TOLERANCE (0.01), so the plain surface structurally cannot distinguish sub-ULP drift from real 0.01in divergence on huge graphs; both printers are correct (tie-to-even verified). Not comparable on circo xdot (engine-walk 90s port cap -> timeout). Journal 2026-07-28."
+    },
+    {
+      "id": "2242",
+      "engine": "twopi",
+      "reason": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
     }
   ]
 }

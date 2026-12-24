@@ -9,13 +9,13 @@ overload.
 > Type declarations (`.d.ts`) are emitted by `npm run build` (the `build:types`
 > step runs `tsc -p tsconfig.build.json`). The `package.json` `exports` map
 > wires `types` conditions for each entry, so `@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
-> and `@knowvah/dot-engine/render` all resolve types in editors and downstream builds.
+> `@knowvah/dot-engine/render` and `@knowvah/dot-engine/topfish` all resolve types in editors and downstream builds.
 >
 > The build also emits declaration maps (`.d.ts.map`) and JS source maps, and
 > the package ships its `src/` sources — so "go to definition" jumps straight
 > to the real TypeScript, making it easy to read the code and open a PR.
 
-This page is organized by the three entry points ([Overview](/guide/overview)
+This page is organized by entry point ([Overview](/guide/overview)
 covers when to reach for each): the root `@knowvah/dot-engine` package (parse + render
 in one call, plus process-global configuration), `@knowvah/dot-engine/api` (build a
 graph in code, read back computed geometry), and `@knowvah/dot-engine/render`
@@ -23,7 +23,9 @@ graph in code, read back computed geometry), and `@knowvah/dot-engine/render`
 the root package too (`export * from './api/index.js'` /
 `export * from './render/index.js'` in `src/index.ts`) — importing everything
 from `@knowvah/dot-engine` works, but the sub-path imports are more explicit about
-which layer you're touching.
+which layer you're touching. The exception is
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), which only its own
+entry point exports.
 
 ## `@knowvah/dot-engine` (root)
 
@@ -406,7 +408,7 @@ function readGraph(g: Graph): GraphReader;
 ```
 
 A read-only view of what a parsed (or built) graph holds: its nodes, edges,
-attributes and stored positions, without laying it out. Reading everything
+subgraphs, attributes and stored positions, without laying it out. Reading everything
 takes time in step with the size of the graph, so it suits very large files.
 
 - **Tell nodes apart by `index`, not `name`.** `"b"` and `<b>` are two nodes
@@ -415,6 +417,13 @@ takes time in step with the size of the graph, so it suits very large files.
 - **Attributes** are the item's own and the defaults in force when it was
   created. One that was never set is absent; one set to `""` is returned as
   `""`.
+- **Subgraphs** come from `subgraphs()`, clusters and others at any depth, each
+  after the one that holds it. `parent` is the index of that one, or `null` for
+  the graph itself.
+- **A subgraph's attributes** are only those set in that subgraph. Values it
+  copied from the graph around it are absent, so in `xdot` text the page's
+  `_draw_` is not repeated on a plain `{ ... }`. The graph's own attributes,
+  such as `bgcolor`, come from the reader's `attributes()`.
 - **A value with `html: true`** was written as `<...>` in the file. Show it as
   text; do not insert it into a page as markup.
 - **The view is live.** `render(g, 'dot')` stores its layout in the graph, so a
@@ -425,15 +434,15 @@ takes time in step with the size of the graph, so it suits very large files.
 
 See [the recipe](/guide/recipes#_7b-list-the-nodes-and-edges-of-a-dot-file-without-a-layout) for a worked example and
 [Types](/guide/types#read-a-parsed-graph-readgraph) for `GraphReader`,
-`NodeView`, `EdgeView` and `AttributeView`. [Reference](/reference/).
+`NodeView`, `EdgeView`, `SubgraphView` and `AttributeView`. [Reference](/reference/).
 
 ### `Graph`
 
 Handle type re-exported from the internal model. Only the *type* is
 exposed (not the mutable class) — annotate a variable holding a builder's
 `.graph` or a `parse()` result with it, but don't construct or inspect its
-fields directly; use [`readGraph`](#readgraph) to read the nodes, edges and
-attributes it holds, and `getLayout` or `getDrawOps` for computed geometry. Some
+fields directly; use [`readGraph`](#readgraph) to read the nodes, edges,
+subgraphs and attributes it holds, and `getLayout` or `getDrawOps` for computed geometry. Some
 of the types its members use (`Node`, `Edge`, `GraphInfo`, `GraphKind`,
 `AttrKind`, `IdMap`) can be imported too, as types only; see
 [Types](/guide/types#graph).
@@ -546,3 +555,93 @@ See [Custom rendering with xdot draw-ops](/guide/xdot-drawops) for the op-kind
 list and a worked canvas example, and [Types](/guide/types) /
 [Reference](/reference/) for the full `XdotOp` union and `Xdot`/`XdotColor`
 shapes.
+
+## `@knowvah/dot-engine/topfish`
+
+A view for graphs too large to show in full: detail stays around one node, and
+distant nodes merge into fewer items. It is a port of the topological fisheye in
+Graphviz's viewer Smyrna. It needs positions, so lay the graph out first or read
+stored ones with [`readGraph`](#readgraph). It works on numbers alone and loads
+neither the parser nor the layouts, so it suits a web worker.
+
+### `createFisheye`
+
+```ts
+function createFisheye(graph: FisheyeGraph, options?: FisheyeOptions): Fisheye;
+
+interface FisheyeGraph {
+  readonly positions: Float32Array | Float64Array; // x, y of each node
+  readonly edges: Uint32Array;                     // tail, head node index of each edge
+}
+
+interface FisheyeOptions {
+  readonly fineNodes?: number;    // default 50
+  readonly coarsening?: number;   // default 2.5
+  readonly distortion?: number;   // default 1
+  readonly dist2Limit?: boolean;  // default true
+}
+
+interface Fisheye {
+  focus(node: number, size: FisheyeSize): FisheyeView;
+}
+
+interface FisheyeSize {
+  readonly width: number;
+  readonly height: number;
+}
+
+interface FisheyeView {
+  readonly ids: Uint32Array;
+  readonly positions: Float32Array;
+  readonly counts: Uint32Array;
+  readonly representatives: Uint32Array;
+  readonly itemOf: Uint32Array;
+  readonly edges: Uint32Array;
+}
+```
+
+Prepares the graph once; `focus` then gives the view around any node, scaled to
+fill `size` from its corner at 0, 0. Preparing 150,000 nodes takes about a second,
+and each focus well under a tenth of one.
+
+- **An item** is one node or several merged ones. `ids`, `counts`,
+  `representatives` and `positions` (x, then y) have one entry per item: its name,
+  how many nodes it holds, one of those nodes, and its place.
+- **`ids`** name the same nodes with the same number in every view of one
+  `Fisheye`, so you can follow an item from one focus to the next.
+- **`itemOf`** has one entry per node: the place of its item in `ids`.
+- **`edges`** are pairs of places in `ids`, each pair once, and none from an item
+  to itself.
+- **`fineNodes`** is about how many nodes around the focus stay unmerged;
+  **`coarsening`** is how many times more nodes each coarser level covers;
+  **`distortion`** is how strongly items are spread out evenly; **`dist2Limit`**
+  merges only nodes at most two edges apart, not three.
+- **The arrays are yours.** Each view has new ones, which a worker can transfer.
+  `createFisheye` copies what it needs from its input.
+- **The same input gives the same views.** They can differ from Smyrna's, whose
+  own differ from run to run: see
+  [Known divergences](/divergences#a17-topological-fisheye).
+- **Throws** `TypeError` `ERR_INVALID_ARG_TYPE` for an argument of the wrong type,
+  and `RangeError` `ERR_OUT_OF_RANGE` for an index without a node, a position that
+  is not finite, or an option or size out of its range.
+
+```ts
+import { parse, readGraph } from '@knowvah/dot-engine';
+import { createFisheye } from '@knowvah/dot-engine/topfish';
+
+const reader = readGraph(parse('graph { a [pos="0,0"]; b [pos="50,0"]; c [pos="0,80"]; a -- b -- c }'));
+const positions = [...reader.nodes()].flatMap((node) => {
+  const { x, y } = node.position() ?? { x: 0, y: 0 };
+  return [x, y];
+});
+const edges = [...reader.edges()].flatMap(({ tail, head }) => [tail, head]);
+
+const fisheye = createFisheye({
+  positions: Float64Array.from(positions),
+  edges: Uint32Array.from(edges),
+});
+const view = fisheye.focus(0, { width: 800, height: 600 });
+view.ids.forEach((id, i) => {
+  console.log(id, view.counts[i], view.positions[2 * i], view.positions[2 * i + 1]);
+});
+```

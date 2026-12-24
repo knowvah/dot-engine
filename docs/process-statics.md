@@ -64,6 +64,7 @@ cell cites C as `file:line`; its fifth cell is the verdict. C paths are under
 | `src/layout/fdp/xlayout.ts` | `xParams` | `xParams`, `fdpgen/xlayout.c:35` | `xinit_params` assigns `K`, `numIters`, `T0`, `loopcnt` (`xlayout.c:73-76`), and `C` only when `fdp_parms->C > 0` | M | `xlayout.ts:98-102`. `fdp_parms->C` is process configuration (`-LC`, 0 unless given), so C holds 1.5 or that value on every layout, as the port does. |
 | `src/layout/fdp/xlayout.ts` | `xMarg` | `X_marg`, `fdpgen/xlayout.c:42` | `x_layout` assigns it (`xlayout.c:251`) | M | `xlayout.ts:257`. |
 | `src/layout/neato/start.ts` | `selfOnce.warned` | `once`, `neatogen/stuff.c:322` | stays set | N | Reads the `start` attribute only. Probe `self`: native warns once, the port 3 times, and once with the resets off. Its stdout differs in renders 2 and 3 for another cause, with the resets on or off: issue #193. |
+| `src/layout/neato/user-spline.ts` | `warned` | `warned`, `neatogen/neatoinit.c:271` | stays set after the first warning | N | Reads the text of `pos` only. It changes stderr, not the drawing (`user-spline.ts:70`). |
 | `src/render/color-resolve.ts` | `rendererColors.hasKnownList` | none: the renderer's `features->knowncolors`, `gvc/gvrender.c:195` | per render job | M | Assigned at the start of every render (`gvc/device.ts:506`). |
 
 ## How the rows were judged

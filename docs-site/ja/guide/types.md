@@ -76,8 +76,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -96,6 +98,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -231,7 +242,9 @@ type OutputFormat =
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -266,8 +279,12 @@ type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
 
 `render` のオプションです。`engine` のデフォルトは `'dot'` です。`inlineImages`（新規）のデフォルトは `false` です。`true` のとき、SVG エミッターは、`setImageResolver` で登録されたリゾルバーを参照して、外部画像（`image=` / HTML の `<IMG>`）を `data:` URI としてインライン化します。リゾルバーが見つからない場合や登録されていない場合は、生の `src` をそのまま通す動作に戻ります。SVG 以外の形式には効果がありません。[画像の扱い](/ja/guide/images)を参照してください。
 
+`yInvert` のデフォルトは `false` です。`true` にすると、`dot -y` と同様に、`dot`、`xdot`、`json`、`plain` 形式が y を図の上端から数えます。`svg`、`cmapx`、`imap` は常にそうしているため、変わりません。
+
+`nop` は、`neato -n` と同様に、すでに位置を持つグラフを描画します。読み取るのは `neato` エンジンだけです。`1` はノードの位置を、`2` はエッジの位置も維持し、`3` はそのエッジをノードの境界で切り直します。位置のないノードは `RENDER_ERROR` になります。エンジン `nop` と `nop2` は `1` と `2` と同じ動作をします。
+
 ::: warning `yAxis` は `RenderOptions` のフィールドではありません
-座標の向きは `getLayout` だけの関心事です。`render` が生成する生の形式の文字列は、ネイティブの y 軸上向きの座標を持ちます。y 軸下向きが必要で、`getLayout` を通さない場合は、後処理で反転してください。
+`yAxis` は `getLayout` のオプションです。`render` は、`yInvert` を設定しない限り、テキスト形式に y が上向きのネイティブ座標を書き込みます。
 :::
 
 ### `DrawOpsOptions`
@@ -327,7 +344,8 @@ type XdotColor =
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

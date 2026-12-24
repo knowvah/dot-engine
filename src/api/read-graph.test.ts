@@ -6,7 +6,7 @@ import { render } from '../render/index.js';
 import { HTML_STRING_MARK } from '../common/html-string.js';
 import { createGraph } from './builder.js';
 import { parsePosition, readGraph } from './read-graph.js';
-import type { AttributeView, GraphReader, NodeView } from './read-graph.js';
+import type { AttributeView, GraphReader, NodeView, SubgraphView } from './read-graph.js';
 
 const INVALID_ARG = 'ERR_INVALID_ARG_TYPE';
 
@@ -28,10 +28,10 @@ function ends(reader: GraphReader): number[][] {
 
 /** Every string the reader can return. */
 function allText(reader: GraphReader): string[] {
-  const items = [...reader.nodes(), ...reader.edges()];
+  const items = [reader, ...reader.nodes(), ...reader.edges(), ...reader.subgraphs()];
   const attributes = items.flatMap((item) => [...item.attributes()]);
   return [
-    ...[...reader.nodes()].map((node) => node.name),
+    ...[...reader.nodes(), ...reader.subgraphs()].map(({ name }) => name),
     ...attributes.flatMap(({ key, value }) => [key, value]),
   ];
 }
@@ -208,5 +208,146 @@ describe('parsePosition', () => {
     ['inf,1'], ['1,nan'], ['0x1,2'], ['1,0x2'], ['1,-0X2'], ['1e999,2'], ['1,-1e999'], [' 1,2'],
   ])('rejects %j', (text) => {
     expect(parsePosition(text)).toBeNull();
+  });
+});
+
+/** Each subgraph as `[index, name, parent, own attributes]`. */
+function subgraphRows(reader: GraphReader): [number, string, number | null, Record<string, string>][] {
+  return [...reader.subgraphs()].map((sub) => [sub.index, sub.name, sub.parent, values(sub)]);
+}
+
+describe('readGraph: the root graph\'s attributes', () => {
+  it('returns what was set, and nothing from the node and edge defaults', () => {
+    const reader = read('digraph { bgcolor=red; graph [rotate=90, x=""]; node [y=1]; edge [z=1]; a }');
+    expect(values(reader)).toEqual({ bgcolor: 'red', rotate: '90', x: '' });
+  });
+
+  it('leaves out an attribute that only a subgraph set', () => {
+    expect(values(read('digraph { subgraph s { x=1 } }'))).toEqual({});
+  });
+
+  it('flags an HTML label', () => {
+    expect([...read('digraph { label=<<i>x</i>> }').attributes()])
+      .toEqual([{ key: 'label', value: '<i>x</i>', html: true }]);
+  });
+
+  it('starts over each time it is iterated', () => {
+    const attributes = read('digraph { x=1 }').attributes();
+    expect([...attributes]).toEqual([...attributes]);
+    expect([...attributes]).toHaveLength(1);
+  });
+});
+
+describe('readGraph: subgraphs', () => {
+  it('returns none for a graph without subgraphs', () => {
+    expect(subgraphRows(read('digraph { a -> b }'))).toEqual([]);
+  });
+
+  it('returns nested clusters after the one that holds them, with their own attributes only', () => {
+    const reader = read(`digraph {
+      label=page; color=red
+      subgraph cluster_a { label=A; subgraph cluster_b { style=filled; subgraph cluster_c { c } } }
+      subgraph cluster_d { d }
+    }`);
+    expect(subgraphRows(reader)).toEqual([
+      [0, 'cluster_a', null, { label: 'A' }],
+      [1, 'cluster_b', 0, { style: 'filled' }],
+      [2, 'cluster_c', 1, {}],
+      [3, 'cluster_d', null, {}],
+    ]);
+  });
+
+  it('returns a value set again to the text the parent has', () => {
+    const reader = read('digraph { x=1; subgraph s { x=1 } subgraph t { graph [x=1] } subgraph u { a } }');
+    expect(subgraphRows(reader).map(([, , , own]) => own)).toEqual([{ x: '1' }, { x: '1' }, {}]);
+  });
+
+  it('returns a value set when the subgraph is opened again', () => {
+    expect(subgraphRows(read('digraph { x=1; subgraph s { a } subgraph s { x=1 } }')))
+      .toEqual([[0, 's', null, { x: '1' }]]);
+  });
+
+  it('leaves out a copied value that the parent changed later', () => {
+    expect(subgraphRows(read('digraph { x=1; subgraph s { a } x=2 }'))).toEqual([[0, 's', null, {}]]);
+  });
+
+  it('returns an empty value the subgraph set', () => {
+    expect(subgraphRows(read('digraph { x=1; subgraph s { x="" } }'))).toEqual([[0, 's', null, { x: '' }]]);
+  });
+
+  it('keeps creation order when a subgraph is opened again', () => {
+    const rows = subgraphRows(read('digraph { subgraph a { x } subgraph b { y } subgraph a { subgraph c { z } } }'));
+    expect(rows.map(([index, name, parent]) => [index, name, parent]))
+      .toEqual([[0, 'a', null], [1, 'b', null], [2, 'c', 0]]);
+  });
+
+  it('keeps two subgraphs of one name apart by index', () => {
+    const rows = subgraphRows(read('digraph { subgraph a { subgraph s { x=1 } } subgraph b { subgraph s { x=2 } } }'));
+    expect(rows).toEqual([[0, 'a', null, {}], [1, 's', 0, { x: '1' }], [2, 'b', null, {}], [3, 's', 2, { x: '2' }]]);
+  });
+
+  it('gives nameless subgraphs cgraph\'s own % names', () => {
+    expect(subgraphRows(read('digraph g { { a } { b } }')).map(([, name]) => name)).toEqual(['%1', '%3']);
+  });
+
+  it('flags an HTML label and returns HTML names as text', () => {
+    const [sub] = read('digraph { subgraph <s> { label=<<b>x</b>> } }').subgraphs();
+    expect((sub as SubgraphView).name).toBe('s');
+    expect([...(sub as SubgraphView).attributes()]).toEqual([{ key: 'label', value: '<b>x</b>', html: true }]);
+  });
+
+  it('never returns the parser marker', () => {
+    const text = allText(read('digraph { label=<r>; subgraph <s> { label=<t>; a } }'));
+    expect(text).toContain('r');
+    expect(text).toContain('t');
+    expect(text.filter((value) => value.includes(HTML_STRING_MARK))).toEqual([]);
+  });
+
+  it('reads subgraphs made with the builder, and those added since the last read', () => {
+    const builder = createGraph();
+    builder.setAttr('label', 'page');
+    const outer = builder.addSubgraph('cluster_a', { color: 'red' });
+    builder.addSubgraph('cluster_b', { label: 'page' });
+    const reader = readGraph(builder.graph);
+    const before: ReturnType<typeof subgraphRows> = [
+      [0, 'cluster_a', null, { color: 'red' }],
+      [1, 'cluster_b', null, { label: 'page' }],
+    ];
+    expect(subgraphRows(reader)).toEqual(before);
+    outer.addSubgraph('cluster_c').setHtmlAttr('label', '<i>c</i>');
+    builder.setAttr('rotate', '90');
+    expect(subgraphRows(reader)).toEqual([...before, [2, 'cluster_c', 0, { label: '<i>c</i>' }]]);
+    expect(values(reader)).toEqual({ label: 'page', rotate: '90' });
+  });
+});
+
+describe('readGraph: subgraphs in xdot output', () => {
+  const XDOT = render(parse(`digraph {
+    bgcolor=yellow; rotate=90; label=page
+    subgraph cluster_a { label=A; a; { rank=same; b; c } }
+    { d }
+  }`), 'xdot');
+
+  it('returns the page\'s drawing and settings from the root', () => {
+    const root = values(read(XDOT));
+    expect(root).toMatchObject({ bgcolor: 'yellow', rotate: '90', label: 'page' });
+    expect(root['_draw_']).toContain('C 7 -#ffff00 P 4 ');
+    expect(root['_ldraw_']).toContain('-page');
+  });
+
+  it('returns a cluster\'s own drawing, and none for a nameless subgraph', () => {
+    const reader = read(XDOT);
+    const root = values(reader);
+    const [cluster, ...others] = [...reader.subgraphs()];
+    const own = values(cluster as SubgraphView);
+    expect((cluster as SubgraphView).name).toBe('cluster_a');
+    for (const key of ['_draw_', '_ldraw_', 'bb']) {
+      expect(own[key]).toMatch(/\d/);
+      expect(own[key]).not.toBe(root[key]);
+    }
+    expect(others.map(({ parent }) => parent)).toEqual([0, null]);
+    for (const sub of others) {
+      expect(Object.keys(values(sub)).filter((key) => key.endsWith('draw_') || key === 'bb')).toEqual([]);
+    }
   });
 });

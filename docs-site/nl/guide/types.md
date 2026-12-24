@@ -96,8 +96,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -116,6 +118,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -299,7 +310,9 @@ Gesloten union van formaten die `render(g, format, opts?)` accepteert. Zie
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -339,10 +352,19 @@ via `setImageResolver` is geregistreerd — een resolver-misser of afwezige
 registratie valt terug op de ruwe `src`-doorgifte. Heeft geen effect op
 niet-SVG-formaten. Zie [Werken met afbeeldingen](/nl/guide/images).
 
+`yInvert` is standaard `false`; bij `true` tellen de formaten `dot`, `xdot`,
+`json` en `plain` y vanaf de bovenkant van de tekening, zoals `dot -y` doet.
+`svg`, `cmapx` en `imap` doen dat altijd en veranderen niet.
+
+`nop` tekent een graaf die al posities heeft, zoals `neato -n` doet. Alleen de
+engine `neato` leest de optie. `1` behoudt de posities van de knopen, `2` ook
+die van de kanten, en `3` snijdt die kanten opnieuw af bij de knopen. Een knoop
+zonder positie geeft `RENDER_ERROR`. De engines `nop` en `nop2` doen hetzelfde
+als `1` en `2`.
+
 ::: warning `yAxis` is geen veld van `RenderOptions`
-De oriëntatie van coördinaten is alleen een zaak van `getLayout`. De ruwe
-formaatstrings die `render` produceert dragen native y-omhoog-coördinaten;
-spiegel ze achteraf als u y-omlaag nodig hebt en niet via `getLayout` gaat.
+`yAxis` hoort bij `getLayout`. `render` schrijft in zijn tekstformaten native
+coördinaten met y omhoog, tenzij je `yInvert` instelt.
 :::
 
 ### `DrawOpsOptions`
@@ -413,7 +435,8 @@ plus een array `stops: { frac: number; color: string }[]`).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

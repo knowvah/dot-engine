@@ -5,6 +5,7 @@
    "id": "node default around nodes",
    "dot": "digraph { a; node [x=1]; b; node [x=2]; c }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -43,12 +44,14 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "node default in a subgraph",
    "dot": "digraph { node [x=1]; subgraph s { node [x=2]; a } b; a }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -75,12 +78,20 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": []
+    }
+   ]
   },
   {
    "id": "node default first declared in a subgraph",
    "dot": "digraph { subgraph s { node [x=2]; a } b; node [x=3]; c }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -119,12 +130,20 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": []
+    }
+   ]
   },
   {
    "id": "attribute first set on a node",
    "dot": "digraph { a [x=9]; node [x=2]; b }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -151,12 +170,14 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "node created before its subgraph",
    "dot": "digraph { a; subgraph s { node [x=2]; a; b } }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -183,12 +204,20 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": []
+    }
+   ]
   },
   {
    "id": "node sets an empty value",
    "dot": "digraph { node [x=1]; a [x=\"\"]; b }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -215,12 +244,14 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "default reset to empty",
    "dot": "digraph { node [x=1]; a; node [x=\"\"]; b }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -247,12 +278,14 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "subgraph opened twice",
    "dot": "digraph { subgraph s { node [y=1]; a } node [x=1]; subgraph s { b } subgraph t { c } }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -306,12 +339,25 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "t",
+     "parent": null,
+     "attributes": []
+    }
+   ]
   },
   {
    "id": "root default changed between openings",
    "dot": "digraph { node [x=1]; subgraph s { node [x=2]; a } node [x=5]; subgraph s { b } subgraph t { c } }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -350,12 +396,25 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "t",
+     "parent": null,
+     "attributes": []
+    }
+   ]
   },
   {
    "id": "nodes created by an edge",
    "dot": "digraph { node [x=1]; a -> b; subgraph s { node [x=2]; b -> c } }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -405,12 +464,20 @@
      "head": 2,
      "attributes": []
     }
+   ],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": []
+    }
    ]
   },
   {
    "id": "edge defaults",
    "dot": "digraph { a -> b; edge [w=1]; b -> c; edge [w=2]; c -> d; subgraph s { edge [w=3]; d -> e } a -> e [w=9]; a -> d [w=\"\"] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -510,12 +577,20 @@
       }
      ]
     }
+   ],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": []
+    }
    ]
   },
   {
    "id": "edge ports",
    "dot": "digraph { edge [headport=n]; a:e -> b:sw; c -> d; e:w -> f [tailport=s] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -603,12 +678,14 @@
       }
      ]
     }
-   ]
+   ],
+   "subgraphs": []
   },
   {
    "id": "strict graph repeats an edge",
    "dot": "strict digraph { edge [w=1]; a -> b; edge [w=2]; a -> b [z=5]; b -> a }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -656,12 +733,14 @@
       }
      ]
     }
-   ]
+   ],
+   "subgraphs": []
   },
   {
    "id": "strict undirected graph repeats an edge",
    "dot": "strict graph { a -- b [w=1]; b -- a [z=2] }",
    "directed": false,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -693,12 +772,14 @@
       }
      ]
     }
-   ]
+   ],
+   "subgraphs": []
   },
   {
    "id": "parallel edges and a self-loop",
    "dot": "digraph { a -> b [n=1]; b -> b [n=2]; a -> b [n=3]; b -> a [n=4] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -758,12 +839,14 @@
       }
      ]
     }
-   ]
+   ],
+   "subgraphs": []
   },
   {
    "id": "undirected",
    "dot": "graph { b -- a; a -- c }",
    "directed": false,
+   "attributes": [],
    "nodes": [
     {
      "name": "b",
@@ -795,12 +878,14 @@
      "head": 2,
      "attributes": []
     }
-   ]
+   ],
+   "subgraphs": []
   },
   {
    "id": "edges to and from subgraphs",
    "dot": "digraph { a -> { c; b } -> d [w=1] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -872,19 +957,29 @@
       }
      ]
     }
+   ],
+   "subgraphs": [
+    {
+     "name": "%3",
+     "parent": null,
+     "attributes": []
+    }
    ]
   },
   {
    "id": "empty graph",
    "dot": "digraph { }",
    "directed": true,
+   "attributes": [],
    "nodes": [],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "html names and values",
    "dot": "digraph { node [label=<<i>x</i>>]; <b>; \"b\"; c [label=\"<i>x</i>\"]; <b> -> \"b\" [label=<t>]; \"b\" -> c [label=\"t\"] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "b",
@@ -946,12 +1041,14 @@
       }
      ]
     }
-   ]
+   ],
+   "subgraphs": []
   },
   {
    "id": "text that is not ascii",
    "dot": "digraph { \"é\" [t=\"日本語\"]; \"🙂\" -> \"é\" [t=\"ß\"] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "é",
@@ -990,12 +1087,14 @@
       }
      ]
     }
-   ]
+   ],
+   "subgraphs": []
   },
   {
    "id": "quotes and line breaks",
    "dot": "digraph { a [q=\"say \\\"hi\\\"\", n=\"one\ntwo\", j=\"one\\\ntwo\", e=\"a\\nb\", c=\"x\" + \"y\"] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -1030,12 +1129,14 @@
      "position": null
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "positions",
    "dot": "digraph { p0 [pos=\"1,2\"]; p1 [pos=\"1,2!\"]; p2 [pos=\"1,2,3\"]; p3 [pos=\".5,+1\"]; p4 [pos=\"-1e2,3\"]; p5 [pos=\" 1 , 2\"]; p6 [pos=\"1 2\"]; p7 [pos=\"abc\"]; p8 [pos=\"\"]; p9; p10 [pos=\"1, 2\"]; p11 [pos=\"1.,2.\"]; p12 [pos=\"1,\"]; p13 [pos=\"1,2 text\"]; p14 [pos=\"1e,2\"]; p15 [pos=\"1,2e\"]; p16 [pos=\"27.5,-18.25\"] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "p0",
@@ -1272,12 +1373,14 @@
      }
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "position from a default",
    "dot": "digraph { node [pos=\"3,4\"]; a; b [pos=\"5,6\"] }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -1310,12 +1413,14 @@
      }
     }
    ],
-   "edges": []
+   "edges": [],
+   "subgraphs": []
   },
   {
    "id": "repeated edge key",
    "dot": "digraph { a -> b [key=k]; a -> b [key=k, z=2]; a -> b }",
    "directed": true,
+   "attributes": [],
    "nodes": [
     {
      "name": "a",
@@ -1352,6 +1457,517 @@
        "html": false
       }
      ]
+    }
+   ],
+   "subgraphs": []
+  },
+  {
+   "id": "graph attributes",
+   "dot": "digraph { bgcolor=red; graph [rotate=90, label=<<i>x</i>>]; a }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "bgcolor",
+     "value": "red",
+     "html": false
+    },
+    {
+     "key": "label",
+     "value": "<i>x</i>",
+     "html": true
+    },
+    {
+     "key": "rotate",
+     "value": "90",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": []
+  },
+  {
+   "id": "graph attribute set only in a subgraph",
+   "dot": "digraph { subgraph s { x=1 } a }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "x",
+     "value": "",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nested clusters",
+   "dot": "digraph { label=page; color=red; subgraph cluster_a { label=A; subgraph cluster_b { style=filled; subgraph cluster_c { c } } } subgraph cluster_d { d } }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "color",
+     "value": "red",
+     "html": false
+    },
+    {
+     "key": "label",
+     "value": "page",
+     "html": false
+    },
+    {
+     "key": "style",
+     "value": "",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "d",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "cluster_a",
+     "parent": null,
+     "attributes": [
+      {
+       "key": "label",
+       "value": "A",
+       "html": false
+      }
+     ]
+    },
+    {
+     "name": "cluster_b",
+     "parent": 0,
+     "attributes": [
+      {
+       "key": "style",
+       "value": "filled",
+       "html": false
+      }
+     ]
+    },
+    {
+     "name": "cluster_c",
+     "parent": 1,
+     "attributes": []
+    },
+    {
+     "name": "cluster_d",
+     "parent": null,
+     "attributes": []
+    }
+   ]
+  },
+  {
+   "id": "subgraph sets the value its parent has",
+   "dot": "digraph { x=1; subgraph s { x=1; a } subgraph t { graph [x=1]; b } subgraph u { c } }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "x",
+     "value": "1",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "name": "t",
+     "parent": null,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "name": "u",
+     "parent": null,
+     "attributes": []
+    }
+   ]
+  },
+  {
+   "id": "subgraph sets the parent value when opened again",
+   "dot": "digraph { x=1; subgraph s { a } subgraph s { x=1 } }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "x",
+     "value": "1",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subgraph opened again gets a child",
+   "dot": "digraph { subgraph a { x } subgraph b { y } subgraph a { subgraph c { z } } }",
+   "directed": true,
+   "attributes": [],
+   "nodes": [
+    {
+     "name": "x",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "y",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "z",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "a",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "b",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "c",
+     "parent": 0,
+     "attributes": []
+    }
+   ]
+  },
+  {
+   "id": "one subgraph name in two holders",
+   "dot": "digraph { subgraph a { subgraph s { x=1; n } } subgraph b { subgraph s { x=2; m } } }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "x",
+     "value": "",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "n",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "m",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "a",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "s",
+     "parent": 0,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "1",
+       "html": false
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "s",
+     "parent": 2,
+     "attributes": [
+      {
+       "key": "x",
+       "value": "2",
+       "html": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nameless subgraphs",
+   "dot": "digraph g { { a } { b; { c } } x -> { y z } }",
+   "directed": true,
+   "attributes": [],
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "x",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "y",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "z",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [
+    {
+     "tail": 3,
+     "head": 4,
+     "attributes": []
+    },
+    {
+     "tail": 3,
+     "head": 5,
+     "attributes": []
+    }
+   ],
+   "subgraphs": [
+    {
+     "name": "%1",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "%3",
+     "parent": null,
+     "attributes": []
+    },
+    {
+     "name": "%5",
+     "parent": 1,
+     "attributes": []
+    },
+    {
+     "name": "%7",
+     "parent": null,
+     "attributes": []
+    }
+   ]
+  },
+  {
+   "id": "HTML subgraph name and label",
+   "dot": "digraph { subgraph <s> { label=<<b>x</b>>; a } }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "label",
+     "value": "",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "a",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "s",
+     "parent": null,
+     "attributes": [
+      {
+       "key": "label",
+       "value": "<b>x</b>",
+       "html": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drawing attributes as xdot writes them",
+   "dot": "digraph { graph [_draw_=\"c 7 -#ffffff\", bb=\"0,0,9,9\"]; subgraph cluster_a { graph [_draw_=\"c 7 -#000000\", bb=\"1,1,8,8\"]; { b } } { c } }",
+   "directed": true,
+   "attributes": [
+    {
+     "key": "_draw_",
+     "value": "c 7 -#ffffff",
+     "html": false
+    },
+    {
+     "key": "bb",
+     "value": "0,0,9,9",
+     "html": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "b",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    },
+    {
+     "name": "c",
+     "htmlName": false,
+     "attributes": [],
+     "position": null
+    }
+   ],
+   "edges": [],
+   "subgraphs": [
+    {
+     "name": "cluster_a",
+     "parent": null,
+     "attributes": [
+      {
+       "key": "_draw_",
+       "value": "c 7 -#000000",
+       "html": false
+      },
+      {
+       "key": "bb",
+       "value": "1,1,8,8",
+       "html": false
+      }
+     ]
+    },
+    {
+     "name": "%3",
+     "parent": 0,
+     "attributes": []
+    },
+    {
+     "name": "%5",
+     "parent": null,
+     "attributes": []
     }
    ]
   }

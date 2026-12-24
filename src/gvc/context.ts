@@ -55,7 +55,8 @@ export const enum FillType { None = 0, Solid = 1, Linear = 2, Radial = 3 }
  * @see lib/gvc/gvc.h:gvLayout
  */
 export type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 /**
  * A layout-engine name. The registry is open — callers may `register` custom

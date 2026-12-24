@@ -15,8 +15,7 @@
  * accepted (user decision, PR 119; `.agent-notes/post-16-1-followups-10.md`,
  * "sfdp's drift is the repulsive pow's last bit").
  *
- * The slow (QUAD_TREE_NONE) and fast (QUAD_TREE_FAST/large-HYBRID)
- * embedding variants are unreachable at sfdp defaults and not ported.
+ * The slow and fast embeddings are in spring-electrical-batch.ts.
  *
  * @see lib/sfdpgen/spring_electrical.c (15.0.0)
  */
@@ -41,15 +40,26 @@ export const QUAD_TREE_NONE = 0;
 export const QUAD_TREE_NORMAL = 1;
 export const QUAD_TREE_FAST = 2;
 export const QUAD_TREE_HYBRID = 3;
+/** HYBRID is FAST above this many nodes. */
+export const QUAD_TREE_HYBRID_SIZE = 10000;
+
+/** @see lib/sfdpgen/spring_electrical.h: SMOOTHING_* */
+export const SMOOTHING_NONE = 0;
+export const SMOOTHING_STRESS_MAJORIZATION_GRAPH_DIST = 1;
+export const SMOOTHING_STRESS_MAJORIZATION_AVG_DIST = 2;
+export const SMOOTHING_STRESS_MAJORIZATION_POWER_DIST = 3;
+export const SMOOTHING_SPRING = 4;
+export const SMOOTHING_TRIANGLE = 5;
+export const SMOOTHING_RNG = 6;
 
 /** fₐ scale. @see lib/sfdpgen/spring_electrical.c:C */
 const C_PARAM = 0.2;
 /** Quadtree cutoff size. @see spring_electrical.c:quadtree_size */
 const QUADTREE_SIZE = 45;
 /** Barnes–Hut opening criterion. @see spring_electrical.c:bh */
-const BH = 0.6;
+export const BH = 0.6;
 /** Step-size termination tolerance. @see spring_electrical.c:tol */
-const TOL = 0.001;
+export const TOL = 0.001;
 /** Cooling factor. @see spring_electrical.c:cool */
 const COOL = 0.9;
 /** @see lib/sparse/general.h:MINDIST */
@@ -89,7 +99,7 @@ export function springElectricalControlNew(): SpringElectricalControl {
     adaptiveCooling: true,
     randomSeed: 123,
     beautifyLeaves: false,
-    smoothing: 0, // SMOOTHING_NONE
+    smoothing: SMOOTHING_NONE,
     overlap: 0,
     doShrinking: true,
     tscheme: QUAD_TREE_HYBRID,
@@ -242,7 +252,7 @@ export function averageEdgeLength(A: SpMatrix, dim: number, coord: number[]): nu
 }
 
 /** @see lib/sfdpgen/spring_electrical.c:update_step */
-function updateStep(
+export function updateStep(
   adaptiveCooling: boolean, step: number, fnorm: number, fnorm0: number,
 ): number {
   if (!adaptiveCooling) return COOL * step;
@@ -275,17 +285,19 @@ interface ForceParams {
 /** Per-run force state shared across the force kernels (A/x/dim/n/fp stable; f
  *  is the reused per-node accumulator). Bundled only to stay within the 5-param
  *  limit — values are identical to passing them positionally. */
-interface ForceCtx {
+export interface ForceCtx {
   A: SpMatrix;
   x: number[];
   dim: number;
   n: number;
   fp: ForceParams;
   f: number[];
+  /** Ideal lengths of extra springs, for {@link springElectricalSpringEmbedding}. */
+  springs?: SpMatrix;
 }
 
 /** Attractive force over CSR row i. @see spring_electrical.c:599-608 */
-function attractiveForce(ctx: ForceCtx, i: number): void {
+export function attractiveForce(ctx: ForceCtx, i: number): void {
   const { A, x, dim, fp, f } = ctx;
   const { ia, ja } = A;
   for (let j = ia[i]!; j < ia[i + 1]!; j++) {
@@ -299,8 +311,24 @@ function attractiveForce(ctx: ForceCtx, i: number): void {
   }
 }
 
+/** Force of the springs of node i. @see spring_electrical.c:spring_electrical_spring_embedding */
+function springForce(ctx: ForceCtx, springs: SpMatrix, i: number): void {
+  const { x, dim, fp, f } = ctx;
+  const { ia: id, ja: jd } = springs;
+  for (let j = id[i]!; j < id[i + 1]!; j++) {
+    if (jd[j] === i) continue;
+    const dist = distanceCropped(x, dim, i, jd[j]!);
+    const off = dist - springs.a![j]!;
+    for (let k = 0; k < dim; k++) {
+      const pull = 0.2 * fp.CRK * (x[i * dim + k]! - x[jd[j]! * dim + k]!) * off * off / dist;
+      if (off < 0) f[k]! += pull;
+      else f[k]! -= pull;
+    }
+  }
+}
+
 /** All-pairs repulsive force on node i. @see spring_electrical.c:630-638 */
-function repulsiveForceDirect(ctx: ForceCtx, i: number): void {
+export function repulsiveForceDirect(ctx: ForceCtx, i: number): void {
   const { x, dim, n, fp, f } = ctx;
   for (let j = 0; j < n; j++) {
     if (j === i) continue;
@@ -333,7 +361,7 @@ function repulsiveForceQT(
 }
 
 /** Normalize force and move node i; returns |f|. @see spring_electrical.c:640-649 */
-function moveNode(
+export function moveNode(
   x: number[], dim: number, i: number, f: number[], step: number,
 ): number {
   let F = f[0]! * f[0]!; // added to zero: no fma needed
@@ -356,13 +384,13 @@ function embedNode(
   const { x, dim, f } = ctx;
   for (let k = 0; k < dim; k++) f[k] = 0;
   attractiveForce(ctx, i);
+  if (ctx.springs !== undefined) springForce(ctx, ctx.springs, i);
   if (qt !== null) repulsiveForceQT(ctx, qt, i, acc);
   else repulsiveForceDirect(ctx, i);
   return moveNode(x, dim, i, f, step);
 }
 
-/** Average the supernode/count accumulators and feed the qtree-level optimizer.
- *  @see spring_electrical.c (nsuper_avg/counts_avg → oned_optimizer_train) */
+/** Average the accumulators and feed the qtree-level optimizer. @see spring_electrical.c */
 function trainOptimizer(
   optimizer: OnedOptimizer, acc: { nsuperAvg: number; countsAvg: number }, n: number,
 ): void {
@@ -396,6 +424,31 @@ function springIterate(
   return maxQtreeLevel;
 }
 
+/** Resolves K and p in `ctrl`, as C does, and sets up the state of one embedding run. */
+function forceCtx(dim: number, A: SpMatrix, ctrl: SpringElectricalControl, x: number[]): ForceCtx {
+  if (ctrl.K < 0) ctrl.K = averageEdgeLength(A, dim, x);
+  if (ctrl.p >= 0) ctrl.p = -1;
+  const fp: ForceParams = {
+    K: ctrl.K, p: ctrl.p,
+    KP: Math.pow(ctrl.K, 1 - ctrl.p),
+    CRK: Math.pow(C_PARAM, (2 - ctrl.p) / 3) / ctrl.K,
+  };
+  return { A, x, dim, n: A.n, fp, f: new Array<number>(dim).fill(0) };
+}
+
+/** What all three embeddings start with; null if there is nothing to do. */
+export function startEmbedding(
+  dim: number, A0: SpMatrix, ctrl: SpringElectricalControl, x: number[],
+): ForceCtx | null {
+  if (A0.n <= 0 || ctrl.maxiter <= 0) return null;
+  const A = smSymmetrize(A0, true);
+  if (ctrl.randomStart) {
+    csrand(ctrl.randomSeed);
+    for (let i = 0; i < dim * A.n; i++) x[i] = cdrand();
+  }
+  return forceCtx(dim, A, ctrl, x);
+}
+
 /**
  * The NORMAL-scheme embedding: per-node attract + repulse (direct or
  * Barnes–Hut above QUADTREE_SIZE), normalized move, adaptive cooling.
@@ -405,27 +458,43 @@ function springIterate(
 export function springElectricalEmbedding(
   dim: number, A0: SpMatrix, ctrl: SpringElectricalControl, x: number[],
 ): void {
-  const n = A0.n;
-  if (n <= 0 || ctrl.maxiter <= 0) return;
-  const useQT = n >= QUADTREE_SIZE;
+  const ctx = startEmbedding(dim, A0, ctrl, x);
+  if (ctx === null) return;
+  const useQT = ctx.n >= QUADTREE_SIZE;
   const optimizer = onedOptimizerNew(ctrl.maxQtreeLevel);
-  const A = smSymmetrize(A0, true);
-  if (ctrl.randomStart) {
-    csrand(ctrl.randomSeed);
-    for (let i = 0; i < dim * n; i++) x[i] = cdrand();
-  }
-  if (ctrl.K < 0) ctrl.K = averageEdgeLength(A, dim, x);
-  if (ctrl.p >= 0) ctrl.p = -1;
-  const fp: ForceParams = {
-    K: ctrl.K, p: ctrl.p,
-    KP: Math.pow(ctrl.K, 1 - ctrl.p),
-    CRK: Math.pow(C_PARAM, (2 - ctrl.p) / 3) / ctrl.K,
-  };
-  const ctx: ForceCtx = { A, x, dim, n, fp, f: new Array<number>(dim).fill(0) };
   const maxQtreeLevel = springIterate(ctx, useQT, optimizer, ctrl);
   // @see lib/sfdpgen/spring_electrical.c:378 (per multilevel level). A is the
   // symmetrized, diagonal-free adjacency (AD-3).
-  if (ctrl.beautifyLeaves) beautifyLeaves(dim, A, x);
+  if (ctrl.beautifyLeaves) beautifyLeaves(dim, ctx.A, x);
   if (useQT) ctrl.maxQtreeLevel = maxQtreeLevel;
 }
 
+/** Quadtree depth here, whatever `ctrl.maxQtreeLevel` says, as in C. */
+const SPRING_QTREE_LEVEL = 10;
+
+/**
+ * {@link springElectricalEmbedding} from the positions in `x`, with springs whose ideal
+ * lengths are in `D`. C's random start is left out: the only caller turns it off.
+ * @see lib/sfdpgen/spring_electrical.c:spring_electrical_spring_embedding
+ */
+export function springElectricalSpringEmbedding(
+  dim: number, A0: SpMatrix, D: SpMatrix, ctrl: SpringElectricalControl, x: number[],
+): void {
+  const n = A0.n;
+  if (n <= 0 || ctrl.maxiter <= 0) return;
+  const A = smSymmetrize(A0, true);
+  const ctx = { ...forceCtx(dim, A, ctrl, x), springs: D };
+  const unused = { nsuperAvg: 0, countsAvg: 0 };
+  let step = ctrl.step;
+  let Fnorm = 0;
+  let iter = 0;
+  do {
+    iter++;
+    const Fnorm0 = Fnorm;
+    Fnorm = 0;
+    const qt = n >= QUADTREE_SIZE ? quadTreeNewFromPointList(dim, n, SPRING_QTREE_LEVEL, x) : null;
+    for (let i = 0; i < n; i++) Fnorm += embedNode(ctx, i, qt, unused, step);
+    step = updateStep(ctrl.adaptiveCooling, step, Fnorm, Fnorm0);
+  } while (step > TOL && iter < ctrl.maxiter);
+  if (ctrl.beautifyLeaves) beautifyLeaves(dim, A, x);
+}

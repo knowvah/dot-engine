@@ -140,6 +140,7 @@ function deriveClusterNodes(g: Graph, dg: Graph, infop: LayoutInfo): void {
     doGraphLabel(subg, layoutMeasurer(infop.rootg));
     const dn = mkDeriveNode(dg, subg.name);
     dndata(dn).clust = subg;
+    dn.info.clust = subg; // C has one field; makeAddPoly reads it
     if (infop.hasCoords) chkPos(subg, dn, infop, fixBB);
     for (const n of subg.nodes.values()) {
       setDnode(n, dn);

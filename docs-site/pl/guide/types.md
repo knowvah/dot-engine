@@ -91,8 +91,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -111,6 +113,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -291,7 +302,9 @@ Zamknięta unia formatów akceptowanych przez `render(g, format, opts?)`. Zobacz
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -331,11 +344,18 @@ resolvera zarejestrowanego przez `setImageResolver` — chybienie resolvera lub
 brak rejestracji wraca do surowego przepuszczenia `src`. Nie ma efektu dla
 formatów innych niż SVG. Zobacz [Praca z obrazami](/pl/guide/images).
 
+`yInvert` ma domyślnie wartość `false`; przy `true` formaty `dot`, `xdot`,
+`json` i `plain` liczą y od góry rysunku, tak jak `dot -y`. `svg`, `cmapx` i
+`imap` robią to zawsze i się nie zmieniają.
+
+`nop` rysuje graf, który ma już pozycje, tak jak `neato -n`. Czyta ją tylko
+silnik `neato`. `1` zachowuje pozycje węzłów, `2` także krawędzi, a `3` ponownie
+przycina te krawędzie przy węzłach. Węzeł bez pozycji powoduje `RENDER_ERROR`.
+Silniki `nop` i `nop2` robią to samo co `1` i `2`.
+
 ::: warning `yAxis` nie jest polem `RenderOptions`
-Orientacja współrzędnych dotyczy wyłącznie `getLayout`. Surowe łańcuchy
-formatów tworzone przez `render` niosą natywne współrzędne z osią y w górę;
-jeśli potrzebujesz osi y w dół, a nie korzystasz z `getLayout`, odwróć je w
-postprocessingu.
+`yAxis` należy do `getLayout`. `render` zapisuje w formatach tekstowych natywne
+współrzędne z osią y w górę, chyba że ustawisz `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -407,7 +427,8 @@ liniowy/promienisty (`XdotLinearGrad`/`XdotRadialGrad` niosą każdy
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

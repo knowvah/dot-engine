@@ -91,8 +91,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -111,6 +113,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -287,7 +298,9 @@ Lukket union av formater som godtas av `render(g, format, opts?)`. Se
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -327,10 +340,18 @@ registrert via `setImageResolver` — bom hos resolveren eller manglende
 registrering faller tilbake til den rå `src`-gjennomgangen. Har ingen effekt på
 andre formater enn SVG. Se [Arbeid med bilder](/no/guide/images).
 
+`yInvert` er som standard `false`; når den er `true`, teller formatene `dot`,
+`xdot`, `json` og `plain` y fra toppen av tegningen, slik `dot -y` gjør. `svg`,
+`cmapx` og `imap` gjør det alltid og endres ikke.
+
+`nop` tegner en graf som allerede har posisjoner, slik `neato -n` gjør. Bare
+motoren `neato` leser den. `1` beholder nodenes posisjoner, `2` også kantenes,
+og `3` klipper disse kantene til ved nodene på nytt. En node uten posisjon gir
+`RENDER_ERROR`. Motorene `nop` og `nop2` gjør det samme som `1` og `2`.
+
 ::: warning `yAxis` er ikke et felt i `RenderOptions`
-Koordinatretning er kun en sak for `getLayout`. De rå formatstrengene fra
-`render` bærer innebygde koordinater med y oppover; snu i etterbehandling hvis du
-trenger y nedover og ikke går via `getLayout`.
+`yAxis` hører til `getLayout`. `render` skriver native koordinater med y oppover
+i tekstformatene sine, med mindre du setter `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -401,7 +422,8 @@ pluss en tabell `stops: { frac: number; color: string }[]`).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

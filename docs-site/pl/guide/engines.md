@@ -1,5 +1,5 @@
 ---
-sourceHash: 616f97a2fa8ffcabcf858e44e35372f1ed973566855990ca52be0169f39c9cb1
+sourceHash: b7c01296ba6d764de602f0d4f4f26c67d1fc32284040f28d8ef5a5d1719a333a
 ---
 # Silniki układu
 
@@ -20,6 +20,7 @@ renderSvg(dot, 'neato');
 | `twopi`      | Promienisty                                   |
 | `osage`      | Klastrowy                                     |
 | `patchwork`  | Squarified treemap                            |
+| `nop`, `nop2` | Zachowuje pozycje, które graf już ma (`neato -n`, `-n2`) |
 
 ## Uwaga o wierności
 

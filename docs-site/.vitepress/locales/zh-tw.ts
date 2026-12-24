@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: '版面配置引擎',
+    explore: '探索',
     exportSvg: '匯出 SVG',
     exportPng: '匯出 PNG',
     dotSource: 'DOT 原始碼',

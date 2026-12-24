@@ -18,18 +18,15 @@
 import type { SpMatrix } from '../sfdp/sparse-matrix.js';
 import {
   smNew, smCoordAddEntry, smFromCoordinateFormat, smSymmetrize,
-  smAdd, smCopy, smMultiplyDense,
+  smAdd, smCopy,
   MATRIX_TYPE_REAL, FORMAT_COORD,
 } from '../sfdp/sparse-matrix.js';
-import { ALL_FUSED } from '../../common/square-sum.js';
-import { smSolve, vectorProduct } from '../sfdp/sparse-solve.js';
+import { stressMajorizationSmooth, type StressMajorizationSmoother } from '../sfdp/stress-smoother.js';
+import { edgeLabelConstraints, type EdgeLabelNodes } from '../sfdp/edge-label-nodes.js';
 import { distance, averageEdgeLength } from '../sfdp/spring-electrical.js';
-import { cdrand } from '../../common/crand.js';
-import { fma } from '../../common/fma.js';
 import { fmax, fmin } from '../../common/libm-fminmax.js';
 import { libmHypot } from '../../common/libm-hypot.js';
-import { squareDistance } from '../../common/square-sum.js';
-import { delaunayTri } from './delaunay.js';
+import { callTri } from './call-tri.js';
 import {
   rbTreeCreate, rbTreeInsert, rbExactQuery, treePredecessor, rbDelete,
 } from '../../rbtree/index.js';
@@ -37,39 +34,6 @@ import type { RbTree, RbNode } from '../../rbtree/index.js';
 
 /** @see lib/sparse/general.h:MACHINEACC */
 const MACHINEACC = 1.0e-16;
-
-// ---------------------------------------------------------------------------
-// call_tri
-// ---------------------------------------------------------------------------
-
-/**
- * Proximity graph: symmetrized Delaunay adjacency (unit weights, with
- * diagonal). @see lib/neatogen/call_tri.c:call_tri
- */
-export function callTri(n: number, x: number[]): SpMatrix {
-  const xv = new Array<number>(n);
-  const yv = new Array<number>(n);
-  for (let i = 0; i < n; i++) {
-    xv[i] = x[i * 2]!;
-    yv[i] = x[i * 2 + 1]!;
-  }
-
-  const edgelist = n > 2 ? delaunayTri(xv, yv, n) : [];
-
-  let A = smNew(n, n, MATRIX_TYPE_REAL, FORMAT_COORD);
-  for (let i = 0; i * 2 < edgelist.length; i++) {
-    smCoordAddEntry(A, edgelist[i * 2]!, edgelist[i * 2 + 1]!, 1);
-  }
-  if (n === 2) {
-    smCoordAddEntry(A, 0, 1, 1);
-  }
-  for (let i = 0; i < n; i++) {
-    smCoordAddEntry(A, i, i, 1);
-  }
-  const B = smFromCoordinateFormat(A);
-  A = smSymmetrize(B, false);
-  return A;
-}
 
 // ---------------------------------------------------------------------------
 // get_overlap_graph — scan-line clash detection
@@ -88,6 +52,9 @@ interface ScanPoint {
 function compScanPoints(p: unknown, q: unknown): number {
   const pp = p as ScanPoint;
   const qq = q as ScanPoint;
+  // NaN is neither less nor greater than anything. Order it after every other
+  // value, so that this remains a total order.
+  if (Number.isNaN(pp.x) !== Number.isNaN(qq.x)) return Number.isNaN(pp.x) ? 1 : -1;
   if (pp.x > qq.x) return 1;
   if (pp.x < qq.x) return -1;
   if (pp.node > qq.node) return 1;
@@ -97,13 +64,12 @@ function compScanPoints(p: unknown, q: unknown): number {
 
 /**
  * Sweep x; an interval leaving the sweep is tested for y-overlap against
- * every tree predecessor of its close key. The departed interval's OPEN
- * key is never removed from the tree — that is the C behavior (only the
- * close key is deleted), and the stale keys are load-bearing for the
- * emitted clash set. Port exactly.
+ * every tree predecessor of its close key, and then both its keys leave the
+ * tree. Before graphviz!5263 the open key stayed, so any two boxes at a similar
+ * height were reported, however far apart (graphviz#2919).
  * @see lib/neatogen/overlap.c:get_overlap_graph
  */
-function getOverlapGraph(
+export function getOverlapGraph(
   dim: number, n: number, x: number[], width: number[], checkOverlapOnly: boolean,
 ): SpMatrix {
   let A = smNew(n, n, MATRIX_TYPE_REAL, FORMAT_COORD);
@@ -152,7 +118,11 @@ function getOverlapGraph(
         }
       }
 
-      if (newNode0) rbDelete(treey, newNode0);
+      // Remove both ends of the box's y range. Look the second one up only
+      // after deleting the first: the two compare equal for a box of no height,
+      // and the first lookup may have found either.
+      rbDelete(treey, newNode0!);
+      rbDelete(treey, rbExactQuery(treey, scanpointsy[k]!)!);
     }
   }
 
@@ -281,14 +251,6 @@ function overlapScaling(
 // OverlapSmoother (StressMajorizationSmoother, SM_SCHEME_NORMAL)
 // ---------------------------------------------------------------------------
 
-interface OverlapSmoother {
-  Lw: SpMatrix;
-  Lwd: SpMatrix;
-  lambda: number[];
-  tolCg: number;
-  maxitCg: number;
-}
-
 /**
  * Build the smoother: Lw pattern = triangulation (+ overlap clashes after
  * the first pass); weights/ideal distances from overlap stretching.
@@ -297,8 +259,8 @@ interface OverlapSmoother {
 function overlapSmootherNew(
   m: number, dim: number, x: number[], width: number[],
   neighborhoodOnly: boolean, shrink: boolean,
-): { sm: OverlapSmoother; maxOverlap: number; minOverlap: number } {
-  const sm: OverlapSmoother = {
+): { sm: StressMajorizationSmoother; maxOverlap: number; minOverlap: number } {
+  const sm: StressMajorizationSmoother = {
     Lw: null as unknown as SpMatrix,
     Lwd: null as unknown as SpMatrix,
     lambda: new Array<number>(m).fill(0),
@@ -357,91 +319,6 @@ function overlapSmootherNew(
   return { sm, maxOverlap: tmax, minOverlap: tmin };
 }
 
-/** @see lib/sfdpgen/post_process.c:total_distance */
-function totalDistance(m: number, dim: number, x: number[], y: number[]): number {
-  let total = 0;
-  for (let i = 0; i < m; i++) {
-    total += Math.sqrt(squareDistance(y, i * dim, x, i * dim, dim));
-  }
-  return total;
-}
-
-/**
- * One (maxit_sm) stress-majorization step: refresh Lwdd from current
- * distances, form the rhs, CG-solve (Lw) x = rhs.
- * SM_SCHEME_NORMAL only — the edge-label constraint schemes are not
- * reachable from remove_overlap with ELSCHEME_NONE.
- * @see lib/sfdpgen/post_process.c:StressMajorizationSmoother_smooth
- */
-function stressMajorizationSmooth(
-  sm: OverlapSmoother, dim: number, x: number[], maxitSm: number,
-): number {
-  const Lw = sm.Lw;
-  const Lwd = sm.Lwd;
-  const Lwdd = smCopy(Lwd);
-  const m = Lw.m;
-  let iter = 0;
-  let diff = 1;
-  const tol = 0.001;
-
-  const x0 = x.slice(0, dim * m);
-  const y = new Array<number>(dim * m).fill(0);
-
-  const id = Lwd.ia!;
-  const jd = Lwd.ja!;
-  const d = Lwd.a!;
-  const dd = Lwdd.a!;
-  const lambda = sm.lambda;
-
-  while (iter++ < maxitSm && diff > tol) {
-    for (let i = 0; i < m; i++) {
-      let idiag = -1;
-      let diag = 0;
-      for (let j = id[i]!; j < id[i + 1]!; j++) {
-        if (i === jd[j]) {
-          idiag = j;
-          continue;
-        }
-        let dist = distance(x, dim, i, jd[j]!);
-        if (d[j] === 0) {
-          dd[j] = 0;
-        } else {
-          if (dist === 0) {
-            const dij = d[j]! / Lw.a![j]!; // the ideal distance
-            // perturb so points do not sit at the same place
-            for (let k = 0; k < dim; k++) {
-              const at = jd[j]! * dim + k;
-              x[at] = fma(0.0001 * (cdrand() + 0.0001), dij, x[at]!);
-            }
-            dist = distance(x, dim, i, jd[j]!);
-          }
-          dd[j] = d[j]! / dist;
-        }
-        diag += dd[j]!;
-      }
-      dd[idiag] = -diag;
-    }
-
-    // solve (Lw+lambda*I) x = Lwdd y + lambda x0
-    smMultiplyDense(Lwdd, x, y, dim);
-
-    // lambda is all-zero for the overlap smoother; the C code still adds
-    // the term — kept for exactness (it can flip -0 to +0).
-    for (let i = 0; i < m; i++) {
-      for (let j = 0; j < dim; j++) {
-        y[i * dim + j]! += lambda[i]! * x0[i * dim + j]!;
-      }
-    }
-
-    smSolve(Lw, dim, x, y, sm.tolCg, sm.maxitCg);
-
-    diff = totalDistance(m, dim, x, y) / Math.sqrt(vectorProduct(m * dim, x, x, ALL_FUSED));
-
-    for (let i = 0; i < m * dim; i++) x[i] = y[i]!;
-  }
-  return diff;
-}
-
 // ---------------------------------------------------------------------------
 // remove_overlap
 // ---------------------------------------------------------------------------
@@ -453,13 +330,24 @@ function scaleToEdgeLength(dim: number, A: SpMatrix, x: number[], avgLabelSize: 
   for (let i = 0; i < dim * A.m; i++) x[i]! *= dist;
 }
 
+/** Below this change of the layout, a loop with label nodes has converged. */
+const PENALTY_EPSILON = 0.005;
+/** The change before the first step. */
+const LARGE = 100000;
+
+/** @see lib/neatogen/overlap.c:check_convergence */
+function hasConverged(maxOverlap: number, res: number, hasPenaltyTerms: boolean): boolean {
+  return hasPenaltyTerms ? res < PENALTY_EPSILON : maxOverlap <= 1;
+}
+
 /**
- * The full PRISM overlap-removal loop (ELSCHEME_NONE path).
+ * The PRISM overlap-removal loop. With label nodes it runs once more without
+ * them at the end.
  * @see lib/neatogen/overlap.c:remove_overlap
  */
 export function removeOverlapPrism(
   dim: number, A: SpMatrix, x: number[], labelSizes: number[] | null,
-  ntry: number, initialScaling: number, doShrinking: boolean,
+  ntry: number, initialScaling: number, doShrinking: boolean, labels?: EdgeLabelNodes,
 ): void {
   if (!labelSizes) return;
 
@@ -478,14 +366,18 @@ export function removeOverlapPrism(
 
   let neighborhoodOnly = true;
   let shrink = false;
+  let res = LARGE;
+  const labelNodes = labels?.nodes ?? [];
+  const hasPenaltyTerms = labelNodes.length > 0;
 
   for (let i = 0; i < ntry; i++) {
     const { sm, maxOverlap } = overlapSmootherNew(
       A.m, dim, x, labelSizes, neighborhoodOnly, shrink);
-    if (maxOverlap <= 1) {
+    if (hasConverged(maxOverlap, res, hasPenaltyTerms)) {
       if (!neighborhoodOnly) {
         break;
       }
+      res = LARGE;
       neighborhoodOnly = false;
       if (doShrinking) {
         shrink = true;
@@ -494,6 +386,9 @@ export function removeOverlapPrism(
     }
     // OverlapSmoother_smooth: a single stress-majorization iteration is
     // found to give better results and save time (C comment).
-    stressMajorizationSmooth(sm, dim, x, 1);
+    if (hasPenaltyTerms) sm.labels = (at) => edgeLabelConstraints(A, labelNodes, dim, at);
+    res = stressMajorizationSmooth(sm, dim, x, 1);
   }
+
+  if (hasPenaltyTerms) removeOverlapPrism(dim, A, x, labelSizes, ntry, 0, doShrinking);
 }

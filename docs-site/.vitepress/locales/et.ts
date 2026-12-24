@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Paigutusmootor',
+    explore: 'Uuri',
     exportSvg: 'Ekspordi SVG',
     exportPng: 'Ekspordi PNG',
     dotSource: 'DOT-lähtekood',

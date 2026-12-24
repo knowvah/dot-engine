@@ -31,7 +31,7 @@ const TIMEOUT_MS = 60_000;
  */
 const SAMPLE_FENCES: Record<string, number> = {
   'README.md': 9,
-  'docs-site/guide/api.md': 1,
+  'docs-site/guide/api.md': 2,
   'docs-site/guide/browser.md': 5,
   'docs-site/guide/build-a-graph.md': 2,
   'docs-site/guide/errors.md': 3,

@@ -25,8 +25,8 @@ const TIMEOUT_MS = 60_000;
  * cannot drop out of the check unnoticed. Update the count with the page.
  */
 const CHECKED_FENCES: Record<string, number> = {
-  'docs-site/guide/api.md': 16,
-  'docs-site/guide/types.md': 33,
+  'docs-site/guide/api.md': 17,
+  'docs-site/guide/types.md': 34,
 };
 // Code review: the `Xdot*` payload table in types.md has no fence (#407 AD-5),
 // so no test compares its fields with the source. Revisit if those interfaces
@@ -82,7 +82,12 @@ function blankOut(body: string, sf: ts.SourceFile, drop: (s: ts.Statement) => bo
   return out;
 }
 
-function checksFor(fence: DocFence, fileIndex: number): { decls: string; checks: Check[] } {
+/** Alias of the one entry whose exports the root does not re-export (ADR-0009). */
+const TOPFISH = 'Topfish';
+const TOPFISH_ENTRY = '@knowvah/dot-engine/topfish';
+
+/** `topfishNames`: the names that only {@link TOPFISH_ENTRY} exports. */
+function checksFor(fence: DocFence, fileIndex: number, topfishNames: ReadonlySet<string>): { decls: string; checks: Check[] } {
   const sf = ts.createSourceFile('f.ts', fence.body, ts.ScriptTarget.Latest, true);
   const tag = `${fileIndex}_${fence.line}`;
   const d = `D${tag}`;
@@ -117,8 +122,8 @@ function checksFor(fence: DocFence, fileIndex: number): { decls: string; checks:
       if (seen.has(name)) continue; // overloads
       seen.add(name);
       if (ts.isFunctionDeclaration(s) || ts.isVariableStatement(s)) {
-        add(name, `check<typeof ${d}.${name}, typeof E.${name}>`);
-      } else add(name, `check<${d}.${name}, T.${name}>`);
+        add(name, `check<typeof ${d}.${name}, typeof ${topfishNames.has(name) ? TOPFISH : 'E'}.${name}>`);
+      } else add(name, `check<${d}.${name}, ${topfishNames.has(name) ? TOPFISH : 'T'}.${name}>`);
     }
   }
   const isClass = (s: ts.Statement): boolean => ts.isClassDeclaration(s);
@@ -139,13 +144,22 @@ function declarationFences(root: string, pages: readonly string[]): DocFence[] {
   return pages.flatMap((p) => docFences(root, p)).filter((f) => f.info === 'ts' && isDeclarationFence(f.body));
 }
 
+/** Public names, sorted: those the root exports, and those only the topfish entry does. */
+function namesByEntry(root: string): { rootNames: string[]; topfishNames: string[] } {
+  const exports = publicExports(root);
+  const names = (keep: (entry: string) => boolean): string[] =>
+    [...new Set(exports.filter((e) => keep(e.entry)).map((e) => e.name))].sort();
+  return { rootNames: names((e) => e !== TOPFISH_ENTRY), topfishNames: names((e) => e === TOPFISH_ENTRY) };
+}
+
 /** The module's imports and the comparison types every check uses. */
-function preamble(root: string): string[] {
-  const types = [...new Set(publicExports(root).map((e) => e.name))].sort();
+function preamble(rootNames: string[], topfishNames: string[]): string[] {
   return [
     `import * as E from '@knowvah/dot-engine';`,
     `import type * as T from '@knowvah/dot-engine';`,
-    `import type { ${types.join(', ')} } from '@knowvah/dot-engine';`,
+    `import type { ${rootNames.join(', ')} } from '@knowvah/dot-engine';`,
+    `import type * as ${TOPFISH} from '${TOPFISH_ENTRY}';`,
+    `import type { ${topfishNames.join(', ')} } from '${TOPFISH_ENTRY}';`,
     `type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;`,
     `type IsAny<A> = 0 extends 1 & A ? true : false;`,
     `type Keys<A> = [A] extends [object] ? keyof A : never;`,
@@ -174,11 +188,12 @@ function build(root: string, fences: DocFence[]): Built {
       owner.push(who);
     }
   };
-  for (const l of preamble(root)) push(l);
+  const { rootNames, topfishNames } = namesByEntry(root);
+  for (const l of preamble(rootNames, topfishNames)) push(l);
   const files = [...new Set(fences.map((f) => f.file))];
   const allChecks: Check[] = [];
   for (const fence of fences) {
-    const { decls, checks } = checksFor(fence, files.indexOf(fence.file));
+    const { decls, checks } = checksFor(fence, files.indexOf(fence.file), new Set(topfishNames));
     // `declare namespace D<line> {` sits on the line before the fence's body,
     // so body line i (0-based) is doc line fence.line + 1 + i.
     let bodyLine = 0;

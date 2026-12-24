@@ -17,6 +17,8 @@
 export interface ComponentStrings {
   /** Playground engine `<select>` label (rendered with a trailing colon). */
   engineLabel: string;
+  /** Playground button that opens the graph in the large viewer, and that dialog's title. */
+  explore: string;
   exportSvg: string;
   exportPng: string;
   /** Playground editor aria-label; GoldenGallery source `<summary>`. */
@@ -27,9 +29,9 @@ export interface ComponentStrings {
   renderFailed: string;
   /** GoldenGallery thumbnail tooltip. */
   clickToEnlarge: string;
-  /** GoldenGallery placeholder while a golden renders. */
+  /** GoldenGallery placeholder while a golden renders; also the large viewer's while it loads. */
   rendering: string;
-  /** GoldenGallery modal close-button aria-label. */
+  /** Close-button aria-label of the large viewer. */
   close: string;
   /** Stale-translation banner body. */
   staleNotice: string;
@@ -39,6 +41,7 @@ export interface ComponentStrings {
 
 export const EN_COMPONENTS: ComponentStrings = {
   engineLabel: 'Engine',
+  explore: 'Explore',
   exportSvg: 'Export SVG',
   exportPng: 'Export PNG',
   dotSource: 'DOT source',

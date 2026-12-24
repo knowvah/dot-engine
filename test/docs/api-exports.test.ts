@@ -78,6 +78,8 @@ const NAMED_TYPES: Record<EntrySpecifier, string[]> = {
   '@knowvah/dot-engine': [...ROOT_TYPES, ...API_TYPES, ...RENDER_TYPES],
   '@knowvah/dot-engine/api': API_TYPES,
   '@knowvah/dot-engine/render': RENDER_TYPES,
+  // Its public members use only types that the entry exports itself.
+  '@knowvah/dot-engine/topfish': [],
 };
 
 describe('the types public members refer to are exported (#407)', () => {

@@ -69,6 +69,16 @@
       "errIncludes": "Map maximum size exceeded",
       "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
       "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "tree-graphs-undirected-ngk10_4": {
+      "class": "A18",
+      "bound": "172 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "2242": {
+      "class": "A18",
+      "bound": "591 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
     }
   },
   "circo": {
@@ -90,6 +100,11 @@
       "errIncludes": "Map maximum size exceeded",
       "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
       "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "tree-graphs-undirected-ngk10_4": {
+      "class": "A18",
+      "bound": "109 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
     }
   },
   "osage": {
@@ -159,6 +174,61 @@
       "errIncludes": "Map maximum size exceeded",
       "bound": "port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries",
       "ref": "known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines"
+    },
+    "1718": {
+      "class": "A18",
+      "bound": "4110 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "graphs-badvoro": {
+      "class": "A18",
+      "bound": "31 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "2095_1": {
+      "class": "A18",
+      "bound": "4 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "graphs-root": {
+      "class": "A18",
+      "bound": "2 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "linux.i386-b102": {
+      "class": "A18",
+      "bound": "8777 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "share-b102": {
+      "class": "A18",
+      "bound": "9878 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "windows-b102": {
+      "class": "A18",
+      "bound": "17904 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "nshare-root_twopi": {
+      "class": "A18",
+      "bound": "37152 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "graphs-b100": {
+      "class": "A18",
+      "bound": "146047 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "graphs-b104": {
+      "class": "A18",
+      "bound": "146047 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
+    },
+    "2108": {
+      "class": "A18",
+      "bound": "60 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010).",
+      "ref": "known-divergences.md#a18-delaunay-edges"
     }
   },
   "sfdp": {

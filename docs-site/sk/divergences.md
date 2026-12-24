@@ -1299,7 +1299,7 @@ Dôkaz: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Čím sa líši.** V svg si známy názov farby ponechá celý reťazec zoznamu a natívny výstup ho zapíše surový do atribútu (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), takže `"` atribút ukončí a `onclick="x"` sa stane samostatným atribútom: `<ellipse fill="red:" onclick="x" …>`. Port reťazec escapuje ako XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Výplň textu (`svg_textspan`) sa escapuje rovnako. Reťazec farby bez týchto štyroch znakov sa zapíše bajt po bajte rovnako, ako ho zapisuje natívny výstup.
 
-**Prečo akceptované.** Ide o bezpečnostnú opravu, vykonanú rozhodnutím správcu (#319, 2026-12-11) namiesto pravidla ADR-0003, podľa ktorého môže správanie portu zmeniť iba prevzatá oprava z upstreamu: natívny výstup umožňuje nedôveryhodnému DOT pridávať do SVG atribúty, napríklad obsluhy udalostí. Upstream issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` zafixuje escapovaný výstup pre sondu `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Prečo akceptované.** Ide o bezpečnostnú opravu, vykonanú rozhodnutím správcu (#319, 2026-12-11) namiesto pravidla ADR-0003, podľa ktorého môže správanie portu zmeniť iba prevzatá oprava z upstreamu: natívny výstup umožňuje nedôveryhodnému DOT pridávať do SVG atribúty, napríklad obsluhy udalostí. Upstream issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` zafixuje escapovaný výstup pre sondu `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

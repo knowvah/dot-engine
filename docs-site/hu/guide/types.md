@@ -92,8 +92,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -112,6 +114,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -292,7 +303,9 @@ A `render(g, format, opts?)` által elfogadott formátumok zárt uniója. Lásd:
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -332,11 +345,19 @@ alapértéke `false`; ha `true`, az SVG-kibocsátó a külső képeket
 hiánya a nyers `src` átengedésére esik vissza. Nem SVG formátumokra nincs
 hatása. Lásd: [Munka képekkel](/hu/guide/images).
 
+A `yInvert` alapértéke `false`; `true` esetén a `dot`, `xdot`, `json` és `plain`
+formátum a rajz tetejétől számolja az y-t, ahogy a `dot -y` teszi. Az `svg`, a
+`cmapx` és az `imap` mindig így tesz, és nem változik.
+
+A `nop` olyan gráfot rajzol, amelynek már vannak pozíciói, ahogy a `neato -n`
+teszi. Csak a `neato` motor olvassa. Az `1` megtartja a csúcsok pozícióit, a `2`
+az élekét is, a `3` pedig újra levágja ezeket az éleket a csúcsoknál. A pozíció
+nélküli csúcs `RENDER_ERROR` hibát okoz. A `nop` és a `nop2` motor ugyanazt
+teszi, mint az `1` és a `2`.
+
 ::: warning Az `yAxis` nem `RenderOptions` mező
-A koordináták tájolása kizárólag a `getLayout` ügye. A `render` által előállított
-nyers formátumsztringek natív, felfelé növekvő y-tengelyű koordinátákat hordoznak;
-ha lefelé növekvő y-ra van szüksége, és nem a `getLayout`-on keresztül megy,
-utófeldolgozásban tükrözzön.
+A `yAxis` a `getLayout` beállítása. A `render` a szöveges formátumokban natív,
+felfelé növekvő y koordinátákat ír, hacsak nem állítja be a `yInvert` opciót.
 :::
 
 ### `DrawOpsOptions`
@@ -408,7 +429,8 @@ hordoz, plusz egy `stops: { frac: number; color: string }[]` tömböt).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

@@ -79,7 +79,7 @@ function classifyError(err: unknown): GvError {
  * @param dotSource - DOT-language graph source
  * @param engine    - layout engine name ({@link EngineName}): a built-in
  *                    ('dot', 'neato', 'fdp', 'sfdp', 'circo', 'twopi',
- *                    'osage', 'patchwork') or any custom-registered name
+ *                    'osage', 'patchwork', 'nop', 'nop1', 'nop2') or any custom-registered name
  * @returns SVG string
  * @throws TypeError `ERR_INVALID_ARG_TYPE` if `dotSource` or `engine` is not a string
  * @throws TypeError `ERR_INVALID_ARG_VALUE` if `engine` names no registered engine

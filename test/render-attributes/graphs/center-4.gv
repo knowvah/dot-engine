@@ -1,0 +1,1 @@
+digraph G { center=true; rotate=90; viewport="-60,40,2,30,30"; node[URL=u]; a -> b -> c }

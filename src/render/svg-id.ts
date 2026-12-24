@@ -101,3 +101,12 @@ export function svgClusterClass(sg: Graph): string {
 export function svgGraphClass(g: Graph): string {
   return svgClass('graph', g.attrs.get('class'));
 }
+
+/**
+ * The id that a label aligned with its edge refers to; every bezier of the edge
+ * gets it, an arrowhead's too. The space at the end is C's.
+ * @see plugin/core/gvrender_core_svg.c:svg_bezier
+ */
+export function alignedPathId(job: RenderJob): string {
+  return job.obj?.labelEdgeAligned ? ` id="${escapeXmlTitle(job.obj.id ?? '')}_p" ` : '';
+}

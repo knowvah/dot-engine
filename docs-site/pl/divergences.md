@@ -1266,7 +1266,7 @@ Dowody: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Czym się różni.** W svg znana nazwa koloru zachowuje cały ciąg listy, a natywny zapisuje go surowo w atrybucie (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), więc `"` kończy atrybut, a `onclick="x"` staje się osobnym atrybutem: `<ellipse fill="red:" onclick="x" …>`. Port escapuje ciąg jako XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Wypełnienie tekstu (`svg_textspan`) jest escapowane tak samo. Ciąg koloru bez tych czterech znaków jest zapisywany bajt po bajcie tak, jak zapisuje go natywny.
 
-**Dlaczego zaakceptowane.** To poprawka bezpieczeństwa, wprowadzona decyzją opiekuna (#319, 2026-12-11) zamiast reguły ADR-0003, według której tylko przeniesiona poprawka upstreamu może zmienić zachowanie portu: wyjście natywnego pozwala niezaufanemu DOT dodawać do SVG atrybuty, takie jak procedury obsługi zdarzeń. Issue upstreamu: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` utrwala wyjście z escapowaniem dla sondy `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
+**Dlaczego zaakceptowane.** To poprawka bezpieczeństwa, wprowadzona decyzją opiekuna (#319, 2026-12-11) zamiast reguły ADR-0003, według której tylko przeniesiona poprawka upstreamu może zmienić zachowanie portu: wyjście natywnego pozwala niezaufanemu DOT dodawać do SVG atrybuty, takie jak procedury obsługi zdarzeń. Issue upstreamu: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` utrwala wyjście z escapowaniem dla sondy `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
 ---
 

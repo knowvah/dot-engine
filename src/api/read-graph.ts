@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * A read-only view of a parsed graph: its nodes, edges, attributes and stored
- * positions, without a layout and without exposing the model classes (ADR-0007).
+ * A read-only view of a parsed graph: its nodes, edges, subgraphs, attributes and
+ * stored positions, without a layout and without exposing the model classes (ADR-0007).
  * Reading everything takes time proportional to the graph's size.
  */
 
@@ -23,7 +23,7 @@ const POSITION_KEY = 'pos';
 const NUMBER = '[ \\t\\n\\v\\f\\r]*(?![+-]?0[xX])([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)';
 const POSITION_RE = new RegExp(`^${NUMBER},${NUMBER}`);
 
-/** One attribute of a node or edge. */
+/** One attribute of a node, an edge, a subgraph or the graph itself. */
 export interface AttributeView {
   /** The attribute's name, such as `label`. */
   readonly key: string;
@@ -77,6 +77,31 @@ export interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 
+/** One subgraph of the graph, a cluster or not. */
+export interface SubgraphView {
+  /**
+   * The subgraph's place in {@link GraphReader.subgraphs}, from 0. This identifies the
+   * subgraph; its name may not.
+   */
+  readonly index: number;
+  /**
+   * The name as text. Two subgraphs with different parents can have the same name. One
+   * written without a name has the name graphviz gives it: `%` and a number.
+   */
+  readonly name: string;
+  /**
+   * The {@link SubgraphView.index} of the subgraph that holds this one, always a smaller
+   * number than its own. Null if the graph itself holds it.
+   */
+  readonly parent: number | null;
+  /**
+   * The attributes set in this subgraph itself. A value it only copied from the graph
+   * around it when it was created is absent, so in `xdot` text the page's `_draw_` does
+   * not appear again here. The order is not specified.
+   */
+  attributes(): Iterable<AttributeView>;
+}
+
 /** A read-only view of a graph, made by {@link readGraph}. */
 export interface GraphReader {
   /** True for `digraph`, false for `graph`. */
@@ -85,10 +110,20 @@ export interface GraphReader {
   readonly nodeCount: number;
   /** The number of edges now in the graph. */
   readonly edgeCount: number;
+  /**
+   * The attributes set for the graph itself, such as `bgcolor` or `label`. One that was
+   * never set, or only in a subgraph, is absent. The order is not specified.
+   */
+  attributes(): Iterable<AttributeView>;
   /** The nodes in the order they were created. */
   nodes(): Iterable<NodeView>;
   /** The edges in the order they were created. */
   edges(): Iterable<EdgeView>;
+  /**
+   * Every subgraph at any depth, in the order they were created, so each comes after the
+   * one that holds it.
+   */
+  subgraphs(): Iterable<SubgraphView>;
 }
 
 /** An iterable that starts from the beginning each time it is iterated. */
@@ -136,8 +171,19 @@ function* nodeAttributes(node: Node, graph: Graph): Generator<AttributeView> {
   }
 }
 
-function* edgeAttributes(edge: Edge): Generator<AttributeView> {
-  for (const [key, value] of edge.attrs) yield attributeView(key, value);
+function* storedAttributes(item: Edge | Graph): Generator<AttributeView> {
+  for (const [key, value] of item.attrs) yield attributeView(key, value);
+}
+
+/**
+ * The attributes of a subgraph without those it copied from its parent. Unlike
+ * `localGraphAttrs`, this also leaves out a copied value that a later change in the
+ * parent made the subgraph's own (`Graph.pinnedAttrs`): the file did not set it there.
+ */
+function* ownAttributes(sub: Graph): Generator<AttributeView> {
+  for (const [key, value] of sub.attrs) {
+    if (sub.seededAttrs?.has(key) !== true) yield attributeView(key, value);
+  }
 }
 
 function nodeView(node: Node, index: number, graph: Graph): NodeView {
@@ -168,14 +214,38 @@ function* edgeViews(graph: Graph): Generator<EdgeView> {
       index: index++,
       tail: indices.get(edge.tail) as number,
       head: indices.get(edge.head) as number,
-      attributes: () => restartable(() => edgeAttributes(edge)),
+      attributes: () => restartable(() => storedAttributes(edge)),
+    };
+  }
+}
+
+/** Every subgraph at any depth, in creation order. */
+function allSubgraphs(root: Graph): Graph[] {
+  const found = [...root.subgraphs.values()];
+  // The array grows while it is walked, so this reaches every depth without recursion.
+  for (const sub of found) for (const inner of sub.subgraphs.values()) found.push(inner);
+  return found.sort((a, b) => a.seq - b.seq);
+}
+
+/** Numbers the subgraphs on every call, for the same reason as {@link edgeViews}. */
+function* subgraphViews(graph: Graph): Generator<SubgraphView> {
+  const indices = new Map<Graph, number>();
+  for (const sub of allSubgraphs(graph)) {
+    const index = indices.size;
+    indices.set(sub, index);
+    yield {
+      index,
+      name: plainText(sub.name),
+      // A subgraph is created after the one that holds it. The root is not in the map.
+      parent: indices.get(sub.parent as Graph) ?? null,
+      attributes: () => restartable(() => ownAttributes(sub)),
     };
   }
 }
 
 /**
- * Read the nodes, edges, attributes and stored positions of a graph, without laying
- * it out.
+ * Read the nodes, edges, subgraphs, attributes and stored positions of a graph, without
+ * laying it out.
  *
  * The view is live: it shows the graph as it is when you read it. In particular,
  * `render(graph, 'dot')` stores the layout in the graph, so a read after it returns the
@@ -193,7 +263,9 @@ export function readGraph(graph: Graph): GraphReader {
     directed: graph.kind === 'directed' || graph.kind === 'strict-directed',
     get nodeCount() { return graph.nodes.size; },
     get edgeCount() { return graph.edges.length; },
+    attributes: () => restartable(() => storedAttributes(graph)),
     nodes: () => restartable(() => nodeViews(graph)),
     edges: () => restartable(() => edgeViews(graph)),
+    subgraphs: () => restartable(() => subgraphViews(graph)),
   };
 }

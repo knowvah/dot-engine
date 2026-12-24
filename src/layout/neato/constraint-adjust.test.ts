@@ -19,8 +19,8 @@ import { Edge } from '../../model/edge.js';
 import {
   AM_ORTHO, AM_ORTHO_YX, AM_ORTHOXY, AM_ORTHOYX,
   AM_PORTHO, AM_PORTHO_YX, AM_PORTHOXY, AM_PORTHOYX,
-  cAdjust, initItem,
-} from './constraint-adjust.js';
+} from './adjust-modes.js';
+import { cAdjust, initItem } from './constraint-adjust.js';
 
 const PT = 72;
 const TOL = 0.01;

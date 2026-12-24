@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: '레이아웃 엔진',
+    explore: '탐색',
     exportSvg: 'SVG 내보내기',
     exportPng: 'PNG 내보내기',
     dotSource: 'DOT 소스',

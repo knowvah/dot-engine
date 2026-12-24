@@ -20,6 +20,7 @@ import { setEdgeTypeFromAttr } from '../dot/index.js';
 import { EDGETYPE_LINE, splineEdgesShifted } from '../neato/splines.js';
 import { ndimOf } from '../neato/init-dim.js';
 import { sepFactor, DFLT_MARGIN } from '../neato/sep-factor.js';
+import { edgeLabelNodes, ELSCHEME_NONE } from './edge-label-nodes.js';
 import {
   ccomps,
   computeSubgraphBB,
@@ -62,11 +63,12 @@ export function sfdpLayoutComponent(
 ): void {
   const ndim = ndimOf(g);
   const A = makeMatrix(g);
-  // edge_labeling_scheme > 0 (|edgelabel| nodes) is not ported.
   const sizes = ctrl.overlap >= 0 ? getSizes(g, pad, ndim) : null;
   const pos = getPos(g, ndim);
 
-  multilevelSpringElectricalEmbedding(ndim, A, ctrl, sizes, pos);
+  // Only getSizes collects the label nodes.
+  const labels = edgeLabelNodes(g, sizes === null ? ELSCHEME_NONE : ctrl.edgeLabelingScheme);
+  multilevelSpringElectricalEmbedding(ndim, A, ctrl, sizes, pos, labels);
 
   for (const n of g.nodes.values()) {
     const i = n.info.id!;

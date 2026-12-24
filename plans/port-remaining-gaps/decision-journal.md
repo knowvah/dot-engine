@@ -1,0 +1,14 @@
+# Decision journal
+
+| Date | Task | Entry |
+|---|---|---|
+| 2026-12-24 | — | Brief written after approval of scope, decisions and plan. Base `19ba835a`. |
+| 2026-12-24 | T1-T3 | Batch 1 written and committed (10ff3029, unsigned). Voronoi polygons bit-exact on 14 site sets. The live oracle binary lacks carried patches 0025/0026, so stock prism comparisons differ falsely; compared against a scratch copy of the neato plugin with them. |
+| 2026-12-24 | T4-T8 | Batch 2 written and committed (unsigned). quadtree, rotation, start=self: 0.000 pt with macOS's own pow() on every case; without it, only the accepted libm drift (very likely the mechanism of #257). |
+| 2026-12-24 | T7 | label_scheme with an iterating prism. Native crashes on every run for schemes 1 and 3 (get_edge_label_matrix leaves x00 NULL, StressMajorizationSmoother_smooth reads it), so these stay UNSUPPORTED_FEATURE. Schemes 2 and 4 are ported. Remaining differences there: the enclosing-triangle divergence already in known-divergences.md. Proof: on 199 captured point sets the port's delaunayTri gives native's edges on 180, and on all 199 once GTS's enclosing triangle is added. Ruled out: a wrong constraint matrix (mesh is 0.000 through 50 tries). For the maintainer: keep 2 and 4 on, though native varies between runs on some graphs. |
+| 2026-12-24 | T9-T11 | Batch 3 committed (unsigned). CodeQL found 3 items in my test files (comment regex, single-brace replace): tests rewritten on `test/helpers/svg-body.ts`. Added `xdot-bb.test.ts`; it found a crash on an op without points (`P 0`), fixed. |
+| 2026-12-24 | T12-T15 | Batch 4 committed (unsigned). `yInvert` and `nop` change the same lines of `render`/`renderAsync`, so branch 4 is stacked on branch 3: PR 4 is based on branch 3 and merges after it. This narrows decision 6 ("1-4 in any order"); for the maintainer to know. |
+| 2026-12-24 | gates | Suites timed out while another project of the maintainer's used most cores (load 65). Mine now run one at a time with 4 workers and a 60 s test timeout. |
+| 2026-12-24 | T16 | `errors.md` updated in 24 languages; `types.md` was already stale in the 23 translations, so its new paragraphs are translated but the hash is left. |
+| 2026-12-24 | T17 | Suites, golden, build, packed types and CodeQL pass on the merged tree. CodeQL found an import that batch 4 left unused in `src/render/json.ts`; removed. The sweep compares bundles of `main` and of the merged tree on the whole corpus with 8 engines, svg: the only change is 1879 on fdp, which threw and now draws. It was still running on the largest files at hand-over, and renders that timed out are not compared. |
+| 2026-12-24 | T18 | The maintainer asked for all five PRs at once, before the sweep ended. PR 4 contains PR 3, and PR 5 contains 1 to 4, so 5 merges last. |

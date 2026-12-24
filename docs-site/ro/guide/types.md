@@ -93,8 +93,10 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
@@ -113,6 +115,15 @@ interface EdgeView {
   readonly index: number;
   readonly tail: number;
   readonly head: number;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
   attributes(): Iterable<AttributeView>;
 }
 ```
@@ -294,7 +305,9 @@ Uniune închisă a formatelor acceptate de `render(g, format, opts?)`. Consulta�
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -334,11 +347,19 @@ resolverul înregistrat prin `setImageResolver` — o ratare a resolverului sau
 lipsa înregistrării revine la trecerea brută a lui `src`. Nu are efect asupra
 formatelor care nu sunt SVG. Consultați [Lucrul cu imagini](/ro/guide/images).
 
+`yInvert` este implicit `false`; când este `true`, formatele `dot`, `xdot`,
+`json` și `plain` numără y de la marginea de sus a desenului, așa cum face `dot
+-y`. `svg`, `cmapx` și `imap` fac asta întotdeauna și nu se schimbă.
+
+`nop` desenează un graf care are deja poziții, așa cum face `neato -n`. O
+citește doar motorul `neato`. `1` păstrează pozițiile nodurilor, `2` și pe cele
+ale muchiilor, iar `3` taie din nou acele muchii la noduri. Un nod fără poziție
+produce `RENDER_ERROR`. Motoarele `nop` și `nop2` fac același lucru ca `1` și
+`2`.
+
 ::: warning `yAxis` nu este un câmp din `RenderOptions`
-Orientarea coordonatelor este o preocupare exclusivă a lui `getLayout`. Șirurile
-de format brute produse de `render` poartă coordonate native cu axa y în sus;
-inversați în postprocesare dacă aveți nevoie de y în jos și nu treceți prin
-`getLayout`.
+`yAxis` ține de `getLayout`. `render` scrie în formatele text coordonate native
+cu y în sus, dacă nu setați `yInvert`.
 :::
 
 ### `DrawOpsOptions`
@@ -410,7 +431,8 @@ liniar/radial (`XdotLinearGrad`/`XdotRadialGrad` poartă fiecare
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

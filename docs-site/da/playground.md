@@ -1,11 +1,13 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Legeplads
 
 Redigér DOT til venstre, og SVG'en opdateres live. Alt kører i din browser —
 der er ingen server. Skift motor med rullemenuen, og brug
 **Eksportér SVG** / **Eksportér PNG** til at downloade det aktuelle render.
+
+**Udforsk** åbner grafen i en stor visning, hvor du kan panorere, zoome og søge.
 
 <Playground height="600px" />
 

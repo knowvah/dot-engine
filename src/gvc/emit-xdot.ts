@@ -8,15 +8,17 @@
  */
 
 import { agwarningf } from '../common/agerr.js';
+import type { TextSpan } from '../common/emit-types.js';
 import { lateInt } from '../common/nodeinit.js';
 import { findStopColor, parseStyleFlags, resolvePenWidth, styleName, styleTokens } from '../common/style-resolve.js';
-import type { Box, Point } from '../model/geom.js';
+import { boxOverlap, type Box, type Point } from '../model/geom.js';
 import type { Graph } from '../model/graph.js';
 import { resolveFillColorName, resolveRenderColor } from '../render/color-resolve.js';
 import type { XdotColor, XdotOp, XdotPoint } from '../xdot/types.js';
 import { FillType, PenType, type RendererPlugin } from './context.js';
 import { transformPoint } from './device-transform.js';
-import { graphXdots } from './init-xdot.js';
+import { graphXdots, xdotExtents, type XdotExtent } from './init-xdot.js';
+import { spanIsVisible } from './textspan-emit.js';
 import { gvrenderSetStyle } from './gvrender-set-style.js';
 import type { ObjState, RenderJob } from './job.js';
 import { jobViewport, parseDrawingSize, setupPageClip } from './viewport.js';
@@ -25,6 +27,8 @@ import { jobViewport, parseDrawingSize, setupPageClip } from './viewport.js';
 const DEFAULT_COLOR = 'black';
 /** @see lib/common/const.h:69 */
 const DEFAULT_FILL = 'lightgrey';
+
+const ZERO_BOX: Box = { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
 
 /** C's defaultlinestyle. @see lib/gvc/gvcjob.h */
 const DEFAULT_LINE_STYLE: readonly string[] = ['solid', 'setlinewidth(1)'];
@@ -42,15 +46,15 @@ export function deviceClip(g: Graph, job: RenderJob): Box {
 }
 
 /**
- * C's `boxf_overlap(op->bb, job->clip)`. Only xdotBB fills `op->bb`, and only
- * neato's `-n` path calls that, so here it is still calloc's zero box: every op
+ * C's `boxf_overlap(op->bb, job->clip)`. Only xdotBB fills `op->bb`, and only the
+ * nop engines call that. With any other it is still calloc's zero box: every op
  * draws when the clip holds the origin, and none does otherwise. Rounding can
  * put a sized drawing's clip just past the origin, and then nothing replays.
  * @see lib/common/emit.c:1348,1359,1370,1378,1385
  * @see lib/neatogen/neatoinit.c:560
  */
-function zeroBoxInClip(clip: Box): boolean {
-  return clip.ll.x <= 0 && clip.ll.y <= 0 && clip.ur.x >= 0 && clip.ur.y >= 0;
+function opInClip(extent: XdotExtent | undefined, clip: Box): boolean {
+  return boxOverlap(extent?.bb ?? ZERO_BOX, clip);
 }
 
 /**
@@ -137,6 +141,11 @@ function setStyle(obj: ObjState, tokens: readonly string[]): void {
   }
 }
 
+/** The renderers map a text's place themselves. @see lib/gvc/gvrender.c:gvrender_textspan */
+function drawText(at: Point, span: TextSpan, renderer: RendererPlugin, job: RenderJob): void {
+  if (spanIsVisible(span, job)) renderer.textspan({ x: at.x, y: at.y }, span, job);
+}
+
 /** What a drawing op passes to the renderer, in device coordinates. */
 function devicePoints(pts: readonly XdotPoint[], job: RenderJob): Point[] {
   return pts.map((p) => transformPoint({ x: p.x, y: p.y }, job));
@@ -209,9 +218,9 @@ export function setBackgroundFill(obj: ObjState, colors: readonly string[]): voi
 }
 
 /**
- * Replays the graph's draw ops, inside emit_background. A text op is skipped:
- * only xdotBB builds its span, and only neato `-n` calls xdotBB (not in the
- * port), so `op->span` is NULL and gvrender_textspan returns without drawing.
+ * Replays the graph's draw ops, inside emit_background. Only xdotBB makes the span
+ * of a text op, and only the nop engines call that: with any other, `op->span` is
+ * NULL and gvrender_textspan returns without drawing.
  * @see lib/common/emit.c:1337 emit_xdot
  * @see lib/gvc/gvrender.c:385 gvrender_textspan
  */
@@ -221,13 +230,22 @@ export function emitXdot(g: Graph, renderer: RendererPlugin, job: RenderJob): vo
   if (obj === null) return;
   if (xd === undefined) return;
   applyBackgroundState(g, renderer, obj);
-  const inClip = zeroBoxInClip(deviceClip(g, job));
+  const clip = deviceClip(g, job);
+  const extents = xdotExtents(g);
+  let textColor = 'transparent';
   const warned = { image: false };
   let styled = false;
   for (const op of xd.ops) {
     styled ||= op.kind === 'style';
-    if (op.kind === 'text') continue;
-    if (isDrawing(op) && !drawsNow(obj, inClip)) continue;
+    const extent = extents?.get(op);
+    if (op.kind === 'pen_color') textColor = op.color;
+    if (op.kind === 'text') {
+      if (extent?.span && opInClip(extent, clip)) {
+        drawText(op.text, { ...extent.span, fontColor: textColor }, renderer, job);
+      }
+      continue;
+    }
+    if (isDrawing(op) && !drawsNow(obj, opInClip(extent, clip))) continue;
     if (!drawOp(op, renderer, job)) stateOp(op, obj, warned);
   }
   if (styled) setStyle(obj, DEFAULT_LINE_STYLE);

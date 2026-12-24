@@ -1,0 +1,1 @@
+digraph { splines=compound; sep="+15"; a->b->c->a; a->a; b->c; b->c; c->b[label=x]; a:n->d:s }

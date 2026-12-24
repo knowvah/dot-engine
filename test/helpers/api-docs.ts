@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 // Shared helper for the API-docs checks of #386 (test/docs/api-*.test.ts):
 // the fences of a guide page with their line numbers and `ts-check` markers,
-// the public exports of the three package entries (from the compiler), and an
+// the public exports of the four package entries (from the compiler), and an
 // in-memory TypeScript program over virtual files that import the package.
 // Everything takes `root`, the repo root.
 import ts from 'typescript';
@@ -14,6 +14,7 @@ export const ENTRIES = {
   '@knowvah/dot-engine': 'src/index.ts',
   '@knowvah/dot-engine/api': 'src/api/index.ts',
   '@knowvah/dot-engine/render': 'src/render/index.ts',
+  '@knowvah/dot-engine/topfish': 'src/topfish/index.ts',
 } as const;
 export type EntrySpecifier = keyof typeof ENTRIES;
 

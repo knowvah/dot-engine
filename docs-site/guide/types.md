@@ -110,8 +110,8 @@ to that subgraph; nodes added through it are also members of the root graph.
 
 ## Read a parsed graph (`readGraph`)
 
-`readGraph(g)` returns these views of a graph's nodes, edges and attributes,
-with no layout. See [`readGraph`](/guide/api#readgraph) for the rules.
+`readGraph(g)` returns these views of a graph's nodes, edges, subgraphs and
+attributes, with no layout. See [`readGraph`](/guide/api#readgraph) for the rules.
 
 ### `GraphReader`
 
@@ -120,13 +120,16 @@ interface GraphReader {
   readonly directed: boolean;
   readonly nodeCount: number;
   readonly edgeCount: number;
+  attributes(): Iterable<AttributeView>;
   nodes(): Iterable<NodeView>;
   edges(): Iterable<EdgeView>;
+  subgraphs(): Iterable<SubgraphView>;
 }
 ```
 
-`directed` is true for `digraph`. `nodes()` and `edges()` iterate in creation
-order and start over each time they are iterated. The view is live: counts and
+`directed` is true for `digraph`. `attributes()` gives the attributes set for
+the graph itself, such as `bgcolor`. `nodes()`, `edges()` and `subgraphs()`
+iterate in creation order. All four start over each time they are iterated. The view is live: counts and
 iterations show the graph as it is when read.
 
 ### `NodeView`
@@ -165,6 +168,26 @@ interface EdgeView {
   goes to.
 - `attributes()`: its own attributes and the `edge [...]` defaults in force
   when it was created, by the same rules as a node's.
+
+### `SubgraphView`
+
+```ts
+interface SubgraphView {
+  readonly index: number;
+  readonly name: string;
+  readonly parent: number | null;
+  attributes(): Iterable<AttributeView>;
+}
+```
+
+- `index`: the subgraph's place in `subgraphs()`, from 0; this, not `name`, is
+  its identity.
+- `name`: the name as text. One written without a name has the name graphviz
+  gives it, `%` and a number.
+- `parent`: the `SubgraphView.index` of the subgraph that holds this one, or
+  `null` if the graph itself does.
+- `attributes()`: only what was set in this subgraph. A value it copied from
+  the graph around it is absent.
 
 ### `AttributeView`
 
@@ -339,7 +362,9 @@ Closed union of formats accepted by `render(g, format, opts?)`. See
 ```ts
 interface RenderOptions {
   engine?: EngineName;
+  yInvert?: boolean;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -350,10 +375,18 @@ via `setImageResolver` — a resolver miss or absent registration falls back to
 the raw `src` passthrough. Has no effect on non-SVG formats. See
 [Working with images](/guide/images).
 
+`yInvert` defaults to `false`; when `true`, the `dot`, `xdot`, `json` and `plain`
+formats count y from the top of the drawing, as `dot -y` does. `svg`, `cmapx` and
+`imap` always do, and do not change.
+
+`nop` draws a graph that already has positions, as `neato -n` does. Only the
+`neato` engine reads it. `1` keeps the node positions, `2` the edge positions as
+well, and `3` clips those edges at the nodes again. A node without a position is
+a `RENDER_ERROR`. The engines `nop` and `nop2` do the same as `1` and `2`.
+
 ::: warning `yAxis` is not a `RenderOptions` field
-Coordinate orientation is a `getLayout` concern only. The raw format strings
-produced by `render` carry native y-up coordinates; flip in post-processing
-if you need y-down and aren't going through `getLayout`.
+`yAxis` belongs to `getLayout`. `render` writes native y-up coordinates in its
+text formats unless you set `yInvert`.
 :::
 
 ### Render (async): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
@@ -487,7 +520,8 @@ and the root entry. Lengths and coordinates are in points, y up.
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```
@@ -733,7 +767,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (nested) |
 | `parse(dotSource)` | `Graph` |
-| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `attributes()` → `AttributeView`) |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

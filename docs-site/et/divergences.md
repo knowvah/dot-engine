@@ -1261,7 +1261,7 @@ Tõendid: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Mis erineb.** svg puhul säilitab tuntud värvinimi kogu nimekirja stringi ja natiivne kirjutab selle toorelt atribuuti (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`), nii et `"` lõpetab atribuudi ja `onclick="x"` muutub omaette atribuudiks: `<ellipse fill="red:" onclick="x" …>`. Port paendab stringi XML-i reeglite järgi: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Teksti täide (`svg_textspan`) paendatakse samamoodi. Värvistring ilma nende nelja märgita kirjutatakse bait baidi haaval nii, nagu natiivne selle kirjutab.
 
-**Miks aktsepteeritud.** See on turvaparandus, tehtud hooldaja otsusega (#319, 2026-12-11) ADR-0003 reegli asemel, mille järgi tohib pordi käitumist muuta ainult kaasas kantud upstream-parandus: natiivse väljund laseb mitteusaldusväärsel DOT-il lisada SVG-le atribuute, näiteks sündmusekäitlejaid. Upstreami issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fikseerib paendatud väljundi sondi `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` jaoks.
+**Miks aktsepteeritud.** See on turvaparandus, tehtud hooldaja otsusega (#319, 2026-12-11) ADR-0003 reegli asemel, mille järgi tohib pordi käitumist muuta ainult kaasas kantud upstream-parandus: natiivse väljund laseb mitteusaldusväärsel DOT-il lisada SVG-le atribuute, näiteks sündmusekäitlejaid. Upstreami issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fikseerib paendatud väljundi sondi `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` jaoks.
 
 ---
 

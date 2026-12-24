@@ -1354,7 +1354,7 @@ Belege: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Was abweicht.** Für svg behält ein bekannter Farbname die ganze Listenzeichenkette, und das native Graphviz schreibt sie roh in das Attribut (`svg_print_paint`, `plugin/core/gvrender_core_svg.c:126`); das `"` beendet also das Attribut, und `onclick="x"` wird zu einem eigenen Attribut: `<ellipse fill="red:" onclick="x" …>`. Die Portierung maskiert die Zeichenkette als XML: `<ellipse fill="red:&quot; onclick=&quot;x" …>`. Die Textfüllung (`svg_textspan`) wird genauso maskiert. Eine Farbzeichenkette ohne diese vier Zeichen wird byteweise so geschrieben wie vom nativen Graphviz.
 
-**Warum akzeptiert.** Das ist eine Sicherheitskorrektur, getroffen per Maintainer-Entscheid (#319, 2026-12-11) anstelle der ADR-0003-Regel, dass nur eine mitgeführte Upstream-Korrektur das Verhalten der Portierung ändern darf: Die native Ausgabe lässt nicht vertrauenswürdiges DOT Attribute, etwa Ereignishandler, zum SVG hinzufügen. Upstream-Issue: https://gitlab.com/sseely/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` hält die maskierte Ausgabe für die Sonde `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` fest.
+**Warum akzeptiert.** Das ist eine Sicherheitskorrektur, getroffen per Maintainer-Entscheid (#319, 2026-12-11) anstelle der ADR-0003-Regel, dass nur eine mitgeführte Upstream-Korrektur das Verhalten der Portierung ändern darf: Die native Ausgabe lässt nicht vertrauenswürdiges DOT Attribute, etwa Ereignishandler, zum SVG hinzufügen. Upstream-Issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` hält die maskierte Ausgabe für die Sonde `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` fest.
 
 ---
 

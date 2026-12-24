@@ -20,6 +20,12 @@ import { dotneatoClosest } from '../common/spline-midpoint.js';
 import { mapbool } from '../layout/dot/rank.js';
 import type { Spline } from '../model/geom.js';
 
+/** Whether the label runs along the edge; an html label never does. @see lib/common/emit.c:emit_begin_edge */
+export function labelAligned(e: Edge): boolean {
+  const label = e.info.label as TextlabelT | undefined;
+  return label !== undefined && !label.html && mapbool(e.attrs.get('labelaligned'));
+}
+
 /**
  * Emit all four edge label slots in C order: label, xlabel, head, tail. Must
  * run inside the edge group, after the path and arrow polygons.

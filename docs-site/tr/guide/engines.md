@@ -1,5 +1,5 @@
 ---
-sourceHash: 616f97a2fa8ffcabcf858e44e35372f1ed973566855990ca52be0169f39c9cb1
+sourceHash: b7c01296ba6d764de602f0d4f4f26c67d1fc32284040f28d8ef5a5d1719a333a
 ---
 # Yerleşim motorları
 
@@ -20,6 +20,7 @@ renderSvg(dot, 'neato');
 | `twopi`      | Radyal                                        |
 | `osage`      | Kümelenmiş                                    |
 | `patchwork`  | Kareleştirilmiş ağaç haritası (treemap)       |
+| `nop`, `nop2` | Grafın zaten sahip olduğu konumları korur (`neato -n`, `-n2`) |
 
 ## Sadakat notu
 

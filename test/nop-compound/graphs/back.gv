@@ -1,0 +1,1 @@
+graph { _background="c 7 -#ff0000 F 14 5 -Arial t 3 T 20 60 0 30 8 -foo\\\\bar C 4 -blue E 0 0 90 40 T 5 5 -1 30 3 -abc T 5 25 1 30 3 -xyz"; a [pos="0,0"]; b [pos="100,0"]; a -- b }

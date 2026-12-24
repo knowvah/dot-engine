@@ -20,6 +20,9 @@ export interface SiteThemeConfig extends DefaultTheme.Config {
   componentsByLang?: Readonly<Record<string, ComponentStrings>>;
 }
 
+/** A file of the library's own source. */
+const source = (file: string) => fileURLToPath(new URL(`../../src/${file}`, import.meta.url));
+
 const DOCS_ROOT = path.resolve(import.meta.dirname, '..');
 for (const prefix of Object.keys(LOCALES)) {
   assertLocaleComplete(DOCS_ROOT, prefix, TRANSLATABLE_EXCLUDES);
@@ -110,13 +113,16 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     ],
   },
   vite: {
+    worker: { format: 'es' },
     resolve: {
       alias: {
         // The playground imports the *real* engine source, so docs stay in
-        // lockstep with the library rather than a copied bundle.
-        '@knowvah/dot-engine': fileURLToPath(
-          new URL('../../src/index.ts', import.meta.url),
-        ),
+        // lockstep with the library rather than a copied bundle. An alias also
+        // matches what is below it, so the entry points that dot-explorer's
+        // worker imports come before the package itself.
+        '@knowvah/dot-engine/api': source('api/index.ts'),
+        '@knowvah/dot-engine/topfish': source('topfish/index.ts'),
+        '@knowvah/dot-engine': source('index.ts'),
       },
     },
   },

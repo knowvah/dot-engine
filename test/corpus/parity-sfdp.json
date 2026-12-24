@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:09:22.982Z",
+  "generatedAt": "2026-12-23T22:25:48.674Z",
   "generatedWith": "test/corpus/engine-walk.ts",
   "engine": "sfdp",
   "tolerance": 0.5,
@@ -3236,8 +3236,8 @@
       "id": "2556",
       "size": 469,
       "status": "pass",
-      "oracleMs": 28,
-      "portMs": 546
+      "oracleMs": 45,
+      "portMs": 1742
     },
     {
       "id": "share-b491",
@@ -5443,9 +5443,9 @@
       "id": "tree-graphs-undirected-ngk10_4",
       "size": 1754,
       "status": "diverged",
-      "oracleMs": 62,
-      "portMs": 911,
-      "nDiffs": 1896,
+      "oracleMs": 73,
+      "portMs": 2017,
+      "nDiffs": 1894,
       "firstDiff": "[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 601.5 vs 616.85"
     },
     {
@@ -5759,8 +5759,9 @@
       "id": "2242",
       "size": 2125,
       "status": "diverged",
-      "oracleMs": 13,
-      "portMs": 514,
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 1285,
       "nDiffs": 105,
       "firstDiff": "edge:NE4->NF4#0 _draw_ edge:NE4->NF4#0/_draw_/op[2].unfilled_bezier[4]: 378.64 vs 377.3"
     },
