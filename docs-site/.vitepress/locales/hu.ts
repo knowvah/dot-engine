@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Elrendezésmotor',
+    explore: 'Felfedezés',
     exportSvg: 'SVG exportálása',
     exportPng: 'PNG exportálása',
     dotSource: 'DOT-forráskód',

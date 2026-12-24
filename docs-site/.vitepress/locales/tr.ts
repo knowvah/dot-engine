@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Yerleşim motoru',
+    explore: 'Keşfet',
     exportSvg: 'SVG olarak dışa aktar',
     exportPng: 'PNG olarak dışa aktar',
     dotSource: 'DOT kaynak kodu',

@@ -1,11 +1,13 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Lekeplass
 
 Rediger DOT til venstre, så oppdateres SVG-en live. Alt kjører i nettleseren
 din — det finnes ingen server. Bytt motor med nedtrekkslisten, og bruk
 **Eksporter SVG** / **Eksporter PNG** for å laste ned den gjeldende renderingen.
+
+**Utforsk** åpner grafen i en stor visning der du kan panorere, zoome og søke.
 
 <Playground height="600px" />
 

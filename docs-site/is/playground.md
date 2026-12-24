@@ -1,11 +1,14 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Sandkassi
 
 Breyttu DOT-kóðanum til vinstri og SVG-myndin uppfærist jafnóðum. Allt keyrir í
 vafranum þínum — enginn þjónn kemur við sögu. Skiptu um vél með fellilistanum og
 notaðu **Flytja út SVG** / **Flytja út PNG** til að sækja núverandi teikningu.
+
+**Skoða** opnar netið í stórri sýn þar sem hægt er að færa það til, þysja og
+leita.
 
 <Playground height="600px" />
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Bac à sable
 
@@ -7,6 +7,9 @@ Modifiez le DOT à gauche et le SVG se met à jour en direct. Tout s’exécute
 dans votre navigateur — il n’y a pas de serveur. Changez de moteur avec la
 liste déroulante, et utilisez **Exporter en SVG** / **Exporter en PNG** pour
 télécharger le rendu actuel.
+
+**Explorer** ouvre le graphe dans une grande vue où vous pouvez vous déplacer,
+zoomer et rechercher.
 
 <Playground height="600px" />
 

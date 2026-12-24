@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Silnik układu',
+    explore: 'Eksploruj',
     exportSvg: 'Eksportuj SVG',
     exportPng: 'Eksportuj PNG',
     dotSource: 'Kod źródłowy DOT',

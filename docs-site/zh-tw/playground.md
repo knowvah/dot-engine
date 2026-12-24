@@ -1,11 +1,13 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # 遊樂場
 
 編輯左側的 DOT，SVG 就會即時更新。一切都在您的瀏覽器中執行——沒有伺服器。
 使用下拉式選單切換版面配置引擎，並以 **匯出 SVG** / **匯出 PNG**
 下載目前的轉譯結果。
+
+點選**探索**可在大型檢視中開啟圖形，並進行平移、縮放與搜尋。
 
 <Playground height="600px" />
 

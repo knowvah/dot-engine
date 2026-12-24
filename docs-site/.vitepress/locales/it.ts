@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Motore di layout',
+    explore: 'Esplora',
     exportSvg: 'Esporta SVG',
     exportPng: 'Esporta PNG',
     dotSource: 'Sorgente DOT',

@@ -45,6 +45,7 @@ const locale: DocsLocale = {
   },
   components: {
     engineLabel: 'Modul rozloženia',
+    explore: 'Preskúmať',
     exportSvg: 'Exportovať SVG',
     exportPng: 'Exportovať PNG',
     dotSource: 'Zdrojový kód DOT',

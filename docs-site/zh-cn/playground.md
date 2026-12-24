@@ -1,10 +1,12 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # 演练场
 
 编辑左侧的 DOT，右侧的 SVG 会实时更新。一切都在您的浏览器中运行——没有服务器。
 通过下拉菜单切换布局引擎，并使用 **导出 SVG** / **导出 PNG** 下载当前的渲染结果。
+
+点击**探索**可在大视图中打开图，并进行平移、缩放和搜索。
 
 <Playground height="600px" />
 

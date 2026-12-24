@@ -1,11 +1,14 @@
 ---
-sourceHash: d0cc9f30d8838295b6eab9ef7cb1298b5ed2b5634d27dc7f2225188e2e5f3a66
+sourceHash: e80e9b17d1b9870700201eabfa18bf9d2a7df207b3e290887ff72575b6c64d79
 ---
 # Zona de pruebas
 
 Edita el DOT de la izquierda y el SVG se actualiza en vivo. Todo se ejecuta en
 tu navegador — no hay ningún servidor. Cambia de motor con el desplegable y usa
 **Exportar SVG** / **Exportar PNG** para descargar el renderizado actual.
+
+**Explorar** abre el grafo en una vista grande en la que puede desplazarse,
+hacer zoom y buscar.
 
 <Playground height="600px" />
 
