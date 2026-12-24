@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -135,7 +135,6 @@ o cámbialo por un valor admitido.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (sin distinguir mayúsculas) | El grafo (para twopi, una componente; para sfdp, el grafo completo o una componente) tiene 2 o más nodos y el propio recuento de solapamientos de Graphviz (`countOverlap`, que comprueba los polígonos de los nodos) es mayor que 0. Los nodos que solo se tocan por su caja delimitadora no lo activan. circo solo llega a él con un grafo de una sola componente (con varias componentes Graphviz también ignora `overlap`). sfdp solo llega a él cuando `overlap` no es un modo prism | Eliminación de solapamientos de Voronoi (`vAdjust`) |
 | fdp | `overlap=` uno de `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | El modo se alcanza tras los intentos de iteración de fuerzas `N:`, que es cuando esos intentos no eliminan todos los solapamientos (o `N` es 0 o está ausente). Se permite el prefijo `N:`, por ejemplo `3:voronoi` | El algoritmo de ajuste `removeOverlapWith` correspondiente |
 | fdp | `splines=compound` | Siempre, con o sin clústeres | Enrutamiento de aristas que evita clústeres (`compoundEdges`) |
-| sfdp | `smoothing=` cualquier valor salvo `none` o `0` | Siempre | `post_process_smoothing` |
 | sfdp | `rotation=` cualquier número distinto de cero | Siempre | `rotate()` antes de eliminar solapamientos |
 | sfdp | `label_scheme=1` a `4` | Existe un nodo llamado `|edgelabel|...`, `overlap` se resuelve al modo `prism` y, o bien el esquema es 3 o 4, o bien el esquema es 1 o 2 y los intentos prism son mayores que 0 (`overlap=prism` con un número, no el `prism0` predeterminado). Los valores superiores a 4 cuentan como 0. Las etiquetas de arista normales nunca lo activan | Gestión de nodos de etiqueta de arista (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (también `0`, `false`) | Cualquier grafo con al menos un nodo. El mensaje nombra el esquema resuelto | `spring_electrical_embedding_slow` |
@@ -144,7 +143,7 @@ o cámbialo por un valor admitido.
 
 La mayoría de los mensajes tienen la forma
 `<attribute>=<value>: <what> is not supported yet`. Las excepciones son
-`smoothing` y `rotation` (que nombran la rutina que falta), las filas de fdp y
+`rotation` (que nombra la rutina que falta), las filas de fdp y
 la fila de la forma, que usan las redacciones indicadas arriba. Bifurca según
 `err.code === 'UNSUPPORTED_FEATURE'`, no según el texto.
 

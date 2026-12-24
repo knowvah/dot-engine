@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -113,14 +113,13 @@ DOT の作者が何を変更しても、`InternalError` を確実に避けるこ
 | neato、twopi、circo、sfdp | `overlap=voronoi`（大文字小文字を区別しない） | グラフ（twopi ではコンポーネント、sfdp ではグラフ全体またはコンポーネント）に2つ以上のノードがあり、Graphviz 自身の重なり数（`countOverlap`。ノードの多角形をテストする）が0より大きい場合。バウンディングボックスだけが接しているノードでは発動しない。circo がここに到達するのは、単一コンポーネントのグラフだけ（複数のコンポーネントでは、Graphviz も `overlap` を無視する）。sfdp がここに到達するのは、`overlap` が prism モードでない場合だけ | Voronoi による重なりの除去（`vAdjust`） |
 | fdp | `overlap=` の `voronoi`、`oscale`、`vpsc`、`ipsep`、`ortho`、`ortho_yx`、`orthoxy`、`orthoyx`、`portho`、`portho_yx`、`porthoxy`、`porthoyx` のいずれか | `N:` の力学的反復の試行のあとで、そのモードに到達する場合。つまり、それらの試行がすべての重なりを取り除けない場合（または `N` が 0 か省略されている場合）。`N:` プレフィックスは許可される（例: `3:voronoi`） | 対応する `removeOverlapWith` の調整アルゴリズム |
 | fdp | `splines=compound` | クラスターの有無にかかわらず常に | クラスターを避けるエッジルーティング（`compoundEdges`） |
-| sfdp | `smoothing=` の `none` または `0` 以外のすべて | 常に | `post_process_smoothing` |
 | sfdp | `rotation=` の0以外の任意の数 | 常に | 重なり除去の前の `rotate()` |
 | sfdp | `label_scheme=1` から `4` | `|edgelabel|...` という名前のノードが存在し、`overlap` が `prism` モードに解決され、かつ、スキームが3または4であるか、スキームが1または2で prism の試行が0より大きい場合（`overlap=prism` に回数を付けたもの。デフォルトの `prism0` ではない）。4より大きい値は0として扱われる。通常のエッジラベルでは発動しない | エッジラベルノードの処理（`edge_labeling_scheme`） |
 | sfdp | `quadtree=none`（`0`、`false` も） | ノードが1つ以上あるすべてのグラフ。メッセージには解決されたスキームが示される | `spring_electrical_embedding_slow` |
 | sfdp | `quadtree=fast`（`2` も） | ノードが1つ以上あるすべてのグラフ。メッセージには解決されたスキームが示される | `spring_electrical_embedding_fast` |
 | すべてのエンジン | 移植されていない特別な `round_corners` のケースで描かれるノード形状 | ノードがその形状を使う場合。メッセージ: `special shape N not yet ported` | その形状の `round_corners` 描画の分岐。これは、描画ケースのない形状番号に対する内部ガードであり、これに到達する名前付きの形状は知られていない |
 
-ほとんどのメッセージは `<attribute>=<value>: <what> is not supported yet` という形です。例外は `smoothing` と `rotation`（欠けているルーチンの名前を示す）、fdp の行、形状の行で、これらは上記の文言を使います。テキストではなく、`err.code === 'UNSUPPORTED_FEATURE'` で分岐してください。
+ほとんどのメッセージは `<attribute>=<value>: <what> is not supported yet` という形です。例外は `rotation`（欠けているルーチンの名前を示す）、fdp の行、形状の行で、これらは上記の文言を使います。テキストではなく、`err.code === 'UNSUPPORTED_FEATURE'` で分岐してください。
 
 デフォルトを選ぶ値（たとえば `quadtree=normal`、`true`、`yes`、`1`）や、Graphviz が受け付ける値のうち移植済みのもの（たとえば `start=regular`、`start=random`、`mode=hier`、`model=mds`、`model=subset`、`model=circuit`、`mode=KK`、`mode=sgd`、`overlap=prism`、`scale` ファミリー、および neato、twopi、circo、sfdp での `overlap=oscale`、`vpsc`、`ortho*` / `portho*` モード）は、通常どおりレンダリングされます。
 

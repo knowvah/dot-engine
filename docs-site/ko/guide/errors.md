@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -131,7 +131,6 @@ DOT 작성자가 무엇을 바꾸어도 `InternalError`를 확실하게 피할 �
 | neato, twopi, circo, sfdp | `overlap=voronoi`(대소문자 구분 없음) | 그래프(twopi는 컴포넌트, sfdp는 전체 그래프 또는 컴포넌트)에 노드가 2개 이상이고 Graphviz 자체의 겹침 개수(`countOverlap`, 노드 다각형을 검사함)가 0보다 큰 경우. 바운딩 박스로만 닿는 노드는 해당하지 않습니다. circo는 단일 컴포넌트 그래프에서만 도달합니다(컴포넌트가 여러 개이면 Graphviz도 `overlap`을 무시합니다). sfdp는 `overlap`이 prism 모드가 아닐 때만 도달합니다 | 보로노이 겹침 제거(`vAdjust`) |
 | fdp | `overlap=` 다음 중 하나: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | `N:` 힘 반복 시도 뒤에 해당 모드에 도달하는 경우, 즉 그 시도로 겹침이 모두 제거되지 않은 경우(또는 `N`이 0이거나 없는 경우). `N:` 접두사는 허용됩니다(예: `3:voronoi`) | 대응하는 `removeOverlapWith` 조정 알고리즘 |
 | fdp | `splines=compound` | 클러스터 유무와 상관없이 항상 | 클러스터 회피 에지 라우팅(`compoundEdges`) |
-| sfdp | `smoothing=` `none` 또는 `0`을 제외한 모든 값 | 항상 | `post_process_smoothing` |
 | sfdp | `rotation=` 0이 아닌 모든 숫자 | 항상 | 겹침 제거 전의 `rotate()` |
 | sfdp | `label_scheme=1`에서 `4` | `|edgelabel|...`이라는 이름의 노드가 있고, `overlap`이 `prism` 모드로 결정되며, 스킴이 3 또는 4이거나 스킴이 1 또는 2이면서 prism 시도 횟수가 0보다 큰 경우(기본값 `prism0`이 아니라 횟수가 지정된 `overlap=prism`). 4를 넘는 값은 0으로 간주합니다. 일반 에지 레이블은 이 조건을 유발하지 않습니다 | 에지 레이블 노드 처리(`edge_labeling_scheme`) |
 | sfdp | `quadtree=none`(`0`, `false`도 해당) | 노드가 하나 이상인 모든 그래프. 메시지에는 결정된 스킴 이름이 표시됩니다 | `spring_electrical_embedding_slow` |
@@ -139,7 +138,7 @@ DOT 작성자가 무엇을 바꾸어도 `InternalError`를 확실하게 피할 �
 | 모든 엔진 | 포팅되지 않은 특별한 `round_corners` 경우로 그려지는 노드 모양 | 노드가 해당 모양을 사용하는 경우. 메시지: `special shape N not yet ported` | 해당 모양의 `round_corners` 그리기 분기. 그리기 경우가 없는 모양 번호에 대한 내부 방어 장치이며, 이에 도달하는 이름 있는 모양은 알려져 있지 않습니다 |
 
 대부분의 메시지는 `<attribute>=<value>: <what> is not supported yet` 형태입니다.
-예외는 `smoothing`과 `rotation`(누락된 루틴 이름을 표시함), fdp 행, 모양 행이며,
+예외는 `rotation`(누락된 루틴 이름을 표시함), fdp 행, 모양 행이며,
 위 표에 적힌 문구를 사용합니다. 텍스트가 아니라 `err.code === 'UNSUPPORTED_FEATURE'`로
 분기하세요.
 

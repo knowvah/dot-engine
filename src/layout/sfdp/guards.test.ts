@@ -25,23 +25,6 @@ const SFDP_SIMPLE = `graph G {
 }`;
 
 // ---------------------------------------------------------------------------
-// Guard 1: sfdp smoothing != none  (public API — via sfdpLayout)
-// ---------------------------------------------------------------------------
-
-describe('sfdp smoothing guard', () => {
-  it('throws when smoothing="spring" is set on a graph', () => {
-    const g = parse(SFDP_SIMPLE);
-    g.attrs.set('smoothing', 'spring');
-    expect(() => sfdpLayout(g)).toThrow('sfdp smoothing="spring"');
-  });
-
-  it('does not throw with default attrs (no smoothing attribute)', () => {
-    const g = parse(SFDP_SIMPLE);
-    expect(() => sfdpLayout(g)).not.toThrow();
-  });
-});
-
-// ---------------------------------------------------------------------------
 // sfdp overlap dispatch (public API — via sfdpLayout). graphAdjustMode's GTS
 // default is "prism0" (AM_PRISM value 0). On the GTS reference build every
 // supported mode is now wired: prism*/false → AM_PRISM (in-sfdp OverlapSmoother),

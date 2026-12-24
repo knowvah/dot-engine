@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -135,7 +135,6 @@ eroarea, eliminați atributul sau schimbați-l într-o valoare acceptată.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (insensibil la majuscule) | Graful (pentru twopi, o componentă; pentru sfdp, întregul graf sau o componentă) are 2+ noduri, iar numărătoarea proprie a Graphviz pentru suprapuneri (`countOverlap`, care testează poligoanele nodurilor) este peste 0. Nodurile care se ating doar prin caseta de încadrare nu o declanșează. circo ajunge aici doar pentru un graf cu o singură componentă (la mai multe componente Graphviz ignoră și el `overlap`). sfdp ajunge aici doar când `overlap` nu este un mod prism | Eliminarea suprapunerilor Voronoi (`vAdjust`) |
 | fdp | `overlap=` unul dintre `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Modul este atins după încercările de iterații de forțe `N:`, adică atunci când acele încercări nu elimină toate suprapunerile (sau `N` este 0 ori lipsește). Prefixul `N:` este permis, de exemplu `3:voronoi` | Algoritmul de ajustare `removeOverlapWith` corespunzător |
 | fdp | `splines=compound` | Întotdeauna, cu sau fără clustere | Rutarea muchiilor cu ocolirea clusterelor (`compoundEdges`) |
-| sfdp | `smoothing=` orice în afară de `none` sau `0` | Întotdeauna | `post_process_smoothing` |
 | sfdp | `rotation=` orice număr nenul | Întotdeauna | `rotate()` înainte de eliminarea suprapunerilor |
 | sfdp | `label_scheme=1` până la `4` | Există un nod numit `|edgelabel|...`, `overlap` se rezolvă în modul `prism`, iar fie schema este 3 sau 4, fie schema este 1 sau 2 și încercările prism sunt peste 0 (`overlap=prism` cu un număr, nu implicitul `prism0`). Valorile peste 4 se numără ca 0. Etichetele obișnuite de muchie nu o declanșează niciodată | Tratarea nodurilor-etichetă de muchie (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (de asemenea `0`, `false`) | Orice graf cu cel puțin un nod. Mesajul numește schema rezolvată | `spring_electrical_embedding_slow` |
@@ -143,7 +142,7 @@ eroarea, eliminați atributul sau schimbați-l într-o valoare acceptată.
 | toate motoarele | O formă de nod desenată printr-un caz special `round_corners` care nu este portat | Nodul folosește acea formă. Mesaj: `special shape N not yet ported` | Ramura de desenare `round_corners` a formei. Aceasta este o gardă internă împotriva unui număr de formă fără caz de desenare; nu se cunoaște nicio formă cu nume care să ajungă aici |
 
 Cele mai multe mesaje au forma `<attribute>=<value>: <what> is not supported yet`.
-Excepțiile sunt `smoothing` și `rotation` (care numesc rutina lipsă), rândurile
+Excepțiile sunt `rotation` (care numește rutina lipsă), rândurile
 fdp și rândul formelor, care folosesc formulările de mai sus. Ramificați după
 `err.code === 'UNSUPPORTED_FEATURE'`, nu după text.
 

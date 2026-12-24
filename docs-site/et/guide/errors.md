@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -131,7 +131,6 @@ Vea vältimiseks eemaldage atribuut või muutke see toetatud väärtuseks.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (tõstutundetu) | Graafil (twopi puhul komponendil; sfdp puhul kogu graafil või komponendil) on 2+ sõlme ja Graphvizi enda kattuvuste arv (`countOverlap`, mis testib sõlmede hulknurki) on üle 0. Sõlmed, mis puudutavad ainult piirdekasti kaudu, seda ei käivita. circo jõuab selleni ainult ühe komponendiga graafil (mitme komponendi korral eirab Graphviz `overlap`-i samuti). sfdp jõuab selleni ainult siis, kui `overlap` ei ole prisma-režiim | Voronoi kattuvuse eemaldamine (`vAdjust`) |
 | fdp | `overlap=` üks väärtustest `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Režiimini jõutakse pärast `N:` jõuiteratsioonide katseid, st kui need katsed ei eemalda kõiki kattuvusi (või `N` on 0 või puudub). Eesliide `N:` on lubatud, näiteks `3:voronoi` | Vastav `removeOverlapWith` kohandusalgoritm |
 | fdp | `splines=compound` | Alati, klastritega või ilma | Klastreid vältiv servade marsruutimine (`compoundEdges`) |
-| sfdp | `smoothing=` mis tahes muu kui `none` või `0` | Alati | `post_process_smoothing` |
 | sfdp | `rotation=` mis tahes nullist erinev arv | Alati | `rotate()` enne kattuvuse eemaldamist |
 | sfdp | `label_scheme=1` kuni `4` | Olemas on sõlm nimega `|edgelabel|...`, `overlap` lahendub režiimiks `prism` ja kas skeem on 3 või 4 või skeem on 1 või 2 ning prisma katseid on üle 0 (`overlap=prism` arvuga, mitte vaike-`prism0`). Väärtused üle 4 loetakse 0-ks. Tavalised servasildid ei käivita seda kunagi | Servasildi sõlmede käsitlus (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (ka `0`, `false`) | Mis tahes graaf vähemalt ühe sõlmega. Sõnum nimetab lahendatud skeemi | `spring_electrical_embedding_slow` |
@@ -139,7 +138,7 @@ Vea vältimiseks eemaldage atribuut või muutke see toetatud väärtuseks.
 | kõik mootorid | Sõlmekuju, mida joonistab portimata erijuhtum `round_corners` | Sõlm kasutab seda kuju. Sõnum: `special shape N not yet ported` | Kuju `round_corners` joonistusharu. See on sisemine kaitse kujunumbri vastu, millel puudub joonistusjuhtum; ühegi nimega kuju kohta ei ole teada, et see selleni jõuaks |
 
 Enamik sõnumeid on kujul `<attribute>=<value>: <what> is not supported yet`.
-Erandid on `smoothing` ja `rotation` (mis nimetavad puuduvat rutiini), fdp read
+Erandid on `rotation` (mis nimetab puuduvat rutiini), fdp read
 ja kujurida, mis kasutavad ülaltoodud sõnastust. Hargnege
 `err.code === 'UNSUPPORTED_FEATURE'` järgi, mitte teksti järgi.
 

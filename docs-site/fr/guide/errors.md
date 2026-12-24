@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -138,7 +138,6 @@ valeur prise en charge.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (insensible à la casse) | Le graphe (pour twopi, une composante ; pour sfdp, le graphe entier ou une composante) a 2 nœuds ou plus et le décompte de chevauchements propre à Graphviz (`countOverlap`, qui teste les polygones des nœuds) est supérieur à 0. Les nœuds qui ne se touchent que par leur boîte englobante ne le déclenchent pas. circo n’y parvient que pour un graphe à une seule composante (avec plusieurs composantes, Graphviz ignore aussi `overlap`). sfdp n’y parvient que lorsque `overlap` n’est pas un mode prism | Suppression des chevauchements par Voronoï (`vAdjust`) |
 | fdp | `overlap=` l’un de `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Le mode est atteint après les essais d’itérations de forces `N:`, c’est-à-dire lorsque ces essais ne suppriment pas tous les chevauchements (ou que `N` vaut 0 ou est absent). Le préfixe `N:` est autorisé, par exemple `3:voronoi` | L’algorithme d’ajustement `removeOverlapWith` correspondant |
 | fdp | `splines=compound` | Toujours, avec ou sans clusters | Routage des arêtes évitant les clusters (`compoundEdges`) |
-| sfdp | `smoothing=` toute valeur sauf `none` ou `0` | Toujours | `post_process_smoothing` |
 | sfdp | `rotation=` tout nombre non nul | Toujours | `rotate()` avant la suppression des chevauchements |
 | sfdp | `label_scheme=1` à `4` | Un nœud nommé `|edgelabel|...` existe, `overlap` se résout en mode `prism`, et soit le schéma vaut 3 ou 4, soit le schéma vaut 1 ou 2 et les essais prism sont supérieurs à 0 (`overlap=prism` avec un nombre, pas le `prism0` par défaut). Les valeurs supérieures à 4 comptent comme 0. Les étiquettes d’arêtes ordinaires ne le déclenchent jamais | Gestion des nœuds d’étiquettes d’arêtes (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (aussi `0`, `false`) | Tout graphe ayant au moins un nœud. Le message nomme le schéma résolu | `spring_electrical_embedding_slow` |
@@ -146,7 +145,7 @@ valeur prise en charge.
 | tous les moteurs | Une forme de nœud dessinée par un cas spécial de `round_corners` qui n’est pas porté | Le nœud utilise cette forme. Message : `special shape N not yet ported` | La branche de dessin `round_corners` de la forme. C’est une garde interne contre un numéro de forme sans cas de dessin ; aucune forme nommée n’est connue pour l’atteindre |
 
 La plupart des messages ont la forme `<attribute>=<value>: <what> is not supported yet`.
-Les exceptions sont `smoothing` et `rotation` (qui nomment la routine
+Les exceptions sont `rotation` (qui nomme la routine
 manquante), les lignes fdp et la ligne des formes, qui utilisent les
 formulations ci-dessus. Branchez-vous sur `err.code === 'UNSUPPORTED_FEATURE'`,
 pas sur le texte.

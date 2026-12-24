@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -135,7 +135,6 @@ na obsługiwaną wartość.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (bez rozróżniania wielkości liter) | Graf (dla twopi składowa; dla sfdp cały graf lub składowa) ma 2+ węzłów, a własna liczba nakładań Graphviza (`countOverlap`, która testuje wielokąty węzłów) jest większa od 0. Węzły, które stykają się tylko prostokątami ograniczającymi, tego nie wywołują. circo dochodzi do tego tylko dla grafu jednoskładnikowego (przy wielu składowych Graphviz też ignoruje `overlap`). sfdp dochodzi do tego tylko wtedy, gdy `overlap` nie jest trybem prism | Usuwanie nakładań metodą Voronoia (`vAdjust`) |
 | fdp | `overlap=` jedno z: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Tryb jest osiągany po próbach iteracji sił `N:`, czyli gdy te próby nie usuwają wszystkich nakładań (lub `N` wynosi 0 albo jest nieobecne). Prefiks `N:` jest dozwolony, na przykład `3:voronoi` | Odpowiadający algorytm korekty `removeOverlapWith` |
 | fdp | `splines=compound` | Zawsze, z klastrami lub bez | Prowadzenie krawędzi omijające klastry (`compoundEdges`) |
-| sfdp | `smoothing=` cokolwiek poza `none` lub `0` | Zawsze | `post_process_smoothing` |
 | sfdp | `rotation=` dowolna liczba różna od zera | Zawsze | `rotate()` przed usuwaniem nakładań |
 | sfdp | `label_scheme=1` do `4` | Istnieje węzeł o nazwie `|edgelabel|...`, `overlap` rozstrzyga się do trybu `prism`, a schemat ma wartość 3 lub 4 albo schemat ma wartość 1 lub 2, a próby prism są większe od 0 (`overlap=prism` z liczbą, nie domyślne `prism0`). Wartości powyżej 4 liczą się jako 0. Zwykłe etykiety krawędzi nigdy tego nie wywołują | Obsługa węzłów etykiet krawędzi (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (także `0`, `false`) | Dowolny graf z co najmniej jednym węzłem. Komunikat wymienia rozstrzygnięty schemat | `spring_electrical_embedding_slow` |
@@ -143,7 +142,7 @@ na obsługiwaną wartość.
 | wszystkie silniki | Kształt węzła rysowany przez specjalny przypadek `round_corners`, który nie został przeniesiony | Węzeł używa tego kształtu. Komunikat: `special shape N not yet ported` | Gałąź rysowania `round_corners` dla tego kształtu. To wewnętrzna osłona przed numerem kształtu bez przypadku rysowania; nie jest znany żaden nazwany kształt, który by do niej docierał |
 
 Większość komunikatów ma postać `<attribute>=<value>: <what> is not supported yet`.
-Wyjątki to `smoothing` i `rotation` (które nazywają brakującą procedurę),
+Wyjątki to `rotation` (które nazywa brakującą procedurę),
 wiersze fdp oraz wiersz o kształcie, które używają sformułowań podanych wyżej.
 Rozgałęziaj po `err.code === 'UNSUPPORTED_FEATURE'`, a nie po tekście.
 

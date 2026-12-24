@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -135,7 +135,6 @@ elkerüléséhez távolítsa el az attribútumot, vagy változtassa támogatott 
 | neato, twopi, circo, sfdp | `overlap=voronoi` (kis- és nagybetűre érzéketlen) | A gráfnak (a twopi-nál egy komponensnek; az sfdp-nél a teljes gráfnak vagy egy komponensnek) 2+ csúcsa van, és a Graphviz saját átfedésszámlálója (`countOverlap`, amely a csúcssokszögeket teszteli) 0 fölött van. Azok a csúcsok, amelyek csak befoglaló dobozukkal érintkeznek, nem váltják ki. A circo csak egykomponensű gráfnál éri el (több komponensnél a Graphviz az `overlap`-et is figyelmen kívül hagyja). Az sfdp csak akkor éri el, ha az `overlap` nem prizma módú | Voronoi-alapú átfedéseltávolítás (`vAdjust`) |
 | fdp | `overlap=` a következők egyike: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | A módot az `N:` erőiterációs próbálkozások után éri el, vagyis amikor ezek a próbálkozások nem távolítanak el minden átfedést (vagy az `N` 0 vagy hiányzik). Az `N:` előtag megengedett, például `3:voronoi` | A megfelelő `removeOverlapWith` igazító algoritmus |
 | fdp | `splines=compound` | Mindig, klaszterekkel vagy anélkül | Klasztert elkerülő élvezetés (`compoundEdges`) |
-| sfdp | `smoothing=` bármi, kivéve `none` vagy `0` | Mindig | `post_process_smoothing` |
 | sfdp | `rotation=` bármely nem nulla szám | Mindig | `rotate()` az átfedéseltávolítás előtt |
 | sfdp | `label_scheme=1` – `4` | Létezik `|edgelabel|...` nevű csúcs, az `overlap` `prism` módra oldódik fel, és vagy a séma 3 vagy 4, vagy a séma 1 vagy 2, és a prizmapróbálkozások száma 0 fölött van (`overlap=prism` számmal, nem az alapértelmezett `prism0`). A 4 fölötti értékek 0-nak számítanak. A szokásos élfeliratok sosem váltják ki | Élfelirat-csúcsok kezelése (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (és `0`, `false`) | Bármely gráf, amelyben van legalább egy csúcs. Az üzenet megnevezi a feloldott sémát | `spring_electrical_embedding_slow` |
@@ -143,7 +142,7 @@ elkerüléséhez távolítsa el az attribútumot, vagy változtassa támogatott 
 | minden motor | Egy portolatlan, különleges `round_corners` esettel rajzolt csúcsalakzat | A csúcs azt az alakzatot használja. Üzenet: `special shape N not yet ported` | Az alakzat `round_corners` rajzolási ága. Ez belső védőkorlát az olyan alakzatszám ellen, amelyhez nincs rajzolási eset; nem ismert névvel rendelkező alakzat, amely eljutna idáig |
 
 A legtöbb üzenet alakja `<attribútum>=<érték>: <mi> is not supported yet`. A
-kivételek a `smoothing` és a `rotation` (amelyek a hiányzó rutint nevezik meg),
+kivételek a `rotation` (amely a hiányzó rutint nevezi meg),
 az fdp sorok és az alakzatsor, amelyek a fenti megfogalmazásokat használják. Az
 `err.code === 'UNSUPPORTED_FEATURE'` alapján ágazzon el, ne a szöveg alapján.
 

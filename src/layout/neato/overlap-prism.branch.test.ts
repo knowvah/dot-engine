@@ -14,7 +14,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { crand, csrand } from '../../common/crand.js';
-import { callTri, getOverlapGraph, removeOverlapPrism } from './overlap-prism.js';
+import { callTri } from './call-tri.js';
+import { getOverlapGraph, removeOverlapPrism } from './overlap-prism.js';
 
 // ---------------------------------------------------------------------------
 // callTri — n=0/1/2/3+ branches (L52 cond-expr, L58 n===2 special case)

@@ -415,8 +415,7 @@ Everything below is the full per-module catalog backing this list.
   (`spring-driver.ts` routes overlap through `overlap-prism.ts:removeOverlapPrism`,
   with `resolveControl` in `index.ts` selecting in-layout vs post-layout
   `adjustNodesScale`); `beautify` is ported (native-exact); the
-  Triangle/StressMajorization smoothers (`smoothing=`) are unported and loud
-  ([Errors and exceptions](../../docs-site/guide/errors.md#unsupported-feature-reference))
+  smoothers (`smoothing=`) are in `post-process.ts` and `stress-smoother.ts`
 - [x] sparse_solve.c → `src/layout/sfdp/sparse-solve.ts` (`diag_precon_new`,
   `conjugate_gradient`, `SparseMatrix_solve`)
 - [ ] sfdpinit `edge_labeling_scheme > 0` — the `|edgelabel|` branch is unported
@@ -727,6 +726,7 @@ Actions, in dependence order:
      the slow and fast embeddings are unported (v2-fidelity T5).
    - `smoothing` — already threw before this work (post_process_smoothing
      unported). Native moves 11.01pt at `smoothing=rng`.
+     **Ported 2026-12-24**, all six schemes.
    - Vacuous on both sides, so unmeasurable rather than wrong: sfdp `levels`;
      fdp `normalize`. sfdp `label_scheme` is vacuous except on graphs with
      user `|edgelabel|` nodes, where it is now loud (v2-fidelity T5). fdp `T0` moves both sides but the engine

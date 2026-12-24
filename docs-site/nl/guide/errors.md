@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -136,7 +136,6 @@ attribuut of wijzigt u het naar een ondersteunde waarde.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (hoofdletterongevoelig) | De graaf (voor twopi een component; voor sfdp de hele graaf of een component) heeft 2+ knopen en de eigen overlaptelling van Graphviz (`countOverlap`, die knoopveelhoeken toetst) is groter dan 0. Knopen die elkaar alleen via het omsluitende kader raken, triggeren het niet. circo bereikt het alleen voor een graaf met één component (bij meerdere componenten negeert Graphviz `overlap` ook). sfdp bereikt het alleen wanneer `overlap` geen prism-modus is | Voronoi-overlapverwijdering (`vAdjust`) |
 | fdp | `overlap=` een van `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | De modus wordt bereikt na de `N:`-krachtiteratiepogingen, dat wil zeggen wanneer die pogingen niet alle overlap verwijderen (of `N` is 0 of ontbreekt). Het voorvoegsel `N:` is toegestaan, bijvoorbeeld `3:voronoi` | Het bijbehorende `removeOverlapWith`-aanpassingsalgoritme |
 | fdp | `splines=compound` | Altijd, met of zonder clusters | Clustermijdende kantroutering (`compoundEdges`) |
-| sfdp | `smoothing=` alles behalve `none` of `0` | Altijd | `post_process_smoothing` |
 | sfdp | `rotation=` elk getal ongelijk aan nul | Altijd | `rotate()` vóór overlapverwijdering |
 | sfdp | `label_scheme=1` tot `4` | Er bestaat een knoop met de naam `|edgelabel|...`, `overlap` resolveert naar de modus `prism`, en ofwel het schema is 3 of 4, ofwel het schema is 1 of 2 en het aantal prism-pogingen is groter dan 0 (`overlap=prism` met een getal, niet de standaard `prism0`). Waarden boven 4 tellen als 0. Gewone kantlabels triggeren het nooit | Afhandeling van kantlabelknopen (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (ook `0`, `false`) | Elke graaf met minstens één knoop. Het bericht noemt het opgeloste schema | `spring_electrical_embedding_slow` |
@@ -144,8 +143,8 @@ attribuut of wijzigt u het naar een ondersteunde waarde.
 | alle engines | Een knoopvorm die door een speciaal `round_corners`-geval wordt getekend dat niet is geport | De knoop gebruikt die vorm. Bericht: `special shape N not yet ported` | De tekentak `round_corners` van de vorm. Dit is een interne bewaker tegen een vormnummer zonder tekengeval; van geen enkele benoemde vorm is bekend dat die er komt |
 
 De meeste berichten hebben de vorm `<attribute>=<value>: <what> is not supported yet`.
-De uitzonderingen zijn `smoothing` en `rotation` (die de ontbrekende routine
-noemen), de fdp-rijen en de vormrij, die de bovenstaande bewoordingen gebruiken.
+De uitzonderingen zijn `rotation` (die de ontbrekende routine
+noemt), de fdp-rijen en de vormrij, die de bovenstaande bewoordingen gebruiken.
 Vertak op `err.code === 'UNSUPPORTED_FEATURE'`, niet op de tekst.
 
 Waarden die de standaard selecteren (bijvoorbeeld `quadtree=normal`, `true`,

@@ -141,7 +141,7 @@ only the class changes:
 |-------|--------|-------|
 | C `assert` / uncaught C++ `throw` sites (neato gts triangulation and multispline router, vpsc solver, ortho, label index, pack-components, fdp ports, twopi circle, gvc job) | `Error` | `InternalError` `INTERNAL_ERROR` |
 | C `agerr` + `exit` sites (label rectangle-tree overflow, XML escape of malformed UTF-8) | `Error` | `RenderError` `RENDER_ERROR` |
-| Graphviz features the port has not implemented (fdp overlap modes, sfdp `smoothing=` / `rotation=`, special shapes) | `Error` | `RenderError` `UNSUPPORTED_FEATURE` (`type: 'semantic'`) |
+| Graphviz features the port has not implemented (fdp overlap modes, sfdp `rotation=`, special shapes) | `Error` | `RenderError` `UNSUPPORTED_FEATURE` (`type: 'semantic'`) |
 | gts constrained-Delaunay paths where C continues instead of failing | `Error` | No throw; behaviour now matches C |
 
 Attributes that rendered an approximation in 1.x and now throw

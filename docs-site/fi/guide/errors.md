@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -136,7 +136,6 @@ tuettuun arvoon.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (kirjainkoosta riippumaton) | Graafissa (twopilla komponentissa; sfdp:llä koko graafissa tai komponentissa) on 2+ solmua ja Graphvizin oma päällekkäisyyslaskuri (`countOverlap`, joka testaa solmujen monikulmiot) on yli 0. Solmut, jotka koskettavat vain rajauslaatikoillaan, eivät laukaise sitä. circo saavuttaa sen vain yhden komponentin graafille (usealla komponentilla Graphviz ohittaa myös `overlap`-arvon). sfdp saavuttaa sen vain, kun `overlap` ei ole prism-tila | Voronoi-päällekkäisyyden poisto (`vAdjust`) |
 | fdp | `overlap=` jokin arvoista `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Tila saavutetaan `N:`-voimaiteraatioyritysten jälkeen, eli kun nuo yritykset eivät poista kaikkia päällekkäisyyksiä (tai `N` on 0 tai puuttuu). `N:`-etuliite on sallittu, esimerkiksi `3:voronoi` | Vastaava `removeOverlapWith`-säätöalgoritmi |
 | fdp | `splines=compound` | Aina, klustereiden kanssa tai ilman | Klustereita väistävä kaarten reititys (`compoundEdges`) |
-| sfdp | `smoothing=` mikä tahansa paitsi `none` tai `0` | Aina | `post_process_smoothing` |
 | sfdp | `rotation=` mikä tahansa nollasta poikkeava luku | Aina | `rotate()` ennen päällekkäisyyden poistoa |
 | sfdp | `label_scheme=1` – `4` | Solmu nimeltä `|edgelabel|...` on olemassa, `overlap` ratkeaa `prism`-tilaan, ja joko skeema on 3 tai 4, tai skeema on 1 tai 2 ja prism-yritykset ovat yli 0 (`overlap=prism` luvun kanssa, ei oletus `prism0`). Arvot yli 4 lasketaan arvoksi 0. Tavalliset kaarten selitteet eivät koskaan laukaise sitä | Kaariselitesolmujen käsittely (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (myös `0`, `false`) | Mikä tahansa graafi, jossa on vähintään yksi solmu. Viesti nimeää ratkaistun skeeman | `spring_electrical_embedding_slow` |
@@ -144,7 +143,7 @@ tuettuun arvoon.
 | kaikki moottorit | Solmun muoto, joka piirretään portaamattomalla `round_corners`-erikoistapauksella | Solmu käyttää kyseistä muotoa. Viesti: `special shape N not yet ported` | Muodon `round_corners`-piirtohaara. Tämä on sisäinen vartija muodon numerolle, jolla ei ole piirtotapausta; mikään nimetty muoto ei tiettävästi saavuta sitä |
 
 Useimmat viestit ovat muotoa `<attribute>=<value>: <what> is not supported yet`.
-Poikkeuksia ovat `smoothing` ja `rotation` (jotka nimeävät puuttuvan rutiinin),
+Poikkeuksia ovat `rotation` (joka nimeää puuttuvan rutiinin),
 fdp-rivit ja muotorivi, jotka käyttävät yllä olevia sanamuotoja. Haaraudu
 `err.code === 'UNSUPPORTED_FEATURE'`-ehdon, älä tekstin perusteella.
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -134,7 +134,6 @@ For å unngå feilen fjerner du attributtet eller endrer det til en støttet ver
 | neato, twopi, circo, sfdp | `overlap=voronoi` (ikke skille mellom store og små bokstaver) | Grafen (for twopi en komponent; for sfdp hele grafen eller en komponent) har 2+ noder, og Graphvizs egen overlappstelling (`countOverlap`, som tester nodepolygoner) er over 0. Noder som bare berører hverandre med avgrensningsboksen utløser det ikke. circo når det bare for en graf med én komponent (ved flere komponenter ignorerer Graphviz også `overlap`). sfdp når det bare når `overlap` ikke er en prismemodus | Voronoi-fjerning av overlapp (`vAdjust`) |
 | fdp | `overlap=` en av `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Modusen nås etter `N:`-kraftiterasjonsforsøkene, altså når disse forsøkene ikke fjerner all overlapp (eller `N` er 0 eller mangler). Prefikset `N:` er tillatt, for eksempel `3:voronoi` | Den tilsvarende justeringsalgoritmen i `removeOverlapWith` |
 | fdp | `splines=compound` | Alltid, med eller uten klynger | Klyngeunngående kantruting (`compoundEdges`) |
-| sfdp | `smoothing=` alt unntatt `none` eller `0` | Alltid | `post_process_smoothing` |
 | sfdp | `rotation=` ethvert tall som ikke er null | Alltid | `rotate()` før fjerning av overlapp |
 | sfdp | `label_scheme=1` til `4` | En node med navn `|edgelabel|...` finnes, `overlap` løses til modusen `prism`, og enten er skjemaet 3 eller 4, eller skjemaet er 1 eller 2 og prismeforsøkene er over 0 (`overlap=prism` med et tall, ikke standarden `prism0`). Verdier over 4 regnes som 0. Vanlige kantetiketter utløser det aldri | Håndtering av kantetikettnoder (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (også `0`, `false`) | Enhver graf med minst én node. Meldingen navngir det løste skjemaet | `spring_electrical_embedding_slow` |
@@ -142,7 +141,7 @@ For å unngå feilen fjerner du attributtet eller endrer det til en støttet ver
 | alle motorer | En nodeform tegnet av et spesialtilfelle i `round_corners` som ikke er portert | Noden bruker den formen. Melding: `special shape N not yet ported` | Tegnegrenen `round_corners` for formen. Dette er en intern vaktsjekk mot et formnummer uten tegnetilfelle; ingen navngitt form er kjent for å nå den |
 
 De fleste meldinger har formen `<attribute>=<value>: <what> is not supported yet`.
-Unntakene er `smoothing` og `rotation` (som navngir den manglende rutinen),
+Unntakene er `rotation` (som navngir den manglende rutinen),
 fdp-radene og formraden, som bruker formuleringene ovenfor. Forgren på
 `err.code === 'UNSUPPORTED_FEATURE'`, ikke på teksten.
 

@@ -128,7 +128,6 @@ To avoid the error, remove the attribute or change it to a supported value.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (case-insensitive) | The graph (for twopi, a component; for sfdp, the whole graph or a component) has 2+ nodes and Graphviz's own overlap count (`countOverlap`, which tests node polygons) is above 0. Nodes that only touch by bounding box do not trigger it. circo reaches it only for a single-component graph (on several components Graphviz ignores `overlap` too). sfdp reaches it only when `overlap` is not a prism mode | Voronoi overlap removal (`vAdjust`) |
 | fdp | `overlap=` one of `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | The mode is reached after the `N:` force-iteration tries, which is when those tries do not remove every overlap (or `N` is 0 or absent). The `N:` prefix is allowed, for example `3:voronoi` | The matching `removeOverlapWith` adjust algorithm |
 | fdp | `splines=compound` | Always, with or without clusters | Cluster-avoiding edge routing (`compoundEdges`) |
-| sfdp | `smoothing=` anything except `none` or `0` | Always | `post_process_smoothing` |
 | sfdp | `rotation=` any non-zero number | Always | `rotate()` before overlap removal |
 | sfdp | `label_scheme=1` to `4` | A node named `|edgelabel|...` exists, `overlap` resolves to `prism` mode, and either the scheme is 3 or 4, or the scheme is 1 or 2 and the prism tries are above 0 (`overlap=prism` with a count, not the default `prism0`). Values above 4 count as 0. Ordinary edge labels never trigger it | Edge-label node handling (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (also `0`, `false`) | Any graph with at least one node. The message names the resolved scheme | `spring_electrical_embedding_slow` |
@@ -136,7 +135,7 @@ To avoid the error, remove the attribute or change it to a supported value.
 | all engines | A node shape drawn by a special `round_corners` case that is not ported | The node uses that shape. Message: `special shape N not yet ported` | The shape's `round_corners` drawing branch. This is an internal guard against a shape number with no drawing case; no named shape is known to reach it |
 
 Most messages have the form `<attribute>=<value>: <what> is not supported yet`.
-The exceptions are `smoothing` and `rotation` (which name the missing routine),
+The exceptions are `rotation` (which names the missing routine),
 the fdp rows, and the shape row, which use the wordings above. Branch on
 `err.code === 'UNSUPPORTED_FEATURE'`, not on the text.
 
