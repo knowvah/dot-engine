@@ -16,7 +16,7 @@ export function initRankIn(v: Node): void {
   if (!inp) return;
   for (let i = 0; i < inp.size; i++) {
     const e = inp.list[i];
-    const r = (e.tail.info.rank ?? 0) + (e.info.minlen ?? 1);
+    const r = ((e.tail.info.rank ?? 0) + (e.info.minlen ?? 1)) | 0;
     if (r > (v.info.rank ?? 0)) v.info.rank = r;
   }
 }

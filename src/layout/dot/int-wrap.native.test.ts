@@ -15,6 +15,7 @@
 // @see lib/dotgen/class2.c:merge_chain
 // @see lib/common/routespl.c:makeStraightEdges
 // @see lib/common/utils.c:late_int
+// @see lib/common/ns.c:rank2
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it, expect, vi } from 'vitest';
@@ -49,7 +50,7 @@ function failure(src: string): { code: string | undefined; stderr: unknown[][] }
 
 describe('int wrap and saturation: equal to native', () => {
   it('finds every fixture', () => {
-    expect(names).toHaveLength(22);
+    expect(names).toHaveLength(25);
   });
 
   it.each(names)('%s', (name) => {
@@ -90,5 +91,27 @@ describe('a weight sum that wraps to a negative weight is reported', () => {
     ['rank.c:merge, newrank', `digraph{newrank=true a->b[${HEAVY}] a->b[${HEAVY}]}`],
   ])('%s', (_site, src) => {
     expect(failure(src)).toEqual({ code: 'RENDER_ERROR', stderr: [[AGERR_SUM]] });
+  });
+});
+
+describe('network simplex past INT_MAX (ns.c)', () => {
+  it('draws a graph whose cut values pass INT_MAX, where native loops forever', () => {
+    const src = 'digraph { a -> c [weight=600000000]; b -> e [weight=900000000]; '
+      + 'e -> c [weight=1000000000]; e -> b [weight=900000000] }';
+    const plain = render(parse(src), 'plain', { engine: 'dot' });
+    // The layout of the same graph with every weight divided by 10^8.
+    const small = render(parse(src.replaceAll('00000000]', ']')), 'plain', { engine: 'dot' });
+    expect(plain).toBe(small);
+    expect(plain.match(/^node /gm)).toHaveLength(4);
+  });
+
+  it.each([
+    ['rank1', 'digraph{a->b[minlen=2000000000] b->c[minlen=2000000000]}'],
+    ['newrank', 'digraph{newrank=true a->b[minlen=2000000000] b->c[minlen=2000000000]}'],
+  ])('reports a rank range that wraps to a negative size, as native does: %s', (_name, src) => {
+    expect(failure(src)).toEqual({
+      code: 'RENDER_ERROR',
+      stderr: [['integer overflow when trying to allocate 18446744071709551617 * 4 bytes']],
+    });
   });
 });
