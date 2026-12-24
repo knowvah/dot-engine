@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T07:41:58.700Z",
+  "generatedAt": "2026-12-23T22:25:57.096Z",
   "generatedWith": "test/corpus/engine-walk.ts",
   "engine": "twopi",
   "tolerance": 0.01,
   "oracleVersion": "dot 16.1.3",
   "total": 957,
   "counts": {
-    "pass": 941,
-    "diverged": 4,
+    "pass": 939,
+    "diverged": 6,
     "oracle-error": 1,
     "port-error": 2,
     "timeout": 0,
@@ -5214,9 +5214,11 @@
     {
       "id": "tree-graphs-undirected-ngk10_4",
       "size": 1754,
-      "status": "pass",
-      "oracleMs": 63,
-      "portMs": 836
+      "status": "diverged",
+      "oracleMs": 75,
+      "portMs": 2608,
+      "nDiffs": 172,
+      "firstDiff": "[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 648.24 vs 648.28"
     },
     {
       "id": "linux.i386-hashtable",
@@ -5505,10 +5507,11 @@
     {
       "id": "2242",
       "size": 2125,
-      "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 478
+      "status": "diverged",
+      "oracleMs": 23,
+      "portMs": 1257,
+      "nDiffs": 591,
+      "firstDiff": "[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[4]: 412.37 vs 342.66"
     },
     {
       "id": "share-fsm",

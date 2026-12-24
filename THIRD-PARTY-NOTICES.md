@@ -1,13 +1,15 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 # Third-party notices
 
-`@knowvah/dot-engine` is licensed under EPL-2.0 (see `LICENSE`). The file
-`dist/topfish.js`, with its source map, also contains the software below, under its own
-licence. No other file of the package does.
+`@knowvah/dot-engine` is licensed under EPL-2.0 (see `LICENSE`). The
+JavaScript files in `dist/`, with their source maps, also contain the software below,
+under its own licence.
 
 ## Delaunator 5.1.0
 
 <https://github.com/mapbox/delaunator>
+
+`src/layout/neato/delaunator.ts` is a changed port of it to TypeScript.
 
 ```text
 ISC License

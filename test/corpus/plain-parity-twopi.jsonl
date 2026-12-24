@@ -724,7 +724,7 @@
 {"id":"macosx-ordering_dot","path":"macosx/ordering_dot.gv","size":2097,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"nshare-ordering_dot","path":"nshare/ordering_dot.gv","size":2097,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"windows-fsm","path":"windows/fsm.gv","size":2124,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2242","path":"2242.dot","size":2125,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2242","path":"2242.dot","size":2125,"verdict":"accepted","formats":{"plain":{"verdict":"accepted","diffCount":78,"firstDiffs":["[graph] [graph]/width: port=5.7274 native=4.7592","[node] END_EE/x: port=2.6357 native=1.473","[node] END_EE/y: port=4.6026 native=4.4082","[node] END_EF/x: port=4.1347 native=3.1677","[node] END_FF/x: port=5.1962 native=4.2279"]},"plain-ext":{"verdict":"accepted","diffCount":78,"firstDiffs":["[graph] [graph]/width: port=5.7274 native=4.7592","[node] END_EE/x: port=2.6357 native=1.473","[node] END_EE/y: port=4.6026 native=4.4082","[node] END_EF/x: port=4.1347 native=3.1677","[node] END_FF/x: port=5.1962 native=4.2279"]}}}
 {"id":"share-fsm","path":"share/fsm.gv","size":2142,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-sr_circle","path":"graphs/sr_circle.gv","size":2152,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-sr_box","path":"graphs/sr_box.gv","size":2149,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}

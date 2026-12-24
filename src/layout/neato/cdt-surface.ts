@@ -34,7 +34,7 @@
  * @see lib/neatogen/delaunay.c:tri / mkSurface / delaunay_remove_holes
  */
 
-import { incircle, orient2d } from './delaunay.js';
+import { incircle, orient2d } from './predicates.js';
 import { InternalError } from '../../errors.js';
 import { gtsTriangleEnclosing } from './gts-triangle.js';
 
@@ -79,12 +79,12 @@ class Cdt {
   constructor(private readonly px: number[], private readonly py: number[]) {}
 
   private orient(a: number, b: number, c: number): number {
-    return orient2d(this.px, this.py, a, b, c);
+    return orient2d({ x: this.px, y: this.py }, a, b, c);
   }
 
   /** gts_point_in_circle(v4, v1, v2, v3) > 0 — strictly inside. */
   private inCircle(v1: number, v2: number, v3: number, v4: number): number {
-    return incircle(this.px, this.py, v1, v2, v3, v4);
+    return incircle({ x: this.px, y: this.py }, [v1, v2, v3, v4]);
   }
 
   // -------------------------------------------------------------------
@@ -207,7 +207,7 @@ class Cdt {
     // mirror gts_point_orientation(o, v, p) with o and p raw points
     const pxArr = this.px; const pyArr = this.py;
     pxArr.push(ox, cx); pyArr.push(oy, cy);
-    const r = orient2d(pxArr, pyArr, pxArr.length - 2, b, pxArr.length - 1);
+    const r = orient2d({ x: pxArr, y: pyArr }, pxArr.length - 2, b, pxArr.length - 1);
     pxArr.length -= 2; pyArr.length -= 2;
     return r;
   }
@@ -251,7 +251,7 @@ class Cdt {
   private orientToward(a: number, b: number, x: number, y: number): number {
     const pxArr = this.px; const pyArr = this.py;
     pxArr.push(x); pyArr.push(y);
-    const r = orient2d(pxArr, pyArr, a, b, pxArr.length - 1);
+    const r = orient2d({ x: pxArr, y: pyArr }, a, b, pxArr.length - 1);
     pxArr.length -= 1; pyArr.length -= 1;
     return r;
   }

@@ -85,13 +85,6 @@
       "rationale": "layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24."
     },
     {
-      "id": "graphs-b103",
-      "engine": "fdp",
-      "opClass": "[graph]/_draw_/op[2].P[3]",
-      "delta": 2659.61,
-      "rationale": "layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24."
-    },
-    {
       "id": "1585_1",
       "engine": "sfdp",
       "opClass": "[graph]/_draw_/op[2].P[3]",
@@ -1738,6 +1731,104 @@
       "opClass": "edge:10->1#0/_draw_/op[1].b[3]",
       "delta": 0.72,
       "rationale": "layout drift inherited from the circo xdot engine track: 1855 is accepted there as an A1 libm cos/sin divergence (forcing-proved, post-16.1 follow-ups mission T12); json re-emits the same layout (599 diffs, max 0.711). Journal 2026-10-18."
+    },
+    {
+      "id": "tree-graphs-undirected-ngk10_4",
+      "engine": "circo",
+      "opClass": "edge:1->30#0/_draw_/op[1].b[1]",
+      "delta": 0.02,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "1718",
+      "engine": "fdp",
+      "opClass": "[graph]/_draw_/op[2].P[3]",
+      "delta": 4.2,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "graphs-badvoro",
+      "engine": "fdp",
+      "opClass": "edge:artnva80->artnva66#0/_draw_/op[1].b[5]",
+      "delta": 1.14,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "2095_1",
+      "engine": "fdp",
+      "opClass": "edge:417->426#0/_draw_/op[1].b[6]",
+      "delta": 0.72,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "graphs-root",
+      "engine": "fdp",
+      "opClass": "edge:336->17E#0/_draw_/op[1].b[5]",
+      "delta": 1,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "linux.i386-b102",
+      "engine": "fdp",
+      "opClass": "[graph]/_draw_/op[2].P[4]",
+      "delta": 8.6,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "share-b102",
+      "engine": "fdp",
+      "opClass": "[graph]/_draw_/op[2].P[3]",
+      "delta": 9.13,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "windows-b102",
+      "engine": "fdp",
+      "opClass": "[graph]/_draw_/op[2].P[3]",
+      "delta": 190.2,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "nshare-root_twopi",
+      "engine": "fdp",
+      "opClass": "[graph]/_draw_/op[2].P[3]",
+      "delta": 932.79,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "graphs-b100",
+      "engine": "fdp",
+      "opClass": "[graph]/_draw_/op[2].P[4]",
+      "delta": 138.73,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "graphs-b104",
+      "engine": "fdp",
+      "opClass": "[graph]/_draw_/op[2].P[4]",
+      "delta": 138.73,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "2108",
+      "engine": "fdp",
+      "opClass": "edge:ITEM_2788-at-SITE_90->Deliver-ITEM_2788-from-SITE_90-3085#0/pos[0]",
+      "delta": 1,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "tree-graphs-undirected-ngk10_4",
+      "engine": "twopi",
+      "opClass": "[graph]/_draw_/op[2].P[3]",
+      "delta": 0.25,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
+    },
+    {
+      "id": "2242",
+      "engine": "twopi",
+      "opClass": "[graph]/_draw_/op[2].P[4]",
+      "delta": 83.72,
+      "rationale": "A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010)."
     }
   ]
 }

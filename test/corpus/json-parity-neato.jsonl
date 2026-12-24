@@ -689,7 +689,7 @@
 {"id":"graphs-weight","path":"graphs/weight.gv","size":1720,"verdict":"conformant"}
 {"id":"linux.i386-hashtable","path":"linux.i386/hashtable.gv","size":1756,"verdict":"conformant"}
 {"id":"share-hashtable","path":"share/hashtable.gv","size":1756,"verdict":"conformant"}
-{"id":"tree-graphs-undirected-ngk10_4","path":"../graphs/undirected/ngk10_4.gv","size":1754,"verdict":"oracle-nondeterministic","nDraws":3,"diffCount":2,"firstDiff":"edge:13->24#0/_draw_[opCount]"}
+{"id":"tree-graphs-undirected-ngk10_4","path":"../graphs/undirected/ngk10_4.gv","size":1754,"verdict":"conformant"}
 {"id":"windows-hashtable","path":"windows/hashtable.gv","size":1756,"verdict":"conformant"}
 {"id":"graphs-viewfile","path":"graphs/viewfile.gv","size":1767,"verdict":"conformant"}
 {"id":"tree-graphs-directed-viewfile","path":"../graphs/directed/viewfile.gv","size":1767,"verdict":"conformant"}

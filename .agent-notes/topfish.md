@@ -7,7 +7,8 @@
   rounding: its first triangle has no area, and later points count as duplicates. It gives no
   error. It also takes points closer than 2^-52 (absolute) for one, so tiny coordinates need
   scaling first.
-- **Impact**: whoever replaces `delaunayTri` (#430) needs `joinDropped` and the scaling too.
+- **Impact**: resolved by #430: `src/layout/neato/triangulation.ts` inserts the points that the
+  sweep leaves out, and tests duplicates by exact equality. Do not go back to the package.
 - **Confidence**: High
 
 ## Observation: C's neighbour lists differ from run to run

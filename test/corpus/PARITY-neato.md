@@ -12,10 +12,10 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 957 (generated 2026-12-16T22:45:58.830Z)
+- **Surveyed:** 957 (generated 2026-12-23T22:25:51.988Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 953 (99.8%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 2 · **accepted (A1-drift class):** 0
-- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 1 (excluded from pass %) · **oracle-nondeterministic:** 1 (native output varies run to run; excluded from pass %, not a regression)
+- **pass:** 954 (99.8%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 2 · **accepted (A1-drift class):** 0
+- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 1 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
 ## Accepted deltas (2) — documented, not chased
 
@@ -50,16 +50,5 @@ _(none)_
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle-error | Command failed: dot -K neato -Txdot git/graphviz-16.1.3/share/examples/world. |
 
 **oracle errors:** 1 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
-## Oracle-nondeterministic (1)
-
-Native output varies run to run on these ids, so they are not scored. `source`
-says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
-`probe` is the walk drawing native again on a divergence
-(`test/corpus/oracle-nondeterminism.ts`).
-
-| id | distinct native outputs | source |
-|---|---:|---|
-| [`tree-graphs-undirected-ngk10_4`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/undirected/ngk10_4.gv) | 2 | probe |
-
-_Passing ids (953) are omitted for brevity — the full roster is in
+_Passing ids (954) are omitted for brevity — the full roster is in
 `parity-neato.json`._

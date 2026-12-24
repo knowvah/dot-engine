@@ -7,6 +7,10 @@
 Accepted 2026-12-23 by the maintainer, who chose to bundle Delaunator the same day. It
 names no oracle: ADR-0006 stays the one that does. (ADR-0008 is the one on speed patches.)
 
+Amended by [ADR-0010](0010-exact-delaunay-triangulation.md): the port's own exact
+triangulation replaces the Delaunator package of decision 4. Of four points on a circle,
+the diagonal from the lowest-numbered one is now used, so a view can differ from 2.16.0.
+
 ## Context
 
 dot-explorer shows graphs of 150,000 nodes. It needs a view that keeps detail around a
