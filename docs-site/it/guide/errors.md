@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -137,7 +137,6 @@ l'attributo o cambialo con un valore supportato.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (senza distinzione tra maiuscole e minuscole) | Il grafo (per twopi, una componente; per sfdp, l'intero grafo o una componente) ha 2+ nodi e il conteggio delle sovrapposizioni di Graphviz stesso (`countOverlap`, che verifica i poligoni dei nodi) è superiore a 0. I nodi che si toccano solo per il riquadro di delimitazione non lo attivano. circo ci arriva solo per un grafo a singola componente (su più componenti Graphviz ignora anch'esso `overlap`). sfdp ci arriva solo quando `overlap` non è una modalità prism | Rimozione delle sovrapposizioni di Voronoi (`vAdjust`) |
 | fdp | `overlap=` uno tra `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | La modalità viene raggiunta dopo i tentativi di iterazione delle forze `N:`, cioè quando quei tentativi non eliminano tutte le sovrapposizioni (oppure `N` è 0 o assente). Il prefisso `N:` è consentito, per esempio `3:voronoi` | L'algoritmo di adjust `removeOverlapWith` corrispondente |
 | fdp | `splines=compound` | Sempre, con o senza cluster | Instradamento degli archi che evita i cluster (`compoundEdges`) |
-| sfdp | `smoothing=` qualsiasi valore tranne `none` o `0` | Sempre | `post_process_smoothing` |
 | sfdp | `rotation=` qualsiasi numero diverso da zero | Sempre | `rotate()` prima della rimozione delle sovrapposizioni |
 | sfdp | `label_scheme=1` a `4` | Esiste un nodo chiamato `|edgelabel|...`, `overlap` si risolve in modalità `prism`, e lo schema è 3 o 4, oppure lo schema è 1 o 2 e i tentativi prism sono superiori a 0 (`overlap=prism` con un conteggio, non il predefinito `prism0`). I valori superiori a 4 contano come 0. Le normali etichette degli archi non lo attivano mai | Gestione dei nodi delle etichette degli archi (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (anche `0`, `false`) | Qualsiasi grafo con almeno un nodo. Il messaggio nomina lo schema risolto | `spring_electrical_embedding_slow` |
@@ -146,7 +145,7 @@ l'attributo o cambialo con un valore supportato.
 
 La maggior parte dei messaggi ha la forma
 `<attribute>=<value>: <what> is not supported yet`. Le eccezioni sono
-`smoothing` e `rotation` (che nominano la routine mancante), le righe di fdp e
+`rotation` (che nomina la routine mancante), le righe di fdp e
 la riga delle forme, che usano le formulazioni indicate sopra. Ramifica su
 `err.code === 'UNSUPPORTED_FEATURE'`, non sul testo.
 

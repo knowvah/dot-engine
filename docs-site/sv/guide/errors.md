@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -134,7 +134,6 @@ stöds.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (skiftlägesokänsligt) | Grafen (för twopi en komponent; för sfdp hela grafen eller en komponent) har 2+ noder och Graphviz egen överlappsräkning (`countOverlap`, som testar nodpolygoner) är över 0. Noder som bara rör vid varandra med begränsningsrutan utlöser den inte. circo når den bara för en graf med en enda komponent (vid flera komponenter ignorerar Graphviz också `overlap`). sfdp når den bara när `overlap` inte är ett prismaläge | Voronoi-borttagning av överlapp (`vAdjust`) |
 | fdp | `overlap=` ett av `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Läget nås efter försöken med `N:` kraftiterationer, vilket är när de försöken inte tar bort alla överlapp (eller `N` är 0 eller saknas). Prefixet `N:` är tillåtet, till exempel `3:voronoi` | Motsvarande justeringsalgoritm i `removeOverlapWith` |
 | fdp | `splines=compound` | Alltid, med eller utan kluster | Klusterundvikande kantdragning (`compoundEdges`) |
-| sfdp | `smoothing=` allt utom `none` eller `0` | Alltid | `post_process_smoothing` |
 | sfdp | `rotation=` valfritt tal skilt från noll | Alltid | `rotate()` före borttagning av överlapp |
 | sfdp | `label_scheme=1` till `4` | En nod med namnet `|edgelabel|...` finns, `overlap` blir läget `prism`, och antingen är schemat 3 eller 4, eller är schemat 1 eller 2 och prismaförsöken är över 0 (`overlap=prism` med ett tal, inte standardvärdet `prism0`). Värden över 4 räknas som 0. Vanliga kantetiketter utlöser den aldrig | Hantering av kantetikettnoder (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (även `0`, `false`) | Valfri graf med minst en nod. Meddelandet namnger det upplösta schemat | `spring_electrical_embedding_slow` |
@@ -142,7 +141,7 @@ stöds.
 | alla motorer | En nodform som ritas av ett särskilt `round_corners`-fall som inte är portat | Noden använder den formen. Meddelande: `special shape N not yet ported` | Formens ritgren i `round_corners`. Det här är ett internt skydd mot ett formnummer utan ritfall; ingen namngiven form är känd för att nå det |
 
 De flesta meddelanden har formen `<attribute>=<value>: <what> is not supported yet`.
-Undantagen är `smoothing` och `rotation` (som namnger den saknade rutinen),
+Undantagen är `rotation` (som namnger den saknade rutinen),
 fdp-raderna och formraden, som använder formuleringarna ovan. Förgrena på
 `err.code === 'UNSUPPORTED_FEATURE'`, inte på texten.
 

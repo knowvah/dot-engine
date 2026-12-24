@@ -1519,7 +1519,7 @@ Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 ### A18. Overlap removal: the Delaunay edges of points on one circle {#a18-delaunay-edges}
 
-**Affected:** layouts that remove overlaps with prism (the default for `overlap=false`, in every engine but dot, osage and patchwork), when four or more node centres lie on one empty circle, such as nodes on a grid. Also some layouts with nodes almost on one straight side of the drawing.
+**Affected:** layouts that remove overlaps with prism (the default for `overlap=false`, in every engine but dot, osage and patchwork), when four or more node centres lie on one empty circle, such as nodes on a grid. Also some layouts with nodes almost on one straight side of the drawing. sfdp's `smoothing=triangle` and `smoothing=rng` use the same triangulation, and are affected in the same way.
 
 **What differs.** Four points on a circle have two valid Delaunay triangulations. Native takes the one that GTS happens to reach; the port takes the diagonal from the lowest-numbered node. The port also has every edge of the convex hull, of which GTS drops a few because it starts from a finite triangle. An extra or a different edge changes which nodes prism holds together, and so their final positions. Most of the affected corpus graphs move by a few points, and a few by much more. The [comparison page](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md) lists each one.
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -136,7 +136,6 @@ değerle değiştirin.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (büyük/küçük harfe duyarsız) | Graf (twopi için bir bileşen; sfdp için tüm graf veya bir bileşen) 2+ düğüme sahiptir ve Graphviz'in kendi çakışma sayısı (düğüm çokgenlerini sınayan `countOverlap`) 0'ın üzerindedir. Yalnızca sınırlayıcı kutuyla temas eden düğümler bunu tetiklemez. circo buna yalnızca tek bileşenli bir grafta ulaşır (birden çok bileşende Graphviz `overlap` değerini yine yok sayar). sfdp buna yalnızca `overlap` bir prism modu değilse ulaşır | Voronoi çakışma giderme (`vAdjust`) |
 | fdp | `overlap=` şunlardan biri: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Mod, `N:` kuvvet yinelemesi denemelerinden sonra ulaşılır; yani bu denemeler her çakışmayı gidermediğinde (veya `N` 0 ya da yoksa). `N:` öneki serbesttir, örneğin `3:voronoi` | Eşleşen `removeOverlapWith` ayarlama algoritması |
 | fdp | `splines=compound` | Her zaman, kümelerle veya kümesiz | Kümelerden kaçınan kenar yönlendirme (`compoundEdges`) |
-| sfdp | `smoothing=` `none` veya `0` dışında herhangi bir değer | Her zaman | `post_process_smoothing` |
 | sfdp | `rotation=` sıfır olmayan herhangi bir sayı | Her zaman | Çakışma gidermeden önce `rotate()` |
 | sfdp | `label_scheme=1` ile `4` arası | `|edgelabel|...` adlı bir düğüm vardır, `overlap` `prism` moduna çözümlenir ve şema ya 3 veya 4'tür ya da şema 1 veya 2'dir ve prism denemeleri 0'ın üzerindedir (bir sayıyla `overlap=prism`, varsayılan `prism0` değil). 4'ün üzerindeki değerler 0 sayılır. Sıradan kenar etiketleri bunu asla tetiklemez | Kenar etiketi düğümü işleme (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (ayrıca `0`, `false`) | En az bir düğümü olan herhangi bir graf. Mesaj, çözümlenen şemayı adlandırır | `spring_electrical_embedding_slow` |
@@ -144,7 +143,7 @@ değerle değiştirin.
 | tüm motorlar | Port edilmemiş özel bir `round_corners` durumuyla çizilen bir düğüm şekli | Düğüm bu şekli kullanır. Mesaj: `special shape N not yet ported` | Şeklin `round_corners` çizim dalı. Bu, çizim durumu olmayan bir şekil numarasına karşı dahili bir korumadır; adlandırılmış hiçbir şeklin buna ulaştığı bilinmiyor |
 
 Çoğu mesaj `<attribute>=<value>: <what> is not supported yet` biçimindedir.
-İstisnalar `smoothing` ve `rotation` (eksik rutini adlandırırlar), fdp satırları
+İstisnalar `rotation` (eksik rutini adlandırır), fdp satırları
 ve yukarıdaki ifadeleri kullanan şekil satırıdır. Metne değil
 `err.code === 'UNSUPPORTED_FEATURE'` koşuluna göre dallanın.
 

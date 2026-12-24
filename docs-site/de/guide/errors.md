@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -138,7 +138,6 @@ Wert.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (Groß-/Kleinschreibung egal) | Der Graph (bei twopi eine Komponente; bei sfdp der ganze Graph oder eine Komponente) hat 2+ Knoten, und Graphvizs eigene Überlappungszählung (`countOverlap`, die Knotenpolygone prüft) liegt über 0. Knoten, die sich nur durch ihre Begrenzungsbox berühren, lösen es nicht aus. circo erreicht es nur bei einem Graphen mit einer einzigen Komponente (bei mehreren Komponenten ignoriert Graphviz `overlap` ebenfalls). sfdp erreicht es nur, wenn `overlap` kein Prism-Modus ist | Voronoi-Überlappungsentfernung (`vAdjust`) |
 | fdp | `overlap=` eines von `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Der Modus wird nach den `N:`-Kräfteiterationsversuchen erreicht, also wenn diese Versuche nicht jede Überlappung beseitigen (oder `N` 0 ist oder fehlt). Das Präfix `N:` ist erlaubt, zum Beispiel `3:voronoi` | Der passende Adjust-Algorithmus von `removeOverlapWith` |
 | fdp | `splines=compound` | Immer, mit oder ohne Cluster | Clustervermeidende Kantenführung (`compoundEdges`) |
-| sfdp | `smoothing=` alles außer `none` oder `0` | Immer | `post_process_smoothing` |
 | sfdp | `rotation=` jede Zahl ungleich null | Immer | `rotate()` vor der Überlappungsentfernung |
 | sfdp | `label_scheme=1` bis `4` | Ein Knoten namens `|edgelabel|...` existiert, `overlap` löst zum Modus `prism` auf, und entweder ist das Schema 3 oder 4, oder das Schema ist 1 oder 2 und die Prism-Versuche liegen über 0 (`overlap=prism` mit einer Zahl, nicht das Standard-`prism0`). Werte über 4 zählen als 0. Gewöhnliche Kantenbeschriftungen lösen es nie aus | Behandlung von Kantenbeschriftungsknoten (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (auch `0`, `false`) | Jeder Graph mit mindestens einem Knoten. Die Meldung nennt das aufgelöste Schema | `spring_electrical_embedding_slow` |
@@ -146,7 +145,7 @@ Wert.
 | alle Engines | Eine Knotenform, die von einem nicht portierten Sonderfall von `round_corners` gezeichnet wird | Der Knoten verwendet diese Form. Meldung: `special shape N not yet ported` | Der Zeichenzweig `round_corners` der Form. Das ist ein interner Wächter gegen eine Formnummer ohne Zeichenfall; von keiner benannten Form ist bekannt, dass sie ihn erreicht |
 
 Die meisten Meldungen haben die Form `<attribute>=<value>: <what> is not supported yet`.
-Ausnahmen sind `smoothing` und `rotation` (die die fehlende Routine nennen), die
+Ausnahmen sind `rotation` (das die fehlende Routine nennt), die
 fdp-Zeilen und die Zeile zur Form, die die oben genannten Formulierungen
 verwenden. Verzweigen Sie über `err.code === 'UNSUPPORTED_FEATURE'`, nicht über
 den Text.

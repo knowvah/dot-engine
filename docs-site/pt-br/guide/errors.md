@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -135,7 +135,6 @@ valor suportado.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (sem distinção entre maiúsculas e minúsculas) | O grafo (para twopi, um componente; para sfdp, o grafo inteiro ou um componente) tem 2+ nós e a própria contagem de sobreposição do Graphviz (`countOverlap`, que testa polígonos de nós) é maior que 0. Nós que apenas se tocam pela caixa delimitadora não a disparam. O circo só chega a ela para um grafo de um único componente (com vários componentes, o Graphviz também ignora `overlap`). O sfdp só chega a ela quando `overlap` não é um modo prism | Remoção de sobreposição por Voronoi (`vAdjust`) |
 | fdp | `overlap=` um entre `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | O modo é alcançado depois das tentativas de iteração de forças `N:`, ou seja, quando essas tentativas não removem toda sobreposição (ou `N` é 0 ou está ausente). O prefixo `N:` é permitido, por exemplo `3:voronoi` | O algoritmo de ajuste `removeOverlapWith` correspondente |
 | fdp | `splines=compound` | Sempre, com ou sem clusters | Roteamento de arestas que evita clusters (`compoundEdges`) |
-| sfdp | `smoothing=` qualquer valor exceto `none` ou `0` | Sempre | `post_process_smoothing` |
 | sfdp | `rotation=` qualquer número diferente de zero | Sempre | `rotate()` antes da remoção de sobreposição |
 | sfdp | `label_scheme=1` a `4` | Existe um nó chamado `|edgelabel|...`, `overlap` resolve para o modo `prism`, e o esquema é 3 ou 4, ou o esquema é 1 ou 2 e as tentativas de prism são maiores que 0 (`overlap=prism` com uma contagem, não o `prism0` padrão). Valores acima de 4 contam como 0. Rótulos de aresta comuns nunca o disparam | Tratamento de nós de rótulo de aresta (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (também `0`, `false`) | Qualquer grafo com pelo menos um nó. A mensagem nomeia o esquema resolvido | `spring_electrical_embedding_slow` |
@@ -143,7 +142,7 @@ valor suportado.
 | todos os mecanismos | Uma forma de nó desenhada por um caso especial de `round_corners` que não foi portado | O nó usa essa forma. Mensagem: `special shape N not yet ported` | O ramo de desenho de `round_corners` da forma. É uma proteção interna contra um número de forma sem caso de desenho; nenhuma forma nomeada é conhecida por chegar a ela |
 
 A maioria das mensagens tem a forma `<attribute>=<value>: <what> is not supported yet`.
-As exceções são `smoothing` e `rotation` (que nomeiam a rotina ausente), as
+As exceções são `rotation` (que nomeia a rotina ausente), as
 linhas do fdp e a linha de forma, que usam as redações acima. Ramifique por
 `err.code === 'UNSUPPORTED_FEATURE'`, não pelo texto.
 

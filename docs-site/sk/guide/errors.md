@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -134,7 +134,6 @@ alebo jeho zmenou na podporovanú hodnotu.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (bez ohľadu na veľkosť písmen) | Graf (pri twopi komponent; pri sfdp celý graf alebo komponent) má 2+ uzlov a vlastný počet prekrytí Graphviz (`countOverlap`, ktorý testuje polygóny uzlov) je väčší ako 0. Uzly, ktoré sa dotýkajú iba ohraničujúcimi rámcami, ho nespustia. circo sa k nemu dostane iba pri grafe s jedným komponentom (pri viacerých komponentoch Graphviz `overlap` tiež ignoruje). sfdp sa k nemu dostane iba vtedy, keď `overlap` nie je režim prism | Odstraňovanie prekrytí pomocou Voronoiho diagramu (`vAdjust`) |
 | fdp | `overlap=` jedna z hodnôt `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Režim sa dosiahne po `N:` pokusoch silových iterácií, teda keď tieto pokusy neodstránia každé prekrytie (alebo `N` je 0 či chýba). Predpona `N:` je povolená, napríklad `3:voronoi` | Zodpovedajúci algoritmus úpravy `removeOverlapWith` |
 | fdp | `splines=compound` | Vždy, s klastrami aj bez nich | Vedenie hrán obchádzajúce klastre (`compoundEdges`) |
-| sfdp | `smoothing=` čokoľvek okrem `none` alebo `0` | Vždy | `post_process_smoothing` |
 | sfdp | `rotation=` akékoľvek nenulové číslo | Vždy | `rotate()` pred odstránením prekrytí |
 | sfdp | `label_scheme=1` až `4` | Existuje uzol s názvom `|edgelabel|...`, `overlap` sa vyhodnotí na režim `prism` a buď je schéma 3 alebo 4, alebo je schéma 1 alebo 2 a počet pokusov prism je väčší ako 0 (`overlap=prism` s číslom, nie predvolené `prism0`). Hodnoty nad 4 sa počítajú ako 0. Bežné popisy hrán ho nikdy nespustia | Spracovanie uzlov popisov hrán (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (aj `0`, `false`) | Ľubovoľný graf s aspoň jedným uzlom. Správa pomenúva vyhodnotenú schému | `spring_electrical_embedding_slow` |
@@ -142,7 +141,7 @@ alebo jeho zmenou na podporovanú hodnotu.
 | všetky moduly | Tvar uzla nakreslený špeciálnym prípadom `round_corners`, ktorý nie je portovaný | Uzol používa tento tvar. Správa: `special shape N not yet ported` | Kresliaca vetva `round_corners` pre daný tvar. Ide o interný poistný mechanizmus pre číslo tvaru bez kresliaceho prípadu; nie je známe, že by sa k nemu dostal nejaký pomenovaný tvar |
 
 Väčšina správ má tvar `<attribute>=<value>: <what> is not supported yet`.
-Výnimkou sú `smoothing` a `rotation` (ktoré pomenúvajú chýbajúcu rutinu),
+Výnimkou sú `rotation` (ktoré pomenúva chýbajúcu rutinu),
 riadky fdp a riadok pre tvary, ktoré používajú vyššie uvedené znenia. Vetvte
 podľa `err.code === 'UNSUPPORTED_FEATURE'`, nie podľa textu.
 

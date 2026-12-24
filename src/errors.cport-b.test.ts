@@ -32,15 +32,6 @@ describe('C-port throw sites (group B): end to end via renderSvg', () => {
     expect((e as RenderError).message).toContain('sfdp rotation="45"');
   });
 
-  it('sfdp smoothing=spring -> UNSUPPORTED_FEATURE', () => {
-    const e = caught(() =>
-      renderSvg('graph G { smoothing=spring; a -- b; b -- c }', 'sfdp'),
-    );
-    expect(e).toBeInstanceOf(RenderError);
-    expect((e as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-    expect((e as RenderError).message).toContain('sfdp smoothing="spring"');
-  });
-
   it('fdp overlap=voronoi -> UNSUPPORTED_FEATURE', () => {
     const e = caught(() =>
       renderSvg('graph G { overlap=voronoi; a -- b; b -- c }', 'fdp'),

@@ -35,6 +35,7 @@ import {
   QUAD_TREE_FAST,
   springElectricalEmbedding,
 } from './spring-electrical.js';
+import { postProcessSmoothing } from './post-process.js';
 import { removeOverlapPrism } from '../neato/overlap-prism.js';
 
 // ---------------------------------------------------------------------------
@@ -254,7 +255,7 @@ export function multilevelSpringElectricalEmbedding(
     ctrl.step = 0.1;
   }
 
-  // post_process_smoothing: no-op for SMOOTHING_NONE (the default)
+  postProcessSmoothing(dim, A, ctrl, x);
 
   /* rotation has to be done before overlap removal */
   if (dim === 2) pcpRotate(n, dim, x);

@@ -35,10 +35,14 @@ import {
   QUAD_TREE_NONE,
   QUAD_TREE_NORMAL,
   QUAD_TREE_FAST,
+  SMOOTHING_NONE,
+  SMOOTHING_RNG,
+  SMOOTHING_SPRING,
+  SMOOTHING_STRESS_MAJORIZATION_AVG_DIST,
+  SMOOTHING_STRESS_MAJORIZATION_GRAPH_DIST,
+  SMOOTHING_STRESS_MAJORIZATION_POWER_DIST,
+  SMOOTHING_TRIANGLE,
 } from './spring-electrical.js';
-
-/** @see lib/sfdpgen/PriorityQueue.h via spring_electrical.h:SMOOTHING_NONE */
-export const SMOOTHING_NONE = 0;
 
 const INT_MAX = 2147483647;
 
@@ -118,6 +122,29 @@ function lateQuadtreeScheme(s: string | undefined, dflt: number): number {
   return QT_SCHEME_KEYWORDS[s.toLowerCase()] ?? dflt;
 }
 
+/** Keyword → smoothing map. @see lib/sfdpgen/sfdpinit.c:late_smooth */
+const SMOOTHING_KEYWORDS: Record<string, number> = {
+  avg_dist: SMOOTHING_STRESS_MAJORIZATION_AVG_DIST,
+  graph_dist: SMOOTHING_STRESS_MAJORIZATION_GRAPH_DIST,
+  none: SMOOTHING_NONE,
+  power_dist: SMOOTHING_STRESS_MAJORIZATION_POWER_DIST,
+  rng: SMOOTHING_RNG,
+  spring: SMOOTHING_SPRING,
+  triangle: SMOOTHING_TRIANGLE,
+};
+
+/** An unknown value means the default, without a warning. @see lib/sfdpgen/sfdpinit.c:late_smooth */
+function lateSmooth(s: string | undefined, dflt: number): number {
+  if (s === undefined || s === '') return dflt;
+  const c = s.charCodeAt(0);
+  if (c >= 48 && c <= 57) {
+    const v = parseInt(s, 10);
+    return v <= SMOOTHING_RNG ? v : dflt;
+  }
+  const key = s.toLowerCase();
+  return Object.hasOwn(SMOOTHING_KEYWORDS, key) ? SMOOTHING_KEYWORDS[key]! : dflt;
+}
+
 /**
  * Resolve the seed from the "start" attribute, per the C semantics:
  * the seed is only OVERWRITTEN for a digit string or a "random<N>"
@@ -143,8 +170,8 @@ function resolveSeed(g: Graph, dflt: number): number {
 
 /**
  * Reset control fields from graph attributes.
- * Unported control surfaces (smoothing != none, beautify) throw when an
- * input selects them rather than silently approximating.
+ * An unported control surface (rotation) throws when an input selects it
+ * rather than silently approximating.
  * @see lib/sfdpgen/sfdpinit.c:tuneControl
  */
 export function tuneControl(g: Graph, ctrl: SpringElectricalControl): void {
@@ -155,15 +182,7 @@ export function tuneControl(g: Graph, ctrl: SpringElectricalControl): void {
   ctrl.K = lateDouble(aggetGraph(g, 'K'), -1.0, 0.0);
   ctrl.p = -1.0 * lateDouble(aggetGraph(g, 'repulsiveforce'), -AUTOP, 0.0);
   ctrl.multilevels = lateInt(aggetGraph(g, 'levels'), INT_MAX, 0);
-  const smoothing = aggetGraph(g, 'smoothing');
-  if (smoothing !== undefined && smoothing.toLowerCase() !== 'none' &&
-      smoothing !== String(SMOOTHING_NONE)) {
-    throw new RenderError(
-      `sfdp smoothing="${smoothing}": post_process_smoothing is not ` +
-      'ported (unreachable at sfdp defaults); see mission 8 journal',
-      'UNSUPPORTED_FEATURE');
-  }
-  ctrl.smoothing = SMOOTHING_NONE;
+  ctrl.smoothing = lateSmooth(aggetGraph(g, 'smoothing'), SMOOTHING_NONE);
   ctrl.tscheme = lateQuadtreeScheme(aggetGraph(g, 'quadtree'), QUAD_TREE_NORMAL);
   ctrl.beautifyLeaves = mapBool(aggetGraph(g, 'beautify'), false);
   ctrl.doShrinking = mapBool(aggetGraph(g, 'overlap_shrink'), true);
@@ -171,7 +190,7 @@ export function tuneControl(g: Graph, ctrl: SpringElectricalControl): void {
   // C rotates the layout before overlap removal (spring_electrical.c:1181).
   // `rotate()` is not ported, and nothing reads ctrl.rotation, so a non-zero
   // value silently produced an UNROTATED layout — native moves nodes ~320pt on
-  // a 6-node graph at rotation=45. Fail the way `smoothing` above does: a loud
+  // a 6-node graph at rotation=45. Fail loudly: an
   // unported-feature error beats silently wrong geometry.
   // Found by the attribute blind-spot scan; no corpus graph sets it.
   if (ctrl.rotation !== 0) {

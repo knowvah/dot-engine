@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -134,7 +134,6 @@ gildi sem er stutt.
 | neato, twopi, circo, sfdp | `overlap=voronoi` (óháð há-/lágstöfum) | Grafið (fyrir twopi, íhlutur; fyrir sfdp, allt grafið eða íhlutur) hefur 2+ hnúta og eigin skörunartalning Graphviz (`countOverlap`, sem prófar marghyrninga hnúta) er yfir 0. Hnútar sem snertast aðeins í umgjörðarkassa kveikja það ekki. circo nær því aðeins fyrir graf með einn íhlut (með nokkrum íhlutum hunsar Graphviz `overlap` líka). sfdp nær því aðeins þegar `overlap` er ekki prism-hamur | Voronoi-skörunarfjarlæging (`vAdjust`) |
 | fdp | `overlap=` eitt af `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Hamurinn næst eftir `N:` kraftítrekunartilraunirnar, þ.e. þegar þær tilraunir fjarlægja ekki hverja skörun (eða `N` er 0 eða vantar). `N:`-forskeytið er leyft, til dæmis `3:voronoi` | Samsvarandi `removeOverlapWith`-aðlögunarreiknirit |
 | fdp | `splines=compound` | Alltaf, með eða án klasa | Leggjaleiðing sem forðast klasa (`compoundEdges`) |
-| sfdp | `smoothing=` hvað sem er nema `none` eða `0` | Alltaf | `post_process_smoothing` |
 | sfdp | `rotation=` hvaða tala sem er önnur en núll | Alltaf | `rotate()` fyrir skörunarfjarlægingu |
 | sfdp | `label_scheme=1` til `4` | Hnútur sem heitir `|edgelabel|...` er til, `overlap` leysist í `prism`-ham, og annaðhvort er kerfið 3 eða 4, eða kerfið er 1 eða 2 og prism-tilraunir eru yfir 0 (`overlap=prism` með tölu, ekki sjálfgildið `prism0`). Gildi yfir 4 teljast 0. Venjulegir leggjamerkimiðar kveikja það aldrei | Meðhöndlun hnúta fyrir leggjamerkimiða (`edge_labeling_scheme`) |
 | sfdp | `quadtree=none` (einnig `0`, `false`) | Hvaða graf sem er með að minnsta kosti einn hnút. Skilaboðin nefna kerfið sem var leyst | `spring_electrical_embedding_slow` |
@@ -142,7 +141,7 @@ gildi sem er stutt.
 | allar vélar | Hnútalögun sem er teiknuð með sérstöku `round_corners`-tilviki sem er ekki yfirfært | Hnúturinn notar þá lögun. Skilaboð: `special shape N not yet ported` | Teiknigrein `round_corners` fyrir lögunina. Þetta er innri varnagli gegn lögunarnúmeri án teikntilviks; engin nefnd lögun er þekkt fyrir að ná þangað |
 
 Flest skilaboð hafa lögunina `<attribute>=<value>: <what> is not supported yet`.
-Undantekningarnar eru `smoothing` og `rotation` (sem nefna rútínuna sem vantar),
+Undantekningarnar eru `rotation` (sem nefnir rútínuna sem vantar),
 fdp-línurnar og lögunarlínan, sem nota orðalagið hér að ofan. Greindu á
 `err.code === 'UNSUPPORTED_FEATURE'`, ekki á textanum.
 

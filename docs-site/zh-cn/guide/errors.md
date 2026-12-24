@@ -1,5 +1,5 @@
 ---
-sourceHash: 182817d2b1c1b77a01a812d3d03c6f5c714682018ebc9ad91f8412594568b41f
+sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -113,14 +113,13 @@ DOT 作者做任何修改，都无法可靠地避免 `InternalError`。
 | neato、twopi、circo、sfdp | `overlap=voronoi`（不区分大小写） | 图（对 twopi 是一个连通分量；对 sfdp 是整个图或一个连通分量）有 2 个及以上节点，且 Graphviz 自己的重叠计数（`countOverlap`，它检测节点多边形）大于 0。仅边界框相接触的节点不会触发。circo 仅在单连通分量的图上才会到达这里（在多个连通分量上，Graphviz 同样忽略 `overlap`）。sfdp 仅在 `overlap` 不是 prism 模式时才会到达这里 | Voronoi 重叠消除（`vAdjust`） |
 | fdp | `overlap=` 为 `voronoi`、`oscale`、`vpsc`、`ipsep`、`ortho`、`ortho_yx`、`orthoxy`、`orthoyx`、`portho`、`portho_yx`、`porthoxy`、`porthoyx` 之一 | 在 `N:` 力迭代尝试之后才到达该模式，即这些尝试没有消除所有重叠时（或 `N` 为 0 或缺省）。允许 `N:` 前缀，例如 `3:voronoi` | 对应的 `removeOverlapWith` 调整算法 |
 | fdp | `splines=compound` | 始终，无论有无簇 | 避开簇的边路由（`compoundEdges`） |
-| sfdp | `smoothing=` 除 `none` 或 `0` 之外的任何值 | 始终 | `post_process_smoothing` |
 | sfdp | `rotation=` 任意非零数值 | 始终 | 重叠消除之前的 `rotate()` |
 | sfdp | `label_scheme=1` 到 `4` | 存在名为 `|edgelabel|...` 的节点，`overlap` 解析为 `prism` 模式，并且该方案为 3 或 4，或者该方案为 1 或 2 且 prism 尝试次数大于 0（带计数的 `overlap=prism`，而不是默认的 `prism0`）。大于 4 的值按 0 计。普通的边标签从不触发 | 边标签节点处理（`edge_labeling_scheme`） |
 | sfdp | `quadtree=none`（也包括 `0`、`false`） | 任何至少有一个节点的图。消息中会指明解析出的方案 | `spring_electrical_embedding_slow` |
 | sfdp | `quadtree=fast`（也包括 `2`） | 任何至少有一个节点的图。消息中会指明解析出的方案 | `spring_electrical_embedding_fast` |
 | 所有引擎 | 由某个尚未移植的特殊 `round_corners` 情形绘制的节点形状 | 节点使用了该形状。消息：`special shape N not yet ported` | 该形状的 `round_corners` 绘制分支。这是针对没有绘制分支的形状编号的内部保护；目前不知道有任何具名形状会触及它 |
 
-大多数消息的形式为 `<attribute>=<value>: <what> is not supported yet`。例外是 `smoothing` 和 `rotation`（它们指出缺失的例程）、fdp 各行以及形状这一行，它们使用上面列出的措辞。请根据 `err.code === 'UNSUPPORTED_FEATURE'` 分支处理，而不要根据文本。
+大多数消息的形式为 `<attribute>=<value>: <what> is not supported yet`。例外是 `rotation`（它指出缺失的例程）、fdp 各行以及形状这一行，它们使用上面列出的措辞。请根据 `err.code === 'UNSUPPORTED_FEATURE'` 分支处理，而不要根据文本。
 
 选择默认值的取值（例如 `quadtree=normal`、`true`、`yes`、`1`），以及 Graphviz 接受且已移植的取值（例如 `start=regular`、`start=random`、`mode=hier`、`model=mds`、`model=subset`、`model=circuit`、`mode=KK`、`mode=sgd`、`overlap=prism`、`scale` 系列，以及在 neato、twopi、circo 和 sfdp 上的 `overlap=oscale`、`vpsc` 和 `ortho*` / `portho*` 模式）都会正常渲染。
 

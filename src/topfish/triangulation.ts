@@ -52,6 +52,9 @@ function sortedLists(n: number, pairs: readonly number[]): Lists {
   return sorted;
 }
 
+/** The triangulation alone: no edges if all points are on one line, as `UG_graph` gets them. */
+export const triangulatedLists: Triangulate = (x, y) => sortedLists(x.length, triangulationEdges(x, y));
+
 /**
  * Of points at one place only the first gets edges, as in C, unless all points are on
  * one line. @see lib/neatogen/delaunay.c:tri
