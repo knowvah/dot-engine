@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * Loud failure for sfdp control surfaces the port does not implement
- * (v2-fidelity T5, ADR-1/3/4). The conditions mirror C exactly: an edge-label
- * scheme only reaches unported code when sfdp removes overlap itself
- * (ctrl.overlap >= 0) AND the graph holds a "|edgelabel|" node.
+ * When sfdp's control attributes take effect. An edge-label scheme does only if
+ * sfdp removes overlap itself (ctrl.overlap >= 0) and the graph holds a
+ * "|edgelabel|" node. test/sfdp-options compares the layouts with native.
  *
  * @see lib/sfdpgen/sfdpinit.c:sfdpLayout (getSizes with elabels)
  * @see lib/sfdpgen/spring_electrical.c:multilevel_spring_electrical_embedding
@@ -13,7 +12,6 @@
 
 import { describe, it, expect } from 'vitest';
 import { parse, render } from '../../index.js';
-import { RenderError } from '../../errors.js';
 
 const ELABEL_NODES =
   '"|edgelabel|1"--a; "|edgelabel|1"--b; "|edgelabel|2"--b; "|edgelabel|2"--c;';
@@ -27,22 +25,13 @@ function layout(src: string): string {
   return render(parse(src), 'plain', { engine: 'sfdp' });
 }
 
-function expectUnsupported(src: string, attrValue: string): void {
-  let err: unknown;
-  try { layout(src); } catch (e) { err = e; }
-  expect(err).toBeInstanceOf(RenderError);
-  expect((err as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-  expect((err as RenderError).message).toContain(attrValue);
-  expect((err as RenderError).message).toContain('is not supported yet');
-}
-
-describe('sfdp label_scheme loud check', () => {
-  it.each([3, 4])('label_scheme=%i with edge-label nodes is loud (default prism0)', (s) => {
-    expectUnsupported(elabelGraph(`label_scheme=${s}`), `label_scheme=${s}`);
-  });
-
-  it.each([1, 2])('label_scheme=%i is loud when overlap=prism (ntry > 0)', (s) => {
-    expectUnsupported(elabelGraph(`label_scheme=${s};overlap=prism`), `label_scheme=${s}`);
+describe('sfdp label_scheme', () => {
+  it.each([3, 4])('label_scheme=%i puts a label node halfway between its neighbours', (s) => {
+    const nodes = new Map(layout(elabelGraph(`label_scheme=${s}`)).split('\n')
+      .filter((l) => l.startsWith('node ')).map((l) => [l.split(' ')[1]!, l.split(' ').slice(2, 4).map(Number)]));
+    const [a, b, label] = ['a', 'b', '"|edgelabel|1"'].map((name) => nodes.get(name)!);
+    expect(label![0]).toBeCloseTo((a![0]! + b![0]!) / 2, 3);
+    expect(label![1]).toBeCloseTo((a![1]! + b![1]!) / 2, 3);
   });
 
   it.each([1, 2])('label_scheme=%i is ignored at prism0 (C returns on ntry == 0)', (s) => {
@@ -59,7 +48,7 @@ describe('sfdp label_scheme loud check', () => {
     expect(layout(plain)).toBe(layout(plain.replace('label_scheme=3;', '')));
   });
 
-  it('label_scheme above 4 is clamped to 0 and never loud', () => {
+  it('label_scheme above 4 is clamped to 0', () => {
     expect(layout(elabelGraph('label_scheme=7'))).toBe(layout(elabelGraph('label_scheme=0')));
   });
 });
@@ -72,23 +61,16 @@ function bigGraph(attrs: string): string {
   return `graph{${attrs}${edges.join(';')}}`;
 }
 
-describe('sfdp quadtree loud check', () => {
-  it.each([
-    ['none', 'none', 'slow'], ['0', 'none', 'slow'], ['false', 'none', 'slow'],
-    ['fast', 'fast', 'fast'], ['2', 'fast', 'fast'], ['FAST', 'fast', 'fast'],
-  ])('quadtree=%s is loud as quadtree=%s (%s)', (value, scheme, kind) => {
-    let err: unknown;
-    try { layout(bigGraph(`quadtree=${value};`)); } catch (e) { err = e; }
-    expect(err).toBeInstanceOf(RenderError);
-    expect((err as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-    expect((err as RenderError).message).toBe(
-      `quadtree=${scheme}: spring_electrical_embedding_${kind} is not supported yet`);
-  });
+describe('sfdp quadtree', () => {
+  it.each([['0', 'none'], ['false', 'none'], ['2', 'fast'], ['FAST', 'fast']])(
+    'quadtree=%s is quadtree=%s, which is not the default', (value, scheme) => {
+      const drawing = layout(bigGraph(`quadtree=${value};`));
+      expect(drawing).toBe(layout(bigGraph(`quadtree=${scheme};`)));
+      expect(drawing).not.toBe(layout(bigGraph('')));
+    });
 
-  it('is loud on the issue example and on a single node', () => {
-    expectUnsupported('graph{quadtree=none; a--b--c}', 'quadtree=none');
-    expectUnsupported('graph{quadtree=fast; a--b--c}', 'quadtree=fast');
-    expectUnsupported('graph{quadtree=none; a}', 'quadtree=none');
+  it.each(['none', 'fast'])('quadtree=%s draws a single node', (scheme) => {
+    expect(layout(`graph{quadtree=${scheme}; a}`)).toContain('node a 0.375 0.25 0.75 0.5');
   });
 
   it.each(['normal', 'true', 'yes', '1', 'bogus', '3', '99'])(

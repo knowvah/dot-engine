@@ -10,7 +10,6 @@ import {
 const plain = async (src: string): Promise<string> =>
   String(await render(parse(src), 'plain', { engine: 'neato' }));
 
-const UNSUPPORTED = { code: 'UNSUPPORTED_FEATURE' };
 const CYCLE = 'a--b--c--d--e--a; a--c';
 
 afterEach(() => { vi.restoreAllMocks(); });
@@ -71,12 +70,11 @@ describe('start=regular end to end', () => {
   });
 });
 
-describe('loud checks', () => {
-  it.each([
-    ['start=self', 'start=self: smart initialisation is not supported yet'],
-    ['start=selfish', 'start=selfish: smart initialisation is not supported yet'],
-  ])('%s throws UNSUPPORTED_FEATURE', async (attrs, message) => {
-    await expect(plain(`graph { ${attrs}; ${CYCLE} }`)).rejects.toMatchObject({ ...UNSUPPORTED, message });
+describe('modes, models and starts', () => {
+  it('start=selfish is start=self, as C compares only the start of the word', async () => {
+    const self = await plain(`graph { start=self; ${CYCLE} }`);
+    expect(await plain(`graph { start=selfish; ${CYCLE} }`)).toBe(self);
+    expect(self).not.toBe(await plain(`graph { ${CYCLE} }`));
   });
 
   it('mode=hier lays out each disconnected component too', async () => {
@@ -96,7 +94,7 @@ describe('loud checks', () => {
     expect(await plain(`graph { ${attrs}; a--b--c--d; a--c [len=2] }`)).toMatch(/^graph /);
   });
 
-  it('a single node never reaches the checks', async () => {
+  it('draws a single node', async () => {
     expect(await plain('graph { mode=hier; start=self; model=subset; a }')).toMatch(/^graph /);
   });
 });

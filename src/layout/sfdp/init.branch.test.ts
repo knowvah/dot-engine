@@ -227,17 +227,11 @@ describe('tuneControl — smoothing', () => {
   });
 });
 
-describe('tuneControl — rotation (unported-feature guard)', () => {
-  it('rotation=0 (default) does not throw', () => {
-    const g = parse(SIMPLE);
+describe('tuneControl — rotation', () => {
+  it.each([['', 0], ['rotation=45;', 45], ['rotation=-12.5;', -12.5]])('%s sets %d degrees', (attr, degrees) => {
     const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).not.toThrow();
-  });
-
-  it('a nonzero rotation throws', () => {
-    const g = parse(`graph G { rotation=45; a -- b; }`);
-    const ctrl = springElectricalControlNew();
-    expect(() => tuneControl(g, ctrl)).toThrow(/rotation/);
+    tuneControl(parse(`graph G { ${attr} a -- b; }`), ctrl);
+    expect(ctrl.rotation).toBe(degrees);
   });
 });
 

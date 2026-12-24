@@ -5525,17 +5525,11 @@
         "line": 606,
         "message": "remove_overlap: Graphviz not built with triangulation library\\n"
       },
-      "port": {
-        "file": "src/layout/sfdp/init.ts",
-        "symbol": "assertEdgeLabelSchemeSupported",
-        "behaviour": "throws-render"
-      },
-      "class": "port-bug",
+      "port": null,
+      "class": "not-ported",
       "status": "none",
-      "links": {
-        "dotEngineIssue": "https://github.com/knowvah/dot-engine/issues/271"
-      },
-      "note": "not needed: compiled out: the #else stub for builds without a triangulation library; the carried oracle is built with one; the port bug in this row is the sfdp guard (#271); The C site is the no-triangulation stub; the oracle build runs the edge-label scheme. C: graph{\"|edgelabel|1\"--b; label_scheme=3} with sfdp renders (exit 0, verified native). Port: throws RenderError UNSUPPORTED_FEATURE \"label_scheme=3: edge-label node handling is not supported yet\" (sfdp/init.ts). Loose fit for #271: the port guard is sfdp init.ts assertEdgeLabelSchemeSupported; the C edge-label scheme lives in edge_labeling_scheme / ELSCHEME_* (spring_electrical.c, overlap.c, post_process.c, adjust.c:getSizes), which have no fatal site of their own."
+      "links": {},
+      "note": "not needed: compiled out: the #else stub for builds without a triangulation library; the carried oracle is built with one"
     },
     {
       "id": "lib/neatogen/poly.c#makeAddPoly#agerrorf#1",
@@ -9132,19 +9126,6 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/neato/start.ts#unsupported#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/start.ts",
-        "symbol": "unsupported",
-        "behaviour": "throws-render"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
       "id": "port#src/layout/neato/stress-cola.ts#modelDistances#1",
       "c": null,
       "port": {
@@ -9171,17 +9152,17 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/sfdp/spring-driver.ts#embedLevel#1",
+      "id": "port#src/layout/sfdp/init.ts#assertLabelSchemeRuns#1",
       "c": null,
       "port": {
-        "file": "src/layout/sfdp/spring-driver.ts",
-        "symbol": "embedLevel",
+        "file": "src/layout/sfdp/init.ts",
+        "symbol": "assertLabelSchemeRuns",
         "behaviour": "throws-render"
       },
       "class": "port-only",
       "status": "none",
       "links": {},
-      "note": ""
+      "note": "C crashes here: get_edge_label_matrix makes no right-hand side for label_scheme 1 and 3, and StressMajorizationSmoother_smooth reads it."
     },
     {
       "id": "port#src/layout/twopi/circle.ts#rdata#1",

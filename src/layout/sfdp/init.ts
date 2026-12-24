@@ -25,6 +25,9 @@ import { agwarningf } from '../../common/agerr.js';
 import { INIT_RANDOM, parseStart } from '../neato/start.js';
 import { overlapPrismTries } from '../neato/fdp-adjust.js';
 import {
+  edgeLabelNodes, ELSCHEME_PENALTY, ELSCHEME_STRAIGHTLINE_PENALTY,
+} from './edge-label-nodes.js';
+import {
   type SpMatrix,
   smFromCoordinateArrays,
   MATRIX_TYPE_REAL,
@@ -46,10 +49,6 @@ import {
 
 const INT_MAX = 2147483647;
 
-/** @see lib/neatogen/overlap.h:ELSCHEME_PENALTY2 (schemes 3, 4 are STRAIGHTLINE) */
-const ELSCHEME_PENALTY2 = 2;
-/** @see lib/neatogen/adjust.c:ELS */
-const EDGE_LABEL_NODE_PREFIX = '|edgelabel|';
 
 /**
  * Read `dimen`, then `dim`, clamp at MAXDIM, into the root's `ndim` and `odim`
@@ -170,8 +169,6 @@ function resolveSeed(g: Graph, dflt: number): number {
 
 /**
  * Reset control fields from graph attributes.
- * An unported control surface (rotation) throws when an input selects it
- * rather than silently approximating.
  * @see lib/sfdpgen/sfdpinit.c:tuneControl
  */
 export function tuneControl(g: Graph, ctrl: SpringElectricalControl): void {
@@ -187,50 +184,28 @@ export function tuneControl(g: Graph, ctrl: SpringElectricalControl): void {
   ctrl.beautifyLeaves = mapBool(aggetGraph(g, 'beautify'), false);
   ctrl.doShrinking = mapBool(aggetGraph(g, 'overlap_shrink'), true);
   ctrl.rotation = lateDouble(aggetGraph(g, 'rotation'), 0.0, -Number.MAX_VALUE);
-  // C rotates the layout before overlap removal (spring_electrical.c:1181).
-  // `rotate()` is not ported, and nothing reads ctrl.rotation, so a non-zero
-  // value silently produced an UNROTATED layout — native moves nodes ~320pt on
-  // a 6-node graph at rotation=45. Fail loudly: an
-  // unported-feature error beats silently wrong geometry.
-  // Found by the attribute blind-spot scan; no corpus graph sets it.
-  if (ctrl.rotation !== 0) {
-    throw new RenderError(
-      `sfdp rotation="${ctrl.rotation}": rotate() is not ported ` +
-      '(unreachable at sfdp defaults); see plans/port-catalog/README.md',
-      'UNSUPPORTED_FEATURE');
-  }
   ctrl.edgeLabelingScheme = lateInt(aggetGraph(g, 'label_scheme'), 0, 0);
   if (ctrl.edgeLabelingScheme > 4) {
     agwarningf(`label_scheme = ${ctrl.edgeLabelingScheme} > 4 : ignoring`);
     ctrl.edgeLabelingScheme = 0;
   }
-  assertEdgeLabelSchemeSupported(g, ctrl.edgeLabelingScheme);
+  assertLabelSchemeRuns(g, ctrl.edgeLabelingScheme);
 }
 
 /**
- * Fail loudly where C would take the unported edge-label path. C reaches it
- * only when sfdp removes overlap itself (sfdp_layout: AM_PRISM, ctrl.overlap
- * >= 0, so getSizes collects the "|edgelabel|" nodes) and at least one such
- * node exists. Schemes 1-2 then act inside remove_overlap, which returns
- * early when ntry == 0 (prism0, the default); schemes 3-4 shorten the
- * label nodes in multilevel_spring_electrical_embedding regardless of ntry.
- * Ordinary edge labels never trigger it: only nodes named "|edgelabel|...".
- * @see lib/sfdpgen/sfdpinit.c:sfdpLayout
- * @see lib/neatogen/adjust.c:getSizes (IS_LNODE)
- * @see lib/sfdpgen/spring_electrical.c:multilevel_spring_electrical_embedding
- * @see lib/neatogen/overlap.c:remove_overlap
+ * Fail loudly where C crashes: `label_scheme` 1 and 3 with label nodes and a
+ * prism overlap of at least one try. `get_edge_label_matrix` makes no right-hand
+ * side for them, and `StressMajorizationSmoother_smooth` reads it all the same.
+ * @see lib/sfdpgen/post_process.c:get_edge_label_matrix
  */
-function assertEdgeLabelSchemeSupported(g: Graph, scheme: number): void {
-  if (scheme <= 0) return;
-  const ntry = overlapPrismTries(aggetGraph(g, 'overlap') ?? 'prism0');
-  if (ntry === null) return; // ctrl.overlap = -1: getSizes gets no elabels
-  if (scheme <= ELSCHEME_PENALTY2 && ntry === 0) return;
-  for (const n of g.nodes.values()) {
-    if (!n.name.startsWith(EDGE_LABEL_NODE_PREFIX)) continue;
-    throw new RenderError(
-      `label_scheme=${scheme}: edge-label node handling is not supported yet`,
-      'UNSUPPORTED_FEATURE');
-  }
+function assertLabelSchemeRuns(g: Graph, scheme: number): void {
+  if (scheme !== ELSCHEME_PENALTY && scheme !== ELSCHEME_STRAIGHTLINE_PENALTY) return;
+  // null: ctrl.overlap = -1, so getSizes collects no label nodes; 0: remove_overlap only scales.
+  if (!overlapPrismTries(aggetGraph(g, 'overlap') ?? 'prism0')) return;
+  if (edgeLabelNodes(g, scheme).nodes.length === 0) return;
+  throw new RenderError(
+    `label_scheme=${scheme}: edge-label nodes are not supported with this overlap yet`,
+    'UNSUPPORTED_FEATURE');
 }
 
 /**
@@ -263,8 +238,8 @@ export function makeMatrix(g: Graph): SpMatrix {
 
 /**
  * Half node sizes plus padding, in inches, indexed by ND_id, `ndim` apart
- * (x, y, then zeros). The |edgelabel| branch (edge_labeling_scheme > 0) is
- * not ported — no supported input sets label_scheme.
+ * (x, y, then zeros). C also collects the label nodes here; see
+ * `edgeLabelNodes`.
  * @see lib/neatogen/adjust.c:getSizes (15.0.0)
  */
 export function getSizes(g: Graph, pad: { x: number; y: number }, ndim: number = DFLT_DIM): number[] {

@@ -15,8 +15,7 @@
  * accepted (user decision, PR 119; `.agent-notes/post-16-1-followups-10.md`,
  * "sfdp's drift is the repulsive pow's last bit").
  *
- * The slow (QUAD_TREE_NONE) and fast (QUAD_TREE_FAST/large-HYBRID)
- * embedding variants are unreachable at sfdp defaults and not ported.
+ * The slow and fast embeddings are in spring-electrical-batch.ts.
  *
  * @see lib/sfdpgen/spring_electrical.c (15.0.0)
  */
@@ -41,6 +40,8 @@ export const QUAD_TREE_NONE = 0;
 export const QUAD_TREE_NORMAL = 1;
 export const QUAD_TREE_FAST = 2;
 export const QUAD_TREE_HYBRID = 3;
+/** HYBRID is FAST above this many nodes. */
+export const QUAD_TREE_HYBRID_SIZE = 10000;
 
 /** @see lib/sfdpgen/spring_electrical.h: SMOOTHING_* */
 export const SMOOTHING_NONE = 0;
@@ -56,9 +57,9 @@ const C_PARAM = 0.2;
 /** Quadtree cutoff size. @see spring_electrical.c:quadtree_size */
 const QUADTREE_SIZE = 45;
 /** Barnes–Hut opening criterion. @see spring_electrical.c:bh */
-const BH = 0.6;
+export const BH = 0.6;
 /** Step-size termination tolerance. @see spring_electrical.c:tol */
-const TOL = 0.001;
+export const TOL = 0.001;
 /** Cooling factor. @see spring_electrical.c:cool */
 const COOL = 0.9;
 /** @see lib/sparse/general.h:MINDIST */
@@ -251,7 +252,7 @@ export function averageEdgeLength(A: SpMatrix, dim: number, coord: number[]): nu
 }
 
 /** @see lib/sfdpgen/spring_electrical.c:update_step */
-function updateStep(
+export function updateStep(
   adaptiveCooling: boolean, step: number, fnorm: number, fnorm0: number,
 ): number {
   if (!adaptiveCooling) return COOL * step;
@@ -284,7 +285,7 @@ interface ForceParams {
 /** Per-run force state shared across the force kernels (A/x/dim/n/fp stable; f
  *  is the reused per-node accumulator). Bundled only to stay within the 5-param
  *  limit — values are identical to passing them positionally. */
-interface ForceCtx {
+export interface ForceCtx {
   A: SpMatrix;
   x: number[];
   dim: number;
@@ -296,7 +297,7 @@ interface ForceCtx {
 }
 
 /** Attractive force over CSR row i. @see spring_electrical.c:599-608 */
-function attractiveForce(ctx: ForceCtx, i: number): void {
+export function attractiveForce(ctx: ForceCtx, i: number): void {
   const { A, x, dim, fp, f } = ctx;
   const { ia, ja } = A;
   for (let j = ia[i]!; j < ia[i + 1]!; j++) {
@@ -327,7 +328,7 @@ function springForce(ctx: ForceCtx, springs: SpMatrix, i: number): void {
 }
 
 /** All-pairs repulsive force on node i. @see spring_electrical.c:630-638 */
-function repulsiveForceDirect(ctx: ForceCtx, i: number): void {
+export function repulsiveForceDirect(ctx: ForceCtx, i: number): void {
   const { x, dim, n, fp, f } = ctx;
   for (let j = 0; j < n; j++) {
     if (j === i) continue;
@@ -360,7 +361,7 @@ function repulsiveForceQT(
 }
 
 /** Normalize force and move node i; returns |f|. @see spring_electrical.c:640-649 */
-function moveNode(
+export function moveNode(
   x: number[], dim: number, i: number, f: number[], step: number,
 ): number {
   let F = f[0]! * f[0]!; // added to zero: no fma needed
@@ -389,8 +390,7 @@ function embedNode(
   return moveNode(x, dim, i, f, step);
 }
 
-/** Average the supernode/count accumulators and feed the qtree-level optimizer.
- *  @see spring_electrical.c (nsuper_avg/counts_avg → oned_optimizer_train) */
+/** Average the accumulators and feed the qtree-level optimizer. @see spring_electrical.c */
 function trainOptimizer(
   optimizer: OnedOptimizer, acc: { nsuperAvg: number; countsAvg: number }, n: number,
 ): void {
@@ -436,6 +436,19 @@ function forceCtx(dim: number, A: SpMatrix, ctrl: SpringElectricalControl, x: nu
   return { A, x, dim, n: A.n, fp, f: new Array<number>(dim).fill(0) };
 }
 
+/** What all three embeddings start with; null if there is nothing to do. */
+export function startEmbedding(
+  dim: number, A0: SpMatrix, ctrl: SpringElectricalControl, x: number[],
+): ForceCtx | null {
+  if (A0.n <= 0 || ctrl.maxiter <= 0) return null;
+  const A = smSymmetrize(A0, true);
+  if (ctrl.randomStart) {
+    csrand(ctrl.randomSeed);
+    for (let i = 0; i < dim * A.n; i++) x[i] = cdrand();
+  }
+  return forceCtx(dim, A, ctrl, x);
+}
+
 /**
  * The NORMAL-scheme embedding: per-node attract + repulse (direct or
  * Barnes–Hut above QUADTREE_SIZE), normalized move, adaptive cooling.
@@ -445,20 +458,14 @@ function forceCtx(dim: number, A: SpMatrix, ctrl: SpringElectricalControl, x: nu
 export function springElectricalEmbedding(
   dim: number, A0: SpMatrix, ctrl: SpringElectricalControl, x: number[],
 ): void {
-  const n = A0.n;
-  if (n <= 0 || ctrl.maxiter <= 0) return;
-  const useQT = n >= QUADTREE_SIZE;
+  const ctx = startEmbedding(dim, A0, ctrl, x);
+  if (ctx === null) return;
+  const useQT = ctx.n >= QUADTREE_SIZE;
   const optimizer = onedOptimizerNew(ctrl.maxQtreeLevel);
-  const A = smSymmetrize(A0, true);
-  if (ctrl.randomStart) {
-    csrand(ctrl.randomSeed);
-    for (let i = 0; i < dim * n; i++) x[i] = cdrand();
-  }
-  const ctx = forceCtx(dim, A, ctrl, x);
   const maxQtreeLevel = springIterate(ctx, useQT, optimizer, ctrl);
   // @see lib/sfdpgen/spring_electrical.c:378 (per multilevel level). A is the
   // symmetrized, diagonal-free adjacency (AD-3).
-  if (ctrl.beautifyLeaves) beautifyLeaves(dim, A, x);
+  if (ctrl.beautifyLeaves) beautifyLeaves(dim, ctx.A, x);
   if (useQT) ctrl.maxQtreeLevel = maxQtreeLevel;
 }
 
