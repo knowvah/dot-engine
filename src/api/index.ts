@@ -17,9 +17,12 @@
  * To read what a DOT file says without laying it out, call {@link readGraph} on
  * a `parse()` result.
  *
- * The internal mutable `Graph`/`Node`/`Edge` classes are NOT re-exported as
- * values (ADR-1); only the opaque `Graph` *type* is surfaced so consumers can
- * annotate variables holding a builder's `.graph` or a `parse()` result.
+ * The internal mutable `Graph`/`Node`/`Edge`/`IdMap` classes are NOT
+ * re-exported as values (ADR-1); only their *types* are, with `GraphInfo`,
+ * `GraphKind` and `AttrKind`, so consumers can annotate variables holding a
+ * builder's `.graph` or a `parse()` result, or the nodes passed to
+ * {@link addEdge}. Their members use further types that no entry exports, such
+ * as `AttrMap` and `NodeInfo` (#426).
  */
 
 // --- Programmatic construction (T4) ---------------------------------------
@@ -55,5 +58,9 @@ export type {
 // --- Safe edge construction (T2) ------------------------------------------
 export { addEdge } from './edge-ops.js';
 
-// --- Opaque graph handle type (ADR-1: type only, no class internals) ------
-export type { Graph } from '../model/graph.js';
+// --- Internal model types, no constructors (ADR-1; #407) ------------------
+export type { Graph, GraphKind, AttrKind } from '../model/graph.js';
+export type { Node } from '../model/node.js';
+export type { Edge } from '../model/edge.js';
+export type { GraphInfo } from '../model/graphInfo.js';
+export type { IdMap } from '../model/id-map.js';

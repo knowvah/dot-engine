@@ -17,22 +17,19 @@
  */
 
 import type { Graph } from '../model/graph.js';
-import type { Node } from '../model/node.js';
-import type { Edge } from '../model/edge.js';
-import type { Point, Box } from '../model/geom.js';
-import type { TextSpan } from '../common/emit-types.js';
-import type { TextlabelT } from '../common/types.js';
 import type { TextMeasurer } from '../common/textmeasure.js';
 import type { DebugOptions } from '../debug.js';
 import type { ImageSizer } from '../common/htmltable-types.js';
 import type { ImageResolver } from './image-resolver.js';
-import type { RenderJob } from './job.js';  // scaffold in T25; full class in T26
+import type { RendererPlugin } from './renderer-plugin.js';
 import { resetRenderState } from '../common/render-state.js';
 import { agerrorf } from '../common/agerr.js';
 import { RenderError, invalidArgType, invalidArgValue } from '../errors.js';
 import { bindDotRoot, resetFreedLayouts, undoRenderedClusterEdges } from './layout-reset.js';
 import { initXdot } from './init-xdot.js';
 import { writeLayoutBb } from './layout-bb.js';
+
+export type { RendererPlugin } from './renderer-plugin.js';
 
 // ---------------------------------------------------------------------------
 // Enums — match C definitions in lib/gvc/gvcjob.h exactly
@@ -46,102 +43,6 @@ export const enum PenType { None = 0, Dashed = 1, Dotted = 2, Solid = 3 }
 
 /** @see lib/gvc/gvcjob.h:fill_type */
 export const enum FillType { None = 0, Solid = 1, Linear = 2, Radial = 3 }
-
-// ---------------------------------------------------------------------------
-// RendererPlugin interface
-// ---------------------------------------------------------------------------
-
-/**
- * Fused equivalent of gvplugin_installed_t + gvrender_engine_s vtable.
- *
- * AD-2 collapses the two-step install/load into one self-contained object.
- * Plugins are registered with GvcContext.register() and selected by
- * bestRenderer() using the capability negotiation order from gvplugin_install.
- *
- * @see lib/gvc/gvcext.h:gvrender_engine_s
- * @see lib/gvc/gvplugin.c:gvplugin_install
- */
-export interface RendererPlugin {
-  /** Format name, e.g. "svg", "dot:core". Type prefix (before `:`) is the sort key. */
-  readonly type: string;
-  /** Capability quality — higher wins when multiple plugins match the same format. */
-  readonly quality: number;
-  /**
-   * The pad around the drawing, in graph units (points), when the graph sets no
-   * `pad=`. A renderer that omits it gets `DEFAULT_GRAPH_PAD`, as C's output
-   * languages that are not render plugins do.
-   * @see lib/gvc/gvcjob.h gvrender_features_t.default_pad
-   * @see lib/common/emit.c:3290-3304 init_job_pad
-   */
-  readonly defaultPad?: number;
-
-  /**
-   * Lifecycle (emit_graph): renderGraph pushes the root obj and resolves its
-   * map data (url, tooltip, target, id) before beginGraph; then per layer
-   * beginPage..endPage (the map device writes its header and root area
-   * there). Each node, edge and cluster obj is resolved before its begin hook.
-   * @see lib/common/emit.c:emit_graph ; emit_begin_graph ; emit_page
-   */
-  beginGraph(g: Graph, job: RenderJob): void;
-  endGraph(g: Graph, job: RenderJob): void;
-  /** Per-layer group (only called when numLayers > 1). @see svg_begin_layer */
-  beginLayer?(name: string, job: RenderJob): void;
-  endLayer?(job: RenderJob): void;
-  /** Per-page content (graph group + background); split from beginGraph so it
-   * can be re-emitted per layer. @see svg_begin_page */
-  beginPage?(g: Graph, job: RenderJob): void;
-  /** Page background polygon; split from beginPage so the page loop can wrap
-   * it (and the graph label) in the graph anchor. @see emit_page */
-  pageBackground?(g: Graph, job: RenderJob): void;
-  endPage?(g: Graph, job: RenderJob): void;
-  beginNode(n: Node, job: RenderJob): void;
-  endNode(n: Node, job: RenderJob): void;
-  beginEdge(e: Edge, job: RenderJob): void;
-  /** Must call renderEdgeLabels (src/gvc/edge-labels.ts): C's emit_end_edge
-   * emits the edge's labels for every renderer, and the html-cell anchor id
-   * counter advances there. @see lib/common/emit.c:emit_end_edge */
-  endEdge(e: Edge, job: RenderJob): void;
-  textspan(pos: Point, span: TextSpan, job: RenderJob): void;
-  ellipse(center: Point, rx: number, ry: number, filled: boolean, job: RenderJob): void;
-  polygon(pts: Point[], filled: boolean, job: RenderJob): void;
-  bezier(pts: Point[], filled: boolean, job: RenderJob): void;
-  polyline(pts: Point[], job: RenderJob): void;
-  /** Edge-label attachment line (decorate=true): default line style, pen =
-   *  label fontcolor — NOT the edge's style. @see lib/common/emit.c:emit_attachment */
-  attachmentPolyline?(pts: Point[], pencolor: string, job: RenderJob): void;
-  comment?(text: string, job: RenderJob): void;
-  /** Called as `renderer.beginAnchor?.(…)`: a missing method is C's NULL engine slot.
-   * @see lib/gvc/gvrender.c:gvrender_begin_anchor */
-  beginAnchor?(href: string, tooltip: string, target: string, id: string, job: RenderJob): void;
-  /** @see lib/gvc/gvrender.c:gvrender_end_anchor (same dispatch) */
-  endAnchor?(job: RenderJob): void;
-  /**
-   * Set the pending hot-spot rectangle (graph-coordinate box) for the anchor
-   * about to open, mirroring C's `emit_map_rect(job, b)` call inside
-   * `initAnchor`. The map renderer records it as `obj.urlMapPts`; other
-   * renderers no-op. @see lib/common/emit.c:640 emit_map_rect
-   */
-  emitMapRect?(box: Box, job: RenderJob): void;
-  /**
-   * Set the pending hot spot to a placed label's rectangle (pos ± dimen/2)
-   * before an edge label's anchor opens, mirroring C's `map_label`. The map
-   * renderer records it as `obj.urlMapPts`; other renderers no-op.
-   * @see lib/common/emit.c:map_label
-   */
-  mapLabel?(lab: TextlabelT, job: RenderJob): void;
-  beginLabel?(type: LabelType, job: RenderJob): void;
-  endLabel?(job: RenderJob): void;
-  beginCluster?(sg: Graph, job: RenderJob): void;
-  endCluster?(sg: Graph, job: RenderJob): void;
-  /**
-   * Draw a user image filling box b (graph coordinates, as C's
-   * loadimage plugins receive it). Renderers without image support
-   * omit this — C formats without a loadimage plugin skip the shape.
-   * @see lib/gvc/gvrender.c:gvrender_usershape
-   * @see plugin/core/gvloadimage_core.c:core_loadimage_svg
-   */
-  usershape?(src: string, b: Box, job: RenderJob): void;
-}
 
 // ---------------------------------------------------------------------------
 // Engine names
@@ -172,12 +73,24 @@ export type EngineName = BuiltinEngine | (string & {});
 /**
  * TypeScript equivalent of the layout-engine plugin vtable.
  *
- * @see lib/gvc/gvplugin.h:gvlayout_engine_s
+ * @see lib/gvc/gvplugin_layout.h:gvlayout_engine_s
  */
 export interface LayoutEngine {
   /** Engine name, e.g. "dot", "neato". */
   readonly type: EngineName;
+  /**
+   * Computes the layout and stores it in `g`: each node's position and size
+   * (`info.coord`, `lw`, `rw`, `ht`), each edge's spline (`info.spl`) and the
+   * graph's bounding box (`g.info.bb`). Rendering clips to that box and does not
+   * recompute it, so a graph left with the zero default renders without the
+   * nodes outside it. If this throws, `cleanup` is not called for the run.
+   * @see lib/gvc/gvplugin_layout.h:gvlayout_engine_s.layout
+   */
   layout(g: Graph): void;
+  /**
+   * Releases what `layout` stored; `GvcContext.freeLayout` calls it.
+   * @see lib/gvc/gvplugin_layout.h:gvlayout_engine_s.cleanup
+   */
   cleanup(g: Graph): void;
 }
 

@@ -151,7 +151,14 @@ export type {
   GvErrorCode,
   GvExpectation,
   RenderResult,
+  DotEngineErrorOptions,
 } from './errors.js';
+/**
+ * One thing the parser would have accepted at the error position: a literal, a
+ * character class, any character, the end of the input, or a named rule. Narrow
+ * on `type`. {@link GvExpectation} is an alias of it.
+ */
+export type { Expectation } from './errors.js';
 // Engine messages (graphviz's stderr): a caller-set function receives them
 // in place of the console, as cgraph's agseterrf. @see lib/cgraph/agerror.c
 export { agseterrf } from './common/agerr.js';
@@ -173,7 +180,8 @@ export {
 } from './common/textmeasure.js';
 export type { TextMeasurer, TextSize, TextVariantFlags } from './common/textmeasure.js';
 export { GvcContext } from './gvc/context.js';
-export type { BuiltinEngine, EngineName } from './gvc/context.js';
+export type { BuiltinEngine, EngineName, LayoutEngine, RendererPlugin } from './gvc/context.js';
+export type { DebugOptions } from './debug.js';
 
 // Lower-level renderer-pipeline primitive: render a graph against a
 // caller-built `GvcContext`. The root `render` name is taken by the new
@@ -197,3 +205,4 @@ export { renderSvgAsync } from './async/render-async.js';
 export type { AsyncSvgOptions, AsyncSvgResult } from './async/render-async.js';
 export { renderSvgInto } from './async/render-into.js';
 export type { RenderSvgIntoOptions, RenderSvgIntoResult } from './async/render-into.js';
+export type { SvgParserLike } from './async/sanitize.js';

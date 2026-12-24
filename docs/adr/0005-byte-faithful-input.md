@@ -178,7 +178,9 @@ These stay different from C after this decision.
   reads names and values through `readGraph`, whose views are unchanged; the
   builder's `getAttr` still reports U+0001. Internal code that reads `.name`
   or `getRaw` for text, rather than `agNameOf` or `get`, leaks the mark, and
-  the svg writer's `gvXmlEscape` throws on it.
+  the svg writer's `gvXmlEscape` throws on it. (2026-12-22: the types guide no
+  longer says "opaque", since #407 made the type of `Node.name` nameable; see
+  the amendment to ADR-0007. A caller still reads through `readGraph`.)
 
 ## Rollback
 

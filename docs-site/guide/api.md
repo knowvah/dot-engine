@@ -128,7 +128,8 @@ original error when one was wrapped. Caller mistakes throw a standard `TypeError
 / `RangeError` / `Error` with a `code` instead. `isGvError` checks for a string
 `type` and `code`, so it works across duplicate bundles. See
 [Errors and exceptions](/guide/errors) for every code and what each function can
-throw, [Types](/guide/types) for the `GvError` shape, and
+throw, [Types](/guide/types#renderresult-and-errors) for the `GvError` shape and
+the `Expectation` and `DotEngineErrorOptions` types, and
 [Reference](/reference/) for `GvErrorCode`'s member list.
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -258,7 +259,8 @@ classes as `renderSvg`; a missing element id rejects with `ERR_INVALID_ARG_VALUE
 a non-string `id` with `ERR_INVALID_ARG_TYPE`, a missing `document` or
 `DOMParser` with `ERR_INVALID_STATE` (an `Error`, not a `TypeError`), and SVG
 that does not parse with a `RenderError`. Outside a browser, pass `document` and
-`domParser` (any object with `parseFromString(text, type)`).
+`domParser` (any object with `parseFromString(text, type)`; its type is
+[`SvgParserLike`](/guide/types#svgparserlike)).
 Font problems never reject; they come back in `fontIssues`. See
 [Browser usage](/guide/browser) and [Images](/guide/images),
 [Types](/guide/types) for the result shapes, and [Reference](/reference/).
@@ -300,7 +302,10 @@ highest-quality registered renderer for a format. `imageSizer` and
 and `setImageResolver`. `inlineImages` (default `false`) does what
 `render`'s [`inlineImages`](#inlineimages) option does: the SVG renderer asks the
 resolver registered with `setImageResolver` for each image and inlines a `data:`
-URI on a hit. [Reference](/reference/).
+URI on a hit. `LayoutEngine`, `RendererPlugin` and `DebugOptions` can be
+imported as types; see [Types](/guide/types#gvccontext-types) for what each does
+and its limits.
+[Reference](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -323,7 +328,7 @@ Creates a fresh graph ready for handoff to `render` / `getLayout` /
 `getDrawOps`. Defaults: `directed: true`, `strict: false`, `name: ''`. Returns
 a `GvGraphBuilder` — `addNode`, `addEdge`, `addSubgraph`, `setAttr`/`getAttr`,
 `setHtmlAttr` (for HTML-table labels), and a `.graph` property exposing the
-opaque `Graph` handle. See [Build a graph in code](/guide/build-a-graph) and
+`Graph` handle. See [Build a graph in code](/guide/build-a-graph) and
 [Reference](/reference/) for the full `GvGraphBuilder`/`GvNode`/`GvEdge`
 interfaces.
 
@@ -334,9 +339,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 ```
 
 Lower-level edge-insertion helper underlying `GvGraphBuilder.addEdge` —
-exported directly for callers working with the internal `Node`/`Edge`
-references (e.g. edges added onto a graph returned by `parse()`) rather than
-the builder's opaque `GvNode`/`GvEdge` handles. Most callers should use
+exported directly for callers working with the internal model's nodes and edges
+(e.g. edges added onto a graph returned by `parse()`) rather than the builder's
+opaque `GvNode`/`GvEdge` handles. `Node` and `Edge` can be imported as types; see
+[Types](/guide/types#graph). Most callers should use
 `createGraph(...).addEdge(tail, head, attrs?)` instead.
 
 - **`name`** — edge key; defaults to `''` (anonymous). Ignored for strict-graph
@@ -406,11 +412,14 @@ See [the recipe](/guide/recipes#_7b-list-the-nodes-and-edges-of-a-dot-file-witho
 
 ### `Graph`
 
-Opaque handle type re-exported from the internal model. Only the *type* is
+Handle type re-exported from the internal model. Only the *type* is
 exposed (not the mutable class) — annotate a variable holding a builder's
 `.graph` or a `parse()` result with it, but don't construct or inspect its
 fields directly; use [`readGraph`](#readgraph) to read the nodes, edges and
-attributes it holds, and `getLayout` or `getDrawOps` for computed geometry.
+attributes it holds, and `getLayout` or `getDrawOps` for computed geometry. Some
+of the types its members use (`Node`, `Edge`, `GraphInfo`, `GraphKind`,
+`AttrKind`, `IdMap`) can be imported too, as types only; see
+[Types](/guide/types#graph).
 [Reference](/reference/).
 
 ## `@knowvah/dot-engine/render`

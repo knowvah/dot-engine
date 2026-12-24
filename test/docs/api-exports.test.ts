@@ -48,15 +48,44 @@ function mentions(text: string, name: string): boolean {
   return new RegExp(`(?<![\\w$])${escaped}(?![\\w$])`).test(text);
 }
 
+/** One TypeScript program serves both suites below. */
+const EXPORTS = publicExports(ROOT);
+
 describe('every public export is documented in api.md or types.md', () => {
   const code = codeText(ROOT, PAGES);
-  const exports = publicExports(ROOT);
   for (const entry of Object.keys(ENTRIES) as EntrySpecifier[]) {
     it(entry, () => {
-      const own = exports.filter((e) => e.entry === entry);
+      const own = EXPORTS.filter((e) => e.entry === entry);
       const missing = own.filter((e) => !mentions(code, e.name)).map((e) => `${e.name} (${e.kind})`);
       expect(own.length, `${entry} exports nothing: check ENTRIES`).toBeGreaterThan(0);
       expect(missing, `exported by ${entry} but in no code span or fence of ${PAGES.join(' or ')}`).toEqual([]);
+    });
+  }
+});
+
+// #407: the types public members refer to, at the entry of the member that uses
+// them (plans/issue-407-export-types/decisions.md AD-3). The root entry
+// re-exports `/api` and `/render`, so it has all 19. That none is a runtime
+// export is checked by the export lists in src/entry.test.ts.
+const API_TYPES = ['Node', 'Edge', 'GraphInfo', 'GraphKind', 'AttrKind', 'IdMap'];
+const RENDER_TYPES = [
+  'XdotRect', 'XdotPolyline', 'XdotText', 'XdotFont', 'XdotImage', 'XdotLinearGrad', 'XdotRadialGrad',
+];
+const ROOT_TYPES = [
+  'DotEngineErrorOptions', 'Expectation', 'DebugOptions', 'LayoutEngine', 'RendererPlugin', 'SvgParserLike',
+];
+const NAMED_TYPES: Record<EntrySpecifier, string[]> = {
+  '@knowvah/dot-engine': [...ROOT_TYPES, ...API_TYPES, ...RENDER_TYPES],
+  '@knowvah/dot-engine/api': API_TYPES,
+  '@knowvah/dot-engine/render': RENDER_TYPES,
+};
+
+describe('the types public members refer to are exported (#407)', () => {
+  for (const entry of Object.keys(ENTRIES) as EntrySpecifier[]) {
+    it(entry, () => {
+      const names = NAMED_TYPES[entry];
+      const found = EXPORTS.filter((e) => e.entry === entry && names.includes(e.name)).map((e) => e.name);
+      expect(found.sort()).toEqual([...names].sort());
     });
   }
 });

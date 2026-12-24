@@ -13,6 +13,10 @@ export interface XdotColorStop {
   color: string;
 }
 
+/**
+ * A linear gradient, running from (`x0`, `y0`) to (`x1`, `y1`).
+ * @see lib/xdot/xdot.h:xdot_linear_grad
+ */
 export interface XdotLinearGrad {
   /** x coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   x0: number;
@@ -22,20 +26,29 @@ export interface XdotLinearGrad {
   x1: number;
   /** y coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   y1: number;
+  /** The color stops, in the order xdot lists them. */
   stops: XdotColorStop[];
 }
 
+/**
+ * A radial gradient, running from the circle at (`x0`, `y0`) with radius `r0`
+ * to the circle at (`x1`, `y1`) with radius `r1`.
+ * @see lib/xdot/xdot.h:xdot_radial_grad
+ */
 export interface XdotRadialGrad {
   /** x coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   x0: number;
   /** y coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   y0: number;
+  /** Radius of the start circle, in points. */
   r0: number;
   /** x coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   x1: number;
   /** y coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   y1: number;
+  /** Radius of the end circle, in points. */
   r1: number;
+  /** The color stops, in the order xdot lists them. */
   stops: XdotColorStop[];
 }
 
@@ -73,36 +86,71 @@ export interface XdotPoint {
   z: number;
 }
 
+/**
+ * A position and an extent, in points, y up. In an ellipse op, (`x`, `y`) is the
+ * centre and `w`, `h` are the semi-axes. In an image op, (`x`, `y`) is the lower
+ * left corner and `w`, `h` are the full width and height.
+ * @see lib/xdot/xdot.h:xdot_rect
+ */
 export interface XdotRect {
   /** x coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   x: number;
   /** y coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   y: number;
+  /** Horizontal semi-axis of an ellipse, or full width of an image, in points. */
   w: number;
+  /** Vertical semi-axis of an ellipse, or full height of an image, in points. */
   h: number;
 }
 
+/**
+ * The points of a polygon, Bézier or polyline op.
+ * @see lib/xdot/xdot.h:xdot_polyline
+ */
 export interface XdotPolyline {
+  /** The points, in drawing order. The xdot text has no z, so parsing sets `z` to 0. */
   pts: XdotPoint[];
 }
 
+/**
+ * One line of text. (`x`, `y`) is on the baseline, at the point `align` names.
+ * @see lib/xdot/xdot.h:xdot_text
+ */
 export interface XdotText {
   /** x coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   x: number;
   /** y coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   y: number;
+  /** Which part of the text is at `x`: its left end, centre or right end. */
   align: XdotAlign;
+  /** Width of the text as the layout measured it, in points. */
   width: number;
+  /** The text to draw. */
   text: string;
 }
 
+/**
+ * An image to draw.
+ * @see lib/xdot/xdot.h:xdot_image
+ */
 export interface XdotImage {
+  /** The box to fill: lower left corner and full size, in points, y up. */
   pos: XdotRect;
+  /**
+   * The image's name, as the graph gives it: a file path or URL. It is untrusted
+   * when the DOT source is; check it before loading it.
+   */
   name: string;
 }
 
+/**
+ * The font for the text ops that follow.
+ * @see lib/xdot/xdot.h:xdot_font
+ */
 export interface XdotFont {
+  /** Font size, in points. */
   size: number;
+  /** Font name, e.g. `Times-Roman`. */
   name: string;
 }
 

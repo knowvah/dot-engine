@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * Discriminated union of structured records emitted by the debug subsystem.
+ * Discriminated union of structured records for the debug subsystem. No code
+ * emits one yet.
  * Add a new member here when a new diagnostic category is introduced.
  */
 export type DebugRecord =
@@ -14,25 +15,24 @@ export type DebugRecord =
   | { kind: 'prng';   seed: number; value: number; index: number };
 
 /**
- * Flags controlling diagnostic output. All fields are optional; omitting a
- * flag is equivalent to false. Pass via GvcContext constructor options.
+ * Flags for diagnostic output. All fields are optional; omitting a flag is
+ * equivalent to false. Pass via GvcContext constructor options.
  *
- * All flags are no-ops when undefined — guarded by `if (debug?.flag)` so
- * the JIT can eliminate dead branches. They do not affect algorithm output.
+ * Not implemented: `GvcContext` stores these options, and no code reads them.
+ * Setting a flag logs nothing, and `emit` is never called. Each comment below
+ * says what the field is reserved for.
  */
 export interface DebugOptions {
-  /** Log rank assignments and ND_rank dual-use transitions (AD-8). */
+  /** Reserved: log rank assignments and ND_rank dual-use transitions (AD-8). */
   rankAssignment?: boolean;
-  /** Log spline control points per edge after pathplan routing. */
+  /** Reserved: log spline control points per edge after pathplan routing. */
   splineRouting?: boolean;
-  /** Log every PS2INCH / INCH2PS coordinate conversion. */
+  /** Reserved: log every PS2INCH / INCH2PS coordinate conversion. */
   coordinateSpaces?: boolean;
-  /** Log MT19937 seed and generated values (SGD / neato overlap removal). */
+  /** Reserved: log MT19937 seed and generated values (SGD / neato overlap removal). */
   prngState?: boolean;
   /**
-   * Receive structured records as they are emitted.
-   * Called synchronously; do not mutate the record.
-   * If omitted, enabled flags write to console.debug.
+   * Reserved: receive the structured records of the enabled flags. Never called.
    */
   emit?: (record: DebugRecord) => void;
 }

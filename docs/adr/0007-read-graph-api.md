@@ -87,3 +87,28 @@ parser stored `key` as an attribute: #379.)
 
 Reversible until a release carries it. After that, removing `readGraph` or
 changing its types is a breaking change and needs a major version.
+
+## Amendment, 2026-12-22: the model types can be named
+
+On 2026-12-18 the maintainer ruled on #407: "Export the types." The issue's
+table names the types that public members refer to and no entry exported. For
+the graph model these are `Node`, `Edge`, `GraphInfo`, `GraphKind`, `AttrKind`
+and `IdMap`. `@knowvah/dot-engine/api`, and so the root entry, now exports
+them.
+
+- **They are type exports.** `Node`, `Edge` and `IdMap` are classes; a caller
+  can name them but gets no constructor. No runtime export was added.
+- **This supersedes two statements above:** the second sentence of decision 1
+  ("The model classes stay private") and the rejection of "Publish `Graph`,
+  `Node` and `Edge`" under Alternatives considered. The rest stands.
+- **`readGraph` is unchanged** and stays the supported way to read a graph, as
+  `createGraph` is the way to build one.
+- **Open:** whether a change to a field of these types is a breaking change.
+  The ruling does not say. #426 asks, and also asks about the further types
+  that these refer to, such as `NodeInfo` and `EdgeInfo`, which no entry
+  exports. The ruling is as silent on the other types #407 exported, above all
+  the interfaces a caller implements: `RendererPlugin`, `LayoutEngine` and
+  `SvgParserLike`. #426 did not ask about those when it was filed.
+
+Reversible until a release carries it. After that, removing one of these
+exports needs a major version.

@@ -16,11 +16,31 @@ y-axis note briefly wherever a type's fields are frame-dependent.
 
 ### `Graph`
 
-An opaque handle to the internal graph model. Returned by `parse()` and by
+A handle to the internal graph model. Returned by `parse()` and by
 `createGraph().graph`. Pass it to `readGraph`, `render`, `getLayout`, and
 `getDrawOps`; do not construct or inspect it directly — the builder and parser
 are the only supported ways to produce one, and `readGraph` is the way to read
 what it holds.
+
+`@knowvah/dot-engine/api` and the root entry also export some of the types its
+members use, so that code can name them, for example to annotate the nodes passed
+to `addEdge`:
+
+| Type | What it is |
+|---|---|
+| `Node` | A node of the internal model |
+| `Edge` | An edge of the internal model; `addEdge` returns one |
+| `GraphInfo` | The layout state a graph carries (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` or `'strict-undirected'` |
+| `AttrKind` | The kind of object an attribute belongs to: `'graph'`, `'node'` or `'edge'` |
+| `IdMap` | The numeric ids the graph gives objects that have no name of their own, and those recorded for local names (which start with `%`) |
+
+They are types only: `Node`, `Edge` and `IdMap` are classes inside the library,
+but no entry exports a constructor. They mirror cgraph and carry layout state.
+The types of the attribute maps (`Graph.attrs`) and of the node and edge layout
+records (`Node.info`, `Edge.info`) are not exported.
+To read a graph use [`readGraph`](#read-a-parsed-graph-readgraph), and to build
+one use `createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -442,8 +462,24 @@ type XdotColor =
 ```
 
 A resolved xdot fill/pen color: a solid color, or a linear/radial gradient
-(`XdotLinearGrad`/`XdotRadialGrad` each carry `x0,y0,x1,y1[,r0,r1]` plus a
-`stops: { frac: number; color: string }[]` array).
+(`XdotLinearGrad`/`XdotRadialGrad`, below).
+
+### `Xdot*` payload types
+
+The payloads of `XdotOp` and `XdotColor`, exported by `@knowvah/dot-engine/render`
+and the root entry. Lengths and coordinates are in points, y up.
+
+| Type | Fields | What it is |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | An ellipse's centre and semi-axes, or an image's lower-left corner, width and height |
+| `XdotPolyline` | `pts` | The points of a polygon, Bézier curve or polyline, each `{ x, y, z }` with `z` always 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | One line of text; `x`, `y` is on the baseline, at the text's left end, centre or right end as `align` says |
+| `XdotFont` | `size`, `name` | The font for the text that follows |
+| `XdotImage` | `pos`, `name` | An image and the `XdotRect` it fills. `name` is the path or URL the graph gives: untrusted when the DOT source is, so check it before loading it |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | A gradient from one point to another |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | A gradient from one circle to another |
+
+`stops` is an array of `{ frac: number; color: string }`.
 
 ## Root package (`@knowvah/dot-engine`)
 
@@ -460,6 +496,33 @@ A layout-engine name. The registry is open (custom engines can be registered
 on a `GvcContext`), so any string is accepted; `(string & {})` keeps editor
 autocomplete for the built-ins without closing the set. See
 [Layout engines](/guide/engines).
+
+### `GvcContext` types
+
+What a [`GvcContext`](/guide/api#gvccontext-renderwithcontext) takes:
+
+| Type | What it is |
+|---|---|
+| `LayoutEngine` | A layout engine to `register`: a `type` name, `layout(g)` and `cleanup(g)` |
+| `RendererPlugin` | An output format to `register`: a `type` name, a `quality`, and the methods called for each part of the drawing |
+| `DebugOptions` | The constructor's `options.debug`: flags reserved for layout diagnostics. The context stores them, but nothing reads them yet, so setting one has no effect |
+
+A `RendererPlugin` of your own draws each edge itself, labels included: the
+helper the built-in renderers use for edge labels is not exported. The strings
+its methods receive come from the DOT source unescaped, so escape them for the
+format you write.
+
+### `SvgParserLike`
+
+The part of `DOMParser` that `renderSvgInto` uses: `parseFromString(source,
+'image/svg+xml')`, returning a `Document`. Pass one as
+`RenderSvgIntoOptions.domParser` where the document's window has no `DOMParser`
+(or, for a document without a window, the global scope has none).
+
+It must report bad markup as `DOMParser` does, with a `parsererror` element in
+the result, or throw; otherwise a partial document is inserted. Parsing must also
+run no script and load no resource, because the built-in scrubber works on the
+parsed document.
 
 ### `ImageSizer`
 
@@ -568,6 +631,10 @@ first failure instead of throwing. It returns for any DOT input and throws only
 for invalid arguments. Entries in `errors` are plain data with no `cause` and no
 stack.
 
+`expected` lists what the parser would have accepted at the error position.
+`GvExpectation` is an alias of the parser's own `Expectation`, a union
+discriminated by `type`; both names are exported.
+
 Every thrown dot-engine error extends the abstract `DotEngineError` and
 implements `GvError`:
 
@@ -611,6 +678,10 @@ mistakes throw a standard `TypeError` / `RangeError` / `Error` whose `code` is a
 'ERR_OUT_OF_RANGE' | 'ERR_INVALID_STATE'`); those are not `GvError`s. Callers
 that want structured errors without a `try`/`catch` should use `tryRenderSvg`
 instead. See [Errors and exceptions](/guide/errors) for every code.
+
+`DotEngineErrorOptions` is the type of the `options` that the `DotEngineError`,
+`RenderError` and `InternalError` constructors take: the standard `ErrorOptions`
+(`cause`) plus `context`.
 
 ## Relationships
 

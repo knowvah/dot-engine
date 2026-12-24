@@ -12,9 +12,8 @@
  * (`entries`, `values`, `forEach`, `for..of`) is the stored strings too: the
  * writers walk it and print an html value in brackets.
  *
- * @internal `Graph` is an opaque handle (docs-site/guide/types.md), so no
- * entry exports this type: a caller reads values through `readGraph`, whose
- * `AttributeView.html` carries the flag.
+ * @internal No entry exports this type (#426 asks whether one should): a caller
+ * reads values through `readGraph`, whose `AttributeView.html` carries the flag.
  * @see lib/cgraph/attr.c:agxget
  * @see lib/cgraph/refstr.c:aghtmlstr
  */

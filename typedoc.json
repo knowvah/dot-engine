@@ -16,6 +16,29 @@
   "sanitizeComments": true,
   "expandObjects": true,
   "expandParameters": true,
+  "intentionallyNotExported": [
+    "src/parser/dot.d.ts:AnyExpectation",
+    "src/parser/dot.d.ts:ClassExpectation",
+    "src/parser/dot.d.ts:EndExpectation",
+    "src/parser/dot.d.ts:LiteralExpectation",
+    "src/parser/dot.d.ts:OtherExpectation",
+    "src/model/attr-map.ts:AttrMap",
+    "src/model/edgeInfo.ts:EdgeInfo",
+    "src/model/nodeInfo.ts:NodeInfo",
+    "src/model/geom.ts:Box",
+    "src/model/geom.ts:Point",
+    "src/model/layoutParams.ts:LayoutParams",
+    "src/model/layoutParams.ts:FontnameKind",
+    "src/model/rankEntry.ts:RankTable",
+    "src/xdot/types.ts:XdotColorStop",
+    "src/xdot/types.ts:XdotPoint",
+    "src/xdot/types.ts:XdotAlign",
+    "src/gvc/job.ts:RenderJob",
+    "src/gvc/context.ts:LabelType",
+    "src/common/types.ts:TextlabelT",
+    "src/common/emit-types.ts:TextSpan",
+    "src/debug.ts:DebugRecord"
+  ],
   "sidebar": {
     "pretty": true
   }

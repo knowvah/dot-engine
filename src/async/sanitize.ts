@@ -38,8 +38,18 @@ const DATA_IMAGE_PREFIX = 'data:image/';
 // eslint-disable-next-line no-control-regex
 const IGNORED_URL_CHARS = /[\u0000- \u007f]/g;
 
-/** Structural subset of `DOMParser` used by {@link scrubSvgString}. */
+/**
+ * Structural subset of `DOMParser`. `renderSvgInto` parses the rendered SVG, or
+ * what `sanitize` returned for it, before inserting it into the page.
+ *
+ * The built-in scrubber runs on the parsed document, so parsing must be inert,
+ * as `DOMParser` is: it must run no script and load no resource.
+ */
 export interface SvgParserLike {
+  /**
+   * Parses `source` into a document. Report bad markup as `DOMParser` does,
+   * with a `parsererror` element in the result, or throw.
+   */
   parseFromString(source: string, mimeType: 'image/svg+xml'): Document;
 }
 
