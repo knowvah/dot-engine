@@ -688,7 +688,7 @@
 {"id":"tree-graphs-directed-unix2","path":"../graphs/directed/unix2.gv","size":1719,"verdict":"conformant"}
 {"id":"graphs-weight","path":"graphs/weight.gv","size":1720,"verdict":"conformant"}
 {"id":"linux.i386-hashtable","path":"linux.i386/hashtable.gv","size":1756,"verdict":"conformant"}
-{"id":"tree-graphs-undirected-ngk10_4","path":"../graphs/undirected/ngk10_4.gv","size":1754,"verdict":"conformant"}
+{"id":"tree-graphs-undirected-ngk10_4","path":"../graphs/undirected/ngk10_4.gv","size":1754,"verdict":"accepted","diffCount":172,"firstDiff":"[graph]/_draw_/op[2].P[3]","maxDelta":0.25,"maxDeltaPath":"node:45/_draw_/op[1].e[0]"}
 {"id":"share-hashtable","path":"share/hashtable.gv","size":1756,"verdict":"conformant"}
 {"id":"windows-hashtable","path":"windows/hashtable.gv","size":1756,"verdict":"conformant"}
 {"id":"graphs-viewfile","path":"graphs/viewfile.gv","size":1767,"verdict":"conformant"}
@@ -724,7 +724,7 @@
 {"id":"macosx-ordering_dot","path":"macosx/ordering_dot.gv","size":2097,"verdict":"conformant"}
 {"id":"nshare-ordering_dot","path":"nshare/ordering_dot.gv","size":2097,"verdict":"conformant"}
 {"id":"windows-fsm","path":"windows/fsm.gv","size":2124,"verdict":"conformant"}
-{"id":"2242","path":"2242.dot","size":2125,"verdict":"conformant"}
+{"id":"2242","path":"2242.dot","size":2125,"verdict":"accepted","diffCount":567,"firstDiff":"[graph]/_draw_/op[2].P[4]","maxDelta":83.72000000000003,"maxDeltaPath":"node:NL3/_draw_/op[2].P[0]"}
 {"id":"share-fsm","path":"share/fsm.gv","size":2142,"verdict":"conformant"}
 {"id":"graphs-sr_box","path":"graphs/sr_box.gv","size":2149,"verdict":"conformant"}
 {"id":"graphs-sr_circle","path":"graphs/sr_circle.gv","size":2152,"verdict":"conformant"}

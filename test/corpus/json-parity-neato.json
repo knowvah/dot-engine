@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-17T19:15:21.112Z",
+  "generatedAt": "2026-12-23T22:25:51.713Z",
   "generatedWith": "test/corpus/json-walk.ts --survey",
   "engine": "neato",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
   "total": 957,
   "counts": {
-    "conformant": 951,
+    "conformant": 952,
     "diverged": 0,
     "accepted": 0,
     "port-error": 0,
     "oracle-error": 5,
     "timeout": 0,
-    "oracle-nondeterministic": 1
+    "oracle-nondeterministic": 0
   },
   "results": [
     {
@@ -4167,10 +4167,7 @@
       "id": "tree-graphs-undirected-ngk10_4",
       "path": "../graphs/undirected/ngk10_4.gv",
       "size": 1754,
-      "verdict": "oracle-nondeterministic",
-      "nDraws": 3,
-      "diffCount": 2,
-      "firstDiff": "edge:13->24#0/_draw_[opCount]"
+      "verdict": "conformant"
     },
     {
       "id": "linux.i386-hashtable",

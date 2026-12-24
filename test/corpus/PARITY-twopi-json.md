@@ -13,7 +13,7 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 - **Surveyed:** 957
 - **Oracle:** dot 16.1.3
-- **pass:** 940 (99.4%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 3
+- **pass:** 938 (99.2%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 5
 - **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 4
 
 ## Diverged (3)
@@ -24,13 +24,15 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 | [`2239`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2239.dot) | 48090 | 2 | `edge:srtpdec1_0x5641244e6b50_rtcp_src_0x7f06a000ebd0->_proxypad10_0x5641244e58c0#0/_ldraw_/op[2].T[1]` |
 | [`2475_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2475_1.dot) | 9735186 | 1 | `edge:5657_543949->5657_543942#0/_draw_/op[1].b[1]` |
 
-## Accepted (3) — documented, not chased
+## Accepted (5) — documented, not chased
 
 | id | #diffs | firstDiff | reason |
 |---|---:|---|---|
 | [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 842 | `edge:10->1#0/_draw_/op[1].b[0]` | layout drift inherited from the twopi xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| [`2242`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2242.dot) | 567 | `[graph]/_draw_/op[2].P[4]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
 | [`nshare-arrows_dot`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/nshare/arrows_dot.gv) | 29 | `edge:Z->I#0/_draw_/op[1].b[0]` | layout drift inherited from the twopi xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`share-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/newarrows.gv) | 22 | `edge:Z->I#0/_draw_/op[1].b[0]` | layout drift inherited from the twopi xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
+| [`tree-graphs-undirected-ngk10_4`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/undirected/ngk10_4.gv) | 172 | `[graph]/_draw_/op[2].P[3]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
 
 ## Errors and timeouts (11)
 
@@ -48,5 +50,5 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 | [`tree-graphs-directed-oldarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/oldarrows.gv) |  |
 | [`windows-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/newarrows.gv) |  |
 
-_Passing ids (940) are omitted for brevity — the full roster is in
+_Passing ids (938) are omitted for brevity — the full roster is in
 `json-parity-twopi.json`._

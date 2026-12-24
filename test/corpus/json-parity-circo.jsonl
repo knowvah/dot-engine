@@ -693,7 +693,7 @@
 {"id":"share-hashtable","path":"share/hashtable.gv","size":1756,"verdict":"conformant"}
 {"id":"windows-hashtable","path":"windows/hashtable.gv","size":1756,"verdict":"conformant"}
 {"id":"graphs-viewfile","path":"graphs/viewfile.gv","size":1767,"verdict":"conformant"}
-{"id":"tree-graphs-undirected-ngk10_4","path":"../graphs/undirected/ngk10_4.gv","size":1754,"verdict":"conformant"}
+{"id":"tree-graphs-undirected-ngk10_4","path":"../graphs/undirected/ngk10_4.gv","size":1754,"verdict":"accepted","diffCount":109,"firstDiff":"edge:1->30#0/_draw_/op[1].b[1]","maxDelta":0.01999999999998181,"maxDeltaPath":"edge:3->28#0/_draw_/op[1].b[0]"}
 {"id":"tree-graphs-directed-viewfile","path":"../graphs/directed/viewfile.gv","size":1767,"verdict":"conformant"}
 {"id":"share-Petersen","path":"share/Petersen.gv","size":1768,"verdict":"conformant"}
 {"id":"windows-Petersen","path":"windows/Petersen.gv","size":1768,"verdict":"conformant"}

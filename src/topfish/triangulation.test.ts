@@ -23,11 +23,7 @@ describe('delaunayTriangulation against delaunayTri', () => {
     const next = generator(seed * 7919);
     const x = Array.from({ length: 400 }, () => next() * 1000);
     const y = x.map(() => next() * 1000);
-    // delaunayTri starts from a finite triangle, so it can lack flat triangles at the rim.
-    const old = new Set(asSet(delaunayTri(x, y, x.length)));
-    const now = asSet(edgesOf(x, y));
-    expect([...old].filter((pair) => !now.includes(pair))).toEqual([]);
-    expect(now.filter((pair) => !old.has(pair)).length).toBeLessThanOrEqual(2);
+    expect(edgesOf(x, y)).toEqual(delaunayTri(x, y, x.length));
   });
 
   it('gives edges to the first of the points at one place only', () => {
