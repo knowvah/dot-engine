@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * fdpSplines dispatch: splines=compound is loud, and the HAS_CLUST_EDGE
+ * fdpSplines dispatch: the HAS_CLUST_EDGE
  * branch warns and routes line segments.
  * @see lib/fdpgen/layout.c:fdpSplines
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../parser/index.js';
-import { RenderError } from '../../errors.js';
 import { EDGETYPE_SPLINE } from '../dot/splines.js';
 import { fdpLayoutEngine } from './index.js';
 
@@ -28,30 +27,6 @@ const withClusterEdge = (splines: string): string =>
 
 afterEach(() => {
   vi.restoreAllMocks();
-});
-
-describe('fdp splines=compound', () => {
-  it('throws UNSUPPORTED_FEATURE naming the attribute and value', () => {
-    const g = parse(
-      'graph G { splines=compound; subgraph cluster_a { a1 -- a2 } b1 -- a1 }',
-    );
-    let caught: unknown;
-    try {
-      fdpLayoutEngine(g);
-    } catch (e) {
-      caught = e;
-    }
-    expect(caught).toBeInstanceOf(RenderError);
-    expect((caught as RenderError).code).toBe('UNSUPPORTED_FEATURE');
-    expect((caught as RenderError).message).toBe(
-      'splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet',
-    );
-  });
-
-  it('also throws without clusters (C branches on the edge type alone)', () => {
-    const g = parse('graph G { splines=compound; a -- b }');
-    expect(() => fdpLayoutEngine(g)).toThrow(/splines=compound: .* is not supported yet/);
-  });
 });
 
 describe('fdp HAS_CLUST_EDGE fallback', () => {

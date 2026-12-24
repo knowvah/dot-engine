@@ -55,6 +55,8 @@ const ALLOWLIST: Readonly<Record<string, string>> = {
     'registered render-state reset to 0 (postproc.ts:43 registerRenderState); also overwritten from g.info.rankdir at postproc start before any read',
   'src/common/postproc.ts::Offset':
     'registered render-state reset to {0,0} (postproc.ts:43 registerRenderState); also recomputed at postproc start before any read',
+  'src/layout/neato/user-spline.ts::warned':
+    'one warning for all bad edge positions; registered render-state reset to false (user-spline.ts:21 registerRenderState)',
   'src/layout/fdp/xlayout.ts::xMarg':
     'registered render-state reset to the zero margin (xlayout.ts:65 registerRenderState); also set from sepFactor(g) at fdp layout start (xlayout.ts:257) before any read',
   'src/layout/dot/mincross-cross.ts::reMincross':

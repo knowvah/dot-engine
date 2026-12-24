@@ -1,0 +1,61 @@
+digraph {
+	graph [bb="0,0,166,443.2",
+		label=top,
+		lheight=0.23,
+		lp="83,12.4",
+		lwidth=0.25
+	];
+	node [label="\N"];
+	subgraph cluster_a {
+		graph [bb="8,245.6,158,435.2",
+			label=A,
+			lheight=0.23,
+			lp="83,422.8",
+			lwidth=0.14
+		];
+		subgraph cluster_i {
+			graph [bb="16,253.6,86,402.4",
+				label=I,
+				lheight=0.23,
+				lp="51,390",
+				lwidth=0.06
+			];
+			c	[height=0.5,
+				pos="51,351.6",
+				width=0.75];
+			d	[height=0.5,
+				pos="51,279.6",
+				width=0.75];
+			c -> d	[pos="e,51,297.7 51,333.3 51,326.01 51,317.33 51,309.14"];
+		}
+		a	[height=0.5,
+			pos="123,351.6",
+			width=0.75];
+		b	[height=0.5,
+			pos="123,279.6",
+			width=0.75];
+		a -> b	[pos="e,123,297.7 123,333.3 123,326.01 123,317.33 123,309.14"];
+	}
+	subgraph cluster_b {
+		graph [bb="88,88.8,158,237.6",
+			lheight=0.23,
+			lp="123,225.2",
+			lwidth=0.25
+		];
+		e	[height=0.5,
+			pos="123,186.8",
+			width=0.75];
+		f	[height=0.5,
+			pos="123,114.8",
+			width=0.75];
+		e -> f	[pos="e,123,132.9 123,168.5 123,161.21 123,152.53 123,144.34"];
+	}
+	x	[height=0.5,
+		pos="123,42.8",
+		shape=box,
+		width=0.75,
+		xlabel=lab,
+		xlp="87.448,69.2"];
+	b -> e	[pos="e,123,205.11 123,261.52 123,248.79 123,231.12 123,216.27"];
+	f -> x	[pos="e,123,60.904 123,96.497 123,89.207 123,80.526 123,72.336"];
+}

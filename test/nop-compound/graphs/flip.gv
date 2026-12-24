@@ -1,0 +1,1 @@
+graph { subgraph cluster_x { bb="-50,100,50,-50"; label=yy; lp="0,90"; a [pos="0,0"] } b [pos="100,0"]; a -- b }

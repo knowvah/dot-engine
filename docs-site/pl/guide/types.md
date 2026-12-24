@@ -303,6 +303,7 @@ Zamknięta unia formatów akceptowanych przez `render(g, format, opts?)`. Zobacz
 interface RenderOptions {
   engine?: EngineName;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -418,7 +419,8 @@ liniowy/promienisty (`XdotLinearGrad`/`XdotRadialGrad` niosą każdy
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

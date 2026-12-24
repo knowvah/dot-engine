@@ -426,14 +426,15 @@ export function neatoTranslate(g: Graph): void {
 /**
  * Copy position (inches) to coord (points, multiply by 72).
  *
+ * @returns true if a node moved
  * @see lib/neatogen/neatoinit.c (position-to-coord conversion)
  */
-export function neatoSetAspect(g: Graph): void {
+export function neatoSetAspect(g: Graph): boolean {
   // C neato_set_aspect: reshape per ratio/size FIRST (fill/expand/value),
   // then copy internal ND_pos (inches) to ND_coord (points).
   // @see lib/neatogen/neatosplines.c:1105
   parseNeatoDrawing(g);
-  neatoSetAspectRatio(g);
+  const moved = neatoSetAspectRatio(g);
   for (const [, n] of g.nodes) {
     const pos = n.info.pos;
     if (!pos) continue;
@@ -442,6 +443,7 @@ export function neatoSetAspect(g: Graph): void {
       y: (pos[1] ?? 0) * POINTS_PER_INCH,
     };
   }
+  return moved;
 }
 
 // ---------------------------------------------------------------------------

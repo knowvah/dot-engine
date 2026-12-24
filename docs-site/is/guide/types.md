@@ -299,6 +299,7 @@ Lokað samband sniða sem `render(g, format, opts?)` tekur við. Sjá
 interface RenderOptions {
   engine?: EngineName;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -411,7 +412,8 @@ Leystur xdot-fyllilitur/línulitur: heilsteyptur litur, eða línulegur/geislala
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

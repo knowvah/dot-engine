@@ -14,20 +14,21 @@ import type { Graph } from '../../model/graph.js';
 import type { LayoutEngine } from '../../gvc/context.js';
 import { setEdgeTypeFromAttr } from '../dot/index.js';
 import {
-  EDGETYPE_LINE, EDGETYPE_NONE, EDGETYPE_ORTHO, splineEdges, injectOraclePositions,
+  EDGETYPE_LINE, EDGETYPE_NONE, EDGETYPE_ORTHO, splineEdges, splineEdgesWith, injectOraclePositions,
 } from '../neato/splines.js';
-import { EDGETYPE_COMPOUND } from '../dot/splines.js';
-import { RenderError } from '../../errors.js';
+import { EDGETYPE_COMPOUND, EDGETYPE_SPLINE } from '../dot/splines.js';
 import { neatoSetAspect } from '../neato/init.js';
 import { placeGraphLabel } from '../dot/position-bbox.js';
 import { gvPostprocess } from '../../common/postproc.js';
 import { fdpInitParams } from './tlayout-parms.js';
 import { fdpInitNodeEdge, fdpCleanup } from './init.js';
 import { fdpLayout, mkClusters } from './layout.js';
+import { compoundEdges } from './clusteredges.js';
 import { gdata } from './fdp-model.js';
 import { graphInit } from '../../common/graph-init.js';
 import { csrand } from '../../common/crand.js';
 import { agwarningf } from '../../common/agerr.js';
+import { withNop } from '../../common/nop.js';
 
 export { fdpLayout, mkClusters, evalPositions, setBB } from './layout.js';
 export { fdpTLayout } from './tlayout.js';
@@ -76,32 +77,31 @@ function splineEdges1(g: Graph, et: number): void {
 }
 
 /**
- * Route edges by the resolved edge type. C's State/Nop globals are not
- * modeled: State < GVSPLINES at the tail holds exactly when the
- * `et > EDGETYPE_ORTHO` block did not route (types <= ORTHO, or the
- * HAS_CLUST_EDGE fallback), and Nop = 2 is only set on the compoundEdges
- * path, which throws here. So the tail is the `else` of the block.
+ * C's `et > EDGETYPE_ORTHO` block; true once State is GVSPLINES. After a
+ * failed `compoundEdges` the second pass keeps the edges it did route (Nop 2).
+ * @see lib/fdpgen/layout.c:fdpSplines
+ */
+function routeSplines(g: Graph, et: number): boolean {
+  const compound = et === EDGETYPE_COMPOUND;
+  if (compound && !splineEdgesWith(g, compoundEdges, EDGETYPE_SPLINE)) return true;
+  if (g.info.n_cluster_edges) { // HAS_CLUST_EDGE(g)
+    agwarningf(CLUSTER_EDGE_WARNING);
+    return false;
+  }
+  if (compound) withNop(2, () => splineEdges1(g, et));
+  else splineEdges1(g, et);
+  return true;
+}
+
+/**
+ * Route edges by the resolved edge type. The tail runs when State is still
+ * below GVSPLINES: a type up to ORTHO, or the cluster-edge fallback to lines.
  * @see lib/fdpgen/layout.c:fdpSplines
  */
 function fdpSplines(g: Graph): void {
-  let et = g.info.flags & 0xf;
-  if (et > EDGETYPE_ORTHO) {
-    if (et === EDGETYPE_COMPOUND) {
-      // C: splineEdges(g, compoundEdges, EDGETYPE_SPLINE) — unported router.
-      throw new RenderError(
-        'splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet',
-        'UNSUPPORTED_FEATURE',
-      );
-    }
-    if (g.info.n_cluster_edges) { // HAS_CLUST_EDGE(g)
-      agwarningf(CLUSTER_EDGE_WARNING);
-      et = EDGETYPE_LINE;
-    } else {
-      splineEdges1(g, et);
-      return; // State == GVSPLINES
-    }
-  }
-  splineEdges1(g, et); // State < GVSPLINES
+  const et = g.info.flags & 0xf;
+  if (et <= EDGETYPE_ORTHO) splineEdges1(g, et);
+  else if (!routeSplines(g, et)) splineEdges1(g, EDGETYPE_LINE);
 }
 
 /**

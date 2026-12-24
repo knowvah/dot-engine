@@ -3619,11 +3619,15 @@
         "line": 242,
         "message": "pack value %d is smaller than esep (%.03f,%.03f)\\n"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/layout/fdp/clusteredges.ts",
+        "symbol": "warnTouch",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: fdp splines=compound throws before routing (src/layout/fdp/index.ts:90, RenderError); compoundEdges is not ported"
+      "note": "test: test/nop-compound/oracle.test.ts"
     },
     {
       "id": "lib/fdpgen/clusteredges.c#compoundEdges#agerr-prev#2",
@@ -3634,11 +3638,15 @@
         "line": 244,
         "message": "sep value (%.03f,%.03f) is smaller than esep (%.03f,%.03f)\\n"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/layout/fdp/clusteredges.ts",
+        "symbol": "warnTouch",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: fdp splines=compound throws before routing (src/layout/fdp/index.ts:90, RenderError); compoundEdges is not ported"
+      "note": "test: src/layout/fdp/clusteredges.test.ts"
     },
     {
       "id": "lib/fdpgen/clusteredges.c#compoundEdges#agwarningf#1",
@@ -3653,7 +3661,7 @@
       "class": "not-ported",
       "status": "none",
       "links": {},
-      "note": "not needed: fdp splines=compound throws before routing (src/layout/fdp/index.ts:90, RenderError); compoundEdges is not ported"
+      "note": "not needed: Pobsopen returns NULL only where C runs out of memory; the port cannot"
     },
     {
       "id": "lib/fdpgen/clusteredges.c#compoundEdges#agwarningf#2",
@@ -3664,11 +3672,15 @@
         "line": 240,
         "message": "compoundEdges: nodes touch - falling back to straight line edges\\n"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/layout/fdp/clusteredges.ts",
+        "symbol": "warnTouch",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: fdp splines=compound throws before routing (src/layout/fdp/index.ts:90, RenderError); compoundEdges is not ported"
+      "note": "test: test/nop-compound/oracle.test.ts"
     },
     {
       "id": "lib/fdpgen/dbg.c#dumpG#graphviz_exit#1",
@@ -5132,11 +5144,15 @@
         "line": 529,
         "message": "node %s in graph %s has no position\\n"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/layout/neato/nop.ts",
+        "symbol": "requirePositions",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: the port has no -n (neato no-op) mode: no Nop, init_nop or user_spline in src/layout/neato"
+      "note": "test: test/nop-compound/oracle.test.ts"
     },
     {
       "id": "lib/neatogen/neatoinit.c#kkNeato#agerr-prev#1",
@@ -5319,14 +5335,14 @@
         "message": "as required by the -n flag\\n"
       },
       "port": {
-        "file": "src/layout/neato/index.ts",
-        "symbol": "maybeRemoveOverlap",
-        "behaviour": "renders"
+        "file": "src/layout/neato/nop.ts",
+        "symbol": "requirePositions",
+        "behaviour": "agerr"
       },
-      "class": "unclassified",
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: the port has no -n (neato no-op) mode: no Nop, init_nop or user_spline in src/layout/neato"
+      "note": "test: test/nop-compound/oracle.test.ts"
     },
     {
       "id": "lib/neatogen/neatoinit.c#neato_layout#native-crash#1",
@@ -5379,11 +5395,15 @@
         "line": 298,
         "message": "pos attribute for edge (%s,%s) doesn't have 3n+1 points\\n"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/layout/neato/user-spline.ts",
+        "symbol": "userSpline",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: the port has no -n (neato no-op) mode: no Nop, init_nop or user_spline in src/layout/neato"
+      "note": "test: src/layout/neato/user-spline.test.ts"
     },
     {
       "id": "lib/neatogen/neatoinit.c#user_spline#agwarningf#2",
@@ -5394,11 +5414,15 @@
         "line": 307,
         "message": "syntax error in pos attribute for edge (%s,%s)\\n"
       },
-      "port": null,
-      "class": "not-ported",
+      "port": {
+        "file": "src/layout/neato/user-spline.ts",
+        "symbol": "userSpline",
+        "behaviour": "agerr"
+      },
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: the port has no -n (neato no-op) mode: no Nop, init_nop or user_spline in src/layout/neato"
+      "note": "test: test/nop-compound/oracle.test.ts"
     },
     {
       "id": "lib/neatogen/neatosplines.c#makeObstacle#UNREACHABLE#1",
@@ -5507,14 +5531,14 @@
         "message": "edge %s -> %s : set more than one spline. First used, other dropped.\\n"
       },
       "port": {
-        "file": "src/layout/neato/splines-warn.ts",
-        "symbol": "warnIllegal",
-        "behaviour": "renders"
+        "file": "src/layout/neato/splines.ts",
+        "symbol": "RoutingHelper.keepGiven",
+        "behaviour": "agerr"
       },
-      "class": "unclassified",
+      "class": "mirror",
       "status": "none",
       "links": {},
-      "note": "not needed: the port has no -n (neato no-op) mode: no Nop, init_nop or user_spline in src/layout/neato (the branch runs only when Nop == 3)"
+      "note": "test: test/nop-compound/oracle.test.ts"
     },
     {
       "id": "lib/neatogen/overlap.c#remove_overlap#agerrorf#1",

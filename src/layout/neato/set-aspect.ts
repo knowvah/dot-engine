@@ -16,9 +16,14 @@
 
 import { fmin } from '../../common/libm-fminmax.js';
 import type { Graph } from '../../model/graph.js';
+import type { Node } from '../../model/node.js';
 import type { RatioKind } from '../../model/layoutParams.js';
 import { makeDrawing } from '../../model/layoutParams.js';
 import { parseDrawingSize } from '../../gvc/viewport.js';
+import type { Edge } from '../../model/edge.js';
+import type { Point } from '../../model/geom.js';
+import { getNop } from '../../common/nop.js';
+import type { TextlabelT } from '../../common/types.js';
 import { shiftEdgePoints } from '../pack/index.js';
 
 const POINTS_PER_INCH = 72;
@@ -66,7 +71,13 @@ export function parseNeatoDrawing(g: Graph): void {
   });
 }
 
-/** Scale g's bb and every cluster bb. @see neatosplines.c (scaleBB) */
+/** Moves the label of `g`, if it has a place already. */
+function mapGraphLabel(g: Graph, fn: (p: Point) => Point): void {
+  const label = g.info.label as TextlabelT | undefined;
+  if (label?.set) label.pos = fn(label.pos);
+}
+
+/** Scale g's bb and label, and those of every cluster. @see neatosplines.c (scaleBB) */
 function scaleBB(g: Graph, xf: number, yf: number): void {
   if (g.info.bb) {
     g.info.bb = {
@@ -74,10 +85,11 @@ function scaleBB(g: Graph, xf: number, yf: number): void {
       ur: { x: g.info.bb.ur.x * xf, y: g.info.bb.ur.y * yf },
     };
   }
+  mapGraphLabel(g, (p) => ({ x: p.x * xf, y: p.y * yf }));
   for (const sub of g.info.clust ?? []) scaleBB(sub, xf, yf);
 }
 
-/** Translate cluster bbs (translateG). @see neatosplines.c:974 */
+/** Translate the bbs and labels of g and its clusters (translateG). @see neatosplines.c:974 */
 function translateG(g: Graph, ll: { x: number; y: number }): void {
   if (g.info.bb) {
     g.info.bb = {
@@ -85,6 +97,7 @@ function translateG(g: Graph, ll: { x: number; y: number }): void {
       ur: { x: g.info.bb.ur.x - ll.x, y: g.info.bb.ur.y - ll.y },
     };
   }
+  mapGraphLabel(g, (p) => ({ x: p.x - ll.x, y: p.y - ll.y }));
   for (const sub of g.info.clust ?? []) translateG(sub, ll);
 }
 
@@ -112,6 +125,41 @@ export function neatoTranslate(g: Graph): void {
     if (e.info.spl) shiftEdgePoints(e, -ll.x, -ll.y);
   }
   translateG(g, ll);
+}
+
+/** How far scaling by (xf, yf) moves a node, in points. */
+function scaleShift(n: Node, xf: number, yf: number): Point {
+  const [x = 0, y = 0] = n.info.pos ?? [];
+  return { x: POINTS_PER_INCH * (x * (xf - 1.0)), y: POINTS_PER_INCH * (y * (yf - 1.0)) };
+}
+
+function movePoint(p: Point, by: Point): Point {
+  return { x: p.x + by.x, y: p.y + by.y };
+}
+
+/**
+ * Scales a spline and its labels: its ends move with their nodes. The arrows are
+ * made afterwards (nop.ts), from the scaled tips. No positions have been scaled yet.
+ * @see lib/neatogen/neatosplines.c:scaleEdge
+ */
+function scaleEdge(e: Edge, xf: number, yf: number): void {
+  const delh = scaleShift(e.head, xf, yf);
+  const delt = scaleShift(e.tail, xf, yf);
+  const scaled = (p: Point): Point => ({ x: p.x * xf, y: p.y * yf });
+  const list = e.info.spl!.list;
+  list.forEach((bz, i) => {
+    const last = i === list.length - 1 ? bz.size - 1 : -1;
+    bz.list = bz.list.map((p, j) => {
+      if (i === 0 && j === 0) return movePoint(p, delt);
+      return j === last ? movePoint(p, delh) : scaled(p);
+    });
+    if (bz.sflag) bz.sp = movePoint(bz.sp, delt);
+    if (bz.eflag) bz.ep = movePoint(bz.ep, delh);
+  });
+  const { label, head_label: head, tail_label: tail } = e.info;
+  if (label?.set) label.pos = scaled(label.pos);
+  if (head?.set) head.pos = movePoint(head.pos, delh);
+  if (tail?.set) tail.pos = movePoint(tail.pos, delt);
 }
 
 /** The fill/expand/value scale factors; null → no scaling. */
@@ -169,6 +217,9 @@ export function neatoSetAspectRatio(g: Graph): boolean {
   const f = aspectFactors(g);
   if (f === null) return translated;
   const { xf, yf } = f;
+  if (getNop() > 1) {
+    for (const e of g.edges) if (e.info.spl) scaleEdge(e, xf, yf);
+  }
   for (const n of g.nodes.values()) {
     if (!n.info.pos) continue;
     n.info.pos[0] = (n.info.pos[0] ?? 0) * xf;

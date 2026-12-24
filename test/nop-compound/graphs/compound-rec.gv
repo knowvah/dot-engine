@@ -1,0 +1,1 @@
+graph { splines=compound; sep="+15"; node[shape=record]; a--b--c--a; a--a; b--c[label=q]; subgraph cluster_x { x--y--z x--x} x--b z--a }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 import type { Graph } from '../model/graph.js';
 import { lateDouble } from './nodeinit.js';
+import { getNop } from './nop.js';
 
 /** C's POINTS_PER_INCH, the value `inputscale=0` resolves to. */
 const POINTS_PER_INCH = 72;
@@ -21,11 +22,13 @@ export function getInputscale(g: Graph): number {
 /**
  * Divisor for `x /= PSinputscale` guarded by `if (PSinputscale > 0)`:
  * the inputscale when positive, else 1 (no scaling).
- * @see lib/neatogen/neatoinit.c:user_pos
+ * Under a nop engine positions are always in points.
+ * @see lib/neatogen/neatoinit.c:user_pos, neato_layout
  * @see lib/fdpgen/fdpinit.c:initialPositions
  * @see lib/fdpgen/layout.c:chkPos
  */
 export function inputscaleDivisor(g: Graph): number {
+  if (getNop() !== 0) return POINTS_PER_INCH;
   const sc = getInputscale(g);
   return sc > 0 ? sc : 1;
 }
