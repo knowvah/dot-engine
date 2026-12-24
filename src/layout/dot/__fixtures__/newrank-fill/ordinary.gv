@@ -1,0 +1,1 @@
+digraph { newrank=true; nodesep=0.5; a; b; c; d; c -> a; a -> b [minlen=2]; d -> a; subgraph cluster_0 { d; a }; {rank=same b d} }
