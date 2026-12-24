@@ -349,11 +349,19 @@ Resolvers oder ohne Registrierung fällt er auf das unveränderte Durchreichen v
 `src` zurück. Wirkungslos bei Nicht-SVG-Formaten. Siehe
 [Mit Bildern arbeiten](/de/guide/images).
 
+`yInvert` ist standardmäßig `false`; bei `true` zählen die Formate `dot`,
+`xdot`, `json` und `plain` y vom oberen Rand der Zeichnung, wie `dot -y`. `svg`,
+`cmapx` und `imap` tun das immer und ändern sich nicht.
+
+`nop` zeichnet einen Graphen, der bereits Positionen hat, wie `neato -n`. Nur
+die Engine `neato` liest die Option. `1` behält die Positionen der Knoten, `2`
+auch die der Kanten, und `3` schneidet diese Kanten an den Knoten neu zu. Ein
+Knoten ohne Position führt zu `RENDER_ERROR`. Die Engines `nop` und `nop2` tun
+dasselbe wie `1` und `2`.
+
 ::: warning `yAxis` ist kein Feld von `RenderOptions`
-Die Koordinatenorientierung ist allein eine Angelegenheit von `getLayout`. Die
-rohen Formatzeichenketten, die `render` erzeugt, tragen native Koordinaten mit
-nach oben zeigendem y; spiegeln Sie in der Nachbearbeitung, wenn Sie nach unten
-zeigendes y brauchen und nicht über `getLayout` gehen.
+`yAxis` gehört zu `getLayout`. `render` schreibt in seinen Textformaten native
+Koordinaten mit nach oben zeigendem y, sofern Sie nicht `yInvert` setzen.
 :::
 
 ### `DrawOpsOptions`

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ o identifică.
 | `type` | `render` pentru `RENDER_ERROR`; `semantic` pentru `UNKNOWN_LAYOUT` și `UNSUPPORTED_FEATURE` |
 | Coduri | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Câmpuri | `cause` când eșecul a învelit o altă eroare. Fără `location` |
-| Acțiunea apelantului | `RENDER_ERROR`: schimbați graful. `UNKNOWN_LAYOUT`: corectați atributul `layout=`. `UNSUPPORTED_FEATURE`: evitați funcționalitatea (de exemplu, sfdp cu `rotation=45`; vedeți [tabelul](#unsupported-feature-reference)) |
+| Acțiunea apelantului | `RENDER_ERROR`: schimbați graful. `UNKNOWN_LAYOUT`: corectați atributul `layout=`. `UNSUPPORTED_FEATURE`: evitați funcționalitatea (de exemplu, sfdp cu `label_scheme=1`; vedeți [tabelul](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -104,7 +104,7 @@ Nimic din ce poate schimba autorul DOT nu va evita în mod fiabil un
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Etichetă de tip HTML malformată | Element necunoscut, atribut greșit | Niciuna: eticheta se randează goală | Niciuna (interceptată intern) |
 | `RENDER_ERROR` | `RenderError` | `render` | O eroare fatală de aranjare sau randare pe care ar raporta-o și Graphviz | Intrare malformată pentru o etapă de aranjare | Schimbați graful | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Atributul `layout=` al grafului numește un motor neînregistrat | `layout="foo"` | Corectați atributul | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graful cere o funcționalitate Graphviz pe care dot-engine nu a portat-o | sfdp cu `rotation=45` | Evitați funcționalitatea | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graful cere o funcționalitate Graphviz pe care dot-engine nu a portat-o | sfdp cu `label_scheme=1` | Evitați funcționalitatea | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Bug în dot-engine | Aserțiune eșuată, aruncare externă | Raportați un bug | `renderSvg`, `render`, `getDrawOps`, metodele constructorului, `GvcContext.layout` (neînvelită) |
 
 ### `UsageErrorCode`
@@ -131,26 +131,10 @@ eroarea, eliminați atributul sau schimbați-l într-o valoare acceptată.
 
 | Motor | Atribut și valoare | Se declanșează când | Funcționalitate Graphviz necesară |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` este `major` (implicit). Sub `mode=ipsep` este acceptat în tăcere, iar layout-ul folosește startul aleator, ca Graphviz | Inițializare inteligentă (`smart_ini`). Sub `mode=KK` sau `mode=sgd` înregistrează o dată pe randare `Warning: start=0 not supported with mode=self - ignored`, ca Graphviz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (insensibil la majuscule) | Graful (pentru twopi, o componentă; pentru sfdp, întregul graf sau o componentă) are 2+ noduri, iar numărătoarea proprie a Graphviz pentru suprapuneri (`countOverlap`, care testează poligoanele nodurilor) este peste 0. Nodurile care se ating doar prin caseta de încadrare nu o declanșează. circo ajunge aici doar pentru un graf cu o singură componentă (la mai multe componente Graphviz ignoră și el `overlap`). sfdp ajunge aici doar când `overlap` nu este un mod prism | Eliminarea suprapunerilor Voronoi (`vAdjust`) |
-| fdp | `overlap=` unul dintre `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Modul este atins după încercările de iterații de forțe `N:`, adică atunci când acele încercări nu elimină toate suprapunerile (sau `N` este 0 ori lipsește). Prefixul `N:` este permis, de exemplu `3:voronoi` | Algoritmul de ajustare `removeOverlapWith` corespunzător |
-| fdp | `splines=compound` | Întotdeauna, cu sau fără clustere | Rutarea muchiilor cu ocolirea clusterelor (`compoundEdges`) |
-| sfdp | `rotation=` orice număr nenul | Întotdeauna | `rotate()` înainte de eliminarea suprapunerilor |
-| sfdp | `label_scheme=1` până la `4` | Există un nod numit `|edgelabel|...`, `overlap` se rezolvă în modul `prism`, iar fie schema este 3 sau 4, fie schema este 1 sau 2 și încercările prism sunt peste 0 (`overlap=prism` cu un număr, nu implicitul `prism0`). Valorile peste 4 se numără ca 0. Etichetele obișnuite de muchie nu o declanșează niciodată | Tratarea nodurilor-etichetă de muchie (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (de asemenea `0`, `false`) | Orice graf cu cel puțin un nod. Mesajul numește schema rezolvată | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (de asemenea `2`) | Orice graf cu cel puțin un nod. Mesajul numește schema rezolvată | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` sau `3` | Există un nod numit `|edgelabel|...`, iar `overlap` este `prism` sau `false`, nu implicitul `prism0`. Graphviz nativ se blochează pe un astfel de graf | Tratarea nodurilor-etichetă de muchie (`edge_labeling_scheme`) |
 | toate motoarele | O formă de nod desenată printr-un caz special `round_corners` care nu este portat | Nodul folosește acea formă. Mesaj: `special shape N not yet ported` | Ramura de desenare `round_corners` a formei. Aceasta este o gardă internă împotriva unui număr de formă fără caz de desenare; nu se cunoaște nicio formă cu nume care să ajungă aici |
 
-Cele mai multe mesaje au forma `<attribute>=<value>: <what> is not supported yet`.
-Excepțiile sunt `rotation` (care numește rutina lipsă), rândurile
-fdp și rândul formelor, care folosesc formulările de mai sus. Ramificați după
-`err.code === 'UNSUPPORTED_FEATURE'`, nu după text.
-
-Valorile care selectează implicitul (de exemplu `quadtree=normal`, `true`,
-`yes`, `1`) și valorile acceptate de Graphviz care sunt portate (de exemplu
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, familia `scale` și, pe neato, twopi, circo și sfdp,
-`overlap=oscale`, `vpsc` și modurile `ortho*` / `portho*`) se randează normal.
+Ramificați după `err.code === 'UNSUPPORTED_FEATURE'`, nu după text.
 
 ## Referință pe funcții
 

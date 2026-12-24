@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ hana.
 | `type` | `render` fyrir `RENDER_ERROR`; `semantic` fyrir `UNKNOWN_LAYOUT` og `UNSUPPORTED_FEATURE` |
 | Kóðar | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Reitir | `cause` þegar bilunin vafði aðra villu. Ekkert `location` |
-| Aðgerð kallanda | `RENDER_ERROR`: breyta grafinu. `UNKNOWN_LAYOUT`: laga `layout=`-eigindið. `UNSUPPORTED_FEATURE`: forðast eiginleikann (til dæmis sfdp með `rotation=45`; sjá [töfluna](#unsupported-feature-reference)) |
+| Aðgerð kallanda | `RENDER_ERROR`: breyta grafinu. `UNKNOWN_LAYOUT`: laga `layout=`-eigindið. `UNSUPPORTED_FEATURE`: forðast eiginleikann (til dæmis sfdp með `label_scheme=1`; sjá [töfluna](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -103,7 +103,7 @@ Ekkert sem DOT-höfundur getur breytt forðast `InternalError` með áreiðanleg
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Rangt mótaður HTML-líkur merkimiði | Óþekkt element, rangt eigindi | Engin: merkimiðinn teiknast tómur | Enginn (gripin innvortis) |
 | `RENDER_ERROR` | `RenderError` | `render` | Banvæn uppsetningar- eða teiknivilla sem Graphviz myndi einnig tilkynna | Rangt mótað inntak fyrir uppsetningarstig | Breyta grafinu | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | `layout=`-eigindi grafsins nefnir enga skráða vél | `layout="foo"` | Laga eigindið | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Grafið biður um Graphviz-eiginleika sem dot-engine hefur ekki yfirfært | sfdp með `rotation=45` | Forðast eiginleikann | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Grafið biður um Graphviz-eiginleika sem dot-engine hefur ekki yfirfært | sfdp með `label_scheme=1` | Forðast eiginleikann | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Galli í dot-engine | Misheppnuð fullyrðing, aðskotakast | Tilkynna galla | `renderSvg`, `render`, `getDrawOps`, aðferðir smiðs, `GvcContext.layout` (óvafið) |
 
 ### `UsageErrorCode`
@@ -130,26 +130,10 @@ gildi sem er stutt.
 
 | Vél | Eigindi og gildi | Kviknar þegar | Graphviz-eiginleiki sem þarf |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` er `major` (sjálfgefið). Undir `mode=ipsep` er það samþykkt þegjandi og útlitið notar tilviljanakennda byrjun, eins og Graphviz | Snjöll frumstilling (`smart_ini`). Undir `mode=KK` eða `mode=sgd` skráir það `Warning: start=0 not supported with mode=self - ignored` einu sinni við hverja teiknun, eins og Graphviz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (óháð há-/lágstöfum) | Grafið (fyrir twopi, íhlutur; fyrir sfdp, allt grafið eða íhlutur) hefur 2+ hnúta og eigin skörunartalning Graphviz (`countOverlap`, sem prófar marghyrninga hnúta) er yfir 0. Hnútar sem snertast aðeins í umgjörðarkassa kveikja það ekki. circo nær því aðeins fyrir graf með einn íhlut (með nokkrum íhlutum hunsar Graphviz `overlap` líka). sfdp nær því aðeins þegar `overlap` er ekki prism-hamur | Voronoi-skörunarfjarlæging (`vAdjust`) |
-| fdp | `overlap=` eitt af `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Hamurinn næst eftir `N:` kraftítrekunartilraunirnar, þ.e. þegar þær tilraunir fjarlægja ekki hverja skörun (eða `N` er 0 eða vantar). `N:`-forskeytið er leyft, til dæmis `3:voronoi` | Samsvarandi `removeOverlapWith`-aðlögunarreiknirit |
-| fdp | `splines=compound` | Alltaf, með eða án klasa | Leggjaleiðing sem forðast klasa (`compoundEdges`) |
-| sfdp | `rotation=` hvaða tala sem er önnur en núll | Alltaf | `rotate()` fyrir skörunarfjarlægingu |
-| sfdp | `label_scheme=1` til `4` | Hnútur sem heitir `|edgelabel|...` er til, `overlap` leysist í `prism`-ham, og annaðhvort er kerfið 3 eða 4, eða kerfið er 1 eða 2 og prism-tilraunir eru yfir 0 (`overlap=prism` með tölu, ekki sjálfgildið `prism0`). Gildi yfir 4 teljast 0. Venjulegir leggjamerkimiðar kveikja það aldrei | Meðhöndlun hnúta fyrir leggjamerkimiða (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (einnig `0`, `false`) | Hvaða graf sem er með að minnsta kosti einn hnút. Skilaboðin nefna kerfið sem var leyst | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (einnig `2`) | Hvaða graf sem er með að minnsta kosti einn hnút. Skilaboðin nefna kerfið sem var leyst | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` eða `3` | Hnútur sem heitir `|edgelabel|...` er til og `overlap` er `prism` eða `false`, ekki sjálfgildið `prism0`. Upprunalega Graphviz hrynur á slíku neti | Meðhöndlun hnúta fyrir leggjamerkimiða (`edge_labeling_scheme`) |
 | allar vélar | Hnútalögun sem er teiknuð með sérstöku `round_corners`-tilviki sem er ekki yfirfært | Hnúturinn notar þá lögun. Skilaboð: `special shape N not yet ported` | Teiknigrein `round_corners` fyrir lögunina. Þetta er innri varnagli gegn lögunarnúmeri án teikntilviks; engin nefnd lögun er þekkt fyrir að ná þangað |
 
-Flest skilaboð hafa lögunina `<attribute>=<value>: <what> is not supported yet`.
-Undantekningarnar eru `rotation` (sem nefnir rútínuna sem vantar),
-fdp-línurnar og lögunarlínan, sem nota orðalagið hér að ofan. Greindu á
-`err.code === 'UNSUPPORTED_FEATURE'`, ekki á textanum.
-
-Gildi sem velja sjálfgildið (til dæmis `quadtree=normal`, `true`, `yes`,
-`1`) og Graphviz-gildi sem eru yfirfærð (til dæmis
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, `scale`-fjölskyldan og, á neato, twopi, circo og sfdp,
-`overlap=oscale`, `vpsc` og `ortho*` / `portho*`-hamirnir) teiknast eðlilega.
+Greindu á `err.code === 'UNSUPPORTED_FEATURE'`, ekki á textanum.
 
 ## Tilvísun fyrir hvert fall
 

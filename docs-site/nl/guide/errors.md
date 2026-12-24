@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -76,7 +76,7 @@ toch een bij u terechtkomen, dan identificeert
 | `type` | `render` voor `RENDER_ERROR`; `semantic` voor `UNKNOWN_LAYOUT` en `UNSUPPORTED_FEATURE` |
 | Codes | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Velden | `cause` wanneer de mislukking een andere fout omwikkelde. Geen `location` |
-| Actie van de aanroeper | `RENDER_ERROR`: pas de graaf aan. `UNKNOWN_LAYOUT`: corrigeer het attribuut `layout=`. `UNSUPPORTED_FEATURE`: vermijd de functie (bijvoorbeeld sfdp met `rotation=45`; zie de [tabel](#unsupported-feature-reference)) |
+| Actie van de aanroeper | `RENDER_ERROR`: pas de graaf aan. `UNKNOWN_LAYOUT`: corrigeer het attribuut `layout=`. `UNSUPPORTED_FEATURE`: vermijd de functie (bijvoorbeeld sfdp met `label_scheme=1`; zie de [tabel](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -105,7 +105,7 @@ Niets wat de DOT-auteur kan veranderen, voorkomt betrouwbaar een
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Misvormd HTML-achtig label | Onbekend element, fout attribuut | Geen: het label wordt leeg gerenderd | Geen (intern opgevangen) |
 | `RENDER_ERROR` | `RenderError` | `render` | Een fatale lay-out- of renderfout die Graphviz ook zou melden | Misvormde invoer voor een lay-outfase | Pas de graaf aan | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Het attribuut `layout=` van de graaf noemt geen geregistreerde engine | `layout="foo"` | Corrigeer het attribuut | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | De graaf vraagt een Graphviz-functie die dot-engine niet heeft geport | sfdp met `rotation=45` | Vermijd de functie | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | De graaf vraagt een Graphviz-functie die dot-engine niet heeft geport | sfdp met `label_scheme=1` | Vermijd de functie | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Bug in dot-engine | Mislukte assertie, vreemde throw | Meld een bug | `renderSvg`, `render`, `getDrawOps`, builder-methoden, `GvcContext.layout` (niet omwikkeld) |
 
 ### `UsageErrorCode`
@@ -132,27 +132,10 @@ attribuut of wijzigt u het naar een ondersteunde waarde.
 
 | Engine | Attribuut en waarde | Slaat aan wanneer | Benodigde Graphviz-functie |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` is `major` (de standaard). Onder `mode=ipsep` wordt het stilzwijgend geaccepteerd en gebruikt de layout de willekeurige start, zoals Graphviz | Slimme initialisatie (`smart_ini`). Onder `mode=KK` of `mode=sgd` logt het eenmaal per render `Warning: start=0 not supported with mode=self - ignored`, zoals Graphviz doet |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (hoofdletterongevoelig) | De graaf (voor twopi een component; voor sfdp de hele graaf of een component) heeft 2+ knopen en de eigen overlaptelling van Graphviz (`countOverlap`, die knoopveelhoeken toetst) is groter dan 0. Knopen die elkaar alleen via het omsluitende kader raken, triggeren het niet. circo bereikt het alleen voor een graaf met één component (bij meerdere componenten negeert Graphviz `overlap` ook). sfdp bereikt het alleen wanneer `overlap` geen prism-modus is | Voronoi-overlapverwijdering (`vAdjust`) |
-| fdp | `overlap=` een van `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | De modus wordt bereikt na de `N:`-krachtiteratiepogingen, dat wil zeggen wanneer die pogingen niet alle overlap verwijderen (of `N` is 0 of ontbreekt). Het voorvoegsel `N:` is toegestaan, bijvoorbeeld `3:voronoi` | Het bijbehorende `removeOverlapWith`-aanpassingsalgoritme |
-| fdp | `splines=compound` | Altijd, met of zonder clusters | Clustermijdende kantroutering (`compoundEdges`) |
-| sfdp | `rotation=` elk getal ongelijk aan nul | Altijd | `rotate()` vóór overlapverwijdering |
-| sfdp | `label_scheme=1` tot `4` | Er bestaat een knoop met de naam `|edgelabel|...`, `overlap` resolveert naar de modus `prism`, en ofwel het schema is 3 of 4, ofwel het schema is 1 of 2 en het aantal prism-pogingen is groter dan 0 (`overlap=prism` met een getal, niet de standaard `prism0`). Waarden boven 4 tellen als 0. Gewone kantlabels triggeren het nooit | Afhandeling van kantlabelknopen (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (ook `0`, `false`) | Elke graaf met minstens één knoop. Het bericht noemt het opgeloste schema | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (ook `2`) | Elke graaf met minstens één knoop. Het bericht noemt het opgeloste schema | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` of `3` | Er bestaat een knoop met de naam `|edgelabel|...` en `overlap` is `prism` of `false`, niet de standaard `prism0`. De native Graphviz crasht op zo'n graaf | Afhandeling van kantlabelknopen (`edge_labeling_scheme`) |
 | alle engines | Een knoopvorm die door een speciaal `round_corners`-geval wordt getekend dat niet is geport | De knoop gebruikt die vorm. Bericht: `special shape N not yet ported` | De tekentak `round_corners` van de vorm. Dit is een interne bewaker tegen een vormnummer zonder tekengeval; van geen enkele benoemde vorm is bekend dat die er komt |
 
-De meeste berichten hebben de vorm `<attribute>=<value>: <what> is not supported yet`.
-De uitzonderingen zijn `rotation` (die de ontbrekende routine
-noemt), de fdp-rijen en de vormrij, die de bovenstaande bewoordingen gebruiken.
 Vertak op `err.code === 'UNSUPPORTED_FEATURE'`, niet op de tekst.
-
-Waarden die de standaard selecteren (bijvoorbeeld `quadtree=normal`, `true`,
-`yes`, `1`) en de door Graphviz geaccepteerde waarden die wel zijn geport
-(bijvoorbeeld `start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`,
-`mode=sgd`, `overlap=prism`, de `scale`-familie en, bij neato, twopi, circo en
-sfdp, `overlap=oscale`, `vpsc` en de modi `ortho*` / `portho*`) worden gewoon
-gerenderd.
 
 ## Referentie per functie
 

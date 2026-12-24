@@ -332,10 +332,16 @@ type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
 조회에 실패하거나 등록되지 않았다면 원시 `src` 그대로 내보내기로 폴백합니다. SVG가
 아닌 형식에는 효과가 없습니다. [이미지 다루기](/ko/guide/images)를 참조하세요.
 
+`yInvert`의 기본값은 `false`입니다. `true`이면 `dot -y`처럼 `dot`, `xdot`, `json`, `plain`
+형식이 y를 그림의 위쪽부터 셉니다. `svg`, `cmapx`, `imap`은 항상 그렇게 하므로 바뀌지 않습니다.
+
+`nop`은 `neato -n`처럼 이미 위치가 있는 그래프를 그립니다. `neato` 엔진만 이 옵션을 읽습니다. `1`은 노드 위치를,
+`2`는 에지 위치까지 유지하고, `3`은 그 에지를 노드 경계에서 다시 자릅니다. 위치가 없는 노드는 `RENDER_ERROR`를 일으킵니다.
+`nop` 및 `nop2` 엔진은 `1` 및 `2`와 같은 동작을 합니다.
+
 ::: warning `yAxis`는 `RenderOptions`의 필드가 아닙니다
-좌표 방향은 `getLayout`에만 해당하는 사항입니다. `render`가 만드는 원시 형식
-문자열은 네이티브 y축 위쪽 좌표를 담고 있습니다. `getLayout`을 거치지 않고 y축
-아래쪽이 필요하다면 후처리에서 뒤집으세요.
+`yAxis`는 `getLayout`의 옵션입니다. `render`는 `yInvert`를 설정하지 않는 한 텍스트 형식에 y가 위로 향하는
+네이티브 좌표를 씁니다.
 :::
 
 ### `DrawOpsOptions`

@@ -349,11 +349,19 @@ tramite `setImageResolver`; un mancato risultato del resolver o l'assenza di
 registrazione ripiega sul passthrough grezzo di `src`. Non ha effetto sui
 formati diversi da SVG. Vedi [Lavorare con le immagini](/it/guide/images).
 
+`yInvert` è `false` per impostazione predefinita; quando è `true`, i formati
+`dot`, `xdot`, `json` e `plain` contano y dall'alto del disegno, come fa `dot
+-y`. `svg`, `cmapx` e `imap` lo fanno sempre e non cambiano.
+
+`nop` disegna un grafo che ha già le posizioni, come fa `neato -n`. La legge
+solo il motore `neato`. `1` mantiene le posizioni dei nodi, `2` anche quelle
+degli archi e `3` ritaglia di nuovo quegli archi sui nodi. Un nodo senza
+posizione produce `RENDER_ERROR`. I motori `nop` e `nop2` fanno lo stesso di `1`
+e `2`.
+
 ::: warning `yAxis` non è un campo di `RenderOptions`
-L'orientamento delle coordinate riguarda solo `getLayout`. Le stringhe di
-formato grezze prodotte da `render` portano coordinate native con y verso
-l'alto; inverti in post-elaborazione se ti serve y verso il basso e non passi
-da `getLayout`.
+`yAxis` appartiene a `getLayout`. `render` scrive nei suoi formati testuali
+coordinate native con y verso l'alto, a meno che non imposti `yInvert`.
 :::
 
 ### `DrawOpsOptions`

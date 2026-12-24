@@ -345,11 +345,18 @@ kuvat (`image=`/HTML `<IMG>`) `data:`-URI:ina käyttämällä
 rekisteröinnin puute palaa raakaan `src`-läpivientiin. Ei vaikutusta muihin
 kuin SVG-muotoihin. Katso [Kuvien käyttö](/fi/guide/images).
 
+`yInvert` on oletuksena `false`; kun se on `true`, muodot `dot`, `xdot`, `json`
+ja `plain` laskevat y:n piirroksen yläreunasta, kuten `dot -y`. `svg`, `cmapx`
+ja `imap` tekevät niin aina eivätkä muutu.
+
+`nop` piirtää graafin, jolla on jo sijainnit, kuten `neato -n`. Vain moottori
+`neato` lukee sen. `1` säilyttää solmujen sijainnit, `2` myös kaarten, ja `3`
+leikkaa kaaret uudelleen solmujen kohdalta. Solmu ilman sijaintia aiheuttaa
+virheen `RENDER_ERROR`. Moottorit `nop` ja `nop2` tekevät saman kuin `1` ja `2`.
+
 ::: warning `yAxis` ei ole `RenderOptions`-kenttä
-Koordinaattien suunta on vain `getLayout`-funktion asia. `render`-funktion
-tuottamat raa'at muotomerkkijonot kantavat natiiveja y-ylös-koordinaatteja;
-käännä jälkikäsittelyssä, jos tarvitset y-alas etkä kulje `getLayout`-funktion
-kautta.
+`yAxis` kuuluu funktiolle `getLayout`. `render` kirjoittaa tekstimuotoihinsa
+natiivit koordinaatit, joissa y kasvaa ylöspäin, ellet aseta `yInvert`-valintaa.
 :::
 
 ### `DrawOpsOptions`

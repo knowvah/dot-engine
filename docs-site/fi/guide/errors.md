@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -76,7 +76,7 @@ tunnistaa sen.
 | `type` | `render` arvolle `RENDER_ERROR`; `semantic` arvoille `UNKNOWN_LAYOUT` ja `UNSUPPORTED_FEATURE` |
 | Koodit | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Kentät | `cause`, kun epäonnistuminen kääri toisen virheen. Ei `location`-kenttää |
-| Kutsujan toimenpide | `RENDER_ERROR`: muuta graafia. `UNKNOWN_LAYOUT`: korjaa `layout=`-attribuutti. `UNSUPPORTED_FEATURE`: vältä ominaisuutta (esimerkiksi sfdp arvolla `rotation=45`; katso [taulukko](#unsupported-feature-viite)) |
+| Kutsujan toimenpide | `RENDER_ERROR`: muuta graafia. `UNKNOWN_LAYOUT`: korjaa `layout=`-attribuutti. `UNSUPPORTED_FEATURE`: vältä ominaisuutta (esimerkiksi sfdp arvolla `label_scheme=1`; katso [taulukko](#unsupported-feature-viite)) |
 
 ### `InternalError`
 
@@ -105,7 +105,7 @@ Mikään, mitä DOTin kirjoittaja voi muuttaa, ei luotettavasti vältä
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Virheellinen HTML-tyyppinen selite | Tuntematon elementti, virheellinen attribuutti | Ei mitään: selite renderöityy tyhjänä | Ei mikään (napataan sisäisesti) |
 | `RENDER_ERROR` | `RenderError` | `render` | Kohtalokas asettelu- tai renderöintivirhe, jonka Graphviz myös ilmoittaisi | Virheellinen syöte asetteluvaiheelle | Muuta graafia | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Graafin `layout=`-attribuutti nimeää moottorin, jota ei ole rekisteröity | `layout="foo"` | Korjaa attribuutti | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graafi pyytää Graphviz-ominaisuutta, jota dot-engine ei ole portannut | sfdp arvolla `rotation=45` | Vältä ominaisuutta | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graafi pyytää Graphviz-ominaisuutta, jota dot-engine ei ole portannut | sfdp arvolla `label_scheme=1` | Vältä ominaisuutta | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | dot-enginen virhe | Epäonnistunut väite, vieras heitto | Raportoi virhe | `renderSvg`, `render`, `getDrawOps`, rakentajan metodit, `GvcContext.layout` (kääräisemättä) |
 
 ### `UsageErrorCode`
@@ -132,27 +132,10 @@ tuettuun arvoon.
 
 | Moottori | Attribuutti ja arvo | Laukeaa, kun | Tarvittava Graphviz-ominaisuus |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` on `major` (oletus). Tilassa `mode=ipsep` se hyväksytään äänettömästi ja asettelu käyttää satunnaista aloitusta, kuten Graphviz | Älykäs alustus (`smart_ini`). Arvoilla `mode=KK` tai `mode=sgd` se kirjaa viestin `Warning: start=0 not supported with mode=self - ignored` kerran renderöintiä kohden, kuten Graphviz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (kirjainkoosta riippumaton) | Graafissa (twopilla komponentissa; sfdp:llä koko graafissa tai komponentissa) on 2+ solmua ja Graphvizin oma päällekkäisyyslaskuri (`countOverlap`, joka testaa solmujen monikulmiot) on yli 0. Solmut, jotka koskettavat vain rajauslaatikoillaan, eivät laukaise sitä. circo saavuttaa sen vain yhden komponentin graafille (usealla komponentilla Graphviz ohittaa myös `overlap`-arvon). sfdp saavuttaa sen vain, kun `overlap` ei ole prism-tila | Voronoi-päällekkäisyyden poisto (`vAdjust`) |
-| fdp | `overlap=` jokin arvoista `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Tila saavutetaan `N:`-voimaiteraatioyritysten jälkeen, eli kun nuo yritykset eivät poista kaikkia päällekkäisyyksiä (tai `N` on 0 tai puuttuu). `N:`-etuliite on sallittu, esimerkiksi `3:voronoi` | Vastaava `removeOverlapWith`-säätöalgoritmi |
-| fdp | `splines=compound` | Aina, klustereiden kanssa tai ilman | Klustereita väistävä kaarten reititys (`compoundEdges`) |
-| sfdp | `rotation=` mikä tahansa nollasta poikkeava luku | Aina | `rotate()` ennen päällekkäisyyden poistoa |
-| sfdp | `label_scheme=1` – `4` | Solmu nimeltä `|edgelabel|...` on olemassa, `overlap` ratkeaa `prism`-tilaan, ja joko skeema on 3 tai 4, tai skeema on 1 tai 2 ja prism-yritykset ovat yli 0 (`overlap=prism` luvun kanssa, ei oletus `prism0`). Arvot yli 4 lasketaan arvoksi 0. Tavalliset kaarten selitteet eivät koskaan laukaise sitä | Kaariselitesolmujen käsittely (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (myös `0`, `false`) | Mikä tahansa graafi, jossa on vähintään yksi solmu. Viesti nimeää ratkaistun skeeman | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (myös `2`) | Mikä tahansa graafi, jossa on vähintään yksi solmu. Viesti nimeää ratkaistun skeeman | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` tai `3` | Solmu nimeltä `|edgelabel|...` on olemassa ja `overlap` on `prism` tai `false`, ei oletus `prism0`. Natiivi Graphviz kaatuu tällaiseen graafiin | Kaariselitesolmujen käsittely (`edge_labeling_scheme`) |
 | kaikki moottorit | Solmun muoto, joka piirretään portaamattomalla `round_corners`-erikoistapauksella | Solmu käyttää kyseistä muotoa. Viesti: `special shape N not yet ported` | Muodon `round_corners`-piirtohaara. Tämä on sisäinen vartija muodon numerolle, jolla ei ole piirtotapausta; mikään nimetty muoto ei tiettävästi saavuta sitä |
 
-Useimmat viestit ovat muotoa `<attribute>=<value>: <what> is not supported yet`.
-Poikkeuksia ovat `rotation` (joka nimeää puuttuvan rutiinin),
-fdp-rivit ja muotorivi, jotka käyttävät yllä olevia sanamuotoja. Haaraudu
-`err.code === 'UNSUPPORTED_FEATURE'`-ehdon, älä tekstin perusteella.
-
-Arvot, jotka valitsevat oletuksen (esimerkiksi `quadtree=normal`, `true`, `yes`,
-`1`), sekä Graphvizin hyväksymät arvot, jotka on portattu (esimerkiksi
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, `scale`-perhe sekä neatolla, twopilla, circolla ja sfdp:llä
-`overlap=oscale`, `vpsc` ja `ortho*` / `portho*` -tilat), renderöityvät
-normaalisti.
+Haaraudu `err.code === 'UNSUPPORTED_FEATURE'`-ehdon, älä tekstin perusteella.
 
 ## Funktiokohtainen viite
 

@@ -343,10 +343,19 @@ den resolver, der er registreret via `setImageResolver` — en resolver-miss ell
 manglende registrering falder tilbage til ren `src`-gennemstrømning. Har ingen
 virkning på ikke-SVG-formater. Se [Arbejd med billeder](/da/guide/images).
 
+`yInvert` er som standard `false`; når den er `true`, tæller formaterne `dot`,
+`xdot`, `json` og `plain` y fra tegningens top, som `dot -y` gør. `svg`, `cmapx`
+og `imap` gør det altid og ændres ikke.
+
+`nop` tegner en graf, der allerede har positioner, som `neato -n` gør. Kun
+motoren `neato` læser den. `1` beholder knudernes positioner, `2` også
+kanternes, og `3` klipper de kanter til ved knuderne igen. En knude uden
+position giver `RENDER_ERROR`. Motorerne `nop` og `nop2` gør det samme som `1`
+og `2`.
+
 ::: warning `yAxis` er ikke et felt i `RenderOptions`
-Koordinatorientering er kun et anliggende for `getLayout`. De rå formatstrenge,
-som `render` producerer, bærer native y-op-koordinater; vend i efterbehandling,
-hvis du har brug for y-ned og ikke går gennem `getLayout`.
+`yAxis` hører til `getLayout`. `render` skriver native koordinater med y opad i
+sine tekstformater, medmindre du sætter `yInvert`.
 :::
 
 ### `DrawOpsOptions`

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -73,7 +73,7 @@ jõuab, tuvastab selle `err instanceof DotEngineError && err.code === 'HTML_PARS
 | `type` | `render` koodi `RENDER_ERROR` puhul; `semantic` koodide `UNKNOWN_LAYOUT` ja `UNSUPPORTED_FEATURE` puhul |
 | Koodid | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Väljad | `cause`, kui tõrge mähkis mõnda teist viga. `location`-it ei ole |
-| Kutsuja tegevus | `RENDER_ERROR`: muutke graafi. `UNKNOWN_LAYOUT`: parandage atribuut `layout=`. `UNSUPPORTED_FEATURE`: vältige funktsiooni (näiteks sfdp koos `rotation=45`-ga; vt [tabelit](#unsupported-feature-referenz)) |
+| Kutsuja tegevus | `RENDER_ERROR`: muutke graafi. `UNKNOWN_LAYOUT`: parandage atribuut `layout=`. `UNSUPPORTED_FEATURE`: vältige funktsiooni (näiteks sfdp koos `label_scheme=1`-ga; vt [tabelit](#unsupported-feature-referenz)) |
 
 ### `InternalError`
 
@@ -101,7 +101,7 @@ Miski, mida DOT-i autor saaks muuta, ei väldi `InternalError`-it usaldusväärs
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Vigane HTML-laadne silt | Tundmatu element, vigane atribuut | Puudub: silt renderdub tühjana | Puudub (püütakse seespidiselt kinni) |
 | `RENDER_ERROR` | `RenderError` | `render` | Saatuslik paigutus- või renderdusviga, mida Graphviz samuti teataks | Paigutusetapi jaoks vigane sisend | Muutke graafi | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Graafi atribuut `layout=` nimetab mootorit, mida ei ole registreeritud | `layout="foo"` | Parandage atribuut | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graaf nõuab Graphvizi funktsiooni, mida dot-engine ei ole portinud | sfdp koos `rotation=45`-ga | Vältige funktsiooni | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graaf nõuab Graphvizi funktsiooni, mida dot-engine ei ole portinud | sfdp koos `label_scheme=1`-ga | Vältige funktsiooni | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | dot-engine'i viga | Ebaõnnestunud väide, võõras throw | Teatage veast | `renderSvg`, `render`, `getDrawOps`, koostaja meetodid, `GvcContext.layout` (mähkimata) |
 
 ### `UsageErrorCode`
@@ -127,27 +127,10 @@ Vea vältimiseks eemaldage atribuut või muutke see toetatud väärtuseks.
 
 | Mootor | Atribuut ja väärtus | Käivitub, kui | Vajalik Graphvizi funktsioon |
 |--------|--------------------|---------------|-------------------------|
-| neato | `start=self` | `mode` on `major` (vaikeväärtus). Režiimis `mode=ipsep` aktsepteeritakse see vaikselt ja paigutus kasutab juhuslikku algust, nagu Graphviz | Nutikas lähtestamine (`smart_ini`). Režiimis `mode=KK` või `mode=sgd` logib see üks kord renderduse kohta `Warning: start=0 not supported with mode=self - ignored`, nagu Graphviz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (tõstutundetu) | Graafil (twopi puhul komponendil; sfdp puhul kogu graafil või komponendil) on 2+ sõlme ja Graphvizi enda kattuvuste arv (`countOverlap`, mis testib sõlmede hulknurki) on üle 0. Sõlmed, mis puudutavad ainult piirdekasti kaudu, seda ei käivita. circo jõuab selleni ainult ühe komponendiga graafil (mitme komponendi korral eirab Graphviz `overlap`-i samuti). sfdp jõuab selleni ainult siis, kui `overlap` ei ole prisma-režiim | Voronoi kattuvuse eemaldamine (`vAdjust`) |
-| fdp | `overlap=` üks väärtustest `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Režiimini jõutakse pärast `N:` jõuiteratsioonide katseid, st kui need katsed ei eemalda kõiki kattuvusi (või `N` on 0 või puudub). Eesliide `N:` on lubatud, näiteks `3:voronoi` | Vastav `removeOverlapWith` kohandusalgoritm |
-| fdp | `splines=compound` | Alati, klastritega või ilma | Klastreid vältiv servade marsruutimine (`compoundEdges`) |
-| sfdp | `rotation=` mis tahes nullist erinev arv | Alati | `rotate()` enne kattuvuse eemaldamist |
-| sfdp | `label_scheme=1` kuni `4` | Olemas on sõlm nimega `|edgelabel|...`, `overlap` lahendub režiimiks `prism` ja kas skeem on 3 või 4 või skeem on 1 või 2 ning prisma katseid on üle 0 (`overlap=prism` arvuga, mitte vaike-`prism0`). Väärtused üle 4 loetakse 0-ks. Tavalised servasildid ei käivita seda kunagi | Servasildi sõlmede käsitlus (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (ka `0`, `false`) | Mis tahes graaf vähemalt ühe sõlmega. Sõnum nimetab lahendatud skeemi | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (ka `2`) | Mis tahes graaf vähemalt ühe sõlmega. Sõnum nimetab lahendatud skeemi | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` või `3` | Olemas on sõlm nimega `|edgelabel|...` ja `overlap` on `prism` või `false`, mitte vaikimisi `prism0`. Algupärane Graphviz jookseb sellise graafi korral kokku | Servasildi sõlmede käsitlus (`edge_labeling_scheme`) |
 | kõik mootorid | Sõlmekuju, mida joonistab portimata erijuhtum `round_corners` | Sõlm kasutab seda kuju. Sõnum: `special shape N not yet ported` | Kuju `round_corners` joonistusharu. See on sisemine kaitse kujunumbri vastu, millel puudub joonistusjuhtum; ühegi nimega kuju kohta ei ole teada, et see selleni jõuaks |
 
-Enamik sõnumeid on kujul `<attribute>=<value>: <what> is not supported yet`.
-Erandid on `rotation` (mis nimetab puuduvat rutiini), fdp read
-ja kujurida, mis kasutavad ülaltoodud sõnastust. Hargnege
-`err.code === 'UNSUPPORTED_FEATURE'` järgi, mitte teksti järgi.
-
-Väärtused, mis valivad vaikeseade (näiteks `quadtree=normal`, `true`, `yes`,
-`1`), ning Graphvizi aktsepteeritud väärtused, mis on portitud (näiteks
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, `scale`-perekond ning neato, twopi, circo ja sfdp puhul
-`overlap=oscale`, `vpsc` ning režiimid `ortho*` / `portho*`) renderduvad
-tavapäraselt.
+Hargnege `err.code === 'UNSUPPORTED_FEATURE'` järgi, mitte teksti järgi.
 
 ## Funktsioonipõhine teatmik
 
