@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: EPL-2.0 -->
+
+# Decision journal: issue #415
+
+| Date | Task | Entry |
+|---|---|---|
+| 2026-12-22 | T1 | Base `26f84a84`, unmoved. Ten tests written first and seen to fail on the old text; expected values are native's bytes (carried 16.1.3). `yytextOf` replaces `wholeTrailing` and `byteText`; `AmbiguityInput`, `LexedText.fromBytes` and `parseToAst`'s third parameter are gone. |
+| 2026-12-22 | T1 | `InputOrigin` is now `'input' \| 'rendered'`: with `'bytes'` gone, `'string'` would have been wrong for decoded bytes. Internal type, no caller passes the old value. |
+| 2026-12-22 | T2 | **T2-docs.md's text corrected** (item 1; AD-4 makes no such claim). It says chkNum's warning is the only place string input makes an escape. It is not: `scan-token.ts:firstBytes` (`%.80s`, the `String starting:` excerpt of an unterminated string) cuts at byte 80 and gives U+DCC3 for `x` and 60 times `é` on the base bundle too (`é` alone gives none: byte 80 is a character boundary). ADR-0005 decision 8, `README.md` and `api.md` name both messages. The ruling and the code do not change. |
+| 2026-12-22 | T2 | The locale pages of `api.md` are not edited (AD-5), so they count as stale. |
+| 2026-12-22 | T3 | Gates 1 to 4 on the T2 commit: typecheck 0; `npm test` 722 files / 18840; `gates.sh` 5/5; corpus and docs 36 / 3168. After T2 alone only typecheck and `test/docs` were run; the full suite followed here on the same tree. |
+| 2026-12-22 | T3 | Gates 5 and 6 waited for the load to fall from 125 to 12 (another project's tests). Gate 5: 1960 jobs identical, 0 diffs, 0 capped (`harness/smoke.json`). Gate 6: `harness/reach.tsv` (6 candidates, every `non-ascii` 0), `harness/probes-string.tsv`, `harness/probes-bytes.tsv` (130 rows each), all as the brief expects. |
+| 2026-12-22 | T3 | No accepted-row changes and no toward-native render changes: no render output changed. |
+| 2026-12-22 | T1 | Code review: no gate 1 and 2 results are recorded for T1 on its own. Revisit if the per-task history at tag `issue-415/pre-squash` is used for bisecting; the T3 run covers the final tree. |
+| 2026-12-22 | Review | `/code-review` on the landed commit: 21 suggestions and 4 notes, all applied. `src/` changes are comments only: the rebuilt bundle is byte-identical to the mission's. **Docs** now say what a caller gets (U+DCC3 in the message, U+FFFD on a console, `encodeURIComponent` throws) and name the HTML string. **AD-5 and `README.md`:** one comment inside a README code fence changed; the ban's reason, the comparison with locale pages, does not reach README.md, which has none. The `api.md` fences are untouched. **Tests:** one capture helper; new rows for the lead bytes C2 and F4, the invalid bytes 80 and FF, a truncated character, an unpaired low surrogate, and the 80-byte cut for a quoted and an HTML string. Native's bytes are in probes s06 to s09 and i01 to i03. |
+| 2026-12-22 | Review | Gates again: typecheck 0; `npm test` 722 files / 18848; `gates.sh` 5/5; corpus and docs 36 / 3168; smoke bytediff 1960 identical, 0 diffs, 0 capped; `reach.tsv` unchanged; the probe tables have 144 rows, and the 130 old ones did not change. As strings, i01 to i03 differ from native for n02's reason (AD-3). |

@@ -21,23 +21,14 @@ import { LineModel } from './line-directive.js';
 import { ASCII_DEL, isIgnoredBom, scanAtom } from './scan-chars.js';
 import { scanDirectives } from './scan-token.js';
 
-/** The largest code point one UTF-16 unit holds; above it is a surrogate pair. */
-const UTF16_MAX_UNIT = 0xffff;
-
 /** One chkNum warning: the matched NUMBER text, its line and the input's file. */
 export interface NumberAmbiguity {
-  /** The NUMBER as matched, its trailing character whole: see {@link wholeTrailing}. */
+  /** `yytext`: the NUMBER as matched, ending in one byte ({@link yytextOf}). */
   text: string;
   line: number;
   offset: number;
   /** `InputFile` at the number: the file the last `#line` named, else null. */
   file: string | null;
-}
-
-/** What the message needs to know about its input (lex-diagnostics' LexedText). */
-export interface AmbiguityInput {
-  /** The text was decoded from bytes: the number's trailing character is cut as yytext is. */
-  readonly fromBytes: boolean;
 }
 
 /**
@@ -51,14 +42,23 @@ function lexToken(s: string, i: number): { next: number; bad: string | null } {
 }
 
 /**
- * `text`, matched at `offset` of `s`, with its trailing character whole.
- * `matchNumber` took one code unit, which for an astral character is the high
- * half of its pair; the low half that follows it in `s` joins it, so no
- * message holds a lone surrogate.
+ * yytext as scan.l holds it for the NUMBER `text`, which `scanAtom` matched at
+ * `offset` of `s`. The rule takes one LETTER byte, so a trailing character of
+ * more than one byte is its first byte alone, written as that byte's escape
+ * (ADR-0005, decision 8); `encodeBytes` gives C's bytes. An ASCII character
+ * and an escape are one byte already. `text` ends in one code unit, so an
+ * astral character is read from `s`, where its pair is whole.
+ * @see lib/cgraph/scan.l:135 ({NUMBER}), chkNum
  */
-function wholeTrailing(text: string, s: string, offset: number): string {
-  const end = offset + text.length;
-  return (s.codePointAt(end - 1) ?? 0) > UTF16_MAX_UNIT ? text + s[end]! : text;
+function yytextOf(text: string, s: string, offset: number): string {
+  const last = offset + text.length - 1;
+  const c = s.charCodeAt(last);
+  if (c <= ASCII_DEL || isEscapeCode(c)) return text;
+  // Code review: the message holds a lone low surrogate, so an agseterrf sink
+  // that calls encodeURIComponent throws URIError out of parse(). Revisit if
+  // the #415 ruling (option A) is reopened.
+  const lead = encodeBytes(String.fromCodePoint(s.codePointAt(last)!))[0]!;
+  return text.slice(0, -1) + String.fromCharCode(ESCAPE_BASE + lead);
 }
 
 /**
@@ -76,7 +76,7 @@ export function scanNumberAmbiguities(src: string, stripped: string): NumberAmbi
     if (bad !== null) {
       lines ??= new LineModel(src, scanDirectives(src));
       const { line, file } = lines.at(i);
-      out.push({ text: wholeTrailing(bad, stripped, i), line, offset: i, file });
+      out.push({ text: yytextOf(bad, stripped, i), line, offset: i, file });
     }
     i = next;
   }
@@ -84,30 +84,10 @@ export function scanNumberAmbiguities(src: string, stripped: string): NumberAmbi
 }
 
 /**
- * yytext as scan.l holds it for byte input: the NUMBER rule took one LETTER
- * byte, so a trailing character of more than one byte is cut to its first
- * byte, written as that byte's escape (ADR-0005); `encodeBytes` gives C's
- * bytes. An ASCII character and an escape are one byte already.
- * @see lib/cgraph/scan.l:135 ({NUMBER}), chkNum (#342)
- */
-function byteText(text: string): string {
-  // The trailing character is a pair when the unit before the last starts one.
-  const pair = text.length > 1 && (text.codePointAt(text.length - 2) ?? 0) > UTF16_MAX_UNIT;
-  const last = pair ? text.length - 2 : text.length - 1;
-  const c = text.charCodeAt(last);
-  if (c <= ASCII_DEL || isEscapeCode(c)) return text;
-  const lead = encodeBytes(text.slice(last))[0]!;
-  return text.slice(0, last) + String.fromCharCode(ESCAPE_BASE + lead);
-}
-
-/**
  * The text agwarningf gets for one chkNum ambiguity; a parsed string is
- * "input" until a `#line` names a file. For byte input the number's trailing
- * character is cut to its first byte, as `yytext` is; for a string the whole
- * character stays (#415 asks for a ruling on string input).
+ * "input" until a `#line` names a file.
  * @see lib/cgraph/scan.l:chkNum
  */
-export function numberAmbiguityMessage(a: NumberAmbiguity, input: AmbiguityInput): string {
-  const text = input.fromBytes ? byteText(a.text) : a.text;
-  return `syntax ambiguity - badly delimited number '${text}' in line ${a.line} of ${a.file ?? 'input'} splits into two tokens`;
+export function numberAmbiguityMessage(a: NumberAmbiguity): string {
+  return `syntax ambiguity - badly delimited number '${a.text}' in line ${a.line} of ${a.file ?? 'input'} splits into two tokens`;
 }

@@ -21,7 +21,7 @@ b.addEdge('a', 'c', { style: 'dashed' });
 const svg = render(b.graph, 'svg');
 ```
 
-`createGraph` returns a `GvGraphBuilder`. Its `.graph` property is the opaque
+`createGraph` returns a `GvGraphBuilder`. Its `.graph` property is the
 `Graph` object accepted by `render`, `getLayout`, and `getDrawOps`.
 
 ## Options
@@ -43,7 +43,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Add a named subgraph; returns a nested `GvGraphBuilder` |
 | `setAttr(k, v)` | Set a graph-level attribute |
 | `getAttr(k)` | Read a graph-level attribute |
-| `.graph` | The underlying `Graph` (opaque handle for layout/render) |
+| `.graph` | The underlying `Graph` (a handle for layout/render) |
 
 ## Attributes
 

@@ -32,3 +32,6 @@ export type {
 export { getDrawOps, DEFAULT_DRAW_ENGINE } from './xdot-public.js';
 export type { DrawOpsOptions } from './xdot-public.js';
 export type { Xdot, XdotOp, XdotColor } from './xdot-public.js';
+export type {
+  XdotRect, XdotPolyline, XdotText, XdotFont, XdotImage, XdotLinearGrad, XdotRadialGrad,
+} from './xdot-public.js';

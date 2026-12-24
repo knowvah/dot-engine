@@ -6,12 +6,14 @@
  * Consumers branch on the stable `code` / `type` fields; the
  * `code -> friendlyMessage` map is the single seam a future i18n library
  * replaces. This module is a runtime leaf: the only project import is the
- * type-only `Expectation`, which is erased at compile time.
+ * type-only `Expectation` (also re-exported), which is erased at compile time.
  *
  * @see plans/structured-errors/decisions.md
  */
 
 import type { Expectation } from './parser/dot.js';
+
+export type { Expectation };
 
 /** Stable public alias of peggy's expectation union (SYNTAX_* errors only). */
 export type GvExpectation = Expectation;
@@ -100,6 +102,10 @@ const SEMANTIC_RENDER_CODES: ReadonlySet<GvErrorCode> = new Set<GvErrorCode>([
 
 /** `ErrorOptions` plus the optional structured {@link GvError.context}. */
 export interface DotEngineErrorOptions extends ErrorOptions {
+  /**
+   * Named values the message refers to, e.g. `{ layout: 'foo' }`. The object
+   * itself, not a copy, becomes the error's `context`.
+   */
   context?: Record<string, string>;
 }
 

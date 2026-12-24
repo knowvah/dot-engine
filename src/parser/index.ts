@@ -242,7 +242,9 @@ const PARSE_SOURCE_TYPES = 'string or Uint8Array';
  * is kept (as one unpaired low surrogate, U+DC00 + byte) and is laid out and
  * written as that one byte, as graphviz does. Write the output of a render of
  * such a graph with `encodeBytes`. In a string, an unpaired surrogate is read
- * as U+FFFD, which is what `TextEncoder` writes for it.
+ * as U+FFFD, which is what `TextEncoder` writes for it. Two messages can
+ * hold a byte that way for string input too, where C cuts a character: about a
+ * number run into a name (`2é`) and an unterminated string (`agseterrf`).
  *
  * The bytes must be a `Uint8Array` of the caller's own realm (`instanceof`):
  * one made in another realm (an iframe, a `vm` context) is rejected like any
@@ -259,7 +261,7 @@ const PARSE_SOURCE_TYPES = 'string or Uint8Array';
  */
 export function parse(src: string | Uint8Array): Graph {
   if (typeof src === 'string') return parseDecoded(toWellFormed(src));
-  if (src instanceof Uint8Array) return parseDecoded(decodeBytes(src), 'bytes');
+  if (src instanceof Uint8Array) return parseDecoded(decodeBytes(src));
   // Runtime guard for JS callers (the TS signature already forbids this):
   // any other argument must not surface as an opaque internal TypeError.
   throw invalidArgType('dotSource', PARSE_SOURCE_TYPES, src);
@@ -315,13 +317,13 @@ function reportSyntaxError(lexed: LexedText, offset: number): void {
  * name goes into `macroEnds`.
  * @see lib/cgraph/grammar.y:graph_error, aagparse
  */
-function parseToAst(src: string, macroEnds: Set<number>, fromBytes: boolean): ParsedGraph {
+function parseToAst(src: string, macroEnds: Set<number>): ParsedGraph {
   try {
     return guardNesting(() => peggyParse(src, { macroEnds }));
   } catch (err: unknown) {
     if (!isPeggyError(err)) throw err;
     const start = err.location.start;
-    reportSyntaxError({ src, stripped: Stripper.strip(src), macroEnds, fromBytes }, start.offset);
+    reportSyntaxError({ src, stripped: Stripper.strip(src), macroEnds }, start.offset);
     const code: GvErrorCode = err.found === null ? 'SYNTAX_UNEXPECTED_EOF' : 'SYNTAX_ERROR';
     throw new ParseError(
       err instanceof Error ? err.message : String(err),
@@ -345,11 +347,10 @@ function checkEdgeOperators(lexed: LexedText, graphText: string, directed: boole
 }
 
 /**
- * Where `parseDecoded`'s text came from: a string (`parse(string)` made it
- * well-formed), `decodeBytes` output, whose messages cut a character as C's
- * byte scanner does, or text the port wrote ({@link parseRendered}).
+ * Where `parseDecoded`'s text came from: the caller (a string and bytes take
+ * one path, as in C), or the port itself ({@link parseRendered}).
  */
-export type InputOrigin = 'string' | 'bytes' | 'rendered';
+export type InputOrigin = 'input' | 'rendered';
 
 /**
  * `parse` for text the port already holds: `src` is used as it is, so an
@@ -358,15 +359,14 @@ export type InputOrigin = 'string' | 'bytes' | 'rendered';
  * Every error is thrown, so no graph is returned, as `graph_error` closes it.
  * @see lib/cgraph/grammar.y:graph_error, aagparse
  */
-export function parseDecoded(src: string, origin: InputOrigin = 'string'): Graph {
-  const fromBytes = origin === 'bytes';
+export function parseDecoded(src: string, origin: InputOrigin = 'input'): Graph {
   const macroEnds = new Set<number>();
   try {
-    const ast = parseToAst(src, macroEnds, fromBytes);
+    const ast = parseToAst(src, macroEnds);
     // Only the graph's own text was lexed; what follows its closing brace is
     // never read (grammar.y:endgraph -> scan.l:aglexeof).
     const graphText = src.slice(0, ast.end);
-    const lexed = { src, stripped: Stripper.strip(graphText), macroEnds, fromBytes };
+    const lexed = { src, stripped: Stripper.strip(graphText), macroEnds };
     checkEdgeOperators(lexed, graphText, ast.directed);
     warnLexed(lexed, graphText.length);
     // Code review: the layout warning is raised after the whole parse, so a later syntax error

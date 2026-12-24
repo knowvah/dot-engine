@@ -69,6 +69,13 @@ let usererrf: AgUserErrF | null = null;
  * the function unescaped, as C's do: they carry user strings such as node
  * names (`makeSpline: failed to make spline edge (a,b)`), so a caller that
  * shows them as HTML must escape them first.
+ *
+ * A message can hold an unpaired low surrogate that stands for one byte
+ * (ADR-0005). Two can for string input too, because C cuts their text inside a
+ * character: the warning about a number that runs into a name, and the excerpt
+ * of an unterminated string or HTML string. Write a message with `encodeBytes`;
+ * `encodeURIComponent` throws on such a surrogate. If the function throws, the
+ * parse or render that printed the message fails.
  * @see lib/cgraph/agerror.c:agseterrf
  */
 export function agseterrf(newf: AgUserErrF | null): AgUserErrF | null {

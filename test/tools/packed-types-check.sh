@@ -7,7 +7,8 @@
 # compiles a consumer that imports every `exports` entry with
 # `skipLibCheck: false`. Fails when a shipped .d.ts imports a file the
 # tarball lacks (#380: dist/errors.d.ts imported ./parser/dot.js, a generated
-# .d.ts tsc does not copy), or when GvExpectation degrades to `any`.
+# .d.ts tsc does not copy), when GvExpectation degrades to `any`, or when an
+# entry lacks one of the types its public members refer to (#407).
 #
 # Writes nothing in the repo: the tarball and the consumer live in a temp dir
 # removed on exit.
@@ -75,6 +76,44 @@ cat > "$CONSUMER/consumer.ts" <<'TS'
 import { parse, type GvExpectation } from '@knowvah/dot-engine';
 import * as api from '@knowvah/dot-engine/api';
 import * as render from '@knowvah/dot-engine/render';
+import type * as root from '@knowvah/dot-engine';
+import type {
+  DebugOptions, DotEngineErrorOptions, Expectation, LayoutEngine, RendererPlugin, SvgParserLike,
+} from '@knowvah/dot-engine';
+import type { AttrKind, Edge, GraphInfo, GraphKind, IdMap, Node } from '@knowvah/dot-engine/api';
+import type {
+  XdotFont, XdotImage, XdotLinearGrad, XdotPolyline, XdotRadialGrad, XdotRect, XdotText,
+} from '@knowvah/dot-engine/render';
+
+// #407: the root entry has all 19 types too; a missing one is TS2694 here.
+// A type left as `any`, by an import that does not resolve inside the package,
+// makes AnyNames its name, and the error on `noneIsAny` shows it.
+type IsAny<T> = 0 extends 1 & T ? true : false;
+interface Named {
+  DebugOptions: [DebugOptions, root.DebugOptions];
+  DotEngineErrorOptions: [DotEngineErrorOptions, root.DotEngineErrorOptions];
+  Expectation: [Expectation, root.Expectation];
+  LayoutEngine: [LayoutEngine, root.LayoutEngine];
+  RendererPlugin: [RendererPlugin, root.RendererPlugin];
+  SvgParserLike: [SvgParserLike, root.SvgParserLike];
+  AttrKind: [AttrKind, root.AttrKind];
+  Edge: [Edge, root.Edge];
+  GraphInfo: [GraphInfo, root.GraphInfo];
+  GraphKind: [GraphKind, root.GraphKind];
+  IdMap: [IdMap, root.IdMap];
+  Node: [Node, root.Node];
+  XdotFont: [XdotFont, root.XdotFont];
+  XdotImage: [XdotImage, root.XdotImage];
+  XdotLinearGrad: [XdotLinearGrad, root.XdotLinearGrad];
+  XdotPolyline: [XdotPolyline, root.XdotPolyline];
+  XdotRadialGrad: [XdotRadialGrad, root.XdotRadialGrad];
+  XdotRect: [XdotRect, root.XdotRect];
+  XdotText: [XdotText, root.XdotText];
+}
+type AnyNames = {
+  [K in keyof Named]: true extends IsAny<Named[K][0]> | IsAny<Named[K][1]> ? K : never;
+}[keyof Named];
+const noneIsAny: [AnyNames] extends [never] ? true : AnyNames = true;
 import { createFisheye, type FisheyeView } from '@knowvah/dot-engine/topfish';
 
 parse('graph{}');
@@ -85,6 +124,7 @@ void ok;
 void bad;
 void api;
 void render;
+void noneIsAny;
 const view: FisheyeView = createFisheye({ positions: new Float32Array(2), edges: new Uint32Array(0) })
   .focus(0, { width: 1, height: 1 });
 void view;
@@ -94,7 +134,9 @@ if ! (cd "$CONSUMER" && "$TSC" -p tsconfig.json); then
   echo "packed-types-check: FAILED: the packed $PKG_NAME does not compile for a" \
     "skipLibCheck: false consumer. TS2307 in a dist .d.ts: it imports a file" \
     "the tarball lacks (a generated .d.ts build:types must copy, #380)." \
-    "TS2578 in consumer.ts: GvExpectation degraded to any." >&2
+    "TS2578 in consumer.ts: GvExpectation degraded to any. TS2305, TS2694 or" \
+    "TS2724 in consumer.ts: an entry lacks a type it should export (#407). An" \
+    "error on noneIsAny: the type it names degraded to any." >&2
   exit 1
 fi
 echo "packed-types-check: ok ($PKG_NAME compiles with skipLibCheck: false)"

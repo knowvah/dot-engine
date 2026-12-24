@@ -11,7 +11,8 @@
  * lossless: `encodeBytes(decodeBytes(b))` equals `b` for every `b`. Every
  * place that needs C's bytes (text width, xdot byte counts, the entity scan,
  * agstrcanon) goes through these functions, so an escape counts and is written
- * as its one raw byte.
+ * as its one raw byte. An escape also stands for a leading byte of a character
+ * that C cuts in the text of a message, for string input too (decision 8).
  *
  * A well-formed string holds no unpaired surrogate, so for it `encodeBytes`
  * and `byteLength` equal `TextEncoder`. String input is made well-formed at
@@ -200,8 +201,9 @@ function nextLoneSurrogate(s: string, from: number): number {
 /**
  * `s` with every unpaired surrogate replaced by U+FFFD, which is what
  * `TextEncoder` writes for one. String input passes through this at the API
- * boundary, so a string never holds an escape and its bytes are what they
- * were before byte input existed. (ES2024's `String.prototype.toWellFormed`.)
+ * boundary, so the input never holds an escape and its bytes are what they
+ * were before byte input existed. Two messages cut from it can hold one
+ * (ADR-0005, decision 8). (ES2024's `String.prototype.toWellFormed`.)
  * A string with no unpaired surrogate comes back as the same string: one
  * holding only pairs is scanned but never copied.
  */

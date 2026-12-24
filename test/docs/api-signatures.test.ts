@@ -11,7 +11,6 @@
 import ts from 'typescript';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
 import {
   compileVirtual, docFences, publicExports, type DocFence, type VirtualDiagnostic,
 } from '../helpers/api-docs.js';
@@ -29,27 +28,9 @@ const CHECKED_FENCES: Record<string, number> = {
   'docs-site/guide/api.md': 17,
   'docs-site/guide/types.md': 34,
 };
-
-/**
- * Types the pages name that no entry exports (the AD-7 ruling, #407, decides
- * whether they become public). Imported from their modules so the fences
- * compile. Drop a name here once an entry exports it (TS2300 otherwise).
- */
-const INTERNAL_TYPES: Record<string, string> = {
-  Node: 'src/model/node.ts',
-  Edge: 'src/model/edge.ts',
-  DebugOptions: 'src/debug.ts',
-  LayoutEngine: 'src/gvc/context.ts',
-  RendererPlugin: 'src/gvc/context.ts',
-  SvgParserLike: 'src/async/sanitize.ts',
-  XdotRect: 'src/xdot/types.ts',
-  XdotPolyline: 'src/xdot/types.ts',
-  XdotText: 'src/xdot/types.ts',
-  XdotFont: 'src/xdot/types.ts',
-  XdotImage: 'src/xdot/types.ts',
-  XdotLinearGrad: 'src/xdot/types.ts',
-  XdotRadialGrad: 'src/xdot/types.ts',
-};
+// Code review: the `Xdot*` payload table in types.md has no fence (#407 AD-5),
+// so no test compares its fields with the source. Revisit if those interfaces
+// change.
 
 // AD-2: a diagnostic code the check ignores is listed here with its reason.
 // None is ignored, so there is no list; add one only with a reason.
@@ -172,16 +153,13 @@ function namesByEntry(root: string): { rootNames: string[]; topfishNames: string
 }
 
 /** The module's imports and the comparison types every check uses. */
-function preamble(rootNames: string[], topfishNames: string[], root: string): string[] {
+function preamble(rootNames: string[], topfishNames: string[]): string[] {
   return [
     `import * as E from '@knowvah/dot-engine';`,
     `import type * as T from '@knowvah/dot-engine';`,
     `import type { ${rootNames.join(', ')} } from '@knowvah/dot-engine';`,
     `import type * as ${TOPFISH} from '${TOPFISH_ENTRY}';`,
     `import type { ${topfishNames.join(', ')} } from '${TOPFISH_ENTRY}';`,
-    ...Object.entries(INTERNAL_TYPES).map(
-      ([name, file]) => `import type { ${name} } from ${JSON.stringify(resolve(root, file))};`,
-    ),
     `type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;`,
     `type IsAny<A> = 0 extends 1 & A ? true : false;`,
     `type Keys<A> = [A] extends [object] ? keyof A : never;`,
@@ -211,7 +189,7 @@ function build(root: string, fences: DocFence[]): Built {
     }
   };
   const { rootNames, topfishNames } = namesByEntry(root);
-  for (const l of preamble(rootNames, topfishNames, root)) push(l);
+  for (const l of preamble(rootNames, topfishNames)) push(l);
   const files = [...new Set(fences.map((f) => f.file))];
   const allChecks: Check[] = [];
   for (const fence of fences) {
@@ -272,7 +250,7 @@ describe('declaration fences of the API guide and the types page match the sourc
   });
 
   it('compiles the preamble', () => {
-    expect(result.unowned, 'the imports failed: check INTERNAL_TYPES (#407) and the entries').toEqual([]);
+    expect(result.unowned, 'the imports failed: check the entries').toEqual([]);
   });
 
   PAGES.forEach((page) => {

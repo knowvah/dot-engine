@@ -51,6 +51,10 @@ import { resetRenderState } from '../common/render-state.js';
  * @see lib/xdot/xdot.h:xdot_color
  */
 export type { Xdot, XdotOp, XdotColor } from '../xdot/index.js';
+/** The payloads of {@link XdotOp} and {@link XdotColor}. @see lib/xdot/xdot.h */
+export type {
+  XdotRect, XdotPolyline, XdotText, XdotFont, XdotImage, XdotLinearGrad, XdotRadialGrad,
+} from '../xdot/index.js';
 
 /** Options for {@link getDrawOps}. */
 export interface DrawOpsOptions {
