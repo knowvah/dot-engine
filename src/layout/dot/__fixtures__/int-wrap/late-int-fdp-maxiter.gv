@@ -1,0 +1,2 @@
+// engine: fdp
+digraph{maxiter=3000000000 a->b}

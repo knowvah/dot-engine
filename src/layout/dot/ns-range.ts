@@ -106,12 +106,21 @@ function cutvalOverflow(v: Node): RenderError {
   );
 }
 
-/** Add one edge list's x_val terms to `sum`, in C order. @see x_cutval */
+/**
+ * Add one edge list's x_val terms to `sum`, in C order.
+ *
+ * Deviation: a negative weight is reported as an overflow. `late_int` clamps a
+ * weight to 0 and up, so it can only come from a C `int` sum that wrapped
+ * (class2.c:merge_chain, dotinit.c:dot_init_edge, rank.c:merge). Native goes on
+ * and crashes, or stops at this same error (#397).
+ * @see lib/common/ns.c:x_cutval
+ */
 function sumXVals(list: EdgeList | undefined, v: Node, dir: number, sum: number): number {
   if (!list) return sum;
   for (let i = 0; i < list.size; i++) {
-    const add = xVal(list.list[i], v, dir);
-    if (sumOverflows(sum, add)) throw cutvalOverflow(v);
+    const e = list.list[i];
+    const add = xVal(e, v, dir);
+    if ((e.info.weight ?? 1) < 0 || sumOverflows(sum, add)) throw cutvalOverflow(v);
     sum += add;
   }
   return sum;

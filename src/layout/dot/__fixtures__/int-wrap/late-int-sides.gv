@@ -1,0 +1,2 @@
+// engine: dot
+digraph{a[shape=polygon sides=3000000000]}

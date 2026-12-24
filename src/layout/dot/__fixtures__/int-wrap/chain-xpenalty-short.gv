@@ -1,0 +1,2 @@
+// engine: dot
+digraph{a[group=g] b[group=g] a->x->y->b; p->q->r->s; a->s; p->b; a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b a->b x->r q->y}

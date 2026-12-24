@@ -22,7 +22,7 @@ import { escapeXml, escapeXmlTitle, svgComment } from './svg-helpers.js';
 import { resolveRenderColor, colorPaint } from './color-resolve.js';
 import { svgGraphClass, svgGraphId } from './svg-id.js';
 import { parseGradientSpec } from '../common/htmltable-emit-fill.js';
-import { findStopColor, parseStyleFlags } from '../common/style-resolve.js';
+import { findStopColor, parseAngle, parseStyleFlags } from '../common/style-resolve.js';
 import { cround, croundInt } from '../common/arith.js';
 import { d2u } from '../util/math.js';
 import { fmax } from '../common/libm-fminmax.js';
@@ -305,8 +305,7 @@ function resolveBgGradientSpec(g: Graph, bgcolorAttr: string): BgGradientSpec | 
   const stop = findStopColor(bgcolorAttr);
   if (stop === null) return null;
   const flags = parseStyleFlags(g.attrs.get('style'));
-  const angleStr = g.attrs.get('gradientangle');
-  const angle = angleStr ? (parseInt(angleStr, 10) || 0) : 0;
+  const angle = parseAngle(g.attrs.get('gradientangle'));
   return { fillColor: stop.fillColor, stopColor: stop.stopColor, frac: stop.frac, angle, radial: flags.radial };
 }
 

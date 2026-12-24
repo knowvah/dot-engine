@@ -1,0 +1,2 @@
+// engine: neato
+digraph{nodesep=40000000 a->b;a->b;a->b}

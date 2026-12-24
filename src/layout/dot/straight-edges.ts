@@ -281,7 +281,8 @@ function spreadControlPoints(dumb: Point[], eCnt: number, g: Graph): Point {
   };
   const lPerp = libmHypot(perp.x, perp.y);
   const xstep = Math.trunc(nodesepRoot(g)); // int xstep = GD_nodesep(g->root)
-  const dx = Math.trunc((xstep * (eCnt - 1)) / 2); // integer arithmetic
+  // C: `int dx = xstep * (int)(e_cnt - 1) / 2`: the product wraps past INT_MAX
+  const dx = Math.trunc(Math.imul(xstep, eCnt - 1) / 2);
   dumb[1].x = dumb[0].x + (dx * perp.x) / lPerp;
   dumb[1].y = dumb[0].y + (dx * perp.y) / lPerp;
   dumb[2].x = dumb[3].x + (dx * perp.x) / lPerp;

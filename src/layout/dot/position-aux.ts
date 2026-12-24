@@ -14,8 +14,9 @@ import { fastEdge, findFastEdge } from './fastgr.js';
 import { SLACKNODE, EDGE_LABEL } from './rank.js';
 import { selfRightSpace } from '../../common/splines-selfedge.js';
 import { lateInt } from '../../common/nodeinit.js';
-import { cround } from '../../common/arith.js';
+import { cround, croundInt } from '../../common/arith.js';
 import { agerrorf } from '../../common/agerr.js';
+import { d2i } from '../../util/math.js';
 import { printfFixed } from '../../util/printf-round.js';
 
 /** @see lib/common/const.h:CL_OFFSET */
@@ -190,11 +191,13 @@ export function processFlatEdge(g: Graph, u: Node, e: Edge): number {
   // minlen (e.g. 180.4138 on the multiline-label Octagon/Parallelogram pair)
   // reach the x-coord network simplex, producing a fractional x-coordinate and a
   // sub-pixel shift exposed by set_aspect (pgram). @see position.c:make_LR_constraints
-  let m0 = Math.trunc(edgeMinlen(e) * nodesep + width);
+  // The product is `int * int` and wraps past INT_MAX (Math.imul); the sum is a
+  // double whose conversion saturates (arm64 `fcvtzs`), as does the MAX below.
+  let m0 = d2i(Math.imul(edgeMinlen(e), nodesep) + width);
   const ex = findFastEdge(t0, h0);
   if (ex !== undefined) {
     // C ROUND(ED_dist(e)) — half away from zero. @see lib/dotgen/position.c:307
-    m0 = Math.trunc(Math.max(m0, width + nodesep + cround(edgeDist(e))));
+    m0 = d2i(Math.max(m0, width + nodesep + croundInt(edgeDist(e))));
     ex.info.minlen = Math.max(ex.info.minlen ?? 1, m0);
     ex.info.weight = Math.max(ex.info.weight ?? 0, edgeWeight(e));
   } else if (!e.info.label) {
@@ -230,8 +233,8 @@ export function applyFlatLabel(
   const nodesep = graphNodesep(g);
   const e0 = nodeOrder(e0raw.head) <= nodeOrder(e1raw.head) ? e0raw : e1raw;
   const e1 = e0 === e0raw ? e1raw : e0raw;
-  // C: int m0 (position.c:222,276), so the half truncates
-  const m0 = Math.trunc(edgeMinlen(e) * nodesep / 2);
+  // C: int m0 (position.c:222,276), so the product wraps and the half truncates
+  const m0 = Math.trunc(Math.imul(edgeMinlen(e), nodesep) / 2);
   const m1a = m0 + nodeRw(e0.head) + nodeLw(e0.tail);
   if (!canReach(e0.tail, e0.head)) {
     if (makeAuxEdge(e0.head, e0.tail, m1a, edgeWeight(e)) === null) return -1;
@@ -301,7 +304,7 @@ export function lrRankPair(g: Graph, r: number, u: Node, v: Node, last: number):
    * (slack/tight-edge detection) and selecting a different vertex of the
    * x-coord NS optimal face (honda-tokoro weight=0 degeneracy).
    * @see lib/dotgen/position.c:make_LR_constraints */
-  const next = Math.trunc(last + width);
+  const next = d2i(last + width);
   v.info.rank = next;
   return next;
 }
@@ -365,7 +368,10 @@ export function addEdgePair(g: Graph, e: Edge): number {
   // round (position.c:338). Keeping it as a float and letting makeAuxEdge round
   // m0+1 inflates the tail/head separation by 1pt for any fractional port
   // offset (e.g. a record field center), shifting the ported node's x by 1.
-  const d = Math.trunc(hp.x - tp.x);
+  // The conversion saturates (arm64 `fcvtzs`). C's `-m0` and `+ 1` overflow
+  // `int` for a saturated m0; the arm64 build adds in 32 bits and converts as
+  // unsigned (`ucvtf`), so the lengths are 2^31 and 2^31 + 1, as here.
+  const d = d2i(hp.x - tp.x);
   const m0 = Math.max(0, d);
   const m1 = Math.max(0, -d);
   if (makeAuxEdge(sn, e.tail, m0 + 1, edgeWeight(e)) === null) return -1;

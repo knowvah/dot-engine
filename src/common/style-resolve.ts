@@ -25,6 +25,7 @@ import { PenType } from '../gvc/context.js';
 import { agerrorf, agwarningf } from './agerr.js';
 import { parseGradientSpec } from './htmltable-emit-fill.js';
 import { MSG_MANY_COLORS, parseSegs } from './multicolor.js';
+import { lateInt } from './late-int.js';
 import { lateDouble } from './scan-doubles.js';
 
 // ---------------------------------------------------------------------------
@@ -498,11 +499,9 @@ export function findStopColor(
   return { fillColor, stopColor, frac };
 }
 
-/** Parse gradientangle attr to integer, default 0. */
-function parseAngle(gradientangle: string | undefined): number {
-  if (!gradientangle || gradientangle.length === 0) return 0;
-  const v = parseInt(gradientangle, 10);
-  return isFinite(v) ? v : 0;
+/** The `gradientangle` attribute: `late_int(obj, attr, 0, 0)`. @see lib/common/utils.c:late_int */
+export function parseAngle(gradientangle: string | undefined): number {
+  return lateInt(gradientangle, 0, 0);
 }
 
 /** Build ResolvedFill from raw color + flags. AD6: two-color → gradient. */

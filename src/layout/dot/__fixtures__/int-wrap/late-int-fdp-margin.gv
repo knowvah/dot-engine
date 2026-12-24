@@ -1,0 +1,2 @@
+// engine: fdp
+digraph{subgraph cluster0{margin=3000000000 a->b}}

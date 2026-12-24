@@ -20,6 +20,7 @@ import { buildOutEdgeIndex } from '../../model/node.js';
 import type { Edge } from '../../model/edge.js';
 import { agerrorf } from '../../common/agerr.js';
 import { RenderError } from '../../errors.js';
+import { toShort } from '../../util/math.js';
 import {
   VIRTUAL,
   virtualNode, virtualEdge, fastNode, flatEdge,
@@ -138,7 +139,7 @@ function interclust1(g: Graph, t: Node, h: Node, e: Edge): void {
   // C writes ED_to_orig on both results without a NULL test. make_aux_edge
   // refuses only a length above INT_MAX (16.1.1), and these lengths are C
   // `int`s (`offset = ED_minlen(e) + t_rank - h_rank`), so neither is null.
-  const rt = makeAuxEdge(v, t0, tLen, CL_BACK * w)!;
+  const rt = makeAuxEdge(v, t0, tLen, Math.imul(CL_BACK, w))!;
   const rh = makeAuxEdge(v, h0, hLen, w)!;
   rt.info.to_orig = e;
   rh.info.to_orig = e;
@@ -250,9 +251,11 @@ function edgeWeight(e: Edge): number { return e.info.weight ?? 1; }
 function nextVirtEdge(e: Edge): Edge | undefined { return e.head.info.out?.list[0]; }
 
 function mergeChainStep(rep: Edge, e: Edge, updateCount: boolean): Edge | undefined {
-  if (updateCount) rep.info.count = edgeCount(rep) + edgeCount(e);
-  rep.info.xpenalty = edgeXpenalty(rep) + edgeXpenalty(e);
-  rep.info.weight = edgeWeight(rep) + edgeWeight(e);
+  // C sums into two `short`s and an `int`, which wrap. A weight that ends up
+  // negative is reported by ns-range.ts:sumXVals, where native fails.
+  if (updateCount) rep.info.count = toShort(edgeCount(rep) + edgeCount(e));
+  rep.info.xpenalty = toShort(edgeXpenalty(rep) + edgeXpenalty(e));
+  rep.info.weight = (edgeWeight(rep) + edgeWeight(e)) | 0;
   return nextVirtEdge(rep);
 }
 

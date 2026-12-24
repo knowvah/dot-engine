@@ -118,7 +118,7 @@ export function xgDeleteEdge(Xg: Graph, e: Edge): void {
 /** @see lib/dotgen/rank.c:merge */
 export function xgMerge(e: Edge, minlen: number, weight: number): void {
   e.info.minlen = Math.max(eMinlen(e), minlen);
-  e.info.weight = eWeight(e) + weight;
+  e.info.weight = (eWeight(e) + weight) | 0; // C `int` sum, which wraps
 }
 
 // ---------------------------------------------------------------------------
