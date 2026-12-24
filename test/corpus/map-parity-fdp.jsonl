@@ -62,11 +62,9 @@
 {"id":"tree-doc-dotguide-diamond","path":"../doc/dotguide/diamond.dot","size":74,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-radius","path":"graphs/radius.gv","size":74,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-dotguide-circle","path":"../doc/dotguide/circle.dot","size":76,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2768_2","path":"2768_2.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-neato-G4_orig","path":"../doc/neato/G4_orig.dot","size":76,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"2559","path":"2559.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-dotguide-ellipse","path":"../doc/dotguide/ellipse.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2769_2","path":"2769_2.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-clustlabel","path":"graphs/clustlabel.gv","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-dotguide-hexagon","path":"../doc/dotguide/hexagon.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-dotguide-Mcircle","path":"../doc/dotguide/Mcircle.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
@@ -129,7 +127,6 @@
 {"id":"tree-doc-dotguide-tee","path":"../doc/dotguide/tee.dot","size":103,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-dotguide-vee","path":"../doc/dotguide/vee.dot","size":103,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"1308","path":"1308.dot","size":104,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2768","path":"2768.dot","size":104,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-dotguide-no_arrow","path":"../doc/dotguide/no_arrow.dot","size":104,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-b545","path":"graphs/b545.gv","size":104,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"linux.i386-trivial_dot","path":"linux.i386/trivial_dot.gv","size":105,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
@@ -245,7 +242,6 @@
 {"id":"share-Latin1","path":"share/Latin1.gv","size":155,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-graphs-directed-record2","path":"../graphs/directed/record2.gv","size":155,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"windows-Latin1","path":"windows/Latin1.gv","size":155,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2760","path":"2760.dot","size":161,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-ordering","path":"graphs/ordering.gv","size":161,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-try","path":"graphs/try.gv","size":163,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-graphs-directed-try","path":"../graphs/directed/try.gv","size":163,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
@@ -343,7 +339,6 @@
 {"id":"graphs-labelroot-nbc","path":"graphs/labelroot-nbc.gv","size":270,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-layer2","path":"graphs/layer2.gv","size":274,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-doc-neato-process","path":"../doc/neato/process.dot","size":274,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2769_1","path":"2769_1.dot","size":277,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-labelroot-ftl","path":"graphs/labelroot-ftl.gv","size":281,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-labelroot-ftr","path":"graphs/labelroot-ftr.gv","size":282,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-labelroot-ftc","path":"graphs/labelroot-ftc.gv","size":283,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
@@ -359,13 +354,11 @@
 {"id":"tree-doc-dotguide-compound","path":"../doc/dotguide/compound.dot","size":303,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"tree-tclpkg-tcldot-examples-data-poly","path":"../tclpkg/tcldot/examples/data/poly.gv","size":305,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":true}
 {"id":"2727","path":"2727.dot","size":306,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2768_1","path":"2768_1.dot","size":306,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"graphs-p4","path":"graphs/p4.gv","size":309,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"1622_1","path":"1622_1.dot","size":311,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"2825","path":"2825.dot","size":312,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"2765","path":"2765.dot","size":313,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"2521","path":"2521.dot","size":320,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"2769","path":"2769.dot","size":320,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"2764_1","path":"2764_1.dot","size":321,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"1767","path":"1767.dot","size":326,"verdict":"oracle-error","cmapx":{"verdict":"oracle-error","errMsg":"Error: node \"a\" is contained in two non-comparable clusters \"cluster_1\" and \"cluster_0\""},"imap":{"verdict":"oracle-error","errMsg":"Error: node \"a\" is contained in two non-comparable clusters \"cluster_1\" and \"cluster_0\""},"hasHref":false}
 {"id":"2168_3","path":"2168_3.dot","size":322,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
@@ -734,7 +727,6 @@
 {"id":"share-b786","path":"share/b786.gv","size":2198,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"share-Heawood","path":"share/Heawood.gv","size":2340,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"windows-Heawood","path":"windows/Heawood.gv","size":2340,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
-{"id":"1436","path":"1436.dot","size":2599,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"1453","path":"1453.dot","size":2446,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"share-jcctree","path":"share/jcctree.gv","size":2612,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
 {"id":"windows-jcctree","path":"windows/jcctree.gv","size":2612,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
@@ -955,3 +947,11 @@
 {"id":"graphs-b100","path":"graphs/b100.gv","size":782464,"verdict":"accepted","cmapx":{"verdict":"accepted","diffCount":4952,"firstDiff":"area[0].coords[0]","maxDelta":185,"maxDeltaPath":"area[231].coords[0]"},"imap":{"verdict":"accepted","diffCount":4952,"firstDiff":"imap/line[1].coords[0]","maxDelta":185,"maxDeltaPath":"imap/line[232].coords[0]"},"hasHref":true}
 {"id":"graphs-b104","path":"graphs/b104.gv","size":782464,"verdict":"accepted","cmapx":{"verdict":"accepted","diffCount":4952,"firstDiff":"area[0].coords[0]","maxDelta":185,"maxDeltaPath":"area[231].coords[0]"},"imap":{"verdict":"accepted","diffCount":4952,"firstDiff":"imap/line[1].coords[0]","maxDelta":185,"maxDeltaPath":"imap/line[232].coords[0]"},"hasHref":true}
 {"id":"2371","path":"2371.dot","size":1705517,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"2769","path":"2769.dot","size":320,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"2768_1","path":"2768_1.dot","size":306,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"2760","path":"2760.dot","size":161,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"2769_2","path":"2769_2.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"2769_1","path":"2769_1.dot","size":277,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"2768_2","path":"2768_2.dot","size":78,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"2768","path":"2768.dot","size":104,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}
+{"id":"1436","path":"1436.dot","size":2599,"verdict":"conformant","cmapx":{"verdict":"conformant"},"imap":{"verdict":"conformant"},"hasHref":false}

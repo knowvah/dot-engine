@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T04:31:07.066Z",
+  "generatedAt": "2026-12-24T17:40:34.908Z",
   "generatedWith": "test/corpus/map-walk.ts <engine>",
   "engine": "fdp",
   "oracleVersion": "dot 16.1.3",
@@ -847,19 +847,6 @@
       "hasHref": false
     },
     {
-      "id": "2768_2",
-      "path": "2768_2.dot",
-      "size": 78,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "tree-doc-neato-G4_orig",
       "path": "../doc/neato/G4_orig.dot",
       "size": 76,
@@ -888,19 +875,6 @@
     {
       "id": "tree-doc-dotguide-ellipse",
       "path": "../doc/dotguide/ellipse.dot",
-      "size": 78,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "2769_2",
-      "path": "2769_2.dot",
       "size": 78,
       "verdict": "conformant",
       "cmapx": {
@@ -1709,19 +1683,6 @@
     {
       "id": "1308",
       "path": "1308.dot",
-      "size": 104,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "2768",
-      "path": "2768.dot",
       "size": 104,
       "verdict": "conformant",
       "cmapx": {
@@ -3230,19 +3191,6 @@
       "hasHref": false
     },
     {
-      "id": "2760",
-      "path": "2760.dot",
-      "size": 161,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-ordering",
       "path": "graphs/ordering.gv",
       "size": 161,
@@ -4504,19 +4452,6 @@
       "hasHref": false
     },
     {
-      "id": "2769_1",
-      "path": "2769_1.dot",
-      "size": 277,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-labelroot-ftl",
       "path": "graphs/labelroot-ftl.gv",
       "size": 281,
@@ -4712,19 +4647,6 @@
       "hasHref": false
     },
     {
-      "id": "2768_1",
-      "path": "2768_1.dot",
-      "size": 306,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "graphs-p4",
       "path": "graphs/p4.gv",
       "size": 309,
@@ -4779,19 +4701,6 @@
     {
       "id": "2521",
       "path": "2521.dot",
-      "size": 320,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
-      "id": "2769",
-      "path": "2769.dot",
       "size": 320,
       "verdict": "conformant",
       "cmapx": {
@@ -9591,19 +9500,6 @@
       "hasHref": false
     },
     {
-      "id": "1436",
-      "path": "1436.dot",
-      "size": 2599,
-      "verdict": "conformant",
-      "cmapx": {
-        "verdict": "conformant"
-      },
-      "imap": {
-        "verdict": "conformant"
-      },
-      "hasHref": false
-    },
-    {
       "id": "1453",
       "path": "1453.dot",
       "size": 2446,
@@ -12536,6 +12432,110 @@
       "id": "2371",
       "path": "2371.dot",
       "size": 1705517,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2769",
+      "path": "2769.dot",
+      "size": 320,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2768_1",
+      "path": "2768_1.dot",
+      "size": 306,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2760",
+      "path": "2760.dot",
+      "size": 161,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2769_2",
+      "path": "2769_2.dot",
+      "size": 78,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2769_1",
+      "path": "2769_1.dot",
+      "size": 277,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2768_2",
+      "path": "2768_2.dot",
+      "size": 78,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "2768",
+      "path": "2768.dot",
+      "size": 104,
+      "verdict": "conformant",
+      "cmapx": {
+        "verdict": "conformant"
+      },
+      "imap": {
+        "verdict": "conformant"
+      },
+      "hasHref": false
+    },
+    {
+      "id": "1436",
+      "path": "1436.dot",
+      "size": 2599,
       "verdict": "conformant",
       "cmapx": {
         "verdict": "conformant"

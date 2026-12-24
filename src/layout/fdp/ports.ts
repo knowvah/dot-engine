@@ -109,7 +109,7 @@ export function genPorts(
 
   const delta = fmin((bnd - er.alpha) / cnt, ANG);
   // C: ND_id(n) < ND_id(other) → ascending fill; else reversed
-  const fwd = n.id < other.id;
+  const fwd = n.info.id! < other.info.id!;
   const fan = fwd
     ? { i: idx, inc: 1, angle: er.alpha, delta }
     : { // contracted (-ffp-contract=on): angle += delta * (cnt - 1) is one fmadd

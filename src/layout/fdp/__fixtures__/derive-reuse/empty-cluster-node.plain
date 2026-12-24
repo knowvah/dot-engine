@@ -1,0 +1,5 @@
+graph 1 4.466 2.3189
+edge cluster_reservation cluster_cinema 4 1.4067 0.97716 1.3875 0.96452 1.3681 0.95176 1.3487 0.93896 solid black
+edge cluster_reservation cluster_movie 4 2.3992 0.97539 2.5988 0.8716 2.8264 0.75324 3.0362 0.64411 solid black
+edge cluster_reservation cluster_user 4 1.7717 1.5516 1.7683 1.5654 1.7648 1.5795 1.7612 1.5936 solid black
+stop

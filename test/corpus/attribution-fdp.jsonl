@@ -1,12 +1,4 @@
 {"_meta":true,"oracleSha1":"747aaf0e9ed207d774b97eb09a4a6c5cc90dafcb","generatedAt":"2026-12-18T22:59:48.375Z"}
-{"id":"2768_2","verdict":"drift-exonerated","baseDiffs":30,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"2769_2","verdict":"drift-exonerated","baseDiffs":30,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"2768","verdict":"drift-exonerated","baseDiffs":42,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"2760","verdict":"drift-exonerated","baseDiffs":30,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"2769_1","verdict":"drift-exonerated","baseDiffs":36,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"2768_1","verdict":"drift-exonerated","baseDiffs":48,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"2769","verdict":"drift-exonerated","baseDiffs":60,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"1436","verdict":"not-cleared","baseDiffs":528,"injectedDiffs":66,"bucket":{"shape":"cluster/_draw_/numeric","kind":"position","signature":"cluster/_draw_/numeric+cluster/bb/numeric"}}
 {"id":"graphs-ldbxtried","verdict":"drift-exonerated","baseDiffs":2158,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
 {"id":"tree-graphs-directed-ldbxtried","verdict":"drift-exonerated","baseDiffs":2158,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
 {"id":"graphs-b15","verdict":"drift-exonerated","baseDiffs":5691,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}

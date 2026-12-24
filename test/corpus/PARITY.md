@@ -60,13 +60,13 @@ bar above.
 | track | surveyed | conformant / pass | diverged | accepted | port error / timeout | oracle error | oracle nondeterministic | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [neato (xdot)](./PARITY-neato.md) | 957 | 954 | 0 | 2 | 0 | 1 | 0 | 99.8% |
-| [fdp (xdot)](./PARITY-fdp.md) | 957 | 913 | 8 | 25 | 1 | 6 | 4 | 96.4% |
+| [fdp (xdot)](./PARITY-fdp.md) | 957 | 921 | 0 | 25 | 1 | 6 | 4 | 97.3% |
 | [sfdp (xdot)](./PARITY-sfdp.md) | 957 | 660 | 3 | 293 | 0 | 0 | 1 | 69.0% |
 | [neato (plain)](./PARITY-neato-plain.md) | 957 | 952 | 0 | 0 | 0 | 5 | 0 | 100.0% |
 | [fdp (plain)](./PARITY-fdp-plain.md) | 957 | 947 | 0 | 0 | 1 | 9 | 0 | 99.9% |
 | [sfdp (plain)](./PARITY-sfdp-plain.md) | 957 | 954 | 0 | 0 | 0 | 3 | 0 | 100.0% |
 | [neato (json)](./PARITY-neato-json.md) | 957 | 952 | 0 | 0 | 0 | 5 | 0 | 100.0% |
-| [fdp (json)](./PARITY-fdp-json.md) | 957 | 912 | 7 | 24 | 1 | 8 | 5 | 96.6% |
+| [fdp (json)](./PARITY-fdp-json.md) | 957 | 920 | 0 | 23 | 1 | 8 | 5 | 97.5% |
 | [sfdp (json)](./PARITY-sfdp-json.md) | 957 | 661 | 3 | 290 | 0 | 3 | 0 | 69.3% |
 | [neato (imagemap)](./PARITY-neato-map.md) | 957 | 952 | 0 | 0 | 0 | 5 | 0 | 100.0% |
 | [fdp (imagemap)](./PARITY-fdp-map.md) | 957 | 939 | 0 | 9 | 1 | 8 | 0 | 98.9% |

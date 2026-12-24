@@ -1,18 +1,3 @@
 {
-  "comment": "Ids the injection-attribution harness reads as drift-exonerated that are NOT A1 drift: a deterministic port defect upstream of the injected positions. classAcceptedIds (accepted-class.ts) and parity-report.ts subtract them from every computed A1-drift class, so each walk and report keeps them diverged. Per engine; each group names the open issue. Remove a group when its issue is fixed.",
-  "fdp": [
-    {
-      "ids": [
-        "2760",
-        "2768",
-        "2768_1",
-        "2768_2",
-        "2769",
-        "2769_1",
-        "2769_2"
-      ],
-      "ref": "https://github.com/knowvah/dot-engine/issues/224",
-      "reason": "name collisions in deriveGraph (a cluster and a node, or two clusters, with one name): native shares one derived node where the port builds two, so derived node ids, and with them positions, differ; injecting native's positions hides the defect"
-    }
-  ]
+  "comment": "Ids the injection-attribution harness reads as drift-exonerated that are NOT A1 drift: a deterministic port defect upstream of the injected positions. classAcceptedIds (accepted-class.ts) and parity-report.ts subtract them from every computed A1-drift class, so each walk and report keeps them diverged. Per engine; each group names the open issue. Remove a group when its issue is fixed."
 }

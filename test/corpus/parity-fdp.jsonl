@@ -65,8 +65,6 @@
 {"id":"tree-doc-dotguide-circle","size":76,"status":"pass","oracleMs":11,"portMs":462}
 {"id":"tree-doc-neato-G4_orig","size":76,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":460}
 {"id":"2559","size":78,"status":"pass","oracleMs":11,"portMs":489}
-{"id":"2768_2","size":78,"status":"diverged","oracleMs":11,"portMs":466,"nDiffs":30,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52"}
-{"id":"2769_2","size":78,"status":"diverged","oracleMs":11,"oracleWallMs":12,"portMs":492,"nDiffs":30,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52"}
 {"id":"2784","size":78,"status":"port-error","oracleMs":242623,"portMs":4521,"err":"Map maximum size exceeded"}
 {"id":"graphs-clustlabel","size":78,"status":"pass","oracleMs":15,"portMs":478}
 {"id":"tree-doc-dotguide-Mcircle","size":78,"status":"pass","oracleMs":13,"portMs":478}
@@ -131,7 +129,6 @@
 {"id":"tree-doc-dotguide-tee","size":103,"status":"pass","oracleMs":11,"oracleWallMs":12,"portMs":509}
 {"id":"tree-doc-dotguide-vee","size":103,"status":"pass","oracleMs":12,"portMs":492}
 {"id":"1308","size":104,"status":"pass","oracleMs":14,"portMs":489}
-{"id":"2768","size":104,"status":"diverged","oracleMs":14,"portMs":493,"nDiffs":42,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52"}
 {"id":"graphs-b545","size":104,"status":"pass","oracleMs":13,"oracleWallMs":14,"portMs":503}
 {"id":"tree-doc-dotguide-no_arrow","size":104,"status":"pass","oracleMs":13,"portMs":498}
 {"id":"tree-doc-dotguide-odot","size":104,"status":"pass","oracleMs":15,"portMs":534}
@@ -247,7 +244,6 @@
 {"id":"share-Latin1","size":155,"status":"pass","oracleMs":14,"portMs":507}
 {"id":"tree-graphs-directed-record2","size":155,"status":"pass","oracleMs":13,"portMs":521}
 {"id":"windows-Latin1","size":155,"status":"pass","oracleMs":14,"portMs":548}
-{"id":"2760","size":161,"status":"diverged","oracleMs":13,"portMs":538,"nDiffs":30,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 108.09 vs 168.04"}
 {"id":"graphs-ordering","size":161,"status":"pass","oracleMs":15,"portMs":534}
 {"id":"graphs-try","size":163,"status":"pass","oracleMs":13,"portMs":523}
 {"id":"tree-graphs-directed-try","size":163,"status":"pass","oracleMs":13,"oracleWallMs":14,"portMs":528}
@@ -345,7 +341,6 @@
 {"id":"graphs-labelroot-nbc","size":270,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":520}
 {"id":"graphs-layer2","size":274,"status":"pass","oracleMs":11,"oracleWallMs":12,"portMs":504}
 {"id":"tree-doc-neato-process","size":274,"status":"pass","oracleMs":12,"portMs":522}
-{"id":"2769_1","size":277,"status":"diverged","oracleMs":12,"portMs":509,"nDiffs":36,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 52"}
 {"id":"graphs-labelroot-ftl","size":281,"status":"pass","oracleMs":13,"portMs":514}
 {"id":"graphs-labelroot-ftr","size":282,"status":"pass","oracleMs":12,"portMs":498}
 {"id":"graphs-labelroot-ftc","size":283,"status":"pass","oracleMs":11,"oracleWallMs":12,"portMs":497}
@@ -361,13 +356,11 @@
 {"id":"tree-doc-dotguide-compound","size":303,"status":"pass","oracleMs":14,"portMs":550}
 {"id":"tree-tclpkg-tcldot-examples-data-poly","size":305,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":530}
 {"id":"2727","size":306,"status":"pass","oracleMs":12,"oracleWallMs":13,"portMs":515}
-{"id":"2768_1","size":306,"status":"diverged","oracleMs":12,"oracleWallMs":13,"portMs":528,"nDiffs":48,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 76 vs 92"}
 {"id":"graphs-p4","size":309,"status":"pass","oracleMs":14,"oracleWallMs":15,"portMs":558}
 {"id":"1622_1","size":311,"status":"pass","oracleMs":13,"portMs":545}
 {"id":"2825","size":312,"status":"pass","oracleMs":14,"portMs":584}
 {"id":"2765","size":313,"status":"pass","oracleMs":16,"oracleWallMs":17,"portMs":639}
 {"id":"2521","size":320,"status":"pass","oracleMs":15,"portMs":607}
-{"id":"2769","size":320,"status":"diverged","oracleMs":12,"oracleWallMs":13,"portMs":571,"nDiffs":60,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 36 vs 92"}
 {"id":"2764_1","size":321,"status":"pass","oracleMs":14,"portMs":505}
 {"id":"2168_3","size":322,"status":"pass","oracleMs":13,"portMs":510}
 {"id":"2717","size":325,"status":"pass","oracleMs":12,"portMs":528}
@@ -737,7 +730,6 @@
 {"id":"share-Heawood","size":2340,"status":"pass","oracleMs":15,"oracleWallMs":16,"portMs":687}
 {"id":"windows-Heawood","size":2340,"status":"pass","oracleMs":17,"portMs":642}
 {"id":"1453","size":2446,"status":"pass","oracleMs":26,"portMs":692}
-{"id":"1436","size":2599,"status":"diverged","oracleMs":16,"oracleWallMs":17,"portMs":620,"nDiffs":528,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 684.09 vs 637.69"}
 {"id":"share-jcctree","size":2612,"status":"pass","oracleMs":16,"oracleWallMs":17,"portMs":577}
 {"id":"windows-jcctree","size":2612,"status":"pass","oracleMs":17,"portMs":607}
 {"id":"graphs-pgram","size":2614,"status":"pass","oracleMs":77,"portMs":887}
@@ -955,3 +947,11 @@
 {"id":"2108","size":3136769,"status":"diverged","oracleMs":112263,"portMs":440799,"nDiffs":60,"firstDiff":"edge:ITEM_2788-at-SITE_90->Deliver-ITEM_2788-from-SITE_90-3085#0 pos edge:ITEM_2788-at-SITE_90->Deliver-ITEM_2788-from-SITE_90-3085#0/pos[0]: 23050 vs 23049"}
 {"id":"2475_1","size":9735186,"status":"diverged","oracleMs":720512,"portMs":2798853,"nDiffs":803,"firstDiff":"cluster:%157309 bb cluster:%157309/bb[0]: 92480 vs 92481"}
 {"id":"tree-share-examples-world","size":16326502,"status":"oracle-error","oracleMs":3600008,"err":"spawnSync /Users/scottseely/git/sseely/graphviz-carried-1613/build/cmd/dot/dot ETIMEDOUT"}
+{"id":"2768_2","size":78,"status":"pass","oracleMs":35,"portMs":1428}
+{"id":"2769_2","size":78,"status":"pass","oracleMs":31,"portMs":1517}
+{"id":"2768","size":104,"status":"pass","oracleMs":21,"portMs":1233}
+{"id":"2760","size":161,"status":"pass","oracleMs":23,"portMs":1042}
+{"id":"2769_1","size":277,"status":"pass","oracleMs":19,"portMs":956}
+{"id":"2768_1","size":306,"status":"pass","oracleMs":25,"portMs":1679}
+{"id":"2769","size":320,"status":"pass","oracleMs":16,"portMs":928}
+{"id":"1436","size":2599,"status":"pass","oracleMs":23,"portMs":1144}

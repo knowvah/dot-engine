@@ -179,7 +179,7 @@ describe('format registry class acceptance', () => {
 });
 
 // drift-class-exclusions.json: ids the harness exonerates that are deterministic
-// port defects (#224). Each must still read drift-exonerated, so a fixed defect
+// port defects. Each must still read drift-exonerated, so a fixed defect
 // (its row passes or the harness stops exonerating it) fails here until its
 // group is removed.
 describe('drift-class-exclusions.json', () => {
@@ -212,14 +212,6 @@ describe('drift-class-exclusions.json', () => {
         expect(exonerated.has(id), `${engine}/${id} is no longer drift-exonerated`).toBe(true);
       }
     }
-  });
-
-  it('maps the seven #224 fdp ids to the issue', () => {
-    const fdp = driftClassExclusions('fdp');
-    expect([...fdp.keys()].sort()).toEqual(
-      ['2760', '2768', '2768_1', '2768_2', '2769', '2769_1', '2769_2'],
-    );
-    expect(new Set(fdp.values())).toEqual(new Set(['https://github.com/knowvah/dot-engine/issues/224']));
   });
 });
 
