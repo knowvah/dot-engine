@@ -279,8 +279,12 @@ type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
 
 `render` 的选项。`engine` 默认为 `'dot'`。`inlineImages`（新增）默认为 `false`；为 `true` 时，SVG 输出器会通过查询经由 `setImageResolver` 注册的 resolver，把外部图像（`image=`/HTML `<IMG>`）内联为 `data:` URI——resolver 未命中或未注册时，会回退为原样透传 `src`。对非 SVG 格式没有影响。参见[使用图像](/zh-cn/guide/images)。
 
+`yInvert` 默认为 `false`；为 `true` 时，`dot`、`xdot`、`json` 和 `plain` 格式从图的顶部计算 y，与 `dot -y` 相同。`svg`、`cmapx` 和 `imap` 始终如此，不会改变。
+
+`nop` 绘制已有位置的图，与 `neato -n` 相同。只有 `neato` 引擎会读取它。`1` 保留节点位置，`2` 还保留边的位置，`3` 会在节点处重新裁剪这些边。没有位置的节点会导致 `RENDER_ERROR`。引擎 `nop` 和 `nop2` 的作用与 `1` 和 `2` 相同。
+
 ::: warning `yAxis` 不是 `RenderOptions` 的字段
-坐标方向只属于 `getLayout` 的范畴。`render` 生成的原始格式字符串携带的是原生的 y 轴向上坐标；如果您需要 y 轴向下，且没有经过 `getLayout`，请在后处理中翻转。
+`yAxis` 属于 `getLayout`。除非设置 `yInvert`，否则 `render` 在文本格式中写入 y 轴向上的原生坐标。
 :::
 
 ### `DrawOpsOptions`

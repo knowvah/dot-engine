@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ identifica.
 | `type` | `render` para `RENDER_ERROR`; `semantic` para `UNKNOWN_LAYOUT` e `UNSUPPORTED_FEATURE` |
 | Códigos | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Campos | `cause` quando a falha encapsulou outro erro. Sem `location` |
-| Ação do chamador | `RENDER_ERROR`: altere o grafo. `UNKNOWN_LAYOUT`: corrija o atributo `layout=`. `UNSUPPORTED_FEATURE`: evite o recurso (por exemplo, sfdp com `rotation=45`; veja a [tabela](#unsupported-feature-reference)) |
+| Ação do chamador | `RENDER_ERROR`: altere o grafo. `UNKNOWN_LAYOUT`: corrija o atributo `layout=`. `UNSUPPORTED_FEATURE`: evite o recurso (por exemplo, sfdp com `label_scheme=1`; veja a [tabela](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -104,7 +104,7 @@ confiável.
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Rótulo de tipo HTML malformado | Elemento desconhecido, atributo inválido | Nenhuma: o rótulo é renderizado vazio | Nenhum (capturado internamente) |
 | `RENDER_ERROR` | `RenderError` | `render` | Um erro fatal de layout ou de renderização que o Graphviz também reportaria | Entrada malformada para uma etapa de layout | Alterar o grafo | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | O atributo `layout=` do grafo nomeia um mecanismo não registrado | `layout="foo"` | Corrigir o atributo | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | O grafo solicita um recurso do Graphviz que o dot-engine não portou | sfdp com `rotation=45` | Evitar o recurso | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | O grafo solicita um recurso do Graphviz que o dot-engine não portou | sfdp com `label_scheme=1` | Evitar o recurso | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Bug do dot-engine | Asserção falha, throw externo | Relatar um bug | `renderSvg`, `render`, `getDrawOps`, métodos do construtor, `GvcContext.layout` (sem encapsulamento) |
 
 ### `UsageErrorCode`
@@ -131,27 +131,10 @@ valor suportado.
 
 | Mecanismo | Atributo e valor | Dispara quando | Recurso do Graphviz necessário |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` é `major` (o padrão). Sob `mode=ipsep` é aceito silenciosamente e o layout usa o início aleatório, como o Graphviz | Inicialização inteligente (`smart_ini`). Com `mode=KK` ou `mode=sgd`, registra `Warning: start=0 not supported with mode=self - ignored` uma vez por renderização, como o Graphviz faz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (sem distinção entre maiúsculas e minúsculas) | O grafo (para twopi, um componente; para sfdp, o grafo inteiro ou um componente) tem 2+ nós e a própria contagem de sobreposição do Graphviz (`countOverlap`, que testa polígonos de nós) é maior que 0. Nós que apenas se tocam pela caixa delimitadora não a disparam. O circo só chega a ela para um grafo de um único componente (com vários componentes, o Graphviz também ignora `overlap`). O sfdp só chega a ela quando `overlap` não é um modo prism | Remoção de sobreposição por Voronoi (`vAdjust`) |
-| fdp | `overlap=` um entre `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | O modo é alcançado depois das tentativas de iteração de forças `N:`, ou seja, quando essas tentativas não removem toda sobreposição (ou `N` é 0 ou está ausente). O prefixo `N:` é permitido, por exemplo `3:voronoi` | O algoritmo de ajuste `removeOverlapWith` correspondente |
-| fdp | `splines=compound` | Sempre, com ou sem clusters | Roteamento de arestas que evita clusters (`compoundEdges`) |
-| sfdp | `rotation=` qualquer número diferente de zero | Sempre | `rotate()` antes da remoção de sobreposição |
-| sfdp | `label_scheme=1` a `4` | Existe um nó chamado `|edgelabel|...`, `overlap` resolve para o modo `prism`, e o esquema é 3 ou 4, ou o esquema é 1 ou 2 e as tentativas de prism são maiores que 0 (`overlap=prism` com uma contagem, não o `prism0` padrão). Valores acima de 4 contam como 0. Rótulos de aresta comuns nunca o disparam | Tratamento de nós de rótulo de aresta (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (também `0`, `false`) | Qualquer grafo com pelo menos um nó. A mensagem nomeia o esquema resolvido | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (também `2`) | Qualquer grafo com pelo menos um nó. A mensagem nomeia o esquema resolvido | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` ou `3` | Existe um nó chamado `|edgelabel|...` e `overlap` é `prism` ou `false`, não o `prism0` padrão. O Graphviz nativo trava com um grafo assim | Tratamento de nós de rótulo de aresta (`edge_labeling_scheme`) |
 | todos os mecanismos | Uma forma de nó desenhada por um caso especial de `round_corners` que não foi portado | O nó usa essa forma. Mensagem: `special shape N not yet ported` | O ramo de desenho de `round_corners` da forma. É uma proteção interna contra um número de forma sem caso de desenho; nenhuma forma nomeada é conhecida por chegar a ela |
 
-A maioria das mensagens tem a forma `<attribute>=<value>: <what> is not supported yet`.
-As exceções são `rotation` (que nomeia a rotina ausente), as
-linhas do fdp e a linha de forma, que usam as redações acima. Ramifique por
-`err.code === 'UNSUPPORTED_FEATURE'`, não pelo texto.
-
-Valores que selecionam o padrão (por exemplo `quadtree=normal`, `true`, `yes`,
-`1`) e os valores aceitos pelo Graphviz que foram portados (por exemplo
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, a família `scale` e, em neato, twopi, circo e sfdp,
-`overlap=oscale`, `vpsc` e os modos `ortho*` / `portho*`) são renderizados
-normalmente.
+Ramifique por `err.code === 'UNSUPPORTED_FEATURE'`, não pelo texto.
 
 ## Referência por função
 

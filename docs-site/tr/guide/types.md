@@ -345,11 +345,19 @@ görselleri (`image=`/HTML `<IMG>`) `data:` URI olarak satır içine yerleştiri
 SVG olmayan biçimler üzerinde etkisizdir. Bkz.
 [Görsellerle çalışma](/tr/guide/images).
 
+`yInvert` varsayılan olarak `false` değerindedir; `true` olduğunda `dot`,
+`xdot`, `json` ve `plain` biçimleri, `dot -y` gibi, y'yi çizimin üstünden sayar.
+`svg`, `cmapx` ve `imap` bunu her zaman yapar ve değişmez.
+
+`nop`, `neato -n` gibi, konumları zaten olan bir grafı çizer. Yalnızca `neato`
+motoru okur. `1` düğüm konumlarını, `2` kenar konumlarını da korur, `3` ise bu
+kenarları düğümlerde yeniden kırpar. Konumu olmayan bir düğüm `RENDER_ERROR`
+verir. `nop` ve `nop2` motorları `1` ve `2` ile aynı işi yapar.
+
 ::: warning `yAxis` bir `RenderOptions` alanı değildir
-Koordinat yönelimi yalnızca `getLayout` ile ilgilidir. `render` tarafından
-üretilen ham biçim dizeleri yerel, y ekseni yukarı olan koordinatlar taşır;
-y ekseninin aşağı olmasını istiyor ve `getLayout` üzerinden geçmiyorsanız son
-işlemede çevirin.
+`yAxis`, `getLayout` için bir seçenektir. `yInvert` ayarlamadığınız sürece
+`render`, metin biçimlerinde y'nin yukarı doğru arttığı yerel koordinatları
+yazar.
 :::
 
 ### `DrawOpsOptions`

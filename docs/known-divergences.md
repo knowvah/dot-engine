@@ -1910,10 +1910,8 @@ The 2.0 fidelity mission made unported attribute values fail loudly (see the
 [Errors and exceptions](https://github.com/knowvah/dot-engine/blob/main/docs-site/guide/errors.md)).
 It left the following, recorded in `plans/v2-fidelity/decision-journal.md`.
 
-**Loud, unported.** `overlap=voronoi` with overlapping nodes still throws
-`UNSUPPORTED_FEATURE` in neato, twopi, circo and sfdp: the Voronoi adjuster
-itself (`vAdjust`'s algorithm) is not ported. The overlap test that decides
-whether to throw is C's own (`countOverlap` over `poly.c` node polygons).
+**Loud.** Only sfdp's `label_scheme=1` and `3` with `overlap=prism` or `false`, on
+which native crashes ([below](#native-crashes-port-gaps)).
 
 **Known gaps, still silent.** The port renders these without an error and
 differs from native Graphviz. Found by the `v2-silent-gaps` mission
@@ -2024,6 +2022,21 @@ Each item states what native does and what the port does.
   `sscanf` returns EOF, which `parseFactor` (`lib/neatogen/adjust.c:1019`) takes for
   success: native goes on with two uninitialised numbers. The port reads no margin from
   the attribute, so the default margin applies.
+
+### Native crashes and hangs in the 2026-12 ports {#native-crashes-port-gaps}
+
+- **`label_scheme=1` or `3` with `overlap=prism` or `false` (sfdp).** Native
+  crashes on every run: `get_edge_label_matrix` (`lib/sfdpgen/post_process.c`)
+  leaves `x00` null for these schemes, and `StressMajorizationSmoother_smooth`
+  reads it. The port throws `UNSUPPORTED_FEATURE`. Schemes `2` and `4` render, but
+  native itself varies between runs on some graphs, and its Delaunay edges can
+  differ ([A18](#a18-delaunay-edges)).
+- **`splines=compound` with an edge that starts inside another node (fdp).**
+  Native never ends: `Pobspath` (`lib/pathplan/cvt.c`) walks back from a
+  node that has no predecessor and reads `dad[-1]`. The port ends that walk and
+  draws the edge.
+- **`ratio` with edge labels under `neato -n2` or `-n3`.** Native reads label text
+  that it has already freed, and crashes. The port keeps the labels.
 
 ### Part 11 outcomes
 

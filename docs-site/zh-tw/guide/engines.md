@@ -1,5 +1,5 @@
 ---
-sourceHash: 616f97a2fa8ffcabcf858e44e35372f1ed973566855990ca52be0169f39c9cb1
+sourceHash: b7c01296ba6d764de602f0d4f4f26c67d1fc32284040f28d8ef5a5d1719a333a
 ---
 # 版面配置引擎
 
@@ -20,6 +20,7 @@ renderSvg(dot, 'neato');
 | `twopi`      | 放射狀                                        |
 | `osage`      | 叢集式                                    |
 | `patchwork`  | 方形化樹狀圖（squarified treemap）                            |
+| `nop`, `nop2` | 保留圖中已有的位置 (`neato -n`, `-n2`) |
 
 ## 擬真度說明 {#fidelity-note}
 

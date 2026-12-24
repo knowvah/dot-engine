@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -76,7 +76,7 @@ tanımlar.
 | `type` | `RENDER_ERROR` için `render`; `UNKNOWN_LAYOUT` ve `UNSUPPORTED_FEATURE` için `semantic` |
 | Kodlar | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Alanlar | Başarısızlık başka bir hatayı sardığında `cause`. `location` yok |
-| Çağıranın yapacağı | `RENDER_ERROR`: grafı değiştirin. `UNKNOWN_LAYOUT`: `layout=` özniteliğini düzeltin. `UNSUPPORTED_FEATURE`: özellikten kaçının (örneğin `rotation=45` ile sfdp; bkz. [tablo](#unsupported-feature-reference)) |
+| Çağıranın yapacağı | `RENDER_ERROR`: grafı değiştirin. `UNKNOWN_LAYOUT`: `layout=` özniteliğini düzeltin. `UNSUPPORTED_FEATURE`: özellikten kaçının (örneğin `label_scheme=1` ile sfdp; bkz. [tablo](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -105,7 +105,7 @@ güvenilir biçimde kaçınmaz.
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Hatalı biçimlendirilmiş HTML benzeri etiket | Bilinmeyen öğe, hatalı öznitelik | Yok: etiket boş işlenir | Yok (dahili olarak yakalanır) |
 | `RENDER_ERROR` | `RenderError` | `render` | Graphviz'in de bildireceği ölümcül bir yerleşim veya işleme hatası | Bir yerleşim aşaması için hatalı girdi | Grafı değiştirin | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Grafın `layout=` özniteliği kayıtlı hiçbir motoru adlandırmıyor | `layout="foo"` | Özniteliği düzeltin | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graf, dot-engine'in port etmediği bir Graphviz özelliği istiyor | `rotation=45` ile sfdp | Özellikten kaçının | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graf, dot-engine'in port etmediği bir Graphviz özelliği istiyor | `label_scheme=1` ile sfdp | Özellikten kaçının | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | dot-engine hatası | Başarısız doğrulama, yabancı throw | Hata bildirin | `renderSvg`, `render`, `getDrawOps`, oluşturucu yöntemleri, `GvcContext.layout` (sarılmamış) |
 
 ### `UsageErrorCode`
@@ -132,26 +132,10 @@ değerle değiştirin.
 
 | Motor | Öznitelik ve değer | Ne zaman tetiklenir | Gereken Graphviz özelliği |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` değeri `major` (varsayılan). `mode=ipsep` altında sessizce kabul edilir ve yerleşim, Graphviz gibi rastgele başlangıcı kullanır | Akıllı ilklendirme (`smart_ini`). `mode=KK` veya `mode=sgd` altında, Graphviz'in yaptığı gibi her işlemede bir kez `Warning: start=0 not supported with mode=self - ignored` günlüğe yazar |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (büyük/küçük harfe duyarsız) | Graf (twopi için bir bileşen; sfdp için tüm graf veya bir bileşen) 2+ düğüme sahiptir ve Graphviz'in kendi çakışma sayısı (düğüm çokgenlerini sınayan `countOverlap`) 0'ın üzerindedir. Yalnızca sınırlayıcı kutuyla temas eden düğümler bunu tetiklemez. circo buna yalnızca tek bileşenli bir grafta ulaşır (birden çok bileşende Graphviz `overlap` değerini yine yok sayar). sfdp buna yalnızca `overlap` bir prism modu değilse ulaşır | Voronoi çakışma giderme (`vAdjust`) |
-| fdp | `overlap=` şunlardan biri: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Mod, `N:` kuvvet yinelemesi denemelerinden sonra ulaşılır; yani bu denemeler her çakışmayı gidermediğinde (veya `N` 0 ya da yoksa). `N:` öneki serbesttir, örneğin `3:voronoi` | Eşleşen `removeOverlapWith` ayarlama algoritması |
-| fdp | `splines=compound` | Her zaman, kümelerle veya kümesiz | Kümelerden kaçınan kenar yönlendirme (`compoundEdges`) |
-| sfdp | `rotation=` sıfır olmayan herhangi bir sayı | Her zaman | Çakışma gidermeden önce `rotate()` |
-| sfdp | `label_scheme=1` ile `4` arası | `|edgelabel|...` adlı bir düğüm vardır, `overlap` `prism` moduna çözümlenir ve şema ya 3 veya 4'tür ya da şema 1 veya 2'dir ve prism denemeleri 0'ın üzerindedir (bir sayıyla `overlap=prism`, varsayılan `prism0` değil). 4'ün üzerindeki değerler 0 sayılır. Sıradan kenar etiketleri bunu asla tetiklemez | Kenar etiketi düğümü işleme (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (ayrıca `0`, `false`) | En az bir düğümü olan herhangi bir graf. Mesaj, çözümlenen şemayı adlandırır | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (ayrıca `2`) | En az bir düğümü olan herhangi bir graf. Mesaj, çözümlenen şemayı adlandırır | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` veya `3` | `|edgelabel|...` adlı bir düğüm vardır ve `overlap`, varsayılan `prism0` değil, `prism` veya `false` değerindedir. Yerel Graphviz böyle bir grafta çöker | Kenar etiketi düğümü işleme (`edge_labeling_scheme`) |
 | tüm motorlar | Port edilmemiş özel bir `round_corners` durumuyla çizilen bir düğüm şekli | Düğüm bu şekli kullanır. Mesaj: `special shape N not yet ported` | Şeklin `round_corners` çizim dalı. Bu, çizim durumu olmayan bir şekil numarasına karşı dahili bir korumadır; adlandırılmış hiçbir şeklin buna ulaştığı bilinmiyor |
 
-Çoğu mesaj `<attribute>=<value>: <what> is not supported yet` biçimindedir.
-İstisnalar `rotation` (eksik rutini adlandırır), fdp satırları
-ve yukarıdaki ifadeleri kullanan şekil satırıdır. Metne değil
-`err.code === 'UNSUPPORTED_FEATURE'` koşuluna göre dallanın.
-
-Varsayılanı seçen değerler (örneğin `quadtree=normal`, `true`, `yes`, `1`) ve
-Graphviz'in kabul ettiği, port edilmiş değerler (örneğin `start=regular`,
-`start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`, `overlap=prism`, `scale`
-ailesi ve neato, twopi, circo ile sfdp'de `overlap=oscale`, `vpsc` ve `ortho*` /
-`portho*` modları) normal biçimde işlenir.
+Metne değil `err.code === 'UNSUPPORTED_FEATURE'` koşuluna göre dallanın.
 
 ## İşlev başına referans
 

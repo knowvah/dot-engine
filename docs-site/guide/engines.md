@@ -17,6 +17,7 @@ renderSvg(dot, 'neato');
 | `twopi`      | Radial                                        |
 | `osage`      | Clustered                                     |
 | `patchwork`  | Squarified treemap                            |
+| `nop`, `nop2` | Keeps the positions the graph already has (`neato -n`, `-n2`) |
 
 ## Fidelity note
 

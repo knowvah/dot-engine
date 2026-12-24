@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -73,7 +73,7 @@ HTML 유사 레이블 파서는 알 수 없는 요소, 잘못된 형식의 속�
 | `type` | `RENDER_ERROR`는 `render`, `UNKNOWN_LAYOUT`과 `UNSUPPORTED_FEATURE`는 `semantic` |
 | 코드 | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | 필드 | 실패가 다른 오류를 감싼 경우 `cause`. `location`은 없음 |
-| 호출자 조치 | `RENDER_ERROR`: 그래프를 변경합니다. `UNKNOWN_LAYOUT`: `layout=` 속성을 수정합니다. `UNSUPPORTED_FEATURE`: 해당 기능을 피합니다(예: `rotation=45`인 sfdp, [표](#unsupported-feature-reference) 참조) |
+| 호출자 조치 | `RENDER_ERROR`: 그래프를 변경합니다. `UNKNOWN_LAYOUT`: `layout=` 속성을 수정합니다. `UNSUPPORTED_FEATURE`: 해당 기능을 피합니다(예: `label_scheme=1`인 sfdp, [표](#unsupported-feature-reference) 참조) |
 
 ### `InternalError`
 
@@ -101,7 +101,7 @@ DOT 작성자가 무엇을 바꾸어도 `InternalError`를 확실하게 피할 �
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | 잘못된 형식의 HTML 유사 레이블 | 알 수 없는 요소, 잘못된 속성 | 없음: 레이블이 빈 상태로 렌더링됨 | 없음(내부에서 처리됨) |
 | `RENDER_ERROR` | `RenderError` | `render` | Graphviz도 보고했을 치명적인 레이아웃 또는 렌더링 오류 | 레이아웃 단계에 잘못된 입력 | 그래프를 변경 | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | 그래프의 `layout=` 속성이 등록된 엔진을 지정하지 않음 | `layout="foo"` | 속성을 수정 | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | 그래프가 dot-engine이 포팅하지 않은 Graphviz 기능을 요청함 | `rotation=45`인 sfdp | 해당 기능을 피함 | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | 그래프가 dot-engine이 포팅하지 않은 Graphviz 기능을 요청함 | `label_scheme=1`인 sfdp | 해당 기능을 피함 | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | dot-engine 버그 | 단언 실패, 외부 throw | 버그 보고 | `renderSvg`, `render`, `getDrawOps`, 빌더 메서드, `GvcContext.layout`(감싸지 않음) |
 
 ### `UsageErrorCode`
@@ -127,25 +127,10 @@ DOT 작성자가 무엇을 바꾸어도 `InternalError`를 확실하게 피할 �
 
 | 엔진 | 속성과 값 | 발생 조건 | 필요한 Graphviz 기능 |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode`가 `major`(기본값)인 경우. `mode=ipsep`에서는 조용히 수용되며 Graphviz와 같이 레이아웃이 무작위 시작을 사용한다 | 스마트 초기화(`smart_ini`). `mode=KK` 또는 `mode=sgd`에서는 Graphviz와 마찬가지로 렌더링당 한 번 `Warning: start=0 not supported with mode=self - ignored`를 기록합니다 |
-| neato, twopi, circo, sfdp | `overlap=voronoi`(대소문자 구분 없음) | 그래프(twopi는 컴포넌트, sfdp는 전체 그래프 또는 컴포넌트)에 노드가 2개 이상이고 Graphviz 자체의 겹침 개수(`countOverlap`, 노드 다각형을 검사함)가 0보다 큰 경우. 바운딩 박스로만 닿는 노드는 해당하지 않습니다. circo는 단일 컴포넌트 그래프에서만 도달합니다(컴포넌트가 여러 개이면 Graphviz도 `overlap`을 무시합니다). sfdp는 `overlap`이 prism 모드가 아닐 때만 도달합니다 | 보로노이 겹침 제거(`vAdjust`) |
-| fdp | `overlap=` 다음 중 하나: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | `N:` 힘 반복 시도 뒤에 해당 모드에 도달하는 경우, 즉 그 시도로 겹침이 모두 제거되지 않은 경우(또는 `N`이 0이거나 없는 경우). `N:` 접두사는 허용됩니다(예: `3:voronoi`) | 대응하는 `removeOverlapWith` 조정 알고리즘 |
-| fdp | `splines=compound` | 클러스터 유무와 상관없이 항상 | 클러스터 회피 에지 라우팅(`compoundEdges`) |
-| sfdp | `rotation=` 0이 아닌 모든 숫자 | 항상 | 겹침 제거 전의 `rotate()` |
-| sfdp | `label_scheme=1`에서 `4` | `|edgelabel|...`이라는 이름의 노드가 있고, `overlap`이 `prism` 모드로 결정되며, 스킴이 3 또는 4이거나 스킴이 1 또는 2이면서 prism 시도 횟수가 0보다 큰 경우(기본값 `prism0`이 아니라 횟수가 지정된 `overlap=prism`). 4를 넘는 값은 0으로 간주합니다. 일반 에지 레이블은 이 조건을 유발하지 않습니다 | 에지 레이블 노드 처리(`edge_labeling_scheme`) |
-| sfdp | `quadtree=none`(`0`, `false`도 해당) | 노드가 하나 이상인 모든 그래프. 메시지에는 결정된 스킴 이름이 표시됩니다 | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast`(`2`도 해당) | 노드가 하나 이상인 모든 그래프. 메시지에는 결정된 스킴 이름이 표시됩니다 | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` 또는 `3` | `|edgelabel|...`이라는 이름의 노드가 있고 `overlap`이 기본값 `prism0`이 아니라 `prism` 또는 `false`인 경우. 네이티브 Graphviz는 이런 그래프에서 비정상 종료됩니다 | 에지 레이블 노드 처리(`edge_labeling_scheme`) |
 | 모든 엔진 | 포팅되지 않은 특별한 `round_corners` 경우로 그려지는 노드 모양 | 노드가 해당 모양을 사용하는 경우. 메시지: `special shape N not yet ported` | 해당 모양의 `round_corners` 그리기 분기. 그리기 경우가 없는 모양 번호에 대한 내부 방어 장치이며, 이에 도달하는 이름 있는 모양은 알려져 있지 않습니다 |
 
-대부분의 메시지는 `<attribute>=<value>: <what> is not supported yet` 형태입니다.
-예외는 `rotation`(누락된 루틴 이름을 표시함), fdp 행, 모양 행이며,
-위 표에 적힌 문구를 사용합니다. 텍스트가 아니라 `err.code === 'UNSUPPORTED_FEATURE'`로
-분기하세요.
-
-기본값을 선택하는 값(예: `quadtree=normal`, `true`, `yes`, `1`)과, Graphviz가
-받아들이며 포팅된 값(예: `start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`,
-`mode=sgd`, `overlap=prism`, `scale` 계열, 그리고 neato, twopi, circo, sfdp에서의
-`overlap=oscale`, `vpsc`, `ortho*` / `portho*` 모드)은 정상적으로 렌더링됩니다.
+텍스트가 아니라 `err.code === 'UNSUPPORTED_FEATURE'`로 분기하세요.
 
 ## 함수별 참고 자료
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -75,7 +75,7 @@ den.
 | `type` | `render` for `RENDER_ERROR`; `semantic` for `UNKNOWN_LAYOUT` og `UNSUPPORTED_FEATURE` |
 | Koder | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Felter | `cause` når feilen pakket inn en annen feil. Ingen `location` |
-| Kallerens handling | `RENDER_ERROR`: endre grafen. `UNKNOWN_LAYOUT`: rett attributtet `layout=`. `UNSUPPORTED_FEATURE`: unngå funksjonen (for eksempel sfdp med `rotation=45`; se [tabellen](#unsupported-feature-reference)) |
+| Kallerens handling | `RENDER_ERROR`: endre grafen. `UNKNOWN_LAYOUT`: rett attributtet `layout=`. `UNSUPPORTED_FEATURE`: unngå funksjonen (for eksempel sfdp med `label_scheme=1`; se [tabellen](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -104,7 +104,7 @@ Ingenting DOT-forfatteren kan endre vil på en pålitelig måte unngå en
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Misdannet HTML-lignende etikett | Ukjent element, dårlig attributt | Ingen: etiketten rendres tom | Ingen (fanges internt) |
 | `RENDER_ERROR` | `RenderError` | `render` | En fatal layout- eller renderingsfeil som Graphviz også ville rapportert | Misdannet inndata til et layoutstadium | Endre grafen | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Grafens attributt `layout=` navngir ingen registrert motor | `layout="foo"` | Rett attributtet | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Grafen ber om en Graphviz-funksjon dot-engine ikke har portert | sfdp med `rotation=45` | Unngå funksjonen | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Grafen ber om en Graphviz-funksjon dot-engine ikke har portert | sfdp med `label_scheme=1` | Unngå funksjonen | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Feil i dot-engine | Mislykket assertion, fremmed kast | Rapporter en feil | `renderSvg`, `render`, `getDrawOps`, byggermetoder, `GvcContext.layout` (uinnpakket) |
 
 ### `UsageErrorCode`
@@ -130,26 +130,10 @@ For å unngå feilen fjerner du attributtet eller endrer det til en støttet ver
 
 | Motor | Attributt og verdi | Utløses når | Nødvendig Graphviz-funksjon |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` er `major` (standard). Under `mode=ipsep` aksepteres det stille, og layouten bruker den tilfeldige starten, som Graphviz | Smart initialisering (`smart_ini`). Under `mode=KK` eller `mode=sgd` logger den `Warning: start=0 not supported with mode=self - ignored` én gang per rendering, som Graphviz gjør |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (ikke skille mellom store og små bokstaver) | Grafen (for twopi en komponent; for sfdp hele grafen eller en komponent) har 2+ noder, og Graphvizs egen overlappstelling (`countOverlap`, som tester nodepolygoner) er over 0. Noder som bare berører hverandre med avgrensningsboksen utløser det ikke. circo når det bare for en graf med én komponent (ved flere komponenter ignorerer Graphviz også `overlap`). sfdp når det bare når `overlap` ikke er en prismemodus | Voronoi-fjerning av overlapp (`vAdjust`) |
-| fdp | `overlap=` en av `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Modusen nås etter `N:`-kraftiterasjonsforsøkene, altså når disse forsøkene ikke fjerner all overlapp (eller `N` er 0 eller mangler). Prefikset `N:` er tillatt, for eksempel `3:voronoi` | Den tilsvarende justeringsalgoritmen i `removeOverlapWith` |
-| fdp | `splines=compound` | Alltid, med eller uten klynger | Klyngeunngående kantruting (`compoundEdges`) |
-| sfdp | `rotation=` ethvert tall som ikke er null | Alltid | `rotate()` før fjerning av overlapp |
-| sfdp | `label_scheme=1` til `4` | En node med navn `|edgelabel|...` finnes, `overlap` løses til modusen `prism`, og enten er skjemaet 3 eller 4, eller skjemaet er 1 eller 2 og prismeforsøkene er over 0 (`overlap=prism` med et tall, ikke standarden `prism0`). Verdier over 4 regnes som 0. Vanlige kantetiketter utløser det aldri | Håndtering av kantetikettnoder (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (også `0`, `false`) | Enhver graf med minst én node. Meldingen navngir det løste skjemaet | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (også `2`) | Enhver graf med minst én node. Meldingen navngir det løste skjemaet | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` eller `3` | En node med navn `|edgelabel|...` finnes, og `overlap` er `prism` eller `false`, ikke standarden `prism0`. Native Graphviz krasjer på en slik graf | Håndtering av kantetikettnoder (`edge_labeling_scheme`) |
 | alle motorer | En nodeform tegnet av et spesialtilfelle i `round_corners` som ikke er portert | Noden bruker den formen. Melding: `special shape N not yet ported` | Tegnegrenen `round_corners` for formen. Dette er en intern vaktsjekk mot et formnummer uten tegnetilfelle; ingen navngitt form er kjent for å nå den |
 
-De fleste meldinger har formen `<attribute>=<value>: <what> is not supported yet`.
-Unntakene er `rotation` (som navngir den manglende rutinen),
-fdp-radene og formraden, som bruker formuleringene ovenfor. Forgren på
-`err.code === 'UNSUPPORTED_FEATURE'`, ikke på teksten.
-
-Verdier som velger standarden (for eksempel `quadtree=normal`, `true`, `yes`,
-`1`) og de Graphviz-aksepterte verdiene som er portert (for eksempel
-`start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`, `mode=KK`, `mode=sgd`,
-`overlap=prism`, `scale`-familien og, på neato, twopi, circo og sfdp,
-`overlap=oscale`, `vpsc` og modusene `ortho*` / `portho*`) rendres normalt.
+Forgren på `err.code === 'UNSUPPORTED_FEATURE'`, ikke på teksten.
 
 ## Referanse per funksjon
 

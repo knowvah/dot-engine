@@ -41,13 +41,13 @@ structural equality for the iterative ones (`neato`, `fdp`, `sfdp`). See
 @startuml
 left to right direction
 component "graphviz upstream\n(gitlab, C — canonical spec)" as up
-component "~/git/graphviz\noracle/16.1.0\n(native, headless)" as o16
-component "~/git/graphviz-15\noracle/15-gvts" as o15
+component "graphviz-carried-1613\n16.1.3 + carried patches\n(native, headless)" as o16
+component "graphviz-16.1.3\noracle/16.1.3 (unpatched)" as o15
 component "knowvah/dot-engine\n(this repo)" as de
 component "plantuml-ts" as pts
 component "@knowvah/theme\n@knowvah/vitepress-plugin-dot" as theme
-up --> o16 : tag 16.1.0 + dump patch
-up --> o15 : 15.x + dump patch
+up --> o16 : tag 16.1.3 + oracle-patches
+up --> o15 : tag 16.1.3
 o16 ..> de : oracle for goldens,\ncorpus survey
 o15 ..> de : bisection reference
 up ..> de : ported module-by-module
@@ -57,12 +57,13 @@ theme ..> de : dev-only (docs site)
 @enduml
 ```
 
-- **graphviz 16.1.0** is the oracle (ADR-0001). It is a native build with
-  `GVBINDIR=/tmp/ghl` holding only the core and `dot_layout` plugins, so text
+- **graphviz 16.1.3 plus the patches in `test/corpus/oracle-patches/`** is the
+  oracle (ADR-0006, ADR-0003, ADR-0008). It is a native build with a `GVBINDIR`
+  holding only the core and `dot_layout` plugins, so text
   is sized by `estimate_textspan_size` and does not depend on installed fonts.
   Non-dot engines need a plugin dir that also holds `neato_layout`. Homebrew
   `dot` is a cross-check only, never the oracle.
-- **graphviz 15.x** stays built for bisecting any 16.1 behaviour delta.
+- **Unpatched graphviz 16.1.3** stays built for bisecting a suspected patch effect.
 - **plantuml-ts** consumes the published package. Its issue tracker feeds
   golden repro tests here (`test/golden`, the "plantuml-tracker" missions).
   Its own version bumps and tracker updates are made in that repo, never from
@@ -94,9 +95,9 @@ theme ..> de : dev-only (docs site)
 - **`/render`**: `render(g, format, opts)`, `renderAsync`, `getDrawOps`.
 - **Error contract (2.0)**: `DotEngineError` → `InternalError`,
   `RenderError`, `ParseError`; argument misuse throws `UsageTypeError`,
-  `UsageRangeError`, `UsageStateError`. Unported engine features (for example
-  `overlap=voronoi`, sfdp `quadtree`, `splines=compound` on fdp) **fail
-  loudly** instead of silently degrading.
+  `UsageRangeError`, `UsageStateError`. An unported feature **fails
+  loudly** instead of silently degrading; the few left are listed in
+  [errors.md](../../docs-site/guide/errors.md#unsupported-feature-reference).
 
 ## Key data flows
 
@@ -116,7 +117,7 @@ theme ..> de : dev-only (docs site)
 
 ## Verification architecture
 
-- **Golden tests** (`test/golden`): references captured from the 16.1.0
+- **Golden tests** (`test/golden`): references captured from the
   oracle. The `known-failing.json` ratchet can only shrink and is empty now.
 - **Corpus survey** (`npm run survey`, `test/corpus`): every graph in
   graphviz `tests/` across 34 tracks (engine × svg/xdot/json/plain/map/dot).

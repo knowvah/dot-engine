@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -61,7 +61,7 @@ HTML 風ラベルのパーサーは、未知の要素、不正な属性、誤っ
 | `type` | `RENDER_ERROR` では `render`、`UNKNOWN_LAYOUT` と `UNSUPPORTED_FEATURE` では `semantic` |
 | コード | `RENDER_ERROR`、`UNKNOWN_LAYOUT`、`UNSUPPORTED_FEATURE` |
 | フィールド | 別のエラーをラップした失敗の場合は `cause`。`location` はなし |
-| 呼び出し側の対処 | `RENDER_ERROR`: グラフを変更する。`UNKNOWN_LAYOUT`: `layout=` 属性を修正する。`UNSUPPORTED_FEATURE`: その機能を避ける（たとえば、`rotation=45` を指定した sfdp。[表](#unsupported-feature-reference)を参照） |
+| 呼び出し側の対処 | `RENDER_ERROR`: グラフを変更する。`UNKNOWN_LAYOUT`: `layout=` 属性を修正する。`UNSUPPORTED_FEATURE`: その機能を避ける（たとえば、`label_scheme=1` を指定した sfdp。[表](#unsupported-feature-reference)を参照） |
 
 ### `InternalError`
 
@@ -89,7 +89,7 @@ DOT の作者が何を変更しても、`InternalError` を確実に避けるこ
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | 不正な HTML 風ラベル | 未知の要素、不正な属性 | なし: ラベルは空でレンダリングされる | なし（内部で捕捉される） |
 | `RENDER_ERROR` | `RenderError` | `render` | Graphviz も報告する、レイアウトまたはレンダリングの致命的エラー | レイアウト段階にとって不正な入力 | グラフを変更する | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | グラフの `layout=` 属性が、登録されたどのエンジンも指していない | `layout="foo"` | 属性を修正する | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | グラフが、dot-engine で移植されていない Graphviz 機能を要求している | `rotation=45` を指定した sfdp | その機能を避ける | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | グラフが、dot-engine で移植されていない Graphviz 機能を要求している | `label_scheme=1` を指定した sfdp | その機能を避ける | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | dot-engine のバグ | アサーションの失敗、外部からの throw | バグを報告する | `renderSvg`、`render`、`getDrawOps`、ビルダーのメソッド、`GvcContext.layout`（ラップなし） |
 
 ### `UsageErrorCode`
@@ -109,19 +109,10 @@ DOT の作者が何を変更しても、`InternalError` を確実に避けるこ
 
 | エンジン | 属性と値 | 発動条件 | 必要な Graphviz の機能 |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` が `major`（デフォルト）の場合。`mode=ipsep` では黙って受け入れられ、Graphviz と同様にレイアウトはランダムな開始位置を使う | スマート初期化（`smart_ini`）。`mode=KK` または `mode=sgd` では、Graphviz と同様に、レンダリングごとに1回 `Warning: start=0 not supported with mode=self - ignored` をログに出す |
-| neato、twopi、circo、sfdp | `overlap=voronoi`（大文字小文字を区別しない） | グラフ（twopi ではコンポーネント、sfdp ではグラフ全体またはコンポーネント）に2つ以上のノードがあり、Graphviz 自身の重なり数（`countOverlap`。ノードの多角形をテストする）が0より大きい場合。バウンディングボックスだけが接しているノードでは発動しない。circo がここに到達するのは、単一コンポーネントのグラフだけ（複数のコンポーネントでは、Graphviz も `overlap` を無視する）。sfdp がここに到達するのは、`overlap` が prism モードでない場合だけ | Voronoi による重なりの除去（`vAdjust`） |
-| fdp | `overlap=` の `voronoi`、`oscale`、`vpsc`、`ipsep`、`ortho`、`ortho_yx`、`orthoxy`、`orthoyx`、`portho`、`portho_yx`、`porthoxy`、`porthoyx` のいずれか | `N:` の力学的反復の試行のあとで、そのモードに到達する場合。つまり、それらの試行がすべての重なりを取り除けない場合（または `N` が 0 か省略されている場合）。`N:` プレフィックスは許可される（例: `3:voronoi`） | 対応する `removeOverlapWith` の調整アルゴリズム |
-| fdp | `splines=compound` | クラスターの有無にかかわらず常に | クラスターを避けるエッジルーティング（`compoundEdges`） |
-| sfdp | `rotation=` の0以外の任意の数 | 常に | 重なり除去の前の `rotate()` |
-| sfdp | `label_scheme=1` から `4` | `|edgelabel|...` という名前のノードが存在し、`overlap` が `prism` モードに解決され、かつ、スキームが3または4であるか、スキームが1または2で prism の試行が0より大きい場合（`overlap=prism` に回数を付けたもの。デフォルトの `prism0` ではない）。4より大きい値は0として扱われる。通常のエッジラベルでは発動しない | エッジラベルノードの処理（`edge_labeling_scheme`） |
-| sfdp | `quadtree=none`（`0`、`false` も） | ノードが1つ以上あるすべてのグラフ。メッセージには解決されたスキームが示される | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast`（`2` も） | ノードが1つ以上あるすべてのグラフ。メッセージには解決されたスキームが示される | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` または `3` | `|edgelabel|...` という名前のノードが存在し、`overlap` がデフォルトの `prism0` ではなく、`prism` または `false` である場合。ネイティブの Graphviz はこのようなグラフでクラッシュする | エッジラベルノードの処理（`edge_labeling_scheme`） |
 | すべてのエンジン | 移植されていない特別な `round_corners` のケースで描かれるノード形状 | ノードがその形状を使う場合。メッセージ: `special shape N not yet ported` | その形状の `round_corners` 描画の分岐。これは、描画ケースのない形状番号に対する内部ガードであり、これに到達する名前付きの形状は知られていない |
 
-ほとんどのメッセージは `<attribute>=<value>: <what> is not supported yet` という形です。例外は `rotation`（欠けているルーチンの名前を示す）、fdp の行、形状の行で、これらは上記の文言を使います。テキストではなく、`err.code === 'UNSUPPORTED_FEATURE'` で分岐してください。
-
-デフォルトを選ぶ値（たとえば `quadtree=normal`、`true`、`yes`、`1`）や、Graphviz が受け付ける値のうち移植済みのもの（たとえば `start=regular`、`start=random`、`mode=hier`、`model=mds`、`model=subset`、`model=circuit`、`mode=KK`、`mode=sgd`、`overlap=prism`、`scale` ファミリー、および neato、twopi、circo、sfdp での `overlap=oscale`、`vpsc`、`ortho*` / `portho*` モード）は、通常どおりレンダリングされます。
+テキストではなく、`err.code === 'UNSUPPORTED_FEATURE'` で分岐してください。
 
 ## 関数ごとのリファレンス
 

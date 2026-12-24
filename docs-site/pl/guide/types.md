@@ -344,11 +344,18 @@ resolvera zarejestrowanego przez `setImageResolver` — chybienie resolvera lub
 brak rejestracji wraca do surowego przepuszczenia `src`. Nie ma efektu dla
 formatów innych niż SVG. Zobacz [Praca z obrazami](/pl/guide/images).
 
+`yInvert` ma domyślnie wartość `false`; przy `true` formaty `dot`, `xdot`,
+`json` i `plain` liczą y od góry rysunku, tak jak `dot -y`. `svg`, `cmapx` i
+`imap` robią to zawsze i się nie zmieniają.
+
+`nop` rysuje graf, który ma już pozycje, tak jak `neato -n`. Czyta ją tylko
+silnik `neato`. `1` zachowuje pozycje węzłów, `2` także krawędzi, a `3` ponownie
+przycina te krawędzie przy węzłach. Węzeł bez pozycji powoduje `RENDER_ERROR`.
+Silniki `nop` i `nop2` robią to samo co `1` i `2`.
+
 ::: warning `yAxis` nie jest polem `RenderOptions`
-Orientacja współrzędnych dotyczy wyłącznie `getLayout`. Surowe łańcuchy
-formatów tworzone przez `render` niosą natywne współrzędne z osią y w górę;
-jeśli potrzebujesz osi y w dół, a nie korzystasz z `getLayout`, odwróć je w
-postprocessingu.
+`yAxis` należy do `getLayout`. `render` zapisuje w formatach tekstowych natywne
+współrzędne z osią y w górę, chyba że ustawisz `yInvert`.
 :::
 
 ### `DrawOpsOptions`

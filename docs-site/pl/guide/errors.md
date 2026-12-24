@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cc0c2bbb66a5bdd3ae1db431597c24ca183b836aa958cc919ff88de343a1a9c
+sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -76,7 +76,7 @@ jednak do Ciebie dotarł, identyfikuje go
 | `type` | `render` dla `RENDER_ERROR`; `semantic` dla `UNKNOWN_LAYOUT` i `UNSUPPORTED_FEATURE` |
 | Kody | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Pola | `cause`, gdy porażka opakowała inny błąd. Brak `location` |
-| Działanie wywołującego | `RENDER_ERROR`: zmień graf. `UNKNOWN_LAYOUT`: popraw atrybut `layout=`. `UNSUPPORTED_FEATURE`: unikaj funkcji (na przykład sfdp z `rotation=45`; zobacz [tabelę](#unsupported-feature-reference)) |
+| Działanie wywołującego | `RENDER_ERROR`: zmień graf. `UNKNOWN_LAYOUT`: popraw atrybut `layout=`. `UNSUPPORTED_FEATURE`: unikaj funkcji (na przykład sfdp z `label_scheme=1`; zobacz [tabelę](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -104,7 +104,7 @@ Nic, co może zmienić autor DOT, nie pozwoli niezawodnie uniknąć `InternalErr
 | `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Źle sformułowana etykieta w stylu HTML | Nieznany element, zły atrybut | Brak: etykieta renderuje się jako pusta | Brak (przechwytywany wewnętrznie) |
 | `RENDER_ERROR` | `RenderError` | `render` | Krytyczny błąd układu lub renderowania, który zgłosiłby też Graphviz | Źle sformułowane wejście dla etapu układu | Zmień graf | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Atrybut `layout=` grafu wskazuje silnik, który nie jest zarejestrowany | `layout="foo"` | Popraw atrybut | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
-| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graf żąda funkcji Graphviza, której dot-engine nie przeniósł | sfdp z `rotation=45` | Unikaj funkcji | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
+| `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graf żąda funkcji Graphviza, której dot-engine nie przeniósł | sfdp z `label_scheme=1` | Unikaj funkcji | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `INTERNAL_ERROR` | `InternalError` | `render` | Błąd w dot-engine | Nieudana asercja, obcy throw | Zgłoś błąd | `renderSvg`, `render`, `getDrawOps`, metody konstruktora, `GvcContext.layout` (nieopakowany) |
 
 ### `UsageErrorCode`
@@ -131,27 +131,10 @@ na obsługiwaną wartość.
 
 | Silnik | Atrybut i wartość | Uruchamia się, gdy | Potrzebna funkcja Graphviza |
 |--------|--------------------|------------|-------------------------|
-| neato | `start=self` | `mode` to `major` (domyślnie). Przy `mode=ipsep` jest przyjmowany po cichu, a layout używa losowego startu, tak jak Graphviz | Inteligentna inicjalizacja (`smart_ini`). Przy `mode=KK` lub `mode=sgd` loguje `Warning: start=0 not supported with mode=self - ignored` raz na renderowanie, jak Graphviz |
-| neato, twopi, circo, sfdp | `overlap=voronoi` (bez rozróżniania wielkości liter) | Graf (dla twopi składowa; dla sfdp cały graf lub składowa) ma 2+ węzłów, a własna liczba nakładań Graphviza (`countOverlap`, która testuje wielokąty węzłów) jest większa od 0. Węzły, które stykają się tylko prostokątami ograniczającymi, tego nie wywołują. circo dochodzi do tego tylko dla grafu jednoskładnikowego (przy wielu składowych Graphviz też ignoruje `overlap`). sfdp dochodzi do tego tylko wtedy, gdy `overlap` nie jest trybem prism | Usuwanie nakładań metodą Voronoia (`vAdjust`) |
-| fdp | `overlap=` jedno z: `voronoi`, `oscale`, `vpsc`, `ipsep`, `ortho`, `ortho_yx`, `orthoxy`, `orthoyx`, `portho`, `portho_yx`, `porthoxy`, `porthoyx` | Tryb jest osiągany po próbach iteracji sił `N:`, czyli gdy te próby nie usuwają wszystkich nakładań (lub `N` wynosi 0 albo jest nieobecne). Prefiks `N:` jest dozwolony, na przykład `3:voronoi` | Odpowiadający algorytm korekty `removeOverlapWith` |
-| fdp | `splines=compound` | Zawsze, z klastrami lub bez | Prowadzenie krawędzi omijające klastry (`compoundEdges`) |
-| sfdp | `rotation=` dowolna liczba różna od zera | Zawsze | `rotate()` przed usuwaniem nakładań |
-| sfdp | `label_scheme=1` do `4` | Istnieje węzeł o nazwie `|edgelabel|...`, `overlap` rozstrzyga się do trybu `prism`, a schemat ma wartość 3 lub 4 albo schemat ma wartość 1 lub 2, a próby prism są większe od 0 (`overlap=prism` z liczbą, nie domyślne `prism0`). Wartości powyżej 4 liczą się jako 0. Zwykłe etykiety krawędzi nigdy tego nie wywołują | Obsługa węzłów etykiet krawędzi (`edge_labeling_scheme`) |
-| sfdp | `quadtree=none` (także `0`, `false`) | Dowolny graf z co najmniej jednym węzłem. Komunikat wymienia rozstrzygnięty schemat | `spring_electrical_embedding_slow` |
-| sfdp | `quadtree=fast` (także `2`) | Dowolny graf z co najmniej jednym węzłem. Komunikat wymienia rozstrzygnięty schemat | `spring_electrical_embedding_fast` |
+| sfdp | `label_scheme=1` lub `3` | Istnieje węzeł o nazwie `|edgelabel|...`, a `overlap` to `prism` lub `false`, nie domyślne `prism0`. Natywny Graphviz ulega awarii na takim grafie | Obsługa węzłów etykiet krawędzi (`edge_labeling_scheme`) |
 | wszystkie silniki | Kształt węzła rysowany przez specjalny przypadek `round_corners`, który nie został przeniesiony | Węzeł używa tego kształtu. Komunikat: `special shape N not yet ported` | Gałąź rysowania `round_corners` dla tego kształtu. To wewnętrzna osłona przed numerem kształtu bez przypadku rysowania; nie jest znany żaden nazwany kształt, który by do niej docierał |
 
-Większość komunikatów ma postać `<attribute>=<value>: <what> is not supported yet`.
-Wyjątki to `rotation` (które nazywa brakującą procedurę),
-wiersze fdp oraz wiersz o kształcie, które używają sformułowań podanych wyżej.
 Rozgałęziaj po `err.code === 'UNSUPPORTED_FEATURE'`, a nie po tekście.
-
-Wartości wybierające domyślne zachowanie (na przykład `quadtree=normal`,
-`true`, `yes`, `1`) oraz akceptowane przez Graphviz wartości, które zostały
-przeniesione (na przykład `start=regular`, `start=random`, `mode=hier`, `model=mds`, `model=subset`, `model=circuit`,
-`mode=KK`, `mode=sgd`, `overlap=prism`, rodzina `scale` oraz, w neato, twopi,
-circo i sfdp, `overlap=oscale`, `vpsc` i tryby `ortho*` / `portho*`)
-renderują się normalnie.
 
 ## Referencja dla poszczególnych funkcji
 
