@@ -331,21 +331,22 @@ individually attributed against graphviz 16.1.3, except the sfdp newcomers
 (`test/corpus/attribute-divergence.ts`) feeds the native oracle's
 pre-routing `ND_pos` into the port and re-compares, and every other
 diverged id is `drift-exonerated` (the port's routing and emission
-reproduce the oracle exactly once the solver drift is removed) except
-fdp `1436`
-([#211](https://github.com/knowvah/dot-engine/issues/211): seven of its
-subgraphs share one name, so the harness cannot place their boxes). fdp `2717` was a
-third exception until [#303](https://github.com/knowvah/dot-engine/issues/303)
+reproduce the oracle exactly once the solver drift is removed). fdp `1436`
+was an exception until
+[#211](https://github.com/knowvah/dot-engine/issues/211), and fdp `2717`
+until [#303](https://github.com/knowvah/dot-engine/issues/303)
 ported 16.1.2's `mapc` (see [16.1.2 ports](#pending-16-1-2-ports)): the port
 now gives native's majority layout. At graphviz 16.1.2 native's own output for
 `2717` varied between two layouts (the majority in 13 to 18 of 20 draws, by
 format); 16.1.3 gives only the majority layout, and `2717` passes on every
-walk. The seven fdp rows `2760`, `2768`, `2768_1`,
-`2768_2`, `2769`, `2769_1` and `2769_2` read
-`drift-exonerated` but are the deterministic defect
-[#224](https://github.com/knowvah/dot-engine/issues/224); they are not accepted
-under A1. `test/corpus/drift-class-exclusions.json` keeps them out of the
-computed class, so the fdp xdot and json reports list them as diverged. One is a separately accepted per-id residual: sfdp `241_0`'s
+walk. fdp `1436`, `2760`, `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` and
+`2769_2` were one deterministic defect
+([#224](https://github.com/knowvah/dot-engine/issues/224)) and pass on every walk
+since it was fixed: two clusters, or a cluster and a node, of one name share a
+derived node in native `deriveGraph`, and the port built two. If an edge leaves
+the first of two sibling clusters of one name, native segfaults
+(`agedge` on a node of another graph); the port draws the graph and ignores that
+edge while it places the cluster's nodes. One is a separately accepted per-id residual: sfdp `241_0`'s
 host-libm `pow` drift (re-diagnosed by T28; its injection row reads
 `drift-exonerated` since `12dddc48`). sfdp `2556`'s NaN layout was a second
 one; it equals native since
@@ -1711,7 +1712,6 @@ with `2760` (previous section).
 |---|---|---|---|---|
 | `2753`, `2754` | `sfdp` | the triangle is drawn in another orientation | [A1](#a1-floating-point-determinism-force-directed-engines): `pow(dist, 2)` in `spring_electrical_embedding` rounds a near-tie differently in macOS libm and the port's `pow`; `pcp_rotate` turns the drift into a rotation | [#257](https://github.com/knowvah/dot-engine/issues/257) |
 | `2750` | `sfdp` | positions drift by at most 0.037 pt | A1, the same `pow` near-tie | [#257](https://github.com/knowvah/dot-engine/issues/257) |
-| `2760` | `fdp` | node `l` stays at the origin | two clusters named `cluster` share one derived node in `deriveGraph`; the port builds two, and `l` gets the second one's id | [#224](https://github.com/knowvah/dot-engine/issues/224), audit [#332](https://github.com/knowvah/dot-engine/issues/332) |
 
 The eight ids have no survey or walk rows yet. They enter the survey and the
 walks at the maintainer's next full run. The classification is

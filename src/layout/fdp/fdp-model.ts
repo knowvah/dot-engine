@@ -107,7 +107,11 @@ export function gdata(g: Graph): Gdata {
 // dndata — attached to nodes in derived graphs (ND_alg)
 // ---------------------------------------------------------------------------
 
-/** Allocate a zeroed dndata record. @see lib/fdpgen/layout.c:mkDeriveNode */
+/**
+ * Allocate a zeroed dndata record. `clust` and `pinned` are Agnodeinfo_t fields
+ * in C (ND_clust, ND_pinned), so they outlive ND_alg when a node is reused.
+ * @see lib/fdpgen/layout.c:mkDeriveNode
+ */
 export function mkDndata(): FdpDndata {
   return {
     kind: 'fdp-dndata',

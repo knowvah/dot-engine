@@ -28,8 +28,7 @@
 // allowed to precede the data it will be computed from.
 //
 // drift-class-exclusions.json names ids the harness exonerates that are not
-// drift: a deterministic port defect upstream of the injected positions (#224's
-// derived-node name collisions). They are subtracted from every class here and
+// drift: a deterministic port defect upstream of the injected positions. They are subtracted from every class here and
 // in parity-report.ts, so they stay diverged until their issue is fixed.
 
 import { existsSync, readFileSync } from 'node:fs';

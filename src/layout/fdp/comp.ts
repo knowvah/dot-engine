@@ -6,13 +6,13 @@
  *
  * Components are Graph instances parented to the derived graph (so
  * attribute lookups fall through, as C subgraphs resolve to the dg
- * root). Their node maps are populated in ascending derived-node id —
- * cgraph subgraph iteration is id-ordered, not DFS-ordered (mission 5
- * finding) — and edges are node-induced in dg edge order.
+ * root). Their node maps are populated in ascending AGSEQ (`Node.id`),
+ * the order cgraph iterates a subgraph in, not DFS order; marks are by
+ * ND_id (`info.id`), as in C, and edges are node-induced in dg edge order.
  *
- * Spec read at the 15.0.0 tag.
+ * Spec read at 16.1.3.
  *
- * @see lib/fdpgen/comp.c (15.0.0)
+ * @see lib/fdpgen/comp.c (16.1.3)
  */
 
 import { agNameOf } from '../../model/cgraph-ops.js';
@@ -31,11 +31,11 @@ function allEdges(g: Graph, n: Node): Edge[] {
  * @see lib/fdpgen/comp.c:dfs
  */
 function dfs(g: Graph, n: Node, out: Node[], marks: boolean[]): void {
-  marks[n.id] = true;
+  marks[n.info.id!] = true;
   out.push(n);
   for (const e of allEdges(g, n)) {
     const other = e.tail === n ? e.head : e.tail;
-    if (!marks[other.id]) dfs(g, other, out, marks);
+    if (!marks[other.info.id!]) dfs(g, other, out, marks);
   }
 }
 
@@ -44,7 +44,7 @@ function buildComponent(dg: Graph, name: string, nodes: Node[]): Graph {
   const subg = new Graph(name, dg.kind);
   subg.parent = dg;
   gdata(subg);
-  // cgraph subgraph node dicts iterate in id (seq) order
+  // cgraph subgraph node dicts iterate in AGSEQ order
   const sorted = [...nodes].sort((a, b) => a.id - b.id);
   for (const n of sorted) subg.nodes.set(n.name, n);
   // node-induced edges, in dg edge order
@@ -70,6 +70,7 @@ export function findCComp(
 ): { comps: Graph[]; pinned: boolean } {
   const st: CompState = {
     dg,
+    // C sizes this by agnnodes; a repeated derived name leaves ND_ids past it
     marks: new Array<boolean>(dg.nodes.size).fill(false),
     comps: [],
     cCnt: 0,
@@ -105,7 +106,7 @@ function collectPortPinnedComponent(st: CompState): boolean {
   if (ports !== null) {
     first = newFirst(st);
     for (const pp of ports) {
-      if (marks[pp.n.id]) continue;
+      if (marks[pp.n.info.id!]) continue;
       dfs(dg, pp.n, first.nodes, marks);
     }
   }
@@ -113,7 +114,7 @@ function collectPortPinnedComponent(st: CompState): boolean {
   /* Extend component based on pinned nodes (ports cannot be pinned) */
   let pinflag = false;
   for (const n of dg.nodes.values()) {
-    if (marks[n.id]) continue;
+    if (marks[n.info.id!]) continue;
     if (dndata(n).pinned !== P_PIN) continue;
     if (first === null) first = newFirst(st);
     pinflag = true;
@@ -152,7 +153,7 @@ function installFirst(
 function collectRemainingComponents(st: CompState): void {
   const { dg, marks } = st;
   for (const n of dg.nodes.values()) {
-    if (marks[n.id]) continue;
+    if (marks[n.info.id!]) continue;
     const nodes: Node[] = [];
     dfs(dg, n, nodes, marks);
     st.comps.push(

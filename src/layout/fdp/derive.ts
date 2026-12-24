@@ -8,10 +8,10 @@
  * The C derived graph is a strict digraph whose edges run from the
  * lower `ND_id` to the higher (layout.c:454; port edges :489). `ND_id`
  * is `id++` in creation order: clusters (:402), then real nodes (:428),
- * then port nodes (:488). mkDeriveNode gives `.id = dg.nodes.size`, so
- * `.id` is that counter while derived names are distinct. Exception, not
- * modelled: agnode reuses a derived node whose name repeats and
- * reassigns its `ND_id`; the port always builds a new node (#224).
+ * then port nodes (:488). It is kept in `info.id`; `Node.id` is the
+ * derived node's AGSEQ. The two differ once a derived name repeats (two
+ * clusters, or a cluster and a node, of one name): agnode returns the
+ * existing node, whose AGSEQ stays and whose `ND_id` is reassigned (#224).
  * agedge with a NULL name dedups on strict digraphs (cgraph
  * edge.c:262), merging parallel real edges into one derived edge.
  *
@@ -64,18 +64,33 @@ export interface LayoutInfo {
 // Derived-node construction
 // ---------------------------------------------------------------------------
 
+/** deriveGraph's `id`: the next derived node's `ND_id`. */
+interface IdCounter {
+  value: number;
+}
+
 /**
- * Construct a node in a derived graph, allocating its dndata. Its `.id`
- * stands for the caller's `ND_id(dn) = id++`: the count of derived nodes
- * created before it. C's agnode reuses a node on a repeated name; this
- * does not (#224).
+ * Construct a node in a derived graph, allocating its dndata, or take the
+ * existing node of that name as agnode does. On reuse ND_alg and ND_pos are
+ * new, and agbindrec keeps the rest of Agnodeinfo_t: ND_clust and ND_pinned
+ * (which the port holds in dndata) and the sizes. The caller's
+ * `ND_id(dn) = id++`, which follows every call in C, is done here.
  * @see lib/fdpgen/layout.c:mkDeriveNode
  */
-export function mkDeriveNode(dg: Graph, name: string): Node {
-  const dn = new Node(dg.nodes.size, name, dg);
-  dn.info.alg = mkDndata();
+function mkDeriveNode(dg: Graph, name: string, ids: IdCounter): Node {
+  const alg = mkDndata();
+  let dn = dg.nodes.get(name);
+  if (dn === undefined) {
+    dn = new Node(dg.nodes.size, name, dg);
+    dg.nodes.set(name, dn);
+  } else {
+    const old = dndata(dn);
+    alg.clust = old.clust;
+    alg.pinned = old.pinned;
+  }
+  dn.info.alg = alg;
   dn.info.pos = [0, 0];
-  dg.nodes.set(name, dn);
+  dn.info.id = ids.value++;
   return dn;
 }
 
@@ -129,7 +144,9 @@ function scanCoords(p: string): { box: Box; pinned: number } | null {
 }
 
 /** Derived nodes from clusters. @see layout.c:deriveGraph (cluster loop) */
-function deriveClusterNodes(g: Graph, dg: Graph, infop: LayoutInfo): void {
+function deriveClusterNodes(
+  g: Graph, dg: Graph, infop: LayoutInfo, ids: IdCounter,
+): void {
   const nClusters = g.info.n_cluster ?? 0;
   for (let i = 0; i < nClusters; i++) {
     const subg = g.info.clust![i]!;
@@ -138,7 +155,7 @@ function deriveClusterNodes(g: Graph, dg: Graph, infop: LayoutInfo): void {
       ur: { x: -Number.MAX_VALUE, y: -Number.MAX_VALUE },
     };
     doGraphLabel(subg, layoutMeasurer(infop.rootg));
-    const dn = mkDeriveNode(dg, subg.name);
+    const dn = mkDeriveNode(dg, subg.name, ids);
     dndata(dn).clust = subg;
     dn.info.clust = subg; // C has one field; makeAddPoly reads it
     if (infop.hasCoords) chkPos(subg, dn, infop, fixBB);
@@ -157,7 +174,7 @@ function deriveClusterNodes(g: Graph, dg: Graph, infop: LayoutInfo): void {
  * @returns false on the two-non-comparable-clusters error
  * @see layout.c:deriveGraph (remaining-nodes loop)
  */
-function deriveRealNodes(g: Graph, dg: Graph): boolean {
+function deriveRealNodes(g: Graph, dg: Graph, ids: IdCounter): boolean {
   // agfstnode/agnxtnode: a cluster subgraph iterates in node sequence order,
   // not statement order; it fixes derived-node creation (and so id) order.
   for (const n of nodesInSeq(g)) {
@@ -170,14 +187,14 @@ function deriveRealNodes(g: Graph, dg: Graph): boolean {
     }
     setParent(n, g);
     if (n.info.clustnode) continue;
-    setDnode(n, mkRealDnode(dg, n));
+    setDnode(n, mkRealDnode(dg, n, ids));
   }
   return true;
 }
 
 /** Derived image of one real node, sizes copied. @see layout.c:429-441 */
-function mkRealDnode(dg: Graph, n: Node): Node {
-  const dn = mkDeriveNode(dg, n.name);
+function mkRealDnode(dg: Graph, n: Node, ids: IdCounter): Node {
+  const dn = mkDeriveNode(dg, n.name, ids);
   dn.info.width = n.info.width;
   dn.info.height = n.info.height;
   dn.info.lw = n.info.lw;
@@ -200,7 +217,7 @@ function mkRealDnode(dg: Graph, n: Node): Node {
  */
 function deriveEdge(dg: Graph, byPair: Map<string, Edge>, tl: Node, hd: Node): Edge {
   // C: if (ND_id(hd) > ND_id(tl)) agedge(dg, tl, hd) else agedge(dg, hd, tl)
-  const [t, h] = hd.id > tl.id ? [tl, hd] : [hd, tl];
+  const [t, h] = hd.info.id! > tl.info.id! ? [tl, hd] : [hd, tl];
   const key = `${t.id}:${h.id}`;
   let de = byPair.get(key);
   if (de === undefined) {
@@ -234,7 +251,9 @@ function deriveEdges(g: Graph, dg: Graph, byPair: Map<string, Edge>): void {
 }
 
 /** Transform g's ports into dg port nodes. @see layout.c:deriveGraph (ports) */
-function derivePorts(g: Graph, dg: Graph, byPair: Map<string, Edge>): void {
+function derivePorts(
+  g: Graph, dg: Graph, byPair: Map<string, Edge>, ids: IdCounter,
+): void {
   const pp = gdata(g).ports;
   if (pp === null) return;
   const pq: Bport[] = [];
@@ -242,7 +261,13 @@ function derivePorts(g: Graph, dg: Graph, byPair: Map<string, Edge>): void {
     const m = getDnode(port.n);
     /* Create port in derived graph only if it hooks to an internal node */
     if (m === null) continue;
-    pq.push(derivePort(g, dg, byPair, port, m));
+    // Deviation: C has no test for this. When two sibling clusters share a
+    // name, ND_clust names the second, so a port on a node of the first still
+    // has the enclosing graph's derived node, and agedge(dg, m, dn) segfaults
+    // (agsubnode refuses a node of another graph, cgraph edge.c:182). There is
+    // no native layout to equal; the node is not internal, so skip the port.
+    if (m.root !== dg) continue;
+    pq.push(derivePort(dg, byPair, port, mkDeriveNode(dg, portName(g, port), ids), m));
   }
   gdata(dg).ports = pq;
   gdata(dg).nports = pq.length;
@@ -265,9 +290,8 @@ function portName(g: Graph, p: Bport): string {
 
 /** One derived port node + its edge. @see layout.c:486-503 */
 function derivePort(
-  g: Graph, dg: Graph, byPair: Map<string, Edge>, port: Bport, m: Node,
+  dg: Graph, byPair: Map<string, Edge>, port: Bport, dn: Node, m: Node,
 ): Bport {
-  const dn = mkDeriveNode(dg, portName(g, port));
   const de = deriveEdge(dg, byPair, m, dn);
   de.info.dist = port.e.info.dist;
   de.info.factor = port.e.info.factor;
@@ -294,11 +318,12 @@ export function deriveGraph(g: Graph, infop: LayoutInfo): Graph | null {
   copyAttr(g, dg, 'sep');
   copyAttr(g, dg, 'K');
 
-  deriveClusterNodes(g, dg, infop);
-  if (!deriveRealNodes(g, dg)) return null;
+  const ids: IdCounter = { value: 0 };
+  deriveClusterNodes(g, dg, infop, ids);
+  if (!deriveRealNodes(g, dg, ids)) return null;
   const byPair = new Map<string, Edge>();
   deriveEdges(g, dg, byPair);
-  derivePorts(g, dg, byPair);
+  derivePorts(g, dg, byPair, ids);
 
   return dg;
 }

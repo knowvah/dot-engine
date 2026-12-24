@@ -64,8 +64,6 @@
 {"id":"tree-doc-neato-G4_orig","path":"../doc/neato/G4_orig.dot","size":76,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-doc-dotguide-circle","path":"../doc/dotguide/circle.dot","size":76,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"2559","path":"2559.dot","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2768_2","path":"2768_2.dot","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2769_2","path":"2769_2.dot","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-clustlabel","path":"graphs/clustlabel.gv","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-doc-dotguide-ellipse","path":"../doc/dotguide/ellipse.dot","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-doc-dotguide-hexagon","path":"../doc/dotguide/hexagon.dot","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
@@ -129,7 +127,6 @@
 {"id":"tree-doc-dotguide-tee","path":"../doc/dotguide/tee.dot","size":103,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-doc-dotguide-vee","path":"../doc/dotguide/vee.dot","size":103,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"1308","path":"1308.dot","size":104,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2768","path":"2768.dot","size":104,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-b545","path":"graphs/b545.gv","size":104,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-doc-dotguide-no_arrow","path":"../doc/dotguide/no_arrow.dot","size":104,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-doc-dotguide-odot","path":"../doc/dotguide/odot.dot","size":104,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
@@ -246,7 +243,6 @@
 {"id":"tree-graphs-directed-record2","path":"../graphs/directed/record2.gv","size":155,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"windows-Latin1","path":"windows/Latin1.gv","size":155,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-ordering","path":"graphs/ordering.gv","size":161,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2760","path":"2760.dot","size":161,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-try","path":"graphs/try.gv","size":163,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-d","path":"graphs/d.gv","size":165,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-graphs-directed-try","path":"../graphs/directed/try.gv","size":163,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
@@ -343,7 +339,6 @@
 {"id":"graphs-labelroot-nbc","path":"graphs/labelroot-nbc.gv","size":270,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-layer2","path":"graphs/layer2.gv","size":274,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-doc-neato-process","path":"../doc/neato/process.dot","size":274,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2769_1","path":"2769_1.dot","size":277,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-labelroot-ftl","path":"graphs/labelroot-ftl.gv","size":281,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-labelroot-ftr","path":"graphs/labelroot-ftr.gv","size":282,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-labelroot-ftc","path":"graphs/labelroot-ftc.gv","size":283,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
@@ -359,12 +354,10 @@
 {"id":"tree-doc-dotguide-compound","path":"../doc/dotguide/compound.dot","size":303,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"tree-tclpkg-tcldot-examples-data-poly","path":"../tclpkg/tcldot/examples/data/poly.gv","size":305,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"2727","path":"2727.dot","size":306,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2768_1","path":"2768_1.dot","size":306,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-p4","path":"graphs/p4.gv","size":309,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"1622_1","path":"1622_1.dot","size":311,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"2825","path":"2825.dot","size":312,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"2765","path":"2765.dot","size":313,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"2769","path":"2769.dot","size":320,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"2521","path":"2521.dot","size":320,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"2764_1","path":"2764_1.dot","size":321,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"1767","path":"1767.dot","size":326,"verdict":"oracleError","formats":{"plain":{"verdict":"oracleError","errMsg":"Error: node \"a\" is contained in two non-comparable clusters \"cluster_1\" and \"cluster_0\""},"plain-ext":{"verdict":"oracleError","errMsg":"Error: node \"a\" is contained in two non-comparable clusters \"cluster_1\" and \"cluster_0\""}}}
@@ -735,7 +728,6 @@
 {"id":"share-Heawood","path":"share/Heawood.gv","size":2340,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"windows-Heawood","path":"windows/Heawood.gv","size":2340,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"1453","path":"1453.dot","size":2446,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
-{"id":"1436","path":"1436.dot","size":2599,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"share-jcctree","path":"share/jcctree.gv","size":2612,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"windows-jcctree","path":"windows/jcctree.gv","size":2612,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-pgram","path":"graphs/pgram.gv","size":2614,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
@@ -955,3 +947,11 @@
 {"id":"2108","path":"2108.dot","size":3136769,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-b100","path":"graphs/b100.gv","size":782464,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
 {"id":"graphs-b104","path":"graphs/b104.gv","size":782464,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2768_2","path":"2768_2.dot","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2769_1","path":"2769_1.dot","size":277,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2769_2","path":"2769_2.dot","size":78,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2768_1","path":"2768_1.dot","size":306,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2760","path":"2760.dot","size":161,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2768","path":"2768.dot","size":104,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"2769","path":"2769.dot","size":320,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}
+{"id":"1436","path":"1436.dot","size":2599,"verdict":"pass","formats":{"plain":{"verdict":"pass"},"plain-ext":{"verdict":"pass"}}}

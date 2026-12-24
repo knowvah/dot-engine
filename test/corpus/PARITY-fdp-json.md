@@ -13,26 +13,17 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 - **Surveyed:** 957
 - **Oracle:** dot 16.1.3
-- **pass:** 912 (96.6%) · **diverged (tracked):** 7 · **accepted (documented, won't-fix):** 24
+- **pass:** 920 (97.5%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 23
 - **port-error / timeout (scored as failures):** 1 · **oracle-error (excluded from pass %):** 8
 
-## Diverged (7)
+## Diverged (0)
 
-| id | size | #diffs | firstDiff |
-|---|---:|---:|---|
-| [`2768_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768_1.dot) | 306 | 42 | `[graph]/_draw_/op[2].P[3]` |
-| [`2769`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769.dot) | 320 | 39 | `[graph]/_draw_/op[2].P[3]` |
-| [`2768`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768.dot) | 104 | 30 | `[graph]/_draw_/op[2].P[3]` |
-| [`2768_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2768_2.dot) | 78 | 30 | `[graph]/_draw_/op[2].P[3]` |
-| [`2769_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769_1.dot) | 277 | 30 | `[graph]/_draw_/op[2].P[3]` |
-| [`2769_2`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2769_2.dot) | 78 | 30 | `[graph]/_draw_/op[2].P[3]` |
-| [`2760`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2760.dot) | 161 | 12 | `[graph]/_draw_/op[2].P[3]` |
+_(none)_
 
-## Accepted (24) — documented, not chased
+## Accepted (23) — documented, not chased
 
 | id | #diffs | firstDiff | reason |
 |---|---:|---|---|
-| [`1436`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1436.dot) | 435 | `[graph]/_draw_/op[2].P[3]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24. |
 | [`1718`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1718.dot) | 4110 | `[graph]/_draw_/op[2].P[3]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
 | [`2095_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2095_1.dot) | 4 | `edge:417->426#0/_draw_/op[1].b[6]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
 | [`2108`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2108.dot) | 60 | `edge:ITEM_2788-at-SITE_90->Deliver-ITEM_2788-from-SITE_90-3085#0/pos[0]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
@@ -76,5 +67,5 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle exit null |
 | [`windows-proc3d`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/proc3d.gv) |  |
 
-_Passing ids (912) are omitted for brevity — the full roster is in
+_Passing ids (920) are omitted for brevity — the full roster is in
 `json-parity-fdp.json`._

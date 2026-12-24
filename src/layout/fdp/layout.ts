@@ -5,9 +5,9 @@
  * component packing, bounding-box finalization, and the translation
  * of relative cluster coordinates to absolute positions.
  *
- * Spec read at the 15.0.0 tag.
+ * Spec read at 16.1.3.
  *
- * @see lib/fdpgen/layout.c (15.0.0)
+ * @see lib/fdpgen/layout.c (16.1.3)
  */
 
 import type { Graph } from '../../model/graph.js';
