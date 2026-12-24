@@ -85,6 +85,15 @@ export function d2i(v: number): number {
 }
 
 /**
+ * The value a C `short` holds after an `int` is assigned to it: the low 16
+ * bits, signed. `ED_count` and `ED_xpenalty` are `short` in C.
+ * @see lib/common/types.h:Agedgeinfo_t
+ */
+export function toShort(v: number): number {
+  return (v << 16) >> 16;
+}
+
+/**
  * Convert double to uint32, clamping to [0, UINT_MAX]. A NaN fails both tests
  * in C and reaches the `(unsigned)` cast, which gives 0 on the oracle's arm64.
  * @see lib/util/gv_math.h:d2u

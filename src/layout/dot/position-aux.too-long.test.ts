@@ -207,15 +207,17 @@ describe('make_LR_constraints: the flat-label pair (position.c:288, :293)', () =
   });
 });
 
+// C passes the `int m0` here, which saturates at INT_MAX (arm64 `fcvtzs`), so
+// make_aux_edge can refuse no length and the `return -1` is never reached (#403).
 describe('make_LR_constraints: an unlabelled flat edge between non-neighbours (position.c:324)', () => {
-  it('processFlatEdge returns -1 and adds no edge', () => {
+  it('processFlatEdge saturates an overwide length at INT_MAX and adds the edge', () => {
     const g = rootGraph();
     const u = new Node(0, 'u', g); u.info.order = 0; u.info.rw = OVERWIDE;
     const h = new Node(1, 'h', g); h.info.order = 1;
     const e = new Edge(u, h, ''); e.info.minlen = 1;
-    expect(processFlatEdge(g, u, e)).toBe(-1);
-    expect(outSize(u)).toBe(0);
-    expect(stderr.mock.calls).toEqual([[tooLong('3000000010.000000')]]);
+    expect(processFlatEdge(g, u, e)).toBe(0);
+    expect(u.info.out!.list[0].info.minlen).toBe(INT_MAX);
+    expect(stderr).not.toHaveBeenCalled();
   });
 
   it('processFlatEdge returns 0 on the arms that make no new edge', () => {
@@ -233,33 +235,32 @@ describe('make_LR_constraints: an unlabelled flat edge between non-neighbours (p
     expect(stderr).not.toHaveBeenCalled();
   });
 
-  it('makeFlatEdgeConstraints returns -1 and skips the edges after the failure', () => {
+  it('makeFlatEdgeConstraints goes on to the edges after a saturated one', () => {
     const g = rootGraph();
     const u = new Node(0, 'u', g); u.info.order = 0;
     const far = new Node(1, 'far', g); far.info.order = 1; far.info.lw = OVERWIDE;
     const near = new Node(2, 'near', g); near.info.order = 2;
-    const bad = new Edge(u, far, ''); bad.info.minlen = 1;
+    const wide = new Edge(u, far, ''); wide.info.minlen = 1;
     const good = new Edge(u, near, ''); good.info.minlen = 1;
-    u.info.flat_out = { list: [bad, good], size: 2 };
-    expect(makeFlatEdgeConstraints(g, u)).toBe(-1);
-    expect(outSize(u)).toBe(0);
-    expect(stderr).toHaveBeenCalledTimes(1);
+    u.info.flat_out = { list: [wide, good], size: 2 };
+    expect(makeFlatEdgeConstraints(g, u)).toBe(0);
+    expect(u.info.out!.list.slice(0, 2).map((x) => x.info.minlen)).toEqual([INT_MAX, NODESEP]);
+    expect(stderr).not.toHaveBeenCalled();
   });
 
-  it('makeLrRankConstraints returns -1 when a flat-edge constraint fails', () => {
+  it('makeLrRankConstraints goes on past a flat edge whose minlen * nodesep wraps', () => {
     const g = rootGraph();
     const u = new Node(0, 'u', g); u.info.order = 0;
     const mid = new Node(1, 'mid', g); mid.info.order = 1;
     const far = new Node(2, 'far', g); far.info.order = 2;
-    // u's flat edge skips `mid`, and its minlen * nodesep term is what is too
-    // long: the adjacent pairs u-mid and mid-far both fit.
-    const e = new Edge(u, far, ''); e.info.minlen = OVERWIDE;
+    // u's flat edge skips `mid`; its `int` product 3e9 wraps to 3e9 - 2^32.
+    const e = new Edge(u, far, ''); e.info.minlen = 300_000_000;
     u.info.flat_out = { list: [e], size: 1 };
     g.info.rank = [makeRankEntry([u, mid, far])];
-    expect(makeLrRankConstraints(g, 0)).toBe(-1);
-    expect(outSize(u)).toBe(1); // only the adjacent pair u -> mid
-    expect(mid.info.mval).toBeUndefined(); // the loop stopped at u
-    expect(stderr.mock.calls).toEqual([[tooLong('30000000000.000000')]]);
+    expect(makeLrRankConstraints(g, 0)).toBe(0);
+    expect(u.info.out!.list.slice(0, 2).map((x) => x.info.minlen)).toEqual([NODESEP, -1_294_967_296]);
+    expect(outSize(mid)).toBe(1); // the loop went on: mid -> far
+    expect(stderr).not.toHaveBeenCalled();
   });
 
   it('makeFlatEdgeConstraints returns 0 with no flat edges and when all fit', () => {
@@ -293,7 +294,8 @@ describe('make_edge_pairs (position.c:357, :360)', () => {
     expect(sn.info.rank).toBeUndefined();
     expect(inSize(t)).toBe(0);
     expect(inSize(h)).toBe(0);
-    expect(stderr.mock.calls).toEqual([[tooLong('3000000001.000000')]]);
+    // The `int m0` saturates at INT_MAX before the `+ 1` (#274).
+    expect(stderr.mock.calls).toEqual([[tooLong('2147483648.000000')]]);
   });
 
   it('addEdgePair returns -1 at the head edge, after making the tail edge', () => {

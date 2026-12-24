@@ -17,6 +17,7 @@ import { ShapeKind } from './types.js';
 import { agwarningf } from './agerr.js';
 import { agNamesOf } from '../model/cgraph-ops.js';
 import { fmax, fmin } from './libm-fminmax.js';
+import { lateInt } from './late-int.js';
 import { lateDouble } from './scan-doubles.js';
 import { bindShape } from './shapes.js';
 import { assignShapeInfo, makeNodeLabel, nodeImageSize, readFontAttrs, warnPolyInitImages } from './poly-init.js';
@@ -55,21 +56,9 @@ const MIN_POINT = 0.0003;
 const DEFAULT_NODEPENWIDTH = 1;
 const MIN_NODEPENWIDTH = 0;
 
-// lateDouble lives with the other strtod readers (a leaf module style-resolve.ts
-// also imports); re-exported so existing importers are unchanged.
-export { lateDouble };
-
-/** Parse an int attr with default and minimum. @see lib/common/utils.c:late_int */
-export function lateInt(
-  s: string | undefined,
-  defaultValue: number,
-  minimum: number,
-): number {
-  if (s === undefined || s === '') return defaultValue;
-  const rv = parseInt(s, 10);
-  if (Number.isNaN(rv)) return defaultValue;
-  return rv < minimum ? minimum : rv;
-}
+// lateDouble and lateInt live in leaf modules that style-resolve.ts also
+// imports; re-exported so existing importers are unchanged.
+export { lateDouble, lateInt };
 
 /** @see lib/common/utils.c:mapbool */
 function mapbool(s: string | undefined): boolean {

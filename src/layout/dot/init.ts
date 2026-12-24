@@ -218,7 +218,8 @@ function initEdgeConstraint(e: Edge): void {
 function applyGroupPenalty(e: Edge, syms: InitEdgeSyms): void {
   if (!sameNonemptyGroup(e, syms)) return;
   e.info.xpenalty = CL_CROSS;
-  e.info.weight = (e.info.weight ?? 1) * 100;
+  // `int *= 100` wraps past INT_MAX
+  e.info.weight = Math.imul(e.info.weight ?? 1, 100);
 }
 
 /**

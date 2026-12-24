@@ -19,6 +19,7 @@ import type { Port } from '../../model/geom.js';
 import type { EdgeList } from '../../model/nodeInfo.js';
 import type { Graph } from '../../model/graph.js';
 import { agwarningf } from '../../common/agerr.js';
+import { toShort } from '../../util/math.js';
 import { saddSaturate } from '../../util/overflow.js';
 
 // ---------------------------------------------------------------------------
@@ -212,11 +213,10 @@ export function basicMerge(e: Edge, rep: Edge): void {
   const em = e.info.minlen ?? 1;
   if (rep.info.minlen < em) rep.info.minlen = em;
   for (let f: Edge | undefined = rep; f !== undefined; f = f.info.to_virt) {
-    // Code review: count and xpenalty are C short but basicMerge sums them
-    // without 16-bit wrap. Revisit if an input merges more than 32767 parallel
-    // edges or xpenalty sums past SHRT_MAX.
-    f.info.count = orUnset(f.info.count, 1) + orUnset(e.info.count, 1);
-    f.info.xpenalty = orUnset(f.info.xpenalty, 0) + orUnset(e.info.xpenalty, 0);
+    // ED_count and ED_xpenalty are C `short`s, so their sums wrap; only the
+    // weight saturates.
+    f.info.count = toShort(orUnset(f.info.count, 1) + orUnset(e.info.count, 1));
+    f.info.xpenalty = toShort(orUnset(f.info.xpenalty, 0) + orUnset(e.info.xpenalty, 0));
     f.info.weight = saddSaturate(orUnset(f.info.weight, 0), orUnset(e.info.weight, 1));
   }
 }

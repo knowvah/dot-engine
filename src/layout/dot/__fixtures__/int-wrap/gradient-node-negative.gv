@@ -1,0 +1,2 @@
+// engine: dot
+digraph{a[style=filled fillcolor="red:blue" gradientangle=-90]}

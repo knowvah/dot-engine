@@ -1,0 +1,2 @@
+// engine: dot
+digraph{a[group=g] b[group=g] a->b[weight=50000000] a->c->b}

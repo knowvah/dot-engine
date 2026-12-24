@@ -15,6 +15,7 @@
  * @see lib/dotgen/dotinit.c:dotLayout (static)
  */
 
+import { lateInt } from '../../common/late-int.js';
 import type { Graph } from '../../model/graph.js';
 import type { LayoutEngine } from '../../gvc/context.js';
 import { setAspect } from './aspect.js';
@@ -208,15 +209,9 @@ export function dotPhasePost(g: Graph): void {
  * @see lib/dotgen/dotinit.c:297 · lib/common/utils.c:40 late_int
  */
 function graphPhase(g: Graph): number {
-  const v = g.attrs.get('phase');
-  if (v === undefined || v === '') return -1;
-  // strtol parses a numeric PREFIX, so "3abc" is 3, and parseInt agrees. The
-  // two failure exits return defaultValue WITHOUT clamping, so `phase=abc`
-  // runs the whole pipeline while `phase=0` clamps up to 1 — the distinction
-  // getAttrInt cannot express, since it collapses both onto defaultVal.
-  const n = parseInt(v, 10);
-  if (isNaN(n) || n > 2147483647) return -1;
-  return n < 1 ? 1 : n;
+  // The failure exits return the default WITHOUT clamping, so `phase=abc` runs
+  // the whole pipeline while `phase=0` clamps up to 1.
+  return lateInt(g.attrs.get('phase'), -1, 1);
 }
 
 /**

@@ -1,0 +1,2 @@
+// engine: dot
+digraph{a->b[weight=2000000000] a->b[weight=2000000000] a->b[weight=2000000000]}

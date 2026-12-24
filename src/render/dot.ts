@@ -17,7 +17,7 @@ import type { Bezier, Box, Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { resolveRenderColor } from './color-resolve.js';
 import { edgeIsTapered } from './svg-tapered-edge.js';
-import { findStopColor, parseStyleFlags, styleName } from '../common/style-resolve.js';
+import { findStopColor, parseAngle, parseStyleFlags, styleName } from '../common/style-resolve.js';
 import { deviceClip } from '../gvc/emit-xdot.js';
 import { edgeHasDrawableContent } from './svg.js';
 import type { RendererPlugin } from '../gvc/context.js';
@@ -160,7 +160,7 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
     const stop = fillSpec.includes(':') ? findStopColor(fillSpec) : null;
     if (stop === null) return xdotFillColor(resolveRenderColor(fillSpec));
     if (!this.version.gradients) return xdotFillColor(resolveRenderColor(stop.fillColor));
-    const angle = Number(g.attrs.get('gradientangle') ?? 0) || 0;
+    const angle = parseAngle(g.attrs.get('gradientangle'));
     const op = parseStyleFlags(g.attrs.get('style')).radial ? radialGradientOp : linearGradientOp;
     return op(
       corners, resolveRenderColor(stop.fillColor), resolveRenderColor(stop.stopColor), stop.frac, angle,

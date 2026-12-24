@@ -21,6 +21,7 @@ import { gvrenderSetStyle, checkClusterStyleTokens } from './gvrender-set-style.
 import { resolveFillColorName, resolveRenderColor, reportColorNames } from '../render/color-resolve.js';
 import { parseSegs } from '../common/multicolor.js';
 import { graphAttrInherited } from '../common/attr-get.js';
+import { lateInt } from '../common/late-int.js';
 import { beginAnchorIf } from './anchor.js';
 
 /**
@@ -60,11 +61,7 @@ export function clusterStyle(sg: Graph): string | undefined {
  * @see lib/common/emit.c:3878
  */
 export function clusterPeripheries(sg: Graph): number {
-  const raw = clusterAttr(sg, 'peripheries');
-  if (raw === undefined || raw.length === 0) return 1;
-  const v = parseInt(raw, 10);
-  if (Number.isNaN(v)) return 1;
-  return v < 0 ? 0 : v;
+  return lateInt(clusterAttr(sg, 'peripheries'), 1, 0);
 }
 
 /** Apply pen state (color, width, type) to a cluster obj from attrs.

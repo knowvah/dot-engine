@@ -1,0 +1,2 @@
+// engine: dot
+digraph{subgraph cluster0{style=filled fillcolor="red:blue" gradientangle=3000000000 a}}
