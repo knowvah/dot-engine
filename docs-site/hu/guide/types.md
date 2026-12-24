@@ -304,6 +304,7 @@ A `render(g, format, opts?)` által elfogadott formátumok zárt uniója. Lásd:
 interface RenderOptions {
   engine?: EngineName;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -419,7 +420,8 @@ hordoz, plusz egy `stops: { frac: number; color: string }[]` tömböt).
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

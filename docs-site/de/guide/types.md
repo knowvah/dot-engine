@@ -307,6 +307,7 @@ Geschlossene Union der Formate, die `render(g, format, opts?)` akzeptiert. Siehe
 interface RenderOptions {
   engine?: EngineName;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -422,7 +423,8 @@ radialer Farbverlauf (`XdotLinearGrad`/`XdotRadialGrad` tragen jeweils
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

@@ -18,6 +18,7 @@ import type { EngineName } from '../gvc/context.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { checkRenderArgs } from '../render/public.js';
 import { render as deviceRender } from '../gvc/device.js';
+import { withRequestedNop } from '../common/nop.js';
 import { resetRenderState } from '../common/render-state.js';
 import type { ImageSizer } from '../common/htmltable-types.js';
 import type { ImageResolver } from '../gvc/image-resolver.js';
@@ -174,7 +175,7 @@ export async function renderAsync(
       const resolver: ImageResolver = (src) => bytes.get(src) ?? null;
       ctx.imageResolver = resolver;
     }
-    ctx.layout(g, engine);
+    withRequestedNop(opts?.nop, () => ctx.layout(g, engine));
     const output = deviceRender(ctx, g, format, opts?.inlineImages ?? false);
     ctx.freeLayout(g, engine);
     return { output, fontIssues };

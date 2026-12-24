@@ -13,9 +13,10 @@
 import type { Graph } from '../model/graph.js';
 import { createDefaultContext } from '../gvc/default-context.js';
 import { render as deviceRender } from '../gvc/device.js';
-import { invalidArgType, rethrowAtBoundary } from '../errors.js';
+import { invalidArgType, invalidArgValue, rethrowAtBoundary } from '../errors.js';
 import { resetRenderState } from '../common/render-state.js';
 import type { EngineName } from '../gvc/context.js';
+import { withRequestedNop, type NopLevel } from '../common/nop.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -58,11 +59,26 @@ export interface RenderOptions {
    * back to the raw src passthrough. Has no effect on non-SVG formats.
    */
   inlineImages?: boolean;
+
+  /**
+   * Draw a graph that already has positions, such as the output of
+   * `render(g, 'dot')`, as `neato -n` does. Only the `neato` engine reads it.
+   *
+   * - `1`: keep the node positions; remove overlaps if the graph asks for it, and
+   *   route all edges. The engine `nop` (or `nop1`) is the same.
+   * - `2`: keep the edges that have a position as well. The engine `nop2` is the same.
+   * - `3`: as `2`, but clip those edges at the nodes again.
+   *
+   * A node without a position is a `RENDER_ERROR`.
+   */
+  nop?: 1 | 2 | 3;
 }
 
 // ---------------------------------------------------------------------------
 // Argument validation (shared with the async entry points)
 // ---------------------------------------------------------------------------
+
+const NOP_LEVELS: readonly NopLevel[] = [1, 2, 3];
 
 /**
  * Reject a bad `g` / `format` / `opts` before any work starts.
@@ -77,6 +93,10 @@ export function checkRenderArgs(g: unknown, format: unknown, opts: unknown): voi
   }
   if (opts !== undefined && (typeof opts !== 'object' || opts === null)) {
     throw invalidArgType('opts', 'object or undefined', opts);
+  }
+  const nop: unknown = (opts as { nop?: unknown } | undefined)?.nop;
+  if (nop !== undefined && !NOP_LEVELS.includes(nop as NopLevel)) {
+    throw invalidArgValue('opts.nop', nop, NOP_LEVELS.map(String));
   }
 }
 
@@ -106,7 +126,7 @@ export function checkRenderArgs(g: unknown, format: unknown, opts: unknown): voi
  * @throws TypeError `ERR_INVALID_ARG_TYPE` if `g` is not an object, `format`
  *   is not a string, or `opts` is neither undefined nor an object
  * @throws TypeError `ERR_INVALID_ARG_VALUE` if the engine or format is not
- *   registered
+ *   registered, or `opts.nop` is not 1, 2 or 3
  * @throws RenderError `RENDER_ERROR`, `UNKNOWN_LAYOUT` or `UNSUPPORTED_FEATURE`
  *   on layout or render failure
  * @throws InternalError `INTERNAL_ERROR` on a dot-engine bug
@@ -124,7 +144,7 @@ export function render(
   const inlineImages = opts?.inlineImages ?? false;
   const ctx = createDefaultContext();
   try {
-    ctx.layout(g, engine);
+    withRequestedNop(opts?.nop, () => ctx.layout(g, engine));
     const result = deviceRender(ctx, g, format, inlineImages);
     ctx.freeLayout(g, engine);
     return result;

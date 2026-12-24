@@ -343,6 +343,7 @@ Closed union of formats accepted by `render(g, format, opts?)`. See
 interface RenderOptions {
   engine?: EngineName;
   inlineImages?: boolean;
+  nop?: 1 | 2 | 3;
 }
 ```
 
@@ -352,6 +353,11 @@ defaults to `false`; when `true`, the SVG emitter inlines external images
 via `setImageResolver` — a resolver miss or absent registration falls back to
 the raw `src` passthrough. Has no effect on non-SVG formats. See
 [Working with images](/guide/images).
+
+`nop` draws a graph that already has positions, as `neato -n` does. Only the
+`neato` engine reads it. `1` keeps the node positions, `2` the edge positions as
+well, and `3` clips those edges at the nodes again. A node without a position is
+a `RENDER_ERROR`. The engines `nop` and `nop2` do the same as `1` and `2`.
 
 ::: warning `yAxis` is not a `RenderOptions` field
 Coordinate orientation is a `getLayout` concern only. The raw format strings
@@ -474,7 +480,8 @@ A resolved xdot fill/pen color: a solid color, or a linear/radial gradient
 
 ```ts
 type BuiltinEngine =
-  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
+  | 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork'
+  | 'nop' | 'nop1' | 'nop2';
 
 type EngineName = BuiltinEngine | (string & {});
 ```

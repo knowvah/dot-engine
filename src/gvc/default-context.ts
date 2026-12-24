@@ -11,7 +11,7 @@
 import { GvcContext } from './context.js';
 import { createMeasurer } from '../common/textmeasure-factory.js';
 import { DOT_LAYOUT_ENGINE } from '../layout/dot/index.js';
-import { NEATO_LAYOUT_ENGINE } from '../layout/neato/index.js';
+import { NEATO_LAYOUT_ENGINE, NOP_LAYOUT_ENGINES } from '../layout/neato/index.js';
 import { fdpEngine } from '../layout/fdp/index.js';
 import { SFDP_LAYOUT_ENGINE } from '../layout/sfdp/index.js';
 import { CIRCO_LAYOUT_ENGINE } from '../layout/circo/index.js';
@@ -31,10 +31,11 @@ import {
 } from '../render/map.js';
 
 /**
- * Build a GvcContext with all 8 built-in layout engines and all 11 built-in
+ * Build a GvcContext with all 11 built-in layout engines and all 11 built-in
  * renderer plugins registered.
  *
- * Engines: dot, neato, fdp, sfdp, circo, twopi, osage, patchwork
+ * Engines: dot, neato, fdp, sfdp, circo, twopi, osage, patchwork,
+ *          nop, nop1, nop2
  * Renderers: svg, dot, xdot, json0, json, plain, plain-ext, imap, imap-np,
  *            cmapx, cmapx-np
  *
@@ -52,6 +53,7 @@ export function createDefaultContext(): GvcContext {
   ctx.register(TWOPI_LAYOUT_ENGINE);
   ctx.register(OSAGE_LAYOUT_ENGINE);
   ctx.register(PATCHWORK_LAYOUT_ENGINE);
+  for (const engine of NOP_LAYOUT_ENGINES) ctx.register(engine);
 
   // Renderer plugins — all built-in formats
   ctx.register(createSvgRenderer());
