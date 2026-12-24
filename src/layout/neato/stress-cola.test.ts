@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../parser/index.js';
 import type { Node } from '../../model/node.js';
 import { srand48 } from '../../common/random.js';
-import { AM_NONE } from './fdp-adjust.js';
+import { AM_NONE } from './adjust-modes.js';
 import { setEdgeLen } from './edge-len.js';
 import { assignNodeIds, MODE_IPSEP, MODEL_CIRCUIT, MODEL_SHORTPATH } from './init.js';
 import { ipsepOptions } from './ipsep-opts.js';
