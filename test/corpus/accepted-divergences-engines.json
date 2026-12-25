@@ -239,13 +239,8 @@
     },
     "42": {
       "class": "A1",
-      "bound": "0.06-0.65pt on all 25 nodes (168 draw-op diffs in the sfdp walk, 3525 under compare-xdot); first divergence is pow(dist, 2) in the repulsive force, Apple libm vs the port's ARM pow, 1 ULP on a near-tie (coarsest level, iteration 95). Injecting the oracle's pow values makes the embedding and the xdot bit-exact; injecting the oracle's positions gives 0 diffs (routing FMA fixed in f66ac638)",
+      "bound": "0.06-0.65pt on all 25 nodes (170 draw-op diffs at the sfdp track's 0.5 pt, none structural; 3648 at compare-xdot's 0.01 pt; carried 16.1.3 with graphviz!5265, #450); first divergence is pow(dist, 2) in the repulsive force, Apple libm vs the port's ARM pow, 1 ULP on a near-tie (coarsest level, iteration 95). Injecting the oracle's pow values makes the embedding and the xdot bit-exact; injecting the oracle's positions gives 0 diffs (routing FMA fixed in f66ac638)",
       "ref": "comparisons/sfdp-42.md"
-    },
-    "241_0": {
-      "class": "A1",
-      "bound": "7 draw-op diffs on edge 1->2 (unfilled_bezier[ptCount] 8 vs 20). Re-diagnosed by T28 (23a0cfc7) with an instrumented native sfdp: macOS libm pow(dist, 2) returns 1 ulp below correct rounding at dist 0x1.68ee9440310f3p+0 (spring_electrical.c:634, coarsest level, iteration 22); adaptive cooling amplifies it into knife-edge positions on which edge 1->2 routes differently. Injecting native pow values makes the trace and final xdot identical. The CDT-tie attribution was wrong.",
-      "ref": "known-divergences.md#a9-sfdp-fp-ties"
     },
     "2783": {
       "class": "A10",

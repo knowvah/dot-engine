@@ -1,0 +1,200 @@
+--- a/src/pathplan/triang.ts
++++ b/src/pathplan/triang.ts
+@@ -4,78 +4,48 @@
+ import type { Point, Poly } from './types.js';
+ import { fma } from '../common/fma.js';
+ 
+-export const ISCCW = 1;
+-export const ISCW = 2;
+-export const ISON = 3;
++const AREA_SLACK = 2.3e-16;
+ 
+-/**
+- * Twice the rounding slack of `P - D`: beyond it the plain difference has the sign
+- * of the fused one.
+- */
+-const CCW_SLACK = 2.3e-16;
+-
+ class TriangHelper {
+-  /**
+-   * The oracle fuses the first product, so `d` is not zero for a query point equal to
+-   * a segment's end: it is the rounding error of the second product, and the point is
+-   * left or right of the segment, not on it. shortest.c's pointintri then rejects such
+-   * endpoints, makeMultiSpline fails, and circo and twopi 2-cycles get plain routes.
+-   * @see lib/pathplan/triang.c:ccw
+-   */
+-  static ccw(p1: Point, p2: Point, p3: Point): number {
++  static area2(p1: Point, p2: Point, p3: Point): number {
+     const P = (p1.y - p2.y) * (p3.x - p2.x);
+     const D = (p3.y - p2.y) * (p1.x - p2.x);
+-    let d = P - D;
+-    if (Math.abs(d) <= CCW_SLACK * (Math.abs(P) + Math.abs(D))) {
+-      d = fma(p1.y - p2.y, p3.x - p2.x, -D);
+-    }
+-    return d > 0 ? ISCW : (d < 0 ? ISCCW : ISON);
++    const d = P - D;
++    if (Math.abs(d) > AREA_SLACK * (Math.abs(P) + Math.abs(D))) return d;
++    return fma(p1.y - p2.y, p3.x - p2.x, -D);
+   }
+ 
++  static s(a: Point, b: Point, c: Point): number {
++    const d = TriangHelper.area2(a, b, c);
++    return d < 0 ? -1 : (d > 0 ? 1 : 0);
++  }
++
+   /** Is pc on segment [pa, pb]? */
+   static between(pa: Point, pb: Point, pc: Point): boolean {
+-    if (TriangHelper.ccw(pa, pb, pc) !== ISON) return false;
++    if (TriangHelper.s(pa, pb, pc) !== 0) return false;
+     const pba = { x: pb.x - pa.x, y: pb.y - pa.y };
+     const pca = { x: pc.x - pa.x, y: pc.y - pa.y };
+     return fma(pca.x, pba.x, pca.y * pba.y) >= 0 &&
+       fma(pca.x, pca.x, pca.y * pca.y) <= fma(pba.x, pba.x, pba.y * pba.y);
+   }
+ 
+-  static anyCollinear(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
+-    const c = TriangHelper.ccw;
+-    return c(pa,pb,pc)===ISON || c(pa,pb,pd)===ISON ||
+-           c(pc,pd,pa)===ISON || c(pc,pd,pb)===ISON;
+-  }
+-
+-  static collinearIntersects(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
+-    const b = TriangHelper.between;
+-    return b(pa,pb,pc) || b(pa,pb,pd) || b(pc,pd,pa) || b(pc,pd,pb);
+-  }
+-
+-  static crossIntersects(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
+-    const c = TriangHelper.ccw;
+-    const c1 = c(pa,pb,pc)===ISCCW ? 1 : 0;
+-    const c2 = c(pa,pb,pd)===ISCCW ? 1 : 0;
+-    const c3 = c(pc,pd,pa)===ISCCW ? 1 : 0;
+-    const c4 = c(pc,pd,pb)===ISCCW ? 1 : 0;
+-    return (c1^c2) !== 0 && (c3^c4) !== 0;
+-  }
+-
+   static intersects(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
+-    if (TriangHelper.anyCollinear(pa, pb, pc, pd))
+-      return TriangHelper.collinearIntersects(pa, pb, pc, pd);
+-    return TriangHelper.crossIntersects(pa, pb, pc, pd);
++    const c = TriangHelper.s, b = TriangHelper.between;
++    const abc = c(pa, pb, pc), abd = c(pa, pb, pd), cda = c(pc, pd, pa), cdb = c(pc, pd, pb);
++    if (abc === 0 || abd === 0 || cda === 0 || cdb === 0)
++      return b(pa,pb,pc) || b(pa,pb,pd) || b(pc,pd,pa) || b(pc,pd,pb);
++    return abc !== abd && cda !== cdb;
+   }
+ 
+   static isdiagNeighborhood(i: number, ip2: number, get: (n: number) => Point, pointn: number): boolean {
+     const ip1 = (i + 1) % pointn;
+     const im1 = (i + pointn - 1) % pointn;
+-    const c = TriangHelper.ccw;
+-    if (c(get(im1), get(i), get(ip1)) === ISCCW) {
+-      return c(get(i), get(ip2), get(im1)) === ISCCW &&
+-             c(get(ip2), get(i), get(ip1)) === ISCCW;
++    const c = TriangHelper.s;
++    if (c(get(im1), get(i), get(ip1)) < 0) {
++      return c(get(i), get(ip2), get(im1)) < 0 &&
++             c(get(ip2), get(i), get(ip1)) < 0;
+     }
+-    return c(get(i), get(ip2), get(ip1)) === ISCW;
++    return c(get(i), get(ip2), get(ip1)) > 0;
+   }
+ 
+   static isdiagonal(i: number, ip2: number, get: (n: number) => Point, pointn: number): boolean {
+@@ -135,10 +105,7 @@
+   return 0;
+ }
+ 
+-/** @see lib/pathplan/triang.c:ccw */
+-export function ccw(p1: Point, p2: Point, p3: Point): number {
+-  return TriangHelper.ccw(p1, p2, p3);
+-}
++export const sgn = TriangHelper.s;
+ 
+ /** @see lib/pathplan/tri.h:isdiagonal */
+ export function isdiagonal(i: number, ip2: number, get: (n: number) => Point, pointn: number): boolean {
+--- a/src/pathplan/shortest.ts
++++ b/src/pathplan/shortest.ts
+@@ -2,7 +2,10 @@
+ /** @see lib/pathplan/shortest.c */
+ 
+ import type { Point, Poly } from './types.js';
+-import { ccw, isdiagonal, ISCCW, ISCW } from './triang.js';
++import { sgn as ccw, isdiagonal } from './triang.js';
++import { fma } from '../common/fma.js';
++import { fmin, fmax } from '../common/libm-fminmax.js';
++import { dist2 } from '../common/spline-midpoint.js';
+ 
+ const NO_TRI = -1;
+ const DQ_FRONT = 1;
+@@ -66,7 +69,7 @@
+   static pointInTri(tri: Triangle, p: Point): boolean {
+     let sum = 0;
+     for (let ei = 0; ei < 3; ei++)
+-      if (ccw(tri.e[ei].pnl0.pp, tri.e[ei].pnl1.pp, p) !== ISCW) sum++;
++      if (ccw(tri.e[ei].pnl0.pp, tri.e[ei].pnl1.pp, p) <= 0) sum++;
+     return sum === 3 || sum === 0;
+   }
+ 
+@@ -85,7 +88,22 @@
+   static findTri(tris: Triangle[], p: Point): number {
+     for (let i = 0; i < tris.length; i++)
+       if (ShortestHelper.pointInTri(tris[i], p)) return i;
+-    return NO_TRI;
++    let nearest = NO_TRI, nd = 1e-6 * 1e-6;
++    for (let i = 0; i < tris.length; i++)
++      for (const e of tris[i].e) {
++        const d2 = ShortestHelper.segdist2(e.pnl0.pp, e.pnl1.pp, p);
++        if (d2 < nd) { nearest = i; nd = d2; }
++      }
++    return nearest;
++  }
++
++  static segdist2(a: Point, b: Point, p: Point): number {
++    const abx = b.x - a.x, aby = b.y - a.y;
++    const l2 = dist2(a, b);
++    let t = 0;
++    if (l2 > 0) t = fma(p.x - a.x, abx, (p.y - a.y) * aby) / l2;
++    t = fmax(0, fmin(t, 1));
++    return dist2(p, { x: fma(t, abx, a.x), y: fma(t, aby, a.y) });
+   }
+ 
+   static findMinX(ps: Point[]): number {
+@@ -101,7 +119,7 @@
+     const p1 = ps[minpi === 0 ? pn - 1 : minpi - 1];
+     const p3 = ps[(minpi + 1) % pn];
+     if (p1.x === p2.x && p2.x === p3.x && p3.y > p2.y) return true;
+-    return ccw(p1, p2, p3) !== ISCCW;
++    return ccw(p1, p2, p3) >= 0;
+   }
+ 
+   static loadForward(ps: Point[]): PNL[] {
+@@ -155,9 +173,9 @@
+ 
+   static finddqsplit(dq: Deque, pnl: PNL): number {
+     for (let idx = dq.fpnlpi; idx < dq.apex; idx++)
+-      if (ccw(dq.pnlps[idx+1].pp, dq.pnlps[idx].pp, pnl.pp) === ISCCW) return idx;
++      if (ccw(dq.pnlps[idx+1].pp, dq.pnlps[idx].pp, pnl.pp) < 0) return idx;
+     for (let idx = dq.lpnlpi; idx > dq.apex; idx--)
+-      if (ccw(dq.pnlps[idx-1].pp, dq.pnlps[idx].pp, pnl.pp) === ISCW) return idx;
++      if (ccw(dq.pnlps[idx-1].pp, dq.pnlps[idx].pp, pnl.pp) > 0) return idx;
+     return dq.apex;
+   }
+ 
+@@ -178,7 +196,7 @@
+   }
+ 
+   static fuGetPairLast(epnl1: PNL, dq: Deque): [PNL, PNL] {
+-    if (ccw(epnl1.pp, dq.pnlps[dq.fpnlpi].pp, dq.pnlps[dq.lpnlpi].pp) === ISCCW)
++    if (ccw(epnl1.pp, dq.pnlps[dq.fpnlpi].pp, dq.pnlps[dq.lpnlpi].pp) < 0)
+       return [dq.pnlps[dq.lpnlpi], epnl1];
+     return [epnl1, dq.pnlps[dq.lpnlpi]];
+   }
+@@ -186,7 +204,7 @@
+   static fuGetPairNormal(trip: Triangle, ei: number): [PNL, PNL] {
+     const e = trip.e[ei];
+     const pnl = trip.e[(ei + 1) % 3].pnl1;
+-    if (ccw(e.pnl0.pp, pnl.pp, e.pnl1.pp) === ISCCW) return [e.pnl1, e.pnl0];
++    if (ccw(e.pnl0.pp, pnl.pp, e.pnl1.pp) < 0) return [e.pnl1, e.pnl0];
+     return [e.pnl0, e.pnl1];
+   }
+ 

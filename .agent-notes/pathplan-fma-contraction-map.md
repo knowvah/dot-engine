@@ -72,6 +72,9 @@
    Fused-instruction count by function in the dylib: Proutespline 2, reallyroutespline 45+14 vec, solve3 5.
    (Other functions with fma, outside this task: Pshortestpath 5, triangulate 22, isdiagonal 23, ptVis 25,
    visibility 12, intersect 4, finddqsplit 2, area2/ccw/wind/dist2/in_poly 1 each.)
+   Since graphviz!5265 (carried 0027, 0028; #450) there is no `ccw`: its callers use `area2`, with the
+   same fused product. New sites are in `findtri` (`segdist2` and `dist2` inlined): `t`'s numerator
+   `fma(p.x-a.x, ab.x, (p.y-a.y)*ab.y)`, the nearest point `fma(t, ab.x, a.x)` and the same for y.
 3. Asm excerpts (`cc -O3 ... -g -S`, `.loc` = route.c/solvers.c line:col):
    ```
    solvers.c:41:27   fnmul d4,c_over_a,b3a        ; -(b3a*c_over_a) rounded

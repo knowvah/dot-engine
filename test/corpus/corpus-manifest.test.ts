@@ -52,10 +52,11 @@ const ADDED_AT_16_1_2 = ['2745', '2760', '2762', '2762_1', '2764', '2764_1', '28
 const ADDED_AT_16_1_3 = ['2750', '2753', '2754', '2879', '2880', 'xdot_span', 'xdot_slash_span'];
 
 /**
- * Sibling-root inputs once quarantined as `oracle-crash`. Native exits 1 on a
- * pathplan error (`destination point not in any triangle`): a render skip.
+ * Sibling-root inputs once quarantined as `oracle-crash`. Native exited 1 on a
+ * pathplan error (`destination point not in any triangle`), a render skip, until
+ * the oracle carried graphviz!5265 (#450); it renders them now.
  */
-const SIBLING_ROOT_RENDER_SKIPS: Record<string, string> = {
+const SIBLING_ROOT_PATHPLAN: Record<string, string> = {
   'tree-doc-infosrc-record': '../doc/infosrc/record.dot',
   'tree-doc-dotguide-structs': '../doc/dotguide/structs.dot',
   'tree-graphs-directed-structs': '../graphs/directed/structs.gv',
@@ -135,8 +136,8 @@ describe('corpus-manifest.json', () => {
     }
   });
 
-  it('scores the sibling-root pathplan render skips', () => {
-    for (const [id, path] of Object.entries(SIBLING_ROOT_RENDER_SKIPS)) {
+  it('scores the sibling-root inputs that once failed in pathplan', () => {
+    for (const [id, path] of Object.entries(SIBLING_ROOT_PATHPLAN)) {
       expect(byId.get(id), id).toEqual(applicableEntry(id, path));
     }
   });

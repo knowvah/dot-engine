@@ -47,6 +47,10 @@ function classify(lines: readonly string[]): Diagnostics {
   return { lost, routingFailures };
 }
 
+// Code review: only the lost-edge lines and the Pshortestpath failure count of
+// this native stderr are compared; the pathplan warning lines (with
+// machine-specific paths) are not. Revisit if the port's pathplan warnings
+// change or these captures are used off this machine.
 function nativeDiagnostics(id: string): Diagnostics {
   return classify(read(`refs/${id}.stderr`).split('\n'));
 }

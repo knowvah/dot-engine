@@ -104,7 +104,7 @@ const readJson = <T>(name: string): T =>
 const RENDER_SKIP_SURVEYED = [
   '1213-1', '1213-2', '1939', '2471', '2796', '2773', '2773_1',
   '2774', '2774_1', '2776', '2778', '2780', '1314', '2758', '2776_1', '2781',
-  '2781_1', '1332', '2470', 'graphs-structs', '2723', '1323', '1323_1', '2516',
+  '2781_1', '1332', '2470', '2723', '1323', '1323_1', '2516',
   '2619_1', '2619_2',
 ];
 /** #314: native ran from the repository root and did not find these ids'
@@ -124,17 +124,24 @@ const RANKSET_ORDER_ISSUE = '#376';
  * `oracle-error` until the next full survey. */
 const MIN_MAX_SET_IDS = ['1328', '2745'];
 const MIN_MAX_SET_ISSUE = '#377';
+/** #450: `Pshortestpath` failed on these until the carried oracle took
+ * graphviz!5265 (an end point that a rounding error puts outside takes the
+ * nearest triangle). Native and the port render them now; their `parity.json`
+ * rows stay `oracle-error` until the next full survey. */
+const END_POINT_ROUNDING_IDS = [
+  'graphs-structs', 'tree-doc-infosrc-record', 'tree-doc-dotguide-structs',
+  'tree-graphs-directed-structs',
+];
+const END_POINT_ROUNDING_ISSUE = '#450';
 /** Issue → the ids it took out of the render skip. */
 const RENDERS_AGAIN: ReadonlyArray<readonly [string, readonly string[]]> = [
   [HARNESS_IMAGE_ISSUE, HARNESS_IMAGE_IDS],
   [RANKSET_ORDER_ISSUE, RANKSET_ORDER_IDS],
   [MIN_MAX_SET_ISSUE, MIN_MAX_SET_IDS],
+  [END_POINT_ROUNDING_ISSUE, END_POINT_ROUNDING_IDS],
 ];
-/** Dot ids #298 admitted; the maintainer's pre-merge survey adds their rows. */
-const RENDER_SKIP_ADMITTED = [
-  '2746', 'tree-doc-infosrc-record', 'tree-doc-dotguide-structs',
-  'tree-graphs-directed-structs',
-];
+/** The dot id #298 admitted that native still does not render. */
+const RENDER_SKIP_ADMITTED = ['2746'];
 /** Ids that are render-skip oracle errors only on their own engine. */
 const RENDER_SKIP_ENGINE: Record<string, string[]> = {
   twopi: ['2095'],
@@ -293,7 +300,7 @@ describe('16.1.2 render skip (#299) ↔ registries', () => {
     const section = renderSkipSection().replace(/\s+/g, ' ');
     expect(section).toContain(`**\`dot\` survey, ${RENDER_SKIP_DOT.length} ids**`);
     expect(section).toContain(`${RENDER_SKIP_SURVEYED.length} were in the survey at 16.1.1`);
-    expect(section).toContain(`The other ${RENDER_SKIP_ADMITTED.length} were admitted`);
+    expect(section).toContain(`The other ${RENDER_SKIP_ADMITTED.length} was admitted`);
     expect(section).toContain(`**On the engine itself, ${RENDER_SKIP_ENGINE_IDS.length} ids**`);
     expect(knownDivergences().replace(/\s+/g, ' ')).toContain(
       `Its ${RENDER_SKIP_DOT.length} \`dot\` survey ids and ${RENDER_SKIP_ENGINE_IDS.length} engine ids are oracle errors`);

@@ -1,0 +1,129 @@
+From 8808248da87d5d8d7481ee2dd40e7ecdc1878ef1 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 24 Dec 2026 10:46:51 -0600
+Subject: [PATCH 28/28] pathplan Pshortestpath: fix: allow for rounding errors
+ in end points
+
+If an end point is meant to be on a side of the polygon, a rounding error can put
+it just outside. No triangle had this point then, and `Pshortestpath` failed.
+
+This also happened with exact coordinates if the compiler fuses a multiplication
+and a subtraction, as Clang does on Apple silicon. Only one of the two products
+is rounded then, so their difference is not 0 when they are equal.
+
+If no triangle has the point, take the nearest one if it is within 1e-6. `wind`
+has a tolerance too, but for an area, so for a thin triangle it accepts points
+that are far away. Routes that were found before do not change.
+
+Co-Authored-By: Claude Opus 5.6
+---
+ lib/pathplan/pathplan.3 |  1 +
+ lib/pathplan/shortest.c | 52 ++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 47 insertions(+), 6 deletions(-)
+
+diff --git a/lib/pathplan/pathplan.3 b/lib/pathplan/pathplan.3
+index c5a4f3510..3ef379f89 100644
+--- a/lib/pathplan/pathplan.3
++++ b/lib/pathplan/pathplan.3
+@@ -57,6 +57,7 @@ You pass endpoints interior to the polygon boundary.
+ A shortest path connecting the points that remains in the polygon
+ is returned in \fIoutput_route\fP.  If either endpoint does not lie in
+ the polygon, -1 is returned; otherwise, 0 is returned on success.
++An endpoint can be outside of the polygon by a rounding error.
+ The array of points in \fIoutput_route\fP is static to the library. It should
+ not be freed, and should be used before another call to \fIPshortestpath\fP.
+ .P
+diff --git a/lib/pathplan/shortest.c b/lib/pathplan/shortest.c
+index a8fb21414..256033371 100644
+--- a/lib/pathplan/shortest.c
++++ b/lib/pathplan/shortest.c
+@@ -58,6 +58,10 @@ typedef LIST(triangle_t) triangles_t;
+ static Ppoint_t *ops;
+ static size_t opn;
+ 
++/// how far outside of the polygon an end point can be, because of rounding
++/// errors
++static const double MAX_ROUNDING = 1e-6;
++
+ static int triangulate(triangles_t *tris, pointnlink_t **, size_t);
+ static int loadtriangle(triangles_t *tris, pointnlink_t *, pointnlink_t *,
+                         pointnlink_t *);
+@@ -69,6 +73,7 @@ static void splitdq(deque_t *dq, int, size_t);
+ static size_t finddqsplit(const deque_t *dq, pointnlink_t *);
+ 
+ static int pointintri(const triangles_t tris, size_t, Ppoint_t *);
++static size_t findtri(const triangles_t tris, Ppoint_t pp);
+ 
+ static int growops(size_t);
+ 
+@@ -176,9 +181,7 @@ int Pshortestpath(Ppoly_t *polyp, Ppoint_t eps[2], Ppolyline_t *output) {
+       connecttris(&tris, trii, trij);
+ 
+   /* find first and last triangles */
+-  for (trii = 0; trii < LIST_SIZE(&tris); trii++)
+-    if (pointintri(tris, trii, &eps[0]))
+-      break;
++  trii = findtri(tris, eps[0]);
+   if (trii == LIST_SIZE(&tris)) {
+     prerror("source point not in any triangle");
+     LIST_FREE(&tris);
+@@ -188,9 +191,7 @@ int Pshortestpath(Ppoly_t *polyp, Ppoint_t eps[2], Ppolyline_t *output) {
+     return -1;
+   }
+   ftrii = trii;
+-  for (trii = 0; trii < LIST_SIZE(&tris); trii++)
+-    if (pointintri(tris, trii, &eps[1]))
+-      break;
++  trii = findtri(tris, eps[1]);
+   if (trii == LIST_SIZE(&tris)) {
+     prerror("destination point not in any triangle");
+     LIST_FREE(&tris);
+@@ -440,6 +441,45 @@ static int pointintri(const triangles_t tris, size_t trii, Ppoint_t *pp) {
+   return sum == 3 || sum == 0;
+ }
+ 
++/// squared distance from a point to a line segment
++static double segdist2(Ppoint_t a, Ppoint_t b, Ppoint_t p) {
++  const Ppoint_t ab = {.x = b.x - a.x, .y = b.y - a.y};
++  const double length2 = dist2(a, b);
++  double t = 0; // position of the nearest point, from 0 at `a` to 1 at `b`
++  if (length2 > 0)
++    t = ((p.x - a.x) * ab.x + (p.y - a.y) * ab.y) / length2;
++  t = fmax(0, fmin(t, 1));
++  return dist2(p, (Ppoint_t){.x = a.x + t * ab.x, .y = a.y + t * ab.y});
++}
++
++/// find a triangle that has a point in it or on its sides
++///
++/// A point that is meant to be on a side of the polygon can be just outside of
++/// it, because of a rounding error. So if no triangle has the point, this takes
++/// the nearest one if it is close enough.
++///
++/// @return Index of the triangle, or the number of triangles if there is none
++static size_t findtri(const triangles_t tris, Ppoint_t pp) {
++  for (size_t trii = 0; trii < LIST_SIZE(&tris); trii++) {
++    if (pointintri(tris, trii, &pp))
++      return trii;
++  }
++
++  size_t nearest = LIST_SIZE(&tris);
++  double nearest_dist2 = MAX_ROUNDING * MAX_ROUNDING;
++  for (size_t trii = 0; trii < LIST_SIZE(&tris); trii++) {
++    for (int ei = 0; ei < 3; ei++) {
++      const tedge_t e = LIST_GET(&tris, trii).e[ei];
++      const double d2 = segdist2(*e.pnl0p->pp, *e.pnl1p->pp, pp);
++      if (d2 < nearest_dist2) {
++        nearest = trii;
++        nearest_dist2 = d2;
++      }
++    }
++  }
++  return nearest;
++}
++
+ static int growops(size_t newopn) {
+   if (newopn <= opn)
+     return 0;
+-- 
+2.54.0 (Apple Git-157)
+

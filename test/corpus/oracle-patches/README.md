@@ -46,9 +46,10 @@ merged fix, no fork branch is created or moved: in a detached worktree at
 with `-C <commit>`, and run `format-patch` once over the whole series so the
 patches number on from the last one. An MR of several commits gives several
 patches with the same `upstreamMr`. If the MR changes before it merges, export
-it again. Current case: !5263 (prism overlaps, graphviz#2919), patches 0025 and
-0026. Its two test commits are left out. The numbers 0020 to 0024 are taken by
-patches on another branch.
+it again. Current cases: !5263 (prism overlaps, graphviz#2919), patches 0025 and
+0026, without its two test commits; and !5265 (pathplan end points that a
+rounding error puts outside, #450), patches 0027 and 0028, without its test
+commit. The numbers 0020 to 0024 are taken by patches on another branch.
 
 ## Merged upstream fix recipe
 

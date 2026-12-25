@@ -188,6 +188,24 @@
       "upstreamIssue": 2919,
       "status": "filed",
       "dotEngineIssue": null
+    },
+    {
+      "patch": "0027-pathplan-remove-ccw-which-duplicates-area2.patch",
+      "slug": "pathplan-remove-ccw",
+      "forkBranch": "carried/pathplan-remove-ccw",
+      "upstreamMr": 5265,
+      "upstreamIssue": null,
+      "status": "filed",
+      "dotEngineIssue": 450
+    },
+    {
+      "patch": "0028-pathplan-Pshortestpath-fix-allow-for-rounding-errors.patch",
+      "slug": "shortestpath-rounding",
+      "forkBranch": "carried/shortestpath-rounding",
+      "upstreamMr": 5265,
+      "upstreamIssue": null,
+      "status": "filed",
+      "dotEngineIssue": 450
     }
   ]
 }

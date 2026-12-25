@@ -93,8 +93,9 @@ class of issue before assuming the patch is broken.
 
 ## Port side — POS_INJECT (committed, gated, inert in browser bundles)
 
-`src/layout/neato/splines.ts`'s `injectOraclePositions(g)`, called as
-the first statement of `splineEdgesShifted` (T1, landed 2026-07-12):
+`src/layout/neato/oracle-positions.ts`'s `injectOraclePositions(g)` (in
+`splines.ts` until #450), called as the first statement of
+`splineEdgesShifted` (T1, landed 2026-07-12):
 
 ```ts
 function injectOraclePositions(g: Graph): void {

@@ -1,6 +1,6 @@
-// Copied from graphviz tests/graphs/structs.gv: struct1:f2 -> struct3:here
-// fails routesplines through the side-port router (make_regular_edge,
-// pn == 0). The carried 16.1.1 oracle reports the failure once.
+// Copied from graphviz tests/graphs/structs.gv: a rounding error puts the end
+// point of struct1:f2 -> struct3:here outside of the routing polygon. Native
+// lost the edge until graphviz!5265, which routes it (carried patch 0028).
 digraph structs {
 node [shape=record];
     struct1 [shape=record,label="<f0> left|<f1> middle|<f2> right"];

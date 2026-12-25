@@ -1,5 +1,5 @@
-lib/pathplan//Users/scottseely/git/graphviz/lib/pathplan/shortest.c:333: triangulation failed
-lib/pathplan//Users/scottseely/git/graphviz/lib/pathplan/shortest.c:193: destination point not in any triangle
+lib/pathplan//Users/scottseely/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:338: triangulation failed
+lib/pathplan//Users/scottseely/git/sseely/graphviz-carried-1613/lib/pathplan/shortest.c:196: destination point not in any triangle
 Error: in routesplines, Pshortestpath failed
 Error: lost sh0006 sh0008 edge
 Error: lost sh0006 sh0008 edge
