@@ -84,11 +84,12 @@ export const HTML_OL  = 1 << 6; // 0x40
 export interface TextSpan {
   /** UTF-8 text content. @see lib/common/textspan.h:textspan_t.str */
   str: string;
-  /** Font name; null if unspecified. @see lib/common/textspan.h:textfont_t.name */
+  /** Font name as the DOT source gives it, not escaped; null if unspecified. @see lib/common/textspan.h:textfont_t.name */
   fontName: string | null;
   /** Font size in points; negative if unspecified. @see lib/common/textspan.h:textfont_t.size */
   fontSize: number;
-  /** Font color; null if unspecified. @see lib/common/textspan.h:textfont_t.color */
+  /** Font color as the DOT source gives it: not resolved, checked or escaped; null if
+   * unspecified. @see lib/common/textspan.h:textfont_t.color */
   fontColor: string | null;
   /** HTML font flags (HTML_BF, HTML_IF, HTML_UL, etc.). @see lib/common/textspan.h:textfont_t.flags */
   fontFlags: number;

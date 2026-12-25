@@ -12,14 +12,21 @@
  * (`entries`, `values`, `forEach`, `for..of`) is the stored strings too: the
  * writers walk it and print an html value in brackets.
  *
- * @internal No entry exports this type (#426 asks whether one should): a caller
- * reads values through `readGraph`, whose `AttributeView.html` carries the flag.
+ * The entries export the type, not the class (#426). `readGraph` is still the way
+ * to read values: its `AttributeView.html` carries the flag.
  * @see lib/cgraph/attr.c:agxget
  * @see lib/cgraph/refstr.c:aghtmlstr
  */
 
 import { textOf } from '../common/html-string.js';
 
+/**
+ * An object's attribute values by name, as `attrs` of a graph, node or edge
+ * holds them. `get` returns a value's text; iteration and {@link getRaw} return
+ * the stored string, in which an html-like value starts with a mark character.
+ * Use `readGraph` to read values: it tells html values apart.
+ * @see lib/cgraph/attr.c:agxget
+ */
 export class AttrMap extends Map<string, string> {
   /** The value's text, without the html mark (agxget). */
   override get(key: string): string | undefined {

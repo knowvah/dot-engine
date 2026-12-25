@@ -16,20 +16,24 @@ import type { Graph } from './graph.js';
 import type { Node } from './node.js';
 
 /**
- * Layout-engine algorithm data stored in ND_alg for the dot engine.
+ * Reserved for the dot engine, which stores no record in `Node.info.alg`: no node
+ * has this one.
  *
  * @see lib/dotgen/ — dot-engine algorithm data
  */
 export interface DotAlgData {
+  /** Marks the dot engine. */
   readonly kind: 'dot';
 }
 
 /**
- * Layout-engine algorithm data stored in ND_alg for the neato engine.
+ * Reserved for the neato engine, which stores no record in `Node.info.alg`: no node
+ * has this one.
  *
  * @see lib/neatogen/ — neato-engine algorithm data
  */
 export interface NeatoAlgData {
+  /** Marks the neato engine. */
   readonly kind: 'neato';
 }
 
@@ -44,6 +48,7 @@ export interface NeatoAlgData {
  * @see lib/fdpgen/fdp.h:DNODE / PARENT
  */
 export interface FdpAlgData {
+  /** Marks fdp's record of a node of the input graph. */
   readonly kind: 'fdp';
   /** Derived node for this real node. @see lib/fdpgen/fdp.h:DNODE */
   dnode: Node | null;
@@ -59,6 +64,7 @@ export interface FdpAlgData {
  * @see lib/fdpgen/fdp.h:dndata
  */
 export interface FdpDndata {
+  /** Marks fdp's record of a node of a derived graph. */
   readonly kind: 'fdp-dndata';
   /** Degree of node. @see lib/fdpgen/fdp.h:DEG */
   deg: number;
@@ -76,34 +82,60 @@ export interface FdpDndata {
 
 /**
  * Per-node init data for the circo engine (ndata in C).
- * Stored in ND_alg on original-graph nodes during Pass 0.
+ * Stored in ND_alg on original-graph nodes during Pass 0. Building the derived
+ * graph replaces it with {@link CircoCData}, so no node has it after a layout.
  * @see lib/circogen/circular.h:ndata
  */
 export interface CircoNData {
+  /** Marks circo's first record of a node, before the derived graph is built. */
   readonly kind: 'circo-ndata';
+  /** C's link to the derived node. Always null in this port, which links the node
+   * by its {@link CircoCData}. @see lib/circogen/circular.h:DNODE */
   dnode: unknown;
 }
 
 /**
  * Rich per-node layout data for the circo engine (cdata in C).
- * Stored in ND_alg on derived-graph nodes across Passes 1–4.
+ * It belongs to a derived-graph node, across Passes 1–4. The input node that the
+ * derived node stands for has the same record in ND_alg, and keeps it after the
+ * layout (all but the first node, whose record circo clears, as C does).
  * @see lib/circogen/circular.h:cdata
  */
 export interface CircoCData {
+  /** Marks circo's working record of a node. */
   readonly kind: 'circo-cdata';
+  /** Bits: visited, on stack, parent, on path, neighbor. @see lib/circogen/circular.h:FLAGS */
   flags: number;
+  /** Parent in the block search; null for the root. @see lib/circogen/circular.h:PARENT */
   parent: unknown;
+  /** The block that contains the node. @see lib/circogen/circular.h:BLOCK */
   block: unknown;
-  bc: { val: number; lowVal: number };
+  /** Numbers of the search for biconnected blocks. @see lib/circogen/circular.h:cdata.u.bc */
+  bc: {
+    /** Visit order of the node. @see lib/circogen/circular.h:VAL */
+    val: number;
+    /** Lowest visit order reachable from it. @see lib/circogen/circular.h:LOWVAL */
+    lowVal: number;
+  };
+  /** The node's copy in the block skeleton. @see lib/circogen/circular.h:CLONE */
   clone: unknown;
+  /** Parent in the skeleton's spanning tree. @see lib/circogen/circular.h:TPARENT */
   tparent: unknown;
+  /** Leaf at the end of the longest path from the node. @see lib/circogen/circular.h:LEAFONE */
   leafone: unknown;
+  /** Leaf at the end of the second longest path. @see lib/circogen/circular.h:LEAFTWO */
   leaftwo: unknown;
+  /** Length of the longest path, in edges. @see lib/circogen/circular.h:DISTONE */
   fdist: number;
+  /** Length of the second longest path, in edges. @see lib/circogen/circular.h:DISTTWO */
   sdist: number;
+  /** Index of the node in the block's circle. @see lib/circogen/circular.h:POSITION */
   pos: number;
+  /** Offset angle of the child blocks, in radians. @see lib/circogen/circular.h:PSI */
   psi: number;
+  /** Number of edges, counted while the skeleton is built. @see lib/circogen/blockpath.c:DEGREE */
   degree: number;
+  /** The derived node this record belongs to. */
   derivedNode: unknown;
 }
 
@@ -126,6 +158,7 @@ export const THETA_UNSET = 10.0;
  * @see lib/twopigen/circle.c:initLayout
  */
 export interface TwopiAlgData {
+  /** Marks the twopi engine. */
   readonly kind: 'twopi';
   /** BFS distance to nearest leaf. @see lib/twopigen/circle.h:rdata:nStepsToLeaf (SLEAF) */
   nStepsToLeaf: number;
@@ -160,17 +193,20 @@ export interface TwopiAlgData {
  * @see lib/osage/osageinit.c:PARENT macro
  */
 export interface OsageAlgData {
+  /** Marks the osage engine. */
   readonly kind: 'osage';
   /** The cluster graph that owns this node. @see lib/osage/osageinit.c:ND_alg usage */
   readonly ownerCluster: Graph;
 }
 
 /**
- * Layout-engine algorithm data stored in ND_alg for the patchwork engine.
+ * Reserved for the patchwork engine, which stores no record in `Node.info.alg`: no
+ * node has this one.
  *
  * @see lib/patchwork/ — patchwork-engine algorithm data
  */
 export interface PatchworkAlgData {
+  /** Marks the patchwork engine. */
   readonly kind: 'patchwork';
 }
 

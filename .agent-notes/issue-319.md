@@ -1,6 +1,8 @@
 # issue-319 mission (group `anchors`): observations (2026-12-10)
 
 ## Observation: candidate refactor, edge labels between endEdgeGraphics and endEdge (AD-4 B)
+- **Superseded by #426 (2026-12-24)**: `renderEdge` (`src/gvc/device-edge.ts`) now sends the labels
+  itself, so a renderer must not call `renderEdgeLabels`. See `.agent-notes/issue-426.md`.
 - **Context**: T3 routed every renderer's `endEdge` through the shared `renderEdgeLabels` (AD-4 A).
 - **Finding**: C emits an edge's labels in `emit_end_edge`, before `gvrender_end_edge`
   (`emit.c:2934-3001`), for every renderer. The port has each renderer call `renderEdgeLabels` inside

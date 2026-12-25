@@ -40,10 +40,20 @@ export type RatioKind =
  * @see lib/common/types.h:fontname_kind
  */
 export const FontnameKind = {
+  /** `fontnames` unset, `gd` or unknown: write the native family of a PostScript
+   * font name (`Times-Roman` gives `Times,serif`), and any other name as given. */
   NativeFonts: 0,
+  /** `fontnames=ps`: write the PostScript name. */
   PsFonts: 1,
+  /** `fontnames=svg`: write a generic SVG family. */
   SvgFonts: 2,
 } as const;
+/**
+ * The graph's `fontnames` attribute as a number: 0 (native names, the default),
+ * 1 (`ps`) or 2 (`svg`). The svg renderer chooses font names by it.
+ *
+ * @see lib/common/types.h:fontname_kind
+ */
 export type FontnameKind = (typeof FontnameKind)[keyof typeof FontnameKind];
 
 // ---------------------------------------------------------------------------

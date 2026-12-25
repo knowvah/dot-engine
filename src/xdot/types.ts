@@ -8,8 +8,15 @@ export const XDOT_PARSE_ERROR = 0x1;
 
 export type XdotGradType = "none" | "linear" | "radial";
 
+/**
+ * One color stop of a gradient.
+ * @see lib/xdot/xdot.h:xdot_color_stop
+ */
 export interface XdotColorStop {
+  /** Position along the gradient, 0 to 1. */
   frac: number;
+  /** The color as xdot writes it, e.g. `#ff0000` or `red`. Not checked: a `_draw_`
+   * attribute in the DOT source can put any text here, so escape it. */
   color: string;
 }
 
@@ -60,7 +67,8 @@ export type XdotColor =
   | {
       /** A plain color (`xd_none`). */
       type: "none";
-      /** The color as xdot writes it, e.g. `#ff0000` or `red`. @see lib/xdot/xdot.h:xdot_color.u.clr */
+      /** The color as xdot writes it, e.g. `#ff0000` or `red`. Not checked, like
+       * {@link XdotColorStop.color}. @see lib/xdot/xdot.h:xdot_color.u.clr */
       clr: string;
     }
   | {
@@ -76,13 +84,23 @@ export type XdotColor =
       ring: XdotRadialGrad;
     };
 
+/**
+ * Which part of a text is at its position: the left end, the middle or the right
+ * end.
+ * @see lib/xdot/xdot.h:xdot_align
+ */
 export type XdotAlign = "left" | "center" | "right";
 
+/**
+ * A point of an xdot polygon, Bézier or polyline.
+ * @see lib/xdot/xdot.h:xdot_point
+ */
 export interface XdotPoint {
   /** x coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   x: number;
   /** y coordinate in PostScript points. Y-up origin; caller flips for SVG. */
   y: number;
+  /** Always 0 from the parser: the xdot text has no z. */
   z: number;
 }
 

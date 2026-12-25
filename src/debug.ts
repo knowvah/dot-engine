@@ -6,13 +6,64 @@
  * Add a new member here when a new diagnostic category is introduced.
  */
 export type DebugRecord =
-  | { kind: 'rank';   nodeId: string; rank: number }
-  | { kind: 'rank-alias-start'; nodeId: string; rankValue: number }
-  | { kind: 'rank-alias-end';   nodeId: string; xCoord: number; rankRestored: number }
-  | { kind: 'spline'; edgeId: string; points: readonly [number, number][] }
-  | { kind: 'coord-space'; phase: string; nodeId: string;
-      x: number; y: number; unit: 'pt' | 'in' }
-  | { kind: 'prng';   seed: number; value: number; index: number };
+  | {
+      /** Reserved: a node got its rank. */
+      kind: 'rank';
+      /** The node. */
+      nodeId: string;
+      /** The rank it got. */
+      rank: number;
+    }
+  | {
+      /** Reserved: the x coordinate pass starts to reuse a node's rank field. */
+      kind: 'rank-alias-start';
+      /** The node. */
+      nodeId: string;
+      /** The rank before the reuse. */
+      rankValue: number;
+    }
+  | {
+      /** Reserved: the x coordinate pass gives the rank field back. */
+      kind: 'rank-alias-end';
+      /** The node. */
+      nodeId: string;
+      /** The x coordinate the field held. */
+      xCoord: number;
+      /** The rank put back. */
+      rankRestored: number;
+    }
+  | {
+      /** Reserved: an edge was routed. */
+      kind: 'spline';
+      /** The edge. */
+      edgeId: string;
+      /** The control points, as `[x, y]`. */
+      points: readonly [number, number][];
+    }
+  | {
+      /** Reserved: a node's position changed unit. */
+      kind: 'coord-space';
+      /** The layout phase that changed it. */
+      phase: string;
+      /** The node. */
+      nodeId: string;
+      /** x, in `unit`. */
+      x: number;
+      /** y, in `unit`. */
+      y: number;
+      /** Points or inches. */
+      unit: 'pt' | 'in';
+    }
+  | {
+      /** Reserved: the random number generator gave a value. */
+      kind: 'prng';
+      /** The generator's seed. */
+      seed: number;
+      /** The value. */
+      value: number;
+      /** How many values came before it. */
+      index: number;
+    };
 
 /**
  * Flags for diagnostic output. All fields are optional; omitting a flag is

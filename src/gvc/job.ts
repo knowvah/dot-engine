@@ -3,59 +3,24 @@
 /**
  * RenderJob — full implementation, replacing the T25 scaffold.
  *
- * Ports GVJ_s and obj_state_s from lib/gvc/gvcjob.h.
+ * Ports GVJ_s from lib/gvc/gvcjob.h. obj_state_s and its enums are in
+ * obj-state.ts, split off to keep this file under the size cap; re-exported here.
  *
  * @see lib/gvc/gvcjob.h:GVJ_s
- * @see lib/gvc/gvcjob.h:obj_state_s
  * @see lib/gvc/gvdevice.c:gvprintdouble
  */
 
 import { InternalError } from '../errors.js';
-import type { Graph } from '../model/graph.js';
 import { FontnameKind } from '../model/layoutParams.js';
-import type { Node } from '../model/node.js';
-import type { Edge } from '../model/edge.js';
 import type { Point, Box } from '../model/geom.js';
-import type { GVColor } from '../common/color.js';
 import type { TextMeasurer } from '../common/textmeasure.js';
+import type { ImageSizer } from '../common/htmltable-types.js';
 import type { RendererPlugin } from './context.js';
-import { PenType, FillType } from './context.js';
 import { printfFixed } from '../util/printf-round.js';
+import type { EmitState, ObjState } from './obj-state.js';
 
-// ---------------------------------------------------------------------------
-// Enums — values must match C exactly
-// ---------------------------------------------------------------------------
-
-/** @see lib/gvc/gvcjob.h:obj_type */
-export const enum ObjType {
-  RootGraph = 0,
-  Cluster    = 1,
-  Node       = 2,
-  Edge       = 3,
-}
-
-/** @see lib/gvc/gvcjob.h:emit_state_t */
-export const enum EmitState {
-  GDraw  = 0,
-  CDraw  = 1,
-  TDraw  = 2,
-  HDraw  = 3,
-  GLabel = 4,
-  CLabel = 5,
-  TLabel = 6,
-  HLabel = 7,
-  NDraw  = 8,
-  EDraw  = 9,
-  NLabel = 10,
-  ELabel = 11,
-}
-
-/** @see lib/gvc/gvcjob.h:map_shape_t */
-export const enum MapShape {
-  Rectangle = 0,
-  Circle    = 1,
-  Polygon   = 2,
-}
+export { ObjType, EmitState, MapShape, createObjState } from './obj-state.js';
+export type { ObjState } from './obj-state.js';
 
 // ---------------------------------------------------------------------------
 // Flag bit constants — @see lib/gvc/gvcjob.h
@@ -88,136 +53,6 @@ export const GVRENDER_DOES_Z             = 1 << 24;
 export const GVRENDER_NO_WHITE_BG        = 1 << 25;
 export const LAYOUT_NOT_REQUIRED         = 1 << 26;
 export const OUTPUT_NOT_REQUIRED         = 1 << 27;
-
-// ---------------------------------------------------------------------------
-// ObjState — @see lib/gvc/gvcjob.h:obj_state_s
-// ---------------------------------------------------------------------------
-
-/** TypeScript equivalent of obj_state_t. @see lib/gvc/gvcjob.h:obj_state_s */
-export interface ObjState {
-  parent: ObjState | null;
-  type: ObjType;
-  graphObj: Graph | Node | Edge | null;
-  emitState: EmitState;
-  penColor: GVColor;
-  fillColor: GVColor;
-  stopColor: GVColor;
-  gradientAngle: number;
-  gradientFrac: number;
-  pen: PenType;
-  fill: FillType;
-  penWidth: number;
-  rawStyle: string[];
-  label: string | null;
-  xlabel: string | null;
-  tailLabel: string | null;
-  headLabel: string | null;
-  url: string | null;
-  /** obj->id as initObjMapData resolved it. emit_page swaps the root obj's id
-   * for the layer-prefixed page id between begin_page and end_page
-   * (device.ts renderPage), and restores it after. */
-  id: string | null;
-  labelUrl: string | null;
-  tailUrl: string | null;
-  headUrl: string | null;
-  tooltip: string | null;
-  labelTooltip: string | null;
-  tailTooltip: string | null;
-  headTooltip: string | null;
-  target: string | null;
-  labelTarget: string | null;
-  tailTarget: string | null;
-  headTarget: string | null;
-  explicitTooltip: boolean;
-  explicitTailTooltip: boolean;
-  explicitHeadTooltip: boolean;
-  explicitLabelTooltip: boolean;
-  explicitTailTarget: boolean;
-  explicitHeadTarget: boolean;
-  explicitEdgeTarget: boolean;
-  explicitTailUrl: boolean;
-  explicitHeadUrl: boolean;
-  labelEdgeAligned: boolean;
-  urlMapShape: MapShape;
-  urlMapPts: Point[];
-  urlBsplineMapPts: Point[][];
-  tailEndMapPts: Point[];
-  headEndMapPts: Point[];
-}
-
-// ---------------------------------------------------------------------------
-// createObjState — @see lib/common/emit.c:push_obj_state
-// ---------------------------------------------------------------------------
-
-/** Default paint fields for a new obj-state. @see lib/common/emit.c:push_obj_state */
-function defaultObjPaint(): Pick<ObjState,
-  | 'penColor' | 'fillColor' | 'stopColor'
-  | 'gradientAngle' | 'gradientFrac'
-  | 'pen' | 'fill' | 'penWidth' | 'rawStyle'
-> {
-  return {
-    penColor: { type: 'string', s: 'black' },
-    fillColor: { type: 'string', s: 'white' },
-    stopColor: { type: 'none' },
-    gradientAngle: 0, gradientFrac: 0,
-    pen: PenType.Solid, fill: FillType.None, penWidth: 1.0,
-    rawStyle: [],
-  };
-}
-
-/** Default URL/label string fields for a new obj-state. Null everywhere. */
-function defaultObjStrings(): Pick<ObjState,
-  | 'label' | 'xlabel' | 'tailLabel' | 'headLabel'
-  | 'url' | 'id' | 'labelUrl' | 'tailUrl' | 'headUrl'
-  | 'tooltip' | 'labelTooltip' | 'tailTooltip' | 'headTooltip'
-  | 'target' | 'labelTarget' | 'tailTarget' | 'headTarget'
-> {
-  return {
-    label: null, xlabel: null, tailLabel: null, headLabel: null,
-    url: null, id: null, labelUrl: null, tailUrl: null, headUrl: null,
-    tooltip: null, labelTooltip: null, tailTooltip: null, headTooltip: null,
-    target: null, labelTarget: null, tailTarget: null, headTarget: null,
-  };
-}
-
-/** Default explicit-flag and map fields for a new obj-state. All false/empty. */
-function defaultObjFlags(): Pick<ObjState,
-  | 'explicitTooltip' | 'explicitTailTooltip' | 'explicitHeadTooltip'
-  | 'explicitLabelTooltip' | 'explicitTailTarget' | 'explicitHeadTarget'
-  | 'explicitEdgeTarget' | 'explicitTailUrl' | 'explicitHeadUrl'
-  | 'labelEdgeAligned'
-  | 'urlMapShape' | 'urlMapPts' | 'urlBsplineMapPts'
-  | 'tailEndMapPts' | 'headEndMapPts'
-> {
-  return {
-    explicitTooltip: false, explicitTailTooltip: false,
-    explicitHeadTooltip: false, explicitLabelTooltip: false,
-    explicitTailTarget: false, explicitHeadTarget: false,
-    explicitEdgeTarget: false, explicitTailUrl: false,
-    explicitHeadUrl: false, labelEdgeAligned: false,
-    urlMapShape: MapShape.Rectangle,
-    urlMapPts: [], urlBsplineMapPts: [],
-    tailEndMapPts: [], headEndMapPts: [],
-  };
-}
-
-/**
- * Allocate a fresh default ObjState matching C's push_obj_state (no parent).
- * pen=SOLID, fill=NONE, penWidth=1.0; penColor black, fillColor white so
- * emitStyle emits "fill=none stroke=black" for unstyled objects (byte-stable).
- * Batch-2 callers overwrite type/graphObj/emitState per object.
- *
- * NOTE: fresh object per call; do NOT pool prematurely — profile first.
- * @see lib/common/emit.c:push_obj_state
- */
-export function createObjState(type: ObjType = ObjType.Node): ObjState {
-  return {
-    parent: null, type, graphObj: null, emitState: EmitState.NDraw,
-    ...defaultObjPaint(),
-    ...defaultObjStrings(),
-    ...defaultObjFlags(),
-  };
-}
 
 // ---------------------------------------------------------------------------
 // printDouble helpers — @see lib/gvc/gvdevice.c:gv_trim_zeros
@@ -272,10 +107,16 @@ function trimZeros(buf: string): string {
  * @see lib/gvc/gvcjob.h:GVJ_s
  */
 export class RenderJob {
+  /** What {@link write}, {@link printDouble} and {@link printPoint} appended, in
+   * order; `render` joins it. Use those methods. */
   readonly output: string[] = [];
+  /** The text measurer of the rendering context. */
   readonly measurer: TextMeasurer;
+  /** The output format asked for, as given to `render`: `svg`, `dot:core`. */
   readonly format: string;
 
+  /** The layout's bounding box in points, y up, without `pad`.
+   * @see lib/common/emit.c:init_gvc */
   bb: Box = { ll: { x: 0, y: 0 }, ur: { x: 0, y: 0 } };
   /** `pad=`, or else the render device's default pad (`RendererPlugin.defaultPad`).
    * @see lib/common/emit.c:3290-3304 init_job_pad */
@@ -295,22 +136,43 @@ export class RenderJob {
    * multiplied by dpi / 72. `zoom` below stays 1: svg coordinates are not scaled.
    * @see lib/common/emit.c:init_job_viewport */
   fitZoom: number = 1.0;
+  /** Always 1 (see {@link fitZoom}). The shape methods' points are multiplied by
+   * it and by {@link devscale}. */
   zoom: number = 1.0;
   /** init_job_viewport's port size in points, scaled by Z, not rotated (the
    * size= fit or `viewport=`). The SVG dims read it.
    * @see lib/gvc/gvcjob.h:GVJ_s.view; lib/common/emit.c:init_job_viewport */
   view: Point = { x: 0, y: 0 };
+  /** Device units per inch: the graph's `dpi=` or `resolution=`, else 72.
+   * @see lib/common/emit.c:init_job_dpi */
   dpi: Point = { x: 96, y: 96 };
+  /** Page rotation in degrees: 90 for a landscape graph, else 0.
+   * @see lib/common/emit.c:init_job_viewport */
   rotation: number = 0;
+  /** Device units per point: `fitZoom * dpi / 72`. The coordinates a renderer
+   * gets are not multiplied by it. @see lib/common/emit.c:init_job_viewport */
   scale: Point = { x: 1, y: 1 };
+  /** Offset in points, added to the shape methods' points before
+   * {@link devscale}. `render` leaves it at 0. */
   translation: Point = { x: 0, y: 0 };
+  /** Factor on the shape methods' points. A renderer may set it in `beginGraph`:
+   * the svg renderer sets y to -1, for y down. @see lib/gvc/gvcjob.h:GVJ_s */
   devscale: Point = { x: 1, y: 1 };
+  /** C's emit flags as bits. The map renderers set EMIT_CLUSTERS_LAST (4) in
+   * `beginGraph`, to get a cluster after its contents. An edge label's
+   * `beginAnchor` then also comes after the label, right before `endAnchor`.
+   * @see lib/gvc/gvcjob.h:EMIT_CLUSTERS_LAST */
   flags: number = 0;
+  /** How many layers `layers=` names; 1 without layers. */
   numLayers: number = 1;
+  /** The layer being rendered, from 1. It is 0 in `beginGraph`, and greater than
+   * {@link numLayers} in `endGraph`. */
   layerNum: number = 1;
   /** Layer names indexed 1..numLayers (set when rendering a layered graph). */
   layerIDs: (string | null)[] = [];
+  /** Always 0: nothing in this port sets it. A node's id is `obj.id`. */
   nodeId: number = 0;
+  /** Always 0: nothing in this port sets it. An edge's id is `obj.id`. */
   edgeId: number = 0;
   /** Monotonic counter for linear gradient ids per render.
    * @see AD1; plugin/core/gvrender_core_svg.c:572 (static gradId) */
@@ -350,8 +212,16 @@ export class RenderJob {
   /** Active renderer plugin; set by render() before walkNodes. */
   renderer?: RendererPlugin;
 
+  // `declare`: no own property until render() or gvloadimageSelect sets one. In the
+  // class, and not an augmentation in render-usershape.ts, because no declaration
+  // file that a consumer's import reaches imports that one.
+  /** The rendering context's `imageSizer`; absent, `setImageSizer`'s is used. */
+  declare imageSizer?: ImageSizer | undefined;
+  /** `job->loadimage.engine` is set (a `gvloadimage_select` succeeded). */
+  declare loadimageEngineSet?: boolean;
+
   /**
-   * When set, overrides the label emit-state that {@link gvrenderTextspan} and
+   * When set, overrides the label emit-state that `gvrenderTextspan` and
    * withLabelEmitState would otherwise derive from the object type. Used to route
    * an edge's HEAD/TAIL label into EMIT_HLABEL/EMIT_TLABEL (→ `_hldraw_`/
    * `_tldraw_`) rather than the default EMIT_ELABEL. Null outside that window.

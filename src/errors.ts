@@ -6,7 +6,8 @@
  * Consumers branch on the stable `code` / `type` fields; the
  * `code -> friendlyMessage` map is the single seam a future i18n library
  * replaces. This module is a runtime leaf: the only project import is the
- * type-only `Expectation` (also re-exported), which is erased at compile time.
+ * type-only import of the parser's `Expectation` types (also re-exported), which
+ * is erased at compile time.
  *
  * @see plans/structured-errors/decisions.md
  */
@@ -14,6 +15,10 @@
 import type { Expectation } from './parser/dot.js';
 
 export type { Expectation };
+export type {
+  AnyExpectation, ClassExpectation, EndExpectation, LiteralExpectation, OtherExpectation,
+  ClassParts, ClassRange,
+} from './parser/dot.js';
 
 /** Stable public alias of peggy's expectation union (SYNTAX_* errors only). */
 export type GvExpectation = Expectation;

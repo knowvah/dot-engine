@@ -19,7 +19,12 @@ import type { ArrowDrawOp } from '../common/arrows-types.js';
  *
  * @see lib/common/geom.h: struct pointf_s { double x, y; }
  */
-export type Point = { x: number; y: number };
+export type Point = {
+  /** Horizontal coordinate, growing to the right. */
+  x: number;
+  /** Vertical coordinate, growing upward in a layout. */
+  y: number;
+};
 
 // ---------------------------------------------------------------------------
 // Boxes
@@ -34,7 +39,12 @@ export type Point = { x: number; y: number };
  *
  * @see lib/common/geom.h: typedef struct { pointf LL, UR; } boxf
  */
-export type Box = { ll: Point; ur: Point };
+export type Box = {
+  /** Lower-left corner. */
+  ll: Point;
+  /** Upper-right corner. */
+  ur: Point;
+};
 
 // ---------------------------------------------------------------------------
 // Bezier curves and splines

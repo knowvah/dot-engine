@@ -7,4 +7,5 @@ export { XDOT_PARSE_ERROR } from './types.js';
 export type { Xdot, XdotOp, XdotStats, XdotColor, OpFunctions } from './types.js';
 export type {
   XdotRect, XdotPolyline, XdotText, XdotFont, XdotImage, XdotLinearGrad, XdotRadialGrad,
+  XdotPoint, XdotAlign, XdotColorStop,
 } from './types.js';

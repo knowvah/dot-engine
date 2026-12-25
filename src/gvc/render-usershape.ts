@@ -10,7 +10,7 @@
 
 import type { Box, Point } from '../model/geom.js';
 import type { RenderJob } from './job.js';
-import { imageIsSupplied, usershapeSizePts, usershapeType, type ImageSizer } from './usershape.js';
+import { imageIsSupplied, usershapeSizePts, usershapeType } from './usershape.js';
 import { ImageType } from './image-type.js';
 import { agwarningf } from '../common/agerr.js';
 import { expandBoxPoint } from '../common/emit-bb.js';
@@ -147,19 +147,6 @@ function polygonBox(a: readonly Point[]): Box {
   const b: Box = { ll: { x: first.x, y: first.y }, ur: { x: first.x, y: first.y } };
   for (let i = 1; i < a.length; i++) expandBoxPoint(b, a[i]!);
   return b;
-}
-
-/**
- * The rendering context's image sizer (the port's gvusershape dictionary),
- * set on the job by `render` beside `imageResolver`; undefined means the
- * global `setImageSizer`.
- */
-declare module './job.js' {
-  interface RenderJob {
-    imageSizer?: ImageSizer | undefined;
-    /** `job->loadimage.engine` is set (a `gvloadimage_select` succeeded). */
-    loadimageEngineSet?: boolean;
-  }
 }
 
 /**

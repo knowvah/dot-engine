@@ -22,6 +22,7 @@ import {
 } from './map.js';
 import { makeJob, makeObjState, makeGraph, makeNode } from './map-test-helpers.js';
 import { MapShape } from '../gvc/job.js';
+import { renderEdge } from '../gvc/device.js';
 import { resolveNodeMapData } from '../gvc/node-map-data.js';
 import { Graph } from '../model/graph.js';
 import type { Point, Spline } from '../model/geom.js';
@@ -382,23 +383,34 @@ describe('anchor attribute escaping (cmapx and svg, native-pinned)', () => {
   });
 });
 
-// emit_end_edge calls emit_edge_label for every edge, so the map renderers'
-// endEdge reaches renderEdgeLabels even when no map context is set (a hook
-// driven by hand), as the RendererPlugin.endEdge contract requires.
-describe('MapRendererBase.endEdge reaches the label emit without beginGraph', () => {
-  it('opens the label hot spot through mapLabel', () => {
-    const calls: string[] = [];
-    class SpyCmapx extends CmapxRenderer {
-      override mapLabel(lab: TextlabelT): void { calls.push(lab.text); }
-    }
+// emit_end_edge calls emit_edge_label for every edge, whatever the renderer:
+// device-edge.ts:renderEdge does, so a map renderer's own endEdge emits nothing.
+describe('the label hot spot of an edge comes from renderEdge, not endEdge', () => {
+  class SpyCmapx extends CmapxRenderer {
+    readonly calls: string[] = [];
+    override mapLabel(lab: TextlabelT): void { this.calls.push(lab.text); }
+  }
+
+  function labelledEdge(): Edge {
     const g = makeGraph();
     const e = new Edge(makeNode(g, 'a'), makeNode(g, 'b'), '');
+    e.attrs.set('labelURL', 'u');
     e.info.label = { ...stubTextlabel('L'), set: true };
+    return e;
+  }
+
+  it('renderEdge opens it through mapLabel, without beginGraph', () => {
+    const r = new SpyCmapx();
+    renderEdge(labelledEdge(), r, makeJob());
+    expect(r.calls).toEqual(['L']);
+  });
+
+  it('endEdge called by hand emits nothing', () => {
+    const r = new SpyCmapx();
     const job = makeJob();
-    const obj = makeObjState();
-    Object.assign(obj, { id: 'edge1', labelUrl: 'u' });
-    job.pushObj(obj);
-    new SpyCmapx().endEdge(e, job);
-    expect(calls).toEqual(['L']);
+    job.pushObj(Object.assign(makeObjState(), { id: 'edge1', labelUrl: 'u' }));
+    r.endEdge(labelledEdge(), job);
+    expect(r.calls).toEqual([]);
+    expect(job.output).toEqual([]);
   });
 });

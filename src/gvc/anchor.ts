@@ -143,7 +143,7 @@ function resolveEdgeTooltips(e: Edge, obj: ObjState): void {
 
 /**
  * Resolve an edge's anchor fields into job.obj, mirroring emit_begin_edge.
- * The whole-edge anchor (svg endEdge) and the per-label sub-anchors
+ * The whole-edge anchor (svg beginEdge) and the per-label sub-anchors
  * (renderEdgeLabels) read these. map_* fields are not populated (SVG has no
  * maps).
  * @see lib/common/emit.c:emit_begin_edge (2706-2845)

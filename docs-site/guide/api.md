@@ -321,9 +321,12 @@ highest-quality registered renderer for a format. `imageSizer` and
 and `setImageResolver`. `inlineImages` (default `false`) does what
 `render`'s [`inlineImages`](#inlineimages) option does: the SVG renderer asks the
 resolver registered with `setImageResolver` for each image and inlines a `data:`
-URI on a hit. `LayoutEngine`, `RendererPlugin` and `DebugOptions` can be
-imported as types; see [Types](/guide/types#gvccontext-types) for what each does
-and its limits.
+URI on a hit. `LayoutEngine`, `RendererPlugin`, `DebugOptions` and `RenderJob`
+(what a renderer writes to) can be imported as types, and the enums a renderer
+compares against, such as `PenType`, as values; see
+[Types](/guide/types#gvccontext-types) for what each does and its limits, and
+[Compatibility of the types](/guide/types#compatibility-of-the-types) for what may
+change in them without a major version.
 [Reference](/reference/).
 
 ## `@knowvah/dot-engine/api`

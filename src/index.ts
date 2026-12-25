@@ -161,6 +161,14 @@ export type {
  * on `type`. {@link GvExpectation} is an alias of it.
  */
 export type { Expectation } from './errors.js';
+export type {
+  AnyExpectation, ClassExpectation, EndExpectation, LiteralExpectation, OtherExpectation, ClassRange,
+} from './errors.js';
+/**
+ * The characters of a {@link ClassExpectation}: an array of single characters and
+ * {@link ClassRange}s.
+ */
+export type { ClassParts } from './errors.js';
 // Engine messages (graphviz's stderr): a caller-set function receives them
 // in place of the console, as cgraph's agseterrf. @see lib/cgraph/agerror.c
 export { agseterrf } from './common/agerr.js';
@@ -183,7 +191,16 @@ export {
 export type { TextMeasurer, TextSize, TextVariantFlags } from './common/textmeasure.js';
 export { GvcContext } from './gvc/context.js';
 export type { BuiltinEngine, EngineName, LayoutEngine, RendererPlugin } from './gvc/context.js';
-export type { DebugOptions } from './debug.js';
+export type { DebugOptions, DebugRecord } from './debug.js';
+// What a renderer's methods receive, or reach through the job (#426). RenderJob
+// is a class: exported to be named, not constructed.
+export type { RenderJob, ObjState } from './gvc/job.js';
+export type { TextlabelT } from './common/types.js';
+export type { TextSpan } from './common/emit-types.js';
+export type { GVColor } from './common/color.js';
+// Values, so that a renderer can compare `job.obj` against them.
+export { EmitState, MapShape, ObjType } from './gvc/job.js';
+export { FillType, LabelType, PenType } from './gvc/context.js';
 
 // Lower-level renderer-pipeline primitive: render a graph against a
 // caller-built `GvcContext`. The root `render` name is taken by the new

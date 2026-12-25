@@ -1,6 +1,9 @@
 # Mission 10: emit.ts family is dead code in the live render path
 
 ## Observation: src/common/emit*.ts is an unwired parallel emission pipeline
+- **Superseded in part by #426 (2026-12-24)**: edge labels have a live emission
+  site, `renderEdge` in `src/gvc/device-edge.ts`, and the svg renderer draws the
+  path and arrows in `beginEdge`, not in `endEdge`.
 - **Context**: T6 of mission 10 — the quarantined dot-head-tail-label golden
   still failed after placement (T4/T5) landed, with labels placed correctly
   (set=true, positions bit-exact vs the C ref) but no <text> in the SVG.

@@ -54,6 +54,7 @@ export type { Xdot, XdotOp, XdotColor } from '../xdot/index.js';
 /** The payloads of {@link XdotOp} and {@link XdotColor}. @see lib/xdot/xdot.h */
 export type {
   XdotRect, XdotPolyline, XdotText, XdotFont, XdotImage, XdotLinearGrad, XdotRadialGrad,
+  XdotPoint, XdotAlign, XdotColorStop,
 } from '../xdot/index.js';
 
 /** Options for {@link getDrawOps}. */

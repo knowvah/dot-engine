@@ -33,10 +33,16 @@ import type { RenderJob } from './job.js';
  * pen, the fill and the style to draw with are in `job.obj`; a text span has its
  * own color (`span.fontColor`, where null means black).
  *
- * The strings a method receives (text, names, comments, urls, tooltips, image
- * names) come from the DOT source and are not escaped for any output format. A
- * plugin must escape them for the format it writes, and must treat a url as
- * untrusted.
+ * Every string a method receives, or reads from `job` or `e.info`, comes from the
+ * DOT source: text, names, comments, urls, tooltips and image names, and also
+ * colors, font names, ids and link targets. None is checked or escaped for any
+ * output format. A plugin must escape them for the format it writes, and must
+ * treat a url as untrusted.
+ *
+ * Code review: an exception, from a method or from the message callback, ends the
+ * render with no matching end hook (`endAnchor`, `endEdge`). A plugin object that
+ * is used again must reset its state in `beginGraph`. Revisit if the emit code
+ * starts to call the end hooks on an error.
  *
  * @see lib/gvc/gvplugin_render.h:gvrender_engine_s
  * @see lib/gvc/gvplugin.c:gvplugin_install
@@ -97,21 +103,27 @@ export interface RendererPlugin {
    */
   endNode(n: Node, job: RenderJob): void;
   /**
-   * Called before `endEdge`, with nothing in between: unlike a node's shape, the
-   * edge's spline and arrowheads are drawn by the renderer itself, in this
-   * method or in `endEdge`.
+   * Opens an edge and draws it. Unlike a node's shape, the edge's spline and
+   * arrowheads are drawn by the renderer itself, from `e.info`. Draw them in this
+   * method: the edge's labels are sent next, before {@link endEdge}, so anything
+   * drawn in `endEdge` comes after the labels. Draw nothing if `job.obj.pen` is
+   * `PenType.None`, except that an arrowhead has a solid pen of its own.
+   *
+   * A link around the whole edge must also close in this method: a label's link
+   * is a sibling of it, not nested in it.
    * @see lib/gvc/gvplugin_render.h:gvrender_engine_s.begin_edge
    */
   beginEdge(e: Edge, job: RenderJob): void;
   /**
-   * Called right after {@link beginEdge}. The edge's labels are due here, and no
-   * other code emits them. The built-in renderers call the internal
-   * `renderEdgeLabels` (src/gvc/edge-labels.ts), which makes the `textspan`,
-   * `mapLabel`, `attachmentPolyline` and anchor calls for them and advances the
-   * html-cell anchor id counter, as C's emit_end_edge does for every renderer.
-   * No entry exports that function, so a plugin outside the package gets none of
-   * those calls for an edge: it draws the labels itself, from `e.info.label`,
-   * `xlabel`, `head_label` and `tail_label`.
+   * Closes an edge. Between {@link beginEdge} and this call, every renderer is
+   * sent the edge's labels, as C's emit_end_edge sends them: `label`, `xlabel`,
+   * `headlabel`, then `taillabel`, through `textspan`, `mapLabel`,
+   * `attachmentPolyline`, `beginAnchor` and `endAnchor`, and for an html label the
+   * shape methods, `usershape` and `emitMapRect` too. A renderer must not draw
+   * them from `e.info` as well.
+   *
+   * If an arrowhead was drawn, `job.obj.pen` is no longer `PenType.None` here or
+   * for the labels, as in C. While it is, only `textspan` is held back.
    * @see lib/common/emit.c:emit_end_edge
    */
   endEdge(e: Edge, job: RenderJob): void;
@@ -145,18 +157,22 @@ export interface RendererPlugin {
    */
   polyline(pts: Point[], job: RenderJob): void;
   /** Edge-label attachment line (decorate=true): default line style, pen =
-   *  label fontcolor — NOT the edge's style. @see lib/common/emit.c:emit_attachment */
+   *  label fontcolor — NOT the edge's style, so it is drawn whatever the pen of
+   *  `job.obj` is. `pencolor` is the raw `fontcolor` text of the DOT source, not a
+   *  resolved color: check or escape it before writing it. Called after the label's
+   *  text and before `endEdge`. @see lib/common/emit.c:emit_attachment */
   attachmentPolyline?(pts: Point[], pencolor: string, job: RenderJob): void;
   /**
    * Receives the name of each node and edge (`a->b`, or `a--b` in an undirected
    * graph), then its `comment` attribute, before the object's begin hook. An
-   * invisible object gets these calls too, but no begin hook. Never empty.
+   * object with `style=invis` gets these calls too, but no begin hook. Never empty.
    * @see lib/gvc/gvplugin_render.h:gvrender_engine_s.comment
    */
   comment?(text: string, job: RenderJob): void;
   /**
    * Opens a link around what is drawn until {@link endAnchor}: for the graph, a
-   * cluster, a node, an edge label or an html cell. The link around a whole edge
+   * cluster, a node, an edge label or an html cell. An edge label's link opens
+   * after `beginEdge` and closes before `endEdge`. The link around a whole edge
    * is the renderer's to open, from `job.obj`, since it draws the edge itself.
    * Called as `renderer.beginAnchor?.(…)`: a missing method is C's NULL engine
    * slot.
@@ -174,8 +190,9 @@ export interface RendererPlugin {
   emitMapRect?(box: Box, job: RenderJob): void;
   /**
    * Set the pending hot spot to a placed label's rectangle (pos ± dimen/2)
-   * before an edge label's anchor opens, mirroring C's `map_label`. The map
-   * renderer records it as `obj.urlMapPts`; other renderers no-op.
+   * before an edge label's anchor opens, mirroring C's `map_label`. Called after
+   * `beginEdge` and before `endEdge`. The map renderer records it as
+   * `obj.urlMapPts`; other renderers no-op.
    * @see lib/common/emit.c:map_label
    */
   mapLabel?(lab: TextlabelT, job: RenderJob): void;
