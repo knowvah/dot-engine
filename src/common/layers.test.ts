@@ -1,10 +1,17 @@
 // SPDX-License-Identifier: EPL-2.0
 import { describe, it, expect, vi } from 'vitest';
-import { clustInLayer, parseLayers, selectedLayer, type LayerInfo } from './layers.js';
+import { clustInLayer, initLayering, selectedLayer, type LayerInfo } from './layers.js';
 import { parse, renderSvg } from '../index.js';
+import { Graph } from '../model/graph.js';
+
+function graphWith(attrs: Readonly<Record<string, string>>): Graph {
+  const g = new Graph('G', 'directed');
+  for (const [k, v] of Object.entries(attrs)) g.attrs.set(k, v);
+  return g;
+}
 
 function infoFor(layers: string): LayerInfo {
-  return parseLayers({ attrs: new Map([['layers', layers]]) } as never);
+  return initLayering(graphWith({ layers }));
 }
 
 describe('layers — parse + selectedLayer', () => {
@@ -15,7 +22,7 @@ describe('layers — parse + selectedLayer', () => {
   });
 
   it('numLayers is 1 when there is no layers attribute', () => {
-    expect(parseLayers({ attrs: new Map() } as never).numLayers).toBe(1);
+    expect(initLayering(graphWith({})).numLayers).toBe(1);
   });
 
   it('a named spec selects only its layer', () => {
@@ -62,7 +69,7 @@ describe('layers — SVG output', () => {
 
 describe('layers — parseLayerselect list shape', () => {
   const withSel = (sel: string): LayerInfo =>
-    parseLayers({ attrs: new Map([['layers', 'a:b:c'], ['layerselect', sel]]) } as never);
+    initLayering(graphWith({ layers: 'a:b:c', layerselect: sel }));
 
   it('single name gives [1, 2, numLayers+1]', () => {
     expect(withSel('b').layerList).toEqual([1, 2, 4]);
@@ -94,7 +101,7 @@ describe('layers — clustInLayer', () => {
   /** `[in l1, in l2]` for `cluster_c` of a graph with the given body. */
   function inLayers(body: string): boolean[] {
     const g = parse(`digraph G { ${body} }`);
-    const info = parseLayers(g);
+    const info = initLayering(g);
     const sg = g.subgraphs.get(CLUSTER)!;
     return [1, 2].map((layerNum) => clustInLayer(info, layerNum, sg));
   }

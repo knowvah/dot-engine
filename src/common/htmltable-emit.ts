@@ -29,7 +29,7 @@
 import type { Point, Box } from '../model/geom.js';
 import type { RenderJob, ObjState } from '../gvc/job.js';
 import { EMIT_CLUSTERS_LAST, createObjState } from '../gvc/job.js';
-import type { RendererPlugin } from '../gvc/context.js';
+import { PenType, type RendererPlugin } from '../gvc/context.js';
 import type { TextSpan } from './emit-types.js';
 import type { PlacedHtml, PlacedCell, PlacedLine, PlacedImage } from './htmltable-pos.js';
 import { transformPoint } from '../gvc/device.js';
@@ -396,6 +396,9 @@ export function emitHtmlLabel(
     return;
   }
   allocObj(job, parent);
+  // C overrides the owner's line style for a table (HTML_TBL), so a table on an
+  // `invisible` object is drawn; styled text alone is not.
+  if (placed.isText !== true) job.obj!.pen = PenType.Solid;
   try {
     emitHtmlTbl(placed, pos, renderer, job);
   } finally {

@@ -28,6 +28,7 @@ import { splitSplineByColor } from '../svg-edge-split.js';
 import { buildOffsetLists, advanceTmpList } from '../../common/edge-offset.js';
 import { xdotFillColor, xdotNum, xdotPenColor, xdotPoint, xdotPoints, xdotStrOp, trimFixed3 } from './xdot-ops.js';
 import { DotWriterBase } from './agwrite.js';
+import { penDraws } from '../../common/pen-style.js';
 import { gvrenderSetStyle } from '../../gvc/gvrender-set-style.js';
 
 /** Pen colour when a colour-list entry is empty. @see lib/common/emit.c:2485 */
@@ -69,6 +70,19 @@ export abstract class EdgeDrawBase extends DotWriterBase {
   protected penwidth: number[] = new Array(12).fill(1);
   protected abstract styleOp(job: RenderJob): string;
   protected abstract penOp(job: RenderJob): string;
+  protected abstract getBuf(job: RenderJob): string[];
+
+  /**
+   * The buffer for a shape, with its style and pen written; null without a pen.
+   * @see lib/gvc/gvrender.c:gvrender_polygon
+   */
+  protected startShape(job: RenderJob): string[] | null {
+    if (!penDraws(job)) return null;
+    const buf = this.getBuf(job);
+    buf.push(this.styleOp(job), this.penOp(job));
+    return buf;
+  }
+
   abstract polyline(pts: Point[], job: RenderJob): void;
 
   /**
@@ -121,6 +135,7 @@ export abstract class EdgeDrawBase extends DotWriterBase {
   /** One bezier of a plain spline: rounded-ortho corner polylines when a radius
    *  applies and the segment has enough control points, else the bezier. */
   protected emitSplineBezier(bez: Bezier, radius: number | null, edraw: string[], job: RenderJob): void {
+    if (!penDraws(job)) return;
     const pts = bez.list.slice(0, bez.size);
     const polys = radius !== null && bez.size >= 4 ? orthoRoundedPolylines(pts, radius) : [];
     if (polys.length === 0) {
@@ -131,7 +146,7 @@ export abstract class EdgeDrawBase extends DotWriterBase {
   }
 
   protected emitTaperedSpline(e: Edge, bz: Bezier | undefined, edraw: string[], job: RenderJob): void {
-    if (bz === undefined) return;
+    if (bz === undefined || !penDraws(job)) return;
     const radfunc = taperfun(e.attrs.get('dir'), isDirected(e.tail.root));
     const verts = taper(bz, radfunc, job.obj?.penWidth ?? 1);
     const edgeColor = job.obj?.penColor ?? { type: 'string', s: 'black' };
@@ -161,6 +176,7 @@ export abstract class EdgeDrawBase extends DotWriterBase {
       if (bz === undefined || bz.size < 4) continue;
       const split = splitSplineByColor(bz.list.slice(0, bz.size), segs);
       endColor = split.endColor;
+      if (!penDraws(job)) continue;
       for (const c of split.curves) {
         edraw.push(this.styleOp(job), xdotPenColor(resolveRenderColor(c.color)), xdotPoints('B', c.points));
       }
@@ -192,7 +208,7 @@ export abstract class EdgeDrawBase extends DotWriterBase {
       for (const sd of segData) {
         if (sd.offlist.length === 0) continue;
         advanceTmpList(sd.tmplist, sd.offlist);
-        edraw.push(this.styleOp(job), pen, xdotPoints('B', sd.tmplist));
+        if (penDraws(job)) edraw.push(this.styleOp(job), pen, xdotPoints('B', sd.tmplist));
       }
     }
     // C sets headcolor=tailcolor at cnum==0 and tailcolor again at cnum==1, so

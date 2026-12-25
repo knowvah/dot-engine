@@ -10,12 +10,14 @@
 import { agwarningf } from '../common/agerr.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { lateInt } from '../common/nodeinit.js';
-import { findStopColor, parseStyleFlags, resolvePenWidth, styleName, styleTokens } from '../common/style-resolve.js';
+import { RenderError } from '../errors.js';
+import { applyPenToken, penDraws, type StylePen } from '../common/pen-style.js';
+import { findStopColor, styleTokens } from '../common/style-resolve.js';
 import { boxOverlap, type Box, type Point } from '../model/geom.js';
 import type { Graph } from '../model/graph.js';
 import { resolveFillColorName, resolveRenderColor } from '../render/color-resolve.js';
 import type { XdotColor, XdotOp, XdotPoint } from '../xdot/types.js';
-import { FillType, PenType, type RendererPlugin } from './context.js';
+import { FillType, type RendererPlugin } from './context.js';
 import { transformPoint } from './device-transform.js';
 import { graphXdots, xdotExtents, type XdotExtent } from './init-xdot.js';
 import { spanIsVisible } from './textspan-emit.js';
@@ -63,9 +65,8 @@ function opInClip(extent: XdotExtent | undefined, clip: Box): boolean {
  * defaults; any other device maps it to white. The port's renderers paint the box without touching
  * `job.obj`, so this applies only when there are ops to replay, which leaves every other graph as it was.
  *
- * DEVIATION: after a gradient `bgcolor`, C frees `clrs[0]` while svg's fill state still points at it
- * (gvrender_resolve_color keeps `color->u.string = name`; emit.c:1518 frees it), so native prints the freed
- * bytes, `fill=""` in every run measured. The port keeps the colour C meant. xdot, which resolves to RGBA, agrees.
+ * After a gradient `bgcolor` the fill is the gradient's first stop: C frees the stops
+ * only once the ops are drawn.
  * @see lib/common/emit.c:1476 emit_background
  */
 function applyBackgroundState(g: Graph, renderer: RendererPlugin, obj: ObjState): void {
@@ -94,6 +95,10 @@ function applyBackgroundState(g: Graph, renderer: RendererPlugin, obj: ObjState)
 function setGradientFill(obj: ObjState, color: XdotColor): void {
   if (color.type === 'none') return;
   const ramp = color.type === 'radial' ? color.ring : color.ling;
+  // C reads stops[1] without a test and crashes on a gradient of one stop.
+  if (ramp.stops.length < 2) {
+    throw new RenderError(`gradient in a graph's _background or _draw_ has ${ramp.stops.length} color stop(s); give it at least 2`);
+  }
   obj.fillColor = resolveFillColorName(ramp.stops[0]!.color);
   obj.stopColor = resolveFillColorName(ramp.stops[1]!.color);
   obj.gradientFrac = ramp.stops[1]!.frac;
@@ -112,33 +117,18 @@ function setGradientFill(obj: ObjState, color: XdotColor): void {
 }
 
 /**
- * The pen each pen token sets. `filled` and `unfilled` are absent: they write
- * C's `obj->fill`, which emit_xdot does not read (it passes a local `filled`).
- * The port's `obj.fill` stands in for that local, so they must not write it.
- * @see lib/gvc/gvrender.c:480 gvrender_set_style
- */
-const PEN_OF_STYLE: ReadonlyMap<string, PenType> = new Map([
-  ['solid', PenType.Solid],
-  ['dashed', PenType.Dashed],
-  ['dotted', PenType.Dotted],
-  ['invis', PenType.None],
-  ['invisible', PenType.None],
-]);
-
-/**
- * Tokens apply in order, and each changes only the field it names: `bold` leaves
- * a dashed pen dashed, and `dashed` leaves the width.
+ * `filled` and `unfilled` are left out: they write C's `obj->fill`, which emit_xdot
+ * does not read (it passes a local `filled`). The port's `obj.fill` stands in for
+ * that local, so they must not write it.
  * @see lib/gvc/gvrender.c:480 gvrender_set_style
  */
 function setStyle(obj: ObjState, tokens: readonly string[]): void {
   gvrenderSetStyle(tokens);
   obj.rawStyle = [...tokens];
-  for (const token of tokens) {
-    const pen = PEN_OF_STYLE.get(styleName(token));
-    if (pen !== undefined) obj.pen = pen;
-    const flags = parseStyleFlags(token);
-    if (flags.bold || flags.setLineWidth !== null) obj.penWidth = resolvePenWidth(flags, undefined);
-  }
+  const style: StylePen = { pen: obj.pen, styleWidth: null };
+  for (const token of tokens) applyPenToken(style, token);
+  obj.pen = style.pen;
+  obj.penWidth = style.styleWidth ?? obj.penWidth;
 }
 
 /** The renderers map a text's place themselves. @see lib/gvc/gvrender.c:gvrender_textspan */
@@ -257,7 +247,7 @@ export function emitXdot(g: Graph, renderer: RendererPlugin, job: RenderJob): vo
  * @see lib/gvc/gvrender.c:524,543,583,600
  */
 function drawsNow(obj: ObjState, inClip: boolean): boolean {
-  return inClip && obj.pen !== PenType.None;
+  return inClip && penDraws({ obj });
 }
 
 function isDrawing(op: XdotOp): boolean {

@@ -1467,15 +1467,9 @@ stale. Evidence:
 
 **Why accepted.** `aagerror` (`lib/cgraph/scan.l:157`) adds `InputFile: ` only when `InputFile` is set. The CLI sets it to `<stdin>` when reading standard input; the library entry `agmemread`, which the port mirrors, leaves it unset and prints no prefix. The port has no CLI, so there is no `InputFile` to report. The stderr probe normalizes the prefix when comparing.
 
-### A13. Freed fill colour in the `_background` replay (svg) {#a13-freed-fill-in-the-background-replay}
+### A13. Freed fill colour in the `_background` replay (svg) — CLOSED {#a13-freed-fill-in-the-background-replay}
 
-**Affected:** svg output for an input whose hand-written `_background` (or graph `_draw_`) has a first filled op with no fill colour of its own, on a graph with a gradient `bgcolor` such as `bgcolor="red:blue"`.
-
-**What differs.** Native prints `fill=""` on that op; the port prints the gradient's first stop. xdot resolves to RGBA and agrees with the port, so only svg differs.
-
-**Why accepted.** `emit_background` frees `clrs[0]` (`lib/common/emit.c:1518`) while svg's fill state still points at it (`gvrender_resolve_color` keeps `color->u.string = name`, `lib/gvc/gvrender.c:193`), so native's output is freed memory, not a colour; it was `fill=""` in 8 of 8 measured runs. The port prints the colour C meant. No corpus input reaches this; `src/gvc/emit-xdot.test.ts` pins it.
-
-Fork issue: https://gitlab.com/knowvah/graphviz/-/work_items/2 (branch `fix/background-freed-fill`).
+graphviz 16.1.3 frees the stop colours of a gradient `bgcolor` after `emit_xdot` has replayed the graph's drawing operations, not before (upstream issue [2884](https://gitlab.com/graphviz/graphviz/-/issues/2884)). An operation with no fill colour of its own now prints the gradient's first stop in native output too, as the port always did. `src/gvc/emit-xdot.test.ts` and `draw-replay-a13` compare the two exactly.
 
 ### A14. One auxiliary edge per pair of sibling clusters (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
@@ -1540,7 +1534,7 @@ tag.
 A row joins the U-series only once its upstream merge request is filed
 (ADR-0003, D2); the patch is carried from then on, and the port follows the C
 fix. A fix that exists only as a fork branch or fork issue stays where it is
-(for example under A13 or part 10). A U-series entry is not an accepted delta:
+(for example under A15 or part 10). A U-series entry is not an accepted delta:
 the port and the carried oracle agree, and the patch is dropped when the fix
 reaches a release we pin.
 

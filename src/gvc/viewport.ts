@@ -29,6 +29,7 @@ import { POINTS_PER_INCH } from '../model/geom.js';
 import { SVG_MARGIN } from '../render/svg-helpers.js';
 import type { Graph } from '../model/graph.js';
 import { cround } from '../common/arith.js';
+import { agwarningf } from '../common/agerr.js';
 import { mapbool } from '../common/map-bool.js';
 import { fmax, fmin } from '../common/libm-fminmax.js';
 import { scanCommaDoubles } from '../common/scan-doubles.js';
@@ -46,10 +47,6 @@ const FLOAT = '[-+]?[0-9.]+(?:[eE][-+]?[0-9]+)?';
 const SIZE_XY_RE = new RegExp(`^\\s*(${FLOAT})\\s*,\\s*(${FLOAT})(.?)`);
 /** sscanf("%lf%c"): a lone float (square box) then the next char. */
 const SIZE_X_RE = new RegExp(`^\\s*(${FLOAT})(.?)`);
-/** sscanf("%lf,%lf") without the trailing-char capture used by `pad=`. */
-const PAD_XY_RE = new RegExp(`^\\s*(${FLOAT})\\s*,\\s*(${FLOAT})`);
-/** sscanf("%lf") without the trailing-char capture used by `pad=`. */
-const PAD_X_RE = new RegExp(`^\\s*(${FLOAT})`);
 
 /** Inches→points exactly as C's POINTS macro: ROUND(in * 72). @see geom.h:62 */
 function toPoints(inches: number): number {
@@ -80,6 +77,18 @@ export function parseDrawingSize(raw: string | undefined): DrawingSize | null {
 }
 
 /**
+ * init_gvc's `sscanf(p, "%lf,%lf", &xf, &yf)` of `margin` and `pad`, in points:
+ * one number sets both axes, and none leaves the attribute unset (null). `nan`,
+ * `inf` and hex are numbers; a space before the comma ends the read.
+ * @see lib/common/emit.c:init_gvc
+ */
+function scanInchPair(raw: string | undefined): Point | null {
+  const [x, y] = scanCommaDoubles(raw ?? '', 2).vals;
+  if (x === undefined) return null;
+  return { x: x * POINTS_PER_INCH, y: (y ?? x) * POINTS_PER_INCH };
+}
+
+/**
  * The pad init_job_pad gives an output language that is not a render plugin,
  * in points. Here it is the pad of a renderer that states no `defaultPad`.
  * @see lib/common/const.h:96
@@ -101,18 +110,7 @@ export const DEFAULT_GRAPH_PAD = 4;
  * @see lib/common/emit.c:3290-3304 init_job_pad (fallback)
  */
 export function parseGraphPad(raw: string | undefined, fallback: number): Point {
-  if (raw !== undefined) {
-    const xy = PAD_XY_RE.exec(raw);
-    if (xy) {
-      return { x: Number(xy[1]) * POINTS_PER_INCH, y: Number(xy[2]) * POINTS_PER_INCH };
-    }
-    const x = PAD_X_RE.exec(raw);
-    if (x) {
-      const v = Number(x[1]) * POINTS_PER_INCH;
-      return { x: v, y: v };
-    }
-  }
-  return { x: fallback, y: fallback };
+  return scanInchPair(raw) ?? { x: fallback, y: fallback };
 }
 
 /**
@@ -134,18 +132,7 @@ export function parseGraphPad(raw: string | undefined, fallback: number): Point 
  * @see lib/common/emit.c:3309-3331 init_job_margin (fallback)
  */
 export function parseGraphMargin(raw: string | undefined): Point {
-  if (raw !== undefined) {
-    const xy = PAD_XY_RE.exec(raw);
-    if (xy) {
-      return { x: Number(xy[1]) * POINTS_PER_INCH, y: Number(xy[2]) * POINTS_PER_INCH };
-    }
-    const x = PAD_X_RE.exec(raw);
-    if (x) {
-      const v = Number(x[1]) * POINTS_PER_INCH;
-      return { x: v, y: v };
-    }
-  }
-  return { x: SVG_MARGIN, y: SVG_MARGIN };
+  return scanInchPair(raw) ?? { x: SVG_MARGIN, y: SVG_MARGIN };
 }
 
 export { parseLandscape } from './landscape.js';
@@ -268,6 +255,25 @@ function pageCentering(centered: boolean, view: Point, margin: Point, rotated: b
     return page > size ? (page - size) / 2 : 0;
   };
   return { x: by(image.x, margin.x), y: by(image.y, margin.y) };
+}
+
+/** One `pagedir` letter as a step; any other letter is no step. */
+const PAGE_STEP: Readonly<Record<string, Point>> = {
+  T: { x: 0, y: -1 }, B: { x: 0, y: 1 }, L: { x: 1, y: 0 }, R: { x: -1, y: 0 },
+};
+const NO_STEP: Point = { x: 0, y: 0 };
+
+/**
+ * The warning for a `pagedir` whose first two letters do not name one step on
+ * each axis. The port draws a single page, so the direction itself has no effect.
+ * @see lib/common/emit.c:pagecode, init_job_pagination
+ */
+export function reportPagedir(g: Graph): void {
+  const pagedir = g.attrs.get('pagedir') || 'BL';
+  const [major, minor] = [0, 1].map((i) => PAGE_STEP[pagedir.charAt(i)] ?? NO_STEP);
+  if (Math.abs(major.x + minor.x) !== 1 || Math.abs(major.y + minor.y) !== 1) {
+    agwarningf(`pagedir=${pagedir} ignored`);
+  }
 }
 
 /** canvasBox.LL in page orientation. @see lib/common/emit.c:init_job_pagination */

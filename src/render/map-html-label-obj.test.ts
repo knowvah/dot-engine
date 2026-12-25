@@ -208,7 +208,8 @@ describe('emitHtmlLabel — allocObj before the label, freeObj after it', () => 
     expect(child).toMatchObject({
       type: ObjType.Cluster, emitState: EmitState.CLabel, graphObj: owner.graphObj,
       penColor: owner.penColor, fillColor: owner.fillColor, stopColor: owner.stopColor,
-      pen: PenType.Dashed, fill: owner.fill, penWidth: 3, gradientAngle: 45,
+      pen: PenType.Solid, // emit_html_label overrides the owner's line style
+      fill: owner.fill, penWidth: 3, gradientAngle: 45,
       url: 'http://owner', tooltip: 'tip', target: '_top', explicitTooltip: true,
       id: null, label: null,
     });

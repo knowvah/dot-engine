@@ -16,6 +16,7 @@ import type { Edge } from '../model/edge.js';
 import type { Bezier, Box, Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { resolveRenderColor } from './color-resolve.js';
+import { resetPenAfterArrows } from '../gvc/gvrender-set-style.js';
 import { edgeIsTapered } from './svg-tapered-edge.js';
 import { findStopColor, parseAngle, parseStyleFlags, styleName } from '../common/style-resolve.js';
 import { deviceClip } from '../gvc/emit-xdot.js';
@@ -250,6 +251,7 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
     // in svg.ts endEdge, not the shared path, so the xdot renderer runs them
     // itself, mirroring emit_edge's emit_edge_label. gvrenderTextspan routes
     // each span to the edge's ELABEL buffer → _ldraw_. @see emit.c:3010
+    resetPenAfterArrows(e, job);
     renderEdgeLabels(e, this, job);
     this.attachEdgeDraws(e);
     this.resetEdgeState();
@@ -328,31 +330,30 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
   }
 
   ellipse(center: Point, rx: number, ry: number, filled: boolean, job: RenderJob): void {
-    const buf = this.getBuf(job);
-    buf.push(this.styleOp(job), this.penOp(job));
+    const buf = this.startShape(job);
+    if (buf === null) return;
     // C passes A=[center, corner] to the gradient; corner = center + (rx,ry).
     if (filled) buf.push(this.fillOp(job, [center, { x: center.x + rx, y: center.y + ry }]));
     buf.push(filled ? 'E ' : 'e ', xdotPoint(center), xdotNum(rx) + ' ' + xdotNum(ry) + ' ');
   }
 
   polygon(pts: Point[], filled: boolean, job: RenderJob): void {
-    const buf = this.getBuf(job);
-    buf.push(this.styleOp(job), this.penOp(job));
+    const buf = this.startShape(job);
+    if (buf === null) return;
     if (filled) buf.push(this.fillOp(job, pts));
     buf.push(xdotPoints(filled ? 'P' : 'p', pts));
   }
 
   bezier(pts: Point[], filled: boolean, job: RenderJob): void {
-    const buf = this.getBuf(job);
-    buf.push(this.styleOp(job), this.penOp(job));
+    const buf = this.startShape(job);
+    if (buf === null) return;
     if (filled) buf.push(this.fillOp(job, pts));
     // NB 'b'/'B' are reversed vs the other ops. @see gvrender_core_dot.c:632
     buf.push(xdotPoints(filled ? 'b' : 'B', pts));
   }
 
   polyline(pts: Point[], job: RenderJob): void {
-    const buf = this.getBuf(job);
-    buf.push(this.styleOp(job), this.penOp(job), xdotPoints('L', pts));
+    this.startShape(job)?.push(xdotPoints('L', pts));
   }
 
   /**
@@ -421,7 +422,7 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
   // --- buffer + side-table plumbing --------------------------------------
 
   /** Active xdot buffer for the current emit state. */
-  private getBuf(job: RenderJob): string[] {
+  protected getBuf(job: RenderJob): string[] {
     const obj = job.obj;
     return this.bufs[obj !== null ? obj.emitState : EmitState.GDraw]!;
   }

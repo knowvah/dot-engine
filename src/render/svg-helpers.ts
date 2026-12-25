@@ -28,6 +28,8 @@ import type { Point, Bezier } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { HTML_BF, HTML_IF, HTML_UL, HTML_SUP, HTML_SUB, HTML_S, HTML_OL } from '../common/emit-types.js';
 import { fmax } from '../common/libm-fminmax.js';
+import { penDraws } from '../common/pen-style.js';
+import { printfFixed } from '../util/printf-round.js';
 import { fontFamilyAttrs } from '../common/ps-fontalias.js';
 import { substObjAnchor } from '../common/subst.js';
 import { objIdOr, type RenderJob, type ObjState } from '../gvc/job.js';
@@ -340,7 +342,7 @@ export function svgTextspan(pos: Point, span: TextSpan, job: RenderJob): void {
   if (ff !== null) job.write(ff.attrs);
   else job.write(' font-family="' + escapeXml(span.fontName ?? 'Times,serif') + '"');
   emitFontAttrs(span.fontFlags, job, ff ?? { weight: false, style: false });
-  job.write(' font-size="' + span.fontSize.toFixed(2) + '"');
+  job.write(' font-size="' + printfFixed(span.fontSize, 2) + '"');
   job.write(textFillAttrs(span.fontColor));
   job.write('>');
   if (aligned) {
@@ -474,6 +476,7 @@ export function svgEdgePath(e: Edge, job: RenderJob): void {
 /** Emit one bezier as a `<path d="M…C…">`. Extracted from svgEdgePath so the
  *  ortho-rounded path can share the no-corner fallback. */
 function emitOneBezierPath(bz: Bezier, stroke: string, job: RenderJob): void {
+  if (!penDraws(job)) return;
   const obj = job.obj;
   // Emit exactly bz.size points: list is over-allocated (calloc'd) to the
   // pre-clip length; the zeroed tail is never emitted. @see splines.c:new_spline

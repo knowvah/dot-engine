@@ -16,7 +16,7 @@ import { POINTS_PER_INCH } from '../model/geom.js';
 import { lateDouble } from '../common/nodeinit.js';
 import { flushPending } from '../common/agerr.js';
 import { labelAligned } from './edge-labels.js';
-import { parseDrawingSize, jobViewport, parseLandscape, parseGraphPad, parseGraphMargin, canvasOriginOf, DEFAULT_GRAPH_PAD } from './viewport.js';
+import { parseDrawingSize, jobViewport, parseLandscape, parseGraphPad, parseGraphMargin, canvasOriginOf, reportPagedir, DEFAULT_GRAPH_PAD } from './viewport.js';
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
@@ -25,7 +25,7 @@ import { GvcContext, PenType } from './context.js';
 import { invalidArgType } from '../errors.js';
 import { resolveEdgeAnchor, resolveObjAnchor, beginAnchorIf } from './anchor.js';
 import type { ShapeDesc, TextlabelT } from '../common/types.js';
-import { type LayerInfo, parseLayers } from '../common/layers.js';
+import { type LayerInfo, initLayering } from '../common/layers.js';
 import { RenderJob, clustersLast, createObjState, ObjType, EmitState, type ObjState } from './job.js';
 import { labelTextOf, resolveNodeMapData } from './node-map-data.js';
 import { walkNodesAndEdges, clusterShown } from './emit-walk.js';
@@ -37,12 +37,9 @@ import { nodeAttr } from '../common/poly-init.js';
 import {
   parseStyleFlags,
   resolvePenColor,
-  resolvePenType,
   resolvePenWidth,
-  styleHasInvisibleAlias,
   styleTokens,
 } from '../common/style-resolve.js';
-import { isPointNode } from '../common/node-shape.js';
 import {
   resolveRenderColor, resolveFillColorName, edgeFillName, withColorScheme, reportEdgeColors, reportColorNames, backgroundColors,
   setRendererKnownColors,
@@ -123,13 +120,6 @@ export function renderNode(n: Node, renderer: RendererPlugin, job: RenderJob, do
   // @see lib/common/emit.c:emit_node (style "invis" return)
   const nodeStyle = nodeAttr(n, n.root, 'style');
   if (parseStyleFlags(nodeStyle).invis) return;
-  // The "invisible" alias also suppresses drawing (gvrender_set_style →
-  // PEN_NONE) for shapes that pass their raw style through — but NOT the point
-  // shape, whose gencode overrides style with an exact-"invis" whitelist. C
-  // proceeds past emit_node here and skips only the draw ops (pen-none); the
-  // early return produces the same xdot (node present, no draw ops).
-  // @see lib/gvc/gvrender.c:497 · lib/common/shapes.c:point_gencode
-  if (!isPointNode(n) && styleHasInvisibleAlias(nodeStyle)) return;
   const obj = createObjState(ObjType.Node);
   obj.emitState = EmitState.NDraw;
   job.pushObj(obj);
@@ -150,7 +140,7 @@ function setEdgePen(e: Edge, job: RenderJob, styles: readonly string[]): void {
   const flags = parseStyleFlags(e.attrs.get('style'));
   obj.penColor = withColorScheme(e.attrs.get('colorscheme'),
     () => resolveRenderColor(resolvePenColor(e.attrs.get('color')), false));
-  obj.pen = resolvePenType(flags);
+  obj.pen = flags.pen;
   obj.penWidth = resolvePenWidth(flags, e.attrs.get('penwidth'));
   // Raw style tokens for xdot's `S` ops (e.g. explicit style="solid"); SVG
   // reads only obj.pen, so this is xdot-only. @see gvrender_core_dot.c xdot_style
@@ -173,13 +163,12 @@ export function renderEdge(e: Edge, renderer: RendererPlugin, job: RenderJob): v
   emitEdgeComments(e, renderer, job); // before the invis shortcircuit, as C
   // Shortcircuit invisible edges: C omits the whole edge (no group/title/path)
   // before emit_begin_edge. @see lib/common/emit.c:emit_edge (style "invis" return)
-  // The "invisible" alias likewise suppresses all edge draw ops via PEN_NONE
-  // (edges never use the point-shape whitelist). @see lib/gvc/gvrender.c:497
+  // `invisible` is not `invis`: its group, arrowheads and their labels remain.
   // emit_edge parses the style once (reporting its faults); the rest reuse the list.
   // @see lib/common/emit.c:2013 emit_edge
   const edgeStyle = e.attrs.get('style');
   const styles = styleTokens(edgeStyle);
-  if (parseStyleFlags(edgeStyle).invis || styleHasInvisibleAlias(edgeStyle)) return;
+  if (parseStyleFlags(edgeStyle).invis) return;
   // push_obj_state in emit_begin_edge (line 2715)
   const obj = createObjState(ObjType.Edge);
   obj.emitState = EmitState.EDraw;
@@ -343,12 +332,13 @@ export function renderClusters(g: Graph, renderer: RendererPlugin, job: RenderJo
  * @see lib/gvc/gvrender.c:gvrender_begin_graph ; gvrender_end_graph
  * @see lib/common/emit.c:emit_begin_graph ; emit_page (3655-3660)
  */
-export function renderGraph(g: Graph, job: RenderJob, renderer: RendererPlugin): string {
+export function renderGraph(
+  g: Graph, job: RenderJob, renderer: RendererPlugin, info: LayerInfo = initLayering(g),
+): string {
   const obj = createObjState(ObjType.RootGraph);
   obj.emitState = EmitState.GDraw;
   job.pushObj(obj);
   try {
-    const info = parseLayers(g);
     // emit_graph sets job->layerNum = 0 before emit_begin_graph.
     job.layerNum = 0;
     job.layerIDs = info.layerIDs;
@@ -458,6 +448,7 @@ export function render(ctx: GvcContext, g: Graph, format: string, inlineImages =
   // init_job_pad: job.pad from `pad=`, else the render device's default pad,
   // before the size= fit, which uses the padded bb (emit.c:4289-4291).
   // @see lib/common/emit.c:3241-3251 (attr read); :3290-3304 (fallback)
+  const layering = initLayering(g); // before the job's own set-up, as gvRenderJobs does
   job.pad = parseGraphPad(g.attrs.get('pad'), renderer.defaultPad ?? DEFAULT_GRAPH_PAD);
   // init_job_margin, right after init_job_pad (emit.c:4290-4291). margin does
   // not feed the size= fit (only pad does); emitSvgTag/svgBeginPage use it after
@@ -506,12 +497,14 @@ export function render(ctx: GvcContext, g: Graph, format: string, inlineImages =
   // transform + dim swap (T2), never layout/routing (ADR-1; ptf guard: ADR-2).
   // @see lib/common/emit.c:3260 (gvc->rotation=90); :3390 (job->rotation)
   job.rotation = parseLandscape(g) ? 90 : 0;
+  job.fitZoom = z;
   job.canvasOrigin = canvasOriginOf(g, view, job.margin, job.rotation !== 0);
+  reportPagedir(g); // the last step of init_job_pagination that can print
   job.renderer = renderer;
   job.drawingId = drawingIdOf(g); // GD_drawing(g)->id. @see lib/common/input.c:graph_init
   setRendererKnownColors(renderer.type === 'svg'); // svg_knowncolors; others have none
   for (const n of g.nodes.values()) polyInit(n, g, job.measurer);
-  const output = renderGraph(g, job, renderer);
+  const output = renderGraph(g, job, renderer, layering);
   flushPending(); // a warning without a line end that nothing followed
   return output;
 }

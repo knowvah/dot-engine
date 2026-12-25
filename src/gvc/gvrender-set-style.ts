@@ -4,7 +4,7 @@
  * The warning half of `gvrender_set_style`, plus the style-list filters its
  * callers apply first. The pen/width/fill mapping of the same C function is
  * not duplicated here: the port resolves it through style-resolve.ts
- * (parseStyleFlags, resolvePenType, resolvePenWidth), which already mirrors
+ * (parseStyleFlags, resolvePenWidth) and pen-style.ts, which already mirror
  * the token cases below. Every caller in the port runs inside a render with a
  * render engine (`if (gvre)` in C), so no engine test is needed here.
  *
@@ -16,6 +16,8 @@ import { parseSegsSilent } from '../common/multicolor.js';
 import { styleName } from '../common/style-resolve.js';
 import type { PolygonT } from '../common/types.js';
 import type { Edge } from '../model/edge.js';
+import { PenType } from './context.js';
+import type { RenderJob } from './job.js';
 
 /** Tokens gvrender_set_style maps to pen, pen width or fill state. */
 const SUPPORTED_STYLES: ReadonlySet<string> = new Set([
@@ -106,4 +108,18 @@ export function edgeStyleResets(e: Edge, styles: readonly string[]): number {
   const otherBranch = styles.includes('tapered') || countChar(color, ':') > 0;
   if (otherBranch && !multicolorTaken(color)) return 0;
   return spl.list.filter((bz) => bz.sflag !== 0 || bz.eflag !== 0).length;
+}
+
+/**
+ * The pen an edge's labels are drawn with. arrow_gen sets the default (solid)
+ * line style and only the calls counted by {@link edgeStyleResets} set the edge's
+ * own again, so the labels of an `invisible` edge show when it has an arrowhead.
+ * Any other pen looks the same to a label, so only that one is changed.
+ * @see lib/common/arrows.c:arrow_gen · lib/common/emit.c:emit_edge_graphics
+ */
+export function resetPenAfterArrows(e: Edge, job: RenderJob): void {
+  const obj = job.obj;
+  if (obj === null || obj.pen !== PenType.None) return;
+  const arrows = e.info.spl?.list.some((bz) => bz.sflag !== 0 || bz.eflag !== 0) ?? false;
+  if (arrows && edgeStyleResets(e, obj.rawStyle) === 0) obj.pen = PenType.Solid;
 }

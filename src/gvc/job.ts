@@ -291,6 +291,10 @@ export class RenderJob {
   /** canvasBox.LL in page orientation: `margin`, plus what `center=` adds.
    * @see lib/common/emit.c:init_job_pagination */
   canvasOrigin: Point = { x: 0, y: 0 };
+  /** C's `job->zoom`, the Z of `size=` or `viewport=`, which `scale` holds
+   * multiplied by dpi / 72. `zoom` below stays 1: svg coordinates are not scaled.
+   * @see lib/common/emit.c:init_job_viewport */
+  fitZoom: number = 1.0;
   zoom: number = 1.0;
   /** init_job_viewport's port size in points, scaled by Z, not rotated (the
    * size= fit or `viewport=`). The SVG dims read it.

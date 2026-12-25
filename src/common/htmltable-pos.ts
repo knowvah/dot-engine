@@ -125,6 +125,8 @@ export interface PlacedCell {
 export interface PlacedHtml {
   box: Box;
   border: number;
+  /** C's label kind HTML_TEXT: styled text with no table around it. */
+  isText?: true;
   cells: PlacedCell[];
   /** PORT name on this table, for html_port edge resolution. */
   port?: string;
@@ -500,7 +502,7 @@ function posTextLabel(label: Extract<HtmlLabel, { kind: 'text' }>, finfo: HtmlFo
   };
   const runs = buildLineRuns(label.texts, finfo, measurer);
   return {
-    box, border: 0, columnCount: 1, rowCount: 1, spacing: 0,
+    box, border: 0, columnCount: 1, rowCount: 1, spacing: 0, isText: true,
     cells: [{
       box, border: 0, col: 0, row: 0, colspan: 1, rowspan: 1,
       lines: placeTextRuns(runs, box, finfo, measurer),

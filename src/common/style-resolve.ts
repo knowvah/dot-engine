@@ -5,7 +5,7 @@
  * pen/fill properties from node attributes.  Data-in / data-out only —
  * no rendering, no ObjState mutation (AD2).
  *
- * Exports: parseStyleFlags, resolvePenType, resolvePenWidth,
+ * Exports: parseStyleFlags, resolvePenWidth,
  * resolveNodeFill, resolveNodeFillEx, resolvePenColor,
  * resolveClusterFill, resolveClusterFillEx, findStopColor.
  * Types: PolyStyleFlags, NodeAttrs, ClusterAttrs, ClusterFill, ResolvedFill.
@@ -22,22 +22,23 @@
  */
 
 import { PenType } from '../gvc/context.js';
+import { applyPenToken, styleName, type StylePen } from './pen-style.js';
 import { agerrorf, agwarningf } from './agerr.js';
 import { parseGradientSpec } from './htmltable-emit-fill.js';
 import { MSG_MANY_COLORS, parseSegs } from './multicolor.js';
 import { lateInt } from './late-int.js';
 import { lateDouble } from './scan-doubles.js';
 
+export { styleName };
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
 /** @see lib/common/types.h:graphviz_polygon_style_t */
-export interface PolyStyleFlags {
+export interface PolyStyleFlags extends StylePen {
   filled: boolean;
-  dashed: boolean;
-  dotted: boolean;
-  bold: boolean;
+  /** The exact token `invis`, which drops the whole object; `invisible` sets only `pen`. */
   invis: boolean;
   diagonals: boolean;
   rounded: boolean;
@@ -45,11 +46,6 @@ export interface PolyStyleFlags {
   striped: boolean;
   wedged: boolean;
   underline: boolean;
-  /**
-   * Pen width from a `setlinewidth(N)` style token, or null when absent.
-   * @see lib/gvc/gvrender.c:501 gvrender_set_style (atof of paren argument)
-   */
-  setLineWidth: number | null;
 }
 
 /**
@@ -114,8 +110,6 @@ const DEFAULT_COLOR = 'black';
 /** @see lib/common/const.h:69 — #define DEFAULT_FILL "lightgrey" */
 const DEFAULT_FILL = 'lightgrey';
 
-/** @see lib/gvc/gvcjob.h:41 — #define PENWIDTH_BOLD 2.0 */
-const PENWIDTH_BOLD = 2.0;
 /** late_double's default and bound for every `penwidth`. @see lib/common/shapes.c:stylenode */
 const DEFAULT_PENWIDTH = 1.0;
 const MIN_PENWIDTH = 0.0;
@@ -124,7 +118,7 @@ const MIN_PENWIDTH = 0.0;
 // Token → flag lookup (replaces switch to keep CCN ≤ 10)
 // ---------------------------------------------------------------------------
 
-/** Keys of PolyStyleFlags whose value is boolean (excludes setLineWidth). */
+/** Keys of PolyStyleFlags whose value is boolean (excludes the pen fields). */
 type BoolFlagKey = {
   [K in keyof PolyStyleFlags]: PolyStyleFlags[K] extends boolean ? K : never;
 }[keyof PolyStyleFlags];
@@ -137,9 +131,6 @@ type BoolFlagKey = {
  */
 const TOKEN_FLAG: Readonly<Record<string, BoolFlagKey>> = {
   filled: 'filled',
-  dashed: 'dashed',
-  dotted: 'dotted',
-  bold: 'bold',
   invis: 'invis',
   diagonals: 'diagonals',
   rounded: 'rounded',
@@ -155,10 +146,9 @@ const TOKEN_FLAG: Readonly<Record<string, BoolFlagKey>> = {
 /** All-false sentinel returned for empty/undefined style strings. */
 function zeroFlags(): PolyStyleFlags {
   return {
-    filled: false, dashed: false, dotted: false, bold: false,
-    invis: false, diagonals: false, rounded: false,
+    filled: false, invis: false, diagonals: false, rounded: false,
     radial: false, striped: false, wedged: false, underline: false,
-    setLineWidth: null,
+    pen: PenType.Solid, styleWidth: null,
   };
 }
 
@@ -265,25 +255,6 @@ export function styleTokensQuiet(style: string | undefined): string[] {
   return style ? parseStyleQuiet(style).tokens : [];
 }
 
-/** The name C compares: parse_style stores a token's `(args)` after its NUL. */
-export function styleName(token: string): string {
-  const paren = token.indexOf('(');
-  return paren < 0 ? token : token.slice(0, paren);
-}
-
-/**
- * Extract the numeric argument of a `setlinewidth(N)` token, or null if the
- * token is not a setlinewidth form. Mirrors gvrender_set_style reading
- * `atof` of the parenthesized argument (atof → 0.0 on a non-numeric arg).
- * @see lib/gvc/gvrender.c:501
- */
-function parseSetLineWidth(token: string): number | null {
-  if (styleName(token) !== 'setlinewidth') return null;
-  const m = /^[^(]*\(([^,)]*)/.exec(token);
-  const v = m === null ? Number.NaN : parseFloat(m[1]);
-  return Number.isNaN(v) ? 0 : v;
-}
-
 /**
  * Apply a single trimmed style token to the flags in place.
  * "radial" implies filled=true (lib/common/shapes.c:checkStyle:499-500).
@@ -319,73 +290,35 @@ function firstSolidColor(raw: string): string {
  * Parse a graphviz style attribute string into a flag set.
  *
  * Tokenizes like C's parse_style (untrimmed tokens, empty list on a fault) and
- * reports nothing: C's callers parse once and reuse the list. A
- * `setlinewidth(N)` token captures its pen-width argument.
+ * reports nothing: C's callers parse once and reuse the list. The pen fields are
+ * what gvrender_set_style leaves after walking the same list.
  *
  * @see lib/common/emit.c:4010 parse_style (FUNLIMIT truncation)
- * @see lib/gvc/gvrender.c:481 gvrender_set_style (setlinewidth → penwidth)
+ * @see lib/gvc/gvrender.c:481 gvrender_set_style (pen, penwidth)
  */
 export function parseStyleFlags(style: string | undefined): PolyStyleFlags {
   const flags = zeroFlags();
   for (const token of styleTokensQuiet(style)) {
-    const lw = parseSetLineWidth(token);
-    if (lw !== null) { flags.setLineWidth = lw; continue; }
+    applyPenToken(flags, token);
     applyToken(flags, styleName(token));
   }
   return flags;
 }
 
 /**
- * Resolve PenType from parsed style flags.
- * Dashed is checked before dotted (lib/gvc/gvrender.c:493-495).
- * @see lib/gvc/gvrender.c:493
- */
-/**
- * True when a style string contains the "invisible" pen alias.
- *
- * `gvrender_set_style` maps BOTH "invis" and "invisible" to PEN_NONE
- * (`streq(line,"invis") || streq(line,"invisible")`), suppressing the object's
- * draw. The exact "invis" token additionally drives emit_node/emit_edge's early
- * return and the point shape's `{invis,filled}` whitelist (checkStyle uses exact
- * "invis"), so it is tracked separately as `flags.invis`. This helper reports the
- * "invisible"-only alias, which suppresses drawing for shapes that pass their raw
- * style through gvrender_set_style (poly/record/edge) but NOT for the point shape.
- * Tokenization mirrors parseStyleFlags (comma split, FUNLIMIT truncation).
- * @see lib/gvc/gvrender.c:497 gvrender_set_style
- * @see lib/common/shapes.c:point_gencode (point_style whitelist)
- */
-export function styleHasInvisibleAlias(style: string | undefined): boolean {
-  return styleTokensQuiet(style).some((token) => styleName(token) === 'invisible');
-}
-
-export function resolvePenType(flags: PolyStyleFlags): PenType {
-  // invis → PEN_NONE (gvrender.c:497-498); downstream polygon/textspan emission
-  // is pen-gated. Nodes/edges never reach here with invis (emit shortcircuits).
-  if (flags.invis) return PenType.None;
-  if (flags.dashed) return PenType.Dashed;
-  if (flags.dotted) return PenType.Dotted;
-  return PenType.Solid;
-}
-
-/**
  * Resolve pen width from flags and the raw penwidth attribute string.
- * Precedence: a non-empty `penwidth` attr, read by late_double → `setlinewidth(N)` style →
- * `bold` flag (2.0) → default (1.0). The explicit attr wins because stylenode
- * applies N_penwidth after gvrender_set_style. (When both `bold` and
- * `setlinewidth` appear in one style string, C is order-dependent; that rare
- * combination is not modelled here — setlinewidth wins.)
+ * Precedence: a non-empty `penwidth` attr, read by late_double → the style's own
+ * width (`setlinewidth(N)` or `bold`, whichever comes last) → default (1.0). The
+ * explicit attr wins because stylenode applies N_penwidth after gvrender_set_style.
  * @see lib/common/shapes.c:539 stylenode
  * @see lib/gvc/gvrender.c:500 gvrender_set_style (bold/setlinewidth)
- * @see lib/gvc/gvcjob.h:41 PENWIDTH_BOLD = 2.0
  */
 export function resolvePenWidth(
   flags: PolyStyleFlags,
   penwidthAttr: string | undefined,
 ): number {
   if (nonEmpty(penwidthAttr)) return lateDouble(penwidthAttr, DEFAULT_PENWIDTH, MIN_PENWIDTH);
-  if (flags.setLineWidth !== null) return flags.setLineWidth;
-  if (flags.bold) return PENWIDTH_BOLD;
-  return DEFAULT_PENWIDTH;
+  return flags.styleWidth ?? DEFAULT_PENWIDTH;
 }
 
 /**

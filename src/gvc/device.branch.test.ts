@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 //
-// Branch coverage for device.ts (T4d): renderNode's "invisible" style-alias
-// early return (distinct from the earlier plain "invis" gate), and
+// Branch coverage for device.ts (T4d): renderNode with style=invisible
+// (no pen, but unlike plain "invis" the node is still begun), and
 // renderOneLabel's valign/justify branches (labelFirstSpanY/labelSpanX) plus
 // its nspans<1 short-circuit and the sparse-span break.
 //
@@ -39,7 +39,7 @@ function makeJob(): RenderJob {
 // ---------------------------------------------------------------------------
 
 describe("renderNode — style=invisible alias on a non-point shape", () => {
-  it("draws nothing (no beginNode call reaches the renderer)", () => {
+  it("draws nothing, as every shape is skipped without a pen", () => {
     const job = makeJob();
     const r = new XdotRenderer();
     const g = new Graph("G", "directed");

@@ -3,7 +3,8 @@
 // The replay of a graph's own draw ops against native graphviz 16.1.0, on hand-written
 // `_background` values across bgcolor forms. Generated `_draw_` always opens with its own pen and
 // fill, so only these reach the state emit_background leaves behind.
-// Inputs and refs: plans/post-16-1-followups-9/harness/T10/gen-replay.mjs.
+// Inputs and refs: plans/post-16-1-followups-9/harness/T10/gen-replay.mjs. The svg refs of a gradient
+// bgcolor whose op has no fill are 16.1.3's: it frees the gradient's colours after the replay, 16.1.0 before.
 // @see lib/common/emit.c:emit_background
 // @see lib/common/emit.c:emit_xdot
 import { readFileSync } from 'node:fs';
@@ -28,16 +29,6 @@ const body = (svg: string): string => svg.slice(svg.indexOf('<g id=')).trim();
 /** compareXdot's test is strict; a one-printed-unit difference is 0.01 + ~1e-11. */
 const POSITION_TOLERANCE = XDOT_TOLERANCE + 1e-9;
 
-/**
- * Cases where native's svg prints `fill=""`: a gradient `bgcolor`, then a filled op with no fill of its own.
- * C frees `clrs[0]` (emit.c:1518) while svg's fill state still points at it, so that is freed memory, not a
- * colour. The port keeps the colour C meant, recorded in docs/known-divergences.md.
- */
-const FREED_FILL = ['bare-poly', 'image', 'pen-only', 'style-after', 'label'].flatMap((op) => [
-  `${op}.grad`,
-  `${op}.radial`,
-]);
-
 describe('emit_xdot starts from the state emit_background leaves', () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -47,19 +38,11 @@ describe('emit_xdot starts from the state emit_background leaves', () => {
     expect(Object.keys(CASES)).toHaveLength(70);
   });
 
-  it.each(Object.keys(CASES).filter((n) => !FREED_FILL.includes(n)))('%s svg', (name) => {
+  it.each(Object.keys(CASES))('%s svg', (name) => {
     const c = CASES[name]!;
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(body(render(parse(c.src), 'svg'))).toBe(body(c.svg));
     expect(warn.mock.calls.map((a) => a.join(' ')).join('\n')).toBe(c.stderr.trim());
-  });
-
-  it.each(FREED_FILL)('%s svg: the colour C meant, where native prints freed memory', (name) => {
-    const c = CASES[name]!;
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
-    // The ref must hold the freed read, or this case proves nothing.
-    expect(c.svg).toContain('<polygon fill=""');
-    expect(body(render(parse(c.src), 'svg'))).toBe(body(c.svg.replaceAll('<polygon fill=""', '<polygon fill="red"')));
   });
 
   it.each(Object.keys(CASES))('%s xdot', (name) => {

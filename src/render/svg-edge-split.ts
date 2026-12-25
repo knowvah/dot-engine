@@ -22,6 +22,7 @@ import type { RenderJob } from '../gvc/job.js';
 import type { Point, Bezier } from '../model/geom.js';
 import { bezier } from '../common/bezier.js';
 import { dist2 } from '../common/spline-midpoint.js';
+import { penDraws } from '../common/pen-style.js';
 import { edgeSegsContext, parseSegs } from '../common/multicolor.js';
 import { transformPoint } from '../gvc/device.js';
 import { emitBezierPath, emitDash, emitPenWidth } from './svg-helpers.js';
@@ -81,6 +82,7 @@ function splitBSpline(list: Point[], t: number): { left: Point[]; right: Point[]
 
 /** Emit one sub-curve as an SVG path in the given color (style from obj). */
 function emitCurve(list: Point[], color: string, job: RenderJob): void {
+  if (!penDraws(job)) return;
   const obj = job.obj;
   const pts = list.map((p) => transformPoint(p, job));
   // Resolve the segment color through the SVG known-color gate (C's

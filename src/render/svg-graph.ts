@@ -73,22 +73,20 @@ function formatG(n: number): string {
 export function emitSvgTag(job: RenderJob, svgid: string | undefined = ''): void {
   // Size-fitted, UNROUNDED page-oriented view extent (init_job_pagination's
   // local `imageSize`/`pageSize`, emit.c:1172-1220): job->view (the bb extent
-  // plus pad, scaled by Z, or `viewport=`'s W,H), times dpi / 72 as C's
-  // `* job->dpi.x / POINTS_PER_INCH`. Kept unrounded here so the later
-  // "+ 2*margin" / "+ margin" sums round ONCE, matching C's single
-  // `ROUND((pageSize + 2*margin) * dpi/72)` -- rounding szx/szy first would
-  // double-round and diverge from C at half-integer boundaries.
-  const viewX = job.view.x * job.dpi.x / POINTS_PER_INCH;
-  const viewY = job.view.y * job.dpi.y / POINTS_PER_INCH;
+  // plus pad, scaled by Z, or `viewport=`'s W,H), in points. The margin is added
+  // in points too, and the sum is scaled by dpi / 72 and rounded ONCE, matching
+  // C's `round((pageSize + 2*margin) * dpi / POINTS_PER_INCH)`.
   // Landscape rotation swaps the view into page orientation (init_job_pagination's
   // early `imageSize = exch_xyf(imageSize)`, emit.c:1175-1176); job.margin is
   // read UNSWAPPED in both the width/height and viewBox-UR formulas below,
   // matching C's `job->width = ROUND(pageSize.x + 2*margin.x)` where `margin`
   // there is the as-entered graph attribute, never exch_xyf'd before this use.
   const rotated = job.rotation !== 0;
-  const pageX = rotated ? viewY : viewX;
-  const pageY = rotated ? viewX : viewY;
-  // job->width/job->height (emit.c:1223-1226, dpi=72 so *dpi/72 is a no-op)
+  const pageX = rotated ? job.view.y : job.view.x;
+  const pageY = rotated ? job.view.x : job.view.y;
+  const deviceX = (v: number): number => v * job.dpi.x / POINTS_PER_INCH;
+  const deviceY = (v: number): number => v * job.dpi.y / POINTS_PER_INCH;
+  // job->width/job->height (emit.c:1223-1226)
   // are `unsigned`, clamped by d2u since 16.1.3. svg_begin_graph prints them
   // with %d, so a size above INT_MAX comes out negative: the `| 0`. 2784's
   // 2.16e18 is UINT_MAX and prints as -1.
@@ -96,8 +94,8 @@ export function emitSvgTag(job: RenderJob, svgid: string | undefined = ''): void
   // floored at 0, or the image when that is larger (emit.c:1209-1220): a
   // negative `viewport=` W or H prints a 0pt page, and the viewBox below keeps
   // the image's own extent.
-  const w = d2u(cround(fmax(fmax(0 - 2 * job.margin.x, 0), pageX) + 2 * job.margin.x)) | 0;
-  const h = d2u(cround(fmax(fmax(0 - 2 * job.margin.y, 0), pageY) + 2 * job.margin.y)) | 0;
+  const w = d2u(cround(deviceX(fmax(fmax(0 - 2 * job.margin.x, 0), pageX) + 2 * job.margin.x))) | 0;
+  const h = d2u(cround(deviceY(fmax(fmax(0 - 2 * job.margin.y, 0), pageY) + 2 * job.margin.y))) | 0;
   job.write('<svg width="' + String(w) + 'pt" height="' + String(h) + 'pt"\n');
   // job->pageBoundingBox (canvasBox.LL = margin+centering, canvasBox.UR = LL +
   // imageSize, then ROUND -- emit.c:1258-1273). C's rotation-branch double
@@ -106,10 +104,10 @@ export function emitSvgTag(job: RenderJob, svgid: string | undefined = ''): void
   // for UR, which ends up paired with the page-oriented (rotation-swapped)
   // view extent -- i.e. the same `pageX`/`pageY` used for width/height above.
   // Each value is d2i(round(...)), clamped to the int range.
-  const vbLLx = croundInt(job.canvasOrigin.x);
-  const vbLLy = croundInt(job.canvasOrigin.y);
-  const vbURx = croundInt(job.canvasOrigin.x + pageX);
-  const vbURy = croundInt(job.canvasOrigin.y + pageY);
+  const vbLLx = croundInt(deviceX(job.canvasOrigin.x));
+  const vbLLy = croundInt(deviceY(job.canvasOrigin.y));
+  const vbURx = croundInt(deviceX(job.canvasOrigin.x + pageX));
+  const vbURy = croundInt(deviceY(job.canvasOrigin.y + pageY));
   job.write('     viewBox="' + String(vbLLx) + '.00 ' + String(vbLLy) + '.00 ' +
     String(vbURx) + '.00 ' + String(vbURy) + '.00"\n');
   job.write('     xmlns="http://www.w3.org/2000/svg"');
@@ -402,14 +400,14 @@ export function svgBeginPage(g: Graph, job: RenderJob): void {
   // margin (F6): setup_page adds `canvasBox.LL / job->zoom` on top of the
   // pad-only formula above -- canvasBox.LL is the FINAL (post swap-cancel)
   // margin, unswapped regardless of rotation, so both branches use
-  // job.margin.x/y directly. job->zoom is real-C's Z; this port carries Z in
-  // job.scale (job.zoom stays fixed at 1, D4/ADR-2), so divide by job.scale.x
-  // here to reproduce the same "/ job->zoom" C performs. Sign differs by
+  // job.margin.x/y directly. job->zoom is real-C's Z, which this port keeps in
+  // job.fitZoom (job.zoom stays fixed at 1, D4/ADR-2); job.scale also holds
+  // dpi / 72, which C does not divide by here. Sign differs by
   // rotation branch only for x (portrait: +margin.x/Z; landscape: -margin.x/Z);
   // y is always +margin.y/Z in both branches (C computes translation.y with a
   // single un-branched formula for GVRENDER_Y_GOES_DOWN renderers).
   // @see lib/common/emit.c:1566-1582 setup_page (CAUTION comment there)
-  const z = job.scale.x;
+  const z = job.fitZoom;
   const tx = job.rotation !== 0
     ? -clip.ur.x - job.canvasOrigin.x / z
     : -clip.ll.x + job.canvasOrigin.x / z;

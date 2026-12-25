@@ -15,7 +15,7 @@
 </linearGradient>
 </defs>
 <polygon fill="url(#graph0_l_0)" stroke="none" points="-4,4 -4,-112 58,-112 58,4 -4,4"/>
-<polygon fill="" stroke="none" points="0,0 0,-40 40,-40 40,0 0,0"/>
+<polygon fill="red" stroke="none" points="0,0 0,-40 40,-40 40,0 0,0"/>
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
