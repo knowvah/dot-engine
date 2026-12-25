@@ -10,8 +10,8 @@
 
 import type { Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
+import { penDraws } from '../common/pen-style.js';
 import type { RendererPlugin } from './context.js';
-import { PenType } from './context.js';
 import type { RenderJob } from './job.js';
 import { EmitState, ObjType } from './job.js';
 
@@ -64,7 +64,7 @@ export function withLabelEmitState(job: RenderJob, fn: () => void): void {
  */
 export function spanIsVisible(span: TextSpan, job: RenderJob): boolean {
   if (span.str.length === 0) return false;
-  return job.obj === null || job.obj.pen !== PenType.None;
+  return penDraws(job);
 }
 
 /**

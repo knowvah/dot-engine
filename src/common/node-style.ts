@@ -21,7 +21,6 @@ import {
   parseStyleFlags,
   resolveNodeFillEx,
   resolvePenColor,
-  resolvePenType,
   resolvePenWidth,
   styleTokens,
 } from './style-resolve.js';
@@ -153,7 +152,7 @@ function applyFillState(obj: ObjState, n: Node, job: RenderJob, style: NodeStyle
  */
 function applyPenState(obj: ObjState, n: Node, flags: PolyStyleFlags, rawStyle: string[]): void {
   obj.penColor = resolveRenderColor(resolvePenColor(nodeAttr(n, n.root, 'color')));
-  obj.pen = resolvePenType(flags);
+  obj.pen = flags.pen;
   obj.penWidth = resolvePenWidth(flags, nodeAttr(n, n.root, 'penwidth'));
   obj.rawStyle = rawStyle;
 }

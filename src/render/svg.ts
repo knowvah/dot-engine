@@ -60,6 +60,8 @@ import { resolveRenderColor, colorOpacity, colorPaint } from './color-resolve.js
 import { svgBeginCluster, svgEndCluster } from './svg-cluster.js';
 import { emitSplitEdgePaths } from './svg-edge-split.js';
 import { edgeIsTapered, svgTaperedEdge } from './svg-tapered-edge.js';
+import { penDraws } from '../common/pen-style.js';
+import { resetPenAfterArrows } from '../gvc/gvrender-set-style.js';
 import { findImageBytes, toDataUri } from '../gvc/image-resolver.js';
 
 // ---------------------------------------------------------------------------
@@ -73,11 +75,13 @@ function emitMulticolorArrows(e: Edge, job: RenderJob, headColor: string, tailCo
   const pw = obj !== null ? obj.penWidth : 1.0;
   const tailOps = e.info.tailArrowOps;
   if (tailOps?.length) {
-    emitArrowOps(tailOps, tailColor, job, pw, colorOpacity(resolveRenderColor(tailColor)));
+    const tail = resolveRenderColor(tailColor);
+    emitArrowOps(tailOps, colorPaint(tail), job, pw, colorOpacity(tail));
   }
   const headOps = e.info.headArrowOps;
   if (headOps?.length) {
-    emitArrowOps(headOps, headColor, job, pw, colorOpacity(resolveRenderColor(headColor)));
+    const head = resolveRenderColor(headColor);
+    emitArrowOps(headOps, colorPaint(head), job, pw, colorOpacity(head));
   }
 }
 
@@ -89,6 +93,23 @@ function emitMulticolorArrows(e: Edge, job: RenderJob, headColor: string, tailCo
 // edge_in_box gate lives in common/edge-in-box.ts (shared with the device walk);
 // re-exported for existing import sites.
 export { edgeHasDrawableContent };
+
+/** The single-color branch, with its arrows. @see lib/common/emit.c:emit_edge_graphics */
+function emitSingleColorEdge(e: Edge, job: RenderJob): void {
+  // Single-color branch. Ortho edges with rounded corners (splines=ortho +
+  // radius/style=rounded) emit polyline segments + corner arcs; all other
+  // edges keep the byte-stable bezier <path>. @see lib/common/emit.c:2553
+  const orthoRadius = orthoRoundedRadius(e, job);
+  // svgEdgePath interleaves each bezier's arrowheads per C's emit loop;
+  // the rounded-ortho variant keeps the trailing arrow pass (its arrows
+  // always sit on the single ortho bezier). @see lib/common/emit.c:2668
+  if (orthoRadius !== null) {
+    if (penDraws(job)) svgEdgePathOrthoRounded(e, orthoRadius, job);
+    svgArrowPolygons(e, job);
+  } else {
+    svgEdgePath(e, job);
+  }
+}
 
 export class SvgRenderer implements RendererPlugin {
   readonly type = 'svg';
@@ -157,21 +178,10 @@ export class SvgRenderer implements RendererPlugin {
       const { headColor, tailColor } = emitParallelEdgePaths(e, job, colorAttr);
       emitMulticolorArrows(e, job, headColor, tailColor);
     } else {
-      // Single-color branch. Ortho edges with rounded corners (splines=ortho +
-      // radius/style=rounded) emit polyline segments + corner arcs; all other
-      // edges keep the byte-stable bezier <path>. @see lib/common/emit.c:2553
-      const orthoRadius = orthoRoundedRadius(e, job);
-      // svgEdgePath interleaves each bezier's arrowheads per C's emit loop;
-      // the rounded-ortho variant keeps the trailing arrow pass (its arrows
-      // always sit on the single ortho bezier). @see lib/common/emit.c:2668
-      if (orthoRadius !== null) {
-        svgEdgePathOrthoRounded(e, orthoRadius, job);
-        svgArrowPolygons(e, job);
-      } else {
-        svgEdgePath(e, job);
-      }
+      emitSingleColorEdge(e, job);
     }
     if (anchored) this.endAnchor(job);
+    resetPenAfterArrows(e, job);
     // Edge labels go inside the group, after path + arrows.
     // @see lib/common/emit.c:emit_end_edge (3010-3025)
     renderEdgeLabels(e, this, job);
@@ -201,18 +211,18 @@ export class SvgRenderer implements RendererPlugin {
     filled: boolean,
     job: RenderJob,
   ): void {
-    svgEllipse(center, rx, ry, filled, job);
+    if (penDraws(job)) svgEllipse(center, rx, ry, filled, job);
   }
 
   polygon(pts: Point[], filled: boolean, job: RenderJob): void {
-    svgPolygon(pts, filled, job);
+    if (penDraws(job)) svgPolygon(pts, filled, job);
   }
 
   bezier(pts: Point[], filled: boolean, job: RenderJob): void {
-    svgBezier(pts, filled, job);
+    if (penDraws(job)) svgBezier(pts, filled, job);
   }
 
-  polyline(pts: Point[], job: RenderJob): void { svgPolyline(pts, job); }
+  polyline(pts: Point[], job: RenderJob): void { if (penDraws(job)) svgPolyline(pts, job); }
   // C resets to the default line style and the label's fontcolor before the
   // attachment polyline (emit.c:1886-1893) — the edge's own dash/width must
   // not leak onto it.

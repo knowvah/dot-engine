@@ -6,7 +6,6 @@ import {
   styleName,
   styleTokens,
   styleTokensQuiet,
-  resolvePenType,
   resolvePenWidth,
   resolveNodeFill,
   resolvePenColor,
@@ -18,9 +17,8 @@ describe('parseStyleFlags — empty input', () => {
   it('all-false part1 for undefined', () => {
     const f = parseStyleFlags(undefined);
     expect(f.filled).toBe(false);
-    expect(f.dashed).toBe(false);
-    expect(f.dotted).toBe(false);
-    expect(f.bold).toBe(false);
+    expect(f.pen).toBe(PenType.Solid);
+    expect(f.styleWidth).toBeNull();
     expect(f.invis).toBe(false);
   });
 
@@ -38,22 +36,20 @@ describe('parseStyleFlags — single flags', () => {
   it('parses filled alone', () => {
     const f = parseStyleFlags('filled');
     expect(f.filled).toBe(true);
-    expect(f.dashed).toBe(false);
+    expect(f.pen).toBe(PenType.Solid);
   });
 
   it('parses filled,dashed', () => {
     const f = parseStyleFlags('filled,dashed');
     expect(f.filled).toBe(true);
-    expect(f.dashed).toBe(true);
-    expect(f.dotted).toBe(false);
+    expect(f.pen).toBe(PenType.Dashed);
   });
 
   it('parses first five flags', () => {
     const f = parseStyleFlags('filled,dashed,dotted,bold,invis');
     expect(f.filled).toBe(true);
-    expect(f.dashed).toBe(true);
-    expect(f.dotted).toBe(true);
-    expect(f.bold).toBe(true);
+    expect(f.pen).toBe(PenType.None);
+    expect(f.styleWidth).toBe(2);
     expect(f.invis).toBe(true);
   });
 });
@@ -73,17 +69,18 @@ describe('parseStyleFlags — remaining flags and edge cases', () => {
   it('keeps trailing whitespace inside a token, as C style_token', () => {
     const f = parseStyleFlags(' filled , dashed ');
     expect(f.filled).toBe(false);
-    expect(f.dashed).toBe(false);
-    expect(parseStyleFlags(' filled,\tdashed').dashed).toBe(true);
+    expect(f.pen).toBe(PenType.Solid);
+    expect(parseStyleFlags(' filled,\tdashed').pen).toBe(PenType.Dashed);
   });
 
-  // C matches the style token with streq(p, "invis") (exact); "invisible" is an
-  // unrecognized token, ignored, so the object is still drawn (graphviz 1898:
+  // C matches the style token with streq(p, "invis") (exact); "invisible" only
+  // sets the pen, which a point replaces with its own style (graphviz 1898:
   // N19 [shape=point style=invisible] renders an ellipse in native dot).
   // @see lib/common/shapes.c:495 / lib/common/emit.c:1823 (streq(p,"invis"))
-  it('treats "invisible" as an unknown token, not invis', () => {
+  it('"invisible" hides the pen but is not invis', () => {
     const f = parseStyleFlags('invisible');
     expect(f.invis).toBe(false);
+    expect(f.pen).toBe(PenType.None);
   });
 });
 
@@ -92,21 +89,20 @@ describe('parseStyleFlags — setlinewidth + FUNLIMIT', () => {
     // lib/gvc/gvrender.c:501 — setlinewidth → atof of paren argument
     const f = parseStyleFlags('filled,setlinewidth(3)');
     expect(f.filled).toBe(true);
-    expect(f.bold).toBe(false);
-    expect(f.setLineWidth).toBe(3);
+    expect(f.styleWidth).toBe(3);
   });
 
   it('captures setlinewidth and keeps trailing flags', () => {
     const f = parseStyleFlags('setlinewidth(2),dashed');
-    expect(f.dashed).toBe(true);
+    expect(f.pen).toBe(PenType.Dashed);
     expect(f.filled).toBe(false);
-    expect(f.setLineWidth).toBe(2);
+    expect(f.styleWidth).toBe(2);
   });
 
   it('ignores unknown parenthesized tokens (not setlinewidth)', () => {
     const f = parseStyleFlags('filled,tapered(4)');
     expect(f.filled).toBe(true);
-    expect(f.setLineWidth).toBeNull();
+    expect(f.styleWidth).toBeNull();
   });
 });
 
@@ -123,26 +119,21 @@ describe('parseStyleFlags — FUNLIMIT truncation', () => {
   });
 });
 
-describe('resolvePenType', () => {
-  const base = parseStyleFlags('');
-
-  it('returns Solid when no dash flags set', () => {
-    expect(resolvePenType(base)).toBe(PenType.Solid);
-  });
-
-  it('returns Dashed when dashed flag is set', () => {
-    expect(resolvePenType({ ...base, dashed: true })).toBe(PenType.Dashed);
-  });
-
-  it('returns Dotted when only dotted flag is set', () => {
-    expect(resolvePenType({ ...base, dotted: true })).toBe(PenType.Dotted);
-  });
-
-  it('dashed wins when both dashed and dotted are set', () => {
-    // lib/gvc/gvrender.c:493 — dashed checked before dotted
-    expect(resolvePenType({ ...base, dashed: true, dotted: true })).toBe(
-      PenType.Dashed,
-    );
+describe('parseStyleFlags: the last pen token and the last width token win', () => {
+  it.each([
+    ['dashed,solid', PenType.Solid, null],
+    ['dashed,dotted', PenType.Dotted, null],
+    ['invisible,dashed', PenType.Dashed, null],
+    ['invis,solid', PenType.Solid, null],
+    ['dashed,bold', PenType.Dashed, 2],
+    ['setlinewidth(3),bold', PenType.Solid, 2],
+    ['bold,setlinewidth(3)', PenType.Solid, 3],
+    ['bold,setlinewidth', PenType.Solid, 0],
+    ['setlinewidth(0x3)', PenType.Solid, 3],
+    ['setlinewidth(4,5)', PenType.Solid, 4],
+    ['setlinewidth(x)', PenType.Solid, 0],
+  ])('%s', (style, pen, styleWidth) => {
+    expect(parseStyleFlags(style)).toMatchObject({ pen, styleWidth });
   });
 });
 
@@ -155,7 +146,7 @@ describe('resolvePenWidth — defaults', () => {
 
   it('returns 2.0 (PENWIDTH_BOLD) when bold flag set', () => {
     // lib/gvc/gvcjob.h:41 — PENWIDTH_BOLD = 2.0
-    expect(resolvePenWidth({ ...base, bold: true }, undefined)).toBe(2.0);
+    expect(resolvePenWidth(parseStyleFlags('bold'), undefined)).toBe(2.0);
   });
 
   it('returns 1.5 for attr "1.5"', () => {
@@ -168,12 +159,12 @@ describe('resolvePenWidth — attr precedence', () => {
 
   it('explicit attr "3" wins over bold flag', () => {
     // lib/common/shapes.c:539-541 — N_penwidth applied before stylenode returns
-    expect(resolvePenWidth({ ...base, bold: true }, '3')).toBe(3.0);
+    expect(resolvePenWidth(parseStyleFlags('bold'), '3')).toBe(3.0);
   });
 
   // native: `penwidth=abc style=bold` draws no stroke-width, that is 1 (shapes.c:540)
   it('non-numeric attr is late_double\'s default, also with bold', () => {
-    expect(resolvePenWidth({ ...base, bold: true }, 'notanumber')).toBe(1.0);
+    expect(resolvePenWidth(parseStyleFlags('bold'), 'notanumber')).toBe(1.0);
   });
 
   it('non-numeric attr falls back to 1.0 when no bold', () => {
@@ -181,7 +172,7 @@ describe('resolvePenWidth — attr precedence', () => {
   });
 
   it('empty string attr falls back to bold', () => {
-    expect(resolvePenWidth({ ...base, bold: true }, '')).toBe(2.0);
+    expect(resolvePenWidth(parseStyleFlags('bold'), '')).toBe(2.0);
   });
 });
 

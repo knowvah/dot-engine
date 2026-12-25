@@ -9,6 +9,7 @@
 import type { Edge } from '../model/edge.js';
 import type { RenderJob } from '../gvc/job.js';
 import { taper, taperfun } from '../common/taper.js';
+import { penDraws } from '../common/pen-style.js';
 import { svgPolygon, svgArrowPolygons } from './svg-helpers.js';
 import { transformPoint } from '../gvc/device.js';
 import { isDirected } from './dot.js';
@@ -47,7 +48,7 @@ export function svgTaperedEdge(e: Edge, job: RenderJob): void {
   // pencolor -> transparent (renders stroke="none"); fillcolor -> edge color.
   obj.fillColor = savedPen;
   obj.penColor = { type: 'string', s: 'transparent' };
-  svgPolygon(verts, true, job);
+  if (penDraws(job)) svgPolygon(verts, true, job);
   obj.penColor = savedPen;
   obj.fillColor = savedFill;
 

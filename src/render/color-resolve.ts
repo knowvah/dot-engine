@@ -26,7 +26,7 @@ import {
 import type { Edge } from '../model/edge.js';
 import { registerRenderState } from '../common/render-state.js';
 import { agerrorf, agwarningf } from '../common/agerr.js';
-import { parseSegsSilent } from '../common/multicolor.js';
+import { edgeSegsContext, parseSegs, parseSegsSilent } from '../common/multicolor.js';
 import { findStopColor, styleTokensQuiet } from '../common/style-resolve.js';
 import { emitOnce } from '../common/emit-once.js';
 import { escapeXml } from './xml-escape.js';
@@ -324,6 +324,8 @@ export interface EdgeColorSpec {
   fillcolor: string;
   tapered: boolean;
   arrows: readonly EdgeArrowFlags[];
+  /** The `in edge a -> b` line of a colour-list message; without it none is printed. */
+  context?: () => string;
 }
 
 /** Count occurrences of one character. */
@@ -339,8 +341,9 @@ function countChar(s: string, ch: string): number {
 function multicolorNames(
   color: string,
   arrows: readonly EdgeArrowFlags[],
+  context: (() => string) | undefined,
 ): string[] | null {
-  const { segs, error } = parseSegsSilent(color);
+  const { segs, error } = context === undefined ? parseSegsSilent(color) : parseSegs(color, context);
   if (error === 1 || error === 2) return null;
   const out: string[] = [];
   const front = segs[0]?.color ?? null;
@@ -372,7 +375,7 @@ export function edgeGraphicsColors(spec: EdgeColorSpec): string[] {
   const numc = countChar(spec.color, ':');
   let color = spec.color;
   if (countChar(color, ';') > 0 && numc > 0) {
-    const multi = multicolorNames(color, spec.arrows);
+    const multi = multicolorNames(color, spec.arrows, spec.context);
     if (multi !== null) return multi;
     color = DEFAULT_COLOR;
   }
@@ -397,6 +400,7 @@ export function reportEdgeColors(e: Edge): void {
     color,
     fillcolor: e.attrs.get('fillcolor') ?? '',
     tapered: styleTokensQuiet(e.attrs.get('style')).includes('tapered'),
+    context: edgeSegsContext(e),
     arrows: spl.list.map((bz) => ({ sflag: bz.sflag !== 0, eflag: bz.eflag !== 0 })),
   }));
 }

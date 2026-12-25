@@ -14,7 +14,7 @@ import { RenderJob } from './job.js';
 import { FillType } from './context.js';
 import type { ResolvedFill, ClusterAttrs } from '../common/style-resolve.js';
 import {
-  parseStyleFlags, resolvePenColor, resolvePenType, resolvePenWidth,
+  parseStyleFlags, resolvePenColor, resolvePenWidth,
   resolveClusterFillEx, styleTokens, styleTokensQuiet,
 } from '../common/style-resolve.js';
 import { gvrenderSetStyle, checkClusterStyleTokens } from './gvrender-set-style.js';
@@ -75,7 +75,7 @@ function applyClusterPenState(obj: ObjState, sg: Graph): void {
     ? resolveRenderColor('transparent')
     : resolveRenderColor(resolvePenColor(pen));
   obj.penWidth = resolvePenWidth(flags, clusterAttr(sg, 'penwidth'));
-  obj.pen = resolvePenType(flags);
+  obj.pen = flags.pen;
   // the list checkClusterStyle hands to gvrender_set_style, which keeps it as rawstyle
   obj.rawStyle = checkClusterStyleTokens(styleTokensQuiet(clusterStyle(sg)));
 }

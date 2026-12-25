@@ -28,6 +28,7 @@ import { buildOffsetLists, advanceTmpList } from '../common/edge-offset.js';
 import { transformPoint } from '../gvc/device.js';
 import { emitBezierPath, emitDash, emitPenWidth } from './svg-helpers.js';
 import { resolveRenderColor, colorPaint, colorOpacity } from './color-resolve.js';
+import { penDraws } from '../common/pen-style.js';
 import { parseSegsSilent } from '../common/multicolor.js';
 
 const PENWIDTH_NORMAL = 1.0;
@@ -51,6 +52,7 @@ function emitOffsetBezier(tmplist: Point[], job: RenderJob, color: string): void
   if (obj !== null) {
     obj.penColor = resolved;
   }
+  if (!penDraws(job)) return;
   job.write('<path' + alignedPathId(job) + ' fill="none" stroke="' + colorPaint(resolved) + '"');
   if (obj !== null && Math.abs(obj.penWidth - PENWIDTH_NORMAL) >= PENWIDTH_THRESHOLD) {
     emitPenWidth(job, obj.penWidth);

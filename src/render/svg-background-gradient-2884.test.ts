@@ -11,9 +11,7 @@
 // freed buffer exists to read, and the replay's fill is the gradient's first
 // stop. Graphviz 16.1.3 (a55c38804) keeps the stop colours until the replay
 // ends, so pristine and carried 16.1.3 print `red` too.
-// docs/known-divergences.md A13 still describes 16.1.2's freed `fill=""`
-// (#402). No single guard decides
-// the output (#357 T3).
+// No single guard decides the output (#357 T3).
 //
 // Native carried 16.1.3's stdout; stderr is empty:
 //   GVBINDIR=/tmp/ghl1613-carried \

@@ -11,6 +11,7 @@ import { agwarningf } from './agerr.js';
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
 import type { Edge } from '../model/edge.js';
+import { agGraphAttr } from '../model/cgraph-ops.js';
 import { graphAttrInherited } from './attr-get.js';
 
 /** @see lib/common/const.h:82-83 */
@@ -39,19 +40,45 @@ function splitOnSet(s: string, delims: string): string[] {
   return s.split(new RegExp(cls)).filter((x) => x.length > 0);
 }
 
-/** @see lib/common/emit.c:1037 parse_layers */
-export function parseLayers(g: Graph): LayerInfo {
-  const p = g.attrs.get('layers');
-  const sep = g.attrs.get('layersep') || DEFAULT_LAYERSEP;
-  let listSep = g.attrs.get('layerlistsep') || DEFAULT_LAYERLISTSEP;
-  // Conflict: a char in both sep sets → ignore listSep (C warns + clears it).
-  if ([...sep].some((c) => listSep.includes(c))) listSep = '';
-  if (p === undefined || p === '') {
-    return { layerIDs: [], numLayers: 1, sep, listSep, layerList: null };
+/**
+ * `agget` of a graph attribute: a name declared anywhere but not set here reads
+ * as "", so `subgraph { layers=x }` leaves the root with an empty layer list.
+ * @see lib/cgraph/attr.c:agget
+ */
+function agget(g: Graph, name: string): string | undefined {
+  return graphAttrInherited(g, name) ?? agGraphAttr(g, name);
+}
+
+/**
+ * The two separator sets. A character in both leaves no list separator.
+ * An attribute declared empty is an empty set, not the default.
+ * @see lib/common/emit.c:parse_layers
+ */
+function layerSeparators(g: Graph): { sep: string; listSep: string } {
+  const sep = agget(g, 'layersep') ?? DEFAULT_LAYERSEP;
+  const listSep = agget(g, 'layerlistsep') ?? DEFAULT_LAYERLISTSEP;
+  const shared = [...sep].find((c) => listSep.includes(c));
+  if (shared === undefined) return { sep, listSep };
+  agwarningf(
+    `The character '${shared}' appears in both the layersep and layerlistsep attributes - layerlistsep ignored.`,
+  );
+  return { sep, listSep: '' };
+}
+
+/**
+ * The graph's layers. Without a `layers` attribute there is one unnamed layer;
+ * with one that names none (`layers=""`) there are zero, and nothing is drawn.
+ * @see lib/common/emit.c:init_layering, parse_layers
+ */
+export function initLayering(g: Graph): LayerInfo {
+  const p = agget(g, 'layers');
+  if (p === undefined) {
+    return { layerIDs: [], numLayers: 1, sep: DEFAULT_LAYERSEP, listSep: DEFAULT_LAYERLISTSEP, layerList: null };
   }
+  const { sep, listSep } = layerSeparators(g);
   const toks = splitOnSet(p, sep);
   const info: LayerInfo = { layerIDs: [null, ...toks], numLayers: toks.length, sep, listSep, layerList: null };
-  const sel = g.attrs.get('layerselect');
+  const sel = agget(g, 'layerselect');
   if (sel !== undefined && sel !== '') info.layerList = parseLayerselect(info, sel);
   return info;
 }

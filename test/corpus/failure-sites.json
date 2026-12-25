@@ -393,29 +393,6 @@
       "note": "invariant only: switch default after a closed enum or table; no user input reaches it."
     },
     {
-      "id": "lib/common/emit.c#emit_background#native-crash#1",
-      "c": {
-        "file": "lib/common/emit.c",
-        "function": "emit_background",
-        "kind": "native-crash",
-        "line": 1518,
-        "message": null
-      },
-      "port": {
-        "file": "src/gvc/emit-xdot.ts",
-        "symbol": "applyBackgroundState",
-        "behaviour": "renders"
-      },
-      "class": "graceful",
-      "status": "none",
-      "links": {
-        "divergence": "docs/known-divergences.md#a13-freed-fill-in-the-background-replay",
-        "forkIssue": "https://gitlab.com/knowvah/graphviz/-/work_items/2",
-        "forkBranch": "https://gitlab.com/knowvah/graphviz/-/tree/fix/background-freed-fill"
-      },
-      "note": "emit_background frees clrs[0] (emit.c:1518) while svg fill state still points at it, so native prints freed memory (fill=\"\" in 8 of 8 runs). Port prints the colour C meant. Site proven (A13)."
-    },
-    {
       "id": "lib/common/emit.c#emit_clusters#agerr-prev#1",
       "c": {
         "file": "lib/common/emit.c",
@@ -509,6 +486,27 @@
       "status": "none",
       "links": {},
       "note": "test: src/gvc/rerender.test.ts"
+    },
+    {
+      "id": "lib/common/emit.c#emit_xdot#native-crash#1",
+      "c": {
+        "file": "lib/common/emit.c",
+        "function": "emit_xdot",
+        "kind": "native-crash",
+        "line": 1402,
+        "message": null
+      },
+      "port": {
+        "file": "src/gvc/emit-xdot.ts",
+        "symbol": "setGradientFill",
+        "behaviour": "throws-error"
+      },
+      "class": "graceful",
+      "status": "none",
+      "links": {
+        "issue": "https://github.com/knowvah/dot-engine/issues/402"
+      },
+      "note": "a gradient with one stop: C reads stops[1] past the array and segfaults; the port throws RenderError. test: src/gvc/emit-audit-native.test.ts"
     },
     {
       "id": "lib/common/emit.c#findStopColor#agwarningf#1",

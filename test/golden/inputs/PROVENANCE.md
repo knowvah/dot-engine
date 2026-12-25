@@ -21,13 +21,6 @@ In 16.1.2 and 16.1.3 `dot` writes nothing (exit 1, 0 bytes) once an error was re
 - `refs/pt-issue-31-rubebe.svg`
 - `refs/pt-issue-31-zuduxu.svg`
 
-## draw-replay-a13.svg: fill is environment-dependent in native
-
-On the known A13 input native reads unset memory for the polygon `fill`, so the bytes depend on the
-process environment (known divergence A13). The ref is pinned to the empty value: its polygon must
-contain `fill=""`. The 16.1.3 regeneration printed `fill="red"` here; the ref was hand-restored to
-`fill=""` (the version line is 16.1.3).
-
 Inputs named `pt-issue-NN-<label>.dot` are copies of repros from the
 plantuml-ts issue tracker (`docs/graphviz-issues/`, read-only source repo
 `/Users/scottseely/git/knowvah/plantuml-ts`, commit `72729c93c653f2939fd57be6943b61beda3b19b9`).
@@ -124,7 +117,7 @@ Run bytediff on one with `--file`. The two `draw-replay-text-*` inputs hold text
 | draw-replay-background.dot | `_background`: S dashed, c, P, F, S bold, C, E, L | bgcolor=lightyellow |
 | draw-replay-graph-draw.dot | `_draw_`: c, C, p, S dotted, b | replayed only because no `_background` |
 | draw-replay-both.dot | both | `_background` wins; `_draw_` ignored |
-| draw-replay-a13.dot | `_background`: P | gradient bgcolor; native `fill=""` is known divergence A13 |
+| draw-replay-a13.dot | `_background`: P | gradient bgcolor; the op takes the gradient's first stop |
 | draw-replay-style-order.dot | `_draw_`: every pen and width token in order, multi-token ops, `S filled`, `S unfilled` | gvrender_set_style changes only the field a token names (follow-up 125) |
 | draw-replay-text-background.dot | `_background`: F, t, c, T, C, E, T | both `T` ops draw nothing; the ellipse between them draws (#360) |
 | draw-replay-text-graph-draw.dot | `_draw_`: c, T, P | the `T` op draws nothing; the polygon after it draws (#360) |
