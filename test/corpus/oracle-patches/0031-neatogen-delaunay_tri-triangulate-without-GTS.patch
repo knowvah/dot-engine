@@ -1,0 +1,203 @@
+From a5d1add58ff550446829411f08fa93e2a57cc904 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 23 Dec 2026 18:37:05 -0600
+Subject: [PATCH 31/36] neatogen delaunay_tri: triangulate without GTS
+
+GTS lists the edges of a surface in the order of a hash table keyed by
+pointers, so `delaunay_tri` returned its edges in an order that changed from
+run to run. Prism overlap removal and sfdp's triangle smoothing fill their
+matrices in that order, and node positions then differed in their last bits.
+That was enough for twopi to draw tests/graphs/arrows.gv in three different
+ways over 200 runs.
+
+Use `delaunay_edges`. Compared with GTS:
+
+  - The edges are in order of their point numbers.
+  - No edges are missing. We gave GTS an enclosing triangle to start from that
+    was too small to keep all edges at the outside of the triangulation: 14 of
+    299967 edges were left out for 100000 random points. No triangle flatter
+    than about 1 in 1000 was found either, so points close to one line, but not
+    on it, got the chain meant for points on one line. A larger enclosing
+    triangle would have fixed this too. The new code does not need one.
+  - Where four points are on one circle, the diagonal is the one at the
+    lowest-numbered point.
+  - Points on one line are chained in order of x, then y, then number. The
+    order no longer depends on whether the first two points have the same x.
+  - Points with a coordinate that is NaN or infinite get no edges, unless there
+    are no triangles because the other points are fewer than three or all on one
+    line. Then they end the chain.
+  - 100000 random points take 0.09 s instead of 0.9 s, 0.74 G instructions
+    instead of 5.6 G, and 28 MB of memory at peak instead of 79 MB.
+
+Layouts change where the triangulation does. Of the 260 graphs in
+tests/graphs, laid out by neato with `overlap=prism`, 249 are unchanged and
+one has a node that moves by more than 5% of the diagonal of the drawing. For
+sfdp with `smoothing=triangle` these numbers are 221 and 3.
+
+`delaunay_tri` no longer needs GTS. Prism is still only built with GTS, and
+the other triangulation functions still call it.
+
+Gitlab: #2920
+Co-Authored-By: Claude Fable 5.2
+---
+ lib/neatogen/delaunay.c | 121 +++++++++-------------------------------
+ 1 file changed, 25 insertions(+), 96 deletions(-)
+
+diff --git a/lib/neatogen/delaunay.c b/lib/neatogen/delaunay.c
+index f38307e6d..a18829de6 100644
+--- a/lib/neatogen/delaunay.c
++++ b/lib/neatogen/delaunay.c
+@@ -17,9 +17,10 @@
+ #include <string.h>
+ #include <math.h>
+ #include <cgraph/cgraph.h>     /* for agerr() and friends */
++#include <common/geom.h>
+ #include <neatogen/delaunay.h>
++#include <neatogen/triangulation.h>
+ #include <util/alloc.h>
+-#include <util/sort.h>
+ 
+ #ifdef HAVE_GTS
+ #include <gts.h>
+@@ -289,90 +290,6 @@ static v_data *delaunay_triangulation(double *x, double *y, int n) {
+     return delaunay;
+ }
+ 
+-typedef struct {
+-    int n;
+-    int* edges;
+-} estate;
+-
+-static int addEdge(void *edge, void *state) {
+-    GtsSegment *e = edge;
+-    estate *es = state;
+-
+-    int source = downcast(e->v1)->idx;
+-    int dest = downcast(e->v2)->idx;
+-
+-    es->edges[2 * es->n] = source;
+-    es->edges[2 * es->n + 1] = dest;
+-    es->n += 1;
+-
+-    return 0;
+-}
+-
+-static int vcmp(const void *x, const void *y, void *values) {
+-    const int *a = x;
+-    const int *b = y;
+-    const double *_vals = values;
+-    double va = _vals[*a];
+-    double vb = _vals[*b];
+-
+-    if (va < vb) return -1;
+-    if (va > vb) return 1;
+-    return 0;
+-}
+-
+-/* Given n points whose coordinates are in the x[] and y[]
+- * arrays, compute a Delaunay triangulation of the points.
+- * The number of edges in the triangulation is returned in pnedges.
+- * The return value itself is an array e of 2*(*pnedges) integers,
+- * with edge i having points whose indices are e[2*i] and e[2*i+1].
+- *
+- * If the points are collinear, GTS fails with 0 edges.
+- * In this case, we sort the points by x coordinates (or y coordinates
+- * if the points form a vertical line). We then return a "triangulation"
+- * consisting of the n-1 pairs of adjacent points.
+- */
+-int *delaunay_tri(double *x, double *y, int n, int* pnedges)
+-{
+-    GtsSurface* s = tri(x, y, n, NULL, 0, 1);
+-    int* edges;
+-
+-    if (!s) return NULL;
+-
+-    estats stats = {0};
+-    edgeStats (s, &stats);
+-    int nedges = *pnedges = stats.n;
+-
+-    if (nedges) {
+-	edges = gv_calloc(2 * nedges, sizeof(int));
+-	gts_surface_foreach_edge(s, addEdge, &(estate){.edges = edges});
+-    }
+-    else {
+-	int* vs = gv_calloc(n, sizeof(int));
+-
+-	*pnedges = nedges = n-1;
+-	int *ip = edges = gv_calloc(2 * nedges, sizeof(int));
+-
+-	for (int i = 0; i < n; i++)
+-	    vs[i] = i;
+-
+-	gv_sort(vs, n, sizeof(int), vcmp, x[0] == x[1] /* vertical line? */ ? y : x);
+-
+-	int tl = vs[0];
+-	for (int i = 1; i < n; i++) {
+-	    const int hd = vs[i];
+-	    *ip++ = tl;
+-	    *ip++ = hd;
+-	    tl = hd;
+-	}
+-
+-	free (vs);
+-    }
+-
+-    gts_object_destroy (GTS_OBJECT (s));
+-
+-    return edges;
+-}
+-
+ static int cntFace(void *face, void *data) {
+     GFace *fp = face;
+     int *ip = data;
+@@ -533,17 +450,7 @@ static v_data *delaunay_triangulation(double *x, double *y, int n) {
+     agerrorf("delaunay_triangulation: %s\n", err);
+     return 0;
+ }
+-int *delaunay_tri(double *x, double *y, int n, int* nedges)
+-{
+-    (void)x;
+-    (void)y;
+-    (void)n;
+-    (void)nedges;
+-
+-    agerrorf("delaunay_tri: %s\n", err);
+-    return 0;
+-}
+-surface_t* 
++surface_t*
+ mkSurface (double *x, double *y, int n, int* segs, int nsegs)
+ {
+     (void)x;
+@@ -564,6 +471,28 @@ freeSurface (surface_t* s)
+ }
+ #endif
+ 
++/* Given n points whose coordinates are in the x[] and y[]
++ * arrays, compute a Delaunay triangulation of the points.
++ * The number of edges in the triangulation is returned in pnedges.
++ * The return value itself is an array e of 2*(*pnedges) integers,
++ * with edge i having points whose indices are e[2*i] and e[2*i+1].
++ *
++ * If the points are collinear, there are no triangles. We then return a
++ * "triangulation" consisting of the n-1 pairs of adjacent points.
++ *
++ * See `delaunay_edges` for the order of the edges, for what happens to points
++ * with equal or non-finite coordinates, and for fewer than two points.
++ */
++int *delaunay_tri(double *x, double *y, int n, int *pnedges) {
++  pointf *points = gv_calloc((size_t)n, sizeof(pointf));
++  for (int i = 0; i < n; i++) {
++    points[i] = (pointf){x[i], y[i]};
++  }
++  int *const edges = delaunay_edges(points, n, pnedges);
++  free(points);
++  return edges;
++}
++
+ static void remove_edge(v_data * graph, int source, int dest)
+ {
+     int i;
+-- 
+2.54.0 (Apple Git-157)
+

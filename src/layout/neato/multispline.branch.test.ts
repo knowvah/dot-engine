@@ -59,8 +59,10 @@ describe('makeMultiSpline — single boundary-port edge through a real corridor'
     `;
     const svg = renderSvg(dot, 'neato');
     const ds = paths(svg);
-    expect(ds).toEqual([ // from native oracle (headless core+dot_layout+neato_layout)
-      'd="M36,-20.81C36,-20.81 157.89,0 255.7,-4.51 334.31,-8.14 432,-20.81 432,-20.81"',
+    // from the native oracle with patches 0035 and 0036 (graphviz!5269): the
+    // triangles differ from those of GTS, and the route goes through others
+    expect(ds).toEqual([
+      'd="M36,-12.6C36,-12.6 157.89,-33.41 255.7,-28.9 334.31,-25.27 432,-12.6 432,-12.6"',
     ]);
   });
 });

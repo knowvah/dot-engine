@@ -8,6 +8,22 @@
       "cost": "oracle ~48min per engine (neato 2823s, sfdp 2811s, circo 2868s, twopi 2748s); port >4h ACTIVE on twopi, killed at a 4-hour budget with a >=5.00x ratio and no sleep inflation. Surveying all five would cost ~40h+ for five copies of one packer check.",
       "coveredBy": "The four dot tracks (SVG, xdot, json, imagemap), where 2222 is conformant and the native render takes 6s. dot does NOT use lib/pack — its output differs from the neato-family — so dot coverage exercises a different disconnected-component path, and the packer path itself remains covered by the 157 other edgeless corpus graphs, all of which are cheap (<=7KB).",
       "ref": "plans/decision-journal.md 2026-07-31"
+    },
+    {
+      "id": "2783",
+      "engines": ["neato", "fdp", "sfdp", "circo", "twopi"],
+      "mechanism": "Two nodes and ZERO edges, so every node is its own connected component and all five engines delegate to the engine-independent component packer (lib/pack). One node is 3e16 pt tall, so the packer marks about 2 billion cells (2,011,656,764 for 2783 on circo). The port's PointSet is a JavaScript Map, which V8 caps at 2^24 entries, so it throws 'Map maximum size exceeded' on each engine: known divergence A10, a runtime limit.",
+      "cost": "native 215-272 s per engine at about 65 GB resident; five engines at once exhausted a 96 GB machine on 2026-12-25.",
+      "coveredBy": "dot, osage and patchwork, where the graph is conformant and cheap (osage and patchwork take 12 ms natively). The packer itself is covered by the other edgeless corpus graphs on these five engines. Not covered: a change in how the port fails on this graph.",
+      "ref": "docs/known-divergences.md A10; comparisons/2784-pack-cells.md"
+    },
+    {
+      "id": "2784",
+      "engines": ["neato", "fdp", "sfdp", "circo", "twopi"],
+      "mechanism": "A handful of nodes and ZERO edges, so every node is its own connected component and all five engines delegate to the engine-independent component packer (lib/pack). One node is 3e16 pt tall, so the packer marks about 2 billion cells (2,011,656,764 for 2783 on circo). The port's PointSet is a JavaScript Map, which V8 caps at 2^24 entries, so it throws 'Map maximum size exceeded' on each engine: known divergence A10, a runtime limit.",
+      "cost": "native 232-299 s per engine and 1211 s on sfdp, at about 65 GB resident; it cannot run beside another such process on a 96 GB machine.",
+      "coveredBy": "dot, osage and patchwork, where the graph is conformant and cheap (osage and patchwork take 12 ms natively). The packer itself is covered by the other edgeless corpus graphs on these five engines. Not covered: a change in how the port fails on this graph.",
+      "ref": "docs/known-divergences.md A10; comparisons/2784-pack-cells.md"
     }
   ]
 }

@@ -42,6 +42,31 @@ describe('delaunayTri', () => {
     expect(delaunayTri([3, NaN, 1, 2], [0, 0, 0, 0], 4)).toEqual([2, 3, 3, 0, 0, 1]);
   });
 
+  /** @see lib/neatogen/test_triangulation.c:test_edges */
+  it('has no edges for fewer than two points, and a chain for two', () => {
+    expect(delaunayTri([1], [2], 0)).toEqual([]);
+    expect(delaunayTri([1], [2], 1)).toEqual([]);
+    expect(delaunayTri([1, 0], [1, 0], 2)).toEqual([1, 0]);
+  });
+
+  it('gives a triangle and a square each edge once', () => {
+    expect(delaunayTri([1, 0, 1], [1, 0, 0], 3)).toEqual([0, 1, 0, 2, 1, 2]);
+    expect(delaunayTri([1, 0, 1, 0], [1, 0, 0, 1], 4)).toEqual([0, 1, 0, 2, 0, 3, 1, 2, 1, 3]);
+  });
+
+  it.each([
+    ['a row', [2, 2, 0, 1], [0, 0, 0, 0], [2, 3, 3, 0, 0, 1]],
+    ['a column', [5, 5, 5], [3, 1, 2], [1, 2, 2, 0]],
+    ['a slope', [3, 1, 2, 0], [6, 2, 4, 0], [3, 1, 1, 2, 2, 0]],
+  ])('chains %s by x, then y, then number', (_, x, y, edges) => {
+    expect(delaunayTri(x, y, x.length)).toEqual(edges);
+  });
+
+  it('ends the chain with the points that are nowhere, and gives them no edge otherwise', () => {
+    expect(delaunayTri([0, NaN, 1, 0], [0, 0, 1, Infinity], 4)).toEqual([0, 2, 2, 1, 1, 3]);
+    expect(delaunayTri([0, NaN, 1, 0, 1], [0, 0, 1, Infinity, 0], 5)).toEqual([0, 2, 0, 4, 2, 4]);
+  });
+
   it('reads only the first n points', () => {
     expect(delaunayTri([0, 4, 0, 9], [0, 0, 4, 9], 3)).toEqual([0, 1, 0, 2, 1, 2]);
   });

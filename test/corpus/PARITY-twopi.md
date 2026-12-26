@@ -12,12 +12,12 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 957 (generated 2026-12-23T22:25:57.096Z)
+- **Surveyed:** 955 (generated 2026-12-26T02:33:29.647Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 939 (99.2%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 6
+- **pass:** 941 (99.6%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 2
 - **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 1 (excluded from pass %) · **oracle-nondeterministic:** 9 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (6) — documented, not chased
+## Accepted deltas (2) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
@@ -27,10 +27,6 @@ table below.
 | id | #diffs | class | bound | ref |
 |---|---:|---|---|---|
 | [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 842 | A1 | 842 xdot draw-op diffs; whole radial layout is the exact x-axis mirror of the oracle's (y-&gt;-y, ring relabel k&lt;-&gt;34-k), max node displacement 6.04pt. Mechanism: 1-ULP V8-vs-libm cos/sin in circleLayout setAbsolutePos, amplified by the symmetry-unstable PRISM overlap-removal equilibrium on the cocircular star. Injection A/B: feeding C's exact circleLayout pos into the port's PRISM reproduces the oracle node-for-node (3e-14). | known-divergences.md#a1-twopi-arrows-family |
-| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) |  | A10 | port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
-| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) |  | A10 | port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
-| [`2242`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2242.dot) | 591 | A18 | 591 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). | known-divergences.md#a18-delaunay-edges |
-| [`tree-graphs-undirected-ngk10_4`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/undirected/ngk10_4.gv) | 172 | A18 | 172 xdot draw-op diffs. A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). | known-divergences.md#a18-delaunay-edges |
 | [`tree-graphs-directed-arrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/arrows.gv) | 6 | A9 | 6 draw-op diffs, ALL edge-label placement on 2 of ~50 labelled edges: lcrow-&gt;lcrowlcrow lp/_ldraw_ text by (+22.77 x, -12.00 y) and onormal-&gt;onormalonormal by (-12.00 y). Each delta is exactly ONE xlabel candidate step - 22.77 = half the 45.54pt label width, 12.00 = 1.2 x fontsize 10 line height (cf. 2470 16.8 at fontsize 14). Label WIDTH field identical (45.54) on both sides and zero node/spline/bbox diffs in 54KB of xdot, so layout is unchanged and only the candidate choice flips. Knife edge DEMONSTRATED 2026-07-30: nudging the point-node width by 0.0001in (0.0072pt) flips the port OWN placement onto the oracle candidate (695.22,360.51 vs oracle 695.21,360.51), so the placement algorithm agrees and only the boundary side differs. | known-divergences.md#a9-engine-track-twopi-circo |
 
 ## Diverged (2)
@@ -66,5 +62,5 @@ says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.j
 | [`tree-graphs-directed-oldarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/oldarrows.gv) | 2 | probe |
 | [`windows-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/newarrows.gv) | 2 | pin |
 
-_Passing ids (939) are omitted for brevity — the full roster is in
+_Passing ids (941) are omitted for brevity — the full roster is in
 `parity-twopi.json`._

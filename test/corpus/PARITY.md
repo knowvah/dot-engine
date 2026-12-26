@@ -26,8 +26,8 @@ won't-fix deltas (0 for engines without an acceptance list).
 | [dot (SVG)](./PARITY-dot.md) | 1002 | 958 | 0 | 3 | 0 | 41 | 0 | 99.7% |
 | [dot (xdot)](./PARITY-XDOT.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
 | [dot (json)](./PARITY-JSON.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
-| [circo (xdot)](./PARITY-circo.md) | 957 | 945 | 2 | 4 | 0 | 6 | 0 | 99.4% |
-| [twopi (xdot)](./PARITY-twopi.md) | 957 | 939 | 2 | 6 | 0 | 1 | 9 | 99.2% |
+| [circo (xdot)](./PARITY-circo.md) | 955 | 947 | 2 | 0 | 0 | 6 | 0 | 99.8% |
+| [twopi (xdot)](./PARITY-twopi.md) | 955 | 941 | 2 | 2 | 0 | 1 | 9 | 99.6% |
 | [osage (xdot)](./PARITY-osage.md) | 958 | 953 | 1 | 4 | 0 | 0 | 0 | 99.5% |
 | [patchwork (xdot)](./PARITY-patchwork.md) | 958 | 958 | 0 | 0 | 0 | 0 | 0 | 100.0% |
 | [dot (imagemap)](./PARITY-MAP.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
@@ -59,9 +59,9 @@ bar above.
 
 | track | surveyed | conformant / pass | diverged | accepted | port error / timeout | oracle error | oracle nondeterministic | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [neato (xdot)](./PARITY-neato.md) | 957 | 954 | 0 | 2 | 0 | 1 | 0 | 99.8% |
-| [fdp (xdot)](./PARITY-fdp.md) | 957 | 921 | 0 | 25 | 1 | 6 | 4 | 97.3% |
-| [sfdp (xdot)](./PARITY-sfdp.md) | 957 | 660 | 3 | 293 | 0 | 0 | 1 | 69.0% |
+| [neato (xdot)](./PARITY-neato.md) | 955 | 954 | 0 | 0 | 0 | 1 | 0 | 100.0% |
+| [fdp (xdot)](./PARITY-fdp.md) | 955 | 936 | 0 | 11 | 0 | 6 | 2 | 98.8% |
+| [sfdp (xdot)](./PARITY-sfdp.md) | 955 | 663 | 3 | 289 | 0 | 0 | 0 | 69.4% |
 | [neato (plain)](./PARITY-neato-plain.md) | 957 | 952 | 0 | 0 | 0 | 5 | 0 | 100.0% |
 | [fdp (plain)](./PARITY-fdp-plain.md) | 957 | 947 | 0 | 0 | 1 | 9 | 0 | 99.9% |
 | [sfdp (plain)](./PARITY-sfdp-plain.md) | 957 | 954 | 0 | 0 | 0 | 3 | 0 | 100.0% |
@@ -111,6 +111,8 @@ something, and covered on a cheaper track. Source of truth:
 | id | engines | why it measures nothing | covered instead by |
 |---|---|---|---|
 | [`2222`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2222.dot) | neato, fdp, sfdp, circo, twopi | 28,303 node declarations and ZERO edges, so every node is its own connected component. With no edges there are no springs to relax, no circular ordering and no radial tree: all five engines delegate to the engine-INDEPENDENT component packer (lib/pack), whose polyomino packing is visible in the output as a grid (861 distinct x by 1632 distinct y). Their own algorithms never run — confirmed by all four measured oracle outputs being BYTE-IDENTICAL (16,390,698 bytes, cmp-verified). Ruled out a `layout=` attribute override (none) and fixed `pos=` (none). | The four dot tracks (SVG, xdot, json, imagemap), where 2222 is conformant and the native render takes 6s. dot does NOT use lib/pack — its output differs from the neato-family — so dot coverage exercises a different disconnected-component path, and the packer path itself remains covered by the 157 other edgeless corpus graphs, all of which are cheap (&lt;=7KB). |
+| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | neato, fdp, sfdp, circo, twopi | Two nodes and ZERO edges, so every node is its own connected component and all five engines delegate to the engine-independent component packer (lib/pack). One node is 3e16 pt tall, so the packer marks about 2 billion cells (2,011,656,764 for 2783 on circo). The port's PointSet is a JavaScript Map, which V8 caps at 2^24 entries, so it throws 'Map maximum size exceeded' on each engine: known divergence A10, a runtime limit. | dot, osage and patchwork, where the graph is conformant and cheap (osage and patchwork take 12 ms natively). The packer itself is covered by the other edgeless corpus graphs on these five engines. Not covered: a change in how the port fails on this graph. |
+| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | neato, fdp, sfdp, circo, twopi | A handful of nodes and ZERO edges, so every node is its own connected component and all five engines delegate to the engine-independent component packer (lib/pack). One node is 3e16 pt tall, so the packer marks about 2 billion cells (2,011,656,764 for 2783 on circo). The port's PointSet is a JavaScript Map, which V8 caps at 2^24 entries, so it throws 'Map maximum size exceeded' on each engine: known divergence A10, a runtime limit. | dot, osage and patchwork, where the graph is conformant and cheap (osage and patchwork take 12 ms natively). The packer itself is covered by the other edgeless corpus graphs on these five engines. Not covered: a change in how the port fails on this graph. |
 
 ## Goldens
 

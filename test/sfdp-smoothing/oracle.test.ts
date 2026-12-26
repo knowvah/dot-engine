@@ -3,8 +3,8 @@
 /**
  * `post_process_smoothing` against Graphviz's own, called directly (see regenerate.mjs).
  * The spring and stress schemes match to the last bit or nearly so. Triangle and rng add
- * up the edges of a triangulation, whose order in GTS follows memory addresses, so there
- * native's own last bits change from run to run.
+ * up the edges of a triangulation. Their order followed memory addresses in GTS; since
+ * graphviz!5267 (oracle patches 0031 and 0032) it is that of `delaunay_tri`'s edges.
  */
 
 import { readFileSync } from 'node:fs';

@@ -1,0 +1,2033 @@
+From d184b998dfd3e0eb26656646679d8621c57331c2 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 23 Dec 2026 18:37:04 -0600
+Subject: [PATCH 30/36] neatogen: add a Delaunay triangulator that does not
+ need GTS
+
+`triangulate` returns the Delaunay triangulation of a set of points as arrays
+of triangles and half-edges. It works in three steps:
+
+  1. A sweep outwards from a seed triangle, ported from Delaunator 5.1.0
+     (ISC license, notice in delaunator.c), with exact predicates.
+  2. Edges are flipped until the triangulation is Delaunay and, where four
+     points are on one circle, the diagonal at the lowest-numbered point is
+     the one used.
+  3. Delaunator drops a point that sees no edge of the hull when its turn
+     comes. With an insertion order computed from rounded distances that
+     happens to distinct points much closer to each other than to the center
+     of the sweep. Such points are inserted here into the triangle or edge
+     they are on, each found by walking from where the last one went, and
+     edges are flipped again.
+
+The flipping ends in the same triangulation whatever it starts from. The
+set of triangles therefore depends only on the points and their numbering, not
+on the order of the other steps, the compiler or the platform. The order the
+triangles are listed in can differ. `delaunay_edges` sorts its edges.
+
+The sweep differs from Delaunator in more ways, listed in delaunator.c. Three
+are for input on which the time would otherwise grow with the square of the
+number of points:
+
+  - If the center of the seed triangle's circle is outside the bounding box of
+    the points, as it is for points close to one line, the sweep moves away
+    from the seed's first point instead.
+  - The search for a hull edge that a new point can see goes both ways round
+    the hull.
+  - A hull edge that a flip moves is found from its first point, not by going
+    round the hull.
+
+Some such input is left: points on a few concentric circles, for which 100000
+points take seconds, and input where many points are left over by the sweep
+and the hull is large.
+
+What `triangulate` does with points it cannot take as they are:
+
+  - A point with the same coordinates as a lower-numbered one is left out.
+    Such points are found from the coordinates before the sweep. Delaunator
+    compares each point with the one before it in order of distance, which
+    relies on equal points getting equal computed distances.
+  - A point with a coordinate that is NaN or infinite is left out.
+  - If a finite coordinate is outside the range the predicates take, all are
+    divided by a power of two first, and those that are then too small count
+    as 0.
+
+`delaunay_edges` lists the edges of the triangulation in order, or a chain
+through all the points if there are no triangles.
+
+Nothing calls these yet.
+
+Gitlab: #2920
+Co-Authored-By: Claude Fable 5.2
+---
+ lib/neatogen/CMakeLists.txt       |   2 +
+ lib/neatogen/Makefile.am          |   4 +-
+ lib/neatogen/delaunator.c         | 499 ++++++++++++++++++++
+ lib/neatogen/delaunator.h         |  28 ++
+ lib/neatogen/test_triangulation.c | 761 ++++++++++++++++++++++++++++++
+ lib/neatogen/triangulation.c      | 472 ++++++++++++++++++
+ lib/neatogen/triangulation.h      | 124 +++++
+ 7 files changed, 1888 insertions(+), 2 deletions(-)
+ create mode 100644 lib/neatogen/delaunator.c
+ create mode 100644 lib/neatogen/delaunator.h
+ create mode 100644 lib/neatogen/test_triangulation.c
+ create mode 100644 lib/neatogen/triangulation.c
+ create mode 100644 lib/neatogen/triangulation.h
+
+diff --git a/lib/neatogen/CMakeLists.txt b/lib/neatogen/CMakeLists.txt
+index 55401dce5..4b76d9176 100644
+--- a/lib/neatogen/CMakeLists.txt
++++ b/lib/neatogen/CMakeLists.txt
+@@ -10,6 +10,7 @@ add_library(neatogen STATIC
+   conjgrad.c
+   constrained_majorization.c
+   constraint.c
++  delaunator.c
+   delaunay.c
+   dijkstra.c
+   edges.c
+@@ -37,6 +38,7 @@ add_library(neatogen STATIC
+   solve.c
+   stuff.c
+   stress.c
++  triangulation.c
+   voronoi.c
+   sgd.c
+   randomkit.c
+diff --git a/lib/neatogen/Makefile.am b/lib/neatogen/Makefile.am
+index a9b625c8d..c428807be 100644
+--- a/lib/neatogen/Makefile.am
++++ b/lib/neatogen/Makefile.am
+@@ -21,7 +21,7 @@ noinst_HEADERS = adjust.h edges.h geometry.h heap.h hedges.h info.h \
+ 	matrix_ops.h pca.h stress.h quad_prog_solver.h digcola.h \
+ 	overlap.h call_tri.h \
+ 	quad_prog_vpsc.h delaunay.h sparsegraph.h multispline.h fPQ.h \
+-	sgd.h randomkit.h predicates.h
++	sgd.h randomkit.h delaunator.h predicates.h triangulation.h
+ 
+ IPSEPCOLA_SOURCES = constrained_majorization_ipsep.c quad_prog_vpsc.c
+ 
+@@ -37,6 +37,6 @@ libneatogen_C_la_SOURCES = adjust.c circuit.c edges.c geometry.c \
+ 	smart_ini_x.c constrained_majorization.c opt_arrangement.c \
+ 	overlap.c call_tri.c \
+ 	compute_hierarchy.c delaunay.c multispline.c $(WITH_IPSEPCOLA_SOURCES) \
+-	sgd.c randomkit.c predicates.c
++	sgd.c randomkit.c delaunator.c predicates.c triangulation.c
+ 
+ EXTRA_DIST = $(IPSEPCOLA_SOURCES)
+diff --git a/lib/neatogen/delaunator.c b/lib/neatogen/delaunator.c
+new file mode 100644
+index 000000000..1c56c3fbb
+--- /dev/null
++++ b/lib/neatogen/delaunator.c
+@@ -0,0 +1,499 @@
++/// @file
++/// @brief sweep-hull triangulation
++///
++/// This is a port to C of Delaunator 5.1.0,
++/// https://github.com/mapbox/delaunator, which carries this notice:
++///
++///   ISC License
++///
++///   Copyright (c) 2026, Mapbox
++///
++///   Permission to use, copy, modify, and/or distribute this software for any
++///   purpose with or without fee is hereby granted, provided that the above
++///   copyright notice and this permission notice appear in all copies.
++///
++///   THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
++///   WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
++///   MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
++///   ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
++///   WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
++///   ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
++///   IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
++///
++/// The port differs from Delaunator in these ways:
++///   - Both the orientation test and the in-circle test are exact.
++///   - Points at the same distance from the center of the sweep are inserted
++///     in order of x, then y, then number.
++///   - A point is skipped as a duplicate only if it has exactly the
++///     coordinates of another. Such points are found before the sweep, from
++///     the coordinates alone.
++///   - The third point of the seed triangle is never on the line through the
++///     first two, so points count as collinear only if they are.
++///   - The stack of edges to check has no size limit.
++///   - A point that sees no edge of the hull is reported to the caller instead
++///     of being dropped.
++///   - If all points are on one line, there is no result, where Delaunator
++///     gives the points in order as the hull.
++///   - The sweep moves away from the first point of the seed triangle if the
++///     center of the triangle's circle is outside the bounding box of the
++///     points.
++///   - The search for a hull edge that a new point can see goes both ways
++///     round the hull, and the edges before the one found are always looked
++///     at.
++///   - A hull edge that a flip moves is found from its first point, not by
++///     going round the hull.
++
++#ifndef NO_CONFIG // defined by test_triangulation.c
++#include "config.h"
++#endif
++
++#include <assert.h>
++#include <common/geom.h>
++#include <math.h>
++#include <neatogen/delaunator.h>
++#include <neatogen/predicates.h>
++#include <neatogen/triangulation.h>
++#include <stdbool.h>
++#include <stddef.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <util/alloc.h>
++#include <util/gv_math.h>
++#include <util/list.h>
++#include <util/sort.h>
++#include <util/unreachable.h>
++
++/// state of a sweep
++typedef struct {
++  triangulation_t *t;   ///< triangles made so far
++  const pointf *points; ///< the points to triangulate
++  size_t n;             ///< number of points
++  // The hull is a ring of points. With the y axis pointing up it runs
++  // clockwise, as the triangles do.
++  size_t *hull_prev;    ///< for a point on the hull, the hull point before it
++  size_t *hull_next;    ///< for a point on the hull, the hull point after it;
++                        ///< a point that has left the hull is its own next
++  size_t *hull_tri;     ///< for a point on the hull, the hull half-edge from
++                        ///< it to the hull point after it
++  size_t *hull_hash;    ///< a point that was on the hull in each direction
++                        ///< from `center`, or `SIZE_MAX`; it may have left
++                        ///< the hull since
++  size_t hash_size;     ///< number of entries in `hull_hash`
++  pointf center;        ///< the point the sweep moves away from
++  LIST(size_t) pending; ///< half-edges `legalize` has yet to check
++} sweep_t;
++
++static bool same_coordinates(pointf a, pointf b) {
++  return fcmp(a.x, b.x) == 0 && fcmp(a.y, b.y) == 0;
++}
++
++static double distance2(pointf a, pointf b) {
++  const double dx = a.x - b.x;
++  const double dy = a.y - b.y;
++  return dx * dx + dy * dy;
++}
++
++/// the center of the circle through three points, relative to the first
++static pointf circumcenter_offset(pointf a, pointf b, pointf c) {
++  const pointf d = {b.x - a.x, b.y - a.y};
++  const pointf e = {c.x - a.x, c.y - a.y};
++  const double d_length2 = d.x * d.x + d.y * d.y;
++  const double e_length2 = e.x * e.x + e.y * e.y;
++  const double scale = 0.5 / (d.x * e.y - d.y * e.x);
++  return (pointf){(e.y * d_length2 - d.y * e_length2) * scale,
++                  (d.x * e_length2 - e.x * d_length2) * scale};
++}
++
++/// what is needed to compare two point numbers
++typedef struct {
++  const pointf *points;    ///< coordinates of each point
++  const double *distances; ///< squared distance of each point from the center
++                           ///< of the sweep, for `by_distance`
++} order_t;
++
++/// order point numbers by x, then y, then number
++static int by_place(const void *a, const void *b, void *context) {
++  const size_t i = *(const size_t *)a;
++  const size_t j = *(const size_t *)b;
++  const pointf *const points = ((const order_t *)context)->points;
++  int c = fcmp(points[i].x, points[j].x);
++  if (c == 0) {
++    c = fcmp(points[i].y, points[j].y);
++  }
++  if (c == 0) {
++    c = (i > j) - (i < j);
++  }
++  return c;
++}
++
++/// find the points that have the coordinates of a lower-numbered point
++///
++/// This goes by the coordinates alone. Comparing values computed from them,
++/// such as distances from the center, would not do: a compiler may round one
++/// expression in two ways, depending on where it is.
++///
++/// @return For each point, whether it is such a point; to be freed by the
++///   caller
++static bool *find_repeats(const pointf *points, size_t n) {
++  size_t *order = gv_calloc(n, sizeof(order[0]));
++  for (size_t i = 0; i < n; i++) {
++    order[i] = i;
++  }
++  order_t context = {.points = points};
++  gv_sort(order, n, sizeof(order[0]), by_place, &context);
++  bool *repeat = gv_calloc(n, sizeof(repeat[0]));
++  for (size_t k = 1; k < n; k++) {
++    repeat[order[k]] = same_coordinates(points[order[k]], points[order[k - 1]]);
++  }
++  free(order);
++  return repeat;
++}
++
++/// the first of the points closest to `target`, among those further than
++/// `beyond` from it, or `SIZE_MAX` if there is none
++///
++/// @param repeat The points to pass over, from `find_repeats`
++static size_t nearest(const pointf *points, size_t n, const bool *repeat,
++                      pointf target, double beyond) {
++  size_t best = SIZE_MAX;
++  double best_distance = INFINITY;
++  for (size_t i = 0; i < n; i++) {
++    if (repeat[i]) {
++      continue;
++    }
++    const double d = distance2(points[i], target);
++    if (d > beyond && (best == SIZE_MAX || d < best_distance)) {
++      best = i;
++      best_distance = d;
++    }
++  }
++  return best;
++}
++
++/// the first point that makes the smallest circle with points `i0` and `i1`,
++/// among those not on the line through them, or `SIZE_MAX` if there is none
++///
++/// @param repeat The points to pass over, from `find_repeats`
++static size_t smallest_circle(const pointf *points, size_t n,
++                              const bool *repeat, size_t i0, size_t i1) {
++  size_t best = SIZE_MAX;
++  double best_radius2 = INFINITY;
++  for (size_t i = 0; i < n; i++) {
++    if (repeat[i] || gv_orient2d(points[i0], points[i1], points[i]) == 0) {
++      continue;
++    }
++    const pointf c = circumcenter_offset(points[i0], points[i1], points[i]);
++    double radius2 = c.x * c.x + c.y * c.y;
++    if (!isfinite(radius2)) {
++      // a sliver, with a radius too large to compute
++      radius2 = INFINITY;
++    }
++    if (best == SIZE_MAX || radius2 < best_radius2) {
++      best = i;
++      best_radius2 = radius2;
++    }
++  }
++  return best;
++}
++
++/// choose the triangle the sweep starts from
++///
++/// @param points The points
++/// @param n Number of points, at least 1
++/// @param repeat The points to pass over, from `find_repeats`
++/// @param seed [out] Corners of the triangle, in clockwise order
++/// @param bounds [out] The bounding box of the points
++/// @return False if the points are all on one line
++static bool find_seed(const pointf *points, size_t n, const bool *repeat,
++                      size_t seed[3], boxf *bounds) {
++  *bounds = (boxf){points[0], points[0]};
++  for (size_t i = 1; i < n; i++) {
++    bounds->LL.x = fmin(bounds->LL.x, points[i].x);
++    bounds->LL.y = fmin(bounds->LL.y, points[i].y);
++    bounds->UR.x = fmax(bounds->UR.x, points[i].x);
++    bounds->UR.y = fmax(bounds->UR.y, points[i].y);
++  }
++  const pointf middle = {(bounds->LL.x + bounds->UR.x) / 2,
++                         (bounds->LL.y + bounds->UR.y) / 2};
++
++  // a point near the middle, the point nearest to it, and the point that
++  // makes the smallest circle with those two
++  const size_t i0 = nearest(points, n, repeat, middle, -1);
++  const size_t i1 = nearest(points, n, repeat, points[i0], 0);
++  if (i1 == SIZE_MAX) {
++    return false;
++  }
++  const size_t i2 = smallest_circle(points, n, repeat, i0, i1);
++  if (i2 == SIZE_MAX) {
++    return false;
++  }
++
++  const bool clockwise = gv_orient2d(points[i0], points[i1], points[i2]) < 0;
++  seed[0] = i0;
++  seed[1] = clockwise ? i1 : i2;
++  seed[2] = clockwise ? i2 : i1;
++  return true;
++}
++
++/// index into `hull_hash` for the direction of `p` from the center
++static size_t hash_key(const sweep_t *s, pointf p) {
++  const double dx = p.x - s->center.x;
++  const double dy = p.y - s->center.y;
++  const double span = fabs(dx) + fabs(dy);
++  const double ratio = span > 0 ? dx / span : 0;
++  // a number that grows with the angle, from 0 to 1 for a full turn
++  const double angle = (dy > 0 ? 3 - ratio : 1 + ratio) / 4;
++  const double slot = floor(angle * (double)s->hash_size);
++  return (size_t)slot % s->hash_size;
++}
++
++/// can `p` see the outer side of the hull edge between `from` and `to`?
++static bool is_visible(const sweep_t *s, pointf p, size_t from, size_t to) {
++  return gv_orient2d(p, s->points[from], s->points[to]) > 0;
++}
++
++/// set up a sweep, with the seed triangle as the hull
++///
++/// @param bounds The bounding box of the points
++static sweep_t sweep_new(triangulation_t *t, const pointf *points, size_t n,
++                         const size_t seed[3], boxf bounds) {
++  const double hash_size = ceil(sqrt((double)n));
++  sweep_t s = {
++      .t = t, .points = points, .n = n, .hash_size = (size_t)hash_size};
++  s.hull_prev = gv_calloc(n, sizeof(s.hull_prev[0]));
++  s.hull_next = gv_calloc(n, sizeof(s.hull_next[0]));
++  s.hull_tri = gv_calloc(n, sizeof(s.hull_tri[0]));
++  s.hull_hash = gv_calloc(s.hash_size, sizeof(s.hull_hash[0]));
++  for (size_t i = 0; i < s.hash_size; i++) {
++    s.hull_hash[i] = SIZE_MAX;
++  }
++
++  const pointf first = points[seed[0]];
++  const pointf offset =
++      circumcenter_offset(first, points[seed[1]], points[seed[2]]);
++  s.center = (pointf){first.x + offset.x, first.y + offset.y};
++  if (!INSIDE(s.center, bounds)) {
++    // This is mostly because the seed is a sliver, as it is when the points
++    // are close to one line. Its circle then has its center far away, or too
++    // far to compute. Seen from there all points are at nearly the same
++    // distance, and in the order of their rounded distances many would be
++    // inserted after a point beyond them.
++    s.center = first;
++  }
++
++  for (size_t i = 0; i < 3; i++) {
++    const size_t next = seed[(i + 1) % 3];
++    s.hull_next[seed[i]] = next;
++    s.hull_prev[next] = seed[i];
++    s.hull_tri[seed[i]] = i;
++    s.hull_hash[hash_key(&s, points[seed[i]])] = seed[i];
++  }
++  tri_add(t, seed, (size_t[]){SIZE_MAX, SIZE_MAX, SIZE_MAX});
++  return s;
++}
++
++static void sweep_free(sweep_t *s) {
++  free(s->hull_prev);
++  free(s->hull_next);
++  free(s->hull_tri);
++  free(s->hull_hash);
++  LIST_FREE(&s->pending);
++}
++
++/// order point numbers by distance from the center, then x, then y, then
++/// number
++static int by_distance(const void *a, const void *b, void *context) {
++  const size_t i = *(const size_t *)a;
++  const size_t j = *(const size_t *)b;
++  const order_t *const order = context;
++  const int c = fcmp(order->distances[i], order->distances[j]);
++  return c != 0 ? c : by_place(a, b, context);
++}
++
++/// the point numbers in the order to insert them, to be freed by the caller
++static size_t *insertion_order(const sweep_t *s) {
++  size_t *order = gv_calloc(s->n, sizeof(order[0]));
++  double *distances = gv_calloc(s->n, sizeof(distances[0]));
++  for (size_t i = 0; i < s->n; i++) {
++    order[i] = i;
++    distances[i] = distance2(s->points[i], s->center);
++  }
++  order_t context = {.points = s->points, .distances = distances};
++  gv_sort(order, s->n, sizeof(order[0]), by_distance, &context);
++  free(distances);
++  return order;
++}
++
++/// record that the hull half-edge `from` is about to become `to`
++static void move_hull_tri(sweep_t *s, size_t from, size_t to) {
++  // the hull half-edge of a point starts at that point
++  const size_t e = s->t->triangles[from];
++  assert(s->hull_tri[e] == from);
++  s->hull_tri[e] = to;
++}
++
++/// flip edges, starting at half-edge `a`, until those reached from it satisfy
++/// the Delaunay condition
++///
++/// @return The half-edge before the last one checked
++static size_t legalize(sweep_t *s, size_t a) {
++  triangulation_t *t = s->t;
++  while (true) {
++    const size_t b = t->halfedges[a];
++    if (b != SIZE_MAX && tri_incircle(t, s->points, a) > 0) {
++      const size_t b_prev = tri_prev(b);
++      if (t->halfedges[b_prev] == SIZE_MAX) {
++        // the flip moves a hull edge to the other triangle
++        move_hull_tri(s, b_prev, a);
++      }
++      tri_flip(t, a);
++      LIST_PUSH_BACK(&s->pending, tri_next(b));
++      continue;
++    }
++    if (LIST_IS_EMPTY(&s->pending)) {
++      return tri_prev(a);
++    }
++    a = LIST_POP_BACK(&s->pending);
++  }
++}
++
++/// the hull point to start looking for a visible edge at
++static size_t search_start(const sweep_t *s, pointf p) {
++  const size_t key = hash_key(s, p);
++  for (size_t j = 0; j < s->hash_size; j++) {
++    const size_t candidate = s->hull_hash[(key + j) % s->hash_size];
++    if (candidate != SIZE_MAX && s->hull_next[candidate] != candidate) {
++      return s->hull_prev[candidate];
++    }
++  }
++  // The last insertion left an entry for a point that is on the hull: the
++  // point inserted, or the hull point before it if that has the same key.
++  UNREACHABLE();
++}
++
++/// add triangles from point `i` to the visible hull edges after hull point
++/// `from`, taking the points between them off the hull
++///
++/// @return The last hull point `i` is now connected to
++static size_t fan_forward(sweep_t *s, size_t i, size_t from) {
++  const pointf p = s->points[i];
++  size_t to = s->hull_next[from];
++  while (is_visible(s, p, from, to)) {
++    const size_t added =
++        tri_add(s->t, (size_t[]){from, i, to},
++                (size_t[]){s->hull_tri[i], SIZE_MAX, s->hull_tri[from]});
++    s->hull_tri[i] = legalize(s, added + 2);
++    s->hull_next[from] = from;
++    from = to;
++    to = s->hull_next[from];
++  }
++  return from;
++}
++
++/// add triangles from point `i` to the visible hull edges before hull point
++/// `to`, taking the points between them off the hull
++///
++/// @return The first hull point `i` is now connected to
++static size_t fan_backward(sweep_t *s, size_t i, size_t to) {
++  const pointf p = s->points[i];
++  size_t from = s->hull_prev[to];
++  while (is_visible(s, p, from, to)) {
++    const size_t added =
++        tri_add(s->t, (size_t[]){from, i, to},
++                (size_t[]){SIZE_MAX, s->hull_tri[to], s->hull_tri[from]});
++    legalize(s, added + 2);
++    s->hull_tri[from] = added;
++    s->hull_next[to] = to;
++    to = from;
++    from = s->hull_prev[to];
++  }
++  return to;
++}
++
++/// find a hull edge that a point can see
++///
++/// This looks at the edges after hull point `start` and at those before it in
++/// turn. Where the hull is long and seen from its side, as a row of points on
++/// one line is, the edge a point sees may be many edges after `start` and yet
++/// only a few before it.
++///
++/// @return The hull point the edge starts at, or `SIZE_MAX` if `p` sees none
++static size_t find_visible(const sweep_t *s, pointf p, size_t start) {
++  size_t ahead = start;
++  size_t behind = start;
++  while (!is_visible(s, p, ahead, s->hull_next[ahead])) {
++    behind = s->hull_prev[behind];
++    if (behind == ahead) {
++      return SIZE_MAX;
++    }
++    if (is_visible(s, p, behind, s->hull_next[behind])) {
++      return behind;
++    }
++    ahead = s->hull_next[ahead];
++    if (ahead == behind) {
++      return SIZE_MAX;
++    }
++  }
++  return ahead;
++}
++
++/// connect point `i` to every hull edge it can see
++///
++/// @return False if it can see none, which leaves the triangulation unchanged
++static bool insert_point(sweep_t *s, size_t i) {
++  const pointf p = s->points[i];
++  size_t first = find_visible(s, p, search_start(s, p));
++  if (first == SIZE_MAX) {
++    return false;
++  }
++
++  const size_t second = s->hull_next[first];
++  const size_t added =
++      tri_add(s->t, (size_t[]){first, i, second},
++              (size_t[]){SIZE_MAX, SIZE_MAX, s->hull_tri[first]});
++  s->hull_tri[i] = legalize(s, added + 2);
++  s->hull_tri[first] = added;
++
++  const size_t last = fan_forward(s, i, second);
++  first = fan_backward(s, i, first);
++
++  s->hull_prev[i] = first;
++  s->hull_next[first] = i;
++  s->hull_prev[last] = i;
++  s->hull_next[i] = last;
++  s->hull_hash[hash_key(s, p)] = i;
++  s->hull_hash[hash_key(s, s->points[first])] = first;
++  return true;
++}
++
++bool delaunator(triangulation_t *t, const pointf *points, size_t n,
++                point_numbers_t *leftover) {
++  assert(t->n_halfedges == 0);
++  size_t seed[3];
++  boxf bounds;
++  if (n < 3) {
++    return false;
++  }
++  bool *repeat = find_repeats(points, n);
++  if (!find_seed(points, n, repeat, seed, &bounds)) {
++    free(repeat);
++    return false;
++  }
++  sweep_t s = sweep_new(t, points, n, seed, bounds);
++  size_t *order = insertion_order(&s);
++
++  for (size_t k = 0; k < n; k++) {
++    const size_t i = order[k];
++    if (repeat[i] || i == seed[0] || i == seed[1] || i == seed[2]) {
++      continue;
++    }
++    if (!insert_point(&s, i)) {
++      LIST_APPEND(leftover, i);
++    }
++  }
++
++  free(order);
++  free(repeat);
++  sweep_free(&s);
++  return true;
++}
+diff --git a/lib/neatogen/delaunator.h b/lib/neatogen/delaunator.h
+new file mode 100644
+index 000000000..0402d83bb
+--- /dev/null
++++ b/lib/neatogen/delaunator.h
+@@ -0,0 +1,28 @@
++/// @file
++/// @brief sweep-hull triangulation
++
++#pragma once
++
++#include <common/geom.h>
++#include <neatogen/triangulation.h>
++#include <stdbool.h>
++#include <stddef.h>
++#include <util/api.h>
++
++/// triangulate points by sweeping outwards from a seed triangle
++///
++/// The triangles cover the convex hull of the points that were inserted. The
++/// result is Delaunay if `leftover` comes back empty.
++///
++/// @param t [in,out] An empty triangulation with room for `2 × n - 5`
++///   triangles
++/// @param points The points. Every coordinate must be one the predicates can
++///   take: 0, or of a magnitude from 2⁻¹⁴² to 2²⁰¹.
++/// @param n Number of points
++/// @param leftover [in,out] An empty list, which gets the points that were not
++///   inserted, though no lower-numbered point has the same coordinates. Each is
++///   inside the convex hull of the inserted points, or on its boundary.
++/// @return False if the points are all on one line, in which case `t` is
++///   unchanged
++PRIVATE bool delaunator(triangulation_t *t, const pointf *points, size_t n,
++                        point_numbers_t *leftover);
+diff --git a/lib/neatogen/test_triangulation.c b/lib/neatogen/test_triangulation.c
+new file mode 100644
+index 000000000..906ded366
+--- /dev/null
++++ b/lib/neatogen/test_triangulation.c
+@@ -0,0 +1,761 @@
++/// @file
++/// @brief unit test for triangulation.c and delaunator.c
++
++#ifdef NDEBUG
++#error "this is not intended to be compiled with assertions off"
++#endif
++
++#define NO_CONFIG // suppress include of config.h in the files under test
++
++#include <assert.h>
++#include <common/geom.h>
++#include <math.h>
++#include <neatogen/predicates.c>
++
++/// calls of `gv_orient2d` by the triangulator, as a measure of its work
++static size_t orient_calls;
++
++static int counted_orient2d(pointf a, pointf b, pointf c) {
++  orient_calls++;
++  return gv_orient2d(a, b, c);
++}
++
++// have the triangulator call that
++#define gv_orient2d counted_orient2d
++#include <neatogen/delaunator.c>
++#include <neatogen/triangulation.c>
++#undef gv_orient2d
++
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <util/alloc.h>
++#include <util/list.c>
++
++/// number of items in an array
++#define COUNT(a) (sizeof(a) / sizeof((a)[0]))
++
++/// what each test starts `random_unit` from, so that the input of a test does
++/// not depend on the tests before it
++#define RANDOM_SEED UINT64_C(88172645463325252)
++
++static uint64_t random_state = RANDOM_SEED;
++
++/// a repeatable source of numbers in [0, 1)
++static double random_unit(void) {
++  random_state ^= random_state << 13;
++  random_state ^= random_state >> 7;
++  random_state ^= random_state << 17;
++  return (double)(random_state >> 11) / 9007199254740992.0;
++}
++
++static bool same_point(pointf a, pointf b) {
++  return !(a.x < b.x) && !(a.x > b.x) && !(a.y < b.y) && !(a.y > b.y);
++}
++
++static bool has_place(pointf p) { return isfinite(p.x) && isfinite(p.y); }
++
++/// a point and its number
++typedef struct {
++  pointf p;
++  size_t number;
++} numbered_t;
++
++/// order points by x, then y, then number
++static int numbered_cmp(const void *a, const void *b) {
++  const numbered_t *const p = a;
++  const numbered_t *const q = b;
++  if (p->p.x < q->p.x || p->p.x > q->p.x) {
++    return p->p.x < q->p.x ? -1 : 1;
++  }
++  if (p->p.y < q->p.y || p->p.y > q->p.y) {
++    return p->p.y < q->p.y ? -1 : 1;
++  }
++  return p->number < q->number ? -1 : p->number > q->number;
++}
++
++/// for each point, should it be in the triangulation: are its coordinates
++/// finite, and is it the lowest-numbered point at them?
++///
++/// @return An array that the caller must free
++static bool *find_first(const pointf *points, size_t n) {
++  // Comparing each point to all before it would do, but takes GCC’s address
++  // sanitizer a minute.
++  numbered_t *sorted = gv_calloc(n, sizeof(sorted[0]));
++  size_t n_sorted = 0;
++  for (size_t i = 0; i < n; i++) {
++    if (has_place(points[i])) {
++      sorted[n_sorted++] = (numbered_t){.p = points[i], .number = i};
++    }
++  }
++  qsort(sorted, n_sorted, sizeof(sorted[0]), numbered_cmp);
++  bool *first = gv_calloc(n, sizeof(first[0]));
++  for (size_t i = 0; i < n_sorted; i++) {
++    first[sorted[i].number] =
++        i == 0 || !same_point(sorted[i].p, sorted[i - 1].p);
++  }
++  free(sorted);
++  return first;
++}
++
++/// is there an edge between points `a` and `b`?
++static bool has_edge(const triangulation_t *t, size_t a, size_t b) {
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    const size_t from = t->triangles[e];
++    const size_t to = t->triangles[tri_next(e)];
++    if ((from == a && to == b) || (from == b && to == a)) {
++      return true;
++    }
++  }
++  return false;
++}
++
++/// is point `p` a corner of some triangle?
++static bool is_used(const triangulation_t *t, size_t p) {
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    if (t->triangles[e] == p) {
++      return true;
++    }
++  }
++  return false;
++}
++
++static size_t min4(size_t a, size_t b, size_t c, size_t d) {
++  const size_t ab = a < b ? a : b;
++  const size_t cd = c < d ? c : d;
++  return ab < cd ? ab : cd;
++}
++
++/// check half-edge `e`, which has a reverse: the links agree, the opposite
++/// corner is not inside the circle, and a tie is broken towards the lowest
++/// point number
++static void check_inner_edge(const triangulation_t *t, const pointf *points,
++                             size_t e) {
++  const size_t twin = t->halfedges[e];
++  assert(twin < t->n_halfedges);
++  assert(t->halfedges[twin] == e);
++  const size_t from = t->triangles[e];
++  const size_t to = t->triangles[tri_next(e)];
++  assert(t->triangles[twin] == to);
++  assert(t->triangles[tri_next(twin)] == from);
++
++  const size_t apex = t->triangles[tri_prev(e)];
++  const size_t opposite = t->triangles[tri_prev(twin)];
++  const int in =
++      gv_incircle(points[apex], points[from], points[to], points[opposite]);
++  assert(in >= 0 && "a point is inside the circle of a triangle");
++  if (in == 0) {
++    const size_t lowest = min4(apex, from, to, opposite);
++    assert((lowest == from || lowest == to) && "a tie is not canonical");
++  }
++}
++
++/// check half-edge `e`, which is on the hull: no point is outside it
++static void check_hull_edge(const triangulation_t *t, const pointf *points,
++                            size_t n, size_t e) {
++  const pointf from = points[t->triangles[e]];
++  const pointf to = points[t->triangles[tri_next(e)]];
++  for (size_t i = 0; i < n; i++) {
++    // Points with no place are passed over. Copies of a point are not: they
++    // give the answer that point gives.
++    if (!has_place(points[i])) {
++      continue;
++    }
++    assert(gv_orient2d(from, to, points[i]) <= 0 &&
++           "a point is outside the hull");
++  }
++}
++
++/// check that the corner beyond each edge is not inside the circle
++static void check_delaunay(const triangulation_t *t, const pointf *points) {
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    assert((t->halfedges[e] == SIZE_MAX || tri_incircle(t, points, e) <= 0) &&
++           "a point is inside the circle of a triangle");
++  }
++}
++
++/// check that `t` is the canonical Delaunay triangulation of `points`
++static void validate(const triangulation_t *t, const pointf *points, size_t n) {
++  assert(t->n_halfedges % 3 == 0);
++  size_t hull_edges = 0;
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    assert(t->triangles[e] < n);
++    if (t->halfedges[e] == SIZE_MAX) {
++      hull_edges++;
++      check_hull_edge(t, points, n, e);
++    } else {
++      check_inner_edge(t, points, e);
++    }
++  }
++  for (size_t e = 0; e < t->n_halfedges; e += 3) {
++    const pointf a = points[t->triangles[e]];
++    const pointf b = points[t->triangles[e + 1]];
++    const pointf c = points[t->triangles[e + 2]];
++    assert(gv_orient2d(a, b, c) < 0 && "a triangle is not clockwise");
++  }
++  bool *used = gv_calloc(n, sizeof(used[0]));
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    used[t->triangles[e]] = true;
++  }
++  bool *first = find_first(points, n);
++  size_t distinct = 0;
++  for (size_t i = 0; i < n; i++) {
++    assert(used[i] == first[i]);
++    distinct += first[i];
++  }
++  free(first);
++  free(used);
++  // Euler’s formula for a triangulated convex polygon with points inside
++  assert(t->n_halfedges / 3 + hull_edges + 2 == 2 * distinct);
++}
++
++static void test_too_few(void) {
++  const pointf points[] = {{0, 0}, {1, 1}};
++  for (size_t n = 0; n <= COUNT(points); n++) {
++    triangulation_t t = triangulate(points, n);
++    assert(t.n_halfedges == 0);
++    triangulation_free(&t);
++  }
++}
++
++static void test_collinear(void) {
++  const pointf points[] = {{0, 0}, {1, 3}, {2, 6}, {3, 9}, {-1, -3}, {2, 6}};
++  triangulation_t t = triangulate(points, COUNT(points));
++  assert(t.n_halfedges == 0);
++  triangulation_free(&t);
++}
++
++static void test_all_same(void) {
++  const pointf points[] = {{2, 5}, {2, 5}, {2, 5}, {2, 5}};
++  triangulation_t t = triangulate(points, COUNT(points));
++  assert(t.n_halfedges == 0);
++  triangulation_free(&t);
++}
++
++// one triangle, given in either orientation
++static void test_triangle(void) {
++  const pointf clockwise[] = {{0, 0}, {0, 1}, {1, 0}};
++  const pointf counterclockwise[] = {{0, 0}, {1, 0}, {0, 1}};
++  triangulation_t t = triangulate(clockwise, 3);
++  assert(t.n_halfedges == 3);
++  validate(&t, clockwise, 3);
++  triangulation_free(&t);
++  t = triangulate(counterclockwise, 3);
++  assert(t.n_halfedges == 3);
++  validate(&t, counterclockwise, 3);
++  triangulation_free(&t);
++}
++
++// the corners of a square are cocircular: the diagonal has to be the one at
++// the lowest-numbered corner, wherever that corner is
++static void test_square(void) {
++  const pointf corners[] = {{0.1, 0.1}, {0.7, 0.1}, {0.7, 0.7}, {0.1, 0.7}};
++  for (size_t lowest = 0; lowest < 4; lowest++) {
++    pointf points[4];
++    for (size_t corner = 0; corner < 4; corner++) {
++      points[(corner + 4 - lowest) % 4] = corners[corner];
++    }
++    triangulation_t t = triangulate(points, 4);
++    assert(t.n_halfedges == 6);
++    validate(&t, points, 4);
++    assert(has_edge(&t, 0, 2));
++    assert(!has_edge(&t, 1, 3));
++    triangulation_free(&t);
++  }
++}
++
++// a 3 × 3 lattice numbered row by row: each of the four cells is split at its
++// lowest-numbered corner
++static void test_lattice(void) {
++  pointf points[9];
++  for (size_t i = 0; i < COUNT(points); i++) {
++    points[i] = (pointf){72.0 * (double)(i % 3), 72.0 * (double)(i / 3)};
++  }
++  triangulation_t t = triangulate(points, COUNT(points));
++  assert(t.n_halfedges == 3 * 8);
++  validate(&t, points, COUNT(points));
++  assert(has_edge(&t, 0, 4) && !has_edge(&t, 1, 3));
++  assert(has_edge(&t, 1, 5) && !has_edge(&t, 2, 4));
++  assert(has_edge(&t, 3, 7) && !has_edge(&t, 4, 6));
++  assert(has_edge(&t, 4, 8) && !has_edge(&t, 5, 7));
++  triangulation_free(&t);
++}
++
++// more than four points on one circle become a fan from the lowest number
++static void test_circle(void) {
++  const pointf points[] = {{-3, 4},  {5, 0},  {4, -3}, {0, 5},
++                           {-4, -3}, {3, 4},  {0, -5}, {-5, 0},
++                           {3, -4},  {-4, 3}, {4, 3},  {-3, -4}};
++  triangulation_t t = triangulate(points, COUNT(points));
++  assert(t.n_halfedges == 3 * (COUNT(points) - 2));
++  validate(&t, points, COUNT(points));
++  for (size_t e = 0; e < t.n_halfedges; e += 3) {
++    assert(t.triangles[e] == 0 || t.triangles[e + 1] == 0 ||
++           t.triangles[e + 2] == 0);
++  }
++  triangulation_free(&t);
++}
++
++// a point repeated at a higher number is left out
++static void test_duplicates(void) {
++  const pointf points[] = {{0, 0}, {4, 0}, {0, 4}, {0, 0},
++                           {4, 0}, {1, 1}, {1, 1}};
++  triangulation_t t = triangulate(points, COUNT(points));
++  assert(t.n_halfedges == 3 * 3);
++  validate(&t, points, COUNT(points));
++  triangulation_free(&t);
++}
++
++/// Points with equal coordinates must be found from the coordinates. Values
++/// computed from them, such as the distance from another point, need not be
++/// equal: a compiler may round the same expression in two ways, depending on
++/// where it is. Clang does for arm64 with `-O2 -ffp-contract=fast`, and so
++/// does a compiler that uses x87 arithmetic.
++static void test_many_duplicates(void) {
++  // 6 points and copies of 2 of them
++  const pointf few[] = {
++      {77.285714285714292, 140.71428571428572},
++      {16, 95},
++      {44, 40.714285714285715},
++      {40.857142857142854, 6.1428571428571432},
++      {0.2857142857142857, 111.14285714285714},
++      {133.57142857142858, 46.142857142857146},
++      {40.857142857142854, 6.1428571428571432},
++      {133.57142857142858, 46.142857142857146},
++  };
++  triangulation_t t = triangulate(few, COUNT(few));
++  validate(&t, few, COUNT(few));
++  triangulation_free(&t);
++
++  // points on a coarse grid of sevenths, so that many are repeated
++  enum { ROUNDS = 500, MOST = 60 };
++  pointf points[MOST];
++  for (int round = 0; round < ROUNDS; round++) {
++    const size_t n = 8 + (size_t)(random_unit() * (MOST - 8));
++    const double cells = 2 + floor(random_unit() * 9);
++    for (size_t i = 0; i < n; i++) {
++      points[i] = (pointf){floor(random_unit() * cells) * 1000 / 7,
++                           floor(random_unit() * cells) * 1000 / 7};
++    }
++    t = triangulate(points, n);
++    validate(&t, points, n);
++    triangulation_free(&t);
++  }
++}
++
++// points that are nowhere are left out, and the others keep their numbers
++static void test_not_finite(void) {
++  pointf points[30];
++  for (size_t i = 0; i < COUNT(points); i++) {
++    points[i] = (pointf){(double)(i % 6), (double)(i / 6)};
++  }
++  points[0].x = NAN;
++  points[7].y = NAN;
++  points[14] = (pointf){NAN, NAN};
++  points[21].x = INFINITY;
++  points[28].y = -INFINITY;
++  triangulation_t t = triangulate(points, COUNT(points));
++  // a 6 by 5 lattice less five points, one of them a corner
++  assert(t.n_halfedges > 0);
++  validate(&t, points, COUNT(points));
++  triangulation_free(&t);
++
++  for (size_t i = 0; i < COUNT(points); i++) {
++    points[i] = (pointf){NAN, (double)i};
++  }
++  t = triangulate(points, COUNT(points));
++  assert(t.n_halfedges == 0);
++  triangulation_free(&t);
++
++  // such a point does not change what is done with the others, even if they
++  // are of very different magnitudes
++  const pointf mixed[] = {{0, 0},       {1, 0},  {0, 1}, {0x1p150, 0x1p150},
++                          {0x1p150, 0}, {NAN, 0}};
++  t = triangulate(mixed, COUNT(mixed));
++  assert(t.n_halfedges == 3 * 3);
++  validate(&t, mixed, COUNT(mixed));
++  triangulation_free(&t);
++
++  // too few points are left
++  const pointf few[] = {{0, 0}, {NAN, 1}, {4, 0}, {0, INFINITY}};
++  t = triangulate(few, COUNT(few));
++  assert(t.n_halfedges == 0);
++  triangulation_free(&t);
++}
++
++static void test_random(void) {
++  enum { N = 2000 };
++  pointf *points = gv_calloc(N, sizeof(points[0]));
++  for (size_t i = 0; i < N; i++) {
++    points[i] = (pointf){1000 * random_unit(), 1000 * random_unit()};
++  }
++  triangulation_t t = triangulate(points, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++  free(points);
++}
++
++// a lattice whose coordinates are not exact in binary
++static void test_big_lattice(void) {
++  enum { SIDE = 30 };
++  pointf *points = gv_calloc(SIDE * SIDE, sizeof(points[0]));
++  for (size_t i = 0; i < SIDE * SIDE; i++) {
++    points[i] = (pointf){0.1 * (double)(i % SIDE), 0.1 * (double)(i / SIDE)};
++  }
++  triangulation_t t = triangulate(points, SIDE * SIDE);
++  validate(&t, points, SIDE * SIDE);
++  triangulation_free(&t);
++  free(points);
++}
++
++/// After a flip, the four edges around the two new triangles need another
++/// look. For each of the four, one of these inputs is triangulated wrongly if
++/// that edge does not get one.
++static void test_propagation(void) {
++  const pointf points[][7] = {
++      {{4, 0}, {5, 1}, {2, 0}, {1, 1}, {1, 3}},
++      {{3, 1}, {2, 3}, {5, 3}, {5, 1}, {5, 2}, {3, 4}, {4, 1}},
++      {{4, 1}, {1, 5}, {0, 4}, {4, 2}, {3, 1}, {2, 0}, {3, 5}},
++      {{1, 4}, {4, 3}, {0, 1}, {3, 0}, {4, 1}},
++  };
++  const size_t n[] = {5, 7, 7, 5};
++  for (size_t i = 0; i < COUNT(points); i++) {
++    triangulation_t t = triangulate(points[i], n[i]);
++    validate(&t, points[i], n[i]);
++    triangulation_free(&t);
++  }
++}
++
++/// A triangle so flat that the radius of its circle overflows when computed
++/// in `double`, though its corners are not on one line.
++static void test_sliver(void) {
++  const pointf points[] = {{-0x1p-60, 0}, {1, 1}, {2, 2}};
++  triangulation_t t = triangulate(points, COUNT(points));
++  assert(t.n_halfedges == 3);
++  validate(&t, points, COUNT(points));
++  triangulation_free(&t);
++}
++
++/// A row of points and one point far to its side. The hull then has an edge
++/// for every point of the row, and the search for an edge that a new point
++/// can see must not go all the way round it.
++static void test_row_and_far_point(void) {
++  enum { N = 20000 };
++  pointf *points = gv_calloc(N, sizeof(points[0]));
++  for (size_t i = 0; i + 1 < N; i++) {
++    points[i] = (pointf){(double)i, 0};
++  }
++  points[N - 1] = (pointf){0, 1e9};
++  orient_calls = 0;
++  triangulation_t t = triangulate(points, N);
++  assert(t.n_halfedges == 3 * (N - 2));
++  // a search in one direction makes some thousand calls per point
++  assert(orient_calls < 100 * N);
++  triangulation_free(&t);
++  free(points);
++}
++
++// points a few rounding errors away from one line
++static void test_near_collinear(void) {
++  enum { N = 150 };
++  pointf *points = gv_calloc(N, sizeof(points[0]));
++  for (size_t i = 0; i < N; i++) {
++    const double x = 1000 * random_unit();
++    points[i] = (pointf){x, x / 3 + (random_unit() < 0.5 ? 0 : 1e-13)};
++  }
++  triangulation_t t = triangulate(points, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++  free(points);
++}
++
++// groups of points a few rounding errors apart
++static void test_clusters(void) {
++  enum { SPREAD = 100, CLUSTERS = 20, PER_CLUSTER = 8 };
++  enum { N = SPREAD + CLUSTERS * PER_CLUSTER };
++  pointf *points = gv_calloc(N, sizeof(points[0]));
++  for (size_t i = 0; i < SPREAD; i++) {
++    points[i] = (pointf){1000 * random_unit(), 1000 * random_unit()};
++  }
++  for (size_t i = SPREAD; i < N; i += PER_CLUSTER) {
++    const pointf center = {1000 * random_unit(), 1000 * random_unit()};
++    for (size_t j = 0; j < PER_CLUSTER; j++) {
++      points[i + j] = (pointf){center.x + 1e-12 * (random_unit() - 0.5),
++                               center.y + 1e-12 * (random_unit() - 0.5)};
++    }
++  }
++  triangulation_t t = triangulate(points, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++  free(points);
++}
++
++/// number of points the sweep alone leaves out
++///
++/// If there are none, this checks that the sweep made the triangulation
++/// Delaunay, without the help of `settle`.
++static size_t count_leftover(const pointf *points, size_t n) {
++  triangulation_t t = {.capacity = 3 * (2 * n - 5)};
++  t.triangles = gv_calloc(t.capacity, sizeof(t.triangles[0]));
++  t.halfedges = gv_calloc(t.capacity, sizeof(t.halfedges[0]));
++  point_numbers_t leftover = {0};
++  const bool swept = delaunator(&t, points, n, &leftover);
++  assert(swept);
++  const size_t count = LIST_SIZE(&leftover);
++  if (count == 0) {
++    check_delaunay(&t, points);
++  }
++  LIST_FREE(&leftover);
++  triangulation_free(&t);
++  return count;
++}
++
++// the sweep takes all points of ordinary input
++static void test_sweep_alone(void) {
++  enum { SIDE = 20, N = SIDE * SIDE };
++  pointf *points = gv_calloc(N, sizeof(points[0]));
++  for (size_t i = 0; i < N; i++) {
++    points[i] = (pointf){1000 * random_unit(), 1000 * random_unit()};
++  }
++  assert(count_leftover(points, N) == 0);
++  for (size_t i = 0; i < N; i++) {
++    points[i] = (pointf){72.0 * (double)(i % SIDE), 36.0 * (double)(i / SIDE)};
++  }
++  assert(count_leftover(points, N) == 0);
++  free(points);
++}
++
++/// A leftover point on the edge between two triangles, on a hull edge, or
++/// inside a triangle splits what it is on.
++static void test_insert_leftover(void) {
++  // the first four are a square, whose diagonal is from 0 to 2
++  const pointf corners[] = {{0, 0}, {4, 0}, {4, 4}, {0, 4}};
++  const struct {
++    pointf p;           ///< the point to insert
++    size_t n_triangles; ///< number of triangles afterwards
++  } cases[] = {{{2, 2}, 4}, {{4, 2}, 3}, {{3, 1}, 4}};
++  for (size_t i = 0; i < COUNT(cases); i++) {
++    pointf points[5];
++    memcpy(points, corners, sizeof(corners));
++    points[4] = cases[i].p;
++
++    triangulation_t t = triangulate(points, 4);
++    assert(t.n_halfedges == 6);
++    t.capacity = 12;
++    t.triangles = gv_recalloc(t.triangles, 6, 12, sizeof(t.triangles[0]));
++    t.halfedges = gv_recalloc(t.halfedges, 6, 12, sizeof(t.halfedges[0]));
++
++    point_numbers_t leftover = {0};
++    halfedges_t todo = {0};
++    LIST_APPEND(&leftover, 4);
++    insert_leftover(&t, points, &leftover, &todo);
++    LIST_FREE(&leftover);
++    LIST_FREE(&todo);
++
++    assert(t.n_halfedges == 3 * cases[i].n_triangles);
++    validate(&t, points, COUNT(points));
++    triangulation_free(&t);
++  }
++}
++
++// Many points close to one line, where the circle of the seed triangle is
++// huge. The sweep must still take nearly all of them, or the time this needs
++// grows with the square of their number.
++static void test_long_line(void) {
++  enum { N = 200 };
++  pointf *points = gv_calloc(N, sizeof(points[0]));
++
++  for (size_t i = 0; i < N; i++) {
++    const double x = 1000 * random_unit();
++    points[i] = (pointf){x, x / 3};
++  }
++  assert(count_leftover(points, N) < N / 10);
++  triangulation_t t = triangulate(points, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++
++  // nodes 1 inch apart, on a line that is not along an axis
++  for (size_t i = 0; i < N; i++) {
++    points[i] = (pointf){72 * (double)i * cos(0.3), 72 * (double)i * sin(0.3)};
++  }
++  assert(count_leftover(points, N) < N / 10);
++  t = triangulate(points, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++
++  free(points);
++}
++
++// Points the sweep leaves out, which are inserted afterwards. Seen from a
++// center far away, the distances to the points of a tight group round to the
++// same few values, and the sweep takes them in an order that puts some inside
++// the triangles made so far, or on their edges.
++static void test_leftover(void) {
++  enum { N = 200 };
++  pointf *points = gv_calloc(N, sizeof(points[0]));
++
++  // a group, and one point far from it
++  for (size_t i = 0; i < N; i++) {
++    points[i] = (pointf){1e-3 * random_unit(), 1e-3 * random_unit()};
++  }
++  points[0] = (pointf){1e17, 0};
++  assert(count_leftover(points, N) > N / 2);
++  triangulation_t t = triangulate(points, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++
++  // a line, and one point far from it
++  for (size_t i = 0; i < N; i++) {
++    points[i] = (pointf){(double)i, 0};
++  }
++  points[N - 1] = (pointf){0, 1e9};
++  assert(count_leftover(points, N) > 0);
++  t = triangulate(points, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++
++  free(points);
++}
++
++// coordinates too large or too small for the exact tests are scaled first
++static void test_out_of_range(void) {
++  enum { N = 60 };
++  pointf points[N];
++  pointf moved[N];
++  for (size_t i = 0; i < N; i++) {
++    points[i] = (pointf){random_unit(), random_unit()};
++  }
++  const int exponents[] = {700, 500, 260, -260, -500, -700};
++  for (size_t k = 0; k < COUNT(exponents); k++) {
++    for (size_t i = 0; i < N; i++) {
++      moved[i] = (pointf){ldexp(points[i].x, exponents[k]),
++                          ldexp(points[i].y, exponents[k])};
++    }
++    triangulation_t t = triangulate(moved, N);
++    validate(&t, points, N);
++    triangulation_free(&t);
++  }
++
++  // the ends of the range that needs no scaling
++  const pointf ends[] = {
++      {0, 0}, {0x1p201, 0}, {0, 0x1p201}, {0x1p-142, 0x1p-142}};
++  triangulation_t at_ends = triangulate(ends, COUNT(ends));
++  assert(at_ends.n_halfedges == 3 * 3);
++  validate(&at_ends, ends, COUNT(ends));
++  triangulation_free(&at_ends);
++
++  // Coordinates are divided by the least power of two above the largest. One
++  // that is then 2^-142 or more stays, and a smaller one counts as 0.
++  pointf apart[] = {{0, 0}, {0x1p300, 0}, {0, 0x1p300}, {0x1p159, 0x1p159}};
++  triangulation_t stays = triangulate(apart, COUNT(apart));
++  assert(stays.n_halfedges == 3 * 3);
++  triangulation_free(&stays);
++  apart[3] = (pointf){0x1p158, 0x1p158};
++  triangulation_t goes = triangulate(apart, COUNT(apart));
++  assert(goes.n_halfedges == 3);
++  assert(!is_used(&goes, 3));
++  triangulation_free(&goes);
++
++  // next to huge coordinates, ordinary ones count as 0
++  const pointf huge[] = {{0, 0},         {1, 0},         {0, 1},
++                         {1e200, 1e200}, {2e200, 1e200}, {1e-200, 3e200}};
++  triangulation_t t = triangulate(huge, COUNT(huge));
++  const pointf huge_as_taken[] = {{0, 0}, {0, 0}, {0, 0},
++                                  {1, 1}, {2, 1}, {0, 3}};
++  validate(&t, huge_as_taken, COUNT(huge));
++  triangulation_free(&t);
++
++  // next to ordinary coordinates, tiny ones count as 0
++  for (size_t i = 0; i < N; i++) {
++    const double size = i < 12 ? 1e-80 : 1000;
++    moved[i] = (pointf){size * random_unit(), size * random_unit()};
++    points[i] = i < 12 ? (pointf){0, 0} : moved[i];
++  }
++  t = triangulate(moved, N);
++  validate(&t, points, N);
++  triangulation_free(&t);
++}
++
++/// check that the edges of `points` are the `n_expected` pairs in `expected`
++static void expect_edges(const pointf *points, int n, const int *expected,
++                         int n_expected) {
++  int n_edges = -1;
++  int *edges = delaunay_edges(points, n, &n_edges);
++  assert(n_edges == n_expected);
++  for (int i = 0; i < 2 * n_expected; i++) {
++    assert(edges[i] == expected[i]);
++  }
++  free(edges);
++}
++
++static void test_edges(void) {
++  // too few points for an edge
++  const pointf one[] = {{1, 2}};
++  int n_edges = -1;
++  assert(delaunay_edges(one, 0, &n_edges) == NULL && n_edges == 0);
++  n_edges = -1;
++  assert(delaunay_edges(one, 1, &n_edges) == NULL && n_edges == 0);
++
++  // two points are a chain; a triangle and a square have each edge once,
++  // lower number first, in order
++  const pointf square[] = {{1, 1}, {0, 0}, {1, 0}, {0, 1}};
++  expect_edges(square, 2, (int[]){1, 0}, 1);
++  expect_edges(square, 3, (int[]){0, 1, 0, 2, 1, 2}, 3);
++  expect_edges(square, 4, (int[]){0, 1, 0, 2, 0, 3, 1, 2, 1, 3}, 5);
++
++  // points on one line are chained along it, whichever two come first
++  const pointf row[] = {{2, 0}, {2, 0}, {0, 0}, {1, 0}};
++  expect_edges(row, 4, (int[]){2, 3, 3, 0, 0, 1}, 3);
++  const pointf column[] = {{5, 3}, {5, 1}, {5, 2}};
++  expect_edges(column, 3, (int[]){1, 2, 2, 0}, 2);
++  const pointf slope[] = {{3, 6}, {1, 2}, {2, 4}, {0, 0}};
++  expect_edges(slope, 4, (int[]){3, 1, 1, 2, 2, 0}, 3);
++
++  // points that are nowhere end the chain, and have no edge otherwise
++  const pointf holes[] = {{0, 0}, {NAN, 0}, {1, 1}, {0, INFINITY}};
++  expect_edges(holes, 4, (int[]){0, 2, 2, 1, 1, 3}, 3);
++  const pointf more[] = {{0, 0}, {NAN, 0}, {1, 1}, {0, INFINITY}, {1, 0}};
++  expect_edges(more, 5, (int[]){0, 2, 0, 4, 2, 4}, 3);
++}
++
++int main(void) {
++
++#define RUN(t)                                                                 \
++  do {                                                                         \
++    printf("running test_%s... ", #t);                                         \
++    fflush(stdout);                                                            \
++    random_state = RANDOM_SEED;                                                \
++    test_##t();                                                                \
++    printf("OK\n");                                                            \
++  } while (0)
++
++  RUN(too_few);
++  RUN(collinear);
++  RUN(all_same);
++  RUN(triangle);
++  RUN(square);
++  RUN(lattice);
++  RUN(circle);
++  RUN(duplicates);
++  RUN(many_duplicates);
++  RUN(not_finite);
++  RUN(random);
++  RUN(big_lattice);
++  RUN(propagation);
++  RUN(sliver);
++  RUN(row_and_far_point);
++  RUN(near_collinear);
++  RUN(clusters);
++  RUN(sweep_alone);
++  RUN(insert_leftover);
++  RUN(long_line);
++  RUN(leftover);
++  RUN(out_of_range);
++  RUN(edges);
++
++#undef RUN
++
++  return EXIT_SUCCESS;
++}
+diff --git a/lib/neatogen/triangulation.c b/lib/neatogen/triangulation.c
+new file mode 100644
+index 000000000..e2e6ca862
+--- /dev/null
++++ b/lib/neatogen/triangulation.c
+@@ -0,0 +1,472 @@
++/// @file
++/// @brief Delaunay triangulation of points in the plane
++///
++/// `triangulate` works in three steps. A sweep (`delaunator`) triangulates
++/// most inputs completely. Then edges are flipped until the triangulation is
++/// Delaunay and every tie between two diagonals is settled in favor of the
++/// lowest point number. Last, each point the sweep left out, as it can where
++/// points are much closer to each other than to the rest, is inserted into the
++/// triangle or edge it is on, and edges are flipped again. The flipping ends in
++/// the same triangulation whatever it starts from, so the result does not
++/// depend on the order the other steps work in.
++
++#ifndef NO_CONFIG // defined by test_triangulation.c
++#include "config.h"
++#endif
++
++#include <assert.h>
++#include <common/geom.h>
++#include <math.h>
++#include <neatogen/delaunator.h>
++#include <neatogen/predicates.h>
++#include <neatogen/triangulation.h>
++#include <stdbool.h>
++#include <stddef.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <util/alloc.h>
++#include <util/gv_math.h>
++#include <util/list.h>
++#include <util/sort.h>
++
++/// Magnitudes of a coordinate that the predicates can take, 0 apart. Shewchuk
++/// gives -142 to 201 as the binary exponents between which no step of his
++/// predicates overflows or underflows.
++static const double COORDINATE_MIN = 0x1p-142;
++static const double COORDINATE_MAX = 0x1p201;
++
++/// half-edges that `settle` has yet to look at
++typedef LIST(size_t) halfedges_t;
++
++/// make two half-edges each other’s reverse
++///
++/// @param t Triangulation to change
++/// @param a A half-edge
++/// @param b The half-edge to pair it with, or `SIZE_MAX` to put `a` on the
++///   hull
++static void tri_link(triangulation_t *t, size_t a, size_t b) {
++  assert(a < t->n_halfedges);
++  t->halfedges[a] = b;
++  if (b != SIZE_MAX) {
++    assert(b < t->n_halfedges);
++    t->halfedges[b] = a;
++  }
++}
++
++size_t tri_add(triangulation_t *t, const size_t points[3],
++               const size_t twins[3]) {
++  const size_t first = t->n_halfedges;
++  assert(first + 3 <= t->capacity);
++  t->n_halfedges += 3;
++  for (size_t i = 0; i < 3; i++) {
++    t->triangles[first + i] = points[i];
++    tri_link(t, first + i, twins[i]);
++  }
++  return first;
++}
++
++void tri_flip(triangulation_t *t, size_t a) {
++  const size_t b = t->halfedges[a];
++  assert(b != SIZE_MAX);
++  const size_t a_prev = tri_prev(a);
++  const size_t b_prev = tri_prev(b);
++  const size_t a_prev_twin = t->halfedges[a_prev];
++  const size_t b_prev_twin = t->halfedges[b_prev];
++
++  // each of the two half-edges now starts at the corner opposite the other
++  const size_t a_apex = t->triangles[a_prev];
++  t->triangles[a] = t->triangles[b_prev];
++  t->triangles[b] = a_apex;
++
++  tri_link(t, a, b_prev_twin);
++  tri_link(t, b, a_prev_twin);
++  tri_link(t, a_prev, b_prev);
++}
++
++int tri_incircle(const triangulation_t *t, const pointf *points, size_t a) {
++  const size_t b = t->halfedges[a];
++  assert(b != SIZE_MAX && "a hull edge has a triangle on one side only");
++  const pointf apex = points[t->triangles[tri_prev(a)]];
++  const pointf from = points[t->triangles[a]];
++  const pointf to = points[t->triangles[tri_next(a)]];
++  const pointf opposite = points[t->triangles[tri_prev(b)]];
++  // `gv_incircle` takes a counterclockwise triangle, and this one is clockwise
++  return -gv_incircle(apex, from, to, opposite);
++}
++
++/// find the triangle that a point is in
++///
++/// This walks from triangle to triangle, each time across an edge that has the
++/// point on its far side. In a Delaunay triangulation such a walk cannot come
++/// back to a triangle it has left.
++///
++/// @param t A Delaunay triangulation
++/// @param points Coordinates of the points of `t`
++/// @param start A half-edge of the triangle to start at
++/// @param p A point inside `t` or on its boundary, and not at a point of `t`
++/// @param on [out] The half-edge `p` is on, or `SIZE_MAX` if it is on none
++/// @return First half-edge of the triangle that `p` is in or on
++static size_t find_triangle(const triangulation_t *t, const pointf *points,
++                            size_t start, pointf p, size_t *on) {
++  size_t first = tri_first(start);
++  while (true) {
++    size_t far_side = SIZE_MAX;
++    *on = SIZE_MAX;
++    for (size_t e = first; e < first + 3 && far_side == SIZE_MAX; e++) {
++      const pointf from = points[t->triangles[e]];
++      const pointf to = points[t->triangles[tri_next(e)]];
++      const int side = gv_orient2d(from, to, p);
++      if (side > 0) {
++        far_side = e;
++      } else if (side == 0) {
++        assert(*on == SIZE_MAX && "a repeated point was not left out");
++        *on = e;
++      }
++    }
++    if (far_side == SIZE_MAX) {
++      return first;
++    }
++    assert(t->halfedges[far_side] != SIZE_MAX && "the point is outside");
++    first = tri_first(t->halfedges[far_side]);
++  }
++}
++
++/// replace a triangle by three that share point `p`, which is inside it
++///
++/// @param t Triangulation to change
++/// @param first First half-edge of the triangle
++/// @param p Number of the point
++/// @param todo [in,out] Gets the sides of the triangle
++static void split_triangle(triangulation_t *t, size_t first, size_t p,
++                           halfedges_t *todo) {
++  const size_t second = first + 1;
++  const size_t third = first + 2;
++  const size_t corner0 = t->triangles[first];
++  const size_t corner1 = t->triangles[second];
++  const size_t corner2 = t->triangles[third];
++  const size_t second_twin = t->halfedges[second];
++  const size_t third_twin = t->halfedges[third];
++
++  // the triangle keeps its first edge and gets `p` as its third corner
++  t->triangles[third] = p;
++  const size_t added = tri_add(t, (size_t[]){corner1, corner2, p},
++                               (size_t[]){second_twin, SIZE_MAX, second});
++  const size_t last = tri_add(t, (size_t[]){corner2, corner0, p},
++                              (size_t[]){third_twin, third, added + 1});
++  LIST_PUSH_BACK(todo, first);
++  LIST_PUSH_BACK(todo, added);
++  LIST_PUSH_BACK(todo, last);
++}
++
++/// split the triangle of a half-edge at point `p`, which is on that half-edge
++///
++/// @param t Triangulation to change
++/// @param a The half-edge. Afterwards it ends at `p`, and the first half-edge
++///   of a new triangle runs from `p` to where `a` ended.
++/// @param p Number of the point
++/// @param twin What to link that new half-edge to
++/// @param todo [in,out] Gets the two other sides of the triangle
++static void split_side(triangulation_t *t, size_t a, size_t p, size_t twin,
++                       halfedges_t *todo) {
++  const size_t a_next = tri_next(a);
++  const size_t a_end = t->triangles[a_next];
++  const size_t a_apex = t->triangles[tri_prev(a)];
++  const size_t a_next_twin = t->halfedges[a_next];
++
++  t->triangles[a_next] = p;
++  const size_t added = tri_add(t, (size_t[]){p, a_end, a_apex},
++                               (size_t[]){twin, a_next_twin, a_next});
++  LIST_PUSH_BACK(todo, tri_prev(a));
++  LIST_PUSH_BACK(todo, added + 1);
++}
++
++/// split the triangles on both sides of an edge at point `p`, which is on it
++///
++/// @param t Triangulation to change
++/// @param a Half-edge that `p` is on; it may be on the hull
++/// @param p Number of the point
++/// @param todo [in,out] Gets the other sides of the triangles
++static void split_edge(triangulation_t *t, size_t a, size_t p,
++                       halfedges_t *todo) {
++  const size_t b = t->halfedges[a];
++  split_side(t, a, p, b, todo);
++  if (b != SIZE_MAX) {
++    split_side(t, b, p, a, todo);
++  }
++}
++
++/// should the edge at half-edge `a` be replaced by the other diagonal?
++///
++/// It should if a corner of one of its triangles is inside the circle through
++/// the corners of the other. If the four corners are on one circle, the
++/// diagonal that ends at the lowest-numbered corner is the one to keep.
++static bool wants_flip(const triangulation_t *t, const pointf *points,
++                       size_t a) {
++  const size_t b = t->halfedges[a];
++  if (b == SIZE_MAX) {
++    return false;
++  }
++  const int in = tri_incircle(t, points, a);
++  if (in != 0) {
++    return in > 0;
++  }
++  const size_t apex = t->triangles[tri_prev(a)];
++  const size_t opposite = t->triangles[tri_prev(b)];
++  return zmin(apex, opposite) < zmin(t->triangles[a], t->triangles[b]);
++}
++
++/// flip edges until none of those in `todo`, or changed by a flip, wants to be
++/// flipped
++///
++/// This ends. Each flip of the first kind lowers the surface the triangles
++/// form when every point is lifted to the height x² + y². Each flip of the
++/// second kind keeps that surface, gives one more edge to the lowest-numbered
++/// of four points and takes one from two higher-numbered ones.
++///
++/// @param t Triangulation to change
++/// @param points Coordinates of the points
++/// @param todo [in,out] Half-edges to look at; empty afterwards
++static void settle(triangulation_t *t, const pointf *points,
++                   halfedges_t *todo) {
++  while (!LIST_IS_EMPTY(todo)) {
++    const size_t a = LIST_POP_BACK(todo);
++    if (!wants_flip(t, points, a)) {
++      continue;
++    }
++    const size_t b = t->halfedges[a];
++    tri_flip(t, a);
++    // `a` and `b` are now sides of the quadrilateral, as are those after them
++    LIST_PUSH_BACK(todo, a);
++    LIST_PUSH_BACK(todo, tri_next(a));
++    LIST_PUSH_BACK(todo, b);
++    LIST_PUSH_BACK(todo, tri_next(b));
++  }
++}
++
++/// insert the points that the sweep left over
++///
++/// @param todo An empty stack for `settle` to work with
++static void insert_leftover(triangulation_t *t, const pointf *points,
++                            const point_numbers_t *leftover,
++                            halfedges_t *todo) {
++  // Start looking for each point where the one before it went. They come in
++  // the order of the sweep, so that is often nearby.
++  size_t hint = 0;
++  for (size_t i = 0; i < LIST_SIZE(leftover); i++) {
++    const size_t p = LIST_GET(leftover, i);
++    size_t on;
++    hint = find_triangle(t, points, hint, points[p], &on);
++    if (on == SIZE_MAX) {
++      split_triangle(t, hint, p, todo);
++    } else {
++      split_edge(t, on, p, todo);
++    }
++    settle(t, points, todo);
++  }
++}
++
++/// `triangulate` for points whose coordinates the predicates can take
++static triangulation_t triangulate_in_range(const pointf *points, size_t n) {
++  triangulation_t t = {0};
++  if (n < 3) {
++    return t;
++  }
++
++  // n points, not all on one line, have at most 2 × n - 5 triangles
++  t.capacity = 3 * (2 * n - 5);
++  t.triangles = gv_calloc(t.capacity, sizeof(t.triangles[0]));
++  t.halfedges = gv_calloc(t.capacity, sizeof(t.halfedges[0]));
++
++  point_numbers_t leftover = {0};
++  if (delaunator(&t, points, n, &leftover)) {
++    halfedges_t todo = {0};
++    for (size_t e = 0; e < t.n_halfedges; e++) {
++      const size_t twin = t.halfedges[e];
++      if (twin != SIZE_MAX && e < twin) { // once for each inner edge
++        LIST_PUSH_BACK(&todo, e);
++      }
++    }
++    settle(&t, points, &todo);
++    insert_leftover(&t, points, &leftover, &todo);
++    LIST_FREE(&todo);
++  }
++  LIST_FREE(&leftover);
++  return t;
++}
++
++/// can the predicates take this coordinate as it is?
++static bool in_range(double v) {
++  const double size = fabs(v);
++  return size <= COORDINATE_MAX && !(size > 0 && size < COORDINATE_MIN);
++}
++
++static bool is_finite(pointf p) { return isfinite(p.x) && isfinite(p.y); }
++
++/// divide a coordinate by a power of two, giving 0 if the result is too small
++/// for the predicates
++static double rescale(double v, int exponent) {
++  const double scaled = ldexp(v, -exponent);
++  return fabs(scaled) < COORDINATE_MIN ? 0 : scaled;
++}
++
++/// `triangulate` for points that cannot be taken as they are
++///
++/// @param points The points
++/// @param n Number of points
++/// @param n_finite Number of them with finite coordinates
++/// @param exponent The power of two to divide the coordinates of those by
++static triangulation_t triangulate_scaled(const pointf *points, size_t n,
++                                          size_t n_finite, int exponent) {
++  pointf *scaled = gv_calloc(n_finite, sizeof(scaled[0]));
++  size_t *numbers = gv_calloc(n_finite, sizeof(numbers[0]));
++  size_t k = 0;
++  for (size_t i = 0; i < n; i++) {
++    if (is_finite(points[i])) {
++      scaled[k] = (pointf){rescale(points[i].x, exponent),
++                           rescale(points[i].y, exponent)};
++      numbers[k] = i;
++      k++;
++    }
++  }
++
++  // triangulate those, then give the points back their numbers
++  triangulation_t t = triangulate_in_range(scaled, n_finite);
++  for (size_t e = 0; e < t.n_halfedges; e++) {
++    t.triangles[e] = numbers[t.triangles[e]];
++  }
++  free(scaled);
++  free(numbers);
++  return t;
++}
++
++triangulation_t triangulate(const pointf *points, size_t n) {
++  bool all_in_range = true; // of the finite points
++  size_t n_finite = 0;
++  double largest = 0;
++  for (size_t i = 0; i < n; i++) {
++    const pointf p = points[i];
++    if (is_finite(p)) {
++      n_finite++;
++      all_in_range = all_in_range && in_range(p.x) && in_range(p.y);
++      largest = fmax(largest, fmax(fabs(p.x), fabs(p.y)));
++    }
++  }
++  if (all_in_range && n_finite == n) {
++    return triangulate_in_range(points, n);
++  }
++  int exponent = 0;
++  if (!all_in_range) {
++    // largest < 2^exponent
++    (void)frexp(largest, &exponent);
++  }
++  return triangulate_scaled(points, n, n_finite, exponent);
++}
++
++void triangulation_free(triangulation_t *t) {
++  free(t->triangles);
++  free(t->halfedges);
++  *t = (triangulation_t){0};
++}
++
++/// what `chain_cmp` needs to compare two point numbers
++typedef struct {
++  const pointf *points; ///< coordinates of each point
++} chain_order_t;
++
++/// order point numbers by x, then y, then number, with any point that has a
++/// coordinate that is not finite after all others
++static int chain_cmp(const void *a, const void *b, void *context) {
++  const int i = *(const int *)a;
++  const int j = *(const int *)b;
++  const chain_order_t *const order = context;
++  const pointf p = order->points[i];
++  const pointf q = order->points[j];
++  if (is_finite(p) != is_finite(q)) {
++    return is_finite(p) ? -1 : 1;
++  }
++  int c = 0;
++  if (is_finite(p)) {
++    c = fcmp(p.x, q.x);
++    if (c == 0) {
++      c = fcmp(p.y, q.y);
++    }
++  }
++  if (c == 0) {
++    c = (i > j) - (i < j);
++  }
++  return c;
++}
++
++/// connect each point to the next in the order of `chain_cmp`, which for
++/// points on one line is their order along it
++///
++/// @param points The points
++/// @param n Number of points, at least 2
++/// @param n_edges [out] Number of edges
++static int *chain(const pointf *points, int n, int *n_edges) {
++  int *order = gv_calloc((size_t)n, sizeof(order[0]));
++  for (int i = 0; i < n; i++) {
++    order[i] = i;
++  }
++  chain_order_t context = {.points = points};
++  gv_sort(order, (size_t)n, sizeof(order[0]), chain_cmp, &context);
++
++  *n_edges = n - 1;
++  int *edges = gv_calloc(2 * (size_t)*n_edges, sizeof(edges[0]));
++  for (int i = 0; i + 1 < n; i++) {
++    edges[2 * i] = order[i];
++    edges[2 * i + 1] = order[i + 1];
++  }
++  free(order);
++  return edges;
++}
++
++/// order edges by their lower point number, then by their higher one
++static int edge_cmp(const void *a, const void *b) {
++  const int *e = a;
++  const int *f = b;
++  if (e[0] != f[0]) {
++    return (e[0] > f[0]) - (e[0] < f[0]);
++  }
++  return (e[1] > f[1]) - (e[1] < f[1]);
++}
++
++/// list each edge of a triangulation once, lower point number first, in order
++static int *sorted_edges(const triangulation_t *t, int *n_edges) {
++  // an edge on the hull is one half-edge, any other edge is two
++  size_t hull_edges = 0;
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    hull_edges += t->halfedges[e] == SIZE_MAX;
++  }
++  const size_t count = (t->n_halfedges + hull_edges) / 2;
++
++  int *edges = gv_calloc(2 * count, sizeof(edges[0]));
++  int *next = edges;
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    const size_t twin = t->halfedges[e];
++    if (twin != SIZE_MAX && twin < e) {
++      continue;
++    }
++    const int from = (int)t->triangles[e];
++    const int to = (int)t->triangles[tri_next(e)];
++    *next++ = imin(from, to);
++    *next++ = imax(from, to);
++  }
++  qsort(edges, count, 2 * sizeof(edges[0]), edge_cmp);
++
++  *n_edges = (int)count;
++  return edges;
++}
++
++int *delaunay_edges(const pointf *points, int n, int *n_edges) {
++  assert(n >= 0);
++  if (n < 2) {
++    *n_edges = 0;
++    return NULL;
++  }
++  triangulation_t t = triangulate(points, (size_t)n);
++  int *const edges =
++      t.n_halfedges > 0 ? sorted_edges(&t, n_edges) : chain(points, n, n_edges);
++  triangulation_free(&t);
++  return edges;
++}
+diff --git a/lib/neatogen/triangulation.h b/lib/neatogen/triangulation.h
+new file mode 100644
+index 000000000..00e3bbdbe
+--- /dev/null
++++ b/lib/neatogen/triangulation.h
+@@ -0,0 +1,124 @@
++/// @file
++/// @brief Delaunay triangulation of points in the plane
++///
++/// The result is exact: no point lies strictly inside the circle through the
++/// corners of any triangle, however close the points are to such a circle.
++/// This is for the coordinates as `triangulate` takes them; see there for
++/// those it changes.
++/// It is also canonical. Where four or more points lie on one empty circle,
++/// several triangulations are Delaunay; the one returned has every such group
++/// of points triangulated as a fan from its lowest-numbered point. Which
++/// triangles there are therefore depends only on the points and their
++/// numbering. The order the triangles are in can also depend on how the
++/// compiler rounds.
++
++#pragma once
++
++#include <common/geom.h>
++#include <stddef.h>
++#include <util/api.h>
++#include <util/list.h>
++
++/// triangles and the links between them
++///
++/// Triangle `k` has the half-edges `3 × k`, `3 × k + 1` and `3 × k + 2`.
++/// Half-edge `e` runs from point `triangles[e]` to point
++/// `triangles[tri_next(e)]`. Taking the y axis to point up, the corners of a
++/// triangle are in clockwise order.
++typedef struct {
++  size_t *triangles;  ///< number of the point each half-edge starts at
++  size_t *halfedges;  ///< reverse half-edge in the adjacent triangle, or
++                      ///< `SIZE_MAX` for a half-edge on the convex hull
++  size_t n_halfedges; ///< half-edges in use; 3 × the number of triangles
++  size_t capacity;    ///< half-edges allocated
++} triangulation_t;
++
++/// a list of point numbers
++typedef LIST(size_t) point_numbers_t;
++
++/// the half-edge after `e` in its triangle
++static inline size_t tri_next(size_t e) { return e % 3 == 2 ? e - 2 : e + 1; }
++
++/// the half-edge before `e` in its triangle
++static inline size_t tri_prev(size_t e) { return e % 3 == 0 ? e + 2 : e - 1; }
++
++/// the first half-edge of the triangle that half-edge `e` is in
++static inline size_t tri_first(size_t e) { return e - e % 3; }
++
++/// append a triangle
++///
++/// @param t Triangulation to change
++/// @param points The three corners, in clockwise order
++/// @param twins For each new half-edge, the half-edge to link it to, or
++///   `SIZE_MAX`
++/// @return The first half-edge of the new triangle
++PRIVATE size_t tri_add(triangulation_t *t, const size_t points[3],
++                       const size_t twins[3]);
++
++/// replace the edge shared by two triangles with the other diagonal of the
++/// quadrilateral they form
++///
++/// @param t Triangulation to change
++/// @param a A half-edge that is not on the hull. Afterwards it runs from the
++///   corner that was opposite its reverse. The quadrilateral must be strictly
++///   convex, or the result has a triangle that is flat or upside down.
++PRIVATE void tri_flip(triangulation_t *t, size_t a);
++
++/// position of the corner opposite half-edge `a`, in the triangle on its other
++/// side, relative to the circle through the corners of the triangle of `a`
++///
++/// @param t A triangulation
++/// @param points Coordinates of the points of `t`
++/// @param a A half-edge that is not on the hull
++/// @return 1 if the corner is inside the circle, -1 if it is outside, 0 if it
++///   is on it
++PRIVATE int tri_incircle(const triangulation_t *t, const pointf *points,
++                         size_t a);
++
++/// triangulate a set of points
++///
++/// A point with the same coordinates as a lower-numbered point is left out,
++/// and so is a point with a coordinate that is NaN or infinite.
++///
++/// The exact tests take a coordinate that is 0 or has a magnitude from 2⁻¹⁴² to
++/// 2²⁰¹. If any finite coordinate is outside that range, the finite points are
++/// triangulated as they are after dividing all coordinates by one power of two
++/// that brings the largest magnitude below 1, and replacing those then below
++/// 2⁻¹⁴² by 0. One huge coordinate can therefore move ordinary points to the
++/// same place, and all but the first of these are left out.
++///
++/// The time taken grows a little faster than the number of points for most
++/// input. It can grow with the square of that number for points on a few
++/// concentric circles, and where many points are closer together than the
++/// distances from the center of the sweep can tell apart. 100,000 points on
++/// two circles take seconds.
++///
++/// @param points The points
++/// @param n Number of points
++/// @return The triangulation. It has no triangles if the points it is made
++///   from are all on one line or are fewer than three. Release it with
++///   `triangulation_free`.
++PRIVATE triangulation_t triangulate(const pointf *points, size_t n);
++
++/// release the memory of a triangulation
++PRIVATE void triangulation_free(triangulation_t *t);
++
++/// list the edges of the Delaunay triangulation of a set of points
++///
++/// If `triangulate` gives triangles, each of their edges is listed once, with
++/// its lower point number first, and the edges are in order of those numbers.
++/// A point that `triangulate` leaves out is in no edge.
++///
++/// Otherwise the points are all on one line, or fewer than three of them have
++/// distinct, finite coordinates. Both are judged after any scaling that
++/// `triangulate` does, which can turn distinct points into equal ones. Then
++/// the result is a chain of all `n` points, each
++/// joined to the next in order of x, then y, then number. Points with a
++/// coordinate that is not finite come last in it, in order of their numbers.
++///
++/// @param points The points
++/// @param n Number of points
++/// @param n_edges [out] Number of edges
++/// @return The point numbers of edge `i` at `[2 × i]` and `[2 × i + 1]`, to be
++///   freed by the caller; `NULL` if there are fewer than two points
++PRIVATE int *delaunay_edges(const pointf *points, int n, int *n_edges);
+-- 
+2.54.0 (Apple Git-157)
+

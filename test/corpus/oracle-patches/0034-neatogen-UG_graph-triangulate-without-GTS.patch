@@ -1,0 +1,185 @@
+From 87b867684e89ce1dd1f0c4690b572296419fb020 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 24 Dec 2026 08:24:13 -0600
+Subject: [PATCH 34/36] neatogen UG_graph: triangulate without GTS
+
+This makes sfdp draw the same layout with `smoothing=rng` in every run, and
+builds that option without GTS. Points on one line, for which GTS gave no edges,
+are now joined in a chain. That is their relative neighborhood graph.
+
+Gitlab: #2920
+Co-Authored-By: Claude Opus 5.6
+---
+ lib/neatogen/delaunay.c | 114 +++++++++++++---------------------------
+ lib/sfdpgen/sfdpinit.c  |   6 ---
+ 2 files changed, 36 insertions(+), 84 deletions(-)
+
+diff --git a/lib/neatogen/delaunay.c b/lib/neatogen/delaunay.c
+index 6db36e53b..c92adc086 100644
+--- a/lib/neatogen/delaunay.c
++++ b/lib/neatogen/delaunay.c
+@@ -210,76 +210,6 @@ tri(double *x, double *y, int npt, int *segs, int nsegs)
+     return surface;
+ }
+ 
+-typedef struct {
+-    int n;
+-    v_data *delaunay;
+-} estats;
+-    
+-static int cnt_edge(void *edge, void *stats) {
+-    GtsSegment *e = edge;
+-    estats *sp = stats;
+-
+-    sp->n++;
+-    if (sp->delaunay) {
+-	sp->delaunay[downcast(e->v1)->idx].nedges++;
+-	sp->delaunay[downcast(e->v2)->idx].nedges++;
+-    }
+-
+-    return 0;
+-}
+-
+-static void
+-edgeStats (GtsSurface* s, estats* sp)
+-{
+-    gts_surface_foreach_edge(s, cnt_edge, sp);
+-}
+-
+-static int add_edge(void *edge, void *data) {
+-    GtsSegment *e = edge;
+-    v_data *delaunay = data;
+-
+-    int source = downcast(e->v1)->idx;
+-    int dest = downcast(e->v2)->idx;
+-
+-    delaunay[source].edges[delaunay[source].nedges++] = dest;
+-    delaunay[dest].edges[delaunay[dest].nedges++] = source;
+-
+-    return 0;
+-}
+-
+-static v_data *delaunay_triangulation(double *x, double *y, int n) {
+-    GtsSurface* s = tri(x, y, n, NULL, 0);
+-    int i, nedges;
+-    estats stats;
+-
+-    if (!s) return NULL;
+-
+-    v_data *delaunay = gv_calloc(n, sizeof(v_data));
+-
+-    for (i = 0; i < n; i++) {
+-	delaunay[i].ewgts = NULL;
+-	delaunay[i].nedges = 1;
+-    }
+-
+-    stats.n = 0;
+-    stats.delaunay = delaunay;
+-    edgeStats (s, &stats);
+-    nedges = stats.n;
+-    int *edges = gv_calloc(2 * nedges + n, sizeof(int));
+-
+-    for (i = 0; i < n; i++) {
+-	delaunay[i].edges = edges;
+-	edges += delaunay[i].nedges;
+-	delaunay[i].edges[0] = i;
+-	delaunay[i].nedges = 1;
+-    }
+-    gts_surface_foreach_edge(s, add_edge, delaunay);
+-
+-    gts_object_destroy (GTS_OBJECT (s));
+-
+-    return delaunay;
+-}
+-
+ static int cntFace(void *face, void *data) {
+     GFace *fp = face;
+     int *ip = data;
+@@ -379,14 +309,6 @@ freeSurface (surface_t* s)
+ }
+ #else
+ static char* err = "Graphviz built without any triangulation library\n";
+-static v_data *delaunay_triangulation(double *x, double *y, int n) {
+-    (void)x;
+-    (void)y;
+-    (void)n;
+-
+-    agerrorf("delaunay_triangulation: %s\n", err);
+-    return 0;
+-}
+ surface_t*
+ mkSurface (double *x, double *y, int n, int* segs, int nsegs)
+ {
+@@ -462,6 +384,42 @@ int *get_triangles(double *x, int n, int *tris) {
+   return corners;
+ }
+ 
++/// make a graph of the edges of the Delaunay triangulation of a set of points
++///
++/// Points on one line are joined in a chain.
++///
++/// @param n Number of points, at least 2
++/// @return The graph. The first neighbor of each point is the point itself.
++static v_data *delaunay_triangulation(double *x, double *y, int n) {
++  int n_edges;
++  int *const ends = delaunay_tri(x, y, n, &n_edges);
++
++  v_data *const graph = gv_calloc((size_t)n, sizeof(v_data));
++  for (int i = 0; i < n; i++) {
++    graph[i].nedges = 1;
++  }
++  for (int i = 0; i < 2 * n_edges; i++) {
++    graph[ends[i]].nedges++;
++  }
++
++  int *edges = gv_calloc(2 * (size_t)n_edges + (size_t)n, sizeof(int));
++  for (int i = 0; i < n; i++) {
++    graph[i].edges = edges;
++    edges += graph[i].nedges;
++    graph[i].edges[0] = i;
++    graph[i].nedges = 1;
++  }
++  for (int i = 0; i < n_edges; i++) {
++    const int a = ends[2 * i];
++    const int b = ends[2 * i + 1];
++    graph[a].edges[graph[a].nedges++] = b;
++    graph[b].edges[graph[b].nedges++] = a;
++  }
++
++  free(ends);
++  return graph;
++}
++
+ static void remove_edge(v_data * graph, int source, int dest)
+ {
+     int i;
+diff --git a/lib/sfdpgen/sfdpinit.c b/lib/sfdpgen/sfdpinit.c
+index ad87cee00..9ef322889 100644
+--- a/lib/sfdpgen/sfdpinit.c
++++ b/lib/sfdpgen/sfdpinit.c
+@@ -126,11 +126,7 @@ late_smooth (graph_t* g, Agsym_t* sym, int dflt)
+     if (!sym) return dflt;
+     s = agxget (g, sym);
+     if (gv_isdigit(*s)) {
+-#if defined(HAVE_GTS)
+ 	if ((v = atoi (s)) <= SMOOTHING_RNG)
+-#else
+-	if ((v = atoi (s)) <= SMOOTHING_TRIANGLE)
+-#endif
+ 	    rv = v;
+ 	else
+ 	    rv = dflt;
+@@ -144,10 +140,8 @@ late_smooth (graph_t* g, Agsym_t* sym, int dflt)
+ 	    rv = SMOOTHING_NONE;
+ 	else if (!strcasecmp(s, "power_dist"))
+ 	    rv = SMOOTHING_STRESS_MAJORIZATION_POWER_DIST;
+-#if defined(HAVE_GTS)
+ 	else if (!strcasecmp(s, "rng"))
+ 	    rv = SMOOTHING_RNG;
+-#endif
+ 	else if (!strcasecmp(s, "spring"))
+ 	    rv = SMOOTHING_SPRING;
+ 	else if (!strcasecmp(s, "triangle"))
+-- 
+2.54.0 (Apple Git-157)
+

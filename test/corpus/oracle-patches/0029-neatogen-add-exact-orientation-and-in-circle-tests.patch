@@ -1,0 +1,706 @@
+From 6376f64100f918276cf56274a8f4c94d49f0661c Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Wed, 23 Dec 2026 18:37:04 -0600
+Subject: [PATCH 29/36] neatogen: add exact orientation and in-circle tests
+
+`gv_orient2d` and `gv_incircle` return the sign of an exact determinant of
+points with `double` coordinates. A triangulator built on them cannot be led
+astray by rounding, which is what makes its result repeatable on input with
+points on one line or one circle. The corners of any axis-aligned rectangle
+are such input.
+
+Each test first evaluates its determinant in `double` arithmetic with a bound
+on the rounding error, and only evaluates it exactly if the result is within
+that bound. The method and the error bounds are those of Shewchuk's public
+domain `predicates.c`. Of its four stages this has the first and the last,
+which is much less code and gives the same signs.
+
+The names have a prefix because GTS has its own copy of Shewchuk's code and
+exports `orient2d` and `incircle`.
+
+The exact stage needs four things of the arithmetic:
+
+  - Each operation is rounded once, to `double`. Where GCC or Clang would
+    compute in x87 registers, as they can for 32-bit x86, the file is compiled
+    for SSE2 instead. Another compiler set up to keep excess precision gets
+    an error.
+  - The rounding error of a product is computed exactly. `fma` does that where
+    it is an instruction, and in Microsoft's C library. Those of Cygwin and of
+    older MinGW round twice, so elsewhere the factors are split in two, after
+    Dekker.
+  - The compiler does not rearrange expressions. Clang is told so with a
+    pragma. With GCC's `-ffast-math` and the options it is made of, or MSVC's
+    `/fp:fast`, the file does not compile.
+  - Nothing overflows or underflows. That holds for coordinates that are 0 or
+    of a magnitude from 2^-142 to 2^201, which is for the caller to see to.
+
+Nothing calls these yet.
+
+Gitlab: #2920
+Co-Authored-By: Claude Fable 5.2
+---
+ lib/neatogen/CMakeLists.txt    |   1 +
+ lib/neatogen/Makefile.am       |   4 +-
+ lib/neatogen/predicates.c      | 369 +++++++++++++++++++++++++++++++++
+ lib/neatogen/predicates.h      |  30 +++
+ lib/neatogen/test_predicates.c | 202 ++++++++++++++++++
+ 5 files changed, 604 insertions(+), 2 deletions(-)
+ create mode 100644 lib/neatogen/predicates.c
+ create mode 100644 lib/neatogen/predicates.h
+ create mode 100644 lib/neatogen/test_predicates.c
+
+diff --git a/lib/neatogen/CMakeLists.txt b/lib/neatogen/CMakeLists.txt
+index ed8d5961a..55401dce5 100644
+--- a/lib/neatogen/CMakeLists.txt
++++ b/lib/neatogen/CMakeLists.txt
+@@ -30,6 +30,7 @@ add_library(neatogen STATIC
+   overlap.c
+   pca.c
+   poly.c
++  predicates.c
+   quad_prog_solve.c
+   site.c
+   smart_ini_x.c
+diff --git a/lib/neatogen/Makefile.am b/lib/neatogen/Makefile.am
+index a9177bdba..a9b625c8d 100644
+--- a/lib/neatogen/Makefile.am
++++ b/lib/neatogen/Makefile.am
+@@ -21,7 +21,7 @@ noinst_HEADERS = adjust.h edges.h geometry.h heap.h hedges.h info.h \
+ 	matrix_ops.h pca.h stress.h quad_prog_solver.h digcola.h \
+ 	overlap.h call_tri.h \
+ 	quad_prog_vpsc.h delaunay.h sparsegraph.h multispline.h fPQ.h \
+-	sgd.h randomkit.h
++	sgd.h randomkit.h predicates.h
+ 
+ IPSEPCOLA_SOURCES = constrained_majorization_ipsep.c quad_prog_vpsc.c
+ 
+@@ -37,6 +37,6 @@ libneatogen_C_la_SOURCES = adjust.c circuit.c edges.c geometry.c \
+ 	smart_ini_x.c constrained_majorization.c opt_arrangement.c \
+ 	overlap.c call_tri.c \
+ 	compute_hierarchy.c delaunay.c multispline.c $(WITH_IPSEPCOLA_SOURCES) \
+-	sgd.c randomkit.c
++	sgd.c randomkit.c predicates.c
+ 
+ EXTRA_DIST = $(IPSEPCOLA_SOURCES)
+diff --git a/lib/neatogen/predicates.c b/lib/neatogen/predicates.c
+new file mode 100644
+index 000000000..0932a8566
+--- /dev/null
++++ b/lib/neatogen/predicates.c
+@@ -0,0 +1,369 @@
++/// @file
++/// @brief exact geometric predicates on points with `double` coordinates
++///
++/// Each predicate first evaluates its determinant in `double` arithmetic,
++/// together with a bound on the rounding error. If the result is larger than
++/// the bound, its sign is certain. Otherwise the determinant is evaluated
++/// exactly, as an expansion: a sum of doubles in order of increasing magnitude
++/// whose bits do not overlap. The sign of an expansion is the sign of its last
++/// component.
++///
++/// The method, the error bounds and the expansion algorithms are from Jonathan
++/// Richard Shewchuk, “Adaptive Precision Floating-Point Arithmetic and Fast
++/// Robust Geometric Predicates”, Discrete & Computational Geometry 18(3), 1997,
++/// and from his `predicates.c`, which he placed in the public domain. Of the
++/// four stages of his adaptive predicates, this file has the first and the
++/// last.
++///
++/// The exact stage relies on IEEE 754 `double` arithmetic that rounds to
++/// nearest, does not keep excess precision and is not rearranged by the
++/// compiler, and it assumes no intermediate result overflows or underflows.
++/// None does if every coordinate is either 0 or has a magnitude from 2⁻¹⁴² to
++/// 2²⁰¹, the range Shewchuk gives.
++
++#ifndef NO_CONFIG // defined by test_predicates.c
++#include "config.h"
++#endif
++
++// On x86, a compiler can be set up to compute in the 80-bit registers of the
++// x87 unit, and for 32-bit code that is the default of GCC. Results are then
++// rounded twice, and the exact stage goes wrong. Have GCC and Clang use SSE2
++// for this file instead, which then needs a processor that has it.
++#if (defined(__FLT_EVAL_METHOD__) &&                                           \
++     (__FLT_EVAL_METHOD__ == 2 || __FLT_EVAL_METHOD__ < 0)) ||                 \
++    (defined(__i386__) && !defined(__SSE2_MATH__)) ||                          \
++    (defined(_M_IX86_FP) && _M_IX86_FP < 2)
++#if defined(__clang__) && (defined(__i386__) || defined(__x86_64__))
++#define USE_SSE2_ATTRIBUTE
++#elif defined(__GNUC__) && !defined(__clang__) &&                              \
++    (defined(__i386__) || defined(__x86_64__))
++#pragma GCC target("sse2,fpmath=sse")
++#else
++#error "predicates.c needs arithmetic that rounds each result to double"
++#endif
++#endif
++
++// Options like `-ffast-math` let a compiler rearrange floating-point
++// expressions as if they were exact. The exact stage is made of expressions
++// that compute the rounding error of another, which such a compiler reduces
++// to 0. Clang can be told not to do that to this file.
++#if defined(__clang__)
++#pragma float_control(precise, on)
++#elif defined(__FAST_MATH__) || defined(__ASSOCIATIVE_MATH__) ||               \
++    defined(_M_FP_FAST)
++#error "predicates.c cannot be compiled with -ffast-math or /fp:fast"
++#endif
++
++#include <assert.h>
++#include <common/geom.h>
++#include <float.h>
++#include <math.h>
++#include <neatogen/predicates.h>
++#include <stdbool.h>
++#include <stddef.h>
++
++#ifdef USE_SSE2_ATTRIBUTE
++#pragma clang attribute push(__attribute__((target("sse2"))),                  \
++                             apply_to = function)
++#endif
++
++/// half the distance between 1 and the next larger `double`
++#define ROUND_ERROR (DBL_EPSILON / 2)
++
++/// rounding error bound of the `double` evaluation in `gv_orient2d`, as a
++/// factor of the sum of the magnitudes of its two products
++static const double ORIENT_BOUND = (3 + 16 * ROUND_ERROR) * ROUND_ERROR;
++
++/// rounding error bound of the `double` evaluation in `gv_incircle`, as a
++/// factor of the permanent of its determinant
++static const double INCIRCLE_BOUND = (10 + 96 * ROUND_ERROR) * ROUND_ERROR;
++
++static int sgn(double v) { return (v > 0) - (v < 0); }
++
++/// is `v` neither 0 nor -0?
++static bool nonzero(double v) { return v > 0 || v < 0; }
++
++/// `a + b` exactly, as the rounded sum plus the rounding error `*lo`
++static double two_sum(double a, double b, double *lo) {
++  const double hi = a + b;
++  const double b_virtual = hi - a;
++  const double a_virtual = hi - b_virtual;
++  *lo = (a - a_virtual) + (b - b_virtual);
++  return hi;
++}
++
++// Is `fma` an instruction, or known to be exact? A C library may round it
++// twice, as newlib and msvcrt do, so elsewhere this file does without it.
++#if defined(__FP_FAST_FMA) || defined(__FMA__) || defined(_MSC_VER)
++/// `a × b` exactly, as the rounded product plus the rounding error `*lo`
++static double two_product(double a, double b, double *lo) {
++  const double hi = a * b;
++  *lo = fma(a, b, -hi);
++  return hi;
++}
++#else
++/// split a number into two of at most 26 bits
++///
++/// This is from T. J. Dekker, “A floating-point technique for extending the
++/// available precision”, Numerische Mathematik 18(3), 1971.
++///
++/// @param lo [out] The lower part
++/// @return The upper part
++static double split(double v, double *lo) {
++  // volatile, as this has to be rounded before it is used
++  const volatile double scaled = 0x8000001p0 * v; // 2²⁷ + 1
++  const double rest = scaled - v;
++  const double hi = scaled - rest;
++  *lo = v - hi;
++  return hi;
++}
++
++/// `a × b` exactly, as the rounded product plus the rounding error `*lo`
++static double two_product(double a, double b, double *lo) {
++  // volatile, so that this is not merged into the subtraction below
++  const volatile double product = a * b;
++  const double hi = product;
++  double a_lo;
++  double b_lo;
++  const double a_hi = split(a, &a_lo);
++  const double b_hi = split(b, &b_lo);
++  // each product of two parts is exact
++  const double rest = ((hi - a_hi * b_hi) - a_lo * b_hi) - a_hi * b_lo;
++  *lo = a_lo * b_lo - rest;
++  return hi;
++}
++#endif
++
++/// position in two expansions that are being merged
++typedef struct {
++  const double *e; ///< first expansion
++  size_t elen;     ///< number of components in `e`
++  const double *f; ///< second expansion
++  size_t flen;     ///< number of components in `f`
++  size_t i;        ///< next component of `e`
++  size_t j;        ///< next component of `f`
++} merge_t;
++
++/// take the unread component of smallest magnitude
++static double merge_next(merge_t *m) {
++  assert(m->i < m->elen || m->j < m->flen);
++  const bool from_e = m->j == m->flen ||
++                      (m->i < m->elen && fabs(m->e[m->i]) <= fabs(m->f[m->j]));
++  return from_e ? m->e[m->i++] : m->f[m->j++];
++}
++
++/// add two expansions
++///
++/// This is Shewchuk’s `fast_expansion_sum_zeroelim`.
++///
++/// @param elen Number of components in `e`, at least 1
++/// @param e First expansion
++/// @param flen Number of components in `f`, at least 1
++/// @param f Second expansion
++/// @param h [out] The sum, with room for `elen + flen` components. It must not
++///   overlap `e` or `f`.
++/// @return Number of components written to `h`, at least 1
++static size_t expansion_sum(size_t elen, const double *e, size_t flen,
++                            const double *f, double *h) {
++  assert(elen > 0 && flen > 0);
++  merge_t m = {.e = e, .elen = elen, .f = f, .flen = flen};
++  size_t hlen = 0;
++  double q = merge_next(&m);
++  for (size_t k = 1; k < elen + flen; k++) {
++    double lo;
++    q = two_sum(q, merge_next(&m), &lo);
++    if (nonzero(lo)) {
++      h[hlen++] = lo;
++    }
++  }
++  if (nonzero(q) || hlen == 0) {
++    h[hlen++] = q;
++  }
++  return hlen;
++}
++
++/// multiply an expansion by a `double`
++///
++/// This is Shewchuk’s `scale_expansion_zeroelim`.
++///
++/// @param elen Number of components in `e`, at least 1
++/// @param e Expansion to scale
++/// @param b Factor
++/// @param h [out] The product, with room for `2 × elen` components. It must
++///   not overlap `e`.
++/// @return Number of components written to `h`, at least 1
++static size_t expansion_scale(size_t elen, const double *e, double b,
++                              double *h) {
++  assert(elen > 0);
++  size_t hlen = 0;
++  double lo;
++  double q = two_product(e[0], b, &lo);
++  if (nonzero(lo)) {
++    h[hlen++] = lo;
++  }
++  for (size_t i = 1; i < elen; i++) {
++    double product_lo;
++    const double product_hi = two_product(e[i], b, &product_lo);
++    const double sum = two_sum(q, product_lo, &lo);
++    if (nonzero(lo)) {
++      h[hlen++] = lo;
++    }
++    q = two_sum(product_hi, sum, &lo);
++    if (nonzero(lo)) {
++      h[hlen++] = lo;
++    }
++  }
++  if (nonzero(q) || hlen == 0) {
++    h[hlen++] = q;
++  }
++  return hlen;
++}
++
++/// an expansion of at most 4 components
++typedef struct {
++  double v[4]; ///< components, in order of increasing magnitude
++  size_t n;    ///< number of components in use
++} expansion4_t;
++
++/// `a × b - c × d` exactly
++static expansion4_t cross(double a, double b, double c, double d) {
++  double p[2];
++  double q[2];
++  p[1] = two_product(a, b, &p[0]);
++  q[1] = two_product(-c, d, &q[0]);
++  expansion4_t r;
++  r.n = expansion_sum(2, p, 2, q, r.v);
++  return r;
++}
++
++static expansion4_t negated(expansion4_t e) {
++  for (size_t i = 0; i < e.n; i++) {
++    e.v[i] = -e.v[i];
++  }
++  return e;
++}
++
++/// `x + y + z` exactly
++///
++/// @param h [out] The sum, with room for 12 components
++/// @return Number of components written to `h`
++static size_t sum3(const expansion4_t *x, const expansion4_t *y,
++                   const expansion4_t *z, double *h) {
++  double xy[8];
++  const size_t n = expansion_sum(x->n, x->v, y->n, y->v, xy);
++  return expansion_sum(n, xy, z->n, z->v, h);
++}
++
++/// the determinant of `gv_orient2d`, evaluated exactly
++static int orient2d_exact(pointf a, pointf b, pointf c) {
++  const expansion4_t t1 = cross(a.x, b.y, a.x, c.y);
++  const expansion4_t t2 = cross(b.x, c.y, b.x, a.y);
++  const expansion4_t t3 = cross(c.x, a.y, c.x, b.y);
++  double det[12];
++  const size_t n = sum3(&t1, &t2, &t3, det);
++  return sgn(det[n - 1]);
++}
++
++int gv_orient2d(pointf a, pointf b, pointf c) {
++  const double left = (a.x - c.x) * (b.y - c.y);
++  const double right = (a.y - c.y) * (b.x - c.x);
++  const double det = left - right;
++  if (sgn(left) * sgn(right) <= 0) {
++    // The sign of each product is right, as rounding a difference does not
++    // change its sign. Taking one from the other does not cancel anything.
++    return sgn(det);
++  }
++  const double bound = ORIENT_BOUND * (fabs(left) + fabs(right));
++  if (det > bound || -det > bound) {
++    return sgn(det);
++  }
++  return orient2d_exact(a, b, c);
++}
++
++/// `sign × (p.x² + p.y²) × e` exactly
++///
++/// @param elen Number of components in `e`, at most 12
++/// @param e Expansion to multiply
++/// @param p Point whose squared distance from the origin is the factor
++/// @param sign 1 or -1
++/// @param h [out] The product, with room for 96 components
++/// @return Number of components written to `h`
++static size_t lifted(size_t elen, const double *e, pointf p, double sign,
++                     double *h) {
++  assert(elen <= 12);
++  double once[24];
++  double x[48];
++  double y[48];
++  size_t n = expansion_scale(elen, e, p.x, once);
++  const size_t xlen = expansion_scale(n, once, sign * p.x, x);
++  n = expansion_scale(elen, e, p.y, once);
++  const size_t ylen = expansion_scale(n, once, sign * p.y, y);
++  return expansion_sum(xlen, x, ylen, y, h);
++}
++
++/// the determinant of `gv_incircle`, evaluated exactly
++///
++/// This is Shewchuk’s `incircleexact`: the 4 × 4 determinant with rows
++/// (x, y, x² + y², 1), expanded along its third column.
++static int incircle_exact(pointf a, pointf b, pointf c, pointf d) {
++  const expansion4_t ab = cross(a.x, b.y, b.x, a.y);
++  const expansion4_t bc = cross(b.x, c.y, c.x, b.y);
++  const expansion4_t cd = cross(c.x, d.y, d.x, c.y);
++  const expansion4_t da = cross(d.x, a.y, a.x, d.y);
++  const expansion4_t ac = cross(a.x, c.y, c.x, a.y);
++  const expansion4_t bd = cross(b.x, d.y, d.x, b.y);
++  const expansion4_t ca = negated(ac);
++  const expansion4_t db = negated(bd);
++
++  double minor[12];
++  double adet[96], bdet[96], cdet[96], ddet[96];
++  size_t n = sum3(&bc, &cd, &db, minor);
++  const size_t alen = lifted(n, minor, a, 1, adet);
++  n = sum3(&cd, &da, &ac, minor);
++  const size_t blen = lifted(n, minor, b, -1, bdet);
++  n = sum3(&da, &ab, &bd, minor);
++  const size_t clen = lifted(n, minor, c, 1, cdet);
++  n = sum3(&ab, &bc, &ca, minor);
++  const size_t dlen = lifted(n, minor, d, -1, ddet);
++
++  double abdet[192], cddet[192], det[384];
++  const size_t ablen = expansion_sum(alen, adet, blen, bdet, abdet);
++  const size_t cdlen = expansion_sum(clen, cdet, dlen, ddet, cddet);
++  n = expansion_sum(ablen, abdet, cdlen, cddet, det);
++  return sgn(det[n - 1]);
++}
++
++/// one of the three terms of the `gv_incircle` determinant, in `double`
++/// arithmetic
++///
++/// @param p First point, relative to the point being tested
++/// @param q Second point, relative to the point being tested
++/// @param r Third point, relative to the point being tested
++/// @param permanent [in,out] Sum of the magnitudes of the terms
++/// @return (p.x² + p.y²) × (q.x × r.y - r.x × q.y)
++static double incircle_term(pointf p, pointf q, pointf r, double *permanent) {
++  const double qr = q.x * r.y;
++  const double rq = r.x * q.y;
++  const double lift = p.x * p.x + p.y * p.y;
++  *permanent += (fabs(qr) + fabs(rq)) * lift;
++  return lift * (qr - rq);
++}
++
++int gv_incircle(pointf a, pointf b, pointf c, pointf d) {
++  const pointf ad = {a.x - d.x, a.y - d.y};
++  const pointf bd = {b.x - d.x, b.y - d.y};
++  const pointf cd = {c.x - d.x, c.y - d.y};
++  double permanent = 0;
++  const double det = incircle_term(ad, bd, cd, &permanent) +
++                     incircle_term(bd, cd, ad, &permanent) +
++                     incircle_term(cd, ad, bd, &permanent);
++  const double bound = INCIRCLE_BOUND * permanent;
++  if (det > bound || -det > bound) {
++    return sgn(det);
++  }
++  return incircle_exact(a, b, c, d);
++}
++
++#ifdef USE_SSE2_ATTRIBUTE
++#pragma clang attribute pop
++#endif
+diff --git a/lib/neatogen/predicates.h b/lib/neatogen/predicates.h
+new file mode 100644
+index 000000000..f21097e85
+--- /dev/null
++++ b/lib/neatogen/predicates.h
+@@ -0,0 +1,30 @@
++/// @file
++/// @brief exact geometric predicates on points with `double` coordinates
++///
++/// Both functions return the sign of an exact determinant of their arguments.
++/// They never return a wrong sign because of rounding, as long as every
++/// coordinate is either 0 or has a magnitude from 2⁻¹⁴² to 2²⁰¹. Outside that
++/// range a step can overflow or underflow, and the result means nothing.
++
++#pragma once
++
++#include <common/geom.h>
++#include <util/api.h>
++
++/// orientation of three points
++///
++/// @return 1 if `a`, `b`, `c` are in counterclockwise order (taking the y axis
++///   to point up), -1 if they are in clockwise order, 0 if they are collinear
++PRIVATE int gv_orient2d(pointf a, pointf b, pointf c);
++
++/// position of a point relative to the circle through three others
++///
++/// @param a First point of a triangle in counterclockwise order
++/// @param b Second point of the triangle
++/// @param c Third point of the triangle
++/// @param d Point to test
++/// @return 1 if `d` is inside the circle through `a`, `b`, `c`, -1 if it is
++///   outside, 0 if the four points are cocircular. For a clockwise triangle
++///   the sign is reversed. If `a`, `b`, `c` are collinear, there is no circle,
++///   and the result means nothing.
++PRIVATE int gv_incircle(pointf a, pointf b, pointf c, pointf d);
+diff --git a/lib/neatogen/test_predicates.c b/lib/neatogen/test_predicates.c
+new file mode 100644
+index 000000000..dff6b2deb
+--- /dev/null
++++ b/lib/neatogen/test_predicates.c
+@@ -0,0 +1,202 @@
++/// @file
++/// @brief unit test for predicates.c
++
++#ifdef NDEBUG
++#error "this is not intended to be compiled with assertions off"
++#endif
++
++#define NO_CONFIG // suppress include of config.h in predicates.c
++
++#include <assert.h>
++#include <common/geom.h>
++#include <math.h>
++#include <neatogen/predicates.c>
++#include <neatogen/predicates.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++
++/// sign of an integer
++static int sign(int v) { return (v > 0) - (v < 0); }
++
++// the three orientations, far from any rounding
++static void test_orient_basic(void) {
++  const pointf a = {0, 0};
++  const pointf b = {1, 0};
++  assert(gv_orient2d(a, b, (pointf){0, 1}) > 0);
++  assert(gv_orient2d(a, b, (pointf){0, -1}) < 0);
++  assert(gv_orient2d(a, b, (pointf){2, 0}) == 0);
++}
++
++// Points one unit in the last place apart, next to a long diagonal. The plain
++// double formula gets many of these wrong. Here the determinant that
++// gv_orient2d(a, b, c) gives the sign of is exactly 12 × (a.y - a.x), so the
++// result is the sign of j - i.
++static void test_orient_near_collinear(void) {
++  const pointf b = {12, 12};
++  const pointf c = {24, 24};
++  const double ulp = ldexp(1, -53);
++  for (int i = 0; i < 64; i++) {
++    for (int j = 0; j < 64; j++) {
++      const pointf a = {0.5 + i * ulp, 0.5 + j * ulp};
++      assert(gv_orient2d(a, b, c) == sign(j - i));
++      assert(gv_orient2d(b, a, c) == sign(i - j));
++    }
++  }
++}
++
++// a point inside, outside and on a circle through integer points
++static void test_incircle_basic(void) {
++  const pointf a = {5, 0};
++  const pointf b = {0, 5};
++  const pointf c = {-5, 0};
++  assert(gv_orient2d(a, b, c) > 0);
++  assert(gv_incircle(a, b, c, (pointf){0, 0}) > 0);
++  assert(gv_incircle(a, b, c, (pointf){6, 0}) < 0);
++  assert(gv_incircle(a, b, c, (pointf){3, -4}) == 0);
++  assert(gv_incircle(a, b, c, (pointf){-4, -3}) == 0);
++}
++
++// The corners of an axis-aligned rectangle are exactly cocircular, whatever
++// their coordinates. Moving one corner by the smallest possible step along an
++// edge puts it inside or outside.
++static void test_incircle_rectangle(void) {
++  static const double X[][2] = {{0.1, 0.3}, {1e-3, 1e3}, {-7.7, 123.456}};
++  static const double Y[][2] = {{0.7, 1.9}, {2e5, 2e5 + 0.1}, {-1e-9, 3.3}};
++  for (size_t i = 0; i < sizeof(X) / sizeof(X[0]); i++) {
++    const double x0 = X[i][0], x1 = X[i][1], y0 = Y[i][0], y1 = Y[i][1];
++    const pointf a = {x0, y0};
++    const pointf b = {x1, y0};
++    const pointf c = {x1, y1};
++    assert(gv_orient2d(a, b, c) > 0);
++    assert(gv_incircle(a, b, c, (pointf){x0, y1}) == 0);
++    assert(gv_incircle(a, b, c, (pointf){nextafter(x0, x1), y1}) > 0);
++    assert(gv_incircle(a, b, c, (pointf){nextafter(x0, -INFINITY), y1}) < 0);
++    // reversing the orientation of the triangle reverses the answer
++    assert(gv_incircle(a, c, b, (pointf){nextafter(x0, x1), y1}) < 0);
++  }
++}
++
++/// a repeatable source of whole numbers from 0 to 7
++static int64_t random_offset(void) {
++  static uint64_t state = 88172645463325252u;
++  state ^= state << 13;
++  state ^= state >> 7;
++  state ^= state << 17;
++  return (int64_t)(state >> 61);
++}
++
++/// a point with whole-number coordinates
++typedef struct {
++  int64_t x;
++  int64_t y;
++} offset_t;
++
++static int sign64(int64_t v) { return (v > 0) - (v < 0); }
++
++/// the determinant of `gv_orient2d`, for points relative to `c`
++static int64_t orient_det(offset_t a, offset_t b) {
++  return a.x * b.y - a.y * b.x;
++}
++
++/// one of the three terms of the determinant of `gv_incircle`, for points
++/// relative to `d`
++static int64_t incircle_det(offset_t p, offset_t q, offset_t r) {
++  return (p.x * p.x + p.y * p.y) * orient_det(q, r);
++}
++
++/// `v` relative to `origin`
++static offset_t from(offset_t origin, offset_t v) {
++  return (offset_t){v.x - origin.x, v.y - origin.y};
++}
++
++// Points a few whole units apart and far from the origin, many of them on one
++// line or one circle. Whole-number arithmetic on the offsets gives the
++// determinants to compare with. Signs that rounding would hide are for
++// `test_orient_exact` and `test_incircle_exact`.
++static void test_against_integers(void) {
++  const pointf base = {0x1p40, 0x3p38};
++  for (int round = 0; round < 20000; round++) {
++    offset_t o[4];
++    pointf p[4];
++    for (int i = 0; i < 4; i++) {
++      o[i] = (offset_t){random_offset(), random_offset()};
++      p[i] = (pointf){base.x + (double)o[i].x, base.y + (double)o[i].y};
++    }
++    const int64_t orient = orient_det(from(o[2], o[0]), from(o[2], o[1]));
++    assert(gv_orient2d(p[0], p[1], p[2]) == sign64(orient));
++    assert(gv_orient2d(p[1], p[0], p[2]) == -sign64(orient));
++
++    const offset_t a = from(o[3], o[0]);
++    const offset_t b = from(o[3], o[1]);
++    const offset_t c = from(o[3], o[2]);
++    const int64_t in =
++        incircle_det(a, b, c) + incircle_det(b, c, a) + incircle_det(c, a, b);
++    assert(gv_incircle(p[0], p[1], p[2], p[3]) == sign64(in));
++    assert(gv_incircle(p[1], p[0], p[2], p[3]) == -sign64(in));
++  }
++}
++
++// Points on a line through the origin, and next to it. The determinant is the
++// difference of two products of about 100 bits and has some 30 bits itself, so
++// it is lost in `double` arithmetic. Only the exact stage gets these right.
++static void test_orient_exact(void) {
++  static const double M[] = {0x1p25 + 1, 0x1p24 + 3, -0x1p25 - 5, 7};
++  const pointf direction = {0x1p25 + 9, 0x1p25 - 7};
++  for (int i = 0; i < 4; i++) {
++    const double m = M[i], n = M[(i + 1) % 4], k = M[(i + 2) % 4];
++    const pointf a = {m * direction.x, m * direction.y};
++    const pointf b = {n * direction.x, n * direction.y};
++    const pointf c = {k * direction.x, k * direction.y};
++    assert(gv_orient2d(a, b, c) == 0);
++    // moving `a` by (1, 1) adds (n - k) × (direction.y - direction.x)
++    const int side = n > k ? -1 : 1;
++    assert(gv_orient2d((pointf){a.x + 1, a.y + 1}, b, c) == side);
++    assert(gv_orient2d((pointf){a.x - 1, a.y - 1}, b, c) == -side);
++  }
++}
++
++// Points on a circle around the origin with a radius of 25 × 2⁴⁷, and next to
++// it. Again the exact stage has to decide.
++static void test_incircle_exact(void) {
++  static const pointf ON[] = {{24, 7},   {15, 20},  {7, 24},   {-20, 15},
++                              {-24, -7}, {-7, -24}, {20, -15}, {24, -7}};
++  enum { N = sizeof(ON) / sizeof(ON[0]) };
++  const double scale = 0x1p47;
++  for (int i = 0; i < N; i++) {
++    pointf p[4];
++    for (int k = 0; k < 4; k++) {
++      p[k] = (pointf){scale * ON[(i + k) % N].x, scale * ON[(i + k) % N].y};
++    }
++    assert(gv_orient2d(p[0], p[1], p[2]) > 0);
++    assert(gv_incircle(p[0], p[1], p[2], p[3]) == 0);
++    const double out = p[3].x > 0 ? 1 : -1;
++    const pointf outside = {p[3].x + out, p[3].y};
++    const pointf inside = {p[3].x - out, p[3].y};
++    assert(gv_incircle(p[0], p[1], p[2], outside) < 0);
++    assert(gv_incircle(p[0], p[1], p[2], inside) > 0);
++  }
++}
++
++int main(void) {
++
++#define RUN(t)                                                                 \
++  do {                                                                         \
++    printf("running test_%s... ", #t);                                         \
++    fflush(stdout);                                                            \
++    test_##t();                                                                \
++    printf("OK\n");                                                            \
++  } while (0)
++
++  RUN(orient_basic);
++  RUN(orient_near_collinear);
++  RUN(incircle_basic);
++  RUN(incircle_rectangle);
++  RUN(against_integers);
++  RUN(orient_exact);
++  RUN(incircle_exact);
++
++#undef RUN
++
++  return EXIT_SUCCESS;
++}
+-- 
+2.54.0 (Apple Git-157)
+

@@ -8853,37 +8853,11 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/neato/cdt-surface.crossing.test.ts#sortedFaces#1",
+      "id": "port#src/layout/neato/constrained.ts#chooseCorner#1",
       "c": null,
       "port": {
-        "file": "src/layout/neato/cdt-surface.crossing.test.ts",
-        "symbol": "sortedFaces",
-        "behaviour": "throws-error"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
-      "id": "port#src/layout/neato/cdt-surface.face-order.test.ts#portFaces#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/cdt-surface.face-order.test.ts",
-        "symbol": "portFaces",
-        "behaviour": "throws-error"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
-      "id": "port#src/layout/neato/cdt-surface.ts#Cdt.removeIntersectedEdge#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/cdt-surface.ts",
-        "symbol": "Cdt.removeIntersectedEdge",
+        "file": "src/layout/neato/constrained.ts",
+        "symbol": "chooseCorner",
         "behaviour": "throws-internal"
       },
       "class": "port-only",
@@ -8892,11 +8866,11 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/neato/cdt-surface.ts#Cdt.removeIntersectedEdge#2",
+      "id": "port#src/layout/neato/constrained.ts#collectCrossed#1",
       "c": null,
       "port": {
-        "file": "src/layout/neato/cdt-surface.ts",
-        "symbol": "Cdt.removeIntersectedEdge",
+        "file": "src/layout/neato/constrained.ts",
+        "symbol": "collectCrossed",
         "behaviour": "throws-internal"
       },
       "class": "port-only",
@@ -8905,11 +8879,11 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/neato/cdt-surface.ts#Cdt.removeIntersectedEdge#3",
+      "id": "port#src/layout/neato/constrained.ts#leave#1",
       "c": null,
       "port": {
-        "file": "src/layout/neato/cdt-surface.ts",
-        "symbol": "Cdt.removeIntersectedEdge",
+        "file": "src/layout/neato/constrained.ts",
+        "symbol": "leave",
         "behaviour": "throws-internal"
       },
       "class": "port-only",
@@ -8918,37 +8892,11 @@
       "note": ""
     },
     {
-      "id": "port#src/layout/neato/cdt-surface.ts#Cdt.removeIntersectedVertex#1",
+      "id": "port#src/layout/neato/constrained.ts#makeEdge#1",
       "c": null,
       "port": {
-        "file": "src/layout/neato/cdt-surface.ts",
-        "symbol": "Cdt.removeIntersectedVertex",
-        "behaviour": "throws-internal"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
-      "id": "port#src/layout/neato/cdt-surface.ts#Cdt.removeIntersectedVertex#2",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/cdt-surface.ts",
-        "symbol": "Cdt.removeIntersectedVertex",
-        "behaviour": "throws-internal"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
-      "id": "port#src/layout/neato/cdt-surface.ts#Cdt.ringFrom#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/cdt-surface.ts",
-        "symbol": "Cdt.ringFrom",
+        "file": "src/layout/neato/constrained.ts",
+        "symbol": "makeEdge",
         "behaviour": "throws-internal"
       },
       "class": "port-only",
@@ -8976,6 +8924,19 @@
         "file": "src/layout/neato/constraint-adjust.ts",
         "symbol": "listOf",
         "behaviour": "throws-error"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
+      "id": "port#src/layout/neato/delaunator.ts#Sweep.searchStart#1",
+      "c": null,
+      "port": {
+        "file": "src/layout/neato/delaunator.ts",
+        "symbol": "Sweep.searchStart",
+        "behaviour": "throws-internal"
       },
       "class": "port-only",
       "status": "none",
@@ -9027,19 +8988,6 @@
       "port": {
         "file": "src/layout/neato/multispline-router.ts",
         "symbol": "findMap",
-        "behaviour": "throws-internal"
-      },
-      "class": "port-only",
-      "status": "none",
-      "links": {},
-      "note": ""
-    },
-    {
-      "id": "port#src/layout/neato/multispline-router.ts#mkRouter#1",
-      "c": null,
-      "port": {
-        "file": "src/layout/neato/multispline-router.ts",
-        "symbol": "mkRouter",
         "behaviour": "throws-internal"
       },
       "class": "port-only",
@@ -9145,6 +9093,19 @@
         "file": "src/layout/neato/stress-models.test.ts",
         "symbol": "caseNamed",
         "behaviour": "throws-error"
+      },
+      "class": "port-only",
+      "status": "none",
+      "links": {},
+      "note": ""
+    },
+    {
+      "id": "port#src/layout/neato/triangulation.ts#findTriangle#1",
+      "c": null,
+      "port": {
+        "file": "src/layout/neato/triangulation.ts",
+        "symbol": "findTriangle",
+        "behaviour": "throws-internal"
       },
       "class": "port-only",
       "status": "none",

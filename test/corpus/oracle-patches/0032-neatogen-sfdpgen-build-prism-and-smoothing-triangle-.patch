@@ -1,0 +1,138 @@
+From 84398e87b1d8a3716e86dbc9479e265ca20892b0 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 24 Dec 2026 08:20:35 -0600
+Subject: [PATCH 32/36] neatogen, sfdpgen: build prism and `smoothing=triangle`
+ without GTS
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+These use only `delaunay_tri`, which no longer needs GTS. Until now a Graphviz
+built without GTS, as on Rocky Linux, ignored `overlap=prism`, and its sfdp
+failed even on `graph { a }` with “remove_overlap: Graphviz not built with
+triangulation library”.
+
+If such a build has sfdp, `overlap=false` now uses prism, as in other builds,
+instead of Voronoi.
+
+Sfdp's `smoothing=rng`, gvmap, and neato's routing of edges that share their end
+points still need GTS.
+
+Gitlab: #2920
+Co-Authored-By: Claude Opus 5.6
+---
+ lib/neatogen/adjust.c  | 10 +++++-----
+ lib/neatogen/overlap.c |  4 ++--
+ lib/sfdpgen/sfdpinit.c |  8 +-------
+ 3 files changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/lib/neatogen/adjust.c b/lib/neatogen/adjust.c
+index 3b8b8687e..38f773bb3 100644
+--- a/lib/neatogen/adjust.c
++++ b/lib/neatogen/adjust.c
+@@ -26,7 +26,7 @@
+ #include <neatogen/edges.h>
+ #include <neatogen/site.h>
+ #include <neatogen/digcola.h>
+-#if defined(HAVE_GTS) && defined(SFDP)
++#ifdef SFDP
+ #include <neatogen/overlap.h>
+ #endif
+ #include <stdbool.h>
+@@ -583,7 +583,7 @@ SparseMatrix makeMatrix(Agraph_t *g) {
+     return A;
+ }
+ 
+-#if defined(HAVE_GTS) && defined(SFDP)
++#ifdef SFDP
+ static void fdpAdjust(graph_t *g, adjust_data *am) {
+     SparseMatrix A0 = makeMatrix(g);
+     SparseMatrix A = A0;
+@@ -775,7 +775,7 @@ typedef struct {
+  */
+ static const lookup_t adjustMode[] = {
+     {AM_NONE, "", "none"},
+-#if defined(HAVE_GTS) && defined(SFDP)
++#ifdef SFDP
+     {AM_PRISM, "prism", "prism"},
+ #endif
+     {AM_VOR, "voronoi", "Voronoi"},
+@@ -793,7 +793,7 @@ static const lookup_t adjustMode[] = {
+     {AM_PORTHO_YX, "portho_yx", "pseudo-orthogonal constraints"},
+     {AM_PORTHOXY, "porthoxy", "xy pseudo-orthogonal constraints"},
+     {AM_PORTHOYX, "porthoyx", "yx pseudo-orthogonal constraints"},
+-#if !(defined(HAVE_GTS) && defined(SFDP))
++#ifndef SFDP
+     {AM_PRISM, "prism", 0},
+ #endif
+     {0}
+@@ -934,7 +934,7 @@ removeOverlapWith (graph_t * G, adjust_data* am)
+ 	case AM_COMPRESS:
+ 	    ret = scAdjust(G, -1);
+ 	    break;
+-#if defined(HAVE_GTS) && defined(SFDP)
++#ifdef SFDP
+ 	case AM_PRISM:
+ 	    fdpAdjust(G, am);
+ 	    ret = 0;
+diff --git a/lib/neatogen/overlap.c b/lib/neatogen/overlap.c
+index b9e422db8..dae0f15df 100644
+--- a/lib/neatogen/overlap.c
++++ b/lib/neatogen/overlap.c
+@@ -14,7 +14,7 @@
+ #include <util/alloc.h>
+ #include <util/prisize_t.h>
+ 
+-#if defined(HAVE_GTS) && defined(SFDP)
++#ifdef SFDP
+ 
+ #include <sparse/SparseMatrix.h>
+ #include <neatogen/call_tri.h>
+@@ -614,7 +614,7 @@ void remove_overlap(int dim, SparseMatrix A, double *x, double *label_sizes, int
+     (void)do_shrinking;
+ 
+     if (!atomic_flag_test_and_set(&once)) {
+-	agerrorf("remove_overlap: Graphviz not built with triangulation library\n");
++	agerrorf("remove_overlap: Graphviz not built with sfdp\n");
+     }
+ }
+ #endif
+diff --git a/lib/sfdpgen/sfdpinit.c b/lib/sfdpgen/sfdpinit.c
+index 0551dc160..ad87cee00 100644
+--- a/lib/sfdpgen/sfdpinit.c
++++ b/lib/sfdpgen/sfdpinit.c
+@@ -129,7 +129,7 @@ late_smooth (graph_t* g, Agsym_t* sym, int dflt)
+ #if defined(HAVE_GTS)
+ 	if ((v = atoi (s)) <= SMOOTHING_RNG)
+ #else
+-	if ((v = atoi (s)) <= SMOOTHING_SPRING)
++	if ((v = atoi (s)) <= SMOOTHING_TRIANGLE)
+ #endif
+ 	    rv = v;
+ 	else
+@@ -150,10 +150,8 @@ late_smooth (graph_t* g, Agsym_t* sym, int dflt)
+ #endif
+ 	else if (!strcasecmp(s, "spring"))
+ 	    rv = SMOOTHING_SPRING;
+-#if defined(HAVE_GTS)
+ 	else if (!strcasecmp(s, "triangle"))
+ 	    rv = SMOOTHING_TRIANGLE;
+-#endif
+ 	else
+ 	    rv = dflt;
+     }
+@@ -237,11 +235,7 @@ void sfdp_layout(graph_t * g)
+ 	spring_electrical_control ctrl = spring_electrical_control_new();
+ 
+ 	tuneControl(g, &ctrl);
+-#if defined(HAVE_GTS)
+ 	graphAdjustMode(g, &am, "prism0");
+-#else
+-	graphAdjustMode(g, &am, 0);
+-#endif
+ 
+ 	pad.x = PS2INCH(DFLT_MARGIN);
+ 	pad.y = PS2INCH(DFLT_MARGIN);
+-- 
+2.54.0 (Apple Git-157)
+

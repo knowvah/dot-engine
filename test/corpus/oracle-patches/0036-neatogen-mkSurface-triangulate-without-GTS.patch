@@ -1,0 +1,698 @@
+From bef5414bf077372d7f1250cdc0eb2ac00bb121a5 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 24 Dec 2026 08:31:24 -0600
+Subject: [PATCH 36/36] neatogen mkSurface: triangulate without GTS
+
+Neato uses this to route edges that share both end points, and edges with a port
+on the boundary of a node. A Graphviz built without GTS, as on Rocky Linux, drew
+such edges on top of each other.
+
+Gitlab: #2920
+Co-Authored-By: Claude Opus 5.6
+---
+ lib/neatogen/delaunay.c         | 367 ++++++--------------------------
+ lib/neatogen/neatosplines.c     |   6 -
+ lib/neatogen/sparsegraph.h      |   2 +
+ lib/neatogen/test_constrained.c | 155 +++++++++++++-
+ 4 files changed, 218 insertions(+), 312 deletions(-)
+
+diff --git a/lib/neatogen/delaunay.c b/lib/neatogen/delaunay.c
+index c92adc086..3e85a9cda 100644
+--- a/lib/neatogen/delaunay.c
++++ b/lib/neatogen/delaunay.c
+@@ -8,327 +8,98 @@
+  * Contributors: Details at https://graphviz.org
+  *************************************************************************/
+ 
++#ifndef NO_CONFIG // defined by test_constrained.c
+ #include "config.h"
++#endif
+ 
+ #include <stdbool.h>
+ #include <stddef.h>
+-#include <stdio.h>
++#include <stdint.h>
+ #include <stdlib.h>
+-#include <string.h>
+-#include <math.h>
+-#include <cgraph/cgraph.h>     /* for agerr() and friends */
+ #include <common/geom.h>
++#include <neatogen/constrained.h>
+ #include <neatogen/delaunay.h>
+ #include <neatogen/triangulation.h>
+ #include <util/alloc.h>
+ 
+-#ifdef HAVE_GTS
+-#include <gts.h>
+-
+-static int triangle_is_hole(void *triangle, void *ignored) {
+-    GtsTriangle *t = triangle;
+-    (void)ignored;
+-
+-    GtsEdge *e1, *e2, *e3;
+-    GtsVertex *v1, *v2, *v3;
+-
+-    gts_triangle_vertices_edges(t, NULL, &v1, &v2, &v3, &e1, &e2, &e3);
+-
+-    if ((GTS_IS_CONSTRAINT(e1) && GTS_SEGMENT(e1)->v1 != v1) ||
+-	(GTS_IS_CONSTRAINT(e2) && GTS_SEGMENT(e2)->v1 != v2) ||
+-	(GTS_IS_CONSTRAINT(e3) && GTS_SEGMENT(e3)->v1 != v3))
+-	return TRUE;
+-
+-    return FALSE;
+-}
+-
+-static unsigned delaunay_remove_holes(GtsSurface *surface) {
+-    return gts_surface_foreach_face_remove(surface, triangle_is_hole, NULL);
+-}
+-
+-/* Derived classes for vertices and faces so we can assign integer ids
+- * to make it easier to identify them. In particular, this allows the
+- * segments and faces to refer to vertices using the order in which
+- * they were passed in. 
+- */
+-typedef struct {
+-    GtsVertex v;
+-    int idx;
+-} GVertex;
+-
+-/// convert a `GtsVertex` pointer to a pointer to its derived class
+-static GVertex *downcast(GtsVertex *base) {
+-  return (GVertex *)((char *)base - offsetof(GVertex, v));
+-}
+-
+-/// convert a `GVertex` pointer to a pointer to its base class
+-static GtsVertex *upcast(GVertex *derived) {
+-  return &derived->v;
+-}
+-
+-typedef struct {
+-    GtsVertexClass parent_class;
+-} GVertexClass;
+-
+-static GtsVertexClass *g_vertex_class(void) {
+-    static GVertexClass *klass = NULL;
+-
+-    if (klass == NULL) {
+-	GtsObjectClassInfo vertex_info = {
+-	    .name = "GVertex",
+-	    .object_size = sizeof(GVertex),
+-	    .class_size = sizeof(GVertexClass),
+-	};
+-	klass = gts_object_class_new(GTS_OBJECT_CLASS(gts_vertex_class()),
+-				     &vertex_info);
+-    }
+-
+-    return &klass->parent_class;
+-}
+-
+-typedef struct {
+-    GtsFace v;
+-    int idx;
+-} GFace;
+-
+-typedef struct {
+-    GtsFaceClass parent_class;
+-} GFaceClass;
+-
+-static GtsFaceClass *g_face_class(void) {
+-    static GFaceClass *klass = NULL;
+-
+-    if (klass == NULL) {
+-	GtsObjectClassInfo face_info = {
+-	    .name = "GFace",
+-	    .object_size = sizeof(GFace),
+-	    .class_size = sizeof(GFaceClass),
+-	};
+-	klass = gts_object_class_new(GTS_OBJECT_CLASS(gts_face_class()),
+-				     &face_info);
+-    }
+-
+-    return &klass->parent_class;
+-}
+-
+-/// destroy each edge using v, then destroy v
+-static void
+-destroy (GtsVertex* v)
+-{
+-    GSList * i;
+-
+-    i = v->segments;
+-    while (i) {
+-	GSList * next = i->next;
+-	gts_object_destroy (i->data);
+-	i = next;
+-    }
+-    g_assert (v->segments == NULL);
+-    gts_object_destroy(GTS_OBJECT(v));
+-}
+-
+-/* Main entry point to using GTS for triangulation.
+- * Input is npt points with x and y coordinates stored in x[] and y[].
+- * Optionally, the input can include nsegs line segments, whose endpoint
+- * indices are supplied in segs[2*i] and segs[2*i+1] yielding a constrained
+- * triangulation.
+- *
+- * The return value is the corresponding gts surface, which can be queries for
+- * the triangles and line segments composing the triangulation.
+- */
+-static GtsSurface*
+-tri(double *x, double *y, int npt, int *segs, int nsegs)
+-{
+-    int i;
+-    GtsSurface *surface;
+-    GVertex **vertices = gv_calloc(npt, sizeof(GVertex *));
+-    GtsEdge **edges = gv_calloc(nsegs, sizeof(GtsEdge *));
+-    GSList *list = NULL;
+-    GtsVertex *v1, *v2, *v3;
+-    GtsTriangle *t;
+-    GtsVertexClass *vcl = g_vertex_class();
+-    GtsEdgeClass *ecl = GTS_EDGE_CLASS (gts_constraint_class ());
+-
+-    for (i = 0; i < npt; i++) {
+-	GVertex *p = downcast(gts_vertex_new(vcl, x[i], y[i], 0));
+-	p->idx = i;
+-	vertices[i] = p;
+-    }
+-
+-    /* N.B. Edges need to be created here, presumably before the
+-     * the vertices are added to the face. In particular, they cannot
+-     * be added created and added vi gts_delaunay_add_constraint() below.
+-     */
+-    for (i = 0; i < nsegs; i++) {
+-	edges[i] = gts_edge_new(ecl,
+-		 upcast(vertices[segs[2 * i]]),
+-		 upcast(vertices[segs[2 * i + 1]]));
+-    }
+-
+-    for (i = 0; i < npt; i++)
+-	list = g_slist_prepend(list, vertices[i]);
+-    t = gts_triangle_enclosing(gts_triangle_class(), list, 100.);
+-    g_slist_free(list);
+-
+-    gts_triangle_vertices(t, &v1, &v2, &v3);
+-
+-    surface = gts_surface_new(gts_surface_class(), g_face_class(),
+-                              gts_edge_class(), gts_vertex_class());
+-    gts_surface_add_face(surface, gts_face_new(gts_face_class(),
+-					       t->e1, t->e2, t->e3));
+-
+-    for (i = 0; i < npt; i++) {
+-	GtsVertex *v4 = upcast(vertices[i]);
+-	GtsVertex *v = gts_delaunay_add_vertex(surface, v4, NULL);
+-
+-	/* if v != NULL, it is a previously added pt with the same
+-	 * coordinates as v4, in which case we replace v4 with v
+-	 */
+-	if (v && v4 != v) {
+-	    gts_vertex_replace(v4, v);
+-	}
++/// make a surface of the triangles that have a number
++///
++/// @param t A triangulation
++/// @param numbers For each triangle, its number in the surface, or -1 to leave
++///   it out
++/// @param nfaces Number of triangles in the surface
++static surface_t *surface_new(const triangulation_t *t, const int *numbers,
++                              int nfaces) {
++  surface_t *const sf = gv_alloc(sizeof(surface_t));
++  sf->nfaces = nfaces;
++  sf->faces = gv_calloc(3 * (size_t)nfaces, sizeof(int));
++  sf->neigh = gv_calloc(3 * (size_t)nfaces, sizeof(int));
++  for (size_t e = 0; e < t->n_halfedges; e += 3) {
++    const int number = numbers[e / 3];
++    if (number < 0) {
++      continue;
+     }
+-
+-    for (i = 0; i < nsegs; i++) {
+-	gts_delaunay_add_constraint(surface,GTS_CONSTRAINT(edges[i]));
++    int *const face = &sf->faces[3 * number];
++    int *const neigh = &sf->neigh[3 * number];
++    int n_neigh = 0;
++    for (size_t k = 0; k < 3; k++) {
++      face[k] = (int)t->triangles[e + k];
++      neigh[k] = -1;
++      const size_t twin = t->halfedges[e + k];
++      if (twin != SIZE_MAX && numbers[twin / 3] >= 0) {
++        neigh[n_neigh++] = numbers[twin / 3];
++      }
+     }
+-
+-    /* destroy enclosing triangle */
+-    gts_allow_floating_vertices = TRUE;
+-    gts_allow_floating_edges = TRUE;
+-    destroy(v1);
+-    destroy(v2);
+-    destroy(v3);
+-    gts_allow_floating_edges = FALSE;
+-    gts_allow_floating_vertices = FALSE;
+-
+-    if (nsegs)
+-	delaunay_remove_holes(surface);
+-
+-    free (edges);
+-    free(vertices);
+-    return surface;
+-}
+-
+-static int cntFace(void *face, void *data) {
+-    GFace *fp = face;
+-    int *ip = data;
+-
+-    fp->idx = *ip;
+-    *ip += 1;
+-
+-    return 0;
+-}
+-
+-typedef struct {
+-    GtsSurface* s;
+-    int* faces;
+-    int* neigh;
+-} fstate;
+-
+-typedef struct {
+-    int nneigh;
+-    int* neigh;
+-} ninfo;
+-
+-static int addNeighbor(void *face, void *ni) {
+-    GFace *f = face;
+-    ninfo *es = ni;
+-
+-    es->neigh[es->nneigh] = f->idx;
+-    es->nneigh++;
+-
+-    return 0;
+-}
+-
+-static int addFace(void *face, void *state) {
+-    GFace *f = face;
+-    fstate *es = state;
+-
+-    int i, myid = f->idx;
+-    int* ip = es->faces + 3*myid;
+-    int* neigh = es->neigh + 3*myid;
+-    ninfo ni;
+-    GtsVertex *v1, *v2, *v3;
+-
+-    gts_triangle_vertices (&f->v.triangle, &v1, &v2, &v3);
+-    *ip++ = downcast(v1)->idx;
+-    *ip++ = downcast(v2)->idx;
+-    *ip++ = downcast(v3)->idx;
+-
+-    ni.nneigh = 0;
+-    ni.neigh = neigh;
+-    gts_face_foreach_neighbor((GtsFace*)f, 0, addNeighbor, &ni);
+-    for (i = ni.nneigh; i < 3; i++)
+-	neigh[i] = -1;
+-
+-    return 0;
++  }
++  return sf;
+ }
+ 
+ /* Given n points whose coordinates are in x[] and y[], and nsegs line
+  * segments whose end point indices are given in segs, return a surface
+  * corresponding the constrained Delaunay triangulation.
+- * The surface records the line segments, the triangles, and the neighboring
+- * triangles.
++ * The surface records the triangles, and the neighboring triangles. The
++ * neighbors of a triangle come first in its part of `neigh`, then -1 for each
++ * side without one.
++ *
++ * Triangles on the right of a segment, taking the y axis to point up, are left
++ * out. With the sides of obstacles in clockwise order, those are the triangles
++ * inside an obstacle that share a side with it. Any others inside it are kept,
++ * but no path from outside leads to them.
++ *
++ * Of points with the same coordinates, only the first is in any triangle.
+  */
+-surface_t* 
+-mkSurface (double *x, double *y, int n, int* segs, int nsegs)
+-{
+-    GtsSurface* s = tri(x, y, n, segs, nsegs);
+-    fstate statf;
+-    int nfaces = 0;
+-
+-    if (!s) return NULL;
+-
+-    surface_t *sf = gv_alloc(sizeof(surface_t));
+-
+-    gts_surface_foreach_face(s, cntFace, &nfaces);
+-
+-    int *faces = gv_calloc(3 * nfaces, sizeof(int));
+-    int *neigh = gv_calloc(3 * nfaces, sizeof(int));
+-
+-    statf.faces = faces;
+-    statf.neigh = neigh;
+-    gts_surface_foreach_face(s, addFace, &statf);
+-
+-    sf->nfaces = nfaces;
+-    sf->faces = faces;
+-    sf->neigh = neigh;
+-
+-    gts_object_destroy (GTS_OBJECT (s));
+-
+-    return sf;
+-}
++surface_t *mkSurface(double *x, double *y, int n, int *segs, int nsegs) {
++  pointf *points = gv_calloc((size_t)n, sizeof(pointf));
++  for (int i = 0; i < n; i++) {
++    points[i] = (pointf){x[i], y[i]};
++  }
++  bool *on_segment;
++  triangulation_t t = triangulate_constrained(points, (size_t)n, segs,
++                                              (size_t)nsegs, &on_segment);
++  free(points);
+ 
+-void 
+-freeSurface (surface_t* s)
+-{
+-    free (s->faces);
+-    free (s->neigh);
+-    free(s);
+-}
+-#else
+-static char* err = "Graphviz built without any triangulation library\n";
+-surface_t*
+-mkSurface (double *x, double *y, int n, int* segs, int nsegs)
+-{
+-    (void)x;
+-    (void)y;
+-    (void)n;
+-    (void)segs;
+-    (void)nsegs;
++  // number the triangles to keep
++  int *const numbers = gv_calloc(t.n_halfedges / 3, sizeof(int));
++  int nfaces = 0;
++  for (size_t e = 0; e < t.n_halfedges; e += 3) {
++    // triangles are clockwise, so they are on the right of their half-edges
++    const bool leave_out =
++        on_segment[e] || on_segment[e + 1] || on_segment[e + 2];
++    numbers[e / 3] = leave_out ? -1 : nfaces++;
++  }
++  free(on_segment);
+ 
+-    agerrorf("mkSurface: %s\n", err);
+-    return 0;
++  surface_t *const sf = surface_new(&t, numbers, nfaces);
++  free(numbers);
++  triangulation_free(&t);
++  return sf;
+ }
+-void 
+-freeSurface (surface_t* s)
+-{
+-    (void)s;
+ 
+-    agerrorf("freeSurface: %s\n", err);
++void freeSurface(surface_t *s) {
++  free(s->faces);
++  free(s->neigh);
++  free(s);
+ }
+-#endif
+ 
+ /* Given n points whose coordinates are in the x[] and y[]
+  * arrays, compute a Delaunay triangulation of the points.
+diff --git a/lib/neatogen/neatosplines.c b/lib/neatogen/neatosplines.c
+index 2b3c20b1f..6bdcef5e1 100644
+--- a/lib/neatogen/neatosplines.c
++++ b/lib/neatogen/neatosplines.c
+@@ -595,9 +595,7 @@ static int spline_edges_(graph_t *g, expand_t *pmargin, int edgetype) {
+     int useEdges = Nop > 1;
+     int legal = 0;
+ 
+-#ifdef HAVE_GTS
+     router_t* rtr = 0;
+-#endif
+     
+     /* build configuration */
+     if (edgetype >= EDGETYPE_PLINE) {
+@@ -673,7 +671,6 @@ static int spline_edges_(graph_t *g, expand_t *pmargin, int edgetype) {
+ 	    else if (n == head) {    /* self arc */
+ 		makeSelfArcs(e, GD_nodesep(g->root));
+ 	    } else if (vconfig) { /* EDGETYPE_SPLINE or EDGETYPE_PLINE */
+-#ifdef HAVE_GTS
+ 		if (ED_count(e) > 1 || BOUNDARY_PORT(e)) {
+ 		    int fail = 0;
+ 		    if (ED_path(e).pn == 2 && !BOUNDARY_PORT(e))
+@@ -689,7 +686,6 @@ static int spline_edges_(graph_t *g, expand_t *pmargin, int edgetype) {
+ 		 * makeMultiSpline. It can also catch the makeStraightEdge
+ 		 * case. We could then eliminate all of the vconfig stuff.
+ 		 */
+-#endif
+ 		cnt = ED_count(e);
+ 		if (Concentrate) cnt = 1; /* only do representative */
+ 		e0 = e;
+@@ -706,10 +702,8 @@ static int spline_edges_(graph_t *g, expand_t *pmargin, int edgetype) {
+ 	}
+     }
+ 
+-#ifdef HAVE_GTS
+     if (rtr)
+ 	freeRouter (rtr);
+-#endif
+ 
+     if (vconfig)
+ 	Pobsclose (vconfig);
+diff --git a/lib/neatogen/sparsegraph.h b/lib/neatogen/sparsegraph.h
+index 79b95efa2..160011125 100644
+--- a/lib/neatogen/sparsegraph.h
++++ b/lib/neatogen/sparsegraph.h
+@@ -18,7 +18,9 @@
+ extern "C" {
+ #endif
+ 
++#ifndef NO_CONFIG // defined by test_constrained.c
+ #include "config.h"
++#endif
+ 
+     typedef struct {
+ 	int nedges;		/* no. of neighbors, including self */
+diff --git a/lib/neatogen/test_constrained.c b/lib/neatogen/test_constrained.c
+index 2a3586bc0..2be7d3fdd 100644
+--- a/lib/neatogen/test_constrained.c
++++ b/lib/neatogen/test_constrained.c
+@@ -13,6 +13,7 @@
+ #include <neatogen/triangulation.c>
+ 
+ #include <neatogen/constrained.c>
++#include <neatogen/delaunay.c>
+ #include <util/list.c>
+ 
+ #include <stdio.h>
+@@ -53,11 +54,10 @@ static bool is_segment(const triangulation_t *t, const bool *on_segment,
+   return false;
+ }
+ 
+-/// check that links agree, triangles are clockwise, their number is as it was,
+-/// and each edge that is not on a segment is locally Delaunay. The last implies
+-/// that the triangulation is constrained Delaunay.
+-static void validate(const triangulation_t *t, const bool *on_segment,
+-                     const pointf *points, size_t n) {
++/// check that links agree, triangles are clockwise, and they cover the area the
++/// plain triangulation covers, with the same number of triangles
++static void check_structure(const triangulation_t *t, const pointf *points,
++                            size_t n) {
+   triangulation_t plain = triangulate(points, n);
+   assert(t->n_halfedges == plain.n_halfedges);
+   double area = 0;
+@@ -84,7 +84,17 @@ static void validate(const triangulation_t *t, const bool *on_segment,
+     assert(t->halfedges[twin] == e);
+     assert(t->triangles[twin] == t->triangles[tri_next(e)]);
+     assert(t->triangles[e] == t->triangles[tri_next(twin)]);
+-    if (!on_segment[e] && !on_segment[twin]) {
++  }
++}
++
++/// check the structure, and that each edge that is not on a segment is locally
++/// Delaunay, which implies that the triangulation is constrained Delaunay
++static void validate(const triangulation_t *t, const bool *on_segment,
++                     const pointf *points, size_t n) {
++  check_structure(t, points, n);
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    const size_t twin = t->halfedges[e];
++    if (twin != SIZE_MAX && !on_segment[e] && !on_segment[twin]) {
+       assert(gv_incircle(points[t->triangles[e]],
+                          points[t->triangles[tri_next(e)]],
+                          points[t->triangles[tri_prev(e)]],
+@@ -93,6 +103,36 @@ static void validate(const triangulation_t *t, const bool *on_segment,
+   }
+ }
+ 
++/// does the half-edge from `from` to `to` run along the segment from `a` to
++/// `b`, in the same direction?
++static bool runs_along(pointf a, pointf b, pointf from, pointf to) {
++  if (gv_orient2d(a, b, from) != 0 || gv_orient2d(a, b, to) != 0) {
++    return false;
++  }
++  // distances along the segment, times its length
++  const double dx = b.x - a.x;
++  const double dy = b.y - a.y;
++  const double start = (from.x - a.x) * dx + (from.y - a.y) * dy;
++  const double end = (to.x - a.x) * dx + (to.y - a.y) * dy;
++  return 0 <= start && start < end && end <= dx * dx + dy * dy;
++}
++
++/// check that the marks are on the half-edges that run along a segment, and on
++/// no others. The coordinates must be small whole numbers.
++static void check_marks(const triangulation_t *t, const bool *on_segment,
++                        const pointf *points, const int *segments, size_t n) {
++  for (size_t e = 0; e < t->n_halfedges; e++) {
++    const pointf from = points[t->triangles[e]];
++    const pointf to = points[t->triangles[tri_next(e)]];
++    bool expected = false;
++    for (size_t i = 0; i < n && !expected; i++) {
++      expected = runs_along(points[segments[2 * i]],
++                            points[segments[2 * i + 1]], from, to);
++    }
++    assert(on_segment[e] == expected);
++  }
++}
++
+ /// a segment across several triangles, given in both directions
+ static void test_across(void) {
+   const pointf points[] = {{0, 0}, {10, 0}, {2, 1}, {4, -1}, {6, 1}, {8, -1}};
+@@ -132,9 +172,9 @@ static void test_through_points(void) {
+ /// a segment that ends at a repeated point ends at the first of them
+ static void test_repeated_point(void) {
+   const pointf points[] = {{0, 0}, {4, 1}, {8, 0}, {4, -1}, {8, 0}, {NAN, 0}};
+-  const int segments[] = {0, 4, 4, 2, 5, 1, 1, 1};
++  const int segments[] = {0, 4, 4, 2, 5, 1, 1, 5, 1, 1};
+   bool *on;
+-  triangulation_t t = triangulate_constrained(points, 6, segments, 4, &on);
++  triangulation_t t = triangulate_constrained(points, 6, segments, 5, &on);
+   validate(&t, on, points, 4);
+   assert(is_segment(&t, on, 0, 2));
+   size_t marked = 0;
+@@ -159,6 +199,95 @@ static void test_crossing(void) {
+   triangulation_free(&t);
+ }
+ 
++/// a segment along the hull marks the half-edge there if it runs in the same
++/// direction, clockwise, and nothing otherwise
++static void test_on_hull(void) {
++  const pointf points[] = {{0, 0}, {0, 4}, {4, 4}, {4, 0}, {0, 2}};
++  const int segments[] = {0, 1, 3, 2};
++  bool *on;
++  triangulation_t t = triangulate_constrained(points, 5, segments, 2, &on);
++  validate(&t, on, points, 5);
++  check_marks(&t, on, points, segments, 2);
++  size_t marked = 0;
++  for (size_t e = 0; e < t.n_halfedges; e++) {
++    marked += on[e];
++  }
++  assert(marked == 2); // from 0 to 4 and from 4 to 1
++  free(on);
++  triangulation_free(&t);
++}
++
++/// random segments, of which many cross
++static void test_random_crossing(void) {
++  enum { N = 30 };
++  pointf points[N];
++  int segments[2 * N];
++  for (int i = 0; i < N; i++) {
++    points[i] = (pointf){random_below(20), random_below(20)};
++    segments[2 * i] = random_below(N);
++    segments[2 * i + 1] = random_below(N);
++  }
++  bool *on;
++  triangulation_t t = triangulate_constrained(points, N, segments, N, &on);
++  check_structure(&t, points, N);
++  // nothing came after the last segment, so it is there in full
++  const pointf a = points[segments[2 * N - 2]];
++  const pointf b = points[segments[2 * N - 1]];
++  for (size_t e = 0; e < t.n_halfedges; e++) {
++    const pointf from = points[t.triangles[e]];
++    const pointf to = points[t.triangles[tri_next(e)]];
++    assert(!do_cross(a, b, from, to));
++    assert(on[e] || !runs_along(a, b, from, to));
++  }
++  free(on);
++  triangulation_free(&t);
++}
++
++/// An obstacle with five sides in a box. The three triangles inside the
++/// obstacle are left out, though one of them has only one side on it. The
++/// others know their neighbors.
++///
++/// @param first Which corner of the obstacle has the lowest number
++static void check_surface(size_t first) {
++  // The box is counterclockwise and the obstacle clockwise, as in `mkRouter`.
++  // The last point is a copy of the first.
++  static const pointf corners[] = {{3, 3}, {2, 5}, {4, 7}, {6, 6}, {6, 3}};
++  double x[] = {0, 9, 9, 0, 0, 0, 0, 0, 0, 0};
++  double y[] = {0, 0, 9, 9, 0, 0, 0, 0, 0, 0};
++  for (size_t i = 0; i < COUNT(corners); i++) {
++    x[4 + i] = corners[(first + i) % COUNT(corners)].x;
++    y[4 + i] = corners[(first + i) % COUNT(corners)].y;
++  }
++  int segments[] = {0, 1, 1, 2, 2, 3, 3, 9, 4, 5, 5, 6, 6, 7, 7, 8, 8, 4};
++  surface_t *sf = mkSurface(x, y, COUNT(x), segments, COUNT(segments) / 2);
++  assert(sf->nfaces == 9);
++  for (int i = 0; i < sf->nfaces; i++) {
++    int obstacle_corners = 0;
++    for (int k = 0; k < 3; k++) {
++      const int corner = sf->faces[3 * i + k];
++      assert(corner >= 0 && corner < 9); // so not the copy
++      obstacle_corners += corner >= 4;
++    }
++    assert(obstacle_corners == 1 || obstacle_corners == 2);
++    // each triangle here has one side on the box or on the obstacle, and a
++    // neighbor at each of the two others
++    const int *const neigh = &sf->neigh[3 * i];
++    assert(neigh[2] == -1);
++    for (int k = 0; k < 2; k++) {
++      assert(neigh[k] >= 0 && neigh[k] < sf->nfaces && neigh[k] != i);
++      const int *const back = &sf->neigh[3 * neigh[k]];
++      assert(back[0] == i || back[1] == i);
++    }
++  }
++  freeSurface(sf);
++}
++
++static void test_surface(void) {
++  for (size_t first = 0; first < 5; first++) {
++    check_surface(first);
++  }
++}
++
+ /// points on one line have no triangles, so no segments either
+ static void test_no_triangles(void) {
+   const pointf points[] = {{0, 0}, {1, 1}, {2, 2}};
+@@ -211,6 +340,7 @@ static void test_random(int size) {
+   bool *on;
+   triangulation_t t = triangulate_constrained(points, N, segments, n, &on);
+   validate(&t, on, points, N);
++  check_marks(&t, on, points, segments, n);
+   for (size_t i = 0; i < n; i++) {
+     // no edge crosses a segment, so the segment is made of edges
+     for (size_t e = 0; e < t.n_halfedges; e++) {
+@@ -237,11 +367,20 @@ int main(void) {
+   RUN(through_points);
+   RUN(repeated_point);
+   RUN(crossing);
++  RUN(on_hull);
++  RUN(surface);
+   RUN(no_triangles);
+   RUN(out_of_range);
+ 
+ #undef RUN
+ 
++  printf("running test_random_crossing... ");
++  fflush(stdout);
++  for (int i = 0; i < 100; i++) {
++    test_random_crossing();
++  }
++  printf("OK\n");
++
+   const int sizes[] = {5, 10, 30, 1000};
+   for (size_t i = 0; i < COUNT(sizes); i++) {
+     printf("running test_random(%d)... ", sizes[i]);
+-- 
+2.54.0 (Apple Git-157)
+

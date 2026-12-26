@@ -12,12 +12,12 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 957 (generated 2026-12-23T22:25:48.674Z)
+- **Surveyed:** 955 (generated 2026-12-26T02:27:11.681Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 660 (69.0%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 4 · **accepted (A1-drift class):** 289
-- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 0 (excluded from pass %) · **oracle-nondeterministic:** 1 (native output varies run to run; excluded from pass %, not a regression)
+- **pass:** 663 (69.4%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 1 · **accepted (A1-drift class):** 288
+- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 0 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (4) — documented, not chased
+## Accepted deltas (1) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
@@ -26,10 +26,7 @@ table below.
 
 | id | #diffs | class | bound | ref |
 |---|---:|---|---|---|
-| [`241_0`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/241_0.dot) | 7 | A1 | 7 draw-op diffs on edge 1-&gt;2 (unfilled_bezier[ptCount] 8 vs 20). Re-diagnosed by T28 (23a0cfc7) with an instrumented native sfdp: macOS libm pow(dist, 2) returns 1 ulp below correct rounding at dist 0x1.68ee9440310f3p+0 (spring_electrical.c:634, coarsest level, iteration 22); adaptive cooling amplifies it into knife-edge positions on which edge 1-&gt;2 routes differently. Injecting native pow values makes the trace and final xdot identical. The CDT-tie attribution was wrong. | known-divergences.md#a9-sfdp-fp-ties |
-| [`42`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/42.dot) | 164 | A1 | 0.06-0.65pt on all 25 nodes (168 draw-op diffs in the sfdp walk, 3525 under compare-xdot); first divergence is pow(dist, 2) in the repulsive force, Apple libm vs the port's ARM pow, 1 ULP on a near-tie (coarsest level, iteration 95). Injecting the oracle's pow values makes the embedding and the xdot bit-exact; injecting the oracle's positions gives 0 diffs (routing FMA fixed in f66ac638) | comparisons/sfdp-42.md |
-| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) |  | A10 | port throws 'Map maximum size exceeded': same shape as 2784 (one 3e16pt-tall node, splines=ortho); faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (carried 16.1.3 circo, 2026-12-15: step 2147483647, 68.4 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
-| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) |  | A10 | port throws 'Map maximum size exceeded': faithful pack.c int step/placement (97fcccd8) needs 2,011,656,764 PointSet cells (native 16.1.0: 482 s, 67.3 GB resident); the port's PointSet is a V8 Map capped at 2^24 entries | known-divergences.md#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines |
+| [`42`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/42.dot) | 170 | A1 | 0.06-0.65pt on all 25 nodes (170 draw-op diffs at the sfdp track's 0.5 pt, none structural; 3648 at compare-xdot's 0.01 pt; carried 16.1.3 with graphviz!5265, #450); first divergence is pow(dist, 2) in the repulsive force, Apple libm vs the port's ARM pow, 1 ULP on a near-tie (coarsest level, iteration 95). Injecting the oracle's pow values makes the embedding and the xdot bit-exact; injecting the oracle's positions gives 0 diffs (routing FMA fixed in f66ac638) | comparisons/sfdp-42.md |
 
 ## Accepted class: A1-drift — computed, not enumerated
 
@@ -53,16 +50,5 @@ outright leaves the class silently on the next report regen.
 
 _(none)_
 
-## Oracle-nondeterministic (1)
-
-Native output varies run to run on these ids, so they are not scored. `source`
-says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
-`probe` is the walk drawing native again on a divergence
-(`test/corpus/oracle-nondeterminism.ts`).
-
-| id | distinct native outputs | source |
-|---|---:|---|
-| [`linux.x86-neatosplines_neato1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.x86/neatosplines_neato1.gv) | 3 | probe |
-
-_Passing ids (660) are omitted for brevity — the full roster is in
+_Passing ids (663) are omitted for brevity — the full roster is in
 `parity-sfdp.json`._

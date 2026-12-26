@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T00:03:07.942Z",
-  "oracleSha1": "747aaf0e9ed207d774b97eb09a4a6c5cc90dafcb",
+  "generatedAt": "2026-12-26T12:20:54.438Z",
+  "oracleSha1": "3451a65b4c2e26d4f0b1dbbe100453b3e306a56f",
   "tolerance": 0.5,
   "results": [
     {
@@ -50,21 +50,10 @@
     {
       "id": "share-ldbxtried",
       "verdict": "drift-exonerated",
-      "baseDiffs": 2063,
+      "baseDiffs": 2066,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
-      "id": "graphs-mode",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 2,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "edge/_draw_/unknown",
         "kind": "position",
         "signature": "none"
       }
@@ -84,6 +73,17 @@
       "id": "2239",
       "verdict": "drift-exonerated",
       "baseDiffs": 4589,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "graph/_draw_/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
+      "id": "1879",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 20559,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -114,34 +114,12 @@
       }
     },
     {
-      "id": "graphs-b103",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 14727,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
       "id": "2621",
       "verdict": "drift-exonerated",
-      "baseDiffs": 80538,
+      "baseDiffs": 80526,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
-      "id": "2475_1",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 12131,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "cluster/_draw_/unknown",
         "kind": "position",
         "signature": "none"
       }

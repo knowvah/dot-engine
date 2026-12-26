@@ -1,11 +1,5 @@
-{"_meta":true,"oracleSha1":"c8fe558f62cec55390f60e7c92cff3370dc3bdc2","generatedAt":"2026-12-09T07:46:55.884Z"}
-{"id":"graphs-clustlabel","verdict":"not-cleared","baseDiffs":1,"injectedDiffs":1,"bucket":{"shape":"cluster/<object>/structural","kind":"count","signature":"cluster/<object>/structural"}}
+{"_meta":true,"oracleSha1":"3451a65b4c2e26d4f0b1dbbe100453b3e306a56f","generatedAt":"2026-12-26T12:14:28.055Z"}
 {"id":"1855","verdict":"drift-exonerated","baseDiffs":842,"injectedDiffs":0,"bucket":{"shape":"edge/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"graphs-arrows","verdict":"drift-exonerated","baseDiffs":40,"injectedDiffs":0,"bucket":{"shape":"edge/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"graphs-arrowsize","verdict":"drift-exonerated","baseDiffs":72,"injectedDiffs":0,"bucket":{"shape":"edge/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"graphs-newarrows","verdict":"drift-exonerated","baseDiffs":40,"injectedDiffs":0,"bucket":{"shape":"edge/_draw_/unknown","kind":"position","signature":"none"}}
 {"id":"tree-graphs-directed-arrows","verdict":"drift-exonerated","baseDiffs":6,"injectedDiffs":0,"bucket":{"shape":"edge/_ldraw_/unknown","kind":"position","signature":"none"}}
-{"id":"share-newarrows","verdict":"drift-exonerated","baseDiffs":20,"injectedDiffs":0,"bucket":{"shape":"edge/_draw_/unknown","kind":"position","signature":"none"}}
-{"id":"windows-newarrows","verdict":"drift-exonerated","baseDiffs":20,"injectedDiffs":0,"bucket":{"shape":"edge/_draw_/unknown","kind":"position","signature":"none"}}
 {"id":"2239","verdict":"drift-exonerated","baseDiffs":2,"injectedDiffs":0,"bucket":{"shape":"edge/_ldraw_/unknown","kind":"position","signature":"none"}}
 {"id":"2475_1","verdict":"drift-exonerated","baseDiffs":1,"injectedDiffs":0,"bucket":{"shape":"edge/_draw_/unknown","kind":"position","signature":"none"}}

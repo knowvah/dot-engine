@@ -19,7 +19,7 @@
 import { fmax, fmin } from '../../common/libm-fminmax.js';
 import type { Point, Poly } from '../../pathplan/types.js';
 import { area2, wind } from '../../pathplan/visibility.js';
-import { mkSurface } from './cdt-surface.js';
+import { mkSurface } from './delaunay.js';
 import { dist2 } from '../../common/spline-midpoint.js';
 import { InternalError } from '../../errors.js';
 
@@ -166,9 +166,6 @@ export function mkRouter(obsp: Poly[]): Router {
   const x = pts.map((p) => p.x);
   const y = pts.map((p) => p.y);
   const sf = mkSurface(x, y, npts, segs, npts);
-  if (sf === null) {
-    throw new InternalError('mkRouter: constrained triangulation failed');
-  }
 
   /* map from obstacle side to its unique adjacent kept triangle */
   const trimap = new Map<number, number>();
