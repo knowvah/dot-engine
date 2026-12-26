@@ -4,6 +4,11 @@
 
 ## Status
 
+**CLOSED** on 2026-12-26: patches 0029 to 0036 carry graphviz!5266 to !5269, and every graph
+below passes in xdot against the oracle that has them
+([U13](../docs/known-divergences.md#u13)). The json, map and plain tables are regenerated
+afterwards. The rest of this page is the record from before.
+
 **ACCEPTED** by the maintainer on 2026-12-23
 ([#430](https://github.com/knowvah/dot-engine/issues/430),
 [ADR-0010](../docs/adr/0010-exact-delaunay-triangulation.md),

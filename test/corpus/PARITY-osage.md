@@ -12,7 +12,7 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 958 (generated 2026-12-16T23:23:15.963Z)
+- **Surveyed:** 958 (generated 2026-12-26T15:40:39.073Z)
 - **Oracle:** dot 16.1.3
 - **pass:** 953 (99.5%) · **diverged (tracked):** 1 · **accepted (documented, won't-fix):** 4
 - **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 0 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)

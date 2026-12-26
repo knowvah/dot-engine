@@ -2,9 +2,10 @@
 
 import { describe, expect, it } from 'vitest';
 import { generator } from '../../../test/topfish/graphs.mjs';
+import { delaunator } from './delaunator.js';
 import { incircle, orient2d } from './predicates.js';
-import { NONE, triNext, type Triangles } from './triangles.js';
-import { triangulate } from './triangulation.js';
+import { NONE, Triangles, triIncircle, triNext } from './triangles.js';
+import { insertLeftover, triangulate } from './triangulation.js';
 
 type Point = readonly [number, number];
 
@@ -64,10 +65,28 @@ function problems(t: Triangles, points: readonly Point[]): string[] {
   return found;
 }
 
-function check(points: readonly Point[]): Triangles {
+/** Triangulates `points`, which `triangulate` should take as being at `taken`. */
+function check(points: readonly Point[], taken: readonly Point[] = points): Triangles {
   const t = triangulate(pointsOf(points));
-  expect(problems(t, points)).toEqual([]);
+  expect(problems(t, taken)).toEqual([]);
   return t;
+}
+
+/**
+ * The number of points the sweep alone leaves out. If there are none, the sweep must have
+ * made the triangulation Delaunay without the help of `settle`.
+ * @see lib/neatogen/test_triangulation.c:count_leftover
+ */
+function countLeftover(points: readonly Point[]): number {
+  const t = new Triangles(points.length);
+  const leftover = delaunator(t, pointsOf(points));
+  if (leftover === null) throw new Error('the points are on one line');
+  if (leftover.length === 0) {
+    for (let e = 0; e < t.count; e++) {
+      expect(t.twins[e] === NONE || triIncircle(t, pointsOf(points), e) <= 0).toBe(true);
+    }
+  }
+  return leftover.length;
 }
 
 const random = generator(430);
@@ -153,6 +172,117 @@ describe('triangulate', () => {
 
   it('starts from a triangle whose circle is too large to compute', () => {
     expect(check([[0, 0], [1e110, 0], [0, 1e110]]).count).toBe(3);
+  });
+
+  it('finds repeated points from their coordinates, not from values computed from them', () => {
+    // 6 points and copies of 2 of them
+    check([
+      [77.285714285714292, 140.71428571428572], [16, 95], [44, 40.714285714285715],
+      [40.857142857142854, 6.1428571428571432], [0.2857142857142857, 111.14285714285714],
+      [133.57142857142858, 46.142857142857146], [40.857142857142854, 6.1428571428571432],
+      [133.57142857142858, 46.142857142857146],
+    ]);
+    // points on a coarse grid of sevenths, so that many are repeated
+    for (let round = 0; round < 500; round++) {
+      const cells = 2 + Math.floor(random() * 9);
+      const place = (): number => Math.floor(random() * cells) * 1000 / 7;
+      check(many(8 + Math.floor(random() * 52), () => [place(), place()]));
+    }
+  });
+
+  it('does with the others what it would without a point at NaN, whatever their magnitudes', () => {
+    expect(check([[0, 0], [1, 0], [0, 1], [2 ** 150, 2 ** 150], [2 ** 150, 0], [NaN, 0]]).count).toBe(3 * 3);
+  });
+
+  it.each([
+    [[[4, 0], [5, 1], [2, 0], [1, 1], [1, 3]]],
+    [[[3, 1], [2, 3], [5, 3], [5, 1], [5, 2], [3, 4], [4, 1]]],
+    [[[4, 1], [1, 5], [0, 4], [4, 2], [3, 1], [2, 0], [3, 5]]],
+    [[[1, 4], [4, 3], [0, 1], [3, 0], [4, 1]]],
+  ] as [Point[]][])('looks again at all four edges around a flip: %j', (points) => {
+    check(points);
+  });
+
+  it('takes a triangle so flat that the radius of its circle overflows', () => {
+    expect(check([[-(2 ** -60), 0], [1, 1], [2, 2]]).count).toBe(3);
+  });
+
+  it('needs no leftover points for ordinary input', () => {
+    expect(countLeftover(many(400, anywhere))).toBe(0);
+    expect(countLeftover(many(400, (i) => [72 * (i % 20), 36 * Math.floor(i / 20)]))).toBe(0);
+  });
+
+  it.each([
+    ['on the edge between two triangles', [2, 2], 4],
+    ['on a hull edge', [4, 2], 3],
+    ['inside a triangle', [3, 1], 4],
+  ] as [string, Point, number][])('splits what a leftover point is on: %s', (_, point, triangles) => {
+    // a square, whose diagonal is from 0 to 2
+    const corners: Point[] = [[0, 0], [4, 0], [4, 4], [0, 4]];
+    const square = triangulate(pointsOf(corners));
+    expect(square.count).toBe(6);
+    const t = new Triangles(5);
+    t.corners.set(square.corners.subarray(0, 6));
+    t.twins.set(square.twins.subarray(0, 6));
+    t.count = 6;
+    const points = [...corners, point];
+    insertLeftover(t, pointsOf(points), [4], []);
+    expect(t.count).toBe(3 * triangles);
+    expect(problems(t, points)).toEqual([]);
+  });
+
+  it('sweeps nearly all of many points close to one line', () => {
+    const slanted = many(200, () => {
+      const x = 1000 * random();
+      return [x, x / 3];
+    });
+    expect(countLeftover(slanted)).toBeLessThan(20);
+    check(slanted);
+    // nodes 1 inch apart, on a line that is not along an axis
+    const row = many(200, (i) => [72 * i * Math.cos(0.3), 72 * i * Math.sin(0.3)]);
+    expect(countLeftover(row)).toBeLessThan(20);
+    check(row);
+  });
+
+  it('inserts the points the sweep leaves out of a tight group, seen from far away', () => {
+    const group = many(200, (): Point => [1e-3 * random(), 1e-3 * random()]);
+    group[0] = [1e17, 0];
+    expect(countLeftover(group)).toBeGreaterThan(100);
+    check(group);
+    const line = many(200, (i): Point => [i, 0]);
+    line[199] = [0, 1e9];
+    expect(countLeftover(line)).toBeGreaterThan(0);
+    check(line);
+  });
+
+  it.each([700, 500, 260, -260, -500, -700])('scales coordinates of magnitude 2^%i first', (exponent) => {
+    const points = many(60, (): Point => [random(), random()]);
+    check(points.map(([x, y]): Point => [x * 2 ** exponent, y * 2 ** exponent]), points);
+  });
+
+  it('takes the ends of the range that needs no scaling', () => {
+    expect(check([[0, 0], [2 ** 201, 0], [0, 2 ** 201], [2 ** -142, 2 ** -142]]).count).toBe(3 * 3);
+  });
+
+  it('keeps a scaled coordinate of 2^-142 or more, and takes a smaller one as 0', () => {
+    const apart: Point[] = [[0, 0], [2 ** 300, 0], [0, 2 ** 300], [2 ** 159, 2 ** 159]];
+    expect(triangulate(pointsOf(apart)).count).toBe(3 * 3);
+    apart[3] = [2 ** 158, 2 ** 158];
+    const t = triangulate(pointsOf(apart));
+    expect(t.count).toBe(3);
+    expect(Array.from(t.corners.subarray(0, 3))).not.toContain(3);
+  });
+
+  it('takes ordinary coordinates as 0 next to huge ones, and tiny ones as 0 next to ordinary ones', () => {
+    check(
+      [[0, 0], [1, 0], [0, 1], [1e200, 1e200], [2e200, 1e200], [1e-200, 3e200]],
+      [[0, 0], [0, 0], [0, 0], [1, 1], [2, 1], [0, 3]],
+    );
+    const moved = many(60, (i): Point => {
+      const size = i < 12 ? 1e-80 : 1000;
+      return [size * random(), size * random()];
+    });
+    check(moved, moved.map((p, i) => (i < 12 ? [0, 0] : p)));
   });
 
   it('gives the same edges in whatever order the points are inserted', () => {

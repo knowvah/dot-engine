@@ -52,9 +52,8 @@ function denseMatrix(r: () => number): SpMatrix {
 }
 
 /**
- * Two joined, overlapping nodes in `dim` dimensions; in two they coincide. With more
- * nodes the row order of the proximity graph would be GTS's, which depends on heap
- * addresses (see neato/delaunay.ts), and the sums would follow it.
+ * Two joined, overlapping nodes in `dim` dimensions; in two they coincide, so the
+ * proximity graph is one edge and the sums have one order.
  */
 function runOverlap(dim: number): number[] {
   const m = 2;

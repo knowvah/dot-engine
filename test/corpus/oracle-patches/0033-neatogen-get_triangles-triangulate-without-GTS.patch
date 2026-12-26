@@ -1,0 +1,212 @@
+From 413fbf759cc5b92acfb994c80183b8c339de1965 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 24 Dec 2026 08:24:13 -0600
+Subject: [PATCH 33/36] neatogen get_triangles: triangulate without GTS
+
+This makes gvmap draw the same map in every run, and work in a build without
+GTS. The number and order of the triangles gvmap starts from can change, and
+with them the maps.
+
+`get_triangles` now returns NULL if there are no triangles, and gvmap then fails
+with a message. It went on without triangles before, and crashed.
+
+Gitlab: #2920
+Co-Authored-By: Claude Opus 5.6
+---
+ cmd/gvmap/make_map.c    |   1 +
+ lib/neatogen/delaunay.c | 111 +++++++++++++++-------------------------
+ 2 files changed, 41 insertions(+), 71 deletions(-)
+
+diff --git a/cmd/gvmap/make_map.c b/cmd/gvmap/make_map.c
+index 2170202ce..7e178f860 100644
+--- a/cmd/gvmap/make_map.c
++++ b/cmd/gvmap/make_map.c
+@@ -387,6 +387,7 @@ static int get_tri(int n, int dim, double *x, int *nt, struct Triangle **T,
+ 
+   int *trilist = get_triangles(x, n, &ntri);
+   if (trilist == NULL) {
++    fprintf(stderr, "gvmap: no triangles between the points of the map\n");
+     return -1;
+   }
+ 
+diff --git a/lib/neatogen/delaunay.c b/lib/neatogen/delaunay.c
+index a18829de6..6db36e53b 100644
+--- a/lib/neatogen/delaunay.c
++++ b/lib/neatogen/delaunay.c
+@@ -128,8 +128,7 @@ destroy (GtsVertex* v)
+ }
+ 
+ /* Main entry point to using GTS for triangulation.
+- * Input is npt points with x and y coordinates stored either separately
+- * in x[] and y[] (sepArr != 0) or consecutively in x[] (sepArr == 0).
++ * Input is npt points with x and y coordinates stored in x[] and y[].
+  * Optionally, the input can include nsegs line segments, whose endpoint
+  * indices are supplied in segs[2*i] and segs[2*i+1] yielding a constrained
+  * triangulation.
+@@ -138,7 +137,7 @@ destroy (GtsVertex* v)
+  * the triangles and line segments composing the triangulation.
+  */
+ static GtsSurface*
+-tri(double *x, double *y, int npt, int *segs, int nsegs, int sepArr)
++tri(double *x, double *y, int npt, int *segs, int nsegs)
+ {
+     int i;
+     GtsSurface *surface;
+@@ -150,19 +149,10 @@ tri(double *x, double *y, int npt, int *segs, int nsegs, int sepArr)
+     GtsVertexClass *vcl = g_vertex_class();
+     GtsEdgeClass *ecl = GTS_EDGE_CLASS (gts_constraint_class ());
+ 
+-    if (sepArr) {
+-	for (i = 0; i < npt; i++) {
+-	    GVertex *p = downcast(gts_vertex_new(vcl, x[i], y[i], 0));
+-	    p->idx = i;
+-	    vertices[i] = p;
+-	}
+-    }
+-    else {
+-	for (i = 0; i < npt; i++) {
+-	    GVertex *p = downcast(gts_vertex_new(vcl, x[2*i], x[2*i+1], 0));
+-	    p->idx = i;
+-	    vertices[i] = p;
+-	}
++    for (i = 0; i < npt; i++) {
++	GVertex *p = downcast(gts_vertex_new(vcl, x[i], y[i], 0));
++	p->idx = i;
++	vertices[i] = p;
+     }
+ 
+     /* N.B. Edges need to be created here, presumably before the
+@@ -258,7 +248,7 @@ static int add_edge(void *edge, void *data) {
+ }
+ 
+ static v_data *delaunay_triangulation(double *x, double *y, int n) {
+-    GtsSurface* s = tri(x, y, n, NULL, 0, 1);
++    GtsSurface* s = tri(x, y, n, NULL, 0);
+     int i, nedges;
+     estats stats;
+ 
+@@ -345,22 +335,6 @@ static int addFace(void *face, void *state) {
+     return 0;
+ }
+ 
+-static int addTri(void *face, void *state) {
+-    GFace *f = face;
+-    fstate *es = state;
+-
+-    int myid = f->idx;
+-    int* ip = es->faces + 3*myid;
+-    GtsVertex *v1, *v2, *v3;
+-
+-    gts_triangle_vertices (&f->v.triangle, &v1, &v2, &v3);
+-    *ip++ = downcast(v1)->idx;
+-    *ip++ = downcast(v2)->idx;
+-    *ip++ = downcast(v3)->idx;
+-
+-    return 0;
+-}
+-
+ /* Given n points whose coordinates are in x[] and y[], and nsegs line
+  * segments whose end point indices are given in segs, return a surface
+  * corresponding the constrained Delaunay triangulation.
+@@ -370,7 +344,7 @@ static int addTri(void *face, void *state) {
+ surface_t* 
+ mkSurface (double *x, double *y, int n, int* segs, int nsegs)
+ {
+-    GtsSurface* s = tri(x, y, n, segs, nsegs, 1);
++    GtsSurface* s = tri(x, y, n, segs, nsegs);
+     fstate statf;
+     int nfaces = 0;
+ 
+@@ -396,34 +370,6 @@ mkSurface (double *x, double *y, int n, int* segs, int nsegs)
+     return sf;
+ }
+ 
+-/* Given n points whose coordinates are stored as (x[2*i],x[2*i+1]),
+- * compute a Delaunay triangulation of the points.
+- * The number of triangles in the triangulation is returned in tris.
+- * The return value t is an array of 3*(*tris) integers,
+- * with triangle i having points whose indices are t[3*i], t[3*i+1] and t[3*i+2].
+- */
+-int* 
+-get_triangles (double *x, int n, int* tris)
+-{
+-    GtsSurface* s;
+-    int nfaces = 0;
+-    fstate statf;
+-
+-    if (n <= 2) return NULL;
+-
+-    s = tri(x, NULL, n, NULL, 0, 0);
+-    if (!s) return NULL;
+-
+-    gts_surface_foreach_face(s, cntFace, &nfaces);
+-    statf.faces = gv_calloc(3 * nfaces, sizeof(int));
+-    gts_surface_foreach_face(s, addTri, &statf);
+-
+-    gts_object_destroy (GTS_OBJECT (s));
+-
+-    *tris = nfaces;
+-    return statf.faces;
+-}
+-
+ void 
+ freeSurface (surface_t* s)
+ {
+@@ -433,15 +379,6 @@ freeSurface (surface_t* s)
+ }
+ #else
+ static char* err = "Graphviz built without any triangulation library\n";
+-int* get_triangles (double *x, int n, int* tris)
+-{
+-    (void)x;
+-    (void)n;
+-    (void)tris;
+-
+-    agerrorf("get_triangles: %s\n", err);
+-    return 0;
+-}
+ static v_data *delaunay_triangulation(double *x, double *y, int n) {
+     (void)x;
+     (void)y;
+@@ -493,6 +430,38 @@ int *delaunay_tri(double *x, double *y, int n, int *pnedges) {
+   return edges;
+ }
+ 
++/* Given n points whose coordinates are stored as (x[2*i],x[2*i+1]),
++ * compute a Delaunay triangulation of the points.
++ * The number of triangles in the triangulation is returned in tris.
++ * The return value t is an array of 3*(*tris) integers,
++ * with triangle i having points whose indices are t[3*i], t[3*i+1] and t[3*i+2].
++ * It is NULL if there are no triangles, as with fewer than three points or with
++ * all points on one line.
++ */
++int *get_triangles(double *x, int n, int *tris) {
++  if (n <= 2)
++    return NULL;
++
++  pointf *points = gv_calloc((size_t)n, sizeof(pointf));
++  for (int i = 0; i < n; i++) {
++    points[i] = (pointf){x[2 * i], x[2 * i + 1]};
++  }
++  triangulation_t t = triangulate(points, (size_t)n);
++  free(points);
++
++  if (t.n_halfedges == 0) {
++    triangulation_free(&t);
++    return NULL;
++  }
++  int *const corners = gv_calloc(t.n_halfedges, sizeof(int));
++  for (size_t i = 0; i < t.n_halfedges; i++) {
++    corners[i] = (int)t.triangles[i];
++  }
++  *tris = (int)(t.n_halfedges / 3);
++  triangulation_free(&t);
++  return corners;
++}
++
+ static void remove_edge(v_data * graph, int source, int dest)
+ {
+     int i;
+-- 
+2.54.0 (Apple Git-157)
+

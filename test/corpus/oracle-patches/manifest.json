@@ -206,6 +206,78 @@
       "upstreamIssue": null,
       "status": "filed",
       "dotEngineIssue": 450
+    },
+    {
+      "patch": "0029-neatogen-add-exact-orientation-and-in-circle-tests.patch",
+      "slug": "exact-predicates",
+      "forkBranch": "carried/exact-predicates",
+      "upstreamMr": 5266,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0030-neatogen-add-a-Delaunay-triangulator-that-does-not-n.patch",
+      "slug": "delaunay-triangulator",
+      "forkBranch": "carried/delaunay-triangulator",
+      "upstreamMr": 5266,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0031-neatogen-delaunay_tri-triangulate-without-GTS.patch",
+      "slug": "delaunay-tri-without-gts",
+      "forkBranch": "carried/delaunay-tri-without-gts",
+      "upstreamMr": 5267,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0032-neatogen-sfdpgen-build-prism-and-smoothing-triangle-.patch",
+      "slug": "build-triangulation-without-gts",
+      "forkBranch": "carried/build-triangulation-without-gts",
+      "upstreamMr": 5267,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0033-neatogen-get_triangles-triangulate-without-GTS.patch",
+      "slug": "get-triangles-without-gts",
+      "forkBranch": "carried/get-triangles-without-gts",
+      "upstreamMr": 5268,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0034-neatogen-UG_graph-triangulate-without-GTS.patch",
+      "slug": "ug-graph-without-gts",
+      "forkBranch": "carried/ug-graph-without-gts",
+      "upstreamMr": 5268,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": null
+    },
+    {
+      "patch": "0035-neatogen-add-a-constrained-Delaunay-triangulator.patch",
+      "slug": "constrained-triangulator",
+      "forkBranch": "carried/constrained-triangulator",
+      "upstreamMr": 5269,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": 433
+    },
+    {
+      "patch": "0036-neatogen-mkSurface-triangulate-without-GTS.patch",
+      "slug": "mksurface-without-gts",
+      "forkBranch": "carried/mksurface-without-gts",
+      "upstreamMr": 5269,
+      "upstreamIssue": 2920,
+      "status": "filed",
+      "dotEngineIssue": 433
     }
   ]
 }

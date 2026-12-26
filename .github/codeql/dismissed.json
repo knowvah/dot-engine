@@ -22,5 +22,11 @@
     "path": "src/common/fma.ts",
     "message": "This expression will be implicitly converted from undefined to number.",
     "reason": "The extractor false positive recorded for src/xdot/parse.ts: CodeQL 2.27.4 reads a hex BigInt literal (EXPONENT_MASK = 0x7ffn) as undefined. Covers the `& EXPONENT_MASK` in decompose."
+  },
+  {
+    "rule": "js/incomplete-sanitization",
+    "path": "test/triangulation/regenerate.mjs",
+    "message": "This replaces only the first occurrence of '{{'.",
+    "reason": "Test code. Only the graph's opening brace is meant: the script inserts a graph attribute after it. The input is a file of the Graphviz test corpus, not untrusted text."
   }
 ]

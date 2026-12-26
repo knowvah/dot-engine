@@ -118,10 +118,10 @@ input under its own engine instead of `dot`. The honest ceiling on that work is
 to **narrow** A1 to "no active divergence on the reference platform," never to
 eliminate the cross-platform caveat; the results so far (below) hold to that
 ceiling: `circo`/`twopi`/`osage` have each surfaced and root-caused a handful of
-genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 99.8/97.5/69.0%
-within 0.5pt of native over the 957-item universe (graphviz 16.1.3), meaning
+genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 100/98.8/69.4%
+within 0.5pt of native over the 955-item universe (graphviz 16.1.3), meaning
 the ported arithmetic (`fma.ts`, `arm-pow.ts`, matched PRNG) holds for most
-graphs — and all but three diverged ids of the 957-item universe are individually
+graphs — and all but three diverged ids of the 955-item universe are individually
 attributed by injection (solver drift vs. port defect) rather than left as
 untriaged drift. See the iterative-engine characterization below.
 
@@ -249,8 +249,9 @@ ULP-divergent leaf positions flips the entire layout back to the port's
 mirror. Full RCA: `.agent-notes/twopi-radial-drift-rca.md` (decision journal
 2026-07-11).
 
-The same star diverges on the `circo` track (accepted 2026-10-16, 599
-draw-op diffs, at most 0.71pt). The port mirrors clang's FMA contraction and
+The same star diverged on the `circo` track (accepted 2026-10-16, 599
+draw-op diffs, at most 0.71pt) until [U13](#u13), and passes since: the
+triangulation no longer depends on allocation addresses. The record follows. The port mirrors clang's FMA contraction and
 evaluation order in `circpos.c`, so 31 of the 32 positions entering PRISM are
 bit-exact. The last one is off by 1 ULP, because V8 and Apple libm round
 `cos`/`sin` differently at three child angles in `positionChildren`. PRISM's
@@ -268,30 +269,29 @@ field for these three and `parity-report.ts` renders them in a separate
 "Iterative engines (±0.5 characterization)" section of
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 explicitly **not** comparable to the ±0.01 deterministic pass rates elsewhere
-in this document. Current counts against graphviz 16.1.3 (957-item
+in this document. Current counts against graphviz 16.1.3 (955-item
 universe; pass % leaves out inputs the C oracle cannot render and inputs whose
 native output varies from run to run, per [Conformance](./conformance.md)):
 
 | engine | surveyed | within ±0.5pt | non-conformant | port error / timeout | oracle error | oracle nondeterministic |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 957 | 953 (99.8%) | 0 | 2 | 1 | 1 |
-| `fdp`   | 957 | 924 (97.5%) | 21 | 3 | 6 | 3 |
-| `sfdp`  | 957 | 660 (69.0%) | 294 | 2 | 0 | 1 |
+| `neato` | 955 | 954 (100%) | 0 | 0 | 1 | 0 |
+| `fdp`   | 955 | 936 (98.8%) | 11 | 0 | 6 | 2 |
+| `sfdp`  | 955 | 663 (69.4%) | 292 | 0 | 0 | 0 |
 
-The nondeterministic inputs, where native output varies from run to run, are
-left out of each pass %: 3 on `fdp`, 1 each on `neato` and `sfdp`. Graphviz
-16.1.3 orders fdp's nodes by creation
-([#362](https://github.com/knowvah/dot-engine/issues/362)), which made five of
-`fdp`'s eight at 16.1.2 deterministic. Four of them now pass, and `2475_1`
-diverges by solver drift. The two port errors on each engine are `2783` and
-`2784`
-([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)),
-which left the walks at 16.1.3 and returned once
-[#358](https://github.com/knowvah/dot-engine/issues/358) was ported. `fdp`'s
-third is `1879` (`splines=compound`: cluster-avoiding edge routing is not
-ported, [#354](https://github.com/knowvah/dot-engine/issues/354)). Four of
-`fdp`'s six oracle errors are the [render skip](#render-skip-16-1-2) on `fdp`
-itself.
+The two nondeterministic inputs on `fdp`, `2620` and `windows-proc3d`, whose
+native output varies from run to run, are left out of its pass %. There were
+more until graphviz triangulated without GTS ([U13](#u13)): `share-b51` and
+`graphs-b143` on `fdp`, and `linux.x86-neatosplines_neato1` on `sfdp`, now read
+the same on every draw, and pass. `1879` on `fdp` (`splines=compound`) was a port
+error until cluster-avoiding edge routing was ported
+([#354](https://github.com/knowvah/dot-engine/issues/354)); it now diverges by
+solver drift alone. Four of `fdp`'s six oracle errors are the
+[render skip](#render-skip-16-1-2) on `fdp` itself.
+
+(The universe shrank from 957 to 955 on 2026-12-25: `2783` and `2784` left the
+walks of these engines, `circo` and `twopi`
+([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).)
 
 (Native fdp used to crash on `2239` and, in some runs, on `2620`. Patch `0011`
 ([U8](#u8)) ends both crashes. `2239` now renders the same way every
@@ -324,7 +324,7 @@ is the only one.)
 chiefly neato's unported `user_pos`/`P_SET` handling, the engine-init
 consolidation, and the `setEdgeType` macro-vs-function fix.)
 
-Unlike at first sweep, the diverged rows of the 957-item universe are
+Unlike at first sweep, the diverged rows of the 955-item universe are
 individually attributed against graphviz 16.1.3, except the sfdp newcomers
 `2753` and `2754` ([#257](https://github.com/knowvah/dot-engine/issues/257)) and
 `2825` ([#421](https://github.com/knowvah/dot-engine/issues/421)): the injection harness
@@ -1472,13 +1472,15 @@ unaccepted fault, and `registry-staleness.test.ts` would flag the entry as
 stale. Evidence:
 [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/2784-pack-cells.md).
 
-### A11. GTS Delaunay face order on degenerate input — irreducible {#a11-gts-delaunay-face-order-on-degenerate-input}
+**Excluded from the walks since 2026-12-25.** Both ids are in
+`test/corpus/engine-exclusions.json` for these five engines: native needs minutes
+and about 65 GB each time to confirm this limit. A registry entry goes when its
+walk is next regenerated without the row. A different failure on these ids would
+no longer show up in the walks.
 
-**Affected:** Layouts that triangulate through GTS (`lib/neatogen/delaunay.c`; the 16.1 oracle links GTS 0.7.6) when the input is degenerate: points lying on edges, or cocircular grids.
+### A11. GTS Delaunay face order on degenerate input — CLOSED {#a11-gts-delaunay-face-order-on-degenerate-input}
 
-**What differs.** The port numbers Delaunay faces and orders each face's neighbours (`neigh`) by creation order. Native GTS numbers faces in `GHashTable` order: `closest_face` iterates a table keyed by pointer, so face ids and neighbour order depend on heap addresses and differ between runs. Anything derived from face order can therefore differ from a given native run.
-
-**Why accepted.** No deterministic target exists. 60 runs of the native binary on one degenerate input gave 22 distinct outputs, even with ASLR disabled and `MallocNanoZone=0`; the variation is a property of the oracle below the code, not a port defect. Compare faces by vertex set, not by id. Evidence: the part-3 GTS notes (`.agent-notes/post-16-1-followups-3.md`, "GTS face vertex order and nondeterminism").
+Closed by [U13](#u13): the oracle triangulates without GTS, and gives its faces in one fixed order that the port follows ([#433](https://github.com/knowvah/dot-engine/issues/433)). GTS numbered faces in the order of a table keyed by pointer, so native's own order changed between runs: 60 runs on one degenerate input gave 22 outputs. `test/triangulation/oracle.test.ts` compares the faces with C's, in order.
 
 ### A12. No `<stdin>: ` prefix on lexer errors {#a12-no-stdin-prefix-on-lexer-errors}
 
@@ -1533,13 +1535,9 @@ Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Why accepted.** A viewer cannot draw a node at NaN. [ADR-0009](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0009-topological-fisheye.md) lists every difference with its reason. `test/topfish/oracle.test.ts` compares every step with C's and pins for which graphs C gives no finite position; `src/topfish/topfish.test.ts` checks the port's on the same graphs.
 
-### A18. Overlap removal: the Delaunay edges of points on one circle {#a18-delaunay-edges}
+### A18. Overlap removal: the Delaunay edges of points on one circle — CLOSED {#a18-delaunay-edges}
 
-**Affected:** layouts that remove overlaps with prism (the default for `overlap=false`, in every engine but dot, osage and patchwork), when four or more node centres lie on one empty circle, such as nodes on a grid. Also some layouts with nodes almost on one straight side of the drawing. sfdp's `smoothing=triangle` and `smoothing=rng` use the same triangulation, and are affected in the same way.
-
-**What differs.** Four points on a circle have two valid Delaunay triangulations. Native takes the one that GTS happens to reach; the port takes the diagonal from the lowest-numbered node. The port also has every edge of the convex hull, of which GTS drops a few because it starts from a finite triangle. An extra or a different edge changes which nodes prism holds together, and so their final positions. Most of the affected corpus graphs move by a few points, and a few by much more. The [comparison page](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md) lists each one.
-
-**Why accepted.** Maintainer ruling of 2026-12-23 ([#430](https://github.com/knowvah/dot-engine/issues/430)): both triangulations are valid, and Graphviz itself is to move to the same rules, after which the two agree edge for edge. It is an exception to the rule that a change waits until its upstream patch is carried: these graphs matched the oracle before. [ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md) has the rules. `src/layout/neato/triangulation.test.ts` checks them.
+Closed by [U13](#u13): the oracle now follows the same rules as the port ([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md)), and all 14 accepted xdot rows pass. The `json`, imagemap and `plain` tables still date from before U13, so their A18 entries stay until those walks are regenerated. From 2026-12-23 ([#430](https://github.com/knowvah/dot-engine/issues/430)) until then, the port took the diagonal from the lowest-numbered of four points on a circle, where native took the one that GTS happened to reach, and the port kept edges of the convex hull that GTS left out. The [comparison page](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md) keeps the record.
 
 ---
 
@@ -1579,6 +1577,7 @@ since [#376](https://github.com/knowvah/dot-engine/issues/376), U3 since
 | U10 {#u10} | `TB_balance` sums edge weights in 64 bits: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | merged upstream, carried onto 16.1.3; nothing to port: the port adds weights as doubles, which do not wrap | at the pin move to a release that contains the merged fix |
 | U11 {#u11} | Prism overlap removal takes two nodes to overlap only when they do. Since Graphviz 12.0.0 any two nodes at a similar height counted, however far apart, so prism kept them apart and could not shrink a layout that had room. A NaN position no longer crashes the sweep: `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | filed | a release that contains it is pinned |
 | U12 {#u12} | An edge end point that a rounding error puts just outside of the routing polygon (less than 1e-6) no longer fails `Pshortestpath`: the nearest triangle takes it. Before, dot lost the edge, and the other engines drew it, and any parallel edges, on one fallback path: `shortest.c:Pshortestpath`, `findtri`; `triang.c:ccw` becomes `area2`. Changes graphs-structs, tree-doc-dotguide-structs, tree-doc-infosrc-record and tree-graphs-directed-structs on dot, and some of 2168_1 to 2168_4, 241_0, 241_1, 42 and tree-graphs-undirected-ngk10_4 on circo, twopi, neato, fdp and sfdp | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`, `0028` | filed; the port follows it since [#450](https://github.com/knowvah/dot-engine/issues/450) | a release that contains it is pinned |
+| U13 {#u13} | The Delaunay triangulation no longer uses GTS. It is exact, takes the diagonal from the lowest-numbered of points on one circle, and gives the same result on every run. It serves prism overlap removal, sfdp's `smoothing`, and edge routing around obstacles, where other triangles can give another route: `delaunay.c:delaunay_tri`, `get_triangles`, `UG_graph`, `mkSurface`; new `triangulation.c`, `delaunator.c`, `constrained.c`, `predicates.c`. Ends A11 and A18 | [graphviz!5266](https://gitlab.com/graphviz/graphviz/-/merge_requests/5266), [graphviz!5267](https://gitlab.com/graphviz/graphviz/-/merge_requests/5267), [graphviz!5268](https://gitlab.com/graphviz/graphviz/-/merge_requests/5268), [graphviz!5269](https://gitlab.com/graphviz/graphviz/-/merge_requests/5269) / [graphviz#2920](https://gitlab.com/graphviz/graphviz/-/issues/2920) | `0029` to `0036` | filed (the last three as drafts); the port follows it since [#433](https://github.com/knowvah/dot-engine/issues/433) | a release that contains it is pinned |
 
 **U1 history.** Until patch 0001 the freed label was an accepted oracle bug
 (class A4, "canon() use-after-free"). `canon` (`lib/common/output.c`) released
@@ -2058,8 +2057,8 @@ Each item states what native does and what the port does.
   crashes on every run: `get_edge_label_matrix` (`lib/sfdpgen/post_process.c`)
   leaves `x00` null for these schemes, and `StressMajorizationSmoother_smooth`
   reads it. The port throws `UNSUPPORTED_FEATURE`. Schemes `2` and `4` render, but
-  native itself varies between runs on some graphs, and its Delaunay edges can
-  differ ([A18](#a18-delaunay-edges)).
+  native itself varied between runs on some graphs when last measured, with GTS
+  ([U13](#u13)).
 - **`splines=compound` with an edge that starts inside another node (fdp).**
   Native never ends: `Pobspath` (`lib/pathplan/cvt.c`) walks back from a
   node that has no predecessor and reads `dad[-1]`. The port ends that walk and

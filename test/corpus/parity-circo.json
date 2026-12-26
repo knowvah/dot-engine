@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-23T22:25:48.395Z",
+  "generatedAt": "2026-12-26T01:54:05.892Z",
   "generatedWith": "test/corpus/engine-walk.ts",
   "engine": "circo",
   "tolerance": 0.01,
   "oracleVersion": "dot 16.1.3",
-  "total": 957,
+  "total": 955,
   "counts": {
-    "pass": 945,
-    "diverged": 4,
+    "pass": 947,
+    "diverged": 2,
     "oracle-error": 6,
-    "port-error": 2,
+    "port-error": 0,
     "timeout": 0,
     "oracle-nondeterministic": 0
   },
@@ -18,338 +18,312 @@
       "id": "2285",
       "size": 11,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 640
+      "oracleMs": 11,
+      "portMs": 1359
     },
     {
       "id": "graphs-trivial",
       "size": 16,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 447
+      "oracleMs": 10,
+      "portMs": 813
     },
     {
       "id": "2257",
       "size": 18,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 451
+      "oracleMs": 10,
+      "portMs": 762
     },
     {
       "id": "tree-tclpkg-gv-hello",
       "size": 25,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 474
+      "oracleMs": 9,
+      "portMs": 693
     },
     {
       "id": "1909",
       "size": 29,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 459
+      "oracleMs": 11,
+      "portMs": 725
     },
     {
       "id": "graphs-ps_user_shapes",
       "size": 29,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 467
+      "oracleMs": 11,
+      "portMs": 838
     },
     {
       "id": "tree-doc-infosrc-forward",
       "size": 30,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 455
+      "oracleMs": 10,
+      "portMs": 747
     },
     {
       "id": "negative-dpi",
       "size": 33,
       "status": "pass",
       "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 473
+      "portMs": 738
     },
     {
       "id": "2849",
       "size": 34,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 467
+      "oracleMs": 11,
+      "portMs": 700
     },
     {
       "id": "2699",
       "size": 35,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 463
+      "oracleMs": 11,
+      "portMs": 740
     },
     {
       "id": "1724",
       "size": 36,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 479
+      "oracleMs": 11,
+      "portMs": 708
     },
     {
       "id": "usershape",
       "size": 38,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 461
+      "oracleMs": 9,
+      "portMs": 720
     },
     {
       "id": "2614",
       "size": 39,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 466
+      "oracleMs": 11,
+      "portMs": 710
     },
     {
       "id": "813",
       "size": 39,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 451
+      "oracleMs": 10,
+      "portMs": 744
     },
     {
       "id": "tree-doc-infosrc-back",
       "size": 40,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 450
+      "oracleMs": 10,
+      "portMs": 897
     },
     {
       "id": "tree-doc-infosrc-both",
       "size": 40,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 469
+      "oracleMs": 11,
+      "portMs": 717
     },
     {
       "id": "tree-doc-infosrc-nohead",
       "size": 40,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 486
+      "portMs": 708
     },
     {
       "id": "2745",
       "size": 42,
       "status": "pass",
-      "oracleMs": 9,
-      "portMs": 486
+      "oracleMs": 10,
+      "portMs": 797
     },
     {
       "id": "graphs-center",
       "size": 42,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 453
+      "oracleMs": 9,
+      "portMs": 782
     },
     {
       "id": "2225",
       "size": 43,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 469
+      "oracleMs": 10,
+      "portMs": 716
     },
     {
       "id": "2636",
       "size": 43,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 454
+      "oracleMs": 11,
+      "portMs": 721
     },
     {
       "id": "1585_0",
       "size": 44,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 455
+      "oracleMs": 10,
+      "portMs": 735
     },
     {
       "id": "2636_1",
       "size": 45,
       "status": "pass",
       "oracleMs": 11,
-      "portMs": 455
+      "portMs": 725
     },
     {
       "id": "2636_2",
       "size": 45,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 469
+      "oracleMs": 11,
+      "portMs": 675
     },
     {
       "id": "2860_1",
       "size": 48,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 464
+      "oracleMs": 9,
+      "portMs": 718
     },
     {
       "id": "1702",
       "size": 49,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 457
+      "oracleMs": 11,
+      "portMs": 716
     },
     {
       "id": "graphs-a",
       "size": 49,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 470
+      "oracleMs": 10,
+      "portMs": 669
     },
     {
       "id": "2502",
       "size": 50,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 486
+      "oracleMs": 10,
+      "portMs": 712
     },
     {
       "id": "2457_1",
       "size": 51,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 458
+      "oracleMs": 11,
+      "portMs": 729
     },
     {
       "id": "2457_2",
       "size": 51,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 499
+      "oracleMs": 10,
+      "portMs": 800
     },
     {
       "id": "2458",
       "size": 52,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 469
+      "oracleMs": 11,
+      "portMs": 716
     },
     {
       "id": "graphs-b77",
       "size": 53,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 484
+      "oracleMs": 9,
+      "portMs": 813
     },
     {
       "id": "tree-doc-dotguide-none",
       "size": 54,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 483
+      "oracleMs": 9,
+      "portMs": 735
     },
     {
       "id": "graphs-in",
       "size": 55,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 468
+      "oracleMs": 10,
+      "portMs": 757
     },
     {
       "id": "graphs-ps",
       "size": 55,
       "status": "pass",
       "oracleMs": 11,
-      "portMs": 490
+      "portMs": 828
     },
     {
       "id": "xdot_span",
       "size": 55,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 471
+      "oracleMs": 9,
+      "portMs": 950
     },
     {
       "id": "tree-contrib-prune-test",
       "size": 56,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 463
+      "oracleMs": 11,
+      "portMs": 883
     },
     {
       "id": "xdot_slash_span",
       "size": 57,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 463
-    },
-    {
-      "id": "2783",
-      "size": 59,
-      "status": "port-error",
-      "oracleMs": 214840,
-      "portMs": 4176,
-      "err": "Map maximum size exceeded"
+      "oracleMs": 10,
+      "portMs": 818
     },
     {
       "id": "graphs-b123",
       "size": 59,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 477
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 761
     },
     {
       "id": "2391",
       "size": 61,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 469
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 770
     },
     {
       "id": "2753",
       "size": 62,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 463
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 737
     },
     {
       "id": "2754",
       "size": 62,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 471
+      "oracleMs": 14,
+      "portMs": 742
     },
     {
       "id": "2860",
       "size": 62,
       "status": "pass",
       "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 477
+      "portMs": 732
     },
     {
       "id": "2756",
       "size": 64,
       "status": "pass",
       "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 474
+      "portMs": 766
     },
     {
       "id": "tree-doc-dotguide-plaintext",
@@ -357,14 +331,14 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 457
+      "portMs": 711
     },
     {
       "id": "2743",
       "size": 66,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 460
+      "oracleMs": 11,
+      "portMs": 728
     },
     {
       "id": "2870_0",
@@ -372,21 +346,21 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 464
+      "portMs": 716
     },
     {
       "id": "graphs-bad",
       "size": 68,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 477
+      "oracleMs": 15,
+      "portMs": 776
     },
     {
       "id": "graphs-b76",
       "size": 69,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 478
+      "portMs": 838
     },
     {
       "id": "graphs-clover",
@@ -394,778 +368,760 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 491
+      "portMs": 811
     },
     {
       "id": "2168",
       "size": 70,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 473
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 788
     },
     {
       "id": "2490",
       "size": 70,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 465
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 817
     },
     {
       "id": "2870_1",
       "size": 70,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 470
+      "oracleMs": 14,
+      "portMs": 793
     },
     {
       "id": "tree-doc-dotguide-box",
       "size": 70,
       "status": "pass",
       "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 451
+      "portMs": 784
     },
     {
       "id": "tree-doc-dotguide-egg",
       "size": 70,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 452
+      "oracleMs": 15,
+      "portMs": 768
     },
     {
       "id": "2682",
       "size": 71,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 488
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 730
     },
     {
       "id": "graphs-b80a",
       "size": 71,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 461
+      "oracleMs": 16,
+      "portMs": 768
     },
     {
       "id": "1925",
       "size": 72,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 464
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 779
     },
     {
       "id": "graphs-b135",
       "size": 74,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 460
+      "oracleMs": 14,
+      "portMs": 739
     },
     {
       "id": "graphs-radius",
       "size": 74,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 487
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 726
     },
     {
       "id": "tree-doc-dotguide-diamond",
       "size": 74,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 461
+      "oracleMs": 14,
+      "portMs": 716
     },
     {
       "id": "tree-doc-dotguide-house",
       "size": 74,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 454
+      "oracleMs": 18,
+      "portMs": 739
     },
     {
       "id": "167",
       "size": 75,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 452
+      "oracleMs": 22,
+      "portMs": 727
     },
     {
       "id": "tree-doc-dotguide-circle",
       "size": 76,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 460
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 765
     },
     {
       "id": "tree-doc-neato-G4_orig",
       "size": 76,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 480
+      "oracleMs": 18,
+      "portMs": 710
     },
     {
       "id": "2559",
       "size": 78,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 465
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 773
     },
     {
       "id": "2768_2",
       "size": 78,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 463
+      "oracleMs": 13,
+      "portMs": 730
     },
     {
       "id": "2769_2",
       "size": 78,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 455
-    },
-    {
-      "id": "2784",
-      "size": 78,
-      "status": "port-error",
-      "oracleMs": 245366,
-      "portMs": 4089,
-      "err": "Map maximum size exceeded"
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 744
     },
     {
       "id": "graphs-clustlabel",
       "size": 78,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 464
+      "oracleMs": 11,
+      "portMs": 735
     },
     {
       "id": "tree-doc-dotguide-Mcircle",
       "size": 78,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 457
+      "oracleMs": 17,
+      "portMs": 719
     },
     {
       "id": "tree-doc-dotguide-Msquare",
       "size": 78,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 443
+      "oracleMs": 13,
+      "portMs": 707
     },
     {
       "id": "tree-doc-dotguide-ellipse",
       "size": 78,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 474
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 751
     },
     {
       "id": "tree-doc-dotguide-hexagon",
       "size": 78,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 466
+      "oracleMs": 11,
+      "portMs": 697
     },
     {
       "id": "tree-doc-dotguide-octagon",
       "size": 78,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 456
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 746
     },
     {
       "id": "1865",
       "size": 79,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 471
+      "oracleMs": 15,
+      "portMs": 756
     },
     {
       "id": "2619",
       "size": 79,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 461
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 756
     },
     {
       "id": "2880",
       "size": 80,
       "status": "pass",
       "oracleMs": 14,
-      "portMs": 493
+      "oracleWallMs": 15,
+      "portMs": 767
     },
     {
       "id": "tree-doc-dotguide-Mdiamond",
       "size": 80,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 476
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 793
     },
     {
       "id": "tree-doc-dotguide-invhouse",
       "size": 80,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 464
+      "oracleMs": 13,
+      "portMs": 727
     },
     {
       "id": "tree-doc-dotguide-record",
       "size": 80,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 457
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 701
     },
     {
       "id": "tree-doc-dotguide-triangle",
       "size": 80,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 452
+      "oracleMs": 19,
+      "portMs": 750
     },
     {
       "id": "165",
       "size": 81,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 473
+      "oracleMs": 14,
+      "portMs": 752
     },
     {
       "id": "graphs-b80",
       "size": 81,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 506
+      "oracleMs": 17,
+      "portMs": 729
     },
     {
       "id": "1328",
       "size": 82,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 478
+      "oracleMs": 13,
+      "portMs": 759
     },
     {
       "id": "1585_1",
       "size": 82,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 469
+      "oracleMs": 12,
+      "portMs": 739
     },
     {
       "id": "2391_1",
       "size": 82,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 479
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 747
     },
     {
       "id": "2564",
       "size": 82,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 485
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 768
     },
     {
       "id": "2572",
       "size": 82,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 485
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 720
     },
     {
       "id": "2721",
       "size": 82,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 482
+      "oracleMs": 14,
+      "portMs": 696
     },
     {
       "id": "graphs-b79",
       "size": 82,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 475
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 709
     },
     {
       "id": "tree-doc-dotguide-Mrecord",
       "size": 82,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 481
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 703
     },
     {
       "id": "tree-doc-dotguide-trapezium",
       "size": 82,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 490
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 750
     },
     {
       "id": "2406",
       "size": 83,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 472
+      "oracleMs": 23,
+      "portMs": 749
     },
     {
       "id": "tree-doc-neato-G4_lenwt",
       "size": 83,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 480
+      "oracleMs": 21,
+      "portMs": 762
     },
     {
       "id": "165_3",
       "size": 84,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 482
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 773
     },
     {
       "id": "graphs-longflat",
       "size": 86,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 464
+      "oracleMs": 12,
+      "portMs": 747
     },
     {
       "id": "graphs-rowcolsep",
       "size": 86,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 470
+      "oracleWallMs": 13,
+      "portMs": 730
     },
     {
       "id": "tree-doc-dotguide-invtriangle",
       "size": 86,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 499
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 718
     },
     {
       "id": "tree-graphs-directed-longflat",
       "size": 86,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 479
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 724
     },
     {
       "id": "1444",
       "size": 87,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 450
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 696
     },
     {
       "id": "1444-2",
       "size": 87,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 460
+      "oracleMs": 15,
+      "portMs": 722
     },
     {
       "id": "2168_4",
       "size": 87,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 487
+      "oracleMs": 15,
+      "portMs": 757
     },
     {
       "id": "165_2",
       "size": 88,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 469
+      "oracleMs": 23,
+      "portMs": 793
     },
     {
       "id": "tree-doc-dotguide-doublecircle",
       "size": 88,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 469
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 796
     },
     {
       "id": "tree-doc-dotguide-invtrapezium",
       "size": 88,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 483
+      "oracleMs": 20,
+      "portMs": 750
     },
     {
       "id": "tree-doc-dotguide-doubleoctagon",
       "size": 90,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 484
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 700
     },
     {
       "id": "tree-doc-dotguide-parallelogram",
       "size": 90,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 465
+      "oracleMs": 15,
+      "portMs": 746
     },
     {
       "id": "tree-doc-dotguide-tripleoctagon",
       "size": 90,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 492
+      "oracleMs": 23,
+      "portMs": 703
     },
     {
       "id": "2643",
       "size": 91,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 473
+      "oracleMs": 18,
+      "portMs": 773
     },
     {
       "id": "1644",
       "size": 92,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 468
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 702
     },
     {
       "id": "tree-doc-infosrc-mrecord",
       "size": 92,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 473
+      "oracleMs": 16,
+      "portMs": 701
     },
     {
       "id": "2460",
       "size": 93,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 446
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 716
     },
     {
       "id": "tree-doc-dotguide-constraint",
       "size": 93,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 454
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 739
     },
     {
       "id": "tree-doc-infosrc-constraint",
       "size": 93,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 461
+      "oracleMs": 18,
+      "portMs": 738
     },
     {
       "id": "tree-doc-dotguide-point",
       "size": 95,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 453
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 765
     },
     {
       "id": "2762",
       "size": 96,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 451
+      "oracleMs": 15,
+      "portMs": 749
     },
     {
       "id": "tree-doc-dotguide-polygon",
       "size": 96,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 463
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 772
     },
     {
       "id": "2437",
       "size": 98,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 458
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 785
     },
     {
       "id": "graphs-Latin1",
       "size": 99,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 465
+      "oracleMs": 18,
+      "portMs": 735
     },
     {
       "id": "tree-doc-infosrc-colorlist",
       "size": 99,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 456
+      "oracleMs": 17,
+      "portMs": 771
     },
     {
       "id": "tree-graphs-directed-Latin1",
       "size": 99,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 450
+      "oracleMs": 14,
+      "portMs": 817
     },
     {
       "id": "2352",
       "size": 100,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 459
+      "portMs": 915
     },
     {
       "id": "2352_1",
       "size": 102,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 453
+      "oracleMs": 18,
+      "portMs": 963
     },
     {
       "id": "2352_2",
       "size": 102,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 460
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 1001
     },
     {
       "id": "tree-doc-dotguide-crow",
       "size": 102,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 484
+      "oracleMs": 16,
+      "portMs": 983
     },
     {
       "id": "tree-doc-dotguide-boxarrow",
       "size": 103,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 450
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 876
     },
     {
       "id": "tree-doc-dotguide-dot",
       "size": 103,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 440
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 1032
     },
     {
       "id": "tree-doc-dotguide-inv",
       "size": 103,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 461
+      "oracleMs": 14,
+      "portMs": 906
     },
     {
       "id": "tree-doc-dotguide-tee",
       "size": 103,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 446
+      "oracleMs": 14,
+      "portMs": 934
     },
     {
       "id": "tree-doc-dotguide-vee",
       "size": 103,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 464
+      "oracleMs": 15,
+      "portMs": 800
     },
     {
       "id": "1308",
       "size": 104,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 464
+      "oracleMs": 18,
+      "portMs": 730
     },
     {
       "id": "2768",
       "size": 104,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 447
+      "oracleMs": 15,
+      "portMs": 762
     },
     {
       "id": "graphs-b545",
       "size": 104,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 467
+      "oracleMs": 16,
+      "portMs": 713
     },
     {
       "id": "tree-doc-dotguide-no_arrow",
       "size": 104,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 463
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 761
     },
     {
       "id": "tree-doc-dotguide-odot",
       "size": 104,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 449
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 750
     },
     {
       "id": "graphs-b146",
       "size": 105,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 459
+      "oracleMs": 15,
+      "portMs": 745
     },
     {
       "id": "linux.i386-trivial_dot",
       "size": 105,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 451
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 762
     },
     {
       "id": "linux.x86-trivial_dot",
       "size": 105,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 451
+      "oracleMs": 16,
+      "portMs": 808
     },
     {
       "id": "macosx-trivial_dot",
       "size": 105,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 439
+      "oracleMs": 17,
+      "portMs": 756
     },
     {
       "id": "nshare-trivial_dot",
       "size": 105,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 459
+      "oracleMs": 16,
+      "portMs": 724
     },
     {
       "id": "windows-trivial_dot",
       "size": 105,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 437
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 756
     },
     {
       "id": "2761",
       "size": 106,
       "status": "pass",
-      "oracleMs": 10,
-      "portMs": 446
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 745
     },
     {
       "id": "tree-doc-dotguide-curve",
       "size": 106,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 452
+      "oracleMs": 17,
+      "portMs": 753
     },
     {
       "id": "tree-doc-dotguide-invdot",
       "size": 106,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 458
+      "oracleMs": 14,
+      "portMs": 761
     },
     {
       "id": "tree-doc-dotguide-normal",
       "size": 106,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 453
+      "oracleMs": 14,
+      "portMs": 879
     },
     {
       "id": "2870_2",
       "size": 107,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 453
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 767
     },
     {
       "id": "tree-doc-dotguide-diamondarrow",
       "size": 107,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 455
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 768
     },
     {
       "id": "tree-doc-dotguide-icurve",
       "size": 107,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 463
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 738
     },
     {
       "id": "tree-doc-dotguide-invodot",
       "size": 107,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 466
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 782
     },
     {
       "id": "tree-doc-dotguide-oinvdot",
       "size": 107,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 446
+      "oracleMs": 15,
+      "portMs": 724
     },
     {
       "id": "graphs-b60",
       "size": 112,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 460
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 795
     },
     {
       "id": "graphs-b491",
@@ -1173,30 +1129,29 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 450
+      "portMs": 771
     },
     {
       "id": "graphs-dir",
       "size": 113,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 456
+      "oracleMs": 17,
+      "portMs": 770
     },
     {
       "id": "2087",
       "size": 118,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 474
+      "portMs": 770
     },
     {
       "id": "graphs-b993",
       "size": 118,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 464
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 742
     },
     {
       "id": "1902",
@@ -1204,546 +1159,535 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 460
+      "portMs": 768
     },
     {
       "id": "regression_tests-shapes-reference-plain",
       "size": 121,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 452
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 722
     },
     {
       "id": "graphs-b62",
       "size": 123,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 476
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 780
     },
     {
       "id": "graphs-b73",
       "size": 124,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 448
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 777
     },
     {
       "id": "2762_1",
       "size": 125,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 474
+      "oracleMs": 21,
+      "portMs": 728
     },
     {
       "id": "reference-test_reference-001.001",
       "size": 126,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 453
+      "oracleMs": 15,
+      "portMs": 862
     },
     {
       "id": "2759",
       "size": 128,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 484
+      "oracleMs": 15,
+      "portMs": 825
     },
     {
       "id": "regression_tests-shapes-reference-box",
       "size": 128,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 461
+      "oracleMs": 16,
+      "portMs": 740
     },
     {
       "id": "regression_tests-shapes-reference-cds",
       "size": 128,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 447
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 769
     },
     {
       "id": "regression_tests-shapes-reference-tab",
       "size": 128,
       "status": "pass",
       "oracleMs": 11,
-      "portMs": 452
+      "oracleWallMs": 12,
+      "portMs": 804
     },
     {
       "id": "regression_tests-shapes-reference-utr",
       "size": 128,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 480
+      "oracleMs": 15,
+      "portMs": 770
     },
     {
       "id": "162",
       "size": 129,
       "status": "pass",
       "oracleMs": 11,
-      "portMs": 507
+      "oracleWallMs": 12,
+      "portMs": 797
     },
     {
       "id": "graphs-edgeclip",
       "size": 129,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 465
+      "oracleMs": 12,
+      "portMs": 752
     },
     {
       "id": "regression_tests-shapes-reference-none",
       "size": 129,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 460
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 777
     },
     {
       "id": "regression_tests-shapes-reference-note",
       "size": 129,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 468
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 771
     },
     {
       "id": "regression_tests-shapes-reference-oval",
       "size": 129,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 461
+      "oracleMs": 19,
+      "portMs": 808
     },
     {
       "id": "regression_tests-shapes-reference-rect",
       "size": 129,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 455
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 745
     },
     {
       "id": "regression_tests-shapes-reference-box3d",
       "size": 130,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 442
+      "oracleMs": 21,
+      "portMs": 771
     },
     {
       "id": "regression_tests-shapes-reference-circle",
       "size": 130,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 461
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 774
     },
     {
       "id": "regression_tests-shapes-reference-house",
       "size": 130,
       "status": "pass",
       "oracleMs": 11,
-      "portMs": 453
+      "oracleWallMs": 12,
+      "portMs": 760
     },
     {
       "id": "regression_tests-shapes-reference-square",
       "size": 130,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 451
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 782
     },
     {
       "id": "graphs-pack",
       "size": 131,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 470
+      "oracleMs": 18,
+      "portMs": 795
     },
     {
       "id": "regression_tests-shapes-reference-Mcircle",
       "size": 131,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 459
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 758
     },
     {
       "id": "regression_tests-shapes-reference-Msquare",
       "size": 131,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 452
+      "oracleMs": 16,
+      "portMs": 745
     },
     {
       "id": "regression_tests-shapes-reference-folder",
       "size": 131,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 448
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 752
     },
     {
       "id": "regression_tests-shapes-reference-larrow",
       "size": 131,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 456
+      "oracleMs": 19,
+      "portMs": 781
     },
     {
       "id": "regression_tests-shapes-reference-rarrow",
       "size": 131,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 496
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 777
     },
     {
       "id": "tree-doc-neato-G4_pinned",
       "size": 131,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 464
+      "oracleMs": 13,
+      "portMs": 770
     },
     {
       "id": "regression_tests-shapes-reference-diamond",
       "size": 132,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 465
+      "oracleMs": 14,
+      "portMs": 737
     },
     {
       "id": "regression_tests-shapes-reference-ellipse",
       "size": 132,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 461
+      "oracleMs": 13,
+      "portMs": 719
     },
     {
       "id": "regression_tests-shapes-reference-hexagon",
       "size": 132,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 452
+      "oracleMs": 15,
+      "portMs": 723
     },
     {
       "id": "regression_tests-shapes-reference-octagon",
       "size": 132,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 453
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 688
     },
     {
       "id": "regression_tests-shapes-reference-polygon",
       "size": 132,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 470
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 741
     },
     {
       "id": "regression_tests-shapes-reference-rnastab",
       "size": 132,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 451
+      "oracleMs": 14,
+      "portMs": 764
     },
     {
       "id": "graphs-b33",
       "size": 133,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 443
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 731
     },
     {
       "id": "graphs-user_shapes",
       "size": 133,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 479
+      "oracleMs": 17,
+      "portMs": 795
     },
     {
       "id": "regression_tests-shapes-reference-Mdiamond",
       "size": 133,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 456
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 742
     },
     {
       "id": "regression_tests-shapes-reference-assembly",
       "size": 133,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 451
+      "oracleMs": 13,
+      "portMs": 729
     },
     {
       "id": "regression_tests-shapes-reference-cylinder",
       "size": 133,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 445
+      "portMs": 718
     },
     {
       "id": "regression_tests-shapes-reference-invhouse",
       "size": 133,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 463
+      "oracleMs": 19,
+      "portMs": 734
     },
     {
       "id": "regression_tests-shapes-reference-pentagon",
       "size": 133,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 445
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 770
     },
     {
       "id": "regression_tests-shapes-reference-promoter",
       "size": 133,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 452
+      "oracleMs": 12,
+      "portMs": 704
     },
     {
       "id": "regression_tests-shapes-reference-ribosite",
       "size": 133,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 443
+      "oracleMs": 16,
+      "portMs": 741
     },
     {
       "id": "regression_tests-shapes-reference-septagon",
       "size": 133,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 455
+      "oracleMs": 14,
+      "portMs": 724
     },
     {
       "id": "regression_tests-shapes-reference-triangle",
       "size": 133,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 457
+      "oracleMs": 15,
+      "portMs": 707
     },
     {
       "id": "graphs-b73a",
       "size": 134,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 458
+      "oracleMs": 13,
+      "portMs": 763
     },
     {
       "id": "regression_tests-shapes-reference-component",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 454
+      "oracleMs": 16,
+      "portMs": 715
     },
     {
       "id": "regression_tests-shapes-reference-insulator",
       "size": 134,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 460
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 762
     },
     {
       "id": "regression_tests-shapes-reference-lpromoter",
       "size": 134,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 447
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 712
     },
     {
       "id": "regression_tests-shapes-reference-noverhang",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 447
+      "oracleMs": 20,
+      "portMs": 732
     },
     {
       "id": "regression_tests-shapes-reference-plaintext",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 442
+      "oracleMs": 18,
+      "portMs": 721
     },
     {
       "id": "regression_tests-shapes-reference-rectangle",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 480
+      "oracleMs": 18,
+      "portMs": 703
     },
     {
       "id": "regression_tests-shapes-reference-rpromoter",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 467
+      "oracleMs": 14,
+      "portMs": 742
     },
     {
       "id": "regression_tests-shapes-reference-signature",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 471
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 739
     },
     {
       "id": "regression_tests-shapes-reference-trapezium",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 484
+      "oracleMs": 13,
+      "portMs": 704
     },
     {
       "id": "regression_tests-shapes-reference-underline",
       "size": 134,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 452
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 737
     },
     {
       "id": "regression_tests-shapes-reference-point",
       "size": 135,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 444
+      "oracleMs": 14,
+      "portMs": 711
     },
     {
       "id": "regression_tests-shapes-reference-primersite",
       "size": 135,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 462
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 755
     },
     {
       "id": "regression_tests-shapes-reference-terminator",
       "size": 135,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 470
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 727
     },
     {
       "id": "regression_tests-shapes-reference-invtriangle",
       "size": 136,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 452
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 727
     },
     {
       "id": "regression_tests-shapes-reference-proteinstab",
       "size": 136,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 480
+      "oracleMs": 14,
+      "portMs": 713
     },
     {
       "id": "regression_tests-shapes-reference-invtrapezium",
       "size": 137,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 452
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 732
     },
     {
       "id": "regression_tests-shapes-reference-proteasesite",
       "size": 137,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 465
+      "oracleMs": 14,
+      "portMs": 773
     },
     {
       "id": "regression_tests-shapes-reference-fivepoverhang",
       "size": 138,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 462
+      "oracleMs": 18,
+      "portMs": 750
     },
     {
       "id": "1425",
       "size": 139,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 453
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 758
     },
     {
       "id": "regression_tests-shapes-reference-egg",
       "size": 139,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 441
+      "oracleMs": 14,
+      "portMs": 730
     },
     {
       "id": "regression_tests-shapes-reference-threepoverhang",
       "size": 139,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 456
+      "oracleMs": 14,
+      "portMs": 728
     },
     {
       "id": "regression_tests-shapes-reference-restrictionsite",
       "size": 140,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 450
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 739
     },
     {
       "id": "2756_1",
       "size": 141,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 451
+      "oracleMs": 21,
+      "portMs": 748
     },
     {
       "id": "regression_tests-shapes-reference-star",
       "size": 141,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 465
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 753
     },
     {
       "id": "2821_2",
       "size": 142,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 444
+      "oracleMs": 13,
+      "portMs": 752
     },
     {
       "id": "regression_tests-shapes-reference-doublecircle",
       "size": 144,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 458
+      "oracleMs": 10,
+      "portMs": 738
     },
     {
       "id": "regression_tests-shapes-reference-doubleoctagon",
@@ -1751,365 +1695,369 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 449
+      "portMs": 713
     },
     {
       "id": "regression_tests-shapes-reference-tripleoctagon",
       "size": 145,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 454
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 784
     },
     {
       "id": "2342",
       "size": 146,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 464
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 717
     },
     {
       "id": "graphs-clust1",
       "size": 146,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 464
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 806
     },
     {
       "id": "graphs-clust2",
       "size": 146,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 474
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 739
     },
     {
       "id": "graphs-clust3",
       "size": 146,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 503
+      "oracleMs": 16,
+      "portMs": 839
     },
     {
       "id": "tree-graphs-directed-clust1",
       "size": 146,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 473
+      "oracleMs": 14,
+      "portMs": 742
     },
     {
       "id": "tree-graphs-directed-clust2",
       "size": 146,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 457
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 763
     },
     {
       "id": "tree-graphs-directed-clust3",
       "size": 146,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 463
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 715
     },
     {
       "id": "2821_1",
       "size": 147,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 492
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 731
     },
     {
       "id": "tree-doc-infosrc-fill",
       "size": 147,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 452
+      "oracleMs": 13,
+      "portMs": 795
     },
     {
       "id": "1221",
       "size": 149,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 462
+      "oracleMs": 17,
+      "portMs": 726
     },
     {
       "id": "regression_tests-shapes-reference-parallelogram",
       "size": 149,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 458
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 729
     },
     {
       "id": "2821_0",
       "size": 154,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 456
+      "oracleMs": 18,
+      "portMs": 754
     },
     {
       "id": "2761_1",
       "size": 155,
       "status": "pass",
-      "oracleMs": 10,
-      "portMs": 453
+      "oracleMs": 17,
+      "portMs": 783
     },
     {
       "id": "705",
       "size": 155,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 459
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 739
     },
     {
       "id": "graphs-record2",
       "size": 155,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 456
+      "oracleMs": 22,
+      "portMs": 766
     },
     {
       "id": "share-Latin1",
       "size": 155,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 448
+      "oracleMs": 13,
+      "portMs": 755
     },
     {
       "id": "tree-graphs-directed-record2",
       "size": 155,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 463
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 821
     },
     {
       "id": "windows-Latin1",
       "size": 155,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 449
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 705
     },
     {
       "id": "2760",
       "size": 161,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 471
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 750
     },
     {
       "id": "graphs-ordering",
       "size": 161,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 470
+      "oracleMs": 17,
+      "portMs": 814
     },
     {
       "id": "graphs-try",
       "size": 163,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 466
+      "oracleMs": 19,
+      "portMs": 767
     },
     {
       "id": "tree-graphs-directed-try",
       "size": 163,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 485
+      "oracleMs": 21,
+      "portMs": 741
     },
     {
       "id": "graphs-d",
       "size": 165,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 484
+      "oracleMs": 18,
+      "portMs": 813
     },
     {
       "id": "1514",
       "size": 168,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 467
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 744
     },
     {
       "id": "2436",
       "size": 168,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 476
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 767
     },
     {
       "id": "2639",
       "size": 170,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 468
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 819
     },
     {
       "id": "2615",
       "size": 173,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 493
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 759
     },
     {
       "id": "2484",
       "size": 182,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 467
+      "oracleMs": 16,
+      "portMs": 737
     },
     {
       "id": "graphs-fdp",
       "size": 183,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 480
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 748
     },
     {
       "id": "graphs-labelclust-ndd",
       "size": 186,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 467
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 760
     },
     {
       "id": "tree-doc-dotguide-graph1",
       "size": 186,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 461
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 821
     },
     {
       "id": "graphs-b58",
       "size": 194,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 475
+      "oracleMs": 18,
+      "portMs": 758
     },
     {
       "id": "graphs-labelclust-fdd",
       "size": 202,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 463
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 743
     },
     {
       "id": "graphs-labelclust-ntd",
       "size": 206,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 458
+      "oracleMs": 15,
+      "portMs": 753
     },
     {
       "id": "2866",
       "size": 207,
       "status": "pass",
-      "oracleMs": 34,
-      "portMs": 493
+      "oracleMs": 48,
+      "portMs": 795
     },
     {
       "id": "2870_3",
       "size": 207,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 455
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 778
     },
     {
       "id": "graphs-nestedclust",
       "size": 207,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 481
+      "oracleMs": 15,
+      "portMs": 770
     },
     {
       "id": "graphs-labelclust-ndl",
       "size": 208,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 474
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 754
     },
     {
       "id": "graphs-labelclust-nbd",
       "size": 209,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 463
+      "oracleWallMs": 14,
+      "portMs": 766
     },
     {
       "id": "graphs-labelclust-ndr",
       "size": 209,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 456
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 701
     },
     {
       "id": "tree-doc-infosrc-round",
       "size": 209,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 454
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 712
     },
     {
       "id": "graphs-labelclust-ndc",
       "size": 210,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 459
+      "oracleMs": 13,
+      "portMs": 807
     },
     {
       "id": "2563",
       "size": 213,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 456
+      "oracleMs": 15,
+      "portMs": 730
     },
     {
       "id": "258",
       "size": 218,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 461
+      "oracleMs": 25,
+      "portMs": 752
     },
     {
       "id": "1879-2",
       "size": 221,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 446
+      "oracleMs": 52,
+      "portMs": 813
     },
     {
       "id": "2295",
       "size": 221,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 467
+      "oracleMs": 19,
+      "portMs": 1038
     },
     {
       "id": "graphs-b7",
       "size": 222,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 461
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 799
     },
     {
       "id": "graphs-labelclust-ftd",
@@ -2117,141 +2065,139 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 466
+      "portMs": 766
     },
     {
       "id": "2683",
       "size": 223,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 456
+      "oracleMs": 14,
+      "portMs": 834
     },
     {
       "id": "graphs-labelclust-fdl",
       "size": 224,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 452
+      "oracleMs": 13,
+      "portMs": 766
     },
     {
       "id": "2759_1",
       "size": 225,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 453
+      "oracleWallMs": 13,
+      "portMs": 836
     },
     {
       "id": "graphs-labelclust-fbd",
       "size": 225,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 457
+      "oracleMs": 17,
+      "portMs": 808
     },
     {
       "id": "graphs-labelclust-fdr",
       "size": 225,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 460
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 782
     },
     {
       "id": "graphs-labelclust-fdc",
       "size": 226,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 456
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 774
     },
     {
       "id": "graphs-labelroot-ndd",
       "size": 227,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 467
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 809
     },
     {
       "id": "graphs-rootlabel",
       "size": 227,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 457
+      "portMs": 780
     },
     {
       "id": "tree-doc-dotguide-poly",
       "size": 227,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 461
+      "oracleMs": 21,
+      "portMs": 840
     },
     {
       "id": "graphs-labelclust-ntl",
       "size": 228,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 469
+      "oracleMs": 21,
+      "portMs": 846
     },
     {
       "id": "graphs-labelclust-ntr",
       "size": 229,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 465
+      "oracleMs": 20,
+      "portMs": 784
     },
     {
       "id": "graphs-labelclust-ntc",
       "size": 230,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 458
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 778
     },
     {
       "id": "tree-doc-infosrc-fixed",
       "size": 230,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 466
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 776
     },
     {
       "id": "graphs-labelclust-nbl",
       "size": 231,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 460
+      "oracleMs": 17,
+      "portMs": 761
     },
     {
       "id": "graphs-labelclust-nbr",
       "size": 232,
       "status": "pass",
-      "oracleMs": 10,
-      "oracleWallMs": 11,
-      "portMs": 467
+      "oracleMs": 20,
+      "portMs": 726
     },
     {
       "id": "graphs-labelclust-nbc",
       "size": 233,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 506
+      "oracleMs": 12,
+      "portMs": 774
     },
     {
       "id": "graphs-process",
       "size": 234,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 502
+      "oracleMs": 12,
+      "portMs": 771
     },
     {
       "id": "tree-graphs-undirected-process",
       "size": 234,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 490
+      "oracleMs": 20,
+      "portMs": 810
     },
     {
       "id": "144_no_ortho",
@@ -2259,528 +2205,542 @@
       "status": "pass",
       "oracleMs": 11,
       "oracleWallMs": 12,
-      "portMs": 492
+      "portMs": 742
     },
     {
       "id": "2609",
       "size": 238,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 457
+      "oracleMs": 15,
+      "portMs": 755
     },
     {
       "id": "graphs-clust5",
       "size": 238,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 503
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 757
     },
     {
       "id": "tree-graphs-directed-clust5",
       "size": 238,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 475
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 784
     },
     {
       "id": "graphs-sb_box",
       "size": 241,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 491
+      "oracleMs": 11,
+      "portMs": 792
     },
     {
       "id": "graphs-labelroot-fdd",
       "size": 243,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 483
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 816
     },
     {
       "id": "2764",
       "size": 244,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 514
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 785
     },
     {
       "id": "graphs-labelclust-ftl",
       "size": 244,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 475
+      "portMs": 716
     },
     {
       "id": "graphs-sb_circle",
       "size": 244,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 458
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 811
     },
     {
       "id": "graphs-labelclust-ftr",
       "size": 245,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 491
+      "oracleMs": 19,
+      "portMs": 809
     },
     {
       "id": "graphs-labelroot-ntd",
       "size": 245,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 475
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 776
     },
     {
       "id": "graphs-labelclust-ftc",
       "size": 246,
       "status": "pass",
       "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 494
+      "portMs": 787
     },
     {
       "id": "graphs-labelclust-fbl",
       "size": 247,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 468
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 776
     },
     {
       "id": "graphs-labelroot-ndl",
       "size": 247,
       "status": "pass",
-      "oracleMs": 16,
-      "portMs": 504
+      "oracleMs": 18,
+      "portMs": 803
     },
     {
       "id": "graphs-labelclust-fbr",
       "size": 248,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 468
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 751
     },
     {
       "id": "graphs-labelroot-nbd",
       "size": 248,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 471
+      "oracleMs": 17,
+      "portMs": 751
     },
     {
       "id": "graphs-labelroot-ndr",
       "size": 248,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 499
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 781
     },
     {
       "id": "graphs-p3",
       "size": 248,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 508
+      "oracleMs": 23,
+      "portMs": 715
     },
     {
       "id": "121",
       "size": 249,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 492
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 732
     },
     {
       "id": "graphs-labelclust-fbc",
       "size": 249,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 482
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 789
     },
     {
       "id": "graphs-labelroot-ndc",
       "size": 249,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 469
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 752
     },
     {
       "id": "tree-graphs-directed-clust",
       "size": 255,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 461
+      "oracleMs": 15,
+      "portMs": 752
     },
     {
       "id": "925",
       "size": 256,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 472
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 739
     },
     {
       "id": "graphs-b145",
       "size": 256,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 490
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 788
     },
     {
       "id": "graphs-clust",
       "size": 256,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 482
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 838
     },
     {
       "id": "graphs-p2",
       "size": 256,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 495
+      "oracleMs": 16,
+      "portMs": 797
     },
     {
       "id": "144_ortho",
       "size": 257,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 486
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 815
     },
     {
       "id": "graphs-layers",
       "size": 258,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 484
+      "oracleWallMs": 13,
+      "portMs": 780
     },
     {
       "id": "graphs-p",
       "size": 259,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 492
+      "oracleMs": 16,
+      "portMs": 824
     },
     {
       "id": "graphs-layer",
       "size": 260,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 640
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 752
     },
     {
       "id": "graphs-labelroot-ftd",
       "size": 261,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 604
+      "oracleMs": 17,
+      "portMs": 757
     },
     {
       "id": "2851",
       "size": 263,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 620
+      "oracleMs": 14,
+      "portMs": 778
     },
     {
       "id": "graphs-labelroot-fdl",
       "size": 263,
       "status": "pass",
-      "oracleMs": 23,
-      "portMs": 566
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 770
     },
     {
       "id": "graphs-labelroot-fbd",
       "size": 264,
       "status": "pass",
       "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 539
+      "portMs": 778
     },
     {
       "id": "graphs-labelroot-fdr",
       "size": 264,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 487
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 832
     },
     {
       "id": "1622_3",
       "size": 265,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 472
+      "oracleMs": 15,
+      "portMs": 765
     },
     {
       "id": "graphs-labelroot-fdc",
       "size": 265,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 482
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 748
     },
     {
       "id": "graphs-labelroot-ntl",
       "size": 265,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 488
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 754
     },
     {
       "id": "1624",
       "size": 266,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 462
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 777
     },
     {
       "id": "graphs-labelroot-ntr",
       "size": 266,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 466
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 783
     },
     {
       "id": "share-a1",
       "size": 266,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 466
+      "oracleMs": 17,
+      "portMs": 862
     },
     {
       "id": "share-a2",
       "size": 266,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 463
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 834
     },
     {
       "id": "share-a3",
       "size": 266,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 478
+      "portMs": 833
     },
     {
       "id": "graphs-labelroot-ntc",
       "size": 267,
       "status": "pass",
       "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 489
+      "portMs": 703
     },
     {
       "id": "graphs-labelroot-nbl",
       "size": 268,
       "status": "pass",
-      "oracleMs": 22,
-      "portMs": 521
+      "oracleMs": 14,
+      "portMs": 834
     },
     {
       "id": "graphs-labelroot-nbr",
       "size": 269,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 498
+      "oracleMs": 22,
+      "portMs": 804
     },
     {
       "id": "graphs-color",
       "size": 270,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 467
+      "oracleMs": 18,
+      "portMs": 863
     },
     {
       "id": "graphs-labelroot-nbc",
       "size": 270,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 473
+      "portMs": 797
     },
     {
       "id": "graphs-layer2",
       "size": 274,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 458
+      "oracleMs": 21,
+      "portMs": 745
     },
     {
       "id": "tree-doc-neato-process",
       "size": 274,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 459
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 886
     },
     {
       "id": "2769_1",
       "size": 277,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 463
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 807
     },
     {
       "id": "graphs-labelroot-ftl",
       "size": 281,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 504
+      "oracleMs": 21,
+      "portMs": 898
     },
     {
       "id": "graphs-labelroot-ftr",
       "size": 282,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 472
+      "oracleMs": 12,
+      "portMs": 832
     },
     {
       "id": "graphs-labelroot-ftc",
       "size": 283,
       "status": "pass",
       "oracleMs": 11,
-      "portMs": 473
+      "oracleWallMs": 12,
+      "portMs": 749
     },
     {
       "id": "graphs-labelroot-fbl",
       "size": 284,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 491
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 794
     },
     {
       "id": "graphs-labelroot-fbr",
       "size": 285,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 480
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 685
     },
     {
       "id": "graphs-compound",
       "size": 286,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 506
+      "oracleMs": 20,
+      "portMs": 783
     },
     {
       "id": "graphs-labelroot-fbc",
       "size": 286,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 475
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 793
     },
     {
       "id": "2852",
       "size": 287,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 514
+      "oracleMs": 14,
+      "portMs": 820
     },
     {
       "id": "tree-doc-dotguide-recordex",
       "size": 287,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 494
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 774
     },
     {
       "id": "graphs-colorscheme",
       "size": 290,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 510
+      "oracleMs": 14,
+      "portMs": 935
     },
     {
       "id": "tree-tclpkg-tcldot-examples-data-demo",
       "size": 295,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 489
+      "oracleMs": 23,
+      "portMs": 755
     },
     {
       "id": "graphs-nojustify",
       "size": 298,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 479
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 815
     },
     {
       "id": "tree-doc-dotguide-compound",
       "size": 303,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 468
+      "oracleMs": 24,
+      "portMs": 771
     },
     {
       "id": "tree-tclpkg-tcldot-examples-data-poly",
       "size": 305,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 485
+      "oracleMs": 11,
+      "portMs": 913
     },
     {
       "id": "2727",
       "size": 306,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 514
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 800
     },
     {
       "id": "2768_1",
       "size": 306,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 487
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 842
     },
     {
       "id": "graphs-p4",
       "size": 309,
       "status": "pass",
       "oracleMs": 14,
-      "portMs": 485
+      "oracleWallMs": 15,
+      "portMs": 788
     },
     {
       "id": "1622_1",
       "size": 311,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 471
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 815
     },
     {
       "id": "2825",
       "size": 312,
       "status": "pass",
       "oracleMs": 11,
-      "portMs": 533
+      "oracleWallMs": 12,
+      "portMs": 856
     },
     {
       "id": "2765",
       "size": 313,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 473
+      "oracleMs": 17,
+      "portMs": 797
     },
     {
       "id": "2521",
       "size": 320,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 484
+      "oracleMs": 15,
+      "portMs": 839
     },
     {
       "id": "2769",
@@ -2788,177 +2748,179 @@
       "status": "pass",
       "oracleMs": 13,
       "oracleWallMs": 14,
-      "portMs": 487
+      "portMs": 952
     },
     {
       "id": "2764_1",
       "size": 321,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 501
+      "oracleMs": 45,
+      "portMs": 730
     },
     {
       "id": "2168_3",
       "size": 322,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 505
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 744
     },
     {
       "id": "2717",
       "size": 325,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 511
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 783
     },
     {
       "id": "1767",
       "size": 326,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 500
+      "oracleMs": 14,
+      "portMs": 1026
     },
     {
       "id": "graphs-flatedge",
       "size": 330,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 469
+      "oracleMs": 12,
+      "portMs": 770
     },
     {
       "id": "graphs-b",
       "size": 338,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 485
+      "oracleMs": 15,
+      "portMs": 764
     },
     {
       "id": "graphs-b117",
       "size": 338,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 488
+      "oracleMs": 16,
+      "portMs": 743
     },
     {
       "id": "graphs-nhg",
       "size": 339,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 481
+      "oracleMs": 13,
+      "portMs": 809
     },
     {
       "id": "tree-graphs-directed-nhg",
       "size": 339,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 465
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 722
     },
     {
       "id": "2168_2",
       "size": 349,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 480
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 732
     },
     {
       "id": "tree-doc-neato-inet",
       "size": 349,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 490
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 743
     },
     {
       "id": "700813",
       "size": 351,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 488
+      "oracleMs": 26,
+      "portMs": 737
     },
     {
       "id": "graphs-ZapfDingbats",
       "size": 360,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 525
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 742
     },
     {
       "id": "graphs-colors",
       "size": 376,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 476
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 810
     },
     {
       "id": "graphs-mike",
       "size": 381,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 524
+      "oracleMs": 20,
+      "portMs": 749
     },
     {
       "id": "tree-graphs-directed-mike",
       "size": 381,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 503
+      "oracleMs": 19,
+      "portMs": 794
     },
     {
       "id": "graphs-ZapfChancery",
       "size": 386,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 473
+      "oracleMs": 17,
+      "portMs": 737
     },
     {
       "id": "2184",
       "size": 393,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 506
+      "portMs": 730
     },
     {
       "id": "2765_1",
       "size": 394,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 480
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 776
     },
     {
       "id": "graphs-sb_box_dbl",
       "size": 397,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 503
+      "oracleWallMs": 13,
+      "portMs": 746
     },
     {
       "id": "graphs-sb_circle_dbl",
       "size": 400,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 504
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 720
     },
     {
       "id": "graphs-clust4",
       "size": 401,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 500
+      "oracleMs": 15,
+      "portMs": 762
     },
     {
       "id": "tree-doc-dotguide-clust1",
       "size": 401,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 492
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 717
     },
     {
       "id": "tree-graphs-directed-clust4",
@@ -2966,133 +2928,137 @@
       "status": "pass",
       "oracleMs": 13,
       "oracleWallMs": 14,
-      "portMs": 503
+      "portMs": 784
     },
     {
       "id": "graphs-clusters",
       "size": 402,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 492
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 774
     },
     {
       "id": "graphs-xlabels",
       "size": 404,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 506
+      "oracleMs": 10,
+      "oracleWallMs": 11,
+      "portMs": 726
     },
     {
       "id": "2368_1",
       "size": 405,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 481
+      "portMs": 742
     },
     {
       "id": "share-longflat",
       "size": 405,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 505
+      "oracleMs": 18,
+      "portMs": 806
     },
     {
       "id": "windows-longflat",
       "size": 409,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 484
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 600
     },
     {
       "id": "2613",
       "size": 411,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 460
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 703
     },
     {
       "id": "graphs-KW91",
       "size": 416,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 476
+      "oracleMs": 18,
+      "portMs": 768
     },
     {
       "id": "tree-graphs-directed-KW91",
       "size": 416,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 474
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 742
     },
     {
       "id": "graphs-records",
       "size": 417,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 493
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 718
     },
     {
       "id": "tree-graphs-directed-records",
       "size": 417,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 467
+      "oracleMs": 15,
+      "portMs": 722
     },
     {
       "id": "linux.i386-radius_dot",
       "size": 418,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 471
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 688
     },
     {
       "id": "linux.x86-radius_dot",
       "size": 418,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 467
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 740
     },
     {
       "id": "macosx-radius_dot",
       "size": 418,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 483
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 878
     },
     {
       "id": "nshare-radius_dot",
       "size": 418,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 495
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 910
     },
     {
       "id": "windows-radius_dot",
       "size": 418,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 464
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 780
     },
     {
       "id": "share-record2",
       "size": 421,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 465
+      "oracleMs": 11,
+      "portMs": 815
     },
     {
       "id": "windows-record2",
       "size": 421,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 477
+      "portMs": 723
     },
     {
       "id": "tree-doc-dotguide-html",
@@ -3100,529 +3066,540 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 473
+      "portMs": 759
     },
     {
       "id": "2879",
       "size": 423,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 480
+      "oracleMs": 21,
+      "portMs": 774
     },
     {
       "id": "graphs-ctext",
       "size": 425,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 490
+      "oracleMs": 16,
+      "portMs": 772
     },
     {
       "id": "tree-graphs-directed-ctext",
       "size": 425,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 481
+      "oracleMs": 16,
+      "portMs": 706
     },
     {
       "id": "358",
       "size": 429,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 498
+      "oracleMs": 16,
+      "portMs": 731
     },
     {
       "id": "tree-doc-dotguide-graph2",
       "size": 434,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 471
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 809
     },
     {
       "id": "2258",
       "size": 460,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 461
+      "oracleMs": 11,
+      "portMs": 792
     },
     {
       "id": "2556",
       "size": 469,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 508
+      "oracleMs": 17,
+      "portMs": 917
     },
     {
       "id": "share-b491",
       "size": 486,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 462
+      "oracleMs": 17,
+      "portMs": 880
     },
     {
       "id": "windows-b491",
       "size": 486,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 467
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 828
     },
     {
       "id": "graphs-b22",
       "size": 488,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 450
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 790
     },
     {
       "id": "1622_0",
       "size": 489,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 494
+      "oracleMs": 13,
+      "portMs": 760
     },
     {
       "id": "graphs-states",
       "size": 492,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 506
+      "oracleMs": 23,
+      "portMs": 813
     },
     {
       "id": "tree-graphs-directed-states",
       "size": 492,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 472
+      "oracleMs": 15,
+      "portMs": 791
     },
     {
       "id": "graphs-grdcluster",
       "size": 497,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 485
+      "oracleMs": 16,
+      "portMs": 773
     },
     {
       "id": "tree-doc-infosrc-tee",
       "size": 506,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 476
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 831
     },
     {
       "id": "graphs-grdradial_node",
       "size": 519,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 483
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 729
     },
     {
       "id": "graphs-russian",
       "size": 520,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 494
+      "oracleMs": 21,
+      "portMs": 729
     },
     {
       "id": "tree-graphs-directed-russian",
       "size": 520,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 478
+      "oracleMs": 21,
+      "portMs": 748
     },
     {
       "id": "graphs-grdlinear_node",
       "size": 523,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 486
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 794
     },
     {
       "id": "2159",
       "size": 538,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 499
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 823
     },
     {
       "id": "graphs-b155",
       "size": 542,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 480
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 743
     },
     {
       "id": "1408",
       "size": 544,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 492
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 678
     },
     {
       "id": "1425_1",
       "size": 544,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 502
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 732
     },
     {
       "id": "2854_1",
       "size": 568,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 472
+      "oracleMs": 11,
+      "portMs": 753
     },
     {
       "id": "graphs-nul_nul",
       "size": 576,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 512
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 784
     },
     {
       "id": "241_0",
       "size": 578,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 515
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 742
     },
     {
       "id": "share-labelclust-ndd",
       "size": 586,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 469
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 690
     },
     {
       "id": "windows-labelclust-ndd",
       "size": 586,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 464
+      "portMs": 803
     },
     {
       "id": "graphs-inv_nul",
       "size": 588,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 513
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 727
     },
     {
       "id": "graphs-tree",
       "size": 588,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 506
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 732
     },
     {
       "id": "tree-doc-dotguide-tree",
       "size": 588,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 505
+      "portMs": 705
     },
     {
       "id": "tree-graphs-directed-tree",
       "size": 588,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 506
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 761
     },
     {
       "id": "tree-graphs-directed-arr_none",
       "size": 591,
       "status": "pass",
-      "oracleMs": 18,
-      "portMs": 497
+      "oracleMs": 24,
+      "portMs": 755
     },
     {
       "id": "tree-doc-dotguide-fsm",
       "size": 592,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 486
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 738
     },
     {
       "id": "graphs-b68",
       "size": 595,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 512
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 778
     },
     {
       "id": "share-labelclust-fdd",
       "size": 595,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 504
+      "oracleMs": 17,
+      "portMs": 731
     },
     {
       "id": "windows-labelclust-fdd",
       "size": 595,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 489
+      "oracleMs": 16,
+      "portMs": 699
     },
     {
       "id": "linux.x86-edgeclip_dot",
       "size": 599,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 520
+      "oracleMs": 15,
+      "portMs": 759
     },
     {
       "id": "macosx-edgeclip_dot",
       "size": 599,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 493
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 758
     },
     {
       "id": "nshare-edgeclip_dot",
       "size": 599,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 547
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 715
     },
     {
       "id": "share-labelclust-ntd",
       "size": 603,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 575
+      "oracleMs": 16,
+      "portMs": 711
     },
     {
       "id": "windows-labelclust-ntd",
       "size": 603,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 502
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 754
     },
     {
       "id": "graphs-fsm",
       "size": 605,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 500
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 742
     },
     {
       "id": "share-labelclust-ndl",
       "size": 605,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 505
+      "oracleMs": 11,
+      "portMs": 765
     },
     {
       "id": "tree-graphs-directed-fsm",
       "size": 605,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 530
+      "oracleMs": 11,
+      "portMs": 767
     },
     {
       "id": "windows-labelclust-ndl",
       "size": 605,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 493
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 746
     },
     {
       "id": "share-labelclust-ndr",
       "size": 606,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 490
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 740
     },
     {
       "id": "windows-labelclust-ndr",
       "size": 606,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 510
+      "portMs": 773
     },
     {
       "id": "share-labelclust-ndc",
       "size": 607,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 512
+      "oracleMs": 15,
+      "portMs": 779
     },
     {
       "id": "windows-labelclust-ndc",
       "size": 607,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 506
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 761
     },
     {
       "id": "1990",
       "size": 610,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 482
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 773
     },
     {
       "id": "share-labelclust-nbd",
       "size": 611,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 498
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 775
     },
     {
       "id": "windows-labelclust-nbd",
       "size": 611,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 460
+      "oracleMs": 20,
+      "portMs": 791
     },
     {
       "id": "share-labelclust-ftd",
       "size": 612,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 484
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 735
     },
     {
       "id": "windows-labelclust-ftd",
       "size": 612,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 496
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 786
     },
     {
       "id": "share-labelclust-fdl",
       "size": 614,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 472
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 769
     },
     {
       "id": "windows-labelclust-fdl",
       "size": 614,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 511
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 849
     },
     {
       "id": "share-labelclust-fbd",
       "size": 615,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 475
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 850
     },
     {
       "id": "windows-labelclust-fbd",
       "size": 615,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 489
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 779
     },
     {
       "id": "share-labelclust-fdc",
       "size": 616,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 487
+      "oracleMs": 12,
+      "portMs": 773
     },
     {
       "id": "share-labelclust-fdr",
       "size": 616,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 488
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 809
     },
     {
       "id": "windows-labelclust-fdc",
       "size": 616,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 490
+      "oracleMs": 14,
+      "portMs": 863
     },
     {
       "id": "windows-labelclust-fdr",
       "size": 616,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 501
+      "oracleMs": 16,
+      "portMs": 868
     },
     {
       "id": "tree-doc-neato-fancy",
       "size": 617,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 527
+      "oracleMs": 15,
+      "portMs": 860
     },
     {
       "id": "graphs-inv_inv",
       "size": 618,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 482
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 837
     },
     {
       "id": "linux.x86-rowcolsep_dot1",
       "size": 619,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 480
+      "portMs": 847
     },
     {
       "id": "macosx-rowcolsep_dot1",
       "size": 619,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 489
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 796
     },
     {
       "id": "nshare-rowcolsep_dot1",
       "size": 619,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 473
+      "portMs": 764
     },
     {
       "id": "share-labelroot-ntd",
       "size": 619,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 522
+      "oracleMs": 16,
+      "portMs": 858
     },
     {
       "id": "windows-labelroot-ntd",
       "size": 619,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 482
+      "oracleMs": 11,
+      "portMs": 774
     },
     {
       "id": "graphs-nul_inv",
       "size": 620,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 479
+      "oracleMs": 11,
+      "portMs": 764
     },
     {
       "id": "1856",
@@ -3630,134 +3607,133 @@
       "status": "pass",
       "oracleMs": 14,
       "oracleWallMs": 15,
-      "portMs": 491
+      "portMs": 731
     },
     {
       "id": "2325",
       "size": 621,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 464
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 624
     },
     {
       "id": "linux.x86-rowcolsep_dot",
       "size": 622,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 493
+      "oracleMs": 10,
+      "oracleWallMs": 11,
+      "portMs": 694
     },
     {
       "id": "macosx-rowcolsep_dot",
       "size": 622,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 472
+      "oracleMs": 10,
+      "oracleWallMs": 11,
+      "portMs": 806
     },
     {
       "id": "nshare-rowcolsep_dot",
       "size": 622,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 483
+      "oracleMs": 15,
+      "portMs": 739
     },
     {
       "id": "share-labelclust-ntl",
       "size": 622,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 479
+      "oracleMs": 11,
+      "portMs": 779
     },
     {
       "id": "windows-labelclust-ntl",
       "size": 622,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 478
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 771
     },
     {
       "id": "share-labelclust-ntr",
       "size": 623,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 513
+      "oracleMs": 14,
+      "portMs": 781
     },
     {
       "id": "windows-labelclust-ntr",
       "size": 623,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 495
+      "oracleMs": 12,
+      "portMs": 849
     },
     {
       "id": "share-labelclust-ntc",
       "size": 624,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 518
+      "oracleMs": 23,
+      "portMs": 847
     },
     {
       "id": "windows-labelclust-ntc",
       "size": 624,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 498
+      "oracleMs": 12,
+      "portMs": 754
     },
     {
       "id": "share-labelroot-nbd",
       "size": 625,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 509
+      "oracleMs": 18,
+      "portMs": 820
     },
     {
       "id": "windows-labelroot-nbd",
       "size": 625,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 495
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 811
     },
     {
       "id": "share-labelroot-ftd",
       "size": 627,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 504
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 880
     },
     {
       "id": "windows-labelroot-ftd",
       "size": 627,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 488
+      "oracleMs": 12,
+      "portMs": 891
     },
     {
       "id": "share-labelroot-ndd",
       "size": 628,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 481
+      "oracleMs": 12,
+      "portMs": 875
     },
     {
       "id": "windows-labelroot-ndd",
       "size": 628,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 491
+      "oracleMs": 14,
+      "portMs": 884
     },
     {
       "id": "graphs-hashtable",
       "size": 629,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 501
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 861
     },
     {
       "id": "share-labelroot-fbd",
@@ -3765,395 +3741,388 @@
       "status": "pass",
       "oracleMs": 12,
       "oracleWallMs": 13,
-      "portMs": 502
+      "portMs": 789
     },
     {
       "id": "tree-doc-dotguide-hashtable",
       "size": 629,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 491
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 933
     },
     {
       "id": "tree-graphs-directed-hashtable",
       "size": 629,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 505
+      "oracleMs": 15,
+      "portMs": 919
     },
     {
       "id": "windows-labelroot-fbd",
       "size": 629,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 476
+      "oracleMs": 17,
+      "portMs": 841
     },
     {
       "id": "graphs-val_nul",
       "size": 630,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 465
+      "portMs": 887
     },
     {
       "id": "share-labelclust-nbl",
       "size": 630,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 517
+      "oracleMs": 12,
+      "portMs": 801
     },
     {
       "id": "windows-labelclust-nbl",
       "size": 630,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 494
+      "oracleMs": 11,
+      "oracleWallMs": 12,
+      "portMs": 878
     },
     {
       "id": "share-labelclust-ftl",
       "size": 631,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 498
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 880
     },
     {
       "id": "share-labelclust-nbr",
       "size": 631,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 476
+      "oracleMs": 11,
+      "portMs": 962
     },
     {
       "id": "windows-labelclust-ftl",
       "size": 631,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 496
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 877
     },
     {
       "id": "windows-labelclust-nbr",
       "size": 631,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 506
+      "oracleMs": 23,
+      "portMs": 1062
     },
     {
       "id": "share-labelclust-nbc",
       "size": 632,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 497
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 835
     },
     {
       "id": "share-labelroot-fdd",
       "size": 632,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 504
+      "oracleMs": 22,
+      "portMs": 858
     },
     {
       "id": "windows-labelclust-nbc",
       "size": 632,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 497
+      "portMs": 791
     },
     {
       "id": "windows-labelroot-fdd",
       "size": 632,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 493
+      "oracleMs": 20,
+      "portMs": 747
     },
     {
       "id": "share-labelclust-ftc",
       "size": 633,
       "status": "pass",
       "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 475
+      "portMs": 795
     },
     {
       "id": "share-labelclust-ftr",
       "size": 633,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 515
+      "oracleMs": 13,
+      "portMs": 772
     },
     {
       "id": "windows-labelclust-ftc",
       "size": 633,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 483
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 767
     },
     {
       "id": "windows-labelclust-ftr",
       "size": 633,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 491
+      "oracleMs": 17,
+      "portMs": 815
     },
     {
       "id": "share-labelclust-fbl",
       "size": 634,
       "status": "pass",
       "oracleMs": 14,
-      "portMs": 504
+      "oracleWallMs": 15,
+      "portMs": 812
     },
     {
       "id": "windows-labelclust-fbl",
       "size": 634,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 479
+      "oracleMs": 11,
+      "portMs": 843
     },
     {
       "id": "share-labelroot-ntl",
       "size": 635,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 503
+      "oracleMs": 18,
+      "portMs": 761
     },
     {
       "id": "windows-labelroot-ntl",
       "size": 635,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 477
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 757
     },
     {
       "id": "graphs-inv_val",
       "size": 636,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 467
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 736
     },
     {
       "id": "share-labelclust-fbc",
       "size": 636,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 522
+      "oracleMs": 19,
+      "portMs": 725
     },
     {
       "id": "share-labelclust-fbr",
       "size": 636,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 479
+      "oracleMs": 12,
+      "portMs": 805
     },
     {
       "id": "windows-labelclust-fbc",
       "size": 636,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 516
+      "oracleMs": 19,
+      "portMs": 812
     },
     {
       "id": "windows-labelclust-fbr",
       "size": 636,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 483
+      "portMs": 793
     },
     {
       "id": "share-labelroot-ntc",
       "size": 637,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 495
+      "oracleMs": 12,
+      "portMs": 872
     },
     {
       "id": "share-labelroot-ntr",
       "size": 637,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 483
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 852
     },
     {
       "id": "windows-labelroot-ntc",
       "size": 637,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 520
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 883
     },
     {
       "id": "windows-labelroot-ntr",
       "size": 637,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 469
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 820
     },
     {
       "id": "share-labelroot-nbl",
       "size": 641,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 499
+      "oracleMs": 14,
+      "portMs": 867
     },
     {
       "id": "windows-labelroot-nbl",
       "size": 641,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 492
+      "oracleMs": 15,
+      "portMs": 850
     },
     {
       "id": "share-labelroot-ftl",
       "size": 643,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 512
+      "oracleMs": 15,
+      "portMs": 856
     },
     {
       "id": "share-labelroot-nbc",
       "size": 643,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 483
+      "oracleMs": 17,
+      "portMs": 815
     },
     {
       "id": "share-labelroot-nbr",
       "size": 643,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 495
+      "oracleMs": 18,
+      "portMs": 810
     },
     {
       "id": "windows-labelroot-ftl",
       "size": 643,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 492
+      "oracleMs": 15,
+      "portMs": 807
     },
     {
       "id": "windows-labelroot-nbc",
       "size": 643,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 509
+      "oracleMs": 15,
+      "portMs": 740
     },
     {
       "id": "windows-labelroot-nbr",
       "size": 643,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 490
+      "oracleMs": 13,
+      "portMs": 843
     },
     {
       "id": "share-labelroot-ndl",
       "size": 644,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 492
+      "oracleMs": 21,
+      "portMs": 840
     },
     {
       "id": "windows-labelroot-ndl",
       "size": 644,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 498
+      "oracleMs": 19,
+      "portMs": 793
     },
     {
       "id": "share-labelroot-fbl",
       "size": 645,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 510
+      "portMs": 821
     },
     {
       "id": "share-labelroot-ftc",
       "size": 645,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 496
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 747
     },
     {
       "id": "windows-labelroot-fbl",
       "size": 645,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 506
+      "oracleMs": 18,
+      "portMs": 765
     },
     {
       "id": "windows-labelroot-ftc",
       "size": 645,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 497
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 730
     },
     {
       "id": "share-labelroot-ndc",
       "size": 646,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 476
+      "oracleMs": 14,
+      "portMs": 855
     },
     {
       "id": "share-labelroot-ndr",
       "size": 646,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 502
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 1258
     },
     {
       "id": "windows-labelroot-ndc",
       "size": 646,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 501
+      "oracleMs": 16,
+      "portMs": 1138
     },
     {
       "id": "windows-labelroot-ndr",
       "size": 646,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 477
+      "oracleMs": 13,
+      "portMs": 881
     },
     {
       "id": "share-labelroot-fbc",
       "size": 647,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 495
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 816
     },
     {
       "id": "share-labelroot-ftr",
       "size": 647,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 497
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 892
     },
     {
       "id": "windows-labelroot-fbc",
       "size": 647,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 502
+      "oracleMs": 19,
+      "portMs": 871
     },
     {
       "id": "windows-labelroot-ftr",
@@ -4161,169 +4130,169 @@
       "status": "pass",
       "oracleMs": 11,
       "oracleWallMs": 12,
-      "portMs": 487
+      "portMs": 1073
     },
     {
       "id": "share-labelroot-fdl",
       "size": 648,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 474
+      "oracleMs": 12,
+      "oracleWallMs": 13,
+      "portMs": 1001
     },
     {
       "id": "windows-labelroot-fdl",
       "size": 648,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 513
+      "oracleMs": 13,
+      "portMs": 903
     },
     {
       "id": "share-labelroot-fbr",
       "size": 649,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 468
+      "oracleMs": 16,
+      "portMs": 859
     },
     {
       "id": "windows-labelroot-fbr",
       "size": 649,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 503
+      "oracleMs": 12,
+      "portMs": 966
     },
     {
       "id": "graphs-ER",
       "size": 650,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 497
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 920
     },
     {
       "id": "share-labelroot-fdc",
       "size": 650,
       "status": "pass",
       "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 473
+      "portMs": 1125
     },
     {
       "id": "tree-graphs-undirected-ER",
       "size": 650,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 505
+      "oracleMs": 15,
+      "portMs": 921
     },
     {
       "id": "windows-labelroot-fdc",
       "size": 650,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 488
+      "oracleMs": 12,
+      "portMs": 975
     },
     {
       "id": "2801",
       "size": 651,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 497
+      "portMs": 936
     },
     {
       "id": "share-labelroot-fdr",
       "size": 652,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 491
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 900
     },
     {
       "id": "windows-labelroot-fdr",
       "size": 652,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 505
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 949
     },
     {
       "id": "graphs-nul_val",
       "size": 659,
       "status": "pass",
       "oracleMs": 12,
-      "portMs": 484
+      "portMs": 845
     },
     {
       "id": "graphs-val_inv",
       "size": 660,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 502
+      "oracleMs": 16,
+      "portMs": 771
     },
     {
       "id": "tree-doc-neato-ER",
       "size": 665,
       "status": "pass",
       "oracleMs": 14,
-      "portMs": 497
+      "portMs": 801
     },
     {
       "id": "graphs-b786",
       "size": 667,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 484
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 787
     },
     {
       "id": "2855",
       "size": 668,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 519
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 827
     },
     {
       "id": "graphs-b85",
       "size": 668,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 501
+      "oracleMs": 13,
+      "portMs": 808
     },
     {
       "id": "graphs-ports",
       "size": 677,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 513
+      "oracleMs": 22,
+      "portMs": 852
     },
     {
       "id": "graphs-val_val",
       "size": 678,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 496
+      "oracleWallMs": 14,
+      "portMs": 788
     },
     {
       "id": "graphs-sides",
       "size": 680,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 484
+      "oracleMs": 15,
+      "portMs": 696
     },
     {
       "id": "1581",
       "size": 695,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 496
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 853
     },
     {
       "id": "share-structs",
       "size": 710,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 474
+      "oracleMs": 16,
+      "portMs": 742
     },
     {
       "id": "1658",
@@ -4337,241 +4306,246 @@
       "size": 728,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 500
+      "oracleWallMs": 14,
+      "portMs": 807
     },
     {
       "id": "2168_1",
       "size": 729,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 489
+      "oracleMs": 22,
+      "portMs": 717
     },
     {
       "id": "graphs-html",
       "size": 738,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 489
+      "oracleMs": 17,
+      "portMs": 795
     },
     {
       "id": "graphs-b3",
       "size": 754,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 499
+      "oracleMs": 22,
+      "portMs": 895
     },
     {
       "id": "2497",
       "size": 763,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 464
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 738
     },
     {
       "id": "graphs-rowe",
       "size": 765,
       "status": "pass",
-      "oracleMs": 47,
-      "portMs": 539
+      "oracleMs": 56,
+      "portMs": 839
     },
     {
       "id": "tree-graphs-directed-rowe",
       "size": 765,
       "status": "pass",
-      "oracleMs": 47,
-      "portMs": 545
+      "oracleMs": 60,
+      "portMs": 817
     },
     {
       "id": "graphs-abstract",
       "size": 770,
       "status": "pass",
-      "oracleMs": 49,
-      "portMs": 554
+      "oracleMs": 62,
+      "portMs": 923
     },
     {
       "id": "tree-graphs-directed-abstract",
       "size": 770,
       "status": "pass",
-      "oracleMs": 51,
-      "portMs": 542
+      "oracleMs": 66,
+      "portMs": 834
     },
     {
       "id": "2168_5",
       "size": 777,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 475
+      "oracleMs": 23,
+      "portMs": 766
     },
     {
       "id": "graphs-train11",
       "size": 777,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 499
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 907
     },
     {
       "id": "tree-graphs-directed-train11",
       "size": 777,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 495
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 803
     },
     {
       "id": "graphs-jcctree",
       "size": 778,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 488
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 796
     },
     {
       "id": "tree-graphs-directed-jcctree",
       "size": 778,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 488
+      "oracleMs": 19,
+      "portMs": 903
     },
     {
       "id": "graphs-japanese",
       "size": 789,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 500
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 813
     },
     {
       "id": "tree-graphs-directed-japanese",
       "size": 789,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 497
+      "oracleMs": 19,
+      "portMs": 845
     },
     {
       "id": "graphs-Heawood",
       "size": 790,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 486
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 782
     },
     {
       "id": "tree-graphs-undirected-Heawood",
       "size": 790,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 510
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 926
     },
     {
       "id": "graphs-b34",
       "size": 814,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 480
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 842
     },
     {
       "id": "graphs-fig6",
       "size": 835,
       "status": "pass",
-      "oracleMs": 50,
-      "portMs": 539
+      "oracleMs": 62,
+      "portMs": 947
     },
     {
       "id": "tree-graphs-directed-fig6",
       "size": 835,
       "status": "pass",
-      "oracleMs": 49,
-      "portMs": 551
+      "oracleMs": 75,
+      "portMs": 921
     },
     {
       "id": "graphs-shapes",
       "size": 840,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 508
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 809
     },
     {
       "id": "share-states",
       "size": 858,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 490
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 832
     },
     {
       "id": "windows-states",
       "size": 878,
       "status": "pass",
-      "oracleMs": 16,
-      "portMs": 474
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 832
     },
     {
       "id": "graphs-Petersen",
       "size": 904,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 504
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 830
     },
     {
       "id": "tree-graphs-undirected-Petersen",
       "size": 904,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 493
+      "oracleMs": 17,
+      "portMs": 841
     },
     {
       "id": "linux.x86-nestedclust_dot",
       "size": 907,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 509
+      "oracleMs": 16,
+      "portMs": 796
     },
     {
       "id": "macosx-nestedclust_dot",
       "size": 907,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 490
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 834
     },
     {
       "id": "nshare-nestedclust_dot",
       "size": 907,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 474
+      "oracleMs": 19,
+      "portMs": 770
     },
     {
       "id": "share-flatedge",
       "size": 918,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 499
+      "oracleMs": 14,
+      "portMs": 806
     },
     {
       "id": "graphs-Symbol",
       "size": 924,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 488
+      "oracleMs": 20,
+      "portMs": 812
     },
     {
       "id": "windows-nhg",
       "size": 926,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 512
+      "oracleMs": 16,
+      "portMs": 831
     },
     {
       "id": "share-nhg",
       "size": 938,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 500
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 798
     },
     {
       "id": "graphs-alf",
@@ -4579,7 +4553,7 @@
       "status": "pass",
       "oracleMs": 13,
       "oracleWallMs": 14,
-      "portMs": 513
+      "portMs": 776
     },
     {
       "id": "graphs-record",
@@ -4587,146 +4561,147 @@
       "status": "pass",
       "oracleMs": 14,
       "oracleWallMs": 15,
-      "portMs": 491
+      "portMs": 813
     },
     {
       "id": "tree-graphs-directed-alf",
       "size": 958,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 506
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 874
     },
     {
       "id": "graphs-dfa",
       "size": 959,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 510
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 886
     },
     {
       "id": "tree-graphs-directed-dfa",
       "size": 959,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 487
+      "oracleMs": 15,
+      "portMs": 818
     },
     {
       "id": "2368",
       "size": 960,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 510
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 798
     },
     {
       "id": "graphs-world",
       "size": 980,
       "status": "pass",
-      "oracleMs": 49,
-      "portMs": 537
+      "oracleMs": 61,
+      "portMs": 833
     },
     {
       "id": "tree-graphs-directed-world",
       "size": 980,
       "status": "pass",
-      "oracleMs": 50,
-      "portMs": 555
+      "oracleMs": 61,
+      "portMs": 904
     },
     {
       "id": "graphs-style",
       "size": 983,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 505
+      "oracleMs": 18,
+      "portMs": 842
     },
     {
       "id": "graphs-dd",
       "size": 1053,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 506
+      "oracleMs": 16,
+      "portMs": 774
     },
     {
       "id": "linux.x86-html_dot",
       "size": 1057,
       "status": "pass",
       "oracleMs": 14,
-      "portMs": 477
+      "oracleWallMs": 15,
+      "portMs": 872
     },
     {
       "id": "nshare-html_dot",
       "size": 1058,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 509
+      "oracleWallMs": 14,
+      "portMs": 757
     },
     {
       "id": "2521_1",
       "size": 1062,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 486
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 859
     },
     {
       "id": "2413_1",
       "size": 1076,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 515
+      "oracleMs": 18,
+      "portMs": 820
     },
     {
       "id": "graphs-grdangles",
       "size": 1076,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 485
+      "oracleMs": 22,
+      "portMs": 805
     },
     {
       "id": "graphs-shells",
       "size": 1102,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 520
+      "oracleMs": 22,
+      "portMs": 918
     },
     {
       "id": "tree-graphs-directed-shells",
       "size": 1102,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 492
+      "oracleMs": 18,
+      "portMs": 859
     },
     {
       "id": "tree-graphs-directed-table",
       "size": 1127,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 528
+      "oracleMs": 14,
+      "portMs": 859
     },
     {
       "id": "share-try",
       "size": 1141,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 496
+      "oracleMs": 15,
+      "portMs": 777
     },
     {
       "id": "windows-try",
       "size": 1142,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 512
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 846
     },
     {
       "id": "share-ctext",
       "size": 1171,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 503
+      "oracleMs": 22,
+      "portMs": 834
     },
     {
       "id": "windows-ctext",
@@ -4734,686 +4709,671 @@
       "status": "pass",
       "oracleMs": 13,
       "oracleWallMs": 14,
-      "portMs": 494
+      "portMs": 818
     },
     {
       "id": "linux.x86-flatedge_dot",
       "size": 1177,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 528
+      "oracleMs": 17,
+      "portMs": 803
     },
     {
       "id": "nshare-flatedge_dot",
       "size": 1182,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 489
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 774
     },
     {
       "id": "share-clust3",
       "size": 1195,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 495
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 864
     },
     {
       "id": "windows-clust3",
       "size": 1195,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 469
+      "oracleMs": 18,
+      "portMs": 802
     },
     {
       "id": "share-clust2",
       "size": 1200,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 478
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 800
     },
     {
       "id": "windows-clust2",
       "size": 1200,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 493
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 899
     },
     {
       "id": "graphs-grdshapes",
       "size": 1204,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 502
+      "oracleMs": 19,
+      "portMs": 844
     },
     {
       "id": "share-clust",
       "size": 1218,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 467
+      "oracleMs": 17,
+      "portMs": 866
     },
     {
       "id": "windows-clust",
       "size": 1218,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 474
+      "oracleMs": 15,
+      "portMs": 853
     },
     {
       "id": "share-clust1",
       "size": 1239,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 518
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 932
     },
     {
       "id": "graphs-url",
       "size": 1242,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 503
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 817
     },
     {
       "id": "1896",
       "size": 1261,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 489
+      "oracleMs": 16,
+      "portMs": 904
     },
     {
       "id": "windows-clust1",
       "size": 1261,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 480
+      "oracleMs": 21,
+      "portMs": 936
     },
     {
       "id": "graphs-grammar",
       "size": 1302,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 517
+      "oracleMs": 21,
+      "portMs": 866
     },
     {
       "id": "tree-graphs-directed-grammar",
       "size": 1302,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 527
+      "oracleMs": 20,
+      "portMs": 861
     },
     {
       "id": "1855",
       "size": 1335,
-      "status": "diverged",
-      "oracleMs": 27,
-      "portMs": 662,
-      "nDiffs": 599,
-      "firstDiff": "edge:10->1#0 _draw_ edge:10->1#0/_draw_/op[1].unfilled_bezier[3]: 78.9 vs 78.89"
+      "status": "pass",
+      "oracleMs": 35,
+      "portMs": 1037
     },
     {
       "id": "tree-graphs-directed-switch",
       "size": 1344,
       "status": "pass",
-      "oracleMs": 39,
-      "portMs": 595
+      "oracleMs": 58,
+      "portMs": 949
     },
     {
       "id": "graphs-dpd",
       "size": 1357,
       "status": "pass",
-      "oracleMs": 114,
-      "portMs": 613
+      "oracleMs": 153,
+      "portMs": 998
     },
     {
       "id": "graphs-overlap",
       "size": 1357,
       "status": "pass",
-      "oracleMs": 113,
-      "portMs": 604
+      "oracleMs": 150,
+      "portMs": 1040
     },
     {
       "id": "tree-graphs-directed-biological",
       "size": 1360,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 493
+      "oracleMs": 19,
+      "portMs": 880
     },
     {
       "id": "share-records",
       "size": 1398,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 490
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 809
     },
     {
       "id": "tree-doc-dotguide-clust2",
       "size": 1407,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 492
+      "oracleMs": 17,
+      "portMs": 890
     },
     {
       "id": "graphs-html2",
       "size": 1414,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 500
+      "oracleMs": 15,
+      "portMs": 853
     },
     {
       "id": "windows-records",
       "size": 1416,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 499
+      "oracleMs": 17,
+      "portMs": 882
     },
     {
       "id": "2361",
       "size": 1419,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 545
+      "oracleMs": 22,
+      "portMs": 889
     },
     {
       "id": "graphs-b56",
       "size": 1421,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 514
+      "oracleMs": 14,
+      "portMs": 827
     },
     {
       "id": "graphs-unix",
       "size": 1433,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 533
+      "oracleMs": 20,
+      "portMs": 1008
     },
     {
       "id": "tree-graphs-directed-unix",
       "size": 1433,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 511
+      "oracleMs": 25,
+      "portMs": 882
     },
     {
       "id": "graphs-Times",
       "size": 1437,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 524
+      "oracleMs": 19,
+      "portMs": 994
     },
     {
       "id": "graphs-Bookman",
       "size": 1454,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 500
+      "oracleMs": 24,
+      "portMs": 899
     },
     {
       "id": "graphs-lsunix1",
       "size": 1456,
       "status": "pass",
-      "oracleMs": 18,
-      "portMs": 512
+      "oracleMs": 21,
+      "portMs": 905
     },
     {
       "id": "graphs-lsunix2",
       "size": 1456,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 508
+      "oracleMs": 25,
+      "portMs": 837
     },
     {
       "id": "graphs-Palatino",
       "size": 1462,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 473
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 924
     },
     {
       "id": "241_1",
       "size": 1464,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 513
+      "oracleMs": 24,
+      "portMs": 957
     },
     {
       "id": "graphs-lsunix3",
       "size": 1465,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 490
+      "oracleMs": 21,
+      "portMs": 945
     },
     {
       "id": "graphs-AvantGarde",
       "size": 1484,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 509
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 860
     },
     {
       "id": "graphs-trapeziumlr",
       "size": 1484,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 483
+      "oracleMs": 20,
+      "portMs": 879
     },
     {
       "id": "tree-graphs-directed-trapeziumlr",
       "size": 1484,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 494
+      "oracleMs": 17,
+      "portMs": 862
     },
     {
       "id": "linux.x86-compound_dot",
       "size": 1496,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 496
+      "oracleMs": 25,
+      "portMs": 853
     },
     {
       "id": "macosx-compound_dot",
       "size": 1496,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 481
+      "oracleMs": 19,
+      "portMs": 862
     },
     {
       "id": "nshare-compound_dot",
       "size": 1496,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 486
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 854
     },
     {
       "id": "windows-process",
       "size": 1511,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 476
+      "oracleWallMs": 14,
+      "portMs": 876
     },
     {
       "id": "share-process",
       "size": 1512,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 482
+      "oracleMs": 26,
+      "portMs": 850
     },
     {
       "id": "graphs-NewCenturySchlbk",
       "size": 1526,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 515
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 869
     },
     {
       "id": "2183",
       "size": 1601,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 495
+      "oracleMs": 22,
+      "portMs": 871
     },
     {
       "id": "graphs-triedds",
       "size": 1610,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 469
+      "oracleMs": 20,
+      "portMs": 937
     },
     {
       "id": "tree-graphs-directed-triedds",
       "size": 1610,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 483
+      "oracleMs": 21,
+      "portMs": 849
     },
     {
       "id": "windows-clust5",
       "size": 1695,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 505
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 817
     },
     {
       "id": "share-clust5",
       "size": 1698,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 481
+      "oracleMs": 18,
+      "portMs": 834
     },
     {
       "id": "graphs-grdcolors",
       "size": 1704,
       "status": "pass",
-      "oracleMs": 16,
-      "portMs": 510
+      "oracleMs": 28,
+      "portMs": 857
     },
     {
       "id": "graphs-size",
       "size": 1706,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 493
+      "oracleMs": 18,
+      "portMs": 878
     },
     {
       "id": "share-clust4",
       "size": 1709,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 507
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 830
     },
     {
       "id": "windows-clust4",
       "size": 1709,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 509
+      "oracleMs": 14,
+      "portMs": 971
     },
     {
       "id": "graphs-ngk10_4",
       "size": 1718,
       "status": "pass",
-      "oracleMs": 148,
-      "portMs": 603
+      "oracleMs": 213,
+      "portMs": 1050
     },
     {
       "id": "graphs-unix2",
       "size": 1719,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 510
+      "oracleMs": 27,
+      "portMs": 963
     },
     {
       "id": "graphs-unix2k",
       "size": 1719,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 495
+      "oracleMs": 36,
+      "portMs": 896
     },
     {
       "id": "tree-graphs-directed-unix2",
       "size": 1719,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 502
+      "oracleMs": 28,
+      "portMs": 932
     },
     {
       "id": "graphs-weight",
       "size": 1720,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 513
+      "oracleMs": 22,
+      "portMs": 997
     },
     {
       "id": "tree-graphs-undirected-ngk10_4",
       "size": 1754,
-      "status": "diverged",
-      "oracleMs": 184,
-      "portMs": 1207,
-      "nDiffs": 109,
-      "firstDiff": "edge:1->30#0 _draw_ edge:1->30#0/_draw_/op[1].unfilled_bezier[1]: 412.84 vs 412.85"
+      "status": "pass",
+      "oracleMs": 238,
+      "portMs": 1047
     },
     {
       "id": "linux.i386-hashtable",
       "size": 1756,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 480
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 868
     },
     {
       "id": "share-hashtable",
       "size": 1756,
       "status": "pass",
-      "oracleMs": 11,
-      "portMs": 480
+      "oracleMs": 19,
+      "portMs": 913
     },
     {
       "id": "windows-hashtable",
       "size": 1756,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 491
+      "oracleMs": 16,
+      "portMs": 848
     },
     {
       "id": "graphs-viewfile",
       "size": 1767,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 491
+      "oracleMs": 20,
+      "portMs": 925
     },
     {
       "id": "tree-graphs-directed-viewfile",
       "size": 1767,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 489
+      "oracleMs": 27,
+      "portMs": 849
     },
     {
       "id": "share-Petersen",
       "size": 1768,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 478
+      "oracleMs": 14,
+      "portMs": 921
     },
     {
       "id": "windows-Petersen",
       "size": 1768,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 481
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 842
     },
     {
       "id": "tree-contrib-dirgraph-named",
       "size": 1804,
       "status": "pass",
       "oracleMs": 14,
-      "portMs": 474
+      "oracleWallMs": 15,
+      "portMs": 1025
     },
     {
       "id": "share-KW91",
       "size": 1824,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 473
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 850
     },
     {
       "id": "windows-KW91",
       "size": 1824,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 475
+      "oracleMs": 19,
+      "portMs": 904
     },
     {
       "id": "share-tree",
       "size": 1825,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 475
+      "oracleMs": 19,
+      "portMs": 937
     },
     {
       "id": "windows-tree",
       "size": 1825,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 470
+      "oracleMs": 22,
+      "portMs": 981
     },
     {
       "id": "linux.x86-html2_dot",
       "size": 1945,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 480
+      "oracleWallMs": 14,
+      "portMs": 869
     },
     {
       "id": "nshare-html2_dot",
       "size": 1946,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 483
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 870
     },
     {
       "id": "share-pm2way",
       "size": 1974,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 488
+      "oracleMs": 14,
+      "portMs": 833
     },
     {
       "id": "graphs-sq_rules",
       "size": 1979,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 477
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 880
     },
     {
       "id": "tree-graphs-directed-oldarrows",
       "size": 1998,
       "status": "pass",
-      "oracleMs": 33,
-      "portMs": 590
+      "oracleMs": 45,
+      "portMs": 1182
     },
     {
       "id": "windows-pm2way",
       "size": 1998,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 474
+      "portMs": 1025
     },
     {
       "id": "graphs-pm2way",
       "size": 2020,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 468
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 929
     },
     {
       "id": "tree-graphs-directed-pm2way",
       "size": 2020,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 468
+      "oracleWallMs": 14,
+      "portMs": 1100
     },
     {
       "id": "graphs-arrows",
       "size": 2029,
       "status": "pass",
-      "oracleMs": 33,
-      "portMs": 590
+      "oracleMs": 42,
+      "portMs": 1314
     },
     {
       "id": "graphs-arrowsize",
       "size": 2039,
       "status": "pass",
-      "oracleMs": 31,
-      "portMs": 591
+      "oracleMs": 36,
+      "portMs": 1389
     },
     {
       "id": "linux.x86-ordering_dot1",
       "size": 2042,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 475
+      "oracleMs": 15,
+      "portMs": 1007
     },
     {
       "id": "macosx-ordering_dot1",
       "size": 2042,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 477
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 1014
     },
     {
       "id": "nshare-ordering_dot1",
       "size": 2042,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 468
+      "oracleMs": 18,
+      "portMs": 1185
     },
     {
       "id": "graphs-rd_rules",
       "size": 2043,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 486
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 980
     },
     {
       "id": "graphs-newarrows",
       "size": 2045,
       "status": "pass",
-      "oracleMs": 33,
-      "portMs": 594
+      "oracleMs": 43,
+      "portMs": 1661
     },
     {
       "id": "windows-ER",
       "size": 2051,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 462
+      "oracleMs": 16,
+      "portMs": 1041
     },
     {
       "id": "graphs-st_box",
       "size": 2068,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 479
+      "oracleMs": 15,
+      "portMs": 1035
     },
     {
       "id": "graphs-st_circle",
       "size": 2071,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 496
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 1106
     },
     {
       "id": "linux.i386-ER",
       "size": 2072,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 473
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 1146
     },
     {
       "id": "share-ER",
       "size": 2072,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 498
+      "oracleMs": 20,
+      "portMs": 1206
     },
     {
       "id": "linux.x86-ordering_dot",
@@ -5421,91 +5381,85 @@
       "status": "pass",
       "oracleMs": 13,
       "oracleWallMs": 14,
-      "portMs": 476
+      "portMs": 1191
     },
     {
       "id": "macosx-ordering_dot",
       "size": 2097,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 470
+      "oracleMs": 15,
+      "portMs": 1343
     },
     {
       "id": "nshare-ordering_dot",
       "size": 2097,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 472
+      "oracleMs": 22,
+      "portMs": 1360
     },
     {
       "id": "windows-fsm",
       "size": 2124,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 470
+      "oracleMs": 14,
+      "portMs": 1329
     },
     {
       "id": "2242",
       "size": 2125,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 482
+      "oracleMs": 14,
+      "portMs": 1278
     },
     {
       "id": "share-fsm",
       "size": 2142,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 484
+      "oracleMs": 18,
+      "portMs": 1219
     },
     {
       "id": "graphs-sr_box",
       "size": 2149,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 496
+      "oracleMs": 21,
+      "portMs": 1328
     },
     {
       "id": "graphs-sr_circle",
       "size": 2152,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 486
+      "oracleMs": 14,
+      "portMs": 1217
     },
     {
       "id": "graphs-sl_box",
       "size": 2156,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 484
+      "oracleMs": 20,
+      "portMs": 953
     },
     {
       "id": "graphs-sl_circle",
       "size": 2159,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 508
+      "oracleMs": 19,
+      "portMs": 1014
     },
     {
       "id": "share-b786",
       "size": 2198,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 486
+      "oracleMs": 13,
+      "oracleWallMs": 14,
+      "portMs": 839
     },
     {
       "id": "graphs-b53",
       "size": 2287,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 490
+      "oracleMs": 25,
+      "portMs": 831
     },
     {
       "id": "share-Heawood",
@@ -5513,429 +5467,419 @@
       "status": "pass",
       "oracleMs": 13,
       "oracleWallMs": 14,
-      "portMs": 470
+      "portMs": 902
     },
     {
       "id": "windows-Heawood",
       "size": 2340,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 483
+      "oracleMs": 16,
+      "portMs": 864
     },
     {
       "id": "1453",
       "size": 2446,
       "status": "pass",
-      "oracleMs": 20,
-      "portMs": 507
+      "oracleMs": 27,
+      "portMs": 966
     },
     {
       "id": "1436",
       "size": 2599,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 489
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 872
     },
     {
       "id": "share-jcctree",
       "size": 2612,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 468
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 803
     },
     {
       "id": "windows-jcctree",
       "size": 2612,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 478
+      "oracleMs": 14,
+      "portMs": 883
     },
     {
       "id": "graphs-pgram",
       "size": 2614,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 506
+      "oracleMs": 22,
+      "portMs": 851
     },
     {
       "id": "tree-graphs-directed-pgram",
       "size": 2614,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 525
+      "oracleMs": 20,
+      "portMs": 947
     },
     {
       "id": "tree-graphs-directed-psfonttest",
       "size": 2634,
       "status": "pass",
-      "oracleMs": 17,
-      "oracleWallMs": 18,
-      "portMs": 487
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 892
     },
     {
       "id": "linux.i386-dfa",
       "size": 2651,
       "status": "pass",
-      "oracleMs": 11,
-      "oracleWallMs": 12,
-      "portMs": 499
+      "oracleMs": 20,
+      "portMs": 862
     },
     {
       "id": "share-dfa",
       "size": 2651,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 484
+      "oracleMs": 20,
+      "portMs": 877
     },
     {
       "id": "graphs-NaN",
       "size": 2672,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 504
+      "oracleMs": 24,
+      "portMs": 891
     },
     {
       "id": "tree-graphs-directed-NaN",
       "size": 2672,
       "status": "pass",
-      "oracleMs": 16,
-      "portMs": 520
+      "oracleMs": 21,
+      "portMs": 915
     },
     {
       "id": "windows-dfa",
       "size": 2714,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 472
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 859
     },
     {
       "id": "graphs-b71",
       "size": 2748,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 496
+      "oracleMs": 22,
+      "portMs": 1004
     },
     {
       "id": "linux.x86-pack_neato",
       "size": 2867,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 481
+      "oracleMs": 18,
+      "portMs": 871
     },
     {
       "id": "nshare-pack_neato",
       "size": 2870,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 500
+      "oracleMs": 21,
+      "portMs": 913
     },
     {
       "id": "linux.x86-pack_neato1",
       "size": 2881,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 499
+      "oracleMs": 16,
+      "portMs": 1230
     },
     {
       "id": "nshare-pack_neato1",
       "size": 2884,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 476
+      "oracleMs": 35,
+      "portMs": 1286
     },
     {
       "id": "linux.x86-pack_neato2",
       "size": 2890,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 475
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 1084
     },
     {
       "id": "nshare-pack_neato2",
       "size": 2894,
       "status": "pass",
       "oracleMs": 13,
-      "portMs": 499
+      "portMs": 1173
     },
     {
       "id": "graphs-Helvetica",
       "size": 2966,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 492
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 890
     },
     {
       "id": "2592",
       "size": 3001,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 505
+      "oracleMs": 27,
+      "portMs": 910
     },
     {
       "id": "2082",
       "size": 3033,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 482
+      "oracleMs": 20,
+      "portMs": 989
     },
     {
       "id": "share-train11",
       "size": 3220,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 508
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 892
     },
     {
       "id": "graphs-biglabel",
       "size": 3246,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 506
+      "oracleMs": 18,
+      "portMs": 1037
     },
     {
       "id": "windows-train11",
       "size": 3257,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 507
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 929
     },
     {
       "id": "2734",
       "size": 3272,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 534
+      "oracleMs": 16,
+      "portMs": 974
     },
     {
       "id": "1622_2",
       "size": 3299,
       "status": "pass",
-      "oracleMs": 12,
-      "portMs": 487
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 867
     },
     {
       "id": "share-pmpipe",
       "size": 3346,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 486
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 902
     },
     {
       "id": "windows-pmpipe",
       "size": 3346,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 469
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 877
     },
     {
       "id": "tree-doc-dotguide-asde91",
       "size": 3383,
       "status": "pass",
-      "oracleMs": 18,
-      "oracleWallMs": 19,
-      "portMs": 519
+      "oracleMs": 35,
+      "portMs": 983
     },
     {
       "id": "1880",
       "size": 3451,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 497
+      "oracleMs": 37,
+      "portMs": 1034
     },
     {
       "id": "linux.x86-ports_dot",
       "size": 3470,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 475
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 962
     },
     {
       "id": "nshare-ports_dot",
       "size": 3493,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 484
+      "oracleMs": 15,
+      "portMs": 881
     },
     {
       "id": "graphs-pmpipe",
       "size": 3499,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 505
+      "oracleMs": 15,
+      "portMs": 885
     },
     {
       "id": "tree-graphs-directed-pmpipe",
       "size": 3499,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 481
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 985
     },
     {
       "id": "tree-doc-infosrc-sdlshapes",
       "size": 3557,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 509
+      "oracleMs": 27,
+      "portMs": 1024
     },
     {
       "id": "windows-alf",
       "size": 3605,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 500
+      "oracleMs": 15,
+      "portMs": 891
     },
     {
       "id": "share-alf",
       "size": 3629,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 480
+      "oracleMs": 18,
+      "portMs": 1001
     },
     {
       "id": "graphs-st_box_dbl",
       "size": 3640,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 497
+      "oracleMs": 18,
+      "portMs": 932
     },
     {
       "id": "graphs-st_circle_dbl",
       "size": 3643,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 492
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 931
     },
     {
       "id": "2476",
       "size": 3653,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 518
+      "oracleMs": 23,
+      "portMs": 965
     },
     {
       "id": "graphs-sr_box_dbl",
       "size": 3777,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 516
+      "oracleMs": 22,
+      "portMs": 1025
     },
     {
       "id": "graphs-sr_circle_dbl",
       "size": 3780,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 485
+      "oracleMs": 21,
+      "portMs": 886
     },
     {
       "id": "graphs-sl_box_dbl",
       "size": 3792,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 496
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 931
     },
     {
       "id": "graphs-sl_circle_dbl",
       "size": 3795,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 495
+      "oracleMs": 16,
+      "portMs": 914
     },
     {
       "id": "2669",
       "size": 3835,
       "status": "pass",
-      "oracleMs": 28,
-      "portMs": 563
+      "oracleMs": 43,
+      "portMs": 1091
     },
     {
       "id": "share-triedds",
       "size": 3852,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 515
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 977
     },
     {
       "id": "windows-triedds",
       "size": 3948,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 484
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 879
     },
     {
       "id": "graphs-grdlinear",
       "size": 4071,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 483
+      "oracleMs": 24,
+      "portMs": 951
     },
     {
       "id": "graphs-grdfillcolor",
       "size": 4075,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 506
+      "oracleMs": 25,
+      "portMs": 943
     },
     {
       "id": "share-mike",
       "size": 4090,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 501
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 954
     },
     {
       "id": "windows-mike",
       "size": 4090,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 508
+      "oracleMs": 20,
+      "portMs": 1018
     },
     {
       "id": "56",
       "size": 4247,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 496
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 943
     },
     {
       "id": "linux.x86-record_dot",
       "size": 4541,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 478
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 934
     },
     {
       "id": "tree-contrib-dirgraph-apache",
       "size": 4584,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 519
+      "oracleMs": 23,
+      "portMs": 933
     },
     {
       "id": "tree-doc-neato-typeshar",
@@ -5943,256 +5887,251 @@
       "status": "pass",
       "oracleMs": 15,
       "oracleWallMs": 16,
-      "portMs": 499
+      "portMs": 842
     },
     {
       "id": "nshare-record_dot",
       "size": 4632,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 477
+      "oracleMs": 25,
+      "portMs": 953
     },
     {
       "id": "nshare-shapes_dot",
       "size": 4692,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 497
+      "oracleMs": 23,
+      "portMs": 998
     },
     {
       "id": "tree-graphs-directed-arrows",
       "size": 4766,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 527
+      "oracleMs": 23,
+      "portMs": 945
     },
     {
       "id": "linux.x86-shapes_dot",
       "size": 4861,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 489
+      "oracleMs": 16,
+      "portMs": 909
     },
     {
       "id": "2095",
       "size": 4865,
       "status": "pass",
-      "oracleMs": 366,
-      "portMs": 782
+      "oracleMs": 517,
+      "portMs": 1433
     },
     {
       "id": "share-viewfile",
       "size": 4916,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 509
+      "oracleMs": 27,
+      "portMs": 1014
     },
     {
       "id": "windows-viewfile",
       "size": 4916,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 492
+      "oracleMs": 14,
+      "oracleWallMs": 15,
+      "portMs": 960
     },
     {
       "id": "1898",
       "size": 5067,
       "status": "pass",
       "oracleMs": 15,
-      "portMs": 490
+      "oracleWallMs": 16,
+      "portMs": 949
     },
     {
       "id": "graphs-ldbxtried",
       "size": 5155,
       "status": "pass",
-      "oracleMs": 21,
-      "portMs": 509
+      "oracleMs": 26,
+      "portMs": 1006
     },
     {
       "id": "tree-graphs-directed-ldbxtried",
       "size": 5155,
       "status": "pass",
-      "oracleMs": 20,
-      "portMs": 494
+      "oracleMs": 27,
+      "portMs": 922
     },
     {
       "id": "tree-graphs-directed-polypoly",
       "size": 5155,
       "status": "pass",
-      "oracleMs": 39,
-      "portMs": 554
+      "oracleMs": 58,
+      "portMs": 1018
     },
     {
       "id": "graphs-grdradial",
       "size": 5370,
       "status": "pass",
-      "oracleMs": 12,
-      "oracleWallMs": 13,
-      "portMs": 553
+      "oracleMs": 26,
+      "portMs": 908
     },
     {
       "id": "tree-graphs-directed-sdh",
       "size": 5428,
       "status": "pass",
-      "oracleMs": 394,
-      "portMs": 856
+      "oracleMs": 536,
+      "portMs": 1272
     },
     {
       "id": "share-shells",
       "size": 5493,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 533
+      "oracleMs": 23,
+      "portMs": 970
     },
     {
       "id": "graphs-crazy",
       "size": 5556,
       "status": "pass",
-      "oracleMs": 23,
-      "portMs": 524
+      "oracleMs": 19,
+      "portMs": 934
     },
     {
       "id": "tree-graphs-directed-crazy",
       "size": 5572,
       "status": "pass",
-      "oracleMs": 18,
-      "oracleWallMs": 19,
-      "portMs": 549
+      "oracleMs": 24,
+      "portMs": 1104
     },
     {
       "id": "windows-shells",
       "size": 5589,
       "status": "pass",
-      "oracleMs": 17,
-      "oracleWallMs": 18,
-      "portMs": 498
+      "oracleMs": 19,
+      "portMs": 1177
     },
     {
       "id": "windows-grammar",
       "size": 5612,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 489
+      "oracleMs": 17,
+      "portMs": 949
     },
     {
       "id": "share-grammar",
       "size": 5613,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 520
+      "oracleMs": 21,
+      "portMs": 917
     },
     {
       "id": "1949",
       "size": 5632,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 495
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 1076
     },
     {
       "id": "graphs-grdlinear_angle",
       "size": 5758,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 482
+      "oracleMs": 17,
+      "oracleWallMs": 18,
+      "portMs": 997
     },
     {
       "id": "graphs-cairo",
       "size": 5866,
       "status": "pass",
-      "oracleMs": 54,
-      "portMs": 567
+      "oracleMs": 75,
+      "portMs": 1076
     },
     {
       "id": "graphs-pslib",
       "size": 5899,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 505
+      "oracleMs": 30,
+      "portMs": 1017
     },
     {
       "id": "tree-contrib-sdlshapes-sdlshapes",
       "size": 5900,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 514
+      "oracleMs": 29,
+      "portMs": 1078
     },
     {
       "id": "graphs-proc3d",
       "size": 6121,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 510
+      "oracleMs": 21,
+      "portMs": 957
     },
     {
       "id": "tree-graphs-directed-proc3d",
       "size": 6121,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 501
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 1073
     },
     {
       "id": "graphs-jsort",
       "size": 6189,
       "status": "pass",
-      "oracleMs": 38,
-      "portMs": 528
+      "oracleMs": 54,
+      "portMs": 1291
     },
     {
       "id": "tree-graphs-directed-jsort",
       "size": 6189,
       "status": "pass",
-      "oracleMs": 35,
-      "portMs": 540
+      "oracleMs": 66,
+      "portMs": 1036
     },
     {
       "id": "share-newarrows",
       "size": 6364,
       "status": "pass",
-      "oracleMs": 38,
-      "portMs": 638
+      "oracleMs": 59,
+      "portMs": 1311
     },
     {
       "id": "windows-newarrows",
       "size": 6364,
       "status": "pass",
-      "oracleMs": 31,
-      "portMs": 634
+      "oracleMs": 40,
+      "portMs": 1168
     },
     {
       "id": "2193",
       "size": 6399,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 512
+      "oracleMs": 23,
+      "portMs": 1006
     },
     {
       "id": "share-unix",
       "size": 6603,
       "status": "pass",
-      "oracleMs": 17,
-      "oracleWallMs": 18,
-      "portMs": 522
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 955
     },
     {
       "id": "windows-unix",
       "size": 6603,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 500
+      "oracleMs": 24,
+      "portMs": 1047
     },
     {
       "id": "graphs-polypoly",
       "size": 6617,
       "status": "pass",
-      "oracleMs": 55,
-      "portMs": 568
+      "oracleMs": 81,
+      "portMs": 1028
     },
     {
       "id": "1447",
@@ -6205,558 +6144,548 @@
       "id": "1367",
       "size": 6847,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 498
+      "oracleMs": 22,
+      "portMs": 858
     },
     {
       "id": "graphs-grdradial_angle",
       "size": 6918,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 521
+      "oracleMs": 18,
+      "portMs": 885
     },
     {
       "id": "windows-trapeziumlr",
       "size": 7229,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 495
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 979
     },
     {
       "id": "share-trapeziumlr",
       "size": 7233,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 490
+      "oracleMs": 17,
+      "portMs": 1033
     },
     {
       "id": "linux.x86-arrows_dot",
       "size": 7235,
       "status": "pass",
-      "oracleMs": 32,
-      "portMs": 648
+      "oracleMs": 44,
+      "portMs": 1207
     },
     {
       "id": "macosx-arrows_dot",
       "size": 7235,
       "status": "pass",
-      "oracleMs": 32,
-      "portMs": 634
+      "oracleMs": 46,
+      "portMs": 1428
     },
     {
       "id": "nshare-arrows_dot",
       "size": 7235,
       "status": "pass",
-      "oracleMs": 33,
-      "portMs": 624
+      "oracleMs": 36,
+      "portMs": 1190
     },
     {
       "id": "graphs-awilliams",
       "size": 7305,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 525
+      "oracleMs": 24,
+      "portMs": 1023
     },
     {
       "id": "tree-graphs-directed-awilliams",
       "size": 7305,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 502
+      "oracleMs": 27,
+      "portMs": 872
     },
     {
       "id": "share-unix2",
       "size": 7421,
       "status": "pass",
-      "oracleMs": 17,
-      "oracleWallMs": 18,
-      "portMs": 519
+      "oracleMs": 19,
+      "portMs": 880
     },
     {
       "id": "share-unix2k",
       "size": 7421,
       "status": "pass",
-      "oracleMs": 17,
-      "oracleWallMs": 18,
-      "portMs": 538
+      "oracleMs": 21,
+      "portMs": 883
     },
     {
       "id": "windows-unix2",
       "size": 7421,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 520
+      "oracleMs": 29,
+      "portMs": 865
     },
     {
       "id": "windows-unix2k",
       "size": 7421,
       "status": "pass",
-      "oracleMs": 18,
-      "portMs": 514
+      "oracleMs": 20,
+      "portMs": 923
     },
     {
       "id": "share-rowe",
       "size": 7448,
       "status": "pass",
-      "oracleMs": 45,
-      "portMs": 540
+      "oracleMs": 61,
+      "portMs": 1040
     },
     {
       "id": "windows-rowe",
       "size": 7506,
       "status": "pass",
-      "oracleMs": 46,
-      "portMs": 540
+      "oracleMs": 57,
+      "portMs": 898
     },
     {
       "id": "share-fig6",
       "size": 7553,
       "status": "pass",
-      "oracleMs": 48,
-      "portMs": 547
+      "oracleMs": 63,
+      "portMs": 845
     },
     {
       "id": "windows-fig6",
       "size": 7553,
       "status": "pass",
-      "oracleMs": 46,
-      "portMs": 532
+      "oracleMs": 67,
+      "portMs": 902
     },
     {
       "id": "graphs-decorate",
       "size": 7561,
       "status": "pass",
-      "oracleMs": 13,
-      "portMs": 525
+      "oracleMs": 15,
+      "oracleWallMs": 16,
+      "portMs": 805
     },
     {
       "id": "share-abstract",
       "size": 7614,
       "status": "pass",
-      "oracleMs": 48,
-      "portMs": 539
+      "oracleMs": 75,
+      "portMs": 990
     },
     {
       "id": "windows-abstract",
       "size": 7664,
       "status": "pass",
-      "oracleMs": 50,
-      "portMs": 522
+      "oracleMs": 63,
+      "portMs": 1051
     },
     {
       "id": "tree-contrib-dirgraph-bsdkernel",
       "size": 7803,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 531
+      "oracleMs": 37,
+      "portMs": 936
     },
     {
       "id": "share-world",
       "size": 8062,
       "status": "pass",
-      "oracleMs": 49,
-      "portMs": 523
+      "oracleMs": 65,
+      "portMs": 984
     },
     {
       "id": "windows-world",
       "size": 8172,
       "status": "pass",
-      "oracleMs": 48,
-      "portMs": 569
+      "oracleMs": 61,
+      "portMs": 974
     },
     {
       "id": "graphs-b57",
       "size": 8472,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 504
+      "oracleMs": 17,
+      "portMs": 1015
     },
     {
       "id": "linux.x86-dotsplines_dot",
       "size": 8741,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 501
+      "oracleMs": 24,
+      "portMs": 889
     },
     {
       "id": "graphs-b15",
       "size": 8774,
       "status": "pass",
-      "oracleMs": 55,
-      "portMs": 574
+      "oracleMs": 68,
+      "portMs": 1016
     },
     {
       "id": "nshare-dotsplines_dot",
       "size": 8836,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 504
+      "oracleMs": 23,
+      "portMs": 894
     },
     {
       "id": "share-polypoly",
       "size": 8872,
       "status": "pass",
-      "oracleMs": 39,
-      "portMs": 538
+      "oracleMs": 53,
+      "portMs": 1062
     },
     {
       "id": "windows-polypoly",
       "size": 8872,
       "status": "pass",
-      "oracleMs": 37,
-      "portMs": 529
+      "oracleMs": 49,
+      "portMs": 975
     },
     {
       "id": "linux.x86-dotsplines_dot1",
       "size": 9206,
       "status": "pass",
-      "oracleMs": 59,
-      "portMs": 781
+      "oracleMs": 82,
+      "portMs": 1266
     },
     {
       "id": "graphs-big",
       "size": 9231,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 527
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 847
     },
     {
       "id": "linux.x86-weight_dot",
       "size": 9278,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 506
+      "oracleMs": 27,
+      "portMs": 832
     },
     {
       "id": "nshare-dotsplines_dot1",
       "size": 9332,
       "status": "pass",
-      "oracleMs": 59,
-      "portMs": 773
+      "oracleMs": 75,
+      "portMs": 1204
     },
     {
       "id": "nshare-weight_dot",
       "size": 9391,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 497
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 905
     },
     {
       "id": "2413_2",
       "size": 9721,
       "status": "pass",
-      "oracleMs": 16,
-      "portMs": 510
+      "oracleMs": 25,
+      "portMs": 1006
     },
     {
       "id": "share-b94",
       "size": 9831,
       "status": "pass",
-      "oracleMs": 14,
-      "portMs": 486
+      "oracleMs": 23,
+      "portMs": 980
     },
     {
       "id": "tree-contrib-java-dot-uml",
       "size": 10213,
       "status": "pass",
       "oracleMs": 16,
-      "portMs": 530
+      "portMs": 934
     },
     {
       "id": "graphs-b124",
       "size": 10284,
       "status": "pass",
-      "oracleMs": 391,
-      "portMs": 698
+      "oracleMs": 525,
+      "portMs": 1201
     },
     {
       "id": "graphs-b36",
       "size": 10388,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 510
+      "oracleMs": 17,
+      "portMs": 981
     },
     {
       "id": "share-proc3d",
       "size": 10429,
       "status": "pass",
-      "oracleMs": 13,
-      "oracleWallMs": 14,
-      "portMs": 499
+      "oracleMs": 18,
+      "oracleWallMs": 19,
+      "portMs": 938
     },
     {
       "id": "linux.i386-crazy",
       "size": 10433,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 553
+      "oracleMs": 20,
+      "portMs": 1054
     },
     {
       "id": "share-crazy",
       "size": 10433,
       "status": "pass",
-      "oracleMs": 17,
-      "portMs": 522
+      "oracleMs": 21,
+      "portMs": 1033
     },
     {
       "id": "windows-crazy",
       "size": 10433,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 497
+      "oracleMs": 21,
+      "portMs": 1017
     },
     {
       "id": "windows-proc3d",
       "size": 10446,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 514
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 967
     },
     {
       "id": "graphs-b94",
       "size": 10503,
       "status": "pass",
       "oracleMs": 15,
-      "portMs": 517
+      "portMs": 877
     },
     {
       "id": "nshare-overlap_neato1",
       "size": 10511,
       "status": "pass",
-      "oracleMs": 156,
-      "portMs": 564
+      "oracleMs": 193,
+      "portMs": 1013
     },
     {
       "id": "linux.x86-overlap_neato1",
       "size": 10554,
       "status": "pass",
-      "oracleMs": 156,
-      "portMs": 611
+      "oracleMs": 189,
+      "portMs": 1064
     },
     {
       "id": "linux.x86-overlap_neato",
       "size": 10562,
       "status": "pass",
-      "oracleMs": 164,
-      "portMs": 602
+      "oracleMs": 191,
+      "portMs": 1117
     },
     {
       "id": "nshare-overlap_neato",
       "size": 10566,
       "status": "pass",
-      "oracleMs": 112,
-      "portMs": 588
+      "oracleMs": 145,
+      "portMs": 1104
     },
     {
       "id": "share-pgram",
       "size": 10942,
       "status": "pass",
-      "oracleMs": 16,
-      "oracleWallMs": 17,
-      "portMs": 510
+      "oracleMs": 19,
+      "oracleWallMs": 20,
+      "portMs": 898
     },
     {
       "id": "windows-pgram",
       "size": 11001,
       "status": "pass",
       "oracleMs": 15,
-      "portMs": 515
+      "portMs": 955
     },
     {
       "id": "tree-doc-infosrc-plugins",
       "size": 11343,
       "status": "pass",
-      "oracleMs": 75,
-      "portMs": 562
+      "oracleMs": 91,
+      "portMs": 1108
     },
     {
       "id": "share-ldbxtried",
       "size": 11505,
       "status": "pass",
-      "oracleMs": 22,
-      "portMs": 520
+      "oracleMs": 29,
+      "portMs": 926
     },
     {
       "id": "linux.x86-neatosplines_neato",
       "size": 11690,
       "status": "pass",
-      "oracleMs": 194,
-      "portMs": 798
+      "oracleMs": 231,
+      "portMs": 1526
     },
     {
       "id": "nshare-neatosplines_neato",
       "size": 11700,
       "status": "pass",
-      "oracleMs": 144,
-      "portMs": 810
+      "oracleMs": 206,
+      "portMs": 1752
     },
     {
       "id": "windows-ldbxtried",
       "size": 11805,
       "status": "pass",
-      "oracleMs": 23,
-      "portMs": 526
+      "oracleMs": 32,
+      "portMs": 909
     },
     {
       "id": "share-ngk10_4",
       "size": 11842,
       "status": "pass",
-      "oracleMs": 149,
-      "portMs": 577
+      "oracleMs": 185,
+      "portMs": 1063
     },
     {
       "id": "42",
       "size": 11978,
       "status": "pass",
-      "oracleMs": 125,
-      "portMs": 705
+      "oracleMs": 153,
+      "portMs": 1074
     },
     {
       "id": "windows-ngk10_4",
       "size": 12029,
       "status": "pass",
-      "oracleMs": 148,
-      "portMs": 576
+      "oracleMs": 200,
+      "portMs": 1065
     },
     {
       "id": "nshare-neatosplines_neato1",
       "size": 12051,
       "status": "pass",
-      "oracleMs": 147,
-      "portMs": 786
+      "oracleMs": 202,
+      "portMs": 1947
     },
     {
       "id": "linux.x86-neatosplines_neato1",
       "size": 12061,
       "status": "pass",
-      "oracleMs": 191,
-      "portMs": 773
+      "oracleMs": 299,
+      "portMs": 1858
     },
     {
       "id": "698066",
       "size": 12438,
       "status": "pass",
-      "oracleMs": 25,
-      "portMs": 546
+      "oracleMs": 36,
+      "portMs": 1011
     },
     {
       "id": "linux.x86-rankdir_dot1",
       "size": 12673,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 515
+      "oracleMs": 20,
+      "portMs": 980
     },
     {
       "id": "nshare-rankdir_dot1",
       "size": 12675,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 526
+      "oracleMs": 21,
+      "portMs": 986
     },
     {
       "id": "linux.x86-rankdir_dot",
       "size": 12792,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 503
+      "oracleMs": 32,
+      "portMs": 977
     },
     {
       "id": "nshare-rankdir_dot2",
       "size": 12795,
       "status": "pass",
-      "oracleMs": 18,
-      "oracleWallMs": 19,
-      "portMs": 532
+      "oracleMs": 29,
+      "portMs": 997
     },
     {
       "id": "nshare-rankdir_dot",
       "size": 12803,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 530
+      "oracleMs": 24,
+      "portMs": 1266
     },
     {
       "id": "linux.x86-rankdir_dot2",
       "size": 12815,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 525
+      "oracleMs": 22,
+      "portMs": 1208
     },
     {
       "id": "894589",
       "size": 13020,
       "status": "pass",
-      "oracleMs": 307,
-      "portMs": 727
+      "oracleMs": 459,
+      "portMs": 1944
     },
     {
       "id": "share-jsort",
       "size": 14030,
       "status": "pass",
-      "oracleMs": 36,
-      "portMs": 536
+      "oracleMs": 41,
+      "portMs": 1176
     },
     {
       "id": "tree-doc-dotguide-smlred",
       "size": 14247,
       "status": "pass",
-      "oracleMs": 1715,
-      "portMs": 1210
+      "oracleMs": 3306,
+      "portMs": 2713
     },
     {
       "id": "windows-jsort",
       "size": 14425,
       "status": "pass",
-      "oracleMs": 37,
-      "portMs": 570
+      "oracleMs": 46,
+      "portMs": 1392
     },
     {
       "id": "windows-b94",
       "size": 14509,
       "status": "pass",
-      "oracleMs": 15,
-      "oracleWallMs": 16,
-      "portMs": 507
+      "oracleMs": 22,
+      "portMs": 1287
     },
     {
       "id": "1447_1",
       "size": 14827,
       "status": "pass",
-      "oracleMs": 2867,
-      "portMs": 1655
+      "oracleMs": 4945,
+      "portMs": 3197
     },
     {
       "id": "tree-doc-neato-jho",
       "size": 14828,
       "status": "pass",
-      "oracleMs": 25,
-      "portMs": 569
+      "oracleMs": 32,
+      "portMs": 1525
     },
     {
       "id": "graphs-mode",
       "size": 14907,
       "status": "pass",
-      "oracleMs": 24,
-      "portMs": 564
+      "oracleMs": 31,
+      "portMs": 1288
     },
     {
       "id": "windows-b36",
       "size": 15050,
       "status": "pass",
-      "oracleMs": 15,
-      "portMs": 534
+      "oracleMs": 16,
+      "oracleWallMs": 17,
+      "portMs": 1159
     },
     {
       "id": "linux.i386-b36",
@@ -6764,247 +6693,245 @@
       "status": "pass",
       "oracleMs": 14,
       "oracleWallMs": 15,
-      "portMs": 504
+      "portMs": 1115
     },
     {
       "id": "share-b36",
       "size": 15051,
       "status": "pass",
-      "oracleMs": 14,
-      "oracleWallMs": 15,
-      "portMs": 493
+      "oracleMs": 24,
+      "portMs": 1179
     },
     {
       "id": "share-NaN",
       "size": 16328,
       "status": "pass",
-      "oracleMs": 18,
-      "portMs": 540
+      "oracleMs": 25,
+      "portMs": 1171
     },
     {
       "id": "windows-NaN",
       "size": 17050,
       "status": "pass",
-      "oracleMs": 18,
-      "portMs": 515
+      "oracleMs": 22,
+      "portMs": 1256
     },
     {
       "id": "graphs-b51",
       "size": 19886,
       "status": "pass",
-      "oracleMs": 27,
-      "portMs": 573
+      "oracleMs": 31,
+      "portMs": 1467
     },
     {
       "id": "tree-contrib-dirgraph-linux",
       "size": 21860,
       "status": "pass",
-      "oracleMs": 19,
-      "portMs": 525
+      "oracleMs": 31,
+      "portMs": 1308
     },
     {
       "id": "1718",
       "size": 22038,
       "status": "pass",
-      "oracleMs": 73382,
-      "portMs": 18299
+      "oracleMs": 120806,
+      "portMs": 31867
     },
     {
       "id": "windows-b124",
       "size": 28038,
       "status": "pass",
-      "oracleMs": 397,
-      "portMs": 729
+      "oracleMs": 616,
+      "portMs": 1221
     },
     {
       "id": "share-b124",
       "size": 28041,
       "status": "pass",
-      "oracleMs": 400,
-      "portMs": 730
+      "oracleMs": 534,
+      "portMs": 1403
     },
     {
       "id": "share-b51",
       "size": 29420,
       "status": "pass",
-      "oracleMs": 33,
-      "portMs": 582
+      "oracleMs": 46,
+      "portMs": 1039
     },
     {
       "id": "windows-b51",
       "size": 29685,
       "status": "pass",
-      "oracleMs": 34,
-      "portMs": 566
+      "oracleMs": 42,
+      "portMs": 1109
     },
     {
       "id": "tree-contrib-dirgraph-bsdarch",
       "size": 30782,
       "status": "pass",
-      "oracleMs": 26,
-      "portMs": 621
+      "oracleMs": 28,
+      "portMs": 1226
     },
     {
       "id": "graphs-b69",
       "size": 33033,
       "status": "pass",
-      "oracleMs": 114,
-      "portMs": 631
+      "oracleMs": 148,
+      "portMs": 1255
     },
     {
       "id": "graphs-badvoro",
       "size": 33949,
       "status": "pass",
-      "oracleMs": 44652,
-      "portMs": 11490
+      "oracleMs": 66404,
+      "portMs": 17163
     },
     {
       "id": "graphs-viewport",
       "size": 37292,
       "status": "pass",
-      "oracleMs": 26,
-      "portMs": 573
+      "oracleMs": 50,
+      "portMs": 1037
     },
     {
       "id": "2239",
       "size": 48090,
       "status": "pass",
-      "oracleMs": 19,
-      "oracleWallMs": 20,
-      "portMs": 550
+      "oracleMs": 25,
+      "portMs": 1056
     },
     {
       "id": "graphs-b106",
       "size": 48933,
       "status": "pass",
-      "oracleMs": 1310,
-      "portMs": 1058
+      "oracleMs": 1776,
+      "portMs": 1861
     },
     {
       "id": "2343",
       "size": 59368,
       "status": "pass",
-      "oracleMs": 79165,
-      "portMs": 20785
+      "oracleMs": 181742,
+      "portMs": 57595
     },
     {
       "id": "graphs-b143",
       "size": 62055,
       "status": "pass",
-      "oracleMs": 7089,
-      "portMs": 3011
+      "oracleMs": 14581,
+      "portMs": 6645
     },
     {
       "id": "graphs-b29",
       "size": 62931,
       "status": "pass",
-      "oracleMs": 7110,
-      "portMs": 3015
+      "oracleMs": 15992,
+      "portMs": 6563
     },
     {
       "id": "2620",
       "size": 64908,
       "status": "pass",
-      "oracleMs": 400,
-      "portMs": 1235
+      "oracleMs": 538,
+      "portMs": 2374
     },
     {
       "id": "linux.i386-b106",
       "size": 92005,
       "status": "pass",
-      "oracleMs": 1519,
-      "portMs": 1141
+      "oracleMs": 3186,
+      "portMs": 2689
     },
     {
       "id": "share-b106",
       "size": 92301,
       "status": "pass",
-      "oracleMs": 1395,
-      "portMs": 1238
+      "oracleMs": 3142,
+      "portMs": 2854
     },
     {
       "id": "windows-b106",
       "size": 95634,
       "status": "pass",
-      "oracleMs": 1356,
-      "portMs": 1122
+      "oracleMs": 2979,
+      "portMs": 2698
     },
     {
       "id": "graphs-b102",
       "size": 102329,
       "status": "pass",
-      "oracleMs": 13051,
-      "portMs": 4083
+      "oracleMs": 30849,
+      "portMs": 10753
     },
     {
       "id": "graphs-xx",
       "size": 102329,
       "status": "pass",
-      "oracleMs": 12930,
-      "portMs": 4216
+      "oracleMs": 27443,
+      "portMs": 9432
     },
     {
       "id": "2095_1",
       "size": 105083,
       "status": "pass",
-      "oracleMs": 80227,
-      "portMs": 23953
+      "oracleMs": 181990,
+      "portMs": 77542
     },
     {
       "id": "graphs-root",
       "size": 128221,
       "status": "pass",
-      "oracleMs": 264,
-      "portMs": 1292
+      "oracleMs": 478,
+      "portMs": 3955
     },
     {
       "id": "linux.i386-b29",
       "size": 136753,
       "status": "pass",
-      "oracleMs": 6708,
-      "portMs": 2495
+      "oracleMs": 16793,
+      "portMs": 6434
     },
     {
       "id": "share-b29",
       "size": 137802,
       "status": "pass",
-      "oracleMs": 6711,
-      "portMs": 2558
+      "oracleMs": 16918,
+      "portMs": 6581
     },
     {
       "id": "windows-b29",
       "size": 149114,
       "status": "pass",
-      "oracleMs": 6703,
-      "portMs": 2485
+      "oracleMs": 15205,
+      "portMs": 5657
     },
     {
       "id": "linux.i386-b102",
       "size": 161479,
       "status": "pass",
-      "oracleMs": 12716,
-      "portMs": 4167
+      "oracleMs": 18710,
+      "portMs": 10858
     },
     {
       "id": "share-b102",
       "size": 161479,
       "status": "pass",
-      "oracleMs": 12576,
-      "portMs": 4152
+      "oracleMs": 24706,
+      "portMs": 10176
     },
     {
       "id": "windows-b102",
       "size": 184125,
       "status": "pass",
-      "oracleMs": 12616,
-      "portMs": 4107
+      "oracleMs": 22159,
+      "portMs": 8709
     },
     {
       "id": "graphs-b81",
       "size": 191024,
       "status": "pass",
-      "oracleMs": 30,
-      "portMs": 655
+      "oracleMs": 85,
+      "portMs": 1675
     },
     {
       "id": "1652",
@@ -7017,36 +6944,36 @@
       "id": "1879",
       "size": 287816,
       "status": "pass",
-      "oracleMs": 210,
-      "portMs": 1013
+      "oracleMs": 372,
+      "portMs": 2667
     },
     {
       "id": "linux.x86-root_twopi",
       "size": 287907,
       "status": "pass",
-      "oracleMs": 277,
-      "portMs": 1353
+      "oracleMs": 377,
+      "portMs": 3895
     },
     {
       "id": "nshare-root_twopi",
       "size": 287916,
       "status": "pass",
-      "oracleMs": 281,
-      "portMs": 1525
+      "oracleMs": 519,
+      "portMs": 4502
     },
     {
       "id": "nshare-root_circo",
       "size": 313126,
       "status": "pass",
-      "oracleMs": 278,
-      "portMs": 1453
+      "oracleMs": 549,
+      "portMs": 4392
     },
     {
       "id": "linux.x86-root_circo",
       "size": 313168,
       "status": "pass",
-      "oracleMs": 282,
-      "portMs": 1370
+      "oracleMs": 687,
+      "portMs": 4166
     },
     {
       "id": "graphs-b103",
@@ -7059,15 +6986,15 @@
       "id": "2475_2",
       "size": 641284,
       "status": "pass",
-      "oracleMs": 686,
-      "portMs": 6920
+      "oracleMs": 871,
+      "portMs": 17588
     },
     {
       "id": "2621",
       "size": 721934,
       "status": "pass",
-      "oracleMs": 2133345,
-      "portMs": 346872
+      "oracleMs": 2234039,
+      "portMs": 351669
     },
     {
       "id": "graphs-b100",
@@ -7087,29 +7014,29 @@
       "id": "2371",
       "size": 1705517,
       "status": "pass",
-      "oracleMs": 126010,
-      "portMs": 82081
+      "oracleMs": 125420,
+      "portMs": 83235
     },
     {
       "id": "2646",
       "size": 2975897,
       "status": "pass",
-      "oracleMs": 1418,
-      "portMs": 18203
+      "oracleMs": 1413,
+      "portMs": 19027
     },
     {
       "id": "2108",
       "size": 3136769,
       "status": "pass",
-      "oracleMs": 276536,
-      "portMs": 247387
+      "oracleMs": 295861,
+      "portMs": 258328
     },
     {
       "id": "2475_1",
       "size": 9735186,
       "status": "diverged",
-      "oracleMs": 89487,
-      "portMs": 910689,
+      "oracleMs": 90749,
+      "portMs": 1250921,
       "nDiffs": 1,
       "firstDiff": "edge:1242_589985->1242_589980#0 _hdraw_ edge:1242_589985->1242_589980#0/_hdraw_/op[3].filled_polygon[2]: 230577088.9 vs 230577088.89"
     },
@@ -7117,8 +7044,8 @@
       "id": "tree-share-examples-world",
       "size": 16326502,
       "status": "diverged",
-      "oracleMs": 7913,
-      "portMs": 2018793,
+      "oracleMs": 6433,
+      "portMs": 2676758,
       "nDiffs": 533,
       "firstDiff": "edge:100476->100486#0 _draw_ edge:100476->100486#0/_draw_/op[1].unfilled_bezier[1]: 926234675433.21 vs 926234675433.2"
     }

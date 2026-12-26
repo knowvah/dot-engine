@@ -47,9 +47,17 @@ with `-C <commit>`, and run `format-patch` once over the whole series so the
 patches number on from the last one. An MR of several commits gives several
 patches with the same `upstreamMr`. If the MR changes before it merges, export
 it again. Current cases: !5263 (prism overlaps, graphviz#2919), patches 0025 and
-0026, without its two test commits; and !5265 (pathplan end points that a
+0026, without its two test commits; !5265 (pathplan end points that a
 rounding error puts outside, #450), patches 0027 and 0028, without its test
-commit. The numbers 0020 to 0024 are taken by patches on another branch.
+commit; and the four MRs that triangulate without GTS (graphviz#2920), each
+without its test commits: !5266 (the exact tests and the triangulator), patches
+0029 and 0030; !5267 (`delaunay_tri` and the callers that build triangles from
+its edges), 0031 and 0032; !5268 (`get_triangles` and `UG_graph`), 0033 and
+0034; and !5269 (the constrained triangulator and `mkSurface`, #433), 0035 and
+0036. !5267 to !5269 are drafts and each is stacked on the one before, so
+expect to export them again. !5270, which removes the GTS build option, is not
+carried: it changes no layout. The numbers 0020 to 0024 are taken by patches on
+another branch.
 
 ## Merged upstream fix recipe
 

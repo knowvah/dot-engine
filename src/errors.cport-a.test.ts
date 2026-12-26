@@ -2,8 +2,8 @@
 
 /**
  * T4 — C-port throw sites (group A) throw InternalError with their original
- * messages. Sites not reachable through an exported function (cdt-surface
- * ringFrom / walk guards, mkRouter triangulation failure, ortho decide_point)
+ * messages. Sites not reachable through an exported function (the
+ * triangulation's guards, ortho decide_point)
  * are not triggerable: not exported, and each needs an internal invariant
  * break that valid input cannot produce.
  */

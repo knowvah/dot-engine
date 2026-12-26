@@ -3,8 +3,8 @@
 /**
  * Compares the topological fisheye with Graphviz's own, step by step, so that the first
  * test to fail shows where to look. expected.json holds C's steps; regenerate.mjs writes
- * it. C's triangulation lists and random numbers are replayed: their order and values
- * depend on the machine.
+ * it. C's random numbers are replayed: their values depend on the machine. Its
+ * triangulation lists are replayed too, so that a step is tested apart from the one before.
  */
 
 import { readFileSync } from 'node:fs';
@@ -141,26 +141,19 @@ describe.each(expected.cases)('topfish against Graphviz: $id, dist2Limit $dist2L
   });
 });
 
-/** Points of a square share a circle, so there either diagonal is right. */
-describe('the triangulation against GTS', () => {
-  const unique = expected.cases.filter(({ id, dist2Limit }) => dist2Limit && id !== 'grid' && id !== 'ring');
-
-  it.each(unique)('$id has the same edges', ({ positions, triangulation }) => {
-    const lists = toArrays(delaunayTriangulation(axis(positions, 0), axis(positions, 1)));
-    expect(lists).toEqual(triangulation.map((list) => [...list].sort((a, b) => a - b)));
-  });
-
-  it('grid and ring have as many edges', () => {
-    for (const { positions, triangulation } of expected.cases.filter(({ id }) => id === 'grid' || id === 'ring')) {
-      const lists = delaunayTriangulation(axis(positions, 0), axis(positions, 1));
-      expect(toArrays(lists).flat().length).toBe(triangulation.flat().length);
-    }
+/** C's lists are in the order of `delaunay_tri`'s edges, which is the same in every run. */
+describe('the triangulation against C', () => {
+  it.each(expected.cases.filter(({ dist2Limit }) => dist2Limit))('$id has the same lists', ({ positions, triangulation }) => {
+    expect(toArrays(delaunayTriangulation(axis(positions, 0), axis(positions, 1)))).toEqual(triangulation);
   });
 });
+
+/** Points on a slanted line are joined in a chain, and so have a place. */
+const FINITE_IN_C = ['two', 'diagonal', 'no-edges'];
 
 describe('where C divides by zero', () => {
   it('C gives positions that are not finite for these graphs, and only these', () => {
     const broken = expected.degenerate.filter(({ positions }) => positions.includes(null)).map(({ id }) => id);
-    expect(broken).toEqual(Object.keys(DEGENERATE).filter((id) => id !== 'two' && id !== 'no-edges'));
+    expect(broken).toEqual(Object.keys(DEGENERATE).filter((id) => !FINITE_IN_C.includes(id)));
   });
 });

@@ -223,11 +223,14 @@ would suppress the findings this corpus exists to surface. Ratio disparity acros
 engines may *nominate* a candidate for review; it must never excuse one by itself.
 
 Current entries render in [`PARITY.md`](./PARITY.md) under **Engine exclusions**,
-so an exclusion is never silent. Today there is one: `2222` (28,303 nodes, zero
-edges) on the five non-dot engines — with no edges every node is its own
+so an exclusion is never silent. There are three. `2222` (28,303 nodes, zero
+edges) is excluded on neato, fdp, sfdp, circo and twopi — with no edges every node is its own
 component, so they all collapse into the shared component packer and their own
 algorithms never run. All four measured oracle outputs are byte-identical, and
-`dot` covers the graph conformantly in 6s.
+`dot` covers the graph conformantly in 6s. `2783` and `2784` are excluded on the
+same five engines: they have no edges either, and one node 3e16 pt tall makes the
+packer mark 2 billion cells. Native needs minutes and about 65 GB for that, and
+the port reaches V8's `Map` limit (known divergence A10).
 
 The survey isolates every port render in a **spawned subprocess with a timeout**
 (AD-2): the port has no CLI and some inputs trigger synchronous infinite loops

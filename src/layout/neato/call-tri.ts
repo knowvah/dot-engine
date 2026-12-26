@@ -10,7 +10,7 @@ import {
   smNew, smCoordAddEntry, smFromCoordinateFormat, smSymmetrize,
   MATRIX_TYPE_REAL, FORMAT_COORD,
 } from '../sfdp/sparse-matrix.js';
-import { triangulatedLists } from '../../topfish/triangulation.js';
+import { delaunayTriangulation } from '../../topfish/triangulation.js';
 import { ugGraph } from '../../topfish/ug-graph.js';
 import { delaunayTri } from './delaunay.js';
 
@@ -46,14 +46,13 @@ export function callTri(n: number, x: number[]): SpMatrix {
 }
 
 /**
- * The mutual neighbourhood graph, from the first two of `dim` coordinates. Points that
- * are all on one line get no edges.
+ * The mutual neighbourhood graph, from the first two of `dim` coordinates.
  * @see lib/neatogen/call_tri.c:call_tri2
  */
 export function callTri2(n: number, dim: number, xx: number[]): SpMatrix {
   const x = Float64Array.from({ length: n }, (_, i) => xx[dim * i]!);
   const y = Float64Array.from({ length: n }, (_, i) => xx[dim * i + 1]!);
-  const { start, nedges, edges } = ugGraph(x, y, triangulatedLists);
+  const { start, nedges, edges } = ugGraph(x, y, delaunayTriangulation);
   const A = smNew(n, n, MATRIX_TYPE_REAL, FORMAT_COORD);
   for (let i = 0; i < n; i++) {
     for (let j = 1; j < nedges[i]!; j++) smCoordAddEntry(A, i, edges[start[i]! + j]!, 1);

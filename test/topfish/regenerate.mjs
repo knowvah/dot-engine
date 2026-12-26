@@ -4,8 +4,9 @@
 //
 //   node test/topfish/regenerate.mjs
 //
-// Graphviz's neighbour lists follow memory addresses, so a new run may give other,
-// equally valid answers. CI only reads expected.json, so it needs no Graphviz.
+// The oracle must hold the patches of graphviz!5266 to !5268 (0029 to 0034), which make
+// the neighbour lists the same in every run. CI only reads expected.json, so it needs no
+// Graphviz.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -56,8 +57,8 @@ function replaceOnce(text, from, to) {
 /** Puts the sources that dump.c includes from here, and not from Graphviz, in `folder`. */
 function writeSources(folder) {
   let delaunay = readFileSync(join(SOURCE, 'lib/neatogen/delaunay.c'), 'utf8');
-  delaunay = replaceOnce(delaunay, 'static v_data *delaunay_triangulation(double *x, double *y, int n) {\n    GtsSurface',
-    'static v_data *original_delaunay_triangulation(double *x, double *y, int n) {\n    GtsSurface');
+  delaunay = replaceOnce(delaunay, 'static v_data *delaunay_triangulation(double *x, double *y, int n) {',
+    'static v_data *original_delaunay_triangulation(double *x, double *y, int n) {');
   delaunay = replaceOnce(delaunay, 'v_data *UG_graph(', 'static v_data *original_UG_graph(');
   writeFileSync(join(folder, 'delaunay.c'), delaunay);
   writeFileSync(join(folder, 'smyrnadefs.h'), '');
@@ -71,14 +72,12 @@ function compile(folder) {
   const program = join(folder, 'dump');
   const lib = (name) => join(SOURCE, 'lib', name);
   const built = (name) => join(ORACLE_GRAPHVIZ_BUILD, 'lib', name);
-  const gts = execFileSync('pkg-config', ['--cflags', '--libs', 'gts'], { encoding: 'utf8' }).trim().split(/\s+/);
   const includes = [folder, join(SOURCE, 'lib'), ...['common', 'cgraph', 'cdt', 'gvc', 'pathplan'].map(lib), ORACLE_GRAPHVIZ_BUILD];
   execFileSync('cc', [
     '-std=c17', '-O3', '-DNDEBUG', '-w', join(HERE, 'dump.c'), '-o', program,
     ...includes.map((path) => `-I${path}`),
     join(built('neatogen'), 'libneatogen.a'), join(built('util'), 'libutil.a'),
     ...['cgraph', 'cdt'].flatMap((name) => [`-L${built(name)}`, `-l${name}`, `-Wl,-rpath,${built(name)}`]),
-    ...gts,
   ], { stdio: 'inherit' });
   return program;
 }

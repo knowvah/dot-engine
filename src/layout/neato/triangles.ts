@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: EPL-2.0
 
 /**
- * Triangles and the links between them. The source is the C draft that replaces GTS in Graphviz, which this must match edge for
- * edge (`.agent-notes/delaunay-exact-contract.md`).
+ * Triangles and the links between them, as in the C that replaces GTS in Graphviz
+ * (graphviz!5266). The port must give the same triangles in the same order.
  * @see lib/neatogen/triangulation.h:triangulation_t
  */
+
+import { incircle, type Points } from './predicates.js';
 
 /** C's `SIZE_MAX`: no half-edge, or no point. */
 export const NONE = -1;
@@ -17,6 +19,11 @@ export function triNext(e: number): number {
 /** The half-edge before `e` in its triangle. @see lib/neatogen/triangulation.h:tri_prev */
 export function triPrev(e: number): number {
   return e % 3 === 0 ? e + 2 : e - 1;
+}
+
+/** The first half-edge of the triangle that half-edge `e` is in. @see lib/neatogen/triangulation.h:tri_first */
+export function triFirst(e: number): number {
+  return e - (e % 3);
 }
 
 type Triple = readonly [number, number, number];
@@ -86,4 +93,16 @@ export class Triangles {
     const { corners, twins } = this;
     return [corners[triPrev(a)]!, corners[a]!, corners[triNext(a)]!, corners[triPrev(twins[a]!)]!];
   }
+}
+
+/**
+ * Where the corner opposite half-edge `a`, in the triangle on its other side, is relative
+ * to the circle of the triangle of `a`: 1 inside, -1 outside, 0 on it. `a` is not on the
+ * hull. @see lib/neatogen/triangulation.c:tri_incircle
+ */
+export function triIncircle(t: Triangles, points: Points, a: number): number {
+  // `incircle` takes a counterclockwise triangle, and this one is clockwise
+  const side = incircle(points, t.quad(a));
+  if (side === 0) return 0;
+  return side < 0 ? 1 : -1;
 }
