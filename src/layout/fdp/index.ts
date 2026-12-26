@@ -14,8 +14,9 @@ import type { Graph } from '../../model/graph.js';
 import type { LayoutEngine } from '../../gvc/context.js';
 import { setEdgeTypeFromAttr } from '../dot/index.js';
 import {
-  EDGETYPE_LINE, EDGETYPE_NONE, EDGETYPE_ORTHO, splineEdges, splineEdgesWith, injectOraclePositions,
+  EDGETYPE_LINE, EDGETYPE_NONE, EDGETYPE_ORTHO, splineEdges, splineEdgesWith,
 } from '../neato/splines.js';
+import { injectOraclePositions } from '../neato/oracle-positions.js';
 import { EDGETYPE_COMPOUND, EDGETYPE_SPLINE } from '../dot/splines.js';
 import { neatoSetAspect } from '../neato/init.js';
 import { placeGraphLabel } from '../dot/position-bbox.js';

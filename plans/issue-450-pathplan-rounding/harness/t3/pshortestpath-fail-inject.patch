@@ -1,0 +1,15 @@
+--- a/lib/pathplan/shortest.c
++++ b/lib/pathplan/shortest.c
+@@ -94,6 +94,12 @@
+   int ei;
+   pointnlink_t epnls[2], *lpnlp, *rpnlp, *pnlp;
+   triangle_t *trip;
++
++  /* #450 fault injection: the call with this number, from 1, fails as the "not in
++   * any triangle" return does, without its message */
++  static int calls;
++  const char *fail = getenv("M450_FAIL_PSHORTESTPATH");
++  if (fail != NULL && ++calls == atoi(fail)) return -1;
+ 
+   /* make space */
+   pointnlink_t *pnls = calloc(polyp->pn, sizeof(pnls[0]));

@@ -32,17 +32,42 @@ import { writeLayoutBb } from './layout-bb.js';
 export type { RendererPlugin } from './renderer-plugin.js';
 
 // ---------------------------------------------------------------------------
-// Enums — match C definitions in lib/gvc/gvcjob.h exactly
+// Enums — match C definitions in lib/gvc/gvcjob.h exactly. Plain enums, not
+// `const enum`, as the root entry exports them (see obj-state.ts).
 // ---------------------------------------------------------------------------
 
-/** @see lib/gvc/gvcjob.h:label_type */
-export const enum LabelType { Plain = 0, Html = 1 }
+/** What `beginLabel` is told about a label. @see lib/gvc/gvcjob.h:label_type */
+export enum LabelType {
+  /** Plain text. */
+  Plain = 0,
+  /** An html-like label. */
+  Html = 1,
+}
 
-/** @see lib/gvc/gvcjob.h:pen_type */
-export const enum PenType { None = 0, Dashed = 1, Dotted = 2, Solid = 3 }
+/** Line style of `job.obj.pen`. @see lib/gvc/gvcjob.h:pen_type */
+export enum PenType {
+  /** Draw nothing, fill included: `style=invis` or `invisible`. A renderer has to
+   * check for it in its shape methods (`ObjState.pen`). */
+  None = 0,
+  /** `style=dashed`. */
+  Dashed = 1,
+  /** `style=dotted`. */
+  Dotted = 2,
+  /** The default. */
+  Solid = 3,
+}
 
-/** @see lib/gvc/gvcjob.h:fill_type */
-export const enum FillType { None = 0, Solid = 1, Linear = 2, Radial = 3 }
+/** How `job.obj.fill` says to fill a shape. @see lib/gvc/gvcjob.h:fill_type */
+export enum FillType {
+  /** Not filled. */
+  None = 0,
+  /** With `fillColor`. */
+  Solid = 1,
+  /** A linear gradient from `fillColor` to `stopColor`. */
+  Linear = 2,
+  /** A radial gradient from `fillColor` to `stopColor`. */
+  Radial = 3,
+}
 
 // ---------------------------------------------------------------------------
 // Engine names

@@ -1,0 +1,25 @@
+circo	2168_1	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+circo	241_0	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+circo	241_1	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+circo	42	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+dot	1332	no native output (render skip)	diag native=3 port=3
+dot	2470	no native output (render skip)	diag native=3 port=3
+dot	graphs-structs	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+dot	tree-doc-dotguide-structs	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+dot	tree-doc-infosrc-record	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+dot	tree-graphs-directed-structs	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+fdp	2168_1	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+fdp	241_0	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+fdp	241_1	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+neato	2168_1	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+neato	241_0	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+neato	tree-graphs-undirected-ngk10_4	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+sfdp	2168_1	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+sfdp	2168_2	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+sfdp	2168_3	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+sfdp	2168_4	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+sfdp	241_0	@0.01=0	@0.5=0 (0)	bytes=false	diag native=0 port=0	
+sfdp	241_1	@0.01=0	@0.5=0 (0)	bytes=false	diag native=0 port=0	
+sfdp	42	@0.01=3648	@0.5=170 (0)	bytes=false	diag native=0 port=0	[graph]/_draw_/op[2].filled_polygon[3]: 579.62 vs 579.84
+twopi	241_0	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	
+twopi	241_1	@0.01=0	@0.5=0 (0)	bytes=true	diag native=0 port=0	

@@ -253,13 +253,6 @@
       "rationale": "layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24."
     },
     {
-      "id": "241_0",
-      "engine": "sfdp",
-      "opClass": "edge:1->2#0/_draw_/op[1].b[ptCount]",
-      "delta": 21.269999999999982,
-      "rationale": "layout drift inherited from the sfdp xdot engine track: id diverged there with the documented accepted mechanism (iterative drift / engine tail classes, engine registry + decision journal); json re-emits the same layout. Journal 2026-07-24."
-    },
-    {
       "id": "graphs-b68",
       "engine": "sfdp",
       "opClass": "[graph]/_draw_/op[2].P[3]",

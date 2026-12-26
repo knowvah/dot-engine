@@ -346,9 +346,11 @@ since it was fixed: two clusters, or a cluster and a node, of one name share a
 derived node in native `deriveGraph`, and the port built two. If an edge leaves
 the first of two sibling clusters of one name, native segfaults
 (`agedge` on a node of another graph); the port draws the graph and ignores that
-edge while it places the cluster's nodes. One is a separately accepted per-id residual: sfdp `241_0`'s
+edge while it places the cluster's nodes. One was a separately accepted per-id residual: sfdp `241_0`'s
 host-libm `pow` drift (re-diagnosed by T28; its injection row reads
-`drift-exonerated` since `12dddc48`). sfdp `2556`'s NaN layout was a second
+`drift-exonerated` since `12dddc48`). It is under 0.01 pt since
+[#450](https://github.com/knowvah/dot-engine/issues/450) and its
+acceptance is retired. sfdp `2556`'s NaN layout was a second
 one; it equals native since
 [#208](https://github.com/knowvah/dot-engine/issues/208) and its acceptance is
 retired ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` passes since
@@ -681,11 +683,16 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 ### A4. Oracle in an acknowledged-broken state (the init_rank / pathplan family)
 
 > **Since graphviz 16.1.2 the oracle writes nothing for this family.** `dot` now
-> skips rendering when layout reports an error, so `1939`, `2470`, `2471`,
-> `2796` and `graphs-structs` are oracle errors in the survey, not conformant or
+> skips rendering when layout reports an error, so `1939`, `2470`, `2471` and
+> `2796` are oracle errors in the survey, not conformant or
 > diverged rows; `1435` is unaffected. The port still renders them as described
 > below. See [16.1.2 render skip](#render-skip-16-1-2). The text below describes
 > the state up to graphviz 16.1.1.
+>
+> **`graphs-structs` is no longer a member.** A rounding error put the end point
+> of its record-port edge outside of the routing polygon. The carried oracle
+> takes that point since graphviz!5265 ([U12](#u12)): it routes the edge, and
+> the port equals it since [#450](https://github.com/knowvah/dot-engine/issues/450).
 >
 > **`1581` and `2825` are no longer members.** Each has a node in a cluster and
 > in a rank set declared after it, which broke the cluster's ranks.
@@ -758,9 +765,10 @@ upstream (issues
 [#1435](https://gitlab.com/graphviz/graphviz/-/issues/1435), cf.
 [#2796](https://gitlab.com/graphviz/graphviz/-/issues/2796)); the only fix
 attempt, [draft MR !4849](https://gitlab.com/graphviz/graphviz/-/merge_requests/4849),
-remains an unmerged draft (last edited 2026-03-20). `graphs-structs` is the
+remains an unmerged draft (last edited 2026-03-20). `graphs-structs` was the
 ancient record-routing loss class (#102/#242/#274/#1323) that stable
-graphviz 15.0.0 renders correctly — a dev-build oracle regression.
+graphviz 15.0.0 renders correctly — a dev-build oracle regression, fixed by
+graphviz!5265 ([U12](#u12)).
 
 **What C does.** On the `init_rank` members (`2796`, `2471`, `1939`),
 native dot's x-coordinate auxiliary graph closes a directed cycle through
@@ -1087,19 +1095,23 @@ routing is) to a 1-2 ULP shift in its input.
 This was accepted as a compiled artifact at the time; the port fuses it now.
 Full diagnosis: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
-**Emulated exception (not accepted): `triang.c:ccw`.** One contraction
-site IS reproduced bit-for-bit rather than accepted: pathplan's `ccw`
-compiles to `fnmul`+`fmadd` (exact first product − rounded second), so a
-query point bit-equal to a segment endpoint tests ISCW/ISCCW instead of
-ISON. `shortest.c:pointintri` then rejects polygon-vertex endpoints
-("destination point not in any triangle") and `makeMultiSpline` falls back
-to plain routing for every coalesced 2-cycle — a large, discrete,
-corpus-wide behavior the port must match. Unlike the `solve3`/`poly_init`
-sites above (deep inside compiled expression trees, fix refuted), `ccw` is
-a single standalone compiled function with clean semantics, so
-`src/pathplan/triang.ts` emulates it: plain-double fast path with a
-conservative error bound where plain and fused signs provably agree, and
-an exact Dekker-product + dyadic-BigInt path for the near-zero cases.
+**Emulated exception (not accepted): `visibility.c:area2`.** One contraction
+site IS reproduced bit-for-bit rather than accepted: pathplan's `area2`
+compiles to `fnmul`+`fmadd` (exact first product − rounded second), so its
+sign is not 0 for every point on a segment, not even for a query point
+bit-equal to a segment endpoint. `src/pathplan/visibility.ts` fuses the same
+product, and `src/pathplan/triang.ts:area2Sign` takes the sign: the plain
+difference decides where plain and fused signs provably agree, and the fused
+value does for the near-zero cases. Until graphviz!5265 ([U12](#u12)) the
+function was `triang.c:ccw`, and `Pshortestpath` failed when that sign put an
+end point outside of every triangle ("destination point not in any triangle"):
+`makeMultiSpline` then fell back to plain routing for every coalesced 2-cycle.
+Since [#450](https://github.com/knowvah/dot-engine/issues/450) an end point less than 1e-6 outside takes the nearest
+triangle, on both sides.
+<!-- Code review: the translated divergences pages still describe
+triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
+the only signal. Revisit if the next translation pass skips divergences.md or
+graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1116,10 +1128,12 @@ inherit that ULP, so the triangle router's input coordinates differ from the
 oracle's by ≤6e-14. Symmetric layouts (equal-size nodes on a rank/ring) make
 the router's quads **exactly cocircular** in real arithmetic, so the exact
 incircle predicate sits on a knife edge: the input ULP flips its sign, the
-constrained-Delaunay diagonal flips, and the corridor polygon that fails
+constrained-Delaunay diagonal flips, and the corridor polygon that failed
 `Pshortestpath` in the oracle ("destination point not in any triangle" →
-plain-spline fallback) succeeds in the port (or vice versa). The resulting
-splines differ by ~0.2–0.5pt. Sibling of the (now closed) **A3**/**A8**: an irreducible
+plain-spline fallback) succeeded in the port (or vice versa). The resulting
+splines differed by ~0.2–0.5pt. Since graphviz!5265 ([U12](#u12)) a corridor no
+longer fails because rounding puts a vertex outside, so this effect of the class
+is gone; a flipped diagonal can still choose another corridor. Sibling of the (now closed) **A3**/**A8**: an irreducible
 floating-point portability constraint below C source semantics — matching
 would require reproducing Apple libm's exact `sin`/`cos` rounding in JS.
 
@@ -1151,9 +1165,11 @@ flows through the same call where the oracle's value is NOT the correctly
 rounded one — no deterministic hypot policy matches the oracle on both).
 `2168_1` originally sat in this class but became
 conformant once the port emulated the oracle's fp-contracted `ccw`
-(pathplan `triang.ts`): its corridor failure is governed by the FMA'd
-`pointintri` vertex-endpoint rejection, which the port now reproduces
-bit-for-bit, so the CDT-diagonal ULP tie no longer surfaces there.
+(pathplan `triang.ts`): its corridor failure was governed by the FMA'd
+`pointintri` vertex-endpoint rejection, which the port reproduced
+bit-for-bit, so the CDT-diagonal ULP tie no longer surfaced there. Since
+graphviz!5265 ([U12](#u12)) the corridor does not fail on either side, and
+`2168_1` equals native on neato, circo, fdp and sfdp.
 
 **Why accepted (irreducibility proven by a controlled experiment).** The
 CDT itself is exonerated: the port's `mkSurface` is a faithful port of GTS
@@ -1318,7 +1334,12 @@ that exact tie; node positions and boxes are otherwise bit-identical to the
 oracle; **retired 2026-10-18** — it is conformant since the port's DIST2
 takes clang's fused form, which breaks that exact tie as C does).
 
-**sfdp engine track — `241_0` (reclassified A9 → A1, 2026-10-23).**
+**sfdp engine track — `241_0` (reclassified A9 → A1, 2026-10-23; retired
+2026-12-24).** It has no difference above 0.01 pt since graphviz!5265
+([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)): the drift below is still there and
+moves the last digits only, because both sides now route every corridor of the
+graph (native takes four end points through the new branch). The rest of this
+paragraph is history.
 <a id="a9-sfdp-fp-ties"></a> The sfdp xdot engine track (`parity-sfdp.json`,
 native `dot -Ksfdp -Txdot`, ±0.5) listed `241_0` here as the CDT cocircular
 incircle tie. `fix(T28)` re-diagnosed it with an instrumented native sfdp:
@@ -1332,7 +1353,7 @@ incircle tie. `fix(T28)` re-diagnosed it with an instrumented native sfdp:
   final xdot identical. The routing residual seen with injected positions was
   partly an injection artifact and partly V8's `Math.sin(9π/8)` in the
   obstacle 8-gon (1 ULP off on arm64), which the port now takes from the host
-  libm (the fix that also made circo `241_0` conformant). What remains is A1 drift.
+  libm (the fix that also made circo `241_0` conformant). What remained was A1 drift.
 
 > **sfdp `42` reclassified A9 → A1 drift (graphviz 16.1 sync).** It was listed
 > here as a CDT/libm incircle tie. The mission found otherwise
@@ -1362,7 +1383,7 @@ flat-edge deviation inputs shows a 1-ULP disagreement on 2 of 6 (Δ 7.1e-15 and
 5.7e-14) — the split-threshold knife-edge that flips the subdivision count.
 Irreducible: no portable hypot reproduces Apple libm (the `arm-pow.ts`
 precedent for the same boundary). `sfdp.241_0`, once accepted under this class,
-is A1 drift since T28 (see above). `sfdp.42` is **not** part of this
+was A1 drift since T28 and is retired (see above). `sfdp.42` is **not** part of this
 class: its registry entry is A1 (`comparisons/sfdp-42.md`), and the probe above
 did not explain it.
 
@@ -1387,7 +1408,7 @@ the same blindspot — a fresh sfdp attribution regen (2026-07-22) with the fixe
 injector confirmed it also injects to 0, and its accept was removed (see the
 `2095 reclassified` note above).
 
-**sfdp `2168_3` — Apple-libm `sin` 1 ULP in `poly_init` (closed, irreducible).** **Affected:** sfdp `2168_3` (stderr only: the port prints one extra `Pshortestpath` warning; the xdot engine-track walk passes, because both sides fall back to straight lines). **What differs:** `shapes.c:2329` computes `temp = GAP / sin(gamma)` (port `src/common/poly-sizing.ts:379`); for gamma = 1.0092081171617377 macOS libm returns 0.8464104077694533, V8 the correctly rounded 0.8464104077694532 (1 ULP). The difference reaches the multispline router (`neatosplines.c:428,444` → `multispline.c:598`) as router point 10/18, y 28.391789367446776 vs …78; the cocircular trapezoid (points 9, 10, 15, 16) then triangulates with a different Delaunay diagonal, so edge 1's corridor polygon differs and `Pshortestpath` fails on the port's polygon. **Why accepted:** a controlled experiment injecting only that `sin` value makes stderr, triangles, polygons and xdot native-identical (`atan2` alone does not); sfdp positions are bit-equal, and the incircle predicate, pathplan, `makeObstacle` hypot and outline-ring arithmetic order were ruled out. Matching it needs a bit-exact model of Apple's `sin`, whose source is not public, so no portable code can reproduce it (same boundary as the `arm-pow.ts` precedent). **Evidence:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), 2026-10-20 T13 row.
+**sfdp `2168_3` — Apple-libm `sin` 1 ULP in `poly_init` (resolved 2026-12-24).** Since graphviz!5265 ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) both sides route the edge and print nothing, and the xdot is byte-equal; the `sin` difference is still there and changes no output. The rest of this paragraph is history. **Affected:** sfdp `2168_3` (stderr only: the port prints one extra `Pshortestpath` warning; the xdot engine-track walk passes, because both sides fall back to straight lines). **What differs:** `shapes.c:2329` computes `temp = GAP / sin(gamma)` (port `src/common/poly-sizing.ts:379`); for gamma = 1.0092081171617377 macOS libm returns 0.8464104077694533, V8 the correctly rounded 0.8464104077694532 (1 ULP). The difference reaches the multispline router (`neatosplines.c:428,444` → `multispline.c:598`) as router point 10/18, y 28.391789367446776 vs …78; the cocircular trapezoid (points 9, 10, 15, 16) then triangulates with a different Delaunay diagonal, so edge 1's corridor polygon differs and `Pshortestpath` fails on the port's polygon. **Why accepted:** a controlled experiment injecting only that `sin` value makes stderr, triangles, polygons and xdot native-identical (`atan2` alone does not); sfdp positions are bit-equal, and the incircle predicate, pathplan, `makeObstacle` hypot and outline-ring arithmetic order were ruled out. Matching it needs a bit-exact model of Apple's `sin`, whose source is not public, so no portable code can reproduce it (same boundary as the `arm-pow.ts` precedent). **Evidence:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), 2026-10-20 T13 row.
 
 ---
 
@@ -1557,6 +1578,7 @@ since [#376](https://github.com/knowvah/dot-engine/issues/376), U3 since
 | U9 {#u9} | `gvpack` keeps its cluster clones out of the input records, and stops only on errors, not warnings | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (upstream `9f697e4cc`, `b257aea96`, `ff376b9dd`) | merged upstream, carried onto 16.1.3; `gvpack` is not ported | at the pin move to a release that contains the merged fix |
 | U10 {#u10} | `TB_balance` sums edge weights in 64 bits: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | merged upstream, carried onto 16.1.3; nothing to port: the port adds weights as doubles, which do not wrap | at the pin move to a release that contains the merged fix |
 | U11 {#u11} | Prism overlap removal takes two nodes to overlap only when they do. Since Graphviz 12.0.0 any two nodes at a similar height counted, however far apart, so prism kept them apart and could not shrink a layout that had room. A NaN position no longer crashes the sweep: `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | filed | a release that contains it is pinned |
+| U12 {#u12} | An edge end point that a rounding error puts just outside of the routing polygon (less than 1e-6) no longer fails `Pshortestpath`: the nearest triangle takes it. Before, dot lost the edge, and the other engines drew it, and any parallel edges, on one fallback path: `shortest.c:Pshortestpath`, `findtri`; `triang.c:ccw` becomes `area2`. Changes graphs-structs, tree-doc-dotguide-structs, tree-doc-infosrc-record and tree-graphs-directed-structs on dot, and some of 2168_1 to 2168_4, 241_0, 241_1, 42 and tree-graphs-undirected-ngk10_4 on circo, twopi, neato, fdp and sfdp | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`, `0028` | filed; the port follows it since [#450](https://github.com/knowvah/dot-engine/issues/450) | a release that contains it is pinned |
 
 **U1 history.** Until patch 0001 the freed label was an accepted oracle bug
 (class A4, "canon() use-after-free"). `canon` (`lib/common/output.c`) released
@@ -1621,7 +1643,7 @@ nondeterministic: over 20 draws per format it gives one of two layouts, the
 majority in 13 (`plain`) to 18 (`json`) of them
 (`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). The render skip is
 not ported ([#299](https://github.com/knowvah/dot-engine/issues/299)): the port
-keeps libgvc's behaviour and renders after a layout error. Its 30 `dot`
+keeps libgvc's behaviour and renders after a layout error. Its 26 `dot`
 survey ids and 5 engine ids are oracle errors, and its 3 goldens keep their
 16.1.1 reference; see [16.1.2 render skip](#render-skip-16-1-2).
 
@@ -1655,7 +1677,7 @@ inputs that were quarantined as `oracle-crash` but do not crash the oracle:
 `tests/`, `tree-doc-infosrc-record`, `tree-doc-dotguide-structs` and
 `tree-graphs-directed-structs`. Native 16.1.2 exits 1 on each with a layout
 error, so all six were render skips; `2761` and `2761_1` render since the oracle
-carries [U2](#u2).
+carries [U2](#u2), and the three `tree-*` ids since it carries [U12](#u12).
 
 **Status at graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
 and [#314](https://github.com/knowvah/dot-engine/issues/314) are closed and ported, and [#299](https://github.com/knowvah/dot-engine/issues/299) is closed as not
@@ -1765,18 +1787,18 @@ oracle error, not a divergence and not an accepted delta. Not every
 `oracle-error` row is a render skip: `2750`'s native exit comes from the
 library ([16.1.3 inputs](#inputs-16-1-3)), so it is not in this table.
 
-**`dot` survey, 30 ids**, by the first error layout reports. 26 were in the
+**`dot` survey, 26 ids**, by the first error layout reports. 25 were in the
 survey at 16.1.1 (all conformant except `2781` and `2781_1`, which were
-structural matches). The other 4 were admitted by
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2746` and the
-three `tree-*` ids. The survey re-run at 16.1.3 records all 4 as oracle errors.
+structural matches). The other 1 was admitted by
+[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. The survey
+re-run at 16.1.3 records it as an oracle error.
 
 | first error | ids |
 |---|---|
 | `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
-| `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs`, and `tree-doc-infosrc-record`, `tree-doc-dotguide-structs`, `tree-graphs-directed-structs` |
+| `in routesplines, Pshortestpath failed` | `1332`, `2470` |
 | `in routesplines, Proutespline failed` | `2746` |
 | `in routesplines, illegal values of prev … and next …` | `2723` |
 | `lost … edge` | `1323`, `1323_1` |
@@ -1798,6 +1820,18 @@ a warning, and the port equals it since
 [#377](https://github.com/knowvah/dot-engine/issues/377). Their survey rows stay
 oracle errors until the next full survey.
 
+Four more ids, `graphs-structs`, `tree-doc-infosrc-record`,
+`tree-doc-dotguide-structs` and `tree-graphs-directed-structs`, were in the
+`Pshortestpath failed` row until the carried oracle took graphviz!5265
+([U12](#u12)). Native routes their record-port edge now, and the port equals it
+since [#450](https://github.com/knowvah/dot-engine/issues/450). Their survey rows
+stay oracle errors until the next full survey. `1332` and `2470` still fail, on
+both sides: `triangulation failed` comes first, and the triangles made until
+then are 9.8 and 450 pt away from the end point.
+<!-- Code review: these distances and the four-end-point count of sfdp 241_0
+come from an uncommitted findtri trace of libpathplan. Revisit if the figures
+must be re-derived, for example when graphviz!5265 changes upstream. -->
+
 Since
 [#302](https://github.com/knowvah/dot-engine/issues/302) the port reports `2746`'s
 `in routesplines, Proutespline failed` and `lost 00 1 edge` as native does, and
@@ -1816,17 +1850,18 @@ five conformant, and they rejoined every walk.
 
 **Every other walk.** The `-Tdot`, xdot, `json`, imagemap and `plain` walks and
 all seven engine walks take their ids from the survey's conformant set. Of the
-29 surveyed ids that stopped rendering at 16.1.2 (the 26 above, and `1328`,
-`1581` and `2825`, which render again), 16 were in that set, so those 16 are
+29 surveyed ids that stopped rendering at 16.1.2 (the 25 above, and `1328`,
+`1581`, `2825` and `graphs-structs`, which render again), 16 were in that set, so those 16 are
 no longer walked on any engine or format: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`,
 `1939`, `2470`, `2471`, `2516`, `2619_1`, `2619_2`, `2796`, `2825` and
 `graphs-structs`. Their accepted entries in the per-engine registries are
 retired. Most of them still render natively on the other engines (89 of the
 112 id and engine pairs), so the engines lose coverage they could keep.
 <!-- Code review: the "89 of the 112" count was taken before #377 made 1328
-render on dot. Revisit if the other-engine pair counts are re-derived. -->
+render on dot, and before #450 made graphs-structs. Revisit if the other-engine pair counts are re-derived. -->
 `1879` and `2619` were also off the walks until #314, and rejoined them at the
-16.1.3 re-run; `1328`, `1581` and `2825` rejoin them at the next full survey.
+16.1.3 re-run; `1328`, `1581`, `2825` and `graphs-structs` rejoin them at the
+next full survey.
 
 **On the engine itself, 5 ids** (xdot, `json`, imagemap and `plain` rows, all
 passing at 16.1.1):

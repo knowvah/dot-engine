@@ -2,11 +2,20 @@
 /** @see lib/pathplan/shortest.c */
 
 import type { Point, Poly } from './types.js';
-import { ccw, isdiagonal, ISCCW, ISCW } from './triang.js';
+import { area2Sign, isdiagonal } from './triang.js';
+import { fma } from '../common/fma.js';
+import { fmax, fmin } from '../common/libm-fminmax.js';
+import { dist2 } from '../common/spline-midpoint.js';
 
 const NO_TRI = -1;
 const DQ_FRONT = 1;
 const DQ_BACK = 2;
+
+/**
+ * How far outside of the polygon an end point can be, because of rounding errors.
+ * @see lib/pathplan/shortest.c:MAX_ROUNDING
+ */
+const MAX_ROUNDING = 1e-6;
 
 interface PNL { pp: Point; link: PNL | null; }
 interface TEdge { pnl0: PNL; pnl1: PNL; rightIndex: number; }
@@ -63,10 +72,11 @@ class ShortestHelper {
         ShortestHelper.connectTri(i, j, tris);
   }
 
+  /** @see lib/pathplan/shortest.c:pointintri */
   static pointInTri(tri: Triangle, p: Point): boolean {
     let sum = 0;
     for (let ei = 0; ei < 3; ei++)
-      if (ccw(tri.e[ei].pnl0.pp, tri.e[ei].pnl1.pp, p) !== ISCW) sum++;
+      if (area2Sign(tri.e[ei].pnl0.pp, tri.e[ei].pnl1.pp, p) <= 0) sum++;
     return sum === 3 || sum === 0;
   }
 
@@ -82,10 +92,45 @@ class ShortestHelper {
     return false;
   }
 
+  /**
+   * Squared distance from a point to a line segment. The fused products are the
+   * oracle's (`fmadd` in libpathplan's inlined copies).
+   * @see lib/pathplan/shortest.c:segdist2
+   */
+  static segDist2(a: Point, b: Point, p: Point): number {
+    const ab = { x: b.x - a.x, y: b.y - a.y };
+    const length2 = dist2(a, b);
+    let t = 0; // position of the nearest point, from 0 at `a` to 1 at `b`
+    if (length2 > 0) t = fma(p.x - a.x, ab.x, (p.y - a.y) * ab.y) / length2;
+    t = fmax(0, fmin(t, 1));
+    return dist2(p, { x: fma(t, ab.x, a.x), y: fma(t, ab.y, a.y) });
+  }
+
+  /**
+   * Find a triangle that has a point in it or on its sides; NO_TRI if there is none.
+   *
+   * A point that is meant to be on a side can be just outside of it by a rounding
+   * error. With exact coordinates too: the oracle fuses the first product of
+   * `area2`, so its sign is not 0 for every point on the side. If no triangle has
+   * the point, this takes the nearest one that is less than MAX_ROUNDING away.
+   * @see lib/pathplan/shortest.c:findtri
+   */
   static findTri(tris: Triangle[], p: Point): number {
     for (let i = 0; i < tris.length; i++)
       if (ShortestHelper.pointInTri(tris[i], p)) return i;
-    return NO_TRI;
+
+    let nearest = NO_TRI;
+    let nearestDist2 = MAX_ROUNDING * MAX_ROUNDING;
+    for (let i = 0; i < tris.length; i++) {
+      for (const e of tris[i].e) {
+        const d2 = ShortestHelper.segDist2(e.pnl0.pp, e.pnl1.pp, p);
+        if (d2 < nearestDist2) {
+          nearest = i;
+          nearestDist2 = d2;
+        }
+      }
+    }
+    return nearest;
   }
 
   static findMinX(ps: Point[]): number {
@@ -101,7 +146,7 @@ class ShortestHelper {
     const p1 = ps[minpi === 0 ? pn - 1 : minpi - 1];
     const p3 = ps[(minpi + 1) % pn];
     if (p1.x === p2.x && p2.x === p3.x && p3.y > p2.y) return true;
-    return ccw(p1, p2, p3) !== ISCCW;
+    return area2Sign(p1, p2, p3) >= 0;
   }
 
   static loadForward(ps: Point[]): PNL[] {
@@ -153,11 +198,12 @@ class ShortestHelper {
     else dq.fpnlpi = index;
   }
 
+  /** @see lib/pathplan/shortest.c:finddqsplit */
   static finddqsplit(dq: Deque, pnl: PNL): number {
     for (let idx = dq.fpnlpi; idx < dq.apex; idx++)
-      if (ccw(dq.pnlps[idx+1].pp, dq.pnlps[idx].pp, pnl.pp) === ISCCW) return idx;
+      if (area2Sign(dq.pnlps[idx+1].pp, dq.pnlps[idx].pp, pnl.pp) < 0) return idx;
     for (let idx = dq.lpnlpi; idx > dq.apex; idx--)
-      if (ccw(dq.pnlps[idx-1].pp, dq.pnlps[idx].pp, pnl.pp) === ISCW) return idx;
+      if (area2Sign(dq.pnlps[idx-1].pp, dq.pnlps[idx].pp, pnl.pp) > 0) return idx;
     return dq.apex;
   }
 
@@ -178,7 +224,7 @@ class ShortestHelper {
   }
 
   static fuGetPairLast(epnl1: PNL, dq: Deque): [PNL, PNL] {
-    if (ccw(epnl1.pp, dq.pnlps[dq.fpnlpi].pp, dq.pnlps[dq.lpnlpi].pp) === ISCCW)
+    if (area2Sign(epnl1.pp, dq.pnlps[dq.fpnlpi].pp, dq.pnlps[dq.lpnlpi].pp) < 0)
       return [dq.pnlps[dq.lpnlpi], epnl1];
     return [epnl1, dq.pnlps[dq.lpnlpi]];
   }
@@ -186,7 +232,7 @@ class ShortestHelper {
   static fuGetPairNormal(trip: Triangle, ei: number): [PNL, PNL] {
     const e = trip.e[ei];
     const pnl = trip.e[(ei + 1) % 3].pnl1;
-    if (ccw(e.pnl0.pp, pnl.pp, e.pnl1.pp) === ISCCW) return [e.pnl1, e.pnl0];
+    if (area2Sign(e.pnl0.pp, pnl.pp, e.pnl1.pp) < 0) return [e.pnl1, e.pnl0];
     return [e.pnl0, e.pnl1];
   }
 
@@ -249,13 +295,11 @@ class ShortestHelper {
     }
     ShortestHelper.connectAll(tris);
     const ftrii = ShortestHelper.findTri(tris, eps[0]);
-    const ltrii = ShortestHelper.findTri(tris, eps[1]);
-    // C finds the first triangle, fails if none, and only then looks for the
-    // last one (shortest.c:178-204), so the two messages are exclusive.
     if (ftrii === NO_TRI) {
       console.warn('source point not in any triangle');
       return null;
     }
+    const ltrii = ShortestHelper.findTri(tris, eps[1]);
     if (ltrii === NO_TRI) {
       console.warn('destination point not in any triangle');
       return null;
@@ -274,6 +318,8 @@ class ShortestHelper {
     return ShortestHelper.extractPath(epnls[1]);
   }
 }
+
+export { ShortestHelper };
 
 /** @see lib/pathplan/shortest.c:Pshortestpath */
 export function shortestPath(poly: Poly, eps: [Point, Point]): Point[] | null {

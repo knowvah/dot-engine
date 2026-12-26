@@ -1,0 +1,190 @@
+From 58baf67583e9f4da7d76cdf558ce5970a5b3e521 Mon Sep 17 00:00:00 2001
+From: Scott Seely <scott@seely.io>
+Date: Thu, 24 Dec 2026 10:23:12 -0600
+Subject: [PATCH 27/28] pathplan: remove `ccw`, which duplicates `area2`
+
+These two compute the same value from the same points. `ccw` only turned its sign
+into one of three constants.
+
+Co-Authored-By: Claude Opus 5.6
+---
+ lib/pathplan/shortest.c | 20 ++++++++----------
+ lib/pathplan/tri.h      | 10 ---------
+ lib/pathplan/triang.c   | 46 ++++++++++++++++-------------------------
+ 3 files changed, 27 insertions(+), 49 deletions(-)
+
+diff --git a/lib/pathplan/shortest.c b/lib/pathplan/shortest.c
+index 1a35903d9..a8fb21414 100644
+--- a/lib/pathplan/shortest.c
++++ b/lib/pathplan/shortest.c
+@@ -17,6 +17,7 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <util/gv_math.h>
+ #include <util/list.h>
+ #include <util/prisize_t.h>
+ 
+@@ -124,7 +125,7 @@ int Pshortestpath(Ppoly_t *polyp, Ppoint_t eps[2], Ppolyline_t *output) {
+   const Ppoint_t p1 = polyp->ps[minpi == 0 ? polyp->pn - 1 : minpi - 1];
+   const Ppoint_t p3 = polyp->ps[(minpi + 1) % polyp->pn];
+   if ((p1.x == p2.x && p2.x == p3.x && p3.y > p2.y) ||
+-      ccw(p1, p2, p3) != ISCCW) {
++      fcmp(area2(p1, p2, p3), 0) >= 0) {
+     for (pi = polyp->pn - 1; pi != SIZE_MAX; pi--) {
+       if (pi < polyp->pn - 1 && polyp->ps[pi].x == polyp->ps[pi + 1].x &&
+           polyp->ps[pi].y == polyp->ps[pi + 1].y)
+@@ -246,15 +247,13 @@ int Pshortestpath(Ppoly_t *polyp, Ppoint_t eps[2], Ppolyline_t *output) {
+           LIST_GET(&tris, trip->e[ei].right_index).mark == 1)
+         break;
+     if (ei == 3) { /* in last triangle */
+-      if (ccw(eps[1], *dq.pnlps[dq.fpnlpi]->pp, *dq.pnlps[dq.lpnlpi]->pp) ==
+-          ISCCW)
++      if (area2(eps[1], *dq.pnlps[dq.fpnlpi]->pp, *dq.pnlps[dq.lpnlpi]->pp) < 0)
+         lpnlp = dq.pnlps[dq.lpnlpi], rpnlp = &epnls[1];
+       else
+         lpnlp = &epnls[1], rpnlp = dq.pnlps[dq.lpnlpi];
+     } else {
+       pnlp = trip->e[(ei + 1) % 3].pnl1p;
+-      if (ccw(*trip->e[ei].pnl0p->pp, *pnlp->pp, *trip->e[ei].pnl1p->pp) ==
+-          ISCCW)
++      if (area2(*trip->e[ei].pnl0p->pp, *pnlp->pp, *trip->e[ei].pnl1p->pp) < 0)
+         lpnlp = trip->e[ei].pnl1p, rpnlp = trip->e[ei].pnl0p;
+       else
+         lpnlp = trip->e[ei].pnl0p, rpnlp = trip->e[ei].pnl1p;
+@@ -422,12 +421,10 @@ static void splitdq(deque_t *dq, int side, size_t index) {
+ 
+ static size_t finddqsplit(const deque_t *dq, pointnlink_t *pnlp) {
+   for (size_t index = dq->fpnlpi; index < dq->apex; index++)
+-    if (ccw(*dq->pnlps[index + 1]->pp, *dq->pnlps[index]->pp, *pnlp->pp) ==
+-        ISCCW)
++    if (area2(*dq->pnlps[index + 1]->pp, *dq->pnlps[index]->pp, *pnlp->pp) < 0)
+       return index;
+   for (size_t index = dq->lpnlpi; index > dq->apex; index--)
+-    if (ccw(*dq->pnlps[index - 1]->pp, *dq->pnlps[index]->pp, *pnlp->pp) ==
+-        ISCW)
++    if (area2(*dq->pnlps[index - 1]->pp, *dq->pnlps[index]->pp, *pnlp->pp) > 0)
+       return index;
+   return dq->apex;
+ }
+@@ -436,8 +433,9 @@ static int pointintri(const triangles_t tris, size_t trii, Ppoint_t *pp) {
+   int ei, sum;
+ 
+   for (ei = 0, sum = 0; ei < 3; ei++)
+-    if (ccw(*LIST_GET(&tris, trii).e[ei].pnl0p->pp,
+-            *LIST_GET(&tris, trii).e[ei].pnl1p->pp, *pp) != ISCW)
++    if (fcmp(area2(*LIST_GET(&tris, trii).e[ei].pnl0p->pp,
++                   *LIST_GET(&tris, trii).e[ei].pnl1p->pp, *pp),
++             0) <= 0)
+       sum++;
+   return sum == 3 || sum == 0;
+ }
+diff --git a/lib/pathplan/tri.h b/lib/pathplan/tri.h
+index 0b4163c17..dd9bec9ad 100644
+--- a/lib/pathplan/tri.h
++++ b/lib/pathplan/tri.h
+@@ -36,16 +36,6 @@ TRI_API int Ptriangulate(Ppoly_t *polygon,
+ 
+ #undef TRI_API
+ 
+-/// return value from `ccw`
+-enum {
+-  ISCCW = 1, ///< counter-clockwise
+-  ISCW = 2,  ///< clockwise
+-  ISON = 3,  ///< co-linear
+-};
+-
+-/// are the given points counter-clockwise, clockwise, or co-linear?
+-int ccw(Ppoint_t p1, Ppoint_t p2, Ppoint_t p3);
+-
+ typedef Ppoint_t (*indexer_t)(void *base, size_t index);
+ 
+ /// is (i, i + 2) a diagonal?
+diff --git a/lib/pathplan/triang.c b/lib/pathplan/triang.c
+index b99014c3e..d8f76bf54 100644
+--- a/lib/pathplan/triang.c
++++ b/lib/pathplan/triang.c
+@@ -18,15 +18,11 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <util/alloc.h>
++#include <util/gv_math.h>
+ 
+ static int triangulate(Ppoint_t **pointp, size_t pointn,
+                        void (*fn)(void *, const Ppoint_t *), void *vc);
+ 
+-int ccw(Ppoint_t p1, Ppoint_t p2, Ppoint_t p3) {
+-  double d = (p1.y - p2.y) * (p3.x - p2.x) - (p3.y - p2.y) * (p1.x - p2.x);
+-  return d > 0 ? ISCW : (d < 0 ? ISCCW : ISON);
+-}
+-
+ static Ppoint_t point_indexer(void *base, size_t index) {
+   Ppoint_t **b = base;
+   return *b[index];
+@@ -87,7 +83,7 @@ static int triangulate(Ppoint_t **pointp, size_t pointn,
+ static bool between(Ppoint_t pa, Ppoint_t pb, Ppoint_t pc) {
+   const Ppoint_t pba = {.x = pb.x - pa.x, .y = pb.y - pa.y};
+   const Ppoint_t pca = {.x = pc.x - pa.x, .y = pc.y - pa.y};
+-  if (ccw(pa, pb, pc) != ISON)
++  if (fcmp(area2(pa, pb, pc), 0) != 0)
+     return false;
+   return pca.x * pba.x + pca.y * pba.y >= 0 &&
+          pca.x * pca.x + pca.y * pca.y <= pba.x * pba.x + pba.y * pba.y;
+@@ -95,21 +91,16 @@ static bool between(Ppoint_t pa, Ppoint_t pb, Ppoint_t pc) {
+ 
+ /// line to line intersection
+ static bool intersects(Ppoint_t pa, Ppoint_t pb, Ppoint_t pc, Ppoint_t pd) {
+-  int ccw1, ccw2, ccw3, ccw4;
+-
+-  if (ccw(pa, pb, pc) == ISON || ccw(pa, pb, pd) == ISON ||
+-      ccw(pc, pd, pa) == ISON || ccw(pc, pd, pb) == ISON) {
+-    if (between(pa, pb, pc) || between(pa, pb, pd) || between(pc, pd, pa) ||
+-        between(pc, pd, pb))
+-      return true;
+-  } else {
+-    ccw1 = ccw(pa, pb, pc) == ISCCW ? 1 : 0;
+-    ccw2 = ccw(pa, pb, pd) == ISCCW ? 1 : 0;
+-    ccw3 = ccw(pc, pd, pa) == ISCCW ? 1 : 0;
+-    ccw4 = ccw(pc, pd, pb) == ISCCW ? 1 : 0;
+-    return (ccw1 ^ ccw2) && (ccw3 ^ ccw4);
++  const int abc = fcmp(area2(pa, pb, pc), 0);
++  const int abd = fcmp(area2(pa, pb, pd), 0);
++  const int cda = fcmp(area2(pc, pd, pa), 0);
++  const int cdb = fcmp(area2(pc, pd, pb), 0);
++
++  if (abc == 0 || abd == 0 || cda == 0 || cdb == 0) {
++    return between(pa, pb, pc) || between(pa, pb, pd) || between(pc, pd, pa) ||
++           between(pc, pd, pb);
+   }
+-  return false;
++  return abc != abd && cda != cdb;
+ }
+ 
+ bool isdiagonal(size_t i, void *pointp, size_t pointn, indexer_t indexer) {
+@@ -120,16 +111,15 @@ bool isdiagonal(size_t i, void *pointp, size_t pointn, indexer_t indexer) {
+   const size_t ip2 = (i + 2) % pointn;
+   const size_t im1 = (i + pointn - 1) % pointn;
+   /* If P[i] is a convex vertex [ i+1 left of (i-1,i) ]. */
+-  if (ccw(indexer(pointp, im1), indexer(pointp, i), indexer(pointp, ip1)) ==
+-      ISCCW)
+-    res = ccw(indexer(pointp, i), indexer(pointp, ip2), indexer(pointp, im1)) ==
+-              ISCCW &&
+-          ccw(indexer(pointp, ip2), indexer(pointp, i), indexer(pointp, ip1)) ==
+-              ISCCW;
++  if (area2(indexer(pointp, im1), indexer(pointp, i), indexer(pointp, ip1)) < 0)
++    res = area2(indexer(pointp, i), indexer(pointp, ip2),
++                indexer(pointp, im1)) < 0 &&
++          area2(indexer(pointp, ip2), indexer(pointp, i),
++                indexer(pointp, ip1)) < 0;
+   /* Assume (i - 1, i, i + 1) not collinear. */
+   else
+-    res = ccw(indexer(pointp, i), indexer(pointp, ip2), indexer(pointp, ip1)) ==
+-          ISCW;
++    res = area2(indexer(pointp, i), indexer(pointp, ip2),
++                indexer(pointp, ip1)) > 0;
+   if (!res) {
+     return false;
+   }
+-- 
+2.54.0 (Apple Git-157)
+

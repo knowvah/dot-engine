@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: EPL-2.0
 // #386 (decisions.md AD-4), #407: typedoc must find a comment on every public
 // member of the three entries, and every type a public member refers to must be
-// exported. `--emit none` writes nothing. The types the #407 exports refer to
-// that no entry exports are in `intentionallyNotExported` in typedoc.json, as
-// `path:Name`, until #426 rules on them; typedoc also warns about an entry
-// there that is not needed.
+// exported (#426 ruled: all of them, so there is no list of exceptions).
+// `--emit none` writes nothing. `intentionallyNotDocumented` in typedoc.json
+// names the members that cannot carry a comment, because peggy generates the
+// file that declares them; typedoc also warns about an entry there that is not
+// needed.
 import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -22,8 +23,8 @@ const ARGS = [
 ];
 
 const REMEDY = 'A type that is "not included in the documentation": export it from the entry of the '
-  + 'member that uses it, or list it as `path:Name` in intentionallyNotExported in typedoc.json (#426). '
-  + 'An entry there that is reported as not needed: remove it.';
+  + 'member that uses it, and document it in docs-site/guide/types.md (#426). '
+  + 'An intentionallyNotDocumented entry that is reported as not needed: remove it from typedoc.json.';
 
 /** Strips ANSI colour codes from typedoc's output. */
 function plain(text: string): string {

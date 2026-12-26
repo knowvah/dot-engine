@@ -1,0 +1,25 @@
+circo	2168_1	@0.01=24	@0.5=12 (0)	bytes=false	diag native=0 port=2	edge:node1->node2#0/_draw_/op[1].unfilled_bezier[0]: 65.55 vs 65.05
+circo	241_0	@0.01=8	@0.5=5 (2)	bytes=false	diag native=0 port=2	edge:5->8#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14
+circo	241_1	@0.01=4	@0.5=4 (4)	bytes=false	diag native=0 port=4	edge:10->11#1/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14
+circo	42	@0.01=1792	@0.5=1785 (4)	bytes=false	diag native=0 port=8	[graph]/_draw_/op[2].filled_polygon[3]: 1389.97 vs 1406.81
+dot	1332	no native output (render skip)	diag native=3 port=3
+dot	2470	no native output (render skip)	diag native=3 port=3
+dot	graphs-structs	@0.01=3	@0.5=3 (3)	bytes=false	diag native=0 port=3	edge:struct1->struct3#0/_draw_[missing]: <absent> vs <present>
+dot	tree-doc-dotguide-structs	@0.01=3	@0.5=3 (3)	bytes=false	diag native=0 port=3	edge:struct1->struct3#0/_draw_[missing]: <absent> vs <present>
+dot	tree-doc-infosrc-record	@0.01=3	@0.5=3 (3)	bytes=false	diag native=0 port=3	edge:struct1->struct3#0/_draw_[missing]: <absent> vs <present>
+dot	tree-graphs-directed-structs	@0.01=3	@0.5=3 (3)	bytes=false	diag native=0 port=3	edge:struct1->struct3#0/_draw_[missing]: <absent> vs <present>
+fdp	2168_1	@0.01=24	@0.5=19 (0)	bytes=false	diag native=0 port=2	edge:node1->node2#0/_draw_/op[1].unfilled_bezier[0]: 59.13 vs 54.22
+fdp	241_0	@0.01=29	@0.5=20 (2)	bytes=false	diag native=0 port=6	[graph]/_draw_/op[2].filled_polygon[4]: 233.72 vs 233.76
+fdp	241_1	@0.01=2	@0.5=2 (2)	bytes=false	diag native=0 port=2	edge:3->4#1/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 26
+neato	2168_1	@0.01=24	@0.5=19 (0)	bytes=false	diag native=0 port=2	edge:node1->node2#0/_draw_/op[1].unfilled_bezier[0]: 58.36 vs 53.67
+neato	241_0	@0.01=24	@0.5=14 (6)	bytes=false	diag native=0 port=6	edge:0->1#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14
+neato	tree-graphs-undirected-ngk10_4	@0.01=52	@0.5=44 (0)	bytes=false	diag native=0 port=2	edge:13->24#0/_draw_/op[1].unfilled_bezier[0]: 694.4 vs 695.37
+sfdp	2168_1	@0.01=24	@0.5=6 (0)	bytes=false	diag native=0 port=2	edge:node1->node2#0/_draw_/op[1].unfilled_bezier[0]: 65.79 vs 65.99
+sfdp	2168_2	@0.01=17	@0.5=16 (2)	bytes=false	diag native=0 port=2	[graph]/_draw_/op[2].filled_polygon[3]: 36 vs 43.64
+sfdp	2168_3	@0.01=11	@0.5=9 (2)	bytes=false	diag native=0 port=4	[graph]/_draw_/op[2].filled_polygon[3]: 37.29 vs 46.54
+sfdp	2168_4	@0.01=7	@0.5=4 (2)	bytes=false	diag native=0 port=2	edge:node1->node2#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14
+sfdp	241_0	@0.01=29	@0.5=19 (8)	bytes=false	diag native=0 port=8	edge:1->2#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 20
+sfdp	241_1	@0.01=4	@0.5=4 (4)	bytes=false	diag native=0 port=4	edge:10->11#1/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 20
+sfdp	42	@0.01=3403	@0.5=492 (14)	bytes=false	diag native=0 port=16	[graph]/_draw_/op[2].filled_polygon[3]: 579.62 vs 579.84
+twopi	241_0	@0.01=28	@0.5=23 (6)	bytes=false	diag native=0 port=6	[graph]/_draw_/op[2].filled_polygon[4]: 410.63 vs 419.59
+twopi	241_1	@0.01=2	@0.5=2 (2)	bytes=false	diag native=0 port=2	edge:0->2#0/_draw_/op[1].unfilled_bezier[ptCount]: 8 vs 14

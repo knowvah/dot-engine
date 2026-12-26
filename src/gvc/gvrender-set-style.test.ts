@@ -192,4 +192,19 @@ describe('style tokenizer diagnostics — native 16.1.0 stderr (item 80)', () =>
     expect(stderrOf(src, 'svg')).toEqual(expected);
     expect(stderrOf(src, 'xdot')).toEqual(expected);
   });
+
+  // The renderer draws only the arrowhead of an invisible edge, in the last color,
+  // so a report after it would name that color first. Native 16.1.3 carried.
+  it.each(['svg', 'xdot', 'cmapx'] as const)('names the colors of an invisible split edge in C order: %s', (format) => {
+    const unknown = (name: string): string => `Warning: ${name} is not a known color.`;
+    expect(stderrOf('digraph{a->b[color="splitA;0.3:splitB;0.3:splitC" style=invisible]}', format))
+      .toEqual(['splitA', 'splitB', 'splitC'].map(unknown));
+  });
+
+  it.each(['svg', 'xdot', 'cmapx'] as const)('reports an edge in the order style, colors, label colors: %s', (format) => {
+    expect(stderrOf('digraph{a->b[color=edgeC fillcolor=edgeF style=edgeS label=L fontcolor=labelC]}', format)).toEqual([
+      warning('edgeS'),
+      ...['edgeF', 'edgeC', 'labelC'].map((name) => `Warning: ${name} is not a known color.`),
+    ]);
+  });
 });

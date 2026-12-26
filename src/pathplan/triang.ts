@@ -3,81 +3,75 @@
 
 import type { Point, Poly } from './types.js';
 import { fma } from '../common/fma.js';
-
-export const ISCCW = 1;
-export const ISCW = 2;
-export const ISON = 3;
+import { fcmp } from '../util/math.js';
+import { area2 } from './visibility.js';
 
 /**
  * Twice the rounding slack of `P - D`: beyond it the plain difference has the sign
  * of the fused one.
  */
-const CCW_SLACK = 2.3e-16;
+const AREA2_SLACK = 2.3e-16;
 
 class TriangHelper {
   /**
-   * The oracle fuses the first product, so `d` is not zero for a query point equal to
-   * a segment's end: it is the rounding error of the second product, and the point is
-   * left or right of the segment, not on it. shortest.c's pointintri then rejects such
-   * endpoints, makeMultiSpline fails, and circo and twopi 2-cycles get plain routes.
-   * @see lib/pathplan/triang.c:ccw
+   * C's `fcmp(area2(a, b, c), 0)`: -1, 0 or 1, and 0 for NaN. `area2` fuses its first
+   * product, so its sign is not 0 for every point that lies on the line through a and b.
+   * The plain difference decides where the two cannot differ.
+   * @see lib/pathplan/visibility.c:area2
+   * @see lib/util/gv_math.h:fcmp
    */
-  static ccw(p1: Point, p2: Point, p3: Point): number {
-    const P = (p1.y - p2.y) * (p3.x - p2.x);
-    const D = (p3.y - p2.y) * (p1.x - p2.x);
+  static area2Sign(a: Point, b: Point, c: Point): -1 | 0 | 1 {
+    const P = (a.y - b.y) * (c.x - b.x);
+    const D = (c.y - b.y) * (a.x - b.x);
     let d = P - D;
-    if (Math.abs(d) <= CCW_SLACK * (Math.abs(P) + Math.abs(D))) {
-      d = fma(p1.y - p2.y, p3.x - p2.x, -D);
-    }
-    return d > 0 ? ISCW : (d < 0 ? ISCCW : ISON);
+    if (Math.abs(d) <= AREA2_SLACK * (Math.abs(P) + Math.abs(D))) d = area2(a, b, c);
+    return fcmp(d, 0);
   }
 
-  /** Is pc on segment [pa, pb]? */
+  /**
+   * Is pc on segment [pa, pb]?
+   * @see lib/pathplan/triang.c:between
+   */
   static between(pa: Point, pb: Point, pc: Point): boolean {
-    if (TriangHelper.ccw(pa, pb, pc) !== ISON) return false;
     const pba = { x: pb.x - pa.x, y: pb.y - pa.y };
     const pca = { x: pc.x - pa.x, y: pc.y - pa.y };
+    if (TriangHelper.area2Sign(pa, pb, pc) !== 0) return false;
     return fma(pca.x, pba.x, pca.y * pba.y) >= 0 &&
       fma(pca.x, pca.x, pca.y * pca.y) <= fma(pba.x, pba.x, pba.y * pba.y);
   }
 
-  static anyCollinear(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
-    const c = TriangHelper.ccw;
-    return c(pa,pb,pc)===ISON || c(pa,pb,pd)===ISON ||
-           c(pc,pd,pa)===ISON || c(pc,pd,pb)===ISON;
-  }
-
-  static collinearIntersects(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
-    const b = TriangHelper.between;
-    return b(pa,pb,pc) || b(pa,pb,pd) || b(pc,pd,pa) || b(pc,pd,pb);
-  }
-
-  static crossIntersects(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
-    const c = TriangHelper.ccw;
-    const c1 = c(pa,pb,pc)===ISCCW ? 1 : 0;
-    const c2 = c(pa,pb,pd)===ISCCW ? 1 : 0;
-    const c3 = c(pc,pd,pa)===ISCCW ? 1 : 0;
-    const c4 = c(pc,pd,pb)===ISCCW ? 1 : 0;
-    return (c1^c2) !== 0 && (c3^c4) !== 0;
-  }
-
+  /**
+   * Line to line intersection.
+   * @see lib/pathplan/triang.c:intersects
+   */
   static intersects(pa: Point, pb: Point, pc: Point, pd: Point): boolean {
-    if (TriangHelper.anyCollinear(pa, pb, pc, pd))
-      return TriangHelper.collinearIntersects(pa, pb, pc, pd);
-    return TriangHelper.crossIntersects(pa, pb, pc, pd);
+    const { area2Sign, between } = TriangHelper;
+    const abc = area2Sign(pa, pb, pc);
+    const abd = area2Sign(pa, pb, pd);
+    const cda = area2Sign(pc, pd, pa);
+    const cdb = area2Sign(pc, pd, pb);
+    if (abc === 0 || abd === 0 || cda === 0 || cdb === 0) {
+      return between(pa, pb, pc) || between(pa, pb, pd) ||
+             between(pc, pd, pa) || between(pc, pd, pb);
+    }
+    return abc !== abd && cda !== cdb;
   }
 
+  /** The neighborhood test of isdiagonal. @see lib/pathplan/triang.c:isdiagonal */
   static isdiagNeighborhood(i: number, ip2: number, get: (n: number) => Point, pointn: number): boolean {
     const ip1 = (i + 1) % pointn;
     const im1 = (i + pointn - 1) % pointn;
-    const c = TriangHelper.ccw;
-    if (c(get(im1), get(i), get(ip1)) === ISCCW) {
-      return c(get(i), get(ip2), get(im1)) === ISCCW &&
-             c(get(ip2), get(i), get(ip1)) === ISCCW;
+    const { area2Sign } = TriangHelper;
+    // If P[i] is a convex vertex [ i+1 left of (i-1,i) ].
+    if (area2Sign(get(im1), get(i), get(ip1)) < 0) {
+      return area2Sign(get(i), get(ip2), get(im1)) < 0 &&
+             area2Sign(get(ip2), get(i), get(ip1)) < 0;
     }
-    return c(get(i), get(ip2), get(ip1)) === ISCW;
+    // Assume (i - 1, i, i + 1) not collinear.
+    return area2Sign(get(i), get(ip2), get(ip1)) > 0;
   }
 
+  /** @see lib/pathplan/triang.c:isdiagonal */
   static isdiagonal(i: number, ip2: number, get: (n: number) => Point, pointn: number): boolean {
     if (!TriangHelper.isdiagNeighborhood(i, ip2, get, pointn)) return false;
     for (let j = 0; j < pointn; j++) {
@@ -135,9 +129,9 @@ export function triangulate(poly: Poly, fn: (t: [Point,Point,Point]) => void): n
   return 0;
 }
 
-/** @see lib/pathplan/triang.c:ccw */
-export function ccw(p1: Point, p2: Point, p3: Point): number {
-  return TriangHelper.ccw(p1, p2, p3);
+/** The sign of `area2`, as C's `fcmp(area2(a, b, c), 0)`. @see lib/pathplan/visibility.c:area2 */
+export function area2Sign(a: Point, b: Point, c: Point): -1 | 0 | 1 {
+  return TriangHelper.area2Sign(a, b, c);
 }
 
 /** @see lib/pathplan/tri.h:isdiagonal */

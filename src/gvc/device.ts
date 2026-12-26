@@ -2,7 +2,7 @@
 
 /**
  * Device render loop (point transform: device-transform.ts; label emission:
- * device-labels.ts).
+ * device-labels.ts; edges: device-edge.ts).
  *
  * Ports gvrender_ptf, gvrender_begin_graph, and gvrender_end_graph from
  * lib/gvc/gvrender.c.  render() is the top-level entry point; it lives here
@@ -15,15 +15,13 @@
 import { POINTS_PER_INCH } from '../model/geom.js';
 import { lateDouble } from '../common/nodeinit.js';
 import { flushPending } from '../common/agerr.js';
-import { labelAligned } from './edge-labels.js';
 import { parseDrawingSize, jobViewport, parseLandscape, parseGraphPad, parseGraphMargin, canvasOriginOf, reportPagedir, DEFAULT_GRAPH_PAD } from './viewport.js';
 import type { Graph } from '../model/graph.js';
 import type { Node } from '../model/node.js';
-import type { Edge } from '../model/edge.js';
 import type { RendererPlugin } from './context.js';
 import { GvcContext, PenType } from './context.js';
 import { invalidArgType } from '../errors.js';
-import { resolveEdgeAnchor, resolveObjAnchor, beginAnchorIf } from './anchor.js';
+import { resolveObjAnchor, beginAnchorIf } from './anchor.js';
 import type { ShapeDesc, TextlabelT } from '../common/types.js';
 import { type LayerInfo, initLayering } from '../common/layers.js';
 import { RenderJob, clustersLast, createObjState, ObjType, EmitState, type ObjState } from './job.js';
@@ -34,26 +32,20 @@ import { firstLayer, nextLayer, numPhysicalLayers, validLayer } from './first-la
 import { polyInit } from '../common/poly-init.js';
 import { seedHtmlAnchor, setHtmlObjImgscale } from '../common/htmltable-emit-rules.js';
 import { nodeAttr } from '../common/poly-init.js';
+import { parseStyleFlags } from '../common/style-resolve.js';
 import {
-  parseStyleFlags,
-  resolvePenColor,
-  resolvePenWidth,
-  styleTokens,
-} from '../common/style-resolve.js';
-import {
-  resolveRenderColor, resolveFillColorName, edgeFillName, withColorScheme, reportEdgeColors, reportColorNames, backgroundColors,
-  setRendererKnownColors,
+  withColorScheme, reportColorNames, backgroundColors, setRendererKnownColors,
 } from '../render/color-resolve.js';
 import { emitRoundedBezier } from '../common/poly-shapes.js';
 import { applyClusterObjState, clusterAttr, clusterStyle, clusterPeripheries, isStripedCluster, renderStripedClusterBox, beginClusterAnchor } from './device-cluster.js';
 import { transformPoint } from './device-transform.js';
 import { deviceClip, emitXdot, setBackgroundFill } from './emit-xdot.js';
-import { gvrenderSetStyle, edgeStyleResets } from './gvrender-set-style.js';
-import { renderOneLabel, renderNodeXLabel, renderClusterLabel, reportEdgeLabelColors } from './device-labels.js';
+import { renderOneLabel, renderNodeXLabel, renderClusterLabel } from './device-labels.js';
 export { transformPoint, applyRotation, applyScale, buildPoint } from './device-transform.js';
 export { renderOneLabel, renderNodeXLabel, renderClusterLabel } from './device-labels.js';
-import { svgNodeId, svgEdgeId, svgClusterId, svgGraphId, drawingIdOf } from '../render/svg-id.js';
-import { nodeInBox, emitNodeComments, emitEdgeComments } from './emit-gates.js';
+export { renderEdge } from './device-edge.js';
+import { svgNodeId, svgClusterId, svgGraphId, drawingIdOf } from '../render/svg-id.js';
+import { nodeInBox, emitNodeComments } from './emit-gates.js';
 
 // ---------------------------------------------------------------------------
 // AD-1 (image-api): `inlineImages` on RenderJob via module augmentation
@@ -126,78 +118,6 @@ export function renderNode(n: Node, renderer: RendererPlugin, job: RenderJob, do
   try {
     emitNodeBody(n, renderer, job, obj);
   } finally {
-    job.popObj();
-  }
-}
-
-/**
- * Set the edge pen color/type/width on job.obj from the edge's attrs — mirrors
- * emit_edge_graphics. (AD1: style flows through job.obj, not ad-hoc renderer reads.)
- */
-function setEdgePen(e: Edge, job: RenderJob, styles: readonly string[]): void {
-  if (job.obj === null) return;
-  const obj = job.obj;
-  const flags = parseStyleFlags(e.attrs.get('style'));
-  obj.penColor = withColorScheme(e.attrs.get('colorscheme'),
-    () => resolveRenderColor(resolvePenColor(e.attrs.get('color')), false));
-  obj.pen = flags.pen;
-  obj.penWidth = resolvePenWidth(flags, e.attrs.get('penwidth'));
-  // Raw style tokens for xdot's `S` ops (e.g. explicit style="solid"); SVG
-  // reads only obj.pen, so this is xdot-only. @see gvrender_core_dot.c xdot_style
-  obj.rawStyle = [...styles];
-  // emit_begin_edge: `if (styles && ED_spl(e)) gvrender_set_style` (emit.c:2726);
-  // emit_edge_graphics resolves colours only with a spline too (emit.c:2366).
-  if (e.info.spl === undefined) return;
-  gvrenderSetStyle(obj.rawStyle);
-  // After the style warnings: gvrender_set_fillcolor; arrowheads fill with it.
-  const fill = edgeFillName(e.attrs.get('color') ?? '', e.attrs.get('fillcolor'));
-  if (fill !== undefined) {
-    obj.fillColor = withColorScheme(e.attrs.get('colorscheme'),
-      () => resolveFillColorName(fill.name, fill.report));
-  }
-}
-
-/** Render a single edge: push_obj_state before beginEdge, pop after endEdge.
- * @see lib/common/emit.c:emit_edge ; emit_begin_edge:2715 ; emit_end_edge:3028 */
-export function renderEdge(e: Edge, renderer: RendererPlugin, job: RenderJob): void {
-  emitEdgeComments(e, renderer, job); // before the invis shortcircuit, as C
-  // Shortcircuit invisible edges: C omits the whole edge (no group/title/path)
-  // before emit_begin_edge. @see lib/common/emit.c:emit_edge (style "invis" return)
-  // `invisible` is not `invis`: its group, arrowheads and their labels remain.
-  // emit_edge parses the style once (reporting its faults); the rest reuse the list.
-  // @see lib/common/emit.c:2013 emit_edge
-  const edgeStyle = e.attrs.get('style');
-  const styles = styleTokens(edgeStyle);
-  if (parseStyleFlags(edgeStyle).invis) return;
-  // push_obj_state in emit_begin_edge (line 2715)
-  const obj = createObjState(ObjType.Edge);
-  obj.emitState = EmitState.EDraw;
-  obj.labelEdgeAligned = labelAligned(e);
-  job.pushObj(obj);
-  setEdgePen(e, job, styles);
-  try {
-    // emit_begin_edge: initObjMapData (url/tooltip/target/id into obj) runs before
-    // any label, so the html anchor seed copies them. @see lib/common/emit.c:emit_begin_edge
-    const id = svgEdgeId(e, job);
-    resolveEdgeAnchor(e, id, obj);
-    seedHtmlAnchor(() => id, labelTextOf(e.info.label), job);
-    // Activate the edge's colorscheme around the whole emission so label
-    // textspans resolve numeric color indices (e.g. fontcolor=2) against it,
-    // mirroring C's setColorScheme window in emit_edge.
-    // @see lib/common/emit.c:emit_edge (begin/end color context)
-    withColorScheme(e.attrs.get('colorscheme'), () => {
-      renderer.beginEdge(e, job);
-      // emit_edge_graphics, then emit_end_edge's labels: C resolves these names
-      // here whatever the renderer draws (the non-drawing ones included).
-      reportEdgeColors(e);
-      // arrow_gen resets the style; C sets the edge's styles again after each
-      // flagged bezier of a multi-bezier spline. @see emit.c:2047, :2677
-      for (let i = edgeStyleResets(e, styles); i > 0; i--) gvrenderSetStyle(styles);
-      reportEdgeLabelColors(e);
-      renderer.endEdge(e, job);
-    });
-  } finally {
-    // pop_obj_state in emit_end_edge (line 3028)
     job.popObj();
   }
 }

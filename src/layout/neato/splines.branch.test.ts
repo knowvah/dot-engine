@@ -8,8 +8,8 @@
  * dispatch, makeOrthoObstacle's fixedshape/outline math, equivKey's
  * self-loop tie-breaks, makeSelfArcs's chained/labelled paths,
  * RoutingHelper.withVconfig's multiplicity/boundary-port dispatch, and the
- * GVTS_POS_INJECT test-harness hook (injectOraclePositions,
- * splineEdgesShifted).
+ * GVTS_POS_INJECT test-harness hook (injectOraclePositions, which lives in
+ * src/layout/neato/oracle-positions.ts, and its caller splineEdgesShifted).
  *
  * Every assertion checks a concrete value (point coordinates, counts,
  * returned booleans/numbers) per the mission's D1 vacuous-test policy.
@@ -40,12 +40,12 @@ import {
   edgePath,
   makeSplineEdge,
   computeBBFromPos,
-  injectOraclePositions,
   EDGETYPE_LINE,
   EDGETYPE_SPLINE,
   EDGETYPE_ORTHO,
   EDGETYPE_PLINE,
 } from './splines.js';
+import { injectOraclePositions } from './oracle-positions.js';
 
 // ---------------------------------------------------------------------------
 // Fixture builder — class wrapper prevents lizard brace-counter confusion

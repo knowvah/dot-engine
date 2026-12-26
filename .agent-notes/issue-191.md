@@ -14,6 +14,8 @@
   byte for byte)
 
 ## Observation: only the svg and xdot/dot renderers emit an HTML edge label
+- **Superseded by #280 and #426 (2026-12-24)**: `renderEdge` (`src/gvc/device-edge.ts`) sends the
+  labels to every renderer; `endEdge` no longer owns them. See `.agent-notes/issue-426.md`.
 - **Context**: two probes added at execution, `anchor-objs.gv` and `anchor-clust.gv`, with cell
   anchors in graph, cluster, node and edge labels.
 - **Finding**: C's `emit_end_edge` runs `emit_edge_label` → `emit_label` → `emit_html_label` for

@@ -4,8 +4,8 @@
 //
 // For every `diverged` id in a `parity-<engine>.json` (produced by
 // engine-walk.ts), injects the native oracle's pre-routing node positions
-// into the port (via the GVTS_POS_INJECT hook in src/layout/neato/splines.ts)
-// and re-compares against the oracle with the semantic comparator. This
+// into the port (via the GVTS_POS_INJECT hook in
+// src/layout/neato/oracle-positions.ts) and re-compares against the oracle with the semantic comparator. This
 // separates "port routing/emission is wrong" (verdict 'not-cleared') from
 // "the two engines' iterative solvers converged to numerically different but
 // each internally consistent layouts" (verdict 'drift-exonerated', D2's

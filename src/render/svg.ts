@@ -23,7 +23,6 @@ import type { Point, Box } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import type { RendererPlugin, LabelType } from '../gvc/context.js';
 import type { RenderJob } from '../gvc/job.js';
-import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import { beginAnchorIf } from '../gvc/anchor.js';
 import { edgeHasDrawableContent } from '../common/edge-in-box.js';
 import {
@@ -61,7 +60,6 @@ import { svgBeginCluster, svgEndCluster } from './svg-cluster.js';
 import { emitSplitEdgePaths } from './svg-edge-split.js';
 import { edgeIsTapered, svgTaperedEdge } from './svg-tapered-edge.js';
 import { penDraws } from '../common/pen-style.js';
-import { resetPenAfterArrows } from '../gvc/gvrender-set-style.js';
 import { findImageBytes, toDataUri } from '../gvc/image-resolver.js';
 
 // ---------------------------------------------------------------------------
@@ -130,30 +128,33 @@ export class SvgRenderer implements RendererPlugin {
   endLayer(job: RenderJob): void { svgEndLayer(job); }
   beginNode(n: Node, job: RenderJob): void { svgBeginNode(n, job); }
   endNode(_n: Node, job: RenderJob): void { svgEndNode(job); }
+  /**
+   * Open the edge group and draw the edge: device-edge.ts emits the labels
+   * between this and endEdge, and C's emit_edge_graphics comes before them.
+   * @see lib/common/emit.c:emit_edge
+   */
   beginEdge(e: Edge, job: RenderJob): void {
     // emit_edge gates all edge drawing on edge_in_box(e, job->clip).
     // @see lib/common/emit.c:emit_edge
     this.edgeGroupOpen = edgeHasDrawableContent(e, job.clip);
-    if (this.edgeGroupOpen) svgBeginEdge(e, job);
+    // No <g> opened (no spline/label) → nothing to draw or close, matching C's
+    // deferred group emission for content-less edges.
+    if (!this.edgeGroupOpen) return;
+    svgBeginEdge(e, job);
+    this.drawEdge(e, job);
   }
 
   /**
-   * Close the edge group.  Edge graphics (path + arrowhead) are emitted here
-   * because the full spline is available on e.info.spl only after layout has
-   * routed the edges.
+   * Edge graphics: the path and the arrowheads. The spline is on e.info.spl,
+   * which layout set.
    *
    * For multi-color edges (color="c1:c2:…"), emits parallel offset Béziers
    * (one per color, SEP=2.0 apart) then arrows in headcolor/tailcolor.
    * Single-color edges use the T4 path unchanged.
    *
-   * @see plugin/core/gvrender_core_svg.c:svg_end_edge
    * @see lib/common/emit.c:2442-2528 (else if numc parallel-bezier branch)
    */
-  endEdge(e: Edge, job: RenderJob): void {
-    // No <g> opened (no spline/label) → nothing to draw or close, matching C's
-    // deferred group emission for content-less edges.
-    if (!this.edgeGroupOpen) return;
-    this.edgeGroupOpen = false;
+  private drawEdge(e: Edge, job: RenderJob): void {
     // Whole-edge anchor wraps the spline + arrows only; it closes before the
     // labels, which carry their own sub-anchors (siblings, not nested).
     // @see lib/common/emit.c:2877 (begin) / emit_end_edge:2970 (end)
@@ -181,10 +182,15 @@ export class SvgRenderer implements RendererPlugin {
       emitSingleColorEdge(e, job);
     }
     if (anchored) this.endAnchor(job);
-    resetPenAfterArrows(e, job);
-    // Edge labels go inside the group, after path + arrows.
-    // @see lib/common/emit.c:emit_end_edge (3010-3025)
-    renderEdgeLabels(e, this, job);
+  }
+
+  /**
+   * Close the edge group.
+   * @see plugin/core/gvrender_core_svg.c:svg_end_edge
+   */
+  endEdge(_e: Edge, job: RenderJob): void {
+    if (!this.edgeGroupOpen) return;
+    this.edgeGroupOpen = false;
     svgEndEdge(job);
   }
 

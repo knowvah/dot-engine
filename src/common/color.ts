@@ -16,11 +16,47 @@ import { scanDoubles } from './scan-doubles.js';
 // Public types
 // ---------------------------------------------------------------------------
 
+/**
+ * A color, narrowed on `type`.
+ * @see lib/common/color.h:gvcolor_t
+ */
 export type GVColor =
-  | { type: 'rgba'; r: number; g: number; b: number; a: number }
-  | { type: 'hsva'; h: number; s: number; v: number; a: number }
-  | { type: 'string'; s: string }
-  | { type: 'none' };
+  | {
+      /** Red, green, blue and alpha. */
+      type: 'rgba';
+      /** Red, 0 to 1. */
+      r: number;
+      /** Green, 0 to 1. */
+      g: number;
+      /** Blue, 0 to 1. */
+      b: number;
+      /** Alpha, 0 (transparent) to 1 (opaque). */
+      a: number;
+    }
+  | {
+      /** Hue, saturation, value and alpha. */
+      type: 'hsva';
+      /** Hue, 0 to 1. */
+      h: number;
+      /** Saturation, 0 to 1. */
+      s: number;
+      /** Value, 0 to 1. */
+      v: number;
+      /** Alpha, 0 (transparent) to 1 (opaque). */
+      a: number;
+    }
+  | {
+      /** A color kept as text. */
+      type: 'string';
+      /** Usually a name, e.g. `black` or `transparent`. For a renderer whose type
+       * is `svg` it can be the whole color list of the DOT source, of which only the
+       * part before the first `:` was checked: escape it for the output format. */
+      s: string;
+    }
+  | {
+      /** No color is set. */
+      type: 'none';
+    };
 
 export type ColorType = 'rgba' | 'hsva' | 'string';
 

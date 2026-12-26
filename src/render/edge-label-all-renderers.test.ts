@@ -61,8 +61,9 @@ const OBJS = 'digraph { label=<<table><tr><td href="g">G</td></tr></table>>; '
   + 'a [label=<<table><tr><td href="x">1</td></tr></table>>]; '
   + 'a -> b [label=<<table><tr><td href="e" target="_top">E</td></tr></table>>] }';
 
-/** Every registered renderer's format: a new renderer whose endEdge skips
- * renderEdgeLabels fails here (the counter does not advance). */
+/** Every registered renderer's format: renderEdge emits the labels for all of
+ * them, so the counter advances once. A renderer that also emits them itself
+ * fails here. */
 function registeredFormats(): string[] {
   // Reads GvcContext's `private readonly renderers` (context.ts), which has no
   // public accessor; a rename there fails this cast at run time, not compile time.

@@ -38,6 +38,22 @@ npx tsx test/golden/compare-xdot.ts port.xdot native.xdot
 | with native positions injected (`GVTS_POS_INJECT`) | — | 0 diffs |
 | with native `pow` values injected | — | 0 diffs |
 
+**Since graphviz!5265 (#450, 2026-12-24).** The carried 16.1.3 oracle and the port
+no longer fail a corridor whose end point a rounding error puts outside, so more
+edges have the same number of points on both sides, and more of the shifted
+coordinates are compared. Against that oracle, before and after the port took it:
+
+| `compare-xdot` diffs | before | after |
+|---|---|---|
+| at 0.5 pt, the sfdp track's tolerance | 492 | 170 |
+| of these, structural | 14 | 0 |
+| at 0.01 pt | 3403 | 3648 |
+
+The drift itself is unchanged, and it is all that is left: with Apple's `pow`
+values in place of the port's, the port's xdot is byte-equal to native's
+(`plans/issue-450-pathplan-rounding/harness/t5/pow-inject.py`). The same holds
+for `241_0` and `241_1`, which have no difference above 0.01 pt without them.
+
 ## Mechanism
 
 `spring_electrical_embedding` computes the repulsive force as

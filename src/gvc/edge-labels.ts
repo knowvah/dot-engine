@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: EPL-2.0
 //
 // Edge label emission with per-label hot spots: emit_end_edge's
-// emit_edge_label calls, for every renderer (issue #280). Each of the center
-// label, xlabel, head label, and tail label is wrapped in its own anchor when
+// emit_edge_label calls. device-edge.ts:renderEdge makes the one call, for every
+// renderer, so no renderer calls it (issues #280, #426). Each of the center label,
+// xlabel, head label, and tail label is wrapped in its own anchor when
 // it carries a url or an explicit tooltip (siblings of the whole-edge anchor,
 // not nested); the map renderer writes that anchor as the label's area.
 //
@@ -28,7 +29,8 @@ export function labelAligned(e: Edge): boolean {
 
 /**
  * Emit all four edge label slots in C order: label, xlabel, head, tail. Must
- * run inside the edge group, after the path and arrow polygons.
+ * run inside the edge group, after the path and arrow polygons: after the
+ * renderer's beginEdge and before its endEdge.
  * @see lib/common/emit.c:emit_end_edge (3010-3025)
  */
 export function renderEdgeLabels(e: Edge, renderer: RendererPlugin, job: RenderJob): void {

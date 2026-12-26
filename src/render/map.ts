@@ -36,7 +36,6 @@ import {
   jobViewport, parseDrawingSize, setupPageBox, setupPageClip, setupPageSize,
 } from '../gvc/viewport.js';
 import { escapeXml } from './svg-helpers.js';
-import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import { escapeXmlTitle } from './xml-escape.js';
 import { yDir } from '../common/y-invert.js';
 import { agstrcanon, agstrcanonText } from './agstrcanon.js';
@@ -364,8 +363,7 @@ export class PlainRenderer implements RendererPlugin {
   beginNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
-  /** emit_end_edge's labels run for every renderer (#280). */
-  endEdge(e: Edge, job: RenderJob): void { renderEdgeLabels(e, this, job); }
+  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }
   polygon(_pts: Point[], _filled: boolean, _job: RenderJob): void { /* no-op */ }
@@ -388,8 +386,7 @@ export class PlainExtRenderer implements RendererPlugin {
   beginNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
-  /** emit_end_edge's labels run for every renderer (#280). */
-  endEdge(e: Edge, job: RenderJob): void { renderEdgeLabels(e, this, job); }
+  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }
   polygon(_pts: Point[], _filled: boolean, _job: RenderJob): void { /* no-op */ }
@@ -496,13 +493,11 @@ abstract class MapRendererBase implements RendererPlugin {
     if (this.mapCtx !== null && job.obj !== null) computeNodeUrlMap(n, job.obj, this.mapCtx);
   }
 
-  /** The whole-edge outline, then the label hot spots through the shared
-   * renderEdgeLabels, which runs for every edge as emit_end_edge's
-   * emit_edge_label calls do (the RendererPlugin.endEdge contract).
-   * @see lib/common/emit.c:emit_end_edge */
-  endEdge(e: Edge, job: RenderJob): void {
+  /** The whole-edge outline. The labels' hot spots follow it: device-edge.ts
+   * emits them between this and endEdge, as emit_end_edge does.
+   * @see lib/common/emit.c:emit_begin_edge ; emit_end_edge */
+  beginEdge(e: Edge, job: RenderJob): void {
     if (this.mapCtx !== null && job.obj !== null) this.emitEdgeOutline(e, job.obj, this.mapCtx, job);
-    renderEdgeLabels(e, this, job);
   }
 
   /** C emit_map_rect: record the HTML table/cell box as the pending hot spot,
@@ -534,7 +529,7 @@ abstract class MapRendererBase implements RendererPlugin {
   }
 
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
-  beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
+  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
   endCluster(_sg: Graph, _job: RenderJob): void { /* no-op */ }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }

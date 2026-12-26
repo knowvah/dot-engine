@@ -119,17 +119,17 @@ describe('makeMultiSpline — multiplicity fan through the corridor (no concentr
   test('a 4x parallel edge enters the mkCtrlPts bisector-fan path', () => {
     const svg = renderSvg(corridorGraph('', 4), 'neato');
     const ds = paths(svg);
-    // Every member of the fan resolves to the same drawn path in this
-    // corridor (mirroring the accepted 3x-multiplicity golden fixture,
-    // which exhibits the same coincident-path shape for its own group) —
-    // still real coverage of mkCtrlPts/raySeg/raySegIntersect/triPoint
-    // (confirmed via function-hit data: bisect, raySeg, raySegIntersect,
+    // Carried 16.1.3 oracle: `$DOT -Kneato -Tsvg`, GVBINDIR=/tmp/ghl1613-carried-all,
+    // DOT=~/git/sseely/graphviz-carried-1613/build/cmd/dot/dot.
+    // Until graphviz!5265 a member's Pshortestpath failed and all four got
+    // makeSpline's one path. Real coverage of mkCtrlPts/raySeg/raySegIntersect/
+    // triPoint (confirmed via function-hit data: bisect, raySeg, raySegIntersect,
     // triPoint, ctrlPtIdx, and mkCtrlPts each fire on this call).
     expect(ds).toEqual([
-      'd="M110.49,-110.37C129.04,-116.84 159.53,-126.21 186.81,-128.79 252.19,-134.96 329.48,-117.7 363.57,-108.83"',
-      'd="M110.49,-110.37C129.04,-116.84 159.53,-126.21 186.81,-128.79 252.19,-134.96 329.48,-117.7 363.57,-108.83"',
-      'd="M110.49,-110.37C129.04,-116.84 159.53,-126.21 186.81,-128.79 252.19,-134.96 329.48,-117.7 363.57,-108.83"',
-      'd="M110.49,-110.37C129.04,-116.84 159.53,-126.21 186.81,-128.79 252.19,-134.96 329.48,-117.7 363.57,-108.83"',
+      'd="M111.14,-99.92C129.88,-95.87 160.27,-89.72 186.81,-86.28 231.36,-80.51 242.72,-77.88 287.61,-79.08 305.12,-79.55 350.05,-81.3 365.83,-88.91 366.57,-89.26 367.5,-89.94 368.55,-90.81"',
+      'd="M110.35,-97.59C132.64,-89.43 170.59,-75.92 185.09,-72.99 207.56,-68.45 265.1,-63.93 287.98,-65.39 297.17,-65.98 361.77,-76.48 369.18,-81.95 369.92,-82.49 371.46,-85.03 373.2,-88.21"',
+      'd="M110.5,-98.52C132.98,-91.55 171.21,-79.99 185.66,-77.42 230.5,-69.44 242.38,-67.59 287.86,-69.95 296.9,-70.42 360.49,-79.32 368.07,-84.27 368.68,-84.67 369.99,-86.4 371.55,-88.67"',
+      'd="M111.03,-99.35C133.74,-93.56 171.9,-84.06 186.24,-81.85 230.94,-74.98 242.54,-72.73 287.74,-74.52 296.63,-74.87 359.21,-82.19 366.95,-86.59 367.89,-87.13 369.1,-88.25 370.42,-89.69"',
     ]);
   });
 });
@@ -200,15 +200,15 @@ describe('makeMultiSpline — boundary port forces entry despite a clear direct 
 // Control-point corridor (mkCtrlPts + line_intersect) arithmetic. The native
 // binary fuses v + 100·cos/sin, DIST's sum of squares (sqrt, not hypot),
 // v + (i·sep)·cos/sin and the first product of each dot() in libgvc's
-// line_intersect. With those contractions the n3--n4 member polygon matches
-// native bit-for-bit, so its second Pshortestpath fails exactly as native's
-// does ("destination point not in any triangle") and both members keep the
-// same drawn path; unfused, the port routed the member through a polygon
-// native never builds. Expected paths: native graphviz 16.1.0 `-Kneato -Tsvg`.
+// line_intersect. With those contractions the n3--n4 member polygons match
+// native bit-for-bit; unfused, the port routed a member through a polygon
+// native never builds. A rounding error puts an end point outside of the second
+// one. Native could not route it, and gave both members one path, until
+// graphviz!5265. Expected paths: the same carried 16.1.3 binary, `-Kneato -Tsvg`.
 // ---------------------------------------------------------------------------
 
 describe('mkCtrlPts — control points match the native contractions', () => {
-  test('a member corridor native cannot route stays unrouted', () => {
+  test('a member corridor with an end point outside by rounding is routed', () => {
     const dot = `
       graph G {
         layout=neato
@@ -229,13 +229,13 @@ describe('mkCtrlPts — control points match the native contractions', () => {
       }
     `;
     const ds = paths(renderSvg(dot, 'neato')).filter((d) => d.startsWith('d="M'));
-    const n3n4 = 'd="M439.34,-328.02C400.73,-290.77 287.94,-184.51 183.06,-110.51'
-      + ' 133.54,-75.57 70.01,-42.07 39.36,-26.54"';
     expect(ds).toEqual([
       'd="M183.47,-135.04C210.02,-144.34 259.17,-156.66 287.52,-161.15"',
       'd="M186.72,-125.89C215.09,-130.37 264.49,-142.75 291.07,-152.08"',
-      n3n4,
-      n3n4,
+      'd="M458.88,-324.52C459.5,-321.91 459.84,-319.61 459.61,-318.2 455.66,-294 355.55,-150.45 336.57,-134.91'
+        + ' 323.1,-123.88 64.23,-17.51 47.01,-14.97 45.94,-14.81 44.38,-14.8 42.53,-14.89"',
+      'd="M454.05,-323.76C453.85,-322.57 453.58,-321.4 453.21,-320.28 445.84,-297.59 345.51,-161.64 327.06,-146.51'
+        + ' 300.52,-124.75 79.97,-24.87 46.45,-17.54 45.51,-17.33 44.15,-17.2 42.55,-17.11"',
       'd="M25.81,-35.09C42.07,-76.53 93.58,-179.6 117.39,-218.45"',
       'd="M32.91,-32.42C56.7,-71.16 108.43,-174.68 124.66,-216.1"',
     ]);

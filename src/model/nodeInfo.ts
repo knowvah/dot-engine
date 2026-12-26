@@ -35,7 +35,9 @@ export { THETA_UNSET } from './algData.js';
  * @see lib/common/types.h: typedef struct elist { edge_t **list; size_t size; }
  */
 export interface EdgeList {
+  /** The edges; those from index `size` on are not part of the list. */
   list: Edge[];
+  /** Number of edges in the list. */
   size: number;
 }
 

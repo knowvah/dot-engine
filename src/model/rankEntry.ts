@@ -20,8 +20,11 @@ import type { Node } from './node.js';
  * @see lib/dotgen/mincross.c:adjmatrix_t
  */
 export interface AdjMatrix {
+  /** Number of rows. */
   nrows: number;
+  /** Number of columns. */
   ncols: number;
+  /** The bits, row by row, lowest bit of a byte first. */
   data: Uint8Array;
 }
 

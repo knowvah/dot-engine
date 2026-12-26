@@ -22,8 +22,12 @@ the exact definition and the comparison code, and
 [known divergences](./docs/known-divergences.md) for the documented exceptions.
 
 > **Status: published and semver-stable from 1.0.0.** The public API —
-> `renderSvg`, `/api`, `/render` — follows semver: a breaking change gets a
-> major bump. The version line does **not** track C feature coverage, and the
+> the root entry (`renderSvg` and the rest), `/api`, `/render` — follows semver: a breaking change gets a
+> major bump. For an exported type that means a renamed, deleted or retyped
+> field, or a new required member or changed parameter in an interface you
+> implement; see
+> [Compatibility of the types](./docs-site/guide/types.md#compatibility-of-the-types).
+> The version line does **not** track C feature coverage, and the
 > two are independent signals.
 >
 > The rendering surface is settled: parsing, all eight layout engines, SVG,

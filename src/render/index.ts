@@ -34,4 +34,5 @@ export type { DrawOpsOptions } from './xdot-public.js';
 export type { Xdot, XdotOp, XdotColor } from './xdot-public.js';
 export type {
   XdotRect, XdotPolyline, XdotText, XdotFont, XdotImage, XdotLinearGrad, XdotRadialGrad,
+  XdotPoint, XdotAlign, XdotColorStop,
 } from './xdot-public.js';

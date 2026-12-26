@@ -7,13 +7,20 @@
  * @see lib/cgraph/id.c:agnameof
  */
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { failShortestPathCall } from '../../test/helpers/fault-injection.js';
 import { probeHarness, withMessages } from '../../test/helpers/native-probe.js';
 import { renderFormat } from '../../test/helpers/render-format.js';
 import { createGraph } from '../api/builder.js';
 import { agNameOf, agNamesOf, hasStaticName } from '../model/cgraph-ops.js';
 import { parse } from '../parser/index.js';
+import { shortestPath } from '../pathplan/shortest.js';
 import { substObj } from './subst.js';
+
+vi.mock('../pathplan/shortest.js', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('../pathplan/shortest.js')>();
+  return { ...orig, shortestPath: vi.fn(orig.shortestPath) };
+});
 
 const HARNESS = new URL('../../plans/issue-321-cgraph-names-audit/harness/', import.meta.url);
 const harness = probeHarness(HARNESS);
@@ -63,15 +70,23 @@ const TWO_NAMELESS: readonly (readonly [what: string, engine: string, src: strin
     'Error: Illegal value in "red;x:blue" color attribute; float expected after \';\'\nin edge %5 -- %5\n'],
   ['make_label: a strict graph', 'dot', 'strict graph { "%x" -- "%y" [label=<<b>x</i>>] }',
     'Error: mismatched tag in line 1 \n... x</i> ...\nin label of edge %5 -- %5\n'],
-  ['genroute: no control points', 'neato',
-    'digraph { splines=true; node [width=0.78, height=0.53]; node [peripheries=0]; '
-    + '"%x" [label=node1]; "%y" [label=node2]; "%x" -> "%y":sw; }',
-    'Warning: Could not create control points for multiple spline for edge (%5,%5)\n'],
 ];
 
 describe('a message with two nameless ends names the last one twice', () => {
+  afterEach(() => void vi.mocked(shortestPath).mockReset());
+
   it.each(TWO_NAMELESS)('%s', (_what, engine, src, err) => {
     expect(withMessages(() => renderFormat(parse(src), 'svg', engine)).err).toBe(err);
+  });
+
+  // No known input fails there since graphviz!5265, so the first Pshortestpath
+  // fails by injection, in native too (failShortestPathCall names the patch).
+  it('genroute: no control points', () => {
+    failShortestPathCall(vi.mocked(shortestPath), 1);
+    const src = 'digraph { splines=true; node [width=0.78, height=0.53]; node [peripheries=0]; '
+      + '"%x" [label=node1]; "%y" [label=node2]; "%x" -> "%y":sw; }';
+    expect(withMessages(() => renderFormat(parse(src), 'svg', 'neato')).err)
+      .toBe('Warning: Could not create control points for multiple spline for edge (%5,%5)\n');
   });
 });
 

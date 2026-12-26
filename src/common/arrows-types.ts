@@ -20,18 +20,40 @@ import type { Point } from '../model/geom.js';
  * graphviz (y-up) space; the SVG y-flip happens later in the renderer.
  */
 export type ArrowDrawOp =
-  | { readonly kind: 'polygon'; readonly points: Point[]; readonly filled: boolean }
   | {
-      readonly kind: 'ellipse';
-      readonly center: Point;
-      readonly rx: number;
-      readonly ry: number;
+      /** A closed polygon. */
+      readonly kind: 'polygon';
+      /** Its vertices, in points. */
+      readonly points: Point[];
+      /** Whether to fill it; if not, draw the outline only. */
       readonly filled: boolean;
     }
-  | { readonly kind: 'polyline'; readonly points: Point[] }
+  | {
+      /** An ellipse: the `dot` arrow types. */
+      readonly kind: 'ellipse';
+      /** Its centre, in points. */
+      readonly center: Point;
+      /** Horizontal semi-axis, in points. */
+      readonly rx: number;
+      /** Vertical semi-axis, in points. */
+      readonly ry: number;
+      /** Whether to fill it; if not, draw the outline only. */
+      readonly filled: boolean;
+    }
+  | {
+      /** An open line. */
+      readonly kind: 'polyline';
+      /** Its points, in points. */
+      readonly points: Point[];
+    }
   // Cubic Bézier path (control points: 1 + 3n). Emitted by the `curve`/`icurve`
   // arrow types via gvrender_beziercurve. @see lib/common/arrows.c:arrow_type_curve
-  | { readonly kind: 'bezier'; readonly points: Point[] };
+  | {
+      /** A cubic Bézier curve, not filled. */
+      readonly kind: 'bezier';
+      /** The start point, then two control points and an end point per piece. */
+      readonly points: Point[];
+    };
 
 /**
  * A single parsed arrow component resolved to its dispatch info: the

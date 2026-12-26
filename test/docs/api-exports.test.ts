@@ -63,16 +63,28 @@ describe('every public export is documented in api.md or types.md', () => {
   }
 });
 
-// #407: the types public members refer to, at the entry of the member that uses
-// them (plans/issue-407-export-types/decisions.md AD-3). The root entry
-// re-exports `/api` and `/render`, so it has all 19. That none is a runtime
-// export is checked by the export lists in src/entry.test.ts.
-const API_TYPES = ['Node', 'Edge', 'GraphInfo', 'GraphKind', 'AttrKind', 'IdMap'];
+// #407 and #426: the types public members refer to, at the entry of the member
+// that uses them (plans/issue-407-export-types/decisions.md AD-3,
+// plans/issue-426-public-types/decisions.md AD-1). The root entry re-exports
+// `/api` and `/render`, so it has all of them. That only the six enums of
+// ROOT_ENUMS are runtime exports is checked by the lists in src/entry.test.ts.
+const API_TYPES = [
+  'Node', 'Edge', 'GraphInfo', 'GraphKind', 'AttrKind', 'IdMap',
+  'AttrMap', 'EdgeInfo', 'NodeInfo', 'EdgeList', 'Box', 'Point', 'Port', 'Spline', 'Bezier',
+  'LayoutParams', 'FontnameKind', 'RatioKind', 'RankTable', 'RankEntry', 'AdjMatrix', 'ArrowDrawOp',
+  'NodeAlgData', 'DotAlgData', 'NeatoAlgData', 'FdpAlgData', 'FdpDndata', 'CircoNData', 'CircoCData',
+  'TwopiAlgData', 'OsageAlgData', 'PatchworkAlgData',
+];
 const RENDER_TYPES = [
   'XdotRect', 'XdotPolyline', 'XdotText', 'XdotFont', 'XdotImage', 'XdotLinearGrad', 'XdotRadialGrad',
+  'XdotPoint', 'XdotAlign', 'XdotColorStop',
 ];
+const ROOT_ENUMS = ['EmitState', 'ObjType', 'MapShape', 'LabelType', 'PenType', 'FillType'];
 const ROOT_TYPES = [
   'DotEngineErrorOptions', 'Expectation', 'DebugOptions', 'LayoutEngine', 'RendererPlugin', 'SvgParserLike',
+  'AnyExpectation', 'ClassExpectation', 'EndExpectation', 'LiteralExpectation', 'OtherExpectation',
+  'ClassParts', 'ClassRange', 'RenderJob', 'ObjState', 'TextlabelT', 'TextSpan', 'DebugRecord', 'GVColor',
+  ...ROOT_ENUMS,
 ];
 const NAMED_TYPES: Record<EntrySpecifier, string[]> = {
   '@knowvah/dot-engine': [...ROOT_TYPES, ...API_TYPES, ...RENDER_TYPES],
@@ -82,7 +94,7 @@ const NAMED_TYPES: Record<EntrySpecifier, string[]> = {
   '@knowvah/dot-engine/topfish': [],
 };
 
-describe('the types public members refer to are exported (#407)', () => {
+describe('the types public members refer to are exported (#407, #426)', () => {
   for (const entry of Object.keys(ENTRIES) as EntrySpecifier[]) {
     it(entry, () => {
       const names = NAMED_TYPES[entry];

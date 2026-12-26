@@ -16,7 +16,6 @@ import type { Edge } from '../model/edge.js';
 import type { Bezier, Box, Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import { resolveRenderColor } from './color-resolve.js';
-import { resetPenAfterArrows } from '../gvc/gvrender-set-style.js';
 import { edgeIsTapered } from './svg-tapered-edge.js';
 import { findStopColor, parseAngle, parseStyleFlags, styleName } from '../common/style-resolve.js';
 import { deviceClip } from '../gvc/emit-xdot.js';
@@ -31,7 +30,6 @@ import { LATEST_XDOT, xdotVersionOf, type XdotVersion } from './dot/xdot-version
 import { PenType, FillType } from '../gvc/context.js';
 import type { RenderJob } from '../gvc/job.js';
 import { EmitState } from '../gvc/job.js';
-import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import { endArrowOps } from '../common/bezier-arrows.js';
 export * from './dot/xdot-ops.js';
 export * from './dot/attrs.js';
@@ -192,10 +190,11 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
    */
   beginEdge(e: Edge, job: RenderJob): void {
     // emit_edge gates ALL edge drawing (spline + labels) on edge_in_box: an edge
-    // whose only content is a label placed outside job->clip draws nothing. The
-    // SVG renderer applies the same gate via edgeGroupOpen; the xdot renderer
-    // must too, else concentrate-merged edges (no spline, stale off-box label
-    // position) emit a spurious _ldraw_. @see lib/common/emit.c:emit_edge (3039)
+    // whose only content is a label placed outside job->clip draws nothing, else
+    // concentrate-merged edges (no spline, stale off-box label position) emit a
+    // spurious _ldraw_. emit-walk.ts:edgeShown applies the gate before renderEdge
+    // and is what holds the labels back; this re-test, like svg.ts's edgeGroupOpen,
+    // covers the renderer's own drawing. @see lib/common/emit.c:emit_edge (3039)
     this.edgeDrawable = edgeHasDrawableContent(e, job.clip);
     const spl = e.info.spl;
     if (!this.edgeDrawable || spl === undefined) return;
@@ -240,19 +239,16 @@ export class XdotRenderer extends EdgeDrawBase implements RendererPlugin {
     this.emitArrows(this.bufs[EmitState.HDraw]!, e.info.headArrowOps, job, EmitState.HDraw, headArrowColor);
   }
 
-  endEdge(e: Edge, job: RenderJob): void {
+  endEdge(e: Edge, _job: RenderJob): void {
     // edge_in_box gate (set in beginEdge): a content-less / off-box edge draws
     // nothing, matching native's emit_edge early return. @see emit.c:emit_edge
     if (!this.edgeDrawable) {
       this.resetEdgeState();
       return;
     }
-    // Emit the edge's labels (center/xlabel/head/tail) — the port draws these
-    // in svg.ts endEdge, not the shared path, so the xdot renderer runs them
-    // itself, mirroring emit_edge's emit_edge_label. gvrenderTextspan routes
-    // each span to the edge's ELABEL buffer → _ldraw_. @see emit.c:3010
-    resetPenAfterArrows(e, job);
-    renderEdgeLabels(e, this, job);
+    // device-edge.ts has emitted the labels (center/xlabel/head/tail) by now, and
+    // gvrenderTextspan routed each span to the edge's label buffers (_ldraw_,
+    // _hldraw_, _tldraw_), so only the flush is left. @see emit.c:3010
     this.attachEdgeDraws(e);
     this.resetEdgeState();
     this.textflags[EmitState.HLabel] = 0;

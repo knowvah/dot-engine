@@ -37,10 +37,46 @@ to `addEdge`:
 
 They are types only: `Node`, `Edge` and `IdMap` are classes inside the library,
 but no entry exports a constructor. They mirror cgraph and carry layout state.
-The types of the attribute maps (`Graph.attrs`) and of the node and edge layout
-records (`Node.info`, `Edge.info`) are not exported.
-To read a graph use [`readGraph`](#read-a-parsed-graph-readgraph), and to build
-one use `createGraph`.
+
+The types their members use come from the same two entries, except the
+renderer's own (`TextlabelT`, the labels of an `Edge.info`, and `GvcContext`),
+which the root entry exports:
+
+| Type | What it is |
+|---|---|
+| `AttrMap` | The attribute values of a graph, node or edge (`attrs`), by name. A class, exported as a type only. `get` returns a value's text; iteration returns the stored string, in which an html-like value starts with a mark character |
+| `NodeInfo` | The layout state a node carries (`Node.info`). `width` and `height` are in inches, `coord` in points |
+| `EdgeInfo` | The layout state an edge carries (`Edge.info`): its ports, labels and `spl`, the spline |
+| `EdgeList` | A list of edges and its `size`, as `NodeInfo` holds them |
+| `Point` | `x` and `y` |
+| `Box` | A rectangle: `ll` (lower left) and `ur` (upper right) |
+| `Port` | Where an edge meets a node: a point relative to the node's centre, and how to clip there |
+| `Spline` | An edge's curves: a list of `Bezier` and their bounding box |
+| `Bezier` | One curve: its control points, and the arrow tips `sp` and `ep` with the flags that say whether they are set |
+| `ArrowDrawOp` | One shape of an arrowhead: a `polygon`, `ellipse`, `polyline` or `bezier`, narrowed on `kind`, in points |
+| `LayoutParams` | The graph-level layout parameters: `size`, `ratio`, `dpi`, `margin` and so on |
+| `RatioKind` | How `ratio` was given: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` or `'expand'` |
+| `FontnameKind` | The graph's `fontnames` as a number: 0 (native names, the default), 1 (`ps`) or 2 (`svg`) |
+| `RankTable` | The ranks of a dot layout: an array of `RankEntry` |
+| `RankEntry` | One rank: its nodes in order, and its height |
+| `AdjMatrix` | A bit matrix that dot keeps for the edges inside one rank |
+
+The last group is one layout engine's working state, kept in `Node.info.alg`. It
+is of use only to code that works inside that engine:
+
+| Type | What it is |
+|---|---|
+| `NodeAlgData` | The union of the types below, narrowed on `kind` |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Reserved: dot, neato and patchwork store no record, so no node has one of these |
+| `FdpAlgData`, `FdpDndata` | fdp: a node of the input graph, and a node of a derived graph |
+| `CircoNData`, `CircoCData` | circo: the record a node starts with, and the working record that replaces it and that the nodes keep after a layout (all but the first) |
+| `TwopiAlgData` | twopi: the node's place in the tree of rings |
+| `OsageAlgData` | osage: the cluster that owns the node |
+
+These types let you name what you hold; they are not the way to read it. To read
+a graph use [`readGraph`](#read-a-parsed-graph-readgraph), to read its geometry
+use [`getLayout`](#geometry-snapshot-getlayout), and to build a graph use
+`createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -505,14 +541,15 @@ and the root entry. Lengths and coordinates are in points, y up.
 | Type | Fields | What it is |
 |---|---|---|
 | `XdotRect` | `x`, `y`, `w`, `h` | An ellipse's centre and semi-axes, or an image's lower-left corner, width and height |
-| `XdotPolyline` | `pts` | The points of a polygon, Bézier curve or polyline, each `{ x, y, z }` with `z` always 0 |
+| `XdotPolyline` | `pts` | The points of a polygon, Bézier curve or polyline: an array of `XdotPoint` |
+| `XdotPoint` | `x`, `y`, `z` | One point; `z` is always 0 |
 | `XdotText` | `x`, `y`, `align`, `width`, `text` | One line of text; `x`, `y` is on the baseline, at the text's left end, centre or right end as `align` says |
+| `XdotAlign` | | `'left'`, `'center'` or `'right'` |
 | `XdotFont` | `size`, `name` | The font for the text that follows |
 | `XdotImage` | `pos`, `name` | An image and the `XdotRect` it fills. `name` is the path or URL the graph gives: untrusted when the DOT source is, so check it before loading it |
 | `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | A gradient from one point to another |
 | `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | A gradient from one circle to another |
-
-`stops` is an array of `{ frac: number; color: string }`.
+| `XdotColorStop` | `frac`, `color` | One entry of `stops`: a position along the gradient, 0 to 1, and the color there. `color`, like the `clr` of an `XdotColor`, is unchecked text: a `_draw_` attribute in the DOT source can put anything there, so escape it |
 
 ## Root package (`@knowvah/dot-engine`)
 
@@ -540,11 +577,55 @@ What a [`GvcContext`](/guide/api#gvccontext-renderwithcontext) takes:
 | `LayoutEngine` | A layout engine to `register`: a `type` name, `layout(g)` and `cleanup(g)` |
 | `RendererPlugin` | An output format to `register`: a `type` name, a `quality`, and the methods called for each part of the drawing |
 | `DebugOptions` | The constructor's `options.debug`: flags reserved for layout diagnostics. The context stores them, but nothing reads them yet, so setting one has no effect |
+| `DebugRecord` | What `DebugOptions.emit` would receive, narrowed on `kind`. Nothing sends one yet |
 
-A `RendererPlugin` of your own draws each edge itself, labels included: the
-helper the built-in renderers use for edge labels is not exported. The strings
-its methods receive come from the DOT source unescaped, so escape them for the
-format you write.
+A `RendererPlugin` of your own draws an edge's spline and arrowheads itself, in
+`beginEdge`, from `e.info`. The library then sends the edge's labels through
+`textspan`, `mapLabel`, `attachmentPolyline`, `beginAnchor` and `endAnchor`, and
+for an html label through the shape methods, `usershape` and `emitMapRect` too, as
+it does for every renderer. After them it calls `endEdge`. What a plugin draws in
+`endEdge` therefore comes after the labels.
+
+Version 2.21 and all versions before it did not send the labels of an edge. A
+renderer written for one of them may need a change:
+
+- If it draws the labels from `e.info`, it must stop, or each label appears twice.
+- If it draws the spline in `endEdge`, it should do that in `beginEdge`, or the
+  labels come first.
+- If it opens a link around the whole edge, it should close it in `beginEdge` too,
+  or the links of the labels are nested in it.
+- If it wraps a built-in renderer: the svg and map renderers now draw an edge in
+  `beginEdge`, not in `endEdge`, so check where the wrapper adds its own output.
+
+Draw nothing, fill included, while `job.obj.pen` is `PenType.None`. The library
+holds back the text of such an object, but still calls the shape methods.
+
+Every string a plugin's methods receive or read from `job` comes from the DOT
+source unescaped, colors and font names included, so escape them for the format
+you write.
+
+These are the types a plugin's methods receive, or reach through `job`. The root
+entry exports them, as types only:
+
+| Type | What it is |
+|---|---|
+| `RenderJob` | One render: `write` adds to the output, and `obj` is the state of the object being drawn. It also holds the graph's box, the page settings and the layer. A class, exported as a type only |
+| `ObjState` | The object's pen, fill, label text, links and tooltips (`job.obj`). While the box, border or fill of an html table or cell is drawn, it is a shared paint state instead: `type` is `Node`, and it has no parent, label or link. The library builds it; do not write one yourself |
+| `GVColor` | A color, narrowed on `type`: `'rgba'` (each part 0 to 1), `'hsva'` (0 to 1), `'string'` (text, usually a name, not checked) or `'none'` |
+| `TextSpan` | One line of label text with its font, size, color and justification, for `textspan` |
+| `TextlabelT` | A whole label, for `mapLabel`: its text, font, position and size |
+
+The enums those types use are values too. Import one to compare against it, for
+example `job.obj?.pen === PenType.None`:
+
+| Enum | Members | Where it is used |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: the part being drawn. The first letter is the graph, a cluster, an edge's tail or head, a node or an edge. `TDraw` and `HDraw` never occur there: a renderer draws the arrowheads itself, during `EDraw` |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, which nothing calls yet |
 
 ### `SvgParserLike`
 
@@ -667,7 +748,19 @@ stack.
 
 `expected` lists what the parser would have accepted at the error position.
 `GvExpectation` is an alias of the parser's own `Expectation`, a union
-discriminated by `type`; both names are exported.
+discriminated by `type`; both names are exported. So are its members, and the
+types they use:
+
+| Type | `type` | Other fields |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: the exact text; `ignoreCase`: whether case matters |
+| `ClassExpectation` | `'class'` | `parts`: the characters, as `ClassParts`; `inverted`: any character but those; `ignoreCase` |
+| `AnyExpectation` | `'any'` | None: any character |
+| `EndExpectation` | `'end'` | None: the end of the input |
+| `OtherExpectation` | `'other'` | `description`: the name of a grammar rule |
+
+`ClassParts` is an array whose items are single characters or `ClassRange`s; a
+`ClassRange` is a pair, the first and last character of a range.
 
 Every thrown dot-engine error extends the abstract `DotEngineError` and
 implements `GvError`:
@@ -716,6 +809,23 @@ instead. See [Errors and exceptions](/guide/errors) for every code.
 `DotEngineErrorOptions` is the type of the `options` that the `DotEngineError`,
 `RenderError` and `InternalError` constructors take: the standard `ErrorOptions`
 (`cause`) plus `context`.
+
+## Compatibility of the types
+
+The package follows semver, and these rules say what counts as a breaking change
+to an exported type. A breaking change needs a major version.
+
+- **Exports.** Removing or renaming an export is breaking.
+- **Fields.** Renaming, deleting or retyping a field of an exported type is
+  breaking. Adding one is not: a new field has a sensible default, so existing
+  code still works.
+- **Interfaces you implement** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). A new required member or a changed parameter is breaking. New
+  members are optional, with a sensible default when absent.
+
+<!-- Code review: these rules do not say whether a change to which methods are
+called, or in what order, is breaking. Revisit if the maintainer rules on it
+(ADR-0007, amendment of 2026-12-24). -->
 
 ## Relationships
 

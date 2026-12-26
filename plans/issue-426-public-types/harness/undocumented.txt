@@ -1,0 +1,51 @@
+# Members typedoc reports as undocumented once the 48 are exported (base 24dd6fe8).
+# Format: file: Type: members. The dot.d.ts members are excluded by name (AD-6).
+src/common/arrows-types.ts: ArrowDrawOp: __type.center, __type.filled, __type.kind, __type.points, __type.rx,
+__type.ry
+src/common/color.ts: GVColor: (the type itself), __type.a, __type.b, __type.g, __type.h, __type.r, __type.s,
+__type.type, __type.v
+src/debug.ts: DebugRecord: __type.edgeId, __type.index, __type.kind, __type.nodeId, __type.phase,
+__type.points, __type.rank, __type.rankRestored, __type.rankValue, __type.seed, __type.unit, __type.value,
+__type.x, __type.xCoord, __type.y
+src/gvc/context.ts: FillType: Linear, None, Radial, Solid
+src/gvc/context.ts: LabelType: Html, Plain
+src/gvc/context.ts: PenType: Dashed, Dotted, None, Solid
+src/gvc/image-resolver.ts: RenderJob: imageResolver
+src/gvc/job.ts: EmitState: CDraw, CLabel, EDraw, ELabel, GDraw, GLabel, HDraw, HLabel, NDraw, NLabel, TDraw,
+TLabel
+src/gvc/job.ts: MapShape: Circle, Polygon, Rectangle
+src/gvc/job.ts: ObjState: emitState, explicitEdgeTarget, explicitHeadTarget, explicitHeadTooltip,
+explicitHeadUrl, explicitLabelTooltip, explicitTailTarget, explicitTailTooltip, explicitTailUrl,
+explicitTooltip, fill, fillColor, gradientAngle, gradientFrac, graphObj, headEndMapPts, headLabel,
+headTarget, headTooltip, headUrl, label, labelEdgeAligned, labelTarget, labelTooltip, labelUrl, parent, pen,
+penColor, penWidth, rawStyle, stopColor, tailEndMapPts, tailLabel, tailTarget, tailTooltip, tailUrl, target,
+tooltip, type, url, urlBsplineMapPts, urlMapPts, urlMapShape, xlabel
+src/gvc/job.ts: ObjType: Cluster, Edge, Node, RootGraph
+src/gvc/job.ts: RenderJob: bb, devscale, dpi, edgeId, flags, format, layerNum, measurer, nodeId, numLayers,
+output, rotation, scale, translation, zoom
+src/gvc/render-usershape.ts: RenderJob: imageSizer
+src/model/algData.ts: CircoCData: bc, bc.__type.lowVal, bc.__type.val, block, clone, degree, derivedNode,
+fdist, flags, kind, leafone, leaftwo, parent, pos, psi, sdist, tparent
+src/model/algData.ts: CircoNData: dnode, kind
+src/model/algData.ts: DotAlgData: kind
+src/model/algData.ts: FdpAlgData: kind
+src/model/algData.ts: FdpDndata: kind
+src/model/algData.ts: NeatoAlgData: kind
+src/model/algData.ts: OsageAlgData: kind
+src/model/algData.ts: PatchworkAlgData: kind
+src/model/algData.ts: TwopiAlgData: kind
+src/model/attr-map.ts: AttrMap: (the type itself)
+src/model/geom.ts: Box: ll, ur
+src/model/geom.ts: Point: x, y
+src/model/layoutParams.ts: FontnameKind: NativeFonts, PsFonts, SvgFonts
+src/model/nodeInfo.ts: EdgeList: list, size
+src/model/rankEntry.ts: AdjMatrix: data, ncols, nrows
+src/parser/dot.d.ts: AnyExpectation: type
+src/parser/dot.d.ts: ClassExpectation: ignoreCase, inverted, parts, type
+src/parser/dot.d.ts: ClassParts: (the type itself)
+src/parser/dot.d.ts: EndExpectation: type
+src/parser/dot.d.ts: LiteralExpectation: ignoreCase, text, type
+src/parser/dot.d.ts: OtherExpectation: description, type
+src/xdot/types.ts: XdotAlign: (the type itself)
+src/xdot/types.ts: XdotColorStop: (the type itself), color, frac
+src/xdot/types.ts: XdotPoint: (the type itself), z

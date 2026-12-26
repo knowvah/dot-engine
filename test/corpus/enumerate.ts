@@ -223,7 +223,8 @@ const MANUAL_QUARANTINE: Record<string, QuarantineReason> = {
   //     SIGSEGV, native 16.1.2 reports a layout error);
   //   ../doc/infosrc/record.dot, ../doc/dotguide/structs.dot,
   //     ../graphs/directed/structs.gv (`lib/pathplan/shortest.c:194:
-  //     destination point not in any triangle`, as on `graphs-structs`).
+  //     destination point not in any triangle`, as on `graphs-structs`). These
+  //     three render since the oracle carries graphviz!5265 (#450).
 
   // --- admitted by issue #357: 2750, 2753, 2754, 2879, 2880, xdot_span and
   // xdot_slash_span (graphviz 16.1.3's, `pending-input` until then) and 2760

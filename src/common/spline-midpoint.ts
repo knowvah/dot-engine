@@ -21,6 +21,10 @@ export type SplLike = { list: BezLike[] };
  * site the port reaches through here: dotneato_closest's scan and bisection,
  * edgeMidpoint's APPROXEQPT and polylineMidpoint's DIST (libgvc 16.1
  * disassembly), and resolvePort's inlined closestSide.
+ * Code review: libpathplan callers (route.ts, visibility.ts,
+ * shortest.ts:segDist2; `visibility.c:dist2`) also rely on this fused form but
+ * are not listed above. Revisit if dist2's contraction is changed for a libgvc
+ * site.
  * @see lib/common/geom.h:DIST2
  */
 export function dist2(p: Point, q: Point): number {

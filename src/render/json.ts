@@ -40,7 +40,6 @@ import type { Edge } from '../model/edge.js';
 import type { Point } from '../model/geom.js';
 import type { TextSpan } from '../common/emit-types.js';
 import type { RendererPlugin } from '../gvc/context.js';
-import { renderEdgeLabels } from '../gvc/edge-labels.js';
 import type { RenderJob } from '../gvc/job.js';
 import type { XdotOp, XdotColor } from '../xdot/types.js';
 import type { TextlabelT, FieldT } from '../common/types.js';
@@ -643,9 +642,9 @@ abstract class JsonRendererBase implements RendererPlugin {
   beginNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   endNode(_n: Node, _job: RenderJob): void { /* no-op */ }
   beginEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
-  /** emit_end_edge's labels run here too: their html cells take the anchor
-   * counter (json: a second time, after the inner xdot pass). (#280) */
-  endEdge(e: Edge, job: RenderJob): void { renderEdgeLabels(e, this, job); }
+  /** The labels ran before this (device-edge.ts), so their html cells took the
+   * anchor counter (json: a second time, after the inner xdot pass). (#280) */
+  endEdge(_e: Edge, _job: RenderJob): void { /* no-op */ }
   textspan(_pos: Point, _span: TextSpan, _job: RenderJob): void { /* no-op */ }
   ellipse(_c: Point, _rx: number, _ry: number, _f: boolean, _j: RenderJob): void { /* no-op */ }
   polygon(_pts: Point[], _filled: boolean, _job: RenderJob): void { /* no-op */ }

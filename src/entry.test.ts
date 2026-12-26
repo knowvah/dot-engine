@@ -43,7 +43,21 @@ const ROOT_EXPORTS = [
   'LutTextMeasurer', 'ParseError', 'RenderError', 'agseterrf', 'encodeBytes', 'getTextMeasurer',
   'isGvError', 'parse', 'renderSvg', 'renderSvgAsync', 'renderSvgInto', 'renderWithContext',
   'setImageResolver', 'setImageSizer', 'setTextMeasurer', 'tryRenderSvg',
+  // The enums a renderer compares `job.obj` against (#426).
+  'EmitState', 'FillType', 'LabelType', 'MapShape', 'ObjType', 'PenType',
 ];
+
+/** The enums of lib/gvc/gvcjob.h: each name's number is its place in the list. */
+const GVCJOB_ENUMS = {
+  PenType: ['None', 'Dashed', 'Dotted', 'Solid'],
+  FillType: ['None', 'Solid', 'Linear', 'Radial'],
+  ObjType: ['RootGraph', 'Cluster', 'Node', 'Edge'],
+  EmitState: [
+    'GDraw', 'CDraw', 'TDraw', 'HDraw', 'GLabel', 'CLabel', 'TLabel', 'HLabel', 'NDraw', 'EDraw', 'NLabel', 'ELabel',
+  ],
+  MapShape: ['Rectangle', 'Circle', 'Polygon'],
+  LabelType: ['Plain', 'Html'],
+};
 
 describe('export lists', () => {
   it.each([
@@ -52,6 +66,12 @@ describe('export lists', () => {
     ['/render', renderEntry, RENDER_EXPORTS],
   ])('%s exports exactly the listed names', (_entry, module, names) => {
     expect(Object.keys(module).sort()).toEqual([...names].sort());
+  });
+
+  it.each(Object.entries(GVCJOB_ENUMS))('%s has the members and numbers of gvcjob.h', (name, members) => {
+    const actual = (rootEntry as unknown as Record<string, Record<string, unknown>>)[name]!;
+    const byName = Object.entries(actual).filter(([key]) => !/^\d+$/.test(key));
+    expect(byName).toEqual(members.map((member, i) => [member, i]));
   });
 
   it('readGraph is the same function from the root and from /api', () => {

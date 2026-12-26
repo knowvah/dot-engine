@@ -135,3 +135,43 @@ them.
 
 Reversible until a release carries it. After that, removing one of these
 exports needs a major version.
+
+## Amendment, 2026-12-24: the remaining types, and what a breaking change is
+
+The maintainer ruled on #426. The rulings close the "Open" item of the amendment
+of 2026-12-22.
+
+- **All the types are exported.** The 48 types that the #407 exports refer to can
+  be named. `@knowvah/dot-engine/api` has the 26 of the graph model, among them
+  `AttrMap`, `NodeInfo` and `EdgeInfo`; `/render` has `XdotPoint`, `XdotAlign` and
+  `XdotColorStop`. The root entry has those and the other 19, for renderers and
+  parse errors.
+- **Six enums are values as well:** `EmitState`, `ObjType`, `PenType`, `FillType`,
+  `MapShape` and `LabelType`, from the root entry, so that a renderer can compare
+  against them. They are plain enums, because a published `const enum` does not
+  compile for a consumer that sets `isolatedModules`. Everything else is a type
+  export; no constructor was added.
+- **Fields.** Renaming, deleting or retyping a field of an exported type is a
+  breaking change and needs a major version. Adding a field is not, and a new field
+  has a sensible default so that existing code still works.
+- **Interfaces a caller implements** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). A new required member or a changed parameter is a breaking
+  change. New members are optional, with a sensible default when absent.
+- **Edge labels.** The library sends an edge's labels to every renderer, between
+  `beginEdge` and `endEdge`, as C's `emit_end_edge` does. A renderer no longer
+  draws them itself, and it draws the spline in `beginEdge`. Versions up to 2.21
+  sent no edge label, so a renderer written for them that draws labels itself now
+  gets each one twice, and one that draws its spline in `endEdge` gets the labels
+  first. The types guide lists what to change. This ships in a minor version: no
+  member or parameter changes, which is what the rule above calls breaking (AD-4
+  of `plans/issue-426-public-types/decisions.md`). The rulings do not say whether a
+  change to the order of calls is breaking.
+
+This accepts the objection under Alternatives considered that publishing the model
+would freeze the port's internals. It does: a change to a field of one of these
+types, engine records such as `CircoCData` included, now needs a major version
+where C's own change would not. `readGraph` is still the way to read a graph.
+
+Reversible until a release carries it. After that, removing one of these exports
+needs a major version. Sending the edge labels cannot be taken back quietly
+either: a renderer that has followed the guide would then draw no edge label.

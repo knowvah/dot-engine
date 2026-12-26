@@ -41,6 +41,7 @@ export type ImageResolver = (
  */
 declare module './job.js' {
   interface RenderJob {
+    /** The rendering context's `imageResolver`; absent, `setImageResolver`'s is used. */
     imageResolver?: ImageResolver;
   }
 }

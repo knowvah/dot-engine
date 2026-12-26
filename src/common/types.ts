@@ -141,9 +141,10 @@ export type Splines = Spline;
 export interface TextlabelT {
   /** @see lib/common/types.h:textlabel_t.text */
   text: string;
-  /** @see lib/common/types.h:textlabel_t.fontname */
+  /** Font name as the DOT source gives it, not escaped. @see lib/common/types.h:textlabel_t.fontname */
   fontname: string;
-  /** @see lib/common/types.h:textlabel_t.fontcolor */
+  /** Font color as the DOT source gives it: not resolved, checked or escaped.
+   * @see lib/common/types.h:textlabel_t.fontcolor */
   fontcolor: string;
   /** @see lib/common/types.h:textlabel_t.charset */
   charset: number;
@@ -163,7 +164,7 @@ export interface TextlabelT {
     | {
         /** Non-HTML text spans. */
         kind: 'txt';
-        /** @see lib/common/types.h:textlabel_t.u.txt.span */
+        /** The lines of the label. Each is a `TextSpan`. @see lib/common/types.h:textlabel_t.u.txt.span */
         span: unknown[];
         /** @see lib/common/types.h:textlabel_t.u.txt.nspans */
         nspans: number;
@@ -171,10 +172,12 @@ export interface TextlabelT {
     | {
         /** HTML label. */
         kind: 'html';
-        /** @see lib/common/types.h:textlabel_t.u.html */
+        /** The library's own record of the html label: opaque, not for reading.
+         * @see lib/common/types.h:textlabel_t.u.html */
         html: unknown;
       };
-  /** Vertical alignment: 't' top, 'c' center, 'b' bottom. @see lib/common/types.h:textlabel_t.valign */
+  /** Vertical alignment, as the character code of 't' (116, top), 'c' (99, center) or
+   * 'b' (98, bottom). @see lib/common/types.h:textlabel_t.valign */
   valign: number;
   /** True if position is set. @see lib/common/types.h:textlabel_t.set */
   set: boolean;
