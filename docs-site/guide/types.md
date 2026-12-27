@@ -612,7 +612,7 @@ entry exports them, as types only:
 | `RenderJob` | One render: `write` adds to the output, and `obj` is the state of the object being drawn. It also holds the graph's box, the page settings and the layer. A class, exported as a type only |
 | `ObjState` | The object's pen, fill, label text, links and tooltips (`job.obj`). While the box, border or fill of an html table or cell is drawn, it is a shared paint state instead: `type` is `Node`, and it has no parent, label or link. The library builds it; do not write one yourself |
 | `GVColor` | A color, narrowed on `type`: `'rgba'` (each part 0 to 1), `'hsva'` (0 to 1), `'string'` (text, usually a name, not checked) or `'none'` |
-| `TextSpan` | One line of label text with its font, size, color and justification, for `textspan` |
+| `TextSpan` | One line of label text with its font, size, color and justification, for `textspan`. `mathSvg` holds the drawing if the line is a formula |
 | `TextlabelT` | A whole label, for `mapLabel`: its text, font, position and size |
 
 The enums those types use are values too. Import one to compare against it, for

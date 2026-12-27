@@ -26,6 +26,7 @@ import {
   DEFAULT_FONTNAME,
   DEFAULT_COLOR,
 } from './make-label.js';
+import { hasMathLabels } from './math-label.js';
 import { computeVertices } from './poly-vertices.js';
 import { isPointNode } from './node-shape.js';
 import { agwarningf } from './agerr.js';
@@ -126,7 +127,10 @@ export function makeNodeLabel(n: Node, g: Graph, measurer: TextMeasurer): void {
   const labelAttr = nodeAttrRaw(n, g, 'label');
   const font = readFontAttrs(n, g);
   const isHtml = labelAttr !== undefined && isHtmlValue(labelAttr);
-  const content = isHtml ? htmlValueContent(labelAttr) : (labelAttr ?? agNameOf(n));
+  // C's default label is `\N`. In math that differs from the name itself, which would be read
+  // as LaTeX (ADR-0011).
+  const content = isHtml ? htmlValueContent(labelAttr)
+    : (labelAttr ?? (hasMathLabels(n) ? '\\N' : agNameOf(n)));
   n.info.label = makeAnyLabel(content, isHtml, font, measurer, n);
 }
 

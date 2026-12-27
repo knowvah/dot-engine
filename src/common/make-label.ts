@@ -24,6 +24,7 @@ import { CHAR_LATIN1 } from './graph-init.js';
 import { usershapeDpi } from '../gvc/usershape.js';
 import { isHtmlValue, htmlValueContent } from './html-string.js';
 import { agNameOf, agNamesOf } from '../model/cgraph-ops.js';
+import { hasMathLabels, makeMathLabel, warnMathOnHtml } from './math-label.js';
 
 export const DEFAULT_FONTSIZE = 14.0;
 /** C's default fontname (non-Windows); renderers alias it, e.g. SVG
@@ -54,14 +55,14 @@ function getPenColor(obj?: GraphObj): string | undefined {
 }
 
 /** `agget(obj, key)` for any object kind. @see lib/cgraph/attr.c:agxget */
-function aggetObj(obj: GraphObj, key: string): string | undefined {
+export function aggetObj(obj: GraphObj, key: string): string | undefined {
   if (obj instanceof Node) return nodeAttr(obj, obj.root, key);
   if (obj instanceof Graph) return graphAttrInherited(obj, key);
   return obj.attrs.get(key);
 }
 
 /** The root graph owning `obj` (edges resolve through their tail node). */
-function rootOf(obj: GraphObj): Graph {
+export function rootOf(obj: GraphObj): Graph {
   return obj instanceof Edge ? obj.tail.root : obj.root;
 }
 
@@ -70,7 +71,7 @@ function rootOf(obj: GraphObj): Graph {
  * make_html_label reports a problem (no `Error:`/`Warning:` prefix).
  * @see lib/common/labels.c:make_label (148-163)
  */
-function inLabelOf(obj: GraphObj): string {
+export function inLabelOf(obj: GraphObj): string {
   if (obj instanceof Edge) {
     const sep = isDirectedKind(obj.head.root.kind) ? '->' : '--';
     const [tail, head] = agNamesOf(obj.tail, obj.head);
@@ -105,7 +106,7 @@ function buildSpan(
 }
 
 /** One line split out of a label, with its justification terminator. */
-interface LabelLine { text: string; just: 'n' | 'l' | 'r'; }
+export interface LabelLine { text: string; just: 'n' | 'l' | 'r'; }
 
 const isJust = (c: string | undefined): c is 'n' | 'l' | 'r' =>
   c === 'n' || c === 'l' || c === 'r';
@@ -146,7 +147,7 @@ export function splitLabelLines(text: string): LabelLine[] {
 const LINESPACING = 1.2;
 
 /** Build one measured span for a label line. @see labels.c:storeline */
-function buildLineSpan(line: LabelLine, font: FontInfo, measurer: TextMeasurer): TextSpan {
+export function buildLineSpan(line: LabelLine, font: FontInfo, measurer: TextMeasurer): TextSpan {
   const measured = line.text.length > 0
     ? measurer.measure(line.text, font.fontname, font.fontsize)
     : { w: 0, h: Math.trunc(font.fontsize * LINESPACING) };
@@ -161,7 +162,11 @@ function makePlainLabel(
   font: FontInfo,
   measurer: TextMeasurer,
 ): TextlabelT {
-  const spans = splitLabelLines(text).map((ln) => buildLineSpan(ln, font, measurer));
+  return textLabelOf(text, font, splitLabelLines(text).map((ln) => buildLineSpan(ln, font, measurer)));
+}
+
+/** A label of `spans`, one per line. @see lib/common/labels.c:storeline */
+export function textLabelOf(text: string, font: FontInfo, spans: TextSpan[]): TextlabelT {
   // dimen.x = max line width; dimen.y accumulates heights; space = dimen.
   const w = spans.reduce((a, sp) => Math.max(a, sp.size.x), 0);
   const h = spans.reduce((a, sp) => a + sp.size.y, 0);
@@ -232,6 +237,7 @@ export function makeAnyLabel(
 ): TextlabelT {
   // labels.c:119 — is_html &= !streq(str, "");
   if (isHtml && content !== '') {
+    if (obj !== undefined) warnMathOnHtml(obj);
     // labels.c:145-161; htmltable.c:1856 — on parse failure falls back to
     // plain text (html=false) per htmltable.c:1892. Thread the owning object's
     // pen color so an HTML table/cell border with no explicit COLOR inherits
@@ -254,6 +260,7 @@ export function makeAnyLabel(
   // formatting escapes \n \l \r are handled separately), then convert to
   // UTF-8 by the graph's charset (labels.c:170-177).
   if (obj === undefined) return makePlainLabel(substituteEntities(content), font, measurer);
+  if (hasMathLabels(obj)) return makeMathLabel(content, font, measurer, obj); // ADR-0011
   const text = charsetToUTF8(substObj(content, obj, false), rootOf(obj));
   return makePlainLabel(text, font, measurer);
 }

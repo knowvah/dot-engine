@@ -101,6 +101,28 @@ function setImageResolver(fn: ImageResolver | null): void;
 
 `ImageResolver` 可以返回裸的 `Uint8Array`（MIME 由 `src` 的文件扩展名推断——`.png`、`.jpg`/`.jpeg`、`.gif`、`.svg`、`.webp`；其他一律回退为 `application/octet-stream`），也可以返回 `{ bytes, mime }` 来显式设置 MIME 类型。当无法解析 `src` 时返回 `null`——渲染器会回退为原样透传 `src`，与未注册 resolver 时相同。注册 resolver 本身没有任何效果；只有当 `render` 的 `inlineImages` 选项为 `true`（见下文）时才会查询它。完整的示例参见[使用图像](/zh-cn/guide/images)，两种回调类型参见[参考](/reference/)。
 
+### `setMathRenderer`
+
+```ts
+interface MathOptions {
+  readonly format: 'latex';
+  readonly fontsize: number;
+  readonly display: boolean;
+}
+interface MathDrawing { width: number; height: number; depth: number; svg: string }
+type MathResult = MathDrawing | { error: string };
+interface MathRenderer {
+  render(source: string, options: MathOptions): MathResult;
+}
+function setMathRenderer(renderer: MathRenderer | null): void;
+```
+
+```dot
+digraph {
+  a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
+}
+```
+
 ### `agseterrf`
 
 ```ts
@@ -160,6 +182,7 @@ class GvcContext {
   readonly debug: DebugOptions | undefined;
   imageSizer?: ImageSizer;
   imageResolver?: ImageResolver;
+  mathRenderer?: MathRenderer;
   register(plugin: RendererPlugin): void;
   register(plugin: LayoutEngine): void;
   bestRenderer(format: string): RendererPlugin;
@@ -289,6 +312,7 @@ interface AsyncRenderOptions extends RenderOptions {
   imageSizer?: (src: string) => Promise<AsyncImageSize>;
   imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
+  mathRenderer?: MathRenderer;
   fontSet?: FontSetLike;  // default document.fonts when present
 }
 ```

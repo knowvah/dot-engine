@@ -25,7 +25,7 @@ const TIMEOUT_MS = 60_000;
  * cannot drop out of the check unnoticed. Update the count with the page.
  */
 const CHECKED_FENCES: Record<string, number> = {
-  'docs-site/guide/api.md': 17,
+  'docs-site/guide/api.md': 18,
   'docs-site/guide/types.md': 34,
 };
 // Code review: the `Xdot*` payload table in types.md has no fence (#407 AD-5),

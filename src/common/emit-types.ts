@@ -110,6 +110,11 @@ export interface TextSpan {
    * @see lib/common/textspan.h:textspan_t.just
    */
   just: 'l' | 'n' | 'r';
+  /**
+   * The drawing of a formula, for the inside of a `<g>` whose origin is the left end of the
+   * baseline; `str` is then its LaTeX source. Absent for text. Not in C (ADR-0011).
+   */
+  mathSvg?: string;
 }
 
 // ---------------------------------------------------------------------------

@@ -21,6 +21,7 @@ import type { TextMeasurer } from '../common/textmeasure.js';
 import type { DebugOptions } from '../debug.js';
 import type { ImageSizer } from '../common/htmltable-types.js';
 import type { ImageResolver } from './image-resolver.js';
+import type { MathRenderer } from '../common/math-renderer.js';
 import type { RendererPlugin } from './renderer-plugin.js';
 import { resetRenderState } from '../common/render-state.js';
 import { agerrorf } from '../common/agerr.js';
@@ -186,6 +187,11 @@ export class GvcContext {
    * global `setImageResolver`. Undefined by default. @see ADR-2 (async-api)
    */
   imageResolver?: ImageResolver;
+  /**
+   * Per-context renderer of math in labels; takes precedence over the global
+   * `setMathRenderer`. Undefined by default. @see ADR-0011
+   */
+  mathRenderer?: MathRenderer;
 
   /**
    * @throws TypeError `ERR_INVALID_ARG_TYPE` if `measurer` has no `measure`

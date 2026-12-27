@@ -24,6 +24,7 @@ import type { ImageResolver } from '../gvc/image-resolver.js';
 import type { OutputFormat, RenderOptions } from '../render/public.js';
 import { collectResources } from './collect.js';
 import { loadFonts } from './fonts.js';
+import { checkMathRenderer, type MathRenderer } from '../common/math-renderer.js';
 import type { FontIssue, FontSetLike } from './fonts.js';
 
 export type { FontIssue, FontSetLike } from './fonts.js';
@@ -51,6 +52,8 @@ export interface AsyncRenderOptions extends RenderOptions {
   imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   /** Font-load deadline in ms, shared by all faces. Default 3000. */
   fontTimeoutMs?: number;
+  /** Draws the math of labels, instead of the renderer of `setMathRenderer`. */
+  mathRenderer?: MathRenderer;
   /** FontFaceSet-like to load faces from. Default `document.fonts` when present. */
   fontSet?: FontSetLike;
 }
@@ -156,6 +159,7 @@ export async function renderAsync(
   opts?: AsyncRenderOptions,
 ): Promise<AsyncRenderResult> {
   checkRenderArgs(g, format, opts);
+  if (opts?.mathRenderer !== undefined) checkMathRenderer(opts.mathRenderer);
   const engine: EngineName = opts?.engine ?? 'dot';
   try {
     const { fontIssues, sizes, bytes } = await prefetchAll(g, opts);
@@ -174,6 +178,7 @@ export async function renderAsync(
       const resolver: ImageResolver = (src) => bytes.get(src) ?? null;
       ctx.imageResolver = resolver;
     }
+    if (opts?.mathRenderer !== undefined) ctx.mathRenderer = opts.mathRenderer;
     withRequestedNop(opts?.nop, () => ctx.layout(g, engine));
     const output = writeOutput(ctx, g, format, opts);
     ctx.freeLayout(g, engine);

@@ -81,6 +81,8 @@ const ALLOWLIST: Readonly<Record<string, string>> = {
     'caller hook: process-wide image-sizer DI set via setImageSizer; rendering only reads it (shared config, last-write-wins by design)',
   'src/gvc/image-resolver.ts::activeResolver':
     'caller hook: process-wide image-resolver DI set via setImageResolver (AD-1); rendering only reads it when RenderOptions.inlineImages is set — twin of activeSizer, shared config, last-write-wins by design',
+  'src/common/math-renderer.ts::activeRenderer':
+    'caller hook: process-wide math renderer set via setMathRenderer (ADR-0011); rendering only reads it (shared config, last-write-wins by design), analogous to activeSizer',
   'src/common/textmeasure-factory.ts::override':
     'caller hook: process-wide text-measurer DI set via setTextMeasurer; rendering only reads it (shared config, last-write-wins by design), analogous to activeSizer',
   'src/common/textmeasure-factory.ts::adviceShown':

@@ -42,7 +42,7 @@ const ROOT_EXPORTS = [
   'CanvasTextMeasurer', 'DotEngineError', 'EstimateTextMeasurer', 'GvcContext', 'InternalError',
   'LutTextMeasurer', 'ParseError', 'RenderError', 'agseterrf', 'encodeBytes', 'getTextMeasurer',
   'isGvError', 'parse', 'renderSvg', 'renderSvgAsync', 'renderSvgInto', 'renderWithContext',
-  'setImageResolver', 'setImageSizer', 'setTextMeasurer', 'tryRenderSvg',
+  'setImageResolver', 'setImageSizer', 'setMathRenderer', 'setTextMeasurer', 'tryRenderSvg',
   // The enums a renderer compares `job.obj` against (#426).
   'EmitState', 'FillType', 'LabelType', 'MapShape', 'ObjType', 'PenType',
 ];

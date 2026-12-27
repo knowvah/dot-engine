@@ -13,6 +13,7 @@ import type { RendererPlugin } from './context.js';
 import { createObjState, EmitState, ObjType, type RenderJob } from './job.js';
 import { labelAligned, renderEdgeLabels } from './edge-labels.js';
 import { resolveEdgeAnchor } from './anchor.js';
+import { edgeDrawsMath } from '../common/math-label.js';
 import { labelTextOf } from './node-map-data.js';
 import { seedHtmlAnchor } from '../common/htmltable-emit-rules.js';
 import { parseStyleFlags, resolvePenColor, resolvePenWidth, styleTokens } from '../common/style-resolve.js';
@@ -71,7 +72,8 @@ export function renderEdge(e: Edge, renderer: RendererPlugin, job: RenderJob): v
   // push_obj_state in emit_begin_edge (line 2715)
   const obj = createObjState(ObjType.Edge);
   obj.emitState = EmitState.EDraw;
-  obj.labelEdgeAligned = labelAligned(e);
+  // A drawing cannot follow a <textPath>, so math stays upright (ADR-0011).
+  obj.labelEdgeAligned = labelAligned(e) && !edgeDrawsMath(e);
   job.pushObj(obj);
   setEdgePen(e, job, styles);
   try {
