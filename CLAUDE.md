@@ -106,6 +106,8 @@ truncates; `round()` is half-away-from-zero, not `Math.round`.
   `/** @see cgraph/graph.c:agopen */`.
 - **YAGNI, strictly**: no new patterns, options, or "improved APIs" the C does
   not have. Idiomatic wrappers are a separate layer.
+  One exception: LaTeX math in labels
+  ([ADR-0011](docs/adr/0011-latex-math-in-labels.md)).
 
 ## C Source Map (`~/git/sseely/graphviz-carried-1613/lib/`)
 
