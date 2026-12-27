@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { PIN_FIXTURE as PIN, pinEntries } from '../helpers/oracle-pins.js';
+import { PIN_FIXTURE as PIN } from '../helpers/oracle-pins.js';
 import { oracleDrawFile, recordOracleDraws } from './oracle-env.js';
 import {
   EXTRA_ORACLE_DRAWS, classifyDivergence, distinctDraws, isWalkRegression, loadOraclePins,
@@ -13,7 +13,8 @@ import {
 const scratch = mkdtempSync(join(tmpdir(), 'oracle-nondet-'));
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 const env = { XDG_CACHE_HOME: scratch };
-const key = (id: string) => ({ engine: 'fdp', format: 'xdot', id });
+const BUILD = 'build-a';
+const key = (id: string, build = BUILD) => ({ engine: 'fdp', format: 'xdot', id, build });
 /** No pins: the probe behaves as before the pin list existed. */
 const NO_PINS: OraclePins = {};
 
@@ -44,6 +45,14 @@ describe('probeOracleDraws', () => {
     const again = stub(['A']);
     expect(probeOracleDraws(key('rec'), 'A', again.draw, env)).toBe(2);
     expect(again.calls()).toBe(0);
+  });
+
+  it('probes again for another native build, and keeps the first record', () => {
+    probeOracleDraws(key('rebuilt'), 'A', stub(['B']).draw, env, NO_PINS);
+    const s = stub(['A']);
+    expect(probeOracleDraws(key('rebuilt', 'build-b'), 'A', s.draw, env, NO_PINS)).toBe(1);
+    expect(s.calls()).toBe(EXTRA_ORACLE_DRAWS);
+    expect(probeOracleDraws(key('rebuilt'), 'A', s.draw, env, NO_PINS)).toBe(2);
   });
 
   it('ignores failed draws', () => {
@@ -88,7 +97,7 @@ describe('classifyDivergence', () => {
 });
 
 const PINS: OraclePins = { twopi: { xdot: { a: PIN, cached: PIN } } };
-const twopi = (format: string, id: string) => ({ engine: 'twopi', format, id });
+const twopi = (format: string, id: string) => ({ engine: 'twopi', format, id, build: BUILD });
 
 describe('pinnedDraws', () => {
   it('returns the pinned count for a pinned key', () => {
@@ -134,13 +143,6 @@ describe('probeOracleDraws with pins', () => {
     });
   });
 
-  it('reads the committed pins when the walk passes none', () => {
-    const s = stub(['A']);
-    expect(classifyDivergence(twopi('xdot', 'graphs-arrows'), 'A', s.draw, env)).toEqual({
-      nondeterministic: true, nDraws: 3, source: 'pin',
-    });
-    expect(s.calls()).toBe(0);
-  });
 });
 
 describe('parseOraclePins', () => {
@@ -177,32 +179,12 @@ describe('parseOraclePins', () => {
 });
 
 describe('loadOraclePins (committed file)', () => {
-  const ARROWS_IDS = [
-    'graphs-arrows', 'graphs-arrowsize', 'graphs-newarrows', 'share-newarrows', 'windows-newarrows',
-  ];
-  /** fdp json, measured 2026-12-18 (known-divergences.md#a1-fdp-b143-json). */
-  const FDP_JSON_IDS = ['graphs-b143'];
-  it('pins exactly the five twopi xdot arrows ids and fdp json graphs-b143', () => {
-    const pins = loadOraclePins();
-    expect(Object.keys(pins)).toEqual(['twopi', 'fdp']);
-    expect(Object.keys(pins.twopi ?? {})).toEqual(['xdot']);
-    expect(Object.keys(pins.twopi?.xdot ?? {}).sort()).toEqual(ARROWS_IDS);
-    expect(Object.keys(pins.fdp ?? {})).toEqual(['json']);
-    expect(Object.keys(pins.fdp?.json ?? {})).toEqual(FDP_JSON_IDS);
+  it('pins nothing: native gives one output for every walked id since graphviz!5266', () => {
+    expect(loadOraclePins()).toEqual({});
   });
-  it('carries checked evidence on every pin, with a ref that resolves', () => {
-    const doc = readFileSync(new URL('../../docs/known-divergences.md', import.meta.url), 'utf8');
+  it('keeps the note on how to pin', () => {
     const raw = JSON.parse(readFileSync(new URL('./oracle-nondeterministic.json', import.meta.url), 'utf8')) as object;
-    expect(Object.keys(raw)).toContain('comment');
-    expect(loadOraclePins()).not.toHaveProperty('comment');
-    const entries = pinEntries(loadOraclePins());
-    expect(entries).toHaveLength(ARROWS_IDS.length + FDP_JSON_IDS.length);
-    for (const { pin } of entries) {
-      expect(pin.issue).toBe(391);
-      const [file, anchor] = pin.ref.split('#');
-      expect(file).toBe('known-divergences.md');
-      expect(doc).toContain(`<a id="${anchor}"></a>`);
-    }
+    expect(Object.keys(raw)).toEqual(['comment']);
   });
   it('is memoised', () => {
     expect(loadOraclePins()).toBe(loadOraclePins());

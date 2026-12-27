@@ -3,47 +3,47 @@
   "twopi": {
     "tree-graphs-directed-oldarrows": {
       "class": "A1",
-      "bound": "40 draw-op diffs confined to the mirrored radial edge pair Z->I / i->Z, which swap straight (8-coord) vs routed (14-coord) splines; node positions and every other edge conformant. Injection A/B 2026-07-28: oracle pre-routing ND_pos injected into the port -> 0 diffs, routing/emission exonerated (attribution-twopi.json). Refined flip site: with i-Z-I collinear on a ring diameter, pathplan directVis's intersect() treats the segment as blocked when a third node's axis vertex x falls strictly inside the ULP-wide (tail.x, head.x) interval (wind's 1e-4 tolerance makes 270pt-distant vertices 'collinear', and inBetween then tests ONLY the x projection) - so the straight/curved choice per side hinges on the last-ULP ordering of three nominally equal x coordinates out of PRISM's solve. Verified by replicating directVis offline on both sides' dumped obstacle sets: each reproduces its own side's decision exactly.",
+      "bound": "20 draw-op diffs, all on edge Z->I, which the port routes (14-coord) and native draws straight (8-coord); before #336 the mirrored edge i->Z differed too; node positions and every other edge conformant. Injection A/B 2026-07-28: oracle pre-routing ND_pos injected into the port -> 0 diffs, routing/emission exonerated (attribution-twopi.json). Refined flip site: with i-Z-I collinear on a ring diameter, pathplan directVis's intersect() treats the segment as blocked when a third node's axis vertex x falls strictly inside the ULP-wide (tail.x, head.x) interval (wind's 1e-4 tolerance makes 270pt-distant vertices 'collinear', and inBetween then tests ONLY the x projection) - so the straight/curved choice per side hinges on the last-ULP ordering of three nominally equal x coordinates out of PRISM's solve. Verified by replicating directVis offline on both sides' dumped obstacle sets: each reproduces its own side's decision exactly.",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "graphs-arrows": {
       "class": "A1",
-      "bound": "32 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 8 vs 14",
+      "bound": "20 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 14 vs 8",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "graphs-newarrows": {
       "class": "A1",
-      "bound": "32 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 8 vs 14 (same graph family as graphs-arrows)",
+      "bound": "20 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 14 vs 8",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "graphs-arrowsize": {
       "class": "A1",
-      "bound": "64 draw-op diffs on edge Z->I; first diff unfilled_bezier[0]: 289.55 vs 297.2 (position drift, not a ptCount flip, but same pre-routing mechanism)",
+      "bound": "36 draw-op diffs, all on edge Z->I; first diff unfilled_bezier[0]: 281.91 vs 289.55 (position drift, not a ptCount flip, but same pre-routing mechanism)",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "linux.x86-arrows_dot": {
       "class": "A1",
-      "bound": "32 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 8 vs 14 (arrows_dot variant of graphs-arrows)",
+      "bound": "20 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 14 vs 8",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "macosx-arrows_dot": {
       "class": "A1",
-      "bound": "32 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 8 vs 14 (arrows_dot variant of graphs-arrows)",
+      "bound": "20 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 14 vs 8",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "nshare-arrows_dot": {
       "class": "A1",
-      "bound": "25 draw-op diffs on edge i->Z; first diff unfilled_bezier[0]: 265.18 vs 313.93 (position drift, not a ptCount flip, but same pre-routing mechanism)",
+      "bound": "20 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 14 vs 8",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "share-newarrows": {
       "class": "A1",
-      "bound": "12 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 8 vs 14 (newarrows variant of graphs-newarrows)",
+      "bound": "10 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 14 vs 8",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "windows-newarrows": {
       "class": "A1",
-      "bound": "12 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 8 vs 14 (newarrows variant of graphs-newarrows)",
+      "bound": "10 draw-op diffs, all on edge Z->I; unfilled_bezier[ptCount]: 14 vs 8",
       "ref": "known-divergences.md#a1-twopi-arrows-family"
     },
     "1855": {

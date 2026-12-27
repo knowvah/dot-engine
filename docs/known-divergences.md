@@ -43,8 +43,7 @@ The tooling joins it at report time: `PARITY-dot.md` splits **accepted deltas** 
 the **tracked** backlog, and the rules gate sources its allowlist from it. The
 prose sections below explain each entry (A1 is live; A2, A3, A6b and A8 are closed
 and kept as history; A10 has had no live entry since graphviz 16.1.3 took its
-ids out of the walks, and needs its entries again at the next `dot` survey,
-[#358](https://github.com/knowvah/dot-engine/issues/358)). Two CI tests keep this list from silently rotting:
+ids out of the walks). Two CI tests keep this list from silently rotting:
 `accepted-divergences.test.ts` enforces that every accepted graph still diverges,
 and `registry-staleness.test.ts` fails when an entry in a per-engine registry no
 longer matches its committed walk row.
@@ -118,10 +117,10 @@ input under its own engine instead of `dot`. The honest ceiling on that work is
 to **narrow** A1 to "no active divergence on the reference platform," never to
 eliminate the cross-platform caveat; the results so far (below) hold to that
 ceiling: `circo`/`twopi`/`osage` have each surfaced and root-caused a handful of
-genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 100/98.8/69.4%
+genuine A1/A9 instances, and `neato`/`fdp`/`sfdp` now sit at 100/98.6/69.4%
 within 0.5pt of native over the 955-item universe (graphviz 16.1.3), meaning
 the ported arithmetic (`fma.ts`, `arm-pow.ts`, matched PRNG) holds for most
-graphs — and all but three diverged ids of the 955-item universe are individually
+graphs — and every diverged id of the 955-item universe is individually
 attributed by injection (solver drift vs. port defect) rather than left as
 untriaged drift. See the iterative-engine characterization below.
 
@@ -170,71 +169,28 @@ each side's dumped obstacle set reproduces each side's decision exactly, and
 injecting the oracle's pre-routing `ND_pos` into the port yields 0 diffs
 (`attribution-twopi.json`) — routing and emission are byte-faithful.
 
-**Native does not repeat these edges (2026-12-13, #336).** Native draws `Z->I` and
-`i->Z` in two or three ways from run to run, because GTS orders edges by allocation
-address: twopi's overlap removal triangulates through `lib/neatogen/overlap.c:366`
-(`call_tri`) into `lib/neatogen/delaunay.c:delaunay_tri`, whose
-`gts_surface_foreach_edge` walk (`delaunay.c:347`) visits edges in that order.
-Since #336 the port has one edge wrong where it had two, measured against the
-drawing native makes most often; against a run that draws `Z->I` straight, the port is
-worse than before. The text above describes the state before #336.
+**Native repeats these edges since [U13](#u13) (2026-12-26).** Before it, native drew
+`Z->I` and `i->Z` in two or three ways from run to run, because GTS orders edges by
+allocation address and twopi's overlap removal triangulates through
+`lib/neatogen/overlap.c:call_tri`. The nine ids therefore read
+`oracle-nondeterministic` on the twopi xdot track, five of them by a pin in
+`test/corpus/oracle-nondeterministic.json`
+([#391](https://github.com/knowvah/dot-engine/issues/391)). Now 40 of 40 runs give one
+output for each id. The port draws `i->Z` as native does since #336, and routes `Z->I`
+where native draws it straight: 10, 20 or 36 draw-op diffs, all on that edge. Injecting
+native's pre-routing positions gives 0 diffs on all nine (`attribution-twopi.json`), so
+the mechanism above still holds; only the edge that differs, and the side that bends it,
+have changed. The pins are gone, and the nine entries in
+`accepted-divergences-engines.json` accept the rows.
 
-**Ruling (#391, Option 1, 2026-12-14).** There is no single native drawing to equal,
-so all nine ids read `oracle-nondeterministic` on the twopi xdot track. Four of them
-(`linux.x86-arrows_dot`, `macosx-arrows_dot`, `nshare-arrows_dot`,
-`tree-graphs-directed-oldarrows`) get that status from the walk's probe, which draws
-native three more times on a divergence. The probe often misses the variation on the
-other five, and its per-machine record then keeps them `diverged`. So those five are
-pinned in `test/corpus/oracle-nondeterministic.json`, which the probe reads first.
-Each pin holds its measurement: 40 runs of the carried 16.1.3 build, `-Ktwopi -Txdot`,
-on 2026-12-15, counted by distinct output with
-`bash plans/issue-391-twopi-arrows-nondeterministic/harness/measure.sh 40`. A pin's
-`nDraws` is the number of distinct outputs those runs showed, so it is a lower bound.
-Run the harness again after an oracle or carried-patch change, and update the pins
-from its output:
+**Pins.** The pin list is empty. A pin marks a row whose native output varies in a way
+that the walk's three extra draws often miss; the file's comment says how to measure one.
+The walk's own record of such draws is kept per native build
+(`oracle-env.ts:oracleBuildSig`), because a carried patch can end the variation.
 
-| id | distinct | runs per output |
-|---|---:|---|
-| `graphs-arrows` | 3 | 30, 9, 1 |
-| `graphs-newarrows` | 2 | 34, 6 |
-| `graphs-arrowsize` | 3 | 32, 4, 4 |
-| `share-newarrows` | 3 | 33, 6, 1 |
-| `windows-newarrows` | 2 | 34, 6 |
-
-A pin applies only after a row diverges, so a pinned row that equals native still
-reads `pass`. Because a pin decides without drawing native, a pinned row cannot show
-a new port regression on the twopi xdot track; a change to twopi layout or routing
-needs these five ids compared with native by hand.
-
-Remove a pin only with this paragraph. To remove one: delete it from the pin file;
-re-walk its id as #391's AD-4 did (copy `parity-twopi.jsonl` without the row to
-`$TMPDIR`, run `engine-walk.ts twopi` on the copy with `XDG_CACHE_HOME` in `$TMPDIR`,
-and put the new row back where the old one sat in `parity-twopi.jsonl` and
-`parity-twopi.json`, recounting `counts`); regenerate the dashboards with
-`parity-report.ts`; and edit this paragraph and its table.
-
-The nine entries in `accepted-divergences-engines.json` stay (#391's AD-5). The
-twopi xdot track no longer reads the five pinned ones, since those rows are not
-`diverged`, and their bounds (32, 32, 64, 12 and 12 draw-op diffs) describe the rows
-before #336. What still reads them is the plain track:
-`accepted-divergences-plain.json` accepts these ids because they diverged on the
-xdot track with an accepted mechanism. Issue
-[#391](https://github.com/knowvah/dot-engine/issues/391) has the measurements.
-
-**fdp json pin: `graphs-b143`.** <a id="a1-fdp-b143-json"></a> Native fdp gives two
-json outputs for `graphs/b143.gv`: 40 runs of the carried 16.1.3 build
-(`-Kfdp -Tjson`, from the corpus root, 2026-12-18) showed one 31 times and the other
-9 times. The two differ only in edge-label positions: 102 `lp` and `_ldraw_` values,
-each 24pt apart. The port equals the 9-run output exactly (0 diffs at the 0.5pt fdp
-bar). Which native drawing the walk caches is chance, and the probe's three extra
-draws often miss the rarer one, so the row read `conformant` at `00f44d45` and
-`diverged` on the 2026-12-16 sweep with no port change. The pin in
-`test/corpus/oracle-nondeterministic.json` makes it read `oracle-nondeterministic`;
-the fdp xdot track already reads that from the probe. Why native varies here is not
-traced. `measure.sh` covers only the twopi ids; re-measure this pin by hand after an
-oracle or carried-patch change (40 runs, count distinct outputs), and remove it as
-the paragraph above says, with `json-walk.ts fdp` and `json-parity-fdp.jsonl` in
-place of the engine walk and its files.
+<a id="a1-fdp-b143-json"></a>`graphs-b143` on fdp `json` was pinned too: native gave two
+sets of edge-label positions. It gives one since [U13](#u13) (40 of 40 runs), and the
+port equals it.
 
 `1855` is the radial/star **mirror** variant of the same pre-routing PRISM FP
 mechanism (accepted 2026-07-11): its 31 leaves are exactly cocircular, so the
@@ -276,15 +232,15 @@ native output varies from run to run, per [Conformance](./conformance.md)):
 | engine | surveyed | within ±0.5pt | non-conformant | port error / timeout | oracle error | oracle nondeterministic |
 |---|---:|---:|---:|---:|---:|---:|
 | `neato` | 955 | 954 (100%) | 0 | 0 | 1 | 0 |
-| `fdp`   | 955 | 936 (98.8%) | 11 | 0 | 6 | 2 |
+| `fdp`   | 955 | 936 (98.6%) | 13 | 0 | 6 | 0 |
 | `sfdp`  | 955 | 663 (69.4%) | 292 | 0 | 0 | 0 |
 
-The two nondeterministic inputs on `fdp`, `2620` and `windows-proc3d`, whose
-native output varies from run to run, are left out of its pass %. There were
-more until graphviz triangulated without GTS ([U13](#u13)): `share-b51` and
+No input is nondeterministic any more. Native's output varied from run to run
+until graphviz triangulated without GTS ([U13](#u13)). `share-b51` and
 `graphs-b143` on `fdp`, and `linux.x86-neatosplines_neato1` on `sfdp`, now read
-the same on every draw, and pass. `1879` on `fdp` (`splines=compound`) was a port
-error until cluster-avoiding edge routing was ported
+the same on every draw, and pass. `2620` and `windows-proc3d` on `fdp` do too
+(40 of 40 runs, 2026-12-26), and diverge by solver drift. `1879` on `fdp`
+(`splines=compound`) was a port error until cluster-avoiding edge routing was ported
 ([#354](https://github.com/knowvah/dot-engine/issues/354)); it now diverges by
 solver drift alone. Four of `fdp`'s six oracle errors are the
 [render skip](#render-skip-16-1-2) on `fdp` itself.
@@ -295,7 +251,8 @@ walks of these engines, `circo` and `twopi`
 
 (Native fdp used to crash on `2239` and, in some runs, on `2620`. Patch `0011`
 ([U8](#u8)) ends both crashes. `2239` now renders the same way every
-time and the port differs only by solver drift; `2620` varies from run to run.)
+time and the port differs only by solver drift; so does `2620` since
+[U13](#u13).)
 
 (The universe grew from 942 to 957 with the full walks of 2026-12-16 to 12-18:
 15 ids joined the `dot` survey's conformant set, `2783` and `2784` among them.)
@@ -324,14 +281,15 @@ is the only one.)
 chiefly neato's unported `user_pos`/`P_SET` handling, the engine-init
 consolidation, and the `setEdgeType` macro-vs-function fix.)
 
-Unlike at first sweep, the diverged rows of the 955-item universe are
-individually attributed against graphviz 16.1.3, except the sfdp newcomers
-`2753` and `2754` ([#257](https://github.com/knowvah/dot-engine/issues/257)) and
-`2825` ([#421](https://github.com/knowvah/dot-engine/issues/421)): the injection harness
+Unlike at first sweep, the diverged rows of the 955-item universe are all
+individually attributed against graphviz 16.1.3: the injection harness
 (`test/corpus/attribute-divergence.ts`) feeds the native oracle's
-pre-routing `ND_pos` into the port and re-compares, and every other
+pre-routing `ND_pos` into the port and re-compares, and every
 diverged id is `drift-exonerated` (the port's routing and emission
-reproduce the oracle exactly once the solver drift is removed). fdp `1436`
+reproduce the oracle exactly once the solver drift is removed). The last to be
+attributed were the sfdp newcomers `2753` and `2754`
+([#257](https://github.com/knowvah/dot-engine/issues/257)) and `2825`
+([#421](https://github.com/knowvah/dot-engine/issues/421)), on 2026-12-26. fdp `1436`
 was an exception until
 [#211](https://github.com/knowvah/dot-engine/issues/211), and fdp `2717`
 until [#303](https://github.com/knowvah/dot-engine/issues/303)
@@ -1414,28 +1372,15 @@ injector confirmed it also injects to 0, and its accept was removed (see the
 
 ### A10. V8 `Map` size limit in polyomino packing (`2784`, five pack-based engines)
 
-**Status at graphviz 16.1.3: live, 30 entries.** 16.1.3 saturates the page size
+**Status at graphviz 16.1.3: live, but out of the walks and without entries since
+2026-12-25** (last paragraph of this section). 16.1.3 saturates the page size
 ([#358](https://github.com/knowvah/dot-engine/issues/358),
-`lib/common/emit.c:init_job_pagination`), which for a while made `2783` and
-`2784` structural matches on the `dot` survey, took them out of every walk and
-retired `2784`'s registry entries in `1ac8efd5`. The port now saturates as
-16.1.3 does: both ids are conformant on the `dot` survey (2026-12-15) and are
-back in the walks. The limit itself is unchanged. The port still throws
-`Map maximum size exceeded` on both ids, on all five engines, in xdot, `json`
-and imagemap (30 of 30 runs, 2026-12-14). The carried 16.1.3 oracle completes:
-on `2783` with `circo` it prints step 2147483647 and 2,011,656,764 cells, the
-same numbers the port reaches, at 68.4 GB resident (2026-12-15). Each of the
-30 rows has an entry:
-
-- `2784`: the 11 that `1ac8efd5` removed are back (5 in
-  `accepted-divergences-engines.json`, 5 in `accepted-divergences-map.json`, and
-  `circo` in `accepted-divergences-json.json`), and `json` on `twopi`, `neato`,
-  `fdp` and `sfdp` has one for the first time;
-- `2783`: 15, 5 in each of the three registries, all new.
-
-`1ac8efd5` was not reverted as a whole. It also removed three `json` entries of
-`fdp` (`1652`, `2108`, `2475_2`) that have nothing to do with A10 (#362), and
-those stay out.
+`lib/common/emit.c:init_job_pagination`), and so does the port, so `2783` and `2784`
+are conformant on the `dot` survey. The limit itself is unchanged. The port throws
+`Map maximum size exceeded` on both ids, on all five engines, in xdot, `json` and
+imagemap (30 of 30 runs, 2026-12-14). The carried 16.1.3 oracle completes: on `2783`
+with `circo` it prints step 2147483647 and 2,011,656,764 cells, the same numbers the
+port reaches, at 68.4 GB resident (2026-12-15).
 
 The rest of this section describes graphviz 16.1.2.
 
@@ -1463,19 +1408,16 @@ faithful integer `step`/placement arithmetic needs 2,011,656,764 cells; native
 **Why accepted.** A runtime limit below the code, not a logic gap; the cause is
 the faithful arithmetic of `97fcccd8` (before it the port computed a small,
 wrong layout and never reached the limit). The accepted outcome is a thrown
-error rather than a `diverged` verdict, so the entries in
+error rather than a `diverged` verdict, so until 2026-12-26 the entries in
 `accepted-divergences-engines.json`, `accepted-divergences-json.json` and
-`accepted-divergences-map.json` declare `verdict: "port-error"` with
-`errIncludes: "Map maximum size exceeded"`: they accept a port error only when
-it carries that message. A different failure on `2784` would surface as an
-unaccepted fault, and `registry-staleness.test.ts` would flag the entry as
-stale. Evidence:
+`accepted-divergences-map.json` declared `verdict: "port-error"` with
+`errIncludes: "Map maximum size exceeded"`. Evidence:
 [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/2784-pack-cells.md).
 
 **Excluded from the walks since 2026-12-25.** Both ids are in
 `test/corpus/engine-exclusions.json` for these five engines: native needs minutes
-and about 65 GB each time to confirm this limit. A registry entry goes when its
-walk is next regenerated without the row. A different failure on these ids would
+and about 65 GB each time to confirm this limit. Their registry entries are
+retired. A different failure on these ids would
 no longer show up in the walks.
 
 ### A11. GTS Delaunay face order on degenerate input — CLOSED {#a11-gts-delaunay-face-order-on-degenerate-input}
@@ -1537,7 +1479,7 @@ Evidence: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 ### A18. Overlap removal: the Delaunay edges of points on one circle — CLOSED {#a18-delaunay-edges}
 
-Closed by [U13](#u13): the oracle now follows the same rules as the port ([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md)), and all 14 accepted xdot rows pass. The `json`, imagemap and `plain` tables still date from before U13, so their A18 entries stay until those walks are regenerated. From 2026-12-23 ([#430](https://github.com/knowvah/dot-engine/issues/430)) until then, the port took the diagonal from the lowest-numbered of four points on a circle, where native took the one that GTS happened to reach, and the port kept edges of the convex hull that GTS left out. The [comparison page](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md) keeps the record.
+Closed by [U13](#u13): the oracle now follows the same rules as the port ([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md)), and all 14 accepted xdot rows pass, as do their `json`, imagemap and `plain` rows. No entry is left. From 2026-12-23 ([#430](https://github.com/knowvah/dot-engine/issues/430)) until then, the port took the diagonal from the lowest-numbered of four points on a circle, where native took the one that GTS happened to reach, and the port kept edges of the convex hull that GTS left out. The [comparison page](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md) keeps the record.
 
 ---
 

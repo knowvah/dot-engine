@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-23T22:25:45.828Z",
+  "generatedAt": "2026-12-27T00:28:28.635Z",
   "generatedWith": "test/corpus/json-walk.ts --survey",
   "engine": "sfdp",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
-  "total": 957,
+  "total": 955,
   "counts": {
-    "conformant": 661,
-    "diverged": 3,
-    "accepted": 290,
+    "conformant": 663,
+    "diverged": 0,
+    "accepted": 291,
     "port-error": 0,
-    "oracle-error": 3,
+    "oracle-error": 1,
     "timeout": 0,
     "oracle-nondeterministic": 0
   },
@@ -244,13 +244,6 @@
       "verdict": "conformant"
     },
     {
-      "id": "2783",
-      "path": "2783.dot",
-      "size": 59,
-      "verdict": "oracle-error",
-      "errMsg": "oracle exit null"
-    },
-    {
       "id": "graphs-b123",
       "path": "graphs/b123.gv",
       "size": 59,
@@ -270,7 +263,7 @@
       "id": "2753",
       "path": "2753.dot",
       "size": 62,
-      "verdict": "diverged",
+      "verdict": "accepted",
       "diffCount": 147,
       "firstDiff": "[graph]/_draw_/op[2].P[3]",
       "maxDelta": 217.46,
@@ -280,7 +273,7 @@
       "id": "2754",
       "path": "2754.dot",
       "size": 62,
-      "verdict": "diverged",
+      "verdict": "accepted",
       "diffCount": 147,
       "firstDiff": "[graph]/_draw_/op[2].P[3]",
       "maxDelta": 217.46,
@@ -449,13 +442,6 @@
       "path": "2769_2.dot",
       "size": 78,
       "verdict": "conformant"
-    },
-    {
-      "id": "2784",
-      "path": "2784.dot",
-      "size": 78,
-      "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '00s' in line 1 of ~/git/graphviz-16.1.3/tests/2784.dot splits into two tokens"
     },
     {
       "id": "graphs-clustlabel",
@@ -1896,8 +1882,8 @@
       "verdict": "accepted",
       "diffCount": 118,
       "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 140.9,
-      "maxDeltaPath": "node:1/_draw_/op[2].E[1]"
+      "maxDelta": 53.335,
+      "maxDeltaPath": "node:1/pos[1]"
     },
     {
       "id": "graphs-clust5",
@@ -2329,7 +2315,7 @@
       "id": "2825",
       "path": "2825.dot",
       "size": 312,
-      "verdict": "diverged",
+      "verdict": "accepted",
       "diffCount": 3,
       "firstDiff": "edge:D->P#0/pos[4]",
       "maxDelta": 0.589999999999975,
@@ -2827,11 +2813,7 @@
       "id": "241_0",
       "path": "241_0.dot",
       "size": 578,
-      "verdict": "accepted",
-      "diffCount": 7,
-      "firstDiff": "edge:1->2#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 21.269999999999982,
-      "maxDeltaPath": "edge:1->2#0/_hdraw_/op[3].P[5]"
+      "verdict": "conformant"
     },
     {
       "id": "share-labelclust-ndd",
@@ -4306,10 +4288,10 @@
       "path": "1855.dot",
       "size": 1335,
       "verdict": "accepted",
-      "diffCount": 663,
-      "firstDiff": "edge:12->1#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 138.11,
-      "maxDeltaPath": "node:24/_draw_/op[1].e[0]"
+      "diffCount": 710,
+      "firstDiff": "edge:13->1#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 146.98999999999995,
+      "maxDeltaPath": "node:7/_draw_/op[1].e[0]"
     },
     {
       "id": "tree-graphs-directed-switch",
@@ -4457,9 +4439,7 @@
       "id": "241_1",
       "path": "241_1.dot",
       "size": 1464,
-      "verdict": "accepted",
-      "diffCount": 8,
-      "firstDiff": "edge:7->9#0/_draw_/op[1].b[ptCount]"
+      "verdict": "conformant"
     },
     {
       "id": "graphs-lsunix3",
@@ -4804,10 +4784,10 @@
       "path": "../graphs/directed/oldarrows.gv",
       "size": 1998,
       "verdict": "accepted",
-      "diffCount": 1136,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.55000000000001,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 1153,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.27999999999997,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "windows-pm2way",
@@ -4844,20 +4824,20 @@
       "path": "graphs/arrows.gv",
       "size": 2029,
       "verdict": "accepted",
-      "diffCount": 1136,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.55000000000001,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 1153,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.27999999999997,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "graphs-arrowsize",
       "path": "graphs/arrowsize.gv",
       "size": 2039,
       "verdict": "accepted",
-      "diffCount": 1145,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 61.14999999999998,
-      "maxDeltaPath": "edge:Z->B#0/_hdraw_/op[3].P[0]"
+      "diffCount": 1191,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.22000000000003,
+      "maxDeltaPath": "edge:o->Z#0/_tdraw_/op[2].p[6]"
     },
     {
       "id": "linux.x86-ordering_dot1",
@@ -4888,10 +4868,10 @@
       "path": "graphs/newarrows.gv",
       "size": 2045,
       "verdict": "accepted",
-      "diffCount": 1136,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.55000000000001,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 1153,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.27999999999997,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "windows-ER",
@@ -4956,10 +4936,10 @@
       "path": "2242.dot",
       "size": 2125,
       "verdict": "accepted",
-      "diffCount": 105,
-      "firstDiff": "edge:NE4->NF4#0/_draw_/op[2].b[4]",
-      "maxDelta": 16.000000000000057,
-      "maxDeltaPath": "node:NL2/_ldraw_/op[3].P[4]"
+      "diffCount": 20,
+      "firstDiff": "edge:NF3->END_LF#0/pos[0]",
+      "maxDelta": 2.3899999999999864,
+      "maxDeltaPath": "edge:NF3->END_LF#0/pos[0]"
     },
     {
       "id": "share-fsm",
@@ -5708,20 +5688,20 @@
       "path": "share/newarrows.gv",
       "size": 6364,
       "verdict": "accepted",
-      "diffCount": 822,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.72000000000003,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 832,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.38,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "windows-newarrows",
       "path": "windows/newarrows.gv",
       "size": 6364,
       "verdict": "accepted",
-      "diffCount": 822,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.72000000000003,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 832,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.38,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "2193",
@@ -5798,30 +5778,30 @@
       "path": "linux.x86/arrows_dot.gv",
       "size": 7235,
       "verdict": "accepted",
-      "diffCount": 1136,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.55000000000001,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 1153,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.27999999999997,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "macosx-arrows_dot",
       "path": "macosx/arrows_dot.gv",
       "size": 7235,
       "verdict": "accepted",
-      "diffCount": 1136,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.55000000000001,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 1153,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.27999999999997,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "nshare-arrows_dot",
       "path": "nshare/arrows_dot.gv",
       "size": 7235,
       "verdict": "accepted",
-      "diffCount": 1136,
-      "firstDiff": "edge:Z->E#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 60.55000000000001,
-      "maxDeltaPath": "edge:Z->B#0/_hldraw_/op[2].T[0]"
+      "diffCount": 1153,
+      "firstDiff": "edge:Z->D#0/_draw_/op[1].b[ptCount]",
+      "maxDelta": 66.27999999999997,
+      "maxDeltaPath": "edge:o->Z#0/_tldraw_/op[2].T[0]"
     },
     {
       "id": "graphs-awilliams",
@@ -6252,10 +6232,10 @@
       "path": "42.dot",
       "size": 11978,
       "verdict": "accepted",
-      "diffCount": 164,
+      "diffCount": 170,
       "firstDiff": "edge:1->12#0/_draw_/op[2].b[13]",
-      "maxDelta": 2.3000000000000114,
-      "maxDeltaPath": "edge:2->0#0/_draw_/op[2].b[8]"
+      "maxDelta": 3.740000000000009,
+      "maxDeltaPath": "edge:23->22#0/_draw_/op[2].b[14]"
     },
     {
       "id": "windows-ngk10_4",

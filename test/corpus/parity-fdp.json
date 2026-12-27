@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T01:39:57.083Z",
+  "generatedAt": "2026-12-27T00:34:02.385Z",
   "generatedWith": "test/corpus/engine-walk.ts",
   "engine": "fdp",
   "tolerance": 0.5,
@@ -7,11 +7,11 @@
   "total": 955,
   "counts": {
     "pass": 936,
-    "diverged": 11,
+    "diverged": 13,
     "oracle-error": 6,
     "port-error": 0,
     "timeout": 0,
-    "oracle-nondeterministic": 2
+    "oracle-nondeterministic": 0
   },
   "results": [
     {
@@ -6375,16 +6375,6 @@
       "portMs": 1133
     },
     {
-      "id": "windows-proc3d",
-      "size": 10446,
-      "status": "oracle-nondeterministic",
-      "oracleMs": 41,
-      "portMs": 1407,
-      "nDiffs": 19,
-      "firstDiff": "cluster:cluster_4 bb cluster:cluster_4/bb[1]: 22930 vs 22931",
-      "nDraws": 2
-    },
-    {
       "id": "graphs-b94",
       "size": 10503,
       "status": "pass",
@@ -6770,16 +6760,6 @@
       "portMs": 6561
     },
     {
-      "id": "2620",
-      "size": 64908,
-      "status": "oracle-nondeterministic",
-      "oracleMs": 1055,
-      "portMs": 7652,
-      "nDiffs": 10664,
-      "firstDiff": "[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[0]: 0 vs -25.43",
-      "nDraws": 3
-    },
-    {
       "id": "linux.i386-b106",
       "size": 92005,
       "status": "pass",
@@ -6996,6 +6976,24 @@
       "status": "oracle-error",
       "oracleMs": 3600008,
       "err": "spawnSync /Users/scottseely/git/sseely/graphviz-carried-1613/build/cmd/dot/dot ETIMEDOUT"
+    },
+    {
+      "id": "windows-proc3d",
+      "size": 10446,
+      "status": "diverged",
+      "oracleMs": 41,
+      "portMs": 1034,
+      "nDiffs": 19,
+      "firstDiff": "cluster:cluster_4 bb cluster:cluster_4/bb[1]: 22930 vs 22931"
+    },
+    {
+      "id": "2620",
+      "size": 64908,
+      "status": "diverged",
+      "oracleMs": 1055,
+      "portMs": 2587,
+      "nDiffs": 10664,
+      "firstDiff": "[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[0]: 0 vs -25.43"
     }
   ]
 }

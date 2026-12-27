@@ -10,3 +10,5 @@
 {"id":"nshare-root_circo","verdict":"drift-exonerated","baseDiffs":37214,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
 {"id":"linux.x86-root_circo","verdict":"drift-exonerated","baseDiffs":37214,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
 {"id":"2621","verdict":"drift-exonerated","baseDiffs":80526,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}
+{"id":"windows-proc3d","verdict":"drift-exonerated","baseDiffs":19,"injectedDiffs":0,"bucket":{"shape":"cluster/bb/unknown","kind":"position","signature":"none"}}
+{"id":"2620","verdict":"drift-exonerated","baseDiffs":10664,"injectedDiffs":0,"bucket":{"shape":"graph/_draw_/unknown","kind":"position","signature":"none"}}

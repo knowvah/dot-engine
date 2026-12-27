@@ -21,7 +21,7 @@
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { readOracleDraws, recordOracleDraws, type OracleFailureKey } from './oracle-env.js';
+import { readOracleDraws, recordOracleDraws, type OracleDrawKey, type OracleFailureKey } from './oracle-env.js';
 
 /** Measured native variation for one key (oracle-nondeterministic.json). */
 export interface OraclePin {
@@ -150,7 +150,7 @@ export type DrawSource = 'pin' | 'record' | 'probe';
 
 /** The distinct count for `key` and where it came from (probeOracleDraws). */
 function probeWithSource(
-  key: OracleFailureKey,
+  key: OracleDrawKey,
   first: string,
   draw: OracleDraw,
   env: Readonly<Record<string, string | undefined>>,
@@ -174,7 +174,7 @@ function probeWithSource(
  * (recorded before returning). >= 2 means the oracle is nondeterministic.
  */
 export function probeOracleDraws(
-  key: OracleFailureKey,
+  key: OracleDrawKey,
   first: string,
   draw: OracleDraw,
   env: Readonly<Record<string, string | undefined>> = process.env,
@@ -204,7 +204,7 @@ export interface DrawOutcome {
 /** Probe a diverged row: `nondeterministic` when the oracle's own output
  * varies, with `nDraws` the distinct count seen and `source` where it came from. */
 export function classifyDivergence(
-  key: OracleFailureKey,
+  key: OracleDrawKey,
   first: string,
   draw: OracleDraw,
   env: Readonly<Record<string, string | undefined>> = process.env,

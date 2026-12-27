@@ -11,10 +11,10 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 957
+- **Surveyed:** 955
 - **Oracle:** dot 16.1.3
-- **pass:** 944 (99.6%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 2
-- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 9
+- **pass:** 946 (99.8%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 0
+- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 7
 
 ## Diverged (2)
 
@@ -23,14 +23,11 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | 16326502 | 533 | `edge:100476->100486#0/_draw_/op[1].b[1]` |
 | [`2475_1`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2475_1.dot) | 9735186 | 1 | `edge:1242_589985->1242_589980#0/_hdraw_/op[3].P[2]` |
 
-## Accepted (2) — documented, not chased
+## Accepted (0) — documented, not chased
 
-| id | #diffs | firstDiff | reason |
-|---|---:|---|---|
-| [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 599 | `edge:10->1#0/_draw_/op[1].b[3]` | layout drift inherited from the circo xdot engine track: 1855 is accepted there as an A1 libm cos/sin divergence (forcing-proved, post-16.1 follow-ups mission T12); json re-emits the same layout (599 diffs, max 0.711). Journal 2026-10-18. |
-| [`tree-graphs-undirected-ngk10_4`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/undirected/ngk10_4.gv) | 109 | `edge:1->30#0/_draw_/op[1].b[1]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
+_(none)_
 
-## Errors and timeouts (9)
+## Errors and timeouts (7)
 
 | id | message |
 |---|---|
@@ -38,11 +35,9 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 | [`1652`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1652.dot) | oracle exit null |
 | [`1658`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1658.dot) | oracle exit null |
 | [`2621`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2621.dot) | oracle exit null |
-| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | oracle exit null |
-| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | Warning: syntax ambiguity - badly delimited number '00s' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot splits into two tokens |
 | [`graphs-b100`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b100.gv) | oracle exit null |
 | [`graphs-b103`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b103.gv) | oracle exit null |
 | [`graphs-b104`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b104.gv) | oracle exit null |
 
-_Passing ids (944) are omitted for brevity — the full roster is in
+_Passing ids (946) are omitted for brevity — the full roster is in
 `json-parity-circo.json`._

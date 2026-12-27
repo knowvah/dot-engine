@@ -868,7 +868,6 @@
 {"id":"linux.i386-crazy","size":10433,"status":"pass","oracleMs":17,"oracleWallMs":18,"portMs":1008}
 {"id":"share-crazy","size":10433,"status":"pass","oracleMs":20,"portMs":1024}
 {"id":"windows-crazy","size":10433,"status":"pass","oracleMs":16,"oracleWallMs":17,"portMs":1133}
-{"id":"windows-proc3d","size":10446,"status":"oracle-nondeterministic","oracleMs":41,"portMs":1407,"nDiffs":19,"firstDiff":"cluster:cluster_4 bb cluster:cluster_4/bb[1]: 22930 vs 22931","nDraws":2}
 {"id":"graphs-b94","size":10503,"status":"pass","oracleMs":16,"portMs":1388}
 {"id":"nshare-overlap_neato1","size":10511,"status":"pass","oracleMs":18,"oracleWallMs":19,"portMs":1516}
 {"id":"linux.x86-overlap_neato1","size":10554,"status":"pass","oracleMs":18,"oracleWallMs":19,"portMs":1031}
@@ -922,7 +921,6 @@
 {"id":"2343","size":59368,"status":"pass","oracleMs":21000,"portMs":77427}
 {"id":"graphs-b143","size":62055,"status":"pass","oracleMs":1246,"portMs":7611}
 {"id":"graphs-b29","size":62931,"status":"pass","oracleMs":648,"portMs":6561}
-{"id":"2620","size":64908,"status":"oracle-nondeterministic","oracleMs":1055,"portMs":7652,"nDiffs":10664,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[0]: 0 vs -25.43","nDraws":3}
 {"id":"linux.i386-b106","size":92005,"status":"pass","oracleMs":39,"portMs":1895}
 {"id":"share-b106","size":92301,"status":"pass","oracleMs":36,"portMs":2136}
 {"id":"windows-b106","size":95634,"status":"pass","oracleMs":29,"portMs":1826}
@@ -953,3 +951,5 @@
 {"id":"2108","size":3136769,"status":"pass","oracleMs":49601,"portMs":194235}
 {"id":"2475_1","size":9735186,"status":"pass","oracleMs":440826,"portMs":2284105}
 {"id":"tree-share-examples-world","size":16326502,"status":"oracle-error","oracleMs":3600008,"err":"spawnSync /Users/scottseely/git/sseely/graphviz-carried-1613/build/cmd/dot/dot ETIMEDOUT"}
+{"id":"windows-proc3d","size":10446,"status":"diverged","oracleMs":41,"portMs":1034,"nDiffs":19,"firstDiff":"cluster:cluster_4 bb cluster:cluster_4/bb[1]: 22930 vs 22931"}
+{"id":"2620","size":64908,"status":"diverged","oracleMs":1055,"portMs":2587,"nDiffs":10664,"firstDiff":"[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[0]: 0 vs -25.43"}

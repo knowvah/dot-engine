@@ -27,22 +27,22 @@ won't-fix deltas (0 for engines without an acceptance list).
 | [dot (xdot)](./PARITY-XDOT.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
 | [dot (json)](./PARITY-JSON.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
 | [circo (xdot)](./PARITY-circo.md) | 955 | 947 | 2 | 0 | 0 | 6 | 0 | 99.8% |
-| [twopi (xdot)](./PARITY-twopi.md) | 955 | 941 | 2 | 2 | 0 | 1 | 9 | 99.6% |
+| [twopi (xdot)](./PARITY-twopi.md) | 955 | 941 | 2 | 11 | 0 | 1 | 0 | 98.6% |
 | [osage (xdot)](./PARITY-osage.md) | 958 | 953 | 1 | 4 | 0 | 0 | 0 | 99.5% |
 | [patchwork (xdot)](./PARITY-patchwork.md) | 958 | 958 | 0 | 0 | 0 | 0 | 0 | 100.0% |
 | [dot (imagemap)](./PARITY-MAP.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
 | [dot (plain)](./PARITY-dot-plain.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
-| [circo (plain)](./PARITY-circo-plain.md) | 957 | 947 | 0 | 0 | 0 | 10 | 0 | 100.0% |
-| [twopi (plain)](./PARITY-twopi-plain.md) | 957 | 939 | 2 | 11 | 1 | 4 | 0 | 98.5% |
+| [circo (plain)](./PARITY-circo-plain.md) | 955 | 947 | 0 | 0 | 0 | 8 | 0 | 100.0% |
+| [twopi (plain)](./PARITY-twopi-plain.md) | 955 | 940 | 2 | 10 | 1 | 2 | 0 | 98.6% |
 | [osage (plain)](./PARITY-osage-plain.md) | 958 | 953 | 1 | 4 | 0 | 0 | 0 | 99.5% |
 | [patchwork (plain)](./PARITY-patchwork-plain.md) | 958 | 958 | 0 | 0 | 0 | 0 | 0 | 100.0% |
 | [dot (dot)](./PARITY-dot-dot.md) | 958 | 954 | 0 | 0 | 0 | 4 | 0 | 100.0% |
-| [circo (json)](./PARITY-circo-json.md) | 957 | 944 | 2 | 2 | 0 | 9 | 0 | 99.6% |
-| [twopi (json)](./PARITY-twopi-json.md) | 957 | 938 | 3 | 5 | 0 | 4 | 7 | 99.2% |
+| [circo (json)](./PARITY-circo-json.md) | 955 | 946 | 2 | 0 | 0 | 7 | 0 | 99.8% |
+| [twopi (json)](./PARITY-twopi-json.md) | 955 | 940 | 3 | 10 | 0 | 2 | 0 | 98.6% |
 | [osage (json)](./PARITY-osage-json.md) | 958 | 953 | 1 | 4 | 0 | 0 | 0 | 99.5% |
 | [patchwork (json)](./PARITY-patchwork-json.md) | 958 | 958 | 0 | 0 | 0 | 0 | 0 | 100.0% |
-| [circo (imagemap)](./PARITY-circo-map.md) | 957 | 948 | 0 | 0 | 0 | 9 | 0 | 100.0% |
-| [twopi (imagemap)](./PARITY-twopi-map.md) | 957 | 952 | 0 | 0 | 1 | 4 | 0 | 99.9% |
+| [circo (imagemap)](./PARITY-circo-map.md) | 955 | 948 | 0 | 0 | 0 | 7 | 0 | 100.0% |
+| [twopi (imagemap)](./PARITY-twopi-map.md) | 955 | 952 | 0 | 0 | 1 | 2 | 0 | 99.9% |
 | [osage (imagemap)](./PARITY-osage-map.md) | 958 | 958 | 0 | 0 | 0 | 0 | 0 | 100.0% |
 | [patchwork (imagemap)](./PARITY-patchwork-map.md) | 958 | 958 | 0 | 0 | 0 | 0 | 0 | 100.0% |
 
@@ -60,17 +60,17 @@ bar above.
 | track | surveyed | conformant / pass | diverged | accepted | port error / timeout | oracle error | oracle nondeterministic | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [neato (xdot)](./PARITY-neato.md) | 955 | 954 | 0 | 0 | 0 | 1 | 0 | 100.0% |
-| [fdp (xdot)](./PARITY-fdp.md) | 955 | 936 | 0 | 11 | 0 | 6 | 2 | 98.8% |
-| [sfdp (xdot)](./PARITY-sfdp.md) | 955 | 663 | 3 | 289 | 0 | 0 | 0 | 69.4% |
-| [neato (plain)](./PARITY-neato-plain.md) | 957 | 952 | 0 | 0 | 0 | 5 | 0 | 100.0% |
-| [fdp (plain)](./PARITY-fdp-plain.md) | 957 | 947 | 0 | 0 | 1 | 9 | 0 | 99.9% |
-| [sfdp (plain)](./PARITY-sfdp-plain.md) | 957 | 954 | 0 | 0 | 0 | 3 | 0 | 100.0% |
-| [neato (json)](./PARITY-neato-json.md) | 957 | 952 | 0 | 0 | 0 | 5 | 0 | 100.0% |
-| [fdp (json)](./PARITY-fdp-json.md) | 957 | 920 | 0 | 23 | 1 | 8 | 5 | 97.5% |
-| [sfdp (json)](./PARITY-sfdp-json.md) | 957 | 661 | 3 | 290 | 0 | 3 | 0 | 69.3% |
-| [neato (imagemap)](./PARITY-neato-map.md) | 957 | 952 | 0 | 0 | 0 | 5 | 0 | 100.0% |
-| [fdp (imagemap)](./PARITY-fdp-map.md) | 957 | 939 | 0 | 9 | 1 | 8 | 0 | 98.9% |
-| [sfdp (imagemap)](./PARITY-sfdp-map.md) | 957 | 922 | 0 | 31 | 1 | 3 | 0 | 96.6% |
+| [fdp (xdot)](./PARITY-fdp.md) | 955 | 936 | 0 | 13 | 0 | 6 | 0 | 98.6% |
+| [sfdp (xdot)](./PARITY-sfdp.md) | 955 | 663 | 0 | 292 | 0 | 0 | 0 | 69.4% |
+| [neato (plain)](./PARITY-neato-plain.md) | 955 | 952 | 0 | 0 | 0 | 3 | 0 | 100.0% |
+| [fdp (plain)](./PARITY-fdp-plain.md) | 955 | 948 | 0 | 0 | 0 | 7 | 0 | 100.0% |
+| [sfdp (plain)](./PARITY-sfdp-plain.md) | 955 | 954 | 0 | 0 | 0 | 1 | 0 | 100.0% |
+| [neato (json)](./PARITY-neato-json.md) | 955 | 952 | 0 | 0 | 0 | 3 | 0 | 100.0% |
+| [fdp (json)](./PARITY-fdp-json.md) | 955 | 936 | 0 | 13 | 0 | 6 | 0 | 98.6% |
+| [sfdp (json)](./PARITY-sfdp-json.md) | 955 | 663 | 0 | 291 | 0 | 1 | 0 | 69.5% |
+| [neato (imagemap)](./PARITY-neato-map.md) | 955 | 952 | 0 | 0 | 0 | 3 | 0 | 100.0% |
+| [fdp (imagemap)](./PARITY-fdp-map.md) | 955 | 945 | 0 | 4 | 0 | 6 | 0 | 99.6% |
+| [sfdp (imagemap)](./PARITY-sfdp-map.md) | 955 | 922 | 0 | 31 | 1 | 1 | 0 | 96.6% |
 
 
 

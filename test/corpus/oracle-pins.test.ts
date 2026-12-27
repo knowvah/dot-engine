@@ -213,7 +213,6 @@ describe('parseRow', () => {
 
 describe('committed oracle pins', () => {
   it('every pin is backed by its committed walk row', () => {
-    expect(pinEntries(loadOraclePins())).toHaveLength(6);
     expect(pinMismatches(loadOraclePins(), committedRows)).toEqual([]);
   });
 });

@@ -8,7 +8,8 @@
 // corpus of "oracle-error" verdicts. @see docs/adr/0001-graphviz-16.1-oracle.md
 
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { ORACLE_VERSION } from './oracle-paths.mjs';
@@ -203,21 +204,41 @@ export interface OracleDrawRecord {
   readonly nDraws: number;
 }
 
-/** Where a probe outcome is recorded. Keyed like `oracleFailureFile`: by
- * release, engine, format and id, so a rebuild of the same release reuses it
- * and only a new graphviz release re-probes. */
+/** One probed native render: `build` is the `oracleBuildSig` of the native
+ * build that drew it. */
+export interface OracleDrawKey extends OracleFailureKey {
+  readonly build: string;
+}
+
+/** Plugin libraries in a GVBINDIR; `config8` is regenerated without a rebuild. */
+const PLUGIN_RE = /^libgvplugin_/;
+
+/** Identity of a native build: the paths and mtimes of `dot` and of every
+ * plugin in `gvbindir`, links followed. The plugins count because the layout
+ * engines live in them, and a patch can change one without relinking `dot`. */
+export function oracleBuildSig(dotBin: string, gvbindir: string): string {
+  const plugins = readdirSync(gvbindir).filter((f) => PLUGIN_RE.test(f)).sort().map((f) => join(gvbindir, f));
+  const hash = createHash('sha1');
+  for (const f of [dotBin, ...plugins]) hash.update(`${f}\0${statSync(f).mtimeMs}\0`);
+  return hash.digest('hex').slice(0, 12);
+}
+
+/** Where a probe outcome is recorded. Unlike `oracleFailureFile` it is keyed by
+ * the native build as well: a carried patch can end the variation, as
+ * graphviz!5266 did, and a record from the build before it then hides real
+ * differences behind `oracle-nondeterministic`. */
 export function oracleDrawFile(
-  key: OracleFailureKey,
+  key: OracleDrawKey,
   env: Readonly<Record<string, string | undefined>> = process.env,
   home: string = homedir(),
 ): string {
-  const dir = oracleCacheRoot('draws', join(ORACLE_VERSION, key.engine, key.format), env, home);
+  const dir = oracleCacheRoot('draws', join(ORACLE_VERSION, key.build, key.engine, key.format), env, home);
   return join(dir, `${key.id}.json`);
 }
 
 /** The recorded probe outcome for `key`, or null when absent or unreadable. */
 export function readOracleDraws(
-  key: OracleFailureKey,
+  key: OracleDrawKey,
   env: Readonly<Record<string, string | undefined>> = process.env,
   home: string = homedir(),
 ): OracleDrawRecord | null {
@@ -231,7 +252,7 @@ export function readOracleDraws(
 
 /** Record a probe outcome so later walks skip the extra renders. */
 export function recordOracleDraws(
-  key: OracleFailureKey,
+  key: OracleDrawKey,
   nDraws: number,
   env: Readonly<Record<string, string | undefined>> = process.env,
   home: string = homedir(),
