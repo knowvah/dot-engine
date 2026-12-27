@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T12:20:54.438Z",
+  "generatedAt": "2026-12-27T00:34:14.705Z",
   "oracleSha1": "3451a65b4c2e26d4f0b1dbbe100453b3e306a56f",
   "tolerance": 0.5,
   "results": [
@@ -117,6 +117,28 @@
       "id": "2621",
       "verdict": "drift-exonerated",
       "baseDiffs": 80526,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "graph/_draw_/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
+      "id": "windows-proc3d",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 19,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "cluster/bb/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
+      "id": "2620",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 10664,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",

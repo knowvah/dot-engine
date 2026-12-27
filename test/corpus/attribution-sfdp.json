@@ -1,12 +1,34 @@
 {
-  "generatedAt": "2026-12-09T14:37:39.807Z",
-  "oracleSha1": "c8fe558f62cec55390f60e7c92cff3370dc3bdc2",
+  "generatedAt": "2026-12-26T17:26:39.997Z",
+  "oracleSha1": "3451a65b4c2e26d4f0b1dbbe100453b3e306a56f",
   "tolerance": 0.5,
   "results": [
     {
       "id": "2391",
       "verdict": "drift-exonerated",
       "baseDiffs": 62,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "graph/_draw_/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
+      "id": "2753",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 159,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "graph/_draw_/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
+      "id": "2754",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 159,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -34,17 +56,6 @@
         "shape": "graph/_draw_/unknown",
         "kind": "position",
         "signature": "none"
-      }
-    },
-    {
-      "id": "graphs-clustlabel",
-      "verdict": "not-cleared",
-      "baseDiffs": 1,
-      "injectedDiffs": 1,
-      "bucket": {
-        "shape": "cluster/<object>/structural",
-        "kind": "count",
-        "signature": "cluster/<object>/structural"
       }
     },
     {
@@ -301,6 +312,17 @@
       }
     },
     {
+      "id": "2825",
+      "verdict": "drift-exonerated",
+      "baseDiffs": 3,
+      "injectedDiffs": 0,
+      "bucket": {
+        "shape": "edge/pos/unknown",
+        "kind": "position",
+        "signature": "none"
+      }
+    },
+    {
       "id": "2765",
       "verdict": "drift-exonerated",
       "baseDiffs": 182,
@@ -480,17 +502,6 @@
       "id": "graphs-clusters",
       "verdict": "drift-exonerated",
       "baseDiffs": 112,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "edge/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
-      "id": "241_0",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 7,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "edge/_draw_/unknown",
@@ -1073,7 +1084,7 @@
     {
       "id": "1855",
       "verdict": "drift-exonerated",
-      "baseDiffs": 663,
+      "baseDiffs": 710,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -1187,17 +1198,6 @@
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
-        "kind": "position",
-        "signature": "none"
-      }
-    },
-    {
-      "id": "241_1",
-      "verdict": "drift-exonerated",
-      "baseDiffs": 8,
-      "injectedDiffs": 0,
-      "bucket": {
-        "shape": "edge/_draw_/unknown",
         "kind": "position",
         "signature": "none"
       }
@@ -1326,7 +1326,7 @@
     {
       "id": "tree-graphs-undirected-ngk10_4",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1896,
+      "baseDiffs": 1894,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -1458,7 +1458,7 @@
     {
       "id": "tree-graphs-directed-oldarrows",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1148,
+      "baseDiffs": 1165,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -1502,7 +1502,7 @@
     {
       "id": "graphs-arrows",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1148,
+      "baseDiffs": 1165,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -1513,7 +1513,7 @@
     {
       "id": "graphs-arrowsize",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1157,
+      "baseDiffs": 1203,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -1524,7 +1524,7 @@
     {
       "id": "graphs-newarrows",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1148,
+      "baseDiffs": 1165,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -1546,10 +1546,10 @@
     {
       "id": "2242",
       "verdict": "drift-exonerated",
-      "baseDiffs": 105,
+      "baseDiffs": 20,
       "injectedDiffs": 0,
       "bucket": {
-        "shape": "edge/_draw_/unknown",
+        "shape": "edge/pos/unknown",
         "kind": "position",
         "signature": "none"
       }
@@ -2063,7 +2063,7 @@
     {
       "id": "share-newarrows",
       "verdict": "drift-exonerated",
-      "baseDiffs": 830,
+      "baseDiffs": 840,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -2074,7 +2074,7 @@
     {
       "id": "windows-newarrows",
       "verdict": "drift-exonerated",
-      "baseDiffs": 830,
+      "baseDiffs": 840,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -2129,7 +2129,7 @@
     {
       "id": "linux.x86-arrows_dot",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1148,
+      "baseDiffs": 1165,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -2140,7 +2140,7 @@
     {
       "id": "macosx-arrows_dot",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1148,
+      "baseDiffs": 1165,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -2151,7 +2151,7 @@
     {
       "id": "nshare-arrows_dot",
       "verdict": "drift-exonerated",
-      "baseDiffs": 1148,
+      "baseDiffs": 1165,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "graph/_draw_/unknown",
@@ -2503,7 +2503,7 @@
     {
       "id": "42",
       "verdict": "drift-exonerated",
-      "baseDiffs": 164,
+      "baseDiffs": 170,
       "injectedDiffs": 0,
       "bucket": {
         "shape": "edge/_draw_/unknown",

@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { compareXdot } from '../golden/compare-xdot.js';
 import { preventIdleSleep, startClock, sleepInflated } from './keep-awake.js';
 import {
-  oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
+  oracleBuildSig, oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
 } from './oracle-env.js';
 import { excludedFor } from './engine-exclusions.js';
 import { classifyDivergence, ORACLE_NONDETERMINISTIC } from './oracle-nondeterminism.js';
@@ -552,7 +552,7 @@ async function main(): Promise<void> {
         // A divergence against a nondeterministic oracle says nothing about
         // the port (AD-13): re-draw the oracle uncached before believing it.
         const probe = classifyDivergence(
-          { engine, format: 'xdot', id: it.id }, oracle, () => drawOracleXdot(it.path, engine),
+          { engine, format: 'xdot', id: it.id, build: oracleBuildSig(DOT_BIN, GVBINDIR) }, oracle, () => drawOracleXdot(it.path, engine),
         );
         if (probe.nondeterministic) {
           rec.status = ORACLE_NONDETERMINISTIC;

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-23T22:25:51.713Z",
+  "generatedAt": "2026-12-26T22:47:37.265Z",
   "generatedWith": "test/corpus/json-walk.ts --survey",
   "engine": "neato",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
-  "total": 957,
+  "total": 955,
   "counts": {
     "conformant": 952,
     "diverged": 0,
     "accepted": 0,
     "port-error": 0,
-    "oracle-error": 5,
+    "oracle-error": 3,
     "timeout": 0,
     "oracle-nondeterministic": 0
   },
@@ -244,13 +244,6 @@
       "verdict": "conformant"
     },
     {
-      "id": "2783",
-      "path": "2783.dot",
-      "size": 59,
-      "verdict": "oracle-error",
-      "errMsg": "oracle exit null"
-    },
-    {
       "id": "graphs-b123",
       "path": "graphs/b123.gv",
       "size": 59,
@@ -429,13 +422,6 @@
       "path": "2769_2.dot",
       "size": 78,
       "verdict": "conformant"
-    },
-    {
-      "id": "2784",
-      "path": "2784.dot",
-      "size": 78,
-      "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '00s' in line 1 of ~/git/graphviz-16.1.3/tests/2784.dot splits into two tokens"
     },
     {
       "id": "graphs-clustlabel",

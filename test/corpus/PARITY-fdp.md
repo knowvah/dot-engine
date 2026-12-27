@@ -12,19 +12,21 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 955 (generated 2026-12-26T01:39:57.083Z)
+- **Surveyed:** 955 (generated 2026-12-27T00:34:02.385Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 936 (98.8%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 0 · **accepted (A1-drift class):** 11
-- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 6 (excluded from pass %) · **oracle-nondeterministic:** 2 (native output varies run to run; excluded from pass %, not a regression)
+- **pass:** 936 (98.6%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 1 · **accepted (A1-drift class):** 12
+- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 6 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (0) — documented, not chased
+## Accepted deltas (1) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
 [Known divergences](../../docs/known-divergences.md). Excluded from the diverged
 table below.
 
-_(none in this corpus)_
+| id | #diffs | class | bound | ref |
+|---|---:|---|---|---|
+| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | 10664 | A1 | up to 5.4kpt, 30/30 nodes | plans/decision-journal.md 2026-07-24 T4b: chaos proven — node width +0.001in moves port-own layout max 3390pt |
 
 ## Accepted class: A1-drift — computed, not enumerated
 
@@ -34,7 +36,7 @@ exonerates it (`verdict: drift-exonerated`) is subtracted from the
 Diverged table below and counted in Summary; an id that starts passing
 outright leaves the class silently on the next report regen.
 
-- **A1-drift**: **11** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
+- **A1-drift**: **13** members — full per-id evidence in [`attribution-fdp.json`](./attribution-fdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
 
 ## Diverged (0)
 
@@ -52,17 +54,5 @@ _(none)_
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle-error | spawnSync dot ETIMEDOUT |
 
 **oracle errors:** 6 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
-## Oracle-nondeterministic (2)
-
-Native output varies run to run on these ids, so they are not scored. `source`
-says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
-`probe` is the walk drawing native again on a divergence
-(`test/corpus/oracle-nondeterminism.ts`).
-
-| id | distinct native outputs | source |
-|---|---:|---|
-| [`2620`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2620.dot) | 3 | probe |
-| [`windows-proc3d`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/proc3d.gv) | 2 | probe |
-
 _Passing ids (936) are omitted for brevity — the full roster is in
 `parity-fdp.json`._

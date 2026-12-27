@@ -14,7 +14,7 @@ test/corpus/parity-report.ts`.
 
 - **Surveyed:** 955 (generated 2026-12-26T02:27:11.681Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 663 (69.4%) · **diverged (tracked):** 3 · **accepted (documented, won't-fix):** 1 · **accepted (A1-drift class):** 288
+- **pass:** 663 (69.4%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 1 · **accepted (A1-drift class):** 291
 - **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 0 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
 ## Accepted deltas (1) — documented, not chased
@@ -36,15 +36,11 @@ exonerates it (`verdict: drift-exonerated`) is subtracted from the
 Diverged table below and counted in Summary; an id that starts passing
 outright leaves the class silently on the next report regen.
 
-- **A1-drift**: **291** members — full per-id evidence in [`attribution-sfdp.json`](./attribution-sfdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
+- **A1-drift**: **292** members — full per-id evidence in [`attribution-sfdp.json`](./attribution-sfdp.json). Rationale: [Known divergences](../../docs/known-divergences.md#a1-drift-iterative-engines).
 
-## Diverged (3)
+## Diverged (0)
 
-| id | size | #diffs | firstDiff |
-|---|---:|---:|---|
-| [`2753`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2753.dot) | 62 | 159 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 285.66 vs 283.16` |
-| [`2754`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2754.dot) | 62 | 159 | `[graph] _draw_ [graph]/_draw_/op[2].filled_polygon[3]: 285.66 vs 283.16` |
-| [`2825`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2825.dot) | 312 | 3 | `edge:D->P#0 pos edge:D->P#0/pos[4]: 508.09 vs 507.5` |
+_(none)_
 
 ## Errors and timeouts (0)
 

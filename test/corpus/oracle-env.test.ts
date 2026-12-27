@@ -2,7 +2,9 @@
 // Unit tests for oracle-env.ts. The oracle is a fake shell script, so no real
 // graphviz is needed. Node-only dev/test infra.
 
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, utimesSync, writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -10,6 +12,7 @@ import {
   NATIVE_INVOCATION,
   ORACLE_VERSION,
   isStickyOracleFailure,
+  oracleBuildSig,
   oracleCacheRoot,
   oracleDrawFile,
   oracleFailureFile,
@@ -51,7 +54,7 @@ describe('oracleCacheRoot', () => {
     expect(NATIVE_INVOCATION).toBe('cwd-corpus-root');
     const seg = `/dot-engine/oracle/${NATIVE_INVOCATION}/`;
     expect(oracleFailureFile({ engine: 'dot', format: 'svg', id: '1879' }, {}, '/h')).toContain(seg);
-    expect(oracleDrawFile({ engine: 'dot', format: 'svg', id: '1879' }, {}, '/h')).toContain(seg);
+    expect(oracleDrawFile({ engine: 'dot', format: 'svg', id: '1879', build: 'b' }, {}, '/h')).toContain(seg);
   });
 
   it('keeps a nested sig (engine/sig) under the kind', () => {
@@ -119,6 +122,55 @@ describe('oracleFailureFile', () => {
     expect(oracleFailureFile(KEY, { XDG_CACHE_HOME: '/x' }, '/h')).toBe(
       `/x/dot-engine/oracle/cwd-corpus-root/failures/${ORACLE_VERSION}/neato/xdot/2593.json`,
     );
+  });
+});
+
+describe('oracleDrawFile', () => {
+  it('keys by the native build too: a patch can end the variation', () => {
+    expect(oracleDrawFile({ ...KEY, build: 'abc' }, { XDG_CACHE_HOME: '/x' }, '/h')).toBe(
+      `/x/dot-engine/oracle/cwd-corpus-root/draws/${ORACLE_VERSION}/abc/neato/xdot/2593.json`,
+    );
+  });
+});
+
+describe('oracleBuildSig', () => {
+  const OLD = new Date('2026-01-01T00:00:00Z');
+  const NEW = new Date('2026-01-02T00:00:00Z');
+  /** A `dot` and a GVBINDIR whose plugin is a link into the build, as gen-headless-gvbindir.sh makes. */
+  function build(): { dot: string; dir: string; plugin: string } {
+    const root = join(scratch, `sig-${counter++}`);
+    const dir = join(root, 'gvbindir');
+    mkdirSync(dir, { recursive: true });
+    const dot = join(root, 'dot');
+    const plugin = join(root, 'libgvplugin_neato_layout.dylib');
+    for (const f of [dot, plugin]) {
+      writeFileSync(f, 'x');
+      utimesSync(f, OLD, OLD);
+    }
+    symlinkSync(plugin, join(dir, 'libgvplugin_neato_layout.dylib'));
+    writeFileSync(join(dir, 'config8'), 'c');
+    return { dot, dir, plugin };
+  }
+
+  it('is stable for one build, whatever happens to config8', () => {
+    const b = build();
+    const sig = oracleBuildSig(b.dot, b.dir);
+    expect(sig).toMatch(/^[0-9a-f]{12}$/);
+    writeFileSync(join(b.dir, 'config8'), 'regenerated');
+    expect(oracleBuildSig(b.dot, b.dir)).toBe(sig);
+  });
+  it('changes when only a plugin is rebuilt', () => {
+    const b = build();
+    const sig = oracleBuildSig(b.dot, b.dir);
+    utimesSync(b.plugin, NEW, NEW);
+    expect(oracleBuildSig(b.dot, b.dir)).not.toBe(sig);
+  });
+  it('differs between two builds', () => {
+    const [a, b] = [build(), build()];
+    expect(oracleBuildSig(a.dot, a.dir)).not.toBe(oracleBuildSig(b.dot, b.dir));
+  });
+  it('throws when there is no build to sign', () => {
+    expect(() => oracleBuildSig(join(scratch, 'no-dot'), scratch)).toThrow(/ENOENT/);
   });
 });
 

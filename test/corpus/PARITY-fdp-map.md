@@ -11,42 +11,34 @@ deterministic tolerance, ±0.5 for the iterative engines). Regenerate:
 
 ## Summary
 
-- **Surveyed:** 957
+- **Surveyed:** 955
 - **Oracle:** dot 16.1.3
-- **pass:** 939 (98.9%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 9
-- **port-error / timeout (scored as failures):** 1 · **oracle-error (excluded from pass %):** 8
+- **pass:** 945 (99.6%) · **diverged (tracked):** 0 · **accepted (documented, won't-fix):** 4
+- **port-error / timeout (scored as failures):** 0 · **oracle-error (excluded from pass %):** 6
 
 ## Diverged (0)
 
 _(none)_
 
-## Accepted (9) — documented, not chased
+## Accepted (4) — documented, not chased
 
 | id | #diffs | firstDiff | reason |
 |---|---:|---|---|
-| [`2621`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2621.dot) | 5044 | `area[0].coords[0]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
-| [`graphs-b100`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b100.gv) | 4952 | `area[0].coords[0]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
-| [`graphs-b104`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b104.gv) | 4952 | `area[0].coords[0]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
-| [`linux.i386-b102`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.i386/b102.gv) | 483 | `area[0].coords[0]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
+| [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | 2125 | `area[0].coords[0]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
+| [`2621`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2621.dot) | 5042 | `area[0].coords[0]` | A1 iterative-solver drift (class) — membership computed from `attribution-fdp.json`: injecting the oracle's pre-routing node positions makes the port reproduce the oracle with zero diffs, so the residual is the solver's fp-chaotic positions alone. See known-divergences.md#a1-drift-iterative-engines. |
 | [`linux.x86-root_circo`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.x86/root_circo.gv) | 16 | `area[0].coords[0]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
 | [`nshare-root_circo`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/nshare/root_circo.gv) | 16 | `area[0].coords[0]` | layout drift inherited from the fdp xdot engine track: id diverged there with the documented accepted mechanism; imagemap re-emits the same layout as rounded hotspot coords. Journal 2026-07-24. |
-| [`nshare-root_twopi`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/nshare/root_twopi.gv) | 16 | `area[0].coords[0]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
-| [`share-b102`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/b102.gv) | 498 | `area[2].coords[0]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
-| [`windows-b102`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/b102.gv) | 1147 | `area[0].coords[0]` | A18: native's GTS leaves out edges of the convex hull, or takes another diagonal, that the port's exact triangulation has; prism then moves the nodes. Accepted by the maintainer 2026-12-23 (#430, ADR-0010). |
 
-## Errors and timeouts (9)
+## Errors and timeouts (6)
 
 | id | message |
 |---|---|
 | [`1221`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1221.dot) | Error: node "1" is contained in two non-comparable clusters "cluster_2" and "cluster_1" |
 | [`1767`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1767.dot) | Error: node "a" is contained in two non-comparable clusters "cluster_1" and "cluster_0" |
-| [`1879`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1879.dot) | splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet |
 | [`2646`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2646.dot) | oracle exit null |
 | [`2721`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2721.dot) | Error: node "622" is contained in two non-comparable clusters "cluster_uni" and "cluster_std" |
-| [`2783`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2783.dot) | oracle exit null |
-| [`2784`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot) | Warning: syntax ambiguity - badly delimited number '00s' in line 1 of https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2784.dot splits into two tokens |
 | [`graphs-b53`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/b53.gv) | Error: node "node_50" is contained in two non-comparable clusters "cluster_node_43" and "cluster_node_57" |
 | [`tree-share-examples-world`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../share/examples/world.gv) | oracle exit null |
 
-_Passing ids (939) are omitted for brevity — the full roster is in
+_Passing ids (945) are omitted for brevity — the full roster is in
 `map-parity-fdp.json`._

@@ -72,7 +72,7 @@ import { excludedFor } from './engine-exclusions.js';
 import { classifyDivergence, ORACLE_NONDETERMINISTIC } from './oracle-nondeterminism.js';
 import { preventIdleSleep, startClock } from './keep-awake.js';
 import {
-  oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
+  oracleBuildSig, oracleCacheRoot, preflightOrExit, readOracleFailure, recordOracleFailure,
   type SpawnOpts,
 } from './oracle-env.js';
 
@@ -364,7 +364,7 @@ async function walkOne(
   // A divergence against a nondeterministic oracle says nothing about the port
   // (AD-13): re-draw the oracle uncached before believing it.
   const probe = classifyDivergence(
-    { engine, format: 'json', id: item.id }, oracle.json, () => drawOracleJson(absInput, engine),
+    { engine, format: 'json', id: item.id, build: oracleBuildSig(DOT_BIN, GVBINDIR) }, oracle.json, () => drawOracleJson(absInput, engine),
   );
   if (probe.nondeterministic) {
     return {

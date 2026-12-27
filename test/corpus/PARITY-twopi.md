@@ -12,12 +12,12 @@ test/corpus/parity-report.ts`.
 
 ## Summary
 
-- **Surveyed:** 955 (generated 2026-12-26T02:33:29.647Z)
+- **Surveyed:** 955 (generated 2026-12-27T00:34:04.179Z)
 - **Oracle:** dot 16.1.3
-- **pass:** 941 (99.6%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 2
-- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 1 (excluded from pass %) · **oracle-nondeterministic:** 9 (native output varies run to run; excluded from pass %, not a regression)
+- **pass:** 941 (98.6%) · **diverged (tracked):** 2 · **accepted (documented, won't-fix):** 11
+- **port-error:** 0 · **timeout:** 0 (scored as failures) · **oracle-error:** 1 (excluded from pass %) · **oracle-nondeterministic:** 0 (native output varies run to run; excluded from pass %, not a regression)
 
-## Accepted deltas (2) — documented, not chased
+## Accepted deltas (11) — documented, not chased
 
 Deliberate, root-caused differences we have chosen not to make conformant. Source of
 truth: `test/corpus/accepted-divergences-engines.json`; rationale in
@@ -27,6 +27,15 @@ table below.
 | id | #diffs | class | bound | ref |
 |---|---:|---|---|---|
 | [`1855`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/1855.dot) | 842 | A1 | 842 xdot draw-op diffs; whole radial layout is the exact x-axis mirror of the oracle's (y-&gt;-y, ring relabel k&lt;-&gt;34-k), max node displacement 6.04pt. Mechanism: 1-ULP V8-vs-libm cos/sin in circleLayout setAbsolutePos, amplified by the symmetry-unstable PRISM overlap-removal equilibrium on the cocircular star. Injection A/B: feeding C's exact circleLayout pos into the port's PRISM reproduces the oracle node-for-node (3e-14). | known-divergences.md#a1-twopi-arrows-family |
+| [`graphs-arrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/arrows.gv) | 20 | A1 | 20 draw-op diffs, all on edge Z-&gt;I; unfilled_bezier[ptCount]: 14 vs 8 | known-divergences.md#a1-twopi-arrows-family |
+| [`graphs-arrowsize`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/arrowsize.gv) | 36 | A1 | 36 draw-op diffs, all on edge Z-&gt;I; first diff unfilled_bezier[0]: 281.91 vs 289.55 (position drift, not a ptCount flip, but same pre-routing mechanism) | known-divergences.md#a1-twopi-arrows-family |
+| [`graphs-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/newarrows.gv) | 20 | A1 | 20 draw-op diffs, all on edge Z-&gt;I; unfilled_bezier[ptCount]: 14 vs 8 | known-divergences.md#a1-twopi-arrows-family |
+| [`linux.x86-arrows_dot`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.x86/arrows_dot.gv) | 20 | A1 | 20 draw-op diffs, all on edge Z-&gt;I; unfilled_bezier[ptCount]: 14 vs 8 | known-divergences.md#a1-twopi-arrows-family |
+| [`macosx-arrows_dot`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/macosx/arrows_dot.gv) | 20 | A1 | 20 draw-op diffs, all on edge Z-&gt;I; unfilled_bezier[ptCount]: 14 vs 8 | known-divergences.md#a1-twopi-arrows-family |
+| [`nshare-arrows_dot`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/nshare/arrows_dot.gv) | 20 | A1 | 20 draw-op diffs, all on edge Z-&gt;I; unfilled_bezier[ptCount]: 14 vs 8 | known-divergences.md#a1-twopi-arrows-family |
+| [`share-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/newarrows.gv) | 10 | A1 | 10 draw-op diffs, all on edge Z-&gt;I; unfilled_bezier[ptCount]: 14 vs 8 | known-divergences.md#a1-twopi-arrows-family |
+| [`tree-graphs-directed-oldarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/oldarrows.gv) | 20 | A1 | 20 draw-op diffs, all on edge Z-&gt;I, which the port routes (14-coord) and native draws straight (8-coord); before #336 the mirrored edge i-&gt;Z differed too; node positions and every other edge conformant. Injection A/B 2026-07-28: oracle pre-routing ND_pos injected into the port -&gt; 0 diffs, routing/emission exonerated (attribution-twopi.json). Refined flip site: with i-Z-I collinear on a ring diameter, pathplan directVis's intersect() treats the segment as blocked when a third node's axis vertex x falls strictly inside the ULP-wide (tail.x, head.x) interval (wind's 1e-4 tolerance makes 270pt-distant vertices 'collinear', and inBetween then tests ONLY the x projection) - so the straight/curved choice per side hinges on the last-ULP ordering of three nominally equal x coordinates out of PRISM's solve. Verified by replicating directVis offline on both sides' dumped obstacle sets: each reproduces its own side's decision exactly. | known-divergences.md#a1-twopi-arrows-family |
+| [`windows-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/newarrows.gv) | 10 | A1 | 10 draw-op diffs, all on edge Z-&gt;I; unfilled_bezier[ptCount]: 14 vs 8 | known-divergences.md#a1-twopi-arrows-family |
 | [`tree-graphs-directed-arrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/arrows.gv) | 6 | A9 | 6 draw-op diffs, ALL edge-label placement on 2 of ~50 labelled edges: lcrow-&gt;lcrowlcrow lp/_ldraw_ text by (+22.77 x, -12.00 y) and onormal-&gt;onormalonormal by (-12.00 y). Each delta is exactly ONE xlabel candidate step - 22.77 = half the 45.54pt label width, 12.00 = 1.2 x fontsize 10 line height (cf. 2470 16.8 at fontsize 14). Label WIDTH field identical (45.54) on both sides and zero node/spline/bbox diffs in 54KB of xdot, so layout is unchanged and only the candidate choice flips. Knife edge DEMONSTRATED 2026-07-30: nudging the point-node width by 0.0001in (0.0072pt) flips the port OWN placement onto the oracle candidate (695.22,360.51 vs oracle 695.21,360.51), so the placement algorithm agrees and only the boundary side differs. | known-divergences.md#a9-engine-track-twopi-circo |
 
 ## Diverged (2)
@@ -43,24 +52,5 @@ table below.
 | [`2095`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2095.dot) | oracle-error | Command failed: dot -K twopi -Txdot https://gitlab.com/graphviz/graphviz/-/blob/main/tests/2095.dot |
 
 **oracle errors:** 1 native-crash (documented, excluded) / 0 timeout-flake (excluded this run, note to retry)
-## Oracle-nondeterministic (9)
-
-Native output varies run to run on these ids, so they are not scored. `source`
-says where the status came from: `pin` is `test/corpus/oracle-nondeterministic.json`,
-`probe` is the walk drawing native again on a divergence
-(`test/corpus/oracle-nondeterminism.ts`).
-
-| id | distinct native outputs | source |
-|---|---:|---|
-| [`graphs-arrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/arrows.gv) | 3 | pin |
-| [`graphs-arrowsize`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/arrowsize.gv) | 3 | pin |
-| [`graphs-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/graphs/newarrows.gv) | 2 | pin |
-| [`linux.x86-arrows_dot`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/linux.x86/arrows_dot.gv) | 2 | probe |
-| [`macosx-arrows_dot`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/macosx/arrows_dot.gv) | 2 | probe |
-| [`nshare-arrows_dot`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/nshare/arrows_dot.gv) | 2 | probe |
-| [`share-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/share/newarrows.gv) | 3 | pin |
-| [`tree-graphs-directed-oldarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/../graphs/directed/oldarrows.gv) | 2 | probe |
-| [`windows-newarrows`](https://gitlab.com/graphviz/graphviz/-/blob/main/tests/windows/newarrows.gv) | 2 | pin |
-
 _Passing ids (941) are omitted for brevity — the full roster is in
 `parity-twopi.json`._

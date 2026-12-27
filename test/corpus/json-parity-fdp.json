@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-24T17:41:34.338Z",
+  "generatedAt": "2026-12-27T00:34:34.701Z",
   "generatedWith": "test/corpus/json-walk.ts --survey",
   "engine": "fdp",
   "oracleVersion": "dot 16.1.3",
   "corpusRoot": "~/git/graphviz-16.1.3/tests",
-  "total": 957,
+  "total": 955,
   "counts": {
-    "conformant": 920,
+    "conformant": 936,
     "diverged": 0,
-    "accepted": 23,
-    "port-error": 1,
-    "oracle-error": 8,
+    "accepted": 13,
+    "port-error": 0,
+    "oracle-error": 6,
     "timeout": 0,
-    "oracle-nondeterministic": 5
+    "oracle-nondeterministic": 0
   },
   "results": [
     {
@@ -244,13 +244,6 @@
       "verdict": "conformant"
     },
     {
-      "id": "2783",
-      "path": "2783.dot",
-      "size": 59,
-      "verdict": "oracle-error",
-      "errMsg": "oracle exit null"
-    },
-    {
       "id": "graphs-b123",
       "path": "graphs/b123.gv",
       "size": 59,
@@ -429,13 +422,6 @@
       "path": "2769_2.dot",
       "size": 78,
       "verdict": "conformant"
-    },
-    {
-      "id": "2784",
-      "path": "2784.dot",
-      "size": 78,
-      "verdict": "oracle-error",
-      "errMsg": "Warning: syntax ambiguity - badly delimited number '00s' in line 1 of ~/git/graphviz-16.1.3/tests/2784.dot splits into two tokens"
     },
     {
       "id": "graphs-clustlabel",
@@ -4170,12 +4156,7 @@
       "id": "tree-graphs-undirected-ngk10_4",
       "path": "../graphs/undirected/ngk10_4.gv",
       "size": 1754,
-      "verdict": "oracle-nondeterministic",
-      "nDraws": 2,
-      "diffCount": 50,
-      "firstDiff": "edge:13->24#0/_draw_/op[1].b[0]",
-      "maxDelta": 17.409999999999968,
-      "maxDeltaPath": "edge:24->13#0/_draw_/op[1].b[8]"
+      "verdict": "conformant"
     },
     {
       "id": "linux.i386-hashtable",
@@ -5274,12 +5255,11 @@
       "id": "windows-proc3d",
       "path": "windows/proc3d.gv",
       "size": 10446,
-      "verdict": "oracle-nondeterministic",
-      "nDraws": 3,
-      "diffCount": 20,
-      "firstDiff": "edge:22316->22324#0/pos[1]",
+      "verdict": "accepted",
+      "diffCount": 19,
+      "firstDiff": "cluster:cluster_4/bb[1]",
       "maxDelta": 1,
-      "maxDeltaPath": "edge:22316->22324#0/pos[1]"
+      "maxDeltaPath": "cluster:cluster_4/bb[1]"
     },
     {
       "id": "graphs-b94",
@@ -5338,7 +5318,7 @@
       "path": "share/ldbxtried.gv",
       "size": 11505,
       "verdict": "accepted",
-      "diffCount": 2063,
+      "diffCount": 2066,
       "firstDiff": "[graph]/_draw_/op[2].P[3]",
       "maxDelta": 177,
       "maxDeltaPath": "edge:n448->n462#0/pos[9]"
@@ -5479,11 +5459,7 @@
       "id": "graphs-mode",
       "path": "graphs/mode.gv",
       "size": 14907,
-      "verdict": "accepted",
-      "diffCount": 2,
-      "firstDiff": "edge:ecdsgfpr1_1_1t_19->375557#0/_draw_/op[1].b[6]",
-      "maxDelta": 0.5400000000000773,
-      "maxDeltaPath": "edge:ecdsgfpr1_1_1t_19->375557#0/_draw_/op[1].b[6]"
+      "verdict": "conformant"
     },
     {
       "id": "windows-b36",
@@ -5522,8 +5498,8 @@
       "verdict": "accepted",
       "diffCount": 3632,
       "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 28.59999999999991,
-      "maxDeltaPath": "edge:blok_61->blok_62#0/lp[1]"
+      "maxDelta": 24.020000000000437,
+      "maxDeltaPath": "node:blok_3/_draw_/op[1].p[1]"
     },
     {
       "id": "tree-contrib-dirgraph-linux",
@@ -5535,11 +5511,7 @@
       "id": "1718",
       "path": "1718.dot",
       "size": 22038,
-      "verdict": "accepted",
-      "diffCount": 4110,
-      "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 4.2000000000000455,
-      "maxDeltaPath": "edge:r11c5->r12c6#0/pos[8]"
+      "verdict": "conformant"
     },
     {
       "id": "windows-b124",
@@ -5557,12 +5529,7 @@
       "id": "share-b51",
       "path": "share/b51.gv",
       "size": 29420,
-      "verdict": "oracle-nondeterministic",
-      "nDraws": 3,
-      "diffCount": 3420,
-      "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 40,
-      "maxDeltaPath": "cluster:cluster_for_15/lp[1]"
+      "verdict": "conformant"
     },
     {
       "id": "windows-b51",
@@ -5586,11 +5553,7 @@
       "id": "graphs-badvoro",
       "path": "graphs/badvoro.gv",
       "size": 33949,
-      "verdict": "accepted",
-      "diffCount": 31,
-      "firstDiff": "edge:artnva80->artnva66#0/_draw_/op[1].b[5]",
-      "maxDelta": 1.1399999999998727,
-      "maxDeltaPath": "edge:hstntx81->atlnga83#0/_draw_/op[1].b[2]"
+      "verdict": "conformant"
     },
     {
       "id": "graphs-viewport",
@@ -5624,12 +5587,7 @@
       "id": "graphs-b143",
       "path": "graphs/b143.gv",
       "size": 62055,
-      "verdict": "oracle-nondeterministic",
-      "nDraws": 2,
-      "diffCount": 102,
-      "firstDiff": "edge:Node3038->Node3036#0/_ldraw_/op[2].T[1]",
-      "maxDelta": 96,
-      "maxDeltaPath": "edge:Node3041->Node3141#0/_ldraw_/op[2].T[1]"
+      "verdict": "conformant"
     },
     {
       "id": "graphs-b29",
@@ -5641,12 +5599,11 @@
       "id": "2620",
       "path": "2620.dot",
       "size": 64908,
-      "verdict": "oracle-nondeterministic",
-      "nDraws": 4,
-      "diffCount": 10593,
+      "verdict": "accepted",
+      "diffCount": 10664,
       "firstDiff": "edge:agreement_objecthasbeensigned_agreementfortreatment->crm#0/_draw_/op[1].b[ptCount]",
-      "maxDelta": 4935.049999999999,
-      "maxDeltaPath": "edge:visualcron->bankpain_getdocuments_scheduler#0/_draw_/op[1].b[4]"
+      "maxDelta": 4837.4,
+      "maxDeltaPath": "edge:visualcron->bankcamt_getcamt053documents_scheduler#0/pos[6]"
     },
     {
       "id": "linux.i386-b106",
@@ -5682,21 +5639,13 @@
       "id": "2095_1",
       "path": "2095_1.dot",
       "size": 105083,
-      "verdict": "accepted",
-      "diffCount": 4,
-      "firstDiff": "edge:417->426#0/_draw_/op[1].b[6]",
-      "maxDelta": 0.7200000000000273,
-      "maxDeltaPath": "edge:417->426#0/_draw_/op[1].b[7]"
+      "verdict": "conformant"
     },
     {
       "id": "graphs-root",
       "path": "graphs/root.gv",
       "size": 128221,
-      "verdict": "accepted",
-      "diffCount": 2,
-      "firstDiff": "edge:336->17E#0/_draw_/op[1].b[5]",
-      "maxDelta": 1,
-      "maxDeltaPath": "edge:336->17E#0/pos[7]"
+      "verdict": "conformant"
     },
     {
       "id": "linux.i386-b29",
@@ -5720,31 +5669,19 @@
       "id": "linux.i386-b102",
       "path": "linux.i386/b102.gv",
       "size": 161479,
-      "verdict": "accepted",
-      "diffCount": 8777,
-      "firstDiff": "[graph]/_draw_/op[2].P[4]",
-      "maxDelta": 8.599999999999909,
-      "maxDeltaPath": "edge:Node121->Node149#0/pos[2]"
+      "verdict": "conformant"
     },
     {
       "id": "share-b102",
       "path": "share/b102.gv",
       "size": 161479,
-      "verdict": "accepted",
-      "diffCount": 9878,
-      "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 9.13000000000011,
-      "maxDeltaPath": "edge:Node128->Node79#0/_hdraw_/op[3].P[0]"
+      "verdict": "conformant"
     },
     {
       "id": "windows-b102",
       "path": "windows/b102.gv",
       "size": 184125,
-      "verdict": "accepted",
-      "diffCount": 17904,
-      "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 190.20000000000005,
-      "maxDeltaPath": "node:Node356/pos[0]"
+      "verdict": "conformant"
     },
     {
       "id": "graphs-b81",
@@ -5762,8 +5699,11 @@
       "id": "1879",
       "path": "1879.dot",
       "size": 287816,
-      "verdict": "port-error",
-      "errMsg": "splines=compound: cluster-avoiding edge routing (compoundEdges) is not supported yet"
+      "verdict": "accepted",
+      "diffCount": 19402,
+      "firstDiff": "[graph]/_draw_/op[2].P[3]",
+      "maxDelta": 964.0999999999999,
+      "maxDeltaPath": "node:couple_452x453/pos[1]"
     },
     {
       "id": "linux.x86-root_twopi",
@@ -5775,11 +5715,7 @@
       "id": "nshare-root_twopi",
       "path": "nshare/root_twopi.gv",
       "size": 287916,
-      "verdict": "accepted",
-      "diffCount": 37152,
-      "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 932.7900000000001,
-      "maxDeltaPath": "node:90/pos[0]"
+      "verdict": "conformant"
     },
     {
       "id": "nshare-root_circo",
@@ -5818,30 +5754,22 @@
       "path": "2621.dot",
       "size": 721934,
       "verdict": "accepted",
-      "diffCount": 79650,
+      "diffCount": 79638,
       "firstDiff": "[graph]/_draw_/op[2].P[3]",
-      "maxDelta": 33637.5,
-      "maxDeltaPath": "node:deploy_indicators/test/uploads/multiple_citizenship_upload/pos[0]"
+      "maxDelta": 37742.909999999996,
+      "maxDeltaPath": "node:deploy_indicators/test/uploads/multiple_citizenship_upload/_draw_/op[2].P[2]"
     },
     {
       "id": "graphs-b100",
       "path": "graphs/b100.gv",
       "size": 782464,
-      "verdict": "accepted",
-      "diffCount": 146047,
-      "firstDiff": "[graph]/_draw_/op[2].P[4]",
-      "maxDelta": 138.73000000000047,
-      "maxDeltaPath": "node:Node23714/_draw_/op[1].p[0]"
+      "verdict": "conformant"
     },
     {
       "id": "graphs-b104",
       "path": "graphs/b104.gv",
       "size": 782464,
-      "verdict": "accepted",
-      "diffCount": 146047,
-      "firstDiff": "[graph]/_draw_/op[2].P[4]",
-      "maxDelta": 138.73000000000047,
-      "maxDeltaPath": "node:Node23714/_draw_/op[1].p[0]"
+      "verdict": "conformant"
     },
     {
       "id": "2371",
@@ -5860,21 +5788,13 @@
       "id": "2108",
       "path": "2108.dot",
       "size": 3136769,
-      "verdict": "accepted",
-      "diffCount": 60,
-      "firstDiff": "edge:ITEM_2788-at-SITE_90->Deliver-ITEM_2788-from-SITE_90-3085#0/pos[0]",
-      "maxDelta": 1,
-      "maxDeltaPath": "edge:ITEM_2788-at-SITE_90->Deliver-ITEM_2788-from-SITE_90-3085#0/pos[0]"
+      "verdict": "conformant"
     },
     {
       "id": "2475_1",
       "path": "2475_1.dot",
       "size": 9735186,
-      "verdict": "accepted",
-      "diffCount": 803,
-      "firstDiff": "cluster:%157309/bb[0]",
-      "maxDelta": 2,
-      "maxDeltaPath": "node:3235_1206830/pos[0]"
+      "verdict": "conformant"
     },
     {
       "id": "tree-share-examples-world",
