@@ -2,19 +2,24 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { EN, type DocsLocale } from '../../docs-site/.vitepress/i18n.js';
+import { EN, LOCALES, type DocsLocale } from '../../docs-site/.vitepress/i18n.js';
 import {
   EN_COMPONENTS,
   pickStrings,
 } from '../../docs-site/.vitepress/theme/strings.js';
 
-const PLAYGROUND = readFileSync(
-  fileURLToPath(
-    new URL('../../docs-site/.vitepress/theme/Playground.vue', import.meta.url),
-  ),
-  'utf8',
-);
-const TEMPLATE = PLAYGROUND.slice(PLAYGROUND.indexOf('<template>'));
+const themeFile = (name: string) =>
+  readFileSync(
+    fileURLToPath(
+      new URL(`../../docs-site/.vitepress/theme/${name}`, import.meta.url),
+    ),
+    'utf8',
+  );
+const templateOf = (vue: string) => vue.slice(vue.indexOf('<template>'));
+
+const PLAYGROUND = themeFile('Playground.vue');
+const TEMPLATE = templateOf(PLAYGROUND);
+const SAMPLE = themeFile('DotSample.vue');
 
 const DE_FIXTURE: DocsLocale = {
   label: 'Deutsch',
@@ -57,5 +62,35 @@ describe('Playground strings', () => {
       EN_COMPONENTS.renderedSvg,
     ];
     expect(literals.filter((s) => TEMPLATE.includes(s))).toEqual([]);
+  });
+});
+
+describe('DotSample strings', () => {
+  it('binds every label to the resolved strings', () => {
+    const template = templateOf(SAMPLE);
+    expect(SAMPLE).toContain('pickStrings(lang.value, theme.value.componentsByLang)');
+    expect(template).toContain(':aria-label="t.dotSource"');
+    expect(template).toContain(':aria-label="t.renderedSvg"');
+    expect(template).toContain('{{ t.reset }}');
+    expect(template).toContain('{{ t.renderFailed }}');
+  });
+
+  it('does not load the explorer', () => {
+    const imports = [SAMPLE, themeFile('use-dot-editor.ts')]
+      .flatMap((code) => [...code.matchAll(/(?:from|import\()\s*'([^']+)'/g)])
+      .map((m) => m[1]);
+    expect(imports).toContain('@knowvah/dot-engine');
+    expect(imports.filter((i) => /explore/i.test(i!))).toEqual([]);
+  });
+});
+
+describe('component strings of every language', () => {
+  it('covers the 23 translations', () => {
+    expect(Object.keys(LOCALES)).toHaveLength(23);
+  });
+
+  it.each(Object.entries(LOCALES))('%s has every string', (_prefix, locale) => {
+    expect(Object.keys(locale.components).sort()).toEqual(Object.keys(EN_COMPONENTS).sort());
+    expect(Object.values(locale.components).filter((text) => text.trim() === '')).toEqual([]);
   });
 });

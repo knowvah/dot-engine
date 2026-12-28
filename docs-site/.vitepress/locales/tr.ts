@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Büyütmek için tıklayın',
     rendering: 'işleniyor…',
     close: 'Kapat',
+    reset: 'Sıfırla',
     staleNotice: 'Bu sayfanın İngilizce sürümü çeviriden sonra değişti.',
     staleLink: 'Güncel İngilizce sayfayı okuyun',
   },

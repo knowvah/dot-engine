@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: '按一下放大',
     rendering: '轉譯中…',
     close: '關閉',
+    reset: '重設',
     staleNotice: '本頁的英文版本在翻譯後已有變更。',
     staleLink: '閱讀目前的英文頁面',
   },

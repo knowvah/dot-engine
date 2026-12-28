@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0
-import { h } from 'vue';
+import { defineAsyncComponent, h } from 'vue';
 import DefaultTheme from 'vitepress/theme';
 import type { Theme } from 'vitepress';
 // Brand: the Warm Studio palette as VitePress variables, the brand mono
@@ -21,6 +21,8 @@ export default {
   Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(StaleBanner) }),
   enhanceApp({ app }) {
     app.component('Playground', Playground);
+    // ```dot sample fences. In a chunk of its own, loaded by pages that have one.
+    app.component('DotSample', defineAsyncComponent(() => import('./DotSample.vue')));
     app.component('GoldenGallery', GoldenGallery);
     // client-mode ```graphviz fences render via this component (live src engine
     // through the config.ts vite alias).

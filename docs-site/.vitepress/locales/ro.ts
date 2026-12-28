@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Faceți clic pentru mărire',
     rendering: 'se randează…',
     close: 'Închideți',
+    reset: 'Resetați',
     staleNotice: 'Versiunea în engleză a acestei pagini s-a modificat de la traducere.',
     staleLink: 'Citiți pagina actuală în engleză',
   },

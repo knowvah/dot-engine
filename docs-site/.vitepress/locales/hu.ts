@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Kattintson a nagyításhoz',
     rendering: 'renderelés…',
     close: 'Bezárás',
+    reset: 'Visszaállítás',
     staleNotice: 'Az oldal angol változata a fordítás óta megváltozott.',
     staleLink: 'Az aktuális angol oldal megnyitása',
   },

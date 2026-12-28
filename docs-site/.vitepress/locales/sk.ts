@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Kliknite na zväčšenie',
     rendering: 'vykresľuje sa…',
     close: 'Zavrieť',
+    reset: 'Obnoviť',
     staleNotice: 'Anglická verzia tejto stránky sa od prekladu zmenila.',
     staleLink: 'Prečítajte si aktuálnu anglickú stránku',
   },

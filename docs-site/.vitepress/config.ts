@@ -4,6 +4,7 @@ import { dotMarkdown } from '@knowvah/vitepress-plugin-dot/markdown-it';
 import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { dotLang } from './dot.tmLanguage.js';
+import { sampleMarkdown, type MarkdownLike } from './sample-fence.js';
 import type { ComponentStrings } from './theme/strings.js';
 import {
   assertLocaleComplete,
@@ -83,13 +84,16 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     //   real source. (Build mode would resolve @knowvah/dot-engine from
     //   node_modules — a published snapshot, not this repo's src.)
     // - wrapperClass 'dot-figure': reuse the existing custom.css styling.
-    config: (md) =>
+    config: (md) => {
       dotMarkdown(md, {
         renderLanguage: 'graphviz',
         mode: 'client',
         useCurrentColor: true,
         wrapperClass: 'dot-figure',
-      }),
+      });
+      // ```dot sample fences become live samples (theme/DotSample.vue).
+      sampleMarkdown(md as MarkdownLike);
+    },
   },
   head: [
     // The mark comes from @knowvah/theme, copied into docs-site/public/ by

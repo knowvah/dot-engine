@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Zum Vergrößern klicken',
     rendering: 'wird gerendert…',
     close: 'Schließen',
+    reset: 'Zurücksetzen',
     staleNotice: 'Die englische Fassung dieser Seite wurde seit der Übersetzung geändert.',
     staleLink: 'Aktuelle englische Seite lesen',
   },

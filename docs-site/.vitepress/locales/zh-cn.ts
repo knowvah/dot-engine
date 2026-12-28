@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: '点击放大',
     rendering: '渲染中…',
     close: '关闭',
+    reset: '重置',
     staleNotice: '本页的英文版本在翻译后已有更改。',
     staleLink: '阅读当前英文页面',
   },

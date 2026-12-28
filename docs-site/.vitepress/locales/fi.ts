@@ -54,6 +54,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Suurenna napsauttamalla',
     rendering: 'renderöidään…',
     close: 'Sulje',
+    reset: 'Palauta',
     staleNotice: 'Tämän sivun englanninkielinen versio on muuttunut käännöksen jälkeen.',
     staleLink: 'Lue nykyinen englanninkielinen sivu',
   },

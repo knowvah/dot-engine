@@ -1,26 +1,12 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup lang="ts">
-import { computed, ref, onMounted, watch } from 'vue';
+import { computed, ref, onMounted } from 'vue';
 import { useData } from 'vitepress';
-// Aliased in .vitepress/config.ts to the real engine source (src/index.ts),
-// so the playground always runs the library exactly as shipped.
-import { renderSvg } from '@knowvah/dot-engine';
-// Client-side DOT syntax highlighting, reusing the SAME grammar the docs code
-// blocks use (single source of truth). Shiki runs in the browser here over a
-// transparent-textarea overlay with its pure-JS regex engine (no WASM); the
-// plain textarea still works if it fails to load (progressive enhancement).
-import { createHighlighterCore, type HighlighterCore } from 'shiki/core';
-import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
-import githubLight from '@shikijs/themes/github-light';
-import githubDark from '@shikijs/themes/github-dark';
-import { dotLang } from '../dot.tmLanguage';
+import { ENGINES } from '../sample-fence';
 import { pickStrings } from './strings';
 import { svgToPng } from './svg-to-png';
+import { useDotEditor } from './use-dot-editor';
 import ExploreOverlay from './ExploreOverlay.vue';
-
-const ENGINES = [
-  'dot', 'neato', 'fdp', 'sfdp', 'circo', 'twopi', 'osage', 'patchwork',
-];
 
 const DEFAULT_DOT = `digraph G {
   rankdir=LR;
@@ -42,70 +28,11 @@ const t = computed(() => pickStrings(lang.value, theme.value.componentsByLang));
 
 const source = ref(props.initial ?? DEFAULT_DOT);
 const engine = ref(props.engine ?? 'dot');
-const svg = ref('');
-const error = ref('');
 const exploring = ref(false);
 
-// --- syntax-highlight overlay ---
-const highlighted = ref('');
-const overlaid = ref(false); // true once the highlighter has painted a layer
-const highlightEl = ref<HTMLElement | null>(null);
-let highlighter: HighlighterCore | undefined;
-
-function paintHighlight(): void {
-  if (!highlighter) return;
-  // Trailing newline keeps the highlight layer's height in step with the
-  // textarea while the last line is being typed.
-  highlighted.value = highlighter.codeToHtml(`${source.value}\n`, {
-    lang: 'dot',
-    themes: { light: 'github-light', dark: 'github-dark' },
-    defaultColor: false,
-  });
-  overlaid.value = true;
-}
-
-function syncScroll(e: Event): void {
-  const ta = e.target as HTMLTextAreaElement;
-  if (highlightEl.value) {
-    highlightEl.value.scrollTop = ta.scrollTop;
-    highlightEl.value.scrollLeft = ta.scrollLeft;
-  }
-}
-
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-function renderNow(): void {
-  // Render is client-only; layout uses the browser's native canvas measurer.
-  if (typeof window === 'undefined') return;
-  try {
-    svg.value = renderSvg(source.value, engine.value);
-    error.value = '';
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e);
-  }
-}
-
-function scheduleRender(): void {
-  if (timer) clearTimeout(timer);
-  timer = setTimeout(renderNow, 250);
-}
-
-onMounted(async () => {
-  renderNow();
-  try {
-    highlighter = await createHighlighterCore({
-      themes: [githubLight, githubDark],
-      langs: [dotLang],
-      // Pure-JS regex engine: the DOT grammar is simple enough that the
-      // JavaScript engine covers it fully, and it keeps the site's
-      // no-WASM promise (the Oniguruma engine ships a .wasm binary).
-      engine: createJavaScriptRegexEngine(),
-    });
-    paintHighlight();
-  } catch {
-    // Highlighter unavailable — the plain (visible) textarea keeps working.
-  }
-});
+const { svg, error, highlighted, overlaid, highlightEl, syncScroll, start } =
+  useDotEditor(source, engine);
+onMounted(start);
 
 // --- export ---
 // Raster scale for PNG export: 2× the SVG's CSS-pixel size so the image stays
@@ -137,9 +64,6 @@ async function exportPng(): Promise<void> {
     error.value = `PNG export failed: ${e instanceof Error ? e.message : String(e)}`;
   }
 }
-
-watch(source, () => { paintHighlight(); scheduleRender(); });
-watch(engine, scheduleRender);
 </script>
 
 <template>
