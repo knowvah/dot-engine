@@ -18,8 +18,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=Mcircle];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:Mdiamond",
@@ -40,8 +45,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=Mdiamond];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:Mrecord",
@@ -62,8 +72,29 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=Mrecord];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-gap-headtail-record",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-record-xlabel",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-rounded-clusters-mrecord",
+        "state": "current"
+      }
+    ],
+    "topic": "records"
   },
   {
     "id": "shape:Msquare",
@@ -84,8 +115,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=Msquare];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:assembly",
@@ -106,8 +142,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=assembly];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:box",
@@ -128,8 +173,33 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=box];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/basic-drawing.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:parallel-multirank-min",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-unicode-name",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-label-xml-entity",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:box3d",
@@ -150,8 +220,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=box3d];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "symbol-shapes"
   },
   {
     "id": "shape:cds",
@@ -172,8 +251,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=cds];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:circle",
@@ -194,8 +282,25 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=circle];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:neato-circle",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-samplepoints",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:component",
@@ -216,8 +321,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=component];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "symbol-shapes"
   },
   {
     "id": "shape:custom",
@@ -238,8 +352,13 @@
       "render": "dot svg: digraph{a[shapefile=\"i.png\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "images"
   },
   {
     "id": "shape:cylinder",
@@ -260,8 +379,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=cylinder];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "symbol-shapes"
   },
   {
     "id": "shape:diamond",
@@ -282,8 +406,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=diamond];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:neato-diamond",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:doublecircle",
@@ -304,8 +437,21 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=doublecircle];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:parallel-cluster-ldbxtried",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:doubleoctagon",
@@ -326,8 +472,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=doubleoctagon];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:egg",
@@ -348,8 +499,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=egg];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:ellipse",
@@ -370,8 +526,29 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=ellipse];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/types.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-node-setlinewidth",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-node-class-attr",
+        "state": "current"
+      },
+      {
+        "ref": "golden:c90-cdt-concentrate-corridor",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:epsf",
@@ -392,8 +569,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "images"
   },
   {
     "id": "shape:fivepoverhang",
@@ -414,8 +596,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=fivepoverhang];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:folder",
@@ -436,8 +627,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=folder];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "symbol-shapes"
   },
   {
     "id": "shape:hexagon",
@@ -458,8 +658,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=hexagon];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:house",
@@ -480,8 +685,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=house];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:insulator",
@@ -502,8 +712,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=insulator];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:invhouse",
@@ -524,8 +743,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=invhouse];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:invtrapezium",
@@ -546,8 +770,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=invtrapezium];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:invtriangle",
@@ -568,8 +797,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=invtriangle];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:larrow",
@@ -590,8 +824,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=larrow];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:lpromoter",
@@ -612,8 +855,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=lpromoter];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:none",
@@ -634,8 +886,21 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=none];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/html-labels.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:note",
@@ -656,8 +921,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=note];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "symbol-shapes"
   },
   {
     "id": "shape:noverhang",
@@ -678,8 +952,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=noverhang];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:octagon",
@@ -700,8 +983,13 @@
       "render": "dot svg: digraph{a[shape=octagon]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:oval",
@@ -722,8 +1010,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=oval];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:parallelogram",
@@ -744,8 +1037,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=parallelogram];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:pentagon",
@@ -766,8 +1064,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=pentagon];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:plain",
@@ -788,8 +1091,37 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=plain];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/command-line.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/images.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/migrate-from-c-cli.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/migrate-from-js-libs.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/overview.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/types.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:plaintext",
@@ -810,8 +1142,29 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=plaintext];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-linear",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:point",
@@ -832,8 +1185,29 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=point];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-point-shape",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:polygon",
@@ -854,8 +1228,25 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=polygon];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/types.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:neato-polygon",
+        "state": "current"
+      }
+    ],
+    "topic": "polygons"
   },
   {
     "id": "shape:primersite",
@@ -876,8 +1267,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=primersite];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:promoter",
@@ -898,8 +1298,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=promoter];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:proteasesite",
@@ -920,8 +1329,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=proteasesite];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:proteinstab",
@@ -942,8 +1360,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=proteinstab];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:rarrow",
@@ -964,8 +1391,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=rarrow];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:record",
@@ -986,8 +1422,37 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=record];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/html-labels.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/node-shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/ports.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-port-record-aligned",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-pack-record",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-record-splines",
+        "state": "current"
+      }
+    ],
+    "topic": "records"
   },
   {
     "id": "shape:rect",
@@ -1008,8 +1473,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=rect];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:rectangle",
@@ -1030,8 +1500,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=rectangle];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:restrictionsite",
@@ -1052,8 +1527,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=restrictionsite];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:ribosite",
@@ -1074,8 +1558,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=ribosite];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:rnastab",
@@ -1096,8 +1589,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=rnastab];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:rpromoter",
@@ -1118,8 +1620,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=rpromoter];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:septagon",
@@ -1140,8 +1651,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=septagon];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:signature",
@@ -1162,8 +1678,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=signature];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:square",
@@ -1184,8 +1709,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=square];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:star",
@@ -1206,8 +1736,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=star];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:tab",
@@ -1228,8 +1763,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=tab];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "symbol-shapes"
   },
   {
     "id": "shape:terminator",
@@ -1250,8 +1794,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=terminator];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:threepoverhang",
@@ -1272,8 +1825,17 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=threepoverhang];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   },
   {
     "id": "shape:trapezium",
@@ -1294,8 +1856,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=trapezium];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:triangle",
@@ -1316,8 +1883,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=triangle];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:tripleoctagon",
@@ -1338,8 +1910,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=tripleoctagon];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:underline",
@@ -1360,8 +1937,13 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=underline];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "shape:utr",
@@ -1382,7 +1964,16 @@
       "render": "dot svg: digraph{a[label=\"L\" shape=utr];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-shape-zoo",
+        "state": "current"
+      }
+    ],
+    "topic": "biology-shapes"
   }
 ]

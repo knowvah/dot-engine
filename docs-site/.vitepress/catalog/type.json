@@ -18,8 +18,13 @@
       "render": "neato svg: digraph G { overlap=scale; sep=\"+30\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/addDouble.md",
+        "state": "current"
+      }
+    ],
+    "topic": "overlap"
   },
   {
     "id": "type:addPoint",
@@ -40,8 +45,13 @@
       "render": "dot svg: digraph G { pad=\"1\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/addPoint.md",
+        "state": "current"
+      }
+    ],
+    "topic": "node-size"
   },
   {
     "id": "type:arrowType",
@@ -62,8 +72,13 @@
       "render": "dot svg: digraph G { subgraph cluster_x { a; b } subgraph s { c; d } a; a -> b; a -> c [arrowsize=\"2\"]; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "type:bool",
@@ -84,8 +99,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/bool.md",
+        "state": "current"
+      }
+    ],
+    "topic": "attributes"
   },
   {
     "id": "type:clusterMode",
@@ -106,8 +126,13 @@
       "render": "dot svg: digraph{clusterrank=\"none\";subgraph cluster_a{a;b}subgraph cluster_b{c;d}a->c->b->d}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/clusterMode.md",
+        "state": "current"
+      }
+    ],
+    "topic": "clusters"
   },
   {
     "id": "type:color",
@@ -128,8 +153,13 @@
       "render": "dot svg: digraph G { subgraph cluster_x { color=\"red\"; a; b } subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/color.md",
+        "state": "current"
+      }
+    ],
+    "topic": "colors"
   },
   {
     "id": "type:colorList",
@@ -150,8 +180,13 @@
       "render": "dot svg: digraph G { style=filled; node [style=filled]; edge [arrowhead=normal]; subgraph cluster_x { graph [style=filled]; fillcolor=\"yellow\"; a; b } subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/colorList.md",
+        "state": "current"
+      }
+    ],
+    "topic": "fills"
   },
   {
     "id": "type:dirType",
@@ -172,8 +207,13 @@
       "render": "dot svg: digraph G { subgraph cluster_x { a; b } subgraph s { c; d } a; a -> b; a -> c [dir=\"back\"]; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/dirType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "type:doubleList",
@@ -194,8 +234,13 @@
       "render": "dot svg: digraph G { ranksep=\"2\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/doubleList.md",
+        "state": "current"
+      }
+    ],
+    "topic": "spacing"
   },
   {
     "id": "type:escString",
@@ -216,8 +261,13 @@
       "render": "dot svg: digraph G { URL=\"http://u/\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "type:layerList",
@@ -238,8 +288,13 @@
       "render": "dot svg: digraph G { layers=\"a:b\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/layerList.md",
+        "state": "current"
+      }
+    ],
+    "topic": "layers"
   },
   {
     "id": "type:layerRange",
@@ -260,8 +315,13 @@
       "render": "dot svg: digraph G { layers=\"one:two\" layerselect=\"two\"; subgraph cluster_x { graph [layers=\"one:two\" layerselect=\"two\"]; layer=\"one\"; a; b } subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/layerRange.md",
+        "state": "current"
+      }
+    ],
+    "topic": "layers"
   },
   {
     "id": "type:lblString",
@@ -282,8 +342,13 @@
       "render": "dot svg: digraph G { label=\"LAB\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/lblString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "type:outputMode",
@@ -304,8 +369,13 @@
       "render": "dot svg: digraph G { outputorder=\"edgesfirst\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/outputMode.md",
+        "state": "current"
+      }
+    ],
+    "topic": "layers"
   },
   {
     "id": "type:packMode",
@@ -326,8 +396,13 @@
       "render": "osage svg: digraph G { pack=true; packmode=\"graph\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/packMode.md",
+        "state": "current"
+      }
+    ],
+    "topic": "packing"
   },
   {
     "id": "type:pagedir",
@@ -348,8 +423,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/pagedir.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "type:point",
@@ -370,8 +450,13 @@
       "render": "nop svg: graph{a[pos=\"10,10\"];b[pos=\"99,99\"];a--b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/point.md",
+        "state": "current"
+      }
+    ],
+    "topic": "positions"
   },
   {
     "id": "type:pointList",
@@ -392,8 +477,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/pointList.md",
+        "state": "current"
+      }
+    ],
+    "topic": "results"
   },
   {
     "id": "type:portPos",
@@ -414,8 +504,13 @@
       "render": "dot svg: digraph G { subgraph cluster_x { a; b } subgraph s { c; d } a; a -> b; a -> c [headport=\"n\"]; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/portPos.md",
+        "state": "current"
+      }
+    ],
+    "topic": "ports"
   },
   {
     "id": "type:quadType",
@@ -436,8 +531,13 @@
       "render": "sfdp svg: digraph G { quadtree=\"fast\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/quadType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "sfdp"
   },
   {
     "id": "type:rankType",
@@ -458,8 +558,13 @@
       "render": "dot svg: digraph{a->b->c;a->d;{rank=\"min\";d;c}}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/rankType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "ranks"
   },
   {
     "id": "type:rankdir",
@@ -480,8 +585,13 @@
       "render": "dot svg: digraph G { rankdir=\"LR\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/rankdir.md",
+        "state": "current"
+      }
+    ],
+    "topic": "direction"
   },
   {
     "id": "type:rect",
@@ -502,8 +612,13 @@
       "render": "fdp svg: graph{subgraph cluster_a{coords=\"0,0,300,300\";a;b}a--c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/rect.md",
+        "state": "current"
+      }
+    ],
+    "topic": "results"
   },
   {
     "id": "type:shape",
@@ -524,8 +639,13 @@
       "render": "dot svg: digraph G { subgraph cluster_x { a; b } subgraph s { c; d } a [shape=\"box\"]; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/shape.md",
+        "state": "current"
+      }
+    ],
+    "topic": "shapes"
   },
   {
     "id": "type:smoothType",
@@ -546,8 +666,13 @@
       "render": "sfdp svg: digraph G { smoothing=\"spring\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/smoothType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "sfdp"
   },
   {
     "id": "type:splineType",
@@ -568,8 +693,13 @@
       "render": "dot svg: digraph{splines=ortho;a->b;a->c;b->d;c->d}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/splineType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "positions"
   },
   {
     "id": "type:startType",
@@ -590,8 +720,13 @@
       "render": "neato svg: graph{start=\"7\";a--b--c--a;c--d;d--e;b--e}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/startType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "positions"
   },
   {
     "id": "type:style",
@@ -612,8 +747,13 @@
       "render": "dot svg: digraph G { subgraph cluster_x { style=\"bold\"; a; b } subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "type:viewPort",
@@ -634,8 +774,13 @@
       "render": "dot svg: digraph G { viewport=\"100,100\"; a; b; subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/viewPort.md",
+        "state": "current"
+      }
+    ],
+    "topic": "drawing-size"
   },
   {
     "id": "type:xdot",
@@ -656,7 +801,12 @@
       "render": "dot svg: digraph{_background=\"c 7 -#ff0000 p 4 4 4 36 4 36 36 4 36\";a}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/xdot.md",
+        "state": "current"
+      }
+    ],
+    "topic": "background"
   }
 ]

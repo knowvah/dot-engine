@@ -18,8 +18,29 @@
       "render": "dot svg: digraph{a[style=bold]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-node-style-bold",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-edge-styles",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:dashed",
@@ -40,8 +61,33 @@
       "render": "dot svg: digraph{a[style=dashed]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-edge-style-dashed",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-node-style-dashed",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-edge-styles",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:diagonals",
@@ -62,8 +108,21 @@
       "render": "dot svg: digraph{a[shape=box style=diagonals]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:dotted",
@@ -84,8 +143,33 @@
       "render": "dot svg: digraph{a[style=dotted]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-node-style-dotted",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-edge-styles",
+        "state": "current"
+      },
+      {
+        "ref": "golden:parallel-cluster-ldbxtried",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:filled",
@@ -106,8 +190,33 @@
       "render": "dot svg: digraph{a[style=filled]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-node-filled-default",
+        "state": "current"
+      },
+      {
+        "ref": "golden:mc-node-box-gradient",
+        "state": "current"
+      },
+      {
+        "ref": "golden:mc-node-gradient-linear",
+        "state": "current"
+      }
+    ],
+    "topic": "fills"
   },
   {
     "id": "style:invis",
@@ -128,8 +237,29 @@
       "render": "dot svg: digraph{a[style=invis];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-gap-ordering-invis",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-gap-record-invis-ratio",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:invisible",
@@ -150,8 +280,13 @@
       "render": "dot svg: digraph{a[style=invisible];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:radial",
@@ -172,8 +307,29 @@
       "render": "dot svg: digraph{a[style=radial fillcolor=\"red:blue\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:mc-node-gradient-radial",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "outdated"
+      }
+    ],
+    "topic": "fills"
   },
   {
     "id": "style:rounded",
@@ -194,8 +350,33 @@
       "render": "dot svg: digraph{a[shape=box style=rounded]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-rounded-clusters-mrecord",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-peripheries0",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:setlinewidth",
@@ -216,8 +397,17 @@
       "render": "dot svg: digraph{a[style=\"setlinewidth(4)\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-node-setlinewidth",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:solid",
@@ -238,8 +428,25 @@
       "render": "dot svg: digraph{node[style=dashed];a[style=solid]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-edge-styles",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:striped",
@@ -260,8 +467,33 @@
       "render": "dot svg: digraph{a[shape=box style=striped fillcolor=\"red:blue:green\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:mc-node-striped",
+        "state": "current"
+      },
+      {
+        "ref": "golden:mc-node-striped-weighted",
+        "state": "current"
+      },
+      {
+        "ref": "golden:mc-combined",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "outdated"
+      }
+    ],
+    "topic": "fills"
   },
   {
     "id": "style:tapered",
@@ -282,8 +514,17 @@
       "render": "dot svg: digraph{a->b[style=tapered penwidth=9]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      }
+    ],
+    "topic": "line-styles"
   },
   {
     "id": "style:unfilled",
@@ -305,7 +546,7 @@
     },
     "noVisibleEffect": "It is the default for shapes, and does not take back a filled that comes with it.",
     "assets": [],
-    "topic": null
+    "topic": "fills"
   },
   {
     "id": "style:wedged",
@@ -326,7 +567,20 @@
       "render": "dot svg: digraph{a[style=wedged fillcolor=\"red:blue:green\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/style.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/guides/dot/graphics-styles.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "outdated"
+      }
+    ],
+    "topic": "fills"
   }
 ]

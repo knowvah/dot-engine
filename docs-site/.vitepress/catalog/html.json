@@ -18,8 +18,25 @@
       "render": "dot svg: digraph{a[label=<<B>x</B>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-edge-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-edge-xlabel",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-graph-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:BR",
@@ -40,8 +57,17 @@
       "render": "dot svg: digraph{a[label=<x<BR/>y>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:BR.ALIGN",
@@ -62,8 +88,13 @@
       "render": "dot svg: digraph{a[label=<xxxxxxxx<BR ALIGN=\"LEFT\"/>y<BR ALIGN=\"LEFT\"/>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:FONT",
@@ -84,8 +115,17 @@
       "render": "dot svg: digraph{a[label=<<FONT COLOR=\"red\">x</FONT>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:FONT.COLOR",
@@ -106,8 +146,17 @@
       "render": "dot svg: digraph{a[label=<<FONT COLOR=\"red\">x</FONT>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:FONT.FACE",
@@ -128,8 +177,13 @@
       "render": "dot svg: digraph{a[label=<<FONT FACE=\"Courier\">x</FONT>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:FONT.POINT-SIZE",
@@ -150,8 +204,13 @@
       "render": "dot svg: digraph{a[label=<<FONT POINT-SIZE=\"30\">x</FONT>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:HR",
@@ -172,8 +231,21 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR><HR/><TR><TD>y</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:I",
@@ -194,8 +266,21 @@
       "render": "dot svg: digraph{a[label=<<I>x</I>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-head-tail-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:IMG",
@@ -216,8 +301,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD><IMG SRC=\"i.png\"/></TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:IMG.SCALE",
@@ -238,8 +328,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"100\" HEIGHT=\"100\"><IMG SRC=\"i.png\" SCALE=\"BOTH\"/></TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:IMG.SRC",
@@ -260,8 +355,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD><IMG SRC=\"i.png\"/></TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:MATH",
@@ -282,8 +382,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "docs-site/guide/api.md",
+        "state": "current"
+      }
+    ],
+    "topic": "math"
   },
   {
     "id": "html:O",
@@ -304,8 +409,13 @@
       "render": "dot svg: digraph{a[label=<<O>x</O>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:S",
@@ -326,8 +436,17 @@
       "render": "dot svg: digraph{a[label=<<S>x</S>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:SUB",
@@ -348,8 +467,13 @@
       "render": "dot svg: digraph{a[label=<x<SUB>2</SUB>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:SUP",
@@ -370,8 +494,13 @@
       "render": "dot svg: digraph{a[label=<x<SUP>2</SUP>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:TABLE",
@@ -392,8 +521,25 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-html-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.ALIGN",
@@ -414,8 +560,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE ALIGN=\"LEFT\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "Accepted, but it does not move the table, in Graphviz either. Use the attribute on the TD around it.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.BGCOLOR",
@@ -436,8 +587,25 @@
       "render": "dot svg: digraph{a[label=<<TABLE BGCOLOR=\"red\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-linear",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.BORDER",
@@ -458,8 +626,25 @@
       "render": "dot svg: digraph{a[label=<<TABLE BORDER=\"5\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-gap-concentrate-html-ports",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-gap-selfloop-record-html",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.CELLBORDER",
@@ -480,8 +665,21 @@
       "render": "dot svg: digraph{a[label=<<TABLE CELLBORDER=\"4\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.CELLPADDING",
@@ -502,8 +700,17 @@
       "render": "dot svg: digraph{a[label=<<TABLE CELLPADDING=\"9\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.CELLSPACING",
@@ -524,8 +731,17 @@
       "render": "dot svg: digraph{a[label=<<TABLE CELLSPACING=\"9\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.COLOR",
@@ -546,8 +762,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE COLOR=\"red\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.COLUMNS",
@@ -568,8 +789,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE COLUMNS=\"*\"><TR><TD>x</TD><TD>y</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.FIXEDSIZE",
@@ -590,8 +816,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"90\" HEIGHT=\"90\" FIXEDSIZE=\"TRUE\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.GRADIENTANGLE",
@@ -612,8 +843,21 @@
       "render": "dot svg: digraph{a[label=<<TABLE GRADIENTANGLE=\"90\" BGCOLOR=\"red:blue\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-linear",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.HEIGHT",
@@ -634,8 +878,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE HEIGHT=\"200\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.HREF",
@@ -656,8 +905,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.ID",
@@ -678,8 +932,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE ID=\"q\" HREF=\"x\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.PORT",
@@ -700,8 +959,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE PORT=\"p\"><TR><TD>x</TD></TR></TABLE>>];a:p:w->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.ROWS",
@@ -722,8 +986,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE ROWS=\"*\"><TR><TD>x</TD></TR><TR><TD>y</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.SIDES",
@@ -744,8 +1013,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE SIDES=\"LT\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.STYLE",
@@ -766,8 +1040,17 @@
       "render": "dot svg: digraph{a[label=<<TABLE STYLE=\"ROUNDED\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.TARGET",
@@ -788,8 +1071,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE TARGET=\"_top\" HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.TITLE",
@@ -810,8 +1098,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE TITLE=\"t\" HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.TOOLTIP",
@@ -832,8 +1125,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE TOOLTIP=\"t\" HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TABLE.VALIGN",
@@ -854,8 +1152,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE VALIGN=\"TOP\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "Accepted, but it does not move the table, in Graphviz either. Use the attribute on the TD around it.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TABLE.WIDTH",
@@ -876,8 +1179,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"200\"><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD",
@@ -898,8 +1206,25 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-html-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.ALIGN",
@@ -920,8 +1245,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"200\" ALIGN=\"LEFT\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.BALIGN",
@@ -942,8 +1272,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"100\" BALIGN=\"LEFT\">x<BR/>yyyy</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.BGCOLOR",
@@ -964,8 +1299,25 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD BGCOLOR=\"red\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-linear",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.BORDER",
@@ -986,8 +1338,17 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD BORDER=\"5\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.CELLPADDING",
@@ -1008,8 +1369,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD CELLPADDING=\"9\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.CELLSPACING",
@@ -1030,8 +1396,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD CELLSPACING=\"9\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "Accepted, but the space between cells is always that of the table, in Graphviz too.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.COLOR",
@@ -1052,8 +1423,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD COLOR=\"red\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.COLSPAN",
@@ -1074,8 +1450,21 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD COLSPAN=\"2\">x</TD></TR><TR><TD>y</TD><TD>z</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.FIXEDSIZE",
@@ -1096,8 +1485,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"50\" HEIGHT=\"50\" FIXEDSIZE=\"TRUE\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.GRADIENTANGLE",
@@ -1118,8 +1512,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD GRADIENTANGLE=\"90\" BGCOLOR=\"red:blue\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.HEIGHT",
@@ -1140,8 +1539,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD HEIGHT=\"200\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.HREF",
@@ -1162,8 +1566,17 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.ID",
@@ -1184,8 +1597,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD ID=\"q\" HREF=\"x\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.PORT",
@@ -1206,8 +1624,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD PORT=\"p\">x</TD><TD>yyyyyy</TD></TR></TABLE>>];a:p->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.ROWSPAN",
@@ -1228,8 +1651,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD ROWSPAN=\"2\">x</TD><TD>y</TD></TR><TR><TD>z</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.SIDES",
@@ -1250,8 +1678,21 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD SIDES=\"LT\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.STYLE",
@@ -1272,8 +1713,17 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD STYLE=\"ROUNDED\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.TARGET",
@@ -1294,8 +1744,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD TARGET=\"_top\" HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.TITLE",
@@ -1316,8 +1771,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD TITLE=\"t\" HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.TOOLTIP",
@@ -1338,8 +1798,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD TOOLTIP=\"t\" HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
   },
   {
     "id": "html:TD.VALIGN",
@@ -1360,8 +1825,13 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD HEIGHT=\"200\" VALIGN=\"TOP\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TD.WIDTH",
@@ -1382,8 +1852,17 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"200\">x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:TH",
@@ -1405,7 +1884,7 @@
     },
     "noVisibleEffect": "It is another name for TR, not a header cell, so replacing one with the other changes nothing.",
     "assets": [],
-    "topic": null
+    "topic": "html-tables"
   },
   {
     "id": "html:TR",
@@ -1426,8 +1905,25 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-html-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:U",
@@ -1448,8 +1944,17 @@
       "render": "dot svg: digraph{a[label=<<U>x</U>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   },
   {
     "id": "html:VR",
@@ -1470,8 +1975,21 @@
       "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD><VR/><TD>y</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
   },
   {
     "id": "html:comment",
@@ -1492,7 +2010,12 @@
       "render": "dot svg: digraph{a[label=<x<!-- y -->>]}"
     },
     "noVisibleEffect": "A comment is never drawn.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
   }
 ]

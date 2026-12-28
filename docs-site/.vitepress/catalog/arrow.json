@@ -18,8 +18,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=box]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-box",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:crow",
@@ -40,8 +49,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=crow]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-crow",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:curve",
@@ -62,8 +80,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=curve]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-curve",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:diamond",
@@ -84,8 +111,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=diamond]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-diamond",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:dot",
@@ -106,8 +142,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=dot]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-dot",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:e",
@@ -128,8 +173,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=ediamond]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:empty",
@@ -150,8 +200,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=empty]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:half",
@@ -172,8 +231,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=halfopen]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:icurve",
@@ -194,8 +258,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=icurve]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-curve",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:inv",
@@ -216,8 +289,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=inv]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:invempty",
@@ -238,8 +316,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=invempty]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:l",
@@ -260,8 +347,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=lbox]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:multiple",
@@ -282,8 +374,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=boxoldiamondvee]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:none",
@@ -304,8 +401,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=none]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:normal",
@@ -326,8 +428,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=normal]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:o",
@@ -348,8 +455,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=obox]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:open",
@@ -370,8 +482,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=open]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:r",
@@ -392,8 +513,13 @@
       "render": "dot svg: digraph{a->b[arrowhead=rbox]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:tee",
@@ -414,8 +540,17 @@
       "render": "dot svg: digraph{a->b[arrowhead=tee]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-tee",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   },
   {
     "id": "arrow:vee",
@@ -436,7 +571,16 @@
       "render": "dot svg: digraph{a->b[arrowhead=vee]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-crow",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
   }
 ]

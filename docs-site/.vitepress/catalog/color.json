@@ -18,8 +18,13 @@
       "render": "dot svg: digraph{a[colorscheme=accent3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:blues",
@@ -40,8 +45,13 @@
       "render": "dot svg: digraph{a[colorscheme=blues3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:brbg",
@@ -62,8 +72,13 @@
       "render": "dot svg: digraph{a[colorscheme=brbg3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:bugn",
@@ -84,8 +99,13 @@
       "render": "dot svg: digraph{a[colorscheme=bugn3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:bupu",
@@ -106,8 +126,13 @@
       "render": "dot svg: digraph{a[colorscheme=bupu3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:dark2",
@@ -128,8 +153,13 @@
       "render": "dot svg: digraph{a[colorscheme=dark23 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:gnbu",
@@ -150,8 +180,13 @@
       "render": "dot svg: digraph{a[colorscheme=gnbu3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:gradient",
@@ -172,8 +207,13 @@
       "render": "dot svg: digraph{a[style=filled fillcolor=\"red:blue\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/colorList.md",
+        "state": "current"
+      }
+    ],
+    "topic": "fills"
   },
   {
     "id": "color:greens",
@@ -194,8 +234,13 @@
       "render": "dot svg: digraph{a[colorscheme=greens3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:greys",
@@ -216,8 +261,13 @@
       "render": "dot svg: digraph{a[colorscheme=greys3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:hsv",
@@ -238,8 +288,13 @@
       "render": "dot svg: digraph{a[color=\"0.6 1.0 0.8\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/color.md",
+        "state": "current"
+      }
+    ],
+    "topic": "colors"
   },
   {
     "id": "color:oranges",
@@ -260,8 +315,13 @@
       "render": "dot svg: digraph{a[colorscheme=oranges3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:orrd",
@@ -282,8 +342,13 @@
       "render": "dot svg: digraph{a[colorscheme=orrd3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:paired",
@@ -304,8 +369,13 @@
       "render": "dot svg: digraph{a[colorscheme=paired3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:parallel",
@@ -326,8 +396,13 @@
       "render": "dot svg: digraph{a->b[color=\"red:blue\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attrs/color.md",
+        "state": "current"
+      }
+    ],
+    "topic": "parallel-edges"
   },
   {
     "id": "color:pastel1",
@@ -348,8 +423,13 @@
       "render": "dot svg: digraph{a[colorscheme=pastel13 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:pastel2",
@@ -370,8 +450,13 @@
       "render": "dot svg: digraph{a[colorscheme=pastel23 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:piyg",
@@ -392,8 +477,13 @@
       "render": "dot svg: digraph{a[colorscheme=piyg3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:prgn",
@@ -414,8 +504,13 @@
       "render": "dot svg: digraph{a[colorscheme=prgn3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:pubu",
@@ -436,8 +531,13 @@
       "render": "dot svg: digraph{a[colorscheme=pubu3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:pubugn",
@@ -458,8 +558,13 @@
       "render": "dot svg: digraph{a[colorscheme=pubugn3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:puor",
@@ -480,8 +585,13 @@
       "render": "dot svg: digraph{a[colorscheme=puor3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:purd",
@@ -502,8 +612,13 @@
       "render": "dot svg: digraph{a[colorscheme=purd3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:purples",
@@ -524,8 +639,13 @@
       "render": "dot svg: digraph{a[colorscheme=purples3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:rdbu",
@@ -546,8 +666,13 @@
       "render": "dot svg: digraph{a[colorscheme=rdbu3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:rdgy",
@@ -568,8 +693,13 @@
       "render": "dot svg: digraph{a[colorscheme=rdgy3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:rdpu",
@@ -590,8 +720,13 @@
       "render": "dot svg: digraph{a[colorscheme=rdpu3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:rdylbu",
@@ -612,8 +747,13 @@
       "render": "dot svg: digraph{a[colorscheme=rdylbu3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:rdylgn",
@@ -634,8 +774,13 @@
       "render": "dot svg: digraph{a[colorscheme=rdylgn3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:reds",
@@ -656,8 +801,13 @@
       "render": "dot svg: digraph{a[colorscheme=reds3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:rgb",
@@ -678,8 +828,13 @@
       "render": "dot svg: digraph{a[color=\"#ff8000\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/color.md",
+        "state": "current"
+      }
+    ],
+    "topic": "colors"
   },
   {
     "id": "color:rgba",
@@ -700,8 +855,13 @@
       "render": "dot svg: digraph{a[style=filled fillcolor=\"#ff800080\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/color.md",
+        "state": "current"
+      }
+    ],
+    "topic": "colors"
   },
   {
     "id": "color:set1",
@@ -722,8 +882,13 @@
       "render": "dot svg: digraph{a[colorscheme=set13 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:set2",
@@ -744,8 +909,13 @@
       "render": "dot svg: digraph{a[colorscheme=set23 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:set3",
@@ -766,8 +936,13 @@
       "render": "dot svg: digraph{a[colorscheme=set33 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:spectral",
@@ -788,8 +963,13 @@
       "render": "dot svg: digraph{a[colorscheme=spectral3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:svg",
@@ -810,8 +990,13 @@
       "render": "dot svg: digraph{a[color=\"/svg/teal\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "colors"
   },
   {
     "id": "color:transparent",
@@ -832,8 +1017,13 @@
       "render": "dot svg: digraph{a[style=filled fillcolor=transparent]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/color.md",
+        "state": "current"
+      }
+    ],
+    "topic": "colors"
   },
   {
     "id": "color:weighted",
@@ -854,8 +1044,13 @@
       "render": "dot svg: digraph{a->b[color=\"red;0.3:blue\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/colorList.md",
+        "state": "current"
+      }
+    ],
+    "topic": "fills"
   },
   {
     "id": "color:x11",
@@ -876,8 +1071,13 @@
       "render": "dot svg: digraph{a[color=tomato3]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "colors"
   },
   {
     "id": "color:ylgn",
@@ -898,8 +1098,13 @@
       "render": "dot svg: digraph{a[colorscheme=ylgn3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:ylgnbu",
@@ -920,8 +1125,13 @@
       "render": "dot svg: digraph{a[colorscheme=ylgnbu3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:ylorbr",
@@ -942,8 +1152,13 @@
       "render": "dot svg: digraph{a[colorscheme=ylorbr3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   },
   {
     "id": "color:ylorrd",
@@ -964,7 +1179,12 @@
       "render": "dot svg: digraph{a[colorscheme=ylorrd3 style=filled fillcolor=2]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/colors.md",
+        "state": "current"
+      }
+    ],
+    "topic": "color-schemes"
   }
 ]

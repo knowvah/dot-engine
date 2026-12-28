@@ -18,8 +18,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ascii.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:bmp",
@@ -40,8 +45,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/bmp.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:canon",
@@ -62,8 +72,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:cgimage",
@@ -84,8 +99,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/cgimage.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:cmap",
@@ -106,8 +126,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:cmapx",
@@ -128,8 +153,17 @@
       "render": "dot cmapx: digraph{a[URL=x]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
   },
   {
     "id": "format:cmapx_np",
@@ -150,8 +184,13 @@
       "render": "dot cmapx-np: digraph{a[URL=x]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
   },
   {
     "id": "format:dot",
@@ -172,8 +211,21 @@
       "render": "dot dot: digraph{a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
   },
   {
     "id": "format:dot_json",
@@ -194,8 +246,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:emf",
@@ -217,7 +274,7 @@
     },
     "noVisibleEffect": null,
     "assets": [],
-    "topic": null
+    "topic": "not-supported"
   },
   {
     "id": "format:emfplus",
@@ -239,7 +296,7 @@
     },
     "noVisibleEffect": null,
     "assets": [],
-    "topic": null
+    "topic": "not-supported"
   },
   {
     "id": "format:eps",
@@ -260,8 +317,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/eps.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:exr",
@@ -282,8 +344,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/exr.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:fig",
@@ -304,8 +371,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/fig.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:gd",
@@ -326,8 +398,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/gd.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:gd2",
@@ -348,8 +425,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/gd.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:gif",
@@ -370,8 +452,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/gif.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:gv",
@@ -392,8 +479,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:icns",
@@ -415,7 +507,7 @@
     },
     "noVisibleEffect": null,
     "assets": [],
-    "topic": null
+    "topic": "not-supported"
   },
   {
     "id": "format:ico",
@@ -436,8 +528,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ico.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:imap",
@@ -458,8 +555,17 @@
       "render": "dot imap: digraph{a[URL=x]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
   },
   {
     "id": "format:imap_np",
@@ -480,8 +586,13 @@
       "render": "dot imap-np: digraph{a[URL=x]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
   },
   {
     "id": "format:ismap",
@@ -502,8 +613,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:jp2",
@@ -524,8 +640,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jp2.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:jpe",
@@ -546,8 +667,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jpg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:jpeg",
@@ -568,8 +694,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jpg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:jpg",
@@ -590,8 +721,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jpg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:json",
@@ -612,8 +748,17 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
   },
   {
     "id": "format:json0",
@@ -634,8 +779,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
   },
   {
     "id": "format:kitty",
@@ -656,8 +806,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/kitty.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:kittyz",
@@ -678,8 +833,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/kitty.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:metafile",
@@ -701,7 +861,7 @@
     },
     "noVisibleEffect": null,
     "assets": [],
-    "topic": null
+    "topic": "not-supported"
   },
   {
     "id": "format:pct",
@@ -722,8 +882,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pct.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:pdf",
@@ -744,8 +909,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pdf.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:pic",
@@ -766,8 +936,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pic.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:pict",
@@ -788,8 +963,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pct.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:plain",
@@ -810,8 +990,17 @@
       "render": "dot plain: digraph{a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/plain.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
   },
   {
     "id": "format:plain-ext",
@@ -832,8 +1021,17 @@
       "render": "dot plain-ext: digraph{a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/plain.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
   },
   {
     "id": "format:png",
@@ -854,8 +1052,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/png.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:pov",
@@ -876,8 +1079,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pov.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:ps",
@@ -898,8 +1106,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ps.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:ps2",
@@ -920,8 +1133,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ps2.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:psd",
@@ -942,8 +1160,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/psd.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:sgi",
@@ -964,8 +1187,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/sgi.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:svg",
@@ -986,8 +1214,17 @@
       "render": "dot svg: digraph{a}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/svg.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "svg"
   },
   {
     "id": "format:svg_inline",
@@ -1008,8 +1245,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/svg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:svgz",
@@ -1030,8 +1272,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/svg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:tga",
@@ -1052,8 +1299,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tga.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:tif",
@@ -1074,8 +1326,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tif.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:tiff",
@@ -1096,8 +1353,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tif.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:tk",
@@ -1118,8 +1380,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tk.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:vrml",
@@ -1140,8 +1407,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vrml.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:vt",
@@ -1162,8 +1434,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:vt-24bit",
@@ -1184,8 +1461,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:vt-4up",
@@ -1206,8 +1488,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:vt-6up",
@@ -1228,8 +1515,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:vt-8up",
@@ -1250,8 +1542,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:vt-8up2",
@@ -1272,8 +1569,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:wbmp",
@@ -1294,8 +1596,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/wbmp.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:webp",
@@ -1316,8 +1623,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/webp.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:x11",
@@ -1338,8 +1650,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/xlib.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:xdot",
@@ -1360,8 +1677,17 @@
       "render": "dot xdot: digraph{a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
   },
   {
     "id": "format:xdot1.2",
@@ -1382,8 +1708,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:xdot1.4",
@@ -1404,8 +1735,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:xdot_json",
@@ -1426,8 +1762,13 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   },
   {
     "id": "format:xlib",
@@ -1448,7 +1789,12 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/xlib.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
   }
 ]

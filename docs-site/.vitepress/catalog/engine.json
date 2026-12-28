@@ -18,8 +18,33 @@
       "render": "circo svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/circo.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/circo.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-single-node",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-simple",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-disconnected",
+        "state": "current"
+      }
+    ],
+    "topic": "circo-twopi"
   },
   {
     "id": "engine:dot",
@@ -40,8 +65,37 @@
       "render": "dot svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/dot.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/dot.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-port-steering-east",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-port-steering-west",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-port-compass-aligned",
+        "state": "current"
+      }
+    ],
+    "topic": "dot"
   },
   {
     "id": "engine:fdp",
@@ -62,8 +116,33 @@
       "render": "fdp svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/fdp.md",
+        "state": "wrong"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/fdp.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:fdp-tiny-self-loop",
+        "state": "current"
+      },
+      {
+        "ref": "golden:fdp-disconnected",
+        "state": "current"
+      },
+      {
+        "ref": "golden:fdp-simple",
+        "state": "current"
+      }
+    ],
+    "topic": "fdp"
   },
   {
     "id": "engine:neato",
@@ -84,8 +163,33 @@
       "render": "neato svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/neato.md",
+        "state": "outdated"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/neato.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:neato-ratio-aspect",
+        "state": "current"
+      },
+      {
+        "ref": "golden:neato-disconnected",
+        "state": "current"
+      },
+      {
+        "ref": "golden:neato-tiny-multi-edge",
+        "state": "current"
+      }
+    ],
+    "topic": "neato"
   },
   {
     "id": "engine:nop",
@@ -106,8 +210,17 @@
       "render": "nop svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/nop.md",
+        "state": "wrong"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      }
+    ],
+    "topic": "positions"
   },
   {
     "id": "engine:nop1",
@@ -128,8 +241,13 @@
       "render": "nop1 svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/nop.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "positions"
   },
   {
     "id": "engine:nop2",
@@ -150,8 +268,17 @@
       "render": "nop2 svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/nop2.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      }
+    ],
+    "topic": "positions"
   },
   {
     "id": "engine:osage",
@@ -172,8 +299,33 @@
       "render": "osage svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/osage.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/osage.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:osage-simple",
+        "state": "current"
+      },
+      {
+        "ref": "golden:osage-array-mode",
+        "state": "current"
+      },
+      {
+        "ref": "golden:osage-sortv",
+        "state": "current"
+      }
+    ],
+    "topic": "osage-patchwork"
   },
   {
     "id": "engine:patchwork",
@@ -194,8 +346,33 @@
       "render": "patchwork svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/patchwork.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/patchwork.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:patchwork-single-node",
+        "state": "current"
+      },
+      {
+        "ref": "golden:patchwork-default-area",
+        "state": "current"
+      },
+      {
+        "ref": "golden:patchwork-inset",
+        "state": "current"
+      }
+    ],
+    "topic": "osage-patchwork"
   },
   {
     "id": "engine:sfdp",
@@ -216,8 +393,33 @@
       "render": null
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/sfdp.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/sfdp.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:sfdp-single-node",
+        "state": "current"
+      },
+      {
+        "ref": "golden:sfdp-disconnected",
+        "state": "current"
+      },
+      {
+        "ref": "golden:sfdp-simple",
+        "state": "current"
+      }
+    ],
+    "topic": "sfdp"
   },
   {
     "id": "engine:twopi",
@@ -238,7 +440,32 @@
       "render": "twopi svg: digraph{a[pos=\"1,1\"];b[pos=\"100,100\"];c[pos=\"100,1\"];a->b;b->c;a->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/layouts/twopi.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/showcase/twopi.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:twopi-single-node",
+        "state": "current"
+      },
+      {
+        "ref": "golden:twopi-chain",
+        "state": "current"
+      },
+      {
+        "ref": "golden:twopi-self-loop",
+        "state": "current"
+      }
+    ],
+    "topic": "circo-twopi"
   }
 ]

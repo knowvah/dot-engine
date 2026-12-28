@@ -18,8 +18,13 @@
       "render": "dot svg: digraph{a[shape=box,color=red;label=x]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "attributes"
   },
   {
     "id": "syntax:block-comment",
@@ -40,8 +45,13 @@
       "render": "dot svg: digraph{/* comment */a}"
     },
     "noVisibleEffect": "It changes how the text is written, not the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:cluster",
@@ -62,8 +72,13 @@
       "render": "dot svg: digraph{subgraph cluster_x{a}}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "clusters"
   },
   {
     "id": "syntax:compass-point",
@@ -84,8 +99,13 @@
       "render": "dot svg: digraph{a:ne->b:sw}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "ports"
   },
   {
     "id": "syntax:digraph",
@@ -106,8 +126,13 @@
       "render": "dot svg: digraph{a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:edge",
@@ -128,8 +153,13 @@
       "render": "dot svg: digraph{edge[color=red];a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:edge-chain",
@@ -150,8 +180,13 @@
       "render": "dot svg: digraph{a->b->c}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:edge-operator",
@@ -172,8 +207,13 @@
       "render": "dot svg: graph{a--b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:empty-graph",
@@ -194,8 +234,13 @@
       "render": "dot svg: digraph{}"
     },
     "noVisibleEffect": "It draws an empty picture.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:entity",
@@ -216,8 +261,13 @@
       "render": "dot svg: digraph{a[label=\"&amp;\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-E",
@@ -238,8 +288,13 @@
       "render": "dot svg: digraph{a->b[label=\"\\E\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-G",
@@ -260,8 +315,13 @@
       "render": "dot svg: digraph g{a[label=\"\\G\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-H",
@@ -282,8 +342,13 @@
       "render": "dot svg: digraph{a->b[label=\"\\H\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-L",
@@ -304,8 +369,13 @@
       "render": "dot svg: digraph{a[label=x URL=\"\\L\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-N",
@@ -326,8 +396,13 @@
       "render": "dot svg: digraph{a[label=\"[\\N]\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-T",
@@ -348,8 +423,13 @@
       "render": "dot svg: digraph{a->b[label=\"\\T\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-left",
@@ -370,8 +450,13 @@
       "render": "dot svg: digraph{a[label=\"xxxxx\\ly\\l\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-newline",
@@ -392,8 +477,13 @@
       "render": "dot svg: digraph{a[label=\"x\\nyyy\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:escape-right",
@@ -414,8 +504,13 @@
       "render": "dot svg: digraph{a[label=\"xxxxx\\ry\\r\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/escString.md",
+        "state": "current"
+      }
+    ],
+    "topic": "labels"
   },
   {
     "id": "syntax:graph",
@@ -436,8 +531,13 @@
       "render": "dot svg: graph{a--b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:graph-assignment",
@@ -458,8 +558,13 @@
       "render": "dot svg: digraph{bgcolor=red;a}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "attributes"
   },
   {
     "id": "syntax:graph-attributes",
@@ -480,8 +585,13 @@
       "render": "dot svg: digraph{graph[bgcolor=red];a}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "attributes"
   },
   {
     "id": "syntax:hash-comment",
@@ -502,8 +612,13 @@
       "render": "dot svg: # comment\ndigraph{a}"
     },
     "noVisibleEffect": "It changes how the text is written, not the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:html-string",
@@ -524,8 +639,13 @@
       "render": "dot svg: digraph{a[label=<<B>x</B>>]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:key",
@@ -547,7 +667,7 @@
     },
     "noVisibleEffect": null,
     "assets": [],
-    "topic": null
+    "topic": "parallel-edges"
   },
   {
     "id": "syntax:line-comment",
@@ -568,8 +688,13 @@
       "render": "dot svg: digraph{a // comment\n}"
     },
     "noVisibleEffect": "It changes how the text is written, not the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:line-continuation",
@@ -590,8 +715,13 @@
       "render": "dot svg: digraph{\"a\\\nb\"}"
     },
     "noVisibleEffect": "It changes how the text is written, not the drawing.",
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:multiple-attribute-lists",
@@ -612,8 +742,13 @@
       "render": "dot svg: digraph{a[shape=box][color=red]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "attributes"
   },
   {
     "id": "syntax:node",
@@ -634,8 +769,13 @@
       "render": "dot svg: digraph{node[shape=box];a}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:node-group",
@@ -656,8 +796,13 @@
       "render": "dot svg: digraph{{a b}->{c d}}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:node-list",
@@ -679,7 +824,7 @@
     },
     "noVisibleEffect": null,
     "assets": [],
-    "topic": null
+    "topic": "graphs"
   },
   {
     "id": "syntax:number",
@@ -700,8 +845,13 @@
       "render": "dot svg: digraph{1.5->-2}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:port",
@@ -722,8 +872,13 @@
       "render": "dot svg: digraph{a[shape=record label=\"<p>x|y\"];a:p->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "ports"
   },
   {
     "id": "syntax:quoted-string",
@@ -744,8 +899,13 @@
       "render": "dot svg: digraph{\"a b\"}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:record-fields",
@@ -766,8 +926,13 @@
       "render": "dot svg: digraph{a[shape=record label=\"{<p>x|{y|z}}|w\"]}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "records"
   },
   {
     "id": "syntax:strict",
@@ -788,8 +953,13 @@
       "render": "dot svg: strict digraph{a->b;a->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "graphs"
   },
   {
     "id": "syntax:string-concatenation",
@@ -810,8 +980,13 @@
       "render": "dot svg: digraph{\"a\" + \"b\"}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   },
   {
     "id": "syntax:subgraph",
@@ -832,8 +1007,13 @@
       "render": "dot svg: digraph{subgraph s{node[shape=box];a}b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "attributes"
   },
   {
     "id": "syntax:unquoted-name",
@@ -854,7 +1034,12 @@
       "render": "dot svg: digraph{a_1->b}"
     },
     "noVisibleEffect": null,
-    "assets": [],
-    "topic": null
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/lang.md",
+        "state": "current"
+      }
+    ],
+    "topic": "names"
   }
 ]
