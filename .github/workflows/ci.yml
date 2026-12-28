@@ -33,6 +33,9 @@ jobs:
       # pack, extract into a scratch project, and compile it (#380).
       - run: npm run build
       - run: npm run check:packed-types
+      # The MathJax plugin (ADR-0011): its declarations need those of the core build.
+      - run: npm run build:mathjax
+      - run: npm run check:packed-mathjax
       # `coverage` = `vitest run --coverage`: same suite as `npm test`, plus
       # the vitest.config.ts coverage thresholds and a Cobertura report.
       - run: npm run coverage

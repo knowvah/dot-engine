@@ -3,12 +3,12 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['src/**/*.test.ts', 'test/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'test/**/*.test.ts', 'packages/*/test/**/*.test.ts'],
     includeSource: ['test/**/*.ts'],
     passWithNoTests: true,
     coverage: {
       provider: 'v8',
-      include: ['src/**'],
+      include: ['src/**', 'packages/*/src/**'],
       exclude: [
         'src/parser/dot.js',
         'src/parser/dot.d.ts',
