@@ -246,11 +246,12 @@ export function makeAnyLabel(
     const root = obj !== undefined ? rootOf(obj) : undefined;
     const imageSizer = root?.info.gvc?.imageSizer;
     const imageResolver = root?.info.gvc?.imageResolver;
+    const mathRenderer = root?.info.gvc?.mathRenderer;
     const imageDpi = root !== undefined ? usershapeDpi(root.attrs) : undefined;
     // One stderr for the label: doInt's unterminated warning runs into the
     // next write, `in label of ...` included (agerr AGPREV).
     const stderr = labelStderr();
-    const { label, rv } = makeHtmlLabelTo(content, { ...font, pencolor: getPenColor(obj), imageSizer, imageResolver, imageDpi }, measurer, stderr);
+    const { label, rv } = makeHtmlLabelTo(content, { ...font, pencolor: getPenColor(obj), imageSizer, imageResolver, imageDpi, mathRenderer }, measurer, stderr);
     if (rv !== 0 && obj !== undefined) stderr.write(`${inLabelOf(obj)}\n`);
     stderr.flush();
     return label;

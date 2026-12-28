@@ -23,12 +23,13 @@ import {
   aggetObj, buildLineSpan, inLabelOf, rootOf, textLabelOf, type FontInfo, type LabelLine,
 } from './make-label.js';
 import { splitMathSource } from './math-source.js';
-import { drawMath, getGlobalMathRenderer, type MathDrawing, type MathRenderer } from './math-renderer.js';
+import {
+  drawMath, getGlobalMathRenderer, invalidMath, NO_MATH_RENDERER, TEXT_INVALID, TEXT_NO_RENDERER,
+  type MathDrawing, type MathRenderer,
+} from './math-renderer.js';
 
 const ATTRIBUTE = 'labelformat';
 const LATEX = 'latex';
-const TEXT_INVALID = 'Invalid LaTeX';
-const TEXT_NO_RENDERER = 'Install a math renderer';
 
 /** True if `obj` asks for math. Reports a value that is neither `latex` nor empty, once per
  * render: a default would repeat it for every object. */
@@ -84,7 +85,7 @@ function drawingSpan(line: LabelLine, m: MathDrawing, font: FontInfo, measurer: 
   };
 }
 
-/** True if a label of `e` holds a drawing. */
+/** True if a plain label of `e` is a drawing. HTML-like ones do not follow the edge anyway. */
 export function edgeDrawsMath(e: Edge): boolean {
   const labels = [e.info.label, e.info.xlabel, e.info.head_label, e.info.tail_label];
   return (labels as Array<TextlabelT | undefined>).some((lp) => lp?.u.kind === 'txt'
@@ -99,7 +100,7 @@ function mathSpan(line: LabelLine, env: MathEnv): TextSpan {
   if (line.text.trim() === '') return buildLineSpan(line, font, measurer);
   const m = drawMath(renderer, line.text, { format: LATEX, fontsize: font.fontsize, display: true });
   if (!('error' in m)) return drawingSpan(line, m, font, measurer);
-  agerrorf(`invalid LaTeX: ${m.error}`);
+  agerrorf(invalidMath(m.error));
   agerr('prev', inLabelOf(obj));
   return buildLineSpan({ text: TEXT_INVALID, just: line.just }, font, measurer);
 }
@@ -111,7 +112,7 @@ export function makeMathLabel(content: string, font: FontInfo, measurer: TextMea
   const { lines, text } = splitMathSource(utf8, obj);
   const renderer = root.info.gvc?.mathRenderer ?? getGlobalMathRenderer();
   if (renderer === null && lines.some((l) => l.text.trim() !== '')) {
-    agerrorf('no math renderer: set one with setMathRenderer');
+    agerrorf(NO_MATH_RENDERER);
     agerr('prev', inLabelOf(obj));
     return textLabelOf(text, font, [buildLineSpan({ text: TEXT_NO_RENDERER, just: 'n' }, font, measurer)]);
   }

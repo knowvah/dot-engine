@@ -16,7 +16,7 @@ import type { LexerOutput, OpenToken, TextToken, Token } from './htmltable-types
 import { checkAttrs } from './htmltable-attr-warn.js';
 import type { AttrEntry } from './htmltable-attr-warn.js';
 import { ExpatFeed, parseTagChunk, textRefError } from './htmltable-lex-expat.js';
-import { charDataTokens, initialCharData, keepLostText, releaseXb, tagInCell, textTokens } from './htmltable-lex-chardata.js';
+import { charDataTokens, decodeTextRefs, initialCharData, mathTokens, keepLostText, releaseXb, tagInCell, textTokens } from './htmltable-lex-chardata.js';
 import type { CharDataState } from './htmltable-lex-chardata.js';
 import type { ExpatResult, ExpatToken } from './htmltable-lex-expat.js';
 import { findNext } from './htmltable-lex-units.js';
@@ -28,6 +28,7 @@ export type { Token } from './htmltable-types.js';
 const KNOWN_TAGS = new Set([
   'TABLE', 'TR', 'TD', 'TH', 'FONT', 'BR', 'IMG',
   'B', 'I', 'U', 'O', 'S', 'SUB', 'SUP', 'HR', 'VR', 'HTML',
+  'MATH', // not in C: ADR-0011
 ]);
 
 /** @see lib/common/htmllex.c:lexerror */
@@ -271,15 +272,16 @@ function eventTokens(site: TokenSite): Token[] {
   const { src, tok, st } = site;
   const text = src.slice(tok.start, tok.end);
   if (tok.kind === 'comment' || tok.kind === 'pi') return [];
+  const inMath = st.stack.at(-1)?.toUpperCase() === 'MATH';
   // CDATA content is character data as is: no markup, no entity decoding.
-  if (tok.kind === 'cdata') return charDataTokens(tok.data ?? '');
+  if (tok.kind === 'cdata') return inMath ? mathTokens(text) : charDataTokens(tok.data ?? '');
   if (tok.kind === 'tag') {
     checkTagToken(site);
     return tagTokens(text);
   }
   const err = textRefError(text);
   if (err !== undefined) throw htmlErrorInLine(err.message, lineAt(src, tok.start + err.offset), st.prev + st.curr);
-  return textTokens(text);
+  return inMath ? mathTokens(decodeTextRefs(text)) : textTokens(text);
 }
 
 /** What the lexer wrote since it last returned a token. */

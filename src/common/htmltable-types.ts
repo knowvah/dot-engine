@@ -9,6 +9,7 @@
 // Error
 // ---------------------------------------------------------------------------
 
+import type { MathDrawing } from './math-renderer.js';
 import { DotEngineError, friendlyMessageFor } from '../errors.js';
 
 /**
@@ -94,6 +95,9 @@ export type ImageSizer = (src: string) => {
   /** Intrinsic height, in pixels. */ h: number;
 } | null;
 
+/** Draws a formula at a font size, or gives the text that takes its place. Not in C (ADR-0011). */
+export type HtmlMath = (fontsize: number) => MathDrawing | string;
+
 /**
  * A single run of styled text within a line.
  * @see lib/common/htmltable.h:textspan_t / htextspan_t
@@ -112,6 +116,8 @@ export interface HtmlTextItem {
   fontColor?: string;
   fontFace?: string;
   fontSize?: number;
+  /** Set for the source of a `<MATH>` tag, which is then `text`. */
+  math?: HtmlMath;
 }
 
 /** @see lib/common/htmltable.h:htmltxt_t */

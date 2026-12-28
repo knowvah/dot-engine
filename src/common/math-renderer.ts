@@ -47,6 +47,15 @@ export interface MathRenderer {
   render(source: string, options: MathOptions): MathResult;
 }
 
+/** What a label shows in place of a formula that cannot be drawn. */
+export const TEXT_INVALID = 'Invalid LaTeX';
+/** What a label shows in place of a formula when there is no renderer. */
+export const TEXT_NO_RENDERER = 'Install a math renderer';
+/** The error stream's text for the latter. */
+export const NO_MATH_RENDERER = 'no math renderer: set one with setMathRenderer';
+/** The error stream's text for a formula refused for `reason`. */
+export const invalidMath = (reason: string): string => `invalid LaTeX: ${reason}`;
+
 let activeRenderer: MathRenderer | null = null;
 
 /**

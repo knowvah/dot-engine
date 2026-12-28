@@ -220,6 +220,21 @@ digraph {
 }
 ```
 
+The tag `<MATH>` puts a formula in an HTML-like label, next to text or in a table cell:
+
+```dot
+digraph {
+  a [label=<Energy: <MATH>E = mc^2</MATH>>];
+  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+}
+```
+
+The formula is in inline style, on the baseline of the text beside it, with the size and
+colour of the `<FONT>` around it. The tag takes no attributes and holds no other tags.
+Write `&` and `<` as `&amp;` and `&lt;`, or put the source in `<![CDATA[...]]>`; `<` and `>`
+must be in pairs there, or DOT does not find the end of the label. The escapes below, such
+as `\N` and `\n`, do not work in the tag.
+
 dot-engine does not draw math itself. It calls the renderer you register here, which
 gets the source, the font size in points, and `display: true` for display style. It
 returns:
@@ -246,7 +261,7 @@ its own. Put a space after them: `x\n y` is two lines, but `x\ny` is the unknown
 [`agseterrf`](#agseterrf)); the render does not fail.
 
 **Limits.** The attribute has no effect on record nodes and HTML-like labels, and gives a
-warning there. SVG gets the drawing; xdot, json and `getDrawOps` get the LaTeX source as
+warning there; use `<MATH>` in HTML-like labels. SVG gets the drawing; xdot, json and `getDrawOps` get the LaTeX source as
 text. An edge with `labelaligned=true` keeps its math upright.
 
 `GvcContext.mathRenderer` and the `mathRenderer` option of `renderAsync`,

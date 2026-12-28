@@ -213,6 +213,13 @@ digraph {
 }
 ```
 
+```dot
+digraph {
+  a [label=<Energy: <MATH>E = mc^2</MATH>>];
+  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+}
+```
+
 ### `agseterrf`
 
 ```ts

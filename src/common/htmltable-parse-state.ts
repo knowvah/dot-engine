@@ -10,7 +10,11 @@
  */
 
 import type { HtmlParseError, LexerOutput, Token } from './htmltable-types.js';
+import type { MathDrawing } from './math-renderer.js';
 import type { StderrLines } from './htmltable-attr-warn.js';
+
+/** Draws the source of a `<MATH>` tag at a font size, or gives the text that takes its place. */
+export type DrawMath = (source: string, fontsize: number) => MathDrawing | string;
 
 export interface ParseState {
   tokens: Token[];
@@ -27,6 +31,8 @@ export interface ParseState {
   eof?: LexerOutput;
   /** `ctx->error`: htmlerror printed from a rule that went on parsing; the label's rv is 3. */
   error?: boolean;
+  /** Draws `<MATH>` (ADR-0011); none for a caller that only inspects the label. */
+  drawMath?: DrawMath;
 }
 
 export const peek = (s: ParseState): Token | undefined => s.tokens[s.pos];

@@ -77,7 +77,7 @@ export function emitHtmlBox(
 
 /** Build a TextSpan from a PlacedLine. */
 function lineToSpan(line: PlacedLine): TextSpan {
-  return {
+  const span: TextSpan = {
     str: line.text,
     fontName: line.fontName,
     fontSize: line.fontSize,
@@ -90,6 +90,8 @@ function lineToSpan(line: PlacedLine): TextSpan {
     size: { x: line.width, y: line.fontSize },
     just: 'l',
   };
+  if (line.mathSvg !== undefined) span.mathSvg = line.mathSvg;
+  return span;
 }
 
 /** Emit one text run. @see lib/common/htmltable.c:emit_htextspans */

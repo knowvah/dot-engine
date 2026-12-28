@@ -34,6 +34,15 @@ describe('labels of dot-engine', () => {
     expect(svg).not.toContain(INVALID);
   });
 
+  it('are drawn in a <MATH> tag, on the baseline of the text', () => {
+    const { stdout: svg, stderr } = renderStderr(
+      String.raw`digraph { n [label=<M = <MATH>\begin{pmatrix}a &amp; b\\c &amp; d\end{pmatrix}</MATH>>] }`, 'dot', 'svg',
+    );
+    expect(stderr).toBe('');
+    const text = / y="([-\d.]+)"[^>]*>M = <\/text>/.exec(svg)![1];
+    expect(/<g color="black" transform="translate\(\S+ ([-\d.]+)\)"><g transform="scale\(0\.014\)">/.exec(svg)![1]).toBe(text);
+  });
+
   it('say what is wrong', () => {
     const { svg, stderr } = node(String.raw`\mmlToken{mi}[href='javascript:alert(1)']{y}`);
     expect(stderr).toBe('Error: invalid LaTeX: <a> is not allowed in a formula\nin label of node n\n');
