@@ -1,11 +1,14 @@
 name: Release
 
+# Releases @knowvah/dot-engine and @knowvah/dot-engine-mathjax (packages/mathjax)
+# together: one version, one tag (ADR-0011).
+#
 # semantic-release: on push to main, analyze Conventional Commits since the last
 # tag and, when there's a releasable change, publish to npm via OIDC trusted
 # publishing (no NPM_TOKEN), push the `v<version>` git tag, and create a GitHub
 # Release with the generated notes. It does NOT commit a changelog/version back
 # to main (main requires signed commits) — the changelog lives in the GitHub
-# Release. The trusted publisher on npmjs.com is pinned to THIS workflow file
+# Release. Each package's trusted publisher on npmjs.com is pinned to THIS workflow file
 # (release.yml) + the "release" environment, so keep both stable.
 on:
   push:
@@ -54,6 +57,12 @@ jobs:
 
       - run: npm run typecheck
 
+      # Both packages, before semantic-release pushes the tag: npm builds them
+      # again as it publishes, and a failure there would leave half a release.
+      - run: npm run build
+      - run: npm run build:mathjax
+      - run: npm run check:packed-mathjax
+
       - run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -76,7 +85,7 @@ jobs:
       # `@semantic-release/npm` writes the new version into the working copy's
       # package.json (it is not committed back), so an unchanged
       # 0.0.0-development means no release was cut and there is nothing to
-      # mirror. dist/ is already built, by the prepublishOnly that
+      # mirror. Both dist/ are already built, by the prepublishOnly that
       # semantic-release's own publish ran.
       - name: Mirror to GitHub Packages
         env:
@@ -90,13 +99,16 @@ jobs:
           fi
           registry=https://npm.pkg.github.com
           npm config set //npm.pkg.github.com/:_authToken "$GH_PACKAGES_TOKEN"
-          if npm view --registry "$registry" "@knowvah/dot-engine@$version" version >/dev/null 2>&1; then
-            echo "@knowvah/dot-engine@$version already on GitHub Packages, skipping"
-            exit 0
-          fi
-          tgz="$(npm pack --pack-destination "$RUNNER_TEMP" | tail -1)"
-          echo "==> mirroring $RUNNER_TEMP/$tgz"
-          # .npmrc maps @knowvah to GitHub Packages and package.json's
-          # publishConfig pins `@knowvah:registry` to npmjs; npm picks a scope
-          # registry over --registry, so the scope key is what selects here.
-          npm publish "$RUNNER_TEMP/$tgz" "--@knowvah:registry=$registry" --access public
+          for dir in . ./packages/mathjax; do
+            name="$(node -p "require('$dir/package.json').name")"
+            if npm view --registry "$registry" "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version already on GitHub Packages, skipping"
+              continue
+            fi
+            tgz="$(npm pack "$dir" --pack-destination "$RUNNER_TEMP" | tail -1)"
+            echo "==> mirroring $RUNNER_TEMP/$tgz"
+            # .npmrc maps @knowvah to GitHub Packages and package.json's
+            # publishConfig pins `@knowvah:registry` to npmjs; npm picks a scope
+            # registry over --registry, so the scope key is what selects here.
+            npm publish "$RUNNER_TEMP/$tgz" "--@knowvah:registry=$registry" --access public
+          done

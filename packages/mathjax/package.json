@@ -41,6 +41,7 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
+    "version": "npm pkg set \"peerDependencies[@knowvah/dot-engine]=^$npm_new_version\"",
     "prepublishOnly": "npm --prefix ../.. run build && npm --prefix ../.. run build:mathjax"
   },
   "engines": {
