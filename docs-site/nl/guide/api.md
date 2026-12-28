@@ -205,11 +205,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Labels kunnen LaTeX-formules bevatten. dot-engine tekent die niet zelf, maar roept de
+renderer aan die u hier registreert. De plug-in
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+heeft er een, met MathJax ingebouwd:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Deze werkt in Node en in de browser. Het bestand is ongeveer 1,8 MB, of 0,7 MB met gzip,
+dus importeer het alleen als een graaf formules bevat. Op de npm-pagina van de plug-in
+staat wat niet wordt ondersteund.
+
+Het attribuut `labelformat=latex` maakt van `label`, `xlabel`, `headlabel` en
+`taillabel` van een knoop, een kant, een cluster of de graaf een formule:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+De tag `<MATH>` zet een formule in een HTML-achtig label, naast tekst of in een
+tabelcel:
 
 ```dot
 digraph {
@@ -217,6 +244,52 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+De formule staat in inline-stijl op de basislijn van de tekst ernaast, met de grootte en
+kleur van de omringende `<FONT>`. De tag heeft geen attributen en bevat geen andere
+tags. Schrijf `&` en `<` als `&amp;` en `&lt;`, of zet de bron in `<![CDATA[...]]>`;
+daar moeten `<` en `>` in paren voorkomen, anders vindt DOT het einde van het label
+niet.
+
+**Niet overdraagbaar.** De C-versie van Graphviz kent geen van beide. Die tekent een
+label met `labelformat=latex` als gewone tekst en meldt een fout bij `<MATH>`.
+
+**Escapes.** Bij `labelformat=latex` horen alle letters na een backslash bij die
+backslash, zoals in TeX; `\Gamma` en `\nu` zijn dus Griekse letters. `\G`, `\N`, `\E`,
+`\T`, `\H` en `\L` voegen namen in, als tekst, alleen als de letter op zichzelf staat.
+`\n`, `\l` en `\r` beëindigen op dezelfde manier een regel, en elke regel is een eigen
+formule. Zet er een spatie achter: `x\n y` is twee regels, maar `x\ny` is de onbekende
+opdracht `\ny`. Entiteiten zoals `&amp;` worden niet gedecodeerd. Geen van deze escapes
+werkt in `<MATH>`.
+
+**Fouten.** Het label toont `Invalid LaTeX` als de renderer een fout meldt, en
+`Install a math renderer` als er geen is. De details gaan naar de foutstroom (zie
+[`agseterrf`](#agseterrf)); het renderen mislukt niet.
+
+**Beperkingen.** `labelformat` heeft geen effect op record-knopen en HTML-achtige
+labels, en geeft daar een waarschuwing. SVG krijgt de tekening; xdot, json en
+`getDrawOps` krijgen de LaTeX-bron als tekst. Een kant met `labelaligned=true` houdt
+zijn formules rechtop.
+
+**Uw eigen renderer** krijgt de bron, de lettergrootte in punten en `display: true` voor
+de displaystijl. Hij geeft terug:
+
+- `width` en `height` in punten, en `depth`, het deel van de hoogte onder de basislijn;
+- `svg`, welgevormde opmaak voor de binnenkant van een `<g>`. De oorsprong is het
+  linkeruiteinde van de basislijn, y wijst omlaag en één eenheid is één punt. Teken met
+  `currentColor`, de `fontcolor` van het label, en gebruik geen `id`'s;
+- of `{ error }` als hij de bron niet kan tekenen of het `format` niet kent.
+
+De aanroep is synchroon, omdat de layout dat is. Geef `null` door om de renderer te
+verwijderen.
+
+**Beveiliging:** dot-engine schrijft `svg` ongewijzigd naar de uitvoer, dus de renderer
+moet zorgen dat het veilig is. `@knowvah/dot-engine-mathjax` doet dat voor elke formule.
+Bij uw eigen renderer is dat aan u.
+
+`GvcContext.mathRenderer` en de optie `mathRenderer` van `renderAsync`, `renderSvgAsync`
+en `renderSvgInto` hebben voorrang op de geregistreerde renderer.
+[Referentie](/reference/).
 
 ### `agseterrf`
 

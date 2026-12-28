@@ -199,11 +199,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Etiketter kan inneholde LaTeX-formler. dot-engine tegner dem ikke selv, men kaller
+rendereren du registrerer her. Programtillegget
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+har en, med MathJax innebygd:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Den kjører i Node og i nettleseren. Filen er på omtrent 1,8 MB, eller 0,7 MB med gzip,
+så importer den bare når en graf har formler. Siden til tillegget på npm viser hva det
+ikke støtter.
+
+Attributtet `labelformat=latex` gjør `label`, `xlabel`, `headlabel` og `taillabel` for
+en node, en kant, en klynge eller grafen til en formel:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Taggen `<MATH>` setter en formel inn i en HTML-lignende etikett, ved siden av tekst
+eller i en tabellcelle:
 
 ```dot
 digraph {
@@ -211,6 +238,48 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Formelen står i innebygd stil på grunnlinjen til teksten ved siden av, med størrelsen og
+fargen til `<FONT>` rundt den. Taggen har ingen attributter og inneholder ingen andre
+tagger. Skriv `&` og `<` som `&amp;` og `&lt;`, eller sett kilden i `<![CDATA[...]]>`;
+der må `<` og `>` stå parvis, ellers finner ikke DOT slutten på etiketten.
+
+**Ikke portabelt.** C-utgaven av Graphviz har ingen av delene. Den tegner en etikett med
+`labelformat=latex` som vanlig tekst og melder en feil for `<MATH>`.
+
+**Escape-sekvenser.** Med `labelformat=latex` tar en omvendt skråstrek alle bokstavene
+etter seg, som i TeX, så `\Gamma` og `\nu` er greske bokstaver. `\G`, `\N`, `\E`, `\T`,
+`\H` og `\L` setter inn navn som tekst, men bare når bokstaven står alene. `\n`, `\l` og
+`\r` avslutter en linje på samme måte, og hver linje er en egen formel. Sett et
+mellomrom etter dem: `x\n y` er to linjer, men `x\ny` er den ukjente kommandoen `\ny`.
+Entiteter som `&amp;` dekodes ikke. Ingen av disse sekvensene virker i `<MATH>`.
+
+**Feil.** Etiketten viser `Invalid LaTeX` når rendereren melder en feil, og
+`Install a math renderer` når det ikke finnes noen. Detaljene går til feilstrømmen (se
+[`agseterrf`](#agseterrf)); renderingen mislykkes ikke.
+
+**Begrensninger.** `labelformat` har ingen virkning på record-noder og HTML-lignende
+etiketter, og gir en advarsel der. SVG får tegningen; xdot, json og `getDrawOps` får
+LaTeX-kilden som tekst. En kant med `labelaligned=true` holder formlene sine opprette.
+
+**Din egen renderer** får kilden, skriftstørrelsen i punkter og `display: true` for
+displaystil. Den returnerer:
+
+- `width` og `height` i punkter, og `depth`, den delen av høyden som er under
+  grunnlinjen;
+- `svg`, velformet markup for innsiden av et `<g>`. Origo er venstre ende av
+  grunnlinjen, y peker nedover, og én enhet er ett punkt. Tegn med `currentColor`, som
+  er etikettens `fontcolor`, og ikke bruk `id`-er;
+- eller `{ error }` hvis den ikke kan tegne kilden eller ikke kjenner `format`.
+
+Kallet er synkront, fordi layouten er det. Send `null` for å fjerne rendereren.
+
+**Sikkerhet:** dot-engine skriver `svg` uendret til utdataene, så rendereren må sørge
+for at det er trygt. `@knowvah/dot-engine-mathjax` gjør det for enhver formel. Med din
+egen renderer er det opp til deg.
+
+`GvcContext.mathRenderer` og valget `mathRenderer` i `renderAsync`, `renderSvgAsync` og
+`renderSvgInto` går foran den registrerte. [Referanse](/reference/).
 
 ### `agseterrf`
 

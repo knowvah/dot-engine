@@ -117,11 +117,31 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+标签可以包含 LaTeX 公式。dot-engine 自己不绘制公式，而是调用你在此注册的渲染器。插件 [`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax) 提供了一个内置 MathJax 的渲染器：
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+它可在 Node 和浏览器中运行。文件约 1.8 MB，gzip 后为 0.7 MB，因此请只在图中有公式时才导入。插件的 npm 页面列出了它不支持的内容。
+
+属性 `labelformat=latex` 会把节点、边、聚类或图的 `label`、`xlabel`、`headlabel` 和 `taillabel` 变成公式：
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+标记 `<MATH>` 可在 HTML 式标签中放入公式，位于文本旁边或表格单元格内：
 
 ```dot
 digraph {
@@ -129,6 +149,28 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+公式采用行内样式，位于旁边文本的基线上，大小和颜色取自包围它的 `<FONT>`。该标记不接受属性，也不能包含其他标记。请把 `&` 和 `<` 写成 `&amp;` 和 `&lt;`，或把源码放进 `<![CDATA[...]]>`；其中的 `<` 和 `>` 必须成对出现，否则 DOT 找不到标签的结尾。
+
+**不可移植。** C 版 Graphviz 两者都没有。它会把 `labelformat=latex` 的标签绘制成普通文本，并对 `<MATH>` 报错。
+
+**转义。** 使用 `labelformat=latex` 时，反斜杠会像在 TeX 中那样带上其后的所有字母，因此 `\Gamma` 和 `\nu` 是希腊字母。`\G`、`\N`、`\E`、`\T`、`\H` 和 `\L` 只有在字母单独出现时，才会以文本形式插入名称。`\n`、`\l` 和 `\r` 同样会结束一行，每一行都是单独的公式。请在它们后面加一个空格：`x\n y` 是两行，而 `x\ny` 是未知命令 `\ny`。`&amp;` 之类的实体不会被解码。这些转义在 `<MATH>` 中都不起作用。
+
+**错误。** 渲染器报告错误时，标签显示 `Invalid LaTeX`；没有渲染器时，显示 `Install a math renderer`。详细信息会写入错误流（参见 [`agseterrf`](#agseterrf)）；渲染不会失败。
+
+**限制。** `labelformat` 对 record 节点和 HTML 式标签不起作用，并会在那里给出警告。SVG 得到图形；xdot、json 和 `getDrawOps` 得到文本形式的 LaTeX 源码。带有 `labelaligned=true` 的边，其公式保持水平。
+
+**你自己的渲染器**会收到源码、以点为单位的字号，以及表示独立公式样式的 `display: true`。它返回：
+
+- 以点为单位的 `width` 和 `height`，以及 `depth`，即高度中位于基线以下的部分；
+- `svg`，用于 `<g>` 内部的格式良好的标记。原点是基线的左端，y 轴向下，一个单位等于一点。请使用 `currentColor` 绘制，它就是标签的 `fontcolor`，并且不要使用 `id`；
+- 如果无法绘制源码或不认识该 `format`，则返回 `{ error }`。
+
+调用是同步的，因为布局是同步的。传入 `null` 可清除渲染器。
+
+**安全：** dot-engine 会把 `svg` 原样写入输出，因此必须由渲染器保证其安全。`@knowvah/dot-engine-mathjax` 对任何公式都会做到这一点。使用自己的渲染器时，则由你负责。
+
+`GvcContext.mathRenderer` 以及 `renderAsync`、`renderSvgAsync` 和 `renderSvgInto` 的 `mathRenderer` 选项优先于已注册的渲染器。参见[参考](/reference/)。
 
 ### `agseterrf`
 

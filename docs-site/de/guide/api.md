@@ -209,11 +209,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Labels können LaTeX-Formeln enthalten. dot-engine zeichnet sie nicht selbst, sondern
+ruft den Renderer auf, den Sie hier registrieren. Das Plugin
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+bringt einen mit, in den MathJax eingebaut ist:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Es läuft in Node und im Browser. Die Datei ist etwa 1,8 MB groß, mit gzip 0,7 MB;
+importieren Sie sie also nur, wenn ein Graph Formeln enthält. Die Seite des Plugins auf
+npm nennt, was es nicht unterstützt.
+
+Das Attribut `labelformat=latex` macht `label`, `xlabel`, `headlabel` und `taillabel`
+eines Knotens, einer Kante, eines Clusters oder des Graphen zu einer Formel:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Das Tag `<MATH>` setzt eine Formel in ein HTML-artiges Label, neben Text oder in eine
+Tabellenzelle:
 
 ```dot
 digraph {
@@ -221,6 +248,53 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Die Formel steht im Inline-Stil auf der Grundlinie des Textes daneben, in Größe und
+Farbe des umgebenden `<FONT>`. Das Tag hat keine Attribute und enthält keine anderen
+Tags. Schreiben Sie `&` und `<` als `&amp;` und `&lt;`, oder setzen Sie den Quelltext in
+`<![CDATA[...]]>`; dort müssen `<` und `>` paarweise vorkommen, sonst findet DOT das
+Ende des Labels nicht.
+
+**Nicht portabel.** Das C-Graphviz kennt beides nicht. Es zeichnet ein Label mit
+`labelformat=latex` als einfachen Text und meldet bei `<MATH>` einen Fehler.
+
+**Escapes.** Bei `labelformat=latex` gehören wie in TeX alle Buchstaben nach einem
+Backslash zu ihm; `\Gamma` und `\nu` sind also griechische Buchstaben. `\G`, `\N`, `\E`,
+`\T`, `\H` und `\L` setzen Namen als Text ein, aber nur, wenn der Buchstabe allein
+steht. Ebenso beenden `\n`, `\l` und `\r` eine Zeile, und jede Zeile ist eine eigene
+Formel. Setzen Sie ein Leerzeichen dahinter: `x\n y` sind zwei Zeilen, `x\ny` ist
+dagegen der unbekannte Befehl `\ny`. Entitäten wie `&amp;` werden nicht dekodiert. In
+`<MATH>` gilt keine dieser Escape-Sequenzen.
+
+**Fehler.** Das Label zeigt `Invalid LaTeX`, wenn der Renderer einen Fehler meldet, und
+`Install a math renderer`, wenn keiner vorhanden ist. Die Einzelheiten gehen in den
+Fehlerstrom (siehe [`agseterrf`](#agseterrf)); das Rendern schlägt nicht fehl.
+
+**Grenzen.** `labelformat` wirkt nicht auf Record-Knoten und HTML-artige Labels und
+erzeugt dort eine Warnung. SVG erhält die Zeichnung; xdot, json und `getDrawOps`
+erhalten den LaTeX-Quelltext als Text. Bei einer Kante mit `labelaligned=true` bleiben
+die Formeln aufrecht.
+
+**Ihr eigener Renderer** erhält den Quelltext, die Schriftgröße in Punkt und
+`display: true` für den abgesetzten Stil. Er gibt zurück:
+
+- `width` und `height` in Punkt sowie `depth`, den Teil der Höhe unter der Grundlinie;
+- `svg`, wohlgeformtes Markup für das Innere eines `<g>`. Der Ursprung ist das linke
+  Ende der Grundlinie, y zeigt nach unten, und eine Einheit ist ein Punkt. Zeichnen Sie
+  mit `currentColor`, der `fontcolor` des Labels, und verwenden Sie keine `id`s;
+- oder `{ error }`, wenn er den Quelltext nicht zeichnen kann oder das `format` nicht
+  kennt.
+
+Der Aufruf ist synchron, weil das Layout es ist. Übergeben Sie `null`, um den Renderer
+zu entfernen.
+
+**Sicherheit:** dot-engine schreibt `svg` unverändert in die Ausgabe, daher muss der
+Renderer dafür sorgen, dass es sicher ist. `@knowvah/dot-engine-mathjax` tut das für
+jede Formel. Bei einem eigenen Renderer sind Sie dafür verantwortlich.
+
+`GvcContext.mathRenderer` und die Option `mathRenderer` von `renderAsync`,
+`renderSvgAsync` und `renderSvgInto` haben Vorrang vor dem registrierten Renderer.
+[Referenz](/reference/).
 
 ### `agseterrf`
 

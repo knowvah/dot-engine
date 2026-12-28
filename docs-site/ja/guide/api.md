@@ -117,11 +117,31 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+ラベルには LaTeX の数式を含めることができます。dot-engine は数式を自分では描画せず、ここで登録したレンダラーを呼び出します。プラグイン [`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax) には、MathJax を組み込んだレンダラーが含まれています。
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Node でもブラウザーでも動作します。ファイルは約 1.8 MB（gzip で 0.7 MB）なので、グラフに数式があるときにだけインポートしてください。サポートしていないものは、npm のプラグインのページに記載されています。
+
+属性 `labelformat=latex` は、ノード、エッジ、クラスター、グラフの `label`、`xlabel`、`headlabel`、`taillabel` を数式にします。
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+タグ `<MATH>` は、HTML 風ラベルの中で、テキストの隣や表のセルに数式を置きます。
 
 ```dot
 digraph {
@@ -129,6 +149,28 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+数式はインラインスタイルで、隣のテキストのベースライン上に、それを囲む `<FONT>` のサイズと色で描画されます。このタグは属性を取らず、他のタグを含みません。`&` と `<` は `&amp;` と `&lt;` と書くか、ソースを `<![CDATA[...]]>` に入れてください。その中では `<` と `>` が対になっている必要があります。そうでないと、DOT がラベルの終わりを見つけられません。
+
+**移植性はありません。** C 版の Graphviz にはどちらもありません。`labelformat=latex` のラベルは通常のテキストとして描画され、`<MATH>` はエラーになります。
+
+**エスケープ。** `labelformat=latex` では、TeX と同じく、バックスラッシュは後に続くすべての英字を取り込みます。そのため `\Gamma` と `\nu` はギリシャ文字です。`\G`、`\N`、`\E`、`\T`、`\H`、`\L` は、その文字が単独のときにだけ、名前をテキストとして挿入します。`\n`、`\l`、`\r` も同様に行を終わらせ、各行はそれぞれ独立した数式になります。後ろにはスペースを入れてください。`x\n y` は 2 行ですが、`x\ny` は未知のコマンド `\ny` です。`&amp;` のようなエンティティはデコードされません。これらのエスケープは `<MATH>` の中では使えません。
+
+**エラー。** レンダラーがエラーを報告するとラベルには `Invalid LaTeX` と表示され、レンダラーがなければ `Install a math renderer` と表示されます。詳細はエラーストリームに出力されます（[`agseterrf`](#agseterrf) を参照）。レンダリングは失敗しません。
+
+**制限。** `labelformat` は record ノードと HTML 風ラベルには効果がなく、警告が出ます。SVG には図が、xdot、json、`getDrawOps` には LaTeX のソースがテキストとして渡されます。`labelaligned=true` のエッジでも、数式は傾きません。
+
+**独自のレンダラー**は、ソース、ポイント単位のフォントサイズ、そしてディスプレイスタイルの場合は `display: true` を受け取ります。戻り値は次のとおりです。
+
+- `width` と `height`（ポイント単位）、および `depth`（高さのうちベースラインより下の部分）。
+- `svg`：`<g>` の中に入れる整形式のマークアップ。原点はベースラインの左端、y は下向きで、1 単位は 1 ポイントです。ラベルの `fontcolor` である `currentColor` で描画し、`id` は使わないでください。
+- または、ソースを描画できない場合や `format` が未知の場合は `{ error }`。
+
+レイアウトが同期的なので、呼び出しも同期的です。レンダラーを解除するには `null` を渡します。
+
+**セキュリティ：** dot-engine は `svg` をそのまま出力に書き込むため、安全性はレンダラーが確保する必要があります。`@knowvah/dot-engine-mathjax` は、どの数式に対してもこれを行います。独自のレンダラーでは、ご自身で確保してください。
+
+`GvcContext.mathRenderer` と、`renderAsync`、`renderSvgAsync`、`renderSvgInto` の `mathRenderer` オプションは、登録されたレンダラーより優先されます。[リファレンス](/reference/)。
 
 ### `agseterrf`
 

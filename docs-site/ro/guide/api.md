@@ -209,11 +209,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Etichetele pot conține formule LaTeX. dot-engine nu le desenează singur: apelează
+randatorul pe care îl înregistrați aici. Pluginul
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+are unul, cu MathJax inclus:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Funcționează în Node și în browser. Fișierul are aproximativ 1,8 MB, sau 0,7 MB cu gzip,
+așa că importați-l doar când un graf conține formule. Pagina pluginului de pe npm arată
+ce nu este acceptat.
+
+Atributul `labelformat=latex` transformă în formulă `label`, `xlabel`, `headlabel` și
+`taillabel` ale unui nod, ale unei muchii, ale unui cluster sau ale grafului:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Marcajul `<MATH>` pune o formulă într-o etichetă de tip HTML, lângă text sau într-o
+celulă de tabel:
 
 ```dot
 digraph {
@@ -221,6 +248,53 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Formula este în stil inline, pe linia de bază a textului de lângă ea, cu mărimea și
+culoarea elementului `<FONT>` din jur. Marcajul nu are atribute și nu conține alte
+marcaje. Scrieți `&` și `<` ca `&amp;` și `&lt;`, sau puneți sursa în `<![CDATA[...]]>`;
+acolo `<` și `>` trebuie să fie în perechi, altfel DOT nu găsește sfârșitul etichetei.
+
+**Nu este portabil.** Graphviz în C nu are niciunul dintre ele. Desenează o etichetă cu
+`labelformat=latex` ca text simplu și raportează o eroare pentru `<MATH>`.
+
+**Secvențe escape.** Cu `labelformat=latex`, o bară oblică inversă ia toate literele de
+după ea, ca în TeX, deci `\Gamma` și `\nu` sunt litere grecești. `\G`, `\N`, `\E`, `\T`,
+`\H` și `\L` inserează nume, ca text, doar când litera este singură. `\n`, `\l` și `\r`
+încheie un rând în același mod, iar fiecare rând este o formulă separată. Puneți un
+spațiu după ele: `x\n y` înseamnă două rânduri, dar `x\ny` este comanda necunoscută
+`\ny`. Entitățile precum `&amp;` nu sunt decodate. Niciuna dintre aceste secvențe nu
+funcționează în `<MATH>`.
+
+**Erori.** Eticheta arată `Invalid LaTeX` când randatorul raportează o eroare și
+`Install a math renderer` când nu există niciunul. Detaliile merg în fluxul de erori
+(vedeți [`agseterrf`](#agseterrf)); randarea nu eșuează.
+
+**Limite.** `labelformat` nu are efect asupra nodurilor record și a etichetelor de tip
+HTML și dă acolo un avertisment. SVG primește desenul; xdot, json și `getDrawOps`
+primesc sursa LaTeX ca text. O muchie cu `labelaligned=true` își păstrează formulele
+drepte.
+
+**Propriul randator** primește sursa, mărimea fontului în puncte și `display: true`
+pentru stilul afișat separat. Returnează:
+
+- `width` și `height` în puncte și `depth`, partea din înălțime aflată sub linia de
+  bază;
+- `svg`, marcaj bine format pentru interiorul unui `<g>`. Originea este capătul din
+  stânga al liniei de bază, y este orientat în jos, iar o unitate este un punct.
+  Desenați cu `currentColor`, care este `fontcolor` al etichetei, și nu folosiți
+  `id`-uri;
+- sau `{ error }` dacă nu poate desena sursa ori nu cunoaște `format`.
+
+Apelul este sincron, pentru că și așezarea este. Transmiteți `null` pentru a elimina
+randatorul.
+
+**Securitate:** dot-engine scrie `svg` în ieșire neschimbat, deci randatorul trebuie să
+se asigure că este sigur. `@knowvah/dot-engine-mathjax` face asta pentru orice formulă.
+Pentru propriul randator, răspunderea vă aparține.
+
+`GvcContext.mathRenderer` și opțiunea `mathRenderer` a funcțiilor `renderAsync`,
+`renderSvgAsync` și `renderSvgInto` au prioritate față de cel înregistrat.
+[Referință](/reference/).
 
 ### `agseterrf`
 

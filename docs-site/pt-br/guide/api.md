@@ -201,11 +201,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Os rótulos podem conter fórmulas LaTeX. O dot-engine não as desenha: ele chama o
+renderizador que você registra aqui. O plugin
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+traz um, com o MathJax embutido:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Ele funciona no Node e no navegador. O arquivo tem cerca de 1,8 MB, ou 0,7 MB com gzip;
+por isso, importe-o apenas quando um grafo tiver fórmulas. A página do plugin no npm
+lista o que ele não suporta.
+
+O atributo `labelformat=latex` transforma em fórmula `label`, `xlabel`, `headlabel` e
+`taillabel` de um nó, de uma aresta, de um cluster ou do grafo:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+A tag `<MATH>` coloca uma fórmula em um rótulo de tipo HTML, ao lado de texto ou em uma
+célula de tabela:
 
 ```dot
 digraph {
@@ -213,6 +240,48 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+A fórmula fica no estilo em linha, na linha de base do texto ao lado, com o tamanho e a
+cor do `<FONT>` em volta dela. A tag não aceita atributos nem contém outras tags.
+Escreva `&` e `<` como `&amp;` e `&lt;`, ou coloque o código em `<![CDATA[...]]>`; ali,
+`<` e `>` precisam estar em pares, senão o DOT não encontra o fim do rótulo.
+
+**Não é portável.** O Graphviz em C não tem nenhum dos dois. Ele desenha um rótulo com
+`labelformat=latex` como texto simples e informa um erro para `<MATH>`.
+
+**Escapes.** Com `labelformat=latex`, uma barra invertida leva todas as letras que a
+seguem, como no TeX; assim, `\Gamma` e `\nu` são letras gregas. `\G`, `\N`, `\E`, `\T`,
+`\H` e `\L` inserem nomes, como texto, somente quando a letra está sozinha. `\n`, `\l` e
+`\r` terminam uma linha do mesmo modo, e cada linha é uma fórmula própria. Coloque um
+espaço depois deles: `x\n y` são duas linhas, mas `x\ny` é o comando desconhecido `\ny`.
+Entidades como `&amp;` não são decodificadas. Nenhum desses escapes funciona em
+`<MATH>`.
+
+**Erros.** O rótulo mostra `Invalid LaTeX` quando o renderizador informa um erro, e
+`Install a math renderer` quando não há nenhum. Os detalhes vão para o fluxo de erros
+(veja [`agseterrf`](#agseterrf)); a renderização não falha.
+
+**Limites.** `labelformat` não tem efeito em nós record nem em rótulos de tipo HTML, e
+gera um aviso neles. O SVG recebe o desenho; xdot, json e `getDrawOps` recebem o código
+LaTeX como texto. Uma aresta com `labelaligned=true` mantém suas fórmulas na horizontal.
+
+**Seu próprio renderizador** recebe o código, o tamanho da fonte em pontos e
+`display: true` para o estilo de destaque. Ele retorna:
+
+- `width` e `height` em pontos, e `depth`, a parte da altura abaixo da linha de base;
+- `svg`, marcação bem formada para o interior de um `<g>`. A origem é a extremidade
+  esquerda da linha de base, y aponta para baixo e uma unidade é um ponto. Pinte com
+  `currentColor`, que é o `fontcolor` do rótulo, e não use `id`s;
+- ou `{ error }` se não puder desenhar o código ou não conhecer o `format`.
+
+A chamada é síncrona, porque o layout é. Passe `null` para remover o renderizador.
+
+**Segurança:** o dot-engine escreve `svg` na saída como está, então o renderizador
+precisa garantir que ele seja seguro. `@knowvah/dot-engine-mathjax` faz isso para
+qualquer fórmula. No seu próprio renderizador, isso cabe a você.
+
+`GvcContext.mathRenderer` e a opção `mathRenderer` de `renderAsync`, `renderSvgAsync` e
+`renderSvgInto` têm precedência sobre o registrado. [Referência](/reference/).
 
 ### `agseterrf`
 

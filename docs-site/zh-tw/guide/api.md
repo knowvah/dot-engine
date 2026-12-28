@@ -117,11 +117,31 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+標籤可以包含 LaTeX 公式。dot-engine 本身不繪製公式，而是呼叫您在此註冊的轉譯器。外掛程式 [`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax) 提供了一個內建 MathJax 的轉譯器：
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+它可在 Node 和瀏覽器中執行。檔案約 1.8 MB，gzip 後為 0.7 MB，因此請只在圖中有公式時才匯入。外掛程式的 npm 頁面列出了它不支援的內容。
+
+屬性 `labelformat=latex` 會把節點、邊、叢集或圖的 `label`、`xlabel`、`headlabel` 和 `taillabel` 變成公式：
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+標記 `<MATH>` 可在 HTML 類標籤中放入公式，位於文字旁邊或表格儲存格內：
 
 ```dot
 digraph {
@@ -129,6 +149,28 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+公式採用行內樣式，位於旁邊文字的基線上，大小和顏色取自包圍它的 `<FONT>`。此標記不接受屬性，也不能包含其他標記。請把 `&` 和 `<` 寫成 `&amp;` 和 `&lt;`，或把原始碼放進 `<![CDATA[...]]>`；其中的 `<` 和 `>` 必須成對出現，否則 DOT 找不到標籤的結尾。
+
+**不可攜。** C 版 Graphviz 兩者都沒有。它會把 `labelformat=latex` 的標籤繪製成一般文字，並對 `<MATH>` 回報錯誤。
+
+**跳脫序列。** 使用 `labelformat=latex` 時，反斜線會像在 TeX 中那樣帶上其後的所有字母，因此 `\Gamma` 和 `\nu` 是希臘字母。`\G`、`\N`、`\E`、`\T`、`\H` 和 `\L` 只有在字母單獨出現時，才會以文字形式插入名稱。`\n`、`\l` 和 `\r` 同樣會結束一行，每一行都是獨立的公式。請在它們後面加一個空格：`x\n y` 是兩行，而 `x\ny` 是未知命令 `\ny`。`&amp;` 之類的實體不會被解碼。這些跳脫序列在 `<MATH>` 中都不起作用。
+
+**錯誤。** 轉譯器回報錯誤時，標籤顯示 `Invalid LaTeX`；沒有轉譯器時，顯示 `Install a math renderer`。詳細資訊會寫入錯誤串流（請參閱 [`agseterrf`](#agseterrf)）；轉譯不會失敗。
+
+**限制。** `labelformat` 對 record 節點和 HTML 類標籤沒有作用，並會在那裡發出警告。SVG 得到圖形；xdot、json 和 `getDrawOps` 得到文字形式的 LaTeX 原始碼。帶有 `labelaligned=true` 的邊，其公式保持水平。
+
+**您自己的轉譯器**會收到原始碼、以點為單位的字型大小，以及表示獨立公式樣式的 `display: true`。它傳回：
+
+- 以點為單位的 `width` 和 `height`，以及 `depth`，即高度中位於基線以下的部分；
+- `svg`，用於 `<g>` 內部、格式正確的標記。原點是基線的左端，y 軸向下，一個單位等於一點。請使用 `currentColor` 繪製，它就是標籤的 `fontcolor`，並且不要使用 `id`；
+- 如果無法繪製原始碼或不認得該 `format`，則傳回 `{ error }`。
+
+呼叫是同步的，因為版面配置是同步的。傳入 `null` 可清除轉譯器。
+
+**安全性：** dot-engine 會把 `svg` 原樣寫入輸出，因此必須由轉譯器確保其安全。`@knowvah/dot-engine-mathjax` 對任何公式都會做到這一點。使用自己的轉譯器時，則由您負責。
+
+`GvcContext.mathRenderer` 以及 `renderAsync`、`renderSvgAsync` 和 `renderSvgInto` 的 `mathRenderer` 選項優先於已註冊的轉譯器。請參閱[參考](/reference/)。
 
 ### `agseterrf`
 

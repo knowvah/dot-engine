@@ -188,11 +188,31 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+레이블에 LaTeX 수식을 넣을 수 있습니다. dot-engine은 수식을 직접 그리지 않고 여기에 등록한 렌더러를 호출합니다. 플러그인 [`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)에는 MathJax가 내장된 렌더러가 들어 있습니다.
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Node와 브라우저에서 모두 동작합니다. 파일은 약 1.8 MB(gzip 적용 시 0.7 MB)이므로 그래프에 수식이 있을 때만 가져오세요. 지원하지 않는 항목은 npm의 플러그인 페이지에 나와 있습니다.
+
+속성 `labelformat=latex`는 노드, 에지, 클러스터 또는 그래프의 `label`, `xlabel`, `headlabel`, `taillabel`을 수식으로 만듭니다.
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+태그 `<MATH>`는 HTML 유사 레이블에서 텍스트 옆이나 표의 셀에 수식을 넣습니다.
 
 ```dot
 digraph {
@@ -200,6 +220,28 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+수식은 인라인 스타일로, 옆에 있는 텍스트의 기준선 위에, 수식을 감싼 `<FONT>`의 크기와 색으로 그려집니다. 이 태그는 속성을 받지 않으며 다른 태그를 포함할 수 없습니다. `&`와 `<`는 `&amp;`와 `&lt;`로 쓰거나 소스를 `<![CDATA[...]]>` 안에 넣으세요. 그 안에서는 `<`와 `>`가 짝을 이루어야 하며, 그렇지 않으면 DOT이 레이블의 끝을 찾지 못합니다.
+
+**이식성이 없습니다.** C 버전 Graphviz에는 둘 다 없습니다. `labelformat=latex` 레이블은 일반 텍스트로 그리고, `<MATH>`에 대해서는 오류를 보고합니다.
+
+**이스케이프.** `labelformat=latex`에서는 TeX처럼 백슬래시가 뒤따르는 모든 글자를 가져가므로 `\Gamma`와 `\nu`는 그리스 문자입니다. `\G`, `\N`, `\E`, `\T`, `\H`, `\L`은 글자가 단독으로 있을 때만 이름을 텍스트로 넣습니다. `\n`, `\l`, `\r`도 같은 방식으로 줄을 끝내며, 각 줄은 별개의 수식입니다. 뒤에 공백을 넣으세요. `x\n y`는 두 줄이지만 `x\ny`는 알 수 없는 명령 `\ny`입니다. `&amp;` 같은 엔티티는 디코딩되지 않습니다. 이 이스케이프는 모두 `<MATH>` 안에서 동작하지 않습니다.
+
+**오류.** 렌더러가 오류를 보고하면 레이블에 `Invalid LaTeX`가, 렌더러가 없으면 `Install a math renderer`가 표시됩니다. 자세한 내용은 오류 스트림으로 갑니다([`agseterrf`](#agseterrf) 참조). 렌더링은 실패하지 않습니다.
+
+**제한.** `labelformat`은 record 노드와 HTML 유사 레이블에는 효과가 없으며 경고를 냅니다. SVG는 그림을 받고, xdot, json, `getDrawOps`는 LaTeX 소스를 텍스트로 받습니다. `labelaligned=true`인 에지에서도 수식은 기울어지지 않습니다.
+
+**직접 만든 렌더러**는 소스, 포인트 단위의 글꼴 크기, 그리고 디스플레이 스타일일 때 `display: true`를 받습니다. 반환값은 다음과 같습니다.
+
+- 포인트 단위의 `width`와 `height`, 그리고 높이 중 기준선 아래 부분인 `depth`;
+- `<g>` 안에 들어갈 올바른 형식의 마크업인 `svg`. 원점은 기준선의 왼쪽 끝이고, y는 아래를 향하며, 한 단위는 1포인트입니다. 레이블의 `fontcolor`인 `currentColor`로 칠하고 `id`는 사용하지 마세요;
+- 또는 소스를 그릴 수 없거나 `format`을 모르면 `{ error }`.
+
+레이아웃이 동기식이므로 호출도 동기식입니다. 렌더러를 해제하려면 `null`을 전달하세요.
+
+**보안:** dot-engine은 `svg`를 그대로 출력에 쓰므로 안전성은 렌더러가 보장해야 합니다. `@knowvah/dot-engine-mathjax`는 모든 수식에 대해 이를 보장합니다. 직접 만든 렌더러에서는 직접 보장해야 합니다.
+
+`GvcContext.mathRenderer`와 `renderAsync`, `renderSvgAsync`, `renderSvgInto`의 `mathRenderer` 옵션은 등록된 렌더러보다 우선합니다. [참고 자료](/reference/).
 
 ### `agseterrf`
 

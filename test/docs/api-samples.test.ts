@@ -7,8 +7,8 @@
 // front of it, `<!-- ts-check: skip <reason> -->` leaves it out (the reason is
 // required). A marker is one line, and its text runs to the last `-->` on it.
 // Markers live in prose, so fence bodies, which the translated pages copy byte
-// for byte, stay as they are. The optional peers the samples import (`canvas`,
-// `dompurify`) get ambient stubs, so those samples are checked too.
+// for byte, stay as they are. The packages the samples import (`canvas`,
+// `dompurify`, the MathJax plugin) get ambient stubs, so those samples are checked too.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,7 +31,7 @@ const TIMEOUT_MS = 60_000;
  */
 const SAMPLE_FENCES: Record<string, number> = {
   'README.md': 9,
-  'docs-site/guide/api.md': 2,
+  'docs-site/guide/api.md': 3,
   'docs-site/guide/browser.md': 5,
   'docs-site/guide/build-a-graph.md': 2,
   'docs-site/guide/errors.md': 3,
@@ -54,6 +54,9 @@ const AMBIENT_TEXT = `declare module 'canvas' {
 declare module 'dompurify' {
   const DOMPurify: { sanitize(dirty: string, cfg?: { USE_PROFILES?: { svg?: boolean } }): string };
   export default DOMPurify;
+}
+declare module '@knowvah/dot-engine-mathjax' {
+  export function createMathRenderer(): import('@knowvah/dot-engine').MathRenderer;
 }
 `;
 
