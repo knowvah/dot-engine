@@ -11,6 +11,10 @@ The maintainer has already decided the syntax, that LaTeX wins over DOT escapes,
 the two error texts, the labels the attribute covers, and a separate plugin package in this
 repository that shares dot-engine's version number.
 
+Amended 2026-12-28, after the plugin was built (issue #460): the base and AMS commands are not
+safe by themselves, so decision 16 now rests on a fixed list of what the plugin writes. The
+syntax and the `MathRenderer` interface are unchanged. The amended text is marked.
+
 ## Context
 
 People want formulas in labels. C Graphviz has no math, so today they draw them elsewhere and
@@ -113,9 +117,14 @@ maintainer wants it to work well here first, and to look at a proposal to Graphv
 
 15. **dot-engine writes the renderer's `svg` as it is.** The renderer is the caller's code, so
     keeping it safe is the renderer's part of the contract.
-16. **Our renderer keeps it safe.** It loads only the base and AMS commands: no links, no HTML,
-    no macro definitions, no loading of extensions. It limits the length of the source and the
-    size of the drawing, and removes MathJax's `data-` attributes.
+16. **Our renderer keeps it safe** (amended).
+    - It writes the SVG itself, from a fixed list of elements and attribute values. A formula
+      that needs anything else is an error. MathJax's `data-` attributes are left out.
+    - It loads the base and AMS commands, and `textmacros`, which reads the escapes that
+      decision 7 puts in `\text{}`. It loads nothing for links, HTML, colours or definitions.
+    - It refuses `\DeclareMathOperator`, `\ref`, `\eqref` and `\tag`, which are among those
+      commands.
+    - A source has at most 2,000 characters, and a drawing is at most 1,000 em wide and high.
 
 ## Evidence
 
@@ -130,6 +139,18 @@ A trial with MathJax 4.1.3 on 2026-12-26, in Node and in Chrome:
 - 5,000 letters gave 5 MB of SVG, and `\rule` a box of any size. MathJax's `maxBuffer` stopped
   neither. Deep nesting ended in an error that the renderer can catch.
 - `\tag` gives a drawing without a size. Our renderer reports it as an error.
+
+Amended: building the plugin showed what the trial had missed.
+
+- `\mmlToken`, a base command, takes `href`, `id`, `class` and `style`:
+  `\mmlToken{mi}[href="javascript:..."]{y}` gave a working link. It cannot be refused by name,
+  since `\pmod` and `\varliminf` use it.
+- `\ref` and `\eqref` write links. `\DeclareMathOperator` defines a command that later formulas
+  have too.
+- Without `textmacros`, `\text{a\_b}` shows the backslash.
+- MathJax gives the lines and frames of tables their width, fill and dashes in a style sheet,
+  which a label does not have. The plugin writes them as attributes.
+- Within the limits, the worst source found gave 1.4 MB of SVG in under 0.2 s.
 
 ## Left for later: MathML
 
