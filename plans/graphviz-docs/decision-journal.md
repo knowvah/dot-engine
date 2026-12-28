@@ -19,3 +19,10 @@
 | 2026-12-28 | T1 | Filed #484 to #498. The size of head labels beside `labelangle` was already #327 | The spec asks for an issue for each bug; no change in `src/` |
 | 2026-12-28 | T1 | sfdp: `works`, with no render as evidence for the engine | Its positions differ from native in the last digits, which is the accepted drift |
 | 2026-12-28 | B1 gates | typecheck 0; three shards 0 (20,111 tests); docs:build 0 in 59 s; i18n-status 0 missing, stale pages as in the baseline; only write-set files changed | `codeql:gate` runs before the hand-over |
+| 2026-12-28 | T1 fix | Two `fix(T1)` commits corrected the engines, defaults or notes of 14 attributes; #499 filed | The comparison with graphviz.org in T2 showed the errors. Each was settled with the C source and drawings from native Graphviz |
+| 2026-12-28 | T2 | 53 topics; every feature on exactly one page | Within "about 50" of decision 2. With the index, A–Z, tutorials and plugins pages the total is nearer 60, more than T3 measured |
+| 2026-12-28 | T2 | Assets are matched by script: names in lists, front matter, code spans and golden inputs. At most three goldens a feature | Repeatable, and the smallest goldens are the most useful as samples |
+| 2026-12-28 | T2 | The dot and neato guides were searched for keywords, not checked claim by claim | T6 to T10 check the claims they use; holes.md says so |
+| 2026-12-28 | T2 | Proposed pilots: `cluster-edges` (simple) and `html-tables` (hard) | T5 asks for one of each |
+| 2026-12-28 | T2 | T2 stays unticked | "The maintainer has reviewed the outline" is one of its criteria |
+| 2026-12-28 | B2 gates | typecheck 0; three shards 0 (20,111 tests); docs:build 0; i18n-status 0 missing, 10 stale a locale as in the baseline; only write-set files changed | `codeql:gate` is recorded below |
