@@ -202,11 +202,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Etiketler LaTeX formülleri içerebilir. dot-engine bunları kendisi çizmez; burada
+kaydettiğiniz render motorunu çağırır.
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+eklentisinde, MathJax içine yerleştirilmiş hâlde böyle bir motor vardır:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Node'da ve tarayıcıda çalışır. Dosya yaklaşık 1,8 MB, gzip ile 0,7 MB'tır; bu yüzden onu
+yalnızca bir grafta formül olduğunda içe aktarın. Eklentinin npm sayfası neleri
+desteklemediğini listeler.
+
+`labelformat=latex` özniteliği bir düğümün, kenarın, kümenin veya grafın `label`,
+`xlabel`, `headlabel` ve `taillabel` değerlerini formüle dönüştürür:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+`<MATH>` etiketi, HTML benzeri bir etikete, metnin yanına veya bir tablo hücresine
+formül koyar:
 
 ```dot
 digraph {
@@ -214,6 +241,52 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Formül satır içi stildedir, yanındaki metnin taban çizgisinde durur, boyutunu ve rengini
+onu çevreleyen `<FONT>` öğesinden alır. `<MATH>` öznitelik almaz ve başka öğe içermez.
+`&` ve `<` karakterlerini `&amp;` ve `&lt;` olarak yazın ya da kaynağı `<![CDATA[...]]>`
+içine koyun; orada `<` ve `>` çiftler hâlinde olmalıdır, yoksa DOT etiketin sonunu
+bulamaz.
+
+**Taşınabilir değildir.** C ile yazılmış Graphviz'de ikisi de yoktur.
+`labelformat=latex` olan bir etiketi düz metin olarak çizer, `<MATH>` için hata
+bildirir.
+
+**Kaçış dizileri.** `labelformat=latex` ile ters eğik çizgi, TeX'te olduğu gibi
+kendisinden sonraki bütün harfleri alır; yani `\Gamma` ve `\nu` Yunan harfleridir. `\G`,
+`\N`, `\E`, `\T`, `\H` ve `\L` yalnızca harf tek başınaysa adları metin olarak ekler.
+`\n`, `\l` ve `\r` da aynı şekilde satırı bitirir ve her satır ayrı bir formüldür.
+Arkalarına boşluk koyun: `x\n y` iki satırdır, `x\ny` ise bilinmeyen `\ny` komutudur.
+`&amp;` gibi varlıkların kodu çözülmez. Bu dizilerin hiçbiri `<MATH>` içinde çalışmaz.
+
+**Hatalar.** Render motoru hata bildirdiğinde etikette `Invalid LaTeX`, motor yoksa
+`Install a math renderer` görünür. Ayrıntılar hata akışına gider
+([`agseterrf`](#agseterrf) bölümüne bakın); render başarısız olmaz.
+
+**Sınırlar.** `labelformat`, record düğümlerini ve HTML benzeri etiketleri etkilemez,
+bunlarda uyarı verir. SVG çizimi alır; xdot, json ve `getDrawOps` LaTeX kaynağını metin
+olarak alır. `labelaligned=true` olan bir kenarın formülleri dik kalır.
+
+**Kendi render motorunuz** kaynağı, punto cinsinden yazı tipi boyutunu ve ayrı satır
+stili için `display: true` değerini alır. Şunları döndürür:
+
+- punto cinsinden `width` ve `height` ile yüksekliğin taban çizgisi altında kalan bölümü
+  olan `depth`;
+- `svg`, bir `<g>` öğesinin içi için düzgün biçimlendirilmiş işaretleme. Başlangıç
+  noktası taban çizgisinin sol ucudur, y aşağıyı gösterir ve bir birim bir puntodur.
+  Etiketin `fontcolor` değeri olan `currentColor` ile çizin ve `id` kullanmayın;
+- ya da kaynağı çizemiyorsa veya `format` değerini bilmiyorsa `{ error }`.
+
+Çağrı eşzamanlıdır, çünkü yerleşim de öyledir. Render motorunu kaldırmak için `null`
+verin.
+
+**Güvenlik:** dot-engine `svg` değerini çıktıya olduğu gibi yazar, bu yüzden güvenli
+olmasını render motoru sağlamalıdır. `@knowvah/dot-engine-mathjax` bunu her formül için
+yapar. Kendi motorunuzda bu size aittir.
+
+`GvcContext.mathRenderer` ile `renderAsync`, `renderSvgAsync` ve `renderSvgInto`
+işlevlerinin `mathRenderer` seçeneği, kayıtlı motora göre önceliklidir.
+[Başvuru](/reference/).
 
 ### `agseterrf`
 

@@ -191,11 +191,37 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Merkimiðar geta innihaldið LaTeX-formúlur. dot-engine teiknar þær ekki sjálft heldur
+kallar á teiknivélina sem þú skráir hér. Viðbótin
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+er með eina slíka, með MathJax innbyggt:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Hún keyrir í Node og í vafranum. Skráin er um 1,8 MB, eða 0,7 MB með gzip, svo flyttu
+hana aðeins inn þegar graf inniheldur formúlur. Á síðu viðbótarinnar á npm er talið upp
+hvað hún styður ekki.
+
+Eigindið `labelformat=latex` gerir `label`, `xlabel`, `headlabel` og `taillabel` á hnút,
+legg, klasa eða grafinu að formúlu:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Merkið `<MATH>` setur formúlu í HTML-líkan merkimiða, við hlið texta eða í töflureit:
 
 ```dot
 digraph {
@@ -203,6 +229,50 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Formúlan er í línustíl, á grunnlínu textans við hliðina, með stærð og lit `<FONT>` sem
+umlykur hana. Merkið tekur engin eigindi og inniheldur engin önnur merki. Skrifaðu `&`
+og `<` sem `&amp;` og `&lt;`, eða settu frumtextann í `<![CDATA[...]]>`; þar verða `<`
+og `>` að vera í pörum, annars finnur DOT ekki enda merkimiðans.
+
+**Ekki flytjanlegt.** C-útgáfa Graphviz hefur hvorugt. Hún teiknar merkimiða með
+`labelformat=latex` sem venjulegan texta og tilkynnir villu fyrir `<MATH>`.
+
+**Lausnarrunur.** Með `labelformat=latex` tekur öfugt skástrik alla bókstafi sem á eftir
+koma, eins og í TeX, svo `\Gamma` og `\nu` eru grískir bókstafir. `\G`, `\N`, `\E`,
+`\T`, `\H` og `\L` setja inn nöfn, sem texta, aðeins þegar bókstafurinn stendur einn.
+`\n`, `\l` og `\r` enda línu á sama hátt og hver lína er sjálfstæð formúla. Settu bil á
+eftir þeim: `x\n y` er tvær línur en `x\ny` er óþekkta skipunin `\ny`. Einindi eins og
+`&amp;` eru ekki afkóðuð. Engin þessara runa virkar í `<MATH>`.
+
+**Villur.** Merkimiðinn sýnir `Invalid LaTeX` þegar teiknivélin tilkynnir villu og
+`Install a math renderer` þegar engin er til staðar. Nánari upplýsingar fara í
+villustrauminn (sjá [`agseterrf`](#agseterrf)); teikningin mistekst ekki.
+
+**Takmarkanir.** `labelformat` hefur engin áhrif á record-hnúta og HTML-líka merkimiða
+og gefur þar viðvörun. SVG fær teikninguna; xdot, json og `getDrawOps` fá
+LaTeX-frumtextann sem texta. Leggur með `labelaligned=true` heldur formúlum sínum
+uppréttum.
+
+**Þín eigin teiknivél** fær frumtextann, leturstærðina í punktum og `display: true`
+fyrir sjálfstæðan stíl. Hún skilar:
+
+- `width` og `height` í punktum, og `depth`, þeim hluta hæðarinnar sem er undir
+  grunnlínunni;
+- `svg`, vel mynduðu ívafsmáli fyrir innihald `<g>`. Upphafspunkturinn er vinstri endi
+  grunnlínunnar, y vísar niður og ein eining er einn punktur. Teiknaðu með
+  `currentColor`, sem er `fontcolor` merkimiðans, og notaðu ekki `id`;
+- eða `{ error }` ef hún getur ekki teiknað frumtextann eða þekkir ekki `format`.
+
+Kallið er samstillt af því að uppsetningin er það. Gefðu `null` til að fjarlægja
+teiknivélina.
+
+**Öryggi:** dot-engine skrifar `svg` óbreytt í úttakið, svo teiknivélin verður að
+tryggja að það sé öruggt. `@knowvah/dot-engine-mathjax` gerir það fyrir allar formúlur.
+Með þinni eigin teiknivél er það undir þér komið.
+
+`GvcContext.mathRenderer` og valkosturinn `mathRenderer` í `renderAsync`,
+`renderSvgAsync` og `renderSvgInto` ganga fyrir þeirri skráðu. [Tilvísun](/reference/).
 
 ### `agseterrf`
 

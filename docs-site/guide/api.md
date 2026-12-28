@@ -210,9 +210,29 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
-Labels can hold LaTeX math. C Graphviz does not have this. The attribute
-`labelformat=latex` makes `label`, `xlabel`, `headlabel` and `taillabel` of a node, an
-edge, a cluster or the graph a formula:
+Labels can hold LaTeX math. dot-engine does not draw it itself: it calls the renderer
+that you register here. The plugin
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+has one, with MathJax built in:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+It runs in Node and in the browser. The file is about 1.8 MB, or 0.7 MB with gzip, so
+import it only when a graph has math. The plugin's page on npm lists what it does not
+support.
+
+The attribute `labelformat=latex` makes `label`, `xlabel`, `headlabel` and `taillabel`
+of a node, an edge, a cluster or the graph a formula:
 
 ```dot
 digraph {
@@ -231,15 +251,32 @@ digraph {
 
 The formula is in inline style, on the baseline of the text beside it, with the size and
 colour of the `<FONT>` around it. The tag takes no attributes and holds no other tags.
-Write `&` and `<` as `&amp;` and `&lt;`, or put the source in `<![CDATA[...]]>`; `<` and `>`
-must be in pairs there, or DOT does not find the end of the label. The escapes below, such
-as `\N` and `\n`, do not work in the tag.
+Write `&` and `<` as `&amp;` and `&lt;`, or put the source in `<![CDATA[...]]>`; there,
+`<` and `>` must be in pairs, or DOT does not find the end of the label.
 
-dot-engine does not draw math itself. It calls the renderer you register here, which
-gets the source, the font size in points, and `display: true` for display style. It
-returns:
+**Not portable.** C Graphviz has neither of them. It draws a `labelformat=latex` label
+as plain text, and reports an error for `<MATH>`.
 
-- `width` and `height` in points, and `depth`, the part of the height below the baseline;
+**Escapes.** With `labelformat=latex`, a backslash takes all letters after it, as in
+TeX, so `\Gamma` and `\nu` are Greek letters. `\G`, `\N`, `\E`, `\T`, `\H` and `\L` put
+in names, as text, only when the letter stands alone. `\n`, `\l` and `\r` end a line in
+the same way, and each line is a formula of its own. Put a space after them: `x\n y` is
+two lines, but `x\ny` is the unknown command `\ny`. Entities such as `&amp;` are not
+decoded. None of these escapes work in `<MATH>`.
+
+**Errors.** The label shows `Invalid LaTeX` when the renderer reports an error, and
+`Install a math renderer` when there is none. The details go to the error stream (see
+[`agseterrf`](#agseterrf)); the render does not fail.
+
+**Limits.** `labelformat` has no effect on record nodes and HTML-like labels, and gives
+a warning there. SVG gets the drawing; xdot, json and `getDrawOps` get the LaTeX source
+as text. An edge with `labelaligned=true` keeps its math upright.
+
+**Your own renderer** gets the source, the font size in points, and `display: true` for
+display style. It returns:
+
+- `width` and `height` in points, and `depth`, the part of the height below the
+  baseline;
 - `svg`, well-formed markup for the inside of a `<g>`. The origin is the left end of the
   baseline, y points down, and one unit is one point. Paint with `currentColor`, which
   is the label's `fontcolor`, and do not use `id`s;
@@ -247,22 +284,9 @@ returns:
 
 The call is synchronous, because layout is. Pass `null` to clear the renderer.
 
-**Security:** dot-engine writes `svg` to the output as it is. Make sure that your
-renderer gives safe markup for any source.
-
-**Escapes.** A backslash takes all letters after it, as in TeX, so `\Gamma` and `\nu` are
-letters. `\G`, `\N`, `\E`, `\T`, `\H` and `\L` put in names, as text, only when the letter
-stands alone. `\n`, `\l` and `\r` end a line in the same way, and each line is a formula of
-its own. Put a space after them: `x\n y` is two lines, but `x\ny` is the unknown command
-`\ny`. Entities such as `&amp;` are not decoded.
-
-**Errors.** The label says `Invalid LaTeX` when the renderer reports an error, and
-`Install a math renderer` when there is none. The details go to the error stream (see
-[`agseterrf`](#agseterrf)); the render does not fail.
-
-**Limits.** The attribute has no effect on record nodes and HTML-like labels, and gives a
-warning there; use `<MATH>` in HTML-like labels. SVG gets the drawing; xdot, json and `getDrawOps` get the LaTeX source as
-text. An edge with `labelaligned=true` keeps its math upright.
+**Security:** dot-engine writes `svg` to the output as it is, so the renderer must keep
+it safe. `@knowvah/dot-engine-mathjax` does that for any formula. For your own renderer,
+it is up to you.
 
 `GvcContext.mathRenderer` and the `mathRenderer` option of `renderAsync`,
 `renderSvgAsync` and `renderSvgInto` take precedence over the registered one.

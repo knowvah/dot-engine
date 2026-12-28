@@ -209,11 +209,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Les étiquettes peuvent contenir des formules LaTeX. dot-engine ne les dessine pas
+lui-même : il appelle le moteur de rendu que vous enregistrez ici. Le plugin
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+en fournit un, avec MathJax intégré :
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Il fonctionne dans Node et dans le navigateur. Le fichier pèse environ 1,8 Mo, ou 0,7 Mo
+avec gzip ; ne l’importez donc que lorsqu’un graphe contient des formules. La page du
+plugin sur npm indique ce qu’il ne prend pas en charge.
+
+L’attribut `labelformat=latex` fait de `label`, `xlabel`, `headlabel` et `taillabel`
+d’un nœud, d’une arête, d’un cluster ou du graphe une formule :
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+La balise `<MATH>` place une formule dans une étiquette de type HTML, à côté de texte ou
+dans une cellule de tableau :
 
 ```dot
 digraph {
@@ -221,6 +248,52 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+La formule est en style en ligne, sur la ligne de base du texte voisin, avec la taille
+et la couleur du `<FONT>` qui l’entoure. La balise n’a pas d’attributs et ne contient
+pas d’autres balises. Écrivez `&` et `<` sous la forme `&amp;` et `&lt;`, ou placez la
+source dans `<![CDATA[...]]>` ; là, `<` et `>` doivent aller par paires, sinon DOT ne
+trouve pas la fin de l’étiquette.
+
+**Non portable.** Le Graphviz en C ne connaît ni l’un ni l’autre. Il dessine une
+étiquette `labelformat=latex` comme du texte simple et signale une erreur pour `<MATH>`.
+
+**Échappements.** Avec `labelformat=latex`, une barre oblique inverse prend toutes les
+lettres qui la suivent, comme en TeX : `\Gamma` et `\nu` sont donc des lettres grecques.
+`\G`, `\N`, `\E`, `\T`, `\H` et `\L` insèrent des noms, sous forme de texte, seulement
+si la lettre est isolée. `\n`, `\l` et `\r` terminent une ligne de la même façon, et
+chaque ligne est une formule à part. Mettez une espace après : `x\n y` donne deux
+lignes, mais `x\ny` est la commande inconnue `\ny`. Les entités comme `&amp;` ne sont
+pas décodées. Aucun de ces échappements ne fonctionne dans `<MATH>`.
+
+**Erreurs.** L’étiquette affiche `Invalid LaTeX` quand le moteur de rendu signale une
+erreur, et `Install a math renderer` quand il n’y en a pas. Les détails vont dans le
+flux d’erreurs (voir [`agseterrf`](#agseterrf)) ; le rendu n’échoue pas.
+
+**Limites.** `labelformat` n’a pas d’effet sur les nœuds record ni sur les étiquettes de
+type HTML, et y produit un avertissement. SVG reçoit le dessin ; xdot, json et
+`getDrawOps` reçoivent la source LaTeX sous forme de texte. Une arête avec
+`labelaligned=true` garde ses formules droites.
+
+**Votre propre moteur de rendu** reçoit la source, la taille de police en points, et
+`display: true` pour le style hors texte. Il renvoie :
+
+- `width` et `height` en points, et `depth`, la partie de la hauteur située sous la
+  ligne de base ;
+- `svg`, un balisage bien formé pour l’intérieur d’un `<g>`. L’origine est l’extrémité
+  gauche de la ligne de base, y va vers le bas, et une unité vaut un point. Peignez avec
+  `currentColor`, qui est le `fontcolor` de l’étiquette, et n’utilisez pas d’`id` ;
+- ou `{ error }` s’il ne peut pas dessiner la source ou ne connaît pas le `format`.
+
+L’appel est synchrone, car la mise en page l’est. Passez `null` pour retirer le moteur
+de rendu.
+
+**Sécurité :** dot-engine écrit `svg` tel quel dans la sortie ; c’est donc au moteur de
+rendu de garantir qu’il est sûr. `@knowvah/dot-engine-mathjax` le fait pour toute
+formule. Pour votre propre moteur, c’est à vous d’y veiller.
+
+`GvcContext.mathRenderer` et l’option `mathRenderer` de `renderAsync`, `renderSvgAsync`
+et `renderSvgInto` ont priorité sur celui qui est enregistré. [Référence](/reference/).
 
 ### `agseterrf`
 

@@ -21,6 +21,9 @@ const svg = renderSvg(String.raw`digraph {
 }`, 'dot');
 ```
 
+In an HTML-like label, use the tag `<MATH>`: `label=<Energy: <MATH>E = mc^2</MATH>>`. The
+[guide](https://dot-engine.knowvah.com/guide/api#setmathrenderer) has the details.
+
 Create one renderer and keep it.
 
 MathJax and its TeX font are built in, so there is nothing else to install. That makes the

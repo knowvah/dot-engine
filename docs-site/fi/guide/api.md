@@ -208,11 +208,37 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Selitteissä voi olla LaTeX-kaavoja. dot-engine ei piirrä niitä itse, vaan kutsuu tässä
+rekisteröimääsi renderöijää. Liitännäisessä
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+on sellainen, ja MathJax on siinä valmiina:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Se toimii Nodessa ja selaimessa. Tiedosto on noin 1,8 Mt, gzipillä 0,7 Mt, joten tuo se
+vain, kun graafissa on kaavoja. Liitännäisen npm-sivulla kerrotaan, mitä se ei tue.
+
+Attribuutti `labelformat=latex` tekee solmun, kaaren, klusterin tai graafin
+attribuuteista `label`, `xlabel`, `headlabel` ja `taillabel` kaavan:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Tagi `<MATH>` lisää kaavan HTML-tyyppiseen selitteeseen, tekstin viereen tai taulukon
+soluun:
 
 ```dot
 digraph {
@@ -220,6 +246,53 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Kaava on tekstinsisäisessä tyylissä viereisen tekstin peruslinjalla, ja sen koko ja väri
+tulevat ympäröivästä `<FONT>`-tagista. Tagilla ei ole attribuutteja, eikä se sisällä
+muita tageja. Kirjoita `&` ja `<` muodossa `&amp;` ja `&lt;`, tai laita lähdekoodi
+osioon `<![CDATA[...]]>`; siellä merkkien `<` ja `>` on oltava pareittain, muuten DOT ei
+löydä selitteen loppua.
+
+**Ei siirrettävä.** C-kielisessä Graphvizissä ei ole kumpaakaan. Se piirtää selitteen,
+jolla on `labelformat=latex`, tavallisena tekstinä ja ilmoittaa virheen tagista
+`<MATH>`.
+
+**Ohjausmerkit.** Kun käytössä on `labelformat=latex`, kenoviiva ottaa kaikki sitä
+seuraavat kirjaimet, kuten TeXissä, joten `\Gamma` ja `\nu` ovat kreikkalaisia
+kirjaimia. `\G`, `\N`, `\E`, `\T`, `\H` ja `\L` lisäävät nimiä tekstinä vain, kun
+kirjain on yksin. `\n`, `\l` ja `\r` päättävät rivin samalla tavalla, ja jokainen rivi
+on oma kaavansa. Laita niiden perään välilyönti: `x\n y` on kaksi riviä, mutta `x\ny` on
+tuntematon komento `\ny`. Entiteettejä, kuten `&amp;`, ei pureta. Mikään näistä ei toimi
+tagissa `<MATH>`.
+
+**Virheet.** Selitteessä näkyy `Invalid LaTeX`, kun renderöijä ilmoittaa virheestä, ja
+`Install a math renderer`, kun renderöijää ei ole. Yksityiskohdat menevät virhevirtaan
+(katso [`agseterrf`](#agseterrf)); renderöinti ei epäonnistu.
+
+**Rajoitukset.** `labelformat` ei vaikuta record-solmuihin eikä HTML-tyyppisiin
+selitteisiin, ja niissä se antaa varoituksen. SVG saa piirroksen; xdot, json ja
+`getDrawOps` saavat LaTeX-lähdekoodin tekstinä. Kaaren, jolla on `labelaligned=true`,
+kaavat pysyvät pystyssä.
+
+**Oma renderöijäsi** saa lähdekoodin, fonttikoon pisteinä ja arvon `display: true`
+erillistä kaavatyyliä varten. Se palauttaa:
+
+- `width` ja `height` pisteinä sekä `depth`, peruslinjan alapuolella olevan osan
+  korkeudesta;
+- `svg`, hyvin muodostetun merkkauksen `<g>`-elementin sisälle. Origo on peruslinjan
+  vasen pää, y osoittaa alaspäin ja yksi yksikkö on yksi piste. Piirrä värillä
+  `currentColor`, joka on selitteen `fontcolor`, äläkä käytä `id`-attribuutteja;
+- tai `{ error }`, jos se ei osaa piirtää lähdekoodia tai ei tunne arvoa `format`.
+
+Kutsu on synkroninen, koska asettelukin on. Poista renderöijä antamalla `null`.
+
+**Tietoturva:** dot-engine kirjoittaa arvon `svg` tulosteeseen sellaisenaan, joten
+renderöijän on huolehdittava sen turvallisuudesta. `@knowvah/dot-engine-mathjax` tekee
+sen kaikille kaavoille. Omassa renderöijässäsi se on sinun vastuullasi.
+
+`GvcContext.mathRenderer` sekä funktioiden `renderAsync`, `renderSvgAsync` ja
+`renderSvgInto` valitsin `mathRenderer` ohittavat rekisteröidyn renderöijän.
+[Viite](/reference/).
 
 ### `agseterrf`
 

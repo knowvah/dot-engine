@@ -197,11 +197,37 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Sildid võivad sisaldada LaTeX-i valemeid. dot-engine neid ise ei joonista, vaid kutsub
+välja renderdaja, mille te siin registreerite. Pluginas
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+on see olemas koos sisseehitatud MathJaxiga:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+See töötab Node'is ja brauseris. Fail on umbes 1,8 MB, gzip-iga 0,7 MB, seega importige
+see ainult siis, kui graafis on valemeid. Plugina npm-i lehel on kirjas, mida see ei
+toeta.
+
+Atribuut `labelformat=latex` muudab tipu, serva, klastri või graafi atribuudid `label`,
+`xlabel`, `headlabel` ja `taillabel` valemiks:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Element `<MATH>` paneb valemi HTML-laadsesse silti, teksti kõrvale või tabeli lahtrisse:
 
 ```dot
 digraph {
@@ -209,6 +235,49 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Valem on reasiseses stiilis kõrvaloleva teksti alusjoonel ning ümbritseva `<FONT>`-i
+suuruse ja värviga. Sellel elemendil pole atribuute ja see ei sisalda teisi elemente.
+Kirjutage `&` ja `<` kujul `&amp;` ja `&lt;` või pange lähtetekst plokki
+`<![CDATA[...]]>`; seal peavad `<` ja `>` olema paaris, muidu ei leia DOT sildi lõppu.
+
+**Pole porditav.** C-keelses Graphvizis pole kumbagi. See joonistab sildi, millel on
+`labelformat=latex`, tavalise tekstina ja teatab `<MATH>`-i korral veast.
+
+**Paojadad.** Kui kasutusel on `labelformat=latex`, võtab kurakaldkriips kaasa kõik
+järgnevad tähed nagu TeX-is, seega on `\Gamma` ja `\nu` kreeka tähed. `\G`, `\N`, `\E`,
+`\T`, `\H` ja `\L` lisavad nimesid tekstina ainult siis, kui täht on üksi. `\n`, `\l` ja
+`\r` lõpetavad samamoodi rea ning iga rida on omaette valem. Pange nende järele tühik:
+`x\n y` on kaks rida, aga `x\ny` on tundmatu käsk `\ny`. Olemeid nagu `&amp;` ei
+dekodeerita. Ükski neist paojadadest ei tööta `<MATH>`-is.
+
+**Vead.** Sildil on `Invalid LaTeX`, kui renderdaja teatab veast, ja
+`Install a math renderer`, kui renderdajat pole. Üksikasjad lähevad veavoogu (vt
+[`agseterrf`](#agseterrf)); renderdamine ei nurju.
+
+**Piirangud.** `labelformat` ei mõjuta record-tippe ega HTML-laadseid silte ja annab
+nende puhul hoiatuse. SVG saab joonise; xdot, json ja `getDrawOps` saavad LaTeX-i
+lähteteksti tekstina. Serv, millel on `labelaligned=true`, hoiab oma valemid püsti.
+
+**Teie enda renderdaja** saab lähteteksti, kirjasuuruse punktides ja väärtuse
+`display: true` eraldi rea stiili jaoks. See tagastab:
+
+- `width` ja `height` punktides ning `depth`, kõrguse selle osa, mis jääb alusjoonest
+  allapoole;
+- `svg`, korrektse märgistuse `<g>`-elemendi sisu jaoks. Alguspunkt on alusjoone vasak
+  ots, y osutab alla ja üks ühik on üks punkt. Joonistage värviga `currentColor`, mis on
+  sildi `fontcolor`, ja ärge kasutage `id`-sid;
+- või `{ error }`, kui see ei saa lähteteksti joonistada või ei tunne väärtust `format`.
+
+Kutse on sünkroonne, sest paigutus on seda. Renderdaja eemaldamiseks andke `null`.
+
+**Turvalisus:** dot-engine kirjutab `svg` väljundisse muutmata kujul, seega peab
+renderdaja tagama, et see on ohutu. `@knowvah/dot-engine-mathjax` teeb seda iga valemi
+puhul. Oma renderdaja puhul vastutate selle eest teie.
+
+`GvcContext.mathRenderer` ning funktsioonide `renderAsync`, `renderSvgAsync` ja
+`renderSvgInto` valik `mathRenderer` on registreeritud renderdaja ees ülimuslikud.
+[Teatmik](/reference/).
 
 ### `agseterrf`
 

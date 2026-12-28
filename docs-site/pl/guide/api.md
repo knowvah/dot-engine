@@ -200,11 +200,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Etykiety mogą zawierać wzory LaTeX. dot-engine nie rysuje ich sam: wywołuje renderer,
+który tutaj zarejestrujesz. Wtyczka
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+ma taki renderer, z wbudowanym MathJaxem:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Działa w Node i w przeglądarce. Plik ma około 1,8 MB, a z gzipem 0,7 MB, więc importuj
+go tylko wtedy, gdy graf zawiera wzory. Strona wtyczki na npm podaje, czego nie
+obsługuje.
+
+Atrybut `labelformat=latex` zamienia `label`, `xlabel`, `headlabel` i `taillabel` węzła,
+krawędzi, klastra lub grafu we wzór:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Znacznik `<MATH>` umieszcza wzór w etykiecie w stylu HTML, obok tekstu lub w komórce
+tabeli:
 
 ```dot
 digraph {
@@ -212,6 +239,49 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Wzór jest w stylu wierszowym, na linii bazowej sąsiedniego tekstu, w rozmiarze i kolorze
+otaczającego `<FONT>`. Znacznik nie ma atrybutów i nie zawiera innych znaczników.
+Zapisuj `&` i `<` jako `&amp;` i `&lt;` albo umieść źródło w `<![CDATA[...]]>`; tam `<`
+i `>` muszą występować parami, inaczej DOT nie znajdzie końca etykiety.
+
+**Nieprzenośne.** Graphviz w C nie ma żadnego z nich. Rysuje etykietę z
+`labelformat=latex` jako zwykły tekst i zgłasza błąd dla `<MATH>`.
+
+**Sekwencje specjalne.** Przy `labelformat=latex` ukośnik wsteczny obejmuje wszystkie
+litery po nim, jak w TeX-u, więc `\Gamma` i `\nu` to litery greckie. `\G`, `\N`, `\E`,
+`\T`, `\H` i `\L` wstawiają nazwy, jako tekst, tylko gdy litera stoi samodzielnie. `\n`,
+`\l` i `\r` w ten sam sposób kończą wiersz, a każdy wiersz jest osobnym wzorem. Dodaj po
+nich spację: `x\n y` to dwa wiersze, ale `x\ny` to nieznane polecenie `\ny`. Encje takie
+jak `&amp;` nie są dekodowane. Żadna z tych sekwencji nie działa w `<MATH>`.
+
+**Błędy.** Etykieta pokazuje `Invalid LaTeX`, gdy renderer zgłasza błąd, i
+`Install a math renderer`, gdy go nie ma. Szczegóły trafiają do strumienia błędów
+(zobacz [`agseterrf`](#agseterrf)); renderowanie nie kończy się błędem.
+
+**Ograniczenia.** `labelformat` nie działa na węzły record i etykiety w stylu HTML, a w
+ich przypadku daje ostrzeżenie. SVG otrzymuje rysunek; xdot, json i `getDrawOps`
+otrzymują źródło LaTeX jako tekst. Krawędź z `labelaligned=true` nie obraca swoich
+wzorów.
+
+**Twój własny renderer** otrzymuje źródło, rozmiar czcionki w punktach oraz
+`display: true` dla stylu eksponowanego. Zwraca:
+
+- `width` i `height` w punktach oraz `depth`, część wysokości poniżej linii bazowej;
+- `svg`, poprawnie sformowany kod do wnętrza `<g>`. Początek układu to lewy koniec linii
+  bazowej, y jest skierowane w dół, a jedna jednostka to jeden punkt. Rysuj kolorem
+  `currentColor`, czyli `fontcolor` etykiety, i nie używaj `id`;
+- albo `{ error }`, jeśli nie może narysować źródła lub nie zna `format`.
+
+Wywołanie jest synchroniczne, bo układ też jest. Przekaż `null`, aby usunąć renderer.
+
+**Bezpieczeństwo:** dot-engine zapisuje `svg` na wyjściu bez zmian, więc renderer musi
+zadbać o to, by było bezpieczne. `@knowvah/dot-engine-mathjax` robi to dla każdego
+wzoru. W przypadku własnego renderera odpowiadasz za to Ty.
+
+`GvcContext.mathRenderer` oraz opcja `mathRenderer` w `renderAsync`, `renderSvgAsync` i
+`renderSvgInto` mają pierwszeństwo przed zarejestrowanym rendererem.
+[Referencja](/reference/).
 
 ### `agseterrf`
 

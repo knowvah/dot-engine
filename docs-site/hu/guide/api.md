@@ -207,11 +207,38 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+A feliratok LaTeX-képleteket is tartalmazhatnak. A dot-engine nem maga rajzolja meg
+őket, hanem az itt regisztrált renderelőt hívja meg. A
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+bővítmény tartalmaz egyet, beépített MathJaxszal:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Node-ban és böngészőben is működik. A fájl körülbelül 1,8 MB, gzippel 0,7 MB, ezért csak
+akkor importálja, ha egy gráfban képlet van. A bővítmény npm-oldala felsorolja, mit nem
+támogat.
+
+A `labelformat=latex` attribútum képletté teszi egy csúcs, egy él, egy klaszter vagy a
+gráf `label`, `xlabel`, `headlabel` és `taillabel` attribútumát:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+A `<MATH>` címke képletet helyez egy HTML-szerű feliratba, szöveg mellé vagy egy
+táblázat cellájába:
 
 ```dot
 digraph {
@@ -219,6 +246,54 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+A képlet szövegközi stílusú, a mellette lévő szöveg alapvonalán áll, mérete és színe
+pedig az őt körülvevő `<FONT>` szerinti. A címkének nincsenek attribútumai, és nem
+tartalmaz más címkét. A `&` és a `<` jelet `&amp;` és `&lt;` alakban írja, vagy tegye a
+forrást `<![CDATA[...]]>` közé; ott a `<` és a `>` jelnek párban kell állnia, különben a
+DOT nem találja a felirat végét.
+
+**Nem hordozható.** A C nyelvű Graphviz egyiket sem ismeri. A `labelformat=latex`
+feliratot egyszerű szövegként rajzolja ki, a `<MATH>` címkére pedig hibát jelez.
+
+**Escape-sorozatok.** `labelformat=latex` esetén a fordított perjel az összes utána álló
+betűt magához veszi, ahogy a TeX-ben, így a `\Gamma` és a `\nu` görög betű. A `\G`,
+`\N`, `\E`, `\T`, `\H` és `\L` csak akkor illeszt be nevet, szövegként, ha a betű
+egyedül áll. A `\n`, `\l` és `\r` ugyanígy lezár egy sort, és minden sor külön képlet.
+Tegyen utánuk szóközt: az `x\n y` két sor, az `x\ny` viszont az ismeretlen `\ny`
+parancs. Az olyan entitásokat, mint az `&amp;`, nem dekódolja. Ezek közül egyik sem
+működik a `<MATH>` címkében.
+
+**Hibák.** A felirat `Invalid LaTeX`, ha a renderelő hibát jelez, és
+`Install a math renderer`, ha nincs renderelő. A részletek a hibafolyamba kerülnek (lásd
+[`agseterrf`](#agseterrf)); a renderelés nem hiúsul meg.
+
+**Korlátok.** A `labelformat` nincs hatással a record csúcsokra és a HTML-szerű
+feliratokra, és ott figyelmeztetést ad. Az SVG a rajzot kapja; az xdot, a json és a
+`getDrawOps` a LaTeX-forrást szövegként. A `labelaligned=true` élek képletei állva
+maradnak.
+
+**A saját renderelője** a forrást, a betűméretet pontban, valamint kiemelt stílus esetén
+a `display: true` értéket kapja meg. Visszatérési értéke:
+
+- `width` és `height` pontban, valamint `depth`, a magasság alapvonal alatti része;
+- `svg`, jól formált jelölés egy `<g>` belsejébe. Az origó az alapvonal bal vége, az y
+  lefelé mutat, és egy egység egy pont. A `currentColor` színnel rajzoljon, amely a
+  felirat `fontcolor` értéke, és ne használjon `id`-ket;
+- vagy `{ error }`, ha nem tudja megrajzolni a forrást, vagy nem ismeri a `format`
+  értékét.
+
+A hívás szinkron, mert az elrendezés is az. A renderelő eltávolításához adjon át `null`
+értéket.
+
+**Biztonság:** a dot-engine változtatás nélkül írja a kimenetbe az `svg` értékét, ezért
+a renderelőnek kell gondoskodnia arról, hogy biztonságos legyen. A
+`@knowvah/dot-engine-mathjax` ezt minden képletnél megteszi. Saját renderelő esetén ez
+az Ön feladata.
+
+A `GvcContext.mathRenderer`, valamint a `renderAsync`, a `renderSvgAsync` és a
+`renderSvgInto` `mathRenderer` opciója elsőbbséget élvez a regisztrált renderelővel
+szemben. [Referencia](/reference/).
 
 ### `agseterrf`
 

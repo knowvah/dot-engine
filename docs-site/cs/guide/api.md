@@ -196,11 +196,37 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
+Popisky mohou obsahovat vzorce v LaTeXu. dot-engine je nekreslí sám, ale volá
+vykreslovač, který zde zaregistrujete. Zásuvný modul
+[`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
+jeden obsahuje, s vestavěným MathJaxem:
+
+```bash
+npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
+```
+
+```ts
+import { renderSvg, setMathRenderer } from '@knowvah/dot-engine';
+import { createMathRenderer } from '@knowvah/dot-engine-mathjax';
+
+setMathRenderer(createMathRenderer());
+const svg = renderSvg('digraph { a [label=<<MATH>E = mc^2</MATH>>] }', 'dot');
+```
+
+Funguje v Node i v prohlížeči. Soubor má asi 1,8 MB, s gzipem 0,7 MB, proto ho
+importujte, jen když graf obsahuje vzorce. Stránka modulu na npm uvádí, co nepodporuje.
+
+Atribut `labelformat=latex` udělá z `label`, `xlabel`, `headlabel` a `taillabel` uzlu,
+hrany, shluku nebo grafu vzorec:
+
 ```dot
 digraph {
   a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
 }
 ```
+
+Značka `<MATH>` vloží vzorec do popisku podobného HTML, vedle textu nebo do buňky
+tabulky:
 
 ```dot
 digraph {
@@ -208,6 +234,48 @@ digraph {
   b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
 }
 ```
+
+Vzorec je v řádkovém stylu, na účaří sousedního textu, s velikostí a barvou okolního
+`<FONT>`. Značka nemá žádné atributy a neobsahuje jiné značky. `&` a `<` pište jako
+`&amp;` a `&lt;`, nebo zdroj vložte do `<![CDATA[...]]>`; tam musí být `<` a `>` v
+párech, jinak DOT nenajde konec popisku.
+
+**Není přenositelné.** Graphviz v C nemá ani jedno. Popisek s `labelformat=latex`
+vykreslí jako prostý text a u `<MATH>` ohlásí chybu.
+
+**Escape sekvence.** S `labelformat=latex` patří ke zpětnému lomítku všechna písmena za
+ním, jako v TeXu, takže `\Gamma` a `\nu` jsou řecká písmena. `\G`, `\N`, `\E`, `\T`,
+`\H` a `\L` vkládají jména jako text, jen když písmeno stojí samostatně. `\n`, `\l` a
+`\r` stejným způsobem ukončují řádek a každý řádek je samostatný vzorec. Pište za ně
+mezeru: `x\n y` jsou dva řádky, ale `x\ny` je neznámý příkaz `\ny`. Entity jako `&amp;`
+se nedekódují. Žádná z těchto sekvencí nefunguje v `<MATH>`.
+
+**Chyby.** Popisek ukáže `Invalid LaTeX`, když vykreslovač ohlásí chybu, a
+`Install a math renderer`, když žádný není. Podrobnosti jdou do chybového proudu (viz
+[`agseterrf`](#agseterrf)); vykreslení neselže.
+
+**Omezení.** `labelformat` nemá vliv na uzly record a popisky podobné HTML a vyvolá u
+nich varování. SVG dostane kresbu; xdot, json a `getDrawOps` dostanou zdroj LaTeXu jako
+text. Hrana s `labelaligned=true` nechá své vzorce vzpřímené.
+
+**Váš vlastní vykreslovač** dostane zdroj, velikost písma v bodech a `display: true` pro
+samostatný styl. Vrací:
+
+- `width` a `height` v bodech a `depth`, část výšky pod účařím;
+- `svg`, správně utvořené značky pro vnitřek `<g>`. Počátek je levý konec účaří, y míří
+  dolů a jedna jednotka je jeden bod. Kreslete barvou `currentColor`, což je `fontcolor`
+  popisku, a nepoužívejte `id`;
+- nebo `{ error }`, pokud zdroj neumí vykreslit nebo nezná `format`.
+
+Volání je synchronní, protože rozvržení také. Předáním `null` vykreslovač odeberete.
+
+**Bezpečnost:** dot-engine zapisuje `svg` do výstupu beze změny, takže o jeho bezpečnost
+se musí postarat vykreslovač. `@knowvah/dot-engine-mathjax` to dělá pro každý vzorec. U
+vlastního vykreslovače je to na vás.
+
+`GvcContext.mathRenderer` a volba `mathRenderer` funkcí `renderAsync`, `renderSvgAsync`
+a `renderSvgInto` mají přednost před zaregistrovaným vykreslovačem.
+[Reference](/reference/).
 
 ### `agseterrf`
 
