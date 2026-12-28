@@ -3,3 +3,19 @@
 
 | When | Batch/Task | Decision or event | Reason |
 |------|------------|-------------------|--------|
+| 2026-12-28 | Start | Ran the brief in its worktree, `~/git/knowvah/dot-engine-graphviz-docs` | The brief is committed there, not in the main checkout |
+| 2026-12-28 | B1 | Order: T4, T3, T1 | T3 measures pages with T4's samples on them; the overview asks for T4 first |
+| 2026-12-28 | B1 | Commits are unsigned | Signing needs the user at the key. The user signs before pushing |
+| 2026-12-28 | T4 | The samples also accept `nop`, `nop1`, `nop2` | `pos` and the label positions can only be shown with them |
+| 2026-12-28 | T4 | Ids in each drawing get a prefix of their own | Two drawings on a page both had `l_0` as a gradient id, so one took the colours of the other |
+| 2026-12-28 | T4 | `DotSample` is an async component in its own chunk; ligatures are off in the editor | Pages without samples do not load the engine; the code font drew `->` as one glyph |
+| 2026-12-28 | T3 | **For the user:** 50 pages need `NODE_OPTIONS=--max-old-space-size=8192` for the docs build | Out of memory at the default heap; 25 pages still build. The file is in no write-set. See findings/size-test.md |
+| 2026-12-28 | T3 | **For the user:** recommend `metaChunk: true` | Output 238 MB in place of 771 MB, against the limit of 1 GB |
+| 2026-12-28 | T1 | Status is measured: each graph in `evidence.render` was drawn by native Graphviz and dot-engine and compared at 0.02 | A mention in the source is not proof |
+| 2026-12-28 | T1 | `evidence.render` holds the engine, the format and the DOT text | The schema leaves the content open; this way anyone can repeat it |
+| 2026-12-28 | T1 | Formats that dot-engine does not have are `throws`, though the error is a TypeError with ERR_INVALID_ARG_VALUE and not UNSUPPORTED_FEATURE | The closest of the five statuses; the note gives the code |
+| 2026-12-28 | T1 | A colour scheme is one entry a family (`color:blues`), with its sizes in `values` | 265 entries would say the same thing |
+| 2026-12-28 | T1 | `center`, `page`, `pagedir`, `showboxes`, `odb`, `truecolor`, `charset`, `fontpath` are `ignored` | They serve output or input that dot-engine does not have. SVG from native Graphviz does not change with them either |
+| 2026-12-28 | T1 | Filed #484 to #498. The size of head labels beside `labelangle` was already #327 | The spec asks for an issue for each bug; no change in `src/` |
+| 2026-12-28 | T1 | sfdp: `works`, with no render as evidence for the engine | Its positions differ from native in the last digits, which is the accepted drift |
+| 2026-12-28 | B1 gates | typecheck 0; three shards 0 (20,111 tests); docs:build 0 in 59 s; i18n-status 0 missing, stale pages as in the baseline; only write-set files changed | `codeql:gate` runs before the hand-over |
