@@ -191,6 +191,35 @@ opciója `true` (lásd lent). Egy kidolgozott példát a [Munka
 képekkel](/hu/guide/images) mutat, mindkét visszahívástípust pedig a
 [Referencia](/reference/).
 
+### `setMathRenderer`
+
+```ts
+interface MathOptions {
+  readonly format: 'latex';
+  readonly fontsize: number;
+  readonly display: boolean;
+}
+interface MathDrawing { width: number; height: number; depth: number; svg: string }
+type MathResult = MathDrawing | { error: string };
+interface MathRenderer {
+  render(source: string, options: MathOptions): MathResult;
+}
+function setMathRenderer(renderer: MathRenderer | null): void;
+```
+
+```dot
+digraph {
+  a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
+}
+```
+
+```dot
+digraph {
+  a [label=<Energy: <MATH>E = mc^2</MATH>>];
+  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+}
+```
+
 ### `agseterrf`
 
 ```ts
@@ -271,6 +300,7 @@ class GvcContext {
   readonly debug: DebugOptions | undefined;
   imageSizer?: ImageSizer;
   imageResolver?: ImageResolver;
+  mathRenderer?: MathRenderer;
   register(plugin: RendererPlugin): void;
   register(plugin: LayoutEngine): void;
   bestRenderer(format: string): RendererPlugin;
@@ -460,6 +490,7 @@ interface AsyncRenderOptions extends RenderOptions {
   imageSizer?: (src: string) => Promise<AsyncImageSize>;
   imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
+  mathRenderer?: MathRenderer;
   fontSet?: FontSetLike;  // default document.fonts when present
 }
 ```

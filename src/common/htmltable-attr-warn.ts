@@ -212,6 +212,7 @@ const ELEMENTS: ReadonlyMap<string, { items: ItemTable; name: string }> = new Ma
   ['FONT', { items: FONT_ITEMS, name: '<FONT>' }],
   ['IMG', { items: IMG_ITEMS, name: '<IMG>' }],
   ['BR', { items: BR_ITEMS, name: '<BR>' }],
+  ['MATH', { items: new Map(), name: '<MATH>' }], // not in C: ADR-0011
 ]);
 
 /**

@@ -20,6 +20,7 @@ import type { RenderJob } from '../gvc/job.js';
 import type { FieldT, TextlabelT } from './types.js';
 import type { TextMeasurer } from './textmeasure.js';
 import { makeRecordLabel, makeAnyLabel } from './make-label.js';
+import { warnMathOnRecord } from './math-label.js';
 import { readFontAttrs } from './poly-init.js';
 import { nodeAttr, nodeAttrRaw } from './attr-get.js';
 import { gvNodesize } from './poly-sizing.js';
@@ -426,6 +427,7 @@ export function recordInit(n: Node, g: Graph, measurer: TextMeasurer): void {
  */
 export function recordMakeLabel(n: Node, g: Graph, _measurer: TextMeasurer): void {
   const labelText = nodeAttrRaw(n, g, 'label') ?? agNameOf(n);
+  warnMathOnRecord(n);
   n.info.label = makeRecordLabel(labelText, readFontAttrs(n, g));
 }
 

@@ -38,6 +38,7 @@ import { PenType, FillType } from '../gvc/context.js';
 import { emitLinearGradient, emitRadialGradient, gradientId } from './svg-gradient.js';
 import { transformPoint } from '../gvc/device.js';
 import { emitArrowOpsInk } from './svg-arrow-ops.js';
+import { svgMathspan } from './svg-math.js';
 import type { ArrowInk } from './svg-arrow-ops.js';
 
 // ---------------------------------------------------------------------------
@@ -326,6 +327,7 @@ function emitFontAttrs(flags: number, job: RenderJob, alias: { weight: boolean; 
 }
 
 export function svgTextspan(pos: Point, span: TextSpan, job: RenderJob): void {
+  if (span.mathSvg !== undefined) { svgMathspan(pos, span, span.mathSvg, job); return; }
   const anchor = textAnchor(span.just);
   // C: p.y += yoffset_centerline; gvprintdouble(-p.y) → SVG y = -(y + offset)
   const y = -(pos.y + span.yoffset_centerline);

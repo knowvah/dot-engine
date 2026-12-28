@@ -184,6 +184,8 @@ export type { ImageResolver } from './gvc/image-resolver.js';
 // EstimateTextMeasurer (LutTextMeasurer is opt-in only). It never imports
 // `canvas` itself (zero runtime deps). @see plans/fix-xcoord-position/DESIGN.md
 // @see src/common/textmeasure-factory.ts:createMeasurer
+export { setMathRenderer } from './common/math-renderer.js';
+export type { MathDrawing, MathOptions, MathRenderer, MathResult } from './common/math-renderer.js';
 export { setTextMeasurer, getTextMeasurer } from './common/textmeasure-factory.js';
 export {
   CanvasTextMeasurer, EstimateTextMeasurer, LutTextMeasurer,

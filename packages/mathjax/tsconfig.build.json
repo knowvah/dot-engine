@@ -1,0 +1,14 @@
+{
+  "//": "Declarations only; build.mjs writes the bundle. Needs dist/ of dot-engine.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "declarationMap": false,
+    "sourceMap": false,
+    "paths": { "@knowvah/dot-engine": ["../../dist/index.d.ts"] }
+  },
+  "include": ["src/**/*"]
+}

@@ -79,8 +79,14 @@ function substTable(obj: GraphObj): SubstTable {
   return graphTable(obj);
 }
 
-const isSubstEscape = (e: string): e is keyof SubstTable =>
+export const isSubstEscape = (e: string): e is keyof SubstTable =>
   e === 'G' || e === 'N' || e === 'E' || e === 'T' || e === 'H' || e === 'L';
+
+/** What `\e` stands for on `obj`, or null where it names nothing and stays literal. */
+export function escapeValue(e: keyof SubstTable, obj: GraphObj): string | null {
+  const value = substTable(obj)[e];
+  return value === `\\${e}` ? null : value;
+}
 
 /**
  * Resolve graph-object escapes in str. Other escape sequences

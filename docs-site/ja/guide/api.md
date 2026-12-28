@@ -101,6 +101,35 @@ function setImageResolver(fn: ImageResolver | null): void;
 
 `ImageResolver` は、素の `Uint8Array`（MIME は `src` のファイル拡張子から推測されます — `.png`、`.jpg` / `.jpeg`、`.gif`、`.svg`、`.webp`。それ以外は `application/octet-stream` になります）か、MIME タイプを明示的に設定する `{ bytes, mime }` を返せます。`src` を解決できない場合は `null` を返してください。レンダラーは、リゾルバーが登録されていない場合と同様に、生の `src` をそのまま通す動作に戻ります。リゾルバーを登録しただけでは効果はありません。`render` の `inlineImages` オプションが `true` のとき（下記）にだけ参照されます。実際の例は[画像の扱い](/ja/guide/images)、両方のコールバックの型は[リファレンス](/reference/)を参照してください。
 
+### `setMathRenderer`
+
+```ts
+interface MathOptions {
+  readonly format: 'latex';
+  readonly fontsize: number;
+  readonly display: boolean;
+}
+interface MathDrawing { width: number; height: number; depth: number; svg: string }
+type MathResult = MathDrawing | { error: string };
+interface MathRenderer {
+  render(source: string, options: MathOptions): MathResult;
+}
+function setMathRenderer(renderer: MathRenderer | null): void;
+```
+
+```dot
+digraph {
+  a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
+}
+```
+
+```dot
+digraph {
+  a [label=<Energy: <MATH>E = mc^2</MATH>>];
+  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+}
+```
+
 ### `agseterrf`
 
 ```ts
@@ -160,6 +189,7 @@ class GvcContext {
   readonly debug: DebugOptions | undefined;
   imageSizer?: ImageSizer;
   imageResolver?: ImageResolver;
+  mathRenderer?: MathRenderer;
   register(plugin: RendererPlugin): void;
   register(plugin: LayoutEngine): void;
   bestRenderer(format: string): RendererPlugin;
@@ -288,6 +318,7 @@ interface AsyncRenderOptions extends RenderOptions {
   imageSizer?: (src: string) => Promise<AsyncImageSize>;
   imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
+  mathRenderer?: MathRenderer;
   fontSet?: FontSetLike;  // default document.fonts when present
 }
 ```

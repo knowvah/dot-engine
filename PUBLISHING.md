@@ -1,15 +1,20 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
-# Publishing @knowvah/dot-engine
+# Publishing @knowvah/dot-engine and @knowvah/dot-engine-mathjax
 
 Releases are automated with **semantic-release + npm Trusted Publishing (OIDC)** —
 no long-lived tokens. Day to day you never run `npm publish`: merge a PR whose
-title is a Conventional Commit (`feat:` / `fix:` / `feat!:`) and GitHub Actions
+commits are Conventional Commits (`feat:` / `fix:` / `feat!:`) and GitHub Actions
 derives the version, publishes, tags, and creates the GitHub Release. See the
 [Releasing section of CONTRIBUTING](CONTRIBUTING.md#releasing-semantic-release).
 
+Both packages are released together, with one version and one tag
+([ADR-0011](docs/adr/0011-latex-math-in-labels.md)), whichever of them changed. The
+plugin's peer range for dot-engine is set to `^<version>` as the version is written.
+
 The one-time trusted-publisher setup below is already done for
-`@knowvah/dot-engine`; it's kept here as reference (and for future packages).
+`@knowvah/dot-engine`; it's kept here as reference (and for future packages). For the
+plugin, see [The first release of the plugin](#the-first-release-of-the-plugin).
 
 ## One-time trusted-publisher setup (reference — already done)
 
@@ -70,15 +75,44 @@ GitHub → repo **Settings → Environments → `release` → Required reviewers
 > `@knowvah/dot-react`), with repository `dot-plugins`, workflow `release.yml`,
 > environment `release`.
 
+## The first release of the plugin
+
+`@knowvah/dot-engine-mathjax` must exist on npm, and trust `release.yml`, **before** the
+commit that adds it to `.releaserc.json` reaches `main`. Otherwise every release stops at
+the check of npm's credentials, with nothing tagged or published.
+
+A trusted publisher that has not published within **2 days** expires, so do all of this
+in one go, from the branch of the release (npm 11.15 or later, with 2FA on the account):
+
+```sh
+npm ci
+npm login
+cd packages/mathjax
+npm publish --tag bootstrap          # 0.0.0-development, only to create the package
+npm trust github @knowvah/dot-engine-mathjax --repo knowvah/dot-engine \
+  --file release.yml --env release --allow-publish
+npm trust list @knowvah/dot-engine-mathjax
+```
+
+Then merge. After the release:
+
+```sh
+npm view @knowvah/dot-engine-mathjax dist-tags peerDependencies "--@knowvah:registry=https://registry.npmjs.org/"
+npm deprecate @knowvah/dot-engine-mathjax@0.0.0-development "use the latest version"
+```
+
+If npm takes dot-engine but not the plugin, the tag is already there and a new run of the
+workflow does nothing. Fix the cause and merge a `fix:` commit: the next release has both.
+
 ## Day-to-day releasing (after the bootstrap)
 
-1. Open a PR whose **title is a Conventional Commit** — `fix:` (patch),
-   `feat:` (minor), `feat!:` / `BREAKING CHANGE:` (major). PRs are squash-merged,
-   so that title is the commit semantic-release reads. `docs:`/`chore:`/`ci:`
-   titles publish nothing.
+1. Open a PR whose **commits are Conventional Commits** — `fix:` (patch),
+   `feat:` (minor), `feat!:` / `BREAKING CHANGE:` (major). PRs land as merge
+   commits, so semantic-release reads each commit. `docs:`/`chore:`/`ci:`
+   commits publish nothing.
 2. Merge it. The **Release** workflow runs semantic-release, which — if the
-   commit is releasable — publishes to npm via OIDC (with provenance), pushes the
-   `v<version>` tag, and creates a GitHub Release with the notes.
+   commit is releasable — pushes the `v<version>` tag, publishes both packages to
+   npm via OIDC (with provenance), and creates a GitHub Release with the notes.
 
 No `NPM_TOKEN`, no `npm publish`, no version bumping, no changeset files. The
 version lives in the git tag / npm / GitHub Release (`package.json` stays
@@ -88,13 +122,16 @@ version lives in the git tag / npm / GitHub Release (`package.json` stays
 
 `package.json` `files`: `dist/` (esbuild ESM bundles + `.d.ts`) and `src/`
 (excluding tests). `README.md` + `LICENSE` (EPL-2.0) are always included by npm.
-Entry points:
+Entry points of dot-engine:
 
 | import | bundle | types |
 | --- | --- | --- |
 | `@knowvah/dot-engine` | `dist/index.js` | `dist/index.d.ts` |
 | `@knowvah/dot-engine/api` | `dist/api.js` | `dist/api/index.d.ts` |
 | `@knowvah/dot-engine/render` | `dist/render.js` | `dist/render/index.d.ts` |
+
+The plugin ships `dist/index.js` (one bundle, with MathJax and its font), its types, and the
+licence notices.
 
 `canvas` is an **optional** peer dependency (text measurement defaults to the
 built-in Estimate measurer; no native deps required).

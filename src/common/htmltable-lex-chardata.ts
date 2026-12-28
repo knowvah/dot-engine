@@ -127,3 +127,12 @@ export function charDataTokens(decoded: string): Token[] {
   const clean = cleanText(decoded);
   return clean.length > 0 ? [{ type: 'text', value: clean }] : [];
 }
+
+/**
+ * The source in a `<MATH>` tag. Its white space stays, since it can end a command, and
+ * CDATA is as written, without what findNext does to it. Not in C.
+ * @see docs/adr/0011-latex-math-in-labels.md (item 8)
+ */
+export function mathTokens(source: string): Token[] {
+  return source === '' ? [] : [{ type: 'text', value: source }];
+}

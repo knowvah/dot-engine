@@ -101,6 +101,35 @@ function setImageResolver(fn: ImageResolver | null): void;
 
 `ImageResolver` 可以回傳單純的 `Uint8Array`（MIME 類型由 `src` 的副檔名推斷——`.png`、`.jpg`/`.jpeg`、`.gif`、`.svg`、`.webp`；其他一律退回 `application/octet-stream`），或是 `{ bytes, mime }` 以明確指定 MIME 類型。若無法解析 `src`，請回傳 `null`——轉譯器會退回原樣輸出 `src`，與未註冊解析器時相同。註冊解析器本身不會有任何效果；只有在 `render` 的 `inlineImages` 選項為 `true` 時（見下文）才會參照它。實際範例請見[使用圖片](/zh-tw/guide/images)，兩種回呼型別請見[參考](/reference/)。
 
+### `setMathRenderer`
+
+```ts
+interface MathOptions {
+  readonly format: 'latex';
+  readonly fontsize: number;
+  readonly display: boolean;
+}
+interface MathDrawing { width: number; height: number; depth: number; svg: string }
+type MathResult = MathDrawing | { error: string };
+interface MathRenderer {
+  render(source: string, options: MathOptions): MathResult;
+}
+function setMathRenderer(renderer: MathRenderer | null): void;
+```
+
+```dot
+digraph {
+  a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
+}
+```
+
+```dot
+digraph {
+  a [label=<Energy: <MATH>E = mc^2</MATH>>];
+  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+}
+```
+
 ### `agseterrf`
 
 ```ts
@@ -160,6 +189,7 @@ class GvcContext {
   readonly debug: DebugOptions | undefined;
   imageSizer?: ImageSizer;
   imageResolver?: ImageResolver;
+  mathRenderer?: MathRenderer;
   register(plugin: RendererPlugin): void;
   register(plugin: LayoutEngine): void;
   bestRenderer(format: string): RendererPlugin;
@@ -289,6 +319,7 @@ interface AsyncRenderOptions extends RenderOptions {
   imageSizer?: (src: string) => Promise<AsyncImageSize>;
   imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
+  mathRenderer?: MathRenderer;
   fontSet?: FontSetLike;  // default document.fonts when present
 }
 ```

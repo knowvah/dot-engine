@@ -194,6 +194,80 @@ Registering a resolver has no effect by itself; it's consulted only when
 [Working with images](/guide/images) for a worked example and
 [Reference](/reference/) for both callback types.
 
+### `setMathRenderer`
+
+```ts
+interface MathOptions {
+  readonly format: 'latex';
+  readonly fontsize: number;
+  readonly display: boolean;
+}
+interface MathDrawing { width: number; height: number; depth: number; svg: string }
+type MathResult = MathDrawing | { error: string };
+interface MathRenderer {
+  render(source: string, options: MathOptions): MathResult;
+}
+function setMathRenderer(renderer: MathRenderer | null): void;
+```
+
+Labels can hold LaTeX math. C Graphviz does not have this. The attribute
+`labelformat=latex` makes `label`, `xlabel`, `headlabel` and `taillabel` of a node, an
+edge, a cluster or the graph a formula:
+
+```dot
+digraph {
+  a [labelformat=latex, label="\Gamma = \frac{a}{b}"];
+}
+```
+
+The tag `<MATH>` puts a formula in an HTML-like label, next to text or in a table cell:
+
+```dot
+digraph {
+  a [label=<Energy: <MATH>E = mc^2</MATH>>];
+  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+}
+```
+
+The formula is in inline style, on the baseline of the text beside it, with the size and
+colour of the `<FONT>` around it. The tag takes no attributes and holds no other tags.
+Write `&` and `<` as `&amp;` and `&lt;`, or put the source in `<![CDATA[...]]>`; `<` and `>`
+must be in pairs there, or DOT does not find the end of the label. The escapes below, such
+as `\N` and `\n`, do not work in the tag.
+
+dot-engine does not draw math itself. It calls the renderer you register here, which
+gets the source, the font size in points, and `display: true` for display style. It
+returns:
+
+- `width` and `height` in points, and `depth`, the part of the height below the baseline;
+- `svg`, well-formed markup for the inside of a `<g>`. The origin is the left end of the
+  baseline, y points down, and one unit is one point. Paint with `currentColor`, which
+  is the label's `fontcolor`, and do not use `id`s;
+- or `{ error }` if it cannot draw the source, or does not know the `format`.
+
+The call is synchronous, because layout is. Pass `null` to clear the renderer.
+
+**Security:** dot-engine writes `svg` to the output as it is. Make sure that your
+renderer gives safe markup for any source.
+
+**Escapes.** A backslash takes all letters after it, as in TeX, so `\Gamma` and `\nu` are
+letters. `\G`, `\N`, `\E`, `\T`, `\H` and `\L` put in names, as text, only when the letter
+stands alone. `\n`, `\l` and `\r` end a line in the same way, and each line is a formula of
+its own. Put a space after them: `x\n y` is two lines, but `x\ny` is the unknown command
+`\ny`. Entities such as `&amp;` are not decoded.
+
+**Errors.** The label says `Invalid LaTeX` when the renderer reports an error, and
+`Install a math renderer` when there is none. The details go to the error stream (see
+[`agseterrf`](#agseterrf)); the render does not fail.
+
+**Limits.** The attribute has no effect on record nodes and HTML-like labels, and gives a
+warning there; use `<MATH>` in HTML-like labels. SVG gets the drawing; xdot, json and `getDrawOps` get the LaTeX source as
+text. An edge with `labelaligned=true` keeps its math upright.
+
+`GvcContext.mathRenderer` and the `mathRenderer` option of `renderAsync`,
+`renderSvgAsync` and `renderSvgInto` take precedence over the registered one.
+[Reference](/reference/).
+
 ### `agseterrf`
 
 ```ts
@@ -293,6 +367,7 @@ class GvcContext {
   readonly debug: DebugOptions | undefined;
   imageSizer?: ImageSizer;
   imageResolver?: ImageResolver;
+  mathRenderer?: MathRenderer;
   register(plugin: RendererPlugin): void;
   register(plugin: LayoutEngine): void;
   bestRenderer(format: string): RendererPlugin;
@@ -316,9 +391,9 @@ example, to register a subset of engines, add a custom `LayoutEngine` or
 `RendererPlugin`, or render the same laid-out graph to multiple formats
 without re-running layout (call `layout` once, then `renderWithContext` for
 each format, then `freeLayout`). `bestRenderer(format)` returns the
-highest-quality registered renderer for a format. `imageSizer` and
-`imageResolver` on a context take precedence over the global `setImageSizer`
-and `setImageResolver`. `inlineImages` (default `false`) does what
+highest-quality registered renderer for a format. `imageSizer`,
+`imageResolver` and `mathRenderer` on a context take precedence over the global
+`setImageSizer`, `setImageResolver` and `setMathRenderer`. `inlineImages` (default `false`) does what
 `render`'s [`inlineImages`](#inlineimages) option does: the SVG renderer asks the
 resolver registered with `setImageResolver` for each image and inlines a `data:`
 URI on a hit. `LayoutEngine`, `RendererPlugin`, `DebugOptions` and `RenderJob`
@@ -524,6 +599,7 @@ interface AsyncRenderOptions extends RenderOptions {
   imageSizer?: (src: string) => Promise<AsyncImageSize>;
   imageResolver?: (src: string) => Promise<AsyncImageBytes>;
   fontTimeoutMs?: number; // default 3000
+  mathRenderer?: MathRenderer;
   fontSet?: FontSetLike;  // default document.fonts when present
 }
 ```

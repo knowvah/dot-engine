@@ -152,6 +152,7 @@ code.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Usage (`ctx` not a `GvcContext`, `g` not an object, `format` not a string); `TypeError` `ERR_INVALID_ARG_VALUE` (no renderer for `format`). Render failures propagate unwrapped |
 | `setImageSizer(sizer)` | Usage (not a function or `null`) |
 | `setImageResolver(fn)` | Usage (not a function or `null`) |
+| `setMathRenderer(renderer)` | Usage (no `render` function and not `null`) |
 | `setTextMeasurer(measurer)` | Usage (not a `TextMeasurer` or `undefined`) |
 
 ### Which functions wrap foreign throws

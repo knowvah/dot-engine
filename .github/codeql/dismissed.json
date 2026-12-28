@@ -28,5 +28,11 @@
     "path": "test/triangulation/regenerate.mjs",
     "message": "This replaces only the first occurrence of '{{'.",
     "reason": "Test code. Only the graph's opening brace is meant: the script inserts a graph attribute after it. The input is a file of the Graphviz test corpus, not untrusted text."
+  },
+  {
+    "rule": "js/incomplete-sanitization",
+    "path": "src/common/math-source.ts",
+    "message": "This does not escape backslash characters in the input.",
+    "reason": "texText splits the name at every backslash before the replace, so no part holds one. Each backslash is written back as \\backslash when the parts are joined."
   }
 ]

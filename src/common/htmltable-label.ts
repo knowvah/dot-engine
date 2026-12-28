@@ -17,6 +17,8 @@ import { sizeHtmlLabel, parseHtmlLabelRv, inheritTablePenColor } from './htmltab
 import { makeLabel } from './make-label.js';
 import { HtmlLexError } from './htmltable-lex.js';
 import { labelStderr, type StderrLines } from './htmltable-attr-warn.js';
+import type { MathRenderer } from './math-renderer.js';
+import { tagMath } from './math-tag.js';
 import { posHtmlLabel, type HtmlFontInfo, type PlacedHtml } from './htmltable-pos.js';
 
 /** parseHTML's rv once htmlerror or the lexer printed an error (`ctx->error`), with or without a label. */
@@ -28,9 +30,10 @@ export interface HtmlLabelResult {
   rv: number;
 }
 
-/** The label's font, the object's pen color, and the `<IMG>` sizer. */
+/** The label's font, the object's pen color, the `<IMG>` sizer and the `<MATH>` renderer. */
 export type HtmlLabelInfo = HtmlFontInfo & {
   imageSizer?: ImageSizer; imageResolver?: ImageResolver; imageDpi?: number; pencolor?: string;
+  mathRenderer?: MathRenderer | null;
 };
 
 /**
@@ -48,9 +51,10 @@ export function makeHtmlLabelTo(
   stderr: StderrLines,
 ): HtmlLabelResult {
   const { fontname, fontsize, fontcolor, imageSizer, imageResolver, imageDpi, pencolor } = finfo;
+  const math = tagMath(finfo.mathRenderer, stderr);
   let lbl: HtmlLabel, lexRv: number; // lexRv: clearHTMLlexer's `ctx->error ? 3 : ctx->warn`
   try {
-    const parsed = parseHtmlLabelRv(content, stderr);
+    const parsed = parseHtmlLabelRv(content, stderr, math.draw);
     lbl = parsed.label;
     // An error a rule reported without YYABORT (the image rule's) leaves the
     // label: it is sized and drawn, and rv 3 makes make_label name the object.
@@ -77,7 +81,7 @@ export function makeHtmlLabelTo(
   // alt fields in image maps" — anchors inherit it as default tooltip.
   // @see lib/common/htmltable.c:make_html_label (line 1935)
   const text = lbl.kind === 'table' ? '<TABLE>' : content;
-  return { label: htmlTextLabel(text, { fontname, fontsize, fontcolor }, placed, dim), rv };
+  return { label: htmlTextLabel(text, { fontname, fontsize, fontcolor }, placed, dim), rv: rv | Number(math.failed()) };
 }
 
 /** {@link makeHtmlLabelTo} on a stderr of its own, flushed before it returns. */

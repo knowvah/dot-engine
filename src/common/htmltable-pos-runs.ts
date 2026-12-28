@@ -17,7 +17,8 @@
 
 import type { Box } from '../model/geom.js';
 import type { TextMeasurer } from './textmeasure.js';
-import type { HtmlAlign, HtmlText, HtmlTextItem } from './htmltable-types.js';
+import type { HtmlAlign, HtmlMath, HtmlText, HtmlTextItem } from './htmltable-types.js';
+import type { MathDrawing } from './math-renderer.js';
 import { freetypeAscent } from './textmeasure.js';
 import { HTML_BF, HTML_IF, HTML_UL, HTML_SUP, HTML_SUB, HTML_S, HTML_OL } from './emit-types.js';
 
@@ -39,7 +40,12 @@ export interface PlacedLine {
   yoffsetCenterline?: number;
   /** Resolved HTML font flags (HTML_BF | HTML_IF | HTML_UL | …). @see lib/common/textspan.h */
   fontFlags: number;
+  /** The drawing of a formula, whose source is `text`. Not in C (ADR-0011). */
+  mathSvg?: string;
 }
+
+/** `yoffset_centerline` of a non-simple block. @see lib/common/htmltable.c:emit_htextspans (line 180) */
+const NON_SIMPLE_YOFFSET = 1;
 
 /** Font info inherited from the enclosing label. */
 export interface HtmlFontInfo {
@@ -67,6 +73,8 @@ export interface LineRun {
    * = C's UNSET_ALIGN (center). @see htmlparse.y:appendFLineList (span.just)
    */
   just?: HtmlAlign;
+  /** The line's formulas above and below the baseline; undefined without one. */
+  math?: { ascent: number; depth: number };
 }
 
 /**
@@ -95,12 +103,21 @@ function itemFace(item: HtmlTextItem, finfo: LabelFont): { fs: number; face: str
 }
 
 /** Per-item measurement used while accumulating a run. */
-interface ItemMetric { w: number; h: number; fs: number; yoffsetCenterline?: number; yoffsetLayout?: number; }
+interface ItemMetric { w: number; h: number; fs: number; yoffsetCenterline?: number; yoffsetLayout?: number; math?: MathDrawing; }
+
+/** The size of a formula, or of the text in its place; the rest is that of the font. */
+function measureMath(math: HtmlMath, face: string, fs: number, measurer: TextMeasurer): ItemMetric {
+  const m = math(fs);
+  const sz = measurer.measure(typeof m === 'string' ? m : 'x', face, fs);
+  const metric: ItemMetric = { ...sz, fs };
+  return typeof m === 'string' ? metric : { ...metric, w: m.width, math: m };
+}
 
 /** Measure one text item; null when the item carries no text. */
 function measureItem(item: HtmlTextItem, finfo: LabelFont, measurer: TextMeasurer): ItemMetric | null {
   if (item.text === undefined) return null;
   const { fs, face } = itemFace(item, finfo);
+  if (item.math !== undefined) return measureMath(item.math, face, fs, measurer);
   const flags = itemFontFlags(item);
   const sz = measurer.measure(item.text, face, fs,
     { bold: !!(flags & HTML_BF), italic: !!(flags & HTML_IF) });
@@ -135,6 +152,27 @@ function accumulateItem(cur: LineRun, item: HtmlTextItem, m: ItemMetric): void {
   cur.height = Math.max(cur.height, m.h);
   cur.maxOffset = Math.max(cur.maxOffset, m.yoffsetCenterline ?? 0.05 * m.fs);
   cur.maxLayout = Math.max(cur.maxLayout, m.yoffsetLayout ?? 0);
+  if (m.math === undefined) return;
+  const { height, depth } = m.math;
+  cur.math = {
+    ascent: Math.max(cur.math?.ascent ?? -Infinity, height - depth),
+    depth: Math.max(cur.math?.depth ?? -Infinity, depth),
+  };
+}
+
+/**
+ * Make room for the formulas of a line. C draws the baseline of a line in a non-simple block
+ * `fontSize - maxOffset - NON_SIMPLE_YOFFSET` below its top, and counts it `fontSize` high
+ * (`height`, if it is the only one). So these three are all that has to change.
+ */
+function fitMath(run: LineRun): void {
+  if (run.math === undefined) return;
+  const textAscent = run.fontSize - run.maxOffset - NON_SIMPLE_YOFFSET;
+  const ascent = Math.max(textAscent, run.math.ascent);
+  const below = (textHeight: number): number => Math.max(textHeight - textAscent, run.math!.depth);
+  run.height = ascent + below(run.height);
+  run.fontSize = ascent + below(run.fontSize);
+  run.maxOffset = run.fontSize - ascent - NON_SIMPLE_YOFFSET;
 }
 
 /**
@@ -164,6 +202,7 @@ export function buildLineRuns(
       const m = measureItem(empty, finfo, measurer);
       if (m !== null) accumulateItem(cur, empty, m);
     }
+    fitMath(cur);
     cur.just = br?.brAlign;
     runs.push(cur);
     cur = newRun();
@@ -191,7 +230,7 @@ function runSimpleKey(
   if (run.items.length > 1) return null;
   const item = run.items[0];
   if (item === undefined) return undefined;
-  if (itemFontFlags(item) !== 0) return null;
+  if (itemFontFlags(item) !== 0 || item.math !== undefined) return null;
   return itemFace(item, finfo);
 }
 
@@ -227,15 +266,16 @@ export function placeRunItems(
   let x = startX;
   for (const item of run.items) {
     const { fs, face } = itemFace(item, finfo);
-    const flags = itemFontFlags(item);
-    const sz = measurer.measure(item.text!, face, fs,
-      { bold: !!(flags & HTML_BF), italic: !!(flags & HTML_IF) });
-    lines.push({
-      text: item.text!, x, baseline, width: sz.w, fontSize: fs,
+    const { w, math } = measureItem(item, finfo, measurer)!;
+    const instead = item.math?.(fs);
+    const line: PlacedLine = {
+      text: typeof instead === 'string' ? instead : item.text!, x, baseline, width: w, fontSize: fs,
       fontName: face, fontColor: item.fontColor ?? finfo.fontcolor,
-      fontFlags: flags,
-    });
-    x += sz.w;
+      fontFlags: itemFontFlags(item),
+    };
+    if (math !== undefined) line.mathSvg = math.svg;
+    lines.push(line);
+    x += w;
   }
   return lines;
 }
@@ -310,7 +350,7 @@ function placeComplexRuns(
     ysize += run.fontSize;
     const baseline = box.ur.y - curbline;
     for (const pl of placeRunItems(run, runLeftX(run, box, centerX), baseline, finfo, measurer)) {
-      pl.yoffsetCenterline = 1;
+      pl.yoffsetCenterline = NON_SIMPLE_YOFFSET;
       lines.push(pl);
     }
   }

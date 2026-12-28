@@ -1,0 +1,53 @@
+{
+  "name": "@knowvah/dot-engine-mathjax",
+  "version": "0.0.0-development",
+  "description": "LaTeX math in the labels of @knowvah/dot-engine, drawn as SVG by MathJax. Runs in Node and in the browser.",
+  "keywords": [
+    "graphviz",
+    "dot",
+    "latex",
+    "math",
+    "mathjax",
+    "svg"
+  ],
+  "license": "EPL-2.0 AND Apache-2.0",
+  "author": "Scott Seely",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "@knowvah:registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/knowvah/dot-engine.git",
+    "directory": "packages/mathjax"
+  },
+  "homepage": "https://dot-engine.knowvah.com/",
+  "bugs": {
+    "url": "https://github.com/knowvah/dot-engine/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "version": "npm pkg set \"peerDependencies[@knowvah/dot-engine]=^$npm_new_version\"",
+    "prepublishOnly": "npm --prefix ../.. run build && npm --prefix ../.. run build:mathjax"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "peerDependencies": {
+    "@knowvah/dot-engine": "*"
+  }
+}

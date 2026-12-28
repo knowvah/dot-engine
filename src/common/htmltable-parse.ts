@@ -20,10 +20,11 @@ import type {
 } from './htmltable-types.js';
 import { HtmlParseError } from './htmltable-types.js';
 import { StderrLines } from './htmltable-attr-warn.js';
-import type { ParseState } from './htmltable-parse-state.js';
+import type { DrawMath, ParseState } from './htmltable-parse-state.js';
 import { consume, consumedTag, emitEof, emitWarnings, peek } from './htmltable-parse-state.js';
 import { HtmlLexError, htmlErrorAtToken, tokenizeDeferred } from './htmltable-lex.js';
 import { scanCellImage } from './htmltable-parse-image.js';
+import { applyMathTag } from './htmltable-parse-math.js';
 import type { FontState } from './htmltable-parse-font.js';
 import {
   fontItemProps, inlineFontState, isInlineTag, mergeFontState, tableFont, wrapperFont,
@@ -133,6 +134,7 @@ const applyOpenTag = (
   s: ParseState, t: OpenToken, fontStack: FontState[], items: HtmlTextItem[],
 ): boolean => {
   if (t.tag === 'BR') { applyBrTag(s, t, fontStack, items); return true; }
+  if (t.tag === 'MATH') { applyMathTag(s, t, fontStack, items); return true; } // not in C: ADR-0011
   if (t.tag === 'FONT' || isInlineTag(t.tag)) { applyStyleTag(s, t, fontStack, items); return true; }
   return false;
 };
@@ -551,9 +553,9 @@ export interface ParsedHtmlLabel {
  *
  * @see lib/common/htmlparse.y:parseHTML
  */
-export const parseHtmlLabelRv = (src: string, stderr: StderrLines): ParsedHtmlLabel => {
+export const parseHtmlLabelRv = (src: string, stderr: StderrLines, drawMath?: DrawMath): ParsedHtmlLabel => {
   const { tokens, error, eof } = tokenizeDeferred(`<HTML>${src}</HTML>`, { start: 6, end: 6 + src.length });
-  const s: ParseState = { tokens, pos: 0, pending: error, stderr, emitted: new WeakSet(), warn: false, eof };
+  const s: ParseState = { tokens, pos: 0, pending: error, stderr, emitted: new WeakSet(), warn: false, eof, drawMath };
   try {
     const label = parseTokens(s);
     if (error !== undefined) throw guarded(s, error);
