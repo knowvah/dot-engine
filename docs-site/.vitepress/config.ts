@@ -32,6 +32,19 @@ export interface SiteThemeConfig extends DefaultTheme.Config {
 /** A file of the library's own source. */
 const source = (file: string) => fileURLToPath(new URL(`../../src/${file}`, import.meta.url));
 
+/**
+ * MathJax imports its default font, 1 MB that the math page does not use. As in the
+ * build of the package (packages/mathjax/build.mjs), the font it does use takes its place.
+ */
+const withoutDefaultMathFont = {
+  name: 'without-default-math-font',
+  enforce: 'pre' as const,
+  resolveId: (id: string) =>
+    id.endsWith('/DefaultFont.js')
+      ? fileURLToPath(new URL('../../packages/mathjax/default-font.mjs', import.meta.url))
+      : null,
+};
+
 const DOCS_ROOT = path.resolve(import.meta.dirname, '..');
 for (const [prefix, { pending = [] }] of Object.entries(LOCALES)) {
   assertLocaleComplete(DOCS_ROOT, prefix, [...TRANSLATABLE_EXCLUDES, ...pending]);
@@ -150,6 +163,7 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     ],
   },
   vite: {
+    plugins: [withoutDefaultMathFont],
     worker: { format: 'es' },
     resolve: {
       alias: {
