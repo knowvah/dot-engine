@@ -16,7 +16,7 @@ import { by, drawHere } from '../helpers/docs-render.js';
 import { CLAIMS } from './claims/index.js';
 
 /** Contents and index: they make no claims about drawings. */
-const WITHOUT_CLAIMS = ['a-z', 'index'];
+const WITHOUT_CLAIMS = ['a-z', 'index', 'plugins'];
 
 const BOX = 'graph { a [shape=box] }';
 const PLAIN = 'graph { a }';
