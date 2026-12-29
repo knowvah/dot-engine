@@ -464,7 +464,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:640",
       "port": "src/common/htmltable-lex.ts:30",
-      "render": "dot svg: digraph{a[label=<x<SUB>2</SUB>>]}"
+      "render": "dot svg: digraph{a[label=<<SUB>x</SUB>>]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -491,7 +491,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:637",
       "port": "src/common/htmltable-lex.ts:30",
-      "render": "dot svg: digraph{a[label=<x<SUP>2</SUP>>]}"
+      "render": "dot svg: digraph{a[label=<<SUP>x</SUP>>]}"
     },
     "noVisibleEffect": null,
     "assets": [
