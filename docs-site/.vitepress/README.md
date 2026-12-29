@@ -91,6 +91,8 @@ Not every change is noticed: `feature-changes.test.ts` says what it cannot see.
   translated when the site is built. Add the word to `SAMPLE_TEXTS` in
   `sample-words/words.ts` and its translation to each `sample-words/<locale>.ts`, or to
   `KEPT` if it is a name or code.
+- **A default or minimum is said in new words** (`default-words.test.ts`). Add it to
+  `default-words/words.ts` and its translation to each `default-words/<locale>.ts`.
 - **A drawing has changed** (`approved-drawings.test.ts`). Each sample has an approved
   drawing in `test/docs/approved/`. `npm run docs:review` shows old and new side by
   side, with the text; `npm run docs:review -- fonts` shows one page. If the change was
