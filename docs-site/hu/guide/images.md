@@ -1,5 +1,5 @@
 ---
-sourceHash: 5adedf304ed3717b602b9f4cc54a10f403c3ab37a8306bc067767eac53a013c5
+sourceHash: 628fb4ce8ae27cd361d1f51fa82a1bc09de4c88790b645127d23b532a234ad7d
 ---
 # Képek
 
@@ -32,7 +32,7 @@ a képpontok ténylegesen megjelenjenek, és mindegyik CSP-vonzatait.
    kiszámított dobozzal írja ki az `<image xlink:href="...">`-et. Alapértelmezés
    szerint a `href` a nyers `src` sztring, XML-escape-elve, semmi más.
 5. Opcionálisan — ha meghívta a `setImageResolver`-t, és `{ inlineImages: true }`
-   mellett renderelt — a kibocsátó ehelyett `xlink:href="data:<mime>;base64,<bájtok>"`
+   mellett renderelt — a kibocsátó ehelyett `xlink:href="data:<mime>;base64,<bytes>"`
    értéket ír, egy önálló `data:` URI-t. Ez kiegészítés; a natív Graphviz ezt nem
    csinálja.
 
@@ -156,6 +156,7 @@ Használja a beágyazási API-t, hogy egyetlen önálló SVG-sztringet állítso
 elő külső lekérés nélkül: a `setImageResolver` szolgáltatja a nyers bájtokat, a
 `render(g, 'svg', { inlineImages: true })` pedig beágyazza őket.
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { render, setImageResolver } from '@knowvah/dot-engine';
 import type { ImageResolver } from '@knowvah/dot-engine';

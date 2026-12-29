@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Receptek
@@ -62,6 +62,7 @@ geometriára van szüksége, és a renderelt sztringre soha, a `render` visszat�
 
 ## 3. Az y-tengely megválasztása a renderelőjéhez
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -332,6 +333,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Az `addEdge` teljes szignatúráját és a strict gráfokra vonatkozó deduplikációs
+viselkedését lásd itt: `/reference`.
+
+## 7b. Egy DOT fájl csúcsainak és éleinek listázása elrendezés nélkül
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -355,8 +361,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Az `addEdge` teljes szignatúráját és a strict gráfokra vonatkozó deduplikációs
-viselkedését lásd itt: `/reference`.
+**Miért:** a `readGraph` elrendezés futtatása nélkül olvassa ki, mit mond a fájl, így
+az ideje a gráf méretével arányos, és nagyon nagy fájlokhoz is megfelel. A csúcsokat az
+`index` különbözteti meg, nem a név: a `"b"` és a `<b>` két csúcs, mindkettő neve `b`, az
+élek pedig a végpontjaikat a `nodes()` indexeiként adják meg. A `html: true` értékű
+attribútumot a fájlban `<...>` alakban írták; ez nem megbízható bemenet, ezért szövegként
+jelenítse meg, és soha ne illessze be egy oldalba jelölőkódként. A többi szabályt lásd:
+[`readGraph`](/hu/guide/api#readgraph).
 
 ## 8. Összefoglalás
 

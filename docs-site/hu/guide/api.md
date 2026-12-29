@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # API-referencia
@@ -14,8 +14,8 @@ túlterhelést tartalmaz.
 > A típusdeklarációkat (`.d.ts`) az `npm run build` állítja elő (a `build:types`
 > lépés a `tsc -p tsconfig.build.json` parancsot futtatja). A `package.json`
 > `exports` térképe minden belépési ponthoz bekötötte a `types` feltételeket,
-> így a `@knowvah/dot-engine`, a `@knowvah/dot-engine/api` és a
-> `@knowvah/dot-engine/render` egyaránt feloldja a típusokat a szerkesztőkben és
+> így a `@knowvah/dot-engine`, a `@knowvah/dot-engine/api`, a
+> `@knowvah/dot-engine/render` és a `@knowvah/dot-engine/topfish` egyaránt feloldja a típusokat a szerkesztőkben és
 > a downstream buildekben.
 >
 > A build deklarációs térképeket (`.d.ts.map`) és JS-forrástérképeket is
@@ -23,7 +23,7 @@ túlterhelést tartalmaz.
 > definition” közvetlenül a valódi TypeScriptre ugrik, ami megkönnyíti a kód
 > olvasását és a PR megnyitását.
 
-Ez az oldal a három belépési pont szerint szerveződik (az [Áttekintés](/hu/guide/overview)
+Ez az oldal belépési pontok szerint szerveződik (az [Áttekintés](/hu/guide/overview)
 elmondja, mikor melyikhez érdemes nyúlni): a gyökér `@knowvah/dot-engine` csomag
 (értelmezés + renderelés egy hívásban, valamint a folyamat-globális
 konfiguráció), a `@knowvah/dot-engine/api` (gráf felépítése kódból, a kiszámított
@@ -32,7 +32,9 @@ kimenet és nyers rajzolási műveletek). Az alábbi függvények mindegyike a g
 csomagból is újraexportálva van (`export * from './api/index.js'` /
 `export * from './render/index.js'` a `src/index.ts`-ben) — mindent a
 `@knowvah/dot-engine`-ből importálni működik, de az alútvonalas importok
-explicitebben jelzik, melyik réteghez nyúl.
+explicitebben jelzik, melyik réteghez nyúl. A kivétel a
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), amelyet csak a saját
+belépési pontja exportál.
 
 ## `@knowvah/dot-engine` (gyökér)
 
@@ -89,17 +91,29 @@ function parse(dotSource: string | Uint8Array): Graph;
 function encodeBytes(text: string): Uint8Array;
 ```
 
-A DOT-ot a memóriabeli gráfmodellbe értelmezi **elrendezés nélkül**. Hasznos a
-gráf vizsgálatához vagy átalakításához — vagy ahhoz, hogy renderelés előtt
-átadja a `@knowvah/dot-engine/api` `getLayout` vagy a
+A DOT-ot a memóriabeli gráfmodellbe értelmezi **elrendezés nélkül**. Hasznos, ha a
+gráfot a [`readGraph`](#readgraph) függvénnyel szeretné vizsgálni, átalakítani, vagy
+renderelés előtt átadni a `@knowvah/dot-engine/api` `getLayout` vagy a
 `@knowvah/dot-engine/render` `render` függvényének.
+
+**Bájtos bemenet.** A Graphviz bájtokat olvas, és egy DOT fájlnak nem kell érvényes
+UTF-8-nak lennie (például egy régi Latin-1 fájlnak). Az ilyen fájlt `Uint8Array`-ként adja
+át: azt a bájtot, amely egyetlen jól formált UTF-8 sorozatnak sem része, a könyvtár
+megtartja, méri és kiírja, ahogy a graphviz teszi. A könyvtár által visszaadott
+sztringekben ez egyetlen pár nélküli alacsony helyettesítőként jelenik meg (U+DC00 + a
+bájt). Az ilyen kimenetet az `encodeBytes` függvénnyel írja ki, amely visszaalakítja
+azzá a bájttá, ahol a `TextEncoder` U+FFFD-t írna; érvényes UTF-8 esetén egy renderelés
+kimenetének `encodeBytes` eredménye egyenlő a `TextEncoder` eredményével. A
+`Uint8Array`-nek a hívó saját realmjéből kell származnia (`instanceof`): egy iframe-ből
+vagy egy `vm` kontextusból származót előbb másolja le a `new Uint8Array(other)`
+hívással. A `renderSvg`, a `tryRenderSvg` és a `renderSvgAsync` csak sztringet fogad.
 
 - **Kivételt dob**: `ParseError`-t szintaktikai hibákra vagy élirány-
   szabálysértésekre (pl. `->` irányítatlan gráfban). A `ParseError` kiterjeszti a
   `DotEngineError`-t, és `type: 'syntax'` értékkel implementálja a `GvError`-t;
   `location: { line, column, offset? }` értéket hordoz. `TypeError`
-  `ERR_INVALID_ARG_TYPE`, ha a `dotSource` nem sztring. [Hibák és
-  kivételek](/hu/guide/errors), [Referencia](/reference/).
+  `ERR_INVALID_ARG_TYPE`, ha a `dotSource` sem nem sztring, sem nem `Uint8Array`.
+  [Hibák és kivételek](/hu/guide/errors), [Referencia](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
 
@@ -131,9 +145,10 @@ becsomagolt. A hívó hibái ehelyett szabványos `TypeError` / `RangeError` /
 `Error` kivételt dobnak `code` értékkel. Az `isGvError` sztring típusú `type` és
 `code` meglétét ellenőrzi, így duplikált csomagokon át is működik. Minden kódot
 és azt, hogy az egyes függvények mit dobhatnak, a [Hibák és
-kivételek](/hu/guide/errors) ismerteti, a `GvError` alakját a
-[Típusok](/hu/guide/types), a `GvErrorCode` tagjainak listáját pedig a
-[Referencia](/reference/).
+kivételek](/hu/guide/errors) ismerteti, a `GvError` alakját, valamint az
+`Expectation` és a `DotEngineErrorOptions` típust a
+[Típusok](/hu/guide/types#renderresult-es-a-hibak), a `GvErrorCode` tagjainak
+listáját pedig a [Referencia](/reference/).
 
 ### `setTextMeasurer` / `getTextMeasurer`
 
@@ -142,11 +157,13 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Regisztrálja (vagy `null`-lal törli) a folyamat-globális szövegmérőt, amelyet az
-elrendezés a feliratok méretezéséhez használ. A törlés a könyvtár
-alapértelmezésére esik vissza (böngésző: `CanvasTextMeasurer`; fej nélküli/Node:
-`EstimateTextMeasurer`, hacsak nincs LUT-mérő bekötve — a teljes feloldási
-sorrendet és az e függvények mellett exportált `CanvasTextMeasurer` /
+Regisztrálja (vagy `undefined` értékkel törli) a folyamat-globális szövegmérőt,
+amelyet az elrendezés a feliratok méretezéséhez használ; a `null` `TypeError`-t dob
+`ERR_INVALID_ARG_TYPE` `code` értékkel. A `getTextMeasurer` `undefined` értéket ad
+vissza, hacsak a hívó nem állított be mérőt. A törlés a könyvtár alapértelmezésére esik
+vissza (böngésző: `CanvasTextMeasurer`; Worker: ugyanez egy `OffscreenCanvas` fölött;
+fej nélküli/Node: `EstimateTextMeasurer`, a LUT-mérő pedig csak kifejezett kérésre — a
+teljes feloldási sorrendet és az e függvények mellett exportált `CanvasTextMeasurer` /
 `EstimateTextMeasurer` / `LutTextMeasurer` megvalósításokat lásd a
 [Szövegmérés](/hu/guide/text-measurement) oldalon).
 [Referencia](/reference/).
@@ -312,11 +329,28 @@ a `null` pedig visszaállítja a konzolt.
 A függvény minden üzenetet darabokban kap, úgy, ahogy a Graphviz írja:
 `"Warning"` vagy `"Error"`, majd `": "`, végül a szöveg a sorvéggel együtt. A
 folytatósornak nincs előtagja. A darabok összefűzésével megkapjuk azt a
-szöveget, amelyet a natív `dot` a stderr-re ír. A szöveg escape-elés nélkül
-érkezik; csak a konzolos út escape-eli a vezérlőkaraktereket. A beállítás
+szöveget, amelyet a natív `dot` a stderr-re ír. Ezt a szöveget az `encodeBytes`
+függvénnyel írja ki: egy üzenet tartalmazhat egy bájtot képviselő, pár nélküli
+alacsony helyettesítőt, ahogy a bájtos bemenetnél a [`parse`](#parse-parseerror)
+alatt le van írva. Két üzenet sztringbemenetnél is tartalmazhat ilyet, mert a
+Graphviz egy karakter belsejében vágja el a szövegüket: a névbe átfutó számról
+szóló figyelmeztetés (`2é` esetén a szöveg `2` és U+DCC3, az `é` első bájtja),
+valamint a lezáratlan sztringről vagy HTML-sztringről szóló hiba 80 bájtos
+részlete. A konzol U+FFFD-t mutat helyette, a `JSON.stringify` `\udcXX` alakban
+írja ki, az `encodeURIComponent` pedig kivételt dob. Ha az Ön függvénye kivételt
+dob, az üzenetet kiíró `parse` vagy renderelés meghiúsul.
+
+A szöveg escape-elés nélkül érkezik; csak a konzolos út escape-eli a
+vezérlőkaraktereket. Egy üzenet a DOT-forrásból származó sztringeket is
+hordozhat, ezért a nem megbízható forrásból származó üzenetben maga escape-elje a
+vezérlőkaraktereket, mielőtt terminálra vagy naplóba írja. A beállítás
 folyamatszintű, és a renderelések között is megmarad. Azok az üzenetek,
 amelyeket a natív Graphviz a hiba-API-ján kívül ír, például az ortho
 trapéz-hibái, továbbra is a konzolra kerülnek.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -361,10 +395,16 @@ szükséges webes betűtípusokat és képadatokat, majd elrendez és renderel. 
 alapértelmezés szerint megtisztítva az SVG-t (a `trusted: true` ezt kihagyja; a
 `sanitize` leváltja a beépített tisztítót). A hibák, a hibás argumentumokat is
 beleértve, Promise-elutasítások ugyanazokkal a hibaosztályokkal, mint a
-`renderSvg`-nél; a hiányzó elemazonosító `ERR_INVALID_ARG_VALUE`-val utasít el.
+`renderSvg`-nél; a hiányzó elemazonosító `ERR_INVALID_ARG_VALUE`-val utasít el,
+a nem sztring `id` `ERR_INVALID_ARG_TYPE`-pal, a hiányzó `document` vagy
+`DOMParser` `ERR_INVALID_STATE`-tel (ez `Error`, nem `TypeError`), a nem
+értelmezhető SVG pedig `RenderError`-ral. Böngészőn kívül adja át a `document` és a
+`domParser` értékét (bármely objektum, amelynek van `parseFromString(text, type)`
+metódusa; a típusa [`SvgParserLike`](/hu/guide/types#svgparserlike)).
 A betűtípus-problémák soha nem utasítanak el; a `fontIssues`-ban érkeznek vissza.
-Lásd: [Használat böngészőben](/hu/guide/browser) és [Munka
-képekkel](/hu/guide/images), valamint a [Referencia](/reference/).
+Lásd: [Használat böngészőben](/hu/guide/browser) és [Képek](/hu/guide/images),
+az eredmények alakjához a [Típusok](/hu/guide/types), valamint a
+[Referencia](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -399,7 +439,21 @@ közvetlenül, ha erre a kontrollra van szüksége — például a motorok egy
 részhalmazának regisztrálásához, egyéni `LayoutEngine` vagy `RendererPlugin`
 hozzáadásához, vagy ugyanazon elrendezett gráf több formátumba rendereléséhez az
 elrendezés újrafuttatása nélkül (egyszer hívja a `layout`-ot, majd formátumonként
-a `renderWithContext`-et, végül a `freeLayout`-ot). [Referencia](/reference/).
+a `renderWithContext`-et, végül a `freeLayout`-ot). A `bestRenderer(format)` az
+adott formátumhoz regisztrált legjobb minőségű renderelőt adja vissza. Egy
+kontextus `imageSizer`, `imageResolver` és `mathRenderer` mezője elsőbbséget élvez a
+globális `setImageSizer`, `setImageResolver` és `setMathRenderer` beállításával
+szemben. Az `inlineImages` (alapértéke `false`) azt teszi, amit a `render`
+[`inlineImages`](#inlineimages) opciója: az SVG-renderelő minden képnél lekérdezi a
+`setImageResolver`-rel regisztrált feloldót, és találat esetén `data:` URI-t ágyaz be.
+A `LayoutEngine`, a `RendererPlugin`, a `DebugOptions` és a `RenderJob` (amelybe a
+renderelő ír) típusként importálható, azok a felsorolt típusok (enumok) pedig,
+amelyekkel a renderelő összehasonlít, például a `PenType`, értékként is; hogy melyik
+mit csinál és mik a korlátai, azt lásd:
+[Típusok](/hu/guide/types#gvccontext-tipusai), azt pedig, hogy mi változhat bennük
+főverzió nélkül, [A típusok
+kompatibilitása](/hu/guide/types#a-tipusok-kompatibilitasa) alatt.
+[Referencia](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -422,7 +476,7 @@ function createGraph(opts?: {
 számára való átadásra. Alapértékek: `directed: true`, `strict: false`,
 `name: ''`. `GvGraphBuilder`-t ad vissza — `addNode`, `addEdge`, `addSubgraph`,
 `setAttr`/`getAttr`, `setHtmlAttr` (HTML-táblázatos feliratokhoz), valamint egy
-`.graph` tulajdonság, amely az átlátszatlan `Graph` kezelőt teszi elérhetővé.
+`.graph` tulajdonság, amely a `Graph` kezelőt teszi elérhetővé.
 Lásd: [Gráf felépítése kódból](/hu/guide/build-a-graph) és a
 [Referencia](/reference/) a teljes `GvGraphBuilder`/`GvNode`/`GvEdge`
 interfészekhez.
@@ -434,9 +488,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 ```
 
 Alacsonyabb szintű élbeszúró segédfüggvény a `GvGraphBuilder.addEdge` alatt —
-közvetlenül exportálva azoknak a hívóknak, akik a belső `Node`/`Edge`
-hivatkozásokkal dolgoznak (pl. a `parse()` által visszaadott gráfra hozzáadott
-élek), nem pedig az építő átlátszatlan `GvNode`/`GvEdge` kezelőivel. A legtöbb
+közvetlenül exportálva azoknak a hívóknak, akik a belső modell csúcsaival és
+éleivel dolgoznak (pl. a `parse()` által visszaadott gráfra hozzáadott élek),
+nem pedig az építő átlátszatlan `GvNode`/`GvEdge` kezelőivel. A `Node` és az
+`Edge` típusként importálható; lásd: [Típusok](/hu/guide/types#graph). A legtöbb
 hívónak inkább a `createGraph(...).addEdge(tail, head, attrs?)` hívást érdemes
 használnia.
 
@@ -453,10 +508,6 @@ Lásd: [Gráf felépítése kódból](/hu/guide/build-a-graph) és a
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 A gráf kiszámított geometriájának egyszerű, JSON-ba szerializálható
@@ -483,13 +534,53 @@ teljes `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`, `ClusterGeometry` és
 `BoundsGeometry` mezőlistákat pedig a [Típusok](/hu/guide/types) /
 [Referencia](/reference/) tartalmazza.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Egy feldolgozott (vagy felépített) gráf tartalmának csak olvasható nézete: a csúcsai,
+élei, részgráfjai, attribútumai és tárolt pozíciói, elrendezés nélkül. A teljes
+kiolvasás ideje a gráf méretével arányos, ezért nagyon nagy fájlokhoz is megfelel.
+
+- **A csúcsokat az `index` alapján különböztesse meg, ne a `name` alapján.** A `"b"` és
+  a `<b>` két csúcs, mindkettő neve `b`; a `htmlName` mondja meg, melyiket írták
+  `<...>` alakban. Az él a végpontjait csúcsindexszel nevezi meg (`tail`, `head`).
+- **Az attribútumok** az elem sajátjai és a létrehozásakor érvényes alapértelmezések.
+  A soha be nem állított attribútum hiányzik; a `""` értékre állított `""`-ként jön
+  vissza.
+- **A részgráfok** a `subgraphs()` hívásból jönnek, a klaszterek és a többiek bármilyen
+  mélységben, mindegyik az után, amelyik tartalmazza. A `parent` annak az indexe, vagy
+  `null`, ha maga a gráf.
+- **Egy részgráf attribútumai** csak azok, amelyeket abban a részgráfban állítottak be.
+  A körülötte lévő gráfból másolt értékek hiányoznak, így `xdot` szövegben az oldal
+  `_draw_` attribútuma nem ismétlődik meg egy egyszerű `{ ... }` részgráfon. A gráf
+  saját attribútumai, például a `bgcolor`, a reader `attributes()` metódusából jönnek.
+- **A `html: true` értékű attribútumot** a fájlban `<...>` alakban írták. Jelenítse meg
+  szövegként; ne illessze be egy oldalba jelölőkódként.
+- **A nézet élő.** A `render(g, 'dot')` a gráfban tárolja az elrendezését, így az utána
+  végzett olvasás az új `pos`, `width` és `height` értékeket adja vissza. Bejárás
+  közben ne módosítsa a gráfot. A `position()` a `pos` kezdete pontban, felfelé mutató
+  y-nal, vagy `null`.
+- **Kivételt dob**: `TypeError`-t `ERR_INVALID_ARG_TYPE` értékkel, ha a `g` nem objektum.
+
+Kidolgozott példát lásd [a receptben](/hu/guide/recipes#_7b-egy-dot-fajl-csucsainak-es-eleinek-listazasa-elrendezes-nelkul), a
+`GraphReader`, `NodeView`, `EdgeView`, `SubgraphView` és `AttributeView` típust pedig a
+[Típusok](/hu/guide/types#egy-feldolgozott-graf-olvasasa-readgraph) oldalon.
+[Referencia](/reference/).
+
 ### `Graph`
 
-A belső modellből újraexportált átlátszatlan kezelőtípus. Csak a *típus* van
-kitéve (a módosítható osztály nem) — jelölje vele azt a változót, amely egy
-építő `.graph` értékét vagy egy `parse()` eredményét tartalmazza, de ne hozza
-létre és ne vizsgálja közvetlenül a mezőit; az állapot visszaolvasásához
-használja az építőt, a `getLayout`-ot vagy a `getDrawOps`-ot. [Referencia](/reference/).
+A belső modellből újraexportált kezelőtípus. Csak a *típus* van kitéve (a
+módosítható osztály nem) — jelölje vele azt a változót, amely egy építő `.graph`
+értékét vagy egy `parse()` eredményét tartalmazza, de ne hozza létre és ne vizsgálja
+közvetlenül a mezőit; a benne lévő csúcsokat, éleket, részgráfokat és
+attribútumokat a [`readGraph`](#readgraph) függvénnyel, a kiszámított geometriát a
+`getLayout` vagy a `getDrawOps` függvénnyel olvassa ki. A tagjai által használt
+típusok némelyike (`Node`, `Edge`, `GraphInfo`, `GraphKind`, `AttrKind`, `IdMap`)
+szintén importálható, csak típusként; lásd: [Típusok](/hu/guide/types#graph).
+[Referencia](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -531,6 +622,7 @@ ha nincs feloldó regisztrálva a `setImageResolver` által (lásd fent) — és
 hatása a nem SVG formátumokra sem. Beállítatlanul a kimenet bájtra azonos
 azzal, ami az opció megjelenése előtt volt.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -573,7 +665,9 @@ interface AsyncRenderOptions extends RenderOptions {
 A `render` aszinkron megfelelője: ugyanazok a formátumok és `engine`/`inlineImages`
 opciók, kiegészítve hívásonkénti aszinkron képkampókkal és betűtípus-előtöltéssel.
 Minden képkampó legfeljebb egyszer fut le egy-egy különböző `src`-re; a dobott
-kivétel vagy elutasítás találatmulasztásnak számít. A kimenet a jelölőnyelvi
+kivétel vagy elutasítás találatmulasztásnak számít. Az `src` a DOT szövegből
+származik, ezért az a kampó, amely lekéri vagy olvassa, csak engedélyezési lista
+alapján fogadja el. A kimenet a jelölőnyelvi
 formátumoknál szűretlen jelölés; lásd a README „Security” szakaszát.
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
@@ -602,6 +696,13 @@ uniót és az `Xdot`/`XdotColor` alakokat pedig a [Típusok](/hu/guide/types) /
 [Referencia](/reference/) tartalmazza.
 
 ## `@knowvah/dot-engine/topfish`
+
+Nézet a teljes egészében meg nem jeleníthető, túl nagy gráfokhoz: a részletek egy csúcs
+körül megmaradnak, a távoli csúcsok pedig kevesebb elemmé olvadnak össze. A Graphviz
+Smyrna nevű megjelenítőjében lévő topologikus halszem portja. Pozíciókra van szüksége,
+ezért előbb rendezze el a gráfot, vagy olvassa ki a tároltakat a
+[`readGraph`](#readgraph) függvénnyel. Csak számokkal dolgozik, és sem az értelmezőt, sem
+az elrendezéseket nem tölti be, ezért web workerhez is megfelel.
 
 ### `createFisheye`
 
@@ -638,6 +739,33 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+A gráfot egyszer készíti elő; a `focus` ezután bármely csúcs körüli nézetet ad, a `size`
+méretét a 0, 0 sarokból kitöltő léptékben. 150 000 csúcs előkészítése körülbelül egy
+másodperc, egy-egy fókusz pedig jóval kevesebb, mint egy tizedmásodperc.
+
+- **Egy elem** egy csúcs vagy több összevont csúcs. Az `ids`, a `counts`, a
+  `representatives` és a `positions` (x, majd y) elemenként egy bejegyzést tartalmaz: a
+  nevét, hogy hány csúcsot tartalmaz, egyet ezek közül, és a helyét.
+- **Az `ids`** ugyanazokat a csúcsokat ugyanazzal a számmal nevezi meg egy `Fisheye`
+  minden nézetében, így egy elemet egyik fókusztól a másikig követhet.
+- **Az `itemOf`** csúcsonként egy bejegyzést tartalmaz: az elemének helyét az `ids`
+  tömbben.
+- **Az `edges`** az `ids` tömbbeli helyek párjai, minden pár egyszer, és egyik sem megy
+  egy elemből önmagába.
+- **A `fineNodes`** körülbelül annyi, ahány csúcs a fókusz körül összevonatlan marad; a
+  **`coarsening`** azt adja meg, hányszor több csúcsot fed le minden durvább szint; a
+  **`distortion`** azt, milyen erősen terülnek szét egyenletesen az elemek; a
+  **`dist2Limit`** csak a legfeljebb két élnyire lévő csúcsokat vonja össze, nem a
+  háromnyira lévőket.
+- **A tömbök az Öné.** Minden nézet újakat kap, amelyeket egy worker átadhat
+  (transfer). A `createFisheye` lemásolja a bemenetéből, amire szüksége van.
+- **Ugyanaz a bemenet ugyanazokat a nézeteket adja.** Ezek eltérhetnek a Smyrnáétól,
+  amelyé futásról futásra is eltér: lásd [Ismert
+  eltérések](/hu/divergences#a17-topological-fisheye).
+- **Kivételt dob**: `TypeError`-t `ERR_INVALID_ARG_TYPE` értékkel rossz típusú
+  argumentumra, és `RangeError`-t `ERR_OUT_OF_RANGE` értékkel csúcs nélküli indexre, nem
+  véges pozícióra, vagy a tartományán kívüli opcióra vagy méretre.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
