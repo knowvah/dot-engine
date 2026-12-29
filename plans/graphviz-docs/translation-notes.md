@@ -186,4 +186,4 @@ The word for a level of dot is `rango`; `capa` is only for `layers`.
 
 ## Corrections by the maintainer
 
-None yet.
+None. The maintainer read and approved the Spanish on 2026-12-29.
