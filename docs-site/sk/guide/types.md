@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Referencia typov
@@ -20,10 +20,66 @@ stručne zopakuje všade, kde polia typu závisia od rámca.
 
 ### `Graph`
 
-Nepriehľadný úchyt na interný model grafu. Vracia ho `parse()` a
-`createGraph().graph`. Odovzdajte ho funkciám `render`, `getLayout`
-a `getDrawOps`; nevytvárajte ho ani neskúmajte priamo — builder a parser sú
-jediné podporované spôsoby, ako ho získať.
+Úchyt na interný model grafu. Vracia ho `parse()` a `createGraph().graph`.
+Odovzdajte ho funkciám `readGraph`, `render`, `getLayout` a `getDrawOps`;
+nevytvárajte ho ani neskúmajte priamo — builder a parser sú jediné podporované
+spôsoby, ako ho získať, a to, čo obsahuje, sa číta pomocou `readGraph`.
+
+`@knowvah/dot-engine/api` a koreňový vstupný bod exportujú aj niektoré z typov,
+ktoré používajú jeho členy, aby ich kód mohol pomenovať, napríklad pri anotácii
+uzlov odovzdávaných do `addEdge`:
+
+| Typ | Čo to je |
+|---|---|
+| `Node` | Uzol interného modelu |
+| `Edge` | Hrana interného modelu; vracia ju `addEdge` |
+| `GraphInfo` | Stav rozloženia, ktorý nesie graf (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` alebo `'strict-undirected'` |
+| `AttrKind` | Druh objektu, ktorému atribút patrí: `'graph'`, `'node'` alebo `'edge'` |
+| `IdMap` | Číselné identifikátory, ktoré graf prideľuje objektom bez vlastného názvu, a tie, ktoré sú zaznamenané pre lokálne názvy (tie sa začínajú na `%`) |
+
+Sú to iba typy: `Node`, `Edge` a `IdMap` sú vnútri knižnice triedy, ale žiadny
+vstupný bod neexportuje konštruktor. Zodpovedajú cgraph a nesú stav rozloženia.
+
+Typy, ktoré používajú ich členy, pochádzajú z rovnakých dvoch vstupných bodov,
+okrem typov vykresľovača (`TextlabelT`, popisky v `Edge.info`, a `GvcContext`),
+ktoré exportuje koreňový vstupný bod:
+
+| Typ | Čo to je |
+|---|---|
+| `AttrMap` | Hodnoty atribútov grafu, uzla alebo hrany (`attrs`) podľa názvu. Trieda, exportovaná iba ako typ. `get` vracia text hodnoty; iterácia vracia uložený reťazec, v ktorom sa hodnota podobná HTML začína značkovacím znakom |
+| `NodeInfo` | Stav rozloženia, ktorý nesie uzol (`Node.info`). `width` a `height` sú v palcoch, `coord` v bodoch |
+| `EdgeInfo` | Stav rozloženia, ktorý nesie hrana (`Edge.info`): jej porty, popisky a `spl`, spline |
+| `EdgeList` | Zoznam hrán a jeho `size`, ako ich drží `NodeInfo` |
+| `Point` | `x` a `y` |
+| `Box` | Obdĺžnik: `ll` (ľavý dolný roh) a `ur` (pravý horný roh) |
+| `Port` | Miesto, kde sa hrana dotýka uzla: bod relatívny k stredu uzla a spôsob, ako tam orezávať |
+| `Spline` | Krivky hrany: zoznam `Bezier` a ich ohraničujúci rámec |
+| `Bezier` | Jedna krivka: jej riadiace body a hroty šípok `sp` a `ep` s príznakmi, ktoré hovoria, či sú nastavené |
+| `ArrowDrawOp` | Jeden tvar hrotu šípky: `polygon`, `ellipse`, `polyline` alebo `bezier`, zúžený podľa `kind`, v bodoch |
+| `LayoutParams` | Parametre rozloženia na úrovni grafu: `size`, `ratio`, `dpi`, `margin` a podobne |
+| `RatioKind` | Ako bol zadaný `ratio`: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` alebo `'expand'` |
+| `FontnameKind` | `fontnames` grafu ako číslo: 0 (natívne názvy, predvolené), 1 (`ps`) alebo 2 (`svg`) |
+| `RankTable` | Ranky rozloženia dot: pole záznamov `RankEntry` |
+| `RankEntry` | Jeden rank: jeho uzly v poradí a jeho výška |
+| `AdjMatrix` | Bitová matica, ktorú dot vedie pre hrany vnútri jedného ranku |
+
+Posledná skupina je pracovný stav jedného modulu rozloženia, uložený
+v `Node.info.alg`. Je užitočný iba pre kód, ktorý pracuje vnútri daného modulu:
+
+| Typ | Čo to je |
+|---|---|
+| `NodeAlgData` | Zjednotenie nižšie uvedených typov, zúžené podľa `kind` |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Rezervované: dot, neato a patchwork neukladajú žiadny záznam, takže žiadny uzol ich nemá |
+| `FdpAlgData`, `FdpDndata` | fdp: uzol vstupného grafu a uzol odvodeného grafu |
+| `CircoNData`, `CircoCData` | circo: záznam, s ktorým uzol začína, a pracovný záznam, ktorý ho nahradí a ktorý uzlom po rozložení ostane (všetkým okrem prvého) |
+| `TwopiAlgData` | twopi: miesto uzla v strome prstencov |
+| `OsageAlgData` | osage: klaster, ktorému uzol patrí |
+
+Tieto typy umožňujú pomenovať to, čo držíte; nie sú spôsobom, ako to čítať. Graf
+čítajte pomocou [`readGraph`](#precitanie-naparsovaneho-grafu-readgraph), jeho
+geometriu pomocou [`getLayout`](#snimka-geometrie-getlayout) a graf zostavte
+pomocou `createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -86,6 +142,18 @@ interface GvGraphBuilder {
 }
 ```
 
+Vracia ho `createGraph(...)`. `addSubgraph` vráti vnorený builder
+obmedzený na daný podgraf; uzly pridané cez neho sú zároveň členmi koreňového
+grafu. `.graph` je miesto odovzdania funkciám `render`/`getLayout`/`getDrawOps`.
+Pozrite [Zostavenie grafu v kóde](/sk/guide/build-a-graph).
+
+## Prečítanie naparsovaného grafu (`readGraph`)
+
+`readGraph(g)` vracia tieto pohľady na uzly, hrany, podgrafy a atribúty grafu bez
+rozloženia. Pravidlá nájdete v časti [`readGraph`](/sk/guide/api#readgraph).
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -98,6 +166,13 @@ interface GraphReader {
 }
 ```
 
+`directed` je true pre `digraph`. `attributes()` dáva atribúty nastavené pre
+samotný graf, napríklad `bgcolor`. `nodes()`, `edges()` a `subgraphs()` iterujú
+v poradí vytvorenia. Všetky štyri začínajú pri každom iterovaní odznova. Pohľad
+je živý: počty a iterácie ukazujú graf taký, aký je v čase čítania.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -108,6 +183,16 @@ interface NodeView {
 }
 ```
 
+- `index`: miesto uzla v `nodes()`, od 0; jeho identitou je toto, nie `name`.
+- `name`: názov ako text; `htmlName` je true, ak bol zapísaný ako `<...>`.
+- `attributes()`: jeho vlastné atribúty a predvolené hodnoty `node [...]` platné
+  v čase jeho vytvorenia. Atribút, ktorý sa nikdy nenastavil, chýba; atribút
+  nastavený na `""` je `""`.
+- `position()`: začiatok `pos`, v bodoch s osou y smerujúcou nahor, alebo `null`,
+  ak `pos` neexistuje alebo sa nezačína dvoma konečnými číslami.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -116,6 +201,14 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: miesto hrany v `edges()`, od 0.
+- `tail` / `head`: `NodeView.index` uzla, z ktorého hrana vychádza a do ktorého
+  smeruje.
+- `attributes()`: jej vlastné atribúty a predvolené hodnoty `edge [...]` platné
+  v čase jej vytvorenia, podľa rovnakých pravidiel ako pri uzle.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -126,6 +219,17 @@ interface SubgraphView {
 }
 ```
 
+- `index`: miesto podgrafu v `subgraphs()`, od 0; jeho identitou je toto, nie
+  `name`.
+- `name`: názov ako text. Podgraf zapísaný bez názvu má názov, ktorý mu dá
+  graphviz, `%` a číslo.
+- `parent`: `SubgraphView.index` podgrafu, ktorý obsahuje tento, alebo `null`,
+  ak ho obsahuje samotný graf.
+- `attributes()`: iba to, čo sa nastavilo v tomto podgrafe. Hodnota, ktorú
+  skopíroval z okolitého grafu, chýba.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -134,10 +238,9 @@ interface AttributeView {
 }
 ```
 
-Vracia ho `createGraph(...)`. `addSubgraph` vráti vnorený builder
-obmedzený na daný podgraf; uzly pridané cez neho sú zároveň členmi koreňového
-grafu. `.graph` je miesto odovzdania funkciám `render`/`getLayout`/`getDrawOps`.
-Pozrite [Zostavenie grafu v kóde](/sk/guide/build-a-graph).
+`value` je text; pri HTML reťazci značkovanie medzi `<` a `>`. `html` je true,
+ak bola hodnota zapísaná ako `<...>`: pochádza zo súboru, preto ju zobrazte ako
+text a nikdy ju nevkladajte do stránky ako značkovanie.
 
 ## Snímka geometrie (`getLayout`)
 
@@ -304,35 +407,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 Možnosti pre `render`. `engine` má predvolenú hodnotu `'dot'`. `inlineImages`
 (nové) má predvolene `false`; keď je `true`, emitor SVG vkladá externé obrázky
 (`image=`/HTML `<IMG>`) ako URI `data:` tak, že sa opýta resolvera
@@ -353,6 +427,56 @@ znova oreže pri uzloch. Uzol bez pozície spôsobí `RENDER_ERROR`. Moduly `nop
 `yAxis` patrí k `getLayout`. `render` zapisuje v textových formátoch natívne
 súradnice s osou y nahor, pokiaľ nenastavíte `yInvert`.
 :::
+
+### Vykreslenie (asynchrónne): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+To, na čo sa vyrieši `renderAsync`: vykreslený `output` v požadovanom formáte
+a rezy webových písem, ktoré zlyhali alebo nestihli lehotu (`fontIssues`,
+prázdne, keď sa načítali všetky). Problémy s písmami nikdy nezamietnu promise.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+To, na čo sa vyrieši `renderSvgAsync`: to isté, s výstupom pomenovaným `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+To, na čo sa vyrieši `renderSvgInto`: koreňový prvok `<svg>`, ktorý vložil do
+stránky, a problémy s písmami.
+
+### Vykreslenie (asynchrónne): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+To, na čo sa vyrieši `AsyncRenderOptions.imageSizer`: vnútorná veľkosť obrázka
+v pixeloch, alebo `null` pri netrafení (rovnako ako vyhodenie výnimky alebo
+zamietnutie).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+To, na čo sa vyrieši `AsyncRenderOptions.imageResolver`: bajty obrázka
+(s voliteľným typom MIME, inak odvodeným z prípony súboru), alebo `null` pri
+netrafení. Volá sa iba vtedy, keď je `inlineImages` rovné `true`.
 
 ### `DrawOpsOptions`
 
@@ -413,8 +537,25 @@ type XdotColor =
 ```
 
 Vyriešená farba výplne/obrysu xdot: jednolitá farba alebo lineárny/radiálny
-prechod (`XdotLinearGrad`/`XdotRadialGrad` nesú každý `x0,y0,x1,y1[,r0,r1]`
-plus pole `stops: { frac: number; color: string }[]`).
+prechod (`XdotLinearGrad`/`XdotRadialGrad`, nižšie).
+
+### Typy dát `Xdot*`
+
+Dáta typov `XdotOp` a `XdotColor`, exportované z `@knowvah/dot-engine/render`
+a z koreňového vstupného bodu. Dĺžky a súradnice sú v bodoch, os y smeruje nahor.
+
+| Typ | Polia | Čo to je |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | Stred a polosi elipsy alebo ľavý dolný roh, šírka a výška obrázka |
+| `XdotPolyline` | `pts` | Body mnohouholníka, Bézierovej krivky alebo lomenej čiary: pole `XdotPoint` |
+| `XdotPoint` | `x`, `y`, `z` | Jeden bod; `z` je vždy 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Jeden riadok textu; `x`, `y` je na základnej čiare, na ľavom konci, v strede alebo na pravom konci textu, ako hovorí `align` |
+| `XdotAlign` | | `'left'`, `'center'` alebo `'right'` |
+| `XdotFont` | `size`, `name` | Písmo pre text, ktorý nasleduje |
+| `XdotImage` | `pos`, `name` | Obrázok a `XdotRect`, ktorý vypĺňa. `name` je cesta alebo URL, ktoré udáva graf: je nedôveryhodné, keď je nedôveryhodný zdroj DOT, preto ho pred načítaním skontrolujte |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | Prechod z jedného bodu do druhého |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | Prechod z jedného kruhu do druhého |
+| `XdotColorStop` | `frac`, `color` | Jeden záznam `stops`: poloha pozdĺž prechodu, 0 až 1, a farba na nej. `color`, rovnako ako `clr` v `XdotColor`, je neskontrolovaný text: atribút `_draw_` v zdroji DOT tam môže vložiť čokoľvek, preto ho escapujte |
 
 ## Koreňový balík (`@knowvah/dot-engine`)
 
@@ -432,6 +573,79 @@ Názov modulu rozloženia. Register je otvorený (vlastné moduly možno
 zaregistrovať v `GvcContext`), takže sa prijíma ľubovoľný reťazec;
 `(string & {})` zachováva automatické dopĺňanie v editore pre vstavané
 moduly bez uzavretia množiny. Pozrite [Moduly rozloženia](/sk/guide/engines).
+
+### Typy pre `GvcContext`
+
+Čo prijíma [`GvcContext`](/sk/guide/api#gvccontext-renderwithcontext):
+
+| Typ | Čo to je |
+|---|---|
+| `LayoutEngine` | Modul rozloženia na `register`: názov `type`, `layout(g)` a `cleanup(g)` |
+| `RendererPlugin` | Výstupný formát na `register`: názov `type`, `quality` a metódy volané pre jednotlivé časti kresby |
+| `DebugOptions` | `options.debug` konštruktora: príznaky rezervované pre diagnostiku rozloženia. Kontext ich ukladá, ale zatiaľ ich nič nečíta, takže nastavenie nemá účinok |
+| `DebugRecord` | To, čo by dostalo `DebugOptions.emit`, zúžené podľa `kind`. Zatiaľ nič žiadny neposiela |
+
+Váš vlastný `RendererPlugin` kreslí spline hrany a hroty šípok sám, v `beginEdge`,
+z `e.info`. Knižnica potom posiela popisky hrany cez `textspan`, `mapLabel`,
+`attachmentPolyline`, `beginAnchor` a `endAnchor` a pri popisku v štýle HTML aj
+cez metódy tvarov, `usershape` a `emitMapRect`, rovnako ako pre každý
+vykresľovač. Po nich zavolá `endEdge`. To, čo plugin nakreslí v `endEdge`, preto
+prichádza po popiskoch.
+
+Verzia 2.21 a všetky verzie pred ňou popisky hrany neposielali. Vykresľovač
+napísaný pre niektorú z nich môže potrebovať zmenu:
+
+- Ak kreslí popisky z `e.info`, musí s tým prestať, inak sa každý popisok objaví
+  dvakrát.
+- Ak kreslí spline v `endEdge`, mal by to robiť v `beginEdge`, inak prídu popisky
+  skôr.
+- Ak otvára odkaz okolo celej hrany, mal by ho v `beginEdge` aj zavrieť, inak sa
+  odkazy popiskov vnoria doň.
+- Ak obaľuje vstavaný vykresľovač: vykresľovače svg a obrázkových máp teraz
+  kreslia hranu v `beginEdge`, nie v `endEdge`, preto skontrolujte, kde obal
+  pridáva vlastný výstup.
+
+Kým je `job.obj.pen` rovné `PenType.None`, nekreslite nič, ani výplň. Knižnica
+text takého objektu zadrží, ale metódy tvarov stále volá.
+
+Každý reťazec, ktorý metódy pluginu dostávajú alebo čítajú z `job`, pochádza zo
+zdroja DOT bez escapovania, vrátane farieb a názvov písem, preto ich escapujte
+pre formát, ktorý zapisujete.
+
+Toto sú typy, ktoré metódy pluginu dostávajú alebo ku ktorým sa dostanú cez
+`job`. Koreňový vstupný bod ich exportuje iba ako typy:
+
+| Typ | Čo to je |
+|---|---|
+| `RenderJob` | Jedno vykreslenie: `write` pridáva do výstupu a `obj` je stav práve kresleného objektu. Nesie aj rámček grafu, nastavenia stránky a vrstvu. Trieda, exportovaná iba ako typ |
+| `ObjState` | Pero, výplň, text popisku, odkazy a bubliny objektu (`job.obj`). Kým sa kreslí rámik, ohraničenie alebo výplň tabuľky či bunky v štýle HTML, je to namiesto toho spoločný stav kreslenia: `type` je `Node` a nemá rodiča, popisok ani odkaz. Vytvára ho knižnica; nepíšte ho sami |
+| `GVColor` | Farba, zúžená podľa `type`: `'rgba'` (každá zložka 0 až 1), `'hsva'` (0 až 1), `'string'` (text, zvyčajne názov, neskontrolovaný) alebo `'none'` |
+| `TextSpan` | Jeden riadok textu popisku s písmom, veľkosťou, farbou a zarovnaním, pre `textspan`. `mathSvg` obsahuje kresbu, ak je riadok vzorec |
+| `TextlabelT` | Celý popisok, pre `mapLabel`: jeho text, písmo, pozícia a veľkosť |
+
+Enumy, ktoré tieto typy používajú, sú tiež hodnoty. Importujte ich, ak s nimi
+chcete porovnávať, napríklad `job.obj?.pen === PenType.None`:
+
+| Enum | Členy | Kde sa používa |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: práve kreslená časť. Prvé písmeno je graf, klaster, chvost alebo hlava hrany, uzol alebo hrana. `TDraw` a `HDraw` sa tam nikdy nevyskytnú: hroty šípok kreslí vykresľovač sám, počas `EDraw` |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, ktorú zatiaľ nič nevolá |
+
+### `SvgParserLike`
+
+Časť `DOMParser`, ktorú používa `renderSvgInto`: `parseFromString(source,
+'image/svg+xml')`, ktorá vracia `Document`. Odovzdajte ho ako
+`RenderSvgIntoOptions.domParser` tam, kde okno dokumentu nemá `DOMParser` (alebo,
+pri dokumente bez okna, ho nemá globálny rozsah).
+
+Chybné značkovanie musí hlásiť tak ako `DOMParser`, prvkom `parsererror`
+vo výsledku, alebo vyhodiť výnimku; inak sa vloží neúplný dokument. Parsovanie tiež
+nesmie spustiť žiadny skript ani načítať žiadny zdroj, pretože vstavaný čistič
+pracuje s naparsovaným dokumentom.
 
 ### `ImageSizer`
 
@@ -477,7 +691,7 @@ ako ich natívny Graphviz zapisuje na stderr. Návratová hodnota sa ignoruje.
 `agseterrf` vracia predchádzajúcu funkciu; `null` obnoví konzolu. Pozrite
 [`agseterrf`](/sk/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -497,6 +711,13 @@ interface TextSize {
 }
 ```
 
+Zásuvné meranie textu, inštalované cez `setTextMeasurer` (dodávajú sa tri
+vstavané: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
+`yoffsetCenterline`/`yoffsetLayout` sú voliteľné vertikálne metriky (základná
+čiara→stredová čiara, základná čiara→horný presah); ak ich vynecháte, použijú
+sa predvolené hodnoty kalibrované podľa pango. Pozrite
+[Meranie textu](/sk/guide/text-measurement).
+
 ```ts
 interface TextVariantFlags {
   readonly bold?: boolean;
@@ -504,12 +725,8 @@ interface TextVariantFlags {
 }
 ```
 
-Zásuvné meranie textu, inštalované cez `setTextMeasurer` (dodávajú sa tri
-vstavané: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
-`yoffsetCenterline`/`yoffsetLayout` sú voliteľné vertikálne metriky (základná
-čiara→stredová čiara, základná čiara→horný presah); ak ich vynecháte, použijú
-sa predvolené hodnoty kalibrované podľa pango. Pozrite
-[Meranie textu](/sk/guide/text-measurement).
+Variant písma, v ktorom sa popisok meria, tak ako ho nesie `textfont_t.flags`
+v graphviz; chýbajúce pole znamená nie tučné a nie kurzíva.
 
 ### `RenderResult` a chyby
 
@@ -538,6 +755,22 @@ pri úspechu vráti `{ svg }` a pri prvom zlyhaní `{ errors: [one] }` namiesto
 vyhodenia výnimky. Vráti hodnotu pre akýkoľvek vstup DOT a vyhodí iba pri
 neplatných argumentoch. Záznamy v `errors` sú obyčajné údaje bez `cause`
 a bez zásobníka volaní.
+
+`expected` uvádza, čo by parser na mieste chyby prijal. `GvExpectation` je alias
+vlastného typu parsera `Expectation`, zjednotenia rozlišovaného podľa `type`;
+exportované sú obidva názvy. Exportované sú aj jeho členy a typy, ktoré
+používajú:
+
+| Typ | `type` | Ďalšie polia |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: presný text; `ignoreCase`: či záleží na veľkosti písmen |
+| `ClassExpectation` | `'class'` | `parts`: znaky ako `ClassParts`; `inverted`: ľubovoľný znak okrem nich; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Žiadne: ľubovoľný znak |
+| `EndExpectation` | `'end'` | Žiadne: koniec vstupu |
+| `OtherExpectation` | `'other'` | `description`: názov pravidla gramatiky |
+
+`ClassParts` je pole, ktorého položky sú jednotlivé znaky alebo `ClassRange`;
+`ClassRange` je dvojica, prvý a posledný znak rozsahu.
 
 Každá vyhodená chyba dot-engine rozširuje abstraktnú triedu `DotEngineError`
 a implementuje `GvError`:
@@ -583,6 +816,28 @@ pri chybe v dot-engine. Chyby volajúceho vyhodia štandardný `TypeError` /
 nie sú `GvError`. Volajúci, ktorí chcú štruktúrované chyby bez `try`/`catch`,
 by mali namiesto toho použiť `tryRenderSvg`. Každý kód nájdete v časti
 [Chyby a výnimky](/sk/guide/errors).
+
+`DotEngineErrorOptions` je typ `options`, ktoré prijímajú konštruktory
+`DotEngineError`, `RenderError` a `InternalError`: štandardné `ErrorOptions`
+(`cause`) plus `context`.
+
+## Kompatibilita typov
+
+Balík dodržiava semver a tieto pravidlá hovoria, čo sa pri exportovanom type
+počíta ako zmena narúšajúca kompatibilitu. Taká zmena vyžaduje hlavnú verziu.
+
+- **Exporty.** Odstránenie alebo premenovanie exportu narúša kompatibilitu.
+- **Polia.** Premenovanie, vymazanie alebo zmena typu poľa exportovaného typu
+  narúša kompatibilitu. Pridanie poľa nie: nové pole má rozumnú predvolenú
+  hodnotu, takže existujúci kód stále funguje.
+- **Rozhrania, ktoré implementujete** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Nový povinný člen alebo zmenený parameter narúša
+  kompatibilitu. Nové členy sú voliteľné, s rozumnou predvolenou hodnotou, keď
+  chýbajú.
+
+<!-- Code review: these rules do not say whether a change to which methods are
+called, or in what order, is breaking. Revisit if the maintainer rules on it
+(ADR-0007, amendment of 2026-12-24). -->
 
 ## Vzťahy
 
@@ -634,6 +889,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (vnorený) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |
