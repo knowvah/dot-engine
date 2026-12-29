@@ -68,5 +68,5 @@ digraph {
 }
 ```
 
-`style=rounded` on an edge does the same, with a radius of 12, but also writes a
+[`style=rounded`](./line-styles#rounded) on an edge does the same, with a radius of 12, but also writes a
 warning.

@@ -41,7 +41,7 @@ Two more signs take the place of a side. `c` is the centre. With `_`, which is t
 default, the edge goes to the nearest free side of a field, or to the centre of the
 node.
 
-A side keeps its place when you turn the drawing with `rankdir`: `n` is always the
+A side keeps its place when you turn the drawing with [`rankdir`](./direction): `n` is always the
 top. If there is no such port, there is a warning, and the edge goes to the node.
 
 With [`splines=ortho`](./routing#splines), ports and sides do nothing.

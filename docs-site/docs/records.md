@@ -55,7 +55,7 @@ digraph {
 }
 ```
 
-With `rankdir=LR`, everything is turned: fields start on top of each other.
+With [`rankdir=LR`](./direction), everything is turned: fields start on top of each other.
 
 To write one of the characters `| { } < >` as text, put a `\` in front of it.
 Several spaces count as one, unless each has a `\` in front. If a brace is

@@ -148,7 +148,7 @@ digraph {
 }
 ```
 
-The outline comes back in one case: with `style=filled`, the background is a
+The outline comes back in one case: with [`style=filled`](./fills#filled), the background is a
 filled box.
 
 ## point {#point}

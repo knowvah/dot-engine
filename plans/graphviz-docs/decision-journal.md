@@ -65,3 +65,9 @@
 | 2026-12-29 | T7 | #504 filed: an arrow prefix without a shape (`half`, `o`) | Found by drawing 56 arrow names on native and dot-engine |
 | 2026-12-29 | T7 | `samehead` takes the place of a port, and `concentrate` keeps edges with different labels apart in dot only | First drafts said otherwise; drawings showed it |
 | 2026-12-29 | T7 | `label-position` now links to `edge-labels` | It was waiting for the page |
+| 2026-12-29 | T8 | #505 filed: a default `layer` for nodes is ignored | Found by looking at the first drawing of the page on layers |
+| 2026-12-29 | T8 | The page on node order tells readers to name the nodes in order, not to join them with invisible edges | Edges within a rank do not enforce an order: `flat_reorder` in `mincross.c` leaves the rank alone as soon as a node has such an edge coming in. Carried and pristine 16.1.3 and homebrew 16.1.2 agree in 10 graphs. **For the user:** this may be an upstream bug; nothing was filed there |
+| 2026-12-29 | T8 | Layered samples set `bgcolor=transparent` | Each layer has its own white background, so a browser shows only the last one. Native does the same |
+| 2026-12-29 | T8 | Text in `_background` is not drawn, in native neither (SVG, PostScript) | graphviz.org lists the command without saying so |
+| 2026-12-29 | T8 | The colour schemes stand in seven entries of up to six, with one stripe each | 35 headings would say nothing more. The page carries the notice that the ColorBrewer licence asks for |
+| 2026-12-29 | T8 | Five earlier pages now link to the new ones | They were waiting for the pages |

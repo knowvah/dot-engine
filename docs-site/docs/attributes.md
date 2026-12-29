@@ -93,8 +93,8 @@ So `color=red` at the top also colours the borders of the clusters below it.
 <KeywordFacts ids="syntax:subgraph" />
 
 What you set for all inside a `subgraph` stops at its closing brace. Use one to
-style some of the nodes. It draws nothing itself, unless its name starts with
-`cluster`.
+style some of the nodes. It draws nothing itself, unless it is a
+[cluster](./clusters).
 
 ```dot sample
 digraph {
