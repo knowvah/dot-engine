@@ -6,8 +6,7 @@ sourceHash: 3b67082eb8ac1e44756f6259cb56f39b4cb3cad3efbf416f5dccd0e174d71ff4
 
 # 设置属性
 
-图的一切外观都由属性决定：一个名称和一个值。
-您可以把它设置在单个节点或边上、其后的所有对象上，或整个图上。
+图的一切外观都由属性决定：一个名称和一个值。您可以把它设置在单个节点或边上、其后的所有对象上，或整个图上。
 
 ```dot sample
 digraph {
@@ -18,16 +17,14 @@ digraph {
 }
 ```
 
-Graphviz 不认识的属性会被忽略，且没有警告。
-如果什么都没发生，请检查拼写。属性名称区分大小写：
+Graphviz 不认识的属性会被忽略，且没有警告。如果什么都没发生，请检查拼写。属性名称区分大小写：
 `color` 有效，`Color` 无效。
 
 ## 在单个节点或边上 {#syntax-attribute-list}
 
 <KeywordFacts ids="syntax:attribute-list" />
 
-把属性写在节点或边后面的方括号中。属性之间可以用逗号、
-分号，或仅用一个空格分隔。
+把属性写在节点或边后面的方括号中。属性之间可以用逗号、分号，或仅用一个空格分隔。
 
 ```dot sample
 digraph {
@@ -42,8 +39,7 @@ digraph {
 
 <KeywordFacts ids="syntax:multiple-attribute-lists" />
 
-连续写多个列表与写一个长列表效果相同。
-生成 DOT 的程序会觉得这样更方便。
+连续写多个列表与写一个长列表效果相同。生成 DOT 的程序会觉得这样更方便。
 
 ```dot sample
 digraph {
@@ -58,8 +54,7 @@ digraph {
 `node [ … ]` 为所有节点设置属性，`edge [ … ]` 为所有边设置属性，
 `graph [ … ]` 为图及其簇设置属性。
 
-它们**从该行起**生效。已经存在的节点和边不会改变。
-这里 `a` 在该行之前创建，因此保持原样。
+它们**从该行起**生效。已经存在的节点和边不会改变。这里 `a` 在该行之前创建，因此保持原样。
 
 ```dot sample
 digraph {
@@ -85,16 +80,13 @@ digraph {
 }
 ```
 
-簇会继承它开始时图所具有的属性。因此在开头写 `color=red`，
-也会给下面各个簇的边框上色。
+簇会继承它开始时图所具有的属性。因此在开头写 `color=red`，也会给下面各个簇的边框上色。
 
 ## 只在某一部分内 {#syntax-subgraph}
 
 <KeywordFacts ids="syntax:subgraph" />
 
-在 `subgraph` 内部为全部对象设置的属性，到它的右花括号处失效。
-可以用它给部分节点设置样式。子图本身不画任何东西，
-除非它是一个[簇](./clusters)。
+在 `subgraph` 内部为全部对象设置的属性，到它的右花括号处失效。可以用它给部分节点设置样式。子图本身不画任何东西，除非它是一个[簇](./clusters)。
 
 ```dot sample
 digraph {
@@ -114,8 +106,7 @@ digraph {
 
 <KeywordFacts ids="type:bool" />
 
-开关类属性取 `true` 和 `false`。`yes`、`no` 和整数也可以，
-其中 `0` 表示关。其他任何值（例如 `on`）都算作 `false`。
+开关类属性取 `true` 和 `false`。`yes`、`no` 和整数也可以，其中 `0` 表示关。其他任何值（例如 `on`）都算作 `false`。
 
 ```dot sample
 digraph {

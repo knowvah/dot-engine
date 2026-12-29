@@ -6,8 +6,7 @@ sourceHash: 0ee4173e5d4a4ba3d70f74ba3a2821f0141e27aa30ec425bb46212e927fec4d7
 
 # 標籤的位置
 
-圖的標籤在圖形下方，叢集的標籤在叢集內的頂端，
-節點的標籤在節點中央。它們全都可以移動。
+圖的標籤在圖形下方，叢集的標籤在叢集內的頂端，節點的標籤在節點中央。它們全都可以移動。
 
 ```dot sample
 digraph {
@@ -24,8 +23,7 @@ digraph {
 
 <KeywordFacts ids="attribute:labelloc" />
 
-上或下：`t` 是頂端，`b` 是底部，`c` 是中間，而只有節點有中間。
-在節點上，當節點高於它的文字時才看得出效果。
+上或下：`t` 是頂端，`b` 是底部，`c` 是中間，而只有節點有中間。在節點上，當節點高於它的文字時才看得出效果。
 
 ```dot sample
 digraph {
@@ -44,8 +42,7 @@ digraph {
 
 <KeywordFacts ids="attribute:labeljust" />
 
-左或右，用於圖和叢集的標籤：`l`、`c` 或 `r`。它在節點上沒有作用。
-節點的做法請見[換行](./labels#syntax-escape-newline)。
+左或右，用於圖和叢集的標籤：`l`、`c` 或 `r`。它在節點上沒有作用。節點的做法請見[換行](./labels#syntax-escape-newline)。
 
 ```dot sample
 digraph {
@@ -61,8 +58,7 @@ digraph {
 
 <KeywordFacts ids="attribute:xlabel" />
 
-第二個標籤，位於節點或邊的**旁邊**。它在版面配置完成後，
-放在任何有空間的地方，因此不會移動任何東西。您無法選擇放在哪一側。
+第二個標籤，位於節點或邊的**旁邊**。它在版面配置完成後，放在任何有空間的地方，因此不會移動任何東西。您無法選擇放在哪一側。
 
 ```dot sample
 digraph {
@@ -75,8 +71,7 @@ digraph {
 
 <KeywordFacts ids="attribute:forcelabels" />
 
-當沒有空間時，如何處理 `xlabel`。預設情況下仍然會繪製，
-蓋在其他東西上面。設為 `false` 時，它會被省略，並產生警告。
+當沒有空間時，如何處理 `xlabel`。預設情況下仍然會繪製，蓋在其他東西上面。設為 `false` 時，它會被省略，並產生警告。
 
 ```dot sample
 graph {

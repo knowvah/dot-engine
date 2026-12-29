@@ -6,9 +6,7 @@ sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
 
 # neato：弹簧
 
-neato 把每一对节点都当作之间有一根弹簧来处理。
-两个节点之间隔的边越多，它们的弹簧就越长。
-然后它寻找弹簧张力最小的图形。
+neato 把每一对节点都当作之间有一根弹簧来处理。两个节点之间隔的边越多，它们的弹簧就越长。然后它寻找弹簧张力最小的图形。
 
 ## neato {#neato}
 
@@ -37,8 +35,7 @@ graph {
 - **`KK`** 是较旧的方法，速度较慢。`Damping` 只在这里起作用。
 - **`sgd`** 是较新的方法。
 - **`hier`** 像 dot 那样，使边大致指向下方。
-- **`ipsep`** 用于 [`diredgeconstraints`](#diredgeconstraints)，
-  配合 `overlap=ipsep` 还可以让节点保持分开。
+- **`ipsep`** 用于 [`diredgeconstraints`](#diredgeconstraints)，配合 `overlap=ipsep` 还可以让节点保持分开。
 
 ```dot sample engine=neato
 digraph {
@@ -48,8 +45,7 @@ digraph {
 }
 ```
 
-未知的值会产生警告，并按 `major` 处理。
-大小写有区别：应写 `KK`，而不是 `kk`。
+未知的值会产生警告，并按 `major` 处理。大小写有区别：应写 `KK`，而不是 `kk`。
 
 ## model {#model}
 
@@ -76,8 +72,7 @@ graph {
 
 <KeywordFacts ids="attribute:stresswt" />
 
-设为 `2` 时，短距离比长距离重要得多。
-设为 `1` 时，差别较小。其他数值会产生警告。
+设为 `2` 时，短距离比长距离重要得多。设为 `1` 时，差别较小。其他数值会产生警告。
 
 ```dot sample engine=neato
 graph {
@@ -92,10 +87,7 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-设为 `true` 并使用 `mode=ipsep` 时，边指向下方。
-设为 `hier` 时，节点还会被放到不同的层次上。
-在 dot-engine 中，`hier` 放置某个节点时，
-可能与 Graphviz 的位置相差几磅。
+设为 `true` 并使用 `mode=ipsep` 时，边指向下方。设为 `hier` 时，节点还会被放到不同的层次上。在 dot-engine 中，`hier` 放置某个节点时，可能与 Graphviz 的位置相差几磅。
 
 ```dot sample engine=neato
 digraph {
@@ -140,8 +132,7 @@ graph {
 
 <KeywordFacts ids="attribute:epsilon" />
 
-当一步带来的变化小于此值时停止。
-数值越大，速度越快，精确度越低。
+当一步带来的变化小于此值时停止。数值越大，速度越快，精确度越低。
 
 ```dot sample engine=neato
 graph {
@@ -171,9 +162,7 @@ graph {
 
 <KeywordFacts ids="attribute:defaultdist" />
 
-没有任何边相连的节点之间的距离，以英寸为单位。
-仅用于 `mode=KK`。其他模式会[紧凑排列](./packing)图的各个部分，
-无论这里写的是什么。
+没有任何边相连的节点之间的距离，以英寸为单位。仅用于 `mode=KK`。其他模式会[紧凑排列](./packing)图的各个部分，无论这里写的是什么。
 
 ```dot sample engine=neato
 graph {

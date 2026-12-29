@@ -7,8 +7,7 @@ sourceHash: 94bc877a25ef62ea5d08e693fef9a7b73ef8f0a948261d15c1ce09133155aa74
 # 不支持的内容
 
 dot-engine 接收 DOT 文本，并把文本返回给您。Graphviz
-对文件、字体和屏幕所做的事情，这里是有意省略的。
-下面每一部分在有替代办法时都会指出。较小的差异见
+对文件、字体和屏幕所做的事情，这里是有意省略的。下面每一部分在有替代办法时都会指出。较小的差异见
 [已知差异](/zh-cn/divergences)页面。
 
 如果图使用了本页列出的属性，它仍会被绘制。该属性没有任何效果。
@@ -22,8 +21,7 @@ dot-engine 接收 DOT 文本，并把文本返回给您。Graphviz
 
 <KeywordFacts ids="format:png format:jpg format:jpeg format:jpe format:gif format:webp format:bmp format:tif format:tiff format:ico format:icns format:tga format:wbmp format:jp2 format:psd format:sgi format:exr format:pct format:pict format:gd format:gd2 format:cgimage" />
 
-绘制 SVG 再转换它。在浏览器中，把它画到 `<canvas>` 上；
-在其他环境中，使用 `resvg` 之类的工具。
+绘制 SVG 再转换它。在浏览器中，把它画到 `<canvas>` 上；在其他环境中，使用 `resvg` 之类的工具。
 
 ```dot sample
 digraph {
@@ -98,8 +96,7 @@ digraph {
 
 <KeywordFacts ids="attribute:charset" />
 
-JavaScript 文本没有编码问题。如果您读取的文件不是 UTF-8，
-请先解码，例如使用 `TextDecoder`。
+JavaScript 文本没有编码问题。如果您读取的文件不是 UTF-8，请先解码，例如使用 `TextDecoder`。
 
 ```dot sample
 digraph {

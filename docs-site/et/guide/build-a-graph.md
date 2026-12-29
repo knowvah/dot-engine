@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Graafi koostamine koodis
 
@@ -24,7 +24,7 @@ b.addEdge('a', 'c', { style: 'dashed' });
 const svg = render(b.graph, 'svg');
 ```
 
-`createGraph` tagastab `GvGraphBuilder`-i. Selle `.graph` omadus on läbipaistmatu
+`createGraph` tagastab `GvGraphBuilder`-i. Selle `.graph` omadus on
 `Graph`-objekt, mida aktsepteerivad `render`, `getLayout` ja `getDrawOps`.
 
 ## Valikud
@@ -46,7 +46,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Lisab nimega alamgraafi; tagastab pesastatud `GvGraphBuilder`-i |
 | `setAttr(k, v)` | Seab graafitaseme atribuudi |
 | `getAttr(k)` | Loeb graafitaseme atribuuti |
-| `.graph` | Aluseks olev `Graph` (läbipaistmatu käepide paigutuse/renderduse jaoks) |
+| `.graph` | Aluseks olev `Graph` (käepide paigutuse/renderduse jaoks) |
 
 ## Atribuudid
 
@@ -59,6 +59,19 @@ b.setAttr('rankdir', 'LR');
 
 Aktsepteeritakse iga kehtivat DOT-i atribuuti; @knowvah/dot-engine annab need
 paigutusmootorile edasi muutmata kujul.
+
+### HTML-sõne väärtused
+
+`node.setHtmlAttr('label', '<b>bold</b>')` seab HTML-sõne väärtuse, nagu
+`label=<<b>bold</b>>` teeb DOT-tekstis. `getAttr` annab sellise väärtuse kujul
+U+0001, millele järgneb selle märgistus: `node.getAttr('label')` on
+`'\u0001<b>bold</b>'`. Eesliide üksnes teatab lipu: väärtust ei salvestata nii ja
+sõne, mis sisaldab U+0001, on kõikjal mujal tavaline tekst.
+Seega seab `setAttr(k, getAttr(k))` HTML-sõne väärtusel tavalise teksti
+`\u0001<b>bold</b>`; HTML-sõne kopeerimiseks kasutage `setHtmlAttr`. Tavaline väärtus,
+mis algab märgiga U+0001, loetakse `getAttr`-i kaudu samamoodi; nende kahe
+eristamiseks lugege graafi `readGraph`-iga, mille `AttributeView.html` on tõene ainult
+HTML-sõne korral.
 
 ## Alamgraafid
 
@@ -79,6 +92,14 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+Uus alamgraaf alustab nende graafiatribuutidega, mis tema vanemal on sel
+hetkel, nagu Graphvizi `agsubg` need kopeerib. Sildiga `label` juure alla lisatud klaster
+näitab samuti seda silti. Selle peatamiseks andke klastrile `label: ''` või mis tahes muu
+väärtus. Alamgraafi `getAttr` tagastab päritud väärtuse.
+
+Vanema atribuudi hilisem seadmine ei muuda juba olemasolevaid
+alamgraafe. Pärast muudatust loodud alamgraaf näeb uut väärtust:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -93,6 +114,11 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+Sel viisil koostatud graaf joonistub nagu sama graaf DOT-tekstina kirjutatult ja
+testidega kinnitatud juhtudel ühtib see Graphviziga. Üks teadaolev erinevus
+puudutab mõlemat: `newrank=true` korral võib `-Tdot` väljund paigutada täitesõlme
+oma klastri sisse seal, kus Graphviz seda ei tee; SVG ühtib.
 
 ## Võrdlus funktsiooniga `parse`
 

@@ -6,8 +6,7 @@ sourceHash: df763ce46aab1cc77aa1a472fa03821356bf0ab78c387eebc7580a7f4a40a0a1
 
 # 節點的形狀
 
-除非您另行指定，節點就是橢圓。可以在單一節點上設定 `shape`，
-或用 `node [shape=box]` 為所有節點設定。
+除非您另行指定，節點就是橢圓。可以在單一節點上設定 `shape`，或用 `node [shape=box]` 為所有節點設定。
 
 ```dot sample
 digraph {
@@ -28,8 +27,7 @@ digraph {
 
 <KeywordFacts ids="attribute:shape type:shape" />
 
-節點會一直變大，直到文字能放進輪廓內。因此邊是斜的形狀，
-例如三角形或星形，會比文字相同的矩形大得多。
+節點會一直變大，直到文字能放進輪廓內。因此邊是斜的形狀，例如三角形或星形，會比文字相同的矩形大得多。
 [節點的大小](./node-size)說明如何改變這一點。
 
 ```dot sample
@@ -39,15 +37,13 @@ digraph {
 }
 ```
 
-名稱要完全按照此處的寫法：`Box` 不是 `box`。
-不存在的名稱會得到一個矩形和一個警告。
+名稱要完全按照此處的寫法：`Box` 不是 `box`。不存在的名稱會得到一個矩形和一個警告。
 
 ## 矩形 {#box}
 
 <KeywordFacts ids="shape:box shape:rect shape:rectangle shape:square" />
 
-`box`、`rect` 和 `rectangle` 是同一種形狀的三個名稱。`square` 的各邊
-長度相等，所以它的高度會與文字的寬度一樣。
+`box`、`rect` 和 `rectangle` 是同一種形狀的三個名稱。`square` 的各邊長度相等，所以它的高度會與文字的寬度一樣。
 
 ```dot sample
 graph {
@@ -134,8 +130,7 @@ graph {
 <KeywordFacts ids="shape:plaintext shape:none shape:plain shape:underline" />
 
 `plaintext` 和 `none` 相同：只有文字，周圍保留矩形本應有的空間。
-`plain` 周圍完全沒有空間，所以邊會一直接到文字旁。
-它適合用於[表格](./html-tables)。`underline` 在下方畫一條線。
+`plain` 周圍完全沒有空間，所以邊會一直接到文字旁。它適合用於[表格](./html-tables)。`underline` 在下方畫一條線。
 
 ```dot sample
 digraph {
@@ -149,16 +144,13 @@ digraph {
 }
 ```
 
-有一種情況輪廓會回來：使用 [`style=filled`](./fills#filled) 時，
-背景是一個已填滿的矩形。
+有一種情況輪廓會回來：使用 [`style=filled`](./fills#filled) 時，背景是一個已填滿的矩形。
 
 ## point {#point}
 
 <KeywordFacts ids="shape:point" />
 
-一個小圓點，用於邊交會或圖開始的地方。它不顯示標籤。
-設定 `width` 可以讓它變大。如果也設定了 `height`，
-以兩者中較小的為準。
+一個小圓點，用於邊交會或圖開始的地方。它不顯示標籤。設定 `width` 可以讓它變大。如果也設定了 `height`，以兩者中較小的為準。
 
 ```dot sample
 digraph {
@@ -173,8 +165,7 @@ digraph {
 
 <KeywordFacts ids="shape:doublecircle shape:doubleoctagon shape:tripleoctagon" />
 
-狀態機的圖用雙圓表示結束。要為其他形狀加上第二層輪廓，
-請使用 [`peripheries`](./polygons#peripheries)。
+狀態機的圖用雙圓表示結束。要為其他形狀加上第二層輪廓，請使用 [`peripheries`](./polygons#peripheries)。
 
 ```dot sample
 graph {

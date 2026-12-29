@@ -6,8 +6,7 @@ sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
 
 # 配色
 
-配色は、相性がよくなるように選んだ色の組です。配色を 1 つ選び、名前の代わりに
-番号を使います。
+配色は、相性がよくなるように選んだ色の組です。配色を 1 つ選び、名前の代わりに番号を使います。
 
 ```dot sample
 digraph {
@@ -19,18 +18,14 @@ digraph {
 }
 ```
 
-これらは、地図向けに作られた ColorBrewer の配色です。名前は 2 つの部分から
-できています。系統の名前と、必要な色の数で、色の数は 3 から 8、9、11、または
-12 までです。つまり `blues3` には青が 3 色、`blues9` には 9 色あります。足りる
-範囲でいちばん小さいものを選んでください。その色がいちばん見分けやすく
-なります。
+これらは、地図向けに作られた ColorBrewer の配色です。名前は 2 つの部分からできています。系統の名前と、必要な色の数で、色の数は 3 から 8、9、11、または
+12 までです。つまり `blues3` には青が 3 色、`blues9` には 9 色あります。足りる範囲でいちばん小さいものを選んでください。その色がいちばん見分けやすくなります。
 
 ## colorscheme {#colorscheme}
 
 <KeywordFacts ids="attribute:colorscheme" />
 
-ノード、エッジ、クラスター、またはグラフのすべての色に使う配色です。番号を使う
-場所で設定してください。グラフに指定しても、ノードとエッジには適用されません。
+ノード、エッジ、クラスター、またはグラフのすべての色に使う配色です。番号を使う場所で設定してください。グラフに指定しても、ノードとエッジには適用されません。
 
 ```dot sample
 digraph {
@@ -40,8 +35,7 @@ digraph {
 }
 ```
 
-`/reds5/2` は、別の配色から 1 色を取ります。`red` のような名前も、番号と併せて
-使えます。配色にない番号は黒になり、警告が出ます。
+`/reds5/2` は、別の配色から 1 色を取ります。`red` のような名前も、番号と併せて使えます。配色にない番号は黒になり、警告が出ます。
 
 ## 1 色の濃淡 {#blues}
 
@@ -67,8 +61,7 @@ graph {
 
 <KeywordFacts ids="color:bugn color:bupu color:gnbu color:orrd color:pubu color:pubugn" />
 
-これも量を表すのに使います。文字は色を表します。`bugn` は青から緑へ、`ylorrd` は
-黄からオレンジを経て赤へ変わります。
+これも量を表すのに使います。文字は色を表します。`bugn` は青から緑へ、`ylorrd` は黄からオレンジを経て赤へ変わります。
 
 ```dot sample
 graph {
@@ -106,8 +99,7 @@ graph {
 
 <KeywordFacts ids="color:brbg color:piyg color:prgn color:puor color:rdbu" />
 
-通常より「少ない」と「多い」のように、中央を持つ値に使います。中央が明るく、
-両端が暗くなります。
+通常より「少ない」と「多い」のように、中央を持つ値に使います。中央が明るく、両端が暗くなります。
 
 ```dot sample
 graph {
@@ -142,8 +134,7 @@ graph {
 
 <KeywordFacts ids="color:accent color:dark2 color:paired color:pastel1" />
 
-順序のないグループに使います。`paired` では、色が明るい色と暗い色の 2 つ組に
-なっています。
+順序のないグループに使います。`paired` では、色が明るい色と暗い色の 2 つ組になっています。
 
 ```dot sample
 graph {
@@ -173,6 +164,5 @@ graph {
 }
 ```
 
-この製品には、Cynthia Brewer が開発した色の仕様とデザインが含まれています
-（<http://colorbrewer.org/>）。Copyright © 2002 Cynthia Brewer, Mark Harrower, and The
+この製品には、Cynthia Brewer が開発した色の仕様とデザインが含まれています（<http://colorbrewer.org/>）。Copyright © 2002 Cynthia Brewer, Mark Harrower, and The
 Pennsylvania State University.

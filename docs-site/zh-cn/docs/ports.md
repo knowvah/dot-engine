@@ -6,9 +6,7 @@ sourceHash: fb0639b8e0d01d3d0a0931e07b363538283ff5d666d03faee7c0275787c0270c
 
 # 边与节点相接的位置
 
-边指向节点的中心，并在节点的边框处停止。
-您也可以把它引到某一侧，
-或者引到[记录](./records)的某个字段、
+边指向节点的中心，并在节点的边框处停止。您也可以把它引到某一侧，或者引到[记录](./records)的某个字段、
 [表格](./html-table-looks#table-port)的某个单元格。
 
 ```dot sample
@@ -51,8 +49,7 @@ digraph {
 
 <KeywordFacts ids="attribute:headport attribute:tailport type:portPos" />
 
-作为属性的同一功能：`headport` 是边终止处，`tailport` 是起始处。
-用它们可以一次为许多边设置方位。
+作为属性的同一功能：`headport` 是边终止处，`tailport` 是起始处。用它们可以一次为许多边设置方位。
 
 ```dot sample
 digraph {
@@ -62,8 +59,7 @@ digraph {
 }
 ```
 
-不带节点时，字段加方位写作 `headport="x:e"`。
-如果一条边两者都有，`headport` 优先于名称后面的方位。
+不带节点时，字段加方位写作 `headport="x:e"`。如果一条边两者都有，`headport` 优先于名称后面的方位。
 
 ## headclip 和 tailclip {#headclip}
 

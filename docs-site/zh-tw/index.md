@@ -48,5 +48,4 @@ features:
 或[從 JS Graphviz 函式庫遷移](/zh-tw/guide/migrate-from-js-libs)。
 
 若需要完整、自動產生的函式簽章，請參閱
-[產生的 API 參考](/reference/)。想把轉譯後的圖嵌入頁面嗎？
-請閱讀[使用圖片](/zh-tw/guide/images)，了解圖片內嵌與 CSP 指引。
+[產生的 API 參考](/reference/)。想把轉譯後的圖嵌入頁面嗎？請閱讀[使用圖片](/zh-tw/guide/images)，了解圖片內嵌與 CSP 指引。

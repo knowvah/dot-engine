@@ -7,15 +7,13 @@ sourceHash: 8fd3ac94612c2fc07f25a477545cf9e6312c5e393951a819ae902b70b152a739
 # 排列分开的部分
 
 一个图可能有一些没有任何边相连的部分。
-dot 把它们并排放置。其他引擎单独对每个部分计算布局，
-然后把它们推到一起。
+dot 把它们并排放置。其他引擎单独对每个部分计算布局，然后把它们推到一起。
 
 ## pack {#pack}
 
 <KeywordFacts ids="attribute:pack" />
 
-设为 `true` 时，dot 也会紧凑排列这些部分。
-写一个数则表示每个部分周围的空间（以磅为单位），同时也开启紧凑排列。
+设为 `true` 时，dot 也会紧凑排列这些部分。写一个数则表示每个部分周围的空间（以磅为单位），同时也开启紧凑排列。
 
 ```dot sample
 digraph {
@@ -61,8 +59,7 @@ digraph {
 
 <KeywordFacts ids="attribute:sortv" />
 
-在表格中的位置，用于 `packmode=array_u`。较小的数排在前面。
-在 osage 中，把它写在节点和簇上。
+在表格中的位置，用于 `packmode=array_u`。较小的数排在前面。在 osage 中，把它写在节点和簇上。
 
 ```dot sample engine=osage
 graph {

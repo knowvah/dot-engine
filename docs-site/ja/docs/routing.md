@@ -30,8 +30,7 @@ digraph {
 | `curved` | 1 本の曲線。ノードも通り抜ける |
 | `none`、`""` | エッジは描かれない |
 
-dot の初期値は `true`、ほかのエンジンは `line` です。neato の図に `true` を
-指定すると、次のようになります。
+dot の初期値は `true`、ほかのエンジンは `line` です。neato の図に `true` を指定すると、次のようになります。
 
 ```dot sample engine=neato
 digraph {
@@ -45,8 +44,7 @@ digraph {
 
 知っておくと便利なこと:
 
-- **`ortho`** は[ポート](./ports)を無視し、ラベルの場所も作りません。`label` の
-  代わりに [`xlabel`](./label-position#xlabel) を使ってください。
+- **`ortho`** は[ポート](./ports)を無視し、ラベルの場所も作りません。`label` の代わりに [`xlabel`](./label-position#xlabel) を使ってください。
 - dot 以外では、ノードを避ける曲線には、ノードが重なっていないことが必要です。
 - **`compound`** は fdp 向けで、エッジがクラスターも避けて通ります。twopi では、
   Graphviz が直線を描くところで、閉路が曲線で描かれることがあります。
@@ -69,5 +67,4 @@ digraph {
 }
 ```
 
-エッジの [`style=rounded`](./line-styles#rounded) も半径 12 で同じことをしますが、
-警告も出力します。
+エッジの [`style=rounded`](./line-styles#rounded) も半径 12 で同じことをしますが、警告も出力します。

@@ -6,8 +6,7 @@ sourceHash: a4c3d8e6f557b325dbd1f720c48f679d1db8a7566630fd6aac1c1eb17b889e03
 
 # 填充和渐变
 
-只有当您用 `style=filled` 要求时，形状才会被填充。
-这是 `fillcolor` 不显示的通常原因。
+只有当您用 `style=filled` 要求时，形状才会被填充。这是 `fillcolor` 不显示的通常原因。
 
 ```dot sample
 digraph {
@@ -22,8 +21,7 @@ digraph {
 <KeywordFacts ids="attribute:fillcolor type:colorList" />
 
 形状内部的[颜色](./colors)，或者用于
-[渐变](#gradient)、[条纹](#striped)或[扇形](#wedged)的颜色列表。
-在边上，它是箭头的颜色。
+[渐变](#gradient)、[条纹](#striped)或[扇形](#wedged)的颜色列表。在边上，它是箭头的颜色。
 
 ```dot sample
 digraph {
@@ -36,8 +34,7 @@ digraph {
 
 <KeywordFacts ids="style:filled style:unfilled" />
 
-`filled` 用 `fillcolor` 涂满内部。如果没有它，就用 `color`；
-如果连 `color` 也没有，则用浅灰色。
+`filled` 用 `fillcolor` 涂满内部。如果没有它，就用 `color`；如果连 `color` 也没有，则用浅灰色。
 
 `unfilled` 是默认值。它无法撤销同一列表中的 `filled`。
 
@@ -72,8 +69,7 @@ digraph {
 
 <KeywordFacts ids="color:gradient" />
 
-两种颜色，中间用 `:` 分隔。一种颜色从左到右过渡到另一种。
-第三种颜色会被忽略，并给出警告。
+两种颜色，中间用 `:` 分隔。一种颜色从左到右过渡到另一种。第三种颜色会被忽略，并给出警告。
 
 ```dot sample
 digraph {
@@ -87,8 +83,7 @@ digraph {
 
 <KeywordFacts ids="attribute:gradientangle" />
 
-按逆时针方向旋转渐变，以度为单位。
-设为 `90` 时从下到上，设为 `270` 时从上到下。
+按逆时针方向旋转渐变，以度为单位。设为 `90` 时从下到上，设为 `270` 时从上到下。
 
 ```dot sample
 graph {
@@ -103,8 +98,7 @@ graph {
 
 <KeywordFacts ids="style:radial" />
 
-从中心向外的渐变。它自行填充形状，因此不需要 `filled`。
-在图上，它用于 `bgcolor`。
+从中心向外的渐变。它自行填充形状，因此不需要 `filled`。在图上，它用于 `bgcolor`。
 
 ```dot sample
 graph {
@@ -118,11 +112,9 @@ graph {
 
 <KeywordFacts ids="color:weighted" />
 
-颜色后面用 `;` 接一个数，表示它那部分有多大，从 0 到 1。
-剩余部分由没有写数的颜色分享。
+颜色后面用 `;` 接一个数，表示它那部分有多大，从 0 到 1。剩余部分由没有写数的颜色分享。
 
-在渐变中，这样得到边界分明的两部分。
-在边上，它把线切成前后相接的几段：
+在渐变中，这样得到边界分明的两部分。在边上，它把线切成前后相接的几段：
 
 ```dot sample
 digraph {
@@ -138,8 +130,7 @@ digraph {
 
 <KeywordFacts ids="style:striped" />
 
-每种颜色一条条纹。仅用于簇和矩形节点。
-其他形状不会被填充，并给出警告。
+每种颜色一条条纹。仅用于簇和矩形节点。其他形状不会被填充，并给出警告。
 
 ```dot sample
 graph {

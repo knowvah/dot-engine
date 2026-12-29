@@ -1,9 +1,9 @@
 ---
-sourceHash: 895435e377f7ee4c116dd8a9140e0f632f2e8f58daf584d8860773325108ca3b
+sourceHash: f36e60a808ca0d3a064c369b1b8d9ba39ab1b74e86fdf071af2a3fbea1d00864
 ---
 # Tarayıcıda kullanım
 
-@knowvah/dot-engine yalnızca Node'a özgü API'ler kullanmaz ve tarayıcı için güvenle
+@knowvah/dot-engine Node'a özgü hiçbir API kullanmaz ve tarayıcı için güvenle
 paketlenebilir. Bu sayfa, istemci tarafında çalışırken bilmeniz gereken iki şeyi kapsar.
 
 ## Paketleme
@@ -68,7 +68,7 @@ const { svg, fontIssues } = await renderSvgAsync(
   yüzün hata verdiği (örneğin 404) veya yüklemesinin reddedildiği anlamına gelir;
   `reason: 'timeout'` ise `fontTimeoutMs` içinde yüklenmediği anlamına gelir. Her iki
   durumda da yerleşim bir yedek yazı tipiyle sürer. Her sorun ayrıca `console.warn` ile
-  uyarı olarak yazılır. Yazı tipi sorunları hiçbir zaman söz (promise) reddetmez.
+  uyarı olarak yazılır. Yazı tipi sorunları sözün (promise) reddedilmesine hiçbir zaman yol açmaz.
 - **Sınırlama:** yalnızca `@font-face` ile bildirilen aileler raporlanabilir. Bir sistem
   yazı tipi veya bilinmeyen bir aile adı “yüklendi” olarak çözülür (beklenecek bir şey
   yoktur); bu yüzden yanlış yazılmış bir `fontname` hiçbir zaman `fontIssues` içinde
@@ -80,6 +80,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## Bir sayfaya işleme: `renderSvgInto`
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -94,7 +95,7 @@ Verilen kimliğe sahip öğenin alt öğelerini, işlenmiş `<svg>` ile (`elemen
 döndürülür) değiştirir; bunu `DOMParser` ve `importNode` ile yapar, hiçbir zaman
 `innerHTML` ile yapmaz. Eksik bir kimlik `ERR_INVALID_ARG_VALUE` ile reddedilir. SVG
 varsayılan olarak temizlenir; kendi temizleyicinizi kullanmak için `sanitize`, temizlemeyi
-atlamak için `trusted: true` geçirin. Temizleyicinin nelerin kaldırılıp nelerin tutulduğu için
+atlamak için `trusted: true` geçirin. Temizleyicinin neleri kaldırıp neleri tuttuğu için
 README'deki “Security” bölümüne bakın ve bir Content-Security-Policy tanımlı tutun.
 
 ## Harici görseller: `setImageSizer`
@@ -129,6 +130,7 @@ aracılığıyla yükler.
 Bir Worker'daki yazı tipleri sayfanınkilerden ayrıdır: onları Worker içinde `FontFace`
 API'siyle kaydedin (CSS `@font-face` kuralları Worker'lara ulaşmaz).
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';

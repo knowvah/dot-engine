@@ -16,8 +16,7 @@ digraph {
 }
 ```
 
-圖、節點和邊是分開設定的。要在各處使用同一種字型，
-請設定三次：
+圖、節點和邊是分開設定的。要在各處使用同一種字型，請設定三次：
 
 ```dot sample
 digraph {
@@ -35,9 +34,7 @@ digraph {
 
 <KeywordFacts ids="attribute:fontname" />
 
-字型的名稱。字型不包含在圖形中：觀看者必須有該字型，
-否則他們看到的是另一種字型。若要寫成清單，
-像 CSS 一樣在名稱之間加逗號。會使用第一個可用的字型。
+字型的名稱。字型不包含在圖形中：觀看者必須有該字型，否則他們看到的是另一種字型。若要寫成清單，像 CSS 一樣在名稱之間加逗號。會使用第一個可用的字型。
 
 ```dot sample
 digraph {
@@ -48,11 +45,9 @@ digraph {
 ```
 
 連字號後的 `Bold`、`Italic` 和 `Oblique` 適用於每台 PostScript
-印表機都有的字型，其中包括 Times、Helvetica 和 Courier。
-其他字型請使用帶 `<B>` 或 `<I>` 的[類 HTML 標籤](./html-text)。
+印表機都有的字型，其中包括 Times、Helvetica 和 Courier。其他字型請使用帶 `<B>` 或 `<I>` 的[類 HTML 標籤](./html-text)。
 
-節點大小依照該字型下文字的寬度決定。dot-engine 如何量測文字，
-請見[文字量測](/zh-tw/guide/text-measurement)。
+節點大小依照該字型下文字的寬度決定。dot-engine 如何量測文字，請見[文字量測](/zh-tw/guide/text-measurement)。
 
 ## fontsize {#fontsize}
 
@@ -73,8 +68,7 @@ digraph {
 
 <KeywordFacts ids="attribute:fontcolor" />
 
-只改變文字的顏色。請使用名稱，例如 `blue`，
-或代碼，例如 `#3366cc`。
+只改變文字的顏色。請使用名稱，例如 `blue`，或代碼，例如 `#3366cc`。
 
 ```dot sample
 digraph {
@@ -83,16 +77,13 @@ digraph {
 }
 ```
 
-有兩個值在這裡的行為不同。`none` 得到黑色文字，
-而 Graphviz 完全不繪製文字。顏色清單同樣得到黑色文字，並產生警告。
+有兩個值在這裡的行為不同。`none` 得到黑色文字，而 Graphviz 完全不繪製文字。顏色清單同樣得到黑色文字，並產生警告。
 
 ## fontnames {#fontnames}
 
 <KeywordFacts ids="attribute:fontnames" />
 
-三種舊字型 Times、Helvetica 和 Courier 的名稱如何寫入 SVG。
-使用 `svg` 時，Helvetica 變成 `sans-Serif`，Courier 變成 `monospace`。
-不設定它，或使用 `ps` 或 `gd` 時，名稱保留，並加上一個通用名稱：
+三種舊字型 Times、Helvetica 和 Courier 的名稱如何寫入 SVG。使用 `svg` 時，Helvetica 變成 `sans-Serif`，Courier 變成 `monospace`。不設定它，或使用 `ps` 或 `gd` 時，名稱保留，並加上一個通用名稱：
 `Helvetica,sans-Serif`。其他字型不變。
 
 ```dot sample

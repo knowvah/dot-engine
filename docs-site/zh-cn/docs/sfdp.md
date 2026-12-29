@@ -6,8 +6,7 @@ sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
 
 # sfdp：大型图
 
-sfdp 的工作方式与 fdp 类似，但它先绘制一个更简单的图，
-再补上其余部分。这使它速度很快。它不绘制簇的方框。
+sfdp 的工作方式与 fdp 类似，但它先绘制一个更简单的图，再补上其余部分。这使它速度很快。它不绘制簇的方框。
 
 ## sfdp {#sfdp}
 
@@ -23,9 +22,7 @@ graph {
 }
 ```
 
-对于大型图，请使用 [`point`](./shapes#point) 之类的小节点，并且不加标签。
-数值上的微小差异可能使图形旋转或镜像，
-因此它看起来可能与 Graphviz 的图形不同。
+对于大型图，请使用 [`point`](./shapes#point) 之类的小节点，并且不加标签。数值上的微小差异可能使图形旋转或镜像，因此它看起来可能与 Graphviz 的图形不同。
 
 控制边长度的 [`K`](./fdp#k) 在这里同样有效。
 
@@ -48,8 +45,7 @@ graph {
 
 <KeywordFacts ids="attribute:smoothing type:smoothType" />
 
-在最后再移动一次节点，使它们分布得更均匀。
-各个值是实现这一点的不同方法；请试试哪种看起来最好。
+在最后再移动一次节点，使它们分布得更均匀。各个值是实现这一点的不同方法；请试试哪种看起来最好。
 
 ```dot sample engine=sfdp
 graph {
@@ -123,9 +119,7 @@ graph {
 
 <KeywordFacts ids="attribute:label_scheme" />
 
-用于以节点形式绘制的边标签。
-名称以 `|edgelabel|` 开头的节点视为标签。
-设为 `3` 或 `4` 时，它移到它所在其间的两个节点的中间。
+用于以节点形式绘制的边标签。名称以 `|edgelabel|` 开头的节点视为标签。设为 `3` 或 `4` 时，它移到它所在其间的两个节点的中间。
 `1` 和 `2` 只是把它往那里拉，往往不起任何作用。
 
 在 dot-engine 中，如果同时设置了 `overlap=prism`，

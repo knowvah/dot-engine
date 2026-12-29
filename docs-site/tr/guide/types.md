@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Türler referansı
@@ -20,10 +20,68 @@ Bu sayfa koordinat çerçevesi anlatımını yinelemez — bunun için
 
 ### `Graph`
 
-Dahili graf modeline opak bir tutamaç. `parse()` ve `createGraph().graph`
-tarafından döndürülür. `render`, `getLayout` ve `getDrawOps` işlevlerine
-geçirin; doğrudan oluşturmayın veya incelemeyin — bir tane üretmenin desteklenen
-tek yolu oluşturucu ve ayrıştırıcıdır.
+Dahili graf modeline bir tutamaç. `parse()` ve `createGraph().graph`
+tarafından döndürülür. `readGraph`, `render`, `getLayout` ve `getDrawOps`
+işlevlerine geçirin; doğrudan oluşturmayın veya incelemeyin — bir tane üretmenin
+desteklenen tek yolu oluşturucu ve ayrıştırıcıdır, içerdiklerini okumanın yolu da
+`readGraph` işlevidir.
+
+`@knowvah/dot-engine/api` ve kök giriş, üyelerinin kullandığı türlerin bazılarını
+da dışa aktarır; böylece kod bunları adlandırabilir, örneğin `addEdge` işlevine
+geçirilen düğümlerin türünü belirtmek için:
+
+| Tür | Ne olduğu |
+|---|---|
+| `Node` | Dahili modelin bir düğümü |
+| `Edge` | Dahili modelin bir kenarı; `addEdge` bir tane döndürür |
+| `GraphInfo` | Bir grafın taşıdığı yerleşim durumu (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` veya `'strict-undirected'` |
+| `AttrKind` | Bir özniteliğin ait olduğu nesne türü: `'graph'`, `'node'` veya `'edge'` |
+| `IdMap` | Grafın kendi adı olmayan nesnelere verdiği sayısal kimlikler ve yerel adlar (`%` ile başlayan) için kaydedilenler |
+
+Bunlar yalnızca türdür: `Node`, `Edge` ve `IdMap` kitaplığın içindeki sınıflardır,
+ancak hiçbir giriş bir kurucu dışa aktarmaz. cgraph'ı yansıtırlar ve yerleşim
+durumu taşırlar.
+
+Üyelerinin kullandığı türler aynı iki girişten gelir; işleyiciye ait olanlar
+(`TextlabelT`, bir `Edge.info` nesnesinin etiketleri, ve `GvcContext`) bunun
+dışındadır, onları kök giriş dışa aktarır:
+
+| Tür | Ne olduğu |
+|---|---|
+| `AttrMap` | Bir grafın, düğümün veya kenarın öznitelik değerleri (`attrs`), ada göre. Yalnızca tür olarak dışa aktarılan bir sınıf. `get` bir değerin metnini döndürür; yineleme, saklanan dizeyi döndürür; HTML benzeri bir değer bu dizede bir işaret karakteriyle başlar |
+| `NodeInfo` | Bir düğümün taşıdığı yerleşim durumu (`Node.info`). `width` ve `height` inç cinsinden, `coord` punto cinsindendir |
+| `EdgeInfo` | Bir kenarın taşıdığı yerleşim durumu (`Edge.info`): portları, etiketleri ve spline olan `spl` |
+| `EdgeList` | `NodeInfo` nesnesinin tuttuğu biçimde bir kenar listesi ve onun `size` değeri |
+| `Point` | `x` ve `y` |
+| `Box` | Bir dikdörtgen: `ll` (sol alt) ve `ur` (sağ üst) |
+| `Port` | Bir kenarın düğüme değdiği yer: düğümün merkezine göre bir nokta ve orada nasıl kırpılacağı |
+| `Spline` | Bir kenarın eğrileri: bir `Bezier` listesi ve sınırlayıcı kutuları |
+| `Bezier` | Tek bir eğri: denetim noktaları ile `sp` ve `ep` ok uçları ve bunların ayarlanmış olup olmadığını söyleyen bayraklar |
+| `ArrowDrawOp` | Bir ok ucunun tek bir şekli: punto cinsinden, `kind` üzerinden daraltılan bir `polygon`, `ellipse`, `polyline` veya `bezier` |
+| `LayoutParams` | Graf düzeyindeki yerleşim parametreleri: `size`, `ratio`, `dpi`, `margin` ve benzerleri |
+| `RatioKind` | `ratio` değerinin nasıl verildiği: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` veya `'expand'` |
+| `FontnameKind` | Grafın `fontnames` değeri bir sayı olarak: 0 (yerel adlar, varsayılan), 1 (`ps`) veya 2 (`svg`) |
+| `RankTable` | Bir dot yerleşiminin sıraları: bir `RankEntry` dizisi |
+| `RankEntry` | Tek bir sıra: sırayla düğümleri ve yüksekliği |
+| `AdjMatrix` | dot'un tek bir sıra içindeki kenarlar için tuttuğu bir bit matrisi |
+
+Son grup, `Node.info.alg` içinde tutulan, tek bir yerleşim motorunun çalışma
+durumudur. Yalnızca o motorun içinde çalışan kodun işine yarar:
+
+| Tür | Ne olduğu |
+|---|---|
+| `NodeAlgData` | Aşağıdaki türlerin, `kind` üzerinden daraltılan birleşimi |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Ayrılmış: dot, neato ve patchwork hiçbir kayıt saklamaz; bu yüzden hiçbir düğümde bunlardan biri yoktur |
+| `FdpAlgData`, `FdpDndata` | fdp: girdi grafının bir düğümü ve türetilmiş bir grafın bir düğümü |
+| `CircoNData`, `CircoCData` | circo: bir düğümün başlangıçtaki kaydı ile onun yerini alan ve bir yerleşimden sonra düğümlerin (ilki dışında hepsinin) tuttuğu çalışma kaydı |
+| `TwopiAlgData` | twopi: düğümün halka ağacındaki yeri |
+| `OsageAlgData` | osage: düğümün sahibi olan küme |
+
+Bu türler elinizde tuttuğunuzu adlandırmanızı sağlar; onu okumanın yolu değildir.
+Bir grafı okumak için [`readGraph`](#read-a-parsed-graph-readgraph), geometrisini
+okumak için [`getLayout`](#geometry-snapshot-getlayout), bir graf oluşturmak için
+ise `createGraph` kullanın.
 
 ### `CreateGraphOptions`
 
@@ -88,6 +146,19 @@ interface GvGraphBuilder {
 }
 ```
 
+`createGraph(...)` tarafından döndürülür. `addSubgraph`, o alt grafa kapsamlı
+iç içe bir oluşturucu döndürür; onun aracılığıyla eklenen düğümler kök grafın
+da üyesidir. `.graph`, `render`/`getLayout`/`getDrawOps` işlevlerine devir
+noktasıdır. Bkz. [Kodla graf oluşturma](/tr/guide/build-a-graph).
+
+## Ayrıştırılmış bir grafı okuma (`readGraph`) {#read-a-parsed-graph-readgraph}
+
+`readGraph(g)`, bir grafın düğümlerinin, kenarlarının, alt graflarının ve
+özniteliklerinin bu görünümlerini, yerleşim yapmadan döndürür. Kurallar için
+[`readGraph`](/tr/guide/api#readgraph) bölümüne bakın.
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -100,6 +171,14 @@ interface GraphReader {
 }
 ```
 
+`directed`, `digraph` için doğrudur. `attributes()`, grafın kendisi için
+ayarlanan öznitelikleri verir, örneğin `bgcolor`. `nodes()`, `edges()` ve
+`subgraphs()` oluşturulma sırasıyla yineler. Dördü de her yinelendiğinde baştan
+başlar. Görünüm canlıdır: sayılar ve yinelemeler grafı okunduğu andaki haliyle
+gösterir.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -110,6 +189,17 @@ interface NodeView {
 }
 ```
 
+- `index`: düğümün `nodes()` içindeki, 0'dan başlayan yeri; kimliği `name` değil
+  budur.
+- `name`: metin olarak ad; `<...>` olarak yazılmışsa `htmlName` doğrudur.
+- `attributes()`: kendi öznitelikleri ve oluşturulduğu anda geçerli olan
+  `node [...]` varsayılan değerleri. Hiç ayarlanmamış olan yoktur; `""` olarak
+  ayarlanmış olan `""` değeridir.
+- `position()`: `pos` değerinin başlangıcı; punto cinsinden ve y ekseni yukarı
+  doğrudur. `pos` yoksa veya iki sonlu sayıyla başlamıyorsa `null` olur.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -118,6 +208,13 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: kenarın `edges()` içindeki, 0'dan başlayan yeri.
+- `tail` / `head`: kenarın çıktığı ve gittiği düğümün `NodeView.index` değeri.
+- `attributes()`: kendi öznitelikleri ve oluşturulduğu anda geçerli olan
+  `edge [...]` varsayılan değerleri; bir düğümünkilerle aynı kurallara göre.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -128,6 +225,17 @@ interface SubgraphView {
 }
 ```
 
+- `index`: alt grafın `subgraphs()` içindeki, 0'dan başlayan yeri; kimliği `name`
+  değil budur.
+- `name`: metin olarak ad. Adsız yazılan bir alt graf, graphviz'in ona verdiği
+  adı taşır: `%` ve bir sayı.
+- `parent`: bu alt grafı içeren alt grafın `SubgraphView.index` değeri; içeren
+  grafın kendisiyse `null`.
+- `attributes()`: yalnızca bu alt grafta ayarlananlar. Çevresindeki graftan
+  kopyaladığı bir değer yoktur.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -136,12 +244,11 @@ interface AttributeView {
 }
 ```
 
-`createGraph(...)` tarafından döndürülür. `addSubgraph`, o alt grafa kapsamlı
-iç içe bir oluşturucu döndürür; onun aracılığıyla eklenen düğümler kök grafın
-da üyesidir. `.graph`, `render`/`getLayout`/`getDrawOps` işlevlerine devir
-noktasıdır. Bkz. [Kodla graf oluşturma](/tr/guide/build-a-graph).
+`value` metindir; bir HTML dizesi için `<` ile `>` arasındaki işaretlemedir.
+Değer `<...>` olarak yazılmışsa `html` doğrudur: dosyadan gelir, bu yüzden onu
+metin olarak gösterin ve bir sayfaya asla işaretleme olarak eklemeyin.
 
-## Geometri anlık görüntüsü (`getLayout`)
+## Geometri anlık görüntüsü (`getLayout`) {#geometry-snapshot-getlayout}
 
 ::: tip Koordinat çerçevesi
 Yerel graphviz koordinatlarında y ekseni yukarı doğrudur (orijin sol alt).
@@ -308,35 +415,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 `render` için seçenekler. `engine` varsayılan olarak `'dot'` değerini alır.
 `inlineImages` (yeni) varsayılan olarak `false` değerindedir; `true` olduğunda
 SVG yayıcısı, `setImageResolver` ile kaydedilmiş çözümleyiciye başvurarak harici
@@ -359,6 +437,57 @@ verir. `nop` ve `nop2` motorları `1` ve `2` ile aynı işi yapar.
 `render`, metin biçimlerinde y'nin yukarı doğru arttığı yerel koordinatları
 yazar.
 :::
+
+### İşleme (eşzamansız): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+`renderAsync` işlevinin çözümlendiği değer: istenen biçimde işlenmiş `output` ve
+başarısız olan veya zaman aşımına uğrayan web yazı tipi yüzleri (`fontIssues`,
+hepsi yüklendiğinde boştur). Yazı tipi sorunları asla reddetmez.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+`renderSvgAsync` işlevinin çözümlendiği değer: aynısı, ancak çıktının adı
+`svg`'dir.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+`renderSvgInto` işlevinin çözümlendiği değer: sayfaya eklediği kök `<svg>` öğesi
+ve yazı tipi sorunları.
+
+### İşleme (eşzamansız): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+`AsyncRenderOptions.imageSizer` işlevinin çözümlendiği değer: bir görselin piksel
+cinsinden doğal boyutu veya ıskalama için `null` (bir throw ya da reddetme de
+ıskalamadır).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+`AsyncRenderOptions.imageResolver` işlevinin çözümlendiği değer: görsel baytları
+(isteğe bağlı bir MIME türüyle; yoksa dosya uzantısından çıkarılır) veya ıskalama
+için `null`. Yalnızca `inlineImages` değeri `true` iken başvurulur.
 
 ### `DrawOpsOptions`
 
@@ -419,8 +548,26 @@ type XdotColor =
 ```
 
 Çözülmüş bir xdot dolgu/çizgi rengi: düz bir renk ya da doğrusal/dairesel bir
-degrade (`XdotLinearGrad`/`XdotRadialGrad` her biri `x0,y0,x1,y1[,r0,r1]` ve
-bir `stops: { frac: number; color: string }[]` dizisi taşır).
+degrade (aşağıdaki `XdotLinearGrad`/`XdotRadialGrad`).
+
+### `Xdot*` yük türleri
+
+`XdotOp` ve `XdotColor` yükleri; `@knowvah/dot-engine/render` ve kök giriş
+tarafından dışa aktarılır. Uzunluklar ve koordinatlar punto cinsindendir, y
+ekseni yukarı doğrudur.
+
+| Tür | Alanlar | Ne olduğu |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | Bir elipsin merkezi ve yarı eksenleri ya da bir görselin sol alt köşesi, genişliği ve yüksekliği |
+| `XdotPolyline` | `pts` | Bir çokgenin, Bézier eğrisinin veya çoklu çizginin noktaları: bir `XdotPoint` dizisi |
+| `XdotPoint` | `x`, `y`, `z` | Tek bir nokta; `z` her zaman 0'dır |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Tek bir metin satırı; `x`, `y` taban çizgisi üzerindedir ve `align` ne diyorsa ona göre metnin sol ucunda, ortasında veya sağ ucundadır |
+| `XdotAlign` | | `'left'`, `'center'` veya `'right'` |
+| `XdotFont` | `size`, `name` | Ardından gelen metnin yazı tipi |
+| `XdotImage` | `pos`, `name` | Bir görsel ve doldurduğu `XdotRect`. `name`, grafın verdiği yol veya URL'dir: DOT kaynağı güvenilmezse o da güvenilmezdir; bu yüzden yüklemeden önce denetleyin |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | Bir noktadan diğerine bir gradyan |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | Bir çemberden diğerine bir gradyan |
+| `XdotColorStop` | `frac`, `color` | `stops` dizisinin tek bir girdisi: gradyan üzerinde 0 ile 1 arasında bir konum ve oradaki renk. `color`, bir `XdotColor` değerinin `clr` alanı gibi, denetlenmemiş metindir: DOT kaynağındaki bir `_draw_` özniteliği oraya her şeyi koyabilir; bu yüzden kaçışlayın |
 
 ## Kök paket (`@knowvah/dot-engine`)
 
@@ -438,6 +585,82 @@ Bir yerleşim motoru adı. Kayıt defteri açıktır (özel motorlar bir `GvcCon
 üzerinde kaydedilebilir), bu yüzden her dize kabul edilir; `(string & {})`,
 kümeyi kapatmadan yerleşik motorlar için düzenleyici otomatik tamamlamasını
 korur. Bkz. [Yerleşim motorları](/tr/guide/engines).
+
+### `GvcContext` türleri {#gvccontext-types}
+
+Bir [`GvcContext`](/tr/guide/api#gvccontext-renderwithcontext) nesnesinin
+aldıkları:
+
+| Tür | Ne olduğu |
+|---|---|
+| `LayoutEngine` | `register` ile eklenecek bir yerleşim motoru: bir `type` adı, `layout(g)` ve `cleanup(g)` |
+| `RendererPlugin` | `register` ile eklenecek bir çıktı biçimi: bir `type` adı, bir `quality` ve çizimin her parçası için çağrılan yöntemler |
+| `DebugOptions` | Kurucunun `options.debug` değeri: yerleşim tanılamaları için ayrılmış bayraklar. Bağlam bunları saklar, ancak henüz hiçbir şey okumaz; bu yüzden birini ayarlamanın etkisi yoktur |
+| `DebugRecord` | `DebugOptions.emit` işlevinin alacağı şey, `kind` üzerinden daraltılır. Henüz hiçbir şey böyle bir kayıt göndermez |
+
+Kendi `RendererPlugin` nesneniz, bir kenarın spline'ını ve ok uçlarını
+`beginEdge` içinde `e.info` değerinden kendisi çizer. Kitaplık ardından kenarın
+etiketlerini, her işleyici için yaptığı gibi, `textspan`, `mapLabel`,
+`attachmentPolyline`, `beginAnchor` ve `endAnchor` üzerinden, HTML etiketi için
+ayrıca şekil yöntemleri, `usershape` ve `emitMapRect` üzerinden gönderir. Onlardan
+sonra `endEdge` işlevini çağırır. Bu nedenle bir eklentinin `endEdge` içinde
+çizdiği, etiketlerden sonra gelir.
+
+2.21 sürümü ve ondan önceki tüm sürümler bir kenarın etiketlerini göndermiyordu.
+Bunlardan biri için yazılmış bir işleyicide değişiklik gerekebilir:
+
+- Etiketleri `e.info` değerinden çiziyorsa bunu bırakmalıdır; yoksa her etiket iki
+  kez görünür.
+- Spline'ı `endEdge` içinde çiziyorsa bunu `beginEdge` içinde yapmalıdır; yoksa
+  etiketler önce gelir.
+- Tüm kenarın çevresinde bir bağlantı açıyorsa onu da `beginEdge` içinde
+  kapatmalıdır; yoksa etiketlerin bağlantıları onun içine yuvalanır.
+- Yerleşik bir işleyiciyi sarıyorsa: svg ve harita işleyicileri artık bir kenarı
+  `endEdge` içinde değil `beginEdge` içinde çizer; bu yüzden sarmalayıcının kendi
+  çıktısını nereye eklediğini denetleyin.
+
+`job.obj.pen` değeri `PenType.None` iken, dolgu dahil hiçbir şey çizmeyin.
+Kitaplık böyle bir nesnenin metnini tutar, ancak şekil yöntemlerini yine de
+çağırır.
+
+Bir eklentinin yöntemlerinin aldığı veya `job` üzerinden okuduğu her dize, renkler
+ve yazı tipi adları dahil, DOT kaynağından kaçışlanmadan gelir; bu yüzden onları
+yazdığınız biçime göre kaçışlayın.
+
+Bunlar bir eklentinin yöntemlerinin aldığı veya `job` üzerinden ulaştığı
+türlerdir. Kök giriş bunları yalnızca tür olarak dışa aktarır:
+
+| Tür | Ne olduğu |
+|---|---|
+| `RenderJob` | Tek bir işleme: `write` çıktıya ekler, `obj` ise çizilmekte olan nesnenin durumudur. Ayrıca grafın kutusunu, sayfa ayarlarını ve katmanı tutar. Yalnızca tür olarak dışa aktarılan bir sınıf |
+| `ObjState` | Nesnenin çizgisi, dolgusu, etiket metni, bağlantıları ve ipuçları (`job.obj`). Bir HTML tablosunun veya hücresinin çerçevesi, kenarlığı ya da dolgusu çizilirken bunun yerine paylaşılan bir boyama durumudur: `type` değeri `Node` olur ve üst nesnesi, etiketi ve bağlantısı yoktur. Onu kitaplık oluşturur; kendiniz yazmayın |
+| `GVColor` | `type` üzerinden daraltılan bir renk: `'rgba'` (her bileşen 0 ile 1 arası), `'hsva'` (0 ile 1 arası), `'string'` (metin, genellikle bir ad, denetlenmez) veya `'none'` |
+| `TextSpan` | `textspan` için, yazı tipi, boyutu, rengi ve hizalamasıyla tek bir etiket metni satırı. Satır bir formülse `mathSvg` çizimi tutar |
+| `TextlabelT` | `mapLabel` için bütün bir etiket: metni, yazı tipi, konumu ve boyutu |
+
+Bu türlerin kullandığı enum'lar da değerdir. Biriyle karşılaştırma yapmak için
+onu içe aktarın, örneğin `job.obj?.pen === PenType.None`:
+
+| Enum | Üyeler | Kullanıldığı yer |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: çizilmekte olan parça. İlk harf grafı, bir kümeyi, bir kenarın kuyruğunu veya başını, bir düğümü ya da bir kenarı belirtir. `TDraw` ve `HDraw` orada hiç görülmez: bir işleyici ok uçlarını `EDraw` sırasında kendisi çizer |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`; henüz hiçbir şey onu çağırmaz |
+
+### `SvgParserLike`
+
+`DOMParser` arayüzünün `renderSvgInto` tarafından kullanılan bölümü: bir
+`Document` döndüren `parseFromString(source, 'image/svg+xml')`. Belgenin
+penceresinde `DOMParser` olmadığında (veya penceresi olmayan bir belge için genel
+kapsamda olmadığında) `RenderSvgIntoOptions.domParser` olarak bir tane geçirin.
+
+Hatalı işaretlemeyi `DOMParser` gibi, sonuçta bir `parsererror` öğesiyle
+bildirmeli veya hata fırlatmalıdır; aksi halde eksik bir belge eklenir.
+Ayrıştırma ayrıca hiçbir betik çalıştırmamalı ve hiçbir kaynak yüklememelidir,
+çünkü yerleşik temizleyici ayrıştırılmış belge üzerinde çalışır.
 
 ### `ImageSizer`
 
@@ -483,7 +706,7 @@ yazdığı parçalar halinde alır. Dönüş değeri yok sayılır. `agseterrf` 
 işlevi döndürür; `null` konsolu geri yükler. Bkz.
 [`agseterrf`](/tr/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -503,13 +726,6 @@ interface TextSize {
 }
 ```
 
-```ts
-interface TextVariantFlags {
-  readonly bold?: boolean;
-  readonly italic?: boolean;
-}
-```
-
 `setTextMeasurer` ile kurulan takılabilir metin ölçümü (üç yerleşik ölçer
 gelir: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
 `yoffsetCenterline`/`yoffsetLayout`, isteğe bağlı dikey ölçülerdir (taban
@@ -517,7 +733,17 @@ gelir: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
 varsayılanlara dönmek için bunları atlayın. Bkz.
 [Metin ölçümü](/tr/guide/text-measurement).
 
-### `RenderResult` ve hatalar
+```ts
+interface TextVariantFlags {
+  readonly bold?: boolean;
+  readonly italic?: boolean;
+}
+```
+
+Bir etiketin ölçüldüğü yazı tipi çeşidi; graphviz'in `textfont_t.flags` alanının
+taşıdığı gibi. Bulunmayan bir alan kalın değil, italik değil demektir.
+
+### `RenderResult` ve hatalar {#renderresult-and-errors}
 
 ```ts
 interface RenderResult {
@@ -544,6 +770,22 @@ karşılığıdır: başarıda `{ svg }`, ilk başarısızlıkta fırlatmak yeri
 `{ errors: [one] }` döndürür. Her DOT girdisi için döndürür ve yalnızca geçersiz
 argümanlar için fırlatır. `errors` içindeki girdiler `cause` ve yığın izi
 içermeyen düz verilerdir.
+
+`expected`, ayrıştırıcının hata konumunda neleri kabul edeceğini listeler.
+`GvExpectation`, ayrıştırıcının kendi `Expectation` türünün, `type` ile ayrışan
+bir birleşimin, diğer adıdır; iki ad da dışa aktarılır. Üyeleri ve bunların
+kullandığı türler de dışa aktarılır:
+
+| Tür | `type` | Diğer alanlar |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: tam metin; `ignoreCase`: büyük/küçük harfin önemli olup olmadığı |
+| `ClassExpectation` | `'class'` | `parts`: `ClassParts` olarak karakterler; `inverted`: bunlar dışındaki herhangi bir karakter; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Yok: herhangi bir karakter |
+| `EndExpectation` | `'end'` | Yok: girdinin sonu |
+| `OtherExpectation` | `'other'` | `description`: bir dilbilgisi kuralının adı |
+
+`ClassParts`, öğeleri tek karakterler veya `ClassRange` değerleri olan bir
+dizidir; `ClassRange` bir çifttir: bir aralığın ilk ve son karakteri.
 
 Fırlatılan her dot-engine hatası soyut `DotEngineError` sınıfını genişletir ve
 `GvError` yapısını uygular:
@@ -588,6 +830,31 @@ fırlatır. Çağıran hataları, `code` değeri bir `UsageErrorCode` olan (`'ER
 `RangeError` / `Error` fırlatır; bunlar `GvError` değildir. `try`/`catch`
 olmadan yapılandırılmış hata isteyen çağıranlar bunun yerine `tryRenderSvg`
 kullanmalıdır. Her kod için bkz. [Hatalar ve istisnalar](/tr/guide/errors).
+
+`DotEngineErrorOptions`, `DotEngineError`, `RenderError` ve `InternalError`
+kurucularının aldığı `options` değerinin türüdür: standart `ErrorOptions`
+(`cause`) ve ek olarak `context`.
+
+## Türlerin uyumluluğu {#compatibility-of-the-types}
+
+Paket semver'e uyar ve dışa aktarılan bir türde neyin geriye uyumsuz değişiklik
+sayılacağını bu kurallar söyler. Geriye uyumsuz bir değişiklik ana sürüm artışı
+gerektirir.
+
+- **Dışa aktarımlar.** Bir dışa aktarımı kaldırmak veya yeniden adlandırmak geriye
+  uyumsuzdur.
+- **Alanlar.** Dışa aktarılan bir türün bir alanını yeniden adlandırmak, silmek
+  veya türünü değiştirmek geriye uyumsuzdur. Alan eklemek değildir: yeni bir
+  alanın makul bir varsayılan değeri vardır, bu yüzden var olan kod çalışmayı
+  sürdürür.
+- **Sizin uyguladığınız arayüzler** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Yeni bir zorunlu üye veya değiştirilmiş bir parametre geriye
+  uyumsuzdur. Yeni üyeler isteğe bağlıdır ve bulunmadıklarında makul bir
+  varsayılan davranış geçerlidir.
+
+<!-- Code review: these rules do not say whether a change to which methods are
+called, or in what order, is breaking. Revisit if the maintainer rules on it
+(ADR-0007, amendment of 2026-12-24). -->
 
 ## İlişkiler
 
@@ -639,6 +906,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (iç içe) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

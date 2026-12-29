@@ -4,14 +4,10 @@ sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
 # はじめに
 
 @knowvah/dot-engine は、[Graphviz](https://graphviz.org/) を忠実に TypeScript へ移植したものです。
-DOT 言語を解析し、Graphviz のレイアウトエンジンを実行して、SVG を出力します。
-すべて純粋な TypeScript で動作し、C は使いません。ネイティブの Graphviz バイナリも WASM 移植版もありません。
+DOT 言語を解析し、Graphviz のレイアウトエンジンを実行して、SVG を出力します。すべて純粋な TypeScript で動作し、C は使いません。ネイティブの Graphviz バイナリも WASM 移植版もありません。
 
 ::: tip このライブラリは初めてですか?
-最初に[概要](/ja/guide/overview)をお読みください。パイプライン
-（解析/構築 → レイアウト → レンダリング / ジオメトリの読み取り）と 3 つのエントリポイント
-（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`）を整理してあるので、
-インストールする前にどの入口を使うべきかがわかります。
+最初に[概要](/ja/guide/overview)をお読みください。パイプライン（解析/構築 → レイアウト → レンダリング / ジオメトリの読み取り）と 3 つのエントリポイント（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`）を整理してあるので、インストールする前にどの入口を使うべきかがわかります。
 :::
 
 ## インストール {#install}
@@ -22,12 +18,8 @@ DOT 言語を解析し、Graphviz のレイアウトエンジンを実行して�
 npm i @knowvah/dot-engine
 ```
 
-ランタイム依存はゼロです。`canvas` パッケージはオプションのピア依存で、Node でホスト環境に忠実な
-テキスト計測を行いたい場合にだけ必要です。詳しくは
-[テキスト計測](/ja/guide/text-measurement)を参照してください。このパッケージは 3 つのエントリ
-ポイント（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`）を提供し、
-それぞれに `.d.ts` 型宣言、宣言マップ、ソースマップが付属しています。「定義へ移動」を使うと、
-ビルド成果物と一緒に配布される実際の TypeScript ソースにジャンプできます。
+ランタイム依存はゼロです。`canvas` パッケージはオプションのピア依存で、Node でホスト環境に忠実なテキスト計測を行いたい場合にだけ必要です。詳しくは
+[テキスト計測](/ja/guide/text-measurement)を参照してください。このパッケージは 3 つのエントリポイント（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`）を提供し、それぞれに `.d.ts` 型宣言、宣言マップ、ソースマップが付属しています。「定義へ移動」を使うと、ビルド成果物と一緒に配布される実際の TypeScript ソースにジャンプできます。
 
 代わりにソースからビルドする場合は次のとおりです。
 
@@ -58,8 +50,7 @@ console.log(svg); // <svg ...>...</svg>
 `renderSvg(dotSource, engine)` は DOT ソースを解析し、指定した
 [レイアウトエンジン](/ja/guide/engines)を実行して SVG にレンダリングし、SVG 文字列を返します。
 
-以下は、まさにそのグラフを、このページ上でエンジン自身がレンダリングしたものです
-（[`@knowvah/vitepress-plugin-dot`](https://www.npmjs.com/package/@knowvah/vitepress-plugin-dot) 経由）。
+以下は、まさにそのグラフを、このページ上でエンジン自身がレンダリングしたものです（[`@knowvah/vitepress-plugin-dot`](https://www.npmjs.com/package/@knowvah/vitepress-plugin-dot) 経由）。
 
 ```graphviz
 digraph {
@@ -69,8 +60,7 @@ digraph {
 }
 ```
 
-DOT は初めてですか? グラフを記述するための小さなプレーンテキストの言語です。構文の手引きは
-正式な **[DOT 言語リファレンス](https://graphviz.org/doc/info/lang.html)** で、
+DOT は初めてですか? グラフを記述するための小さなプレーンテキストの言語です。構文の手引きは正式な **[DOT 言語リファレンス](https://graphviz.org/doc/info/lang.html)** で、
 [概要](/ja/guide/overview#what-is-dot-what-is-graphviz)には 1 段落の入門説明があります。
 
 ## 次のステップ {#next-steps}

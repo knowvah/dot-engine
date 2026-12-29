@@ -6,8 +6,7 @@ sourceHash: b704443f6223f74f56e8793df224a7b428567cfb8a82a9a7e36d787b260cf519
 
 # 合成生物学形状
 
-这二十种形状遵循 SBOL Visual，一种绘制基因设计图的标准。
-其中大多数位于一条代表 DNA 的线上。
+这二十种形状遵循 SBOL Visual，一种绘制基因设计图的标准。其中大多数位于一条代表 DNA 的线上。
 
 ```dot sample
 digraph {
@@ -21,16 +20,13 @@ digraph {
 ```
 
 文字画在节点中部，压在符号之上。两个设置可以避免这一点：
-`labelloc=b` 把文字放在底部，约 `0.9` 的 `height` 为它留出空间。
-下面的示例使用了这两个设置。`cds` 带有边框，
-因此它的文字可以留在中间。
+`labelloc=b` 把文字放在底部，约 `0.9` 的 `height` 为它留出空间。下面的示例使用了这两个设置。`cds` 带有边框，因此它的文字可以留在中间。
 
 ## 基因 {#promoter}
 
 <KeywordFacts ids="shape:promoter shape:cds shape:terminator shape:utr" />
 
-开始读取的位置、编码蛋白质的部分（`cds`）、停止读取的位置，
-以及被读取但不翻译的部分（`utr`）。
+开始读取的位置、编码蛋白质的部分（`cds`）、停止读取的位置，以及被读取但不翻译的部分（`utr`）。
 
 ```dot sample
 graph {
@@ -46,8 +42,7 @@ graph {
 
 <KeywordFacts ids="shape:ribosite shape:proteasesite shape:rnastab shape:proteinstab" />
 
-叉号标记 RNA 或蛋白质被切割的位置。圆圈标记使其保持稳定的部分。
-两者靠茎线区分：RNA 的茎线是点线。
+叉号标记 RNA 或蛋白质被切割的位置。圆圈标记使其保持稳定的部分。两者靠茎线区分：RNA 的茎线是点线。
 
 ```dot sample
 graph {

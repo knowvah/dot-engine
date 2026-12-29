@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Genel bakış
 
@@ -8,7 +8,7 @@ DOT kaynak kodu (veya kodda oluşturulmuş bir graf) girer, SVG — ya da JSON, 
 bir görüntü haritası — çıkar; her şey yerel Graphviz ikilisi ve WASM olmadan, tamamen
 TypeScript ile hesaplanır. Henüz bir şey işlemediyseniz
 [Başlarken](/tr/guide/getting-started) sayfasından başlayın; bu sayfa onun üzerinde
-duran haritadır — kitaplığın ne yaptığını ve üç giriş noktasından hangisine
+duran haritadır — kitaplığın ne yaptığını ve giriş noktalarından hangisine
 başvurmanız gerektiğini anlatır.
 
 ## DOT nedir? Graphviz nedir? {#what-is-dot-what-is-graphviz}
@@ -101,16 +101,22 @@ dışa aktarır; bu yüzden yalnızca daha dar bir içe aktarma yüzeyi istediğ
 | DOT'u işlemeden ayrıştırmak                             | `@knowvah/dot-engine` — `parse(dot)`             |
 | Metin ölçümünü veya görsel çözümlemeyi genel olarak yapılandırmak | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | DOT metni olmadan kodda graf oluşturmak                 | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Bir DOT dosyasının düğümlerini, kenarlarını, alt graflarını ve özniteliklerini yerleşim yapmadan okumak | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Hesaplanan düğüm/kenar/küme konumlarını geri okumak     | `@knowvah/dot-engine/api` — `getLayout`          |
 | SVG dışındaki bir biçime (JSON, xdot, DOT, görüntü haritası) işlemek | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Özel bir canvas/WebGL/PDF arka ucunu sürmek             | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Çok büyük bir grafı tek bir düğümün çevresinde ayrıntılı göstermek | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api`, *oluştur + incele* kapısıdır: programatik olarak bir graf
-oluşturun ve geometriyi üzerinden okuyun. `@knowvah/dot-engine/render` ise *çıktı*
+oluşturun, ayrıştırılmış veya oluşturulmuş bir grafın ne içerdiğini `readGraph` ile
+(yerleşim yapmadan) okuyun ve yerleşimden sonra hesaplanan geometriyi `getLayout` ile
+üzerinden okuyun. `@knowvah/dot-engine/render` ise *çıktı*
 kapısıdır: bir grafı (`parse()` veya oluşturucudan gelen) serileştirilmiş bir biçime ya da
 yapılandırılmış bir çizim işlemi akışına dönüştürür. Kök `@knowvah/dot-engine` paketi
 ikisini de, ayrıca tek adımlık `renderSvg` kolaylık işlevini ve genel yapılandırma
 kancalarını yeniden dışa aktarır — çoğu proje yalnızca kökten içe aktarır.
+`@knowvah/dot-engine/topfish` ayrı durur: konumları sayı olarak alır ve kök paket onu
+yeniden dışa aktarmaz.
 
 ## Koordinat çerçeveleri, kısaca
 

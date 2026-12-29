@@ -7,35 +7,25 @@ sourceHash: 66af4fa5a29e8468c7ecdd9bd541c9d7572b0a87dc81ab412cb63c543106fde8
 
 ## 簇（Cluster）
 
-名称以 `cluster` 开头的子图（例如 `subgraph cluster_build`）——Graphviz 会把它渲染为一个独立的方框，
-将其成员节点归为一组。在内部，@knowvah/dot-engine 的几何快照会把每个簇子图重新键入为
-`cluster6` 这样基于位置的名称（`ClusterGeometry.name`），而不是 DOT 源代码中的名称，
-因此需要原始名称的使用者应在布局之前构建一个 `idByName` 映射，并在布局之后重新键入
-`snapshot.clusters`。重新键入的模式请参阅[实践方案](/zh-cn/guide/recipes)，
-通过 `addSubgraph` 创建簇请参阅[用代码构建图](/zh-cn/guide/build-a-graph)。
+名称以 `cluster` 开头的子图（例如 `subgraph cluster_build`）——Graphviz 会把它渲染为一个独立的方框，将其成员节点归为一组。在内部，@knowvah/dot-engine 的几何快照会把每个簇子图重新键入为
+`cluster6` 这样基于位置的名称（`ClusterGeometry.name`），而不是 DOT 源代码中的名称，因此需要原始名称的使用者应在布局之前构建一个 `idByName` 映射，并在布局之后重新键入
+`snapshot.clusters`。重新键入的模式请参阅[实践方案](/zh-cn/guide/recipes)，通过 `addSubgraph` 创建簇请参阅[用代码构建图](/zh-cn/guide/build-a-graph)。
 
 ## 一致性（Conformance）
 
-“@knowvah/dot-engine 的渲染结果‘匹配’C 参照程序”这一说法背后、可由机器检查的属性。
-两个 SVG 都被解析为规范化的元素树之后，每个数值（坐标、路径数据、`points`）都必须在固定容差内一致——
-确定性引擎（`dot`、`circo`、`twopi`、`osage`、`patchwork`）为 **±0.01pt**，
-迭代式力导向引擎（`neato`、`fdp`、`sfdp`）为 **±0.5pt**——
-并且每个非数值（标签、颜色、文本）都必须完全相同。这并不意味着 SVG 输出逐字节相同。
-参见[一致性](/zh-cn/conformance)。
+“@knowvah/dot-engine 的渲染结果‘匹配’C 参照程序”这一说法背后、可由机器检查的属性。两个 SVG 都被解析为规范化的元素树之后，每个数值（坐标、路径数据、`points`）都必须在固定容差内一致——
+确定性引擎（`dot`、`circo`、`twopi`、`osage`、`patchwork`）为 **±0.01pt**，迭代式力导向引擎（`neato`、`fdp`、`sfdp`）为 **±0.5pt**——
+并且每个非数值（标签、颜色、文本）都必须完全相同。这并不意味着 SVG 输出逐字节相同。参见[一致性](/zh-cn/conformance)。
 
 ## 坐标系 / y 轴（Coordinate frame / y-axis）
 
 Graphviz 的原生坐标系是 **y 轴向上**，原点在左下角；浏览器和屏幕是 **y 轴向下**，原点在左上角。
-`getLayout` 默认使用 `yAxis: 'down'`（翻转每个 y 并把 `bounds` 规范化到 `(0, 0)`），
-并接受 `yAxis: 'up'` 以原样返回 Graphviz 原生坐标。xdot 绘制操作（来自 `getDrawOps`）
-始终采用原生的 y 轴向上坐标系。参见[读取计算出的几何信息](/zh-cn/guide/geometry)。
+`getLayout` 默认使用 `yAxis: 'down'`（翻转每个 y 并把 `bounds` 规范化到 `(0, 0)`），并接受 `yAxis: 'up'` 以原样返回 Graphviz 原生坐标。xdot 绘制操作（来自 `getDrawOps`）始终采用原生的 y 轴向上坐标系。参见[读取计算出的几何信息](/zh-cn/guide/geometry)。
 
 ## 差异（Divergence）
 
 @knowvah/dot-engine 的渲染结果与参照程序之间的某个差别，已经过调查、找到根因并被编入目录——
-而不是被悄悄容忍。已编目的差异分为三类：已接受的差值（有意不做到一致，
-例如跨平台浮点非确定性）、仍在逐步消除的已跟踪长尾问题，以及明确的非目标。
-未列出的差别会被视为缺陷，而不是可接受的行为。参见[已知差异](/zh-cn/divergences)。
+而不是被悄悄容忍。已编目的差异分为三类：已接受的差值（有意不做到一致，例如跨平台浮点非确定性）、仍在逐步消除的已跟踪长尾问题，以及明确的非目标。未列出的差别会被视为缺陷，而不是可接受的行为。参见[已知差异](/zh-cn/divergences)。
 
 ## DOT
 
@@ -58,9 +48,7 @@ Graphviz 的原生坐标系是 **y 轴向上**，原点在左下角；浏览器�
 ## 参照程序（Oracle）
 
 由权威 C 源代码构建的原生 C 版 Graphviz `dot` 二进制文件，
-@knowvah/dot-engine 的每一次渲染都以它为基准进行验证。@knowvah/dot-engine 直接调用这个二进制文件
-（绝不使用 WASM 构建），以避免参照程序与移植版之间出现 ABI 漂移。
-参照程序比较是如何运行和报告的，请参阅[一致性](/zh-cn/conformance)和[对齐度](/parity)。
+@knowvah/dot-engine 的每一次渲染都以它为基准进行验证。@knowvah/dot-engine 直接调用这个二进制文件（绝不使用 WASM 构建），以避免参照程序与移植版之间出现 ABI 漂移。参照程序比较是如何运行和报告的，请参阅[一致性](/zh-cn/conformance)和[对齐度](/parity)。
 
 ## 层级 / rankdir（Rank / rankdir）
 
@@ -77,19 +65,15 @@ Graphviz 的原生坐标系是 **y 轴向上**，原点在左下角；浏览器�
 ## 文本测量器（Text measurer）
 
 可注入的替换点（`TextMeasurer`），用于报告标签的宽度/高度，使节点和边标签的尺寸能在布局之前确定。
-@knowvah/dot-engine 会在每次渲染时自动解析出一个——首先是显式设置的 `setTextMeasurer`，
-其次是浏览器的 `<canvas>`（如果可用），再次是 Node 中内置的确定性 `EstimateTextMeasurer`——
+@knowvah/dot-engine 会在每次渲染时自动解析出一个——首先是显式设置的 `setTextMeasurer`，其次是浏览器的 `<canvas>`（如果可用），再次是 Node 中内置的确定性 `EstimateTextMeasurer`——
 也可以接受自定义实现。参见[文本测量](/zh-cn/guide/text-measurement)。
 
 ## Usershape
 
 Graphviz 的术语，指形状为外部提供的图像（通过 `image` 属性）而不是所绘制的多边形或椭圆的节点。
-@knowvah/dot-engine 通过可注入的图像尺寸器/解析器替换点来解析 usershape，
-而不是直接读取文件，从而使库保持浏览器安全。参见[图像](/zh-cn/guide/images)。
+@knowvah/dot-engine 通过可注入的图像尺寸器/解析器替换点来解析 usershape，而不是直接读取文件，从而使库保持浏览器安全。参见[图像](/zh-cn/guide/images)。
 
 ## xdot
 
-扩展的 DOT 绘制操作格式：一个结构化的操作流（设置填充/描边颜色、设置字体、填充/描边椭圆或多边形、
-绘制贝塞尔曲线、绘制文本），按绘制顺序精确描述渲染后的图应如何绘制。
-`getDrawOps` 以带类型的 `XdotOp` 值返回此操作流，用于驱动自定义渲染器（canvas、WebGL、PDF），
-而无需解析 SVG。参见[使用 xdot 绘制操作进行自定义渲染](/zh-cn/guide/xdot-drawops)。
+扩展的 DOT 绘制操作格式：一个结构化的操作流（设置填充/描边颜色、设置字体、填充/描边椭圆或多边形、绘制贝塞尔曲线、绘制文本），按绘制顺序精确描述渲染后的图应如何绘制。
+`getDrawOps` 以带类型的 `XdotOp` 值返回此操作流，用于驱动自定义渲染器（canvas、WebGL、PDF），而无需解析 SVG。参见[使用 xdot 绘制操作进行自定义渲染](/zh-cn/guide/xdot-drawops)。

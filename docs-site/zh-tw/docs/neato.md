@@ -6,9 +6,7 @@ sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
 
 # neato：彈簧
 
-neato 把每一對節點都視為兩者之間有一條彈簧。
-兩個節點之間隔著的邊越多，它們的彈簧就越長。
-接著它尋找讓彈簧承受張力最小的圖形。
+neato 把每一對節點都視為兩者之間有一條彈簧。兩個節點之間隔著的邊越多，它們的彈簧就越長。接著它尋找讓彈簧承受張力最小的圖形。
 
 ## neato {#neato}
 
@@ -37,8 +35,7 @@ graph {
 - **`KK`** 是較舊的方式，速度較慢。`Damping` 只在這裡有作用。
 - **`sgd`** 是較新的方式。
 - **`hier`** 讓邊大致朝下，就像 dot 那樣。
-- **`ipsep`** 用於 [`diredgeconstraints`](#diredgeconstraints)，
-  搭配 `overlap=ipsep` 時也能讓節點保持分開。
+- **`ipsep`** 用於 [`diredgeconstraints`](#diredgeconstraints)，搭配 `overlap=ipsep` 時也能讓節點保持分開。
 
 ```dot sample engine=neato
 digraph {
@@ -48,8 +45,7 @@ digraph {
 }
 ```
 
-未知的值會發出警告，並視為 `major`。大小寫有別：
-是 `KK`，不是 `kk`。
+未知的值會發出警告，並視為 `major`。大小寫有別：是 `KK`，不是 `kk`。
 
 ## model {#model}
 
@@ -58,8 +54,7 @@ digraph {
 它如何求出兩個節點之間的距離。
 
 - **`shortpath`**：沿著邊上的最短路徑。
-- **`circuit`**：兩個節點之間的路徑越多，它們就越靠近，
-  如同電阻一般。
+- **`circuit`**：兩個節點之間的路徑越多，它們就越靠近，如同電阻一般。
 - **`subset`**：鄰居很多、共同鄰居很少的節點之間，邊較長。
 - **`mds`**：把您的 `len` 當作實際距離。每條邊都應該有一個。
 
@@ -77,8 +72,7 @@ graph {
 
 <KeywordFacts ids="attribute:stresswt" />
 
-設為 `2` 時，短距離比長距離更重要。
-設為 `1` 時，差別較小。其他數字會發出警告。
+設為 `2` 時，短距離比長距離更重要。設為 `1` 時，差別較小。其他數字會發出警告。
 
 ```dot sample engine=neato
 graph {
@@ -93,10 +87,7 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-設為 `true` 且使用 `mode=ipsep` 時，邊會朝下。
-使用 `hier` 時，節點還會放到層次上。
-在 dot-engine 中，`hier` 放置某個節點的位置，
-可能與 Graphviz 相差幾個點 (pt)。
+設為 `true` 且使用 `mode=ipsep` 時，邊會朝下。使用 `hier` 時，節點還會放到層次上。在 dot-engine 中，`hier` 放置某個節點的位置，可能與 Graphviz 相差幾個點 (pt)。
 
 ```dot sample engine=neato
 digraph {
@@ -141,8 +132,7 @@ graph {
 
 <KeywordFacts ids="attribute:epsilon" />
 
-當某一步造成的差異小於此值時停止。
-較大的數字速度較快，但較不精確。
+當某一步造成的差異小於此值時停止。較大的數字速度較快，但較不精確。
 
 ```dot sample engine=neato
 graph {
@@ -172,9 +162,7 @@ graph {
 
 <KeywordFacts ids="attribute:defaultdist" />
 
-沒有任何邊相連的節點之間的距離，以英吋為單位。
-只用於 `mode=KK`。其他模式不論此值為何，
-都會將圖的各部分[緊密排列](./packing)。
+沒有任何邊相連的節點之間的距離，以英吋為單位。只用於 `mode=KK`。其他模式不論此值為何，都會將圖的各部分[緊密排列](./packing)。
 
 ```dot sample engine=neato
 graph {

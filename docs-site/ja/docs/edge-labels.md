@@ -18,8 +18,7 @@ digraph {
 ```
 
 dot は `label` のための場所を作ります。両端のラベルや
-[`xlabel`](./label-position#xlabel) のための場所は作らないので、これらはほかの
-ものを覆うことがあります。
+[`xlabel`](./label-position#xlabel) のための場所は作らないので、これらはほかのものを覆うことがあります。
 
 ## headlabel と taillabel {#headlabel}
 
@@ -40,8 +39,7 @@ digraph {
 <KeywordFacts ids="attribute:labeldistance attribute:labelangle" />
 
 両端のラベルを移動します。`labeldistance` はノードからの距離で、`2` は通常の
-2 倍です。`labelangle` はエッジの端を中心にラベルを回します。単位は
-反時計回りの度で、`0` は線上です。
+2 倍です。`labelangle` はエッジの端を中心にラベルを回します。単位は反時計回りの度で、`0` は線上です。
 
 ```dot sample
 digraph {
@@ -53,8 +51,7 @@ digraph {
 }
 ```
 
-dot の図で一部のエッジだけがこれらを設定すると、別のエッジのラベルが図の端で
-切れることがあります。これを避けるには、すべてのエッジに設定してください。
+dot の図で一部のエッジだけがこれらを設定すると、別のエッジのラベルが図の端で切れることがあります。これを避けるには、すべてのエッジに設定してください。
 Graphviz ではこうなりません。
 
 ## labelfontname、labelfontsize、labelfontcolor {#labelfontname}
@@ -78,8 +75,7 @@ digraph {
 
 <KeywordFacts ids="attribute:labelfloat" />
 
-ラベルがほかのエッジやノードの上に重なることを許します。その場合、図の幅を
-狭くできることがあります。
+ラベルがほかのエッジやノードの上に重なることを許します。その場合、図の幅を狭くできることがあります。
 
 ```dot sample
 digraph {
@@ -93,8 +89,7 @@ digraph {
 
 <KeywordFacts ids="attribute:decorate" />
 
-ラベルに下線を引き、線でエッジとつなぎます。どのエッジのラベルかがはっきり
-します。
+ラベルに下線を引き、線でエッジとつなぎます。どのエッジのラベルかがはっきりします。
 
 ```dot sample
 digraph {
@@ -108,8 +103,7 @@ digraph {
 
 <KeywordFacts ids="attribute:labelaligned" />
 
-エッジに沿ってラベルを書きます。`label` にだけ働き、HTML ライクなラベルには
-働きません。Graphviz のドキュメントには記載がありません。
+エッジに沿ってラベルを書きます。`label` にだけ働き、HTML ライクなラベルには働きません。Graphviz のドキュメントには記載がありません。
 
 ```dot sample
 digraph {

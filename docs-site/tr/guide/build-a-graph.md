@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Kodla graf oluşturma
 
@@ -24,7 +24,7 @@ const svg = render(b.graph, 'svg');
 ```
 
 `createGraph`, bir `GvGraphBuilder` döndürür. `.graph` özelliği, `render`, `getLayout` ve
-`getDrawOps` tarafından kabul edilen opak `Graph` nesnesidir.
+`getDrawOps` tarafından kabul edilen `Graph` nesnesidir.
 
 ## Seçenekler
 
@@ -45,7 +45,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Adlandırılmış bir alt graf ekler; iç içe bir `GvGraphBuilder` döndürür |
 | `setAttr(k, v)` | Graf düzeyinde bir öznitelik ayarlar |
 | `getAttr(k)` | Graf düzeyinde bir özniteliği okur |
-| `.graph` | Temeldeki `Graph` (yerleşim/işleme için opak tutamaç) |
+| `.graph` | Temeldeki `Graph` (yerleşim/işleme için bir tutamaç) |
 
 ## Öznitelikler
 
@@ -58,6 +58,18 @@ b.setAttr('rankdir', 'LR');
 
 Geçerli her DOT özniteliği kabul edilir; @knowvah/dot-engine bunları yerleşim motoruna
 değiştirmeden iletir.
+
+### HTML dizesi değerleri
+
+`node.setHtmlAttr('label', '<b>bold</b>')`, DOT metnindeki `label=<<b>bold</b>>` gibi bir
+HTML dizesi değeri ayarlar. `getAttr` böyle bir değeri U+0001 ve ardından işaretlemesi
+olarak bildirir: `node.getAttr('label')`, `'\u0001<b>bold</b>'` olur. Ön ek yalnızca
+bayrağı bildirir: değer böyle saklanmaz ve U+0001 içeren bir dize başka her yerde düz
+metindir. Bu yüzden bir HTML dizesi değeri üzerinde `setAttr(k, getAttr(k))`,
+`\u0001<b>bold</b>` düz metnini ayarlar; bir HTML dizesini kopyalamak için `setHtmlAttr`
+kullanın. U+0001 ile başlayan düz bir değer `getAttr` üzerinden aynı okunur; ikisini ayırt
+etmek için grafı `readGraph` ile okuyun; onun `AttributeView.html` değeri yalnızca bir HTML
+dizesi için doğrudur.
 
 ## Alt graflar
 
@@ -78,6 +90,14 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+Yeni bir alt graf, graphviz'in `agsubg` işlevinin kopyaladığı gibi, üst grafının o anda
+tuttuğu graf öznitelikleriyle başlar. `label` taşıyan bir kök altına eklenen bir küme o
+etiketi de gösterir. Bunu önlemek için kümeye `label: ''` ya da başka herhangi bir değer
+verin. Alt graf üzerinde `getAttr`, devralınan değeri döndürür.
+
+Üst grafta sonradan bir öznitelik ayarlamak, zaten var olan alt grafları değiştirmez.
+Değişiklikten sonra oluşturulan bir alt graf yeni değeri görür:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -92,6 +112,11 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+Bu şekilde oluşturulan bir graf, DOT metni olarak yazılan aynı grafın çizildiği gibi
+çizilir ve bu, testlerin sabitlediği durumlar için graphviz ile eşleşir. Bilinen bir fark
+ikisini de etkiler: `newrank=true` ile `-Tdot` çıktısı, graphviz'in listelemediği bir
+yerde, bir dolgu düğümünü kümesinin içinde listeleyebilir; svg eşleşir.
 
 ## `parse` ile karşılaştırma
 

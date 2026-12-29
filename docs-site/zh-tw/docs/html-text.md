@@ -6,8 +6,7 @@ sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
 
 # 類 HTML 標籤：文字
 
-放在 `<` 和 `>` 之間（而非引號中）的標籤，
-可以逐字改變外觀。
+放在 `<` 和 `>` 之間（而非引號中）的標籤，可以逐字改變外觀。
 
 ```dot sample
 digraph {
@@ -31,8 +30,7 @@ Graphviz 的 `dot` 命令則什麼都不繪製。
 
 <KeywordFacts ids="html:B html:I html:U html:O html:S" />
 
-粗體、斜體、在文字下方、上方畫線或穿過文字的線。
-它們可以彼此巢狀。
+粗體、斜體、在文字下方、上方畫線或穿過文字的線。它們可以彼此巢狀。
 
 ```dot sample
 digraph {
@@ -47,8 +45,7 @@ digraph {
 
 <KeywordFacts ids="html:SUB html:SUP" />
 
-把文字向下或向上移。文字不會變小。
-若要變小，請在外面包一層 `FONT`。
+把文字向下或向上移。文字不會變小。若要變小，請在外面包一層 `FONT`。
 
 ```dot sample
 digraph {
@@ -62,8 +59,7 @@ digraph {
 
 <KeywordFacts ids="html:BR html:BR.ALIGN" />
 
-`ALIGN` 指定在該處**結束**的那一行放在哪裡。
-所以最後一行的結尾也要放一個。
+`ALIGN` 指定在該處**結束**的那一行放在哪裡。所以最後一行的結尾也要放一個。
 
 ```dot sample
 digraph {
@@ -73,15 +69,13 @@ right<BR ALIGN="RIGHT"/>>]
 }
 ```
 
-DOT 檔案本身的換行不會顯示，但下一行開頭的空格會顯示。
-所以不要縮排文字。
+DOT 檔案本身的換行不會顯示，但下一行開頭的空格會顯示。所以不要縮排文字。
 
 ## FONT {#font}
 
 <KeywordFacts ids="html:FONT html:FONT.COLOR html:FONT.FACE html:FONT.POINT-SIZE" />
 
-改變其中內容的顏色、字型或大小。您省略的部分
-維持與周圍相同。
+改變其中內容的顏色、字型或大小。您省略的部分維持與周圍相同。
 
 ```dot sample
 digraph {

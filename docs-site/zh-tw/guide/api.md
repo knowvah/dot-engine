@@ -46,14 +46,7 @@ function encodeBytes(text: string): Uint8Array;
 將 DOT 剖析為記憶體中的圖模型，但**不**進行版面配置。適合在轉譯之前以 [`readGraph`](#readgraph) 檢視圖、轉換圖，或將它交給 `@knowvah/dot-engine/api` 的 `getLayout` / `@knowvah/dot-engine/render` 的 `render`。
 
 **位元組輸入。** Graphviz 讀取的是位元組，而 DOT 檔案不一定是有效的 UTF-8
-（例如舊的 Latin-1 檔案）。請以 `Uint8Array` 傳入這類檔案：
-不屬於任何格式正確之 UTF-8 序列的位元組，會照 graphviz 的做法保留、量測及寫出。
-在函式庫回傳的字串中，它顯示為一個未配對的低位代理
-（U+DC00 + 該位元組）。請用 `encodeBytes` 寫出這類輸出：
-它會把該代理轉回原本的位元組，而 `TextEncoder` 會寫出 U+FFFD；
-對於有效的 UTF-8，對轉譯輸出使用 `encodeBytes` 的結果等於 `TextEncoder`。
-該 `Uint8Array` 必須來自呼叫者自己的 realm（`instanceof`）：
-來自 iframe 或 `vm` 環境者，請先以 `new Uint8Array(other)` 複製。
+（例如舊的 Latin-1 檔案）。請以 `Uint8Array` 傳入這類檔案：不屬於任何格式正確之 UTF-8 序列的位元組，會照 graphviz 的做法保留、量測及寫出。在函式庫回傳的字串中，它顯示為一個未配對的低位代理（U+DC00 + 該位元組）。請用 `encodeBytes` 寫出這類輸出：它會把該代理轉回原本的位元組，而 `TextEncoder` 會寫出 U+FFFD；對於有效的 UTF-8，對轉譯輸出使用 `encodeBytes` 的結果等於 `TextEncoder`。該 `Uint8Array` 必須來自呼叫者自己的 realm（`instanceof`）：來自 iframe 或 `vm` 環境者，請先以 `new Uint8Array(other)` 複製。
 `renderSvg`、`tryRenderSvg` 與 `renderSvgAsync` 只接受字串。
 
 - **擲出**：語法錯誤或邊方向違規（例如無向圖中使用 `->`）時為 `ParseError`。`ParseError` 繼承自 `DotEngineError`，並實作 `GvError`，其 `type: 'syntax'`；並帶有 `location: { line, column, offset? }`。若 `dotSource` 既不是字串也不是 `Uint8Array`，則為 `TypeError` `ERR_INVALID_ARG_TYPE`。[錯誤與例外](/zh-tw/guide/errors)、[參考](/reference/)。
@@ -89,14 +82,10 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-註冊（或以 `undefined` 清除）程序全域的文字量測器，版面配置期間會參照它
-來決定標籤大小；傳入 `null` 會擲出 `code` 為 `ERR_INVALID_ARG_TYPE` 的
-`TypeError`。除非呼叫者設定過，否則 `getTextMeasurer` 回傳 `undefined`。
-清除後會回到函式庫預設值（瀏覽器：`CanvasTextMeasurer`；Worker：同一個量測器，
-但使用 `OffscreenCanvas`；無頭／Node：`EstimateTextMeasurer`，
+註冊（或以 `undefined` 清除）程序全域的文字量測器，版面配置期間會參照它來決定標籤大小；傳入 `null` 會擲出 `code` 為 `ERR_INVALID_ARG_TYPE` 的
+`TypeError`。除非呼叫者設定過，否則 `getTextMeasurer` 回傳 `undefined`。清除後會回到函式庫預設值（瀏覽器：`CanvasTextMeasurer`；Worker：同一個量測器，但使用 `OffscreenCanvas`；無頭／Node：`EstimateTextMeasurer`，
 LUT 量測器僅供選用——完整的解析順序，以及與這些函式一併匯出的
-`CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` 實作，
-請見[文字量測](/zh-tw/guide/text-measurement)）。
+`CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` 實作，請見[文字量測](/zh-tw/guide/text-measurement)）。
 [參考](/reference/)。
 
 ### `setImageSizer` / `setImageResolver`
@@ -200,20 +189,9 @@ function agseterrf(fn: AgUserErrF | null): AgUserErrF | null;
 
 Graphviz 會把警告與錯誤輸出到 stderr，例如 `Warning: table size too small for content`。預設情況下，函式庫會把它們寫入主控台：警告使用 `console.warn`，錯誤使用 `console.error`。`agseterrf` 則改為把它們交給您的函式，與 cgraph 的 `agseterrf` 相同。它會傳回被取代的函式，傳入 `null` 會還原主控台。
 
-函式會依 Graphviz 寫出的片段接收每則訊息：`"Warning"` 或 `"Error"`，接著是 `": "`，最後是帶行尾的文字。接續行沒有前綴。把這些片段串接起來，就是原生 `dot` 輸出到 stderr 的文字。請用 `encodeBytes` 寫出這些文字：訊息中可能含有
-代表單一位元組的未配對低位代理，如 [`parse`](#parse-parseerror) 下的位元組輸入所述。
-字串輸入時也有兩種訊息可能含有它，因為 Graphviz 會在字元中間截斷它們的文字：
-數字緊接著名稱時的警告（對於 `2é`，文字是 `2` 與 U+DCC3，也就是 `é` 的第一個位元組），
-以及未結束的字串或 HTML 字串之錯誤中的 80 位元組摘錄。
-主控台會把它顯示為 U+FFFD，`JSON.stringify` 會寫成 `\udcXX`，
-而 `encodeURIComponent` 會擲出錯誤。如果您的函式擲出例外，
-印出該訊息的 `parse` 或轉譯就會失敗。
+函式會依 Graphviz 寫出的片段接收每則訊息：`"Warning"` 或 `"Error"`，接著是 `": "`，最後是帶行尾的文字。接續行沒有前綴。把這些片段串接起來，就是原生 `dot` 輸出到 stderr 的文字。請用 `encodeBytes` 寫出這些文字：訊息中可能含有代表單一位元組的未配對低位代理，如 [`parse`](#parse-parseerror) 下的位元組輸入所述。字串輸入時也有兩種訊息可能含有它，因為 Graphviz 會在字元中間截斷它們的文字：數字緊接著名稱時的警告（對於 `2é`，文字是 `2` 與 U+DCC3，也就是 `é` 的第一個位元組），以及未結束的字串或 HTML 字串之錯誤中的 80 位元組摘錄。主控台會把它顯示為 U+FFFD，`JSON.stringify` 會寫成 `\udcXX`，而 `encodeURIComponent` 會擲出錯誤。如果您的函式擲出例外，印出該訊息的 `parse` 或轉譯就會失敗。
 
-文字以未跳脫的形式傳入；只有主控台路徑會跳脫控制字元。
-訊息可能帶有來自 DOT 原始碼的字串，因此在把不受信任來源的訊息寫到終端機或記錄之前，
-請自行跳脫控制字元。
-此設定作用於整個行程，並在多次轉譯之間保持。原生 Graphviz 在其錯誤 API 之外寫出的訊息
-（例如 ortho 的梯形失敗）仍然輸出到主控台。
+文字以未跳脫的形式傳入；只有主控台路徑會跳脫控制字元。訊息可能帶有來自 DOT 原始碼的字串，因此在把不受信任來源的訊息寫到終端機或記錄之前，請自行跳脫控制字元。此設定作用於整個行程，並在多次轉譯之間保持。原生 Graphviz 在其錯誤 API 之外寫出的訊息（例如 ortho 的梯形失敗）仍然輸出到主控台。
 
 <!-- Code review: this example logs with console.log, which shows U+FFFD for a
 surrogate that stands for a byte. Revisit when the locale pages are
@@ -256,15 +234,11 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
 }
 ```
 
-`renderSvgAsync` 是 `renderSvg` 的非同步版本：它會先預先擷取圖所需的網頁字型與影像資料，接著進行版面配置與轉譯。`renderSvgInto` 會轉譯並取代 id 為 `id` 的元素的子節點，預設會對 SVG 進行淨化（`trusted: true` 會略過淨化；`sanitize` 會取代內建的清理器）。失敗（包括錯誤的引數）都會以 promise 拒絕的形式呈現，錯誤類別與 `renderSvg` 相同；找不到元素 id 時，會以 `ERR_INVALID_ARG_VALUE` 拒絕，
-非字串的 `id` 以 `ERR_INVALID_ARG_TYPE` 拒絕，缺少 `document` 或
-`DOMParser` 時以 `ERR_INVALID_STATE` 拒絕（是 `Error`，不是 `TypeError`），
-而無法剖析的 SVG 則以 `RenderError` 拒絕。在瀏覽器之外，請傳入 `document` 與
+`renderSvgAsync` 是 `renderSvg` 的非同步版本：它會先預先擷取圖所需的網頁字型與影像資料，接著進行版面配置與轉譯。`renderSvgInto` 會轉譯並取代 id 為 `id` 的元素的子節點，預設會對 SVG 進行淨化（`trusted: true` 會略過淨化；`sanitize` 會取代內建的清理器）。失敗（包括錯誤的引數）都會以 promise 拒絕的形式呈現，錯誤類別與 `renderSvg` 相同；找不到元素 id 時，會以 `ERR_INVALID_ARG_VALUE` 拒絕，非字串的 `id` 以 `ERR_INVALID_ARG_TYPE` 拒絕，缺少 `document` 或
+`DOMParser` 時以 `ERR_INVALID_STATE` 拒絕（是 `Error`，不是 `TypeError`），而無法剖析的 SVG 則以 `RenderError` 拒絕。在瀏覽器之外，請傳入 `document` 與
 `domParser`（任何具有 `parseFromString(text, type)` 的物件；其型別是
-[`SvgParserLike`](/zh-tw/guide/types#svgparserlike)）。
-字型問題絕不會導致拒絕；它們會在 `fontIssues` 中回傳。請見
-[在瀏覽器中使用](/zh-tw/guide/browser)與[使用圖片](/zh-tw/guide/images)，
-回傳結果的形式請見[型別](/zh-tw/guide/types)，以及[參考](/reference/)。
+[`SvgParserLike`](/zh-tw/guide/types#svgparserlike)）。字型問題絕不會導致拒絕；它們會在 `fontIssues` 中回傳。請見
+[在瀏覽器中使用](/zh-tw/guide/browser)與[使用圖片](/zh-tw/guide/images)，回傳結果的形式請見[型別](/zh-tw/guide/types)，以及[參考](/reference/)。
 
 ### `GvcContext` / `renderWithContext`
 
@@ -291,15 +265,12 @@ function renderWithContext(
 ): string;
 ```
 
-較低階的協調機制，供需要把版面配置與轉譯當成獨立步驟來驅動的呼叫者使用。`renderSvg` 是建立在這之上的便利包裝函式：建構一個內容、註冊引擎／轉譯器、`layout`、`renderWithContext`、`freeLayout`。只有在您需要這種控制時，才直接使用這些——例如註冊引擎的子集、加入自訂的 `LayoutEngine` 或 `RendererPlugin`，或是在不重新執行版面配置的情況下，將同一個已完成版面配置的圖轉譯為多種格式（呼叫 `layout` 一次，接著對每種格式呼叫 `renderWithContext`，最後呼叫 `freeLayout`）。`bestRenderer(format)` 回傳某格式已註冊轉譯器中品質最高的一個。
-內容上的 `imageSizer`、`imageResolver` 與 `mathRenderer` 優先於全域的
+較低階的協調機制，供需要把版面配置與轉譯當成獨立步驟來驅動的呼叫者使用。`renderSvg` 是建立在這之上的便利包裝函式：建構一個內容、註冊引擎／轉譯器、`layout`、`renderWithContext`、`freeLayout`。只有在您需要這種控制時，才直接使用這些——例如註冊引擎的子集、加入自訂的 `LayoutEngine` 或 `RendererPlugin`，或是在不重新執行版面配置的情況下，將同一個已完成版面配置的圖轉譯為多種格式（呼叫 `layout` 一次，接著對每種格式呼叫 `renderWithContext`，最後呼叫 `freeLayout`）。`bestRenderer(format)` 回傳某格式已註冊轉譯器中品質最高的一個。內容上的 `imageSizer`、`imageResolver` 與 `mathRenderer` 優先於全域的
 `setImageSizer`、`setImageResolver` 與 `setMathRenderer`。`inlineImages`
 （預設 `false`）的作用與 `render` 的 [`inlineImages`](#inlineimages) 選項相同：
 SVG 轉譯器會向以 `setImageResolver` 註冊的解析器查詢每張圖片，命中時內嵌為 `data:` URI。
 `LayoutEngine`、`RendererPlugin`、`DebugOptions` 與 `RenderJob`
-（轉譯器寫入的對象）可作為型別匯入，而轉譯器用來比較的列舉（例如 `PenType`）
-可作為值匯入；各自的作用與限制請見[型別](/zh-tw/guide/types#gvccontext-types)，
-不升主版本的情況下哪些內容可能改變，請見
+（轉譯器寫入的對象）可作為型別匯入，而轉譯器用來比較的列舉（例如 `PenType`）可作為值匯入；各自的作用與限制請見[型別](/zh-tw/guide/types#gvccontext-types)，不升主版本的情況下哪些內容可能改變，請見
 [型別的相容性](/zh-tw/guide/types#compatibility-of-the-types)。
 [參考](/reference/)。
 
@@ -352,23 +323,15 @@ function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
 function readGraph(g: Graph): GraphReader;
 ```
 
-已剖析（或建構）的圖所含內容的唯讀檢視：節點、邊、子圖、屬性與儲存的位置，
-不做版面配置。讀取全部內容所需時間與圖的大小成比例，因此適合非常大的檔案。
+已剖析（或建構）的圖所含內容的唯讀檢視：節點、邊、子圖、屬性與儲存的位置，不做版面配置。讀取全部內容所需時間與圖的大小成比例，因此適合非常大的檔案。
 
 - **請以 `index` 區分節點，而不是 `name`。** `"b"` 與 `<b>` 是兩個都名為 `b` 的節點；
-  `htmlName` 指出哪一個寫成 `<...>`。
-  邊以節點索引指名它的兩端（`tail`、`head`）。
-- **屬性** 是該項目自己的屬性，加上建立它時生效的預設值。
-  從未設定的屬性不會出現；設定為 `""` 的屬性會以 `""` 回傳。
-- **子圖** 來自 `subgraphs()`，包含任意深度的叢集與其他子圖，
-  每個子圖都排在包含它的子圖之後。`parent` 是那一個的索引，若是圖本身則為 `null`。
-- **子圖的屬性** 只有在該子圖中設定的屬性。它從周圍的圖複製的值不會出現，
-  因此在 `xdot` 文字中，頁面的 `_draw_` 不會在單純的 `{ ... }` 上重複出現。
-  圖本身的屬性（例如 `bgcolor`）來自讀取器的 `attributes()`。
-- **帶有 `html: true` 的值** 在檔案中寫成 `<...>`。請以文字顯示它；
-  不要把它當作標記插入頁面。
-- **這個檢視是即時的。** `render(g, 'dot')` 會把版面配置存進圖中，
-  因此之後讀取會回傳新的 `pos`、`width` 與 `height`。迭代期間不要修改圖。
+  `htmlName` 指出哪一個寫成 `<...>`。邊以節點索引指名它的兩端（`tail`、`head`）。
+- **屬性** 是該項目自己的屬性，加上建立它時生效的預設值。從未設定的屬性不會出現；設定為 `""` 的屬性會以 `""` 回傳。
+- **子圖** 來自 `subgraphs()`，包含任意深度的叢集與其他子圖，每個子圖都排在包含它的子圖之後。`parent` 是那一個的索引，若是圖本身則為 `null`。
+- **子圖的屬性** 只有在該子圖中設定的屬性。它從周圍的圖複製的值不會出現，因此在 `xdot` 文字中，頁面的 `_draw_` 不會在單純的 `{ ... }` 上重複出現。圖本身的屬性（例如 `bgcolor`）來自讀取器的 `attributes()`。
+- **帶有 `html: true` 的值** 在檔案中寫成 `<...>`。請以文字顯示它；不要把它當作標記插入頁面。
+- **這個檢視是即時的。** `render(g, 'dot')` 會把版面配置存進圖中，因此之後讀取會回傳新的 `pos`、`width` 與 `height`。迭代期間不要修改圖。
   `position()` 是 `pos` 的起點，單位為點且 y 軸向上，或為 `null`。
 - **擲出**：若 `g` 不是物件，擲出 `TypeError` `ERR_INVALID_ARG_TYPE`。
 
@@ -379,8 +342,7 @@ function readGraph(g: Graph): GraphReader;
 ### `Graph`
 
 從內部模型重新匯出的控制代碼型別。只公開*型別*（而非可變動的類別）——
-您可以用它為持有建構器 `.graph` 或 `parse()` 結果的變數加上型別註記，
-但不要直接建構它或檢視它的欄位；請用 [`readGraph`](#readgraph)
+您可以用它為持有建構器 `.graph` 或 `parse()` 結果的變數加上型別註記，但不要直接建構它或檢視它的欄位；請用 [`readGraph`](#readgraph)
 讀取它所含的節點、邊、子圖與屬性，用 `getLayout` 或 `getDrawOps`
 取得計算出的幾何。它的成員使用的某些型別（`Node`、`Edge`、`GraphInfo`、
 `GraphKind`、`AttrKind`、`IdMap`）也可以匯入，但僅限作為型別；請見
@@ -472,10 +434,7 @@ function getDrawOps(g: Graph, opts?: { engine?: EngineName }): XdotOp[];
 
 ## `@knowvah/dot-engine/topfish`
 
-供大到無法完整顯示的圖使用的檢視：某一個節點周圍保留細節，
-遠處的節點則合併成較少的項目。它是 Graphviz 檢視器 Smyrna 中拓撲魚眼的移植版。
-它需要位置，因此請先計算版面配置，或用 [`readGraph`](#readgraph) 讀取儲存的位置。
-它只處理數值，既不載入剖析器，也不載入版面配置，因此適合 Web Worker。
+供大到無法完整顯示的圖使用的檢視：某一個節點周圍保留細節，遠處的節點則合併成較少的項目。它是 Graphviz 檢視器 Smyrna 中拓撲魚眼的移植版。它需要位置，因此請先計算版面配置，或用 [`readGraph`](#readgraph) 讀取儲存的位置。它只處理數值，既不載入剖析器，也不載入版面配置，因此適合 Web Worker。
 
 ### `createFisheye`
 
@@ -513,15 +472,11 @@ interface FisheyeView {
 }
 ```
 
-圖只需準備一次；之後 `focus` 回傳任一節點周圍的檢視，
-並從位於 0, 0 的角落縮放以填滿 `size`。準備 150,000 個節點約需一秒，
-每次對焦遠低於十分之一秒。
+圖只需準備一次；之後 `focus` 回傳任一節點周圍的檢視，並從位於 0, 0 的角落縮放以填滿 `size`。準備 150,000 個節點約需一秒，每次對焦遠低於十分之一秒。
 
 - **一個項目** 是一個節點或數個合併的節點。`ids`、`counts`、
-  `representatives` 與 `positions`（先 x 後 y）每個項目各有一筆：它的名稱、
-  它包含的節點數、其中一個節點，以及它的位置。
-- **`ids`** 在同一個 `Fisheye` 的每個檢視中，以相同的數字指名相同的節點，
-  因此您可以從一個焦點到下一個焦點追蹤某個項目。
+  `representatives` 與 `positions`（先 x 後 y）每個項目各有一筆：它的名稱、它包含的節點數、其中一個節點，以及它的位置。
+- **`ids`** 在同一個 `Fisheye` 的每個檢視中，以相同的數字指名相同的節點，因此您可以從一個焦點到下一個焦點追蹤某個項目。
 - **`itemOf`** 每個節點有一筆：它所屬項目在 `ids` 中的位置。
 - **`edges`** 是 `ids` 中位置的配對，每對只出現一次，且沒有從項目連到自身的配對。
 - **`fineNodes`** 大約是焦點周圍保持不合併的節點數；
@@ -530,12 +485,9 @@ interface FisheyeView {
   只合併相距最多兩條邊的節點，而不是三條。
 - **陣列歸您所有。** 每個檢視都有新的陣列，Worker 可以轉移它們。
   `createFisheye` 會從輸入中複製它需要的內容。
-- **相同的輸入產生相同的檢視。** 它們可能與 Smyrna 的不同，
-  而 Smyrna 自己的結果每次執行都不一樣：請見
+- **相同的輸入產生相同的檢視。** 它們可能與 Smyrna 的不同，而 Smyrna 自己的結果每次執行都不一樣：請見
   [已知差異](/zh-tw/divergences#a17-topological-fisheye)。
-- **擲出**：引數型別錯誤時擲出 `TypeError` `ERR_INVALID_ARG_TYPE`；
-  索引沒有對應的節點、位置不是有限值，或選項或尺寸超出範圍時，
-  擲出 `RangeError` `ERR_OUT_OF_RANGE`。
+- **擲出**：引數型別錯誤時擲出 `TypeError` `ERR_INVALID_ARG_TYPE`；索引沒有對應的節點、位置不是有限值，或選項或尺寸超出範圍時，擲出 `RangeError` `ERR_OUT_OF_RANGE`。
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Tüüpide teatmik
@@ -20,10 +20,67 @@ lühidalt kõikjal, kus tüübi väljad sõltuvad raamist.
 
 ### `Graph`
 
-Läbipaistmatu käepide sisemisele graafimudelile. Tagastavad `parse()` ja
-`createGraph().graph`. Andke see edasi funktsioonidele `render`, `getLayout` ja
+Käepide sisemisele graafimudelile. Selle tagastavad `parse()` ja
+`createGraph().graph`. Andke see edasi funktsioonidele `readGraph`, `render`, `getLayout` ja
 `getDrawOps`; ärge konstrueerige ega kontrollige seda otse — koostaja ja parser
-on ainsad toetatud viisid selle tootmiseks.
+on ainsad toetatud viisid selle tootmiseks ning selle sisu saab lugeda
+funktsiooniga `readGraph`.
+
+`@knowvah/dot-engine/api` ja juursisend ekspordivad ka mõned tüübid, mida selle
+liikmed kasutavad, et kood saaks neid nimetada, näiteks `addEdge`-ile antavate sõlmede
+annoteerimiseks:
+
+| Tüüp | Mis see on |
+|---|---|
+| `Node` | Sisemise mudeli sõlm |
+| `Edge` | Sisemise mudeli serv; `addEdge` tagastab ühe sellise |
+| `GraphInfo` | Paigutuse olek, mida graaf kannab (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` või `'strict-undirected'` |
+| `AttrKind` | Millist liiki objektile atribuut kuulub: `'graph'`, `'node'` või `'edge'` |
+| `IdMap` | Arvulised id-d, mille graaf annab objektidele, millel pole oma nime, ja need, mis on salvestatud kohalikele nimedele (need algavad märgiga `%`) |
+
+Need on ainult tüübid: `Node`, `Edge` ja `IdMap` on teegi sees klassid,
+kuid ükski sisend ei ekspordi konstruktorit. Need peegeldavad cgraphi ja kannavad paigutuse olekut.
+
+Tüübid, mida nende liikmed kasutavad, tulevad samast kahest sisendist, välja arvatud
+renderdaja enda omad (`TextlabelT`, `Edge.info` sildid, ja `GvcContext`),
+mille ekspordib juursisend:
+
+| Tüüp | Mis see on |
+|---|---|
+| `AttrMap` | Graafi, sõlme või serva atribuutide väärtused (`attrs`) nime järgi. Klass, mida eksporditakse ainult tüübina. `get` tagastab väärtuse teksti; iteratsioon tagastab salvestatud sõne, milles HTML-laadne väärtus algab märgistusmärgiga |
+| `NodeInfo` | Paigutuse olek, mida sõlm kannab (`Node.info`). `width` ja `height` on tollides, `coord` punktides |
+| `EdgeInfo` | Paigutuse olek, mida serv kannab (`Edge.info`): selle pordid, sildid ja `spl`, splain |
+| `EdgeList` | Servade loend ja selle `size`, nagu `NodeInfo` neid hoiab |
+| `Point` | `x` ja `y` |
+| `Box` | Ristkülik: `ll` (all vasakul) ja `ur` (üleval paremal) |
+| `Port` | Kus serv sõlmega kohtub: punkt sõlme keskpunkti suhtes ja see, kuidas seal kärpida |
+| `Spline` | Serva kõverad: `Bezier`-ide loend ja nende piirdekast |
+| `Bezier` | Üks kõver: selle juhtpunktid ning nooletipud `sp` ja `ep` koos lippudega, mis ütlevad, kas need on määratud |
+| `ArrowDrawOp` | Üks nooleotsa kujund: `polygon`, `ellipse`, `polyline` või `bezier`, kitsendatakse `kind` järgi, punktides |
+| `LayoutParams` | Graafitaseme paigutusparameetrid: `size`, `ratio`, `dpi`, `margin` ja nii edasi |
+| `RatioKind` | Kuidas `ratio` anti: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` või `'expand'` |
+| `FontnameKind` | Graafi `fontnames` arvuna: 0 (natiivsed nimed, vaikimisi), 1 (`ps`) või 2 (`svg`) |
+| `RankTable` | dot-paigutuse astmed: `RankEntry` massiiv |
+| `RankEntry` | Üks aste: selle sõlmed järjekorras ja selle kõrgus |
+| `AdjMatrix` | Bitimaatriks, mida dot hoiab ühe astme sees olevate servade jaoks |
+
+Viimane rühm on ühe paigutusmootori tööolek, mida hoitakse väljal `Node.info.alg`. Sellest
+on kasu ainult koodil, mis töötab selle mootori sees:
+
+| Tüüp | Mis see on |
+|---|---|
+| `NodeAlgData` | Allolevate tüüpide liit, kitsendatakse `kind` järgi |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Reserveeritud: dot, neato ja patchwork ei salvesta kirjet, seega ühelgi sõlmel neid pole |
+| `FdpAlgData`, `FdpDndata` | fdp: sisendgraafi sõlm ja tuletatud graafi sõlm |
+| `CircoNData`, `CircoCData` | circo: kirje, millega sõlm alustab, ja töökirje, mis selle asendab ja mis jääb sõlmedele pärast paigutust alles (kõigile peale esimese) |
+| `TwopiAlgData` | twopi: sõlme koht rõngaste puus |
+| `OsageAlgData` | osage: klaster, millele sõlm kuulub |
+
+Need tüübid lasevad nimetada seda, mis teil käes on; need ei ole viis seda lugeda. Graafi
+lugemiseks kasutage [`readGraph`](#parsitud-graafi-lugemine-readgraph), selle geomeetria lugemiseks
+[`getLayout`](#geomeetria-hetktommis-getlayout) ja graafi koostamiseks
+`createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -86,6 +143,19 @@ interface GvGraphBuilder {
 }
 ```
 
+Tagastab `createGraph(...)`. `addSubgraph` tagastab pesastatud koostaja, mis on
+selle alamgraafi piiridega; selle kaudu lisatud sõlmed on ka juurgraafi
+liikmed. `.graph` on üleandmispunkt funktsioonidele
+`render`/`getLayout`/`getDrawOps`. Vt
+[Graafi koostamine koodis](/et/guide/build-a-graph).
+
+## Parsitud graafi lugemine (`readGraph`)
+
+`readGraph(g)` tagastab need vaated graafi sõlmedele, servadele, alamgraafidele ja
+atribuutidele, ilma paigutuseta. Reegleid vt [`readGraph`](/et/guide/api#readgraph).
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -98,6 +168,13 @@ interface GraphReader {
 }
 ```
 
+`directed` on `digraph` puhul tõene. `attributes()` annab graafile endale
+seatud atribuudid, näiteks `bgcolor`. `nodes()`, `edges()` ja `subgraphs()`
+käivad läbi loomise järjekorras. Kõik neli alustavad iga läbimise korral algusest. Vaade on elav: loendurid ja
+läbimised näitavad graafi sellisena, nagu see on lugemise hetkel.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -108,6 +185,16 @@ interface NodeView {
 }
 ```
 
+- `index`: sõlme koht loendis `nodes()`, alates 0; see, mitte `name`, on tema
+  identiteet.
+- `name`: nimi tekstina; `htmlName` on tõene, kui see oli kirjutatud kujul `<...>`.
+- `attributes()`: sõlme enda atribuudid ja selle loomise ajal kehtinud `node [...]`
+  vaikeväärtused. Atribuut, mida pole kunagi seatud, puudub; väärtuseks `""` seatu on `""`.
+- `position()`: atribuudi `pos` algus, punktides, y osutab üles, või `null`, kui
+  `pos` puudub või see ei alga kahe lõpliku arvuga.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -116,6 +203,14 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: serva koht loendis `edges()`, alates 0.
+- `tail` / `head`: selle sõlme `NodeView.index`, millest serv algab ja
+  kuhu see läheb.
+- `attributes()`: serva enda atribuudid ja selle loomise ajal kehtinud `edge [...]`
+  vaikeväärtused, samade reeglite järgi nagu sõlmel.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -126,6 +221,17 @@ interface SubgraphView {
 }
 ```
 
+- `index`: alamgraafi koht loendis `subgraphs()`, alates 0; see, mitte `name`, on
+  tema identiteet.
+- `name`: nimi tekstina. Ilma nimeta kirjutatud alamgraafil on nimi, mille annab talle
+  Graphviz: `%` ja arv.
+- `parent`: seda alamgraafi sisaldava alamgraafi `SubgraphView.index` või
+  `null`, kui seda sisaldab graaf ise.
+- `attributes()`: ainult see, mis on selles alamgraafis seatud. Väärtus, mille see kopeeris
+  ümbritsevalt graafilt, puudub.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -134,11 +240,9 @@ interface AttributeView {
 }
 ```
 
-Tagastab `createGraph(...)`. `addSubgraph` tagastab pesastatud koostaja, mis on
-selle alamgraafi piiridega; selle kaudu lisatud sõlmed on ka juurgraafi
-liikmed. `.graph` on üleandmispunkt funktsioonidele
-`render`/`getLayout`/`getDrawOps`. Vt
-[Graafi koostamine koodis](/et/guide/build-a-graph).
+`value` on tekst; HTML-sõne puhul märgistus märkide `<` ja `>` vahel.
+`html` on tõene, kui väärtus oli kirjutatud kujul `<...>`: see tuleb failist, seega
+näidake seda tekstina ja ärge kunagi lisage seda lehele märgistusena.
 
 ## Geomeetria hetktõmmis (`getLayout`)
 
@@ -305,35 +409,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 Valikud funktsioonile `render`. `engine` on vaikimisi `'dot'`. `inlineImages` (uus)
 on vaikimisi `false`; väärtusega `true` liidab SVG-emitter välised pildid
 (`image=`/HTML `<IMG>`) sisse `data:` URI-dena, küsides `setImageResolver`-iga
@@ -355,6 +430,55 @@ omad ja `3` lõikab need servad sõlmede juures uuesti. Asukohata sõlm annab ve
 tekstivormingutes algupärased koordinaadid, kus y kasvab üles, kui te ei määra
 `yInvert`.
 :::
+
+### Renderdamine (asünkroonne): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+See, milleks `renderAsync` laheneb: renderdatud `output` nõutud vormingus
+ja veebifondi kirjatüübid, mis ebaõnnestusid või aegusid (`fontIssues`, tühi, kui kõik
+laaditi). Fondiprobleemid ei lükka kunagi tagasi.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+See, milleks `renderSvgAsync` laheneb: sama, kuid väljundi nimi on `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+See, milleks `renderSvgInto` laheneb: juurelement `<svg>`, mille see lehele
+lisas, ja fondiprobleemid.
+
+### Renderdamine (asünkroonne): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+See, milleks `AsyncRenderOptions.imageSizer` laheneb: pildi omamõõtmed
+pikslites või `null` möödalaskmise korral (nagu ka viskamise või tagasilükkamise korral).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+See, milleks `AsyncRenderOptions.imageResolver` laheneb: pildi baidid (koos
+valikulise MIME-tüübiga, muidu tuletatakse see faililaiendist) või `null`
+möödalaskmise korral. Seda küsitakse ainult siis, kui `inlineImages` on `true`.
 
 ### `DrawOpsOptions`
 
@@ -415,8 +539,25 @@ type XdotColor =
 ```
 
 Lahendatud xdot-täite/joonevärv: ühtne värv või lineaarne/radiaalne gradient
-(`XdotLinearGrad`/`XdotRadialGrad` kannavad kumbki `x0,y0,x1,y1[,r0,r1]` pluss
-massiivi `stops: { frac: number; color: string }[]`).
+(`XdotLinearGrad`/`XdotRadialGrad`, allpool).
+
+### `Xdot*` andmetüübid
+
+Tüüpide `XdotOp` ja `XdotColor` andmed, mille ekspordivad `@knowvah/dot-engine/render`
+ja juursisend. Pikkused ja koordinaadid on punktides, y osutab üles.
+
+| Tüüp | Väljad | Mis see on |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | Ellipsi keskpunkt ja poolteljed või pildi vasak alumine nurk, laius ja kõrgus |
+| `XdotPolyline` | `pts` | Hulknurga, Bézier' kõvera või murdjoone punktid: `XdotPoint` massiiv |
+| `XdotPoint` | `x`, `y`, `z` | Üks punkt; `z` on alati 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Üks tekstirida; `x`, `y` asub baasjoonel, teksti vasakus otsas, keskel või paremas otsas, nagu ütleb `align` |
+| `XdotAlign` | | `'left'`, `'center'` või `'right'` |
+| `XdotFont` | `size`, `name` | Järgneva teksti font |
+| `XdotImage` | `pos`, `name` | Pilt ja `XdotRect`, mille see täidab. `name` on tee või URL, mille annab graaf: ebausaldusväärne, kui DOT-lähtekood on seda, seega kontrollige seda enne laadimist |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | Värviüleminek ühest punktist teise |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | Värviüleminek ühest ringist teise |
+| `XdotColorStop` | `frac`, `color` | Üks `stops`-i kirje: asukoht üleminekul, 0 kuni 1, ja värv selles kohas. `color`, nagu ka `XdotColor`-i `clr`, on kontrollimata tekst: DOT-lähtekoodi atribuut `_draw_` võib sinna panna mida tahes, seega põgendage see |
 
 ## Juurpakett (`@knowvah/dot-engine`)
 
@@ -434,6 +575,77 @@ Paigutusmootori nimi. Register on avatud (eraldi mootoreid saab registreerida
 `GvcContext`-is), seega aktsepteeritakse mis tahes sõne; `(string & {})` hoiab
 sisseehitatud mootorite redaktoripoolse automaatlõpetuse, hulka sulgemata. Vt
 [Paigutusmootorid](/et/guide/engines).
+
+### `GvcContext` tüübid
+
+Mida [`GvcContext`](/et/guide/api#gvccontext-renderwithcontext) vastu võtab:
+
+| Tüüp | Mis see on |
+|---|---|
+| `LayoutEngine` | Paigutusmootor, mille saab anda meetodile `register`: `type`-nimi, `layout(g)` ja `cleanup(g)` |
+| `RendererPlugin` | Väljundvorming, mille saab anda meetodile `register`: `type`-nimi, `quality` ja meetodid, mida kutsutakse joonise iga osa jaoks |
+| `DebugOptions` | Konstruktori `options.debug`: paigutuse diagnostikaks reserveeritud lipud. Kontekst salvestab need, kuid miski neid veel ei loe, seega ühegi seadmisel pole mõju |
+| `DebugRecord` | See, mida `DebugOptions.emit` saaks, kitsendatakse `kind` järgi. Miski ei saada seda veel |
+
+Teie enda `RendererPlugin` joonistab serva splaini ja nooleotsad ise meetodis
+`beginEdge`, lähtudes `e.info`-st. Teek saadab seejärel serva sildid läbi
+`textspan`, `mapLabel`, `attachmentPolyline`, `beginAnchor` ja `endAnchor` ning
+HTML-sildi puhul ka läbi kujundimeetodite, `usershape` ja `emitMapRect`, nagu
+iga renderdaja puhul. Pärast neid kutsub see `endEdge`. Seega tuleb see, mille plugin joonistab
+meetodis `endEdge`, siltide järel.
+
+Versioon 2.21 ja kõik sellele eelnevad versioonid ei saatnud serva silte. Ühele
+neist kirjutatud renderdaja võib vajada muudatust:
+
+- Kui see joonistab sildid `e.info` põhjal, peab see lõpetama, muidu ilmub iga silt kaks korda.
+- Kui see joonistab splaini meetodis `endEdge`, peaks see seda tegema meetodis `beginEdge`, muidu
+  tulevad sildid enne.
+- Kui see avab lingi kogu serva ümber, peaks see selle samuti meetodis `beginEdge` sulgema,
+  muidu pesastatakse siltide lingid selle sisse.
+- Kui see mähib sisseehitatud renderdaja: SVG- ja kaardirenderdajad joonistavad serva nüüd
+  meetodis `beginEdge`, mitte meetodis `endEdge`, seega kontrollige, kuhu ümbris lisab oma väljundi.
+
+Ärge joonistage midagi, ka täidet mitte, kuni `job.obj.pen` on `PenType.None`. Teek
+hoiab sellise objekti teksti tagasi, kuid kutsub kujundimeetodeid ikkagi.
+
+Iga sõne, mille plugina meetodid saavad või loevad `job`-ist, tuleb DOT-lähtekoodist
+põgendamata, sealhulgas värvid ja fondinimed, seega põgendage need kirjutatava
+vormingu jaoks.
+
+Need on tüübid, mida plugina meetodid saavad või milleni nad `job`-i kaudu jõuavad. Juursisend
+ekspordib need ainult tüüpidena:
+
+| Tüüp | Mis see on |
+|---|---|
+| `RenderJob` | Üks renderdus: `write` lisab väljundisse ja `obj` on joonistatava objekti olek. See hoiab ka graafi raami, lehe seadeid ja kihti. Klass, mida eksporditakse ainult tüübina |
+| `ObjState` | Objekti pliiats, täide, sildi tekst, lingid ja kohtspikrid (`job.obj`). Kuni joonistatakse HTML-tabeli või -lahtri raami, äärist või täidet, on see hoopis jagatud joonistusolek: `type` on `Node` ning sellel pole vanemat, silti ega linki. Selle koostab teek; ärge kirjutage seda ise |
+| `GVColor` | Värv, kitsendatakse `type` järgi: `'rgba'` (iga osa 0 kuni 1), `'hsva'` (0 kuni 1), `'string'` (tekst, tavaliselt nimi, kontrollimata) või `'none'` |
+| `TextSpan` | Üks sildi tekstirida koos fondi, suuruse, värvi ja joondusega, meetodi `textspan` jaoks. `mathSvg` hoiab joonist, kui rida on valem |
+| `TextlabelT` | Terve silt, meetodi `mapLabel` jaoks: selle tekst, font, asukoht ja suurus |
+
+Loendid (enum), mida need tüübid kasutavad, on ka väärtused. Importige üks, et sellega võrrelda,
+näiteks `job.obj?.pen === PenType.None`:
+
+| Loend (enum) | Liikmed | Kus seda kasutatakse |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: joonistatav osa. Esimene täht tähistab graafi, klastrit, serva saba või pead, sõlme või serva. `TDraw` ja `HDraw` seal kunagi ei esine: renderdaja joonistab nooleotsad ise, `EDraw` ajal |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, mida veel miski ei kutsu |
+
+### `SvgParserLike`
+
+See `DOMParser`-i osa, mida `renderSvgInto` kasutab: `parseFromString(source,
+'image/svg+xml')`, mis tagastab `Document`-i. Andke see kui
+`RenderSvgIntoOptions.domParser` seal, kus dokumendi aknal pole `DOMParser`-it
+(või akneta dokumendi puhul pole seda globaalses skoobis).
+
+See peab vigasest märgistusest teatama nagu `DOMParser`, elemendiga `parsererror`
+tulemuses, või viskama vea; muidu lisatakse osaline dokument. Parsimine ei tohi ka
+käivitada ühtegi skripti ega laadida ühtegi ressurssi, sest sisseehitatud puhastaja töötab
+parsitud dokumendi peal.
 
 ### `ImageSizer`
 
@@ -478,7 +690,7 @@ natiivne Graphviz need stderr-i kirjutab. Tagastusväärtust eiratakse.
 `agseterrf` tagastab eelmise funktsiooni; `null` taastab konsooli. Vt
 [`agseterrf`](/et/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -498,6 +710,12 @@ interface TextSize {
 }
 ```
 
+Pluginatav teksti mõõtmine, paigaldatakse `setTextMeasurer`-iga (kaasas on kolm
+sisseehitatut: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
+`yoffsetCenterline`/`yoffsetLayout` on valikulised vertikaalmõõdud
+(baasjoon→keskjoon, baasjoon→ülaulatus); jätke need ära, et taanduda pango-ga
+kalibreeritud vaikeväärtustele. Vt [Teksti mõõtmine](/et/guide/text-measurement).
+
 ```ts
 interface TextVariantFlags {
   readonly bold?: boolean;
@@ -505,11 +723,8 @@ interface TextVariantFlags {
 }
 ```
 
-Pluginatav teksti mõõtmine, paigaldatakse `setTextMeasurer`-iga (kaasas on kolm
-sisseehitatut: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
-`yoffsetCenterline`/`yoffsetLayout` on valikulised vertikaalmõõdud
-(baasjoon→keskjoon, baasjoon→ülaulatus); jätke need ära, et taanduda pango-ga
-kalibreeritud vaikeväärtustele. Vt [Teksti mõõtmine](/et/guide/text-measurement).
+Fondi variant, milles silti mõõdetakse, nagu Graphvizi `textfont_t.flags` seda
+kannab; puuduv väli tähendab, et pole paks ega kursiiv.
 
 ### `RenderResult` ja vead
 
@@ -538,6 +753,22 @@ tagastab `{ svg }` edu korral või `{ errors: [one] }` esimese ebaõnnestumise
 korral, selle asemel et visata. See tagastab mis tahes DOT-sisendi korral ja
 viskab ainult kehtetute argumentide korral. Kirjed väljal `errors` on tavaandmed
 ilma `cause`-i ja pinujäljeta.
+
+`expected` loetleb, mida parser oleks vea asukohas vastu võtnud.
+`GvExpectation` on parseri enda `Expectation`-i alias: liit,
+mida eristab `type`; mõlemad nimed on eksporditud. Eksporditud on ka selle liikmed ja
+tüübid, mida need kasutavad:
+
+| Tüüp | `type` | Muud väljad |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: täpne tekst; `ignoreCase`: kas suur- ja väiketäht loeb |
+| `ClassExpectation` | `'class'` | `parts`: märgid `ClassParts`-ina; `inverted`: mis tahes märk peale nende; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Puuduvad: mis tahes märk |
+| `EndExpectation` | `'end'` | Puuduvad: sisendi lõpp |
+| `OtherExpectation` | `'other'` | `description`: grammatikareegli nimi |
+
+`ClassParts` on massiiv, mille üksused on üksikud märgid või `ClassRange`-id;
+`ClassRange` on paar: vahemiku esimene ja viimane märk.
 
 Iga visatud dot-engine'i viga laiendab abstraktset `DotEngineError`-it ja
 implementeerib `GvError`-i:
@@ -583,6 +814,27 @@ korral. Kutsuja eksimused viskavad standardse `TypeError`-i / `RangeError`-i /
 `GvError`-id. Kutsujad, kes soovivad struktureeritud vigu ilma `try`/`catch`-ita,
 peaksid kasutama selle asemel `tryRenderSvg`-i. Iga koodi kohta vt
 [Vead ja erandid](/et/guide/errors).
+
+`DotEngineErrorOptions` on nende `options`-ite tüüp, mida `DotEngineError`-i,
+`RenderError`-i ja `InternalError`-i konstruktorid võtavad: standardne `ErrorOptions`
+(`cause`) pluss `context`.
+
+## Tüüpide ühilduvus
+
+Pakett järgib semver-it ja need reeglid ütlevad, mis loetakse eksporditud tüübi
+ühildumatuks muudatuseks. Ühildumatu muudatus vajab uut põhiversiooni.
+
+- **Ekspordid.** Ekspordi eemaldamine või ümbernimetamine on ühildumatu.
+- **Väljad.** Eksporditud tüübi välja ümbernimetamine, kustutamine või tüübi muutmine on
+  ühildumatu. Välja lisamine mitte: uuel väljal on mõistlik vaikeväärtus, seega olemasolev
+  kood töötab edasi.
+- **Liidesed, mida te ise teostate** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Uus kohustuslik liige või muudetud parameeter on ühildumatu. Uued
+  liikmed on valikulised ja puudumise korral kehtib mõistlik vaikeväärtus.
+
+<!-- Code review: these rules do not say whether a change to which methods are
+called, or in what order, is breaking. Revisit if the maintainer rules on it
+(ADR-0007, amendment of 2026-12-24). -->
 
 ## Seosed
 
@@ -634,6 +886,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (pesastatud) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

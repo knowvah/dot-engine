@@ -510,8 +510,7 @@ type EngineName = BuiltinEngine | (string & {});
 ### `SvgParserLike`
 
 `renderSvgInto` 所使用的 `DOMParser` 部分：`parseFromString(source,
-'image/svg+xml')`，回傳一個 `Document`。當文件的視窗沒有 `DOMParser` 時
-（或者，對沒有視窗的文件，全域範圍也沒有時），請以
+'image/svg+xml')`，回傳一個 `Document`。當文件的視窗沒有 `DOMParser` 時（或者，對沒有視窗的文件，全域範圍也沒有時），請以
 `RenderSvgIntoOptions.domParser` 傳入一個。
 
 它必須像 `DOMParser` 一樣回報格式錯誤的標記（在結果中放入 `parsererror` 元素），或擲出例外；否則會插入不完整的文件。剖析時也必須不執行任何指令碼、不載入任何資源，因為內建的清理器是在剖析後的文件上運作。

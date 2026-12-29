@@ -6,15 +6,13 @@ sourceHash: 533b8800bd1266ce6cd58ffe7240fc5290c26f5144bf4288887704ae200ebd83
 
 # circo と twopi: 円
 
-circo は環を描きます。twopi は 1 つのノードを中心に描き、ほかのノードをその周りの
-円の上に描きます。
+circo は環を描きます。twopi は 1 つのノードを中心に描き、ほかのノードをその周りの円の上に描きます。
 
 ## circo {#circo}
 
 <KeywordFacts ids="engine:circo" />
 
-グラフのうち、ノードが 2 通り以上の道でつながっている部分は、それぞれ環になります。
-たとえば、コンピューターのネットワークに適しています。
+グラフのうち、ノードが 2 通り以上の道でつながっている部分は、それぞれ環になります。たとえば、コンピューターのネットワークに適しています。
 
 ```dot sample engine=circo
 graph {
@@ -28,8 +26,7 @@ graph {
 <KeywordFacts ids="attribute:mindist" />
 
 ノード間の最小距離で、単位はインチです。数値を小さくすると、環が小さくなります。
-0 未満にしないでください。その場合、dot-engine は `1` を、Graphviz は `0` を
-使います。
+0 未満にしないでください。その場合、dot-engine は `1` を、Graphviz は `0` を使います。
 
 ```dot sample engine=circo
 graph {
@@ -72,9 +69,7 @@ graph {
 
 <KeywordFacts ids="attribute:root" />
 
-twopi では中心のノード、circo では開始するノードです。指定しない場合、エンジンが
-適したノードを探します。グラフに指定するときはノードの名前を書き、ノードに
-指定するときは `root=true` と書きます。
+twopi では中心のノード、circo では開始するノードです。指定しない場合、エンジンが適したノードを探します。グラフに指定するときはノードの名前を書き、ノードに指定するときは `root=true` と書きます。
 
 ```dot sample engine=twopi
 graph {
@@ -85,8 +80,7 @@ graph {
 }
 ```
 
-そのようなノードがない場合、エンジンが自分で選びます。Graphviz では、twopi は
-警告も出力します。
+そのようなノードがない場合、エンジンが自分で選びます。Graphviz では、twopi は警告も出力します。
 
 ## 詳しくは
 

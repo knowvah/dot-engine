@@ -50,9 +50,7 @@ graph {
 
 <KeywordFacts ids="attribute:area" />
 
-一个节点与其他节点相比有多大。
-对于簇，其节点的面积相加；簇自身的 `area` 只在它为空时才计入。
-值为 `0` 或更小时，节点按 `1` 计。
+一个节点与其他节点相比有多大。对于簇，其节点的面积相加；簇自身的 `area` 只在它为空时才计入。值为 `0` 或更小时，节点按 `1` 计。
 
 ```dot sample engine=patchwork
 graph {

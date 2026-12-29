@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -159,6 +159,7 @@ dot-engine выбрасывает ошибки двух видов. То, как
 | `renderWithContext(ctx, g, format, inlineImages?)` | Использование (`ctx` не `GvcContext`, `g` не объект, `format` не строка); `TypeError` `ERR_INVALID_ARG_VALUE` (нет рендерера для `format`). Сбои рендеринга пробрасываются без обёртки |
 | `setImageSizer(sizer)` | Использование (не функция и не `null`) |
 | `setImageResolver(fn)` | Использование (не функция и не `null`) |
+| `setMathRenderer(renderer)` | Использование (нет функции `render` и не `null`) |
 | `setTextMeasurer(measurer)` | Использование (не `TextMeasurer` и не `undefined`) |
 
 ### Какие функции оборачивают чужие исключения

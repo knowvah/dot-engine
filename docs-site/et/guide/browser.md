@@ -1,5 +1,5 @@
 ---
-sourceHash: 895435e377f7ee4c116dd8a9140e0f632f2e8f58daf584d8860773325108ca3b
+sourceHash: f36e60a808ca0d3a064c369b1b8d9ba39ab1b74e86fdf071af2a3fbea1d00864
 ---
 # Kasutamine brauseris
 
@@ -79,6 +79,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## Lehele renderdamine: `renderSvgInto`
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -126,6 +127,7 @@ asünkroonne API laadib fonte Workeri enda fondikomplekti (`self.fonts`) kaudu.
 Workeri fondid on lehe omadest eraldi: registreerige need Workeris
 `FontFace` API-ga (CSS-i `@font-face` reeglid Workeriteni ei jõua).
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';

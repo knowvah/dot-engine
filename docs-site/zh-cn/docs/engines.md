@@ -6,8 +6,7 @@ sourceHash: 7a6a3f48ebc1ae40a5417dff28f36d2daa0540dfa06837f7f25c442a6a9d5847
 
 # 选择布局引擎
 
-布局引擎决定一切元素放在哪里。
-同一个图换一个引擎，看起来会大不相同。
+布局引擎决定一切元素放在哪里。同一个图换一个引擎，看起来会大不相同。
 
 | 您的图 | 引擎 |
 |---|---|
@@ -21,15 +20,13 @@ sourceHash: 7a6a3f48ebc1ae40a5417dff28f36d2daa0540dfa06837f7f25c442a6a9d5847
 | 用面积表示大小 | [`patchwork`](./osage-patchwork#patchwork) |
 | 已经有了位置 | [`nop`](./positions#nop) |
 
-如果您不确定，请从 `dot` 开始。各引擎与 Graphviz 的一致程度，
-见[布局引擎](/zh-cn/guide/engines)页面。
+如果您不确定，请从 `dot` 开始。各引擎与 Graphviz 的一致程度，见[布局引擎](/zh-cn/guide/engines)页面。
 
 ## layout {#layout}
 
 <KeywordFacts ids="attribute:layout" />
 
-在图本身中选择引擎。它优先于程序所要求的引擎。
-未知的名称是错误。
+在图本身中选择引擎。它优先于程序所要求的引擎。未知的名称是错误。
 
 ```dot sample
 graph {

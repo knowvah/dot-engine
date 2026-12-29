@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Ülevaade
 
@@ -8,7 +8,7 @@ sisse läheb DOT-lähtekood (või koodis koostatud graaf), välja tuleb SVG — 
 või pildikaart — arvutatuna täielikult TypeScriptis, ilma natiivse
 Graphvizi binaari ja ilma WASM-ita. Kui te pole veel midagi renderdanud, alustage
 lehelt [Alustamine](/et/guide/getting-started); see leht on kaart, mis asub selle kohal — mida
-teek teeb ja milline selle kolmest sisenemispunktist tasub valida.
+teek teeb ja milline selle sisenemispunktidest tasub valida.
 
 ## Mis on DOT? Mis on Graphviz?
 
@@ -101,17 +101,21 @@ kitsamat impordipinda.
 | Parsida DOT-i seda renderdamata                         | `@knowvah/dot-engine` — `parse(dot)`             |
 | Seadistada teksti mõõtmist või piltide lahendamist globaalselt | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Koostada graaf koodis ilma DOT-tekstita                 | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Lugeda DOT-faili sõlmi, servi, alamgraafe ja atribuute ilma paigutuseta | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Lugeda arvutatud sõlmede/servade/klastrite asukohti     | `@knowvah/dot-engine/api` — `getLayout`          |
 | Renderdada muusse vormingusse kui SVG (JSON, xdot, DOT, pildikaart) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Juhtida oma canvas-/WebGL-/PDF-taustaprogrammi          | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Näidata väga suurt graafi üksikasjalikult ühe sõlme ümber | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` on *koostamise ja uurimise* uks: koostage graaf
-programmipäraselt ja lugege sellest geomeetria. `@knowvah/dot-engine/render` on
-*väljundi* uks: muutke graaf (kas `parse()`-ist või koostajast) serialiseeritud
-vorminguks või struktureeritud joonistusoperatsioonide vooks. Juurpakett
-`@knowvah/dot-engine` ekspordib mõlemad uuesti, lisaks ühekordse mugavusfunktsiooni `renderSvg`
-ja globaalsed seadistuskonksud — enamik projekte impordib ainult
-juurpaketist.
+programmipäraselt, lugege `readGraph`-iga, mida parsitud või koostatud graaf sisaldab
+(ilma paigutuseta), ja lugege sellest pärast paigutust `getLayout`-iga arvutatud geomeetria.
+`@knowvah/dot-engine/render` on *väljundi* uks: muutke graaf (kas `parse()`-ist või
+koostajast) serialiseeritud vorminguks või struktureeritud joonistusoperatsioonide vooks.
+Juurpakett `@knowvah/dot-engine` ekspordib mõlemad uuesti, lisaks ühekordse
+mugavusfunktsiooni `renderSvg` ja globaalsed seadistuskonksud — enamik projekte impordib
+ainult juurpaketist. `@knowvah/dot-engine/topfish` seisab eraldi: see võtab asukohad
+arvudena ja juurpakett seda uuesti ei ekspordi.
 
 ## Koordinaatsüsteemid lühidalt
 

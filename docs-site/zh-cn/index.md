@@ -48,5 +48,4 @@ features:
 或[从 JS Graphviz 库迁移](/zh-cn/guide/migrate-from-js-libs)。
 
 如需完整的、自动生成的签名，请参阅
-[生成的 API 参考](/reference/)。想在页面中嵌入渲染后的图？
-请阅读[使用图像](/zh-cn/guide/images)，了解图像内联与 CSP 指南。
+[生成的 API 参考](/reference/)。想在页面中嵌入渲染后的图？请阅读[使用图像](/zh-cn/guide/images)，了解图像内联与 CSP 指南。

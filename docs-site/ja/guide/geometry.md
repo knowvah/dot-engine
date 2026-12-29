@@ -3,8 +3,7 @@ sourceHash: 99b4b2dbb78519ce217fac77bfc9de7ee4acf66c29bd6275126747107b60968f
 ---
 # 計算済みジオメトリを読む
 
-`getLayout` は、レイアウトの実行後に、グラフの計算済みのノード位置、エッジのスプラインの点、
-バウンディングボックスを、JSON にシリアライズ可能なプレーンなスナップショットとして返します。
+`getLayout` は、レイアウトの実行後に、グラフの計算済みのノード位置、エッジのスプラインの点、バウンディングボックスを、JSON にシリアライズ可能なプレーンなスナップショットとして返します。
 
 ## 基本的な使い方 {#basic-usage}
 
@@ -26,9 +25,7 @@ const layout = getLayout(b.graph);
 // layout.edges   → [{ tail: 'a', head: 'b', points: [{x,y}, ...] }]
 ```
 
-`render` はレンダリングの前にグラフをレイアウトします。計算されたジオメトリ
-（各ノードの `coord`、`width`、`height`、各エッジのスプラインの `points`）は、`render` が返った後も
-グラフオブジェクトに保持され、`getLayout` で読み取れます。
+`render` はレンダリングの前にグラフをレイアウトします。計算されたジオメトリ（各ノードの `coord`、`width`、`height`、各エッジのスプラインの `points`）は、`render` が返った後もグラフオブジェクトに保持され、`getLayout` で読み取れます。
 
 ## スナップショットの形 {#snapshot-shape}
 
@@ -80,16 +77,14 @@ interface ClusterGeometry {
 
 ## 単位 {#units}
 
-すべての座標と寸法は、Graphviz ネイティブの単位に合わせた**ポイント**
-（1 インチ = 72 ポイント）です。
+すべての座標と寸法は、Graphviz ネイティブの単位に合わせた**ポイント**（1 インチ = 72 ポイント）です。
 
 ノードの `width` と `height` は、モデル内部ではインチで保持されています。
 `getLayout` は、返す前にそれらをポイントに変換します。
 
 ## 座標系（`yAxis`） {#coordinate-system-yaxis}
 
-Graphviz ネイティブの座標系は y 軸が上向きです（原点は左下隅）。
-画面やブラウザーでは y 軸が下向きです（原点は左上隅）。
+Graphviz ネイティブの座標系は y 軸が上向きです（原点は左下隅）。画面やブラウザーでは y 軸が下向きです（原点は左上隅）。
 
 ```ts
 // Default: y-down — origin top-left, y increases downward (screen convention)

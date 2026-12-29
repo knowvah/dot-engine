@@ -3,15 +3,11 @@ sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
 ---
 # 快速入門
 
-@knowvah/dot-engine 是 [Graphviz](https://graphviz.org/) 的忠實 TypeScript 移植版。
-它會解析 DOT 語言、執行 Graphviz 的版面配置引擎，並輸出 SVG——
+@knowvah/dot-engine 是 [Graphviz](https://graphviz.org/) 的忠實 TypeScript 移植版。它會解析 DOT 語言、執行 Graphviz 的版面配置引擎，並輸出 SVG——
 全程使用純 TypeScript——不用 C：沒有原生 Graphviz 二進位檔，也沒有 WASM 移植版。
 
 ::: tip 初次接觸這個函式庫？
-請先閱讀[概覽](/zh-tw/guide/overview)——它說明了處理管線
-（解析／建構 → 版面配置 → 轉譯／讀取幾何資訊）以及三個進入點
-（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），
-讓您在安裝之前就知道該走哪一個入口。
+請先閱讀[概覽](/zh-tw/guide/overview)——它說明了處理管線（解析／建構 → 版面配置 → 轉譯／讀取幾何資訊）以及三個進入點（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），讓您在安裝之前就知道該走哪一個入口。
 :::
 
 ## 安裝 {#install}
@@ -22,11 +18,8 @@ sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
 npm i @knowvah/dot-engine
 ```
 
-執行期零相依。`canvas` 套件是選用的對等相依套件，
-僅在 Node 中需要貼近主機的文字量測時才用到——請參閱
-[文字量測](/zh-tw/guide/text-measurement)。此套件提供三個進入點
-（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），每個都附有
-各自的 `.d.ts` 型別宣告、宣告對應檔與原始碼對應檔——「跳至定義」會直接跳進真正的
+執行期零相依。`canvas` 套件是選用的對等相依套件，僅在 Node 中需要貼近主機的文字量測時才用到——請參閱
+[文字量測](/zh-tw/guide/text-measurement)。此套件提供三個進入點（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），每個都附有各自的 `.d.ts` 型別宣告、宣告對應檔與原始碼對應檔——「跳至定義」會直接跳進真正的
 TypeScript 原始碼，原始碼與建置結果一併發佈。
 
 若要改為從原始碼建置：

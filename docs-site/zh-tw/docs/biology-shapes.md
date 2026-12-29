@@ -6,8 +6,7 @@ sourceHash: b704443f6223f74f56e8793df224a7b428567cfb8a82a9a7e36d787b260cf519
 
 # 合成生物學形狀
 
-這二十種形狀遵循 SBOL Visual，一種繪製基因設計圖的標準。
-其中大多數位於一條代表 DNA 的線上。
+這二十種形狀遵循 SBOL Visual，一種繪製基因設計圖的標準。其中大多數位於一條代表 DNA 的線上。
 
 ```dot sample
 digraph {
@@ -22,15 +21,13 @@ digraph {
 
 文字繪製在節點中央，蓋在符號上面。有兩項設定可以避免這種情況：
 `labelloc=b` 把文字放在底部，而大約 `0.9` 的 `height`
-為它留出空間。下面的範例都使用這兩項設定。`cds` 有外框，
-所以它的文字可以留在中央。
+為它留出空間。下面的範例都使用這兩項設定。`cds` 有外框，所以它的文字可以留在中央。
 
 ## 基因 {#promoter}
 
 <KeywordFacts ids="shape:promoter shape:cds shape:terminator shape:utr" />
 
-開始讀取的位置、編碼蛋白質的部分 (`cds`)、停止讀取的位置，
-以及會被讀取但不會被轉譯的部分 (`utr`)。
+開始讀取的位置、編碼蛋白質的部分 (`cds`)、停止讀取的位置，以及會被讀取但不會被轉譯的部分 (`utr`)。
 
 ```dot sample
 graph {
@@ -46,8 +43,7 @@ graph {
 
 <KeywordFacts ids="shape:ribosite shape:proteasesite shape:rnastab shape:proteinstab" />
 
-叉號標示 RNA 或蛋白質被切割的位置。圓圈標示使它保持穩定的部分。
-兩者用桿子區分：代表 RNA 的桿子是點線。
+叉號標示 RNA 或蛋白質被切割的位置。圓圈標示使它保持穩定的部分。兩者用桿子區分：代表 RNA 的桿子是點線。
 
 ```dot sample
 graph {
@@ -63,8 +59,7 @@ graph {
 
 <KeywordFacts ids="shape:primersite shape:restrictionsite shape:insulator" />
 
-引子結合的位置、酵素切割的位置，以及讓兩側鄰居彼此隔開、
-互不影響的部分。
+引子結合的位置、酵素切割的位置，以及讓兩側鄰居彼此隔開、互不影響的部分。
 
 ```dot sample
 graph {
@@ -79,8 +74,7 @@ graph {
 
 <KeywordFacts ids="shape:fivepoverhang shape:threepoverhang shape:noverhang" />
 
-其中一股比另一股長，位於 5′ 端或 3′ 端，
-或兩股都不比較長。
+其中一股比另一股長，位於 5′ 端或 3′ 端，或兩股都不比較長。
 
 ```dot sample
 graph {

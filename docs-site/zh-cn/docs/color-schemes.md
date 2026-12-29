@@ -6,8 +6,7 @@ sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
 
 # 配色方案
 
-配色方案是一组经过挑选、彼此协调的颜色。
-您选定一个方案，然后用数字代替名称。
+配色方案是一组经过挑选、彼此协调的颜色。您选定一个方案，然后用数字代替名称。
 
 ```dot sample
 digraph {
@@ -19,18 +18,13 @@ digraph {
 }
 ```
 
-这些是 ColorBrewer 的方案，原本为地图制作。
-名称由两部分组成：色系名称，以及您需要的颜色数量，
-从 3 起，最多到 8、9、11 或 12。
-因此 `blues3` 有三种蓝色，`blues9` 有九种。
-请选用数量够用的最小方案：它的颜色最容易区分。
+这些是 ColorBrewer 的方案，原本为地图制作。名称由两部分组成：色系名称，以及您需要的颜色数量，从 3 起，最多到 8、9、11 或 12。因此 `blues3` 有三种蓝色，`blues9` 有九种。请选用数量够用的最小方案：它的颜色最容易区分。
 
 ## colorscheme {#colorscheme}
 
 <KeywordFacts ids="attribute:colorscheme" />
 
-用于节点、边、簇或图的所有颜色的方案。
-请在您使用数字的地方设置它：设在图上时，对节点和边不生效。
+用于节点、边、簇或图的所有颜色的方案。请在您使用数字的地方设置它：设在图上时，对节点和边不生效。
 
 ```dot sample
 digraph {
@@ -41,8 +35,7 @@ digraph {
 ```
 
 `/reds5/2` 从另一个方案中取一种颜色。
-`red` 之类的名称仍可与数字并用。
-方案中没有的数字会得到黑色和一条警告。
+`red` 之类的名称仍可与数字并用。方案中没有的数字会得到黑色和一条警告。
 
 ## 单一颜色，由浅到深 {#blues}
 
@@ -107,8 +100,7 @@ graph {
 
 <KeywordFacts ids="color:brbg color:piyg color:prgn color:puor color:rdbu" />
 
-用于有中间值的数据，例如比通常“少”和“多”：
-中间浅，两端深。
+用于有中间值的数据，例如比通常“少”和“多”：中间浅，两端深。
 
 ```dot sample
 graph {
@@ -173,6 +165,5 @@ graph {
 }
 ```
 
-本产品包含由 Cynthia Brewer 开发的配色规格与设计
-（<http://colorbrewer.org/>）。Copyright © 2002 Cynthia Brewer, Mark Harrower, and The
+本产品包含由 Cynthia Brewer 开发的配色规格与设计（<http://colorbrewer.org/>）。Copyright © 2002 Cynthia Brewer, Mark Harrower, and The
 Pennsylvania State University.

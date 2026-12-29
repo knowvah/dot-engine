@@ -36,9 +36,7 @@ digraph {
 
 <KeywordFacts ids="attribute:fontname" />
 
-フォントの名前です。フォントは図に含まれません。図を見る人がそのフォントを
-持っていないと、別のフォントで表示されます。候補を並べるには、CSS のように
-名前をコンマで区切ります。最初に見つかったものが使われます。
+フォントの名前です。フォントは図に含まれません。図を見る人がそのフォントを持っていないと、別のフォントで表示されます。候補を並べるには、CSS のように名前をコンマで区切ります。最初に見つかったものが使われます。
 
 ```dot sample
 digraph {
@@ -48,21 +46,17 @@ digraph {
 }
 ```
 
-ハイフンの後の `Bold`、`Italic`、`Oblique` は、どの PostScript プリンターも
-持つフォントで使えます。Times、Helvetica、Courier などです。そのほかの
-フォントでは、`<B>` や `<I>` を使った
+ハイフンの後の `Bold`、`Italic`、`Oblique` は、どの PostScript プリンターも持つフォントで使えます。Times、Helvetica、Courier などです。そのほかのフォントでは、`<B>` や `<I>` を使った
 [HTML ライクなラベル](./html-text) を使ってください。
 
 ノードの大きさは、そのフォントでのテキストの幅に合わせて決まります。
-dot-engine の計測方法は [テキスト計測](/ja/guide/text-measurement) で説明
-しています。
+dot-engine の計測方法は [テキスト計測](/ja/guide/text-measurement) で説明しています。
 
 ## fontsize {#fontsize}
 
 <KeywordFacts ids="attribute:fontsize" />
 
-ポイント単位の大きさです。ノードはこれに合わせて大きくなります。1 以上を
-指定してください。Graphviz はこれより小さい数を 1 とみなしますが、
+ポイント単位の大きさです。ノードはこれに合わせて大きくなります。1 以上を指定してください。Graphviz はこれより小さい数を 1 とみなしますが、
 dot-engine はまだそうしません。
 
 ```dot sample
@@ -77,8 +71,7 @@ digraph {
 
 <KeywordFacts ids="attribute:fontcolor" />
 
-テキストだけの色です。`blue` のような名前か、`#3366cc` のようなコードを
-使います。
+テキストだけの色です。`blue` のような名前か、`#3366cc` のようなコードを使います。
 
 ```dot sample
 digraph {
@@ -88,18 +81,14 @@ digraph {
 ```
 
 ここでは動作が異なる値が 2 つあります。`none` は黒いテキストになりますが、
-Graphviz はテキストをまったく描きません。色のリストも黒いテキストになり、
-警告が出ます。
+Graphviz はテキストをまったく描きません。色のリストも黒いテキストになり、警告が出ます。
 
 ## fontnames {#fontnames}
 
 <KeywordFacts ids="attribute:fontnames" />
 
-3 つの古いフォント Times、Helvetica、Courier の名前を、SVG にどう書くかを
-指定します。`svg` では、Helvetica は `sans-Serif` に、Courier は
-`monospace` になります。指定しない場合や `ps`、`gd` の場合は、名前を
-保ったまま、総称の名前が追加されます。`Helvetica,sans-Serif` のように
-なります。ほかのフォントは変わりません。
+3 つの古いフォント Times、Helvetica、Courier の名前を、SVG にどう書くかを指定します。`svg` では、Helvetica は `sans-Serif` に、Courier は
+`monospace` になります。指定しない場合や `ps`、`gd` の場合は、名前を保ったまま、総称の名前が追加されます。`Helvetica,sans-Serif` のようになります。ほかのフォントは変わりません。
 
 ```dot sample
 digraph {

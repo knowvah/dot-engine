@@ -22,18 +22,15 @@ digraph {
 ```
 
 自分のページでは、パッケージ `@knowvah/dot-engine-mathjax` も必要です。
-[追加する方法](/ja/guide/api#setmathrenderer) はガイドで説明しています。
-これがないと、ラベルは "Install a math renderer" になります。
+[追加する方法](/ja/guide/api#setmathrenderer) はガイドで説明しています。これがないと、ラベルは "Install a math renderer" になります。
 
-間違いのある数式は "Invalid LaTeX" と表示されます。エラーには何が誤って
-いるかが示されます。
+間違いのある数式は "Invalid LaTeX" と表示されます。エラーには何が誤っているかが示されます。
 
 ## labelformat {#labelformat}
 
 <KeywordFacts ids="attribute:labelformat" />
 
-`latex` では、ラベル全体が 1 つの数式になります。ノード、エッジ、
-クラスター、グラフのラベルと、エッジの両端のラベルで使えます。
+`latex` では、ラベル全体が 1 つの数式になります。ノード、エッジ、クラスター、グラフのラベルと、エッジの両端のラベルで使えます。
 
 ```dot sample
 digraph {
@@ -46,18 +43,15 @@ digraph {
 
 - 単語は変数として描かれます。テキストは `\text{…}` に入れてください。
 - 大きさと色は [`fontsize`](./fonts#fontsize) と
-  [`fontcolor`](./fonts#fontcolor) で決まります。フォントは常に数式の
-  ものです。
-- `\N` はここでも [ノードの名前](./labels#syntax-escape-n) で、`\n` は
-  改行ですが、後に文字が続かない場合だけです。`\nu` はギリシャ文字です。
+  [`fontcolor`](./fonts#fontcolor) で決まります。フォントは常に数式のものです。
+- `\N` はここでも [ノードの名前](./labels#syntax-escape-n) で、`\n` は改行ですが、後に文字が続かない場合だけです。`\nu` はギリシャ文字です。
 - レコードと HTML ライクなラベルでは何もせず、警告が出ます。
 
 ## MATH {#math}
 
 <KeywordFacts ids="html:MATH" />
 
-[HTML ライクなラベル](./html-text) の中の数式で、テキストの横や表のセルに
-置けます。
+[HTML ライクなラベル](./html-text) の中の数式で、テキストの横や表のセルに置けます。
 
 ```dot sample
 digraph {
@@ -69,5 +63,4 @@ digraph {
 ```
 
 大きさと色は、周りの [`FONT`](./html-text#font) で決まります。`<` は
-`&lt;`、`&` は `&amp;` と書いてください。`\sum` のような大きな記号は、
-テキストの行に収まるように、ここでは小さくなります。
+`&lt;`、`&` は `&amp;` と書いてください。`\sum` のような大きな記号は、テキストの行に収まるように、ここでは小さくなります。

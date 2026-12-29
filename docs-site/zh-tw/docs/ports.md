@@ -6,8 +6,7 @@ sourceHash: fb0639b8e0d01d3d0a0931e07b363538283ff5d666d03faee7c0275787c0270c
 
 # 邊與節點相接的位置
 
-邊指向節點的中心，並停在它的框線上。
-您也可以把它引到某一側，或引到[記錄](./records)的欄位、
+邊指向節點的中心，並停在它的框線上。您也可以把它引到某一側，或引到[記錄](./records)的欄位、
 [表格](./html-table-looks#table-port)的儲存格。
 
 ```dot sample
@@ -39,23 +38,19 @@ digraph {
 ```
 
 另外有兩個符號可以取代側邊。`c` 是中心。
-`_` 是預設值，使用它時，邊會走到欄位最近的空閒側邊，
-或節點的中心。
+`_` 是預設值，使用它時，邊會走到欄位最近的空閒側邊，或節點的中心。
 
 用 [`rankdir`](./direction) 旋轉圖形時，側邊位置不變：
-`n` 一律是上方。如果沒有這個連接埠，會發出警告，
-邊則連到節點。
+`n` 一律是上方。如果沒有這個連接埠，會發出警告，邊則連到節點。
 
-使用 [`splines=ortho`](./routing#splines) 時，
-邊不會連到連接埠和側邊。
+使用 [`splines=ortho`](./routing#splines) 時，邊不會連到連接埠和側邊。
 
 ## headport 和 tailport {#headport}
 
 <KeywordFacts ids="attribute:headport attribute:tailport type:portPos" />
 
 同樣的功能，但寫成屬性：`headport` 是邊結束的位置，
-`tailport` 是邊開始的位置。
-可以用它們一次設定許多邊的側邊。
+`tailport` 是邊開始的位置。可以用它們一次設定許多邊的側邊。
 
 ```dot sample
 digraph {
@@ -65,15 +60,13 @@ digraph {
 }
 ```
 
-不含節點時，欄位加側邊寫成 `headport="x:e"`。
-如果一條邊兩者都有，`headport` 優先於名稱後面的側邊。
+不含節點時，欄位加側邊寫成 `headport="x:e"`。如果一條邊兩者都有，`headport` 優先於名稱後面的側邊。
 
 ## headclip 和 tailclip {#headclip}
 
 <KeywordFacts ids="attribute:headclip attribute:tailclip" />
 
-設為 `false` 時，邊不會在框線處截斷，
-而是一直延伸到節點的中心。
+設為 `false` 時，邊不會在框線處截斷，而是一直延伸到節點的中心。
 
 ```dot sample
 digraph {

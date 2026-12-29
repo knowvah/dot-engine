@@ -6,15 +6,13 @@ sourceHash: fb6c5fc868f3fa63272540034c4089391e4cbb22c5c8943e4404176511ff488c
 
 # SVG、CSS 與 ID
 
-SVG 和網頁一樣由元素組成。如果把它放進您的頁面，
-就可以用 CSS 設定樣式，並從指令稿存取每個節點。
+SVG 和網頁一樣由元素組成。如果把它放進您的頁面，就可以用 CSS 設定樣式，並從指令稿存取每個節點。
 
 ## svg {#svg}
 
 <KeywordFacts ids="format:svg" />
 
-常用的輸出格式。每個節點、邊和叢集都是一個群組，
-帶有 `id`、`class` 和 `<title>`：
+常用的輸出格式。每個節點、邊和叢集都是一個群組，帶有 `id`、`class` 和 `<title>`：
 
 ```dot sample
 digraph {
@@ -30,17 +28,14 @@ digraph {
 </g>
 ```
 
-標題是節點的名稱。邊的標題是 `a->b`。瀏覽器把它顯示為工具提示。
-如何取得 SVG，請見
+標題是節點的名稱。邊的標題是 `a->b`。瀏覽器把它顯示為工具提示。如何取得 SVG，請見
 [轉譯為其他格式](/zh-tw/guide/render-formats)頁面。
 
 ## id {#id}
 
 <KeywordFacts ids="attribute:id" />
 
-使用您自己的 `id` 來取代 `node1`。每個 id 在一個頁面上只能使用一次。
-圖上的 `id` 還會加在所有您未設定的 id 前面，
-使同一頁面上的兩張圖形不會混在一起。
+使用您自己的 `id` 來取代 `node1`。每個 id 在一個頁面上只能使用一次。圖上的 `id` 還會加在所有您未設定的 id 前面，使同一頁面上的兩張圖形不會混在一起。
 
 ```dot sample
 digraph {
@@ -76,8 +71,7 @@ digraph {
 
 <KeywordFacts ids="attribute:stylesheet" />
 
-CSS 檔案的位址，供單獨開啟的 SVG 檔案使用。在頁面中，
-請使用頁面的 CSS。
+CSS 檔案的位址，供單獨開啟的 SVG 檔案使用。在頁面中，請使用頁面的 CSS。
 
 ```dot sample
 digraph {

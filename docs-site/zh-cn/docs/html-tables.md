@@ -7,8 +7,7 @@ sourceHash: c7c238c700bf88b7c8d78aaa0ecc33accdd59de9344dad62f95d5d3fe24bce2e
 
 # 类 HTML 标签：表格
 
-用 `<` 和 `>` 代替引号括起的标签，按一种类似 HTML 的小型语言读取。
-在其中使用表格，节点就可以拥有行、列和不同大小的单元格。
+用 `<` 和 `>` 代替引号括起的标签，按一种类似 HTML 的小型语言读取。在其中使用表格，节点就可以拥有行、列和不同大小的单元格。
 
 ```dot sample
 digraph {
@@ -23,10 +22,8 @@ digraph {
 
 开始之前需要知道三点：
 
-- 设置 `shape=plain`。这样表格就是整个节点。
-  使用其他形状时，表格位于形状内部。
-- 它不是 HTML。只有这些页面上列出的元素和属性存在，
-  并且每个元素都必须闭合：写 `<HR/>`，不能写 `<HR>`。
+- 设置 `shape=plain`。这样表格就是整个节点。使用其他形状时，表格位于形状内部。
+- 它不是 HTML。只有这些页面上列出的元素和属性存在，并且每个元素都必须闭合：写 `<HR/>`，不能写 `<HR>`。
 - 名称写成大写或小写都可以。这些页面使用大写。
 
 所有尺寸都以磅为单位：72 磅为 1 英寸。
@@ -35,8 +32,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE html:TR html:TD" />
 
-`TABLE` 包含行，`TR` 包含单元格，`TD` 包含文字、图片或另一个表格。
-一个单元格只能包含其中一种，不能混合。
+`TABLE` 包含行，`TR` 包含单元格，`TD` 包含文字、图片或另一个表格。一个单元格只能包含其中一种，不能混合。
 
 ```dot sample
 digraph {
@@ -54,8 +50,7 @@ digraph {
 
 <KeywordFacts ids="html:TH" />
 
-`TR` 的另一个名称。它**不是** HTML 中那样的表头单元格。
-要做表头，请使用文字加粗的 `TD`。
+`TR` 的另一个名称。它**不是** HTML 中那样的表头单元格。要做表头，请使用文字加粗的 `TD`。
 
 ```dot sample
 digraph {
@@ -72,8 +67,7 @@ digraph {
 
 <KeywordFacts ids="html:TD.COLSPAN html:TD.ROWSPAN" />
 
-单元格覆盖的列数或行数。一行只列出从该行开始的单元格，
-因此这里的第二行有两个单元格，而不是三个。
+单元格覆盖的列数或行数。一行只列出从该行开始的单元格，因此这里的第二行有两个单元格，而不是三个。
 
 ```dot sample
 digraph {
@@ -92,8 +86,7 @@ digraph {
 
 <KeywordFacts ids="html:HR html:VR" />
 
-在两行之间，或一行中的两个单元格之间画一条线。
-在单元格没有边框时效果最明显。
+在两行之间，或一行中的两个单元格之间画一条线。在单元格没有边框时效果最明显。
 
 ```dot sample
 digraph {
@@ -131,9 +124,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.WIDTH html:TABLE.HEIGHT html:TABLE.FIXEDSIZE" />
 
-`WIDTH` 和 `HEIGHT` 是表格至少占用的大小。当内容需要更多时，
-它仍会变大。当内容需要的更少时，单元格保持原大小，停在左上方。
-要让单元格变大，请在单元格上设置大小。
+`WIDTH` 和 `HEIGHT` 是表格至少占用的大小。当内容需要更多时，它仍会变大。当内容需要的更少时，单元格保持原大小，停在左上方。要让单元格变大，请在单元格上设置大小。
 
 设置 `FIXEDSIZE="TRUE"` 后表格不再变大。这需要同时给出 `WIDTH`
 和 `HEIGHT`。放不下的内容会超出表格，并产生警告。
@@ -157,8 +148,7 @@ digraph {
 
 <KeywordFacts ids="html:TD.WIDTH html:TD.HEIGHT html:TD.FIXEDSIZE" />
 
-对单个单元格的同类设置。它所在列的其余部分变得同样宽，
-所在行的其余部分变得同样高。带 `FIXEDSIZE="TRUE"`
+对单个单元格的同类设置。它所在列的其余部分变得同样宽，所在行的其余部分变得同样高。带 `FIXEDSIZE="TRUE"`
 的单元格不考虑内容有多大，但仍会填满它所在的列和行。
 
 ```dot sample
@@ -193,15 +183,13 @@ digraph {
 }
 ```
 
-文字的各行作为一个整块一起移动。使用 `ALIGN="TEXT"` 时，
-每一行按其 `BR` 的指定，在单元格的整个宽度内单独定位。
+文字的各行作为一个整块一起移动。使用 `ALIGN="TEXT"` 时，每一行按其 `BR` 的指定，在单元格的整个宽度内单独定位。
 
 ### 文字行 {#td-balign}
 
 <KeywordFacts ids="html:TD.BALIGN" />
 
-决定各行在文字块内放在哪里。它适用于单元格中的每一行，
-但以带自身 `ALIGN` 的 `BR` 结束的行除外。
+决定各行在文字块内放在哪里。它适用于单元格中的每一行，但以带自身 `ALIGN` 的 `BR` 结束的行除外。
 
 ```dot sample
 digraph {
@@ -218,12 +206,9 @@ digraph {
 <KeywordFacts ids="html:TABLE.ALIGN html:TABLE.VALIGN" />
 
 决定表格在包围它的单元格中放在哪里。这只对带 `FIXEDSIZE="TRUE"`
-的表格有效；其他表格都会变大以填满单元格。
-对于不在单元格中的表格，两者都不起作用。
+的表格有效；其他表格都会变大以填满单元格。对于不在单元格中的表格，两者都不起作用。
 
-`ALIGN` 有两个值比较奇怪。取 `RIGHT` 时表格画得过宽，
-超出单元格的边缘，Graphviz 也是如此。取 `LEFT` 时，
-表格在这里保持自己的宽度，而 Graphviz 把它画成宽度等于高度。
+`ALIGN` 有两个值比较奇怪。取 `RIGHT` 时表格画得过宽，超出单元格的边缘，Graphviz 也是如此。取 `LEFT` 时，表格在这里保持自己的宽度，而 Graphviz 把它画成宽度等于高度。
 
 ```dot sample
 digraph {
@@ -244,8 +229,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.CELLPADDING html:TD.CELLPADDING" />
 
-单元格边框与其内容之间的空间。在表格上设置则作用于所有单元格，
-也可以在单个单元格上设置。
+单元格边框与其内容之间的空间。在表格上设置则作用于所有单元格，也可以在单个单元格上设置。
 
 ```dot sample
 digraph {
@@ -261,8 +245,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.CELLSPACING" />
 
-两个单元格之间，以及单元格与表格边框之间的空间。
-设置 `CELLSPACING="0"` 时，单元格的边框互相贴合。
+两个单元格之间，以及单元格与表格边框之间的空间。设置 `CELLSPACING="0"` 时，单元格的边框互相贴合。
 
 ```dot sample
 digraph {

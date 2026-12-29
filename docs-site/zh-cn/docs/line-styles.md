@@ -67,8 +67,7 @@ digraph {
 
 <KeywordFacts ids="attribute:penwidth" />
 
-线条的粗细，以磅为单位。设为 `0` 时，浏览器不画线。
-它优先于 `bold` 和 `setlinewidth`。
+线条的粗细，以磅为单位。设为 `0` 时，浏览器不画线。它优先于 `bold` 和 `setlinewidth`。
 
 ```dot sample
 digraph {
@@ -82,8 +81,7 @@ digraph {
 
 <KeywordFacts ids="style:invis style:invisible" />
 
-不绘制，但它的位置仍然空着。不可见的边仍然参与决定[层级](./ranks)，
-因此可以用它把一个节点放在另一个节点下方。
+不绘制，但它的位置仍然空着。不可见的边仍然参与决定[层级](./ranks)，因此可以用它把一个节点放在另一个节点下方。
 
 ```dot sample
 digraph {
@@ -140,8 +138,7 @@ digraph {
 }
 ```
 
-使用 `dir=back` 时，粗的一端在头部。
-使用 `dir=both` 或 `none` 时，中间最粗。
+使用 `dir=back` 时，粗的一端在头部。使用 `dir=both` 或 `none` 时，中间最粗。
 
 ## setlinewidth {#setlinewidth}
 

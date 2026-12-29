@@ -6,8 +6,7 @@ sourceHash: 9c653332a94ce7180323ec7cd584987db329e4217af01dd06692e410c0c22a8c
 
 # 一致性：“匹配”的含义 {#conformance-what-match-means}
 
-@knowvah/dot-engine 以权威的 C 版 Graphviz 二进制程序作为参照程序（oracle）进行验证。
-当本项目说某个图与 C 版**匹配**——即名为 `conformant` 的对齐度判定——时，它指的是一项经过机械化检查的具体属性，**而不是**SVG 文本逐字节完全相同。
+@knowvah/dot-engine 以权威的 C 版 Graphviz 二进制程序作为参照程序（oracle）进行验证。当本项目说某个图与 C 版**匹配**——即名为 `conformant` 的对齐度判定——时，它指的是一项经过机械化检查的具体属性，**而不是**SVG 文本逐字节完全相同。
 
 > **定义。** 将两份 SVG 解析为规范化的元素树后，如果满足以下两点，则称移植版的渲染结果与参照程序的渲染结果**一致**（conformant）：
 >
@@ -49,9 +48,7 @@ SVG 把浮点坐标序列化为十进制文本。两份在数学上等价的渲�
 - [`test/corpus/survey.ts`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/survey.ts)
   — `diffVerdict`，它会给出下文的某一种判定。`survey.ts` 只覆盖 `dot` 的 SVG 轨道。
 - [`test/corpus/engine-walk.ts`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/engine-walk.ts)
-  — 按引擎划分的 **xdot** 调查（`npx tsx test/corpus/engine-walk.ts <engine>`），它采用与上表相同的类别划分
-  （`neato`/`fdp`/`sfdp` 使用 `TOLERANCE = 0.5`，其他每个引擎使用 `0.01`），
-  并比较语义化的绘制操作流（`compareXdot`），而不是 SVG。`circo`/`twopi`/`osage`/`patchwork`/`neato`/`fdp`/`sfdp` 这几条轨道就是这样衡量的；`dot` 自己的 xdot 轨道则使用姊妹脚本
+  — 按引擎划分的 **xdot** 调查（`npx tsx test/corpus/engine-walk.ts <engine>`），它采用与上表相同的类别划分（`neato`/`fdp`/`sfdp` 使用 `TOLERANCE = 0.5`，其他每个引擎使用 `0.01`），并比较语义化的绘制操作流（`compareXdot`），而不是 SVG。`circo`/`twopi`/`osage`/`patchwork`/`neato`/`fdp`/`sfdp` 这几条轨道就是这样衡量的；`dot` 自己的 xdot 轨道则使用姊妹脚本
   [`xdot-walk.ts`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/xdot-walk.ts)。
 
 ## 判定 {#the-verdicts}
@@ -84,6 +81,5 @@ SVG 把浮点坐标序列化为十进制文本。两份在数学上等价的渲�
 门槛被有意设得很高，因为未经检查的图是覆盖率上的漏洞，而不是已知的成本。一个条目必须同时满足三个条件：该引擎的算法对此输入可证明无法发挥作用，跳过它能节省实际时间，并且在成本更低的轨道上已验证了相同的行为。*慢*显然不构成充分理由——移植版与参照程序之比很差，恰恰是真正的性能缺陷的样子，以此为由排除就会掩盖语料库存在的意义所在。
 
 每一个排除项及其机制都列在
-[`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md#engine-exclusions) 中；
-注册表是 `test/corpus/engine-exclusions.json`。促成这一机制的案例是
+[`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md#engine-exclusions) 中；注册表是 `test/corpus/engine-exclusions.json`。促成这一机制的案例是
 `2222`，它声明了 28,303 个节点而没有边：由于没有任何关系需要处理，所有力导向和径向引擎都把工作委托给共享的组件打包器，它们自己的算法一个都没有运行——它们的参照输出逐字节相同，证实了这一点。`dot` 走的是另一条路径，用六秒钟就一致地覆盖了它。

@@ -64,3 +64,14 @@ Neither file is in a task's write-set, so both need the user's decision.
    VitePress marks the option experimental.
 
 No placeholder page is in the branch.
+
+## The finished site
+
+Measured on 2026-12-29 with all 58 pages in 24 languages, an 8 GB heap and
+`metaChunk`, on the same Mac, while tests ran beside it.
+
+| Build | HTML pages | Output | Largest index |
+|---|---|---|---|
+| 100 s | 2,333 | 229 MB | 1.34 MB |
+
+Far below the limits of 10 minutes and 1 GB.

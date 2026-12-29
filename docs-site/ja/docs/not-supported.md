@@ -6,9 +6,7 @@ sourceHash: 94bc877a25ef62ea5d08e693fef9a7b73ef8f0a948261d15c1ce09133155aa74
 
 # 対応していないもの
 
-dot-engine は DOT テキストを受け取り、テキストを返します。Graphviz が
-ファイル、フォント、画面を使って行うことは、意図的に省いています。以下の
-各項目では、代わりの方法があればそれを示します。より小さな違いは
+dot-engine は DOT テキストを受け取り、テキストを返します。Graphviz がファイル、フォント、画面を使って行うことは、意図的に省いています。以下の各項目では、代わりの方法があればそれを示します。より小さな違いは
 [既知の差異](/ja/divergences) のページにあります。
 
 このページの属性を使うグラフも描かれます。その属性は効果を持ちません。
@@ -16,15 +14,13 @@ dot-engine は DOT テキストを受け取り、テキストを返します。G
 ## 出力形式
 
 次の形式を要求するとエラーになります。使える形式は
-[SVG](./svg)、[データ形式](./formats)、[イメージマップ](./image-maps) の
-ページにあります。
+[SVG](./svg)、[データ形式](./formats)、[イメージマップ](./image-maps) のページにあります。
 
 ### ピクセルでできた画像 {#png}
 
 <KeywordFacts ids="format:png format:jpg format:jpeg format:jpe format:gif format:webp format:bmp format:tif format:tiff format:ico format:icns format:tga format:wbmp format:jp2 format:psd format:sgi format:exr format:pct format:pict format:gd format:gd2 format:cgimage" />
 
-SVG を描いて変換してください。ブラウザーでは `<canvas>` に描き、それ以外
-では `resvg` などのツールを使います。
+SVG を描いて変換してください。ブラウザーでは `<canvas>` に描き、それ以外では `resvg` などのツールを使います。
 
 ```dot sample
 digraph {
@@ -99,8 +95,7 @@ digraph {
 
 <KeywordFacts ids="attribute:charset" />
 
-JavaScript のテキストにはエンコーディングがありません。UTF-8 でない
-ファイルを読む場合は、先に `TextDecoder` などでデコードしてください。
+JavaScript のテキストにはエンコーディングがありません。UTF-8 でないファイルを読む場合は、先に `TextDecoder` などでデコードしてください。
 
 ```dot sample
 digraph {

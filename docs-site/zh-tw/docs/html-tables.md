@@ -7,8 +7,7 @@ sourceHash: c7c238c700bf88b7c8d78aaa0ecc33accdd59de9344dad62f95d5d3fe24bce2e
 
 # 類 HTML 標籤：表格
 
-放在 `<` 和 `>` 之間（而非引號中）的標籤，會被當作一種類似 HTML 的
-小型語言來讀取。在其中放入表格，節點就可以有列 (row)、欄 (column)
+放在 `<` 和 `>` 之間（而非引號中）的標籤，會被當作一種類似 HTML 的小型語言來讀取。在其中放入表格，節點就可以有列 (row)、欄 (column)
 和不同大小的儲存格。
 
 ```dot sample
@@ -24,10 +23,8 @@ digraph {
 
 開始之前有三件事要知道：
 
-- 設定 `shape=plain`。這樣表格就是整個節點。使用其他形狀時，
-  表格位於形狀內部。
-- 它不是 HTML。只有這幾頁列出的元素和屬性存在，
-  而且每個元素都必須結束：要寫 `<HR/>`，不是 `<HR>`。
+- 設定 `shape=plain`。這樣表格就是整個節點。使用其他形狀時，表格位於形狀內部。
+- 它不是 HTML。只有這幾頁列出的元素和屬性存在，而且每個元素都必須結束：要寫 `<HR/>`，不是 `<HR>`。
 - 名稱可以用大寫，也可以不用。這幾頁使用大寫。
 
 所有尺寸都以點為單位：一英吋 72 點。
@@ -36,8 +33,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE html:TR html:TD" />
 
-`TABLE` 包含列 (row)，`TR` 包含儲存格，`TD` 包含文字、圖片或另一個表格。
-一個儲存格只能放其中一種，不能混合。
+`TABLE` 包含列 (row)，`TR` 包含儲存格，`TD` 包含文字、圖片或另一個表格。一個儲存格只能放其中一種，不能混合。
 
 ```dot sample
 digraph {
@@ -55,8 +51,7 @@ digraph {
 
 <KeywordFacts ids="html:TH" />
 
-`TR` 的另一個名稱。它和 HTML 中不同，**不是**表頭儲存格。
-要做標題，請使用帶粗體文字的 `TD`。
+`TR` 的另一個名稱。它和 HTML 中不同，**不是**表頭儲存格。要做標題，請使用帶粗體文字的 `TD`。
 
 ```dot sample
 digraph {
@@ -73,8 +68,7 @@ digraph {
 
 <KeywordFacts ids="html:TD.COLSPAN html:TD.ROWSPAN" />
 
-儲存格所涵蓋的欄數或列數。每一列只列出在該列開始的儲存格，
-因此這裡的第二列有兩個儲存格，而不是三個。
+儲存格所涵蓋的欄數或列數。每一列只列出在該列開始的儲存格，因此這裡的第二列有兩個儲存格，而不是三個。
 
 ```dot sample
 digraph {
@@ -93,8 +87,7 @@ digraph {
 
 <KeywordFacts ids="html:HR html:VR" />
 
-在兩列之間，或一列的兩個儲存格之間畫一條線。
-在沒有儲存格框線時，它們看得最清楚。
+在兩列之間，或一列的兩個儲存格之間畫一條線。在沒有儲存格框線時，它們看得最清楚。
 
 ```dot sample
 digraph {
@@ -132,9 +125,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.WIDTH html:TABLE.HEIGHT html:TABLE.FIXEDSIZE" />
 
-`WIDTH` 和 `HEIGHT` 是表格至少佔用的大小。當內容需要更多空間時，
-它仍會變大。當內容需要的空間較少時，儲存格保持原大小，
-並停在左上方。要讓儲存格變大，請在儲存格上設定大小。
+`WIDTH` 和 `HEIGHT` 是表格至少佔用的大小。當內容需要更多空間時，它仍會變大。當內容需要的空間較少時，儲存格保持原大小，並停在左上方。要讓儲存格變大，請在儲存格上設定大小。
 
 使用 `FIXEDSIZE="TRUE"` 時，表格不會變大。這需要同時設定 `WIDTH`
 和 `HEIGHT`。放不下的內容會超出表格，並產生警告。
@@ -158,9 +149,7 @@ digraph {
 
 <KeywordFacts ids="html:TD.WIDTH html:TD.HEIGHT html:TD.FIXEDSIZE" />
 
-對單一儲存格也一樣。同一欄的其他儲存格會跟著變寬，
-同一列的其他儲存格會跟著變高。設有 `FIXEDSIZE="TRUE"` 的儲存格
-不理會內容有多大，但仍會填滿它所在的欄和列。
+對單一儲存格也一樣。同一欄的其他儲存格會跟著變寬，同一列的其他儲存格會跟著變高。設有 `FIXEDSIZE="TRUE"` 的儲存格不理會內容有多大，但仍會填滿它所在的欄和列。
 
 ```dot sample
 digraph {
@@ -194,16 +183,13 @@ digraph {
 }
 ```
 
-文字的各行會作為一個整體一起移動。使用 `ALIGN="TEXT"` 時，
-每一行依照它的 `BR` 所指定的方式，在儲存格的整個寬度上
-各自定位。
+文字的各行會作為一個整體一起移動。使用 `ALIGN="TEXT"` 時，每一行依照它的 `BR` 所指定的方式，在儲存格的整個寬度上各自定位。
 
 ### 文字行 {#td-balign}
 
 <KeywordFacts ids="html:TD.BALIGN" />
 
-各行在文字區塊內放在哪裡。它作用於儲存格中的每一行，
-但以帶有自己 `ALIGN` 的 `BR` 結束的行除外。
+各行在文字區塊內放在哪裡。它作用於儲存格中的每一行，但以帶有自己 `ALIGN` 的 `BR` 結束的行除外。
 
 ```dot sample
 digraph {
@@ -220,12 +206,9 @@ digraph {
 <KeywordFacts ids="html:TABLE.ALIGN html:TABLE.VALIGN" />
 
 表格放在包住它的儲存格中的哪個位置。這只對設有
-`FIXEDSIZE="TRUE"` 的表格有效；其他表格會變大以填滿儲存格。
-對不在儲存格中的表格，兩者都沒有作用。
+`FIXEDSIZE="TRUE"` 的表格有效；其他表格會變大以填滿儲存格。對不在儲存格中的表格，兩者都沒有作用。
 
-`ALIGN` 有兩個值的行為很奇怪。使用 `RIGHT` 時，表格畫得太寬，
-超出儲存格邊緣，Graphviz 也是如此。使用 `LEFT` 時，
-它在這裡保持自己的寬度，但 Graphviz 會把它畫成寬度等於高度。
+`ALIGN` 有兩個值的行為很奇怪。使用 `RIGHT` 時，表格畫得太寬，超出儲存格邊緣，Graphviz 也是如此。使用 `LEFT` 時，它在這裡保持自己的寬度，但 Graphviz 會把它畫成寬度等於高度。
 
 ```dot sample
 digraph {
@@ -246,8 +229,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.CELLPADDING html:TD.CELLPADDING" />
 
-儲存格框線與內容之間的空間。可以在表格上為所有儲存格設定，
-或在單一儲存格上設定。
+儲存格框線與內容之間的空間。可以在表格上為所有儲存格設定，或在單一儲存格上設定。
 
 ```dot sample
 digraph {
@@ -263,8 +245,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.CELLSPACING" />
 
-兩個儲存格之間，以及儲存格與表格框線之間的空間。
-使用 `CELLSPACING="0"` 時，儲存格的框線會相接。
+兩個儲存格之間，以及儲存格與表格框線之間的空間。使用 `CELLSPACING="0"` 時，儲存格的框線會相接。
 
 ```dot sample
 digraph {
@@ -280,8 +261,7 @@ digraph {
 
 <KeywordFacts ids="html:TD.CELLSPACING" />
 
-儲存格接受 `CELLSPACING`，但它不會改變任何東西，Graphviz 也是如此。
-請在表格上設定。
+儲存格接受 `CELLSPACING`，但它不會改變任何東西，Graphviz 也是如此。請在表格上設定。
 
 ```dot sample
 digraph {

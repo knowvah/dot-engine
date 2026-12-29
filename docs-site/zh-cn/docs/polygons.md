@@ -6,8 +6,7 @@ sourceHash: 5e20493d72f14be25463fb37ceb0e16b08bd3a2efbae2dccbfcd880552fb3090
 
 # 自定义多边形
 
-如果[有名称的形状](./shapes)都不合用，请设置 `shape=polygon`，
-并说明需要多少条边。您还可以让它倾斜、让一端变窄或旋转它。
+如果[有名称的形状](./shapes)都不合用，请设置 `shape=polygon`，并说明需要多少条边。您还可以让它倾斜、让一端变窄或旋转它。
 
 ```dot sample
 graph {
@@ -111,7 +110,6 @@ graph {
 }
 ```
 
-簇只能有一条轮廓或没有轮廓；更大的数字仍只画一条。
-记录总是有一条。
+簇只能有一条轮廓或没有轮廓；更大的数字仍只画一条。记录总是有一条。
 
 *本页部分内容改编自 [Graphviz 文档](https://graphviz.org/doc/info/shapes.html)，该文档以 [EPL-2.0](https://www.eclipse.org/legal/epl-2.0/) 许可证发布。*

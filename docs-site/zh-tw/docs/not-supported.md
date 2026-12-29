@@ -6,9 +6,7 @@ sourceHash: 94bc877a25ef62ea5d08e693fef9a7b73ef8f0a948261d15c1ce09133155aa74
 
 # 不支援的內容
 
-dot-engine 接收 DOT 文字，並傳回文字給您。Graphviz 對檔案、字型和螢幕
-所做的事是刻意省略的。下面各部分若有替代方案，都會指出。
-較小的差異請見[已知差異](/zh-tw/divergences)頁面。
+dot-engine 接收 DOT 文字，並傳回文字給您。Graphviz 對檔案、字型和螢幕所做的事是刻意省略的。下面各部分若有替代方案，都會指出。較小的差異請見[已知差異](/zh-tw/divergences)頁面。
 
 如果圖使用了本頁中的屬性，它仍會繪製。該屬性沒有任何效果。
 
@@ -21,8 +19,7 @@ dot-engine 接收 DOT 文字，並傳回文字給您。Graphviz 對檔案、字�
 
 <KeywordFacts ids="format:png format:jpg format:jpeg format:jpe format:gif format:webp format:bmp format:tif format:tiff format:ico format:icns format:tga format:wbmp format:jp2 format:psd format:sgi format:exr format:pct format:pict format:gd format:gd2 format:cgimage" />
 
-繪製 SVG 後再轉換。在瀏覽器中，把它繪製到 `<canvas>` 上；
-在其他環境，使用 `resvg` 之類的工具。
+繪製 SVG 後再轉換。在瀏覽器中，把它繪製到 `<canvas>` 上；在其他環境，使用 `resvg` 之類的工具。
 
 ```dot sample
 digraph {
@@ -97,8 +94,7 @@ digraph {
 
 <KeywordFacts ids="attribute:charset" />
 
-JavaScript 文字沒有編碼。如果您讀取的檔案不是 UTF-8，
-請先解碼，例如使用 `TextDecoder`。
+JavaScript 文字沒有編碼。如果您讀取的檔案不是 UTF-8，請先解碼，例如使用 `TextDecoder`。
 
 ```dot sample
 digraph {
@@ -111,8 +107,7 @@ digraph {
 
 <KeywordFacts ids="attribute:fontpath" />
 
-dot-engine 不讀取任何字型檔案。[文字量測](/zh-tw/guide/text-measurement)說明
-如何向它提供您字型的尺寸。
+dot-engine 不讀取任何字型檔案。[文字量測](/zh-tw/guide/text-measurement)說明如何向它提供您字型的尺寸。
 
 ```dot sample
 digraph {
@@ -125,8 +120,7 @@ digraph {
 
 <KeywordFacts ids="attribute:truecolor attribute:showboxes attribute:odb" />
 
-`truecolor` 用於由像素組成的圖片。另外兩個供 Graphviz 開發者
-查看內部的運作情形。
+`truecolor` 用於由像素組成的圖片。另外兩個供 Graphviz 開發者查看內部的運作情形。
 
 ```dot sample
 digraph {

@@ -6,16 +6,13 @@ sourceHash: 8fd3ac94612c2fc07f25a477545cf9e6312c5e393951a819ae902b70b152a739
 
 # 排列分開的部分
 
-一張圖可能有沒有任何邊相連的部分。dot 把它們並排放置。
-其他引擎先各自為每個部分計算版面配置，再把它們推在一起。
+一張圖可能有沒有任何邊相連的部分。dot 把它們並排放置。其他引擎先各自為每個部分計算版面配置，再把它們推在一起。
 
 ## pack {#pack}
 
 <KeywordFacts ids="attribute:pack" />
 
-設為 `true` 時，dot 也會緊密排列這些部分。
-數字是每個部分周圍的空間，以點 (pt) 為單位，
-同時也會開啟緊密排列。
+設為 `true` 時，dot 也會緊密排列這些部分。數字是每個部分周圍的空間，以點 (pt) 為單位，同時也會開啟緊密排列。
 
 ```dot sample
 digraph {
@@ -61,8 +58,7 @@ digraph {
 
 <KeywordFacts ids="attribute:sortv" />
 
-在表格中的位置，用於 `packmode=array_u`。
-數字小的排在前面。在 osage 中，請寫在節點和叢集上。
+在表格中的位置，用於 `packmode=array_u`。數字小的排在前面。在 osage 中，請寫在節點和叢集上。
 
 ```dot sample engine=osage
 graph {

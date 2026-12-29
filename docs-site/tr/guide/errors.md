@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -72,7 +72,7 @@ tanımlar.
 
 | Öğe | Değer |
 |------|-------|
-| Ne zaman fırlatılır | Yerleşim veya işleme, Graphviz'in kendisinin de bildireceği bir biçimde başarısız olur, graf kullanılamayan bir yerleşim motoruna ad verir ya da graf dot-engine'in port etmediği bir Graphviz özelliğini kullanır |
+| Ne zaman fırlatılır | Yerleşim veya işleme, Graphviz'in kendisinin de bildireceği bir biçimde başarısız olur, graf kullanılamayan bir yerleşim motorunu adlandırır ya da graf dot-engine'in port etmediği bir Graphviz özelliğini kullanır |
 | `type` | `RENDER_ERROR` için `render`; `UNKNOWN_LAYOUT` ve `UNSUPPORTED_FEATURE` için `semantic` |
 | Kodlar | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Alanlar | Başarısızlık başka bir hatayı sardığında `cause`. `location` yok |
@@ -160,6 +160,7 @@ kodlu `TypeError` anlamına gelir.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Kullanım (`ctx` bir `GvcContext` değil, `g` nesne değil, `format` dize değil); `TypeError` `ERR_INVALID_ARG_VALUE` (`format` için işleyici yok). İşleme hataları sarılmadan yayılır |
 | `setImageSizer(sizer)` | Kullanım (işlev veya `null` değil) |
 | `setImageResolver(fn)` | Kullanım (işlev veya `null` değil) |
+| `setMathRenderer(renderer)` | Kullanım (`render` işlevi yok ve `null` değil) |
 | `setTextMeasurer(measurer)` | Kullanım (`TextMeasurer` veya `undefined` değil) |
 
 ### Hangi işlevler yabancı throw'ları sarar

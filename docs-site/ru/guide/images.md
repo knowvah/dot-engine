@@ -1,5 +1,5 @@
 ---
-sourceHash: 5adedf304ed3717b602b9f4cc54a10f403c3ab37a8306bc067767eac53a013c5
+sourceHash: 628fb4ce8ae27cd361d1f51fa82a1bc09de4c88790b645127d23b532a234ad7d
 ---
 # Изображения
 
@@ -154,6 +154,7 @@ CSP `img-src`, этот источник должен быть добавлен 
 какой-либо внешней загрузки: `setImageResolver` предоставляет исходные байты, а
 `render(g, 'svg', { inlineImages: true })` встраивает их.
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { render, setImageResolver } from '@knowvah/dot-engine';
 import type { ImageResolver } from '@knowvah/dot-engine';
@@ -195,8 +196,8 @@ const svg = render(g, 'svg', { inlineImages: true });
 
 Атрибут графа `imagepath` в нативном Graphviz — это список каталогов, разделённых двоеточиями, в которых ищутся относительные имена из `image=` и `shapefile=`. Порт сам никогда не читает файлы изображений, поэтому никогда не обходит эти каталоги и никогда не запрашивает у хоста `dir/name`: `setImageSizer` и `ImageResolver` всегда получают исходное имя ровно в том виде, как оно записано. Порт использует `imagepath` только для выбора предупреждения, которое выводится, когда хост не предоставляет относительное имя:
 
-- При заданном `imagepath` относительное имя из `image=`/`shapefile=`, которое хост не предоставляет, вызывает `Warning: Filename "<name>" is unsafe`, а затем `Warning: No or improper image="<name>" for node "<node>"` (или, для `shapefile=` пользовательской фигуры, `Warning: No or improper shapefile="<name>" for node "<node>"`), как и нативная версия, когда ни один `<dir>/<name>` не читается.
-- Имя, которое хост предоставляет через хуки `setImageSizer` или `ImageResolver` контекста, выполняющего раскладку (или глобальные), не выводит ни одну из этих строк. Для пользовательской фигуры размер узла берётся по предоставленному изображению.
+- При заданном `imagepath` относительное имя из `image=`/`shapefile=`, которое хост не предоставляет, вызывает `Warning: Filename "<name>" is unsafe`, а затем `Warning: No or improper image="<name>" for node "<node>"` (или, для `shapefile=` пользовательской формы, `Warning: No or improper shapefile="<name>" for node "<node>"`), как и нативная версия, когда ни один `<dir>/<name>` не читается.
+- Имя, которое хост предоставляет через хуки `setImageSizer` или `ImageResolver` контекста, выполняющего компоновку (или глобальные), не выводит ни одну из этих строк. Для пользовательской формы размер узла берётся по предоставленному изображению.
 - Абсолютное имя либо отсутствующий или пустой `imagepath` сохраняет строку `Warning: No such file or directory while opening <name>`.
 
 `GV_FILE_PATH` и `SERVER_NAME` не учитываются (это переменные окружения, а у браузера окружения нет). Чтобы разрешать относительные пути от собственного базового каталога или URL, добавляйте префикс к имени в слое, формирующем исходник DOT, или в своих колбэках `setImageSizer`/`ImageResolver`.

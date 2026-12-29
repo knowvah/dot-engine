@@ -1,5 +1,5 @@
 ---
-sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
+sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -18,7 +18,7 @@ bir kusur olarak ele alınır.
 > bu tolerans kararına işaret eder. Tam tanım:
 > [Uygunluk](./conformance.md).
 
-Çıktı *gerçekten* farklı olduğunda, tam olarak üç sınıftan birine girer:
+Çıktı *gerçekten* farklı olduğunda, tam olarak dört sınıftan birine girer:
 
 1. **Kabul edilen farklar** — araştırdığımız, kök nedene kadar anladığımız ve
    **bilerek uyumlu hale getirmemeyi seçtiğimiz** farklar. Her biri aşağıda
@@ -30,6 +30,10 @@ bir kusur olarak ele alınır.
    içinde tutulur.
 3. **Hedef dışı kalanlar** — bilinçli kapsam sınırları (hiçbir zaman yeniden
    üretmeyi hedeflemediğimiz biçimler ve mekanizmalar).
+4. **Taşınan yukarı akış düzeltmeleri (U serisi)** — yamalı referanstaki,
+   düzelttiğimiz ve bir graphviz birleştirme isteği olarak gönderdiğimiz bir
+   yukarı akış kusuru. Kâhin derlemesi düzeltmeyi bir yama olarak taşır; böylece
+   port ve kâhin uyuşur. Bkz. [Taşınan yukarı akış düzeltmeleri](#u-series).
 
 Yetkili ve sürekli güncellenen kayıtlar
 [`PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md)
@@ -43,7 +47,7 @@ okunabilir** yetkili kaynağı
 dosyasıdır. Araçlar bunu rapor zamanında birleştirir: `PARITY-dot.md`, **kabul edilen
 farkları** **takip edilen** birikimden ayırır ve kural kapısı izin listesini
 buradan alır. Aşağıdaki düzyazı bölümleri her kaydı açıklar (A1 geçerlidir;
-A2, A3, A6b ve A8 kapatılmıştır ve geçmiş olarak saklanır; A10'un, graphviz 16.1.3 kimliklerini taramalardan çıkardığından beri geçerli kaydı yoktur ve geçmiş olarak saklanır). İki CI testi bu listenin fark edilmeden
+A2, A3, A6b ve A8 kapatılmıştır ve geçmiş olarak saklanır; A10'un, graphviz 16.1.3 kimliklerini taramalardan çıkardığından beri geçerli kaydı yoktur). İki CI testi bu listenin fark edilmeden
 çürümesini önler: `accepted-divergences.test.ts` kabul edilen her grafın hâlâ
 farklılaştığını doğrular, `registry-staleness.test.ts` ise motor başına bir kayıttaki
 bir girdi işlenmiş tarama satırıyla artık eşleşmediğinde başarısız olur.
@@ -72,6 +76,8 @@ nitelendiririz. Kabul edilen bir farktan etkilenen graflar, bayt çıtası yerin
 yay modelli motorlar). `dot` motorunun *yerleşimi* bu yinelemeli model
 belirlenimciliğinden **etkilenmez**; `dot` spline yönlendirmesindeki eski kayan nokta
 farkları (A3, A8) kapatılmıştır ve aşağıda geçmiş olarak saklanır.
+
+<!-- Code review: GVBINDIR=/tmp/ghl1613-carried (and the sibling /tmp/ghl* dirs) sit in world-writable /tmp, so on a shared host another user could pre-create the directory and plant plugin libraries the native oracle would dlopen. Revisit if the oracle runs on a shared or multi-user machine or in CI with untrusted co-tenants. -->
 
 > **Kapsam; tarihsel olarak ölçülmemiş bir uyarıydı — şimdi kısmen ölçülüyor.**
 > **Ana dot motoru SVG taraması** (`test/corpus/survey.ts`) hâlâ
@@ -116,9 +122,9 @@ Bu çalışmanın dürüst tavanı, A1'i “başvuru platformunda etkin fark yok
 **daraltmaktır**; platformlar arası uyarıyı asla ortadan kaldırmak değil; şimdiye
 kadarki sonuçlar (aşağıda) bu tavana uyar: `circo`/`twopi`/`osage` her biri bir
 avuç gerçek A1/A9 örneği ortaya çıkarıp kök nedenine indirdi; `neato`/`fdp`/`sfdp`
-ise 942 öğelik evrende (graphviz 16.1.3, #336'dan önce ölçüldü) yerel çıktının 0.5pt içinde sırasıyla
-%99,9/%97,3/%69,0 düzeyinde — yani taşınan aritmetik (`fma.ts`, `arm-pow.ts`,
-eşleştirilmiş PRNG) graflarının çoğu için geçerli — ve 942 öğelik evrenin her
+ise 955 öğelik evrende (graphviz 16.1.3) yerel çıktının 0.5pt içinde sırasıyla
+%100/%98,6/%69,4 düzeyinde — yani taşınan aritmetik (`fma.ts`, `arm-pow.ts`,
+eşleştirilmiş PRNG) graflarının çoğu için geçerli — ve 955 öğelik evrenin her
 farklılaşan kimliği, triyajsız bir sürüklenme olarak bırakılmak yerine enjeksiyonla
 (çözücü sürüklenmesi ile port kusuru) tek tek nedene bağlanmıştır. Aşağıdaki yinelemeli motor nitelendirmesine
 bakın.
@@ -148,7 +154,10 @@ kimlik, `graphs-arrowsize`/`nshare-arrows_dot`, aynı sürüklenmeyi parça say�
 değişimi olmadan daha küçük, yalnızca konumsal bir fark olarak gösterir). Motor
 hattı düzeyinde `test/corpus/accepted-divergences-engines.json` aracılığıyla kabul
 edilir; `parity-report.ts` bunu `PARITY-twopi.md` ile birleştirir — `accepted.ts`'in
-dot hattı `PARITY-dot.md` için yaptığı birleştirmenin aynısı.
+dot hattı `PARITY-dot.md` için yaptığı birleştirmenin aynısı. Dokuz kimliğin
+hepsi artık twopi xdot hattında `oracle-nondeterministic` olarak okunur, çünkü
+yerel sürümün kendisi bunlarda değişiklik gösterir: aşağıdaki karar paragrafına
+bakın.
 
 `oldarrows` kök neden analizi (2026-07-28), ailenin nokta sayısı belirtisinin tam
 değişim noktasını belirledi. `i`–`Z`–`I` yelpazesi bir halka çapı üzerinde doğrusaldır
@@ -167,13 +176,33 @@ birebir yeniden üretir ve kâhinin yönlendirme öncesi `ND_pos` değerini port
 enjekte etmek 0 fark verir (`attribution-twopi.json`) — yönlendirme ve üretim bayt
 bayt sadıktır.
 
-**Yerel program bu kenarları yinelemiyor (2026-12-13, #336).** Yerel program `Z->I` ve
-`i->Z` kenarlarını çalıştırmadan çalıştırmaya iki ya da üç biçimde çizer, çünkü GTS
-kenarları ayırma adresine göre sıralar. Yerel programın en sık yaptığı çizime göre
-ölçüldüğünde, #336'dan beri portta iki yerine bir kenar yanlıştır; `Z->I` kenarını düz
-çizen bir çalıştırmaya göre ise port öncekinden kötüdür. Yukarıdaki metin #336'dan
-önceki durumu anlatır. Karar [#391](https://github.com/knowvah/dot-engine/issues/391)
-altında isteniyor.
+**Yerel sürüm [U13](#u13)'ten (2026-12-26) beri bu kenarları yineliyor.** Ondan
+önce yerel sürüm `Z->I` ve `i->Z` kenarlarını çalıştırmadan çalıştırmaya iki ya
+da üç biçimde çiziyordu, çünkü GTS kenarları ayırma adresine göre sıralar ve
+twopi'nin çakışma gidermesi `lib/neatogen/overlap.c:call_tri` üzerinden
+üçgenleme yapar. Bu yüzden dokuz kimlik twopi xdot hattında
+`oracle-nondeterministic` olarak okunuyordu; beşi
+`test/corpus/oracle-nondeterministic.json` içindeki bir sabitlemeyle (pin)
+([#391](https://github.com/knowvah/dot-engine/issues/391)). Şimdi 40 çalıştırmanın
+40'ı her kimlik için tek bir çıktı veriyor. Port, #336'dan beri `i->Z` kenarını
+yerel sürüm gibi çizer ve yerel sürümün düz çizdiği yerde `Z->I` kenarını
+yönlendirir: hepsi o kenarda olmak üzere 10, 20 veya 36 çizim işlemi farkı. Yerel
+sürümün yönlendirme öncesi konumlarını enjekte etmek dokuzunun hepsinde 0 fark
+verir (`attribution-twopi.json`); yani yukarıdaki mekanizma hâlâ geçerlidir,
+yalnızca farklı olan kenar ve onu büken taraf değişmiştir. Sabitlemeler
+kaldırıldı ve `accepted-divergences-engines.json` içindeki dokuz kayıt bu
+satırları kabul eder.
+
+**Sabitlemeler (pin).** Sabitleme listesi boştur. Bir sabitleme, yerel çıktısı
+taramanın üç ek çekilişinin çoğu zaman kaçıracağı biçimde değişen bir satırı
+işaretler; dosyanın yorumu bunun nasıl ölçüleceğini söyler. Taramanın bu tür
+çekilişlere ilişkin kendi kaydı yerel derleme başına tutulur
+(`oracle-env.ts:oracleBuildSig`), çünkü taşınan bir yama değişkenliği sona
+erdirebilir.
+
+<a id="a1-fdp-b143-json"></a>fdp `json` üzerinde `graphs-b143` de sabitlenmişti:
+yerel sürüm iki ayrı kenar etiketi konumu kümesi veriyordu. [U13](#u13)'ten beri
+tek bir küme veriyor (40 çalıştırmanın 40'ı) ve port ona eşittir.
 
 `1855`, aynı yönlendirme öncesi PRISM kayan nokta mekanizmasının radyal/yıldız
 **ayna** varyantıdır (2026-07-11'de kabul edildi): 31 yaprağı tam olarak eşdairesel
@@ -187,8 +216,9 @@ düğüm düğüm yeniden üretir (3e-14); yalnızca ULP açısından ayrışan 
 konumunu geri yüklemek tüm yerleşimi portun aynasına geri çevirir. Tam kök neden
 analizi: `.agent-notes/twopi-radial-drift-rca.md` (karar günlüğü 2026-07-11).
 
-Aynı yıldız `circo` izinde de sapar (2026-10-16'da kabul edildi, 599 çizim
-işlemi farkı, en fazla 0.71pt). Port, `circpos.c` içinde clang'ın FMA
+Aynı yıldız `circo` izinde de [U13](#u13)'e kadar sapıyordu (2026-10-16'da kabul
+edildi, 599 çizim işlemi farkı, en fazla 0.71pt) ve o zamandan beri geçiyor:
+üçgenleme artık ayırma adreslerine bağlı değildir. Kayıt aşağıdadır. Port, `circpos.c` içinde clang'ın FMA
 daraltmasını ve değerlendirme sırasını izler; bu yüzden PRISM'e giren 32 konumun
 31'i bit düzeyinde birebirdir. Sonuncusu 1 ULP farklıdır, çünkü V8 ve Apple libm
 `positionChildren` içindeki üç çocuk açısında `cos`/`sin` değerlerini farklı
@@ -206,36 +236,44 @@ aşağıda anlatıldığı gibi, nedene bağlanmıştır — `engine-walk.ts` bu
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)
 içinde ayrı bir “Iterative engines (±0.5 characterization)” bölümünde işler;
 bu bölüm bu belgedeki başka yerlerde geçen ±0.01 belirlenimci geçme oranlarıyla
-açıkça **karşılaştırılamaz**. graphviz 16.1.3'e karşı güncel sayılar (942 öğelik evren; geçme yüzdesi, C
+açıkça **karşılaştırılamaz**. graphviz 16.1.3'e karşı güncel sayılar (955 öğelik evren; geçme yüzdesi, C
 kâhininin işleyemediği girdileri ve yerel çıktısı çalıştırmadan çalıştırmaya değişen girdileri
 dışarıda bırakır, bkz. [Uygunluk](./conformance.md)):
 
 | motor | taranan | ±0.5pt içinde | uyumlu olmayan | port hatası / zaman aşımı | kâhin hatası | kâhin belirlenimsiz |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 942 | 939 (%99,9) | 1 | 0 | 1 | 1 |
-| `fdp`   | 942 | 907 (%97,3) | 24 | 1 | 7 | 3 |
-| `sfdp`  | 942 | 649 (%69,0) | 292 | 0 | 0 | 1 |
+| `neato` | 955 | 954 (%100) | 0 | 0 | 1 | 0 |
+| `fdp`   | 955 | 936 (%98,6) | 13 | 0 | 6 | 0 |
+| `sfdp`  | 955 | 663 (%69,4) | 292 | 0 | 0 | 0 |
 
-Yerel çıktısı çalıştırmadan çalıştırmaya değişen belirlenimsiz girdiler her geçme
-oranının dışında bırakılmıştır: `fdp`'de 3, `neato` ve `sfdp`'de birer tane. Graphviz
-16.1.3, fdp düğümlerini oluşturulma sırasına göre sıralar
-([#362](https://github.com/knowvah/dot-engine/issues/362)); bu, 16.1.2'de `fdp`'nin
-sekiz girdisinden beşini belirlenimli yaptı. Bunlardan dördü artık geçiyor, `2475_1` ise
-çözücü kayması nedeniyle ayrışıyor. `fdp`'nin port hatası `1879`'dur (`splines=compound`:
-kümelerden kaçınan kenar yönlendirmesi taşınmamıştır,
-[#354](https://github.com/knowvah/dot-engine/issues/354)). Tarama 16.1.3'te yeniden
-çalıştırıldığında taramalara geri döndü: [#314](https://github.com/knowvah/dot-engine/issues/314)'ten
-beri yerel sürüm, görüntüsünün bulunduğu korpus kökünden çalışır. `neato` ve `sfdp`'nin port hatası yoktur.
-16.1.2'de her motordaki port hatası olan `2783`
-([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)),
-16.1.3'te her taramadan çıktı
-([#358](https://github.com/knowvah/dot-engine/issues/358)). `fdp`'nin yedi kâhin
-hatasından dördü, `fdp`'nin kendisindeki [işleme atlamadır](#render-skip-16-1-2).
+Artık hiçbir girdi belirlenimsiz değildir. Graphviz GTS olmadan üçgenleme
+yapmaya başlayana kadar ([U13](#u13)) yerel çıktı çalıştırmadan çalıştırmaya
+değişiyordu. `fdp` üzerinde `share-b51` ve `graphs-b143`, `sfdp` üzerinde ise
+`linux.x86-neatosplines_neato1` artık her çekilişte aynı okunur ve geçer. `fdp`
+üzerindeki `2620` ve `windows-proc3d` de öyledir (40 çalıştırmanın 40'ı,
+2026-12-26) ve çözücü sürüklenmesiyle ayrışır. `fdp` üzerindeki `1879`
+(`splines=compound`), kümelerden kaçınan kenar yönlendirmesi taşınana kadar
+([#354](https://github.com/knowvah/dot-engine/issues/354)) bir port hatasıydı;
+şimdi yalnızca çözücü sürüklenmesiyle ayrışır. `fdp`'nin altı kâhin hatasından
+dördü, `fdp`'nin kendisindeki [işleme atlamadır](#render-skip-16-1-2).
+
+(Evren 2026-12-25'te 957'den 955'e küçüldü: `2783` ve `2784` bu motorların,
+`circo` ve `twopi`'nin taramalarından çıktı
+([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).)
+
+(Yerel fdp eskiden `2239`'da ve bazı çalıştırmalarda `2620`'de çökerdi. `0011`
+yaması ([U8](#u8)) iki çökmeyi de sona erdirir. `2239` artık her seferinde aynı
+biçimde işlenir ve port yalnızca çözücü sürüklenmesiyle farklıdır; [U13](#u13)'ten
+beri `2620` de öyledir.)
+
+(2026-12-16 ile 12-18 arasındaki tam taramalarla evren 942'den 957'ye büyüdü:
+`dot` taramasının conformant kümesine 15 kimlik katıldı; `2783` ve `2784` de
+bunların arasındaydı.)
 
 (Evren, graphviz 16.1.3'te port değişikliği olmadan 933'ten 942'ye büyüdü.
 11 kimlik `dot` taramasının conformant kümesine girdi: `1367` (bayt düzeyinde sadık girdi,
 `678646ad`), yerel sürümün artık görüntülerini bulduğu beş #314 kimliği ve #298'in
-kabul ettiği beş girdi. `2783` ve `2784` kümeden çıktı (#358).)
+kabul ettiği beş girdi. `2783` ve `2784` kümeden çıktı.)
 
 (Evren, graphviz 16.1.2'de port değişikliği olmadan 898'den 933'e büyüdü:
 önceki port düzeltmelerinin zaten conformant yaptığı 53 kimlik, `dot` taraması yeniden
@@ -246,20 +284,44 @@ tarama bir önceki görevin port durumundan önceye aitti.
 `neato` geçme oranı %90,5'ten yükseldi; çünkü 16.1 ayrıştırmasındaki birleştirilmiş
 stress çekirdekleri üretim kD yoluna ulaştı (16.1 sonrası takip işleri, bölüm 5, T15):
 çözücü kayması nedeniyle ayrışan 83 kimlik artık geçiyor; bunların arasında daha önce
-kabul edilen kimlik başına kalıntı `2619_2` de var ve kabulü kaldırıldı; graphviz 16.1.2'de ±0.5pt dışındaki iki `neato` kimliği `2784` (A10) ve `2371`'di (A1 kayması); 16.1.3'te `2784` taramaların dışındadır ve `2371` tek kalandır.)
+kabul edilen kimlik başına kalıntı `2619_2` de var ve kabulü kaldırıldı; graphviz 16.1.2'de ±0.5pt dışındaki iki `neato` kimliği `2784` (A10) ve `2371`'di (A1 kayması); 16.1.3'te `2784` bir sonraki `dot` taramasına kadar (#358) taramaların dışındadır ve `2371` tek kalandır.)
 
 (2026-07-11'de 762 öğede yapılan ilk tarama ±0.5pt içinde 263/311/260 ölçmüştü —
 güncel oranlara sıçrama, o tarihten beri girilen kimlik başına düzeltmelerden
 geldi; başlıcaları neato'nun taşınmamış `user_pos`/`P_SET` işlenişi, motor
 başlatma birleştirmesi ve `setEdgeType` makro-işlev düzeltmesidir.)
 
-İlk taramanın aksine, 942 öğelik evrenin ayrışan her satırı graphviz 16.1.3'e karşı tek tek nedene
-bağlanmıştır: enjeksiyon düzeneği (`test/corpus/attribute-divergence.ts`) yerel kâhinin yönlendirme
-öncesi `ND_pos` değerini porta besler ve yeniden karşılaştırır; güncel her ayrışan kimlik, fdp `2717` ([bekleyen bir 16.1.2 portu](#pending-16-1-2-ports)), fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): alt graflarından yedisi aynı adı paylaşır, bu yüzden düzenek kutularını yerleştiremez) ve sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)) dışında, `drift-exonerated`'dır (çözücü sürüklenmesi kaldırılınca portun yönlendirmesi ve
-üretimi kâhini tam olarak yeniden üretir). fdp'nin `2768`,
-`2768_1`, `2768_2`, `2769`, `2769_1` ve `2769_2` satırları `drift-exonerated` olarak okunur, ancak
-belirlenimci [#224](https://github.com/knowvah/dot-engine/issues/224) hatasıdır; A1 altında kabul edilmemiştir. Biri ayrıca kabul edilmiş kimlik başına artıktır:
-sfdp `241_0`'ın ana makine libm `pow` sürüklenmesi (T28 tarafından yeniden teşhis edildi; enjeksiyon satırı `12dddc48`'den beri `drift-exonerated` olarak okunur). sfdp `2556`'nın NaN yerleşimi ikincisiydi; [#208](https://github.com/knowvah/dot-engine/issues/208)'den beri yerele eşittir ve kabulü emekli edilmiştir ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0`,
+İlk taramanın aksine, 955 öğelik evrenin ayrışan satırlarının hepsi graphviz
+16.1.3'e karşı tek tek nedene bağlanmıştır: enjeksiyon düzeneği
+(`test/corpus/attribute-divergence.ts`) yerel kâhinin yönlendirme öncesi `ND_pos`
+değerini porta besler ve yeniden karşılaştırır; ayrışan her kimlik
+`drift-exonerated`'dır (çözücü sürüklenmesi kaldırılınca portun yönlendirmesi ve
+üretimi kâhini tam olarak yeniden üretir). En son nedene bağlananlar, 2026-12-26'da,
+sfdp'nin yeni gelenleri `2753` ve `2754`
+([#257](https://github.com/knowvah/dot-engine/issues/257)) ile `2825`
+([#421](https://github.com/knowvah/dot-engine/issues/421)) oldu. fdp `1436`,
+[#211](https://github.com/knowvah/dot-engine/issues/211)'e kadar; fdp `2717` ise
+[#303](https://github.com/knowvah/dot-engine/issues/303), 16.1.2'nin `mapc`
+işlevini taşıyana kadar (bkz. [16.1.2 portları](#pending-16-1-2-ports)) bir
+istisnaydı: port artık yerel sürümün çoğunluk yerleşimini verir. graphviz
+16.1.2'de yerel sürümün `2717` için kendi çıktısı iki yerleşim arasında
+değişiyordu (biçime göre 20 çekilişin 13 ila 18'inde çoğunluk yerleşimi);
+16.1.3 yalnızca çoğunluk yerleşimini verir ve `2717` her taramada geçer. fdp
+`1436`, `2760`, `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` ve `2769_2` tek bir
+belirlenimci kusurdu ([#224](https://github.com/knowvah/dot-engine/issues/224))
+ve düzeltildiğinden beri her taramada geçerler: aynı adlı iki küme ya da bir küme
+ile bir düğüm, yerel `deriveGraph` içinde tek bir türetilmiş düğümü paylaşır,
+port ise iki tane oluşturuyordu. Bir kenar, aynı adlı iki kardeş kümenin
+ilkinden çıkarsa yerel sürüm segfault verir (başka bir grafın düğümünde
+`agedge`); port grafı çizer ve kümenin düğümlerini yerleştirirken o kenarı yok
+sayar. Ayrıca kabul edilmiş kimlik başına artıklardan biri sfdp `241_0`'ın ana
+makine libm `pow` sürüklenmesiydi (T28 tarafından yeniden teşhis edildi; enjeksiyon
+satırı `12dddc48`'den beri `drift-exonerated` olarak okunur).
+[#450](https://github.com/knowvah/dot-engine/issues/450)'den beri 0.01 pt'nin
+altındadır ve kabulü emekli edilmiştir. sfdp `2556`'nın NaN yerleşimi
+ikincisiydi; [#208](https://github.com/knowvah/dot-engine/issues/208)'den beri
+yerele eşittir ve kabulü emekli edilmiştir ([A6b](#a6b-degenerate-nan-layout)).
+fdp `241_0`,
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` değişikliğinden beri
 geçer (bkz. A9 altındaki fdp paragrafı). fdp `2471` ve sfdp `2371` önceden enjeksiyondan sonra farklı kalan kenar etiketi
 konumlarını (`lp`) koruyordu, yani xlabel yerleştirici farklı bir aday seçiyordu.
@@ -269,13 +331,15 @@ ULP farklıydı ve bu, yerleştiricinin katı kapsama testini tersine çeviriyor
 portun R-ağacı C'de olduğu gibi dikdörtgenleri değerle kopyalamaya başlayınca düzeldi.
 `2471`'in yerel fdp yerleşimi koşudan koşuya değişir; bu yüzden satırı tek bir koşuyu
 kaydeder. (sfdp `42` A1 sürüklenmesidir, bkz.
-[`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).) Aşağıdaki
-sınıf kabulü, aklanan kümeyi resmileştirir; güncel sayılar motor başına panolarda
+[`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
+
+**sfdp çözücü kaymasının başladığı yer (bölüm 10, T2).** Araçlandırılmış yerel sfdp, küçük id'lerde port ile karşılaştırılarak izlendiğinde, itme kuvvetindeki `pow(dist, 1-p)` ifadesinin son bitinde ilk kez ayrışır (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). `flatedge` üzerinde `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` yerelde `...8811p+2`, portta `...8812p+2` verir; `graphs-p` ve `1767` aynı şekilde başlar. Uyarlamalı soğutma bu biti büyütür: `x[0]`'a 5. yinelemede ulaşır, `max|dx|` 100. yinelemede 2.4e-9, 200'de 3.9e-5 olur ve adım 244. yinelemede döner. Bunu iki denetimli çalıştırma doğrular. Yerelin bitleri tam bu 8 çağrıda uygulandığında `flatedge`'in 62090 satırlık izi aynıdır ve macOS'un gerçek `pow`'u bir Node-API eklentisinin arkasındayken geçmeyen 292 id'den 288'inin izi bit bit aynıdır (diğer 4, hepsi `overlap=false`, yalnızca `xfinal`'da ayrışır). Çözücüde, çok düzeyli kısımda, quadtree'de ve seyrek kodda işlem sırası ve birleştirme dışlandı. Bu, ana makinenin libm'idir ve A1 kapsamında kabul edilmiştir (aşağıdaki bilinen boşluklar listesindeki `pow` maddesine bakın); `src/` değişmedi, bu yüzden sayılar 929'da 632 olarak kalır. Yalnızca macOS'ta yapılan deney 929'da yaklaşık 923'e ulaştı; bu, kâhinin `pow`'unu ölçer ve kütüphanenin her ana makinede yapabileceği bir şey değildir. İtme kuvvetinde `Math.pow`, 292'den 153'ünü geçirir ancak bugün geçen 6 id'yi geriletir, bu yüzden uygulanmadı. Tablodaki sfdp satırı [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)'dekine eşittir: 3 ayrışan artı 291 kabul edilen graphviz 16.1.3'te 294 eder ve bir id (`linux.x86-neatosplines_neato1`) orada kâhin tarafında belirlenimsiz olarak listelenir.
+
+Aşağıdaki sınıf kabulü, aklanan kümeyi resmileştirir; güncel sayılar motor başına
+panolarda
 ([`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md),
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
-
-**sfdp çözücü kaymasının başladığı yer (bölüm 10, T2).** Araçlandırılmış yerel sfdp, küçük id'lerde taşıma ile karşılaştırılarak izlendiğinde, itme kuvvetindeki `pow(dist, 1-p)` ifadesinin son bitinde ilk kez ayrışır (`lib/sfdpgen/spring_electrical.c:625,617`; taşıma `spring-electrical.ts:260`). `flatedge` üzerinde `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` yerelde `...8811p+2`, taşımada `...8812p+2` verir; `graphs-p` ve `1767` aynı şekilde başlar. Uyarlamalı soğutma bu biti büyütür: `x[0]`'a 5. yinelemede ulaşır, `max|dx|` 100. yinelemede 2.4e-9, 200'de 3.9e-5 olur ve adım 244. yinelemede döner. Bunu iki denetimli çalıştırma doğrular. Yerelin bitleri tam bu 8 çağrıda uygulandığında `flatedge`'in 62090 satırlık izi aynıdır ve macOS'un gerçek `pow`'u bir Node-API eklentisinin arkasındayken geçmeyen 292 id'den 288'inin izi bit bit aynıdır (diğer 4, hepsi `overlap=false`, yalnızca `xfinal`'da ayrışır). Çözücüde, çok düzeyli kısımda, quadtree'de ve seyrek kodda işlem sırası ve birleştirme dışlandı. Bu, ana makinenin libm'idir ve A1 kapsamında kabul edilmiştir (aşağıdaki bilinen boşluklar listesindeki `pow` maddesine bakın); `src/` değişmedi, bu yüzden sayılar 929'da 632 olarak kalır. Yalnızca macOS'ta yapılan deney 929'da yaklaşık 923'e ulaştı; bu, kâhinin `pow`'unu ölçer ve kütüphanenin her ana makinede yapabileceği bir şey değildir. İtme kuvvetinde `Math.pow`, 292'den 153'ünü geçirir ancak bugün geçen 6 id'yi geriletir, bu yüzden uygulanmadı. Tablodaki sfdp satırı [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)'dekine eşittir: 0 ayrışan artı 286 kabul edilen graphviz 16.1.1'de 286 eder ve orada hiçbir id kâhin tarafında deterministik olmayan olarak listelenmez.
 
 **A1-drift sınıf kabulü (yinelemeli motorlar, hesaplanan üyelik).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`,
@@ -557,12 +621,26 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Kâhin kabul edilmiş bozuk bir durumda (init_rank / pathplan ailesi) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **graphviz 16.1.2'den beri kâhin bu aile için hiçbir şey yazmaz.** `dot` artık yerleşim
-> bir hata bildirdiğinde işlemeyi atlar; bu yüzden `1581`, `1939`, `2470`,
-> `2471`, `2796`, `2825` ve `graphs-structs` taramada kâhin hatasıdır,
-> conformant veya diverged satırı değildir; `1435` etkilenmez. Port bunları
-> aşağıda anlatıldığı gibi hâlâ işler. Bkz. [16.1.2 işleme atlama](#render-skip-16-1-2). Aşağıdaki
-> metin, graphviz 16.1.1'e kadarki durumu anlatır.
+> **graphviz 16.1.2'den beri kâhin bu aile için hiçbir şey yazmaz.** `dot` artık
+> yerleşim bir hata bildirdiğinde işlemeyi atlar; bu yüzden `1939`, `2470`,
+> `2471` ve `2796` taramada kâhin hatasıdır, conformant veya diverged satırı
+> değildir; `1435` etkilenmez. Port bunları aşağıda anlatıldığı gibi hâlâ işler.
+> Bkz. [16.1.2 işleme atlama](#render-skip-16-1-2). Aşağıdaki metin, graphviz
+> 16.1.1'e kadarki durumu anlatır.
+>
+> **`graphs-structs` artık üye değildir.** Bir yuvarlama hatası, kayıt portlu
+> kenarının uç noktasını yönlendirme çokgeninin dışına koyuyordu. Yamalı referans
+> bu noktayı graphviz!5265'ten ([U12](#u12)) beri kabul eder: kenarı yönlendirir
+> ve port [#450](https://github.com/knowvah/dot-engine/issues/450)'den beri ona
+> eşittir.
+>
+> **`1581` ve `2825` artık üye değildir.** Her birinde bir kümenin içinde ve
+> kümeden sonra bildirilen bir rank set içinde bir düğüm vardır; bu, kümenin
+> sıralarını bozuyordu. graphviz!5195 bu nedeni düzeltti ([U2](#u2)). Yamalı
+> referans düzeltmeyi taşır ve port onu
+> [#376](https://github.com/knowvah/dot-engine/issues/376)'dan beri izler: iki graf
+> da hatasız yerleşir ve port yerel sürüme eşittir. Aşağıda onlar hakkında
+> söylenenler o düzeltmeden önceki durumdur.
 
 **Etkilenenler (graphviz 16.1 taraması):** `1435` (structural-match, bir spline
 kontrol noktasında maxΔ 0.39; 15.x kâhinine karşı 503'tü — düşüş ikili aramayla
@@ -611,9 +689,10 @@ iptal yolunda değiştirir. `2825` artık `conformant`'tır (4 öğeli çıktı,
 bayt bayt özdeş). Her iki kısmın tam mekanizma izi için bkz.
 `.agent-notes/2825-rebuild-vlists-abort.md`. `1581` tutarsız duruma hiç ulaşmaz
 (`rebuild_vlists` değil, *farklı* bir yukarı akış küme penceresi hatası); bu yüzden
-hayatta kalan grafı tam olarak yerleştirir — bu boşluk açık kalır. `1581`
+hayatta kalan grafı tam olarak yerleştirdi; bu boşluk
+[#376](https://github.com/knowvah/dot-engine/issues/376) ile kapandı. `1581`
 üzerindeki kâhin çıktısı, yukarı akış tarafından tanımlanmış anlamı olmayan kurtarma
-enkazıdır. Kanıt:
+enkazıydı. Kanıt:
 [`1581`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1581.md).
 Bu girdilerin her birinde bozuk olan, graphviz'in kendi ifadesiyle **C kâhinidir**:
 `2471`, `1939` ve `1435` yukarı akışta
@@ -626,7 +705,8 @@ durumundadır (sorunlar
 olan [taslak MR !4849](https://gitlab.com/graphviz/graphviz/-/merge_requests/4849)
 birleştirilmemiş bir taslak olarak kalıyor (son düzenleme 2026-03-20).
 `graphs-structs`, kararlı graphviz 15.0.0'ın doğru işlediği eski kayıt-yönlendirme
-kaybı sınıfıdır (#102/#242/#274/#1323) — bir geliştirme derlemesi kâhin gerilemesi.
+kaybı sınıfıydı (#102/#242/#274/#1323) — graphviz!5265'in ([U12](#u12)) düzelttiği
+bir geliştirme derlemesi kâhin gerilemesi.
 
 **C ne yapar.** `init_rank` üyelerinde (`2796`, `2471`, `1939`), yerel dot'un x
 koordinatı yardımcı grafı, küme duvarı kısıt kenarları üzerinden yönlü bir döngü
@@ -699,39 +779,74 @@ içinde saklanır). Teşhis çıktıları: `.agent-notes/2471-stale-cluster-wind
 
 ### A5. Geçersiz girdi baytları (kodlama temsili) {#a5-invalid-input-bytes-encoding-representation}
 
-**Etkilenenler:** `1367` (diverged, maxΔ 0 — tam olarak bir yapısal fark).
+**Etkilenenler:** #207'den beri taramada hiçbiri. `1367` tek kayıttı (diverged,
+maxΔ 0, bir yapısal fark); artık **conformant**'tır ve kabulü emekli edilmiştir.
+A5 altında kalan, dize API'sinin kendi sınırı ve aşağısındaki iki paragraftır.
 
-**Ne farklı.** Girdi dosyası, bir düğüm adının içinde çıplak bir UTF-8 devam baytı
-(`0x80`) içerir. C, çıplak devam baytlarını 0x80–0xBF “kendilerini temsil eden geçerli
-karakterler” olarak ele alır (`lib/common/utils.c:1200-1207`, uyarı yok) ve düğüm adı
-`<title>` metni karakter kümesi dönüştürmesini tamamen atlar (`agnameof` baytları
-doğrudan `gvputs_xml`'e akar). Bu nedenle kâhin SVG'si ham baytı içerir ve bildirilen
-kodlamasına rağmen **geçerli UTF-8 değildir**. Port, geçersiz UTF-8 girdisini latin1
-geri dönüşüyle çözer (`0x80 → U+0080`) ve iyi biçimlendirilmiş UTF-8 yayar
-(`\xc2\x80`).
+**Ne farklıydı.** `1367`, bir düğüm adının içinde çıplak bir UTF-8 devam baytı
+(`0x80`) içerir. C, çıplak devam baytlarını 0x80–0xBF “kendilerini temsil eden
+geçerli karakterler” olarak ele alır (`lib/common/utils.c:htmlEntityUTF8`, uyarı
+yok) ve düğüm adı `<title>` metni karakter kümesi dönüştürmesini tamamen atlar
+(`agnameof` baytları doğrudan `gvputs_xml`'e akar). Bu nedenle kâhin SVG'si ham
+baytı içerir ve bildirilen kodlamasına rağmen **geçerli UTF-8 değildir**. Derlem
+düzeneği böyle bir dosyayı eskiden Latin-1 olarak çözüyordu (`0x80 → U+0080`); bu
+yüzden port iyi biçimlendirilmiş UTF-8 yayıyordu (`\xc2\x80`).
 
-**Neden kabul edildi.** Portun G/Ç sınırı JS dizgeleridir (tarayıcı kitaplığı).
-Ham geçersiz bir bayt, `renderSvg`'nin dizge dönüş değeri üzerinden gidip gelemez;
-C'yi bayt bayt eşleştirmek, her tüketici için çıktı kodlamasını bozmak anlamına
-gelirdi. latin1 geri dönüşü, C'nin kendi “Latin-1 olarak ele alınır” kurtarma
-anlamını yansıtır (`utils.c:1249`). Bu, kodun altındaki bir kısıttır — temsil
-katmanı — port etmeyi reddettiğimiz taşınabilir bir davranış değil. 1367'deki
-geri kalan her şey uyumludur: öğe sayıları (23 polyline / 103 text / 44 polygon /
-24 path) ve tüm koordinatlar decorate (T6) düzeltmesinden sonra eşleşir.
+**Nasıl kapatıldı.**
+[ADR-0005](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0005-byte-faithful-input.md),
+porta C'nin bayt modelini verir. `parse`, dosyanın baytlarını bir `Uint8Array`
+olarak alır; düzgün biçimlendirilmiş hiçbir UTF-8 dizisinin parçası olmayan bir
+bayt, tek bir eşleşmemiş düşük vekil (U+DC00 + bayt) olarak taşınır, bir bayt
+olarak ölçülür ve `encodeBytes` tarafından o bayt olarak geri yazılır. Derlem
+işçileri artık bayt okuyup yazdığı için aynı değişiklik ailenin geri kalanını da
+kapattı: `1472` (etiket genişlikleri, xdot `T` bayt sayısı, iki Latin-1 geri dönüş
+uyarısı; `-Tdot` ve `-Txdot` üzerinde yerel sürüme bayt bayt eşit), yedi motordaki
+`graphs-b56` `plain` satırları ile `share-Latin1` ve `windows-Latin1` `json`
+satırları.
 
-**Aynısı HTML `SIDES` uyarıları için de geçerlidir.** `sidesfn`
+**Bir dize hâlâ neyi yapamaz.** `renderSvg`, `tryRenderSvg` ve `renderSvgAsync`
+bir dize alır; `parse(string)` de öyle. Bir dizenin “`0x80` baytı” demenin bir yolu
+yoktur: U+0080, geçerli iki baytlık `C2 80` dizisidir ve port da onu öyle ölçer ve
+yazar. Geçerli UTF-8 olmayan bir dosya için yerel sürümün sonucunu isteyen bir
+çağıran, `parse` işlevine baytları verir. Bu, API'nin sözleşmesidir; hiçbir derlem
+satırında bir fark değildir. Diğer artık durumlar ADR-0005'te listelenir:
+`charset=latin1` bayt girdisinde düzgün biçimlendirilmiş çok baytlı bir dizi (C
+onu bayt bayt dönüştürür, port karakteri korur) ve geçersiz bayt içeren HTML
+benzeri etiketler.
+
+**HTML `SIDES` uyarıları bir baytı karakter olarak gösterir.** `sidesfn`
 (`lib/common/htmllex.c`), değerin `l`, `t`, `r` veya `b` olmayan her baytı için bir
 kez uyarır. Baytı `%c` ile, işaretli `char` değerini ise `%d` ile yazdırır. ASCII
 olmayan bir harf için (`é`, `0xC3 0xA9`'dur) yerel sürüm iki tek başına bayt yazar,
 dolayısıyla onun stderr çıktısı da geçerli UTF-8 değildir. Port aynı iki uyarıyı
 aynı sayılarla yazdırır (`-61`, `-87`). Uyarıları JS dizgeleri olduğundan, her baytı
-o Latin-1 kod noktasına sahip karakter olarak gösterir (`Ã`, `©`).
+o Latin-1 kod noktasına sahip karakter olarak gösterir (`Ã`, `©`). #207 bunu olduğu
+gibi bıraktı (kapsamı dışındaydı).
 
-**Aynı durum etiketlerdeki bazı sayısal karakter başvuruları için de geçerlidir.** `htmlEntityUTF8` (`lib/common/utils.c`), bir başvurunun değerini kendisi bir ila üç bayt olarak yazar. `&#127;`, `&#2047;`, bir vekil (`&#55296;` ile `&#57343;` arası) ve `0xFFFF` üzerindeki her değer için (`&#128512;` `FF 98 80` verir) bu baytlar geçerli UTF-8 değildir ve yerel sürüm bunları olduğu gibi yazar. Port, başvurunun adlandırdığı karakteri yazar. Metin genişliği bayt başına tahmin edildiğinden etiketin genişliği de farklı olabilir. HTML etiketleri etkilenmez: expat başvurularını geçerli UTF-8'e çözer.
+**Etiketlerdeki bazı sayısal karakter başvuruları karakterlerini korur.**
+`htmlEntityUTF8` (`lib/common/utils.c`), bir başvurunun değerini kendisi bir ila üç
+bayt olarak yazar. `&#127;`, `&#2047;`, bir vekil (`&#55296;` ile `&#57343;` arası)
+ve `0xFFFF` üzerindeki her değer için (`&#128512;` `FF 98 80` verir) bu baytlar
+geçerli UTF-8 değildir ve yerel sürüm bunları olduğu gibi yazar. Port, başvurunun
+adlandırdığı karakteri yazar (vekil için U+FFFD). Metin genişliği bayt başına
+tahmin edildiğinden etiketin genişliği de farklı olabilir. HTML etiketleri
+etkilenmez: expat başvurularını geçerli UTF-8'e çözer. Bayt modeli artık yerel
+sürümün baytlarını tutabilirdi, ancak bunları yazmak dize girdisinin çıktısını
+değiştirirdi; #207 kararı bunu dışlamıştır. Soru
+[#339](https://github.com/knowvah/dot-engine/issues/339) altındadır.
 
-**Kanıt.**
-[`1367`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
-karşılaştırma sayfası (yan yana işleme + kanıt kaydı).
+**`charset=latin1` altında ham bir DEL tek baytını korur.** `latin1ToUTF8`
+(`lib/common/utils.c`), bir değeri yalnızca `0x7F` altındaysa tek bayt olarak
+yazar; bu yüzden `charset=latin1` bir grafta yerel sürüm `7F` baytını `C1 BF`
+olarak yazar ve bu geçerli UTF-8 değildir. Port, `&#127;` için yaptığı gibi, hem
+dize hem bayt girdisinde U+007F'yi korur; aynı sorudur, #339.
+
+**Kanıt.** `1367` için #207 öncesi durum:
+[karşılaştırma sayfası](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
+(yan yana işleme + kanıt kaydı). Kapanış için:
+[`plans/issue-207-byte-input/harness/survey-head.md`](https://github.com/knowvah/dot-engine/blob/main/plans/issue-207-byte-input/harness/survey-head.md)
+içindeki erişim satırı tablosu ve `src/common/html-entities.bytes.test.ts`
+tarafından yeniden oynatılan 45 kâhin sınaması.
 
 ---
 
@@ -869,7 +984,7 @@ kısmi düzeltme çürütülmüştü) çürütüldü: birleştirme noktaları so
 Port artık `points2coeff` (`route.c:397-398`), `splineintersectsline` (371-372, 374,
 360-361, 383-384), `solve3` (`solvers.c:41, 43, 46`) ve satır içi `solve2`'sindeki
 (80, 85) her birleştirmeyi yansıtır; `solve3`/`solve2`/`solve1` C'nin biçimine yeniden
-taşındı. `2646`'nın yakalanan 42.432 `Proutespline` çağrısının tümü kâhinle bit
+taşındı. `2646`'nın yakalanan 42 432 `Proutespline` çağrısının tümü kâhinle bit
 düzeyinde özdeştir (günlük satırı “T7 land”). Özgün teşhis (mekanizma için hâlâ geçerli):
 `plans/residual-cleanup/analysis/2646-fp-contract.md`.
 
@@ -911,19 +1026,24 @@ birleştiriyor.
 Tam teşhis:
 `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
-**Öykünülen istisna (kabul edilmedi): `triang.c:ccw`.** Bir birleştirme noktası
-kabul edilmek yerine bit bit YENİDEN ÜRETİLİR: pathplan'ın `ccw`'si `fnmul`+`fmadd`
-olarak derlenir (tam ilk çarpım − yuvarlanmış ikinci), bu yüzden bir doğru parçası
-uç noktasına bit düzeyinde eşit bir sorgu noktası ISON yerine ISCW/ISCCW sınanır.
-`shortest.c:pointintri` bu durumda çokgen köşe uç noktalarını reddeder (“destination
-point not in any triangle”) ve `makeMultiSpline` her birleşik 2-döngü için düz
-yönlendirmeye geri döner — portun eşlemesi gereken büyük, kesikli, derlem genelinde
-bir davranış. Yukarıdaki `solve3`/`poly_init` noktalarından (derlenmiş ifade
-ağaçlarının derinlerinde, düzeltme çürütüldü) farklı olarak `ccw`, temiz
-anlambilimli tek, bağımsız derlenmiş bir işlevdir; bu yüzden `src/pathplan/triang.ts`
-ona öykünür: düz ve birleşik işaretlerin kanıtlanabilir biçimde uyuştuğu yerde
-muhafazakâr bir hata sınırlı düz-double hızlı yol ve sıfıra yakın durumlar için tam
-bir Dekker çarpımı + ikili-BigInt yolu.
+**Öykünülen istisna (kabul edilmedi): `visibility.c:area2`.** Bir birleştirme
+noktası kabul edilmek yerine bit bit YENİDEN ÜRETİLİR: pathplan'ın `area2` işlevi
+`fnmul`+`fmadd` olarak derlenir (tam ilk çarpım − yuvarlanmış ikinci); bu yüzden
+işareti, doğru parçası üzerindeki her nokta için 0 değildir, parçanın bir uç
+noktasına bit düzeyinde eşit bir sorgu noktası için bile.
+`src/pathplan/visibility.ts` aynı çarpımı birleştirir ve işareti
+`src/pathplan/triang.ts:area2Sign` alır: düz ile birleşik işaretlerin
+kanıtlanabilir biçimde uyuştuğu yerde düz fark, sıfıra yakın durumlarda ise
+birleşik değer karar verir. graphviz!5265'e ([U12](#u12)) kadar işlev
+`triang.c:ccw` idi ve bu işaret bir uç noktayı her üçgenin dışına koyduğunda
+(“destination point not in any triangle”) `Pshortestpath` başarısız oluyordu:
+`makeMultiSpline` bu durumda her birleşik 2-döngü için düz yönlendirmeye geri
+dönüyordu. [#450](https://github.com/knowvah/dot-engine/issues/450)'den beri 1e-6'dan
+az dışarıda kalan bir uç nokta, her iki tarafta da en yakın üçgeni alır.
+<!-- Code review: the translated divergences pages still describe
+triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
+the only signal. Revisit if the next translation pass skips divergences.md or
+graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -938,7 +1058,10 @@ yönlendiricinin dörtgenlerini gerçek aritmetikte **tam eşdairesel** yapar; b
 tam iç çember yüklemi bir bıçak sırtında durur: girdi ULP'si işaretini çevirir,
 kısıtlı-Delaunay köşegeni çevrilir ve kâhinde `Pshortestpath`'te başarısız olan
 koridor çokgeni (“destination point not in any triangle” → düz spline geri dönüşü)
-portta başarılı olur (veya tersi). Ortaya çıkan spline'lar ~0.2–0.5pt farklıdır.
+portta başarılı olur (veya tersi). Ortaya çıkan spline'lar ~0.2–0.5pt farklıdır. graphviz!5265'ten
+([U12](#u12)) beri bir koridor, yuvarlama bir köşeyi dışarı koyduğu için artık
+başarısız olmaz; dolayısıyla sınıfın bu etkisi ortadan kalkmıştır; çevrilmiş bir
+köşegen yine de başka bir koridor seçebilir.
 (artık kapatılmış) **A3**/**A8**'in kardeşi: C kaynak anlambiliminin altında indirgenemez bir kayan nokta
 taşınabilirliği kısıtı — eşleştirmek, JS'de Apple libm'in tam `sin`/`cos`
 yuvarlamasını yeniden üretmeyi gerektirirdi.
@@ -970,6 +1093,8 @@ hypot politikası yoktur).
 öyününce (pathplan `triang.ts`) uyumlu oldu: koridor başarısızlığı, portun artık bit
 bit yeniden ürettiği FMA'lı `pointintri` köşe-uç noktası reddiyle belirlenir; bu
 yüzden CDT köşegeni ULP beraberliği orada artık yüzeye çıkmaz.
+graphviz!5265'ten ([U12](#u12)) beri koridor hiçbir tarafta başarısız olmaz ve
+`2168_1`, neato, circo, fdp ve sfdp üzerinde yerel sürüme eşittir.
 
 **Neden kabul edildi (indirgenemezlik kontrollü bir deneyle kanıtlandı).** CDT'nin
 kendisi aklanmıştır: portun `mkSurface`'i GTS 0.7.6'nın artımlı eklemesinin sadık bir
@@ -1042,7 +1167,7 @@ edildi; tam kök neden analizi: `.agent-notes/twopi-2470-rca.md` (kimliğin saba
 “geçmesinin” bir port gerilemesi değil, bayat bir kâhin ikilisinin artefaktı olduğunu
 da belgeler).
 
-**osage `1855` — engel köşesi fp-contract bulaşması.** Yukarıdaki twopi `1855` radyal
+**osage `1855` — engel köşesi fp-contract bulaşması (osage, düzeltildi).** Yukarıdaki twopi `1855` radyal
 ayna kaydından farklı olarak osage altında düğüm merkezleri kâhinle bit düzeyinde
 tamdır ve 110 çizim işlemi farkı, bir düğüm satırının ayna tarafına yerleştirilmiş
 üç engel yönlendirmeli kenardır (X bit düzeyinde tam, Y yansıtılmış).
@@ -1057,7 +1182,12 @@ ve Dijkstra yukarı/aşağı homotopi beraberliğini ayna tarafına çözer. Kon
 deney: C'nin tam engel koordinatlarını başka türlü dokunulmamış porta enjekte etmek
 **sıfır** ayrışan kenar verir; bu, yasal-düzenleme, görünürlük, Dijkstra ve spline
 zincirini tümüyle aklar; yalnızca C'nin libm `cos`/`sin`'ini enjekte etmek etkisizdir.
-2026-07-11'de kabul edildi; tam kök neden analizi: `.agent-notes/osage-spline-family-rca.md`.
+2026-07-11'de kabul edildi; tam kök neden analizi:
+`.agent-notes/osage-spline-family-rca.md`. Kâhinin birleştirilmiş çarp-topla
+işlemlerini modelleyen `af7e291b` ile düzeltildi: 2026-12-16 taramasında osage
+`1855` xdot, json ve plain üzerinde geçer; bu yüzden motor, json ve plain
+girdileri kaldırılmıştır. Aynı tarama, artık uyumlu olan fdp `2183`, `56` ve
+`graphs-viewport` için json girdilerini de kaldırır.
 
 **b29 ailesi (twopi, düzeltildi).** Dört b29 varyantı tek bir bıçak sırtını
 paylaşıyordu: `EqmtTyp` kenar etiketi (`Node14732->Node14731`), sonucu çevredeki
@@ -1124,7 +1254,13 @@ tam simetrik 18.0 değeri etrafında `node2.y`'yi `node8.y`'nin bir ULP üstüne
 `closestSide`'ın dyna baş portu seçimi tam o beraberlikte TOP/BOTTOM'u çevirir; düğüm
 konumları ve kutular aksi halde kâhinle bit düzeyinde özdeştir; **2026-10-18'de kaldırıldı** — portun DIST2'si clang'ın birleştirilmiş (fused) biçimini kullandığından beri uyumludur; bu biçim bu tam eşitliği C gibi çözer).
 
-**sfdp motor hattı — `241_0` (A9'dan A1'e yeniden sınıflandırıldı, 2026-10-23).**
+**sfdp motor hattı — `241_0` (A9'dan A1'e yeniden sınıflandırıldı, 2026-10-23;
+2026-12-24'te emekli edildi).** graphviz!5265'ten ([U12](#u12),
+[#450](https://github.com/knowvah/dot-engine/issues/450)) beri 0.01 pt üzerinde
+hiçbir farkı yoktur: aşağıdaki sürüklenme hâlâ oradadır ve yalnızca son
+basamakları oynatır, çünkü artık iki taraf da grafın her koridorunu yönlendirir
+(yerel sürüm dört uç noktayı yeni daldan geçirir). Bu paragrafın geri kalanı
+geçmiş kaydıdır.
 <a id="a9-sfdp-fp-ties"></a> sfdp xdot motor hattı (`parity-sfdp.json`,
 yerel `dot -Ksfdp -Txdot`, ±0.5), burada `241_0`'ı CDT eşdairesel iç çember beraberliği
 olarak listelemişti. `fix(T28)` bunu araçlandırılmış bir yerel sfdp ile yeniden teşhis etti:
@@ -1192,18 +1328,24 @@ düzeltilmiş enjektörle yapılan yeni bir sfdp nedenlendirme yenilemesi (2026-
 onun da 0'a enjekte edildiğini doğruladı ve kabulü kaldırıldı (yukarıdaki
 `2095 reclassified` notuna bakın).
 
-**sfdp `2168_3` — `poly_init` içinde Apple libm `sin` 1 ULP farkı (kapatıldı, indirgenemez).** **Etkilenen:** sfdp `2168_3` (yalnızca stderr: port bir fazladan `Pshortestpath` uyarısı verir; xdot motor hattı taraması geçer, çünkü iki taraf da düz çizgilere döner). **Ne farklı:** `shapes.c:2329` `temp = GAP / sin(gamma)` hesaplar (port `src/common/poly-sizing.ts:379`); gamma = 1.0092081171617377 için macOS libm 0.8464104077694533, V8 doğru yuvarlanmış 0.8464104077694532 değerini döndürür (1 ULP). Fark, multispline yönlendiricisine (`neatosplines.c:428,444` → `multispline.c:598`) yönlendirici noktası 10/18, y 28.391789367446776 ile …78 olarak ulaşır; eşçemberli yamuk (9, 10, 15, 16. noktalar) bu kez farklı bir Delaunay köşegeniyle üçgenlenir, böylece kenar 1'in koridor çokgeni farklılaşır ve `Pshortestpath` portun çokgeninde başarısız olur. **Neden kabul edildi:** yalnızca bu `sin` değerini enjekte eden kontrollü bir deney stderr'i, üçgenleri, çokgenleri ve xdot'u yerelle özdeş yapar (tek başına `atan2` yapmaz); sfdp konumları bit düzeyinde eşittir ve incircle yüklemi, pathplan, `makeObstacle` hypot'u ve ana hat halkası aritmetik sırası elenmiştir. Eşleşme, kaynağı herkese açık olmayan Apple `sin`'in bit-tam bir modelini gerektirir; hiçbir taşınabilir kod bunu yeniden üretemez (`arm-pow.ts` emsaliyle aynı sınır). **Kanıt:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), 2026-10-20 T13 satırı.
+**sfdp `2168_3` — `poly_init` içinde Apple libm `sin` 1 ULP farkı (2026-12-24'te çözüldü).** graphviz!5265'ten ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) beri iki taraf da kenarı yönlendirir ve hiçbir şey yazdırmaz; xdot bayt bayt eşittir; `sin` farkı hâlâ oradadır ve hiçbir çıktıyı değiştirmez. Bu paragrafın geri kalanı geçmiş kaydıdır. **Etkilenen:** sfdp `2168_3` (yalnızca stderr: port bir fazladan `Pshortestpath` uyarısı verir; xdot motor hattı taraması geçer, çünkü iki taraf da düz çizgilere döner). **Ne farklı:** `shapes.c:2329` `temp = GAP / sin(gamma)` hesaplar (port `src/common/poly-sizing.ts:379`); gamma = 1.0092081171617377 için macOS libm 0.8464104077694533, V8 doğru yuvarlanmış 0.8464104077694532 değerini döndürür (1 ULP). Fark, multispline yönlendiricisine (`neatosplines.c:428,444` → `multispline.c:598`) yönlendirici noktası 10/18, y 28.391789367446776 ile …78 olarak ulaşır; eşçemberli yamuk (9, 10, 15, 16. noktalar) bu kez farklı bir Delaunay köşegeniyle üçgenlenir, böylece kenar 1'in koridor çokgeni farklılaşır ve `Pshortestpath` portun çokgeninde başarısız olur. **Neden kabul edildi:** yalnızca bu `sin` değerini enjekte eden kontrollü bir deney stderr'i, üçgenleri, çokgenleri ve xdot'u yerelle özdeş yapar (tek başına `atan2` yapmaz); sfdp konumları bit düzeyinde eşittir ve incircle yüklemi, pathplan, `makeObstacle` hypot'u ve ana hat halkası aritmetik sırası elenmiştir. Eşleşme, kaynağı herkese açık olmayan Apple `sin`'in bit-tam bir modelini gerektirir; hiçbir taşınabilir kod bunu yeniden üretemez (`arm-pow.ts` emsaliyle aynı sınır). **Kanıt:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), 2026-10-20 T13 satırı.
 
 ---
 
 ### A10. Poliomino paketlemede V8 `Map` boyut sınırı (`2784`, paketleme tabanlı beş motor) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
-**graphviz 16.1.3'teki durum: geçerli kayıt yok.** 16.1.3'ün sayfalama değişikliği
-([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) `2783` ve
-`2784`'ü `dot` taramasında structural match yapar; bu yüzden ikisi de taramanın conformant
-kümesinden ve her taramadan çıktı, kayıt girdileri de kaldırıldı. Sınırın kendisi
-değişmedi ve taramalara geri dönerlerse yine geçerlidir. Bu bölümün geri kalanı
-graphviz 16.1.2'yi anlatır.
+**graphviz 16.1.3'teki durum: sınır geçerli, ancak 2026-12-25'ten beri
+taramaların dışında ve girdisiz** (bu bölümün son paragrafı). 16.1.3 sayfa
+boyutunu doyurur ([#358](https://github.com/knowvah/dot-engine/issues/358),
+`lib/common/emit.c:init_job_pagination`), port da öyle yapar; bu yüzden `2783` ve
+`2784`, `dot` taramasında conformant'tır. Sınırın kendisi değişmedi. Port her iki
+kimlikte, beş motorun tümünde, xdot, `json` ve imagemap'te
+`Map maximum size exceeded` fırlatır (30 çalıştırmanın 30'unda, 2026-12-14). Yamalı
+16.1.3 kâhini tamamlar: `2783` üzerinde `circo` ile 2147483647 adımını ve
+2 011 656 764 hücreyi, yani portun ulaştığı aynı sayıları, 68.4 GB rezident
+bellekle yazdırır (2026-12-15).
+
+Bu bölümün geri kalanı graphviz 16.1.2'yi anlatır.
 
 **Etkilenenler:** `2784` ve `2783`, `circo`, `twopi`, `neato`, `fdp` ve `sfdp` üzerinde.
 Port, beş motorun tümünün xdot, `json` ve imagemap taramalarında hata fırlatır.
@@ -1213,14 +1355,15 @@ istisnadır: yerel tamamlanır ve port hata fırlatır). Yerel, bu girdilerde 18
 sürer; bu yüzden makine yüklüyken bir `json` veya imagemap satırı da kâhin hatası olarak
 okunabilir. `dot`, `osage` ve `patchwork` üzerinde ikisi de geçer.
 
-`2783`, `2784` ile aynı biçimdedir ve taramalara graphviz 16.1.2'de girdi. Onun
-15 port hatası satırının henüz kayıt girdisi yoktur; bu yüzden panolar bunları
-kabul edilmemiş port hataları olarak gösterir; `2784`'ün `twopi`, `neato`, `fdp` ve
-`sfdp` üzerindeki `json` satırları da öyle.
+`2783`, `2784` ile aynı biçimdedir ve taramalara graphviz 16.1.2'de girdi.
+16.1.2'de onun 15 port hatası satırının kayıt girdisi yoktu; bu yüzden panolar
+bunları kabul edilmemiş port hataları olarak gösteriyordu; `2784`'ün `twopi`,
+`neato`, `fdp` ve `sfdp` üzerindeki `json` satırları da öyle. `1ac8efd5`'ten
+yukarıdaki 16.1.3 girdilerine kadar 30 satırın hiçbirinin girdisi yoktu.
 
 **Ne olur.** `lib/pack/pack.c`, bir bileşenin kapladığı hücreleri bir `PointSet`
 içinde tutar. `2784` için (3e16 pt yüksekliğinde tek bir düğüm, `splines="ortho"`)
-sadık tamsayı `step`/yerleştirme aritmetiği 2.011.656.764 hücre gerektirir; yerel
+sadık tamsayı `step`/yerleştirme aritmetiği 2 011 656 764 hücre gerektirir; yerel
 16.1.0 bunu 67.3 GB rezident bellekle (101 GB tepe) 482 sn'de tamamlar. Portun
 `PointSet`'i bir JavaScript `Map`'idir ve V8 onu 2^24 girdiyle sınırlar; bu yüzden
 `Map maximum size exceeded` fırlatır.
@@ -1228,22 +1371,29 @@ sadık tamsayı `step`/yerleştirme aritmetiği 2.011.656.764 hücre gerektirir;
 **Neden kabul edildi.** Kodun altında bir çalışma zamanı sınırı, mantık boşluğu
 değil; neden `97fcccd8`'nin sadık aritmetiğidir (ondan önce port küçük, yanlış bir
 yerleşim hesaplıyor ve sınıra hiç ulaşmıyordu). Kabul edilen sonuç bir `diverged`
-hükmü değil, fırlatılan bir hatadır; bu yüzden
+hükmü değil, fırlatılan bir hatadır; bu yüzden 2026-12-26'ya kadar
 `accepted-divergences-engines.json`, `accepted-divergences-json.json` ve
 `accepted-divergences-map.json` içindeki girdiler
 `errIncludes: "Map maximum size exceeded"` ile birlikte `verdict: "port-error"`
-bildirir: bir port hatasını yalnızca bu mesajı taşıdığında kabul ederler. `2784`
-üzerinde farklı bir başarısızlık, kabul edilmemiş bir hata olarak ortaya çıkar ve
-`registry-staleness.test.ts` girdiyi bayat olarak işaretler. Kanıt:
+bildiriyordu. Kanıt:
 [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/2784-pack-cells.md).
 
-### A11. Dejenere girdide GTS Delaunay yüz sırası — indirgenemez {#a11-gts-delaunay-face-order-on-degenerate-input}
+**2026-12-25'ten beri taramalardan hariç.** Her iki kimlik de bu beş motor için
+`test/corpus/engine-exclusions.json` içindedir: yerel sürümün bu sınırı
+doğrulaması her seferinde dakikalar ve yaklaşık 65 GB gerektirir. Kayıt girdileri
+kaldırılmıştır. Bu kimliklerde farklı bir başarısızlık artık taramalarda
+görünmez.
 
-**Etkilenenler:** Girdi dejenere olduğunda GTS üzerinden üçgenleme yapan yerleşimler (`lib/neatogen/delaunay.c`; 16.1 oracle'ı GTS 0.7.6'yı bağlar): kenarlar üzerindeki noktalar veya eşçevresel ızgaralar.
+### A11. Dejenere girdide GTS Delaunay yüz sırası — KAPATILDI {#a11-gts-delaunay-face-order-on-degenerate-input}
 
-**Ne farklı.** Port, Delaunay yüzlerini oluşturulma sırasına göre numaralandırır ve her yüzün komşularını (`neigh`) aynı sırayla dizer. Yerel GTS yüzleri `GHashTable` sırasıyla numaralandırır: `closest_face` işaretçi anahtarlı bir tabloyu dolaşır; bu yüzden yüz kimlikleri ve komşu sırası öbek adreslerine bağlıdır ve çalıştırmalar arasında değişir. Yüz sırasından türetilen her şey bu nedenle belirli bir yerel çalıştırmadan farklı olabilir.
+[U13](#u13) ile kapatıldı: kâhin GTS olmadan üçgenler ve yüzlerini, portun izlediği
+tek bir sabit sırayla verir
+([#433](https://github.com/knowvah/dot-engine/issues/433)). GTS yüzleri işaretçi
+anahtarlı bir tablonun sırasıyla numaralandırıyordu; bu yüzden yerel sürümün kendi
+sırası çalıştırmalar arasında değişiyordu: tek bir dejenere girdide 60 çalıştırma
+22 çıktı verdi. `test/triangulation/oracle.test.ts` yüzleri C'ninkilerle sırayla
+karşılaştırır.
 
-**Neden kabul edildi.** Deterministik bir hedef yoktur. Yerel ikilinin tek bir dejenere girdi üzerindeki 60 çalıştırması, ASLR kapalı ve `MallocNanoZone=0` iken bile 22 farklı çıktı verdi; değişkenlik kodun altındaki oracle'ın özelliğidir, portun kusuru değildir. Yüzleri kimliğe göre değil, köşe kümesine göre karşılaştırın. Kanıt: 3. bölümün GTS notları (`.agent-notes/post-16-1-followups-3.md`, "GTS face vertex order and nondeterminism").
 
 ### A12. Sözcük çözümleyici hatalarında `<stdin>: ` öneki yok {#a12-no-stdin-prefix-on-lexer-errors}
 
@@ -1251,30 +1401,32 @@ bildirir: bir port hatasını yalnızca bu mesajı taşıdığında kabul ederle
 
 **Ne farklı.** Standart girdiyi okuyan yerel `dot` CLI'ı `<stdin>: syntax error in line N …` yazdırır; port aynı iletiyi `<stdin>: ` öneki olmadan yazdırır.
 
-**Neden kabul edildi.** `aagerror` (`lib/cgraph/scan.l:157`) `InputFile: ` önekini yalnızca `InputFile` ayarlıysa ekler. CLI, standart girdiyi okurken bunu `<stdin>` olarak ayarlar; portun yansıttığı kütüphane girişi `agmemread` ise onu ayarsız bırakır ve önek yazdırmaz. Portta CLI yoktur, dolayısıyla bildirilecek bir şey yoktur. stderr sondası karşılaştırmada öneki normalleştirir.
+**Neden kabul edildi.** `aagerror` (`lib/cgraph/scan.l:157`) `InputFile: ` önekini yalnızca `InputFile` ayarlıysa ekler. CLI, standart girdiyi okurken bunu `<stdin>` olarak ayarlar; portun yansıttığı kütüphane girişi `agmemread` ise onu ayarsız bırakır ve önek yazdırmaz. Portta CLI yoktur, dolayısıyla bildirilecek bir `InputFile` yoktur. stderr sondası karşılaştırmada öneki normalleştirir.
 
-### A13. `_background` yeniden oynatımında serbest bırakılmış dolgu rengi (svg) {#a13-freed-fill-in-the-background-replay}
+### A13. `_background` yeniden oynatımında serbest bırakılmış dolgu rengi (svg) — KAPATILDI {#a13-freed-fill-in-the-background-replay}
 
-**Etkilenenler:** El yazısıyla yazılmış `_background` (veya grafın `_draw_`) özniteliğinin ilk dolu işleminin kendi dolgu rengi olmadığı bir girdinin, `bgcolor="red:blue"` gibi gradyan `bgcolor` taşıyan bir grafta svg çıktısı.
+graphviz 16.1.3, gradyan bir `bgcolor`'ın durak renklerini `emit_xdot` grafın çizim
+işlemlerini yeniden oynattıktan önce değil, sonra serbest bırakır (upstream issue
+[2884](https://gitlab.com/graphviz/graphviz/-/issues/2884)). Kendi dolgu rengi
+olmayan bir işlem artık yerel çıktıda da, portun hep yaptığı gibi, gradyanın ilk
+durağını yazdırır. `src/gvc/emit-xdot.test.ts` ve `draw-replay-a13` ikisini birebir
+karşılaştırır.
 
-**Ne farklı.** Yerel, o işlemde `fill=""` yazdırır; port gradyanın ilk durağını yazdırır. xdot RGBA'ya çözülür ve portla uyuşur, bu yüzden yalnızca svg farklıdır.
-
-**Neden kabul edildi.** `emit_background`, svg'nin dolgu durumu hâlâ ona işaret ederken `clrs[0]`'ı serbest bırakır (`lib/common/emit.c:1518`; `gvrender_resolve_color`, `color->u.string = name` değerini korur, `lib/gvc/gvrender.c:193`); bu yüzden yerel çıktı bir renk değil, serbest bırakılmış bellektir; ölçülen 8 çalıştırmanın 8'inde `fill=""` idi. Port, C'nin kastettiği rengi yazdırır. Korpustaki hiçbir girdi buna ulaşmaz; `src/gvc/emit-xdot.test.ts` bunu sabitler.
 
 ### A14. Her kardeş küme çifti için bir yardımcı kenar (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
-**Etkilenenler:** `dot` üzerinde `2475_1`, 5.711 kardeş kümeden oluşan bir graf. V8'in varsayılan yığınıyla (referans makinede 4.192 MB) portun çizimi `JavaScript heap out of memory` ile sonlanır; bu yüzden dot taraması yalnızca bu kimliğe daha büyük bir yığın verir (`test/corpus/survey.ts` içindeki `PORT_HEAP_MB`).
+**Etkilenenler:** `dot` üzerinde `2475_1`, 5 711 kardeş kümeden oluşan bir graf. V8'in varsayılan yığınıyla (referans makinede 4 192 MB) portun çizimi `JavaScript heap out of memory` ile sonlanır; bu yüzden dot taraması yalnızca bu kimliğe daha büyük bir yığın verir (`test/corpus/survey.ts` içindeki `PORT_HEAP_MB`).
 
-**Ne olur.** `separate_subclust` (`lib/dotgen/position.c:454`), `rank` aralıkları örtüşen her kardeş küme çifti için x koordinatının kısıt grafına bir yardımcı kenar ekler ve bunların hepsi `remove_aux_edges` çağrısına kadar ayrılmış kalır. `2475_1` içinde her çift örtüşür: 16.304.905 kenar. Yerel 16.1.0 her biri için yaklaşık 423 B harcar ve 8,41 GB rezident bellekle tepe yapar. Port aynı kenarları aynı sırayla kurar (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
+**Ne olur.** `separate_subclust` (`lib/dotgen/position.c:454`), `rank` aralıkları örtüşen her kardeş küme çifti için x koordinatının kısıt grafına bir yardımcı kenar ekler ve bunların hepsi `remove_aux_edges` çağrısına kadar ayrılmış kalır. `2475_1` içinde her çift örtüşür: 16 304 905 kenar. Yerel 16.1.0 her biri için yaklaşık 423 B harcar ve 8,41 GB rezident bellekle tepe yapar. Port aynı kenarları aynı sırayla kurar (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
 
 **Neden kabul edildi.** Büyüme C algoritmasının kendisine aittir, kardeş küme sayısına göre kareseldir ve yalnızca yerel sürümün tepe değeri bile V8'in varsayılan yığınının iki katıdır. Portun kendi payı giderildi: bir yardımcı kenar önceden 995 B tutuyordu, çünkü her biri ayrıca iki `Port` nesnesi ve boş bir öznitelik `Map`'i taşıyordu; şimdi 458 B tutuyor. Tabloda `cN`, `2475_1`'in ilk N kümesidir ve her hücre rezident bellek tepe değerini ve çalışma süresini verir.
 
 | Girdi | Küme çiftleri | Yerel 16.1.0 | Düzeltmeden önce port | Port |
 |---|---:|---|---|---|
-| c400 | 79.800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
-| c800 | 319.600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
-| c1600 | 1.279.200 | 844 MB, 35 s | 2.424 MB, 131 s | 1.621 MB, 131 s |
-| `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
+| c400 | 79 800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
+| c800 | 319 600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
+| c1600 | 1 279 200 | 844 MB, 35 s | 2 424 MB, 131 s | 1 621 MB, 131 s |
+| `2475_1` | 16 304 905 | 8,41 GB, 1 412 s | `JavaScript heap out of memory` | 10,15 GB, 4 197 s, `conformant` |
 
 Kanıt: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
@@ -1286,7 +1438,123 @@ Kanıt: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Neden kabul edildi.** Bu bir güvenlik düzeltmesidir; yalnızca taşınan bir upstream düzeltmesinin portun davranışını değiştirebileceğini söyleyen ADR-0003 kuralı yerine bakımcı kararıyla (#319, 2026-12-11) yapılmıştır: yerelin çıktısı güvenilmeyen DOT'un SVG'ye olay işleyicileri gibi öznitelikler eklemesine izin verir. Upstream issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts`, `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` probu için kaçışlanmış çıktıyı sabitler.
 
+
+### A16. Bir xdot dizesinin sonundaki yarım karakter atılır {#a16-partial-character-in-an-xdot-string}
+
+**Etkilenenler:** bir dizenin bayt sayısı çok baytlı bir karakterin içinde
+bittiğinde, elle veya başka bir araçla yazılmış xdot metni. Böyle bir metin üç
+yerden gelir: `_background`, `-Tjson`'ın geri okuduğu saklı bir çizim özniteliği
+(örneğin `_tldraw_`) ve işleyici onun yerine yenisini koymadığı için `getDrawOps`'ın
+okuduğu bir öznitelik (örneğin görünmez bir düğümdeki `_draw_`). Graphviz hiçbir
+zaman böyle bir sayı yazmaz. Bunu içerdiği bilinen bir derlem girdisi yoktur.
+
+**Ne farklı.** Dize, son tam karakterinde biter. Yerel sürüm
+(`lib/xdot/xdot.c:parseString`) bir sonrakinin ilk baytlarını da tutar ve bunlar
+geçerli UTF-8 değildir: `T 1 2 0 5 1 -ÿ` portta `""` metnine, yerel sürümde ise
+tek bir `C3` baytına sahiptir. Dizeyi adlandıran bir ileti de buna göre değişir:
+`S 5 -bold中` için yerel sürüm `bold` + `E4` stilinin desteklenmediği uyarısını
+verir; port ise desteklenen `bold` stilini okur ve hiçbir şey yazdırmaz. İşlem
+sayısı ve ayrıştırma hata bayrağı aynıdır: ikisi de sayıda durur ve sonrasındaki
+işlemleri uyarı vermeden atar.
+
+**Neden kabul edildi.** [#330](https://github.com/knowvah/dot-engine/issues/330)
+üzerindeki bakımcı kararı: işlem akışı C'yi izler ve yarım karakter atılır.
+`src/xdot/parse-string-bytes.test.ts` bunu libxdot'un çıktısına karşı sabitler.
+
+
+### A17. Topolojik balıkgözü: C'nin sıfıra böldüğü yerde sonlu konumlar {#a17-topological-fisheye}
+
+**Etkilenenler:** yalnızca `@knowvah/dot-engine/topfish`; tek düğümlü bir graf,
+tüm düğümleri tek bir yerde veya tek bir doğru üzerinde olan bir graf ya da tek
+bir yerde o kadar çok düğümü olan bir graf ki bütün bir komşuluğun (en çok 41
+öğe) hiçbir kapsamı yok.
+
+**Ne farklı.** Smyrna'nın `rescale_layout_polar`'ı
+(`lib/topfish/rescale_layout.c`) yerleşimin yüksekliğine ve her öğenin
+çevresindeki ortalama kenar uzunluğuna böler; biri 0 olduğunda NaN veya sonsuz
+verir. Port her zaman alanın içinde sonlu konumlar verir. Ayrıca `fineNodes`'tan
+fazla düğüm odağın üzerinde olduğunda, C'nin onu birleştirebildiği yerde, odağı
+kendi başına bir öğe olarak gösterir. Dört şeyin hangi resimlerin doğru olduğuna
+etkisi yoktur, ancak portunkileri Smyrna'nın belirli bir çalıştırmasından farklı
+kılar: komşuların sırası (C'ninki bellek adreslerini izler), bir çember üzerindeki
+noktaların iki köşegeni arasındaki seçim, rastgele sayılar (burada sabittir) ve
+tam sayılara kesilmeyen alan.
+
+**Neden kabul edildi.** Bir görüntüleyici NaN konumundaki bir düğümü çizemez.
+[ADR-0009](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0009-topological-fisheye.md)
+her farkı gerekçesiyle listeler. `test/topfish/oracle.test.ts` her adımı
+C'ninkiyle karşılaştırır ve C'nin hangi graflar için sonlu konum vermediğini
+sabitler; `src/topfish/topfish.test.ts` aynı graflarda portunkileri denetler.
+
+
+### A18. Çakışma giderme: bir çember üzerindeki noktaların Delaunay kenarları — KAPATILDI {#a18-delaunay-edges}
+
+[U13](#u13) ile kapatıldı: kâhin artık portla aynı kuralları izler
+([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md))
+ve kabul edilmiş 14 xdot satırının hepsi geçer; `json`, imagemap ve `plain`
+satırları da öyle. Hiçbir girdi kalmamıştır. 2026-12-23'ten
+([#430](https://github.com/knowvah/dot-engine/issues/430)) o zamana kadar port,
+köşegeni bir çember üzerindeki dört noktanın en küçük numaralı olanından alıyor,
+yerel sürüm ise GTS'nin rastgele ulaştığını alıyordu; ayrıca port, GTS'nin dışarıda
+bıraktığı dışbükey zarf kenarlarını tutuyordu.
+[Karşılaştırma sayfası](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md)
+kaydı saklar.
+
 ---
+
+## Taşınan upstream düzeltmeleri (U serisi) {#u-series}
+
+Uygunluk kâhini, graphviz 16.1.3 artı `test/corpus/oracle-patches/` içindeki
+yamalardır
+([ADR-0003](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0003-upstream-fix-forward.md),
+[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+U1'in düzeltmesi 16.1.3 etiketinden sonra upstream'e `e0c59b69a` (graphviz 17.0.0)
+olarak birleştirildi. Taşınan yama artık 16.1.3 etiketinin üzerine cherry-pick
+edilmiş, birleştirilmiş o commit'tir.
+Bir satır U serisine yalnızca upstream merge request'i açıldıktan sonra girer
+(ADR-0003, D2); yama o andan itibaren taşınır ve port C düzeltmesini izler.
+Yalnızca bir fork dalı veya fork issue'su olarak var olan bir düzeltme olduğu
+yerde kalır (örneğin A15 veya bölüm 10 altında). Bir U serisi girdisi kabul edilmiş
+bir fark değildir: port ile yamalı kâhin uyuşur ve düzeltme, sabitlediğimiz bir
+sürüme ulaştığında yama bırakılır.
+
+U2'den U4'e kadar olanlar 2026-12-12'de, porttan önce taşındı
+([#374](https://github.com/knowvah/dot-engine/issues/374)). Port, U2'yi
+[#376](https://github.com/knowvah/dot-engine/issues/376)'dan, U3'ü
+[#377](https://github.com/knowvah/dot-engine/issues/377)'den ve U4'ü
+[#378](https://github.com/knowvah/dot-engine/issues/378)'den beri izler.
+
+| U# | Düzeltme | Upstream (MR/issue) | Yama | Durum | Ne zaman bırakılır |
+|---|---|---|---|---|---|
+| U1 {#u1} | `-Tplain` ve `-Tplain-ext` içindeki `canon`, tırnak gerektirmeyen bir etiketi yazdırırken artık serbest bırakılmış belleği okumaz ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | upstream'e birleştirildi (17.0.0), 16.1.3 üzerine taşındı | sabitlemenin `e0c59b69a` içeren bir sürüme geçişinde |
+| U2 {#u2} | Hem bir kümede hem bir rank set'te bulunan bir düğüm, girdide ikisinden hangisi önce gelirse gelsin kümeden çıkar; böylece kümeler ve rank set'ler artık birleştirilmez: `rank.c:collapse_sets`, rank set'leri kümelerden önce işler. 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 ve 2825'i değiştirir | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (upstream `7bc51aef8`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; port [#376](https://github.com/knowvah/dot-engine/issues/376)'dan beri izler | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U3 {#u3} | Hem ilk hem son sıraya kısıtlanan bir küme, döngü (`trouble in init_rank`) oluşturmak yerine bir uyarıyla ilk sırada kalır: `rank.c:minmax_edges`. Bir küme `min` veya `source` olarak ilk sırada, `max` veya `sink` olarak son sıradadır. 1328 ve 2745'i değiştirir | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (upstream `4807dd738`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; port [#377](https://github.com/knowvah/dot-engine/issues/377)'den beri izler | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U4 {#u4} | `concentrate=true`: birleştirilmiş kenarların baş uçları kendi düğümlerine kırpılır, kümelere giden ve kümelerden gelen yinelenen kenarlar bir kez çizilir ve bir düğümün farklı port'larına giden kenarlar artık düşürülmez. 2764, 2764_1, 2765, 2765_1 ve graphs-b15'i değiştirir | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (upstream `864ff4d98`, `9d92fadfd`, `8ef1a9aee`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; port [#378](https://github.com/knowvah/dot-engine/issues/378)'den beri izler | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U5 {#u5} | neato, tek bir kenarın yönlendirmesi başarısız olduğunda artık bir çokgeni iki kez serbest bırakmaz veya sızdırmaz: `multispline.c:genroute`, `neatosplines.c:makeSpline` | [graphviz!5184](https://gitlab.com/graphviz/graphviz/-/merge_requests/5184) / [graphviz#2883](https://gitlab.com/graphviz/graphviz/-/issues/2883) | `0007`, `0008`, `0009` (upstream `6ff8b0fc9`, eklenti revizyon artışı olmadan; `842a7cf1f`, `54fcdfaab`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; yalnızca bellek, taşınacak bir şey yok | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U6 {#u6} | Düğümden fazla boyutlu `mode=hier` artık yön vektörlerinin ötesine yazmaz: `stress.c:sparse_stress_subspace_majorization_kD` | [graphviz!5193](https://gitlab.com/graphviz/graphviz/-/merge_requests/5193) / [graphviz#2888](https://gitlab.com/graphviz/graphviz/-/issues/2888) | `0010` (upstream `7ca2a9cbe`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; port izler | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U7 {#u7} | `model=circuit` veya `model=mds` ile `mode=KK`, matrislerini sıra numarasıyla değil düğüm kimliğiyle indeksler. `model=circuit` artık bağlantılı bir grafta devre yerleşimi verir; önceden her zaman uyarıp en kısa yolları kullanırdı: `circuit.c:circuit_model`, `neatoinit.c:mds_model` | [graphviz!5194](https://gitlab.com/graphviz/graphviz/-/merge_requests/5194) / [graphviz#2889](https://gitlab.com/graphviz/graphviz/-/issues/2889) | `0012` (upstream `4e1ec91f8`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; port izler | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U8 {#u8} | fdp, türetilmiş grafı serbest bıraktığında türetilmiş düğüm işaretçilerini temizler ve bir küme yerleşimi başarısız olduğunda onu serbest bırakır: `fdpgen/layout.c` | [graphviz!5198](https://gitlab.com/graphviz/graphviz/-/merge_requests/5198), [graphviz!5200](https://gitlab.com/graphviz/graphviz/-/merge_requests/5200) / [graphviz#2891](https://gitlab.com/graphviz/graphviz/-/issues/2891) | `0011`, `0013`, `0014`, `0015` (upstream `e1cdadf8f`, `5d3e7ce8d`, `a8503da7c`, `92b342996`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; port da temizler, çıktıda değişiklik yok | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U9 {#u9} | `gvpack`, küme klonlarını girdi kayıtlarının dışında tutar ve yalnızca hatalarda durur, uyarılarda değil | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (upstream `9f697e4cc`, `b257aea96`, `ff376b9dd`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; `gvpack` taşınmadı | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U10 {#u10} | `TB_balance`, kenar ağırlıklarını 64 bitte toplar: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | upstream'e birleştirildi, 16.1.3 üzerine taşındı; taşınacak bir şey yok: port ağırlıkları double olarak toplar ve bunlar taşıp başa sarmaz | sabitlemenin birleştirilmiş düzeltmeyi içeren bir sürüme geçişinde |
+| U11 {#u11} | Prism çakışma giderme, iki düğümü yalnızca gerçekten çakıştıklarında çakışıyor sayar. Graphviz 12.0.0'dan beri, ne kadar uzak olurlarsa olsunlar, benzer yükseklikteki her iki düğüm sayılıyordu; bu yüzden prism onları ayrı tutuyor ve yeri olan bir yerleşimi küçültemiyordu. NaN konum artık süpürmeyi çökertmez: `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | açıldı | onu içeren bir sürüm sabitlendiğinde |
+| U12 {#u12} | Bir yuvarlama hatasının yönlendirme çokgeninin hemen dışına (1e-6'dan az) koyduğu bir kenar uç noktası artık `Pshortestpath`'i başarısız kılmaz: en yakın üçgen onu alır. Önceden dot kenarı kaybediyor, diğer motorlar ise onu ve paralel kenarları tek bir geri dönüş yolu üzerine çiziyordu: `shortest.c:Pshortestpath`, `findtri`; `triang.c:ccw`, `area2` olur. dot üzerinde graphs-structs, tree-doc-dotguide-structs, tree-doc-infosrc-record ve tree-graphs-directed-structs'ı, circo, twopi, neato, fdp ve sfdp üzerinde ise 2168_1 ile 2168_4 arası, 241_0, 241_1, 42 ve tree-graphs-undirected-ngk10_4'ün bazılarını değiştirir | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`, `0028` | açıldı; port [#450](https://github.com/knowvah/dot-engine/issues/450)'den beri izler | onu içeren bir sürüm sabitlendiğinde |
+| U13 {#u13} | Delaunay üçgenlemesi artık GTS kullanmaz. Kesindir, köşegeni bir çember üzerindeki noktaların en küçük numaralısından alır ve her çalıştırmada aynı sonucu verir. Prism çakışma gidermeye, sfdp'nin `smoothing`'ine ve diğer üçgenlerin başka bir rota verebileceği engel çevresinde kenar yönlendirmeye hizmet eder: `delaunay.c:delaunay_tri`, `get_triangles`, `UG_graph`, `mkSurface`; yeni `triangulation.c`, `delaunator.c`, `constrained.c`, `predicates.c`. A11 ve A18'i sona erdirir | [graphviz!5266](https://gitlab.com/graphviz/graphviz/-/merge_requests/5266), [graphviz!5267](https://gitlab.com/graphviz/graphviz/-/merge_requests/5267), [graphviz!5268](https://gitlab.com/graphviz/graphviz/-/merge_requests/5268), [graphviz!5269](https://gitlab.com/graphviz/graphviz/-/merge_requests/5269) / [graphviz#2920](https://gitlab.com/graphviz/graphviz/-/issues/2920) | `0029` ile `0036` arası | açıldı (son üçü taslak olarak); port [#433](https://github.com/knowvah/dot-engine/issues/433)'ten beri izler | onu içeren bir sürüm sabitlendiğinde |
+
+**U1 geçmişi.** 0001 yamasına kadar serbest bırakılan etiket kabul edilmiş bir
+kâhin hatasıydı (A4 sınıfı, “canon() use-after-free”). `canon`
+(`lib/common/output.c`), dizeyi döndürmeden önce `agstrdup` ile alınan başvuruyu
+serbest bırakıyordu; bu yüzden yerel sürüm, `\N` ardından başka metin gelen
+metinler için boş veya bozuk bir etiket yazdırıyordu. Port doğru metni
+yazdırıyordu. Yamalı kâhin de o metni yazdırır. Buna dayanan 64 kabul edilmiş
+`plain` girdisinin 57'si emekli edildi: `graphs-b56` dışında her motordaki her
+kimlik. 7 `graphs-b56` girdisi yeni bir gerekçeyle kaldı: yerel sürüm
+`charset=latin1` altında o etiketin ham Latin-1 baytını yazıyor, port ise UTF-8
+yazdırıyordu. #207 bu 7'sini de emekli etti: bayt girdisiyle port aynı ham baytı
+yazar ([A5](#a5-invalid-input-bytes-encoding-representation)).
+Upstream kusuru kaynağında düzeltti: birleştirilen `e0c59b69a`, `agstrcanon`'un
+(`lib/cgraph/write.c`) her zaman çağıranın tamponunu döndürmesini sağlar ve 16.1.3'te
+o commit özgün `output.c` yamasının yerini aldı.
+
 
 ## Bekleyen 16.1.1 portları {#pending-16-1-1-ports}
 
@@ -1309,27 +1577,63 @@ Her değişikliğe ulaşan girdiler [#148](https://github.com/knowvah/dot-engine
 taşınmıştır. Tablo geçmiş olarak tutulur. #158'in 34 kimliği, #160'ın 4'ü, `2783` (#164) ve
 16.1.1'in eklediği 14 girdi `dot` üzerinde yine conformant'tır ve her taramaya geri döndü.
 
-## Bekleyen 16.1.2 portları {#pending-16-1-2-ports}
+## 16.1.2 portları {#pending-16-1-2-ports}
 
 Kâhin graphviz 16.1.1'den 16.1.2'ye geçti
 ([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
 Yeniden temel çizgisinin sınıflandırması
 (`plans/graphviz-16-1-2-rebaseline/classification/`) değişen her sonucu bir nedene
-bağladı. Bir korpus sonucunu yalnızca iki yukarı akış değişikliği oynatır: bir sonraki bölümde
-anlatılan işleme atlama ve aşağıdaki `mapc` değişikliği. Bunlar kabul edilmiş farklar
-değildir: her biri kendi issue'sunda açık iştir.
+bağladı. Bir korpus sonucunu yalnızca iki yukarı akış değişikliği oynatır: bir
+sonraki bölümde anlatılan işleme atlama ve `mapc` değişikliği. İkisi de kabul
+edilmiş bir fark değildir. `mapc` değişikliği taşınmıştır
+([#303](https://github.com/knowvah/dot-engine/issues/303)): `mapc` artık bir kenar
+uç noktasının adını küme eşlemesinde arar ve `is_a_cluster` geçerli olduğunda
+kümeyi tutar; böylece `cluster=true` veya büyük-küçük harf farklı bir kümeyi
+adlandıran bir uç nokta, yerel sürümdeki gibi bir küme kenarı olur. Tek korpus
+kimliği olan fdp `2717`'de (yerel sürüm 16.1.1'de çöktü, 16.1.2'de işler) fazladan
+bir `domestic_cats` düğümü vardı; artık svg, xdot, `-Tdot`, `plain` ve `json`
+üzerinde yerel sürümün çoğunluk yerleşimine eşittir ve imagemap zaten
+conformant'tı. Yerel sürümün `2717`'si belirlenimsizdir: biçim başına 20 çekimde iki
+yerleşimden birini verir; çoğunluk yerleşimi bunların 13'ünde (`plain`) ile
+18'inde (`json`) çıkar (`plans/issue-303-mapc-is-a-cluster/harness/survey.md`).
+İşleme atlama taşınmamıştır
+([#299](https://github.com/knowvah/dot-engine/issues/299)): port libgvc'nin
+davranışını korur ve bir yerleşim hatasından sonra işler. Onun 26 `dot` tarama
+kimliği ve 5 motor kimliği kâhin hatasıdır, 3 golden'ı da 16.1.1 referansını
+korur; bkz. [16.1.2 işleme atlama](#render-skip-16-1-2).
 
-| issue | yukarı akış değişikliği | 16.1.2'de kayan kimlikler | motorlar |
-|---|---|---|---|
-| [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc`, bir alt grafın küme olup olmadığına `cluster` ad önekiyle değil `is_a_cluster` ile karar verir | 1: `2717`. Yerel 16.1.1'de çöktü ve 16.1.2'de işler; port hâlâ `domestic_cats` düğümünü ekler ve xdot, `json` ve `plain` taramalarında ayrışır (imagemap conformant'tır) | `fdp` |
-| [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot`, yerleşim bir hata bildirdiğinde işlemeyi atlar | 34 tarama kimliği, 5 motor kimliği ve 3 golden: bkz. [16.1.2 işleme atlama](#render-skip-16-1-2) | tümü |
-| [#300](https://github.com/knowvah/dot-engine/issues/300) | `flat_edges`, `other` taramasında kendi kendine döngüleri atlar | taranan korpusta yok | `dot` |
-| [#301](https://github.com/knowvah/dot-engine/issues/301) | `conc_slope`, bir düğümün gelen veya giden kenarı olmadığında geri çekilir | taranan korpusta yok | `dot` |
-| [#302](https://github.com/knowvah/dot-engine/issues/302) | `reallyroutespline`, bölme noktası bulunamadığında başarısız olur | taranan korpusta yok (karantinadaki `2746` girdisi artık yerelde çökmez; şimdi bir işleme atlamadır) | tümü |
+Graphviz 16.1.2 yedi girdi ekler.
+[#298](https://github.com/knowvah/dot-engine/issues/298) bunların altısını korpusa
+aldı: `2745`, `2762`, `2762_1`, `2764`, `2764_1` ve `2870_3`. `2762`, `2762_1`,
+`2764` ve `2764_1` svg, xdot, `-Tdot`, `plain`, `json` ve imagemap üzerinde
+conformant'tır; `2745`, yamalı kâhin graphviz!5211'i ([U3](#u3)) alana kadar bir
+işleme atlamaydı. `2764` ve `2764_1`, bir düğümün gelen veya giden kenarı
+olmadığında `conc_slope`'un geri çekilmesi için upstream'in girdileridir ve
+[#301](https://github.com/knowvah/dot-engine/issues/301) bunu taşıdı: bu iki
+girdide port o sırada bir kenarın uç eğimini 16.1.2 gibi kısıtladı ve çizim
+aynıydı, çünkü bu eğimin biçimlendirdiği rota parçası baş düğümün içinde kalır.
+O sırada korpusun 21 `concentrate=true` girdisinde (`dot` üzerinde 126 kimlik ve
+biçim satırı), bunlarınki dahil, hiçbir çıktı kaymadı. graphviz!5212'den
+([U4](#u4)) beri geri çekilmeye ulaşan yinelenen kenar yönlendirilmez; dolayısıyla
+iki girdi de artık oraya ulaşmaz.
+`2870_3`, [#300](https://github.com/knowvah/dot-engine/issues/300) onu yerel sürümde
+düzelten değişikliği taşıyana kadar portta hata fırlatıyordu (`flat_edges`, `other`
+taramasında kendi kendine döngüleri atlar; böylece etiketli bir sıra-0 döngüsü artık
+boş bir sıra eklemez); şimdi aynı altı biçimde conformant'tır. Yedincisi olan
+`2760`, `oracle-crash` olarak karantinaya alındı: yerel 16.1.2 onun üzerinde bir
+segmentasyon hatasıyla ölür ve upstream testini beklenen başarısızlık olarak
+işaretler. Yamalı 16.1.3 kâhini onu işler ([U2](#u2)) ve port
+[#376](https://github.com/knowvah/dot-engine/issues/376)'dan beri aynı altı biçimde
+ona eşittir; bu yüzden [#357](https://github.com/knowvah/dot-engine/issues/357) onu
+kabul etti. El değmemiş 16.1.3 onun üzerinde hâlâ bir segmentasyon hatasıyla ölür.
 
-16.1.2'nin eklediği yedi girdi (`2745`, `2760`, `2762`, `2762_1`, `2764`, `2764_1`,
-`2870_3`) `pending-input` olarak karantinadadır ve
-[#298](https://github.com/knowvah/dot-engine/issues/298) onları kabul edene kadar taranmaz.
+[#298](https://github.com/knowvah/dot-engine/issues/298), `oracle-crash` olarak
+karantinaya alınmış ama kâhini çökertmeyen altı girdiyi de kabul etti: `2746`,
+`2761`, `2761_1` ve `tests/` dışındaki üç dosya, `tree-doc-infosrc-record`,
+`tree-doc-dotguide-structs` ve `tree-graphs-directed-structs`. Yerel 16.1.2 her
+birinde bir yerleşim hatasıyla 1 koduyla çıkar; dolayısıyla altısı da işleme
+atlamaydı; `2761` ve `2761_1` kâhin [U2](#u2)'yi taşıdığından beri, üç `tree-*`
+kimliği ise [U12](#u12)'yi taşıdığından beri işlenir.
 
 **graphviz 16.1.3'teki durum:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
 ve [#314](https://github.com/knowvah/dot-engine/issues/314) kapalı ve taşınmıştır, [#299](https://github.com/knowvah/dot-engine/issues/299) ise taşınmadan
@@ -1344,60 +1648,178 @@ Yeniden temel çizgisinin sınıflandırması
 bağladı: bir 16.1.3 değişikliği, main'deki bir port işlemesi, eskimiş bir kayıt
 veya yerel sürümün değişkenliği. İki yukarı akış değişikliği bir korpus sonucunu oynatır. Hiçbiri
 kabul edilmiş fark değildir; her biri kendi issue'sunda açık iştir ve
-[#363](https://github.com/knowvah/dot-engine/issues/363) üzerinden izlenir.
+[#363](https://github.com/knowvah/dot-engine/issues/363) üzerinden izlenir; satırı
+taşındığını söyleyenler bunun dışındadır.
 
 | issue | yukarı akış değişikliği | 16.1.3'te kayan kimlikler | motorlar |
 |---|---|---|---|
-| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` ve `init_job_pagination` doygunluğa ulaşır (`f9c0849b3`, `9602a6669`) | 2: `2783` ve `2784`, `dot` taramasında conformant → structural-match. İkisi de her taramadan çıkar (56 satır) | `dot`; her motor taraması onları kaybeder |
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` ve `init_job_pagination` doygunluğa ulaşır (`f9c0849b3`, `9602a6669`) | 2: `2783` ve `2784`, `dot` taramasında conformant → structural-match. İkisi de her taramadan çıktı (56 satır). Taşındı: ikisi de `dot` üzerinde yine yerel sürüme eşittir ve tablolar bir sonraki taramada değişir | `dot`; her motor taraması onları kaybeder |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | fdp'nin `deriveGraph` ve `genPorts` işlevleri düğümleri `ND_id` ile sıralar (`eb0eda57c`, upstream 2879) | 7 kimlikte 10 satır; hepsi 16.1.2'de oracle-nondeterministic, şimdi belirlenimli. `1652`, `2108`, `2371` ve `2475_2` geçer; `2475_1` çözücü kayması nedeniyle ayrışır; `json`'da `share-b124` conformant, `tree-doc-infosrc-plugins` kabul edilmiştir. Port, 16.1.3 gibi zaten oluşturulma sırasına göre sıralar | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` ağırlık doygunluğu; `_background` metin işlemleri; `parseString` kaçışlı ters eğik çizgiler; `pack`, `sortv`'yi işaretsiz okur | korpus taramalarında veya golden'larda yok | `dot`; xdot; xdot; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | `basic_merge` ağırlık doygunluğu (#359: `basic_merge` ve `merge_oneway`'in geri kalanıyla birlikte taşındı. Birleştirilmiş ağırlıkları INT_MAX'i aşan bir graf hata fırlatıyordu, artık çizer. Diğer ağırlık toplamları [#403](https://github.com/knowvah/dot-engine/issues/403)'ten beri yerel sürümdeki gibi başa sarar: `merge_chain`, `group` çarpanı ve newrank'ın `merge`'i. Negatif bir ağırlığa sarılan bir toplam, yerel sürümün çöktüğü veya 1 koduyla çıktığı yerde 32 bit sınır hatasını fırlatır; bkz. [#397](https://github.com/knowvah/dot-engine/issues/397)); `_background` metin işlemleri; `parseString` kaçışlı ters eğik çizgiler (#361: ayrıştırma [#330](https://github.com/knowvah/dot-engine/issues/330) ile birlikte taşındı; `_background` içinde beslediği metin işlemleri #360'a kadar çizilmez); `pack`, `sortv`'yi işaretsiz okur (#365: taşındı. Negatif bir `sortv` artık başa sarar ve bileşenini yerel sürümdeki gibi en sona sıralar; port eskiden onu 0 okuyup en başa sıralardı. Okuma macOS libc'yi izler; macOS libc sayının en çok 512 karakterini okur, glibc öyle yapmaz; dolayısıyla Linux'ta derlenen bir kâhin daha uzun bir `sortv`'yi farklı okur. dot bileşenleri `sortv`'yi yalnızca bir kullanıcı `_cc_<n>` alt grafından alır ve port bunu henüz yeniden kullanmaz, [#349](https://github.com/knowvah/dot-engine/issues/349)) | korpus taramalarında veya golden'larda yok | `dot`; xdot; xdot; `pack` |
 
-Graphviz 16.1.3 yedi girdi ekler. [#357](https://github.com/knowvah/dot-engine/issues/357)
-onları kabul edene kadar `pending-input` olarak karantinadadırlar.
+### 16.1.3 girdileri {#inputs-16-1-3}
 
-## 16.1.2 işleme atlama (#299 bekliyor) {#render-skip-16-1-2}
+Graphviz 16.1.3 yedi girdi ekler: `2750`, `2753`, `2754`, `2879`, `2880`,
+`xdot_span` ve `xdot_slash_span`.
+[#357](https://github.com/knowvah/dot-engine/issues/357) bunları `2760` ile
+birlikte (önceki bölüm) kabul edene kadar `pending-input` olarak karantinadaydılar.
 
-Graphviz 16.1.3 atlamayı korur.
+- **`dot` üzerinde conformant:** bunların altısı ve `2760`, svg, xdot, `-Tdot`,
+  `plain`, `json` ve imagemap üzerinde yerel yamalı 16.1.3'e eşittir.
+  - `2753` ve `2754` iki kez verilmiş tek bir girdidir: `nslimit1=0` ile
+    `flat_edges`.
+  - `2880`, `splines=ortho` kullanır.
+  - `xdot_span` ve `xdot_slash_span` iki tarafta da hiçbir `T` işlemi çizmez.
+    Upstream'in `xdot_slash_span` için ikinci adımı (`neato -n1`),
+    [#399](https://github.com/knowvah/dot-engine/issues/399)'u bekliyor.
+- **`dot` üzerinde `2750`:** yerel sürüm çıktı vermeden 1 koduyla çıkar. Çıkış,
+  `dot` komutunun işleme atlamasından (sonraki bölüm) değil, kitaplıktan gelir:
+  `lib/common/ns.c:x_cutval`, `Error: overflow when computing edge weight sum`
+  bildirir ve çıkar. Port aynı satırı yazdırır ve bir `RenderError` fırlatır
+  (`src/layout/dot/ns-range.ts:cutvalOverflow`). Bu yüzden tarama satırı
+  `oracle-error` olarak okunur.
+- **Diğer motorlar:** diğer yedi motorda, aşağıdakiler dışında sekiz kimliğin
+  tümü aynı altı biçimde yerel sürüme eşittir:
+
+| kimlikler | motor | fark | neden | issue |
+|---|---|---|---|---|
+| `2753`, `2754` | `sfdp` | üçgen başka bir yönelimde çizilir | [A1](#a1-floating-point-determinism-force-directed-engines): `spring_electrical_embedding` içindeki `pow(dist, 2)`, neredeyse eşit bir durumu macOS libm'de ve portun `pow`'unda farklı yuvarlar; `pcp_rotate` kaymayı bir dönmeye çevirir | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2750` | `sfdp` | konumlar en çok 0.037 pt kayar | A1, aynı `pow` neredeyse eşitliği | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+
+Sekiz kimliğin henüz tarama veya yürüyüş satırı yoktur. Bakımcının bir sonraki tam
+çalıştırmasında taramaya ve yürüyüşlere girerler. Sınıflandırma
+`plans/issue-357-corpus-1613-inputs/classification.md` dosyasındadır.
+
+## 16.1.2 işleme atlama (taşınmadı, #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 atlamayı korur; bu bölümdeki sayılar 16.1.3'e aittir.
 
 graphviz 16.1.2'den beri `dot` komutu, yerleşim bir hata bildirdiğinde işlemez
-(yukarı akış commit'i `19b33b581`, `cmd/dot/dot.c:main`): 1 koduyla çıkar ve hiçbir şey
-yazmaz. graphviz 16.1.1 de 1 koduyla çıkıyordu, ancak yarım yerleşmiş belgeyi yazıyordu. Port
-bu girdileri 16.1.1'in yaptığı gibi hâlâ işler.
-Portun bunu izleyip izlemeyeceği, bakımcının kararını bekleyen [#299](https://github.com/knowvah/dot-engine/issues/299)'dur; o zamana kadar
-kütüphanede bunun için hiçbir şey değişmez.
+(yukarı akış commit'i `19b33b581`, `cmd/dot/dot.c:main`): 1 koduyla çıkar ve hiçbir
+şey yazmaz. graphviz 16.1.1 de 1 koduyla çıkıyordu, ancak yarım yerleşmiş belgeyi
+yazıyordu. Port bu girdileri 16.1.1'in yaptığı gibi hâlâ işler.
 
-Yerel belge olmadığı için karşılaştırılacak bir şey yoktur; bu yüzden aşağıdaki her satır
-bir kâhin hatasıdır, ayrışma değildir ve kabul edilmiş fark değildir.
+Bakımcı [#299](https://github.com/knowvah/dot-engine/issues/299) hakkında karar
+verdi: taşınmayacak. Bir yerleşim hatasında (hata düzeyinde `agerr`) yerel `dot`
+16.1.2 hiçbir şey yazmaz ve 1 koduyla çıkar. Port ise libgvc'nin `gvLayout`'un
+ardından `gvRender` ile yaptığı gibi çizimi işler ve hatayı `console.error`
+üzerinden ya da `agseterrf` ile ayarlanmış bir işleyiciye bildirir. Bildirilen bir
+hatadan sonra işlenen çizim, yarıda başarısız olmuş bir yerleşimden gelir; bu yüzden
+eksik olabilir.
 
-**`dot` taraması, 34 kimlik** (`2781` ve `2781_1` dışında hepsi 16.1.1'de conformant'tı;
-bu ikisi structural-match'ti), yerleşimin bildirdiği ilk hataya göre:
+`dot`'un atlamasını isteyen bir program bunu hata bildiriminden kurabilir:
+`agseterrf` ile bir işleyici kurun, işleyin, önceki işleyiciyi geri yükleyin (çağrı
+onu döndürür) ve işleyici `"Error"` parçasını aldıysa çizimi atın. Her ileti
+işleyiciye parçalar halinde ulaşır: düzey (`"Error"` veya `"Warning"`), sonra
+`": "`, sonra metin. İşleyici işlem başına değil, süreç genelinde geçerlidir ve
+konsolun yerini alır: işleyici yoksa hatalar `console.error`'a, uyarılar
+`console.warn`'a gider.
+
+- Yukarı akış değişikliği kitaplıkta değil, komuttadır. `cmd/dot/dot.c:main`
+  içinde (16.1.2'de 70-77. satırlar) girdi grafları üzerindeki döngü,
+  `gvLayoutJobs`'tan sonra `agreseterrors()` çağırır ve yalnızca 0 döndürdüğünde
+  `gvRenderJobs` çağırır. `-P` dalı (`gvPluginsGraph`, 61-63. satırlar) bu denetim
+  olmadan hâlâ yerleştirir ve işler.
+  `agreseterrors` (`lib/cgraph/agerror.c:185`), son sıfırlamadan beri `agerr`'in
+  gördüğü en yüksek hata düzeyini döndürür ve temizler; bu yüzden bir uyarı
+  işlemeyi atlatmaz, bir hata atlatır.
+- Hiçbir kitaplık işlevi `agreseterrors` çağırmaz. 16.1.2'de çağıranları `dot`
+  (`cmd/dot/dot.c:71` ve `:75`) ile Qt arayüzü `gvedit`'tir
+  (`cmd/gvedit/csettings.cpp:405`); iki program.
+- Dolayısıyla libgvc'yi bağlayan ve `gvLayout`'tan sonra `gvRender` çağıran bir
+  program, bir yerleşim hatasından sonra çizimi yine alır. Port bir kitaplıktır ve
+  libgvc ne yapıyorsa onu yapar.
+
+Sınama `digraph { ordering=bogus; a -> b }` girdisidir
+(`plans/issue-299-render-skip-docs/harness/`):
+
+| derleme | çıkış | çıktı | hata bildirimi |
+|---|---|---|---|
+| yamalı yerel `dot` 16.1.2, `-Tsvg` | 1 | 0 bayt | stderr `Error: ordering 'bogus' not recognized.` |
+| yamalı yerel `dot` 16.1.1, `-Tsvg` | 1 | 1306 bayt | aynı satır |
+| port, `renderSvg(src, 'dot')` | yok | 1294 bayt, 2 düğüm | `console.error`: `Error: ordering 'bogus' not recognized.` |
+| port, `agseterrf` ile ayarlanmış bir işleyiciyle | yok | çizim | işleyici `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` alır |
+
+Yerel belge olmadığı için karşılaştırılacak bir şey yoktur; bu yüzden aşağıdaki her
+satır bir kâhin hatasıdır, ayrışma değildir ve kabul edilmiş fark değildir. Her
+`oracle-error` satırı bir işleme atlama değildir: `2750`'nin yerel çıkışı
+kitaplıktan gelir ([16.1.3 girdileri](#inputs-16-1-3)), bu yüzden bu tabloda
+değildir.
+
+**`dot` taraması, 26 kimlik**, yerleşimin bildirdiği ilk hataya göre. 25'i 16.1.1'de
+taramadaydı (`2781` ve `2781_1` dışında hepsi conformant'tı; bu ikisi
+structural-match'ti). Diğer 1'i [#298](https://github.com/knowvah/dot-engine/issues/298)
+tarafından kabul edildi: `2746`. 16.1.3'te yeniden çalıştırılan tarama onu kâhin
+hatası olarak kaydeder.
 
 | ilk hata | kimlikler |
 |---|---|
-| `trouble in init_rank` | `1213-1`, `1213-2`, `1328`, `1939`, `2471`, `2796` |
+| `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
-| `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs` |
+| `in routesplines, Pshortestpath failed` | `1332`, `2470` |
+| `in routesplines, Proutespline failed` | `2746` |
 | `in routesplines, illegal values of prev … and next …` | `2723` |
 | `lost … edge` | `1323`, `1323_1` |
-| `install_in_rank` | `1581` |
-| `rebuild_vlists: lead is null for rank 1` | `2825` |
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
-| `No or improper image file` | `2619_1`, `2619_2` ve `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
+| `No or improper image file` | `2619_1`, `2619_2` |
 
-Son beşi (`1879` ile `2821_2` arası) yalnızca taramalar yereli depo kökünden
-çalıştırdığı için başarısız olur; etiketlerinin adını verdiği görüntü dosyaları orada bulunmaz
-([#314](https://github.com/knowvah/dot-engine/issues/314)); kendi dizininden çalıştırıldığında iki graphviz sürümü de bunları işler.
-16.1.3'te yeniden çalıştırılan tarama beşini de conformant buldu ve her taramaya geri döndüler.
+Dört kimlik daha, `1581`, `2761`, `2761_1` ve `2825`, yamalı kâhin graphviz!5195'i
+([U2](#u2)) alana kadar tablodaydı (`install_in_rank` ve
+`rebuild_vlists: lead is null for rank 1`). Yerel sürüm artık dördünü de işler ve
+port [#376](https://github.com/knowvah/dot-engine/issues/376)'dan beri ona eşittir.
+Tarama satırları bir sonraki tam taramaya kadar kâhin hatası olarak kalır. `2761` ve
+`2761_1` üzerinde port eskiden hata fırlatırdı, çünkü paketlenmiş bir bileşenin
+yerleşimi başarısız bir kesişim azaltma adımını yok sayar
+([#235](https://github.com/knowvah/dot-engine/issues/235)). Bu boşluk kodda hâlâ
+açıktır, ancak artık bilinen hiçbir girdi ona ulaşmaz.
+
+İki kimlik daha, `1328` ve `2745`, yamalı kâhin graphviz!5211'i ([U3](#u3)) alana
+kadar `trouble in init_rank` satırındaydı. Yerel sürüm artık ikisini de bir uyarıyla
+işler ve port [#377](https://github.com/knowvah/dot-engine/issues/377)'den beri ona
+eşittir. Tarama satırları bir sonraki tam taramaya kadar kâhin hatası olarak kalır.
+
+Dört kimlik daha, `graphs-structs`, `tree-doc-infosrc-record`,
+`tree-doc-dotguide-structs` ve `tree-graphs-directed-structs`, yamalı kâhin
+graphviz!5265'i ([U12](#u12)) alana kadar `Pshortestpath failed` satırındaydı. Yerel
+sürüm artık kayıt portlu kenarlarını yönlendirir ve port
+[#450](https://github.com/knowvah/dot-engine/issues/450)'den beri ona eşittir.
+Tarama satırları bir sonraki tam taramaya kadar kâhin hatası olarak kalır. `1332` ve
+`2470` iki tarafta da hâlâ başarısız olur: önce `triangulation failed` gelir ve o
+ana kadar yapılan üçgenler uç noktadan 9.8 ve 450 pt uzaktadır.
+<!-- Code review: these distances and the four-end-point count of sfdp 241_0
+come from an uncommitted findtri trace of libpathplan. Revisit if the figures
+must be re-derived, for example when graphviz!5265 changes upstream. -->
+
+[#302](https://github.com/knowvah/dot-engine/issues/302)'den beri port, `2746`'nın
+`in routesplines, Proutespline failed` ve `lost 00 1 edge` iletilerini yerel sürüm
+gibi bildirir ve yerel sürümün hiçbir şey yazmadığı yerde hâlâ bir belge yazar
+(işleme atlama, taşınmadı,
+[#299](https://github.com/knowvah/dot-engine/issues/299)); testi
+`src/layout/dot/proutespline-fail-2746.test.ts` dosyasıdır.
+
+Beş kimlik daha, `1879`, `2619`, `2821_0`, `2821_1` ve `2821_2`,
+[#314](https://github.com/knowvah/dot-engine/issues/314)'e kadar görsel satırında
+listeleniyordu: düzenek yerel sürümü depo kökünden çalıştırıyordu ve girdilerinin
+adlandırdığı görseller orada bulunmuyordu. Yerel sürüm artık, upstream'in test
+takımı gibi korpus kökünden çalışır ve port işçileri görselleri yerel sürüm gibi
+boyutlandırır (`test/corpus/corpus-image-sizer.ts`). 16.1.3'te yeniden çalıştırılan
+tarama beşini de conformant buldu ve her taramaya geri döndüler.
 
 **Diğer her tarama.** `-Tdot`, xdot, `json`, imagemap ve `plain` taramaları ile
-yedi motor taramasının tümü kimliklerini taramanın conformant kümesinden alır; bu yüzden
-o kümede olan bu kimliklerden 18'i artık hiçbir motorda veya biçimde taranmaz:
-`1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`,
-`1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` ve
-`graphs-structs`. Bunların motor başına kayıtlardaki kabul girdileri
-kaldırıldı. Çoğu diğer motorlarda hâlâ yerelde işlenir (126 kimlik ve motor
-çiftinin 89'u); bu yüzden motorlar, koruyabilecekleri kapsamı yitirir.
+yedi motor taramasının tümü kimliklerini taramanın conformant kümesinden alır.
+16.1.2'de işlenmeyi bırakan 29 taranmış kimliğin (yukarıdaki 25'i ve yeniden
+işlenen `1328`, `1581`, `2825` ve `graphs-structs`) 16'sı o kümedeydi; dolayısıyla bu
+16'sı artık hiçbir motorda veya biçimde taranmaz: `1213-1`, `1213-2`, `1323`,
+`1323_1`, `1328`, `1332`, `1581`, `1939`, `2470`, `2471`, `2516`, `2619_1`,
+`2619_2`, `2796`, `2825` ve `graphs-structs`. Bunların motor başına kayıtlardaki
+kabul girdileri kaldırıldı. Çoğu diğer motorlarda hâlâ yerelde işlenir (112 kimlik
+ve motor çiftinin 89'u); bu yüzden motorlar, koruyabilecekleri kapsamı yitirir.
+<!-- Code review: the "89 of the 112" count was taken before #377 made 1328
+render on dot, and before #450 made graphs-structs. Revisit if the other-engine pair counts are re-derived. -->
+`1879` ve `2619` da #314'e kadar taramaların dışındaydı ve 16.1.3 yeniden
+çalıştırmasında geri döndü; `1328`, `1581`, `2825` ve `graphs-structs` bir sonraki
+tam taramada geri döner.
 
 **Motorun kendisinde, 5 kimlik** (xdot, `json`, imagemap ve `plain` satırları, hepsi
 16.1.1'de geçiyordu):
@@ -1407,13 +1829,13 @@ kaldırıldı. Çoğu diğer motorlarda hâlâ yerelde işlenir (126 kimlik ve m
 | `twopi` | `2095` | `use of weight=0 creates disconnected component` |
 | `fdp` | `1221`, `1767`, `2721`, `graphs-b53` | `node … is contained in two non-comparable clusters` (port bunu henüz yazdırmaz, [#256](https://github.com/knowvah/dot-engine/issues/256)) |
 
-Kâhin hatası kayıtları bu beşini `native-crash` diye etiketler, çünkü sınıflandırıcıda
-"her deneme başarısız oldu" için başka sınıf yoktur; yerel, çıktı vermeden 1 koduyla
-çıkar ve çökmez.
+Kâhin hatası kayıtları bu beşini `native-crash` diye etiketler, çünkü
+sınıflandırıcıda “her deneme başarısız oldu” için başka sınıf yoktur; yerel sürüm,
+çıktı vermeden 1 koduyla çıkar ve çökmez.
 
 **Golden'lar, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` ve
-`pt-issue-31-zuduxu` graphviz 16.1.1 referanslarını korur, çünkü 16.1.2 ve
-16.1.3 hiçbirini yazmaz (`test/golden/inputs/PROVENANCE.md`).
+`pt-issue-31-zuduxu` graphviz 16.1.1 referanslarını korur, çünkü 16.1.2 ve 16.1.3
+hiçbirini yazmaz (`test/golden/inputs/PROVENANCE.md`).
 
 ## Takip edilen uzun kuyruk (`dot` öznitelikleri ve uç durumlar) {#tracked-long-tail-dot-attribute-edge-case}
 
@@ -1466,7 +1888,7 @@ farkıdır (x-ağ simpleksi / pusula-portu):
 - **`2825`** — bu ok ucu düzeltmesi sırasında, conc_opp_flag ile ilgisiz üst düzey bir
   `element-count` nedeniyle ayrışıyordu (orada karşıt çift birleştirmesi
   tetiklenmez); o zamandan beri fix-2825-rebuild-vlists görevi tarafından kapatıldı,
-  yukarıdaki A4'e bakın.
+  yukarıdaki A4'e bakın. #376'dan beri hatasız yerleşir.
 
 Bunlar takip edilen x koordinatı / yapısal kalemlerdir, ok ucu hataları **değildir**.
 
@@ -1477,10 +1899,9 @@ sağladı (bkz. [Hatalar ve istisnalar](https://github.com/knowvah/dot-engine/bl
 içindeki `UNSUPPORTED_FEATURE` tablosu). Aşağıdakileri geride bıraktı;
 `plans/v2-fidelity/decision-journal.md` içinde kayıtlıdır.
 
-**Yüksek sesli, taşınmamış.** Çakışan düğümlerle `overlap=voronoi`, neato, twopi,
-circo ve sfdp'de hâlâ `UNSUPPORTED_FEATURE` fırlatır: Voronoi ayarlayıcısının kendisi
-(`vAdjust`'in algoritması) taşınmamıştır. Fırlatılıp fırlatılmayacağına karar veren
-çakışma testi C'nin kendisidir (`poly.c` düğüm çokgenleri üzerinde `countOverlap`).
+**Yüksek sesli.** Yalnızca sfdp'nin `overlap=prism` veya `false` ile
+`label_scheme=1` ve `3` değerleri; yerel sürüm bunlarda çöker
+([aşağıda](#native-crashes-port-gaps)).
 
 **Bilinen boşluklar, hâlâ sessiz.** Port bunları hatasız işler ve yerel Graphviz'den
 farklıdır. `v2-silent-gaps` görevi tarafından bulundu
@@ -1502,7 +1923,7 @@ farklıdır. `v2-silent-gaps` görevi tarafından bulundu
   Enstrümante edilmiş bir yerel sfdp ile teşhis edildi: konumlar, bir itici kuvvet
   terimi olan `pow(dist, 1 - p)` (`spring_electrical.c`, `p = -1` olduğundan
   `pow(x, 2)`) macOS libm'den `x*x`'ten 1 ulp az döndürene kadar bit düzeyinde özdeş
-  kalır (`pow(1.4116727416983157, 2)`: libm `1.9928198986540394`, doğru yuvarlanmış
+  kalır (`pow(1.4116727416983157, 2)`: libm `1.9928199296540394`, doğru yuvarlanmış
   `…396`; örneklenen 16201 `v` değerinden 20'si için macOS `pow(v, 2) != v*v`). Bu,
   yinelemenin `Fnorm` değerini son bitte değiştirir; sfdp'nin uyarlamalı soğutması bunu
   farklı (çoğunlukla aynalanmış) bir yerleşime yükseltir. Portun `armPow`'u ARM'ın
@@ -1533,7 +1954,6 @@ farklıdır. `v2-silent-gaps` görevi tarafından bulundu
   `tree-doc-dotguide-compound` (bir küme `bb` değeri 1.6e-14 kaymış) yalnızca bu
   nedenle farklıdır: macOS değerleri enjekte edildiğinde yerelle eşit olurlar
   (graphviz 16.1.3).
-- **Portun tanımladığı yerel çökmeler.** Yerel Graphviz, neato `mode=KK` ile `model=mds` ve `len` taşıyan bir kenar durumunda neredeyse her çalıştırmada 139 koduyla çıkar (yaklaşık 1500 çalıştırmada 1 hayatta kalan; `mds_model`, `GD_dist` dizisini 1 tabanlı bir sıra numarasıyla indeksler: yığın taşması). Port aralık dışı hücreleri atar ve sonucu o hayatta kalanla 0,01 toleransla eşleşir. `circuit_model` 1 tabanlı `AGSEQ` ile indeksler (`circuit.c:46`); bu yüzden matrisinin 0. satırı hiç yazılmaz ve matris, bağlantılı olsun olmasın her grafikte tekildir: yerel `mode=KK` ile `model=circuit` hiçbir zaman circuit yerleşimi üretmez. İşlem hayatta kalırsa `Warning: graph <name> is disconnected. Hence, the circuit model` yazdırır ve en kısa yollara geri döner; son oluşturulan düğümün kenarı olduğunda aynı hata satır işaretçisi dizisinin ötesini okur, bu yüzden yerel sürüm çoğunlukla 139 ile çıkar (deneme grafiğinde 4 çalıştırmanın yaklaşık 3'ü). Port her zaman hayatta kalan yolu izler: uyarı, ardından en kısa yollar; graf bağlantılı olsun olmasın. `pack=true` ile yerel sürüm her çalıştırmada çöktü (iki grafın her birinde 3000'den fazla çalıştırmada 0 hayatta kalan); karar gereği port, her bileşen için kendi adı altında (`_neato_cc0`, `_neato_cc1`, ...) uyarır, en kısa yolları kullanır ve paketler. Bu birleşim için yerel çıktı yoktur; yerleşim, aynı graf için yerel `model=shortpath` ile aynıdır.
 - **VPSC eşitlik sırası, yığın adresini değil oluşturulma sırasını izler.** Yerel `IncVPSC::splitBlocks`, yığın adresine göre sıralı bir `std::set<Block*>` içine eleman eklerken onu dolaşır ve `CmpNodePos` konum eşitliklerini adresle bozar; bu yüzden `overlap=vpsc|ipsep` ve kısıtlı `mode=ipsep` için yerel çıktı, konumlar eşit olduğunda çalıştırmadan çalıştırmaya değişir (bir durumda 300 çalıştırmada 21 farklı sonuç çıktı). Port eşitlikleri oluşturulma sırasına göre sıralar ve yeni blokları her zaman ziyaret eder; bu yüzden çıktısı belirlenimcidir. Süpürme olaylarındaki eşitlikler libc++'ı izler: port, onun `std::sort` işlevinin bir portunu içerir; bu yüzden eşitlik sırası yerelle aynıdır. Denetlenen eşitlik durumlarında örneklenmiş bir yerel çalıştırmaya eşittir. Daha önce örneklenen 29 yerel sonucun hiçbiriyle eşleşmeyen 40 düğümlü durum (`dir1 n40`) açıklanmıştır: 332 yerel çalıştırmada kahinin `libvpsc.a` kütüphanesi 17 farklı çıktı verdi; yalnızca `Blocks` kümesini oluşturulma dizinine göre sıralayan yerel bir kopya ise 332 çalıştırmada 1 çıktı verdi ve port bununla bit düzeyinde aynıdır. Bu durumda farkın tamamı blokların adres sırasıdır; iddia yalnızca `dir1 n40` üzerinde ölçülmüştür (takip maddesi 110).
 
 ### `dim`, `dimen` ve `z` (neato, sfdp) {#dim-dimen-and-z-neato-sfdp}
@@ -1542,16 +1962,36 @@ neato ve sfdp, her kipte C'nin `MAXDIM` (10) değeriyle sınırlı `dim` boyutta
 
 ### Yerel çökmeler ve yığın adresine bağlı değişim (bölüm 10) {#native-crashes-and-heap-address-variation-part-10}
 
-Her madde, yerelin ne yaptığını ve taşımanın ne yaptığını belirtir.
+Her madde, yerelin ne yaptığını ve portun ne yaptığını belirtir.
 
-- **İki düğümde `mode=hier dim=4`.** Yerel, `directions` dizisinin ötesine yazar (`lib/neatogen/stress.c:514`) ve bazı çalıştırmalarda durur (çıkış kodu 133, 16 çalıştırmanın 5'i). Taşıma çizer.
-- **`len=0.001` ile `mode=hier dim=3`.** Yerel bir sinyalle ölür: 19 düğümde 8 çalıştırmanın 3'ü (SIGBUS) ve 27 düğümde 8'in 8'i (SIGBUS, SIGSEGV, SIGTRAP). Yığın, `stress_majorization_kD_mkernel` altında `mfm_alloc`'tur; bu, yığın bozulmasını gösterir; tam yer kanıtlanmadı. Taşıma çizer ve yerelin hayatta kaldığı yerde (19 düğüm, 8 çalıştırmanın 5'i) bayt bayt aynıdır.
-- **fdp'nin aynı grafikteki ikinci yerleşimleri yerelde yığın adresleriyle değişir.** `deriveGraph` ve `genPorts` düğüm işaretçilerini karşılaştırır (`lib/fdpgen/layout.c:466,501,637`). Her biri 12 yerel çalıştırmada, `graphs-fdp`'nin `plain` olarak 2. çıktısı 2 sınıfa (1 ve 11 çalıştırma), `1581`'in `dot` olarak 2. çıktısı 2 sınıfa (8 ve 4 çalıştırma) düşer; taşıma, `plain`'in 1 çalıştırmalık sınıfıyla bayt bayt aynıdır ve `dot`'un 4 çalıştırmalık sınıfına 5e-13 içindedir. Bu üç karşılaştırması `ND_id` üzerinde olacak şekilde yeniden derlenen yerel 8'de 8 tekrarlanır ve `plain`'de taşımayla bayt bayt aynıdır. Yalnızca taşımaya ait bir seçim: yerel `attach_attrs`, `undoClusterEdges` ile biter (`lib/common/output.c:403-404`). Portun `json` ve `json0` yazıcıları, C'nin yaptığı gibi yazmadan önce vekil düğümleri geri alır; `dot` ve `xdot` yazıcıları `__0:` vekil düğümlerini okur, bu yüzden onlarda geri alma işleme sırasında değil, bir sonraki yerleşimde çalışır.
-- **Bir alt grafikte neato.** Yerel, test edilen tek grafiğin her iki alt grafiğini, yani sıradan bir alt grafiği ve bir kümeyi yerleştirirken 139 ile çıktı. Taşıma çıktı döndürür.
+- **`len=0.001` ile `mode=hier dim=3`.** Yerel bir sinyalle ölür: 19 düğümde 8 çalıştırmanın 3'ü (SIGBUS) ve 27 düğümde 8'in 8'i (SIGBUS, SIGSEGV, SIGTRAP). Yığın, `stress_majorization_kD_mkernel` altında `mfm_alloc`'tur; bu, yığın bozulmasını gösterir; tam yer kanıtlanmadı. Port çizer ve yerelin hayatta kaldığı yerde (19 düğüm, 8 çalıştırmanın 5'i) bayt bayt aynıdır.
+- **fdp'nin aynı grafikteki ikinci yerleşimleri yerelde yığın adresleriyle değişir.** `deriveGraph` ve `genPorts` düğüm işaretçilerini karşılaştırır (`lib/fdpgen/layout.c:466,501,637`). Her biri 12 yerel çalıştırmada, `graphs-fdp`'nin `plain` olarak 2. çıktısı 2 sınıfa (1 ve 11 çalıştırma), `1581`'in `dot` olarak 2. çıktısı 2 sınıfa (8 ve 4 çalıştırma) düşer; port, `plain`'in 1 çalıştırmalık sınıfıyla bayt bayt aynıdır ve `dot`'un 4 çalıştırmalık sınıfına 5e-13 içindedir. Bu üç karşılaştırması `ND_id` üzerinde olacak şekilde yeniden derlenen yerel 8'de 8 tekrarlanır ve `plain`'de portla bayt bayt aynıdır. Yalnızca porta ait bir seçim: yerel `attach_attrs`, `undoClusterEdges` ile biter (`lib/common/output.c:403-404`). Portun `json` ve `json0` yazıcıları, C'nin yaptığı gibi yazmadan önce vekil düğümleri geri alır; `dot` ve `xdot` yazıcıları `__0:` vekil düğümlerini okur, bu yüzden onlarda geri alma işleme sırasında değil, bir sonraki yerleşimde çalışır.
+  Fork issue'su: https://gitlab.com/knowvah/graphviz/-/work_items/4 (dal `fix/fdp-pointer-compare`).
+- **Bir alt grafikte neato.** Yerel, test edilen tek grafiğin her iki alt grafiğini, yani sıradan bir alt grafiği ve bir kümeyi yerleştirirken 139 ile çıktı. Port çıktı döndürür.
 - **Sayısız `sep` veya `esep`.** Boş bir değer, boşluklar ya da tek başına `+` için
   `sscanf` EOF döndürür ve `parseFactor` (`lib/neatogen/adjust.c:1019`) bunu başarı
   sayar: yerel program başlatılmamış iki sayıyla devam eder. Port öznitelikten kenar
   boşluğu okumaz, bu yüzden varsayılan kenar boşluğu geçerli olur.
+
+### 2026-12 portlarında yerel çökmeler ve takılmalar {#native-crashes-port-gaps}
+
+- **`overlap=prism` veya `false` ile `label_scheme=1` veya `3` (sfdp).** Yerel
+  sürüm her çalıştırmada çöker: `get_edge_label_matrix`
+  (`lib/sfdpgen/post_process.c`) bu şemalar için `x00`'ı boş bırakır ve
+  `StressMajorizationSmoother_smooth` onu okur. Port `UNSUPPORTED_FEATURE` fırlatır.
+  `2` ve `4` şemaları işlenir, ancak son ölçüldüğünde, GTS ile ([U13](#u13)), yerel
+  sürümün kendisi bazı graflarda çalıştırmalar arasında değişiyordu.
+- **Başka bir düğümün içinde başlayan bir kenarla `splines=compound` (fdp).** Yerel
+  sürüm hiç bitmez: `Pobspath` (`lib/pathplan/cvt.c`) öncülü olmayan bir düğümden
+  geriye doğru yürür ve `dad[-1]`'i okur. Port bu yürüyüşü bitirir ve kenarı çizer.
+- **Kesme değerleri 2147483647'yi aşan kenar ağırlıkları (dot).** Yerel sürüm kesme
+  değerlerini bir `int` içinde toplar (`treeupdate`, `lib/common/ns.c`). Böyle bir
+  toplam başa sardığında yerel sürüm çoğu kez sonsuz döngüye girer veya çöker. Port
+  tam toplamı tutar ve grafı çizer. Yerel sürümün de çizdiği yerlerde ikisi eşitti
+  ([#403](https://github.com/knowvah/dot-engine/issues/403)).
+- **`neato -n2` veya `-n3` altında kenar etiketleriyle `ratio`.** Yerel sürüm zaten
+  serbest bırakmış olduğu etiket metnini okur ve çöker. Port etiketleri korur.
+
 
 ### 11. bölümün sonuçları
 
@@ -1600,6 +2040,12 @@ Bunlar hata değil, bilinçli kapsam sınırlarıdır. Kitaplık **SVG**'yi hede
   yalnızca yorumdan oluşan girdide `agmemread` `NULL` döndürür ve CLI hiçbir şey
   yazdırmaz; `parse` bunun yerine boş bir yönsüz graf döndürür ve `renderSvg` onu işler,
   çünkü API her çağrıda bir `Graph` ve bir SVG döndürür.
+- **Bir yerleşim hatasından sonra işlemeyi atlamak.** graphviz 16.1.2'den beri
+  `dot` komutu, yerleşim bir hata bildirdiğinde hiçbir şey yazmaz ve 1 koduyla
+  çıkar. Hiçbir kitaplık işlevi bunu yapmaz; bu yüzden port, libgvc'nin `gvLayout`
+  ve `gvRender` ile yaptığı gibi işler ve hatayı `console.error` veya `agseterrf`
+  üzerinden bildirir ([16.1.2 işleme atlama](#render-skip-16-1-2),
+  [#299](https://github.com/knowvah/dot-engine/issues/299)).
 - **Tarayıcı güvenli eşdeğerlerle değiştirilen yerel mekanikler**: dinamik eklenti
   yükleme (`dlopen`) statik motor/işleyici kaydıyla değiştirilir; dosya sistemi
   okumaları (yazı tipleri, görseller, yapılandırma) çağıran tarafından sağlanan

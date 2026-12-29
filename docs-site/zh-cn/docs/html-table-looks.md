@@ -10,8 +10,7 @@ import '../../.vitepress/theme/sample-images';
 
 # 类 HTML 标签：边框、颜色、链接
 
-如何让[表格](./html-tables)呈现您想要的外观，
-以及边和链接如何使用它的单元格。
+如何让[表格](./html-tables)呈现您想要的外观，以及边和链接如何使用它的单元格。
 
 ```dot sample
 digraph {
@@ -34,8 +33,7 @@ digraph {
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 线的粗细，以磅为单位；`0` 表示没有线。表格的 `BORDER`
-是它外围的线，同时也作用于单元格。要单独设置单元格，
-请用 `CELLBORDER` 设置全部单元格，或在某个单元格上用 `BORDER`。
+是它外围的线，同时也作用于单元格。要单独设置单元格，请用 `CELLBORDER` 设置全部单元格，或在某个单元格上用 `BORDER`。
 
 ```dot sample
 digraph {
@@ -51,8 +49,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.SIDES html:TD.SIDES" />
 
-哪些侧边画线：`L`、`T`、`R` 和 `B` 的任意组合，
-分别表示左、上、右和下。
+哪些侧边画线：`L`、`T`、`R` 和 `B` 的任意组合，分别表示左、上、右和下。
 
 ```dot sample
 digraph {
@@ -71,8 +68,7 @@ digraph {
 <KeywordFacts ids="html:TABLE.STYLE html:TD.STYLE" />
 
 `ROUNDED` 让角变圆。`DASHED` 和 `DOTTED` 改变线型，`INVIS`
-隐藏线。`RADIAL` 用于[渐变](#table-gradientangle)。
-多个值用逗号分隔，如 `"ROUNDED,DASHED"`。
+隐藏线。`RADIAL` 用于[渐变](#table-gradientangle)。多个值用逗号分隔，如 `"ROUNDED,DASHED"`。
 
 ```dot sample
 digraph {
@@ -84,8 +80,7 @@ digraph {
 }
 ```
 
-Graphviz 文档只提到了 `ROUNDED` 和 `RADIAL`。
-其他值在 Graphviz 中同样有效。
+Graphviz 文档只提到了 `ROUNDED` 和 `RADIAL`。其他值在 Graphviz 中同样有效。
 
 ## 颜色
 
@@ -93,8 +88,7 @@ Graphviz 文档只提到了 `ROUNDED` 和 `RADIAL`。
 
 <KeywordFacts ids="html:TABLE.COLOR html:TD.COLOR" />
 
-线的颜色。没有设置颜色的单元格取其表格的颜色，
-表格则取其节点的颜色。文字颜色请使用
+线的颜色。没有设置颜色的单元格取其表格的颜色，表格则取其节点的颜色。文字颜色请使用
 [`FONT`](./html-text#font)。
 
 ```dot sample
@@ -128,8 +122,7 @@ digraph {
 <KeywordFacts ids="html:TABLE.GRADIENTANGLE html:TD.GRADIENTANGLE" />
 
 `BGCOLOR` 中给两种颜色时，一种从左到右过渡到另一种。
-`GRADIENTANGLE` 按角度逆时针旋转渐变方向。使用 `STYLE="RADIAL"` 时，
-第一种颜色位于中心。
+`GRADIENTANGLE` 按角度逆时针旋转渐变方向。使用 `STYLE="RADIAL"` 时，第一种颜色位于中心。
 
 ```dot sample
 digraph {
@@ -148,8 +141,7 @@ digraph {
 <KeywordFacts ids="html:IMG html:IMG.SRC html:IMG.SCALE" />
 
 单元格可以放图片来代替文字。`SRC` 是图片的地址；
-[节点中的图片](./images)页面对地址的说明在这里同样适用。
-文字要放在单独的单元格中：同时包含两者的单元格是错误。
+[节点中的图片](./images)页面对地址的说明在这里同样适用。文字要放在单独的单元格中：同时包含两者的单元格是错误。
 
 ```dot sample
 digraph {
@@ -165,15 +157,13 @@ digraph {
 ```
 
 `SCALE="TRUE"` 让图片在单元格允许的范围内尽可能大。其他取值与
-[`imagescale`](./images#imagescale) 相同，缺点也相同。
-没有 `SCALE` 时，以节点的 `imagescale` 为准。
+[`imagescale`](./images#imagescale) 相同，缺点也相同。没有 `SCALE` 时，以节点的 `imagescale` 为准。
 
 ## 连到单元格的边 {#table-port}
 
 <KeywordFacts ids="html:TABLE.PORT html:TD.PORT" />
 
-`PORT` 给表格或单元格命名。边以 `node:name` 的写法连到它。
-如果还要选择哪一侧，请加上方向：`node:name:e` 是它的右侧。
+`PORT` 给表格或单元格命名。边以 `node:name` 的写法连到它。如果还要选择哪一侧，请加上方向：`node:name:e` 是它的右侧。
 
 ```dot sample
 digraph {
@@ -193,8 +183,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.HREF html:TD.HREF html:TABLE.TARGET html:TD.TARGET" />
 
-让表格或单元格成为链接。`TARGET="_blank"` 在新标签页中打开它。
-没有 `HREF` 时，`TARGET` 不起任何作用。
+让表格或单元格成为链接。`TARGET="_blank"` 在新标签页中打开它。没有 `HREF` 时，`TARGET` 不起任何作用。
 
 ```dot sample
 digraph {
@@ -212,8 +201,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.TITLE html:TD.TITLE html:TABLE.TOOLTIP html:TD.TOOLTIP" />
 
-同一事物的两个名称：指针指向表格或单元格时出现的文字。
-它不需要 `HREF`。
+同一事物的两个名称：指针指向表格或单元格时出现的文字。它不需要 `HREF`。
 
 ```dot sample
 digraph {
@@ -226,8 +214,7 @@ digraph {
 }
 ```
 
-两者只用其一。同时使用时，dot-engine 显示 `TITLE`，
-而 Graphviz 显示写在后面的那个。
+两者只用其一。同时使用时，dot-engine 显示 `TITLE`，而 Graphviz 显示写在后面的那个。
 
 ### ID {#table-id}
 
