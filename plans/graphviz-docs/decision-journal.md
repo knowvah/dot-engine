@@ -44,3 +44,5 @@
 | 2026-12-29 | T5 | T5 stays unticked | "The maintainer has reviewed the look" is one of its criteria |
 | 2026-12-29 | B3 gates | typecheck 0; three shards 0 (20,181 tests); docs:build 0 in 53 s, 103 MB; i18n-status 0 missing, 10 stale a locale as in the baseline; nothing under `src/` changed | An earlier run failed on a sample line one character too long; fixed, and all gates run again |
 | 2026-12-29 | T4 | The Reset button on samples was Claude's addition, first written in the T4 spec on 2026-12-28; the maintainer did not ask for it. The maintainer approved it on seeing it | **The reason was not recorded at the time**, and is not guessed here. Only one detail has a recorded reason: Reset returns the focus to the editor, because the button disappears and keyboard focus was lost |
+| 2026-12-29 | T5 | **The user approved** the look, entries that hold related keywords, and the "Reference" menu | Batch 3 is done; batch 4 may start |
+| 2026-12-29 | B4 | T6 to T9 are written one after another, by the lead | The overview allows parallel work only if the user agrees; the user was not asked |

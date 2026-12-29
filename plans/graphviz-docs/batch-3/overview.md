@@ -5,4 +5,4 @@
 
 | ID | Description | Agent | Writes | Depends on | Done |
 |---|---|---|---|---|---|
-| [T5](T5-page-format-pilot.md) | docs: set the page format, index and navigation, with two pilot topics | inline | see spec | T2, T3, T4 | [ ] |
+| [T5](T5-page-format-pilot.md) | docs: set the page format, index and navigation, with two pilot topics | inline | see spec | T2, T3, T4 | [x] |
