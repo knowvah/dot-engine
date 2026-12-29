@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -158,6 +158,7 @@ namnger en annan kod.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Användning (`ctx` inte en `GvcContext`, `g` inte ett objekt, `format` inte en sträng); `TypeError` `ERR_INVALID_ARG_VALUE` (ingen renderare för `format`). Renderingsfel propageras oomslutna |
 | `setImageSizer(sizer)` | Användning (varken en funktion eller `null`) |
 | `setImageResolver(fn)` | Användning (varken en funktion eller `null`) |
+| `setMathRenderer(renderer)` | Användning (ingen `render`-funktion och inte `null`) |
 | `setTextMeasurer(measurer)` | Användning (varken en `TextMeasurer` eller `undefined`) |
 
 ### Vilka funktioner omsluter främmande throw
