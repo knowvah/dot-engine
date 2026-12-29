@@ -28,7 +28,7 @@ Siihen tarvitaan kolme asiaa:
 1. `compound=true` graafiin.
 2. Kaari kahden oikean solmun välille, yksi kummassakin klusterissa.
 3. `lhead`, `ltail` tai molemmat tälle kaarelle, arvona klusterin **nimi**. Nimi on tässä
-   `cluster_bank`; `Bank` on vain sen nimiö.
+   `cluster_bank`; `Pankki` on vain sen nimiö.
 
 Vain dot-moottori tekee tämän. Muut piirtävät kaaren solmuun asti.
 

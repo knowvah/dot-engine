@@ -76,7 +76,7 @@ digraph {
 ```
 
 Pour définir quelque chose pour tous les nœuds, écrivez `node [...]`, et pour toutes les arêtes
-`edge [...]`. Cela vaut pour ce qui vient **après** : ici, `draft` est arrivé trop tôt pour être
+`edge [...]`. Cela vaut pour ce qui vient **après** : ici, `brouillon` est arrivé trop tôt pour être
 un rectangle.
 
 ```dot sample

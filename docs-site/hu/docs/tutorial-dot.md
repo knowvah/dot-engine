@@ -77,7 +77,7 @@ digraph {
 ```
 
 Ha valamit minden csúcsra akar beállítani, írja azt, hogy `node [...]`, minden élre pedig azt,
-hogy `edge [...]`. Ez arra vonatkozik, ami **utána** következik: itt a `draft` túl korán jött
+hogy `edge [...]`. Ez arra vonatkozik, ami **utána** következik: itt a `vázlat` túl korán jött
 ahhoz, hogy téglalap legyen.
 
 ```dot sample

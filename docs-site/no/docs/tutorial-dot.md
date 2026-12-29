@@ -75,7 +75,7 @@ digraph {
 ```
 
 For å sette noe for alle noder skriver du `node [...]`, og for alle kanter `edge [...]`.
-Det gjelder det som kommer **etter** setningen: her kom `draft` for tidlig til å bli et
+Det gjelder det som kommer **etter** setningen: her kom `utkast` for tidlig til å bli et
 rektangel.
 
 ```dot sample

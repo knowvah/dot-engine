@@ -76,7 +76,7 @@ digraph {
 ```
 
 Para definir algo en todos los nodos, escribe `node [...]`, y para todas las aristas,
-`edge [...]`. Eso vale para lo que viene **después**: aquí, `draft` llegó demasiado
+`edge [...]`. Eso vale para lo que viene **después**: aquí, `borrador` llegó demasiado
 pronto para ser un rectángulo.
 
 ```dot sample

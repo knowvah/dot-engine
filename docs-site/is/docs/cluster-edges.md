@@ -28,7 +28,7 @@ digraph {
 1. `compound=true` á grafinu.
 2. Legg milli tveggja raunverulegra hnúta, eins í hvorum klasa.
 3. `lhead`, `ltail` eða bæði á þeim legg, með **nafni** klasans. Nafnið hér er `cluster_bank`;
-   `Bank` er aðeins merkið hans.
+   `Banki` er aðeins merkið hans.
 
 Aðeins vélin dot gerir þetta. Hinar teikna legginn alla leið að hnútnum.
 
