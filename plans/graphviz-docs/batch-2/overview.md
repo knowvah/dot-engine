@@ -5,4 +5,4 @@
 
 | ID | Description | Agent | Writes | Depends on | Done |
 |---|---|---|---|---|---|
-| [T2](T2-assets-holes-outline.md) | docs: match existing documentation to each feature and report the holes | inline | see spec | T1 | [ ] |
+| [T2](T2-assets-holes-outline.md) | docs: match existing documentation to each feature and report the holes | inline | see spec | T1 | [x] |

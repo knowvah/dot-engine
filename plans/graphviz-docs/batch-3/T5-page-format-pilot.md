@@ -36,6 +36,12 @@ Write `page-format.md` as the writing guide for T6–T11: entry markup, tone, sa
 - `test/helpers/docs.ts`
 - `plans/graphviz-docs/page-format.md`
 
+Added with the user's agreement on 2026-12-29:
+
+- `scripts/docs-i18n-status.mjs`, `test/docs/i18n-status.test.ts` and
+  `test/docs/translation-lint.test.ts`, only to honour `pending`
+- `package.json`, only the heap size of `docs:build`
+
 ## Read-set
 
 - plans/graphviz-docs/{outline,findings/size-test}.md

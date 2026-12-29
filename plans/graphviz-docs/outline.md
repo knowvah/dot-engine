@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 # Outline of the docs
 
-Proposed by T2 (#474) for review. 53 topic pages hold all 543 features in the catalog, each on one page.
+Proposed by T2 (#474), approved by the user on 2026-12-29. 53 topic pages hold all 543 features in the catalog, each on one page.
 
 The pages are grouped by what the reader wants to do, not by graphviz.org's layout. An A–Z index (T5) finds every keyword.
 
 Besides these pages there are the index and A–Z pages (T5), the tutorials (T10) and the plugins page (T11).
 
-## Proposed pilots for T5
+## Pilots for T5
 
 - **Simple:** `cluster-edges`, three attributes that work together
 - **Hard:** `html-tables`, the page with the most detail and the longest samples

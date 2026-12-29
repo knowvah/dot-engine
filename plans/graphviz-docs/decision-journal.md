@@ -26,3 +26,7 @@
 | 2026-12-28 | T2 | Proposed pilots: `cluster-edges` (simple) and `html-tables` (hard) | T5 asks for one of each |
 | 2026-12-28 | T2 | T2 stays unticked | "The maintainer has reviewed the outline" is one of its criteria |
 | 2026-12-28 | B2 gates | typecheck 0; three shards 0 (20,111 tests); docs:build 0; i18n-status 0 missing, 10 stale a locale as in the baseline; only write-set files changed | `codeql:gate` is recorded below |
+| 2026-12-29 | B2 gates | `codeql:gate` on 774765d3: exit 0, 0 findings | The last gate before the hand-over |
+| 2026-12-29 | B2 | **The user approved** the outline, the pilots `cluster-edges` and `html-tables`, an 8 GB heap for the docs build, and `metaChunk` | Answers to the four questions at the STOP |
+| 2026-12-29 | B3 | The heap size goes in `docs:build` in `package.json`, for the `vitepress build` step only | It then holds for local builds and for the Docs workflow alike |
+| 2026-12-29 | T5 | **The user agreed** to add `scripts/docs-i18n-status.mjs`, `test/docs/i18n-status.test.ts` and `test/docs/translation-lint.test.ts` to the write-set | The spec wants `docs:i18n-status` and the link lint to honour `pending`, but did not list the files that do it |
