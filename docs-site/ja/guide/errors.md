@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -49,7 +49,7 @@ dot-engine は2種類のエラーを投げます。どちらを捕捉したか�
 | フィールド | `tag`（問題のあるトークン）。`location` と `expected` はなし |
 | 呼び出し側の対処 | なし。不正なラベルを見つけるには、レンダリング結果を期待した内容と比較する |
 
-HTML 風ラベルのパーサーは、未知の要素、不正な属性、誤った位置の `<TABLE>`、`<HR>`、`<VR>` に対して `HtmlParseError` を発生させます。レイアウト段階がそれを捕捉し、Graphviz と同様にそのラベルを内容なしにします。グラフは空のラベルのまま、引き続きレンダリングされます。公開関数がこれを伝播させることはありません。
+HTML ライクなラベルのパーサーは、未知の要素、不正な属性、誤った位置の `<TABLE>`、`<HR>`、`<VR>` に対して `HtmlParseError` を発生させます。レイアウト段階がそれを捕捉し、Graphviz と同様にそのラベルを内容なしにします。グラフは空のラベルのまま、引き続きレンダリングされます。公開関数がこれを伝播させることはありません。
 
 `HtmlParseError` はパッケージのルートからエクスポートされていません。万一呼び出し側に届いた場合は、`err instanceof DotEngineError && err.code === 'HTML_PARSE_ERROR'` で識別できます。
 
@@ -86,7 +86,7 @@ DOT の作者が何を変更しても、`InternalError` を確実に避けるこ
 | `EDGE_OP_DIRECTED_IN_UNDIRECTED` | `ParseError` | `syntax` | 無向グラフの中の `->` | `graph { a -> b }` | `--` を使う | `parse`、`renderSvg` |
 | `EDGE_OP_UNDIRECTED_IN_DIRECTED` | `ParseError` | `syntax` | 有向グラフの中の `--` | `digraph { a -- b }` | `->` を使う | `parse`、`renderSvg` |
 | `GENERIC_ERROR` | `ParseError` | `syntax` | ソースのネストが深すぎて解析できない | 病的にネストしたサブグラフ | DOT をフラットにする | `parse`、`renderSvg` |
-| `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | 不正な HTML 風ラベル | 未知の要素、不正な属性 | なし: ラベルは空でレンダリングされる | なし（内部で捕捉される） |
+| `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | 不正な HTML ライクなラベル | 未知の要素、不正な属性 | なし: ラベルは空でレンダリングされる | なし（内部で捕捉される） |
 | `RENDER_ERROR` | `RenderError` | `render` | Graphviz も報告する、レイアウトまたはレンダリングの致命的エラー | レイアウト段階にとって不正な入力 | グラフを変更する | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | グラフの `layout=` 属性が、登録されたどのエンジンも指していない | `layout="foo"` | 属性を修正する | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | グラフが、dot-engine で移植されていない Graphviz 機能を要求している | `label_scheme=1` を指定した sfdp | その機能を避ける | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
@@ -136,6 +136,7 @@ DOT の作者が何を変更しても、`InternalError` を確実に避けるこ
 | `renderWithContext(ctx, g, format, inlineImages?)` | 使用エラー（`ctx` が `GvcContext` でない、`g` がオブジェクトでない、`format` が文字列でない）、`TypeError` `ERR_INVALID_ARG_VALUE`（`format` に対するレンダラーがない）。レンダリングの失敗はラップされずに伝播する |
 | `setImageSizer(sizer)` | 使用エラー（関数でも `null` でもない） |
 | `setImageResolver(fn)` | 使用エラー（関数でも `null` でもない） |
+| `setMathRenderer(renderer)` | 使用エラー（`render` 関数がなく、`null` でもない） |
 | `setTextMeasurer(measurer)` | 使用エラー（`TextMeasurer` でも `undefined` でもない） |
 
 ### 外部の throw をラップする関数

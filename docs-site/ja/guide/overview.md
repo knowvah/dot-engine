@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # 概要
 
@@ -8,7 +8,7 @@ DOT ソース（またはコードで構築したグラフ）を入力すると�
 イメージマップ）が出力されます。計算はすべて TypeScript で行われ、ネイティブの
 Graphviz バイナリも WASM も使いません。まだ何もレンダリングしていない場合は、
 [はじめに](/ja/guide/getting-started)から始めてください。このページはその上位にある地図であり、
-ライブラリが内部で何をしているのか、そして 3 つのエントリポイントのどれを使うべきかを説明します。
+ライブラリが内部で何をしているのか、そしてどのエントリポイントを使うべきかを説明します。
 
 ## DOT とは? Graphviz とは? {#what-is-dot-what-is-graphviz}
 
@@ -93,16 +93,22 @@ digraph pipeline {
 | レンダリングせずに DOT を解析する                          | `@knowvah/dot-engine` — `parse(dot)`             |
 | テキスト計測や画像解決をグローバルに設定する | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | DOT テキストなしで、コードでグラフを構築する                      | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| レイアウトせずに DOT ファイルのノード、エッジ、サブグラフ、属性を読む | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | 計算済みのノード / エッジ / クラスターの位置を読み戻す           | `@knowvah/dot-engine/api` — `getLayout`          |
 | SVG 以外の形式（JSON、xdot、DOT、イメージマップ）にレンダリングする | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | 独自の canvas / WebGL / PDF バックエンドを駆動する                  | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| 非常に大きなグラフを、1 つのノードの周囲を詳細にして表示する | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` は*構築 + 検査*の入口です。グラフをプログラムから構築し、
-そこからジオメトリを読み取ります。`@knowvah/dot-engine/render` は*出力*の入口です。
+解析または構築したグラフが持つ内容を `readGraph` で（レイアウトせずに）読み取り、
+レイアウト後に `getLayout` で計算済みのジオメトリを読み取ります。
+`@knowvah/dot-engine/render` は*出力*の入口です。
 （`parse()` またはビルダーから得た）グラフを、シリアライズされた形式、
 または構造化された描画オペレーションのストリームに変換します。ルートの `@knowvah/dot-engine`
 パッケージは両方を再エクスポートし、さらにワンショットの便利関数 `renderSvg` と
 グローバル設定フックも提供します。ほとんどのプロジェクトでは、ルートからのインポートだけで足ります。
+`@knowvah/dot-engine/topfish` は別扱いです。位置を数値として受け取り、
+ルートはこれを再エクスポートしません。
 
 ## 座標系の概要 {#coordinate-frames-briefly}
 
