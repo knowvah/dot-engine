@@ -1,5 +1,5 @@
 ---
-sourceHash: 5adedf304ed3717b602b9f4cc54a10f403c3ab37a8306bc067767eac53a013c5
+sourceHash: 628fb4ce8ae27cd361d1f51fa82a1bc09de4c88790b645127d23b532a234ad7d
 ---
 # 使用圖片
 
@@ -153,6 +153,7 @@ CSP 的地方，該來源也必須在那裡列入允許清單（見下文）。
 `setImageResolver` 提供原始位元組，而
 `render(g, 'svg', { inlineImages: true })` 會將它們嵌入。
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { render, setImageResolver } from '@knowvah/dot-engine';
 import type { ImageResolver } from '@knowvah/dot-engine';
@@ -208,7 +209,7 @@ const svg = render(g, 'svg', { inlineImages: true });
 如果您的圖是由使用者提供的（遊樂場、會轉譯
 任意 DOT 的嵌入頁），請一開始就考慮頁面的 `img-src` 政策。
 
-**內嵌的圖片（`data:` URI）**只需要：
+**內嵌的圖片**（`data:` URI）只需要：
 
 ```
 img-src 'self' data:
@@ -229,7 +230,7 @@ Content-Security-Policy: img-src 'self' data:
 這相當嚴格——絕不會連線到任何外部圖片主機，因為位元組
 已經嵌入在 SVG 字串中。
 
-相對地，**自行代管的圖片（上述選項 1）**則需要顯示環境
+相對地，**自行代管的圖片**（上述選項 1）則需要顯示環境
 從這些圖片實際所在之處擷取。如果使用者提供的圖可以
 參照任意的 `image=` URL，要把每一個可能的主機都列入允許清單
 通常並不可行，因此遊樂場／嵌入頁可能需要較寬鬆的設定：

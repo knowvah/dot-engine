@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -49,7 +49,7 @@ dot-engine 會擲出兩種錯誤。您捕捉到哪一種，就能知道誰需要
 | 欄位 | `tag`（有問題的權杖）。沒有 `location` 或 `expected` |
 | 呼叫者的處理 | 無。若要找出有問題的標籤，請將轉譯輸出與您預期的結果比對 |
 
-HTML 類標籤剖析器遇到未知元素、格式錯誤的屬性，或位置不當的 `<TABLE>`、`<HR>` 或 `<VR>` 時，會引發 `HtmlParseError`。版面配置階段會捕捉它，並讓該標籤沒有內容，這與 Graphviz 相同：圖仍會轉譯，只是標籤為空。沒有任何公開函式會將它向外傳遞。
+類 HTML 標籤剖析器遇到未知元素、格式錯誤的屬性，或位置不當的 `<TABLE>`、`<HR>` 或 `<VR>` 時，會引發 `HtmlParseError`。版面配置階段會捕捉它，並讓該標籤沒有內容，這與 Graphviz 相同：圖仍會轉譯，只是標籤為空。沒有任何公開函式會將它向外傳遞。
 
 `HtmlParseError` 不會從套件根匯出。如果真的有一個傳到您手上，`err instanceof DotEngineError && err.code === 'HTML_PARSE_ERROR'` 可以辨識它。
 
@@ -86,7 +86,7 @@ DOT 作者能做的任何修改，都無法可靠地避開 `InternalError`。
 | `EDGE_OP_DIRECTED_IN_UNDIRECTED` | `ParseError` | `syntax` | 無向圖中使用 `->` | `graph { a -> b }` | 改用 `--` | `parse`、`renderSvg` |
 | `EDGE_OP_UNDIRECTED_IN_DIRECTED` | `ParseError` | `syntax` | 有向圖中使用 `--` | `digraph { a -- b }` | 改用 `->` | `parse`、`renderSvg` |
 | `GENERIC_ERROR` | `ParseError` | `syntax` | 原始碼巢狀過深而無法剖析 | 病態巢狀的子圖 | 將 DOT 攤平 | `parse`、`renderSvg` |
-| `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | 格式錯誤的 HTML 類標籤 | 未知元素、錯誤的屬性 | 無：標籤會以空白轉譯 | 無（內部已捕捉） |
+| `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | 格式錯誤的類 HTML 標籤 | 未知元素、錯誤的屬性 | 無：標籤會以空白轉譯 | 無（內部已捕捉） |
 | `RENDER_ERROR` | `RenderError` | `render` | Graphviz 也會回報的致命版面配置或轉譯錯誤 | 某個版面配置階段的輸入格式不正確 | 修改圖 | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | 圖的 `layout=` 屬性所指名的引擎未註冊 | `layout="foo"` | 修正該屬性 | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
 | `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | 圖要求了 dot-engine 尚未移植的 Graphviz 功能 | sfdp 搭配 `label_scheme=1` | 避免使用該功能 | `renderSvg`、`render`、`getDrawOps`、`GvcContext.layout` |
@@ -136,6 +136,7 @@ DOT 作者能做的任何修改，都無法可靠地避開 `InternalError`。
 | `renderWithContext(ctx, g, format, inlineImages?)` | 使用（`ctx` 不是 `GvcContext`、`g` 不是物件、`format` 不是字串）；`TypeError` `ERR_INVALID_ARG_VALUE`（`format` 沒有轉譯器）。轉譯的失敗會原樣向外傳遞（未包裝） |
 | `setImageSizer(sizer)` | 使用（不是函式也不是 `null`） |
 | `setImageResolver(fn)` | 使用（不是函式也不是 `null`） |
+| `setMathRenderer(renderer)` | 使用（沒有 `render` 函式且不是 `null`） |
 | `setTextMeasurer(measurer)` | 使用（不是 `TextMeasurer` 也不是 `undefined`） |
 
 ### 哪些函式會包裝外來的擲出
@@ -143,7 +144,7 @@ DOT 作者能做的任何修改，都無法可靠地避開 `InternalError`。
 | 函式 | 遇到非預期（非 dot-engine）擲出時的行為 |
 |-----------|---------------------------------------------------|
 | `renderSvg`、`tryRenderSvg`、`render`、`getDrawOps` | 包裝為 `InternalError`；`cause` 為原始錯誤 |
-| `renderWithContext` 與每個 `GvcContext` 方法 | **不會包裝。**引擎的錯誤會以引擎擲出的任何形式傳到呼叫者，例如沒有 `code` 的單純 `TypeError` |
+| `renderWithContext` 與每個 `GvcContext` 方法 | **不會包裝**。引擎的錯誤會以引擎擲出的任何形式傳到呼叫者，例如沒有 `code` 的單純 `TypeError` |
 
 如果您直接使用 `GvcContext`，請將既不是 `DotEngineError`、也不是使用錯誤的錯誤，視為 dot-engine 本身的錯誤。
 

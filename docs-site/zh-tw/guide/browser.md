@@ -1,5 +1,5 @@
 ---
-sourceHash: 895435e377f7ee4c116dd8a9140e0f632f2e8f58daf584d8860773325108ca3b
+sourceHash: f36e60a808ca0d3a064c369b1b8d9ba39ab1b74e86fdf071af2a3fbea1d00864
 ---
 # 在瀏覽器中使用
 
@@ -78,6 +78,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## 轉譯到頁面中：`renderSvgInto` {#rendering-into-a-page-rendersvginto}
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -124,6 +125,7 @@ setImageSizer((src) => {
 Worker 中的字型與頁面的字型是分開的：請在 Worker 中以
 `FontFace` API 註冊它們（CSS 的 `@font-face` 規則無法作用於 Worker）。
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';

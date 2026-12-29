@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # 概覽
 
@@ -7,7 +7,7 @@ sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
 輸入 DOT 原始碼（或以程式碼建構的圖），輸出 SVG——或 JSON、xdot、DOT、
 圖像地圖——全部以 TypeScript 計算，不需要原生 Graphviz 二進位檔，也不需要 WASM。
 若您還沒轉譯過任何東西，請從[快速入門](/zh-tw/guide/getting-started)開始；
-本頁是位於其上的地圖——說明這個函式庫在做什麼，以及該使用它的三個進入點中的哪一個。
+本頁是位於其上的地圖——說明這個函式庫在做什麼，以及該使用它的哪一個進入點。
 
 ## 什麼是 DOT？什麼是 Graphviz？ {#what-is-dot-what-is-graphviz}
 
@@ -88,14 +88,20 @@ digraph pipeline {
 | 只解析 DOT 而不轉譯                          | `@knowvah/dot-engine` — `parse(dot)`             |
 | 全域設定文字量測或圖片解析 | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | 以程式碼建構圖，不使用 DOT 文字                      | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| 不做版面配置，讀取 DOT 檔案中的節點、邊、子圖與屬性 | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | 讀回計算出的節點／邊／叢集位置           | `@knowvah/dot-engine/api` — `getLayout`          |
 | 轉譯成 SVG 以外的格式（JSON、xdot、DOT、圖像地圖） | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | 驅動自訂的 canvas／WebGL／PDF 後端                  | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| 顯示非常大的圖，並呈現某一個節點周圍的細節 | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
-`@knowvah/dot-engine/api` 是*建構與檢視*的入口：以程式方式建構圖，並從中讀取幾何資訊。
-`@knowvah/dot-engine/render` 是*輸出*的入口：把圖（來自 `parse()` 或建構器）轉成序列化格式，
-或結構化的繪製操作串流。根套件 `@knowvah/dot-engine` 會重新匯出兩者，另外還有一次完成的
-便利函式 `renderSvg` 以及全域設定掛鉤——大多數專案只會從根套件匯入。
+`@knowvah/dot-engine/api` 是*建構與檢視*的入口：以程式方式建構圖，
+以 `readGraph` 讀取解析或建構出的圖所含內容（不做版面配置），
+並在版面配置之後以 `getLayout` 讀取計算出的幾何資訊。
+`@knowvah/dot-engine/render` 是*輸出*的入口：把圖（來自 `parse()` 或建構器）
+轉成序列化格式，或結構化的繪製操作串流。根套件 `@knowvah/dot-engine`
+會重新匯出兩者，另外還有一次完成的便利函式 `renderSvg` 以及全域設定掛鉤——
+大多數專案只會從根套件匯入。`@knowvah/dot-engine/topfish` 則獨立在外：
+它以數值接收位置，根套件不會重新匯出它。
 
 ## 座標系統簡介 {#coordinate-frames-briefly}
 
