@@ -32,7 +32,7 @@ batches 1–3, 4–5, 6, and each language group of 7.
 | [4](batch-4/overview.md) | T14a tests that the docs follow the code, T6–T9 English topics, T14b tests for changed behaviour | — | [x] |
 | [5](batch-5/overview.md) | T10 tutorials, T11 plugins page | hand over for PR | [x] |
 | [6](batch-6/overview.md) | T12 Spanish | **STOP: Spanish review** | [x] |
-| [7](batch-7/overview.md) | T13 other 22 languages | hand over a group at a time | [ ] |
+| [7](batch-7/overview.md) | T13 other 22 languages | hand over a group at a time | [x] |
 
 ## Stop and ask the user when
 
