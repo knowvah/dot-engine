@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # API-referanse
@@ -13,15 +13,15 @@ hvert felt og hver overlasting.
 > Typedeklarasjoner (`.d.ts`) emitteres av `npm run build` (steget `build:types`
 > kjører `tsc -p tsconfig.build.json`). `exports`-kartet i `package.json`
 > kobler inn `types`-betingelser for hvert inngangspunkt, så
-> `@knowvah/dot-engine`, `@knowvah/dot-engine/api` og
-> `@knowvah/dot-engine/render` løser alle typer i editorer og nedstrøms bygg.
+> `@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` og `@knowvah/dot-engine/topfish` løser alle typer i editorer og nedstrøms bygg.
 >
 > Bygget emitterer også deklarasjonskart (`.d.ts.map`) og JS-source maps, og
 > pakken leveres med `src/`-kildekoden — så «gå til definisjon» hopper rett til
 > den virkelige TypeScript-koden, noe som gjør det lett å lese koden og åpne en
 > PR.
 
-Denne siden er organisert etter de tre inngangspunktene
+Denne siden er organisert etter inngangspunkt
 ([Oversikt](/no/guide/overview) forklarer når du bør velge hvilket): rotpakken
 `@knowvah/dot-engine` (parse + render i ett kall, pluss prosessglobal
 konfigurasjon), `@knowvah/dot-engine/api` (bygg en graf i kode, les tilbake
@@ -30,7 +30,9 @@ rå tegneoperasjoner). Hver funksjon nedenfor re-eksporteres også fra
 rotpakken (`export * from './api/index.js'` /
 `export * from './render/index.js'` i `src/index.ts`) — det fungerer å importere
 alt fra `@knowvah/dot-engine`, men importer fra understi er mer eksplisitte om
-hvilket lag du berører.
+hvilket lag du berører. Unntaket er
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), som bare dets eget
+inngangspunkt eksporterer.
 
 ## `@knowvah/dot-engine` (root)
 
@@ -86,15 +88,27 @@ function encodeBytes(text: string): Uint8Array;
 ```
 
 Tolker DOT til den minnebaserte grafmodellen **uten** å legge den ut. Nyttig for
-å inspisere eller transformere grafen — eller for å gi den til
+å inspisere grafen med [`readGraph`](#readgraph), transformere den eller gi den til
 `getLayout` i `@knowvah/dot-engine/api` / `render` i `@knowvah/dot-engine/render`
 — før rendering.
+
+**Byte-inndata.** Graphviz leser byte, og en DOT-fil trenger ikke å være gyldig UTF-8
+(for eksempel en gammel Latin-1-fil). Send en slik fil som en `Uint8Array`: en byte
+som ikke er del av en velformet UTF-8-sekvens, beholdes, måles og skrives slik
+graphviz gjør det. I strengene biblioteket returnerer, vises den som ett
+uparet lavt surrogat (U+DC00 + byten). Skriv slike utdata med
+`encodeBytes`, som gjør det tilbake til den byten der `TextEncoder` ville
+skrevet U+FFFD; for gyldig UTF-8 er `encodeBytes` av utdataene fra en rendering lik
+`TextEncoder`.
+`Uint8Array`-en må komme fra kallerens eget realm (`instanceof`): kopier en
+fra en iframe eller en `vm`-kontekst med `new Uint8Array(other)` først.
+`renderSvg`, `tryRenderSvg` og `renderSvgAsync` tar bare strenger.
 
 - **Kaster** `ParseError` for syntaksfeil eller brudd på kantretning (f.eks.
   `->` i en urettet graf). `ParseError` utvider `DotEngineError` og
   implementerer `GvError` med `type: 'syntax'`; den bærer en
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE` hvis
-  `dotSource` ikke er en streng. [Feil og unntak](/no/guide/errors),
+  `dotSource` verken er en streng eller en `Uint8Array`. [Feil og unntak](/no/guide/errors),
   [Referanse](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
@@ -126,8 +140,9 @@ dot-engine; `cause` inneholder den opprinnelige feilen når en ble pakket inn.
 Kallerfeil kaster i stedet en vanlig `TypeError` / `RangeError` / `Error` med en
 `code`. `isGvError` sjekker etter en streng `type` og `code`, så den fungerer
 på tvers av duplikate bundles. Se [Feil og unntak](/no/guide/errors) for hver
-kode og hva hver funksjon kan kaste, [Typer](/no/guide/types) for formen på
-`GvError`, og [Referanse](/reference/) for medlemslisten til `GvErrorCode`.
+kode og hva hver funksjon kan kaste, [Typer](/no/guide/types#renderresult-og-feil) for formen på
+`GvError` og typene `Expectation` og `DotEngineErrorOptions`, og
+[Referanse](/reference/) for medlemslisten til `GvErrorCode`.
 
 ### `setTextMeasurer` / `getTextMeasurer`
 
@@ -136,14 +151,15 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Registrerer (eller fjerner, med `null`) den prosessglobale tekstmåleren som
-brukes under layout for å sette størrelse på etiketter. Å fjerne den faller
-tilbake til bibliotekets standard (nettleser: `CanvasTextMeasurer`;
-hodeløs/Node: `EstimateTextMeasurer`, med mindre en LUT-måler er koblet inn —
-se [Tekstmåling](/no/guide/text-measurement) for den fullstendige
-oppløsningsrekkefølgen og implementasjonene `CanvasTextMeasurer` /
-`EstimateTextMeasurer` / `LutTextMeasurer` som eksporteres sammen med disse
-funksjonene).
+Registrerer (eller fjerner, med `undefined`) den prosessglobale tekstmåleren som
+brukes under layout for å sette størrelse på etiketter; `null` kaster en `TypeError` med `code`
+`ERR_INVALID_ARG_TYPE`. `getTextMeasurer` returnerer `undefined` med mindre kalleren
+har satt en. Å fjerne den faller tilbake til bibliotekets standard (nettleser:
+`CanvasTextMeasurer`; Worker: den samme over en `OffscreenCanvas`; hodeløs/Node:
+`EstimateTextMeasurer`, med LUT-måleren bare som et aktivt valg — se
+[Tekstmåling](/no/guide/text-measurement) for den fullstendige oppløsningsrekkefølgen og
+implementasjonene `CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer`
+som eksporteres sammen med disse funksjonene).
 [Referanse](/reference/).
 
 ### `setImageSizer` / `setImageResolver`
@@ -298,11 +314,26 @@ konsollen.
 Funksjonen får hver melding i de delene Graphviz skriver: `"Warning"` eller
 `"Error"`, deretter `": "`, og så teksten med linjeslutten. En
 fortsettelseslinje har ingen prefiks. Setter man delene sammen, får man teksten
-som native `dot` skriver til stderr. Teksten sendes uten escaping; bare
-konsollveien escaper kontrolltegn. Innstillingen gjelder for hele prosessen og
-består på tvers av gjengivelser. Meldinger som native Graphviz skriver utenom
-feil-API-et sitt, for eksempel ortho sine trapesfeil, går fortsatt til
+som native `dot` skriver til stderr. Skriv den teksten med `encodeBytes`: en melding kan inneholde et uparet lavt
+surrogat som står for én byte, slik det er beskrevet for byte-inndata under
+[`parse`](#parse-parseerror). To meldinger kan inneholde et slikt også for strenginndata,
+fordi Graphviz kutter teksten deres inne i et tegn: advarselen om et tall
+som går rett over i et navn (for `2é` er teksten `2` og U+DCC3, den første byten i
+`é`), og utdraget på 80 byte i feilen om en uavsluttet streng eller HTML-streng.
+En konsoll viser U+FFFD for det, `JSON.stringify` skriver det som `\udcXX`, og
+`encodeURIComponent` kaster. Hvis funksjonen din kaster, mislykkes `parse` eller renderingen som
+skrev ut meldingen.
+
+Teksten sendes uten escaping; bare konsollveien escaper kontrolltegn.
+En melding kan inneholde strenger fra DOT-kildekoden, så escape kontrolltegn
+selv før du skriver en melding fra en ikke-klarert kilde til en terminal eller en logg.
+Innstillingen gjelder for hele prosessen og består på tvers av renderinger. Meldinger som native Graphviz
+skriver utenom feil-API-et sitt, for eksempel ortho sine trapesfeil, går fortsatt til
 konsollen.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -347,10 +378,15 @@ nettskriftene og bildedataene grafen trenger, og legger så ut og rendrer.
 sanerer SVG-en som standard (`trusted: true` hopper over det; `sanitize`
 erstatter den innebygde skrubberen). Feil, inkludert dårlige argumenter, er
 promise-avvisninger med de samme feilklassene som `renderSvg`; en manglende
-element-id avviser med `ERR_INVALID_ARG_VALUE`. Skriftproblemer avviser aldri;
-de kommer tilbake i `fontIssues`. Se
-[Bruk i nettleseren](/no/guide/browser) og [Bilder](/no/guide/images), og
-[Referanse](/reference/).
+element-id avviser med `ERR_INVALID_ARG_VALUE`,
+en `id` som ikke er en streng, med `ERR_INVALID_ARG_TYPE`, manglende `document` eller
+`DOMParser` med `ERR_INVALID_STATE` (en `Error`, ikke en `TypeError`), og SVG
+som ikke lar seg tolke, med en `RenderError`. Utenfor en nettleser sender du `document` og
+`domParser` (et hvilket som helst objekt med `parseFromString(text, type)`; typen er
+[`SvgParserLike`](/no/guide/types#svgparserlike)).
+Skriftproblemer avviser aldri; de kommer tilbake i `fontIssues`. Se
+[Bruk i nettleseren](/no/guide/browser) og [Bilder](/no/guide/images),
+[Typer](/no/guide/types) for resultatformene, og [Referanse](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -384,7 +420,18 @@ konstruer en kontekst, registrer motorer/renderere, `layout`,
 kontrollen — for eksempel for å registrere en delmengde av motorene, legge til
 en egen `LayoutEngine` eller `RendererPlugin`, eller rendre den samme utlagte
 grafen til flere formater uten å kjøre layout på nytt (kall `layout` én gang,
-deretter `renderWithContext` for hvert format, og til slutt `freeLayout`).
+deretter `renderWithContext` for hvert format, og til slutt `freeLayout`). `bestRenderer(format)` returnerer
+den registrerte rendereren med høyest kvalitet for et format. `imageSizer`,
+`imageResolver` og `mathRenderer` på en kontekst går foran de globale
+`setImageSizer`, `setImageResolver` og `setMathRenderer`. `inlineImages` (standard `false`) gjør det
+valget [`inlineImages`](#inlineimages) i `render` gjør: SVG-rendereren spør
+resolveren registrert med `setImageResolver` om hvert bilde og innliner en `data:`-URI
+ved treff. `LayoutEngine`, `RendererPlugin`, `DebugOptions` og `RenderJob`
+(det en renderer skriver til) kan importeres som typer, og enumene en renderer
+sammenligner mot, som `PenType`, som verdier; se
+[Typer](/no/guide/types#typer-for-gvccontext) for hva hver av dem gjør og hvilke begrensninger de har, og
+[Typenes kompatibilitet](/no/guide/types#typenes-kompatibilitet) for hva som kan
+endres i dem uten en ny hovedversjon.
 [Referanse](/reference/).
 
 ## `@knowvah/dot-engine/api`
@@ -408,7 +455,7 @@ Oppretter en fersk graf klar til å gis videre til `render` / `getLayout` /
 `getDrawOps`. Standardverdier: `directed: true`, `strict: false`, `name: ''`.
 Returnerer en `GvGraphBuilder` — `addNode`, `addEdge`, `addSubgraph`,
 `setAttr`/`getAttr`, `setHtmlAttr` (for etiketter med HTML-tabeller), og en
-`.graph`-egenskap som eksponerer det ugjennomsiktige `Graph`-håndtaket. Se
+`.graph`-egenskap som eksponerer `Graph`-håndtaket. Se
 [Bygg en graf i kode](/no/guide/build-a-graph) og [Referanse](/reference/) for de
 fullstendige grensesnittene `GvGraphBuilder`/`GvNode`/`GvEdge`.
 
@@ -420,9 +467,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 
 Hjelpefunksjon for kantinnsetting på lavere nivå som ligger under
 `GvGraphBuilder.addEdge` — eksportert direkte for kallere som arbeider med de
-interne `Node`/`Edge`-referansene (f.eks. kanter lagt til på en graf som er
+interne modellens noder og kanter (f.eks. kanter lagt til på en graf som er
 returnert av `parse()`) i stedet for byggerens ugjennomsiktige
-`GvNode`/`GvEdge`-håndtak. De fleste kallere bør bruke
+`GvNode`/`GvEdge`-håndtak. `Node` og `Edge` kan importeres som typer; se
+[Typer](/no/guide/types#graph). De fleste kallere bør bruke
 `createGraph(...).addEdge(tail, head, attrs?)` i stedet.
 
 - **`name`** — kantnøkkel; standard er `''` (anonym). Ignoreres ved
@@ -438,10 +486,6 @@ Se [Bygg en graf i kode](/no/guide/build-a-graph) og
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 Returnerer et vanlig, JSON-serialiserbart øyeblikksbilde av grafens beregnede
@@ -466,13 +510,52 @@ koordinatsystemet og [Typer](/no/guide/types) / [Referanse](/reference/) for de
 fullstendige feltlistene til `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`,
 `ClusterGeometry` og `BoundsGeometry`.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+En skrivebeskyttet visning av det en tolket (eller bygget) graf inneholder: nodene, kantene,
+delgrafene, attributtene og de lagrede posisjonene, uten å legge den ut. Å lese alt
+tar tid i takt med størrelsen på grafen, så den passer for svært store filer.
+
+- **Skill noder fra hverandre med `index`, ikke `name`.** `"b"` og `<b>` er to noder
+  som begge heter `b`; `htmlName` sier hvilken som ble skrevet som `<...>`.
+  En kant oppgir endene sine med nodeindeks (`tail`, `head`).
+- **Attributtene** er elementets egne og standardverdiene som gjaldt da det ble
+  opprettet. En som aldri ble satt, er fraværende; en som er satt til `""`, returneres som
+  `""`.
+- **Delgrafer** kommer fra `subgraphs()`, klynger og andre i alle dybder, hver
+  etter den som inneholder den. `parent` er indeksen til den, eller `null` for
+  selve grafen.
+- **Attributtene til en delgraf** er bare de som er satt i den delgrafen. Verdier den
+  kopierte fra grafen rundt, er fraværende, så i `xdot`-tekst gjentas ikke sidens
+  `_draw_` på en vanlig `{ ... }`. Grafens egne attributter,
+  som `bgcolor`, kommer fra leserens `attributes()`.
+- **En verdi med `html: true`** ble skrevet som `<...>` i filen. Vis den som
+  tekst; ikke sett den inn i en side som markup.
+- **Visningen er levende.** `render(g, 'dot')` lagrer layouten sin i grafen, så en
+  lesing etterpå returnerer de nye `pos`, `width` og `height`. Ikke endre
+  grafen mens du itererer over den. `position()` er starten av `pos`, i punkter
+  med y oppover, eller `null`.
+- **Kaster** `TypeError` `ERR_INVALID_ARG_TYPE` hvis `g` ikke er et objekt.
+
+Se [oppskriften](/no/guide/recipes#_7b-list-opp-nodene-og-kantene-i-en-dot-fil-uten-layout) for et gjennomarbeidet eksempel og
+[Typer](/no/guide/types#les-en-tolket-graf-readgraph) for `GraphReader`,
+`NodeView`, `EdgeView`, `SubgraphView` og `AttributeView`. [Referanse](/reference/).
+
 ### `Graph`
 
-Ugjennomsiktig håndtakstype som re-eksporteres fra den interne modellen. Bare
+Håndtakstype som re-eksporteres fra den interne modellen. Bare
 *typen* eksponeres (ikke den muterbare klassen) — annoter en variabel som holder
-en bygers `.graph` eller et `parse()`-resultat med den, men ikke konstruer eller
-inspiser feltene direkte; bruk byggeren, `getLayout` eller `getDrawOps` for å
-lese tilstanden ut igjen. [Referanse](/reference/).
+en byggers `.graph` eller et `parse()`-resultat med den, men ikke konstruer eller
+inspiser feltene direkte; bruk [`readGraph`](#readgraph) til å lese nodene, kantene,
+delgrafene og attributtene den inneholder, og `getLayout` eller `getDrawOps` for beregnet geometri. Noen
+av typene medlemmene bruker (`Node`, `Edge`, `GraphInfo`, `GraphKind`,
+`AttrKind`, `IdMap`), kan også importeres, bare som typer; se
+[Typer](/no/guide/types#graph).
+[Referanse](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -514,6 +597,7 @@ ingen effekt med mindre en resolver er registrert via `setImageResolver`
 (over) — og ingen effekt på andre formater enn SVG. Når det ikke er satt, er
 utdataene byte-identiske med slik de var før dette valget fantes.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -556,8 +640,9 @@ interface AsyncRenderOptions extends RenderOptions {
 Asynkron motpart til `render`: de samme formatene og valgene
 `engine`/`inlineImages`, pluss asynkrone bildekroker per kall og forhåndshenting
 av skrifter. Hver bildekrok kjører høyst én gang per distinkt `src`; et kast
-eller en avvisning regnes som bom. Utdataene er usanert markup for
-markup-formatene; se avsnittet «Security» i README.
+eller en avvisning regnes som bom. `src` kommer fra DOT-teksten,
+så en krok som henter eller leser den, bør ha en tillatelsesliste for hva den godtar.
+Utdataene er usanert markup for markup-formatene; se avsnittet «Security» i README.
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
 
@@ -585,6 +670,12 @@ operasjonstyper og et gjennomarbeidet canvas-eksempel, og
 unionen `XdotOp` og formene `Xdot`/`XdotColor`.
 
 ## `@knowvah/dot-engine/topfish`
+
+En visning for grafer som er for store til å vises i sin helhet: detaljene blir værende rundt én node, og
+fjerne noder slås sammen til færre elementer. Den er en portering av det topologiske fiskeøyet i
+Graphviz' visningsprogram Smyrna. Den trenger posisjoner, så legg ut grafen først, eller les
+lagrede posisjoner med [`readGraph`](#readgraph). Den arbeider bare med tall og laster
+verken parseren eller layoutene, så den passer i en web worker.
 
 ### `createFisheye`
 
@@ -621,6 +712,31 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Forbereder grafen én gang; `focus` gir deretter visningen rundt en hvilken som helst node, skalert til
+å fylle `size` fra hjørnet i 0, 0. Å forberede 150 000 noder tar omtrent ett sekund,
+og hvert fokus godt under en tidel av det.
+
+- **Et element** er én node eller flere sammenslåtte. `ids`, `counts`,
+  `representatives` og `positions` (x, så y) har én oppføring per element: navnet,
+  hvor mange noder det inneholder, én av de nodene og plasseringen.
+- **`ids`** navngir de samme nodene med det samme tallet i hver visning fra én
+  `Fisheye`, så du kan følge et element fra ett fokus til det neste.
+- **`itemOf`** har én oppføring per node: plassen til nodens element i `ids`.
+- **`edges`** er par av plasser i `ids`, hvert par én gang, og ingen fra et element
+  til seg selv.
+- **`fineNodes`** er omtrent hvor mange noder rundt fokuset som ikke slås sammen;
+  **`coarsening`** er hvor mange ganger flere noder hvert grovere nivå dekker;
+  **`distortion`** er hvor sterkt elementene spres jevnt utover; **`dist2Limit`**
+  slår bare sammen noder som ligger høyst to kanter fra hverandre, ikke tre.
+- **Tabellene er dine.** Hver visning har nye, som en worker kan overføre.
+  `createFisheye` kopierer det den trenger fra inndataene.
+- **Samme inndata gir samme visninger.** De kan avvike fra Smyrnas, som
+  selv er forskjellige fra kjøring til kjøring: se
+  [Kjente avvik](/no/divergences#a17-topological-fisheye).
+- **Kaster** `TypeError` `ERR_INVALID_ARG_TYPE` for et argument av feil type,
+  og `RangeError` `ERR_OUT_OF_RANGE` for en indeks uten node, en posisjon som
+  ikke er endelig, eller et valg eller en størrelse utenfor sitt område.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

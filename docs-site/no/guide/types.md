@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Typereferanse
@@ -20,10 +20,67 @@ merknaden om y-aksen overalt der feltene i en type avhenger av rammen.
 
 ### `Graph`
 
-Et ugjennomsiktig håndtak til den interne grafmodellen. Returneres av `parse()`
-og av `createGraph().graph`. Send det til `render`, `getLayout` og `getDrawOps`;
-ikke konstruer eller inspiser det direkte — byggeren og parseren er de eneste
-støttede måtene å lage ett på.
+Et håndtak til den interne grafmodellen. Returneres av `parse()`
+og av `createGraph().graph`. Send det til `readGraph`, `render`, `getLayout` og
+`getDrawOps`; ikke konstruer eller inspiser det direkte — byggeren og parseren
+er de eneste støttede måtene å lage ett på, og `readGraph` er måten å lese
+det det inneholder på.
+
+`@knowvah/dot-engine/api` og rotinngangen eksporterer også noen av typene
+medlemmene bruker, slik at kode kan navngi dem, for eksempel for å annotere nodene som sendes
+til `addEdge`:
+
+| Type | Hva den er |
+|---|---|
+| `Node` | En node i den interne modellen |
+| `Edge` | En kant i den interne modellen; `addEdge` returnerer en |
+| `GraphInfo` | Layouttilstanden en graf bærer (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` eller `'strict-undirected'` |
+| `AttrKind` | Objektsorten et attributt hører til: `'graph'`, `'node'` eller `'edge'` |
+| `IdMap` | De numeriske id-ene grafen gir objekter som ikke har noe eget navn, og de som registreres for lokale navn (som starter med `%`) |
+
+De er bare typer: `Node`, `Edge` og `IdMap` er klasser inne i biblioteket,
+men ingen inngang eksporterer en konstruktør. De speiler cgraph og bærer layouttilstand.
+
+Typene medlemmene deres bruker, kommer fra de samme to inngangene, unntatt
+rendererens egne (`TextlabelT`, etikettene i en `Edge.info`, og `GvcContext`),
+som rotinngangen eksporterer:
+
+| Type | Hva den er |
+|---|---|
+| `AttrMap` | Attributtverdiene til en graf, node eller kant (`attrs`), etter navn. En klasse, eksportert bare som type. `get` returnerer teksten til en verdi; iterasjon returnerer den lagrede strengen, der en HTML-lignende verdi starter med et merketegn |
+| `NodeInfo` | Layouttilstanden en node bærer (`Node.info`). `width` og `height` er i tommer, `coord` i punkter |
+| `EdgeInfo` | Layouttilstanden en kant bærer (`Edge.info`): portene, etikettene og `spl`, splinen |
+| `EdgeList` | En liste med kanter og dens `size`, slik `NodeInfo` holder dem |
+| `Point` | `x` og `y` |
+| `Box` | Et rektangel: `ll` (nede til venstre) og `ur` (oppe til høyre) |
+| `Port` | Hvor en kant treffer en node: et punkt relativt til nodens sentrum, og hvordan det skal klippes der |
+| `Spline` | Kurvene til en kant: en liste med `Bezier` og avgrensningsboksen deres |
+| `Bezier` | Én kurve: kontrollpunktene, og pilspissene `sp` og `ep` med flaggene som sier om de er satt |
+| `ArrowDrawOp` | Én form i en pilspiss: en `polygon`, `ellipse`, `polyline` eller `bezier`, innsnevret på `kind`, i punkter |
+| `LayoutParams` | Layoutparametrene på grafnivå: `size`, `ratio`, `dpi`, `margin` og så videre |
+| `RatioKind` | Hvordan `ratio` ble angitt: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` eller `'expand'` |
+| `FontnameKind` | Grafens `fontnames` som et tall: 0 (native navn, standard), 1 (`ps`) eller 2 (`svg`) |
+| `RankTable` | Rangene i en dot-layout: en tabell med `RankEntry` |
+| `RankEntry` | Én rang: nodene i rekkefølge, og høyden |
+| `AdjMatrix` | En bitmatrise som dot holder for kantene innenfor én rang |
+
+Den siste gruppen er arbeidstilstanden til én layoutmotor, lagret i `Node.info.alg`. Den
+er bare til nytte for kode som arbeider inne i den motoren:
+
+| Type | Hva den er |
+|---|---|
+| `NodeAlgData` | Unionen av typene nedenfor, innsnevret på `kind` |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Reservert: dot, neato og patchwork lagrer ingen record, så ingen node har noen av disse |
+| `FdpAlgData`, `FdpDndata` | fdp: en node i inndatagrafen, og en node i en avledet graf |
+| `CircoNData`, `CircoCData` | circo: recorden en node starter med, og arbeidsrecorden som erstatter den og som nodene beholder etter en layout (alle unntatt den første) |
+| `TwopiAlgData` | twopi: nodens plass i treet av ringer |
+| `OsageAlgData` | osage: klyngen som eier noden |
+
+Disse typene lar deg navngi det du holder; de er ikke måten å lese det på. For å lese
+en graf bruker du [`readGraph`](#les-en-tolket-graf-readgraph), for å lese geometrien
+bruker du [`getLayout`](#geometri-øyeblikksbilde-getlayout), og for å bygge en graf bruker du
+`createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -86,6 +143,18 @@ interface GvGraphBuilder {
 }
 ```
 
+Returneres av `createGraph(...)`. `addSubgraph` returnerer en nøstet bygger
+avgrenset til den delgrafen; noder lagt til gjennom den er også medlemmer av
+rotgrafen. `.graph` er overleveringspunktet til
+`render`/`getLayout`/`getDrawOps`. Se [Bygg en graf i kode](/no/guide/build-a-graph).
+
+## Les en tolket graf (`readGraph`)
+
+`readGraph(g)` returnerer disse visningene av nodene, kantene, delgrafene og
+attributtene i en graf, uten layout. Se [`readGraph`](/no/guide/api#readgraph) for reglene.
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -98,6 +167,13 @@ interface GraphReader {
 }
 ```
 
+`directed` er sann for `digraph`. `attributes()` gir attributtene som er satt for
+selve grafen, som `bgcolor`. `nodes()`, `edges()` og `subgraphs()`
+itererer i den rekkefølgen elementene ble opprettet. Alle fire starter forfra hver gang de itereres. Visningen er levende: antall og
+iterasjoner viser grafen slik den er når den leses.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -108,6 +184,16 @@ interface NodeView {
 }
 ```
 
+- `index`: nodens plass i `nodes()`, fra 0; dette, ikke `name`, er
+  identiteten.
+- `name`: navnet som tekst; `htmlName` er sann hvis det ble skrevet som `<...>`.
+- `attributes()`: nodens egne attributter og `node [...]`-standardverdiene som gjaldt
+  da den ble opprettet. Et attributt som aldri ble satt, er fraværende; et som er satt til `""`, er `""`.
+- `position()`: starten av `pos`, i punkter med y oppover, eller `null` hvis
+  det ikke finnes noen `pos` eller den ikke starter med to endelige tall.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -116,6 +202,14 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: kantens plass i `edges()`, fra 0.
+- `tail` / `head`: `NodeView.index` for noden kanten starter fra og
+  går til.
+- `attributes()`: kantens egne attributter og `edge [...]`-standardverdiene som gjaldt
+  da den ble opprettet, etter de samme reglene som for en node.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -126,6 +220,17 @@ interface SubgraphView {
 }
 ```
 
+- `index`: delgrafens plass i `subgraphs()`, fra 0; dette, ikke `name`, er
+  identiteten.
+- `name`: navnet som tekst. En delgraf skrevet uten navn har navnet graphviz
+  gir den, `%` og et tall.
+- `parent`: `SubgraphView.index` for delgrafen som inneholder denne, eller
+  `null` hvis selve grafen gjør det.
+- `attributes()`: bare det som ble satt i denne delgrafen. En verdi den kopierte fra
+  grafen rundt, er fraværende.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -134,10 +239,9 @@ interface AttributeView {
 }
 ```
 
-Returneres av `createGraph(...)`. `addSubgraph` returnerer en nøstet bygger
-avgrenset til den delgrafen; noder lagt til gjennom den er også medlemmer av
-rotgrafen. `.graph` er overleveringspunktet til
-`render`/`getLayout`/`getDrawOps`. Se [Bygg en graf i kode](/no/guide/build-a-graph).
+`value` er teksten; for en HTML-streng markupen mellom `<` og `>`.
+`html` er sann hvis verdien ble skrevet som `<...>`: den kommer fra filen, så
+vis den som tekst og sett den aldri inn i en side som markup.
 
 ## Geometri-øyeblikksbilde (`getLayout`)
 
@@ -304,35 +408,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 Valg for `render`. `engine` er som standard `'dot'`. `inlineImages` (ny) er som
 standard `false`; når den er `true`, innliner SVG-emitteren eksterne bilder
 (`image=`/HTML-`<IMG>`) som `data:`-URI-er ved å konsultere resolveren
@@ -353,6 +428,55 @@ og `3` klipper disse kantene til ved nodene på nytt. En node uten posisjon gir
 `yAxis` hører til `getLayout`. `render` skriver native koordinater med y oppover
 i tekstformatene sine, med mindre du setter `yInvert`.
 :::
+
+### Render (asynkron): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Det `renderAsync` løses til: de rendrede utdataene `output` i det forespurte formatet,
+og nettskriftene som mislyktes eller fikk tidsavbrudd (`fontIssues`, tom når alle
+ble lastet). Skriftproblemer avviser aldri.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Det `renderSvgAsync` løses til: det samme, med utdataene kalt `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+Det `renderSvgInto` løses til: rotelementet `<svg>` den satte inn i
+siden, og skriftproblemene.
+
+### Render (asynkron): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+Det `AsyncRenderOptions.imageSizer` løses til: egenstørrelsen til et bilde i
+piksler, eller `null` ved bom (det samme gjelder et kast eller en avvisning).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+Det `AsyncRenderOptions.imageResolver` løses til: bildebytene (med en
+valgfri MIME-type, ellers utledet fra filendelsen), eller `null` ved
+bom. Spørres bare når `inlineImages` er `true`.
 
 ### `DrawOpsOptions`
 
@@ -413,8 +537,25 @@ type XdotColor =
 ```
 
 En oppløst xdot-fyll-/strekfarge: en ensfarget farge, eller en lineær/radial
-gradient (`XdotLinearGrad`/`XdotRadialGrad` bærer hver `x0,y0,x1,y1[,r0,r1]`
-pluss en tabell `stops: { frac: number; color: string }[]`).
+gradient (`XdotLinearGrad`/`XdotRadialGrad`, nedenfor).
+
+### `Xdot*`-nyttelasttyper
+
+Nyttelastene til `XdotOp` og `XdotColor`, eksportert av `@knowvah/dot-engine/render`
+og rotinngangen. Lengder og koordinater er i punkter, med y oppover.
+
+| Type | Felt | Hva den er |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | Sentrum og halvaksene til en ellipse, eller nedre venstre hjørne, bredde og høyde for et bilde |
+| `XdotPolyline` | `pts` | Punktene i en polygon, bézierkurve eller polylinje: en tabell med `XdotPoint` |
+| `XdotPoint` | `x`, `y`, `z` | Ett punkt; `z` er alltid 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Én tekstlinje; `x`, `y` ligger på grunnlinjen, i tekstens venstre ende, midte eller høyre ende slik `align` sier |
+| `XdotAlign` | | `'left'`, `'center'` eller `'right'` |
+| `XdotFont` | `size`, `name` | Skriften for teksten som følger |
+| `XdotImage` | `pos`, `name` | Et bilde og `XdotRect`-en det fyller. `name` er stien eller URL-en grafen oppgir: ikke-klarert når DOT-kildekoden er det, så sjekk den før du laster den |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | En fargeovergang fra ett punkt til et annet |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | En fargeovergang fra en sirkel til en annen |
+| `XdotColorStop` | `frac`, `color` | Én oppføring i `stops`: en posisjon langs fargeovergangen, 0 til 1, og fargen der. `color`, som `clr` i en `XdotColor`, er ukontrollert tekst: et `_draw_`-attributt i DOT-kildekoden kan legge hva som helst der, så escape den |
 
 ## Rotpakken (`@knowvah/dot-engine`)
 
@@ -432,6 +573,77 @@ Et layoutmotornavn. Registeret er åpent (egne motorer kan registreres på en
 `GvcContext`), så enhver streng godtas; `(string & {})` beholder
 editorens autofullføring for de innebygde uten å lukke mengden. Se
 [Layoutmotorer](/no/guide/engines).
+
+### Typer for `GvcContext`
+
+Det en [`GvcContext`](/no/guide/api#gvccontext-renderwithcontext) tar imot:
+
+| Type | Hva den er |
+|---|---|
+| `LayoutEngine` | En layoutmotor til `register`: et `type`-navn, `layout(g)` og `cleanup(g)` |
+| `RendererPlugin` | Et utdataformat til `register`: et `type`-navn, en `quality` og metodene som kalles for hver del av tegningen |
+| `DebugOptions` | Konstruktørens `options.debug`: flagg reservert for layoutdiagnostikk. Konteksten lagrer dem, men ingenting leser dem ennå, så å sette ett har ingen effekt |
+| `DebugRecord` | Det `DebugOptions.emit` ville motta, innsnevret på `kind`. Ingenting sender en ennå |
+
+En egen `RendererPlugin` tegner splinen og pilspissene til en kant selv, i
+`beginEdge`, ut fra `e.info`. Biblioteket sender deretter kantens etiketter gjennom
+`textspan`, `mapLabel`, `attachmentPolyline`, `beginAnchor` og `endAnchor`, og
+for en HTML-etikett også gjennom formmetodene, `usershape` og `emitMapRect`, slik
+det gjør for hver renderer. Etter dem kaller det `endEdge`. Det et programtillegg tegner i
+`endEdge`, kommer derfor etter etikettene.
+
+Versjon 2.21 og alle versjoner før den sendte ikke etikettene til en kant. En
+renderer skrevet for en av dem kan trenge en endring:
+
+- Hvis den tegner etikettene ut fra `e.info`, må den slutte med det, ellers vises hver etikett to ganger.
+- Hvis den tegner splinen i `endEdge`, bør den gjøre det i `beginEdge`, ellers kommer
+  etikettene først.
+- Hvis den åpner en lenke rundt hele kanten, bør den også lukke den i `beginEdge`,
+  ellers blir lenkene til etikettene nøstet inni den.
+- Hvis den pakker inn en innebygd renderer: svg- og kart-rendererne tegner nå en kant i
+  `beginEdge`, ikke i `endEdge`, så sjekk hvor innpakningen legger til egne utdata.
+
+Ikke tegn noe, heller ikke fyll, mens `job.obj.pen` er `PenType.None`. Biblioteket
+holder tilbake teksten til et slikt objekt, men kaller fortsatt formmetodene.
+
+Hver streng som metodene til et programtillegg mottar eller leser fra `job`, kommer fra DOT-
+kildekoden uten escaping, farger og skriftnavn inkludert, så escape dem for formatet
+du skriver.
+
+Dette er typene metodene til et programtillegg mottar eller når gjennom `job`. Rot-
+inngangen eksporterer dem, bare som typer:
+
+| Type | Hva den er |
+|---|---|
+| `RenderJob` | Én rendering: `write` legger til i utdataene, og `obj` er tilstanden til objektet som tegnes. Den inneholder også grafens boks, sideinnstillingene og laget. En klasse, eksportert bare som type |
+| `ObjState` | Objektets penn, fyll, etikettekst, lenker og verktøytips (`job.obj`). Mens rammen, kantlinjen eller fyllet til en HTML-tabell eller -celle tegnes, er det i stedet en delt tegnetilstand: `type` er `Node`, og den har ingen forelder, etikett eller lenke. Biblioteket bygger den; ikke skriv en selv |
+| `GVColor` | En farge, innsnevret på `type`: `'rgba'` (hver del 0 til 1), `'hsva'` (0 til 1), `'string'` (tekst, vanligvis et navn, ikke kontrollert) eller `'none'` |
+| `TextSpan` | Én linje etikettekst med skrift, størrelse, farge og justering, for `textspan`. `mathSvg` inneholder tegningen hvis linjen er en formel |
+| `TextlabelT` | En hel etikett, for `mapLabel`: tekst, skrift, posisjon og størrelse |
+
+Enumene disse typene bruker, er også verdier. Importer en for å sammenligne mot den, for
+eksempel `job.obj?.pen === PenType.None`:
+
+| Enum | Medlemmer | Hvor den brukes |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: delen som tegnes. Den første bokstaven er grafen, en klynge, halen eller hodet til en kant, en node eller en kant. `TDraw` og `HDraw` forekommer aldri der: en renderer tegner pilspissene selv, under `EDraw` |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, som ingenting kaller ennå |
+
+### `SvgParserLike`
+
+Den delen av `DOMParser` som `renderSvgInto` bruker: `parseFromString(source,
+'image/svg+xml')`, som returnerer et `Document`. Send en som
+`RenderSvgIntoOptions.domParser` der vinduet til dokumentet ikke har noen `DOMParser`
+(eller, for et dokument uten vindu, det globale skopet ikke har noen).
+
+Den må rapportere feil markup slik `DOMParser` gjør, med et `parsererror`-element i
+resultatet, eller kaste; ellers settes et ufullstendig dokument inn. Tolkingen må heller ikke
+kjøre noe skript eller laste noen ressurs, fordi den innebygde skrubberen arbeider på det
+tolkede dokumentet.
 
 ### `ImageSizer`
 
@@ -477,7 +689,7 @@ native Graphviz skriver til stderr. Returverdien ignoreres. `agseterrf`
 returnerer den forrige funksjonen; `null` gjenoppretter konsollen. Se
 [`agseterrf`](/no/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -497,6 +709,12 @@ interface TextSize {
 }
 ```
 
+Pluggbar tekstmåling, installert via `setTextMeasurer` (tre innebygde følger med:
+`EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
+`yoffsetCenterline`/`yoffsetLayout` er valgfrie vertikale metrikker
+(grunnlinje→midtlinje, grunnlinje→stigehøyde); utelat dem for å falle tilbake på
+de pango-kalibrerte standardene. Se [Tekstmåling](/no/guide/text-measurement).
+
 ```ts
 interface TextVariantFlags {
   readonly bold?: boolean;
@@ -504,11 +722,8 @@ interface TextVariantFlags {
 }
 ```
 
-Pluggbar tekstmåling, installert via `setTextMeasurer` (tre innebygde følger med:
-`EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
-`yoffsetCenterline`/`yoffsetLayout` er valgfrie vertikale metrikker
-(grunnlinje→midtlinje, grunnlinje→stigehøyde); utelat dem for å falle tilbake på
-de pango-kalibrerte standardene. Se [Tekstmåling](/no/guide/text-measurement).
+Skriftvarianten en etikett måles i, slik graphvizs `textfont_t.flags`
+bærer den; et fraværende felt betyr ikke fet, ikke kursiv.
 
 ### `RenderResult` og feil
 
@@ -537,6 +752,22 @@ returnerer `{ svg }` ved suksess eller `{ errors: [one] }` ved første feil i
 stedet for å kaste. Den returnerer for enhver DOT-inndata og kaster bare for
 ugyldige argumenter. Oppføringene i `errors` er vanlige data uten `cause` og uten
 stakk.
+
+`expected` lister opp det parseren ville ha godtatt på feilposisjonen.
+`GvExpectation` er et alias for parserens egen `Expectation`, en union
+diskriminert på `type`; begge navnene eksporteres. Det samme gjelder medlemmene og
+typene de bruker:
+
+| Type | `type` | Andre felt |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: den nøyaktige teksten; `ignoreCase`: om store og små bokstaver teller |
+| `ClassExpectation` | `'class'` | `parts`: tegnene, som `ClassParts`; `inverted`: et hvilket som helst tegn unntatt disse; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Ingen: et hvilket som helst tegn |
+| `EndExpectation` | `'end'` | Ingen: slutten av inndataene |
+| `OtherExpectation` | `'other'` | `description`: navnet på en grammatikkregel |
+
+`ClassParts` er en tabell der elementene er enkelttegn eller `ClassRange`-er; en
+`ClassRange` er et par, det første og det siste tegnet i et intervall.
 
 Hver kastet dot-engine-feil utvider den abstrakte `DotEngineError` og
 implementerer `GvError`:
@@ -581,6 +812,23 @@ en `UsageErrorCode` (`'ERR_INVALID_ARG_TYPE' | 'ERR_INVALID_ARG_VALUE' |
 'ERR_OUT_OF_RANGE' | 'ERR_INVALID_STATE'`); disse er ikke `GvError`-er. Kallere
 som vil ha strukturerte feil uten `try`/`catch`, bør bruke `tryRenderSvg` i
 stedet. Se [Feil og unntak](/no/guide/errors) for hver kode.
+
+`DotEngineErrorOptions` er typen til `options` som konstruktørene til `DotEngineError`,
+`RenderError` og `InternalError` tar imot: standard `ErrorOptions`
+(`cause`) pluss `context`.
+
+## Typenes kompatibilitet
+
+Pakken følger semver, og disse reglene sier hva som regnes som en brytende endring
+av en eksportert type. En brytende endring krever en ny hovedversjon.
+
+- **Eksporter.** Å fjerne eller gi nytt navn til en eksport er brytende.
+- **Felt.** Å gi nytt navn til, slette eller endre typen til et felt i en eksportert type er
+  brytende. Å legge til et er ikke det: et nytt felt har en fornuftig standardverdi, så eksisterende
+  kode virker fortsatt.
+- **Grensesnitt du implementerer** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Et nytt påkrevd medlem eller en endret parameter er brytende. Nye
+  medlemmer er valgfrie, med en fornuftig standard når de mangler.
 
 ## Sammenhenger
 
@@ -632,6 +880,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (nøstet) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

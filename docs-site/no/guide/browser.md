@@ -1,5 +1,5 @@
 ---
-sourceHash: 895435e377f7ee4c116dd8a9140e0f632f2e8f58daf584d8860773325108ca3b
+sourceHash: f36e60a808ca0d3a064c369b1b8d9ba39ab1b74e86fdf071af2a3fbea1d00864
 ---
 # Bruk i nettleseren
 
@@ -79,6 +79,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## Rendre inn i en side: `renderSvgInto`
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -126,6 +127,7 @@ asynkrone API-et laster fonter via Workerens eget fontsett (`self.fonts`).
 Fonter i en Worker er adskilt fra sidens: registrer dem i Workeren
 med `FontFace`-API-et (CSS-regler med `@font-face` når ikke fram til Workers).
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';
