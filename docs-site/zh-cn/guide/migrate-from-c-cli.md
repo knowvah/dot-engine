@@ -63,7 +63,7 @@ const svg = render(g, 'svg', { engine: 'dot' });
 const json = render(g, 'json');
 ```
 
-**不支持：**位图格式（`-Tpng`、`-Tjpg`、`-Tgif` 等）、`-Tps`/`-Tpdf`/`-Teps`，以及 GUI/交互式后端。这些是有意划定的范围边界——完整的非目标列表参见[已知差异](/zh-cn/divergences)。如果需要位图，请渲染为 `'svg'`，再在下游转换（无头浏览器、`resvg` 或类似工具）。
+**不支持**：位图格式（`-Tpng`、`-Tjpg`、`-Tgif` 等）、`-Tps`/`-Tpdf`/`-Teps`，以及 GUI/交互式后端。这些是有意划定的范围边界——完整的非目标列表参见[已知差异](/zh-cn/divergences)。如果需要位图，请渲染为 `'svg'`，再在下游转换（无头浏览器、`resvg` 或类似工具）。
 
 ## `-Gname=val` / `-Nname=val` / `-Ename=val` — 属性
 

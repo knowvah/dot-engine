@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # 概览
 
@@ -7,7 +7,7 @@ sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
 输入 DOT 源代码（或在代码中构建的图），输出 SVG——或 JSON、xdot、DOT、图像映射（image map）——
 全部在 TypeScript 中计算，无需原生 Graphviz 二进制文件，也无需 WASM。
 如果您还没有渲染过任何内容，请先阅读[快速开始](/zh-cn/guide/getting-started)；
-本页是位于其上的一张地图——说明这个库在做什么，以及三个入口点中该选哪一个。
+本页是位于其上的一张地图——说明这个库在做什么，以及它的各个入口点中该选哪一个。
 
 ## 什么是 DOT？什么是 Graphviz？ {#what-is-dot-what-is-graphviz}
 
@@ -86,14 +86,19 @@ digraph pipeline {
 | 只解析 DOT 而不渲染 | `@knowvah/dot-engine` — `parse(dot)` |
 | 全局配置文本测量或图像解析 | `@knowvah/dot-engine` — `setTextMeasurer`、`setImageSizer`、`setImageResolver` |
 | 在代码中构建图，不使用 DOT 文本 | `@knowvah/dot-engine/api` — `createGraph`、`addEdge` |
+| 不做布局，读取 DOT 文件中的节点、边、子图和属性 | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | 读回计算出的节点/边/簇位置 | `@knowvah/dot-engine/api` — `getLayout` |
 | 渲染为 SVG 以外的格式（JSON、xdot、DOT、图像映射） | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | 驱动自定义的 canvas/WebGL/PDF 后端 | `@knowvah/dot-engine/render` — `getDrawOps` |
+| 展示一个非常大的图，并呈现某个节点周围的细节 | `@knowvah/dot-engine/topfish` — `createFisheye` |
 
-`@knowvah/dot-engine/api` 是*构建 + 检查*入口：以编程方式构造图，并从中读取几何信息。
+`@knowvah/dot-engine/api` 是*构建 + 检查*入口：以编程方式构造图，用 `readGraph`
+读取已解析或已构建的图所含的内容（不做布局），并在布局之后用 `getLayout` 从中读取计算出的几何信息。
 `@knowvah/dot-engine/render` 是*输出*入口：把图（来自 `parse()` 或构建器均可）
 转换为序列化格式或结构化的绘制操作流。根包 `@knowvah/dot-engine` 会重新导出这两者，
 外加一次性的便捷函数 `renderSvg` 和全局配置钩子——大多数项目只需从根包导入。
+`@knowvah/dot-engine/topfish` 则独立在外：它以数值形式接收位置，
+根包不会重新导出它。
 
 ## 简述坐标系
 

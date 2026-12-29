@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -136,6 +136,7 @@ DOT 作者做任何修改，都无法可靠地避免 `InternalError`。
 | `renderWithContext(ctx, g, format, inlineImages?)` | 用法（`ctx` 不是 `GvcContext`，`g` 不是对象，`format` 不是字符串）；`TypeError` `ERR_INVALID_ARG_VALUE`（没有适用于 `format` 的渲染器）。渲染失败会不加包装地向外传播 |
 | `setImageSizer(sizer)` | 用法（不是函数或 `null`） |
 | `setImageResolver(fn)` | 用法（不是函数或 `null`） |
+| `setMathRenderer(renderer)` | 用法（没有 `render` 函数且不是 `null`） |
 | `setTextMeasurer(measurer)` | 用法（不是 `TextMeasurer` 或 `undefined`） |
 
 ### 哪些函数会包装外来的抛出
@@ -143,7 +144,7 @@ DOT 作者做任何修改，都无法可靠地避免 `InternalError`。
 | 函数 | 遇到意外（非 dot-engine）抛出时的行为 |
 |-----------|---------------------------------------------------|
 | `renderSvg`、`tryRenderSvg`、`render`、`getDrawOps` | 包装为 `InternalError`；`cause` 为原始错误 |
-| `renderWithContext` 以及每个 `GvcContext` 方法 | **不加包装。**引擎的缺陷会以引擎抛出的原样到达调用方，例如一个没有 `code` 的普通 `TypeError` |
+| `renderWithContext` 以及每个 `GvcContext` 方法 | **不加包装**。引擎的缺陷会以引擎抛出的原样到达调用方，例如一个没有 `code` 的普通 `TypeError` |
 
 如果您直接使用 `GvcContext`，请把既不是 `DotEngineError` 也不是用法错误的错误，视为 dot-engine 的缺陷。
 
