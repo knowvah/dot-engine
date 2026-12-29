@@ -46,14 +46,8 @@ function encodeBytes(text: string): Uint8Array;
 将 DOT 解析为内存中的图模型，**而不**进行布局。适用于在渲染之前用 [`readGraph`](#readgraph) 检查图、转换图，或者把它交给 `@knowvah/dot-engine/api` 的 `getLayout` / `@knowvah/dot-engine/render` 的 `render`。
 
 **字节输入。** Graphviz 读取的是字节，而 DOT 文件不一定是有效的 UTF-8
-（例如旧的 Latin-1 文件）。请把这样的文件作为 `Uint8Array` 传入：
-不属于任何合式 UTF-8 序列的字节会被保留，并像 graphviz 那样测量和写出。
-在库返回的字符串中，它表现为一个未配对的低位代理项（U+DC00 + 该字节）。
-请用 `encodeBytes` 写出此类输出，它会把代理项还原为那个字节，
-而 `TextEncoder` 会写出 U+FFFD；对于有效的 UTF-8，
-对一次渲染输出调用 `encodeBytes` 的结果与 `TextEncoder` 相同。
-`Uint8Array` 必须来自调用方自己的 realm（`instanceof`）：
-来自 iframe 或 `vm` 上下文的数组，请先用 `new Uint8Array(other)` 复制。
+（例如旧的 Latin-1 文件）。请把这样的文件作为 `Uint8Array` 传入：不属于任何合式 UTF-8 序列的字节会被保留，并像 graphviz 那样测量和写出。在库返回的字符串中，它表现为一个未配对的低位代理项（U+DC00 + 该字节）。请用 `encodeBytes` 写出此类输出，它会把代理项还原为那个字节，而 `TextEncoder` 会写出 U+FFFD；对于有效的 UTF-8，对一次渲染输出调用 `encodeBytes` 的结果与 `TextEncoder` 相同。
+`Uint8Array` 必须来自调用方自己的 realm（`instanceof`）：来自 iframe 或 `vm` 上下文的数组，请先用 `new Uint8Array(other)` 复制。
 `renderSvg`、`tryRenderSvg` 和 `renderSvgAsync` 只接受字符串。
 
 
@@ -417,10 +411,7 @@ function getDrawOps(g: Graph, opts?: { engine?: EngineName }): XdotOp[];
 
 ## `@knowvah/dot-engine/topfish`
 
-一种用于大到无法完整显示的图的视图：细节保留在某个节点周围，远处的节点合并成更少的项。
-它是 Graphviz 查看器 Smyrna 中拓扑鱼眼的移植版。它需要位置信息，
-因此请先对图做布局，或用 [`readGraph`](#readgraph) 读取存储的位置。
-它只处理数值，既不加载解析器也不加载布局引擎，因此适合在 web worker 中使用。
+一种用于大到无法完整显示的图的视图：细节保留在某个节点周围，远处的节点合并成更少的项。它是 Graphviz 查看器 Smyrna 中拓扑鱼眼的移植版。它需要位置信息，因此请先对图做布局，或用 [`readGraph`](#readgraph) 读取存储的位置。它只处理数值，既不加载解析器也不加载布局引擎，因此适合在 web worker 中使用。
 
 ### `createFisheye`
 
@@ -458,13 +449,10 @@ interface FisheyeView {
 }
 ```
 
-图只需准备一次；之后 `focus` 给出任意节点周围的视图，并从其位于 0, 0 的角开始缩放以填满 `size`。
-准备 150,000 个节点大约需要一秒，每次聚焦远少于十分之一秒。
+图只需准备一次；之后 `focus` 给出任意节点周围的视图，并从其位于 0, 0 的角开始缩放以填满 `size`。准备 150,000 个节点大约需要一秒，每次聚焦远少于十分之一秒。
 
-- **一个项**是一个节点或若干合并的节点。`ids`、`counts`、`representatives` 和 `positions`（先 x 后 y）
-  每项各有一个条目：它的名称、包含的节点数、其中一个节点，以及它的位置。
-- **`ids`** 在同一个 `Fisheye` 的每个视图中用相同的编号指称相同的节点，
-  因此您可以从一个焦点到下一个焦点跟踪某一项。
+- **一个项**是一个节点或若干合并的节点。`ids`、`counts`、`representatives` 和 `positions`（先 x 后 y）每项各有一个条目：它的名称、包含的节点数、其中一个节点，以及它的位置。
+- **`ids`** 在同一个 `Fisheye` 的每个视图中用相同的编号指称相同的节点，因此您可以从一个焦点到下一个焦点跟踪某一项。
 - **`itemOf`** 每个节点有一个条目：该节点所属项在 `ids` 中的位置。
 - **`edges`** 是 `ids` 中位置组成的对，每对只出现一次，且没有从某项到其自身的边。
 - **`fineNodes`** 大约是焦点周围保持不合并的节点数；
@@ -473,11 +461,8 @@ interface FisheyeView {
   只合并相距至多两条边（而不是三条）的节点。
 - **数组归您所有。** 每个视图都有新的数组，worker 可以将其转移。
   `createFisheye` 会从输入中复制它需要的内容。
-- **相同的输入给出相同的视图。** 它们可能与 Smyrna 的不同，而 Smyrna 自己的视图每次运行都不相同：
-  参见[已知差异](/zh-cn/divergences#a17-topological-fisheye)。
-- **抛出**：参数类型错误时抛出 `TypeError` `ERR_INVALID_ARG_TYPE`；
-  下标没有对应节点、位置不是有限值，或选项或尺寸超出范围时，
-  抛出 `RangeError` `ERR_OUT_OF_RANGE`。
+- **相同的输入给出相同的视图。** 它们可能与 Smyrna 的不同，而 Smyrna 自己的视图每次运行都不相同：参见[已知差异](/zh-cn/divergences#a17-topological-fisheye)。
+- **抛出**：参数类型错误时抛出 `TypeError` `ERR_INVALID_ARG_TYPE`；下标没有对应节点、位置不是有限值，或选项或尺寸超出范围时，抛出 `RangeError` `ERR_OUT_OF_RANGE`。
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

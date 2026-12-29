@@ -6,9 +6,7 @@ sourceHash: b6950caf18dda7dda8b1f8cac7a2e6c138c81336ecbbdfa0b6b2c771919ed379
 
 # 階層
 
-dot 把每個節點放在某個層次上，稱為階層。
-邊從它所在的階層通往較低的階層。
-您可以用這些屬性改變節點的去處。
+dot 把每個節點放在某個層次上，稱為階層。邊從它所在的階層通往較低的階層。您可以用這些屬性改變節點的去處。
 
 ```dot sample
 digraph {
@@ -44,8 +42,7 @@ digraph {
 
 <KeywordFacts ids="attribute:constraint" />
 
-設為 `false` 時，邊會畫出來，但不影響階層的決定。
-如果沒有它，這裡的 `c` 會在 `b` 下方：
+設為 `false` 時，邊會畫出來，但不影響階層的決定。如果沒有它，這裡的 `c` 會在 `b` 下方：
 
 ```dot sample
 digraph {
@@ -59,11 +56,8 @@ digraph {
 
 <KeywordFacts ids="attribute:newrank" />
 
-預設情況下，dot 會分別找出每個叢集的階層。
-此時，含有兩個叢集節點的 `rank=same`
-會把某個節點拉出它的叢集。
-設定 `newrank=true` 後，它會一次找出整張圖的階層，
-節點就會留在叢集內。
+預設情況下，dot 會分別找出每個叢集的階層。此時，含有兩個叢集節點的 `rank=same`
+會把某個節點拉出它的叢集。設定 `newrank=true` 後，它會一次找出整張圖的階層，節點就會留在叢集內。
 
 ```dot sample
 digraph {
@@ -78,9 +72,7 @@ digraph {
 
 <KeywordFacts ids="attribute:TBbalance" />
 
-有選擇餘地的節點要放在哪裡。
-設為 `min` 時，沒有任何邊通往的節點會放到第一個階層。
-設為 `max` 時，沒有任何邊從它出發的節點會放到最後一個階層。
+有選擇餘地的節點要放在哪裡。設為 `min` 時，沒有任何邊通往的節點會放到第一個階層。設為 `max` 時，沒有任何邊從它出發的節點會放到最後一個階層。
 
 ```dot sample
 digraph {

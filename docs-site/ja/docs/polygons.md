@@ -6,9 +6,7 @@ sourceHash: 5e20493d72f14be25463fb37ceb0e16b08bd3a2efbae2dccbfcd880552fb3090
 
 # 自分で作る多角形
 
-[名前の付いた形状](./shapes) のどれも合わない場合は、`shape=polygon` を
-設定して、辺の数を指定します。傾けたり、一方の端を狭めたり、回転させたり
-することもできます。
+[名前の付いた形状](./shapes) のどれも合わない場合は、`shape=polygon` を設定して、辺の数を指定します。傾けたり、一方の端を狭めたり、回転させたりすることもできます。
 
 ```dot sample
 graph {
@@ -54,8 +52,7 @@ graph {
 
 <KeywordFacts ids="attribute:distortion" />
 
-一方の端をもう一方より幅広にします。正の数では上が、負の数では下が
-幅広になります。
+一方の端をもう一方より幅広にします。正の数では上が、負の数では下が幅広になります。
 
 ```dot sample
 graph {
@@ -70,8 +67,7 @@ graph {
 <KeywordFacts ids="attribute:orientation" />
 
 ノードを反時計回りに、度の単位で回転させます。テキストは水平のままです。
-`star`、`cylinder`、`plaintext`、レコードには効かず、円と楕円にも
-効きません。
+`star`、`cylinder`、`plaintext`、レコードには効かず、円と楕円にも効きません。
 
 ```dot sample
 graph {
@@ -81,8 +77,7 @@ graph {
 }
 ```
 
-**グラフ** では、同じ名前が別の働きをします。`orientation=landscape` は図
-全体を 90 度回転させます。`l` で始まる値は、どれでもそうなります。
+**グラフ** では、同じ名前が別の働きをします。`orientation=landscape` は図全体を 90 度回転させます。`l` で始まる値は、どれでもそうなります。
 
 ## regular {#regular}
 
@@ -114,7 +109,6 @@ graph {
 }
 ```
 
-クラスターの輪郭は 1 本かなしのどちらかで、大きい数を指定しても 1 本だけ
-描かれます。レコードの輪郭は常に 1 本です。
+クラスターの輪郭は 1 本かなしのどちらかで、大きい数を指定しても 1 本だけ描かれます。レコードの輪郭は常に 1 本です。
 
 *このページの一部は、[EPL-2.0](https://www.eclipse.org/legal/epl-2.0/) ライセンスで公開されている [Graphviz のドキュメント](https://graphviz.org/doc/info/shapes.html)をもとにしています。*

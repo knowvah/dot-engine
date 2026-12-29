@@ -6,9 +6,7 @@ sourceHash: 168f62b1c62001f0da57439d232d8ad423e3358596bd2e87415a391329599f1e
 
 # 資料格式
 
-除了 SVG，dot-engine 還能寫出供其他程式使用的格式。如何在程式碼中選擇格式，
-請見[轉譯為其他格式](/zh-tw/guide/render-formats)頁面。在 JavaScript 中，
-您很少需要它們：[`getLayout`](/zh-tw/guide/geometry) 會以物件形式給您位置。
+除了 SVG，dot-engine 還能寫出供其他程式使用的格式。如何在程式碼中選擇格式，請見[轉譯為其他格式](/zh-tw/guide/render-formats)頁面。在 JavaScript 中，您很少需要它們：[`getLayout`](/zh-tw/guide/geometry) 會以物件形式給您位置。
 
 本頁的範例是下面這張圖的輸出：
 
@@ -66,8 +64,7 @@ digraph {
 
 <KeywordFacts ids="attribute:xdotversion" />
 
-供讀取 `xdot` 的舊程式使用。例如設為 `1.2` 時，
-漸層會寫成單一顏色。
+供讀取 `xdot` 的舊程式使用。例如設為 `1.2` 時，漸層會寫成單一顏色。
 
 ```dot sample
 digraph {

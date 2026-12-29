@@ -12,8 +12,7 @@ circo 绘制环。twopi 把一个节点画在中心，其他节点画在围绕�
 
 <KeywordFacts ids="engine:circo" />
 
-图中节点之间有不止一条通路相连的每个部分都成为一个环。
-例如，适合绘制计算机网络。
+图中节点之间有不止一条通路相连的每个部分都成为一个环。例如，适合绘制计算机网络。
 
 ```dot sample engine=circo
 graph {
@@ -26,8 +25,7 @@ graph {
 
 <KeywordFacts ids="attribute:mindist" />
 
-节点之间的最小距离，以英寸为单位。数值越小，环越小。
-不要低于 0：否则 dot-engine 会取 `1`，Graphviz 会取 `0`。
+节点之间的最小距离，以英寸为单位。数值越小，环越小。不要低于 0：否则 dot-engine 会取 `1`，Graphviz 会取 `0`。
 
 ```dot sample engine=circo
 graph {
@@ -54,9 +52,7 @@ graph {
 
 <KeywordFacts ids="engine:twopi" />
 
-与中心有一条边相连的节点在第一个圆上，
-相隔两条边的在第二个圆上，依此类推。
-圆与圆之间的距离是 [`ranksep`](./spacing#ranksep)。
+与中心有一条边相连的节点在第一个圆上，相隔两条边的在第二个圆上，依此类推。圆与圆之间的距离是 [`ranksep`](./spacing#ranksep)。
 
 ```dot sample engine=twopi
 graph {
@@ -70,9 +66,7 @@ graph {
 
 <KeywordFacts ids="attribute:root" />
 
-twopi 的中心节点，以及 circo 的起始节点。
-不设置时，引擎会寻找一个合适的节点。
-设在图上时，给出节点的名称；设在节点上时，写 `root=true`。
+twopi 的中心节点，以及 circo 的起始节点。不设置时，引擎会寻找一个合适的节点。设在图上时，给出节点的名称；设在节点上时，写 `root=true`。
 
 ```dot sample engine=twopi
 graph {
@@ -83,8 +77,7 @@ graph {
 }
 ```
 
-如果没有这样的节点，引擎会自己选一个。
-在 Graphviz 中，twopi 还会写出一条警告。
+如果没有这样的节点，引擎会自己选一个。在 Graphviz 中，twopi 还会写出一条警告。
 
 ## 了解更多
 

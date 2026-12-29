@@ -66,8 +66,7 @@ digraph {
 
 <KeywordFacts ids="attribute:xdotversion" />
 
-用于读取 `xdot` 的旧版程序。例如设为 `1.2` 时，
-渐变会写成纯色。
+用于读取 `xdot` 的旧版程序。例如设为 `1.2` 时，渐变会写成纯色。
 
 ```dot sample
 digraph {

@@ -6,8 +6,7 @@ sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
 
 # リンクとツールチップ
 
-ノード、エッジ、クラスター、図全体はリンクにでき、ポインターを合わせると
-テキストを表示することもできます。
+ノード、エッジ、クラスター、図全体はリンクにでき、ポインターを合わせるとテキストを表示することもできます。
 
 ```dot sample
 digraph {
@@ -18,12 +17,10 @@ digraph {
 }
 ```
 
-ブラウザーがこれらのリンクをたどるのは、SVG がページの一部であるか、単独で
-開かれている場合だけです。`<img>` の中では何も起こりません。その場合は
+ブラウザーがこれらのリンクをたどるのは、SVG がページの一部であるか、単独で開かれている場合だけです。`<img>` の中では何も起こりません。その場合は
 [イメージマップ](./image-maps) を使ってください。
 
-リンクは `javascript:` で始まるものも、そのまま SVG に書き出されます。
-グラフが他人から来たものなら、表示する前に SVG を無害化してください。
+リンクは `javascript:` で始まるものも、そのまま SVG に書き出されます。グラフが他人から来たものなら、表示する前に SVG を無害化してください。
 `renderSvgInto` は [これを自動で行います](/ja/guide/browser)。
 
 ## URL と href {#url}
@@ -48,8 +45,7 @@ digraph {
 
 <KeywordFacts ids="attribute:tooltip" />
 
-ポインターを何かの上に置いたときに表示されるテキストです。リンクがなくても
-機能します。`tooltip` のないリンクはラベルを表示します。
+ポインターを何かの上に置いたときに表示されるテキストです。リンクがなくても機能します。`tooltip` のないリンクはラベルを表示します。
 
 ```dot sample
 digraph {
@@ -62,8 +58,7 @@ digraph {
 
 <KeywordFacts ids="attribute:target" />
 
-リンクを開く場所です。`_blank` は新しいタブです。リンクがないと何も
-しません。
+リンクを開く場所です。`_blank` は新しいタブです。リンクがないと何もしません。
 
 ```dot sample
 digraph {
@@ -74,8 +69,7 @@ digraph {
 
 ## エッジの部分 {#edge-parts}
 
-エッジには、それぞれリンクにできる 4 つの部分があります。線、そのラベル、
-両端の 2 つのラベルです。ある部分に設定しないものは、`URL`、`tooltip`、
+エッジには、それぞれリンクにできる 4 つの部分があります。線、そのラベル、両端の 2 つのラベルです。ある部分に設定しないものは、`URL`、`tooltip`、
 `target` から引き継がれます。
 
 ### 線 {#edgeurl}
@@ -111,8 +105,7 @@ digraph {
 
 <KeywordFacts ids="attribute:headURL attribute:headhref attribute:headtooltip attribute:headtarget" />
 
-これらは [`headlabel`](./edge-labels#headlabel) 用です。これがないと、
-クリックするものがありません。
+これらは [`headlabel`](./edge-labels#headlabel) 用です。これがないと、クリックするものがありません。
 
 ```dot sample
 digraph {

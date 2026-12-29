@@ -31,8 +31,7 @@ digraph {
 
 <KeywordFacts ids="attribute:labelformat" />
 
-设为 `latex` 时，整个标签是一个公式。它适用于节点、边、簇和图的标签，
-以及边两端的标签。
+设为 `latex` 时，整个标签是一个公式。它适用于节点、边、簇和图的标签，以及边两端的标签。
 
 ```dot sample
 digraph {
@@ -54,8 +53,7 @@ digraph {
 
 <KeywordFacts ids="html:MATH" />
 
-[类 HTML 标签](./html-text)内的公式，可以与文字并排，
-或放在表格的单元格中。
+[类 HTML 标签](./html-text)内的公式，可以与文字并排，或放在表格的单元格中。
 
 ```dot sample
 digraph {
@@ -67,5 +65,4 @@ digraph {
 ```
 
 大小和颜色取自它外面的 [`FONT`](./html-text#font)。`<` 写作 `&lt;`，
-`&` 写作 `&amp;`。`\sum` 之类的大符号在这里较小，
-以便能放进一行文字中。
+`&` 写作 `&amp;`。`\sum` 之类的大符号在这里较小，以便能放进一行文字中。

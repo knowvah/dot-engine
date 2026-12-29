@@ -6,8 +6,7 @@ sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
 
 # 連結與工具提示
 
-節點、邊、叢集和整張圖形都可以是連結，
-並可在指標停在上方時顯示文字。
+節點、邊、叢集和整張圖形都可以是連結，並可在指標停在上方時顯示文字。
 
 ```dot sample
 digraph {
@@ -18,11 +17,9 @@ digraph {
 }
 ```
 
-只有當 SVG 是頁面的一部分，或單獨開啟時，瀏覽器才會跟隨這些連結。
-放在 `<img>` 中時它們沒有作用；那種情況請使用[圖像地圖](./image-maps)。
+只有當 SVG 是頁面的一部分，或單獨開啟時，瀏覽器才會跟隨這些連結。放在 `<img>` 中時它們沒有作用；那種情況請使用[圖像地圖](./image-maps)。
 
-連結會原樣寫入 SVG，以 `javascript:` 開頭的連結也是如此。
-如果圖來自他人，請先清理 SVG 再顯示。`renderSvgInto`
+連結會原樣寫入 SVG，以 `javascript:` 開頭的連結也是如此。如果圖來自他人，請先清理 SVG 再顯示。`renderSvgInto`
 [會自行完成這項工作](/zh-tw/guide/browser)。
 
 ## URL 與 href {#url}
@@ -47,8 +44,7 @@ digraph {
 
 <KeywordFacts ids="attribute:tooltip" />
 
-指標停在某物上時出現的文字。沒有連結時它也有作用。
-沒有 `tooltip` 的連結顯示標籤。
+指標停在某物上時出現的文字。沒有連結時它也有作用。沒有 `tooltip` 的連結顯示標籤。
 
 ```dot sample
 digraph {
@@ -72,9 +68,7 @@ digraph {
 
 ## 邊的各部分 {#edge-parts}
 
-一條邊有四個部分，各自可以是連結：線、它的標籤，
-以及兩端的標籤。您沒有為某部分設定的值，
-取自 `URL`、`tooltip` 和 `target`。
+一條邊有四個部分，各自可以是連結：線、它的標籤，以及兩端的標籤。您沒有為某部分設定的值，取自 `URL`、`tooltip` 和 `target`。
 
 ### 線 {#edgeurl}
 
@@ -109,8 +103,7 @@ digraph {
 
 <KeywordFacts ids="attribute:headURL attribute:headhref attribute:headtooltip attribute:headtarget" />
 
-這些屬性用於 [`headlabel`](./edge-labels#headlabel)。
-沒有它，就沒有東西可以點按。
+這些屬性用於 [`headlabel`](./edge-labels#headlabel)。沒有它，就沒有東西可以點按。
 
 ```dot sample
 digraph {

@@ -6,8 +6,7 @@ sourceHash: 866723882e2b73d3a6669f518079e17adb4f86be423d11f13ea888c296eff2a0
 
 # 矢じり
 
-`digraph` では、すべてのエッジが矢印で終わります。その形状と大きさを選べ、
-反対側の端にも付けられます。
+`digraph` では、すべてのエッジが矢印で終わります。その形状と大きさを選べ、反対側の端にも付けられます。
 
 ```dot sample
 digraph {
@@ -40,8 +39,7 @@ digraph {
 
 <KeywordFacts ids="attribute:arrowhead attribute:arrowtail type:arrowType" />
 
-エッジの終わりと始まりの形状です。`arrowtail` は `dir=both` または `dir=back` の
-場合にだけ表示されます。何もしないように見える原因は、たいていこれです。
+エッジの終わりと始まりの形状です。`arrowtail` は `dir=both` または `dir=back` の場合にだけ表示されます。何もしないように見える原因は、たいていこれです。
 
 ```dot sample
 digraph {
@@ -58,8 +56,7 @@ Graphviz は何も描かず、警告を出力します。
 
 <KeywordFacts ids="attribute:arrowsize" />
 
-矢印を大きく、または小さくします。`2` は 2 倍の大きさです。線が太い場合も
-大きくなります。
+矢印を大きく、または小さくします。`2` は 2 倍の大きさです。線が太い場合も大きくなります。
 
 ```dot sample
 digraph {
@@ -105,8 +102,7 @@ digraph {
 
 <KeywordFacts ids="arrow:vee arrow:open arrow:crow arrow:curve arrow:icurve" />
 
-`open` は `vee` の古い名前です。`crow` は、データベースの図で「多」を表す
-記号です。
+`open` は `vee` の古い名前です。`crow` は、データベースの図で「多」を表す記号です。
 
 ```dot sample
 digraph {
@@ -123,8 +119,7 @@ digraph {
 
 <KeywordFacts ids="arrow:none" />
 
-線がノードまで伸びます。[並び](#multiple)の中では、`none` はただの短い線に
-なります。
+線がノードまで伸びます。[並び](#multiple)の中では、`none` はただの短い線になります。
 
 ```dot sample
 digraph {
@@ -140,10 +135,8 @@ digraph {
 
 名前の前に付ける文字です。
 
-- `o` は形状を白抜きにします。`normal`、`inv`、`box`、`diamond`、`dot` で
-  使えます。
-- `l` は左半分だけ、`r` は右半分だけを描きます。左右はエッジに沿って見た向き
-  です。`dot` 以外のすべての形状で使えます。
+- `o` は形状を白抜きにします。`normal`、`inv`、`box`、`diamond`、`dot` で使えます。
+- `l` は左半分だけ、`r` は右半分だけを描きます。左右はエッジに沿って見た向きです。`dot` 以外のすべての形状で使えます。
 
 両方を使うこともできます。`olbox` のように書きます。
 
@@ -157,8 +150,7 @@ digraph {
 }
 ```
 
-これらの後には必ず形状を書いてください。文字だけの場合、Graphviz では通常の
-矢印を意味しますが、dot-engine は無視します。
+これらの後には必ず形状を書いてください。文字だけの場合、Graphviz では通常の矢印を意味しますが、dot-engine は無視します。
 
 ## 古い文字 {#e}
 

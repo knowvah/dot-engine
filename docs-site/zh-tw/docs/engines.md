@@ -6,8 +6,7 @@ sourceHash: 7a6a3f48ebc1ae40a5417dff28f36d2daa0540dfa06837f7f25c442a6a9d5847
 
 # 選擇版面配置引擎
 
-版面配置引擎決定所有東西放在哪裡。
-同一張圖換一個引擎，看起來會很不一樣。
+版面配置引擎決定所有東西放在哪裡。同一張圖換一個引擎，看起來會很不一樣。
 
 | 您的圖 | 引擎 |
 |---|---|
@@ -21,16 +20,14 @@ sourceHash: 7a6a3f48ebc1ae40a5417dff28f36d2daa0540dfa06837f7f25c442a6a9d5847
 | 以面積表示大小 | [`patchwork`](./osage-patchwork#patchwork) |
 | 已經有位置 | [`nop`](./positions#nop) |
 
-如果您不確定，請從 `dot` 開始。
-各引擎與 Graphviz 的吻合程度，請見
+如果您不確定，請從 `dot` 開始。各引擎與 Graphviz 的吻合程度，請見
 [版面配置引擎](/zh-tw/guide/engines)頁面。
 
 ## layout {#layout}
 
 <KeywordFacts ids="attribute:layout" />
 
-在圖本身中選擇引擎。它的優先順序高於程式所要求的引擎。
-未知的名稱是錯誤。
+在圖本身中選擇引擎。它的優先順序高於程式所要求的引擎。未知的名稱是錯誤。
 
 ```dot sample
 graph {

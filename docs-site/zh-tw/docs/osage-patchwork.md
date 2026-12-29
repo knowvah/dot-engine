@@ -34,8 +34,7 @@ graph {
 
 <KeywordFacts ids="engine:patchwork" />
 
-矩形樹狀圖。不論 `shape` 為何，每個節點都是矩形，
-而 `width` 和 `height` 不列入考量。邊會省略。
+矩形樹狀圖。不論 `shape` 為何，每個節點都是矩形，而 `width` 和 `height` 不列入考量。邊會省略。
 
 ```dot sample engine=patchwork
 graph {
@@ -50,9 +49,7 @@ graph {
 
 <KeywordFacts ids="attribute:area" />
 
-節點相對於其他節點有多大。叢集的面積是其節點面積的總和；
-它自己的 `area` 只有在叢集是空的時候才算數。
-設為 `0` 或更小時，節點會得到 `1`。
+節點相對於其他節點有多大。叢集的面積是其節點面積的總和；它自己的 `area` 只有在叢集是空的時候才算數。設為 `0` 或更小時，節點會得到 `1`。
 
 ```dot sample engine=patchwork
 graph {

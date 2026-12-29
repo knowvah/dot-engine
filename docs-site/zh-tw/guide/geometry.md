@@ -3,8 +3,7 @@ sourceHash: 99b4b2dbb78519ce217fac77bfc9de7ee4acf66c29bd6275126747107b60968f
 ---
 # 讀取計算出的幾何資訊
 
-`getLayout` 會在版面配置執行之後，回傳圖中計算出的節點位置、邊樣條點與邊界框的
-純資料、可序列化為 JSON 的快照。
+`getLayout` 會在版面配置執行之後，回傳圖中計算出的節點位置、邊樣條點與邊界框的純資料、可序列化為 JSON 的快照。
 
 ## 基本用法 {#basic-usage}
 
@@ -27,8 +26,7 @@ const layout = getLayout(b.graph);
 ```
 
 `render` 會在轉譯之前先對圖進行版面配置。計算出的幾何資訊（每個節點的 `coord`、
-`width`、`height`；每條邊的樣條 `points`）會在 `render` 回傳之後保留在圖物件上，
-並可透過 `getLayout` 讀取。
+`width`、`height`；每條邊的樣條 `points`）會在 `render` 回傳之後保留在圖物件上，並可透過 `getLayout` 讀取。
 
 ## 快照的形狀 {#snapshot-shape}
 
@@ -80,16 +78,14 @@ interface ClusterGeometry {
 
 ## 單位 {#units}
 
-所有座標與尺寸都以**點（points）** 為單位（1 英吋 = 72 點），
-與 Graphviz 的原生單位一致。
+所有座標與尺寸都以**點（points）** 為單位（1 英吋 = 72 點），與 Graphviz 的原生單位一致。
 
 節點的 `width` 與 `height` 在模型內部以英吋儲存；`getLayout`
 會在回傳前將它們轉換為點。
 
 ## 座標系統（`yAxis`） {#coordinate-system-yaxis}
 
-Graphviz 原生的座標系統是 y 軸向上（原點在左下角）。
-螢幕與瀏覽器環境則使用 y 軸向下（原點在左上角）。
+Graphviz 原生的座標系統是 y 軸向上（原點在左下角）。螢幕與瀏覽器環境則使用 y 軸向下（原點在左上角）。
 
 ```ts
 // Default: y-down — origin top-left, y increases downward (screen convention)

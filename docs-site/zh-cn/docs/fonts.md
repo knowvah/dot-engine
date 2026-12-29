@@ -34,8 +34,7 @@ digraph {
 
 <KeywordFacts ids="attribute:fontname" />
 
-字体的名称。字体不是图形的一部分：看图的人必须装有该字体，
-否则看到的是另一种。如果要给出一个列表，请像 CSS
+字体的名称。字体不是图形的一部分：看图的人必须装有该字体，否则看到的是另一种。如果要给出一个列表，请像 CSS
 那样用逗号分隔名称。使用第一个可用的字体。
 
 ```dot sample
@@ -47,8 +46,7 @@ digraph {
 ```
 
 连字符后的 `Bold`、`Italic` 和 `Oblique` 对每台 PostScript
-打印机都有的字体有效，其中包括 Times、Helvetica 和 Courier。
-对于其他字体，请使用带 `<B>` 或 `<I>` 的[类 HTML 标签](./html-text)。
+打印机都有的字体有效，其中包括 Times、Helvetica 和 Courier。对于其他字体，请使用带 `<B>` 或 `<I>` 的[类 HTML 标签](./html-text)。
 
 节点大小按该字体下的文字宽度确定。dot-engine 如何测量文字宽度，见
 [文本测量](/zh-cn/guide/text-measurement)。
@@ -88,9 +86,7 @@ digraph {
 
 <KeywordFacts ids="attribute:fontnames" />
 
-决定三种老字体 Times、Helvetica 和 Courier 的名称如何写入 SVG。
-取 `svg` 时，Helvetica 变为 `sans-Serif`，Courier 变为 `monospace`。
-不设置它，或取 `ps` 或 `gd` 时，保留原名称，并追加一个通用名称：
+决定三种老字体 Times、Helvetica 和 Courier 的名称如何写入 SVG。取 `svg` 时，Helvetica 变为 `sans-Serif`，Courier 变为 `monospace`。不设置它，或取 `ps` 或 `gd` 时，保留原名称，并追加一个通用名称：
 `Helvetica,sans-Serif`。其他字体不变。
 
 ```dot sample

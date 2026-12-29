@@ -6,8 +6,7 @@ sourceHash: df763ce46aab1cc77aa1a472fa03821356bf0ab78c387eebc7580a7f4a40a0a1
 
 # 节点的形状
 
-在您另行指定之前，节点是椭圆。可以在单个节点上设置 `shape`，
-也可以用 `node [shape=box]` 为所有节点设置。
+在您另行指定之前，节点是椭圆。可以在单个节点上设置 `shape`，也可以用 `node [shape=box]` 为所有节点设置。
 
 ```dot sample
 digraph {
@@ -28,8 +27,7 @@ digraph {
 
 <KeywordFacts ids="attribute:shape type:shape" />
 
-节点会不断变大，直到文字能放进轮廓内。因此在文字相同时，
-三角形或星形这类带斜边的形状会比矩形大得多。
+节点会不断变大，直到文字能放进轮廓内。因此在文字相同时，三角形或星形这类带斜边的形状会比矩形大得多。
 [节点的大小](./node-size)说明了如何改变这一点。
 
 ```dot sample
@@ -39,8 +37,7 @@ digraph {
 }
 ```
 
-名称必须与这里写的完全一致：`Box` 不是 `box`。
-对于不存在的名称，您会得到一个矩形和一个警告。
+名称必须与这里写的完全一致：`Box` 不是 `box`。对于不存在的名称，您会得到一个矩形和一个警告。
 
 ## 矩形 {#box}
 
@@ -134,8 +131,7 @@ graph {
 <KeywordFacts ids="shape:plaintext shape:none shape:plain shape:underline" />
 
 `plaintext` 和 `none` 相同：只有文字，周围留有矩形应有的空间。
-`plain` 周围完全不留空间，因此边会一直到达文字。
-请在[表格](./html-tables)中使用它。`underline` 在下方画一条线。
+`plain` 周围完全不留空间，因此边会一直到达文字。请在[表格](./html-tables)中使用它。`underline` 在下方画一条线。
 
 ```dot sample
 digraph {
@@ -156,9 +152,7 @@ digraph {
 
 <KeywordFacts ids="shape:point" />
 
-一个小圆点，用于表示边的汇合处或图的起始处。
-它不显示自己的标签。设置 `width` 可以让它变大。
-如果同时设置了 `height`，以两者中较小的为准。
+一个小圆点，用于表示边的汇合处或图的起始处。它不显示自己的标签。设置 `width` 可以让它变大。如果同时设置了 `height`，以两者中较小的为准。
 
 ```dot sample
 digraph {
@@ -173,8 +167,7 @@ digraph {
 
 <KeywordFacts ids="shape:doublecircle shape:doubleoctagon shape:tripleoctagon" />
 
-状态机图用双圆表示终止状态。要给其他形状加第二条轮廓，
-请使用 [`peripheries`](./polygons#peripheries)。
+状态机图用双圆表示终止状态。要给其他形状加第二条轮廓，请使用 [`peripheries`](./polygons#peripheries)。
 
 ```dot sample
 graph {

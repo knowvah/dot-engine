@@ -23,8 +23,7 @@ digraph {
 
 <KeywordFacts ids="shape:note shape:tab shape:folder" />
 
-一张折角的纸、一个左侧带标签耳的页面，
-以及一个右侧带标签耳的文件夹。
+一张折角的纸、一个左侧带标签耳的页面，以及一个右侧带标签耳的文件夹。
 
 ```dot sample
 graph {

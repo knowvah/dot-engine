@@ -6,8 +6,7 @@ sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
 
 # 自定义位置
 
-您可以固定一些节点，让引擎放置其他节点。
-也可以给出所有位置，让 dot-engine 只做绘制。
+您可以固定一些节点，让引擎放置其他节点。也可以给出所有位置，让 dot-engine 只做绘制。
 
 ```dot sample engine=neato
 graph {
@@ -24,12 +23,10 @@ graph {
 
 节点中心的位置：`x,y`，`y` 向上为正。单位取决于引擎。
 
-- 在 **neato** 和 **fdp** 中，单位是英寸。节点从那里开始，但会移动。
-  末尾带 `!` 时则固定不动。
+- 在 **neato** 和 **fdp** 中，单位是英寸。节点从那里开始，但会移动。末尾带 `!` 时则固定不动。
 - 在 **nop** 中，单位是磅，节点从不移动。
 
-其他引擎忽略它。图形会被平移，使其从左下角开始，
-因此只有距离才重要。
+其他引擎忽略它。图形会被平移，使其从左下角开始，因此只有距离才重要。
 
 ```dot sample engine=neato
 graph {
@@ -76,9 +73,7 @@ graph {
 
 <KeywordFacts ids="engine:nop engine:nop1" />
 
-同一个引擎的两个名称。它让所有节点留在原处，只确定边的线条。
-用于已经有布局的图，例如 [`dot`](./formats#dot) 的输出。
-如果某个节点没有 `pos`，那就是错误。
+同一个引擎的两个名称。它让所有节点留在原处，只确定边的线条。用于已经有布局的图，例如 [`dot`](./formats#dot) 的输出。如果某个节点没有 `pos`，那就是错误。
 
 ```dot sample engine=nop
 graph {
@@ -103,8 +98,7 @@ digraph {
 
 <KeywordFacts ids="engine:nop2" />
 
-还保留边的线条和标签的位置（如果图中有的话）。
-与 `neato -n2` 相同。
+还保留边的线条和标签的位置（如果图中有的话）。与 `neato -n2` 相同。
 
 ```dot sample engine=nop2
 graph {
@@ -117,10 +111,7 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-让数值保持原样，而不把图形移到左下角。
-在 dot-engine 中只有 `nop` 会这样做；neato 忽略它，
-但 Graphviz 中的 neato 不忽略。在文本格式中可以看到这一点，
-位置就写在那里。
+让数值保持原样，而不把图形移到左下角。在 dot-engine 中只有 `nop` 会这样做；neato 忽略它，但 Graphviz 中的 neato 不忽略。在文本格式中可以看到这一点，位置就写在那里。
 
 ```dot sample engine=nop
 graph {
@@ -135,15 +126,12 @@ graph {
 
 <KeywordFacts ids="attribute:start type:startType" />
 
-引擎开始之前节点所在的位置。
-换一个起点可能得到另一张图形。
-如果您的图形看起来缠成一团，请试几个数。
+引擎开始之前节点所在的位置。换一个起点可能得到另一张图形。如果您的图形看起来缠成一团，请试几个数。
 
 - **一个数**会把节点打散。相同的数得到相同的图形。
 - **`regular`** 把它们放在一个圆上。
 - **`self`** 让 neato 自己寻找起点。
-- **`random`**：在 Graphviz 中，每次得到不同的图形。
-  在 dot-engine 中，始终是同一张。
+- **`random`**：在 Graphviz 中，每次得到不同的图形。在 dot-engine 中，始终是同一张。
 
 ```dot sample engine=neato
 graph {
@@ -157,8 +145,7 @@ graph {
 
 <KeywordFacts ids="attribute:normalize" />
 
-旋转图形，使第一条边水平，第一个节点在左侧。
-如果写一个数，则它是这条边改为取得的角度。
+旋转图形，使第一条边水平，第一个节点在左侧。如果写一个数，则它是这条边改为取得的角度。
 
 ```dot sample engine=neato
 graph {
@@ -171,8 +158,7 @@ graph {
 
 <KeywordFacts ids="attribute:dim attribute:dimen" />
 
-布局有多少个维度。设为 `3` 时，引擎有更多空间来解开图的缠绕，
-您看到的是从上方俯视的结果。
+布局有多少个维度。设为 `3` 时，引擎有更多空间来解开图的缠绕，您看到的是从上方俯视的结果。
 `dimen` 是为输出保留多少个维度。如果只设置 `dimen`，它对两者都生效。
 
 ```dot sample engine=neato

@@ -6,9 +6,7 @@ sourceHash: 4950099c4e7bc5d8f8ecdf0d2894f6ff4cffaac48e5f965041f2c4fcf14739cb
 
 # イメージマップ
 
-イメージマップは、画像のどの部分がリンクかを示します。SVG から作った PNG の
-ように、図を `<img>` として表示する場合に必要です。クリックできるように
-したいものに [`URL`](./links#url) を設定してください。
+イメージマップは、画像のどの部分がリンクかを示します。SVG から作った PNG のように、図を `<img>` として表示する場合に必要です。クリックできるようにしたいものに [`URL`](./links#url) を設定してください。
 
 ## cmapx と cmapx_np {#cmapx}
 
@@ -37,19 +35,15 @@ digraph {
 <img src="graph.png" usemap="#G">
 ```
 
-`cmapx` はノードの形状に従います。`cmapx_np` は長方形だけを持ち、エッジの
-線など、そのほかはすべて省きます。dot-engine では、この名前はハイフンを
-使って `cmapx-np` と書きます。
+`cmapx` はノードの形状に従います。`cmapx_np` は長方形だけを持ち、エッジの線など、そのほかはすべて省きます。dot-engine では、この名前はハイフンを使って `cmapx-np` と書きます。
 
-数値は、1 インチあたり 96 の画像のピクセルです。画像がそれより大きい場合は、
-合わせて [`dpi`](./drawing-size#dpi) を設定してください。
+数値は、1 インチあたり 96 の画像のピクセルです。画像がそれより大きい場合は、合わせて [`dpi`](./drawing-size#dpi) を設定してください。
 
 ## imap と imap_np {#imap}
 
 <KeywordFacts ids="format:imap format:imap_np" />
 
-リンクを自分で判定する Web サーバー向けの、同じものです。これは古い方法
-なので、可能なら `cmapx` を使ってください。dot-engine では、2 つ目の名前は
+リンクを自分で判定する Web サーバー向けの、同じものです。これは古い方法なので、可能なら `cmapx` を使ってください。dot-engine では、2 つ目の名前は
 `imap-np` です。
 
 ```dot sample

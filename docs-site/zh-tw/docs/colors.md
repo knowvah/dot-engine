@@ -6,8 +6,7 @@ sourceHash: 9741cace843c1dd5cb9f140467d673bc24b2383278464cf3d87e81f9eb20f4c2
 
 # 顏色
 
-每種顏色都能用相同的幾種方式書寫：用名稱、用紅綠藍，
-或用色相、飽和度和亮度。
+每種顏色都能用相同的幾種方式書寫：用名稱、用紅綠藍，或用色相、飽和度和亮度。
 
 ```dot sample
 digraph {
@@ -31,8 +30,7 @@ digraph {
 
 <KeywordFacts ids="attribute:color type:color" />
 
-線條的顏色：節點或叢集的輪廓，以及邊的線條和箭頭。
-如果沒有 `fillcolor`，已填滿的形狀也會使用它。
+線條的顏色：節點或叢集的輪廓，以及邊的線條和箭頭。如果沒有 `fillcolor`，已填滿的形狀也會使用它。
 
 ```dot sample
 digraph {
@@ -42,15 +40,13 @@ digraph {
 }
 ```
 
-邊可以有[多種顏色](./parallel-edges#parallel)。
-節點或叢集則只採用清單中的第一個。
+邊可以有[多種顏色](./parallel-edges#parallel)。節點或叢集則只採用清單中的第一個。
 
 ## pencolor {#pencolor}
 
 <KeywordFacts ids="attribute:pencolor" />
 
-叢集的輪廓，當它需要與 `color` 不同的顏色時使用。
-之所以有這個屬性，是因為在 `style=filled` 時，
+叢集的輪廓，當它需要與 `color` 不同的顏色時使用。之所以有這個屬性，是因為在 `style=filled` 時，
 `color` 也會填滿叢集。
 
 ```dot sample
@@ -67,9 +63,7 @@ digraph {
 
 <KeywordFacts ids="color:rgb color:rgba" />
 
-和 CSS 相同：`#` 之後紅、綠、藍各兩位數，從 `00` 到 `ff`。
-簡寫 `#f80` 也可以。再加兩位數是不透明度：`80` 是半透明。
-在整張圖的背景上，不透明度會遺失。
+和 CSS 相同：`#` 之後紅、綠、藍各兩位數，從 `00` 到 `ff`。簡寫 `#f80` 也可以。再加兩位數是不透明度：`80` 是半透明。在整張圖的背景上，不透明度會遺失。
 
 ```dot sample
 graph {
@@ -85,9 +79,7 @@ graph {
 
 <KeywordFacts ids="color:hsv" />
 
-三個 0 到 1 的數字，以空格或逗號分隔。
-當由程式挑選顏色時這很方便：
-只要改變第一個數字，就能繞彩虹一圈。
+三個 0 到 1 的數字，以空格或逗號分隔。當由程式挑選顏色時這很方便：只要改變第一個數字，就能繞彩虹一圈。
 
 ```dot sample
 graph {
@@ -112,8 +104,7 @@ digraph {
 }
 ```
 
-圖的背景是白色。若要把它放在其他顏色的頁面上，
-請使用 `bgcolor=transparent`。
+圖的背景是白色。若要把它放在其他顏色的頁面上，請使用 `bgcolor=transparent`。
 
 ## 名稱 {#x11}
 
@@ -123,8 +114,7 @@ digraph {
 的名稱；它有帶數字的色階，例如 `gray50` 和 `blue3`。
 **SVG** 則是 CSS 的名稱。大小寫視為相同，但不允許空格。
 
-在前面寫 `/svg/` 或 `/x11/` 以選擇清單。
-有五個名稱兩份清單都有，但顏色不同：
+在前面寫 `/svg/` 或 `/x11/` 以選擇清單。有五個名稱兩份清單都有，但顏色不同：
 `gray`、`grey`、`green`、`maroon` 和 `purple`。
 
 ```dot sample
@@ -135,8 +125,7 @@ graph {
 }
 ```
 
-前面沒有指定清單時，這五個名稱會以名稱寫入 SVG，
-因此瀏覽器顯示的是 CSS 的顏色。Graphviz 也是如此。
+前面沒有指定清單時，這五個名稱會以名稱寫入 SVG，因此瀏覽器顯示的是 CSS 的顏色。Graphviz 也是如此。
 
 *本頁部分內容改編自
 [Graphviz 文件](https://graphviz.org/docs/attr-types/color/)，該文件以

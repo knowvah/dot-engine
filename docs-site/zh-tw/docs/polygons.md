@@ -6,8 +6,7 @@ sourceHash: 5e20493d72f14be25463fb37ceb0e16b08bd3a2efbae2dccbfcd880552fb3090
 
 # 自訂多邊形
 
-如果[有名稱的形狀](./shapes)都不合用，請設定 `shape=polygon`，
-並指定您要幾條邊。還可以讓它傾斜、把一端收窄，或旋轉它。
+如果[有名稱的形狀](./shapes)都不合用，請設定 `shape=polygon`，並指定您要幾條邊。還可以讓它傾斜、把一端收窄，或旋轉它。
 
 ```dot sample
 graph {

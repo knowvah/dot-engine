@@ -6,8 +6,7 @@ sourceHash: 168f62b1c62001f0da57439d232d8ad423e3358596bd2e87415a391329599f1e
 
 # データ形式
 
-SVG のほかに、dot-engine はほかのプログラム向けの形式も書き出します。
-コードで形式を選ぶ方法は
+SVG のほかに、dot-engine はほかのプログラム向けの形式も書き出します。コードで形式を選ぶ方法は
 [他の形式へのレンダリング](/ja/guide/render-formats) のページにあります。
 JavaScript ではめったに必要ありません。
 [`getLayout`](/ja/guide/geometry) が位置をオブジェクトとして返します。
@@ -53,8 +52,7 @@ digraph {
 
 <KeywordFacts ids="format:xdot" />
 
-`dot` と同じ内容に、各要素を描く手順を加えたもので、自分で描画する
-プログラム向けです。読み方は
+`dot` と同じ内容に、各要素を描く手順を加えたもので、自分で描画するプログラム向けです。読み方は
 [xdot による独自レンダリング](/ja/guide/xdot-drawops) で、文字の意味は
 [背景に描く](./background#type-xdot) で説明しています。
 
@@ -69,8 +67,7 @@ digraph {
 
 <KeywordFacts ids="attribute:xdotversion" />
 
-`xdot` を読む古いプログラム向けです。たとえば `1.2` では、グラデーションは
-単色として書き出されます。
+`xdot` を読む古いプログラム向けです。たとえば `1.2` では、グラデーションは単色として書き出されます。
 
 ```dot sample
 digraph {
@@ -107,8 +104,7 @@ digraph {
 
 <KeywordFacts ids="format:plain format:plain-ext" />
 
-要素ごとに 1 行で、小さなスクリプトで簡単に読めます。数値の単位はインチ
-です。`plain-ext` はエッジの [ポート](./ports) も出力します。
+要素ごとに 1 行で、小さなスクリプトで簡単に読めます。数値の単位はインチです。`plain-ext` はエッジの [ポート](./ports) も出力します。
 
 ```
 graph 1 0.75 1.5
@@ -136,8 +132,7 @@ digraph {
 <KeywordFacts ids="attribute:linelength" />
 
 `dot` と `xdot` の出力で、長いテキストを折り返す位置を文字数で指定します。
-`0` はまったく折り返さないという意味です。それ以外の 60 未満の数は無視
-されます。
+`0` はまったく折り返さないという意味です。それ以外の 60 未満の数は無視されます。
 
 ```dot sample
 digraph {

@@ -6,8 +6,7 @@ sourceHash: 6057e019a44ef6a10e3db005e2ad79bdd904e910e1f9103a5b7d278950da4594
 
 # 名稱、字串與註解
 
-節點的名稱和屬性的值遵循相同的規則。單純的單字可以直接寫，
-其他內容都要加引號。
+節點的名稱和屬性的值遵循相同的規則。單純的單字可以直接寫，其他內容都要加引號。
 
 ```dot sample
 digraph {
@@ -16,8 +15,7 @@ digraph {
 }
 ```
 
-加引號永遠不會錯。如果您不確定，或名稱是由程式寫出的，
-就把它們全部加上引號。
+加引號永遠不會錯。如果您不確定，或名稱是由程式寫出的，就把它們全部加上引號。
 
 ## 單純的單字 {#syntax-unquoted-name}
 
@@ -46,8 +44,7 @@ graph {
 }
 ```
 
-名稱是以文字比較的，所以 `1` 和 `1.0` 是兩個節點。
-緊接在數字後面的字母會把它分開：`1a` 會產生一個警告和兩個節點，
+名稱是以文字比較的，所以 `1` 和 `1.0` 是兩個節點。緊接在數字後面的字母會把它分開：`1a` 會產生一個警告和兩個節點，
 `1` 和 `a`。
 
 ## 加引號 {#syntax-quoted-string}
@@ -62,15 +59,13 @@ digraph {
 }
 ```
 
-`a` 和 `"a"` 是同一個節點：引號不是名稱的一部分。
-在[標籤](./labels#type-escstring)中，其他含 `\` 的組合也有意義。
+`a` 和 `"a"` 是同一個節點：引號不是名稱的一部分。在[標籤](./labels#type-escstring)中，其他含 `\` 的組合也有意義。
 
 ## 類 HTML {#syntax-html-string}
 
 <KeywordFacts ids="syntax:html-string" />
 
-位於 `<` 和 `>` 之間的值會被當作類 HTML 文字來讀取。
-它是給標籤用的。請見[文字](./html-text)和[表格](./html-tables)。
+位於 `<` 和 `>` 之間的值會被當作類 HTML 文字來讀取。它是給標籤用的。請見[文字](./html-text)和[表格](./html-tables)。
 
 ```dot sample
 digraph {
@@ -84,8 +79,7 @@ digraph {
 
 <KeywordFacts ids="syntax:string-concatenation syntax:line-continuation" />
 
-有兩種方式可以把字串分成多行。用 `+` 連接加引號的字串，
-或在引號內用 `\` 結束一行。兩者都不會在文字中加入換行。
+有兩種方式可以把字串分成多行。用 `+` 連接加引號的字串，或在引號內用 `\` 結束一行。兩者都不會在文字中加入換行。
 
 ```dot sample
 digraph {
@@ -101,8 +95,7 @@ long label"]
 
 <KeywordFacts ids="syntax:line-comment syntax:block-comment syntax:hash-comment" />
 
-與 C 和 shell 指令稿中的相同。`//` 和 `#` 一直到該行結尾，
-而 `/* … */` 可以是任意長度。
+與 C 和 shell 指令稿中的相同。`//` 和 `#` 一直到該行結尾，而 `/* … */` 可以是任意長度。
 
 ```dot sample
 digraph {
@@ -119,8 +112,7 @@ digraph {
 
 <KeywordFacts ids="attribute:comment" />
 
-這段文字會以 XML 註解的形式寫入 SVG，位於該節點或邊的旁邊。
-您在圖形上看不到它。它可以幫助您在檔案中找到某個位置。
+這段文字會以 XML 註解的形式寫入 SVG，位於該節點或邊的旁邊。您在圖形上看不到它。它可以幫助您在檔案中找到某個位置。
 
 ```dot sample
 digraph {

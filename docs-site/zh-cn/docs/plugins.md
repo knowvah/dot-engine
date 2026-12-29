@@ -6,8 +6,7 @@ sourceHash: c4c57fe1a6e32404e18adf294ad5b3664eedcd3763733076eb31446fc5637f06
 
 # 选择插件
 
-大多数网站和编辑器工具都有用 dot-engine 绘制 DOT 的插件。
-您在代码块中写出图，读者看到的是图形。
+大多数网站和编辑器工具都有用 dot-engine 绘制 DOT 的插件。您在代码块中写出图，读者看到的是图形。
 
 | 您使用的工具 | 安装 |
 |---|---|
@@ -21,16 +20,14 @@ sourceHash: c4c57fe1a6e32404e18adf294ad5b3664eedcd3763733076eb31446fc5637f06
 | [任意网站，用于超大的图](#large-graphs) | `@knowvah/dot-explorer` |
 | [以上都不是](#library) | `@knowvah/dot-engine` 本身 |
 
-这些 npm 包需要同时装有 `@knowvah/dot-engine`，因此请两个都安装。
-选项和帮助见各插件自己的页面。
+这些 npm 包需要同时装有 `@knowvah/dot-engine`，因此请两个都安装。选项和帮助见各插件自己的页面。
 
 在用于网站的插件中，图形以下面两种方式之一生成：
 
 - **在构建网站时。** 页面中包含已完成的 SVG，读者不加载任何脚本。
   VitePress、Docusaurus、Eleventy 和 markdown-it
   的插件默认这样工作，除非您改变设置。
-- **在浏览器中。** React 组件和 Web 组件以这种方式工作。
-  如果图在页面打开期间会变化，请选择这种方式。
+- **在浏览器中。** React 组件和 Web 组件以这种方式工作。如果图在页面打开期间会变化，请选择这种方式。
 
 来自他人的 DOT 可能包含链接和图片。显示之前请阅读
 [安全说明](https://github.com/knowvah/dot-engine#security)。
@@ -49,8 +46,7 @@ import { withDot } from '@knowvah/vitepress-plugin-dot';
 export default withDot(defineConfig({ title: 'My docs' }));
 ```
 
-在您的主题中加入 `import '@knowvah/vitepress-plugin-dot/style.css'`。
-之后以 ` ```dot ` 开头的代码块就会被绘制出来。
+在您的主题中加入 `import '@knowvah/vitepress-plugin-dot/style.css'`。之后以 ` ```dot ` 开头的代码块就会被绘制出来。
 [关于此插件的更多信息](https://github.com/knowvah/dot-plugins/tree/main/packages/vitepress#readme)
 
 ## Docusaurus {#docusaurus}
@@ -89,8 +85,7 @@ export default function (eleventyConfig) {
 }
 ```
 
-把 `@knowvah/eleventy-plugin-dot/style.css` 复制到您的网站，
-并在页面模板中链接它。
+把 `@knowvah/eleventy-plugin-dot/style.css` 复制到您的网站，并在页面模板中链接它。
 [关于此插件的更多信息](https://github.com/knowvah/dot-plugins/tree/main/packages/eleventy#readme)
 
 ## 其他使用 markdown-it 的工具 {#markdown-it}
@@ -130,8 +125,7 @@ export const Steps = () => <DotDiagram dot={steps} />;
 
 ## Web 组件 {#web-component}
 
-`<dot-diagram>` 可用于纯 HTML，以及任何允许自定义元素的框架，
-例如 Angular、Svelte 和 Solid。
+`<dot-diagram>` 可用于纯 HTML，以及任何允许自定义元素的框架，例如 Angular、Svelte 和 Solid。
 
 ```bash
 npm i @knowvah/dot-core @knowvah/dot-engine
@@ -157,8 +151,7 @@ code --install-extension knowvah.dot-vscode
 ```
 
 它在您输入时把图形显示在 `.dot` 或 `.gv` 文件旁边，并在
-Markdown 预览中绘制 `dot` 代码块。对于大型图，它有一个可平移、
-缩放和搜索的查看器。您不需要 Graphviz。可从
+Markdown 预览中绘制 `dot` 代码块。对于大型图，它有一个可平移、缩放和搜索的查看器。您不需要 Graphviz。可从
 [Marketplace](https://marketplace.visualstudio.com/items?itemName=knowvah.dot-vscode)
 获取；VSCodium 等编辑器可从
 [Open VSX](https://open-vsx.org/extension/knowvah/dot-vscode) 获取。
@@ -199,5 +192,4 @@ import { renderSvg } from '@knowvah/dot-engine';
 const svg = renderSvg('digraph { write -> test }', 'dot');
 ```
 
-接着阅读[快速开始](/zh-cn/guide/getting-started)，
-或[在浏览器中使用](/zh-cn/guide/browser)。
+接着阅读[快速开始](/zh-cn/guide/getting-started)，或[在浏览器中使用](/zh-cn/guide/browser)。

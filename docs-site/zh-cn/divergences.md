@@ -26,8 +26,7 @@ sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 （算法层面的移植状态清单）。
 
 哪些图属于*已接受*（下文第 1 类）的**机器可读**权威来源是
-[`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)。
-工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3、A6b 和 A8 已关闭，仅作为历史保留；自 graphviz 16.1.3 把它的 id 移出扫描起，A10 已没有有效条目，仅作为历史保留）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
+[`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)。工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3、A6b 和 A8 已关闭，仅作为历史保留；自 graphviz 16.1.3 把它的 id 移出扫描起，A10 已没有有效条目，仅作为历史保留）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
 
 ---
 
@@ -61,11 +60,8 @@ sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 **引擎轨道接受：twopi 箭头族。** <a id="a1-twopi-arrows-family"></a>
 上面的引用块描述的是 dot 引擎的 SVG 调查，其中 A1 匹配零个图；而单独的 `twopi` **xdot 引擎轨道**（`parity-twopi.json`，原生 `dot -K twopi -Txdot` 参照程序，`test/corpus/engine-walk.ts`）*确实*在其原生引擎下运行，并在 9 个语料库 id 上暴露出一个具体的、经过验证的 A1 实例：
 `graphs-arrows`、`graphs-newarrows`、`graphs-arrowsize`、`linux.x86-arrows_dot`、
-`macosx-arrows_dot`、`nshare-arrows_dot`、`share-newarrows`、`windows-newarrows`，
-以及（2026-07-28 新增，属于 905 项全集中的新成员）directed/ 下的同类 `tree-graphs-directed-oldarrows`——每一个都在单条主要的边上出现差异
-（`Z->I` 或 `i->Z`；12–64 处绘制操作差异）。注入 A/B（决策日志，2026-07-10 的 “injection A/B verdicts:
-twopi arrows family EXONERATED...” 条目）直接证明了其机制：
-导出原生 `spline_edges` 入口处的 `ND_pos`，并将其注入移植版的
+`macosx-arrows_dot`、`nshare-arrows_dot`、`share-newarrows`、`windows-newarrows`，以及（2026-07-28 新增，属于 905 项全集中的新成员）directed/ 下的同类 `tree-graphs-directed-oldarrows`——每一个都在单条主要的边上出现差异（`Z->I` 或 `i->Z`；12–64 处绘制操作差异）。注入 A/B（决策日志，2026-07-10 的 “injection A/B verdicts:
+twopi arrows family EXONERATED...” 条目）直接证明了其机制：导出原生 `spline_edges` 入口处的 `ND_pos`，并将其注入移植版的
 `splineEdgesShifted`，会在 `graphs-arrows` 上产生**完全一致**的输出（`Z->I` 变得与参照程序逐字节相同，样条同为 7/14 个点）——所以这一差异 100% 是 `twopi` 的 PRISM 重叠消除求解器在路由之前产生的节点位置漂移，移植版的样条路由/输出已被排除嫌疑。在 8 个 id 中的 6 个上，可见的症状是贝塞尔点数翻转（`unfilled_bezier[ptCount]: 8 vs 14`）：`Proutespline` 拟合出的分段数对漂移后的节点位置落在障碍物边界的哪一侧很敏感，所以 PRISM 迭代求解下游一个不足 1 ULP 的位置差异，就会翻转拟合样条的段数（另外 2 个 id，
 `graphs-arrowsize`/`nshare-arrows_dot`，表现出同样的漂移，但只是较小的纯位置差值，没有分段数翻转）。该差异在引擎轨道层面通过
 `test/corpus/accepted-divergences-engines.json` 被接受，并由 `parity-report.ts` 并入
@@ -130,16 +126,13 @@ twopi arrows family EXONERATED...” 条目）直接证明了其机制：
 
 1. **相对边对的通道顺序。** 移植版在分配 Multisep 通道偏移之前，按原始创建序号重新对每个平行边组排序；C 则按 edgecmp 收集的顺序分配通道（MAINGRAPH 的正向代表边在前，AUXGRAPH 的反向成员在后——`dotsplines.c:419`，
    `make_regular_edge:1885-1907`）。一个其反向成员先被声明的 2 环，会把每条边画到对方的 18 pt 通道上。
-2. **跨层级合并边上的虚假平边相邻。** `markAdjacent` 标记 `ND_other` 条目时没有 C 中的同层级保护
-   （`flat.c:272-276`），使 `groupSize` 的平边相邻短路吞掉了 portcmp 的分组边界。
+2. **跨层级合并边上的虚假平边相邻。** `markAdjacent` 标记 `ND_other` 条目时没有 C 中的同层级保护（`flat.c:272-276`），使 `groupSize` 的平边相邻短路吞掉了 portcmp 的分组边界。
 
 两处都忠实地修复后，该族在全部三个目录中都 **`conformant`**（逐元素：节点 0 处、边 0 处不同），同一机制还关闭了 `42`、`clust2`、`ngk10_4`（structural-match → conformant），并把
 `b124` 从 diverged 推进到 structural-match——全部是 2 环/平行边对。
 
-**调查的双方运行同一个估算器 — 测量被化解。**
-原生 `dot` 参照程序在无头的 `GVBINDIR`
-（`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`）下运行，该目录只符号链接 `core` 和 `dot_layout` 插件——没有 `gd`/`pango`/`quartz` 文本布局插件。
-该位置为空时，graphviz 回退到其内置的
+**调查的双方运行同一个估算器 — 测量被化解**。原生 `dot` 参照程序在无头的 `GVBINDIR`
+（`test/corpus/gen-headless-gvbindir.sh` → `/tmp/ghl1613-carried`）下运行，该目录只符号链接 `core` 和 `dot_layout` 插件——没有 `gd`/`pango`/`quartz` 文本布局插件。该位置为空时，graphviz 回退到其内置的
 `estimate_textspan_size`。TypeScript 移植版的 `EstimateTextMeasurer`
 （`src/common/textmeasure.ts`）是同一例程的忠实移植，是 Node 下的默认值，由 `createMeasurer()`
 （`src/common/textmeasure-factory.ts`）解析得到。**因此每一次对齐度比较的双方都用相同的估算器测量文本**——真实的 FreeType/pango 字形步进从未进入比较。这就是为什么此处判定出现回退时，问题指向的是布局代码而不是字体；也是为什么修复估算器自身的缺陷（UTF-8 字节计数、垂直度量对字体的感知）能把这个类别整体关闭，而不是仅仅缩小字体度量上的差距。
@@ -153,8 +146,7 @@ flags) → {w, h, …}`），通过依赖注入传入每一个标签尺寸计算
 **`ratio=compress` 下的 `NaN`（历史）。** `NaN.gv` 族（`orientation=landscape; ratio=compress; size="16,10"`）曾是一个 A2 案例，其当时的判定落在 *diverged* 而不是 *structural-match*。compress 的 x 方向网络单纯形路径是忠实的——每一个约束输入都与 C 匹配（宽度约束值、`containNodes` 的最小长度、辅助边数 471/权重 1612、`lrBalance`，以及层内顺序都完全相同），*唯独* 9 个节点的半宽除外：测量器报告的结果比 C 宽 0.5–1.03 pt。`ratio=compress` 的权重 1000 打包使原本松弛的从左到右间距约束变得**起作用**，于是这个亚像素级的宽度误差——没有 compress 时不可见——表现为 −3..−5 pt 的内部 x 方向偏移。这一偏移使 `Target<->TThread` 直线样条越过节点框边界 0.55 pt，于是路由器把它弯折成一个额外的贝塞尔段（7 个点，而 C 为 4 个）——这是*结构性*差值，因此判定为 *diverged*。把这 9 个宽度强制设为 C 的值后，精确复现了 C（节点 x：53/76→0/76 处偏差；样条 7→4 个点），证实**对于那个先前的差异**，残余 100% 来自上游的字体度量，而不是 compress 或样条代码。完整证据（含 golden 与我们的结果的可视化并排对比，以及 4 点与 7 点样条的差值叠加图）：
 `plans/fix-compress-xcoord/comparisons/nan-compress-xcoord.html`（文字说明：`…/nan-compress-xcoord.md`）。
 
-**字体度量测量示例（历史 — FreeType 与估算对比）。**
-原生 Graphviz 在使用真实的文本布局插件（而不是对齐度调查所用的无头参照程序）运行时，用 FreeType/libgd 的字形步进来测量文本。移植版的 `EstimateTextMeasurer` 并不复现字形光栅化器。对大多数字符串，两者完全一致；对某些字符串，它们相差零点几个点。实测示例——Times-Roman 14 pt，字符串
+**字体度量测量示例（历史 — FreeType 与估算对比）**。原生 Graphviz 在使用真实的文本布局插件（而不是对齐度调查所用的无头参照程序）运行时，用 FreeType/libgd 的字形步进来测量文本。移植版的 `EstimateTextMeasurer` 并不复现字形光栅化器。对大多数字符串，两者完全一致；对某些字符串，它们相差零点几个点。实测示例——Times-Roman 14 pt，字符串
 `"/home/ek/work/src/lefty/lefty.c"`（31 个字符）：
 
 | | 宽度 |
@@ -185,8 +177,7 @@ flags) → {w, h, …}`），通过依赖注入传入每一个标签尺寸计算
 | ![由 C Graphviz 渲染的 proc3d](/img/proc3d-golden.svg) | ![由 @knowvah/dot-engine 渲染的 proc3d](/img/proc3d-ours.svg) |
 
 独立的分析文章（根因、逐项指标数据、复现命令）位于单独的页面：
-[**proc3d — 典型的 A2 字体度量差异（历史）**](/zh-cn/divergences-proc3d-a2)。
-该页面描述的是一个针对非语料库输入、已经解决的差异；当前语料库中的 `proc3d` 变体都已一致。
+[**proc3d — 典型的 A2 字体度量差异（历史）**](/zh-cn/divergences-proc3d-a2)。该页面描述的是一个针对非语料库输入、已经解决的差异；当前语料库中的 `proc3d` 变体都已一致。
 
 **当时为何接受。** 要在所有字体和字符串上逐字节匹配 FreeType 的逐字形步进，就需要复现它的度量表、hinting 和舍入——庞大、脆弱，而且仍然无法保证精确。文本测量器是一个共享原语：语料库中的每个标签都要经过它，所以针对某一个字符串的修复，有可能为了肉眼无法察觉的收益而使其他字符串出现回归。
 :::
@@ -277,19 +268,15 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 无法扫描到每一个节点，打印出 `Error: trouble in init_rank`，布局便从该恢复状态继续进行——在 `2471`/`2796` 上以 `Pshortestpath` 三角剖分残骸和丢失的边告终。在 `1435` 和 `graphs-structs` 上，损坏的阶段是 pathplan 本身（耳切三角剖分走进死胡同；丢失一条记录端口的边）。
 
 **输入已验证，然后被改得忠实（这是最关键的部分）。**
-`verify-oracle-bug-family` 任务
-（[简报](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/README.md)）
-逐行导出了双方送入网络单纯形的约束图，对该族的每个成员都是如此——并发现移植版此前在这个族上的“干净”表现，来自**四个真实的移植缺陷**，现已全部修复：
+`verify-oracle-bug-family` 任务（[简报](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/README.md)）逐行导出了双方送入网络单纯形的约束图，对该族的每个成员都是如此——并发现移植版此前在这个族上的“干净”表现，来自**四个真实的移植缺陷**，现已全部修复：
 
 1. `flatEdges` 跳过了 C 的
    [`rec_reset_vlists`](https://gitlab.com/graphviz/graphviz/-/blob/9d6e3abfd2c7/lib/dotgen/flat.c#L333)
    调用，使簇的层级窗口在平标签虚节点插入之后保持陈旧（仅此一项就使移植版在 `2471` 上丢失 **9** 条边，而 C 丢失 6 条）。
-2. 同 `group` 的边惩罚被施加在自环上，而不是两端属于同一个非空 group 的边上
-   （[`dot_init_edge`](https://gitlab.com/graphviz/graphviz/-/blob/9d6e3abfd2c7/lib/dotgen/dotinit.c#L66)）。
+2. 同 `group` 的边惩罚被施加在自环上，而不是两端属于同一个非空 group 的边上（[`dot_init_edge`](https://gitlab.com/graphviz/graphviz/-/blob/9d6e3abfd2c7/lib/dotgen/dotinit.c#L66)）。
 3. `CL_CROSS` 使用了 C 的 `_WIN32` 值 100；参照程序所在平台使用的是 1000
    （[`const.h`](https://gitlab.com/graphviz/graphviz/-/blob/9d6e3abfd2c7/lib/common/const.h#L141)）。
-4. 三角剖分死胡同使 `Pshortestpath` 中止，而 C 是警告并继续，再回退到直线
-   （[`shortest.c:333`](https://gitlab.com/graphviz/graphviz/-/blob/9d6e3abfd2c7/lib/pathplan/shortest.c#L333)）。
+4. 三角剖分死胡同使 `Pshortestpath` 中止，而 C 是警告并继续，再回退到直线（[`shortest.c:333`](https://gitlab.com/graphviz/graphviz/-/blob/9d6e3abfd2c7/lib/pathplan/shortest.c#L333)）。
 
 修复之后，该族的 NS 约束导出与 C **逐行相同**（`2471` 上 253 次 rank2 调用；`1939`/`1435`/`graphs-structs` 上的全部调用），并且移植版沿着公认损坏的恢复过程与 C 保持一致：丢失的边相同（2796 上是 `3->16`；2471 上是相同的 6 条），元素树相同。`1939` 变为完全一致。其余的数值差值（以及 1435 不同的 pathplan 残骸）是恢复状态*内部*的行为，项目策略有意不去追逐。
 
@@ -310,8 +297,7 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 [`graphs-structs`](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/comparisons/graphs-structs.md)、
 [`2796 修复后补充`](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/comparisons/2796-post.md)
 （修复前的基线保存在
-[`2796-cluster-ranking.md`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-2796-cluster-ranking/comparisons/2796-cluster-ranking.md)）。
-诊断产物：`.agent-notes/2471-stale-cluster-windows-missing-reset.md`、
+[`2796-cluster-ranking.md`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-2796-cluster-ranking/comparisons/2796-cluster-ranking.md)）。诊断产物：`.agent-notes/2471-stale-cluster-windows-missing-reset.md`、
 `.agent-notes/1939-group-penalty-clcross-misports.md`。
 
 ### A5. 无效的输入字节（编码表示） {#a5-invalid-input-bytes-encoding-representation}
@@ -386,8 +372,7 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 
 **有何不同。** 在输入相同的情况下，`ortho`（`splines=ortho`）流水线与 C 逐字节一致——通过把 C 精确的迷宫输入（坐标、`xsize`/`ysize`）注入移植版的 ortho 阶段得到证明：378/378 条路由线段逐字节相同，所以 `src/ortho` 中没有任何问题。实际的差异是迷宫*输入*中的 1-2 ULP：节点的 `ysize`（以及通过层内累加，`ND_coord.y`）是在 C 的 `poly_init` 多边形顶点范围循环（`shapes.c`）中计算的，在 `-ffp-contract=on` 下，`R.x += sidelength*cosx` 被融合为一条 FMA，结果比移植版严格 IEEE 的算术大约 1 ULP（两侧实现的是算术上完全相同的表达式）。`2620` 有 173 个宽度为小数的多边形节点；全部都是 C 比移植版大 1-2 ULP。这个 ULP 被 `ortho` 的 Dijkstra 松弛放大——而不是由它引入——该松弛忠实地逐步截断其累计距离（`sgraph.c:165`，移植版对应为 `Math.trunc`），所用权重来自原始单元格范围（`maze.c:257`）。ULP 偏移的几何使 4 条被路由的边（路径及其箭头）的一个代价相等的通道平局翻转；其余差异是这 4 次翻转引发的 ±1 轨道重新编号的连锁结果。
 
-**当时为何接受（由受控实验表明；历史记录）。** 一个仅改变 `-ffp-contract` 的独立 C 测试程序，在出现差异的六边形顶点上复现了双方：`-ffp-contract=on` → `310.29250168188713`（匹配参照程序），`-ffp-contract=off` → `310.29250168188707`（匹配移植版），出现差异的运算被隔离到顶点 `i=3`（融合时 `R.x=-0.50000000000000011`，未融合时 `-0.5`）。第二个输入注入实验（唯一变量：ortho 的输入值）确认了放大器：把 C 精确的 `coord`/`xsize`/`ysize` 喂给移植版自己的 `orthoEdges`，会使全部 4 处通道差异归零——ortho 代码没有缺陷，它只是对其输入中 1-2 ULP 的偏移很敏感（C 自己的迷宫代价路由也是如此）。当时它作为编译产物被接受；现在移植版也融合了这一处。
-完整诊断：`plans/ortho-2620-residual/analysis/2620-ortho-route.md`。
+**当时为何接受（由受控实验表明；历史记录）。** 一个仅改变 `-ffp-contract` 的独立 C 测试程序，在出现差异的六边形顶点上复现了双方：`-ffp-contract=on` → `310.29250168188713`（匹配参照程序），`-ffp-contract=off` → `310.29250168188707`（匹配移植版），出现差异的运算被隔离到顶点 `i=3`（融合时 `R.x=-0.50000000000000011`，未融合时 `-0.5`）。第二个输入注入实验（唯一变量：ortho 的输入值）确认了放大器：把 C 精确的 `coord`/`xsize`/`ysize` 喂给移植版自己的 `orthoEdges`，会使全部 4 处通道差异归零——ortho 代码没有缺陷，它只是对其输入中 1-2 ULP 的偏移很敏感（C 自己的迷宫代价路由也是如此）。当时它作为编译产物被接受；现在移植版也融合了这一处。完整诊断：`plans/ortho-2620-residual/analysis/2620-ortho-route.md`。
 
 **被模拟的例外（未被接受）：`visibility.c:area2`。** 有一个收缩位置被逐位复现，而不是被接受：pathplan 的 `area2` 编译为 `fnmul`+`fmadd`（精确的第一个乘积 − 舍入后的第二个），因此它的符号并非对线段上的每个点都为 0，即使查询点与线段端点逐位相等也不是如此。`src/pathplan/visibility.ts` 融合了同一个乘积，`src/pathplan/triang.ts:area2Sign` 取其符号：在普通与融合符号可证明一致的地方，由普通差值决定；对接近零的情形，由融合值决定。在 graphviz!5265（[U12](#u12)）之前，该函数是 `triang.c:ccw`，当这个符号把一个端点置于所有三角形之外时（“destination point not in any triangle”），`Pshortestpath` 失败：随后 `makeMultiSpline` 对每一个合并的 2 环都回退到普通路由。自 [#450](https://github.com/knowvah/dot-engine/issues/450) 起，在外侧距离小于 1e-6 的端点在两侧都取最近的三角形。
 <!-- Code review: the translated divergences pages still describe
@@ -422,9 +407,7 @@ filed” 条目；**2026-10-23 退役**——自移植版对障碍物的八边�
 `.agent-notes/circo-2475-590-repro.dot`；完整根因分析：
 `.agent-notes/circo-b81-2475-rca.md`。
 
-**twopi `2470` — 被 xlabel R 树放大的径向坐标 ULP。**
-（自 graphviz 16.1.2 起的历史：`2470` 随[渲染跳过](#render-skip-16-1-2)离开了所有引擎扫描，它的注册表条目已退役。
-原生 `twopi` 仍然会渲染它。）
+**twopi `2470` — 被 xlabel R 树放大的径向坐标 ULP**。（自 graphviz 16.1.2 起的历史：`2470` 随[渲染跳过](#render-skip-16-1-2)离开了所有引擎扫描，它的注册表条目已退役。原生 `twopi` 仍然会渲染它。）
 2470 是一个有 140 条边的图，其 HTML `<table>` 边标签聚集在几乎重合的径向锚点上。在 neato 家族中，边标签由贪心的 xlabel 放置器（`label/xlabels.c`）作为外部标签放置，它通过按 Hilbert 顺序排列的 R 树选出重叠最少的候选角点。移植版的样条和节点坐标在输出精度下与参照程序匹配（即使在 1e-7 下，样条/节点/包围盒差异也为零），但有一个节点的径向 `ND_coord.y` 相差约 2 ULP（Apple libm `sin`/`cos` 对 V8 `Math`）——远低于一致性标准，却恰好跨过 `objplpmks` 中 `floor(pos.y − sz.y/2)` 在 0 处的边界，使该对象的 R 树矩形翻转一个单位。Hilbert 顺序/树分组的变化使 `RTreeSearch` 剪掉了不同的分支，于是约 140 个标签各自吸附到相邻的候选角点（每处差异都是一个固定的（+宽度，−行高）步长）。放置器、对象顺序、矩形舍入、`CombineRect`（它忠实地镜像了 C 的 min-min 怪癖）以及 int32 Hilbert 键，都已分别验证是忠实的；差异来自上游的径向三角函数 ULP，与 twopi `1855` 出于同样的原因而不可约。2026-07-11 接受；完整根因分析：
 `.agent-notes/twopi-2470-rca.md`（其中还记录了该 id 当天早上的“通过”是陈旧参照程序二进制文件造成的假象，而不是移植版的回归）。
 
@@ -457,8 +440,7 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 > **`2095` 从 A9 重新归类为 A1-drift（2026-07-22）。** 它此前在这里被列为“hypot 同类”（空名称节点 `""->"4"` 的边上低于 0.7pt 的漂移）。该残余是一个**测试工具的假象**：归因注入器的 `GVTS_POS` 正则要求至少一个名称字符，所以名为 `""` 的节点从未被注入，并牵连了它的两条关联边。在注入器被修复为匹配空名称之后（`(.+)`→`(.*)`，`src/layout/neato/splines.ts`），sfdp 的 `2095` 注入后**残余为 0**——纯粹是力导向漂移，由计算得出的 A1-drift 类别涵盖，而不是路由的浮点平局。其逐 id 的接受记录已从
 > `accepted-divergences-engines.json` 中移除。（与下面 fdp 的 `2095` 是同一发现。）
 
-**全新的受控实验（2026-07-21）。** 一项原生与 V8 的 `hypot` 探测
-（`plans/sfdp-tracked-divergences/batch-2/hypot-ulp-probe.txt`）：编译系统 C 的 `hypot`，并与 Node 的 `Math.hypot` 在有代表性的平边偏差输入上比较，6 个中有 2 个存在 1 ULP 的差异（Δ 7.1e-15 和 5.7e-14）——正是翻转细分计数的拆分阈值刀刃。不可约：没有任何可移植的 hypot 能复现 Apple libm（`arm-pow.ts` 对同一边界有先例）。`sfdp.241_0` 曾在此类别下被接受，自 T28 起属于 A1 漂移，现已退役（见上文）。`sfdp.42` **不**属于这个类别：它的注册表条目是 A1（`comparisons/sfdp-42.md`），而上面的探测并没有解释它。
+**全新的受控实验（2026-07-21）。** 一项原生与 V8 的 `hypot` 探测（`plans/sfdp-tracked-divergences/batch-2/hypot-ulp-probe.txt`）：编译系统 C 的 `hypot`，并与 Node 的 `Math.hypot` 在有代表性的平边偏差输入上比较，6 个中有 2 个存在 1 ULP 的差异（Δ 7.1e-15 和 5.7e-14）——正是翻转细分计数的拆分阈值刀刃。不可约：没有任何可移植的 hypot 能复现 Apple libm（`arm-pow.ts` 对同一边界有先例）。`sfdp.241_0` 曾在此类别下被接受，自 T28 起属于 A1 漂移，现已退役（见上文）。`sfdp.42` **不**属于这个类别：它的注册表条目是 A1（`comparisons/sfdp-42.md`），而上面的探测并没有解释它。
 
 **fdp** 的 xdot 引擎轨道（`parity-fdp.json`，原生 `dot -Kfdp -Txdot`，±0.5）此前把同一个图 `241_0` 显示为属于这一类别：注入参照程序精确的路由前位置后，一条边（`0->1#0`，maxΔ 3.39pt）上仍残留 11 处数值型 `unfilled_bezier` 差异，并被归因于共圆内切圆平局。该归因是错误的。`fix(T9): start swapped cdt faces at the new diagonal as gts does`（2026-10-22）发现了移植版一侧的误移植：GTS 的 `swap_if_in_circle` 把它的两个新面构造为 `gts_face_new(en, e5, e2)` 和 `gts_face_new(en, e3, e4)`（`cdt.c:509-511`），而 `gts_triangle_vertices` 按边的顺序读取一个面，因此原生版本将它们列为 (v3, v4, v2) 和 (v4, v3, v1)；移植版把两者都存成了旋转一位的顺序，多重样条路由器的 `triCenter` 按该顺序对顶点求和。顺序修正后，fdp `241_0` 在每条轨道上都与原生版本一致（xdot 通过，json conformant，plain 与 stderr 相同），其在 `accepted-divergences-engines.json` 和 `accepted-divergences-json.json` 中的条目已退役。相比之下，fdp 的 `2095` 是 **A1-drift，而不是 A9**：注入那个唯一的空名称节点（在归因注入器被修复为匹配 `""` 名称的节点之后），其残余归零——此前的“A9 尾部”是未被注入的空节点牵连了它的关联边。sfdp 的 `2095` 接受记录是同一个盲区——使用修复后的注入器对 sfdp 重新生成归因（2026-07-22），确认它同样注入后为 0，其接受记录已被移除（见上面的 `2095 reclassified` 说明）。
 
@@ -549,8 +531,7 @@ graphviz 16.1.3 在 `emit_xdot` 重放完图的绘制操作之后、而不是之
 
 ## 携带的上游修复（U 系列） {#u-series}
 
-一致性参照程序是 graphviz 16.1.3 加上 `test/corpus/oracle-patches/` 中的补丁（[ADR-0003](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0003-upstream-fix-forward.md)、[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)）。U1 的修复在 16.1.3 标签之后合并到上游，即 `e0c59b69a`（graphviz 17.0.0）。现在携带的补丁就是这个合并后的提交，cherry-pick 到 16.1.3 标签上。
-一行只有在其上游合并请求提交之后才进入 U 系列（ADR-0003，D2）；从那时起携带该补丁，移植版跟进 C 的修复。仅以 fork 分支或 fork issue 形式存在的修复留在原处（例如在 A15 或第 10 部分之下）。U 系列条目不是已接受的差值：移植版与带补丁的参照程序一致，当该修复进入我们固定的发布版本时，补丁即被移除。
+一致性参照程序是 graphviz 16.1.3 加上 `test/corpus/oracle-patches/` 中的补丁（[ADR-0003](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0003-upstream-fix-forward.md)、[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)）。U1 的修复在 16.1.3 标签之后合并到上游，即 `e0c59b69a`（graphviz 17.0.0）。现在携带的补丁就是这个合并后的提交，cherry-pick 到 16.1.3 标签上。一行只有在其上游合并请求提交之后才进入 U 系列（ADR-0003，D2）；从那时起携带该补丁，移植版跟进 C 的修复。仅以 fork 分支或 fork issue 形式存在的修复留在原处（例如在 A15 或第 10 部分之下）。U 系列条目不是已接受的差值：移植版与带补丁的参照程序一致，当该修复进入我们固定的发布版本时，补丁即被移除。
 
 U2 至 U4 于 2026-12-12 携带，早于移植（[#374](https://github.com/knowvah/dot-engine/issues/374)）。移植版自 [#376](https://github.com/knowvah/dot-engine/issues/376) 起跟进 U2，自 [#377](https://github.com/knowvah/dot-engine/issues/377) 起跟进 U3，自 [#378](https://github.com/knowvah/dot-engine/issues/378) 起跟进 U4。
 
@@ -570,8 +551,7 @@ U2 至 U4 于 2026-12-12 携带，早于移植（[#374](https://github.com/knowv
 | U12 {#u12} | 因舍入误差而落在路由多边形外侧一点（小于 1e-6）的边端点不再使 `Pshortestpath` 失败：由最近的三角形接收它。此前，dot 丢失该边，其他引擎则把它以及所有平行边画在同一条回退路径上：`shortest.c:Pshortestpath`、`findtri`；`triang.c:ccw` 变为 `area2`。在 dot 上改变 graphs-structs、tree-doc-dotguide-structs、tree-doc-infosrc-record 和 tree-graphs-directed-structs，在 circo、twopi、neato、fdp 和 sfdp 上改变 2168_1 至 2168_4、241_0、241_1、42 和 tree-graphs-undirected-ngk10_4 中的一部分 | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`、`0028` | 已提交；移植版自 [#450](https://github.com/knowvah/dot-engine/issues/450) 起跟进 | 固定（pin）到包含它的发布版本时 |
 | U13 {#u13} | Delaunay 三角剖分不再使用 GTS。它是精确的，对共圆的点从编号最小者引出对角线，并且每次运行结果相同。它服务于 prism 重叠消除、sfdp 的 `smoothing` 以及绕开障碍物的边路由，在后者中不同的三角形可能给出不同的路由：`delaunay.c:delaunay_tri`、`get_triangles`、`UG_graph`、`mkSurface`；新增 `triangulation.c`、`delaunator.c`、`constrained.c`、`predicates.c`。终结 A11 和 A18 | [graphviz!5266](https://gitlab.com/graphviz/graphviz/-/merge_requests/5266), [graphviz!5267](https://gitlab.com/graphviz/graphviz/-/merge_requests/5267), [graphviz!5268](https://gitlab.com/graphviz/graphviz/-/merge_requests/5268), [graphviz!5269](https://gitlab.com/graphviz/graphviz/-/merge_requests/5269) / [graphviz#2920](https://gitlab.com/graphviz/graphviz/-/issues/2920) | `0029` 至 `0036` | 已提交（后三个为草稿）；移植版自 [#433](https://github.com/knowvah/dot-engine/issues/433) 起跟进 | 固定（pin）到包含它的发布版本时 |
 
-**U1 的历史。** 在补丁 0001 之前，被释放的标签是一个已接受的参照程序缺陷（类别 A4，“canon() use-after-free”）。`canon`（`lib/common/output.c`）在返回字符串之前就释放了 `agstrdup` 的引用，因此对于诸如 `\N` 后接其他文本的内容，原生打印空标签或垃圾标签。移植版打印正确的文本。带补丁的参照程序也打印该文本。依赖于它的 64 个已接受 `plain` 条目中，有 57 个已退役：除 `graphs-b56` 外，每个引擎上的每个 id。7 个 `graphs-b56` 条目以新的理由保留：原生在 `charset=latin1` 下写出该标签的原始 Latin-1 字节，而移植版打印 UTF-8。#207 也退役了这 7 个：使用字节输入时，移植版写出同一个原始字节（[A5](#a5-invalid-input-bytes-encoding-representation)）。
-上游在源头修复了该缺陷：合并的 `e0c59b69a` 使 `agstrcanon`（`lib/cgraph/write.c`）总是返回调用方的缓冲区，在 16.1.3 上该提交取代了原先的 `output.c` 补丁。
+**U1 的历史。** 在补丁 0001 之前，被释放的标签是一个已接受的参照程序缺陷（类别 A4，“canon() use-after-free”）。`canon`（`lib/common/output.c`）在返回字符串之前就释放了 `agstrdup` 的引用，因此对于诸如 `\N` 后接其他文本的内容，原生打印空标签或垃圾标签。移植版打印正确的文本。带补丁的参照程序也打印该文本。依赖于它的 64 个已接受 `plain` 条目中，有 57 个已退役：除 `graphs-b56` 外，每个引擎上的每个 id。7 个 `graphs-b56` 条目以新的理由保留：原生在 `charset=latin1` 下写出该标签的原始 Latin-1 字节，而移植版打印 UTF-8。#207 也退役了这 7 个：使用字节输入时，移植版写出同一个原始字节（[A5](#a5-invalid-input-bytes-encoding-representation)）。上游在源头修复了该缺陷：合并的 `e0c59b69a` 使 `agstrcanon`（`lib/cgraph/write.c`）总是返回调用方的缓冲区，在 16.1.3 上该提交取代了原先的 `output.c` 补丁。
 
 ## 待处理的 16.1.1 移植 {#pending-16-1-1-ports}
 
@@ -607,12 +587,8 @@ Graphviz 16.1.2 新增七个输入。[#298](https://github.com/knowvah/dot-engin
 ## 16.1.3 移植 {#pending-16-1-3-ports}
 
 参照程序已从 graphviz 16.1.2 迁移到 16.1.3
-（[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)）。
-重新建立基线时的分类
-（`plans/graphviz-16-1-3-rebaseline/classification/`）把每个发生变化的结果都追溯到了原因：
-16.1.3 的一项变更、main 上的一次移植提交、一个过时的注册表，
-或原生版的波动。两项上游变更会改变语料库结果。两者都不是已接受的差异；
-除非其行注明已移植，否则每一项都是其 issue 上尚未完成的工作，由
+（[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)）。重新建立基线时的分类（`plans/graphviz-16-1-3-rebaseline/classification/`）把每个发生变化的结果都追溯到了原因：
+16.1.3 的一项变更、main 上的一次移植提交、一个过时的注册表，或原生版的波动。两项上游变更会改变语料库结果。两者都不是已接受的差异；除非其行注明已移植，否则每一项都是其 issue 上尚未完成的工作，由
 [#363](https://github.com/knowvah/dot-engine/issues/363) 跟踪。
 
 | issue | 上游变更 | 在 16.1.3 中发生变动的 id | 引擎 |
@@ -794,14 +770,8 @@ neato 和 sfdp 在每种模式下都按 `dim` 个维度布局，上限为 C 的 
 - **`gvpr`**（图处理脚本语言）——不在范围内。
 - **C++ 便利封装**（`cgraph++`、`gvc++`）——优先移植 C API；如果需要，符合 TypeScript 习惯的便利层将是一个单独的包。
 - **浏览器文本测量中的 `fontnames=svg|ps`。** 在浏览器中，canvas 测量器根据 PostScript 别名的 `fontnames=native` 字体族列表构建其字体（`Times-Roman` → `Times, serif`），这与 SVG 输出器默认渲染所用的字体相同。`TextMeasurer` 不携带图上下文，所以设置了 `fontnames=svg` 或 `fontnames=ps` 的图会按原生列表测量，而 SVG 则写出 svg/ps 的字体族名称。CSS 未定义的别名字重（`book`、`demi`、`light`、`medium`、`roman`）与 C 一样原样输出；浏览器忽略它们并以正常字重渲染，测量器则按正常字重测量以与之匹配。Node 的输出不受影响（它从不使用 canvas 测量器）。
-- **多图输入与空输入的 `NULL`。** `parse` 和 `renderSvg` 读取单个 DOT 字符串的方式与 cgraph 的 `agmemread` 相同。
-  在第一个图的右花括号之后，`endgraph`（`lib/cgraph/grammar.y`）调用 `aglexeof`（`lib/cgraph/scan.l`），
-  后者会回推一个文件结束记号，因此该花括号之后的任何内容都不会被词法分析：
-  尾随文本、未终止的字符串或注释以及后续的图都会被忽略，既不报错也不警告。
-  `dot` CLI 则会再次调用 `agread` 并渲染文件中的每个图，所以含两个图的文件在那里得到两个 SVG 文档，在这里只得到一个
-  （在多图语料文件 `1845`、`2835` 和 `graphs-multi` 上，移植版的渲染结果与 CLI 的第一个文档一致，这些文件仍处于隔离状态）。
-  要渲染多个图，请拆分源文本，对每个图各调用一次 `renderSvg`。
-  对于空输入或仅含注释的输入，`agmemread` 返回 `NULL`，CLI 不输出任何内容；
+- **多图输入与空输入的 `NULL`。** `parse` 和 `renderSvg` 读取单个 DOT 字符串的方式与 cgraph 的 `agmemread` 相同。在第一个图的右花括号之后，`endgraph`（`lib/cgraph/grammar.y`）调用 `aglexeof`（`lib/cgraph/scan.l`），后者会回推一个文件结束记号，因此该花括号之后的任何内容都不会被词法分析：尾随文本、未终止的字符串或注释以及后续的图都会被忽略，既不报错也不警告。
+  `dot` CLI 则会再次调用 `agread` 并渲染文件中的每个图，所以含两个图的文件在那里得到两个 SVG 文档，在这里只得到一个（在多图语料文件 `1845`、`2835` 和 `graphs-multi` 上，移植版的渲染结果与 CLI 的第一个文档一致，这些文件仍处于隔离状态）。要渲染多个图，请拆分源文本，对每个图各调用一次 `renderSvg`。对于空输入或仅含注释的输入，`agmemread` 返回 `NULL`，CLI 不输出任何内容；
   `parse` 则改为返回一个空的无向图，`renderSvg` 会渲染它，因为 API 每次调用返回一个 `Graph` 和一个 SVG。
 - **布局错误后跳过渲染。** 自 graphviz 16.1.2 起，布局报告错误时 `dot` 命令不写出任何内容并以 1 退出。没有任何库函数这样做，因此移植版像 libgvc 的 `gvLayout` 和 `gvRender` 那样渲染，并通过 `console.error` 或 `agseterrf` 报告错误（[16.1.2 渲染跳过](#render-skip-16-1-2)，[#299](https://github.com/knowvah/dot-engine/issues/299)）。
 - **仅限原生的机制**，由适合浏览器的等价机制取代：动态插件加载（`dlopen`）由静态的引擎/渲染器注册取代；文件系统读取（字体、图像、配置）由调用方提供的回调取代（例如 `setImageSizer`）。行为得以保持；机制有所不同。

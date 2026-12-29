@@ -6,8 +6,7 @@ sourceHash: c4c57fe1a6e32404e18adf294ad5b3664eedcd3763733076eb31446fc5637f06
 
 # 選擇外掛
 
-大多數網站和編輯器工具都有使用 dot-engine 繪製 DOT 的外掛。
-您在程式碼區塊中撰寫圖，讀者看到圖形。
+大多數網站和編輯器工具都有使用 dot-engine 繪製 DOT 的外掛。您在程式碼區塊中撰寫圖，讀者看到圖形。
 
 | 您使用 | 安裝 |
 |---|---|
@@ -21,16 +20,13 @@ sourceHash: c4c57fe1a6e32404e18adf294ad5b3664eedcd3763733076eb31446fc5637f06
 | [任何網站，用於非常大的圖](#large-graphs) | `@knowvah/dot-explorer` |
 | [以上皆非](#library) | `@knowvah/dot-engine` 本身 |
 
-這些 npm 套件需要同時安裝 `@knowvah/dot-engine`，所以兩個都要安裝。
-選項和說明在各外掛的頁面上。
+這些 npm 套件需要同時安裝 `@knowvah/dot-engine`，所以兩個都要安裝。選項和說明在各外掛的頁面上。
 
 在網站用的外掛中，圖形以兩種方式之一產生：
 
 - **在建置網站時**。頁面中放的是完成的 SVG，讀者不需載入任何指令稿。
-  VitePress、Docusaurus、Eleventy 和 markdown-it 的外掛在您未更改設定時
-  就是這樣做的。
-- **在瀏覽器中**。React 元件和 Web 元件以這種方式運作。
-  頁面開啟時圖會變化的情況，請選擇這種方式。
+  VitePress、Docusaurus、Eleventy 和 markdown-it 的外掛在您未更改設定時就是這樣做的。
+- **在瀏覽器中**。React 元件和 Web 元件以這種方式運作。頁面開啟時圖會變化的情況，請選擇這種方式。
 
 來自他人的 DOT 可能包含連結和圖片。顯示之前請先閱讀
 [安全注意事項](https://github.com/knowvah/dot-engine#security)。
@@ -49,8 +45,7 @@ import { withDot } from '@knowvah/vitepress-plugin-dot';
 export default withDot(defineConfig({ title: 'My docs' }));
 ```
 
-在您的佈景主題中加入 `import '@knowvah/vitepress-plugin-dot/style.css'`。
-之後以 ` ```dot ` 開頭的程式碼區塊就會繪製成圖。
+在您的佈景主題中加入 `import '@knowvah/vitepress-plugin-dot/style.css'`。之後以 ` ```dot ` 開頭的程式碼區塊就會繪製成圖。
 [更多關於此外掛](https://github.com/knowvah/dot-plugins/tree/main/packages/vitepress#readme)
 
 ## Docusaurus {#docusaurus}
@@ -128,8 +123,7 @@ export const Steps = () => <DotDiagram dot={steps} />;
 
 ## Web 元件 {#web-component}
 
-`<dot-diagram>` 可在純 HTML 以及所有支援自訂元素的框架中使用，
-例如 Angular、Svelte 和 Solid。
+`<dot-diagram>` 可在純 HTML 以及所有支援自訂元素的框架中使用，例如 Angular、Svelte 和 Solid。
 
 ```bash
 npm i @knowvah/dot-core @knowvah/dot-engine
@@ -154,9 +148,7 @@ document.body.append(diagram);
 code --install-extension knowvah.dot-vscode
 ```
 
-它會在您輸入時於 `.dot` 或 `.gv` 檔案旁顯示圖形，
-並在 Markdown 預覽中繪製 `dot` 區塊。針對大型圖，
-它有可平移、縮放和搜尋的檢視器。您不需要 Graphviz。請從
+它會在您輸入時於 `.dot` 或 `.gv` 檔案旁顯示圖形，並在 Markdown 預覽中繪製 `dot` 區塊。針對大型圖，它有可平移、縮放和搜尋的檢視器。您不需要 Graphviz。請從
 [Marketplace](https://marketplace.visualstudio.com/items?itemName=knowvah.dot-vscode)
 取得，或為 VSCodium 之類的編輯器從
 [Open VSX](https://open-vsx.org/extension/knowvah/dot-vscode) 取得。
@@ -197,5 +189,4 @@ import { renderSvg } from '@knowvah/dot-engine';
 const svg = renderSvg('digraph { write -> test }', 'dot');
 ```
 
-接著閱讀[快速入門](/zh-tw/guide/getting-started)，
-或[在瀏覽器中使用](/zh-tw/guide/browser)。
+接著閱讀[快速入門](/zh-tw/guide/getting-started)，或[在瀏覽器中使用](/zh-tw/guide/browser)。

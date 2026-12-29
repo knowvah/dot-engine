@@ -6,8 +6,7 @@ sourceHash: 1f5e0165b749223512870cad53e84b8196fe581a29806885ec18a375f00f9f93
 
 # 邊的標籤
 
-邊的 [`label`](./labels#label) 位於邊中段的旁邊。
-兩端也可以各有一個。
+邊的 [`label`](./labels#label) 位於邊中段的旁邊。兩端也可以各有一個。
 
 ```dot sample
 digraph {
@@ -17,9 +16,7 @@ digraph {
 }
 ```
 
-dot 會為 `label` 留空間。它不為兩端的標籤留空間，
-也不為 [`xlabel`](./label-position#xlabel) 留，
-因此這些標籤可能遮住其他東西。
+dot 會為 `label` 留空間。它不為兩端的標籤留空間，也不為 [`xlabel`](./label-position#xlabel) 留，因此這些標籤可能遮住其他東西。
 
 ## headlabel 和 taillabel {#headlabel}
 
@@ -40,8 +37,7 @@ digraph {
 <KeywordFacts ids="attribute:labeldistance attribute:labelangle" />
 
 移動兩端的標籤。`labeldistance` 是它們與節點的距離：
-`2` 是平常的兩倍遠。`labelangle` 讓它們繞著邊的端點旋轉，
-以逆時針度數計算；`0` 是在線上。
+`2` 是平常的兩倍遠。`labelangle` 讓它們繞著邊的端點旋轉，以逆時針度數計算；`0` 是在線上。
 
 ```dot sample
 digraph {
@@ -53,9 +49,7 @@ digraph {
 }
 ```
 
-如果 dot 圖形中只有部分邊設定了這些屬性，
-另一條邊的標籤可能在圖形的框線處被裁掉。
-為所有邊都設定即可避免。在 Graphviz 中不會發生這種情況。
+如果 dot 圖形中只有部分邊設定了這些屬性，另一條邊的標籤可能在圖形的框線處被裁掉。為所有邊都設定即可避免。在 Graphviz 中不會發生這種情況。
 
 ## labelfontname、labelfontsize、labelfontcolor {#labelfontname}
 
@@ -93,8 +87,7 @@ digraph {
 
 <KeywordFacts ids="attribute:decorate" />
 
-在標籤下加底線，並用一條線把它連到它的邊，
-讓人清楚知道它屬於哪一條邊。
+在標籤下加底線，並用一條線把它連到它的邊，讓人清楚知道它屬於哪一條邊。
 
 ```dot sample
 digraph {
@@ -108,8 +101,7 @@ digraph {
 
 <KeywordFacts ids="attribute:labelaligned" />
 
-沿著邊書寫標籤。它只對 `label` 有作用，
-對類 HTML 標籤無效。Graphviz 文件沒有提到它。
+沿著邊書寫標籤。它只對 `label` 有作用，對類 HTML 標籤無效。Graphviz 文件沒有提到它。
 
 ```dot sample
 digraph {

@@ -30,8 +30,7 @@ digraph {
 | `curved` | 一条曲线，也会穿过节点 |
 | `none`、`""` | 不绘制任何边 |
 
-dot 默认为 `true`，其他引擎默认为 `line`。
-下面是 neato 的图形从 `true` 中得到的改进：
+dot 默认为 `true`，其他引擎默认为 `line`。下面是 neato 的图形从 `true` 中得到的改进：
 
 ```dot sample engine=neato
 digraph {
@@ -45,11 +44,9 @@ digraph {
 
 需要了解的几点：
 
-- **`ortho`** 忽略[端口](./ports)，并且不为标签留空间：
-  请使用 [`xlabel`](./label-position#xlabel) 代替 `label`。
+- **`ortho`** 忽略[端口](./ports)，并且不为标签留空间：请使用 [`xlabel`](./label-position#xlabel) 代替 `label`。
 - 除 dot 外，绕过节点的曲线要求节点互不重叠。
-- **`compound`** 用于 fdp：使边也绕过簇。
-  在 twopi 中，环路可能画成曲线，而 Graphviz 画直线。
+- **`compound`** 用于 fdp：使边也绕过簇。在 twopi 中，环路可能画成曲线，而 Graphviz 画直线。
 - 对于它不认识的值，会给出警告，不做任何改变。
 
 ## radius {#radius}
@@ -69,5 +66,4 @@ digraph {
 }
 ```
 
-边上的 [`style=rounded`](./line-styles#rounded) 效果相同，半径为 12，
-但还会写出一条警告。
+边上的 [`style=rounded`](./line-styles#rounded) 效果相同，半径为 12，但还会写出一条警告。

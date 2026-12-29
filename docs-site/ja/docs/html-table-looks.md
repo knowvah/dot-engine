@@ -10,8 +10,7 @@ import '../../.vitepress/theme/sample-images';
 
 # HTML ライクなラベル: 枠線、色、リンク
 
-[表](./html-tables) を望みの見た目にする方法と、エッジやリンクがセルを
-使う方法を説明します。
+[表](./html-tables) を望みの見た目にする方法と、エッジやリンクがセルを使う方法を説明します。
 
 ```dot sample
 digraph {
@@ -33,9 +32,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
-線の太さをポイントで指定します。`0` は線なしです。表の `BORDER` は表の
-周りの線で、セルにも適用されます。セルを別に指定するには、すべてのセルに
-は `CELLBORDER` を、1 つのセルには `BORDER` を使います。
+線の太さをポイントで指定します。`0` は線なしです。表の `BORDER` は表の周りの線で、セルにも適用されます。セルを別に指定するには、すべてのセルには `CELLBORDER` を、1 つのセルには `BORDER` を使います。
 
 ```dot sample
 digraph {
@@ -51,8 +48,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.SIDES html:TD.SIDES" />
 
-どの辺に線を引くかを指定します。左、上、右、下を表す `L`、`T`、`R`、`B` の
-任意の組み合わせです。
+どの辺に線を引くかを指定します。左、上、右、下を表す `L`、`T`、`R`、`B` の任意の組み合わせです。
 
 ```dot sample
 digraph {
@@ -64,16 +60,13 @@ digraph {
 }
 ```
 
-空の値では 4 辺すべてになります。どれも引かないには `BORDER="0"` を
-使います。
+空の値では 4 辺すべてになります。どれも引かないには `BORDER="0"` を使います。
 
 ### STYLE {#table-style}
 
 <KeywordFacts ids="html:TABLE.STYLE html:TD.STYLE" />
 
-`ROUNDED` は角を丸くします。`DASHED` と `DOTTED` は線を変え、`INVIS` は線を
-隠します。`RADIAL` は [グラデーション](#table-gradientangle) 用です。複数を
-指定するには、`"ROUNDED,DASHED"` のようにコンマで区切ります。
+`ROUNDED` は角を丸くします。`DASHED` と `DOTTED` は線を変え、`INVIS` は線を隠します。`RADIAL` は [グラデーション](#table-gradientangle) 用です。複数を指定するには、`"ROUNDED,DASHED"` のようにコンマで区切ります。
 
 ```dot sample
 digraph {
@@ -85,8 +78,7 @@ digraph {
 }
 ```
 
-Graphviz のドキュメントは `ROUNDED` と `RADIAL` だけを挙げています。ほかの
-値も Graphviz で使えます。
+Graphviz のドキュメントは `ROUNDED` と `RADIAL` だけを挙げています。ほかの値も Graphviz で使えます。
 
 ## 色
 
@@ -94,8 +86,7 @@ Graphviz のドキュメントは `ROUNDED` と `RADIAL` だけを挙げてい�
 
 <KeywordFacts ids="html:TABLE.COLOR html:TD.COLOR" />
 
-線の色です。色を持たないセルは表の色を使い、色を持たない表はノードの色を
-使います。テキストの色には [`FONT`](./html-text#font) を使います。
+線の色です。色を持たないセルは表の色を使い、色を持たない表はノードの色を使います。テキストの色には [`FONT`](./html-text#font) を使います。
 
 ```dot sample
 digraph {
@@ -127,8 +118,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.GRADIENTANGLE html:TD.GRADIENTANGLE" />
 
-`BGCOLOR` に 2 色を指定すると、左から右へ、一方の色がもう一方へ移り
-変わります。`GRADIENTANGLE` はそれを反時計回りに、度の単位で回転させます。
+`BGCOLOR` に 2 色を指定すると、左から右へ、一方の色がもう一方へ移り変わります。`GRADIENTANGLE` はそれを反時計回りに、度の単位で回転させます。
 `STYLE="RADIAL"` では、1 つ目の色が中心になります。
 
 ```dot sample
@@ -148,8 +138,7 @@ digraph {
 <KeywordFacts ids="html:IMG html:IMG.SRC html:IMG.SCALE" />
 
 セルは、テキストの代わりに画像を持てます。`SRC` は画像のアドレスです。
-[ノードの画像](./images) のページで述べていることは、ここにも当てはまり
-ます。テキストは専用のセルに入れます。両方を持つセルはエラーです。
+[ノードの画像](./images) のページで述べていることは、ここにも当てはまります。テキストは専用のセルに入れます。両方を持つセルはエラーです。
 
 ```dot sample
 digraph {
@@ -172,8 +161,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.PORT html:TD.PORT" />
 
-`PORT` は表やセルに名前を付けます。エッジは `node:name` の形でそこへ
-向かいます。辺も選ぶには方向を加えます。`node:name:e` はその右側です。
+`PORT` は表やセルに名前を付けます。エッジは `node:name` の形でそこへ向かいます。辺も選ぶには方向を加えます。`node:name:e` はその右側です。
 
 ```dot sample
 digraph {
@@ -193,8 +181,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.HREF html:TD.HREF html:TABLE.TARGET html:TD.TARGET" />
 
-表やセルをリンクにします。`TARGET="_blank"` はリンクを新しいタブで
-開きます。`HREF` がないと `TARGET` は何もしません。
+表やセルをリンクにします。`TARGET="_blank"` はリンクを新しいタブで開きます。`HREF` がないと `TARGET` は何もしません。
 
 ```dot sample
 digraph {
@@ -212,8 +199,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.TITLE html:TD.TITLE html:TABLE.TOOLTIP html:TD.TOOLTIP" />
 
-1 つのものに対する 2 つの名前で、表やセルにポインターを合わせると表示
-されるテキストです。`HREF` は必要ありません。
+1 つのものに対する 2 つの名前で、表やセルにポインターを合わせると表示されるテキストです。`HREF` は必要ありません。
 
 ```dot sample
 digraph {
@@ -226,8 +212,7 @@ digraph {
 }
 ```
 
-どちらか一方だけを使ってください。両方ある場合、dot-engine は `TITLE` を
-表示し、Graphviz は後に書いたほうを表示します。
+どちらか一方だけを使ってください。両方ある場合、dot-engine は `TITLE` を表示し、Graphviz は後に書いたほうを表示します。
 
 ### ID {#table-id}
 

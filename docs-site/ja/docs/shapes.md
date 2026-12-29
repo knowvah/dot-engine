@@ -28,10 +28,7 @@ digraph {
 
 <KeywordFacts ids="attribute:shape type:shape" />
 
-ノードは、テキストが輪郭の内側に収まるまで大きくなります。そのため、三角形や
-星のように辺が斜めの形状は、同じテキストを持つ長方形よりずっと大きく
-なります。これを変える方法は [ノードの大きさ](./node-size) で説明して
-います。
+ノードは、テキストが輪郭の内側に収まるまで大きくなります。そのため、三角形や星のように辺が斜めの形状は、同じテキストを持つ長方形よりずっと大きくなります。これを変える方法は [ノードの大きさ](./node-size) で説明しています。
 
 ```dot sample
 digraph {
@@ -40,15 +37,13 @@ digraph {
 }
 ```
 
-名前はここにあるとおりに書いてください。`Box` は `box` ではありません。
-存在しない名前を指定すると、長方形になり、警告が出ます。
+名前はここにあるとおりに書いてください。`Box` は `box` ではありません。存在しない名前を指定すると、長方形になり、警告が出ます。
 
 ## 長方形 {#box}
 
 <KeywordFacts ids="shape:box shape:rect shape:rectangle shape:square" />
 
-`box`、`rect`、`rectangle` は、1 つの形状の 3 つの名前です。`square` は
-辺の長さが等しいので、高さはテキストの幅と同じになります。
+`box`、`rect`、`rectangle` は、1 つの形状の 3 つの名前です。`square` は辺の長さが等しいので、高さはテキストの幅と同じになります。
 
 ```dot sample
 graph {
@@ -79,8 +74,7 @@ graph {
 
 <KeywordFacts ids="shape:diamond shape:triangle shape:invtriangle" />
 
-名前の中の `inv` は上下が逆という意味です。ひし形は判断を表すのによく
-使われます。
+名前の中の `inv` は上下が逆という意味です。ひし形は判断を表すのによく使われます。
 
 ```dot sample
 graph {
@@ -136,9 +130,7 @@ graph {
 
 <KeywordFacts ids="shape:plaintext shape:none shape:plain shape:underline" />
 
-`plaintext` と `none` は同じです。テキストだけで、その周りには長方形が持つ
-のと同じ余白があります。`plain` は周りの余白がまったくないので、エッジは
-テキストのすぐそばまで来ます。[表](./html-tables) にはこれを使います。
+`plaintext` と `none` は同じです。テキストだけで、その周りには長方形が持つのと同じ余白があります。`plain` は周りの余白がまったくないので、エッジはテキストのすぐそばまで来ます。[表](./html-tables) にはこれを使います。
 `underline` は下に線を 1 本引きます。
 
 ```dot sample
@@ -153,16 +145,13 @@ digraph {
 }
 ```
 
-輪郭が戻る場合が 1 つあります。[`style=filled`](./fills#filled) を指定すると、
-背景が塗りつぶした長方形になります。
+輪郭が戻る場合が 1 つあります。[`style=filled`](./fills#filled) を指定すると、背景が塗りつぶした長方形になります。
 
 ## point {#point}
 
 <KeywordFacts ids="shape:point" />
 
-小さな点で、エッジが集まる場所やグラフが始まる場所に使います。ラベルは
-表示しません。大きくするには `width` を設定します。`height` も設定した
-場合は、2 つのうち小さいほうが使われます。
+小さな点で、エッジが集まる場所やグラフが始まる場所に使います。ラベルは表示しません。大きくするには `width` を設定します。`height` も設定した場合は、2 つのうち小さいほうが使われます。
 
 ```dot sample
 digraph {
@@ -177,8 +166,7 @@ digraph {
 
 <KeywordFacts ids="shape:doublecircle shape:doubleoctagon shape:tripleoctagon" />
 
-状態遷移図では、終了状態に二重の円を使います。ほかの形状に 2 本目の輪郭を
-付けるには [`peripheries`](./polygons#peripheries) を使います。
+状態遷移図では、終了状態に二重の円を使います。ほかの形状に 2 本目の輪郭を付けるには [`peripheries`](./polygons#peripheries) を使います。
 
 ```dot sample
 graph {

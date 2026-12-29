@@ -6,8 +6,7 @@ sourceHash: b4153d0b97d009ed951783e79dab83bdd61bda906637db436b7e202500fd51f0
 
 # 圖層與繪製順序
 
-使用圖層時，一張圖可以產生數個能彼此疊合的圖形。
-每個只顯示一部分，所有東西都保持原位。
+使用圖層時，一張圖可以產生數個能彼此疊合的圖形。每個只顯示一部分，所有東西都保持原位。
 
 ```dot sample
 digraph {
@@ -20,8 +19,7 @@ digraph {
 }
 ```
 
-把這個範例中的 `layerselect` 改成 `machines`，
-就能看到另一個圖層。
+把這個範例中的 `layerselect` 改成 `machines`，就能看到另一個圖層。
 
 ## layers {#layers}
 
@@ -30,11 +28,7 @@ digraph {
 圖層的名稱，由下而上排列。圖上沒有這個清單時，
 `layer` 不會有任何作用。
 
-SVG 中每個圖層有一個群組，類別為 `layer`，
-所以指令碼可以顯示或隱藏它們。
-瀏覽器會把它們全部疊在一起顯示。每個圖層都有自己的背景，
-因此請設定 `bgcolor=transparent`，
-才能看到最後一層以外的內容。
+SVG 中每個圖層有一個群組，類別為 `layer`，所以指令碼可以顯示或隱藏它們。瀏覽器會把它們全部疊在一起顯示。每個圖層都有自己的背景，因此請設定 `bgcolor=transparent`，才能看到最後一層以外的內容。
 
 ```dot sample
 digraph {
@@ -66,19 +60,15 @@ digraph {
 }
 ```
 
-請設在每個節點上：像 `node [layer=one]` 這樣的預設值
-在 dot-engine 中尚不起作用。在 Graphviz 中有作用。
+請設在每個節點上：像 `node [layer=one]` 這樣的預設值在 dot-engine 中尚不起作用。在 Graphviz 中有作用。
 
-沒有 `layer` 的東西位於所有圖層上。有一個例外：
-如果節點的所有邊都在其他圖層上，該節點會被省略。
-叢集的節點不會沿用叢集的圖層。
+沒有 `layer` 的東西位於所有圖層上。有一個例外：如果節點的所有邊都在其他圖層上，該節點會被省略。叢集的節點不會沿用叢集的圖層。
 
 ## layerselect {#layerselect}
 
 <KeywordFacts ids="attribute:layerselect" />
 
-要繪製哪些圖層，寫法和 `layer` 相同。
-其他圖層完全不會出現在 SVG 中。
+要繪製哪些圖層，寫法和 `layer` 相同。其他圖層完全不會出現在 SVG 中。
 
 ```dot sample
 digraph {
@@ -95,8 +85,7 @@ digraph {
 
 <KeywordFacts ids="attribute:layersep attribute:layerlistsep" />
 
-名稱之間的其他分隔符號，用於名稱本身含有空格、
-冒號或逗號的情況。`layersep` 用於 `layers` 和範圍，
+名稱之間的其他分隔符號，用於名稱本身含有空格、冒號或逗號的情況。`layersep` 用於 `layers` 和範圍，
 `layerlistsep` 用於清單。
 
 ```dot sample
@@ -117,11 +106,9 @@ digraph {
 
 先畫什麼。後畫的會蓋住先畫的。
 
-- **`breadthfirst`** 在走訪圖的過程中，先畫一個節點，
-  再畫它的邊。
+- **`breadthfirst`** 在走訪圖的過程中，先畫一個節點，再畫它的邊。
 - **`nodesfirst`** 把邊畫在所有節點之上。
-- **`edgesfirst`** 把節點畫在所有邊之上。
-  適合擁擠圖形中已填滿的節點。
+- **`edgesfirst`** 把節點畫在所有邊之上。適合擁擠圖形中已填滿的節點。
 
 ```dot sample engine=neato
 graph {

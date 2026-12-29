@@ -6,8 +6,7 @@ sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
 
 # 消除重疊
 
-neato、circo 和 twopi 不在意節點是否互相遮住。
-通常的原因是標籤太大。`overlap=false` 會把節點移開。
+neato、circo 和 twopi 不在意節點是否互相遮住。通常的原因是標籤太大。`overlap=false` 會把節點移開。
 
 ```dot sample engine=neato
 graph {
@@ -23,15 +22,12 @@ graph {
 <KeywordFacts ids="attribute:overlap" />
 
 - **`true`** 讓節點留在原處。
-- **`false`** 或 **`prism`** 把它們移開，並保持圖形的樣貌。
-  對大多數的圖是最佳選擇。
+- **`false`** 或 **`prism`** 把它們移開，並保持圖形的樣貌。對大多數的圖是最佳選擇。
 - **`scale`** 放大所有距離，直到沒有任何重疊。
   **`scalexy`** 則對寬度和高度分別這麼做。
 - **`compress`** 在不重疊的前提下，讓圖形盡可能小。
-- **`vpsc`** 和 **`ortho`** 只在必要範圍內移動節點，
-  左右或上下移動。
-- **`voronoi`** 給每個節點一塊自己的區域。速度快，
-  但會失去原有的樣貌。
+- **`vpsc`** 和 **`ortho`** 只在必要範圍內移動節點，左右或上下移動。
+- **`voronoi`** 給每個節點一塊自己的區域。速度快，但會失去原有的樣貌。
 
 ```dot sample engine=neato
 graph {
@@ -42,16 +38,13 @@ graph {
 }
 ```
 
-dot 不需要它，會忽略它。未知的字詞會發出警告，
-並視為 `false`。
+dot 不需要它，會忽略它。未知的字詞會發出警告，並視為 `false`。
 
 ## sep {#sep}
 
 <KeywordFacts ids="attribute:sep type:addDouble" />
 
-消除重疊時，每個節點周圍要留多少空間。
-寫一個 `+` 和點 (pt) 數。兩個數字（例如 `"+20,5"`）
-分別用於左右兩側與上下方。
+消除重疊時，每個節點周圍要留多少空間。寫一個 `+` 和點 (pt) 數。兩個數字（例如 `"+20,5"`）分別用於左右兩側與上下方。
 
 ```dot sample engine=neato
 graph {
@@ -69,9 +62,7 @@ graph {
 
 <KeywordFacts ids="attribute:esep" />
 
-節點與繞過它的邊之間的空間，寫法和 `sep` 相同。
-請讓它小於 `sep`，否則邊找不到可通過的路。
-它需要 [`splines`](./routing#splines)。
+節點與繞過它的邊之間的空間，寫法和 `sep` 相同。請讓它小於 `sep`，否則邊找不到可通過的路。它需要 [`splines`](./routing#splines)。
 
 ```dot sample engine=neato
 graph {
@@ -87,8 +78,7 @@ graph {
 
 <KeywordFacts ids="attribute:scale" />
 
-在消除重疊之前，將距離乘上倍數。節點大小不變。
-兩個數字（例如 `"2,1"`）分別用於寬度和高度。
+在消除重疊之前，將距離乘上倍數。節點大小不變。兩個數字（例如 `"2,1"`）分別用於寬度和高度。
 
 ```dot sample engine=neato
 graph {
@@ -102,9 +92,7 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-用於 `prism`：開始之前圖形有多大。小於零時，
-數字會乘上節點的平均大小。大於零時，它縮放圖形。
-設為 `0` 時不做任何縮放，結果較緊湊。
+用於 `prism`：開始之前圖形有多大。小於零時，數字會乘上節點的平均大小。大於零時，它縮放圖形。設為 `0` 時不做任何縮放，結果較緊湊。
 
 ```dot sample engine=neato
 graph {

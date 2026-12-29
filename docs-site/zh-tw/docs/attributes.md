@@ -6,8 +6,7 @@ sourceHash: 3b67082eb8ac1e44756f6259cb56f39b4cb3cad3efbf416f5dccd0e174d71ff4
 
 # 設定屬性
 
-圖的外觀全都是屬性：一個名稱和一個值。您可以把屬性設定在
-單一節點或邊上、之後的所有節點或邊上，或整張圖上。
+圖的外觀全都是屬性：一個名稱和一個值。您可以把屬性設定在單一節點或邊上、之後的所有節點或邊上，或整張圖上。
 
 ```dot sample
 digraph {
@@ -18,16 +17,14 @@ digraph {
 }
 ```
 
-Graphviz 不認識的屬性會被忽略，也不會有警告。
-如果什麼都沒發生，請檢查拼寫。屬性名稱區分大小寫：
+Graphviz 不認識的屬性會被忽略，也不會有警告。如果什麼都沒發生，請檢查拼寫。屬性名稱區分大小寫：
 `color` 有效，`Color` 無效。
 
 ## 單一節點或邊 {#syntax-attribute-list}
 
 <KeywordFacts ids="syntax:attribute-list" />
 
-把屬性寫在節點或邊後面的方括號中。屬性之間用逗號、
-分號，或只用一個空格分隔。
+把屬性寫在節點或邊後面的方括號中。屬性之間用逗號、分號，或只用一個空格分隔。
 
 ```dot sample
 digraph {
@@ -42,8 +39,7 @@ digraph {
 
 <KeywordFacts ids="syntax:multiple-attribute-lists" />
 
-一個接一個的清單，效果與一個長清單相同。寫出 DOT 的程式
-會覺得這樣比較容易。
+一個接一個的清單，效果與一個長清單相同。寫出 DOT 的程式會覺得這樣比較容易。
 
 ```dot sample
 digraph {
@@ -58,8 +54,7 @@ digraph {
 `node [ … ]` 為所有節點設定屬性，`edge [ … ]` 為所有邊設定，
 `graph [ … ]` 則為圖及其叢集設定。
 
-它們**從該行起**生效。已經存在的節點和邊不會改變。
-這裡的 `a` 在該行之前建立，因此維持原樣。
+它們**從該行起**生效。已經存在的節點和邊不會改變。這裡的 `a` 在該行之前建立，因此維持原樣。
 
 ```dot sample
 digraph {
@@ -85,16 +80,13 @@ digraph {
 }
 ```
 
-叢集會承接它開始時圖所擁有的屬性。
-因此最上方的 `color=red` 也會為它下面各叢集的框線上色。
+叢集會承接它開始時圖所擁有的屬性。因此最上方的 `color=red` 也會為它下面各叢集的框線上色。
 
 ## 只在某一部分 {#syntax-subgraph}
 
 <KeywordFacts ids="syntax:subgraph" />
 
-您在 `subgraph` 內為全部設定的值，到它的右大括號為止。
-可以用它為部分節點設定樣式。它本身不繪製任何東西，
-除非它是一個[叢集](./clusters)。
+您在 `subgraph` 內為全部設定的值，到它的右大括號為止。可以用它為部分節點設定樣式。它本身不繪製任何東西，除非它是一個[叢集](./clusters)。
 
 ```dot sample
 digraph {
@@ -114,8 +106,7 @@ digraph {
 
 <KeywordFacts ids="type:bool" />
 
-開關型屬性接受 `true` 和 `false`。`yes`、`no` 和整數也可以，
-其中 `0` 代表關閉。其他任何值，例如 `on`，都視為 `false`。
+開關型屬性接受 `true` 和 `false`。`yes`、`no` 和整數也可以，其中 `0` 代表關閉。其他任何值，例如 `on`，都視為 `false`。
 
 ```dot sample
 digraph {

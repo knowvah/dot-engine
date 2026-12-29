@@ -18,8 +18,7 @@ digraph {
 
 <KeywordFacts ids="attribute:style type:style" />
 
-線と内側の見た目です。複数のスタイルを指定する場合は、コンマで区切った
-リストを引用符で囲んで書きます。
+線と内側の見た目です。複数のスタイルを指定する場合は、コンマで区切ったリストを引用符で囲んで書きます。
 
 ```dot sample
 digraph {
@@ -30,12 +29,10 @@ digraph {
 
 - 新しいリストは古いリストを置き換えます。`node [style=filled]` の後の
   `a [style=bold]` は太線になりますが、塗りつぶされません。
-- グラフに指定したスタイルは、そのクラスターに適用され、ノードとエッジには
-  適用されません。
+- グラフに指定したスタイルは、そのクラスターに適用され、ノードとエッジには適用されません。
 - 知らない単語の場合は、警告が出ます。
 
-形状を塗りつぶす単語は、[塗りつぶしとグラデーション](./fills#filled)のページに
-あります。
+形状を塗りつぶす単語は、[塗りつぶしとグラデーション](./fills#filled)のページにあります。
 
 ## solid、dashed、dotted {#solid}
 
@@ -86,8 +83,7 @@ digraph {
 <KeywordFacts ids="style:invis style:invisible" />
 
 描かれませんが、その場所は空いたままになります。見えないエッジも
-[ランク](./ranks)の決定には数えられるため、あるノードを別のノードの下に置くのに
-使えます。
+[ランク](./ranks)の決定には数えられるため、あるノードを別のノードの下に置くのに使えます。
 
 ```dot sample
 digraph {
@@ -144,15 +140,13 @@ digraph {
 }
 ```
 
-`dir=back` では、太い端が頭の側になります。`dir=both` または `none` では、
-中央が太くなります。
+`dir=back` では、太い端が頭の側になります。`dir=both` または `none` では、中央が太くなります。
 
 ## setlinewidth {#setlinewidth}
 
 <KeywordFacts ids="style:setlinewidth" />
 
-[`penwidth`](#penwidth) をスタイルの一部として書く古い方法です。引用符が
-必要です。
+[`penwidth`](#penwidth) をスタイルの一部として書く古い方法です。引用符が必要です。
 
 ```dot sample
 digraph {

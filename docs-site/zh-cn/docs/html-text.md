@@ -18,8 +18,7 @@ COLOR="red">90°</FONT>>]
 
 需要注意：
 
-- 它只是看起来像 HTML。本页和[表格](./html-tables)页面上的元素
-  就是全部元素。
+- 它只是看起来像 HTML。本页和[表格](./html-tables)页面上的元素就是全部元素。
 - 闭合每个元素：写 `<BR/>`，不能写 `<BR>`。
 - 文字中的 `&`、`<` 和 `>` 要写成 `&amp;`、`&lt;` 和 `&gt;`。
 - `\n` 和其他带反斜杠的代码无效。请使用 `<BR/>`。
@@ -31,8 +30,7 @@ Graphviz 的 `dot` 命令则什么都不画。
 
 <KeywordFacts ids="html:B html:I html:U html:O html:S" />
 
-粗体、斜体，以及在文字下方、上方或中间画线。
-它们可以互相嵌套。
+粗体、斜体，以及在文字下方、上方或中间画线。它们可以互相嵌套。
 
 ```dot sample
 digraph {
@@ -47,8 +45,7 @@ digraph {
 
 <KeywordFacts ids="html:SUB html:SUP" />
 
-把文字下移或上移。文字不会变小。
-要变小，请在它外面套一个 `FONT`。
+把文字下移或上移。文字不会变小。要变小，请在它外面套一个 `FONT`。
 
 ```dot sample
 digraph {
@@ -62,8 +59,7 @@ digraph {
 
 <KeywordFacts ids="html:BR html:BR.ALIGN" />
 
-`ALIGN` 指定**在此结束**的那一行放在哪里。
-因此最后一行末尾也要放一个。
+`ALIGN` 指定**在此结束**的那一行放在哪里。因此最后一行末尾也要放一个。
 
 ```dot sample
 digraph {
@@ -73,15 +69,13 @@ right<BR ALIGN="RIGHT"/>>]
 }
 ```
 
-DOT 文件本身中的换行不会显示，但下一行开头的空格会显示。
-因此不要缩进这些文字。
+DOT 文件本身中的换行不会显示，但下一行开头的空格会显示。因此不要缩进这些文字。
 
 ## FONT {#font}
 
 <KeywordFacts ids="html:FONT html:FONT.COLOR html:FONT.FACE html:FONT.POINT-SIZE" />
 
-改变其内部内容的颜色、字体或字号。
-未指定的部分保持与周围一致。
+改变其内部内容的颜色、字体或字号。未指定的部分保持与周围一致。
 
 ```dot sample
 digraph {

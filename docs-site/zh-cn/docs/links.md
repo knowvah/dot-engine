@@ -6,8 +6,7 @@ sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
 
 # 链接和工具提示
 
-节点、边、簇和整个图形都可以作为链接，
-也可以在指针停在上面时显示一段文字。
+节点、边、簇和整个图形都可以作为链接，也可以在指针停在上面时显示一段文字。
 
 ```dot sample
 digraph {
@@ -18,19 +17,16 @@ digraph {
 }
 ```
 
-只有当 SVG 是页面的一部分或单独打开时，浏览器才会跟随这些链接。
-在 `<img>` 中它们不起作用；那种情况请使用[图像映射](./image-maps)。
+只有当 SVG 是页面的一部分或单独打开时，浏览器才会跟随这些链接。在 `<img>` 中它们不起作用；那种情况请使用[图像映射](./image-maps)。
 
-链接会原样写入 SVG，以 `javascript:` 开头的链接也是如此。
-如果图来自他人，请在显示之前清理 SVG。`renderSvgInto`
+链接会原样写入 SVG，以 `javascript:` 开头的链接也是如此。如果图来自他人，请在显示之前清理 SVG。`renderSvgInto`
 [会自行完成这一步](/zh-cn/guide/browser)。
 
 ## URL 和 href {#url}
 
 <KeywordFacts ids="attribute:URL attribute:href" />
 
-同一事物的两个名称。如果两者都有，以 `href` 为准。
-在地址中，`\N` 是节点的名称，`\T` 和 `\H` 是边的两个端点。
+同一事物的两个名称。如果两者都有，以 `href` 为准。在地址中，`\N` 是节点的名称，`\T` 和 `\H` 是边的两个端点。
 
 ```dot sample
 digraph {
@@ -47,8 +43,7 @@ digraph {
 
 <KeywordFacts ids="attribute:tooltip" />
 
-指针停在某个对象上时出现的文字。没有链接时它也有效。
-带链接但没有 `tooltip` 时显示标签。
+指针停在某个对象上时出现的文字。没有链接时它也有效。带链接但没有 `tooltip` 时显示标签。
 
 ```dot sample
 digraph {
@@ -72,8 +67,7 @@ digraph {
 
 ## 边的各个部分 {#edge-parts}
 
-一条边有四个部分，每个部分都可以是链接：线、它的标签，
-以及两端的标签。您未给某个部分设置的内容，取自 `URL`、
+一条边有四个部分，每个部分都可以是链接：线、它的标签，以及两端的标签。您未给某个部分设置的内容，取自 `URL`、
 `tooltip` 和 `target`。
 
 ### 线 {#edgeurl}
@@ -109,8 +103,7 @@ digraph {
 
 <KeywordFacts ids="attribute:headURL attribute:headhref attribute:headtooltip attribute:headtarget" />
 
-这些属性用于 [`headlabel`](./edge-labels#headlabel)。没有该标签时，
-就没有可点击的对象。
+这些属性用于 [`headlabel`](./edge-labels#headlabel)。没有该标签时，就没有可点击的对象。
 
 ```dot sample
 digraph {

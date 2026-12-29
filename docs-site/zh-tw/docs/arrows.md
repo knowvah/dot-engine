@@ -6,8 +6,7 @@ sourceHash: 866723882e2b73d3a6669f518079e17adb4f86be423d11f13ea888c296eff2a0
 
 # 箭頭
 
-在 `digraph` 中，每條邊的末端都是一個箭頭。
-您可以選擇它的形狀和大小，也可以在另一端加上一個。
+在 `digraph` 中，每條邊的末端都是一個箭頭。您可以選擇它的形狀和大小，也可以在另一端加上一個。
 
 ```dot sample
 digraph {
@@ -58,8 +57,7 @@ dot-engine 會畫一般箭頭。Graphviz 不畫箭頭，並寫出警告。
 
 <KeywordFacts ids="attribute:arrowsize" />
 
-讓箭頭變大或變小：`2` 是兩倍大。
-它們也會隨著粗線而變大。
+讓箭頭變大或變小：`2` 是兩倍大。它們也會隨著粗線而變大。
 
 ```dot sample
 digraph {
@@ -105,8 +103,7 @@ digraph {
 
 <KeywordFacts ids="arrow:vee arrow:open arrow:crow arrow:curve arrow:icurve" />
 
-`open` 是 `vee` 的舊名稱。`crow` 是資料庫圖表中表示
-「多」的符號。
+`open` 是 `vee` 的舊名稱。`crow` 是資料庫圖表中表示「多」的符號。
 
 ```dot sample
 digraph {
@@ -142,8 +139,7 @@ digraph {
 
 - `o` 讓形狀成為空心。用於 `normal`、`inv`、`box`、
   `diamond` 和 `dot`。
-- `l` 只畫左半邊，`r` 只畫右半邊，方向以沿著邊看去為準。
-  用於 `dot` 以外的所有形狀。
+- `l` 只畫左半邊，`r` 只畫右半邊，方向以沿著邊看去為準。用於 `dot` 以外的所有形狀。
 
 兩者可以一起用：`olbox`。
 
@@ -157,15 +153,13 @@ digraph {
 }
 ```
 
-這些字母後面一定要寫一個形狀。在 Graphviz 中，
-單獨一個字母代表一般箭頭，但 dot-engine 會忽略它。
+這些字母後面一定要寫一個形狀。在 Graphviz 中，單獨一個字母代表一般箭頭，但 dot-engine 會忽略它。
 
 ## 舊的字母 {#e}
 
 <KeywordFacts ids="arrow:e arrow:half" />
 
-`e` 和 `o` 相同，`half` 和 `l` 相同。
-您可能會在舊檔案中看到它們，例如 `ediamond` 和 `halfopen`。
+`e` 和 `o` 相同，`half` 和 `l` 相同。您可能會在舊檔案中看到它們，例如 `ediamond` 和 `halfopen`。
 
 ```dot sample
 digraph {

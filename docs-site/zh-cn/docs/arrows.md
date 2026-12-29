@@ -6,8 +6,7 @@ sourceHash: 866723882e2b73d3a6669f518079e17adb4f86be423d11f13ea888c296eff2a0
 
 # 箭头
 
-在 `digraph` 中，每条边都以箭头结束。
-您可以选择它的形状和大小，也可以在另一端加一个箭头。
+在 `digraph` 中，每条边都以箭头结束。您可以选择它的形状和大小，也可以在另一端加一个箭头。
 
 ```dot sample
 digraph {
@@ -40,8 +39,7 @@ digraph {
 <KeywordFacts ids="attribute:arrowhead attribute:arrowtail type:arrowType" />
 
 边的终点和起点处的形状。
-`arrowtail` 只在 `dir=both` 或 `dir=back` 时显示：
-这是它似乎不起作用的通常原因。
+`arrowtail` 只在 `dir=both` 或 `dir=back` 时显示：这是它似乎不起作用的通常原因。
 
 ```dot sample
 digraph {
@@ -140,8 +138,7 @@ digraph {
 名称前面的字母：
 
 - `o` 使形状空心。用于 `normal`、`inv`、`box`、`diamond` 和 `dot`。
-- 沿着边看过去，`l` 只画左半边，`r` 只画右半边。
-  用于除 `dot` 之外的所有形状。
+- 沿着边看过去，`l` 只画左半边，`r` 只画右半边。用于除 `dot` 之外的所有形状。
 
 两者可以同时使用：`olbox`。
 
@@ -155,15 +152,13 @@ digraph {
 }
 ```
 
-这些字母后面务必写一个形状。
-单独一个字母在 Graphviz 中表示普通箭头，但 dot-engine 会忽略它。
+这些字母后面务必写一个形状。单独一个字母在 Graphviz 中表示普通箭头，但 dot-engine 会忽略它。
 
 ## 旧字母 {#e}
 
 <KeywordFacts ids="arrow:e arrow:half" />
 
-`e` 与 `o` 相同，`half` 与 `l` 相同。
-您可能在旧文件中见到它们，如 `ediamond` 和 `halfopen`。
+`e` 与 `o` 相同，`half` 与 `l` 相同。您可能在旧文件中见到它们，如 `ediamond` 和 `halfopen`。
 
 ```dot sample
 digraph {

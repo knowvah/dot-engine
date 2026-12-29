@@ -18,8 +18,7 @@ digraph {
 
 <KeywordFacts ids="attribute:style type:style" />
 
-線條和內部的外觀。若要多於一種樣式，
-請寫成以逗號分隔並加引號的清單。
+線條和內部的外觀。若要多於一種樣式，請寫成以逗號分隔並加引號的清單。
 
 ```dot sample
 digraph {
@@ -69,8 +68,7 @@ digraph {
 
 <KeywordFacts ids="attribute:penwidth" />
 
-線條的粗細，以點 (pt) 為單位。設為 `0` 時，瀏覽器不畫線。
-它優先於 `bold` 和 `setlinewidth`。
+線條的粗細，以點 (pt) 為單位。設為 `0` 時，瀏覽器不畫線。它優先於 `bold` 和 `setlinewidth`。
 
 ```dot sample
 digraph {
@@ -84,9 +82,7 @@ digraph {
 
 <KeywordFacts ids="style:invis style:invisible" />
 
-不會畫出來，但它的位置保持空著。
-隱形的邊仍會計入[階層](./ranks)，
-所以可以用它把一個節點放到另一個節點下方。
+不會畫出來，但它的位置保持空著。隱形的邊仍會計入[階層](./ranks)，所以可以用它把一個節點放到另一個節點下方。
 
 ```dot sample
 digraph {
@@ -143,8 +139,7 @@ digraph {
 }
 ```
 
-使用 `dir=back` 時，粗的一端在頭端。
-使用 `dir=both` 或 `none` 時，中間較粗。
+使用 `dir=back` 時，粗的一端在頭端。使用 `dir=both` 或 `none` 時，中間較粗。
 
 ## setlinewidth {#setlinewidth}
 

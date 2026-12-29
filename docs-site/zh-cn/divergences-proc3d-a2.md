@@ -7,8 +7,7 @@ sourceHash: 10c502e57f53e43090c285e54cf3bc6c0f730a496449886e094dde3a99286147
 # proc3d — 典型的 A2 字体度量差异（历史） {#proc3d-—-the-canonical-a2-font-metric-divergence-historical}
 
 ::: tip 状态：已解决 — proc3d 现已一致
-自 `EstimateTextMeasurer` 切换（`239c51b`，2026-06-25）起，移植版和无头 C 参照程序都使用同一个 `estimate_textspan_size` 模型来测量文本。
-针对当前代码树重新运行下面的复现步骤，`tests/graphs/proc3d.gv` 得到的是 **0 处差异，maxDelta 0**——本页记录的差值已不再复现。对于语料库中的 proc3d 实例，A2 类别整体已经**消失**；当前的、未冻结的计数请参见[已知差异 §A2](/zh-cn/divergences#a2-text-measurement-font-metrics-label-driven-layout)和[对齐度](/parity)。本页作为历史性的根因分析予以保留——下面的机制是真实且有启发性的，只是在这个图上不再产生可观察到的差值。
+自 `EstimateTextMeasurer` 切换（`239c51b`，2026-06-25）起，移植版和无头 C 参照程序都使用同一个 `estimate_textspan_size` 模型来测量文本。针对当前代码树重新运行下面的复现步骤，`tests/graphs/proc3d.gv` 得到的是 **0 处差异，maxDelta 0**——本页记录的差值已不再复现。对于语料库中的 proc3d 实例，A2 类别整体已经**消失**；当前的、未冻结的计数请参见[已知差异 §A2](/zh-cn/divergences#a2-text-measurement-font-metrics-label-driven-layout)和[对齐度](/parity)。本页作为历史性的根因分析予以保留——下面的机制是真实且有启发性的，只是在这个图上不再产生可观察到的差值。
 :::
 
 `proc3d`（`graphs-proc3d` / `share-proc3d` / `windows-proc3d`）曾是 [A2 字体度量](/zh-cn/divergences#a2-text-measurement-font-metrics-label-driven-layout)差异的教科书式案例：文本测量中的亚像素级差异使节点的 x 位置偏移了几个点，使该图落在 **structural-match**。本页是差异列表所引用的独立分析，说明在各测量器统一之前这种情况*为什么*会发生。

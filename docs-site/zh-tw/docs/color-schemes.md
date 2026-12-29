@@ -6,8 +6,7 @@ sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
 
 # 配色
 
-配色是一組經過挑選、彼此搭配的顏色。
-您選定一個配色，然後用數字代替名稱。
+配色是一組經過挑選、彼此搭配的顏色。您選定一個配色，然後用數字代替名稱。
 
 ```dot sample
 digraph {
@@ -19,18 +18,13 @@ digraph {
 }
 ```
 
-這些是為地圖製作的 ColorBrewer 配色。名稱分兩部分：
-色系的名稱，以及您要幾種顏色，從 3 到 8、9、11 或 12。
-所以 `blues3` 有三種藍色，`blues9` 有九種。
-請選數量足夠的最小者：它的顏色最容易區分。
+這些是為地圖製作的 ColorBrewer 配色。名稱分兩部分：色系的名稱，以及您要幾種顏色，從 3 到 8、9、11 或 12。所以 `blues3` 有三種藍色，`blues9` 有九種。請選數量足夠的最小者：它的顏色最容易區分。
 
 ## colorscheme {#colorscheme}
 
 <KeywordFacts ids="attribute:colorscheme" />
 
-用於節點、邊、叢集或圖的所有顏色的配色。
-請設在您使用數字的地方：設在圖上時，
-不作用於節點和邊。
+用於節點、邊、叢集或圖的所有顏色的配色。請設在您使用數字的地方：設在圖上時，不作用於節點和邊。
 
 ```dot sample
 digraph {
@@ -41,8 +35,7 @@ digraph {
 ```
 
 `/reds5/2` 從另一個配色取一種顏色。
-`red` 之類的名稱仍可與數字並用。
-配色中沒有的數字會得到黑色和一個警告。
+`red` 之類的名稱仍可與數字並用。配色中沒有的數字會得到黑色和一個警告。
 
 ## 單一顏色，由淺到深 {#blues}
 
@@ -107,8 +100,7 @@ graph {
 
 <KeywordFacts ids="color:brbg color:piyg color:prgn color:puor color:rdbu" />
 
-用於有中間值的資料，例如比平常「少」和「多」：
-中間淺，兩端深。
+用於有中間值的資料，例如比平常「少」和「多」：中間淺，兩端深。
 
 ```dot sample
 graph {
@@ -143,8 +135,7 @@ graph {
 
 <KeywordFacts ids="color:accent color:dark2 color:paired color:pastel1" />
 
-用於沒有順序的群組。在 `paired` 中，顏色成對出現，
-一淺一深。
+用於沒有順序的群組。在 `paired` 中，顏色成對出現，一淺一深。
 
 ```dot sample
 graph {
@@ -174,6 +165,5 @@ graph {
 }
 ```
 
-本產品包含由 Cynthia Brewer 開發的顏色規格與設計
-（<http://colorbrewer.org/>）。Copyright © 2002 Cynthia Brewer、
+本產品包含由 Cynthia Brewer 開發的顏色規格與設計（<http://colorbrewer.org/>）。Copyright © 2002 Cynthia Brewer、
 Mark Harrower 與 The Pennsylvania State University。

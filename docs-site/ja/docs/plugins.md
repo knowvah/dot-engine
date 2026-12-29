@@ -6,9 +6,7 @@ sourceHash: c4c57fe1a6e32404e18adf294ad5b3664eedcd3763733076eb31446fc5637f06
 
 # プラグインを選ぶ
 
-Web サイトやエディター向けのほとんどのツールには、dot-engine で DOT を描く
-プラグインがあります。コードブロックにグラフを書くと、読者には図が
-表示されます。
+Web サイトやエディター向けのほとんどのツールには、dot-engine で DOT を描くプラグインがあります。コードブロックにグラフを書くと、読者には図が表示されます。
 
 | 使うもの | インストールするもの |
 |---|---|
@@ -22,16 +20,12 @@ Web サイトやエディター向けのほとんどのツールには、dot-eng
 | [任意の Web サイトで、非常に大きなグラフ](#large-graphs) | `@knowvah/dot-explorer` |
 | [どれにも当てはまらない](#library) | `@knowvah/dot-engine` 本体 |
 
-npm パッケージは `@knowvah/dot-engine` も一緒に必要なので、両方をインストール
-してください。オプションとヘルプは各プラグインのページにあります。
+npm パッケージは `@knowvah/dot-engine` も一緒に必要なので、両方をインストールしてください。オプションとヘルプは各プラグインのページにあります。
 
 Web サイト向けのプラグインでは、図は次の 2 つの方法のどちらかで作られます。
 
-- **サイトのビルド中。** ページには完成した SVG が含まれ、読者はスクリプトを
-  読み込みません。VitePress、Docusaurus、Eleventy、markdown-it のプラグインは、
-  設定を変えない限りこの方法です。
-- **ブラウザー内。** React コンポーネントと Web コンポーネントはこの方法
-  です。ページを開いている間に変化するグラフには、こちらを選んでください。
+- **サイトのビルド中。** ページには完成した SVG が含まれ、読者はスクリプトを読み込みません。VitePress、Docusaurus、Eleventy、markdown-it のプラグインは、設定を変えない限りこの方法です。
+- **ブラウザー内。** React コンポーネントと Web コンポーネントはこの方法です。ページを開いている間に変化するグラフには、こちらを選んでください。
 
 他人の DOT にはリンクや画像が含まれることがあります。表示する前に
 [セキュリティに関する注意](https://github.com/knowvah/dot-engine#security)
@@ -51,8 +45,7 @@ import { withDot } from '@knowvah/vitepress-plugin-dot';
 export default withDot(defineConfig({ title: 'My docs' }));
 ```
 
-テーマに `import '@knowvah/vitepress-plugin-dot/style.css'` を追加します。
-これで、` ```dot ` で始まるコードブロックが描かれます。
+テーマに `import '@knowvah/vitepress-plugin-dot/style.css'` を追加します。これで、` ```dot ` で始まるコードブロックが描かれます。
 [このプラグインの詳細](https://github.com/knowvah/dot-plugins/tree/main/packages/vitepress#readme)
 
 ## Docusaurus {#docusaurus}
@@ -91,8 +84,7 @@ export default function (eleventyConfig) {
 }
 ```
 
-`@knowvah/eleventy-plugin-dot/style.css` を自分のサイトにコピーし、ページ
-テンプレートでリンクします。
+`@knowvah/eleventy-plugin-dot/style.css` を自分のサイトにコピーし、ページテンプレートでリンクします。
 [このプラグインの詳細](https://github.com/knowvah/dot-plugins/tree/main/packages/eleventy#readme)
 
 ## markdown-it を使う別のツール {#markdown-it}
@@ -132,8 +124,7 @@ export const Steps = () => <DotDiagram dot={steps} />;
 
 ## Web コンポーネント {#web-component}
 
-`<dot-diagram>` は素の HTML と、Angular、Svelte、Solid など、カスタム要素を
-使えるすべてのフレームワークで動きます。
+`<dot-diagram>` は素の HTML と、Angular、Svelte、Solid など、カスタム要素を使えるすべてのフレームワークで動きます。
 
 ```bash
 npm i @knowvah/dot-core @knowvah/dot-engine
@@ -159,19 +150,15 @@ code --install-extension knowvah.dot-vscode
 ```
 
 入力中に `.dot` や `.gv` ファイルの横に図を表示し、Markdown プレビューの
-`dot` ブロックを描きます。大きなグラフ向けに、移動、拡大縮小、検索ができる
-ビューアーがあります。Graphviz は必要ありません。
+`dot` ブロックを描きます。大きなグラフ向けに、移動、拡大縮小、検索ができるビューアーがあります。Graphviz は必要ありません。
 [Marketplace](https://marketplace.visualstudio.com/items?itemName=knowvah.dot-vscode)
 から入手するか、VSCodium などのエディターでは
-[Open VSX](https://open-vsx.org/extension/knowvah/dot-vscode) から入手して
-ください。
+[Open VSX](https://open-vsx.org/extension/knowvah/dot-vscode) から入手してください。
 [この拡張機能の詳細](https://github.com/knowvah/dot-plugins/tree/main/packages/vscode#readme)
 
 ## 非常に大きなグラフ {#large-graphs}
 
-数千のノードを持つ図は、画像として読むには大きすぎます。`<dot-explorer>` を
-使うと、読者は図の中を移動し、拡大縮小し、検索できます。WebGL2 に対応した
-ブラウザーが必要です。
+数千のノードを持つ図は、画像として読むには大きすぎます。`<dot-explorer>` を使うと、読者は図の中を移動し、拡大縮小し、検索できます。WebGL2 に対応したブラウザーが必要です。
 
 ```bash
 npm i @knowvah/dot-explorer @knowvah/dot-engine

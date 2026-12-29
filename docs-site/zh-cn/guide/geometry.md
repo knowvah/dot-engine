@@ -25,8 +25,7 @@ const layout = getLayout(b.graph);
 // layout.edges   → [{ tail: 'a', head: 'b', points: [{x,y}, ...] }]
 ```
 
-`render` 会在渲染之前对图进行布局。计算出的几何信息（每个节点上的 `coord`、`width`、`height`，
-以及每条边上的样条 `points`）在 `render` 返回之后仍保留在图对象上，并可通过 `getLayout` 读取。
+`render` 会在渲染之前对图进行布局。计算出的几何信息（每个节点上的 `coord`、`width`、`height`，以及每条边上的样条 `points`）在 `render` 返回之后仍保留在图对象上，并可通过 `getLayout` 读取。
 
 ## 快照结构
 

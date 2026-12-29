@@ -6,8 +6,7 @@ sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
 
 # 消除重叠
 
-neato、circo 和 twopi 并不在意节点是否相互遮盖。
-通常的原因是标签太大。`overlap=false` 会把节点移开。
+neato、circo 和 twopi 并不在意节点是否相互遮盖。通常的原因是标签太大。`overlap=false` 会把节点移开。
 
 ```dot sample engine=neato
 graph {
@@ -23,8 +22,7 @@ graph {
 <KeywordFacts ids="attribute:overlap" />
 
 - **`true`** 让节点留在原处。
-- **`false`** 或 **`prism`** 把它们移开，并保持图形的形状。
-  对大多数图来说是最佳选择。
+- **`false`** 或 **`prism`** 把它们移开，并保持图形的形状。对大多数图来说是最佳选择。
 - **`scale`** 把所有距离放大，直到没有任何重叠。
   **`scalexy`** 则对宽度和高度分别进行。
 - **`compress`** 使图形在没有重叠的前提下尽可能小。
@@ -46,9 +44,7 @@ dot 不需要它，并忽略它。未知的词会产生警告，并按 `false` �
 
 <KeywordFacts ids="attribute:sep type:addDouble" />
 
-消除重叠时每个节点周围要留多少空间。
-写一个 `+` 和一个以磅为单位的数。
-写两个数时（如 `"+20,5"`），分别用于左右两侧和上下方。
+消除重叠时每个节点周围要留多少空间。写一个 `+` 和一个以磅为单位的数。写两个数时（如 `"+20,5"`），分别用于左右两侧和上下方。
 
 ```dot sample engine=neato
 graph {
@@ -59,16 +55,13 @@ graph {
 }
 ```
 
-不带 `+` 时，该数表示节点放大多少：`0.5` 增加其一半大小。
-此时 `overlap=false` 会忽略它。
+不带 `+` 时，该数表示节点放大多少：`0.5` 增加其一半大小。此时 `overlap=false` 会忽略它。
 
 ## esep {#esep}
 
 <KeywordFacts ids="attribute:esep" />
 
-节点与绕过它的边之间的空间，写法与 `sep` 相同。
-它应小于 `sep`，否则边找不到通过的路。
-它需要 [`splines`](./routing#splines)。
+节点与绕过它的边之间的空间，写法与 `sep` 相同。它应小于 `sep`，否则边找不到通过的路。它需要 [`splines`](./routing#splines)。
 
 ```dot sample engine=neato
 graph {
@@ -84,8 +77,7 @@ graph {
 
 <KeywordFacts ids="attribute:scale" />
 
-在消除重叠之前把距离乘以该值。节点保持原有大小。
-写两个数时（如 `"2,1"`），分别用于宽度和高度。
+在消除重叠之前把距离乘以该值。节点保持原有大小。写两个数时（如 `"2,1"`），分别用于宽度和高度。
 
 ```dot sample engine=neato
 graph {
@@ -99,10 +91,7 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-用于 `prism`：它开始之前图形有多大。
-小于零时，该数乘以节点的平均大小。
-大于零时，它对图形进行缩放。
-设为 `0` 时不做任何缩放，结果更紧凑。
+用于 `prism`：它开始之前图形有多大。小于零时，该数乘以节点的平均大小。大于零时，它对图形进行缩放。设为 `0` 时不做任何缩放，结果更紧凑。
 
 ```dot sample engine=neato
 graph {
