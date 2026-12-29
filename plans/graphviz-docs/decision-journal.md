@@ -31,3 +31,15 @@
 | 2026-12-29 | B3 | The heap size goes in `docs:build` in `package.json`, for the `vitepress build` step only | It then holds for local builds and for the Docs workflow alike |
 | 2026-12-29 | T5 | **The user agreed** to add `scripts/docs-i18n-status.mjs`, `test/docs/i18n-status.test.ts` and `test/docs/translation-lint.test.ts` to the write-set | The spec wants `docs:i18n-status` and the link lint to honour `pending`, but did not list the files that do it |
 | 2026-12-29 | T1 fix | `ALIGN` and `VALIGN` of a TABLE do work, for a table with `FIXEDSIZE` in a larger cell. The catalog and holes.md said they never do | T5 read `htmltable.c:1521`. Native and dot-engine then agreed in all 24 graphs tried. graphviz.org was right |
+| 2026-12-29 | T5 | **The user said** to write new files rather than add to existing ones | The docs code is in files of its own; the spec lists them |
+| 2026-12-29 | T5 | An entry may hold a few keywords that belong together, one row each in the facts table | `html-tables` has 25 features; one heading each would hide how they work together. Every keyword keeps its anchor and a sample |
+| 2026-12-29 | T5 | Each page gets only its own catalog entries, through `transformPageData` | The catalog is 440 KB, mostly evidence that readers do not see |
+| 2026-12-29 | T5 | Samples are at most 12 lines of 41 characters, checked by a test | 41 is what the editor shows on a desktop; longer lines were cut off |
+| 2026-12-29 | T5 | API, Conformance and Parity moved into one nav menu, "Reference" | "Docs (English)" did not fit. The nav was already too wide before: 1448 px in German, 1574 px in Romanian |
+| 2026-12-29 | T5 | The language switcher goes to the start page of a language that does not have the page yet | VitePress links to the missing page, which is a 404 |
+| 2026-12-29 | T5 | Labels of the facts table and the sidebar are translated by T12 and T13, not now | A locale with pending docs never shows them. A test requires them as soon as `docs/` is not pending |
+| 2026-12-29 | T5 | Defaults that are phrases, such as "the table's CELLPADDING", stay English in translated pages | They come from the catalog. T12 decides whether that is good enough |
+| 2026-12-29 | T1 fix | `TABLE ALIGN` is `partial`: #500, a nested table with `ALIGN=LEFT` that is not square has another width than in native. Defaults of `BALIGN` and `FIXEDSIZE` added | Found by looking at the drawings of the pilot page |
+| 2026-12-29 | T5 | Every sentence about behaviour on the pilot pages was tested on native Graphviz and dot-engine | Three first drafts were wrong: who aligns the last line of a cell, who gets the extra space of a table, and `ALIGN=RIGHT`. The sample test cannot see this. page-format.md asks for it |
+| 2026-12-29 | T5 | T5 stays unticked | "The maintainer has reviewed the look" is one of its criteria |
+| 2026-12-29 | B3 gates | typecheck 0; three shards 0 (20,181 tests); docs:build 0 in 53 s, 103 MB; i18n-status 0 missing, 10 stale a locale as in the baseline; nothing under `src/` changed | An earlier run failed on a sample line one character too long; fixed, and all gates run again |
