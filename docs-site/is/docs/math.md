@@ -1,6 +1,6 @@
 ---
 description: Skrifaðu formúlu í merki
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` er áfram [nafn hnútsins](./labels#syntax-escape-n) og `\n` byrjar nýja línu, en
   aðeins ef enginn bókstafur kemur á eftir: `\nu` er grískur bókstafur.
 - Það gerir ekkert fyrir færslur (record) og HTML-leg merki og gefur viðvörun.
+
+## Formúlur í mörgum línum {#lines}
+
+Settu línurnar í umhverfi á borð við `aligned`. Hvert `&` er staður þar sem línurnar eru
+jafnaðar saman, og `\\` byrjar næstu línu.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Úr LaTeX-skjali skaltu afrita eina formúlu, með `\begin{…}` og `\end{…}` utan um hana:
+án þeirra er `&` villa. Slepptu `\documentclass`, `\usepackage` og
+`\begin{document}`. Merki geymir formúlu, ekki skjal.
 
 ## MATH {#math}
 

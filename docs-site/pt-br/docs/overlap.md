@@ -1,6 +1,6 @@
 ---
 description: Impeça que os nós se cubram uns aos outros
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,7 +62,7 @@ graph {
 ```
 
 Sem o `+`, o número diz em quanto os nós são ampliados: `0.5` acrescenta metade do tamanho
-deles. `overlap=false` então o ignora.
+deles. Com `overlap=false`, um número sem o `+` não faz nada.
 
 ## esep {#esep}
 
@@ -101,9 +101,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Para `prism`: o tamanho do desenho antes de ele começar. Abaixo de zero, o número é
-multiplicado pelo tamanho médio de um nó. Acima de zero, ele escala o desenho. Com `0`, nada
-é escalado, o que dá um resultado mais compacto.
+Para `prism`, que primeiro escala o desenho e depois remove as sobreposições. Um número acima
+de zero é a própria escala. Um abaixo de zero é multiplicado pelo tamanho médio de um nó. Com
+`0`, nada é escalado, o que dá um resultado mais compacto.
 
 ```dot sample engine=neato
 graph {

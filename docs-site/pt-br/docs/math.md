@@ -1,6 +1,6 @@
 ---
 description: Escreva uma fórmula em um rótulo
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` continua sendo o [nome do nó](./labels#syntax-escape-n), e `\n` começa uma nova linha,
   mas somente se não vier uma letra depois: `\nu` é uma letra grega.
 - Não faz nada em registros e rótulos no estilo HTML, e gera um aviso.
+
+## Fórmulas de várias linhas {#lines}
+
+Ponha as linhas em um ambiente como `aligned`. Cada `&` é um lugar em que as linhas se
+alinham, e `\\` começa a próxima linha.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+De um documento LaTeX, copie uma única fórmula, com o `\begin{…}` e o `\end{…}` em volta
+dela: sem eles, `&` é um erro. Deixe de fora `\documentclass`, `\usepackage` e
+`\begin{document}`. Um rótulo contém uma fórmula, não um documento.
 
 ## MATH {#math}
 

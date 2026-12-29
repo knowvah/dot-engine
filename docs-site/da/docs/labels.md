@@ -1,6 +1,6 @@
 ---
 description: Skriv teksten til en knude, en kant eller en graf
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,13 @@ Tekst bliver aldrig brudt i linjer for dig. En lang etiket giver en bred knude.
 <KeywordFacts ids="type:escString" />
 
 Nogle koder står for et navn. Angiv sådan en etiket én gang, for alle knuder eller kanter,
-så viser hver sit eget. De virker i etiketter, værktøjstips og links. Peg på en knude for at
-se dens værktøjstip.
+så viser hver sit eget. De virker i etiketter og links, som de er; i et værktøjstip skal
+du skrive to omvendte skråstreger. Peg på en knude for at se dens værktøjstip.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +82,10 @@ Vil du skrive en omvendt skråstreg, så brug to: `"C:\\temp"`.
 
 - `\N` er knudens navn. Den virker kun på knuder.
 - `\G` er navnet på den graf, eller den cluster, som en etiket hører til.
-- `\L` er selve etiketten. Den er til links, ikke til etiketter. I et værktøjstip får du kun
-  et `L`, også i Graphviz.
+- `\L` er selve etiketten. Den er til links og værktøjstips, ikke til etiketter.
+
+I et [værktøjstip](./links#tooltip) kræver disse koder og `\E`, `\T` og `\H` to omvendte
+skråstreger: `\\N`. Med én får du kun bogstavet. Sådan er det også i Graphviz.
 
 ```dot sample
 digraph shop {

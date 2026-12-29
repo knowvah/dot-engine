@@ -1,6 +1,6 @@
 ---
 description: Pon una imagen en un nodo
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-`width`, `height` y `both` solo cambian el espacio para la imagen, en una dirección o en
-las dos. Un SVG no estira una imagen, así que puede quedar arriba o a la izquierda de ese
-espacio. También es así en Graphviz. Usa `true`.
+Con `width`, `height` o `both` como valor, solo crece el espacio para la imagen: en anchura,
+en altura o en ambas. Un SVG no estira una imagen, así que puede quedar arriba o a la
+izquierda de ese espacio. También es así en Graphviz. Usa `true`.
 
 En un nodo con [`fixedsize=true`](./node-size#fixedsize) que es demasiado pequeño, la
 imagen siempre se reduce. Con `imagescale=true` además queda centrada.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-En Graphviz, los directorios en los que busca las imágenes. dot-engine no abre archivos,
-así que esto no hace nada: escribe la dirección completa en `image`. En Graphviz, `image`
-puede contener entonces únicamente el nombre de un archivo, sin ninguna `/`.
+Una lista de directorios en los que Graphviz busca una imagen si `image` es solo el nombre
+de un archivo, sin ninguna `/`. dot-engine no abre archivos, así que aquí esto no hace nada:
+escribe la dirección completa en `image`.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
-description: 노드를 넓게 펼치거나, 가장자리에 자리를 남기세요
-sourceHash: 42d07fb79e651af7f505125fe49979e6f89139db0163b91ff8c50bfccf744735
+description: 노드를 넓게 펼치거나, 그림 둘레에 여백을 남기세요
+sourceHash: 73d9106631a7be7b948c05350856023a2fe7fe68f4550cb99d6e528d108bef38
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 

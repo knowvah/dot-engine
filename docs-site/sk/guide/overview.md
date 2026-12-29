@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Prehľad
 
@@ -90,11 +90,11 @@ toho istého `Graph` tieto hodnoty číta a `_draw_` alebo `_background` grafu s
 prehrá, takže druhé vykreslenie `xdot` sa líši od prvého, rovnako ako pri
 natívnom.
 
-## Tri vstupné body — ktoré dvere? {#the-three-entry-points-which-door}
+## Vstupné body — ktoré dvere? {#the-three-entry-points-which-door}
 
-@knowvah/dot-engine dodáva tri vstupné body: koreňový balík re-exportuje všetko
-z ďalších dvoch, takže za jeho hranicu musíte siahnuť, iba ak chcete užšie
-importné rozhranie.
+@knowvah/dot-engine dodáva štyri vstupné body. Koreňový balík re-exportuje všetko
+z `/api` a `/render`, takže tieto dva potrebujete, iba ak chcete užšie
+importné rozhranie. `/topfish` je samostatný.
 
 | Chcem…                                                | Použiť                                 |
 |--------------------------------------------------------|-----------------------------------------|

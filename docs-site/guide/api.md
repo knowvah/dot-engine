@@ -245,7 +245,7 @@ The tag `<MATH>` puts a formula in an HTML-like label, next to text or in a tabl
 ```dot
 digraph {
   a [label=<Energy: <MATH>E = mc^2</MATH>>];
-  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+  b [label=<<MATH><![CDATA[a < b, c > d]]></MATH>>];
 }
 ```
 

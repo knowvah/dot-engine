@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Začínáme
 
@@ -9,7 +9,7 @@ Parsuje jazyk DOT, spouští moduly rozvržení Graphviz a vydává SVG — v
 
 ::: tip Jste u knihovny noví?
 Nejdřív si přečtěte [Přehled](/cs/guide/overview) — ukazuje zřetězení zpracování
-(parsování/sestavení → rozvržení → vykreslení / čtení geometrie) a tři vstupní body
+(parsování/sestavení → rozvržení → vykreslení / čtení geometrie) a vstupní body
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), abyste před
 instalací věděli, které dveře použít.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Žádné závislosti za běhu. Balíček `canvas` je volitelná peer závislost,
 potřebná jen pro měření textu věrné hostiteli v Node — viz
-[Měření textu](/cs/guide/text-measurement). Balíček dodává tři vstupní
-body (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), každý s
+[Měření textu](/cs/guide/text-measurement). Balíček dodává čtyři vstupní
+body (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), každý s
 vlastními typovými deklaracemi `.d.ts`, deklaračními mapami a source mapami — „přejít
 na definici“ skočí do skutečného zdrojového kódu v TypeScriptu, který je
 součástí sestavení.
@@ -77,7 +78,7 @@ obsahuje úvod na jeden odstavec.
 
 ## Další kroky
 
-- [Přehled](/cs/guide/overview) — mentální model a tři vstupní body.
+- [Přehled](/cs/guide/overview) — mentální model a vstupní body.
 - [Moduly rozvržení](/cs/guide/engines) — osm modulů a kdy který použít.
 - [Sestavení grafu v kódu](/cs/guide/build-a-graph) — builder `createGraph`.
 - [Recepty](/cs/guide/recipes) — spustitelná řešení podle úloh.

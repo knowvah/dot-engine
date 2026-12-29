@@ -1,6 +1,6 @@
 ---
 description: 撰寫節點、邊或圖的文字
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -57,12 +57,12 @@ digraph {
 
 <KeywordFacts ids="type:escString" />
 
-有些代碼代表某個名稱。這樣的標籤只要為所有節點或邊設定一次，各自就會顯示自己的內容。它們可用於標籤、工具提示和連結。把指標移到節點上即可看到它的工具提示。
+有些代碼代表某個名稱。這樣的標籤只要為所有節點或邊設定一次，各自就會顯示自己的內容。它們可直接用於標籤和連結；在工具提示中，請寫兩個反斜線。把指標移到節點上即可看到它的工具提示。
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -75,7 +75,9 @@ digraph {
 
 - `\N` 是節點的名稱。它只在節點上有效。
 - `\G` 是標籤所屬的圖或叢集的名稱。
-- `\L` 是標籤本身。它用於連結，不用於標籤。在工具提示中您只會得到一個 `L`，Graphviz 也是如此。
+- `\L` 是標籤本身。它用於連結和工具提示，不用於標籤。
+
+在[工具提示](./links#tooltip)中，這些代碼以及 `\E`、`\T` 和 `\H` 需要兩個反斜線：`\\N`。只寫一個時，您只會得到那個字母。Graphviz 也是如此。
 
 ```dot sample
 digraph shop {

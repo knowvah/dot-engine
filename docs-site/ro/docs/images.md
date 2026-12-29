@@ -1,6 +1,6 @@
 ---
 description: Puneți o imagine într-un nod
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-`width`, `height` și `both` schimbă doar spațiul pentru imagine, într-o direcție sau în
-amândouă. Un SVG nu întinde o imagine, așa că ea poate ajunge sus sau în stânga acelui spațiu.
-La fel este și în Graphviz. Folosiți `true`.
+Cu `width`, `height` sau `both` ca valoare, crește doar spațiul pentru imagine: în lățime, în
+înălțime sau în amândouă. Un SVG nu întinde o imagine, așa că ea poate ajunge sus sau în stânga
+acelui spațiu. La fel este și în Graphviz. Folosiți `true`.
 
 Într-un nod cu [`fixedsize=true`](./node-size#fixedsize) care este prea mic, imaginea se
 micșorează întotdeauna. Cu `imagescale=true` este și centrată.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-În Graphviz, directoarele în care caută imagini. dot-engine nu deschide fișiere, deci acesta nu
-face nimic: scrieți întreaga adresă în `image`. În Graphviz, `image` poate conține atunci doar
-numele unui fișier, fără `/`.
+O listă de directoare în care Graphviz caută o imagine dacă `image` este doar numele unui
+fișier, fără `/`. dot-engine nu deschide fișiere, deci aici acesta nu face nimic: scrieți
+întreaga adresă în `image`.
 
 ```dot sample
 digraph {

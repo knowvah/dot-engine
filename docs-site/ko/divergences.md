@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -45,8 +45,8 @@ C 소스가 곧 명세이며, 목록에 없는 차이는 수용된 동작이 아
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)입니다.
 도구가 보고서를 만들 때 이 파일을 결합합니다. `PARITY-dot.md`는 **수용된 차이**와
 **추적 중인** 백로그를 나누고, 규칙 게이트는 허용 목록을 여기서 가져옵니다.
-아래 본문 섹션이 각 항목을 설명합니다(A1은 현재 유효하며, A2·A3·A6b·A8은 종결되어
-이력으로 남겨 두었고, A10에는 graphviz 16.1.3이 그 id를 조사에서 뺀 뒤로 유효한 항목이 없었습니다). 두 CI 테스트가
+아래 본문 섹션이 각 항목을 설명합니다(A1은 현재 유효하며, A2·A3·A6b·A8·A11·A13·A18은 종결되어
+이력으로 남겨 두었고, A10은 유효하지만 그 id가 조사에서 빠진 뒤로 항목이 없습니다). 두 CI 테스트가
 이 목록이 모르는 사이에 낡지 않도록 지킵니다. `accepted-divergences.test.ts`는 수용된 모든 그래프가
 여전히 어긋나는지 검사하고, `registry-staleness.test.ts`는 엔진별 레지스트리의 항목이 커밋된 조사 행과
 더 이상 일치하지 않으면 실패합니다.
@@ -147,8 +147,8 @@ C 소스가 곧 명세이며, 목록에 없는 차이는 수용된 동작이 아
 작은 위치 차이로만 나타납니다). 엔진 트랙 수준에서
 `test/corpus/accepted-divergences-engines.json`을 통해 수용되며, `parity-report.ts`가
 이를 `PARITY-twopi.md`에 결합합니다 — `accepted.ts`가 dot 트랙의 `PARITY-dot.md`에
-대해 수행하는 것과 같은 결합입니다. 이제 id 9개 모두가 twopi xdot 트랙에서
-`oracle-nondeterministic`으로 읽히는데, 네이티브 자체가 이 id들에서 달라지기
+대해 수행하는 것과 같은 결합입니다. [U13](#u13) 전까지는 id 9개 모두가 twopi xdot 트랙에서
+`oracle-nondeterministic`으로 읽혔는데, 네이티브 자체가 이 id들에서 달라졌기
 때문입니다. 아래의 결정 단락을 참고하십시오.
 
 `oldarrows` 근본 원인 분석(2026-07-28)은 이 계열의 점 개수 증상이 뒤바뀌는 정확한
@@ -252,7 +252,7 @@ id 15개가 `dot` 조사의 conformant 집합에 들어왔고, `2783`과 `2784`�
 
 (`fdp` 통과율이 77.5%에서
 오른 것은 이전에 커밋된 조사가 직전 미션의 포팅 상태보다 앞선 것이었기 때문입니다.
-`neato` 통과율이 90.5%에서 오른 것은 16.1 디스어셈블리의 융합된 스트레스 커널이 프로덕션 kD 경로에 반영되었기 때문입니다(16.1 이후 후속 작업 5부, T15). 솔버 드리프트로 어긋나 있던 83개 id가 이제 통과하며, 여기에는 이전에 허용되던 id별 잔차 `2619_2`도 포함되어 그 허용은 철회되었습니다. graphviz 16.1.2에서 ±0.5pt 밖에 있던 `neato` id는 `2784`(A10)와 `2371`(A1 드리프트) 두 개였고, 16.1.3에서는 다음 `dot` 조사까지 `2784`가 조사에서 빠져 있어(#358) `2371`만
+`neato` 통과율이 90.5%에서 오른 것은 16.1 디스어셈블리의 융합된 스트레스 커널이 프로덕션 kD 경로에 반영되었기 때문입니다(16.1 이후 후속 작업 5부, T15). 솔버 드리프트로 어긋나 있던 83개 id가 이제 통과하며, 여기에는 이전에 허용되던 id별 잔차 `2619_2`도 포함되어 그 허용은 철회되었습니다. graphviz 16.1.2에서 ±0.5pt 밖에 있던 `neato` id는 `2784`(A10)와 `2371`(A1 드리프트) 두 개였고, 16.1.3에서는 `2784`가 조사에서 빠져 있어(A10) `2371`만
 남습니다.)
 
 (첫 조사인 2026-07-11, 762개 항목에서는 ±0.5pt 이내가 263/311/260건이었습니다 —
@@ -298,8 +298,7 @@ C처럼 사각형을 값으로 복사하게 되자 해소되었습니다. `2471`
 실행마다 달라지므로 해당 행은 한 번의 실행을 기록한 것입니다. (sfdp `42`는
 A1 드리프트이며 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md) 참고.)
 
-**sfdp 솔버 드리프트가 시작되는 곳(파트 10, T2).** 계측한 네이티브 sfdp를 작은 id에서 포트와 맞대어 추적하면, 반발력의 `pow(dist, 1-p)`의 마지막 비트에서 처음으로 달라집니다(`lib/sfdpgen/spring_electrical.c:625,617`, 포트는 `spring-electrical.ts:260`). `flatedge`에서 `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)`은 네이티브에서 `...8811p+2`, 포트에서 `...8812p+2`가 되며, `graphs-p`와 `1767`도 같은 방식으로 시작합니다. 적응형 냉각이 이 비트를 증폭합니다. 반복 5에서 `x[0]`에 도달하고, `max|dx|`는 반복 100에서 2.4e-9, 200에서 3.9e-5이며, 스텝은 반복 244에서 뒤집힙니다. 통제된 실행 두 가지가 이를 확인합니다. 정확히 이 8번의 호출에 네이티브의 비트를 주면 `flatedge`의 62090줄 트레이스가 동일해지고, Node-API 애드온 뒤의 macOS 실제 `pow`로는 통과하지 못한 292개 id 중 288개의 트레이스가 비트 단위로 같습니다(나머지 4개는 모두 `overlap=false`이며 `xfinal`에서만 다릅니다). 솔버, 멀티레벨, 쿼드트리, 희소 코드의 연산 순서와 융합은 배제되었습니다. 이는 호스트 libm이며 A1 아래에서 수용됩니다(아래 알려진 공백 목록의 `pow` 항목 참조). `src/`는 바뀌지 않았으므로 개수는 929개 중 632개로 유지됩니다. macOS 전용 실험은 929개 중 약 923개에 도달했지만, 이는 오라클의 `pow`를 측정한 것이지 라이브러리가 모든 호스트에서 할 수 있는 일이 아닙니다. 반발력에 `Math.pow`를 쓰면 292개 중 153개가 통과하지만 현재 통과하는 6개 id가 퇴행하므로 적용하지 않았습니다. 표의 sfdp 행은 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)의 행과 같습니다. graphviz 16.1.3에서는 어긋남 3개와 수용 291개가 294가 되며, id 1개(`linux.x86-neatosplines_neato1`)는 그곳에
-오라클 비결정으로 기재되어 있습니다.
+**sfdp 솔버 드리프트가 시작되는 곳(파트 10, T2).** 계측한 네이티브 sfdp를 작은 id에서 포트와 맞대어 추적하면, 반발력의 `pow(dist, 1-p)`의 마지막 비트에서 처음으로 달라집니다(`lib/sfdpgen/spring_electrical.c:625,617`, 포트는 `spring-electrical.ts:260`). `flatedge`에서 `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)`은 네이티브에서 `...8811p+2`, 포트에서 `...8812p+2`가 되며, `graphs-p`와 `1767`도 같은 방식으로 시작합니다. 적응형 냉각이 이 비트를 증폭합니다. 반복 5에서 `x[0]`에 도달하고, `max|dx|`는 반복 100에서 2.4e-9, 200에서 3.9e-5이며, 스텝은 반복 244에서 뒤집힙니다. 통제된 실행 두 가지가 이를 확인합니다. 정확히 이 8번의 호출에 네이티브의 비트를 주면 `flatedge`의 62090줄 트레이스가 동일해지고, Node-API 애드온 뒤의 macOS 실제 `pow`로는 통과하지 못한 292개 id 중 288개의 트레이스가 비트 단위로 같습니다(나머지 4개는 모두 `overlap=false`이며 `xfinal`에서만 다릅니다). 솔버, 멀티레벨, 쿼드트리, 희소 코드의 연산 순서와 융합은 배제되었습니다. 이는 호스트 libm이며 A1 아래에서 수용됩니다(아래 알려진 공백 목록의 `pow` 항목 참조). `src/`는 바뀌지 않았으므로 개수는 그 조사의 929개 중 632개로 유지되었습니다. macOS 전용 실험은 929개 중 약 923개에 도달했지만, 이는 오라클의 `pow`를 측정한 것이지 라이브러리가 모든 호스트에서 할 수 있는 일이 아닙니다. 반발력에 `Math.pow`를 쓰면 292개 중 153개가 통과하지만 현재 통과하는 6개 id가 퇴행하므로 적용하지 않았습니다. 표의 sfdp 행은 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)의 행과 같습니다. 955개 중 663개가 통과하고, 나머지 292개는 수용됩니다.
 
 아래 클래스 수용은 면책된 집합을 공식화하며, 최신 집계는
 엔진별 대시보드
@@ -932,10 +931,6 @@ graphviz!5265([U12](#u12)) 전까지 이 함수는 `triang.c:ccw`였고, 그 부
 `makeMultiSpline`은 병합된 모든 2-사이클에 대해 일반 라우팅으로 되돌아갔습니다.
 [#450](https://github.com/knowvah/dot-engine/issues/450) 이후에는 바깥으로 1e-6 미만 벗어난
 끝점이 양쪽 모두에서 가장 가까운 삼각형을 취합니다.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1198,7 +1193,7 @@ fdp `241_0`은 모든 트랙에서 네이티브와 일치하며(xdot 통과, jso
 `2783`은 `2784`와 같은 형태이며 graphviz 16.1.2에서 조사에 들어왔습니다. 16.1.2에서
 그 포팅 오류 15개 행에는 레지스트리 항목이 없었으므로, 대시보드는 이를 수용되지 않은 포팅 오류로 표시했으며,
 `twopi`, `neato`, `fdp`, `sfdp`에서의 `2784`의 `json` 행도 그랬습니다.
-`1ac8efd5`부터 위의 16.1.3 항목까지는 30개 행 어느 것에도 항목이 없었습니다.
+`2784`의 항목을 폐기한 `1ac8efd5` 이후로는 두 id 어느 쪽에도 항목이 없습니다.
 
 **무슨 일이 일어나는가.** `lib/pack/pack.c`는 컴포넌트가 차지하는 셀을 `PointSet`에 기록합니다.
 `2784`(높이 3e16 pt의 단일 노드, `splines="ortho"`)에서는 충실한 정수 `step`/배치 산술에

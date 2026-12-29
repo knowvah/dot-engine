@@ -1,7 +1,7 @@
 ---
 description: Zellen einer Tabelle gestalten, verlinken und Kanten mit ihnen verbinden
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -35,8 +35,8 @@ mit einfachen Linien.
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Die Dicke der Linien, in Punkt (pt); `0` ist keine Linie. `BORDER` einer Tabelle ist die Linie
-um sie herum und zählt auch für die Zellen. Um die Zellen abzuheben, verwenden Sie
-`CELLBORDER` für alle oder `BORDER` bei einer.
+um sie herum und zählt auch für die Zellen. Um den Zellen eine andere Linie als der Tabelle zu
+geben, verwenden Sie `CELLBORDER` für alle oder `BORDER` bei einer.
 
 ```dot sample
 digraph {

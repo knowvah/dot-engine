@@ -1,6 +1,6 @@
 ---
 description: Skrifaðu textann á hnút, legg eða graf
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,13 @@ Texti er aldrei brotinn í línur fyrir þig. Langt merki býr til breiðan hnú
 <KeywordFacts ids="type:escString" />
 
 Sumir kóðar standa fyrir nafn. Stilltu slíkt merki einu sinni, fyrir alla hnúta eða leggi,
-og hver sýnir sitt. Þeir virka í merkjum, ábendingum og tenglum. Bentu á hnút til að sjá
-ábendingu hans.
+og hver sýnir sitt. Þeir virka í merkjum og tenglum eins og þeir eru; í ábendingu skaltu
+skrifa tvö öfug skástrik. Bentu á hnút til að sjá ábendingu hans.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +82,10 @@ Til að skrifa öfugt skástrik skaltu nota tvö: `"C:\\temp"`.
 
 - `\N` er nafn hnútsins. Það virkar aðeins á hnútum.
 - `\G` er nafn grafsins, eða klasans, sem merkið tilheyrir.
-- `\L` er merkið sjálft. Það er fyrir tengla, ekki merki. Í ábendingu færðu bara `L`, líka
-  í Graphviz.
+- `\L` er merkið sjálft. Það er fyrir tengla og ábendingar, ekki merki.
+
+Í [ábendingu](./links#tooltip) þurfa þessir kóðar og `\E`, `\T` og `\H` tvö öfug
+skástrik: `\\N`. Með einu færðu bara stafinn. Þannig er það líka í Graphviz.
 
 ```dot sample
 digraph shop {

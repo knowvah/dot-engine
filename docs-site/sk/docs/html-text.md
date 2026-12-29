@@ -1,6 +1,6 @@
 ---
 description: Kombinujte v jednom popisku hrubé písmo, farby a veľkosti
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 Na čo si dať pozor:
 
-- Len vyzerá ako HTML. Existujú iba prvky z tejto stránky a zo stránky o
-  [tabuľkách](./html-tables).
+- Len vyzerá ako HTML. Existujú iba prvky z tejto stránky, prvky zo stránky o
+  [tabuľkách](./html-tables) a [`MATH`](./math#math) pre vzorce.
 - Každý prvok uzavrite: `<BR/>`, nie `<BR>`.
 - Znaky `&`, `<` a `>` v texte píšte ako `&amp;`, `&lt;` a `&gt;`.
 - `\n` a iné kódy so spätnou lomkou nefungujú. Použite `<BR/>`.

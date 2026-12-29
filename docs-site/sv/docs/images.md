@@ -1,6 +1,6 @@
 ---
 description: Sätt en bild i en nod
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-`width`, `height` och `both` ändrar bara utrymmet för bilden, i en riktning eller båda. En SVG
-sträcker inte ut en bild, så den kan hamna överst eller till vänster i det utrymmet. Så är det
-även i Graphviz. Använd `true`.
+Med `width`, `height` eller `both` som värde växer bara utrymmet för bilden: på bredden, på
+höjden eller båda. En SVG sträcker inte ut en bild, så den kan hamna överst eller till vänster
+i det utrymmet. Så är det även i Graphviz. Använd `true`.
 
 I en nod med [`fixedsize=true`](./node-size#fixedsize) som är för liten krymper bilden alltid.
 Med `imagescale=true` centreras den dessutom.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-I Graphviz är det katalogerna där det letar efter bilder. dot-engine öppnar inga filer, så
-det här gör ingenting: skriv hela adressen i `image`. I Graphviz får `image` då bara innehålla
-namnet på en fil, utan `/`.
+En lista med kataloger där Graphviz letar efter en bild om `image` bara är namnet på en fil,
+utan `/`. dot-engine öppnar inga filer, så det här gör ingenting här: skriv hela adressen i
+`image`.
 
 ```dot sample
 digraph {

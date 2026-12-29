@@ -1,6 +1,6 @@
 ---
 description: Empêcher les nœuds de se recouvrir
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,7 +62,8 @@ graph {
 ```
 
 Sans le `+`, le nombre indique de combien les nœuds sont agrandis : `0.5` ajoute la moitié de
-leur taille. `overlap=false` l’ignore alors.
+leur taille. Avec `overlap=false`, un nombre sans le `+`
+ne fait rien.
 
 ## esep {#esep}
 
@@ -101,9 +102,10 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Pour `prism` : la taille du dessin avant qu’il commence. En dessous de zéro, le nombre est
-multiplié par la taille moyenne d’un nœud. Au-dessus de zéro, il met le dessin à l’échelle.
-Avec `0`, rien n’est mis à l’échelle, ce qui donne un résultat plus serré.
+Pour `prism`, qui met d’abord le dessin à l’échelle puis supprime les chevauchements. Un nombre
+au-dessus de zéro est l’échelle elle-même. Un nombre en dessous de zéro est multiplié par la
+taille moyenne d’un nœud. Avec `0`, rien n’est mis à l’échelle, ce qui donne un résultat plus
+serré.
 
 ```dot sample engine=neato
 graph {

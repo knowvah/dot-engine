@@ -1,6 +1,6 @@
 ---
 description: Kleuren gebruiken die goed bij elkaar passen
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Dit zijn de schema's van ColorBrewer, gemaakt voor kaarten. De naam bestaat uit twee delen:
-dat van de familie, en hoeveel kleuren u wilt, van 3 tot en met 8, 9, 11 of 12. Zo heeft
-`blues3` drie schakeringen blauw en `blues9` negen. Neem het kleinste dat er genoeg heeft: de
-kleuren daarvan zijn het makkelijkst uit elkaar te houden.
+dat van de familie, en hoeveel kleuren u wilt. Het minst is 3; het meest is 8, 9, 11 of 12,
+afhankelijk van de familie. Zo heeft `blues3` drie schakeringen blauw en `blues9` negen. Neem het
+kleinste dat er genoeg heeft: de kleuren daarvan zijn het makkelijkst uit elkaar te houden.
 
 ## colorscheme {#colorscheme}
 

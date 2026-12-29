@@ -1,6 +1,6 @@
 ---
 description: Tegn tusenvis av noder
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ For etiketter på kanter som du tegner som noder. En node regnes som en etikett 
 starter med `|edgelabel|`. Med `3` eller `4` går den til midten mellom de to nodene den står
 mellom. `1` og `2` bare trekker den dit, og gjør ofte ingenting.
 
-I dot-engine stopper `1` og `3` med en feil hvis du også setter `overlap=prism`. Graphviz
-krasjer.
+Ikke bruk `1` eller `3` sammen med `overlap=prism`: da stopper dot-engine med en feil, og
+Graphviz krasjer.
 
 ```dot sample engine=sfdp
 graph {

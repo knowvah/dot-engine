@@ -1,7 +1,7 @@
 ---
 description: Upravte vzhľad buniek tabuľky, spravte z nich odkazy a napojte na ne hrany
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ Ten prvý riadok nastavení sa oplatí zapamätať: dáva tabuľku s jednoduchý
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Hrúbka čiar v bodoch; `0` znamená žiadnu čiaru. `BORDER` tabuľky je čiara okolo nej a platí aj
-pre bunky. Ak chcete bunky nastaviť zvlášť, použite
-`CELLBORDER` pre všetky alebo `BORDER` na jednej.
+pre bunky. Ak chcete bunkám dať inú čiaru než tabuľke,
+použite `CELLBORDER` pre všetky alebo `BORDER` na jednej.
 
 ```dot sample
 digraph {

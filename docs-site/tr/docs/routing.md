@@ -1,6 +1,6 @@
 ---
 description: Kenarları eğri, düz ya da dik açılı çizin
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ Bilmekte yarar var:
 - **`ortho`** [portları](./ports) yok sayar ve etiketlere yer açmaz: `label` yerine
   [`xlabel`](./label-position#xlabel) kullanın.
 - dot dışında, düğümlerin çevresinden dolaşan eğriler için düğümlerin çakışmaması gerekir.
-- **`compound`** fdp içindir: kümelerin çevresinden de dolaşan kenarlar. twopi'de bir
-  döngü, Graphviz'in düz çizgi çizdiği yerde eğrilerle çizilebilir.
+- **`compound`** fdp içindir: kümelerin çevresinden de dolaşan kenarlar.
+- twopi'de bir döngünün kenarları, Graphviz'in düz çizgi çizdiği yerde eğri olabilir.
 - Bilmediği bir değer için bir uyarı verilir ve hiçbir şey değişmez.
 
 ## radius {#radius}

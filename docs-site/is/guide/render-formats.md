@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Teikna á önnur snið
@@ -33,6 +33,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` tekur líka við þremur nöfnum sem tegundin telur ekki upp. Í TypeScript skaltu skrifa
+tegundarbreytingu, til dæmis `'json0' as OutputFormat`.
+
+| Nafn | Hvað það er |
+|---|---|
+| `'json0'` | `'json'` án teikniskrefanna |
+| `'imap-np'` | `'imap'` með rétthyrningi fyrir hvern hnút og engu fyrir línur leggjanna |
+| `'cmapx-np'` | `'cmapx'` með rétthyrningi fyrir hvern hnút og engu fyrir línur leggjanna |
 
 ## Hvenær á að nota hvert snið
 

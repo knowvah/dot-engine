@@ -1,6 +1,6 @@
 ---
 description: Van twee knopen tot clusters en records, stap voor stap
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -203,7 +203,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -232,8 +232,8 @@ Deze helpen wanneer een tekening vol raakt:
   [Lengte en gewicht van kanten](./edge-length#weight).
 - **Minder lijnen.** `concentrate=true` voegt kanten samen die naast elkaar lopen. Zie
   [Parallelle en gedeelde kanten](./parallel-edges#concentrate).
-- **Een vaste grootte.** `size="6,4"` schaalt een tekening die groter is, met tekst en al.
-  Zie [Grootte van de tekening](./drawing-size#size).
+- **Een maximale grootte.** Met `size="6,4"` wordt een grotere tekening verkleind tot ze in
+  6 bij 4 inch past, tekst inbegrepen. Zie [Grootte van de tekening](./drawing-size#size).
 
 ```dot sample
 digraph {

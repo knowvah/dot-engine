@@ -1,6 +1,6 @@
 ---
 description: Rendez les nœuds et les arêtes cliquables
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Sur une arête, le lien est sur la ligne et sur toutes ses étiquettes.
 
 Le texte qui apparaît quand le pointeur s’arrête sur quelque chose. Il fonctionne aussi sans
 lien. Un lien sans `tooltip` affiche l’étiquette.
+
+Sur votre propre page, un nœud sans remplissage n’a d’infobulle que sur son texte et son
+contour. Remplissez-le avec [`style=filled`](./fills), ou ajoutez ce CSS à la page :
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
 description: Zrób z węzłów i krawędzi elementy, które można kliknąć
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Na krawędzi link obejmuje linię i wszystkie jej etykiety.
 
 Tekst, który pojawia się, gdy wskaźnik zatrzyma się na czymś. Działa także bez linku. Link
 bez `tooltip` pokazuje etykietę.
+
+Na własnej stronie węzeł bez wypełnienia ma dymek tylko na swoim tekście i obrysie.
+Wypełnij go za pomocą [`style=filled`](./fills) albo dodaj do strony ten CSS:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

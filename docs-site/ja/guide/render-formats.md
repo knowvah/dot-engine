@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # 他の形式へのレンダリング
@@ -31,6 +31,14 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` は、型に含まれない 3 つの名前も受け付けます。TypeScript では、`'json0' as OutputFormat` のようにキャストを書いてください。
+
+| 名前 | 内容 |
+|---|---|
+| `'json0'` | 描画手順を含まない `'json'` |
+| `'imap-np'` | 各ノードに長方形を 1 つ置き、エッジの線には何も置かない `'imap'` |
+| `'cmapx-np'` | 各ノードに長方形を 1 つ置き、エッジの線には何も置かない `'cmapx'` |
 
 ## 形式ごとの使いどころ
 

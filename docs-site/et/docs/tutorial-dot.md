@@ -1,6 +1,6 @@
 ---
 description: Kahest sõlmest klastrite ja kirjeteni, samm-sammult
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -199,7 +199,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -228,8 +228,9 @@ Need aitavad, kui joonisel läheb kitsaks:
   lehte [Serva pikkus ja kaal](./edge-length#weight).
 - **Vähem jooni.** `concentrate=true` ühendab kõrvuti kulgevad servad. Vaadake lehte
   [Paralleelsed ja ühised servad](./parallel-edges#concentrate).
-- **Kindel suurus.** `size="6,4"` vähendab suurema joonise mõõtu, koos teksti ja kõige
-  muuga. Vaadake lehte [Joonise suurus](./drawing-size#size).
+- **Suurim suurus.** Määranguga `size="6,4"` tehakse suurem joonis väiksemaks, kuni see
+  mahub 6 × 4 tolli sisse, koos tekstiga. Vaadake lehte
+  [Joonise suurus](./drawing-size#size).
 
 ```dot sample
 digraph {

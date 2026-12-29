@@ -87,7 +87,8 @@ Not every change is noticed: `feature-changes.test.ts` says what it cannot see.
 
 ### When a drawing or a sentence is out of date
 
-- **A sample shows a new word** (`sample-texts.test.ts`). The words that a drawing shows are
+- **A graph shows a new word** (`sample-texts.test.ts`): a live sample, or a `graphviz` or
+  `dot` block in `docs/` or `guide/`. The words that a drawing shows are
   translated when the site is built. Add the word to `SAMPLE_TEXTS` in
   `sample-words/words.ts` and its translation to each `sample-words/<locale>.ts`, or to
   `KEPT` if it is a name or code.

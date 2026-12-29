@@ -1,6 +1,6 @@
 ---
 description: Blanda fetstil, färger och storlekar i en etikett
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 Att hålla ögonen på:
 
-- Det ser bara ut som HTML. Elementen på den här sidan och de för
-  [tabeller](./html-tables) är allt som finns.
+- Det ser bara ut som HTML. Det finns bara elementen på den här sidan,
+  de för [tabeller](./html-tables) och [`MATH`](./math#math) för formler.
 - Stäng varje element: `<BR/>`, inte `<BR>`.
 - Skriv `&`, `<` och `>` i texten som `&amp;`, `&lt;` och `&gt;`.
 - `\n` och andra koder med omvänt snedstreck fungerar inte. Använd `<BR/>`.

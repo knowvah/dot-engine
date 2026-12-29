@@ -1,6 +1,6 @@
 ---
 description: Sæt et billede i en knude
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-`width`, `height` og `both` ændrer kun pladsen til billedet, i den ene retning eller i
-begge. En SVG strækker ikke et billede, så det kan ende øverst eller til venstre i den
-plads. Sådan er det også i Graphviz. Brug `true`.
+Med `width`, `height` eller `both` som værdi vokser kun pladsen til billedet: i bredden, i
+højden eller begge dele. En SVG strækker ikke et billede, så det kan ende øverst eller til
+venstre i den plads. Sådan er det også i Graphviz. Brug `true`.
 
 I en knude med [`fixedsize=true`](./node-size#fixedsize), der er for lille, skrumper
 billedet altid. Med `imagescale=true` bliver det også centreret.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-I Graphviz er det de mapper, hvor den leder efter billeder. dot-engine åbner ingen filer,
-så den gør ingenting: skriv hele adressen i `image`. I Graphviz må `image` så kun indeholde
-navnet på en fil, uden en `/`.
+En liste over mapper, hvor Graphviz leder efter et billede, hvis `image` kun er navnet på en
+fil, uden en `/`. dot-engine åbner ingen filer, så her gør den ingenting: skriv hele adressen
+i `image`.
 
 ```dot sample
 digraph {

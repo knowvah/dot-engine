@@ -1,5 +1,5 @@
 ---
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 description: Fínstilltu teikningu af tengslaneti
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -93,8 +93,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Með `true`, og með `mode=ipsep`, vísa leggir niður. Með `hier` eru hnútar líka settir á stig. Í
-dot-engine getur `hier` sett hnút nokkra punkta frá þeim stað þar sem Graphviz hefur hann.
+Virkar með `mode=ipsep`. Með `diredgeconstraints=true` vísa leggir niður. Með
+`diredgeconstraints=hier` eru hnútar líka settir á stig. Í dot-engine getur það gildi sett
+hnút nokkra punkta frá þeim stað þar sem Graphviz hefur hann.
 
 ```dot sample engine=neato
 digraph {

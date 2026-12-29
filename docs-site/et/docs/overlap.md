@@ -1,6 +1,6 @@
 ---
 description: Takistage sõlmedel üksteist katmast
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -59,7 +59,7 @@ graph {
 ```
 
 Ilma märgita `+` ütleb arv, kui palju sõlmi suurendatakse: `0.5` lisab poole nende
-suurusest. `overlap=false` eirab seda siis.
+suurusest. Määranguga `overlap=false` ei tee märgita `+` arv midagi.
 
 ## esep {#esep}
 
@@ -98,9 +98,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-`prism` jaoks: kui suur joonis on enne alustamist. Alla nulli korrutatakse arv sõlme
-keskmise suurusega. Üle nulli skaleerib see joonist. Väärtusega `0` ei skaleerita midagi,
-mis annab tihedama tulemuse.
+`prism` jaoks, mis esmalt skaleerib joonise ja seejärel eemaldab kattuvused. Nullist suurem
+arv on mõõtkava ise. Nullist väiksem arv korrutatakse sõlme keskmise suurusega.
+Väärtusega `0` ei skaleerita midagi, mis annab tihedama tulemuse.
 
 ```dot sample engine=neato
 graph {

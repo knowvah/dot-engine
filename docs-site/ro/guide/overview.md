@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Prezentare generală
 
@@ -90,11 +90,11 @@ aceluiași `Graph` citește aceste valori, iar `_draw_` sau `_background` al
 grafului este redat din nou, deci a doua randare `xdot` diferă de prima, ca la
 cel nativ.
 
-## Cele trei puncte de intrare — ce ușă?
+## Punctele de intrare — ce ușă? {#cele-trei-puncte-de-intrare-—-ce-usa}
 
-@knowvah/dot-engine oferă trei puncte de intrare: pachetul rădăcină reexportă tot
-din celelalte două, deci trebuie să mergeți dincolo de el doar atunci când doriți o
-suprafață de import mai îngustă.
+@knowvah/dot-engine oferă patru puncte de intrare. Pachetul rădăcină reexportă tot din `/api`
+și `/render`, deci aveți nevoie de acestea două doar când doriți o suprafață de import mai
+îngustă. `/topfish` este separat.
 
 | Vreau să…                                            | Folosiți                                    |
 |--------------------------------------------------------|-----------------------------------------|

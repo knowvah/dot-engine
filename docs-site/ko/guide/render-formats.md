@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # 다른 형식으로 렌더링
@@ -33,6 +33,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render`는 타입에 없는 이름 세 개도 받습니다. TypeScript에서는
+`'json0' as OutputFormat`처럼 캐스트를 쓰세요.
+
+| 이름 | 설명 |
+|---|---|
+| `'json0'` | 그리기 단계가 없는 `'json'` |
+| `'imap-np'` | 노드마다 사각형 하나가 있고 에지의 선에는 아무것도 없는 `'imap'` |
+| `'cmapx-np'` | 노드마다 사각형 하나가 있고 에지의 선에는 아무것도 없는 `'cmapx'` |
 
 ## 형식별 용도
 

@@ -1,6 +1,6 @@
 ---
 description: Kirjutage sõlme, serva või graafi tekst
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,13 +62,14 @@ Teksti ei murta teie eest kunagi ridadeks. Pikk silt teeb sõlme laiaks.
 <KeywordFacts ids="type:escString" />
 
 Mõned koodid asendavad nime. Määrake selline silt üks kord kõigile sõlmedele või servadele
-ja igaüks näitab oma nime. Need töötavad siltides, kohtspikrites ja linkides. Kohtspikri
+ja igaüks näitab oma nime. Need töötavad siltides ja linkides sellisel kujul; kohtspikris
+kirjutage kaks kaldkriipsu. Kohtspikri
 nägemiseks viige kursor sõlme kohale.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +82,10 @@ Kaldkriipsu kirjutamiseks kasutage kaht: `"C:\\temp"`.
 
 - `\N` on sõlme nimi. See töötab ainult sõlmedel.
 - `\G` on selle graafi või klastri nimi, millele silt kuulub.
-- `\L` on silt ise. See on linkide, mitte siltide jaoks. Kohtspikris saate ainult `L`-i, ka
-  Graphvizis.
+- `\L` on silt ise. See on linkide ja kohtspikrite, mitte siltide jaoks.
+
+[Kohtspikris](./links#tooltip) vajavad need koodid ja `\E`, `\T` ja `\H` kaht
+kaldkriipsu: `\\N`. Ühega saate ainult tähe. Nii on see ka Graphvizis.
 
 ```dot sample
 digraph shop {

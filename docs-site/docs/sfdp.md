@@ -127,8 +127,8 @@ For edge labels that you draw as nodes. A node counts as a label if its name sta
 with `|edgelabel|`. With `3` or `4`, it goes to the middle between the two nodes that
 it stands between. `1` and `2` only pull it there, and often do nothing.
 
-In dot-engine, `1` and `3` stop with an error if you also set `overlap=prism`.
-Graphviz crashes.
+Do not use `1` or `3` together with `overlap=prism`: dot-engine then stops with an
+error, and Graphviz crashes.
 
 ```dot sample engine=sfdp
 graph {

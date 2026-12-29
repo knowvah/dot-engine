@@ -1,6 +1,6 @@
 ---
 description: Рисовать тысячи узлов
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -130,8 +130,8 @@ graph {
 начинается с `|edgelabel|`. С `3` или `4` он помещается посередине между двумя узлами,
 между которыми стоит. `1` и `2` лишь притягивают его туда и часто ничего не делают.
 
-В dot-engine `1` и `3` останавливаются с ошибкой, если вы задали ещё и `overlap=prism`.
-Graphviz аварийно завершается.
+Не используйте `1` или `3` вместе с `overlap=prism`: dot-engine тогда останавливается с
+ошибкой, а Graphviz аварийно завершается.
 
 ```dot sample engine=sfdp
 graph {

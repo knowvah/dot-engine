@@ -1,6 +1,6 @@
 ---
 description: Настройка рисунка сети
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -93,9 +93,10 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-С `true` и с `mode=ipsep` рёбра направлены вниз. С `hier` узлы, кроме того, ставятся на
-уровни. В dot-engine `hier` может поставить узел на несколько пунктов в стороне от того
-места, где он находится в Graphviz.
+Работает с `mode=ipsep`. С `diredgeconstraints=true` рёбра направлены вниз. С
+`diredgeconstraints=hier` узлы, кроме того, ставятся на уровни. В dot-engine это значение
+может поставить узел на несколько пунктов в стороне от того места, где он находится в
+Graphviz.
 
 ```dot sample engine=neato
 digraph {

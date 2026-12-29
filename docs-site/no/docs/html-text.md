@@ -1,6 +1,6 @@
 ---
 description: Bland fet skrift, farger og størrelser i én etikett
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 Dette må du passe på:
 
-- Det bare ligner på HTML. Elementene på denne siden og de for [tabeller](./html-tables) er
-  alt som finnes.
+- Det bare ligner på HTML. Det finnes bare elementene på denne siden, de for
+  [tabeller](./html-tables), og [`MATH`](./math#math) for formler.
 - Lukk hvert element: `<BR/>`, ikke `<BR>`.
 - Skriv `&`, `<` og `>` i teksten som `&amp;`, `&lt;` og `&gt;`.
 - `\n` og andre koder med omvendt skråstrek virker ikke. Bruk `<BR/>`.

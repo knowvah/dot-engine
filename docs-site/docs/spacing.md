@@ -1,5 +1,5 @@
 ---
-description: Spread nodes out, or leave room at the edges
+description: Spread nodes out, or leave a margin around the drawing
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 

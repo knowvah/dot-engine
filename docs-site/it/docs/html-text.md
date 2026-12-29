@@ -1,6 +1,6 @@
 ---
 description: Mescola grassetto, colori e dimensioni in una sola etichetta
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 A che cosa fare attenzione:
 
-- Assomiglia soltanto a HTML. Gli elementi di questa pagina e quelli per le
-  [tabelle](./html-tables) sono tutti quelli che esistono.
+- Assomiglia soltanto a HTML. Esistono solo gli elementi di questa pagina,
+  quelli per le [tabelle](./html-tables), e [`MATH`](./math#math) per le formule.
 - Chiudi ogni elemento: `<BR/>`, non `<BR>`.
 - Scrivi `&`, `<` e `>` nel testo come `&amp;`, `&lt;` e `&gt;`.
 - `\n` e gli altri codici con una barra rovesciata non funzionano. Usa `<BR/>`.

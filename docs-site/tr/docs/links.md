@@ -1,6 +1,6 @@
 ---
 description: Düğümleri ve kenarları tıklanabilir yapın
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -50,6 +50,10 @@ Kenarda bağlantı hem çizginin hem de tüm etiketlerinin üzerindedir.
 
 İşaretçi bir şeyin üzerinde durduğunda beliren metindir. Bağlantı olmadan da çalışır.
 `tooltip` verilmemiş bir bağlantı etiketi gösterir.
+
+Kendi sayfanızda, dolgusu olmayan bir düğümün ipucu yalnızca metninde ve dış çizgisinde
+vardır. Düğümü [`style=filled`](./fills) ile doldurun ya da sayfaya şu CSS'i ekleyin:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

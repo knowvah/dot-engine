@@ -1,6 +1,6 @@
 ---
 description: 在節點中放入圖片
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -59,7 +59,7 @@ digraph {
 }
 ```
 
-`width`、`height` 和 `both` 只改變圖片所佔的空間，沿一個方向或兩個方向。
+值為 `width`、`height` 或 `both` 時，只有圖片所佔的空間會變大：在寬度上、高度上，或兩者。
 SVG 不會拉伸圖片，所以圖片可能落在該空間的頂端或左側。
 Graphviz 也是如此。請使用 `true`。
 
@@ -94,8 +94,7 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-在 Graphviz 中，這是它尋找圖片的目錄。dot-engine 不會開啟任何檔案，所以此屬性沒有作用：請在 `image` 中寫出完整位址。在 Graphviz 中，
-`image` 這時可以只寫檔案名稱，不含 `/`。
+一份目錄清單：如果 `image` 只是檔案名稱、不含 `/`，Graphviz 就在這些目錄中尋找圖片。dot-engine 不會開啟任何檔案，所以此屬性在這裡沒有作用：請在 `image` 中寫出完整位址。
 
 ```dot sample
 digraph {

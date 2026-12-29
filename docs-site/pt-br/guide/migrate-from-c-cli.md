@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migrando da ferramenta de linha de comando `dot`
@@ -56,8 +56,7 @@ qual é a sua classe de conformidade.
 ## `-T<format>` — o formato de saída
 
 `renderSvg` produz apenas SVG; use `render(g, format, opts?)` para qualquer
-outra coisa. A união `OutputFormat` do @knowvah/dot-engine cobre estes alvos
-`-T`:
+outra coisa. Estes são os alvos `-T` que ele cobre:
 
 | Valor de `-T` | String `format` do @knowvah/dot-engine | Observações |
 |---|---|---|
@@ -65,10 +64,16 @@ outra coisa. A união `OutputFormat` do @knowvah/dot-engine cobre estes alvos
 | `-Tdot` | `'dot'` | código DOT com atributos de layout (`pos`, `bb`, ...) adicionados |
 | `-Txdot` | `'xdot'` | DOT + instruções xdot `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | grafo completo como JSON |
+| `-Tjson0` | `'json0'` | `json` sem as etapas de desenho |
 | `-Tplain` | `'plain'` | geometria de nós/arestas separada por espaços em branco |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, mais as coordenadas de porta nas arestas |
 | `-Timap` | `'imap'` | mapa de imagem HTML no servidor |
+| `-Timap_np` | `'imap-np'` | `imap` com um retângulo para cada nó e nada para as linhas das arestas |
 | `-Tcmapx` | `'cmapx'` | elemento `<map>` HTML no cliente |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` com um retângulo para cada nó e nada para as linhas das arestas |
+
+O tipo `OutputFormat` não lista `'json0'`, `'imap-np'` e `'cmapx-np'`: em TypeScript, escreva
+uma conversão de tipo, como `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

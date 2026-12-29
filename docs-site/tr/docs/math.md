@@ -1,6 +1,6 @@
 ---
 description: Bir etikete formül yazın
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -50,6 +50,25 @@ digraph {
 - `\N` yine [düğümün adıdır](./labels#syntax-escape-n), `\n` de yeni bir satır başlatır,
   ama yalnızca ardından harf gelmiyorsa: `\nu` bir Yunan harfidir.
 - Kayıtlarda ve HTML benzeri etiketlerde hiçbir şey yapmaz ve bir uyarı verir.
+
+## Birkaç satırlık formüller {#lines}
+
+Satırları `aligned` gibi bir ortama koyun. Her `&`, satırların hizalandığı bir yerdir ve
+`\\` sonraki satırı başlatır.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Bir LaTeX belgesinden tek bir formülü, çevresindeki `\begin{…}` ve `\end{…}` ile birlikte
+kopyalayın: onlar olmadan `&` bir hatadır. `\documentclass`, `\usepackage` ve
+`\begin{document}` satırlarını almayın. Bir etiket bir formül tutar, bir belge değil.
 
 ## MATH {#math}
 

@@ -1,6 +1,6 @@
 ---
 description: Birbirine yakışan renkler kullanın
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,8 +20,8 @@ digraph {
 ```
 
 Bunlar, haritalar için yapılmış ColorBrewer şemalarıdır. Adın iki parçası vardır: ailenin adı
-ve kaç renk istediğiniz; 3'ten 8, 9, 11 ya da 12'ye kadar. Yani `blues3` üç mavi, `blues9`
-dokuz mavi içerir. Yeterli renk içeren en küçüğünü alın: onun renkleri en kolay ayırt
+ve kaç renk istediğiniz. En azı 3'tür; en çoğu 8, 9, 11 ya da 12'dir, bu da aileye bağlıdır.
+Yani `blues3` üç mavi, `blues9` dokuz mavi içerir. Yeterli renk içeren en küçüğünü alın: onun renkleri en kolay ayırt
 edilenlerdir.
 
 ## colorscheme {#colorscheme}

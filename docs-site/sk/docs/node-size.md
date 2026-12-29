@@ -1,6 +1,6 @@
 ---
 description: Zväčšite uzly, zmenšite ich alebo im dajte všetkým rovnakú veľkosť
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,7 +48,8 @@ v bodoch.
 S `true` má uzol presne tú veľkosť, ktorú nastavíte, aj keď sa text nezmestí. Text potom
 prečnieva a zobrazí sa varovanie.
 
-`shape` urobí s obrysom to isté, ale rozloženie nechá pre text miesto. Použite ho pre malé
+S `fixedsize=shape` má presne túto veľkosť aj obrys, ale rozloženie
+nechá pre text miesto. Použite ho pre malé
 symboly s dlhými názvami. Varovanie sa nezobrazí.
 
 ```dot sample

@@ -1,6 +1,6 @@
 ---
 description: Reglați un desen al unei rețele
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -95,9 +95,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Cu `true` și cu `mode=ipsep`, muchiile indică în jos. Cu `hier`, nodurile sunt puse și pe
-niveluri. În dot-engine, `hier` poate pune un nod la câteva puncte distanță de locul în care
-îl are Graphviz.
+Funcționează cu `mode=ipsep`. Cu `diredgeconstraints=true`, muchiile indică în jos. Cu
+`diredgeconstraints=hier`, nodurile sunt puse și pe niveluri. În dot-engine, această valoare
+poate pune un nod la câteva puncte distanță de locul în care îl are Graphviz.
 
 ```dot sample engine=neato
 digraph {

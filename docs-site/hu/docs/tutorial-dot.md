@@ -1,5 +1,5 @@
 ---
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 description: Két csúcstól a klaszterekig és rekordokig, lépésről lépésre
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -202,7 +202,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -231,8 +231,8 @@ Ezek segítenek, ha a rajz zsúfolttá válik:
   [Élek hossza és súlya](./edge-length#weight).
 - **Kevesebb vonal.** A `concentrate=true` egyesíti az egymás mellett futó éleket. Lásd:
   [Párhuzamos és közös élek](./parallel-edges#concentrate).
-- **Rögzített méret.** A `size="6,4"` lekicsinyíti az ennél nagyobb rajzot, a szöveggel és
-  mindennel együtt. Lásd: [A rajz mérete](./drawing-size#size).
+- **Legnagyobb méret.** A `size="6,4"` beállítással a nagyobb rajz addig kicsinyedik, amíg el
+  nem fér 6 × 4 hüvelyken, a szöveggel együtt. Lásd: [A rajz mérete](./drawing-size#size).
 
 ```dot sample
 digraph {

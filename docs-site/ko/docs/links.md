@@ -1,6 +1,6 @@
 ---
 description: 노드와 에지를 클릭할 수 있게 만듭니다
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -51,6 +51,10 @@ digraph {
 
 포인터를 무언가 위에 두면 나타나는 텍스트입니다. 링크가 없어도
 동작합니다. `tooltip`이 없는 링크는 레이블을 보여 줍니다.
+
+여러분의 페이지에서는 채우기가 없는 노드는 텍스트와 윤곽선에만 툴팁이
+있습니다. [`style=filled`](./fills)로 채우거나 페이지에 다음 CSS를
+추가하세요: `g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

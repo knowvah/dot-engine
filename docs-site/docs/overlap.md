@@ -60,7 +60,7 @@ graph {
 ```
 
 Without the `+`, the number says by how much the nodes are made larger: `0.5` adds
-half their size. `overlap=false` ignores it then.
+half their size. With `overlap=false`, a number without the `+` does nothing.
 
 ## esep {#esep}
 
@@ -99,9 +99,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-For `prism`: how large the drawing is before it starts. Below zero, the number is
-multiplied by the average size of a node. Above zero, it scales the drawing. With `0`
-nothing is scaled, which gives a tighter result.
+For `prism`, which first scales the drawing and then removes the overlaps. A number
+above zero is the scale itself. One below zero is multiplied by the average size of a
+node. With `0` nothing is scaled, which gives a tighter result.
 
 ```dot sample engine=neato
 graph {

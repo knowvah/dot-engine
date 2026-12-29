@@ -1,6 +1,6 @@
 ---
 description: Scrieți textul unui nod, al unei muchii sau al grafului
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -64,13 +64,14 @@ lat.
 <KeywordFacts ids="type:escString" />
 
 Unele coduri țin locul unui nume. Stabiliți o astfel de etichetă o singură dată, pentru toate
-nodurile sau muchiile, și fiecare îl arată pe al său. Funcționează în etichete, indicii
-(tooltip) și linkuri. Țineți cursorul pe un nod pentru a-i vedea indiciul.
+nodurile sau muchiile, și fiecare îl arată pe al său. Funcționează ca atare în etichete și
+linkuri; într-un indiciu (tooltip), scrieți două bare oblice inverse. Țineți cursorul pe un nod
+pentru a-i vedea indiciul.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -83,8 +84,11 @@ Pentru a scrie o bară oblică inversă, folosiți două: `"C:\\temp"`.
 
 - `\N` este numele nodului. Funcționează doar la noduri.
 - `\G` este numele grafului sau al clusterului căruia îi aparține o etichetă.
-- `\L` este eticheta însăși. Este pentru linkuri, nu pentru etichete. Într-un indiciu obțineți
-  doar un `L`, și în Graphviz.
+- `\L` este eticheta însăși. Este pentru linkuri și indicii, nu pentru etichete.
+
+Într-un [indiciu](./links#tooltip), aceste coduri și `\E`, `\T` și `\H` au nevoie de
+două bare oblice inverse: `\\N`. Cu una singură obțineți doar litera. La fel este și în
+Graphviz.
 
 ```dot sample
 digraph shop {

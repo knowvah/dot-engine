@@ -1,6 +1,6 @@
 ---
 description: Setzen Sie ein Bild in einen Knoten
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,8 +62,8 @@ digraph {
 }
 ```
 
-`width`, `height` und `both` ändern nur den Platz für das Bild, in einer Richtung oder in
-beiden. Eine SVG-Ausgabe streckt ein Bild nicht, daher kann es oben oder links in diesem
+Mit `width`, `height` oder `both` als Wert wächst nur der Platz für das Bild: in der Breite, in
+der Höhe oder in beidem. Eine SVG-Ausgabe streckt ein Bild nicht, daher kann es oben oder links in diesem
 Platz landen. Das ist auch in Graphviz so. Verwenden Sie `true`.
 
 In einem Knoten mit [`fixedsize=true`](./node-size#fixedsize), der zu klein ist, schrumpft
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-In Graphviz die Verzeichnisse, in denen es nach Bildern sucht. dot-engine öffnet keine
-Dateien, daher bewirkt dies nichts: Schreiben Sie die ganze Adresse in `image`. In Graphviz
-darf `image` dann nur den Namen einer Datei enthalten, ohne ein `/`.
+Eine Liste von Verzeichnissen, in denen Graphviz nach einem Bild sucht, wenn `image` nur der
+Name einer Datei ist, ohne ein `/`. dot-engine öffnet keine Dateien, daher bewirkt dies hier
+nichts: Schreiben Sie die ganze Adresse in `image`.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
 description: Vylaďte kresbu sítě
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -92,8 +92,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-S `true` a s `mode=ipsep` hrany směřují dolů. S `hier` se uzly navíc umisťují na úrovně.
-V dot-engine může `hier` umístit uzel o několik bodů jinam, než kde ho má Graphviz.
+Funguje s `mode=ipsep`. S `diredgeconstraints=true` hrany směřují dolů. S
+`diredgeconstraints=hier` se uzly navíc umisťují na úrovně. V dot-engine může tato hodnota
+umístit uzel o několik bodů jinam, než kde ho má Graphviz.
 
 ```dot sample engine=neato
 digraph {

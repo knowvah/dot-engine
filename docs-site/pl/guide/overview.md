@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Przegląd
 
@@ -91,11 +91,11 @@ atrybuty rysowania); każdy układ zapisuje `bb`. Ponowne renderowanie tego same
 odtwarzany, więc drugie renderowanie `xdot` różni się od pierwszego, tak jak w
 natywnym.
 
-## Trzy punkty wejścia — które drzwi?
+## Punkty wejścia — które drzwi? {#trzy-punkty-wejscia-—-ktore-drzwi}
 
-@knowvah/dot-engine udostępnia trzy punkty wejścia: pakiet główny re-eksportuje wszystko
-z dwóch pozostałych, więc musisz sięgać dalej tylko wtedy, gdy chcesz węższej
-powierzchni importu.
+@knowvah/dot-engine udostępnia cztery punkty wejścia. Pakiet główny re-eksportuje wszystko
+z `/api` i `/render`, więc tych dwóch potrzebujesz tylko wtedy, gdy chcesz węższej
+powierzchni importu. `/topfish` jest osobny.
 
 | Chcę…                                                 | Użyj                                    |
 |--------------------------------------------------------|-----------------------------------------|

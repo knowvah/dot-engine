@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migrarea de la instrumentul din linia de comandă `dot`
@@ -56,8 +56,7 @@ pentru clasa sa de conformitate.
 ## `-T<format>` — formatul de ieșire
 
 `renderSvg` produce doar SVG; folosiți `render(g, format, opts?)` pentru orice
-altceva. Uniunea `OutputFormat` din @knowvah/dot-engine acoperă aceste ținte
-`-T`:
+altceva. Acestea sunt țintele `-T` pe care le acoperă:
 
 | Valoarea `-T` | Șirul `format` din @knowvah/dot-engine | Note |
 |---|---|---|
@@ -65,10 +64,16 @@ altceva. Uniunea `OutputFormat` din @knowvah/dot-engine acoperă aceste ținte
 | `-Tdot` | `'dot'` | cod DOT cu atribute de aranjare (`pos`, `bb`, ...) adăugate |
 | `-Txdot` | `'xdot'` | DOT + instrucțiuni xdot `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | graful complet ca JSON |
+| `-Tjson0` | `'json0'` | `json` fără pașii de desenare |
 | `-Tplain` | `'plain'` | geometria nodurilor/muchiilor separată prin spații |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, plus coordonatele porturilor pe muchii |
 | `-Timap` | `'imap'` | hartă de imagine HTML pe partea de server |
+| `-Timap_np` | `'imap-np'` | `imap` cu un dreptunghi pentru fiecare nod și nimic pentru liniile muchiilor |
 | `-Tcmapx` | `'cmapx'` | element HTML `<map>` pe partea de client |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` cu un dreptunghi pentru fiecare nod și nimic pentru liniile muchiilor |
+
+Tipul `OutputFormat` nu include `'json0'`, `'imap-np'` și `'cmapx-np'`: în TypeScript, scrieți
+o conversie de tip (cast), de exemplu `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

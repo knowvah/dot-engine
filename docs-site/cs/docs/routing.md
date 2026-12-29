@@ -1,6 +1,6 @@
 ---
 description: Kreslete hrany zakřivené, rovné nebo s pravými úhly
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -47,8 +47,8 @@ Dobré vědět:
 - **`ortho`** ignoruje [porty](./ports) a nedělá místo pro popisky: místo `label` použijte
   [`xlabel`](./label-position#xlabel).
 - Kromě dot potřebují křivky kolem uzlů uzly, které se nepřekrývají.
-- **`compound`** je pro fdp: hrany, které obcházejí i clustery. V twopi může být cyklus
-  nakreslen křivkami tam, kde Graphviz kreslí rovné čáry.
+- **`compound`** je pro fdp: hrany, které obcházejí i clustery.
+- V twopi mohou být hrany cyklu křivky tam, kde Graphviz kreslí rovné čáry.
 - U hodnoty, kterou nezná, se objeví varování a nic se nezmění.
 
 ## radius {#radius}

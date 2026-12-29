@@ -1,6 +1,6 @@
 ---
 description: Schrijf de tekst van een knoop, kant of graaf
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,13 @@ Tekst wordt nooit voor u in regels gebroken. Een lang label geeft een brede knoo
 <KeywordFacts ids="type:escString" />
 
 Sommige codes staan voor een naam. Stel zo'n label één keer in, voor alle knopen of kanten,
-en elk toont zijn eigen naam. Ze werken in labels, tooltips en links. Wijs een knoop aan om
-zijn tooltip te zien.
+en elk toont zijn eigen naam. In labels en links werken ze zoals ze zijn; in een tooltip
+schrijft u twee backslashes. Wijs een knoop aan om zijn tooltip te zien.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +82,10 @@ Om een backslash te schrijven, gebruikt u er twee: `"C:\\temp"`.
 
 - `\N` is de naam van de knoop. Het werkt alleen op knopen.
 - `\G` is de naam van de graaf, of van het cluster, waar een label bij hoort.
-- `\L` is het label zelf. Het is voor links, niet voor labels. In een tooltip krijgt u alleen
-  een `L`, ook in Graphviz.
+- `\L` is het label zelf. Het is voor links en tooltips, niet voor labels.
+
+In een [tooltip](./links#tooltip) hebben deze codes en `\E`, `\T` en `\H` twee
+backslashes nodig: `\\N`. Met één krijgt u alleen de letter. Dat is ook in Graphviz zo.
 
 ```dot sample
 digraph shop {

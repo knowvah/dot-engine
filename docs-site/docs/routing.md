@@ -47,8 +47,8 @@ Good to know:
 - **`ortho`** ignores [ports](./ports), and makes no room for labels: use
   [`xlabel`](./label-position#xlabel) instead of `label`.
 - Except in dot, curves around the nodes need nodes that do not overlap.
-- **`compound`** is for fdp: edges that also go around clusters. In twopi, a cycle
-  may be drawn with curves where Graphviz draws straight lines.
+- **`compound`** is for fdp: edges that also go around clusters.
+- In twopi, the edges of a cycle may be curves where Graphviz draws straight lines.
 - For a value that it does not know, there is a warning, and nothing changes.
 
 ## radius {#radius}

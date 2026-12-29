@@ -1,6 +1,6 @@
 ---
 description: Skriv texten för en nod, en kant eller en graf
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,13 +62,13 @@ Text bryts aldrig i rader åt dig. En lång etikett ger en bred nod.
 <KeywordFacts ids="type:escString" />
 
 Vissa koder står för ett namn. Ange en sådan etikett en gång, för alla noder eller kanter, så
-visar var och en sitt eget. De fungerar i etiketter, verktygstips och länkar. Peka på en nod
-för att se dess verktygstips.
+visar var och en sitt eget. De fungerar i etiketter och länkar som de är; i ett verktygstips
+skriver du två omvända snedstreck. Peka på en nod för att se dess verktygstips.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +81,10 @@ Om du vill skriva ett omvänt snedstreck använder du två: `"C:\\temp"`.
 
 - `\N` är nodens namn. Det fungerar bara för noder.
 - `\G` är namnet på grafen, eller klustret, som en etikett tillhör.
-- `\L` är själva etiketten. Den är till för länkar, inte för etiketter. I ett verktygstips får
-  du bara ett `L`, även i Graphviz.
+- `\L` är själva etiketten. Den är till för länkar och verktygstips, inte för etiketter.
+
+I ett [verktygstips](./links#tooltip) behöver de här koderna och `\E`, `\T` och `\H` två omvända
+snedstreck: `\\N`. Med ett får du bara bokstaven. Så är det även i Graphviz.
 
 ```dot sample
 digraph shop {

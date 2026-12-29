@@ -42,7 +42,7 @@ If there is a mistake in the commands, nothing is drawn, and there is a warning.
 
 | Command | Draws |
 |---|---|
-| `E x y w h`, `e x y w h` | An ellipse around `x y`, half as wide as `w` and as high as `h` say; `E` is filled |
+| `E x y w h`, `e x y w h` | An ellipse around `x y`; `w` is half its width and `h` half its height; `E` is filled |
 | `P n …`, `p n …` | A polygon with `n` corners, each an `x` and a `y`; `P` is filled |
 | `L n …` | A line through `n` points |
 | `b n …`, `B n …` | A curve with `n` control points; `b` is filled |

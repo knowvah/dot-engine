@@ -1,7 +1,7 @@
 ---
 description: 为表格单元格设置样式、添加链接并把边连到单元格
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -33,7 +33,7 @@ digraph {
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 线的粗细，以磅为单位；`0` 表示没有线。表格的 `BORDER`
-是它外围的线，同时也作用于单元格。要单独设置单元格，请用 `CELLBORDER` 设置全部单元格，或在某个单元格上用 `BORDER`。
+是它外围的线，同时也作用于单元格。要让单元格的线与表格的不同，请用 `CELLBORDER` 设置全部单元格，或在某个单元格上用 `BORDER`。
 
 ```dot sample
 digraph {

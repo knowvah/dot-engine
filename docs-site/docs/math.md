@@ -49,6 +49,25 @@ digraph {
   new line, but only if no letter follows: `\nu` is a Greek letter.
 - It does nothing for records and HTML-like labels, and gives a warning.
 
+## Formulas of several lines {#lines}
+
+Put the lines in an environment such as `aligned`. Each `&` is a place where the lines
+are aligned, and `\\` starts the next line.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+From a LaTeX document, copy one formula, with the `\begin{…}` and `\end{…}` around it:
+without them, `&` is a mistake. Leave out `\documentclass`, `\usepackage` and
+`\begin{document}`. A label holds a formula, not a document.
+
 ## MATH {#math}
 
 <KeywordFacts ids="html:MATH" />

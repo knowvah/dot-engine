@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Vykreslení do jiných formátů
@@ -33,6 +33,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` přijímá také tři názvy, které typ neuvádí. V TypeScriptu napište
+přetypování, například `'json0' as OutputFormat`.
+
+| Název | Co to je |
+|---|---|
+| `'json0'` | `'json'` bez kreslicích kroků |
+| `'imap-np'` | `'imap'` s obdélníkem pro každý uzel a ničím pro čáry hran |
+| `'cmapx-np'` | `'cmapx'` s obdélníkem pro každý uzel a ničím pro čáry hran |
 
 ## Kdy který použít
 

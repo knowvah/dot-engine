@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Aan de slag
 
@@ -9,7 +9,7 @@ pure TypeScript, zonder C: geen native Graphviz-binary en geen WASM-port.
 
 ::: tip Nieuw bij de bibliotheek?
 Lees eerst het [Overzicht](/nl/guide/overview) — het brengt de pijplijn in kaart
-(parseren/bouwen → lay-out → renderen / geometrie uitlezen) en de drie ingangen
+(parseren/bouwen → lay-out → renderen / geometrie uitlezen) en de ingangen
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), zodat u vóór
 de installatie weet welke ingang u moet nemen.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Geen runtime-afhankelijkheden. Het pakket `canvas` is een optionele peer-afhankelijkheid die
 alleen nodig is voor hostgetrouwe tekstmeting in Node — zie
-[Tekstmeting](/nl/guide/text-measurement). Het pakket levert drie ingangen
-(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), elk met
+[Tekstmeting](/nl/guide/text-measurement). Het pakket levert vier ingangen
+(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), elk met
 eigen `.d.ts`-typedeclaraties, declaration maps en source maps — "ga naar
 definitie" brengt u in de echte TypeScript-broncode, die naast de build wordt meegeleverd.
 
@@ -76,7 +77,7 @@ bevat een inleiding van één alinea.
 
 ## Volgende stappen
 
-- [Overzicht](/nl/guide/overview) — het denkmodel en de drie ingangen.
+- [Overzicht](/nl/guide/overview) — het denkmodel en de ingangen.
 - [Lay-out-engines](/nl/guide/engines) — de acht engines en wanneer u welke gebruikt.
 - [Een graaf bouwen in code](/nl/guide/build-a-graph) — de builder `createGraph`.
 - [Recepten](/nl/guide/recipes) — taakgerichte, uitvoerbare oplossingen.

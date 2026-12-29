@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Renderöinti muihin muotoihin
@@ -34,6 +34,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` ottaa myös kolme nimeä, joita tyypissä ei ole. Kirjoita TypeScriptissä
+tyyppimuunnos, kuten `'json0' as OutputFormat`.
+
+| Nimi | Mikä se on |
+|---|---|
+| `'json0'` | `'json'` ilman piirtovaiheita |
+| `'imap-np'` | `'imap'`, jossa on suorakulmio jokaiselle solmulle eikä mitään kaarten viivoille |
+| `'cmapx-np'` | `'cmapx'`, jossa on suorakulmio jokaiselle solmulle eikä mitään kaarten viivoille |
 
 ## Milloin mitäkin käytetään
 

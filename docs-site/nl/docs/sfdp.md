@@ -1,6 +1,6 @@
 ---
 description: Duizenden knopen tekenen
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Voor kantlabels die u als knopen tekent. Een knoop telt als label als zijn naam 
 `|edgelabel|`. Met `3` of `4` gaat hij naar het midden tussen de twee knopen waar hij
 tussen staat. `1` en `2` trekken hem er alleen naartoe, en doen vaak niets.
 
-In dot-engine stoppen `1` en `3` met een fout als u ook `overlap=prism` instelt. Graphviz
-crasht.
+Gebruik `1` of `3` niet samen met `overlap=prism`: dot-engine stopt dan met een fout, en
+Graphviz crasht.
 
 ```dot sample engine=sfdp
 graph {

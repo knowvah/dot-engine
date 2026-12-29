@@ -1,6 +1,6 @@
 ---
 description: ノードとエッジをクリックできるようにします
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -46,6 +46,8 @@ digraph {
 <KeywordFacts ids="attribute:tooltip" />
 
 ポインターを何かの上に置いたときに表示されるテキストです。リンクがなくても機能します。`tooltip` のないリンクはラベルを表示します。
+
+自分のページでは、塗りつぶしのないノードのツールチップは、テキストと輪郭の上でしか表示されません。[`style=filled`](./fills) で塗りつぶすか、ページに次の CSS を追加してください: `g.node a > * { pointer-events: all }`。
 
 ```dot sample
 digraph {

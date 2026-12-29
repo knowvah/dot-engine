@@ -1,6 +1,6 @@
 ---
 description: Zapisz wzór w etykiecie
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` to nadal [nazwa węzła](./labels#syntax-escape-n), a `\n` zaczyna nowy wiersz, ale
   tylko wtedy, gdy nie następuje po nim litera: `\nu` to litera grecka.
 - Nic nie robi dla rekordów i etykiet w stylu HTML i daje ostrzeżenie.
+
+## Wzory w kilku wierszach {#lines}
+
+Umieść wiersze w środowisku takim jak `aligned`. Każdy `&` to miejsce, w którym wiersze są
+wyrównywane, a `\\` zaczyna następny wiersz.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Z dokumentu LaTeX skopiuj jeden wzór razem z otaczającymi go `\begin{…}` i `\end{…}`:
+bez nich `&` jest błędem. Pomiń `\documentclass`, `\usepackage` i
+`\begin{document}`. Etykieta zawiera wzór, a nie dokument.
 
 ## MATH {#math}
 

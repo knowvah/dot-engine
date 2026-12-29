@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Render til andre formater
@@ -33,6 +33,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` tager også imod tre navne, som typen ikke nævner. I TypeScript skal du skrive et
+cast, såsom `'json0' as OutputFormat`.
+
+| Navn | Hvad det er |
+|---|---|
+| `'json0'` | `'json'` uden tegnetrinnene |
+| `'imap-np'` | `'imap'` med et rektangel for hver knude og intet for kanternes linjer |
+| `'cmapx-np'` | `'cmapx'` med et rektangel for hver knude og intet for kanternes linjer |
 
 ## Hvornår du bruger hvilket
 

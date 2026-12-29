@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Átállás a `dot` parancssori eszközről
@@ -55,8 +55,7 @@ lásd az [Elrendezésmotorok](/hu/guide/engines) oldalon.
 ## `-T<format>` — a kimeneti formátum
 
 A `renderSvg` csak SVG-t tud; minden máshoz használja a `render(g, format, opts?)`
-függvényt. A @knowvah/dot-engine `OutputFormat` uniója ezeket a `-T` célokat fedi
-le:
+függvényt. Ezek az általa lefedett `-T` célok:
 
 | `-T` érték | @knowvah/dot-engine `format` sztring | Megjegyzések |
 |---|---|---|
@@ -64,10 +63,16 @@ le:
 | `-Tdot` | `'dot'` | DOT-forráskód hozzáadott elrendezési attribútumokkal (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + `_draw_`/`_ldraw_` xdot utasítások |
 | `-Tjson` | `'json'` | a teljes gráf JSON-ként |
+| `-Tjson0` | `'json0'` | `json` a rajzolási lépések nélkül |
 | `-Tplain` | `'plain'` | szóközzel tagolt csúcs-/élgeometria |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, az éleknél portkoordinátákkal kiegészítve |
 | `-Timap` | `'imap'` | kiszolgálóoldali HTML-képtérkép |
+| `-Timap_np` | `'imap-np'` | `imap`, minden csúcshoz egy téglalappal, az élek vonalaihoz semmivel |
 | `-Tcmapx` | `'cmapx'` | kliensoldali HTML `<map>` elem |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx`, minden csúcshoz egy téglalappal, az élek vonalaihoz semmivel |
+
+Az `OutputFormat` típus nem sorolja fel a `'json0'`, `'imap-np'` és `'cmapx-np'` értéket:
+TypeScriptben írjon típuskényszerítést, például `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

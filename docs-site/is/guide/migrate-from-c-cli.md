@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Flutningur frá skipanalínuverkfærinu `dot`
@@ -54,7 +54,7 @@ samræmisflokk.
 ## `-T<format>` — úttakssniðið
 
 `renderSvg` býður aðeins SVG; notaðu `render(g, format, opts?)` fyrir allt annað.
-`OutputFormat`-sambandið í @knowvah/dot-engine nær yfir þessi `-T`-markmið:
+Þetta eru `-T`-markmiðin sem það nær yfir:
 
 | `-T`-gildi | `format`-strengur í @knowvah/dot-engine | Athugasemdir |
 |---|---|---|
@@ -62,10 +62,16 @@ samræmisflokk.
 | `-Tdot` | `'dot'` | DOT-frumkóði með uppsetningareigindum (`pos`, `bb`, ...) bættum við |
 | `-Txdot` | `'xdot'` | DOT + `_draw_`/`_ldraw_` xdot-fyrirmæli |
 | `-Tjson` | `'json'` | allt grafið sem JSON |
+| `-Tjson0` | `'json0'` | `json` án teikniskrefanna |
 | `-Tplain` | `'plain'` | rúmfræði hnúta/leggja aðgreind með bilum |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, auk port-hnita á leggjum |
 | `-Timap` | `'imap'` | HTML-myndakort á þjónshlið |
+| `-Timap_np` | `'imap-np'` | `imap` með rétthyrningi fyrir hvern hnút og engu fyrir línur leggjanna |
 | `-Tcmapx` | `'cmapx'` | HTML `<map>`-stak á biðlarahlið |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` með rétthyrningi fyrir hvern hnút og engu fyrir línur leggjanna |
+
+Tegundin `OutputFormat` telur ekki upp `'json0'`, `'imap-np'` og `'cmapx-np'`: í TypeScript
+skaltu skrifa tegundarbreytingu, til dæmis `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

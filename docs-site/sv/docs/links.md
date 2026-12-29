@@ -1,6 +1,6 @@
 ---
 description: Gör noder och kanter klickbara
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ För en kant ligger länken på linjen och på alla dess etiketter.
 
 Texten som visas när pekaren vilar på något. Den fungerar även utan en länk. En länk utan en
 `tooltip` visar etiketten.
+
+På din egen sida har en nod utan fyllning verktygstips bara på sin text och sin kontur. Fyll
+den med [`style=filled`](./fills), eller lägg till den här CSS-koden på sidan:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

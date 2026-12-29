@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -48,7 +48,7 @@ alla), on
 Työkalut yhdistävät sen raportointihetkellä: `PARITY-dot.md` erottaa
 **hyväksytyt erot** **seuratusta** työjonosta, ja sääntöportti ottaa sallittujen
 luettelonsa siitä. Alla olevat proosaosiot selittävät jokaisen merkinnän (A1 on
-voimassa; A2, A3, A6b ja A8 on suljettu ja säilytetty historiana; A10:llä ei ole ollut voimassa olevaa merkintää sen jälkeen, kun graphviz 16.1.3 poisti sen id:t läpikäynneistä). Kaksi CI-testiä
+voimassa; A2, A3, A6b, A8, A11, A13 ja A18 on suljettu ja säilytetty historiana; A10 on voimassa, mutta sillä ei ole merkintöjä sen jälkeen, kun sen id:t poistuivat läpikäynneistä). Kaksi CI-testiä
 estää tätä luetteloa rapistumasta huomaamatta: `accepted-divergences.test.ts`
 valvoo, että jokainen hyväksytty graafi yhä poikkeaa, ja
 `registry-staleness.test.ts` epäonnistuu, kun moottorikohtaisen rekisterin
@@ -165,9 +165,9 @@ kääntää sovitetun splinin segmenttimäärän (kaksi muuta tunnistetta,
 pelkkänä sijaintierona ilman palamäärän kääntymistä). Hyväksytty moottoriraidan
 tasolla tiedoston `test/corpus/accepted-divergences-engines.json` kautta, joka
 yhdistetään `PARITY-twopi.md`:hen `parity-report.ts`:llä — sama yhdistäminen, jonka
-`accepted.ts` tekee dot-raidan `PARITY-dot.md`:lle. Kaikki yhdeksän tunnistetta
-saavat nyt twopin xdot-raidalla arvion `oracle-nondeterministic`, koska natiivi itse
-vaihtelee niillä: katso alla oleva ratkaisua koskeva kappale.
+`accepted.ts` tekee dot-raidan `PARITY-dot.md`:lle. [U13](#u13):een asti kaikki yhdeksän tunnistetta
+saivat twopin xdot-raidalla arvion `oracle-nondeterministic`, koska natiivi itse
+vaihteli niillä: katso alla oleva ratkaisua koskeva kappale.
 
 `oldarrows`-juurisyyanalyysi (2026-07-28) paikansi perheen pistemääräoireen täsmällisen
 kääntymiskohdan. Sen `i`–`Z`–`I`-viuhka on kollineaarinen renkaan halkaisijalla, ja
@@ -292,7 +292,7 @@ koska aiempi commitoitu läpikäynti edelsi edellisen mission porttaustilaa.
 `neato`:n läpäisyprosentti nousi 90.5 %:sta, kun 16.1:n disassemblyn yhdistetyt
 stress-ytimet saavuttivat tuotannon kD-polun (16.1:n jälkeiset jatkotyöt, osa 5, T15):
 83 id:tä, jotka poikkesivat ratkaisijan ajautuman vuoksi, läpäisee nyt, niiden joukossa
-aiemmin hyväksytty id-kohtainen jäänne `2619_2`, jonka hyväksyntä on peruttu; graphviz 16.1.2:ssa kaksi `neato`-id:tä ±0.5 pt:n ulkopuolella olivat `2784` (A10) ja `2371` (A1-ajautuma); versiossa 16.1.3 `2784` on pois läpikäynneistä seuraavaan `dot`-kyselyyn asti (#358) ja `2371` on ainoa.)
+aiemmin hyväksytty id-kohtainen jäänne `2619_2`, jonka hyväksyntä on peruttu; graphviz 16.1.2:ssa kaksi `neato`-id:tä ±0.5 pt:n ulkopuolella olivat `2784` (A10) ja `2371` (A1-ajautuma); versiossa 16.1.3 `2784` on pois läpikäynneistä (A10) ja `2371` on ainoa.)
 
 (Ensimmäinen ajo, 2026-07-11 762 kohteella, mittasi 263/311/260 ±0.5 pt:n
 sisällä — hyppy nykyisiin lukemiin tuli sittemmin toteutetuista
@@ -340,7 +340,7 @@ moottorikohtaisilla kojelaudoilla
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Missä sfdp:n ratkaisijan ajautuma alkaa (osa 10, T2).** Instrumentoitu natiivi sfdp, jota seurattiin porttia vastaan pienillä id:illä, poikkeaa ensimmäisen kerran hylkimisvoiman `pow(dist, 1-p)` viimeisessä bitissä (`lib/sfdpgen/spring_electrical.c:625,617`; portti `spring-electrical.ts:260`). Kohteessa `flatedge` `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` antaa natiivisti `...8811p+2` ja portissa `...8812p+2`; `graphs-p` ja `1767` alkavat samoin. Mukautuva jäähdytys vahvistaa bitin: se yltää arvoon `x[0]` iteraatiolla 5, `max|dx|` on 2.4e-9 iteraatiolla 100 ja 3.9e-5 iteraatiolla 200, ja askel kääntyy iteraatiolla 244. Kaksi kontrolloitua ajoa vahvistaa tämän. Kun natiivin bitit asetetaan täsmälleen näille 8 kutsulle, `flatedge`n 62090-rivinen jälki on identtinen, ja macOS:n oikealla `pow`:lla Node-API-lisäosan takana 288:lla 292:sta läpäisemättömästä id:stä on bitti bitiltä identtinen jälki (loput 4, kaikki `overlap=false`, eroavat vain kohdassa `xfinal`). Operaatiojärjestys ja fuusio ratkaisijassa, monitasossa, quadtreessa ja harvassa koodissa suljettiin pois. Tämä on isännän libm, hyväksytty luokassa A1 (ks. `pow`-kohta alla olevassa tunnettujen aukkojen luettelossa); `src/` ei muuttunut, joten luvut pysyvät 632:ssa 929:stä. Vain macOS:llä tehty koe yltää noin 923:een 929:stä; se mittaa oraakkelin `pow`:ia eikä ole jotain, minkä kirjasto osaa kaikilla isänteillä. `Math.pow` hylkimisvoimassa läpäisee 153 näistä 292:sta mutta heikentää 6 tänään läpäisevää id:tä, joten sitä ei otettu käyttöön. Taulukon sfdp-rivi vastaa [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md):n riviä: 3 poikkeavaa plus 291 hyväksyttyä antaa 294 graphviz 16.1.3:lla, ja yksi id (`linux.x86-neatosplines_neato1`) on siellä merkitty oraakkelin ei-deterministiseksi.
+**Missä sfdp:n ratkaisijan ajautuma alkaa (osa 10, T2).** Instrumentoitu natiivi sfdp, jota seurattiin porttia vastaan pienillä id:illä, poikkeaa ensimmäisen kerran hylkimisvoiman `pow(dist, 1-p)` viimeisessä bitissä (`lib/sfdpgen/spring_electrical.c:625,617`; portti `spring-electrical.ts:260`). Kohteessa `flatedge` `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` antaa natiivisti `...8811p+2` ja portissa `...8812p+2`; `graphs-p` ja `1767` alkavat samoin. Mukautuva jäähdytys vahvistaa bitin: se yltää arvoon `x[0]` iteraatiolla 5, `max|dx|` on 2.4e-9 iteraatiolla 100 ja 3.9e-5 iteraatiolla 200, ja askel kääntyy iteraatiolla 244. Kaksi kontrolloitua ajoa vahvistaa tämän. Kun natiivin bitit asetetaan täsmälleen näille 8 kutsulle, `flatedge`n 62090-rivinen jälki on identtinen, ja macOS:n oikealla `pow`:lla Node-API-lisäosan takana 288:lla 292:sta läpäisemättömästä id:stä on bitti bitiltä identtinen jälki (loput 4, kaikki `overlap=false`, eroavat vain kohdassa `xfinal`). Operaatiojärjestys ja fuusio ratkaisijassa, monitasossa, quadtreessa ja harvassa koodissa suljettiin pois. Tämä on isännän libm, hyväksytty luokassa A1 (ks. `pow`-kohta alla olevassa tunnettujen aukkojen luettelossa); `src/` ei muuttunut, joten luvut pysyivät tuon läpikäynnin 632:ssa 929:stä. Vain macOS:llä tehty koe yltää noin 923:een 929:stä; se mittaa oraakkelin `pow`:ia eikä ole jotain, minkä kirjasto osaa kaikilla isänteillä. `Math.pow` hylkimisvoimassa läpäisee 153 näistä 292:sta mutta heikentää 6 tänään läpäisevää id:tä, joten sitä ei otettu käyttöön. Taulukon sfdp-rivi vastaa [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md):n riviä: 663 955:stä läpäisee, ja loput 292 on hyväksytty.
 
 **A1-drift-luokkahyväksyntä (iteratiiviset moottorit, laskettu jäsenyys).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -1050,10 +1050,6 @@ ulkopuolelle (”destination point not in any triangle”): `makeMultiSpline` pa
 tavalliseen reititykseen jokaiselle yhdistetylle 2-syklille.
 [#450](https://github.com/knowvah/dot-engine/issues/450):stä lähtien alle 1e-6:n päässä
 ulkopuolella oleva päätepiste saa lähimmän kolmion, kummallakin puolella.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1379,8 +1375,8 @@ Moottoreilla `dot`, `osage` ja `patchwork` molemmat läpäisevät.
 `2783`:lla on sama muoto kuin `2784`:llä, ja se tuli läpikäynteihin graphviz 16.1.2:ssa.
 Versiossa 16.1.2 sen 15 porttausvirherivillä ei ollut rekisterimerkintää, joten
 kojelaudat näyttivät ne hyväksymättöminä porttausvirheinä; samoin `2784`:n `json`-rivit moottoreilla
-`twopi`, `neato`, `fdp` ja `sfdp`. `1ac8efd5`:stä yllä mainittuihin 16.1.3:n
-merkintöihin asti yhdelläkään 30 rivistä ei ollut sellaista.
+`twopi`, `neato`, `fdp` ja `sfdp`. `1ac8efd5`:stä lähtien, joka poisti `2784`:n merkinnät,
+kummallakaan id:llä ei ole sellaista.
 
 **Mitä tapahtuu.** `lib/pack/pack.c` tallentaa komponentin varaamat solut
 `PointSet`iin. Tiedostossa `2784` (yksi 3e16 pt korkea solmu, `splines="ortho"`)
@@ -1713,8 +1709,8 @@ renderöinnin ohitus: `2750`:n natiivi lopetus tulee kirjastosta
 
 **`dot`-kysely, 26 tunnistetta**, ensimmäisen asettelun ilmoittaman virheen mukaan. 25 oli
 kyselyssä versiossa 16.1.1 (kaikki conformant paitsi `2781` ja `2781_1`, jotka olivat
-structural-match). Toisen yhden otti mukaan
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Versiolla 16.1.3 uudelleen
+structural-match). Toisen, `2746`:n, otti mukaan
+[#298](https://github.com/knowvah/dot-engine/issues/298). Versiolla 16.1.3 uudelleen
 ajettu kysely kirjaa sen oraakkelivirheeksi.
 
 | ensimmäinen virhe | id:t |

@@ -1,6 +1,6 @@
 ---
 description: 노드, 에지, 그래프의 텍스트를 씁니다
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -66,13 +66,13 @@ digraph {
 <KeywordFacts ids="type:escString" />
 
 일부 코드는 이름을 대신합니다. 이런 레이블을 모든 노드나 에지에 한 번만
-지정하면, 각각 자기 것을 보여 줍니다. 이 코드는 레이블, 툴팁, 링크에서
-동작합니다. 노드에 포인터를 올리면 툴팁이 보입니다.
+지정하면, 각각 자기 것을 보여 줍니다. 이 코드는 레이블과 링크에서는
+그대로 동작합니다. 툴팁에서는 백슬래시를 두 개 쓰세요. 노드에 포인터를 올리면 툴팁이 보입니다.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -85,8 +85,11 @@ digraph {
 
 - `\N`은 노드의 이름입니다. 노드에서만 동작합니다.
 - `\G`는 레이블이 속한 그래프 또는 클러스터의 이름입니다.
-- `\L`은 레이블 자체입니다. 레이블이 아니라 링크를 위한 것입니다.
-  툴팁에서는 `L`만 나오며, Graphviz에서도 마찬가지입니다.
+- `\L`은 레이블 자체입니다. 레이블이 아니라 링크와 툴팁을 위한 것입니다.
+
+[툴팁](./links#tooltip)에서는 이 코드들과 `\E`, `\T`, `\H`에 백슬래시가 두 개
+필요합니다. `\\N`처럼 씁니다. 하나만 쓰면 글자만 나옵니다. Graphviz에서도
+마찬가지입니다.
 
 ```dot sample
 digraph shop {

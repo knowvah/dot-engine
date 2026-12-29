@@ -1,6 +1,6 @@
 ---
 description: Brug farver, der passer godt sammen
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Dette er skemaerne fra ColorBrewer, lavet til kort. Navnet har to dele: familiens navn og hvor
-mange farver du vil have, fra 3 op til 8, 9, 11 eller 12. Så `blues3` har tre blå farver, og
-`blues9` har ni. Tag det mindste, der har nok: dets farver er de nemmeste at skelne fra
-hinanden.
+mange farver du vil have. Det mindste er 3; det største er 8, 9, 11 eller 12, hvilket afhænger af
+familien. Så `blues3` har tre blå farver, og `blues9` har ni. Tag det mindste, der har nok: dets
+farver er de nemmeste at skelne fra hinanden.
 
 ## colorscheme {#colorscheme}
 

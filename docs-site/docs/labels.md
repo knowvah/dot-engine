@@ -62,13 +62,13 @@ Text is never broken into lines for you. A long label makes a wide node.
 <KeywordFacts ids="type:escString" />
 
 Some codes stand for a name. Set such a label once, for all nodes or edges, and
-each shows its own. They work in labels, tooltips and links. Point at a node
-to see its tooltip.
+each shows its own. They work in labels and links as they are; in a tooltip, write
+two backslashes. Point at a node to see its tooltip.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +81,10 @@ To write a backslash, use two: `"C:\\temp"`.
 
 - `\N` is the name of the node. It works only on nodes.
 - `\G` is the name of the graph, or of the cluster, that a label belongs to.
-- `\L` is the label itself. It is for links, not for labels. In a tooltip you only get
-  an `L`, in Graphviz too.
+- `\L` is the label itself. It is for links and tooltips, not for labels.
+
+In a [tooltip](./links#tooltip), these codes and `\E`, `\T` and `\H` need two
+backslashes: `\\N`. With one, you only get the letter. This is so in Graphviz too.
 
 ```dot sample
 digraph shop {

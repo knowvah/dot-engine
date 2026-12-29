@@ -1,6 +1,6 @@
 ---
 description: Udělejte z uzlů a hran klikatelné prvky
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ U hrany je odkaz na čáře a na všech jejích popiscích.
 
 Text, který se objeví, když ukazatel na něčem spočine. Funguje i bez odkazu. Odkaz bez
 `tooltip` ukazuje popisek.
+
+Na vaší vlastní stránce má uzel bez výplně tooltip jen na svém textu a obrysu.
+Vyplňte ho pomocí [`style=filled`](./fills), nebo do stránky přidejte toto CSS:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

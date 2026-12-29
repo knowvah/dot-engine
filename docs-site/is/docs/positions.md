@@ -1,5 +1,5 @@
 ---
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 description: Segðu hvar hnútar eiga að vera, og láttu aðeins teikna
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -117,8 +117,8 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 Skilur tölurnar eftir eins og þær eru í stað þess að færa teikninguna neðst til vinstri. Í
-dot-engine gerir aðeins `nop` þetta; neato hunsar það, þó ekki í Graphviz. Þú sérð það í
-textasniðunum, þar sem staðsetningarnar eru.
+dot-engine virkar það aðeins með `nop`. Í Graphviz virkar það líka með neato. Þú sérð það
+í textasniðunum, þar sem staðsetningarnar eru.
 
 ```dot sample engine=nop
 graph {

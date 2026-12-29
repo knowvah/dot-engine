@@ -1,6 +1,6 @@
 ---
 description: Kirjutage sildile valem
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` on endiselt [sõlme nimi](./labels#syntax-escape-n) ja `\n` alustab uut rida, kuid
   ainult siis, kui sellele ei järgne tähte: `\nu` on kreeka täht.
 - Kirjete ja HTML-laadsete siltide puhul see ei tee midagi ja annab hoiatuse.
+
+## Mitmerealised valemid {#lines}
+
+Pange read keskkonda nagu `aligned`. Iga `&` on koht, mille järgi read
+joondatakse, ja `\\` alustab järgmist rida.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Kopeerige LaTeX-dokumendist üks valem koos seda ümbritsevate `\begin{…}` ja `\end{…}` käskudega:
+ilma nendeta on `&` viga. Jätke välja `\documentclass`, `\usepackage` ja
+`\begin{document}`. Silt hoiab valemit, mitte dokumenti.
 
 ## MATH {#math}
 

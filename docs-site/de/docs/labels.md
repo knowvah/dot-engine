@@ -1,6 +1,6 @@
 ---
 description: Schreiben Sie den Text eines Knotens, einer Kante oder eines Graphen
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,14 @@ Text wird nie für Sie in Zeilen umbrochen. Ein langes Label ergibt einen breite
 <KeywordFacts ids="type:escString" />
 
 Manche Codes stehen für einen Namen. Setzen Sie ein solches Label einmal, für alle Knoten
-oder Kanten, und jedes zeigt seinen eigenen. Sie funktionieren in Labels, Tooltips und Links.
-Zeigen Sie mit dem Mauszeiger auf einen Knoten, um seinen Tooltip zu sehen.
+oder Kanten, und jedes zeigt seinen eigenen. In Labels und Links funktionieren sie so, wie sie
+sind; in einem Tooltip schreiben Sie zwei Backslashes. Zeigen Sie mit dem Mauszeiger auf einen
+Knoten, um seinen Tooltip zu sehen.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +83,10 @@ Um einen Backslash zu schreiben, verwenden Sie zwei: `"C:\\temp"`.
 
 - `\N` ist der Name des Knotens. Es funktioniert nur bei Knoten.
 - `\G` ist der Name des Graphen oder des Clusters, zu dem ein Label gehört.
-- `\L` ist das Label selbst. Es ist für Links gedacht, nicht für Labels. In einem Tooltip
-  erhalten Sie nur ein `L`, auch in Graphviz.
+- `\L` ist das Label selbst. Es ist für Links und Tooltips gedacht, nicht für Labels.
+
+In einem [Tooltip](./links#tooltip) brauchen diese Codes und `\E`, `\T` und `\H` zwei
+Backslashes: `\\N`. Mit einem erhalten Sie nur den Buchstaben. Das ist auch in Graphviz so.
 
 ```dot sample
 digraph shop {

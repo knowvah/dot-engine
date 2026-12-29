@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -26,7 +26,7 @@ sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 （算法层面的移植状态清单）。
 
 哪些图属于*已接受*（下文第 1 类）的**机器可读**权威来源是
-[`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)。工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3、A6b 和 A8 已关闭，仅作为历史保留；自 graphviz 16.1.3 把它的 id 移出扫描起，A10 已没有有效条目，仅作为历史保留）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
+[`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json)。工具链在生成报告时会将其合并：`PARITY-dot.md` 把**已接受的差值**与**已跟踪的**待办项区分开，规则门禁的允许列表也来自它。下面的叙述性章节解释每一个条目（A1 仍然有效；A2、A3、A6b、A8、A11、A13 和 A18 已关闭，仅作为历史保留；A10 仍然有效，但自它的 id 离开扫描起已没有条目）。两项 CI 测试防止这份列表悄无声息地过时：`accepted-divergences.test.ts` 强制要求每个已接受的图仍然存在差异，而 `registry-staleness.test.ts` 会在某个引擎注册表中的条目不再与其已提交的扫描行相符时失败。
 
 ---
 
@@ -65,7 +65,7 @@ twopi arrows family EXONERATED...” 条目）直接证明了其机制：导出�
 `splineEdgesShifted`，会在 `graphs-arrows` 上产生**完全一致**的输出（`Z->I` 变得与参照程序逐字节相同，样条同为 7/14 个点）——所以这一差异 100% 是 `twopi` 的 PRISM 重叠消除求解器在路由之前产生的节点位置漂移，移植版的样条路由/输出已被排除嫌疑。在 8 个 id 中的 6 个上，可见的症状是贝塞尔点数翻转（`unfilled_bezier[ptCount]: 8 vs 14`）：`Proutespline` 拟合出的分段数对漂移后的节点位置落在障碍物边界的哪一侧很敏感，所以 PRISM 迭代求解下游一个不足 1 ULP 的位置差异，就会翻转拟合样条的段数（另外 2 个 id，
 `graphs-arrowsize`/`nshare-arrows_dot`，表现出同样的漂移，但只是较小的纯位置差值，没有分段数翻转）。该差异在引擎轨道层面通过
 `test/corpus/accepted-divergences-engines.json` 被接受，并由 `parity-report.ts` 并入
-`PARITY-twopi.md`——与 `accepted.ts` 为 dot 轨道的 `PARITY-dot.md` 所做的合并相同。全部九个 id 现在在 twopi xdot 轨道上都记为 `oracle-nondeterministic`，因为原生程序自身在这些 id 上的输出会变化：见下面的裁定段落。
+`PARITY-twopi.md`——与 `accepted.ts` 为 dot 轨道的 `PARITY-dot.md` 所做的合并相同。在 [U13](#u13) 之前，全部九个 id 在 twopi xdot 轨道上都记为 `oracle-nondeterministic`，因为原生程序自身在这些 id 上的输出会变化：见下面的裁定段落。
 
 `oldarrows` 的根因分析（2026-07-28）精确定位了该族点数症状的翻转位置。它的 `i`–`Z`–`I` 扇形共线于一条环的直径上，而 pathplan `directVis` 的 `intersect()` 在障碍物顶点“位于”线段上时会阻断视线——此时 `wind()` 的 1e-4 共线容差使得即使一个距线段 270pt 的节点也被算作共线，而 `inBetween()`（假定共线）随后退化为只测试 **x 投影**：当且仅当顶点的 x 严格落在两个端点 x 坐标之间只有 1 ULP 宽的区间内时，该顶点才阻断视线。因此，镜像对称的两条径向边中哪一条会弯曲，取决于 PRISM 求解结果中三个名义上相等的 x 值在最后一个 ULP 上的排序——C 弯曲的是 `Z->I`（节点 `i` 的轴向顶点落在其区间内），移植版弯曲的是 `i->Z`（节点 `I` 的顶点落在其自己的区间内）。在各方导出的障碍物集合上离线复现 `directVis`，能够精确重现各方的决定，并且把参照程序的路由前 `ND_pos` 注入移植版后得到 0 处差异（`attribution-twopi.json`）——路由和输出都是逐字节忠实的。
 
@@ -101,13 +101,13 @@ twopi arrows family EXONERATED...” 条目）直接证明了其机制：导出�
 
 （全集在 graphviz 16.1.2 中从 898 增至 933，移植版并无改动：先前的移植修复已使 53 个 id 变为 conformant，它们在重新运行 `dot` 调查时进入了扫描，而 18 个渲染跳过的 id 则离开了。）
 
-（`fdp` 的通过率自 77.5% 上升，是因为先前提交的那次扫描早于上一个任务的移植状态。`neato` 的通过率自 90.5% 上升，是因为 16.1 反汇编得到的融合 stress 内核进入了生产环境的 kD 路径（16.1 后续跟进第 5 部分，T15）：此前因求解器漂移而存在差异的 83 个 id 现已通过，其中包括先前被接受的逐 id 残余 `2619_2`，该接受已退役；在 graphviz 16.1.2 中，±0.5pt 之外的两个 `neato` id 是 `2784`（A10）和 `2371`（A1 漂移）；在 16.1.3 中，`2784` 在下一次 `dot` 调查（#358）之前不在扫描中，`2371` 是唯一的一个。）
+（`fdp` 的通过率自 77.5% 上升，是因为先前提交的那次扫描早于上一个任务的移植状态。`neato` 的通过率自 90.5% 上升，是因为 16.1 反汇编得到的融合 stress 内核进入了生产环境的 kD 路径（16.1 后续跟进第 5 部分，T15）：此前因求解器漂移而存在差异的 83 个 id 现已通过，其中包括先前被接受的逐 id 残余 `2619_2`，该接受已退役；在 graphviz 16.1.2 中，±0.5pt 之外的两个 `neato` id 是 `2784`（A10）和 `2371`（A1 漂移）；在 16.1.3 中，`2784` 不在扫描中（A10），`2371` 是唯一的一个。）
 
 （第一次扫描，2026-07-11，762 项时，测得 ±0.5pt 以内的分别为 263/311/260——升至当前比率，是因为此后落地的逐 id 修复，主要是 neato 未移植的 `user_pos`/`P_SET` 处理、引擎初始化的整合，以及 `setEdgeType` 宏与函数的修复。）
 
 与第一次扫描时不同，955 项全集中存在差异的行现在全部针对 graphviz 16.1.3 逐个归因：注入工具（`test/corpus/attribute-divergence.ts`）把原生参照程序路由前的 `ND_pos` 送入移植版并重新比较，每一个存在差异的 id 都是 `drift-exonerated`（一旦消除求解器漂移，移植版的路由和输出就能精确复现参照程序）。最后完成归因的是 sfdp 的新增项 `2753`、`2754`（[#257](https://github.com/knowvah/dot-engine/issues/257)）和 `2825`（[#421](https://github.com/knowvah/dot-engine/issues/421)），时间为 2026-12-26。fdp `1436` 在 [#211](https://github.com/knowvah/dot-engine/issues/211) 之前是例外，fdp `2717` 在 [#303](https://github.com/knowvah/dot-engine/issues/303) 移植 16.1.2 的 `mapc`（见 [16.1.2 移植](#pending-16-1-2-ports)）之前是例外：移植版现在给出原生的多数布局。在 graphviz 16.1.2 中，原生自身对 `2717` 的输出在两种布局之间变化（按格式不同，20 次抽样中有 13 到 18 次为多数布局）；16.1.3 只给出多数布局，`2717` 在每次扫描中都通过。fdp 的 `1436`、`2760`、`2768`、`2768_1`、`2768_2`、`2769`、`2769_1` 和 `2769_2` 是同一个确定性缺陷（[#224](https://github.com/knowvah/dot-engine/issues/224)），自它修复以来在每次扫描中都通过：在原生 `deriveGraph` 中，同名的两个簇，或同名的一个簇和一个节点，共用一个派生节点，而移植版构建了两个。如果有一条边从两个同名兄弟簇中的第一个引出，原生程序会发生段错误（对另一个图的节点调用 `agedge`）；移植版绘制该图，并在放置该簇的节点时忽略那条边。其中一个是单独接受的逐 id 残余：sfdp `241_0` 的宿主 libm `pow` 漂移（由 T28 重新诊断；自 `12dddc48` 起其注入行为 `drift-exonerated`）。自 [#450](https://github.com/knowvah/dot-engine/issues/450) 起它低于 0.01 pt，其接受已退役。sfdp `2556` 的 NaN 布局曾是第二个；自 [#208](https://github.com/knowvah/dot-engine/issues/208) 起它与原生一致，其接受已退役（[A6b](#a6b-degenerate-nan-layout)）。自 `fix(T9): start swapped cdt faces at the new diagonal as gts does` 起，fdp `241_0` 已通过（参见 A9 下的 fdp 段落）。fdp `2471` 和 sfdp `2371` 此前在注入之后保留的边标签位置（`lp`）仍不同，即 xlabel 放置器选了不同的候选。移植版的 `dotneato_closest` 改为按 clang 融合后的 de Casteljau 求值和 DIST2 方式舍入后，`2471` 已经消除：此前它的边标签锚点相差 1-2 ULP，使放置器的严格包含判断翻转。移植版的 R 树像 C 一样按值复制矩形之后，`2371` 已经消除。`2471` 的原生 fdp 布局每次运行都会变化，因此其行只记录一次运行。（sfdp 的 `42` 是 A1 漂移，参见 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md)。）
 
-**sfdp 求解器漂移从哪里开始（第 10 部分，T2）。** 对插桩的原生 sfdp 在小 id 上与移植版对照追踪，首次分歧出现在斥力中 `pow(dist, 1-p)` 的最后一位（`lib/sfdpgen/spring_electrical.c:625,617`；移植版 `spring-electrical.ts:260`）。在 `flatedge` 上，`pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` 在原生中得到 `...8811p+2`，在移植版中得到 `...8812p+2`；`graphs-p` 和 `1767` 的开头相同。自适应冷却会放大这一位：它在第 5 次迭代到达 `x[0]`，`max|dx|` 在第 100 次迭代为 2.4e-9、第 200 次为 3.9e-5，步长在第 244 次迭代翻转。两次受控运行证实了这一点。在恰好这 8 次调用上采用原生的位，`flatedge` 的 62090 行追踪即完全一致；在 Node-API 插件后使用 macOS 真实的 `pow`，未通过的 292 个 id 中有 288 个追踪逐位一致（其余 4 个均为 `overlap=false`，只在 `xfinal` 处不同）。求解器、多层部分、四叉树和稀疏代码中的运算顺序与融合已被排除。这是宿主的 libm，在 A1 下被接受（见下方已知差距列表中的 `pow` 一项）；`src/` 没有改动，所以计数仍是 929 中的 632。仅限 macOS 的实验达到了 929 中约 923；这衡量的是参照程序的 `pow`，并不是库在每台主机上都能做到的事。在斥力中使用 `Math.pow` 能通过这 292 个中的 153 个，但会使 6 个当前通过的 id 回退，因此没有采用。表中的 sfdp 行与 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) 的行相同：3 个存在差异加 291 个已接受，得到 graphviz 16.1.3 下的 294，且有一个 id（`linux.x86-neatosplines_neato1`）在那里被列为参照程序非确定。
+**sfdp 求解器漂移从哪里开始（第 10 部分，T2）。** 对插桩的原生 sfdp 在小 id 上与移植版对照追踪，首次分歧出现在斥力中 `pow(dist, 1-p)` 的最后一位（`lib/sfdpgen/spring_electrical.c:625,617`；移植版 `spring-electrical.ts:260`）。在 `flatedge` 上，`pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` 在原生中得到 `...8811p+2`，在移植版中得到 `...8812p+2`；`graphs-p` 和 `1767` 的开头相同。自适应冷却会放大这一位：它在第 5 次迭代到达 `x[0]`，`max|dx|` 在第 100 次迭代为 2.4e-9、第 200 次为 3.9e-5，步长在第 244 次迭代翻转。两次受控运行证实了这一点。在恰好这 8 次调用上采用原生的位，`flatedge` 的 62090 行追踪即完全一致；在 Node-API 插件后使用 macOS 真实的 `pow`，未通过的 292 个 id 中有 288 个追踪逐位一致（其余 4 个均为 `overlap=false`，只在 `xfinal` 处不同）。求解器、多层部分、四叉树和稀疏代码中的运算顺序与融合已被排除。这是宿主的 libm，在 A1 下被接受（见下方已知差距列表中的 `pow` 一项）；`src/` 没有改动，所以计数仍停留在那次扫描的 929 中的 632。仅限 macOS 的实验达到了 929 中约 923；这衡量的是参照程序的 `pow`，并不是库在每台主机上都能做到的事。在斥力中使用 `Math.pow` 能通过这 292 个中的 153 个，但会使 6 个当前通过的 id 回退，因此没有采用。表中的 sfdp 行与 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) 的行相同：955 项中有 663 项通过，其余 292 项已接受。
 
 下面的类别接受将这个被排除嫌疑的集合形式化；实时计数见各引擎仪表板（[`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md)、[`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md)、[`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)）。
 
@@ -375,10 +375,6 @@ job->clip)` 为每个节点设置门槛（emit.c:1806-1809），而在这条中�
 **当时为何接受（由受控实验表明；历史记录）。** 一个仅改变 `-ffp-contract` 的独立 C 测试程序，在出现差异的六边形顶点上复现了双方：`-ffp-contract=on` → `310.29250168188713`（匹配参照程序），`-ffp-contract=off` → `310.29250168188707`（匹配移植版），出现差异的运算被隔离到顶点 `i=3`（融合时 `R.x=-0.50000000000000011`，未融合时 `-0.5`）。第二个输入注入实验（唯一变量：ortho 的输入值）确认了放大器：把 C 精确的 `coord`/`xsize`/`ysize` 喂给移植版自己的 `orthoEdges`，会使全部 4 处通道差异归零——ortho 代码没有缺陷，它只是对其输入中 1-2 ULP 的偏移很敏感（C 自己的迷宫代价路由也是如此）。当时它作为编译产物被接受；现在移植版也融合了这一处。完整诊断：`plans/ortho-2620-residual/analysis/2620-ortho-route.md`。
 
 **被模拟的例外（未被接受）：`visibility.c:area2`。** 有一个收缩位置被逐位复现，而不是被接受：pathplan 的 `area2` 编译为 `fnmul`+`fmadd`（精确的第一个乘积 − 舍入后的第二个），因此它的符号并非对线段上的每个点都为 0，即使查询点与线段端点逐位相等也不是如此。`src/pathplan/visibility.ts` 融合了同一个乘积，`src/pathplan/triang.ts:area2Sign` 取其符号：在普通与融合符号可证明一致的地方，由普通差值决定；对接近零的情形，由融合值决定。在 graphviz!5265（[U12](#u12)）之前，该函数是 `triang.c:ccw`，当这个符号把一个端点置于所有三角形之外时（“destination point not in any triangle”），`Pshortestpath` 失败：随后 `makeMultiSpline` 对每一个合并的 2 环都回退到普通路由。自 [#450](https://github.com/knowvah/dot-engine/issues/450) 起，在外侧距离小于 1e-6 的端点在两侧都取最近的三角形。
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -456,7 +452,7 @@ osage 轨道带有 `polypoly` 三联组（`graphs-polypoly`、`share-polypoly`�
 
 **受影响：** `circo`、`twopi`、`neato`、`fdp` 和 `sfdp` 上的 `2784` 和 `2783`。移植版在全部五个引擎的 xdot、`json` 和 imagemap 扫描中抛出错误。在 `plain` 扫描中，原生参照程序本身无法在扫描 300 秒的预算内完成，所以这些行是参照程序错误（`sfdp` `plain-ext` 上的 `2783` 是例外：原生版完成，而移植版抛出错误）。原生版在这些输入上需要 180 到 410 秒，所以机器负载较高时，`json` 或 imagemap 行也可能表现为参照程序错误。在 `dot`、`osage` 和 `patchwork` 上两者都通过。
 
-`2783` 与 `2784` 形态相同，在 graphviz 16.1.2 中进入扫描。在 16.1.2 中，它的 15 个移植版错误行没有注册表条目，所以仪表板把它们显示为未被接受的移植版错误；`2784` 在 `twopi`、`neato`、`fdp` 和 `sfdp` 上的 `json` 行也是如此。自 `1ac8efd5` 起直到上述 16.1.3 条目为止，这 30 行都没有条目。
+`2783` 与 `2784` 形态相同，在 graphviz 16.1.2 中进入扫描。在 16.1.2 中，它的 15 个移植版错误行没有注册表条目，所以仪表板把它们显示为未被接受的移植版错误；`2784` 在 `twopi`、`neato`、`fdp` 和 `sfdp` 上的 `json` 行也是如此。`1ac8efd5` 撤销了 `2784` 的条目，自那以后这两个 id 都没有条目。
 
 **发生了什么。** `lib/pack/pack.c` 把一个组件占用的单元格记录在一个 `PointSet` 中。对于 `2784`（一个高 3e16 pt 的单节点，`splines="ortho"`），忠实的整数 `step`/放置算术需要 2 011 656 764 个单元格；原生 16.1.0 用 482 秒完成，常驻内存 67.3 GB（峰值 101 GB）。移植版的 `PointSet` 是一个 JavaScript `Map`，V8 把它限制在 2^24 个条目，所以它抛出 `Map maximum size exceeded`。
 
@@ -640,7 +636,7 @@ Graphviz 16.1.3 保留了这一跳过；本节中的计数为 16.1.3 下的数�
 
 没有原生文档就无从比较，所以下面每一行都是参照程序错误，不是差异，也不是已接受的差值。并非每个 `oracle-error` 行都是渲染跳过：`2750` 的原生退出来自库（[16.1.3 输入](#inputs-16-1-3)），因此它不在此表中。
 
-**`dot` 调查，26 个 id**，按布局报告的第一个错误分组。其中 25 个在 16.1.1 时已在调查中（除 `2781` 和 `2781_1` 是 structural match 外全部为 conformant）。另 1 个由 [#298](https://github.com/knowvah/dot-engine/issues/298) 接纳：`2746`。在 16.1.3 重新运行的调查把它记为参照程序错误。
+**`dot` 调查，26 个 id**，按布局报告的第一个错误分组。其中 25 个在 16.1.1 时已在调查中（除 `2781` 和 `2781_1` 是 structural match 外全部为 conformant）。另一个 `2746` 由 [#298](https://github.com/knowvah/dot-engine/issues/298) 接纳。在 16.1.3 重新运行的调查把它记为参照程序错误。
 
 | 第一个错误 | id |
 |---|---|

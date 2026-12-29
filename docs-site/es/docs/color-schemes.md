@@ -1,6 +1,6 @@
 ---
 description: Usa colores que combinan bien
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Estos son los esquemas de ColorBrewer, creados para mapas. El nombre tiene dos partes: la
-de la familia y cuántos colores quieres, de 3 hasta 8, 9, 11 o 12. Así, `blues3` tiene
-tres azules y `blues9` tiene nueve. Toma el más pequeño que tenga suficientes: sus
-colores son los más fáciles de distinguir.
+de la familia y cuántos colores quieres. El mínimo es 3; el máximo es 8, 9, 11 o 12, según
+la familia. Así, `blues3` tiene tres azules y `blues9` tiene nueve. Toma el más pequeño que
+tenga suficientes: sus colores son los más fáciles de distinguir.
 
 ## colorscheme {#colorscheme}
 

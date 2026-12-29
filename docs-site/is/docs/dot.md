@@ -1,5 +1,5 @@
 ---
-sourceHash: 7dc0d67689b2580cd55ff1b3fd5564519e1f7b3520f7c6d90fa18b631893dec9
+sourceHash: bbf55296d11e6635a03859c95f75117a13ecb28940cc16ce8d648dbc8d71461f
 description: Fínstilltu lagskipta teikningu
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->

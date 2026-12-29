@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Überblick
 
@@ -90,11 +90,11 @@ man denselben `Graph` erneut, werden diese Werte gelesen, und ein `_draw_` oder
 `_background` des Graphen wird wiedergegeben, sodass sich ein zweites
 `xdot`-Rendering vom ersten unterscheidet, wie beim nativen.
 
-## Die drei Einstiegspunkte — welche Tür?
+## Die Einstiegspunkte — welche Tür? {#die-drei-einstiegspunkte-—-welche-tur}
 
-@knowvah/dot-engine liefert drei Einstiegspunkte: Das Wurzelpaket re-exportiert alles aus
-den beiden anderen, sodass Sie nur dann daran vorbeigreifen müssen, wenn Sie eine
-schmalere Importfläche wünschen.
+@knowvah/dot-engine liefert vier Einstiegspunkte. Das Wurzelpaket re-exportiert alles aus
+`/api` und `/render`, sodass Sie diese beiden nur brauchen, wenn Sie eine
+schmalere Importfläche wünschen. `/topfish` ist separat.
 
 | Ich möchte …                                          | Verwenden                              |
 |--------------------------------------------------------|-----------------------------------------|

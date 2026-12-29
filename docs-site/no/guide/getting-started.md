@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Komme i gang
 
@@ -9,7 +9,7 @@ ren TypeScript — uten C: ingen innebygd Graphviz-binærfil og ingen WASM-porte
 
 ::: tip Ny i biblioteket?
 Les [Oversikt](/no/guide/overview) først — den kartlegger pipelinen
-(parse/bygg → layout → render / les geometri) og de tre inngangspunktene
+(parse/bygg → layout → render / les geometri) og inngangspunktene
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), slik at du vet hvilken
 dør du skal bruke før du installerer.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Ingen kjøretidsavhengigheter. Pakken `canvas` er en valgfri peer-avhengighet,
 som bare trengs for vertstro tekstmåling i Node — se
-[Tekstmåling](/no/guide/text-measurement). Pakken leveres med tre
-inngangspunkter (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), hvert med
+[Tekstmåling](/no/guide/text-measurement). Pakken leveres med fire
+inngangspunkter (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), hvert med
 egne `.d.ts`-typedeklarasjoner, deklarasjonskart og kildekart — «gå til
 definisjon» hopper inn i den virkelige TypeScript-kildekoden, som følger med
 bygget.
@@ -77,7 +78,7 @@ har en kort introduksjon på ett avsnitt.
 
 ## Neste steg
 
-- [Oversikt](/no/guide/overview) — den mentale modellen og de tre inngangspunktene.
+- [Oversikt](/no/guide/overview) — den mentale modellen og inngangspunktene.
 - [Layoutmotorer](/no/guide/engines) — de åtte motorene og når du bruker hver av dem.
 - [Bygg en graf i kode](/no/guide/build-a-graph) — byggeren `createGraph`.
 - [Oppskrifter](/no/guide/recipes) — oppgaveorienterte løsninger som kan kjøres.

@@ -1,6 +1,6 @@
 ---
 description: Napíšte do popisku vzorec
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` je stále [názov uzla](./labels#syntax-escape-n) a `\n` začína nový riadok, ale len
   vtedy, keď nenasleduje písmeno: `\nu` je grécke písmeno.
 - Pri záznamoch a popiskoch v štýle HTML nerobí nič a vyvolá varovanie.
+
+## Vzorce na viacerých riadkoch {#lines}
+
+Riadky vložte do prostredia, napríklad `aligned`. Každý znak `&` je miesto, kde sa riadky
+zarovnajú, a `\\` začína ďalší riadok.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Z dokumentu v LaTeXe skopírujte jeden vzorec aj s `\begin{…}` a `\end{…}` okolo neho:
+bez nich je `&` chyba. Vynechajte `\documentclass`, `\usepackage` a
+`\begin{document}`. Popisok obsahuje vzorec, nie dokument.
 
 ## MATH {#math}
 

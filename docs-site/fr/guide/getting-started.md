@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Premiers pas
 
@@ -9,7 +9,7 @@ TypeScript pur — sans C : ni binaire Graphviz natif ni portage WASM.
 
 ::: tip Vous découvrez la bibliothèque ?
 Lisez d’abord la [Vue d’ensemble](/fr/guide/overview) — elle présente le pipeline
-(analyser/construire → disposer → rendre / lire la géométrie) et les trois points d’entrée
+(analyser/construire → disposer → rendre / lire la géométrie) et les points d’entrée
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`) afin que vous sachiez quelle
 porte utiliser avant d’installer.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Aucune dépendance d’exécution. Le paquet `canvas` est une dépendance de pair
 optionnelle, nécessaire uniquement pour une mesure du texte fidèle à l’hôte sous Node — voir
-[Mesure du texte](/fr/guide/text-measurement). Le paquet fournit trois points
-d’entrée (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), chacun avec
+[Mesure du texte](/fr/guide/text-measurement). Le paquet fournit quatre points
+d’entrée (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), chacun avec
 ses propres déclarations de types `.d.ts`, ses cartes de déclarations et ses source maps — « aller à la
 définition » mène dans le vrai code source TypeScript, livré avec
 le build.
@@ -77,7 +78,7 @@ en propose une introduction en un paragraphe.
 
 ## Étapes suivantes
 
-- [Vue d’ensemble](/fr/guide/overview) — le modèle mental et les trois points d’entrée.
+- [Vue d’ensemble](/fr/guide/overview) — le modèle mental et les points d’entrée.
 - [Moteurs de disposition](/fr/guide/engines) — les huit moteurs et quand utiliser chacun.
 - [Construire un graphe en code](/fr/guide/build-a-graph) — le constructeur `createGraph`.
 - [Recettes](/fr/guide/recipes) — des solutions orientées tâche, prêtes à exécuter.

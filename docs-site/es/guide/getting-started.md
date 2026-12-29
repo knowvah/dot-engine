@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Primeros pasos
 
@@ -9,7 +9,7 @@ TypeScript puro — sin C: sin binario nativo de Graphviz y sin adaptación a WA
 
 ::: tip ¿Eres nuevo en la biblioteca?
 Lee primero la [Visión general](/es/guide/overview): describe la canalización
-(analizar/construir → diseño → renderizar / leer la geometría) y los tres puntos de entrada
+(analizar/construir → diseño → renderizar / leer la geometría) y los puntos de entrada
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`) para que sepas qué
 puerta usar antes de instalar.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Sin dependencias en tiempo de ejecución. El paquete `canvas` es una dependencia par
 opcional, necesaria solo para una medición de texto fiel al anfitrión en Node — consulta
-[Medición de texto](/es/guide/text-measurement). El paquete incluye tres puntos
-de entrada (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), cada uno con
+[Medición de texto](/es/guide/text-measurement). El paquete incluye cuatro puntos
+de entrada (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), cada uno con
 sus propias declaraciones de tipos `.d.ts`, mapas de declaraciones y mapas de código fuente — «ir a la
 definición» salta al código fuente real en TypeScript, que se distribuye junto con la
 compilación.
@@ -77,7 +78,7 @@ incluye una introducción de un párrafo.
 
 ## Siguientes pasos
 
-- [Visión general](/es/guide/overview) — el modelo mental y los tres puntos de entrada.
+- [Visión general](/es/guide/overview) — el modelo mental y los puntos de entrada.
 - [Motores de diseño](/es/guide/engines) — los ocho motores y cuándo usar cada uno.
 - [Construir un grafo en código](/es/guide/build-a-graph) — el constructor `createGraph`.
 - [Recetas](/es/guide/recipes) — soluciones ejecutables orientadas a tareas.

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Overzicht
 
@@ -90,11 +90,11 @@ opnieuw renderen leest die waarden en een `_draw_` of `_background` van de graaf
 wordt opnieuw afgespeeld, zodat een tweede `xdot`-render verschilt van de
 eerste, net als bij native.
 
-## De drie ingangen — welke deur?
+## De ingangen — welke deur? {#de-drie-ingangen-—-welke-deur}
 
-@knowvah/dot-engine levert drie ingangen: het rootpakket re-exporteert alles uit
-de andere twee, zodat u er alleen voorbij hoeft te grijpen wanneer u een
-smaller importoppervlak wilt.
+@knowvah/dot-engine levert vier ingangen. Het rootpakket re-exporteert alles uit
+`/api` en `/render`, zodat u die twee alleen nodig hebt wanneer u een
+smaller importoppervlak wilt. `/topfish` staat apart.
 
 | Ik wil…                                               | Gebruik                                |
 |--------------------------------------------------------|-----------------------------------------|

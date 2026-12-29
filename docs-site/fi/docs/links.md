@@ -1,6 +1,6 @@
 ---
 description: Tee solmuista ja kaarista napsautettavia
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Kaaressa linkki on viivassa ja kaikissa sen nimiöissä.
 
 Teksti, joka tulee näkyviin, kun osoitin lepää jonkin päällä. Se toimii myös ilman linkkiä.
 Linkki, jolla ei ole `tooltip`-attribuuttia, näyttää nimiön.
+
+Omalla sivullasi täytöttömällä solmulla on vihjeteksti vain sen tekstissä ja
+ääriviivassa. Täytä se asetuksella [`style=filled`](./fills) tai lisää sivulle tämä CSS:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

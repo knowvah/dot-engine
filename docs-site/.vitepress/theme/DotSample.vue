@@ -202,6 +202,10 @@ onBeforeUnmount(() => observer?.disconnect());
   max-width: 100%;
   height: auto;
 }
+/* The whole shape shows the tooltip and is the link, also one without a fill. */
+.ds-svg :deep(:is(.node, .cluster) a > *) {
+  pointer-events: all;
+}
 .ds-svg.old {
   opacity: 0.35;
 }

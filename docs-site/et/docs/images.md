@@ -1,6 +1,6 @@
 ---
 description: Pange pilt sõlme sisse
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,8 +62,8 @@ digraph {
 }
 ```
 
-`width`, `height` ja `both` muudavad ainult pildile mõeldud ruumi, ühes suunas või mõlemas.
-SVG ei venita pilti, seega võib see jääda selle ruumi ülaossa või vasakusse serva. Nii on see
+Kui väärtus on `width`, `height` või `both`, kasvab ainult pildile mõeldud ruum: laiuses,
+kõrguses või mõlemas. SVG ei venita pilti, seega võib see jääda selle ruumi ülaossa või vasakusse serva. Nii on see
 ka Graphvizis. Kasutage väärtust `true`.
 
 Liiga väikeses sõlmes, millel on [`fixedsize=true`](./node-size#fixedsize), pilt alati
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-Graphvizis kataloogid, millest see pilte otsib. dot-engine ei ava faile, seega see ei tee
-midagi: kirjutage atribuuti `image` kogu aadress. Graphvizis võib `image` siis sisaldada
-ainult faili nime, ilma märgita `/`.
+Loend kataloogidest, millest Graphviz pilti otsib, kui `image` on ainult faili nimi, ilma
+märgita `/`. dot-engine ei ava faile, seega siin see ei tee midagi:
+kirjutage atribuuti `image` kogu aadress.
 
 ```dot sample
 digraph {

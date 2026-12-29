@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -45,8 +45,8 @@ de mai jos) este
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Instrumentele o îmbină în momentul generării raportului: `PARITY-dot.md` separă **diferențele
 acceptate** de restanța **urmărită**, iar poarta de reguli își ia lista de permisiuni din ea.
-Secțiunile în proză de mai jos explică fiecare intrare (A1 este activă; A2, A3, A6b și A8 sunt închise
-și păstrate ca istorie; A10 nu mai are nicio intrare activă de când graphviz 16.1.3 a scos id-urile sale din parcurgeri și este păstrată ca istorie). Două teste CI împiedică această listă să putrezească pe tăcute:
+Secțiunile în proză de mai jos explică fiecare intrare (A1 este activă; A2, A3, A6b, A8, A11, A13 și A18 sunt închise
+și păstrate ca istorie; A10 este activă, dar nu mai are intrări de când id-urile ei au ieșit din parcurgeri). Două teste CI împiedică această listă să putrezească pe tăcute:
 `accepted-divergences.test.ts` impune ca fiecare graf acceptat să mai divergă încă,
 iar `registry-staleness.test.ts` eșuează atunci când o intrare dintr-un registru pe motor nu
 mai corespunde rândului său de parcurgere înregistrat.
@@ -150,8 +150,8 @@ rezolvarea iterativă PRISM, inversează numărul de segmente al spline-ului pot
 poziție mai mică, fără inversarea numărului de piese). Acceptată la nivelul
 fluxului de motor prin `test/corpus/accepted-divergences-engines.json`, îmbinat în
 `PARITY-twopi.md` de `parity-report.ts` — aceeași îmbinare pe care o execută `accepted.ts`
-pentru `PARITY-dot.md` al fluxului dot. Toate cele nouă id-uri sunt acum
-`oracle-nondeterministic` pe fluxul xdot twopi, deoarece nativul însuși variază pe ele: vedeți
+pentru `PARITY-dot.md` al fluxului dot. Până la [U13](#u13), toate cele nouă id-uri
+erau `oracle-nondeterministic` pe fluxul xdot twopi, deoarece nativul însuși varia pe ele: vedeți
 paragraful cu decizia de mai jos.
 
 Analiza cauzei rădăcină `oldarrows` (2026-07-28) a identificat locul exact al inversării
@@ -273,8 +273,7 @@ stres fuzionate ale dezasamblării 16.1 au ajuns pe calea kD de producție (post
 partea 5, T15): 83 de id-uri care divergeau prin deriva solverului trec acum, printre ele
 reziduul pe id `2619_2`, acceptat anterior, a cărui acceptare este retrasă; la graphviz 16.1.2,
 cele două id-uri `neato` din afara ±0.5pt erau `2784` (A10) și `2371` (derivă A1); la 16.1.3,
-`2784` este în afara parcurgerilor până la următorul sondaj `dot` (#358), iar `2371` este
-singurul.)
+`2784` este în afara parcurgerilor (A10), iar `2371` este singurul.)
 
 (Prima trecere, din 2026-07-11, la 762 de elemente, a măsurat 263/311/260 în limita ±0.5pt —
 saltul la ratele actuale provine din remedieri pe id aduse de atunci, în principal tratarea
@@ -329,13 +328,12 @@ din macOS în spatele unui addon Node-API, 288 din cele 292 de id-uri care nu tr
 identice bit cu bit (celelalte 4, toate `overlap=false`, diferă doar la `xfinal`). Ordinea
 operațiilor și fuziunea din solver, multilevel, quadtree și codul rar au fost excluse. Este
 libm al gazdei, acceptată sub A1 (vezi elementul `pow` din lista golurilor cunoscute de mai
-jos); `src/` nu s-a schimbat, deci numerele rămân 632 din 929. Experimentul doar pe macOS a
+jos); `src/` nu s-a schimbat, deci numerele au rămas cele 632 din 929 ale acelei parcurgeri. Experimentul doar pe macOS a
 ajuns la aproximativ 923 din 929; măsoară `pow`-ul oracolului și nu este ceva ce biblioteca
 poate face pe orice gazdă. `Math.pow` în forța de respingere trece 153 din cele 292, dar
 regresează 6 id-uri care trec azi, așa că nu a fost aplicat. Rândul sfdp din tabel este egal cu
-cel din [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3
-divergente plus 291 acceptate dau 294 la graphviz 16.1.3, iar un id
-(`linux.x86-neatosplines_neato1`) apare acolo ca nedeterminist la oracol.
+cel din [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md):
+663 din 955 trec, iar celelalte 292 sunt acceptate.
 
 Acceptarea pe clasă de mai jos formalizează mulțimea exonerată; numerătorile live se află în
 panourile pe motor
@@ -1388,8 +1386,8 @@ mașina este încărcată. Pe `dot`, `osage` și `patchwork` trec ambele.
 `2783` are aceeași formă ca `2784` și a intrat în parcurgeri la graphviz 16.1.2. La
 16.1.2, cele 15 rânduri ale sale cu eroare de portare nu aveau o intrare în registru, deci
 tablourile de bord le arătau ca erori de portare neacceptate; la fel și rândurile `json` ale lui
-`2784` pe `twopi`, `neato`, `fdp` și `sfdp`. De la `1ac8efd5` până la intrările 16.1.3 de mai sus,
-niciunul dintre cele 30 de rânduri nu avea una.
+`2784` pe `twopi`, `neato`, `fdp` și `sfdp`. De la `1ac8efd5`, care a retras intrările lui
+`2784`, niciunul dintre cele două id-uri nu mai are una.
 
 **Ce se întâmplă.** `lib/pack/pack.c` înregistrează celulele ocupate de o componentă într-un
 `PointSet`. Pentru `2784` (un singur nod înalt de 3e16 pt, `splines="ortho"`), aritmetica
@@ -1750,8 +1748,8 @@ o randare omisă: oprirea nativă a lui `2750` vine din bibliotecă
 ([intrările 16.1.3](#inputs-16-1-3)), deci nu este în acest tabel.
 
 **Sondajul `dot`, 26 de id-uri**, după prima eroare raportată de aranjare. 25 erau în sondaj la
-16.1.1 (toate conformant, cu excepția `2781` și `2781_1`, care erau structural matches). Celălalt
-1 a fost admis de [#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Sondajul rulat
+16.1.1 (toate conformant, cu excepția `2781` și `2781_1`, care erau structural matches). Celălalt,
+`2746`, a fost admis de [#298](https://github.com/knowvah/dot-engine/issues/298). Sondajul rulat
 din nou la 16.1.3 îl înregistrează ca eroare de oracol.
 
 | prima eroare | id-uri |

@@ -1,6 +1,6 @@
 ---
 description: Tegn tusindvis af knuder
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Til etiketter på kanter, som du tegner som knuder. En knude tæller som en etik
 navn begynder med `|edgelabel|`. Med `3` eller `4` går den til midten mellem de to knuder, den
 står imellem. `1` og `2` trækker den kun derhen og gør ofte ingenting.
 
-I dot-engine stopper `1` og `3` med en fejl, hvis du også sætter `overlap=prism`. Graphviz går
-ned.
+Brug ikke `1` eller `3` sammen med `overlap=prism`: så stopper dot-engine med en fejl, og
+Graphviz går ned.
 
 ```dot sample engine=sfdp
 graph {

@@ -1,6 +1,6 @@
 ---
 description: Dibuja miles de nodos
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -129,8 +129,8 @@ Para etiquetas de aristas que dibujas como nodos. Un nodo cuenta como etiqueta s
 nombre empieza por `|edgelabel|`. Con `3` o `4`, va al punto medio entre los dos nodos
 entre los que está. `1` y `2` solo tiran de él hacia allí, y a menudo no hacen nada.
 
-En dot-engine, `1` y `3` se detienen con un error si además defines `overlap=prism`.
-Graphviz se cierra de forma inesperada.
+No uses `1` ni `3` junto con `overlap=prism`: entonces dot-engine se detiene con un error,
+y Graphviz se cierra de forma inesperada.
 
 ```dot sample engine=sfdp
 graph {

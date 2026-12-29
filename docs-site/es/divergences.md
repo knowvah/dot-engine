@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -46,8 +46,8 @@ de arriba) es
 Las herramientas lo combinan en el momento de generar el informe: `PARITY-dot.md` separa los
 **deltas aceptados** del *backlog* con seguimiento, y la puerta de reglas obtiene de él su
 lista de permitidos. Las secciones en prosa de abajo explican cada entrada (A1 está
-vigente; A2, A3, A6b y A8 están cerradas y se conservan como historia; A10 no tiene ninguna
-entrada vigente desde que graphviz 16.1.3 sacó sus ids de los recorridos). Dos pruebas de CI
+vigente; A2, A3, A6b, A8, A11, A13 y A18 están cerradas y se conservan como historia; A10
+está vigente, pero no tiene entradas desde que sus ids salieron de los recorridos). Dos pruebas de CI
 impiden que esta lista se pudra en silencio: `accepted-divergences.test.ts` exige que
 todo grafo aceptado siga divergiendo, y `registry-staleness.test.ts` falla cuando una
 entrada de un registro por motor ya no coincide con su fila de recorrido confirmada.
@@ -154,8 +154,8 @@ PRISM cambia el número de segmentos del spline ajustado (los otros 2 ids,
 de posición, sin cambio en el número de piezas). Aceptado a nivel de pista del motor
 mediante `test/corpus/accepted-divergences-engines.json`, que `parity-report.ts` combina en
 `PARITY-twopi.md`: la misma combinación que `accepted.ts` hace para el
-`PARITY-dot.md` de la pista dot. Los nueve ids indican ahora `oracle-nondeterministic`
-en la pista xdot de twopi, porque el propio nativo varía en ellos: véase el párrafo de la
+`PARITY-dot.md` de la pista dot. Hasta [U13](#u13), los nueve ids indicaban
+`oracle-nondeterministic` en la pista xdot de twopi, porque el propio nativo variaba en ellos: véase el párrafo de la
 decisión más abajo.
 
 El análisis de causa raíz de `oldarrows` (2026-07-28) fijó el punto exacto del cambio que
@@ -278,7 +278,7 @@ La tasa de aciertos de `neato` subió desde el 90.5% cuando los kernels de stres
 fusionados del desensamblado de 16.1 llegaron a la ruta kD de producción (seguimientos
 posteriores a 16.1, parte 5, T15): 83 ids que divergían por deriva del solucionador
 ahora pasan, entre ellos el residuo por id aceptado anteriormente `2619_2`, cuya
-aceptación se retira; en graphviz 16.1.2 los dos ids de `neato` fuera de ±0.5pt eran `2784` (A10) y `2371` (deriva A1); en graphviz 16.1.3 `2784` está fuera de los recorridos hasta el próximo sondeo de `dot` (#358) y `2371` es el único.)
+aceptación se retira; en graphviz 16.1.2 los dos ids de `neato` fuera de ±0.5pt eran `2784` (A10) y `2371` (deriva A1); en graphviz 16.1.3 `2784` está fuera de los recorridos (A10) y `2371` es el único.)
 
 (El primer barrido, el 2026-07-11 con 762 elementos, midió 263/311/260 dentro de
 ±0.5pt; el salto a las tasas actuales vino de correcciones por id aplicadas desde entonces,
@@ -326,7 +326,7 @@ los paneles de cada motor
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Dónde empieza la deriva del solucionador de sfdp (parte 10, T2).** Un sfdp nativo instrumentado, trazado frente al port en ids pequeños, difiere por primera vez en el último bit de `pow(dist, 1-p)` en la fuerza de repulsión (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). En `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` da `...8811p+2` en nativo y `...8812p+2` en el port; `graphs-p` y `1767` empiezan igual. El enfriamiento adaptativo amplifica ese bit: llega a `x[0]` en la iteración 5, `max|dx|` es 2.4e-9 en la iteración 100 y 3.9e-5 en la 200, y el paso cambia en la iteración 244. Dos ejecuciones controladas lo confirman. Con los bits del nativo en exactamente esas 8 llamadas, la traza de 62090 líneas de `flatedge` es idéntica, y con el `pow` real de macOS detrás de un addon Node-API, 288 de los 292 ids que no pasaban tienen trazas idénticas bit a bit (los otros 4, todos `overlap=false`, solo difieren en `xfinal`). Se descartaron el orden de operaciones y la fusión en el solucionador, el multinivel, el quadtree y el código disperso. Es la libm del host, aceptada bajo A1 (véase el elemento `pow` en la lista de huecos conocidos más abajo); `src/` no cambió, así que los recuentos siguen en 632 de 929. El experimento solo de macOS llegó a unos 923 de 929; eso mide el `pow` del oráculo y no es algo que la biblioteca pueda hacer en cualquier host. `Math.pow` en la fuerza de repulsión pasa 153 de los 292 pero hace retroceder 6 ids que hoy pasan, por lo que no se aplicó. La fila sfdp de la tabla es igual a la de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3 divergentes más 291 aceptados dan los 294 con graphviz 16.1.3, y un id (`linux.x86-neatosplines_neato1`) figura allí como no determinista del oráculo.
+**Dónde empieza la deriva del solucionador de sfdp (parte 10, T2).** Un sfdp nativo instrumentado, trazado frente al port en ids pequeños, difiere por primera vez en el último bit de `pow(dist, 1-p)` en la fuerza de repulsión (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). En `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` da `...8811p+2` en nativo y `...8812p+2` en el port; `graphs-p` y `1767` empiezan igual. El enfriamiento adaptativo amplifica ese bit: llega a `x[0]` en la iteración 5, `max|dx|` es 2.4e-9 en la iteración 100 y 3.9e-5 en la 200, y el paso cambia en la iteración 244. Dos ejecuciones controladas lo confirman. Con los bits del nativo en exactamente esas 8 llamadas, la traza de 62090 líneas de `flatedge` es idéntica, y con el `pow` real de macOS detrás de un addon Node-API, 288 de los 292 ids que no pasaban tienen trazas idénticas bit a bit (los otros 4, todos `overlap=false`, solo difieren en `xfinal`). Se descartaron el orden de operaciones y la fusión en el solucionador, el multinivel, el quadtree y el código disperso. Es la libm del host, aceptada bajo A1 (véase el elemento `pow` en la lista de huecos conocidos más abajo); `src/` no cambió, así que los recuentos se quedaron en los 632 de 929 de aquel recorrido. El experimento solo de macOS llegó a unos 923 de 929; eso mide el `pow` del oráculo y no es algo que la biblioteca pueda hacer en cualquier host. `Math.pow` en la fuerza de repulsión pasa 153 de los 292 pero hace retroceder 6 ids que hoy pasan, por lo que no se aplicó. La fila sfdp de la tabla es igual a la de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 663 de 955 pasan y los otros 292 están aceptados.
 
 **Aceptación de la clase A1-drift (motores iterativos, pertenencia calculada).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -1354,8 +1354,8 @@ pasan ambos.
 `2783` tiene la misma forma que `2784` y entró en los recorridos en graphviz 16.1.2. En
 16.1.2 sus 15 filas de error del port no tenían entrada de registro, así que los paneles las
 mostraban como errores del port no aceptados, y lo mismo ocurría con las filas `json` de
-`2784` en `twopi`, `neato`, `fdp` y `sfdp`. Desde `1ac8efd5` hasta las entradas de 16.1.3 de
-arriba, ninguna de las 30 filas tuvo una.
+`2784` en `twopi`, `neato`, `fdp` y `sfdp`. Desde `1ac8efd5`, que retiró las entradas de
+`2784`, ninguno de los dos ids tiene una.
 
 **Qué ocurre.** `lib/pack/pack.c` registra en un `PointSet` las celdas que ocupa un
 componente. Para `2784` (un único nodo de 3e16 pt de alto, `splines="ortho"`) la
@@ -1678,7 +1678,7 @@ del renderizado: la salida nativa de `2750` viene de la biblioteca
 
 **Sondeo de `dot`, 26 ids**, por el primer error que informa el diseño. 25 estaban en el
 sondeo en 16.1.1 (todos conformes salvo `2781` y `2781_1`, que eran structural-match). El
-otro lo admitió [#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. La
+otro, `2746`, lo admitió [#298](https://github.com/knowvah/dot-engine/issues/298). La
 repetición del sondeo en 16.1.3 lo registra como error del oráculo.
 
 | primer error | ids |

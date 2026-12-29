@@ -1,7 +1,7 @@
 ---
 description: 設定表格儲存格的樣式、加上連結，並讓邊連到儲存格
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -32,7 +32,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
-線的粗細，單位是點；`0` 表示沒有線。表格的 `BORDER` 是它外圍的線，同時也作用於儲存格。要讓儲存格有所不同，請用 `CELLBORDER` 設定全部，或用 `BORDER` 設定單一儲存格。
+線的粗細，單位是點；`0` 表示沒有線。表格的 `BORDER` 是它外圍的線，同時也作用於儲存格。要讓儲存格的線與表格的不同，請用 `CELLBORDER` 設定全部，或用 `BORDER` 設定單一儲存格。
 
 ```dot sample
 digraph {

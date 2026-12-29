@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # 快速入門
 
@@ -7,7 +7,7 @@ sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
 全程使用純 TypeScript——不用 C：沒有原生 Graphviz 二進位檔，也沒有 WASM 移植版。
 
 ::: tip 初次接觸這個函式庫？
-請先閱讀[概覽](/zh-tw/guide/overview)——它說明了處理管線（解析／建構 → 版面配置 → 轉譯／讀取幾何資訊）以及三個進入點（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），讓您在安裝之前就知道該走哪一個入口。
+請先閱讀[概覽](/zh-tw/guide/overview)——它說明了處理管線（解析／建構 → 版面配置 → 轉譯／讀取幾何資訊）以及各個進入點（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），讓您在安裝之前就知道該走哪一個入口。
 :::
 
 ## 安裝 {#install}
@@ -19,7 +19,7 @@ npm i @knowvah/dot-engine
 ```
 
 執行期零相依。`canvas` 套件是選用的對等相依套件，僅在 Node 中需要貼近主機的文字量測時才用到——請參閱
-[文字量測](/zh-tw/guide/text-measurement)。此套件提供三個進入點（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），每個都附有各自的 `.d.ts` 型別宣告、宣告對應檔與原始碼對應檔——「跳至定義」會直接跳進真正的
+[文字量測](/zh-tw/guide/text-measurement)。此套件提供四個進入點（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`、`@knowvah/dot-engine/topfish`），每個都附有各自的 `.d.ts` 型別宣告、宣告對應檔與原始碼對應檔——「跳至定義」會直接跳進真正的
 TypeScript 原始碼，原始碼與建置結果一併發佈。
 
 若要改為從原始碼建置：
@@ -69,7 +69,7 @@ digraph {
 
 ## 後續步驟 {#next-steps}
 
-- [概覽](/zh-tw/guide/overview)——心智模型與三個進入點。
+- [概覽](/zh-tw/guide/overview)——心智模型與進入點。
 - [版面配置引擎](/zh-tw/guide/engines)——八種引擎，以及各自的適用時機。
 - [以程式碼建構圖](/zh-tw/guide/build-a-graph)——`createGraph` 建構器。
 - [實作範例](/zh-tw/guide/recipes)——以任務為導向、可直接執行的解法。

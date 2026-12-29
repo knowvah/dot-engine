@@ -1,6 +1,6 @@
 ---
 description: Indica dove vanno i nodi, e fai solo disegnare
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -117,9 +117,9 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-Lascia i numeri come sono invece di spostare il disegno in basso a sinistra. In dot-engine lo
-fa solo `nop`; neato lo ignora, ma non in Graphviz. Lo vedi nei formati di testo, dove ci sono
-le posizioni.
+Lascia i numeri come sono invece di spostare il disegno in basso a sinistra. In dot-engine
+funziona solo con `nop`. In Graphviz funziona anche con neato. Lo vedi nei formati di testo,
+dove ci sono le posizioni.
 
 ```dot sample engine=nop
 graph {

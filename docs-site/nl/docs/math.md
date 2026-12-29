@@ -1,6 +1,6 @@
 ---
 description: Schrijf een formule in een label
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -50,6 +50,25 @@ digraph {
 - `\N` is nog steeds de [naam van de knoop](./labels#syntax-escape-n), en `\n` begint een
   nieuwe regel, maar alleen als er geen letter volgt: `\nu` is een Griekse letter.
 - Het doet niets voor records en HTML-achtige labels, en geeft een waarschuwing.
+
+## Formules van meerdere regels {#lines}
+
+Zet de regels in een omgeving zoals `aligned`. Elke `&` is een plaats waar de regels worden
+uitgelijnd, en `\\` begint de volgende regel.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Kopieer uit een LaTeX-document één formule, met de `\begin{…}` en `\end{…}` eromheen: zonder
+die is `&` een fout. Laat `\documentclass`, `\usepackage` en `\begin{document}` weg. Een label
+bevat een formule, geen document.
 
 ## MATH {#math}
 

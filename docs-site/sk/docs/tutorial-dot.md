@@ -1,6 +1,6 @@
 ---
 description: Od dvoch uzlov po klastre a záznamy, krok za krokom
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -197,7 +197,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -226,7 +226,8 @@ Tieto veci pomôžu, keď sa kresba zaplní:
   si [Dĺžka a váha hrán](./edge-length#weight).
 - **Menej čiar.** `concentrate=true` spája hrany, ktoré vedú vedľa seba. Pozrite si
   [Rovnobežné a spoločné hrany](./parallel-edges#concentrate).
-- **Pevná veľkosť.** `size="6,4"` zmenší väčšiu kresbu aj s textom. Pozrite si
+- **Najväčšia veľkosť.** So `size="6,4"` sa väčšia kresba zmenšuje, kým sa
+  nezmestí do 6 krát 4 palcov, aj s textom. Pozrite si
   [Veľkosť kresby](./drawing-size#size).
 
 ```dot sample

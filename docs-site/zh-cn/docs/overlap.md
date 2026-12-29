@@ -1,6 +1,6 @@
 ---
 description: 让节点不再相互遮盖
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -55,7 +55,7 @@ graph {
 }
 ```
 
-不带 `+` 时，该数表示节点放大多少：`0.5` 增加其一半大小。此时 `overlap=false` 会忽略它。
+不带 `+` 时，该数表示节点放大多少：`0.5` 增加其一半大小。使用 `overlap=false` 时，不带 `+` 的数不起任何作用。
 
 ## esep {#esep}
 
@@ -91,7 +91,7 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-用于 `prism`：它开始之前图形有多大。小于零时，该数乘以节点的平均大小。大于零时，它对图形进行缩放。设为 `0` 时不做任何缩放，结果更紧凑。
+用于 `prism`，它先缩放图形，然后消除重叠。大于零的数本身就是缩放比例。小于零的数会乘以节点的平均大小。设为 `0` 时不做任何缩放，结果更紧凑。
 
 ```dot sample engine=neato
 graph {

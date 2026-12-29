@@ -1,6 +1,6 @@
 ---
 description: Düğümlerin nereye gideceğini söyleyin ve yalnızca çizin
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -117,8 +117,8 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-Çizimi sol alta taşımak yerine sayıları oldukları gibi bırakır. dot-engine'de bunu yalnızca
-`nop` yapar; Graphviz'de böyle olmasa da neato onu yok sayar. Bunu konumların bulunduğu metin
+Çizimi sol alta taşımak yerine sayıları oldukları gibi bırakır. dot-engine'de yalnızca
+`nop` ile çalışır. Graphviz'de neato ile de çalışır. Bunu konumların bulunduğu metin
 biçimlerinde görürsünüz.
 
 ```dot sample engine=nop

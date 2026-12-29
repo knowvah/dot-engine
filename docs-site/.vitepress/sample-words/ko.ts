@@ -23,7 +23,7 @@ export const ko: SampleWords = {
   look: '보기', 'change it': '바꾸기', 'A title at the top': '위쪽에 있는 제목', 'start here': '여기서 시작',
   quickly: '빠르게', 'where am I?': '여기가 어디죠?', 'Two steps': '두 단계', 'wash the cups': '컵 씻기',
   'dry the cups': '컵 닦기', then: '그다음', 'plain text': '일반 텍스트', 'step \\N': '단계 \\N',
-  'This is \\N': '이것은 \\N', 'This is \\G': '이것은 \\G', 'node \\N of \\G': '\\G의 노드 \\N',
+  'This is \\\\N': '이것은 \\\\N', 'This is \\G': '이것은 \\G', 'node \\N of \\G': '\\G의 노드 \\N',
   shop: '상점', link: '링크', 'from \\T\\nto \\H\\n(\\E)': '\\T에서\\n\\H(으)로\\n(\\E)', home: '홈',
   'the widest line\\nshort\\l': '가장 폭이 넓은 줄\\n짧음\\l', 'Open the page of a': 'a의 페이지 열기',
   'from a to b': 'a에서 b로', more: '더 보기', 'The start': '시작', 'A step': '단계', 'The line': '선',
@@ -42,4 +42,9 @@ export const ko: SampleWords = {
   'check card': '카드 확인', west: '서쪽', east: '동쪽', 'mail server': '메일 서버', 'web server': '웹 서버',
   'file server': '파일 서버', database: '데이터베이스', backup: '백업', printer: '프린터', phones: '전화기',
   join: '합류', least: '최소', fixed: '고정', root: '루트',
+  'the name': '이름', course: '과목', institute: '연구소', student: '학생', grade: '성적', number: '번호', 'C-I': '과-연',
+  'S-C': '학-과', 'S-I': '학-연', Read: '읽기', file: '파일', lexer: '어휘 분석기', parser: '구문 분석기', tree: '구문 트리',
+  errors: '오류', Layout: '레이아웃', ranks: '랭크', ordering: '순서', places: '위치', routes: '경로', fonts: '글꼴',
+  sizes: '크기', Draw: '그리기', shapes: '모양', labels: '레이블', lines: '선', page: '페이지', colors: '색',
+  'DOT source': 'DOT 소스', 'layout engine': '레이아웃 엔진', Build: '생성', 'Layout + Read': '레이아웃 + 읽기', Render: '렌더링',
 };

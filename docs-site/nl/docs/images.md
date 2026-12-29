@@ -1,6 +1,6 @@
 ---
 description: Zet een afbeelding in een knoop
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,8 +62,8 @@ digraph {
 }
 ```
 
-`width`, `height` en `both` veranderen alleen de ruimte voor de afbeelding, in één richting of
-in beide. Een SVG rekt een afbeelding niet uit, dus ze kan bovenaan of links in die ruimte
+Met `width`, `height` of `both` als waarde groeit alleen de ruimte voor de afbeelding: in de
+breedte, in de hoogte, of in beide. Een SVG rekt een afbeelding niet uit, dus ze kan bovenaan of links in die ruimte
 terechtkomen. Dat is ook in Graphviz zo. Gebruik `true`.
 
 In een knoop met [`fixedsize=true`](./node-size#fixedsize) die te klein is, krimpt de
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-In Graphviz de mappen waarin het naar afbeeldingen zoekt. dot-engine opent geen bestanden,
-dus dit doet niets: schrijf het hele adres in `image`. In Graphviz mag `image` dan alleen de
-naam van een bestand bevatten, zonder `/`.
+Een lijst met mappen waarin Graphviz naar een afbeelding zoekt als `image` alleen de naam van
+een bestand is, zonder `/`. dot-engine opent geen bestanden, dus dit doet hier niets: schrijf
+het hele adres in `image`.
 
 ```dot sample
 digraph {

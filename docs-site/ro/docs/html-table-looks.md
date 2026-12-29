@@ -1,7 +1,7 @@
 ---
 description: Dați stil celulelor unui tabel, faceți-le linkuri și uniți muchii cu ele
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ Merită reținut acel prim rând de setări: dă un tabel cu linii simple.
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Grosimea liniilor, în puncte; `0` înseamnă nicio linie. `BORDER` al unui tabel este linia din
-jurul lui și contează și pentru celule. Pentru a stabili separat celulele, folosiți
-`CELLBORDER` pentru toate sau `BORDER` pe una.
+jurul lui și contează și pentru celule. Pentru a da celulelor o altă linie decât a tabelului,
+folosiți `CELLBORDER` pentru toate sau `BORDER` pe una.
 
 ```dot sample
 digraph {

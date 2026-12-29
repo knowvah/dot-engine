@@ -1,6 +1,6 @@
 ---
 description: Mezcla negrita, colores y tamaños en una sola etiqueta
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 Cosas que debes vigilar:
 
-- Solo se parece a HTML. Los elementos de esta página y los de las
-  [tablas](./html-tables) son todos los que hay.
+- Solo se parece a HTML. Solo existen los elementos de esta página,
+  los de las [tablas](./html-tables) y [`MATH`](./math#math) para las fórmulas.
 - Cierra todos los elementos: `<BR/>`, no `<BR>`.
 - Escribe `&`, `<` y `>` en el texto como `&amp;`, `&lt;` y `&gt;`.
 - `\n` y los demás códigos con barra invertida no funcionan. Usa `<BR/>`.

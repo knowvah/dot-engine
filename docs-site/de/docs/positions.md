@@ -1,6 +1,6 @@
 ---
 description: Sagen, wo Knoten hinkommen, und nur zeichnen
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -118,8 +118,8 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 Lässt die Zahlen, wie sie sind, statt die Zeichnung nach unten links zu verschieben. In
-dot-engine tut das nur `nop`; neato ignoriert es, in Graphviz jedoch nicht. Man sieht es in den
-Textformaten, in denen die Positionen stehen.
+dot-engine funktioniert es nur mit `nop`. In Graphviz funktioniert es auch mit neato. Man sieht
+es in den Textformaten, in denen die Positionen stehen.
 
 ```dot sample engine=nop
 graph {

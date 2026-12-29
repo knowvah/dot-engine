@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Renderowanie do innych formatów
@@ -33,6 +33,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` przyjmuje też trzy nazwy, których typ nie wymienia. W TypeScript zapisz
+rzutowanie, na przykład `'json0' as OutputFormat`.
+
+| Nazwa | Co to jest |
+|---|---|
+| `'json0'` | `'json'` bez operacji rysowania |
+| `'imap-np'` | `'imap'` z prostokątem dla każdego węzła i niczym dla linii krawędzi |
+| `'cmapx-np'` | `'cmapx'` z prostokątem dla każdego węzła i niczym dla linii krawędzi |
 
 ## Kiedy którego użyć
 

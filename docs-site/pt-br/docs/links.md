@@ -1,6 +1,6 @@
 ---
 description: Torne nós e arestas clicáveis
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Em uma aresta, o link fica na linha e em todos os rótulos dela.
 
 O texto que aparece quando o ponteiro repousa sobre algo. Funciona também sem um link. Um link
 sem `tooltip` mostra o rótulo.
+
+Na sua própria página, um nó sem preenchimento só tem uma dica no texto e no contorno.
+Preencha-o com [`style=filled`](./fills), ou adicione este CSS à página:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
 description: Kreslite tisíce uzlov
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Pre popisky hrán, ktoré kreslíte ako uzly. Uzol sa považuje za popisok, ak j
 začína na `|edgelabel|`. S `3` alebo `4` ide do stredu medzi dvoma uzlami, medzi ktorými
 stojí. `1` a `2` ho tam len priťahujú a často neurobia nič.
 
-V dot-engine sa `1` a `3` zastavia s chybou, ak nastavíte aj `overlap=prism`.
-Graphviz spadne.
+Nepoužívajte `1` ani `3` spolu s `overlap=prism`: dot-engine sa vtedy zastaví
+s chybou a Graphviz spadne.
 
 ```dot sample engine=sfdp
 graph {

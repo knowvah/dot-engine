@@ -1,6 +1,6 @@
 ---
 description: Od dwóch węzłów do klastrów i rekordów, krok po kroku
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -199,7 +199,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -228,8 +228,8 @@ Gdy na rysunku robi się ciasno, pomagają:
   [Długość i waga krawędzi](./edge-length#weight).
 - **Mniej linii.** `concentrate=true` łączy krawędzie biegnące obok siebie. Zobacz
   [Krawędzie równoległe i wspólne](./parallel-edges#concentrate).
-- **Stały rozmiar.** `size="6,4"` pomniejsza większy rysunek, razem z tekstem i wszystkim
-  innym. Zobacz [Rozmiar rysunku](./drawing-size#size).
+- **Największy rozmiar.** Z `size="6,4"` większy rysunek jest pomniejszany, aż zmieści się
+  w 6 na 4 cale, razem z tekstem. Zobacz [Rozmiar rysunku](./drawing-size#size).
 
 ```dot sample
 digraph {

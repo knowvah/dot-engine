@@ -1,6 +1,6 @@
 ---
 description: Desenați forme proprii în spatele grafului
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Dacă există o greșeală în operații, nu se desenează nimic și apare un av
 
 | Operație | Desenează |
 |---|---|
-| `E x y w h`, `e x y w h` | O elipsă în jurul lui `x y`, pe jumătate atât de lată și de înaltă cât spun `w` și `h`; `E` este umplută |
+| `E x y w h`, `e x y w h` | O elipsă în jurul lui `x y`; `w` este jumătate din lățimea ei, iar `h` jumătate din înălțime; `E` este umplută |
 | `P n …`, `p n …` | Un poligon cu `n` colțuri, fiecare un `x` și un `y`; `P` este umplut |
 | `L n …` | O linie prin `n` puncte |
 | `b n …`, `B n …` | O curbă cu `n` puncte de control; `b` este umplută |

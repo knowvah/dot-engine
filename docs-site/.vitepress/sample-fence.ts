@@ -3,7 +3,8 @@
  * Live samples in documentation pages: a fenced block whose info string is
  * `dot sample [engine=<name>]` becomes a `<DotSample>` (theme/DotSample.vue),
  * with the text in an editor and its drawing beside it. A plain `dot` block
- * stays highlighted source.
+ * stays highlighted source, and a `graphviz` block is drawn by the rule that was
+ * there before. All three show their words in the language of the page.
  *
  * This module is used by `config.ts` in Node and by theme components in the
  * browser, so it imports nothing from either side.
@@ -19,6 +20,9 @@ export const SAMPLE_ENGINES: readonly string[] = [...ENGINES, 'nop', 'nop1', 'no
 
 const DEFAULT_ENGINE = 'dot';
 const ENGINE_OPTION = 'engine=';
+
+/** The languages of a fence with a graph in it. */
+const GRAPH_LANGUAGES: readonly string[] = ['dot', 'graphviz'];
 
 export interface SampleInfo {
   engine: string;
@@ -66,6 +70,9 @@ export function parseSampleInfo(info: string): SampleInfo | null {
   return { engine };
 }
 
+/** Whether a fence holds a graph, live or not. */
+const isGraph = (info: string): boolean => GRAPH_LANGUAGES.includes(info.trim().split(/\s+/)[0]!);
+
 /** Returns the text of a sample as a page shows it: in the language of the page. */
 export type TranslateSample = (source: string, page: string) => string;
 
@@ -79,15 +86,14 @@ export function sampleMarkdown(md: MarkdownLike, translate: TranslateSample = (s
   md.renderer.rules.fence = (tokens, idx, options, env, self) => {
     const token = tokens[idx] as FenceToken;
     let sample: SampleInfo | null;
-    let text = token.content.replace(/\n$/, '');
     try {
       sample = parseSampleInfo(token.info);
-      if (sample) text = translate(text, env.relativePath ?? '');
+      if (isGraph(token.info)) token.content = translate(token.content, env.relativePath ?? '');
     } catch (cause) {
       throw new Error(`${env.relativePath ?? 'page'}: ${(cause as Error).message}`, { cause });
     }
     if (!sample) return next ? next(tokens, idx, options, env, self) : '';
-    const source = encodeURIComponent(text);
+    const source = encodeURIComponent(token.content.replace(/\n$/, ''));
     return `<DotSample source="${source}" engine="${sample.engine}"></DotSample>\n`;
   };
 }

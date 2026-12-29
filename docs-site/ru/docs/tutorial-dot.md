@@ -1,6 +1,6 @@
 ---
 description: От двух узлов до кластеров и записей, шаг за шагом
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -199,7 +199,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -228,8 +228,8 @@ digraph {
   [Длина и вес рёбер](./edge-length#weight).
 - **Меньше линий.** `concentrate=true` соединяет рёбра, идущие рядом. См.
   [Параллельные и общие рёбра](./parallel-edges#concentrate).
-- **Фиксированный размер.** `size="6,4"` масштабирует более крупный рисунок вместе с
-  текстом и всем остальным. См. [Размер рисунка](./drawing-size#size).
+- **Наибольший размер.** С `size="6,4"` более крупный рисунок уменьшается, пока не
+  поместится в 6 на 4 дюйма, вместе с текстом. См. [Размер рисунка](./drawing-size#size).
 
 ```dot sample
 digraph {

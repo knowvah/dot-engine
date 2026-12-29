@@ -1,6 +1,6 @@
 ---
 description: Kanten gebogen, recht of met rechte hoeken tekenen
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ Goed om te weten:
 - **`ortho`** negeert [poorten](./ports), en maakt geen ruimte voor labels: gebruik
   [`xlabel`](./label-position#xlabel) in plaats van `label`.
 - Behalve in dot hebben krommen om de knopen heen knopen nodig die niet overlappen.
-- **`compound`** is voor fdp: kanten die ook om clusters heen gaan. In twopi kan een cykel
-  met krommen worden getekend waar Graphviz rechte lijnen tekent.
+- **`compound`** is voor fdp: kanten die ook om clusters heen gaan.
+- In twopi kunnen de kanten van een cykel krommen zijn waar Graphviz rechte lijnen tekent.
 - Voor een waarde die het niet kent, komt er een waarschuwing, en verandert er niets.
 
 ## radius {#radius}

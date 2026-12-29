@@ -30,6 +30,15 @@ type OutputFormat =
   | 'cmapx';     // HTML client-side image-map
 ```
 
+`render` also takes three names that the type does not list. In TypeScript, write a
+cast, such as `'json0' as OutputFormat`.
+
+| Name | What it is |
+|---|---|
+| `'json0'` | `'json'` without the drawing steps |
+| `'imap-np'` | `'imap'` with a rectangle for each node and nothing for the lines of edges |
+| `'cmapx-np'` | `'cmapx'` with a rectangle for each node and nothing for the lines of edges |
+
 ## When to use each
 
 | Format | Typical use |

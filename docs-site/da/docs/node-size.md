@@ -1,6 +1,6 @@
 ---
 description: Gør knuder større, mindre eller lige store
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -46,7 +46,8 @@ På en cluster har de kun betydning for en uden noget i, i fdp. Dér er de i pun
 Med `true` har knuden nøjagtigt den størrelse, du angiver, også selv om teksten ikke kan
 være der. Så stikker den ud, med en advarsel.
 
-`shape` gør det samme ved omridset, men layoutet afsætter plads til teksten. Brug den til
+Med `fixedsize=shape` har omridset også nøjagtigt den størrelse, men layoutet afsætter
+plads til teksten. Brug den til
 små symboler med lange navne. Der er ingen advarsel.
 
 ```dot sample

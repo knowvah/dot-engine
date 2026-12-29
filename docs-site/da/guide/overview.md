@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Overblik
 
@@ -90,11 +90,11 @@ samme `Graph` renderes igen, læses disse værdier, og grafens `_draw_` eller
 `_background` afspilles, så en anden `xdot`-rendering adskiller sig fra den
 første, ligesom native.
 
-## De tre indgangspunkter — hvilken dør?
+## Indgangspunkterne — hvilken dør? {#de-tre-indgangspunkter-—-hvilken-dør}
 
-@knowvah/dot-engine leveres med tre indgangspunkter: rodpakken re-eksporterer alt
-fra de to andre, så du kun behøver at række forbi den, når du vil have en
-snævrere importflade.
+@knowvah/dot-engine leveres med fire indgangspunkter. Rodpakken re-eksporterer alt
+fra `/api` og `/render`, så du kun behøver de to, når du vil have en
+snævrere importflade. `/topfish` står for sig selv.
 
 | Jeg vil gerne…                                        | Brug                                   |
 |--------------------------------------------------------|-----------------------------------------|

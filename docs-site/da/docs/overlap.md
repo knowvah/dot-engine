@@ -1,6 +1,6 @@
 ---
 description: Forhindr knuder i at dække hinanden
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -60,7 +60,7 @@ graph {
 ```
 
 Uden `+` siger tallet, hvor meget knuderne gøres større: `0.5` lægger halvdelen af deres
-størrelse til. `overlap=false` ignorerer den så.
+størrelse til. Med `overlap=false` gør et tal uden `+` ingenting.
 
 ## esep {#esep}
 
@@ -99,9 +99,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-For `prism`: hvor stor tegningen er, før den går i gang. Under nul ganges tallet med den
-gennemsnitlige størrelse af en knude. Over nul skalerer det tegningen. Med `0` skaleres intet,
-hvilket giver et tættere resultat.
+Til `prism`, som først skalerer tegningen og derefter fjerner overlappene. Et tal over nul
+er selve skaleringen. Et tal under nul ganges med den gennemsnitlige størrelse af en knude.
+Med `0` skaleres intet, hvilket giver et tættere resultat.
 
 ```dot sample engine=neato
 graph {

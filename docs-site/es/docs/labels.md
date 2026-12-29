@@ -1,6 +1,6 @@
 ---
 description: Escribe el texto de un nodo, una arista o un grafo
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,13 @@ El texto nunca se divide en líneas por ti. Una etiqueta larga hace un nodo anch
 <KeywordFacts ids="type:escString" />
 
 Algunos códigos representan un nombre. Define una etiqueta así una sola vez, para todos
-los nodos o las aristas, y cada uno mostrará el suyo. Funcionan en etiquetas,
-información emergente y enlaces. Apunta a un nodo para ver su información emergente.
+los nodos o las aristas, y cada uno mostrará el suyo. Funcionan tal cual en etiquetas
+y enlaces; en una información emergente, escribe dos barras invertidas. Apunta a un nodo para ver su información emergente.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +82,12 @@ Para escribir una barra invertida, usa dos: `"C:\\temp"`.
 
 - `\N` es el nombre del nodo. Solo funciona en los nodos.
 - `\G` es el nombre del grafo, o del clúster, al que pertenece una etiqueta.
-- `\L` es la propia etiqueta. Es para los enlaces, no para las etiquetas. En una
-  información emergente solo obtienes una `L`, también en Graphviz.
+- `\L` es la propia etiqueta. Es para los enlaces y la información emergente, no para las
+  etiquetas.
+
+En una [información emergente](./links#tooltip), estos códigos y `\E`, `\T` y `\H`
+necesitan dos barras invertidas: `\\N`. Con una, solo obtienes la letra. También es así en
+Graphviz.
 
 ```dot sample
 digraph shop {

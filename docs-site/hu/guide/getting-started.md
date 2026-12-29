@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Első lépések
 
@@ -10,8 +10,8 @@ nincs WASM-portolás.
 
 ::: tip Új a könyvtárban?
 Olvassa el először az [Áttekintést](/hu/guide/overview) — bemutatja a folyamatot
-(feldolgozás/építés → elrendezés → renderelés / geometria kiolvasása) és a három
-belépési pontot (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`),
+(feldolgozás/építés → elrendezés → renderelés / geometria kiolvasása) és a belépési
+pontokat (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`),
 hogy telepítés előtt tudja, melyik ajtót használja.
 :::
 
@@ -25,8 +25,9 @@ npm i @knowvah/dot-engine
 
 Futásidejű függőségek nélkül. A `canvas` csomag opcionális peer függőség, csak a
 gazdagéphez hű szövegmérésnél kell Node-ban — lásd: [Szövegmérés](/hu/guide/text-measurement).
-A csomag három belépési pontot szállít (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
-`@knowvah/dot-engine/render`), mindegyik saját `.d.ts` típusdeklarációkkal,
+A csomag négy belépési pontot szállít (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+`@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), mindegyik saját `.d.ts` típusdeklarációkkal,
 deklarációs térképekkel és forrástérképekkel — a „ugrás a definícióra” a valódi
 TypeScript forráskódba visz, amely a build mellett szállításra kerül.
 
@@ -78,7 +79,7 @@ pedig egyetlen bekezdéses bevezetőt ad.
 
 ## Következő lépések
 
-- [Áttekintés](/hu/guide/overview) — a gondolati modell és a három belépési pont.
+- [Áttekintés](/hu/guide/overview) — a gondolati modell és a belépési pontok.
 - [Elrendezésmotorok](/hu/guide/engines) — a nyolc motor, és mikor melyiket használja.
 - [Gráf felépítése kódból](/hu/guide/build-a-graph) — a `createGraph` építő.
 - [Receptek](/hu/guide/recipes) — feladatorientált, futtatható megoldások.

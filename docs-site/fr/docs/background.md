@@ -1,6 +1,6 @@
 ---
 description: Dessiner vos propres formes derrière le graphe
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ S’il y a une erreur dans les opérations, rien n’est dessiné, et il y a un 
 
 | Opération | Dessine |
 |---|---|
-| `E x y w h`, `e x y w h` | Une ellipse autour de `x y`, de demi-largeur `w` et de demi-hauteur `h` ; `E` est remplie |
+| `E x y w h`, `e x y w h` | Une ellipse autour de `x y` ; `w` est la moitié de sa largeur et `h` la moitié de sa hauteur ; `E` est remplie |
 | `P n …`, `p n …` | Un polygone à `n` coins, chacun un `x` et un `y` ; `P` est rempli |
 | `L n …` | Une ligne passant par `n` points |
 | `b n …`, `B n …` | Une courbe à `n` points de contrôle ; `b` est remplie |

@@ -1,7 +1,7 @@
 ---
 description: Tyylittele taulukon solut, tee niistä linkkejä ja liitä niihin kaaria
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -35,8 +35,8 @@ viivat.
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Viivojen paksuus pisteinä; `0` tarkoittaa, että viivaa ei ole. Taulukon `BORDER` on sen
-ympärillä oleva viiva, ja se koskee myös soluja. Jos haluat asettaa solut erikseen, käytä
-`CELLBORDER`-attribuuttia kaikille tai `BORDER`-attribuuttia yhdelle.
+ympärillä oleva viiva, ja se koskee myös soluja. Jos haluat antaa soluille toisen viivan kuin taulukolle,
+käytä `CELLBORDER`-attribuuttia kaikille tai `BORDER`-attribuuttia yhdelle.
 
 ```dot sample
 digraph {

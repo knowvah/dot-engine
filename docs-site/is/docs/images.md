@@ -1,6 +1,6 @@
 ---
 description: Settu mynd í hnút
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-`width`, `height` og `both` breyta aðeins plássinu fyrir myndina, í aðra áttina eða
-báðar. SVG teygir ekki mynd, svo hún getur lent efst eða vinstra megin í því plássi. Þannig
-er það líka í Graphviz. Notaðu `true`.
+Með `width`, `height` eða `both` sem gildi stækkar aðeins plássið fyrir myndina: á breidd, á
+hæð eða hvort tveggja. SVG teygir ekki mynd, svo hún getur lent efst eða vinstra megin í því
+plássi. Þannig er það líka í Graphviz. Notaðu `true`.
 
 Í hnút með [`fixedsize=true`](./node-size#fixedsize) sem er of lítill minnkar myndin
 alltaf. Með `imagescale=true` er hún líka miðjuð.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-Í Graphviz eru þetta möppurnar þar sem leitað er að myndum. dot-engine opnar engar skrár,
-svo þetta gerir ekkert: skrifaðu allt vistfangið í `image`. Í Graphviz má `image` þá
-innihalda aðeins nafn skrár, án `/`.
+Listi yfir möppur þar sem Graphviz leitar að mynd ef `image` er aðeins nafn skrár, án `/`.
+dot-engine opnar engar skrár, svo þetta gerir ekkert hér: skrifaðu allt vistfangið í
+`image`.
 
 ```dot sample
 digraph {

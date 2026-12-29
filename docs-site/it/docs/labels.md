@@ -1,6 +1,6 @@
 ---
 description: Scrivi il testo di un nodo, di un arco o di un grafo
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -64,13 +64,13 @@ largo.
 <KeywordFacts ids="type:escString" />
 
 Alcuni codici stanno al posto di un nome. Imposta un'etichetta del genere una sola volta, per
-tutti i nodi o gli archi, e ognuno mostra il proprio. Funzionano in etichette, tooltip e
-link. Punta un nodo per vedere il suo tooltip.
+tutti i nodi o gli archi, e ognuno mostra il proprio. Funzionano così come sono in etichette e
+link; in un tooltip, scrivi due barre rovesciate. Punta un nodo per vedere il suo tooltip.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -83,8 +83,10 @@ Per scrivere una barra rovesciata, usane due: `"C:\\temp"`.
 
 - `\N` è il nome del nodo. Funziona solo sui nodi.
 - `\G` è il nome del grafo, o del cluster, a cui appartiene un'etichetta.
-- `\L` è l'etichetta stessa. Serve per i link, non per le etichette. In un tooltip ottieni
-  solo una `L`, anche in Graphviz.
+- `\L` è l'etichetta stessa. Serve per i link e i tooltip, non per le etichette.
+
+In un [tooltip](./links#tooltip), questi codici e `\E`, `\T` e `\H` richiedono due
+barre rovesciate: `\\N`. Con una sola, ottieni soltanto la lettera. È così anche in Graphviz.
 
 ```dot sample
 digraph shop {

@@ -1,6 +1,6 @@
 ---
 description: Kreslete tisíce uzlů
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,7 +128,8 @@ Pro popisky hran, které kreslíte jako uzly. Uzel platí za popisek, pokud jeho
 `|edgelabel|`. S `3` nebo `4` jde doprostřed mezi dva uzly, mezi kterými stojí. `1` a `2` ho
 tam jen přitahují a často nedělají nic.
 
-V dot-engine skončí `1` a `3` chybou, pokud nastavíte také `overlap=prism`. Graphviz spadne.
+Nepoužívejte `1` ani `3` spolu s `overlap=prism`: dot-engine pak skončí
+chybou a Graphviz spadne.
 
 ```dot sample engine=sfdp
 graph {

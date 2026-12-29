@@ -1,6 +1,6 @@
 ---
 description: Combinați text îngroșat, culori și dimensiuni într-o singură etichetă
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 La ce să fiți atenți:
 
-- Doar arată ca HTML. Elementele de pe această pagină și cele pentru [tabele](./html-tables)
-  sunt tot ce există.
+- Doar arată ca HTML. Există numai elementele de pe această pagină, cele pentru
+  [tabele](./html-tables) și [`MATH`](./math#math) pentru formule.
 - Închideți fiecare element: `<BR/>`, nu `<BR>`.
 - Scrieți `&`, `<` și `>` în text ca `&amp;`, `&lt;` și `&gt;`.
 - `\n` și alte coduri cu bară oblică inversă nu funcționează. Folosiți `<BR/>`.

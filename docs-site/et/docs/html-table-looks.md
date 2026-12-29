@@ -1,7 +1,7 @@
 ---
 description: Kujundage tabeli lahtreid, lisage neile linke ja ühendage nendega servi
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ See esimene sätete rida tasub meelde jätta: see annab üksikjoontega tabeli.
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Joonte paksus punktides; `0` tähendab, et joont pole. Tabeli `BORDER` on joon selle ümber ja
-see kehtib ka lahtrite kohta. Lahtrite eraldi määramiseks kasutage atribuuti `CELLBORDER`
-neile kõigile või `BORDER` ühele.
+see kehtib ka lahtrite kohta. Et anda lahtritele tabelist erinev joon, kasutage
+atribuuti `CELLBORDER` neile kõigile või `BORDER` ühele.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
 description: Haz los nodos más grandes, más pequeños o todos iguales
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -47,7 +47,7 @@ En un clúster, solo importan si no tiene nada dentro, en fdp. Ahí van en punto
 Con `true`, el nodo tiene exactamente el tamaño que defines, aunque el texto no quepa.
 En ese caso sobresale, con una advertencia.
 
-`shape` hace lo mismo con el contorno, pero el diseño deja espacio para el texto. Úsalo
+Con `fixedsize=shape`, el contorno también tiene exactamente ese tamaño, pero el diseño deja espacio para el texto. Úsalo
 para símbolos pequeños con nombres largos. No hay advertencia.
 
 ```dot sample

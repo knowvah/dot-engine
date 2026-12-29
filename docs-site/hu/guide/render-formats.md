@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Renderelés más formátumokba
@@ -33,6 +33,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+A `render` három olyan nevet is elfogad, amelyet a típus nem sorol fel. TypeScriptben írjon
+típuskényszerítést, például `'json0' as OutputFormat`.
+
+| Név | Mi ez |
+|---|---|
+| `'json0'` | `'json'` a rajzolási lépések nélkül |
+| `'imap-np'` | `'imap'`, minden csúcshoz egy téglalappal, az élek vonalaihoz semmivel |
+| `'cmapx-np'` | `'cmapx'`, minden csúcshoz egy téglalappal, az élek vonalaihoz semmivel |
 
 ## Melyiket mikor használjuk
 

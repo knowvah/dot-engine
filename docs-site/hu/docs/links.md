@@ -1,5 +1,5 @@
 ---
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 description: Tegye kattinthatóvá a csúcsokat és az éleket
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -49,6 +49,10 @@ digraph {
 
 Az a szöveg, amely akkor jelenik meg, amikor az egérmutató valamin megpihen. Hivatkozás nélkül
 is működik. A `tooltip` nélküli hivatkozás a címkét mutatja.
+
+A saját oldalán a kitöltés nélküli csúcsnak csak a szövegén és a körvonalán van buboréksúgója.
+Töltse ki a [`style=filled`](./fills) beállítással, vagy adja hozzá ezt a CSS-t az oldalhoz:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

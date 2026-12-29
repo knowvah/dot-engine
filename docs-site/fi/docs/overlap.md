@@ -1,5 +1,5 @@
 ---
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 description: Estä solmuja peittämästä toisiaan
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -62,7 +62,7 @@ graph {
 ```
 
 Ilman merkkiä `+` luku kertoo, paljonko solmuja suurennetaan: `0.5` lisää puolet niiden
-koosta. `overlap=false` ohittaa sen silloin.
+koosta. Asetuksella `overlap=false` luku ilman merkkiä `+` ei tee mitään.
 
 ## esep {#esep}
 
@@ -101,9 +101,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Arvolle `prism`: kuinka suuri piirros on ennen kuin se alkaa. Nollaa pienempi luku kerrotaan
-solmun keskimääräisellä koolla. Nollaa suurempi luku skaalaa piirrosta. Arvolla `0` mitään ei
-skaalata, mikä antaa tiiviimmän tuloksen.
+Arvolle `prism`, joka ensin skaalaa piirroksen ja poistaa sitten päällekkäisyydet. Nollaa
+suurempi luku on itse mittakaava. Nollaa pienempi luku kerrotaan solmun keskimääräisellä
+koolla. Arvolla `0` mitään ei skaalata, mikä antaa tiiviimmän tuloksen.
 
 ```dot sample engine=neato
 graph {

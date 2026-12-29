@@ -1,6 +1,6 @@
 ---
 description: Desenhe arestas curvas, retas ou com ângulos retos
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ Bom saber:
 - **`ortho`** ignora as [portas](./ports), e não abre espaço para rótulos: use
   [`xlabel`](./label-position#xlabel) em vez de `label`.
 - Exceto no dot, as curvas em volta dos nós precisam de nós que não se sobreponham.
-- **`compound`** é para o fdp: arestas que também contornam os clusters. No twopi, um ciclo
-  pode ser desenhado com curvas onde o Graphviz desenha linhas retas.
+- **`compound`** é para o fdp: arestas que também contornam os clusters.
+- No twopi, as arestas de um ciclo podem ser curvas onde o Graphviz desenha linhas retas.
 - Para um valor que ele não conhece, há um aviso, e nada muda.
 
 ## radius {#radius}

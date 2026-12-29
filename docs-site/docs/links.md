@@ -49,6 +49,10 @@ On an edge, the link is on the line and on all its labels.
 The text that appears when the pointer rests on something. It works without a link,
 too. A link without a `tooltip` shows the label.
 
+On your own page, a node without a fill only has a tooltip on its text and its
+outline. Fill it with [`style=filled`](./fills), or add this CSS to the page:
+`g.node a > * { pointer-events: all }`.
+
 ```dot sample
 digraph {
   a [tooltip="The start"]

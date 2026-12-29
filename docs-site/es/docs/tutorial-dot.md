@@ -1,6 +1,6 @@
 ---
 description: De dos nodos a clústeres y registros, paso a paso
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -200,7 +200,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -229,8 +229,8 @@ Esto ayuda cuando un dibujo se llena demasiado:
   recta. Consulta [Longitud y peso de las aristas](./edge-length#weight).
 - **Menos líneas.** `concentrate=true` une las aristas que van una junto a otra. Consulta
   [Aristas paralelas y compartidas](./parallel-edges#concentrate).
-- **Un tamaño fijo.** `size="6,4"` reduce a escala un dibujo que sea más grande, con
-  texto y todo. Consulta [Tamaño del dibujo](./drawing-size#size).
+- **Un tamaño máximo.** Con `size="6,4"`, un dibujo más grande se reduce hasta que cabe en
+  6 por 4 pulgadas, texto incluido. Consulta [Tamaño del dibujo](./drawing-size#size).
 
 ```dot sample
 digraph {

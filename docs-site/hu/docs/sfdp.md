@@ -1,6 +1,6 @@
 ---
 description: Rajzoljon több ezer csúcsot
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Azokhoz az élcímkékhez, amelyeket csúcsként rajzol. Egy csúcs akkor szám�
 neve `|edgelabel|` kezdetű. A `3` vagy a `4` értékkel a két csúcs közötti középre kerül,
 amelyek között áll. Az `1` és a `2` csak odahúzza, és gyakran nem csinál semmit.
 
-A dot-engine-ben az `1` és a `3` hibával leáll, ha az `overlap=prism` értéket is beállítja. A
-Graphviz összeomlik.
+Ne használja az `1` vagy a `3` értéket az `overlap=prism` beállítással együtt: a dot-engine
+ekkor hibával leáll, a Graphviz pedig összeomlik.
 
 ```dot sample engine=sfdp
 graph {

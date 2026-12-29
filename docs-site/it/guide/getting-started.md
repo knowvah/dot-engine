@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Primi passi
 
@@ -9,7 +9,7 @@ puro TypeScript, senza C: nessun binario nativo di Graphviz e nessun porting WAS
 
 ::: tip Prima volta con la libreria?
 Leggi prima la [Panoramica](/it/guide/overview) — mostra la pipeline
-(parsing/costruzione → layout → rendering / lettura della geometria) e i tre punti di ingresso
+(parsing/costruzione → layout → rendering / lettura della geometria) e i punti di ingresso
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), così sai quale
 porta usare prima di installare.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Zero dipendenze a runtime. Il pacchetto `canvas` è una peer dependency opzionale, necessaria
 solo per una misurazione del testo fedele all'host in Node — vedi
-[Misurazione del testo](/it/guide/text-measurement). Il pacchetto fornisce tre punti di ingresso
-(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), ciascuno con
+[Misurazione del testo](/it/guide/text-measurement). Il pacchetto fornisce quattro punti di ingresso
+(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), ciascuno con
 le proprie dichiarazioni di tipo `.d.ts`, declaration map e source map — «vai alla
 definizione» porta nel vero codice sorgente TypeScript, distribuito insieme alla
 build.
@@ -77,7 +78,7 @@ ne offre un'introduzione in un paragrafo.
 
 ## Prossimi passi
 
-- [Panoramica](/it/guide/overview) — il modello mentale e i tre punti di ingresso.
+- [Panoramica](/it/guide/overview) — il modello mentale e i punti di ingresso.
 - [Motori di layout](/it/guide/engines) — gli otto motori e quando usare ciascuno.
 - [Costruire un grafo nel codice](/it/guide/build-a-graph) — il builder `createGraph`.
 - [Ricette](/it/guide/recipes) — soluzioni eseguibili orientate ai compiti.

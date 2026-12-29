@@ -1,6 +1,6 @@
 ---
 description: Łącz pogrubienie, kolory i rozmiary w jednej etykiecie
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 Na co uważać:
 
-- To tylko wygląda jak HTML. Istnieją wyłącznie elementy z tej strony i te do
-  [tabel](./html-tables).
+- To tylko wygląda jak HTML. Istnieją wyłącznie elementy z tej strony, te do
+  [tabel](./html-tables) i [`MATH`](./math#math) do wzorów.
 - Zamykaj każdy element: `<BR/>`, nie `<BR>`.
 - Znaki `&`, `<` i `>` w tekście zapisuj jako `&amp;`, `&lt;` i `&gt;`.
 - `\n` i inne kody z ukośnikiem odwrotnym nie działają. Użyj `<BR/>`.

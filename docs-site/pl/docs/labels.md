@@ -1,6 +1,6 @@
 ---
 description: Napisz tekst węzła, krawędzi lub grafu
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,14 @@ Tekst nigdy nie jest łamany na wiersze za ciebie. Długa etykieta daje szeroki 
 <KeywordFacts ids="type:escString" />
 
 Niektóre kody zastępują nazwę. Ustaw taką etykietę raz, dla wszystkich węzłów lub
-krawędzi, a każdy pokaże własną. Działają w etykietach, dymkach i linkach. Wskaż węzeł, aby
+krawędzi, a każdy pokaże własną. Działają w etykietach i linkach bez
+zmian; w dymku napisz dwa ukośniki odwrotne. Wskaż węzeł, aby
 zobaczyć jego dymek.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +83,10 @@ Aby zapisać ukośnik odwrotny, użyj dwóch: `"C:\\temp"`.
 
 - `\N` to nazwa węzła. Działa tylko na węzłach.
 - `\G` to nazwa grafu albo klastra, do którego należy etykieta.
-- `\L` to sama etykieta. Służy do linków, nie do etykiet. W dymku dostajesz tylko `L`, w
-  Graphvizie też.
+- `\L` to sama etykieta. Służy do linków i dymków, nie do etykiet.
+
+W [dymku](./links#tooltip) te kody oraz `\E`, `\T` i `\H` wymagają dwóch
+ukośników odwrotnych: `\\N`. Z jednym dostajesz tylko literę. W Graphvizie też tak jest.
 
 ```dot sample
 digraph shop {

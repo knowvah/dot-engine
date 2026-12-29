@@ -1,6 +1,6 @@
 ---
 description: 数千のノードを描きます
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -121,8 +121,7 @@ graph {
 ノードとして描くエッジのラベル向けです。名前が `|edgelabel|` で始まるノードは、ラベルとみなされます。`3` または `4` では、そのノードは、間にはさまれる
 2 つのノードの中間に移ります。`1` と `2` はそこへ引き寄せるだけで、何も起こらないこともよくあります。
 
-dot-engine では、`overlap=prism` も設定すると、`1` と `3` はエラーで停止します。
-Graphviz はクラッシュします。
+`1` や `3` を `overlap=prism` と一緒に使わないでください。dot-engine はエラーで停止し、Graphviz はクラッシュします。
 
 ```dot sample engine=sfdp
 graph {

@@ -1,5 +1,5 @@
 ---
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 description: Kerro, mihin solmut tulevat, ja pelkästään piirrä
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -116,9 +116,9 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-Jättää luvut ennalleen eikä siirrä piirrosta vasempaan alakulmaan. dot-enginessä vain `nop`
-tekee näin; neato ohittaa sen, vaikka Graphvizissä ei ohita. Näet sen tekstimuodoissa, joissa
-sijainnit ovat.
+Jättää luvut ennalleen eikä siirrä piirrosta vasempaan alakulmaan. dot-enginessä se toimii vain
+`nop`-moottorin kanssa. Graphvizissä se toimii myös neaton kanssa. Näet sen tekstimuodoissa,
+joissa sijainnit ovat.
 
 ```dot sample engine=nop
 graph {

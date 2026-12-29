@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Rendera till andra format
@@ -33,6 +33,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` tar också tre namn som typen inte listar. I TypeScript skriver du en
+typkonvertering, till exempel `'json0' as OutputFormat`.
+
+| Namn | Vad det är |
+|---|---|
+| `'json0'` | `'json'` utan ritstegen |
+| `'imap-np'` | `'imap'` med en rektangel för varje nod och ingenting för kanternas linjer |
+| `'cmapx-np'` | `'cmapx'` med en rektangel för varje nod och ingenting för kanternas linjer |
 
 ## När du använder vilket
 

@@ -1,6 +1,6 @@
 ---
 description: Häälestage võrgu joonist
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -94,9 +94,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Väärtusega `true` ja koos `mode=ipsep` on servad suunatud alla. Väärtusega `hier` pannakse
-ka sõlmed tasanditele. dot-engine'is võib `hier` panna sõlme paari punkti kaugusele sellest,
-kus see on Graphvizil.
+Töötab koos määranguga `mode=ipsep`. Määranguga `diredgeconstraints=true` on servad suunatud
+alla. Määranguga `diredgeconstraints=hier` pannakse ka sõlmed tasanditele. dot-engine'is võib
+see väärtus panna sõlme paari punkti kaugusele sellest, kus see on Graphvizil.
 
 ```dot sample engine=neato
 digraph {

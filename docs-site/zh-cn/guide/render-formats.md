@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # 渲染为其他格式
@@ -31,6 +31,14 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` 还接受该类型没有列出的三个名称。在 TypeScript 中，请写类型断言，例如 `'json0' as OutputFormat`。
+
+| 名称 | 是什么 |
+|---|---|
+| `'json0'` | 不含绘制步骤的 `'json'` |
+| `'imap-np'` | `'imap'`，每个节点有一个矩形，边的线条则什么都没有 |
+| `'cmapx-np'` | `'cmapx'`，每个节点有一个矩形，边的线条则什么都没有 |
 
 ## 各格式的适用场景
 

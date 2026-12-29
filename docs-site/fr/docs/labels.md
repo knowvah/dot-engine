@@ -1,6 +1,6 @@
 ---
 description: Écrivez le texte d’un nœud, d’une arête ou d’un graphe
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,14 @@ Le texte n’est jamais coupé en lignes à votre place. Une longue étiquette d
 <KeywordFacts ids="type:escString" />
 
 Certains codes représentent un nom. Définissez une telle étiquette une seule fois, pour tous les
-nœuds ou toutes les arêtes, et chacun affiche le sien. Ils fonctionnent dans les étiquettes, les
-infobulles et les liens. Pointez sur un nœud pour voir son infobulle.
+nœuds ou toutes les arêtes, et chacun affiche le sien. Ils fonctionnent tels quels dans les
+étiquettes et les liens ; dans une infobulle, écrivez deux barres obliques inverses. Pointez sur
+un nœud pour voir son infobulle.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +83,11 @@ Pour écrire une barre oblique inverse, mettez-en deux : `"C:\\temp"`.
 
 - `\N` est le nom du nœud. Il ne fonctionne que sur les nœuds.
 - `\G` est le nom du graphe, ou du cluster, auquel appartient une étiquette.
-- `\L` est l’étiquette elle-même. Il sert pour les liens, pas pour les étiquettes. Dans une
-  infobulle, vous n’obtenez qu’un `L`, dans Graphviz aussi.
+- `\L` est l’étiquette elle-même. Il sert pour les liens et les infobulles, pas pour les étiquettes.
+
+Dans une [infobulle](./links#tooltip), ces codes et `\E`, `\T` et `\H` demandent deux
+barres obliques inverses : `\\N`. Avec une seule, vous n’obtenez que la lettre. C’est le cas
+dans Graphviz aussi.
 
 ```dot sample
 digraph shop {

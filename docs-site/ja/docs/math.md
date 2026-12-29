@@ -1,6 +1,6 @@
 ---
 description: ラベルに数式を書きます
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -46,6 +46,22 @@ digraph {
   [`fontcolor`](./fonts#fontcolor) で決まります。フォントは常に数式のものです。
 - `\N` はここでも [ノードの名前](./labels#syntax-escape-n) で、`\n` は改行ですが、後に文字が続かない場合だけです。`\nu` はギリシャ文字です。
 - レコードと HTML ライクなラベルでは何もせず、警告が出ます。
+
+## 複数行の数式 {#lines}
+
+行は `aligned` などの環境に入れます。各 `&` は行をそろえる位置で、`\\` は次の行を始めます。
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+LaTeX の文書からは、数式を 1 つ、周りの `\begin{…}` と `\end{…}` ごとコピーしてください。これらがないと、`&` は誤りになります。`\documentclass`、`\usepackage`、`\begin{document}` は省いてください。ラベルに入るのは数式であって、文書ではありません。
 
 ## MATH {#math}
 

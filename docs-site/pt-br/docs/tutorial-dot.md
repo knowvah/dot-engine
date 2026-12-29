@@ -1,6 +1,6 @@
 ---
 description: De dois nós a clusters e registros, passo a passo
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -199,7 +199,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -228,7 +228,8 @@ Estas medidas ajudam quando um desenho fica apertado:
   [Comprimento e peso das arestas](./edge-length#weight).
 - **Menos linhas.** `concentrate=true` une arestas que correm lado a lado. Veja
   [Arestas paralelas e compartilhadas](./parallel-edges#concentrate).
-- **Um tamanho fixo.** `size="6,4"` reduz um desenho que seja maior, com texto e tudo. Veja
+- **Um tamanho máximo.** Com `size="6,4"`, um desenho maior é reduzido até caber em 6 por 4
+  polegadas, texto incluído. Veja
   [Tamanho do desenho](./drawing-size#size).
 
 ```dot sample

@@ -1,6 +1,6 @@
 ---
 description: Kahdesta solmusta klustereihin ja tietueisiin, askel kerrallaan
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -200,7 +200,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -229,8 +229,8 @@ Nämä auttavat, kun piirros käy ahtaaksi:
   [Kaarten pituus ja paino](./edge-length#weight).
 - **Vähemmän viivoja.** `concentrate=true` yhdistää vierekkäin kulkevat kaaret. Katso
   [Rinnakkaiset ja yhteiset kaaret](./parallel-edges#concentrate).
-- **Kiinteä koko.** `size="6,4"` skaalaa suuremman piirroksen, teksteineen kaikkineen.
-  Katso [Piirroksen koko](./drawing-size#size).
+- **Suurin koko.** Asetuksella `size="6,4"` suurempaa piirrosta pienennetään, kunnes se
+  mahtuu 6 × 4 tuuman alalle, teksti mukaan lukien. Katso [Piirroksen koko](./drawing-size#size).
 
 ```dot sample
 digraph {

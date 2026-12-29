@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -50,9 +50,9 @@ La source de vérité **lisible par machine** qui indique quels graphes sont
 L’outillage la joint au moment de produire les rapports : `PARITY-dot.md`
 sépare les **écarts acceptés** du retard **suivi**, et la porte de contrôle des
 règles en tire sa liste d’autorisations. Les sections en prose ci-dessous
-expliquent chaque entrée (A1 est active ; A2, A3, A6b et A8 sont closes et conservées à
-titre d’historique ; A10 n’a plus d’entrée active depuis que graphviz 16.1.3 a sorti ses
-identifiants des balayages). Deux tests d’intégration continue empêchent cette
+expliquent chaque entrée (A1 est active ; A2, A3, A6b, A8, A11, A13 et A18 sont closes et
+conservées à titre d’historique ; A10 est active, mais n’a plus d’entrées depuis que ses
+identifiants ont quitté les balayages). Deux tests d’intégration continue empêchent cette
 liste de se périmer en silence : `accepted-divergences.test.ts` vérifie que chaque
 graphe accepté diverge toujours, et `registry-staleness.test.ts` échoue lorsqu’une
 entrée d’un registre par moteur ne correspond plus à sa ligne de balayage validée.
@@ -176,8 +176,8 @@ d’un écart de position plus faible, sans bascule du nombre de morceaux).
 Accepté au niveau de la piste du moteur via
 `test/corpus/accepted-divergences-engines.json`, joint à `PARITY-twopi.md` par
 `parity-report.ts` — la même jointure que `accepted.ts` effectue pour
-`PARITY-dot.md` sur la piste dot. Les neuf identifiants indiquent désormais
-`oracle-nondeterministic` sur la piste xdot de twopi, parce que le natif lui-même varie sur
+`PARITY-dot.md` sur la piste dot. Jusqu’à [U13](#u13), les neuf identifiants indiquaient
+`oracle-nondeterministic` sur la piste xdot de twopi, parce que le natif lui-même variait sur
 eux : voir le paragraphe sur la décision ci-dessous.
 
 L’analyse de cause racine d’`oldarrows` (2026-07-28) a localisé le point exact
@@ -313,7 +313,7 @@ Le taux de réussite de `neato` a augmenté depuis 90.5 % lorsque les noyaux de 
 fusionnés du désassemblage de 16.1 ont atteint le chemin kD de production (suites
 post-16.1, partie 5, T15) : 83 identifiants qui divergeaient par dérive du solveur
 réussissent désormais, parmi eux le résidu par identifiant précédemment accepté
-`2619_2`, dont l’acceptation est retirée ; en graphviz 16.1.2, les deux identifiants `neato` hors de ±0.5pt étaient `2784` (A10) et `2371` (dérive A1) ; en 16.1.3, `2784` est sorti des balayages jusqu’au prochain relevé `dot` (#358) et `2371` est le seul.)
+`2619_2`, dont l’acceptation est retirée ; en graphviz 16.1.2, les deux identifiants `neato` hors de ±0.5pt étaient `2784` (A10) et `2371` (dérive A1) ; en 16.1.3, `2784` est sorti des balayages (A10) et `2371` est le seul.)
 
 (Le premier balayage, le 2026-07-11 à 762 éléments, mesurait 263/311/260 à
 ±0.5pt — le bond vers les taux actuels vient de correctifs par identifiant
@@ -366,7 +366,7 @@ compteurs à jour dans les tableaux de bord par moteur
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Où commence la dérive du solveur de sfdp (partie 10, T2).** Un sfdp natif instrumenté, tracé face au portage sur de petits ids, diffère d'abord au dernier bit de `pow(dist, 1-p)` dans la force de répulsion (`lib/sfdpgen/spring_electrical.c:625,617` ; portage `spring-electrical.ts:260`). Sur `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` donne `...8811p+2` en natif et `...8812p+2` dans le portage ; `graphs-p` et `1767` commencent de la même façon. Le refroidissement adaptatif amplifie ce bit : il atteint `x[0]` à l'itération 5, `max|dx|` vaut 2.4e-9 à l'itération 100 et 3.9e-5 à 200, et le pas bascule à l'itération 244. Deux exécutions contrôlées le confirment. Avec les bits du natif à exactement ces 8 appels, la trace de 62090 lignes de `flatedge` est identique, et avec le vrai `pow` de macOS derrière un addon Node-API, 288 des 292 ids qui ne passaient pas ont des traces identiques bit à bit (les 4 autres, tous `overlap=false`, ne diffèrent qu'à `xfinal`). L'ordre des opérations et la fusion dans le solveur, le multiniveau, le quadtree et le code creux ont été écartés. C'est la libm de l'hôte, acceptée sous A1 (voir l'élément `pow` dans la liste des lacunes connues plus bas) ; `src/` n'a pas changé, donc les comptes restent à 632 sur 929. L'expérience réservée à macOS a atteint environ 923 sur 929 ; cela mesure le `pow` de l'oracle et non quelque chose que la bibliothèque sait faire sur tout hôte. `Math.pow` dans la force de répulsion passe 153 des 292 mais fait régresser 6 ids qui passent aujourd'hui, il n'a donc pas été appliqué. La ligne sfdp du tableau est égale à celle de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) : 3 divergents plus 291 acceptés donnent les 294 avec graphviz 16.1.3, et un id (`linux.x86-neatosplines_neato1`) y figure comme non déterministe côté oracle.
+**Où commence la dérive du solveur de sfdp (partie 10, T2).** Un sfdp natif instrumenté, tracé face au portage sur de petits ids, diffère d'abord au dernier bit de `pow(dist, 1-p)` dans la force de répulsion (`lib/sfdpgen/spring_electrical.c:625,617` ; portage `spring-electrical.ts:260`). Sur `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` donne `...8811p+2` en natif et `...8812p+2` dans le portage ; `graphs-p` et `1767` commencent de la même façon. Le refroidissement adaptatif amplifie ce bit : il atteint `x[0]` à l'itération 5, `max|dx|` vaut 2.4e-9 à l'itération 100 et 3.9e-5 à 200, et le pas bascule à l'itération 244. Deux exécutions contrôlées le confirment. Avec les bits du natif à exactement ces 8 appels, la trace de 62090 lignes de `flatedge` est identique, et avec le vrai `pow` de macOS derrière un addon Node-API, 288 des 292 ids qui ne passaient pas ont des traces identiques bit à bit (les 4 autres, tous `overlap=false`, ne diffèrent qu'à `xfinal`). L'ordre des opérations et la fusion dans le solveur, le multiniveau, le quadtree et le code creux ont été écartés. C'est la libm de l'hôte, acceptée sous A1 (voir l'élément `pow` dans la liste des lacunes connues plus bas) ; `src/` n'a pas changé, donc les comptes sont restés aux 632 sur 929 de ce balayage-là. L'expérience réservée à macOS a atteint environ 923 sur 929 ; cela mesure le `pow` de l'oracle et non quelque chose que la bibliothèque sait faire sur tout hôte. `Math.pow` dans la force de répulsion passe 153 des 292 mais fait régresser 6 ids qui passent aujourd'hui, il n'a donc pas été appliqué. La ligne sfdp du tableau est égale à celle de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) : 663 sur 955 réussissent et les 292 autres sont acceptés.
 
 **Acceptation de la classe A1-drift (moteurs itératifs, appartenance calculée).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -1141,10 +1141,6 @@ tous les triangles (« destination point not in any triangle ») : `makeMultiSpl
 alors sur le routage simple pour chaque 2-cycle fusionné. Depuis
 [#450](https://github.com/knowvah/dot-engine/issues/450), une extrémité située à moins de
 1e-6 à l’extérieur prend le triangle le plus proche, des deux côtés.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1494,8 +1490,8 @@ la machine est chargée. Sur `dot`, `osage` et `patchwork`, les deux réussissen
 `2783` a la même forme que `2784` et est entré dans les balayages avec graphviz 16.1.2. Avec 16.1.2, ses
 15 lignes d’erreur du portage n’avaient pas d’entrée de registre ; les tableaux de bord les
 affichaient donc comme des erreurs de portage non acceptées, tout comme les lignes `json` de
-`2784` sur `twopi`, `neato`, `fdp` et `sfdp`. De `1ac8efd5` jusqu’aux entrées 16.1.3
-ci-dessus, aucune des 30 lignes n’en avait.
+`2784` sur `twopi`, `neato`, `fdp` et `sfdp`. Depuis `1ac8efd5`, qui a retiré les entrées de
+`2784`, aucun des deux identifiants n’en a.
 
 **Ce qui se passe.** `lib/pack/pack.c` consigne les cellules qu’occupe une
 composante dans un `PointSet`. Pour `2784` (un unique nœud de 3e16 pt de haut,
@@ -1863,8 +1859,8 @@ bibliothèque ([entrées 16.1.3](#inputs-16-1-3)) ; il n’est donc pas dans ce 
 
 **Relevé `dot`, 26 identifiants**, selon la première erreur signalée par la disposition. 25
 étaient dans le relevé en 16.1.1 (tous conformant sauf `2781` et `2781_1`, qui étaient des
-structural-match). L’autre a été admis par
-[#298](https://github.com/knowvah/dot-engine/issues/298) : `2746`. La relance du relevé en
+structural-match). L’autre, `2746`, a été admis par
+[#298](https://github.com/knowvah/dot-engine/issues/298). La relance du relevé en
 16.1.3 l’enregistre comme une erreur de l’oracle.
 
 | première erreur | identifiants |

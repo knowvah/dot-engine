@@ -1,7 +1,7 @@
 ---
 description: 表のセルの見た目を整え、リンクを付け、エッジをつなぎます
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -32,7 +32,7 @@ digraph {
 
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
-線の太さをポイントで指定します。`0` は線なしです。表の `BORDER` は表の周りの線で、セルにも適用されます。セルを別に指定するには、すべてのセルには `CELLBORDER` を、1 つのセルには `BORDER` を使います。
+線の太さをポイントで指定します。`0` は線なしです。表の `BORDER` は表の周りの線で、セルにも適用されます。セルに表とは別の線を付けるには、すべてのセルには `CELLBORDER` を、1 つのセルには `BORDER` を使います。
 
 ```dot sample
 digraph {

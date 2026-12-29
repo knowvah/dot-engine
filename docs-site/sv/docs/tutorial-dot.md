@@ -1,6 +1,6 @@
 ---
 description: Från två noder till kluster och records, steg för steg
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -198,7 +198,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -227,8 +227,8 @@ Det här hjälper när en ritning blir trång:
   [Kanters längd och vikt](./edge-length#weight).
 - **Färre linjer.** `concentrate=true` förenar kanter som löper sida vid sida. Se
   [Parallella och delade kanter](./parallel-edges#concentrate).
-- **En fast storlek.** `size="6,4"` skalar ner en ritning som är större, med text och allt.
-  Se [Ritningens storlek](./drawing-size#size).
+- **En största storlek.** Med `size="6,4"` görs en större ritning mindre tills den får plats
+  på 6 gånger 4 tum, texten inräknad. Se [Ritningens storlek](./drawing-size#size).
 
 ```dot sample
 digraph {

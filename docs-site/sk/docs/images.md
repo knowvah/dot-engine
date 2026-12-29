@@ -1,6 +1,6 @@
 ---
 description: Vložte obrázok do uzla
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,8 +62,8 @@ digraph {
 }
 ```
 
-`width`, `height` a `both` menia len priestor pre obrázok, v jednom smere alebo v oboch. SVG
-obrázok neroztiahne, takže môže skončiť hore alebo vľavo v tomto priestore. Tak je to aj
+S hodnotou `width`, `height` alebo `both` rastie len priestor pre obrázok:
+do šírky, do výšky alebo oboma smermi. SVG obrázok neroztiahne, takže môže skončiť hore alebo vľavo v tomto priestore. Tak je to aj
 v Graphvize. Použite `true`.
 
 V uzle s [`fixedsize=true`](./node-size#fixedsize), ktorý je primalý, sa obrázok vždy zmenší.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-V Graphvize sú to adresáre, v ktorých hľadá obrázky. dot-engine neotvára žiadne súbory, takže
-tento atribút nerobí nič: do `image` napíšte celú adresu. V Graphvize potom `image` smie
-obsahovať len názov súboru, bez `/`.
+Zoznam adresárov, v ktorých Graphviz hľadá obrázok, ak je `image` len názov súboru,
+bez `/`. dot-engine neotvára žiadne súbory, takže tu tento atribút nerobí nič:
+do `image` napíšte celú adresu.
 
 ```dot sample
 digraph {

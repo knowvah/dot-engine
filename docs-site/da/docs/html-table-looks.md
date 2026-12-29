@@ -1,7 +1,7 @@
 ---
 description: Style cellerne i en tabel, lav links af dem, og forbind kanter til dem
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,7 +34,7 @@ Den første linje med indstillinger er værd at huske: den giver en tabel med en
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Stregernes tykkelse i punkter; `0` er ingen streg. `BORDER` på en tabel er stregen omkring
-den og gælder også for cellerne. Vil du indstille cellerne for sig, så brug `CELLBORDER` til
+den og gælder også for cellerne. Vil du give cellerne en anden streg end tabellen, så brug `CELLBORDER` til
 dem alle eller `BORDER` på én.
 
 ```dot sample

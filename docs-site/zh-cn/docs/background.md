@@ -1,6 +1,6 @@
 ---
 description: 在图的后面绘制您自己的形状
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -41,7 +41,7 @@ digraph {
 
 | 命令 | 绘制内容 |
 |---|---|
-| `E x y w h`、`e x y w h` | 以 `x y` 为中心的椭圆，半宽和半高由 `w` 和 `h` 指定；`E` 为填充 |
+| `E x y w h`、`e x y w h` | 以 `x y` 为中心的椭圆；`w` 是其宽度的一半，`h` 是其高度的一半；`E` 为填充 |
 | `P n …`、`p n …` | 有 `n` 个角的多边形，每个角是一个 `x` 和一个 `y`；`P` 为填充 |
 | `L n …` | 经过 `n` 个点的线 |
 | `b n …`、`B n …` | 有 `n` 个控制点的曲线；`b` 为填充 |

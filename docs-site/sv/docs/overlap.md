@@ -1,6 +1,6 @@
 ---
 description: Hindra noder från att täcka varandra
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -60,7 +60,7 @@ graph {
 ```
 
 Utan `+` säger talet med hur mycket noderna görs större: `0.5` lägger till halva deras
-storlek. `overlap=false` ignorerar det då.
+storlek. Med `overlap=false` gör ett tal utan `+` ingenting.
 
 ## esep {#esep}
 
@@ -98,9 +98,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-För `prism`: hur stor ritningen är innan den börjar. Under noll multipliceras talet med en
-nods genomsnittliga storlek. Över noll skalar det ritningen. Med `0` skalas ingenting, vilket
-ger ett tätare resultat.
+För `prism`, som först skalar ritningen och sedan tar bort överlappningarna. Ett tal över
+noll är själva skalan. Ett under noll multipliceras med en nods genomsnittliga storlek. Med
+`0` skalas ingenting, vilket ger ett tätare resultat.
 
 ```dot sample engine=neato
 graph {

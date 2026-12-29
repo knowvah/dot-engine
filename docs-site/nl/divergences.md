@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -45,8 +45,8 @@ hieronder) is
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 De tooling voegt die samen bij het genereren van het rapport: `PARITY-dot.md` scheidt
 **geaccepteerde afwijkingen** van de **gevolgde** backlog, en de regels-gate haalt zijn
-toelatingslijst eruit. De proza-secties hieronder lichten elke vermelding toe (A1 is actueel; A2, A3, A6b en A8 zijn gesloten en
-bewaard als geschiedenis; A10 heeft geen actuele vermelding meer sinds graphviz 16.1.3 zijn id's uit de doorlopen haalde). Twee
+toelatingslijst eruit. De proza-secties hieronder lichten elke vermelding toe (A1 is actueel; A2, A3, A6b, A8, A11, A13 en A18 zijn gesloten en
+bewaard als geschiedenis; A10 is actueel, maar heeft geen vermeldingen meer sinds zijn id's uit de doorlopen zijn verdwenen). Twee
 CI-tests voorkomen dat deze lijst ongemerkt veroudert: `accepted-divergences.test.ts` dwingt af dat elke
 geaccepteerde graaf nog steeds afwijkt, en `registry-staleness.test.ts` faalt wanneer een vermelding in een
 register per engine niet meer overeenkomt met haar vastgelegde sweep-rij.
@@ -153,8 +153,8 @@ andere 2 id's, `graphs-arrowsize`/`nshare-arrows_dot`, tonen dezelfde drift als 
 verschil in alleen positie, zonder omslag van het aantal passtukken). Geaccepteerd op
 enginespoor-niveau via `test/corpus/accepted-divergences-engines.json`, door
 `parity-report.ts` samengevoegd in `PARITY-twopi.md` — dezelfde samenvoeging die
-`accepted.ts` uitvoert voor het dot-spoor `PARITY-dot.md`. Alle negen id's luiden nu
-`oracle-nondeterministic` op het xdot-spoor van twopi, omdat native er zelf op varieert:
+`accepted.ts` uitvoert voor het dot-spoor `PARITY-dot.md`. Tot [U13](#u13) luidden alle negen id's
+`oracle-nondeterministic` op het xdot-spoor van twopi, omdat native er zelf op varieerde:
 zie de alinea over de uitspraak hieronder.
 
 De `oldarrows`-RCA (2026-07-28) wees de exacte omslagplek van het
@@ -273,7 +273,7 @@ voorafging aan de portstatus van de vorige missie.
 Het slagingspercentage van `neato` steeg van 90.5% toen de samengevoegde stress-kernels
 van de 16.1-disassemblage het kD-productiepad bereikten (post-16.1-vervolgwerk, deel 5,
 T15): 83 id's die door solverdrift afweken, slagen nu, onder meer het eerder
-geaccepteerde residu per id `2619_2`, waarvan de acceptatie is ingetrokken; bij graphviz 16.1.2 waren de twee `neato`-id's buiten ±0.5pt `2784` (A10) en `2371` (A1-drift); bij 16.1.3 is `2784` uit de doorlopen tot de volgende `dot`-survey (#358) en is `2371` de enige.)
+geaccepteerde residu per id `2619_2`, waarvan de acceptatie is ingetrokken; bij graphviz 16.1.2 waren de twee `neato`-id's buiten ±0.5pt `2784` (A10) en `2371` (A1-drift); bij 16.1.3 is `2784` uit de doorlopen (A10) en is `2371` de enige.)
 
 (De eerste sweep, 2026-07-11 bij 762 items, mat 263/311/260 binnen
 ±0.5pt — de sprong naar de huidige percentages kwam door sindsdien doorgevoerde
@@ -320,7 +320,7 @@ zoals C doet. De native fdp-lay-out van `2471` varieert van run tot run, dus zij
 legt één run vast.
 (sfdp `42` is A1-drift, zie [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
 
-**Waar de solverdrift van sfdp begint (deel 10, T2).** Een geïnstrumenteerde native sfdp, op kleine ids naast de port getraceerd, wijkt voor het eerst af in het laatste bit van `pow(dist, 1-p)` in de afstotingskracht (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). Bij `flatedge` geeft `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` native `...8811p+2` en in de port `...8812p+2`; `graphs-p` en `1767` beginnen op dezelfde manier. Adaptieve afkoeling versterkt het bit: het bereikt `x[0]` in iteratie 5, `max|dx|` is 2.4e-9 in iteratie 100 en 3.9e-5 in 200, en de stap kantelt in iteratie 244. Twee gecontroleerde runs bevestigen het. Met de bits van native bij precies die 8 aanroepen is de trace van 62090 regels van `flatedge` identiek, en met de echte `pow` van macOS achter een Node-API-addon hebben 288 van de 292 ids die niet slaagden bitidentieke traces (de andere 4, alle `overlap=false`, verschillen alleen bij `xfinal`). Volgorde van bewerkingen en fusie in de solver, multilevel, quadtree en sparse code zijn uitgesloten. Dit is de libm van de host, geaccepteerd onder A1 (zie het `pow`-punt in de lijst met bekende hiaten hieronder); `src/` is niet gewijzigd, dus de aantallen blijven 632 van 929. Het experiment dat alleen op macOS draaide, haalde ongeveer 923 van 929; dat meet de `pow` van het orakel en is niet iets wat de bibliotheek op elke host kan. `Math.pow` in de afstotingskracht slaagt voor 153 van de 292 maar laat 6 ids die nu slagen terugvallen, en is daarom niet toegepast. De sfdp-rij van de tabel is gelijk aan die van [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3 afwijkend plus 291 geaccepteerd geeft de 294 bij graphviz 16.1.3, en één id (`linux.x86-neatosplines_neato1`) staat daar als niet-deterministisch bij het orakel.
+**Waar de solverdrift van sfdp begint (deel 10, T2).** Een geïnstrumenteerde native sfdp, op kleine ids naast de port getraceerd, wijkt voor het eerst af in het laatste bit van `pow(dist, 1-p)` in de afstotingskracht (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). Bij `flatedge` geeft `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` native `...8811p+2` en in de port `...8812p+2`; `graphs-p` en `1767` beginnen op dezelfde manier. Adaptieve afkoeling versterkt het bit: het bereikt `x[0]` in iteratie 5, `max|dx|` is 2.4e-9 in iteratie 100 en 3.9e-5 in 200, en de stap kantelt in iteratie 244. Twee gecontroleerde runs bevestigen het. Met de bits van native bij precies die 8 aanroepen is de trace van 62090 regels van `flatedge` identiek, en met de echte `pow` van macOS achter een Node-API-addon hebben 288 van de 292 ids die niet slaagden bitidentieke traces (de andere 4, alle `overlap=false`, verschillen alleen bij `xfinal`). Volgorde van bewerkingen en fusie in de solver, multilevel, quadtree en sparse code zijn uitgesloten. Dit is de libm van de host, geaccepteerd onder A1 (zie het `pow`-punt in de lijst met bekende hiaten hieronder); `src/` is niet gewijzigd, dus de aantallen bleven de 632 van 929 van die doorloop. Het experiment dat alleen op macOS draaide, haalde ongeveer 923 van 929; dat meet de `pow` van het orakel en is niet iets wat de bibliotheek op elke host kan. `Math.pow` in de afstotingskracht slaagt voor 153 van de 292 maar laat 6 ids die nu slagen terugvallen, en is daarom niet toegepast. De sfdp-rij van de tabel is gelijk aan die van [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 663 van de 955 slagen en de andere 292 zijn geaccepteerd.
 
 De klasse-acceptatie hieronder formaliseert de vrijgesproken verzameling; actuele aantallen
 in de dashboards per engine
@@ -1353,8 +1353,8 @@ wanneer de machine belast is. Op `dot`, `osage` en `patchwork` slagen beide.
 `2783` heeft dezelfde vorm als `2784` en kwam bij graphviz 16.1.2 in de sweeps. Bij
 16.1.2 hadden zijn 15 port-foutrijen geen registervermelding, dus de dashboards toonden ze
 als niet-geaccepteerde portfouten; dat gold ook voor de `json`-rijen van `2784` op `twopi`,
-`neato`, `fdp` en `sfdp`. Van `1ac8efd5` tot de 16.1.3-vermeldingen hierboven had geen van
-de 30 rijen er een.
+`neato`, `fdp` en `sfdp`. Sinds `1ac8efd5`, dat de vermeldingen van
+`2784` introk, heeft geen van beide id's er een.
 
 **Wat er gebeurt.** `lib/pack/pack.c` legt de cellen die een component inneemt vast in
 een `PointSet`. Voor `2784` (een enkele knoop van 3e16 pt hoog, `splines="ortho"`) heeft de
@@ -1712,8 +1712,8 @@ een renderskip: de native exit van `2750` komt uit de bibliotheek
 
 **`dot`-survey, 26 id's**, naar de eerste fout die de lay-out meldt. 25 zaten bij 16.1.1 in
 de survey (alle conform behalve `2781` en `2781_1`, die structural matches waren). De
-andere 1 werd toegelaten door
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. De herhaling van de
+andere, `2746`, is toegelaten door
+[#298](https://github.com/knowvah/dot-engine/issues/298). De herhaling van de
 survey bij 16.1.3 legt die vast als orakelfout.
 
 | eerste fout | id's |

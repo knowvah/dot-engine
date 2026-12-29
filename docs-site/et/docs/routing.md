@@ -1,6 +1,6 @@
 ---
 description: Joonistage servad kõveralt, sirgelt või täisnurkadega
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ Hea teada:
 - **`ortho`** eirab [porte](./ports) ega tee siltidele ruumi: kasutage atribuudi `label`
   asemel atribuuti [`xlabel`](./label-position#xlabel).
 - Välja arvatud dot-is, vajavad sõlmedest mööduvad kõverad sõlmi, mis ei kattu.
-- **`compound`** on fdp jaoks: servad, mis lähevad mööda ka klastritest. twopi-s võidakse
-  tsükkel joonistada kõveratega seal, kus Graphviz joonistab sirgjooned.
+- **`compound`** on fdp jaoks: servad, mis lähevad mööda ka klastritest.
+- twopi-s võivad tsükli servad olla kõverad seal, kus Graphviz joonistab sirgjooned.
 - Väärtuse puhul, mida ta ei tunne, on hoiatus ja miski ei muutu.
 
 ## radius {#radius}

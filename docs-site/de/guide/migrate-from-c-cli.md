@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migration von der Kommandozeile `dot`
@@ -56,8 +56,7 @@ Was jede Engine leistet und welcher Konformitätsklasse sie angehört, steht unt
 ## `-T<format>` — das Ausgabeformat
 
 `renderSvg` kann nur SVG; für alles andere verwenden Sie
-`render(g, format, opts?)`. Die Union `OutputFormat` von @knowvah/dot-engine
-deckt diese `-T`-Ziele ab:
+`render(g, format, opts?)`. Dies sind die `-T`-Ziele, die diese Funktion abdeckt:
 
 | `-T`-Wert | @knowvah/dot-engine-Zeichenkette `format` | Hinweise |
 |---|---|---|
@@ -65,10 +64,16 @@ deckt diese `-T`-Ziele ab:
 | `-Tdot` | `'dot'` | DOT-Quelltext mit ergänzten Layoutattributen (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + xdot-Anweisungen `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | vollständiger Graph als JSON |
+| `-Tjson0` | `'json0'` | `json` ohne die Zeichenschritte |
 | `-Tplain` | `'plain'` | durch Leerraum getrennte Knoten-/Kantengeometrie |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, zusätzlich mit Port-Koordinaten an den Kanten |
 | `-Timap` | `'imap'` | serverseitige HTML-Image-Map |
+| `-Timap_np` | `'imap-np'` | `imap` mit einem Rechteck für jeden Knoten und nichts für die Linien der Kanten |
 | `-Tcmapx` | `'cmapx'` | clientseitiges HTML-Element `<map>` |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` mit einem Rechteck für jeden Knoten und nichts für die Linien der Kanten |
+
+Der Typ `OutputFormat` führt `'json0'`, `'imap-np'` und `'cmapx-np'` nicht auf: Schreiben Sie in
+TypeScript einen Cast, etwa `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

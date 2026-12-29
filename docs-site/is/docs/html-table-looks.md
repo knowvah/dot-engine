@@ -1,7 +1,7 @@
 ---
 description: Stílsettu reiti töflu, gerðu þá að tenglum og tengdu leggi við þá
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ digraph {
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Þykkt línanna, í punktum; `0` er engin lína. `BORDER` á töflu er línan umhverfis hana og
-gildir líka um reitina. Til að stilla reitina sérstaklega skaltu nota `CELLBORDER` fyrir þá
-alla, eða `BORDER` á einum.
+gildir líka um reitina. Til að gefa reitunum aðra línu en töflunni skaltu nota `CELLBORDER`
+fyrir þá alla, eða `BORDER` á einum.
 
 ```dot sample
 digraph {

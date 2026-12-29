@@ -1,6 +1,6 @@
 ---
 description: Tegn kanter buede, rette eller med rette vinkler
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ Greit å vite:
 - **`ortho`** ignorerer [porter](./ports), og gir ikke plass til etiketter: bruk
   [`xlabel`](./label-position#xlabel) i stedet for `label`.
 - Unntatt i dot trenger kurver rundt nodene noder som ikke overlapper.
-- **`compound`** er for fdp: kanter som også går rundt klynger. I twopi kan en syklus bli tegnet
-  med kurver der Graphviz tegner rette linjer.
+- **`compound`** er for fdp: kanter som også går rundt klynger.
+- I twopi kan kantene i en syklus være kurver der Graphviz tegner rette linjer.
 - For en verdi den ikke kjenner, kommer det en advarsel, og ingenting endres.
 
 ## radius {#radius}

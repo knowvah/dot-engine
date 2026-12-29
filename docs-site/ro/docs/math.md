@@ -1,6 +1,6 @@
 ---
 description: Scrieți o formulă într-o etichetă
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` este tot [numele nodului](./labels#syntax-escape-n), iar `\n` începe un rând nou, dar
   numai dacă nu urmează nicio literă: `\nu` este o literă grecească.
 - Nu face nimic pentru înregistrări și etichete în stil HTML și dă un avertisment.
+
+## Formule pe mai multe rânduri {#lines}
+
+Puneți rândurile într-un mediu precum `aligned`. Fiecare `&` este un loc în care rândurile se
+aliniază, iar `\\` începe rândul următor.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Dintr-un document LaTeX, copiați o singură formulă, împreună cu `\begin{…}` și `\end{…}` din
+jurul ei: fără ele, `&` este o greșeală. Lăsați deoparte `\documentclass`, `\usepackage` și
+`\begin{document}`. O etichetă conține o formulă, nu un document.
 
 ## MATH {#math}
 

@@ -1,7 +1,7 @@
 ---
 description: Da estilo a las celdas de una tabla, enlázalas y une aristas a ellas
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ Merece la pena recordar esa primera línea de ajustes: da una tabla con líneas 
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 El grosor de las líneas, en puntos; `0` es ninguna línea. El `BORDER` de una tabla es la
-línea que la rodea, y también vale para las celdas. Para configurar las celdas aparte,
-usa `CELLBORDER` para todas ellas, o `BORDER` en una.
+línea que la rodea, y también vale para las celdas. Para dar a las celdas una línea
+distinta de la de la tabla, usa `CELLBORDER` para todas ellas, o `BORDER` en una.
 
 ```dot sample
 digraph {

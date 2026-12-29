@@ -51,7 +51,7 @@ export const NODES: Claims = {
     onlyHere(warns('Otherwise there is a warning, and no picture.', node('image="unknown.svg"'), 'No such file or directory')),
     same('a box as large as the picture, whatever `shape` says', node('shapefile="/samples/none.svg" shape=star'), node('shapefile="/samples/none.svg"')),
     warns('that shape is an empty box, and there is a warning', node('shape=custom'), 'No'),
-    onlyHere(same('so this does nothing: write the whole address in `image`', 'graph { imagepath="/x"; a }', 'graph { a }')),
+    onlyHere(same('so this does nothing here: write the whole address in `image`', 'graph { imagepath="/x"; a }', 'graph { a }')),
     bug(491, same('Edges go to its centre.', 'digraph { a -> b; b [shape=epsf] }', 'digraph { a -> b [headclip=false]; b [shape=epsf] }')),
   ],
   labels: [
@@ -62,7 +62,8 @@ export const NODES: Claims = {
     same('`\\N` is the name of the node.', node('label="\\N"'), 'graph { a }'),
     shows('`\\G` is the name of the graph, or of the cluster', 'graph G1 { subgraph cluster_a { label="\\G"; a } }', '>cluster_a</text>'),
     shows('`\\L` is the label itself.', node('label=one URL="\\L!"'), 'xlink:href="one!"'),
-    shows('In a tooltip you only get an `L`', node('label=one tooltip="\\L!"'), 'xlink:title="L!"'),
+    shows('these codes and `\\E`, `\\T` and `\\H` need two backslashes', node('label=one tooltip="\\\\L \\\\N"'), 'xlink:title="one a"'),
+    shows('With one, you only get the letter.', node('label=one tooltip="\\L!"'), 'xlink:title="L!"'),
     shows('`\\E` is both, with the operator between them', 'digraph { a -> b [label="\\E \\T \\H"] }', 'a&#45;&gt;b a b</text>'),
     same('by name or number', node('label="&eacute;"'), node('label="&#233;"'), node('label="&#xe9;"')),
     same('nothing there', 'graph { nojustify=true; label="one\\ltwo two\\l"; a }', 'graph { label="one\\ltwo two\\l"; a }'),

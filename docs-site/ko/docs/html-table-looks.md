@@ -1,7 +1,7 @@
 ---
 description: 표의 셀을 꾸미고, 링크를 걸고, 에지를 연결합니다
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ digraph {
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 선의 굵기이며 단위는 포인트입니다. `0`은 선이 없다는 뜻입니다. 표의
-`BORDER`는 표를 두르는 선이며, 셀에도 적용됩니다. 셀을 따로 정하려면
-모든 셀에는 `CELLBORDER`를, 셀 하나에는 `BORDER`를 사용하세요.
+`BORDER`는 표를 두르는 선이며, 셀에도 적용됩니다. 셀에 표와 다른 선을
+주려면 모든 셀에는 `CELLBORDER`를, 셀 하나에는 `BORDER`를 사용하세요.
 
 ```dot sample
 digraph {

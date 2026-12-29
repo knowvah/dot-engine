@@ -1,6 +1,6 @@
 ---
 description: Segage ühes sildis paksu kirja, värve ja suurusi
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 Mida tähele panna:
 
-- See ainult näeb välja nagu HTML. Olemas on ainult selle lehe ja [tabelite](./html-tables)
-  lehtede elemendid.
+- See ainult näeb välja nagu HTML. Olemas on ainult selle lehe elemendid,
+  [tabelite](./html-tables) omad ja [`MATH`](./math#math) valemite jaoks.
 - Sulgege iga element: `<BR/>`, mitte `<BR>`.
 - Kirjutage tekstis `&`, `<` ja `>` kujul `&amp;`, `&lt;` ja `&gt;`.
 - `\n` ja muud kaldkriipsuga koodid ei tööta. Kasutage `<BR/>`.

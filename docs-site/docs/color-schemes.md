@@ -19,8 +19,8 @@ digraph {
 ```
 
 These are the schemes of ColorBrewer, made for maps. The name has two parts: that of
-the family, and how many colours you want, from 3 up to 8, 9, 11 or 12. So `blues3`
-has three blues and `blues9` has nine. Take the smallest one that has enough: its
+the family, and how many colours you want. The least is 3; the most is 8, 9, 11 or 12, which
+depends on the family. So `blues3` has three blues and `blues9` has nine. Take the smallest one that has enough: its
 colours are the easiest to tell apart.
 
 ## colorscheme {#colorscheme}

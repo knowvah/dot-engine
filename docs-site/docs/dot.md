@@ -3,7 +3,7 @@ description: Tune a layered drawing
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
-# dot: layers
+# dot: levels
 
 dot puts the nodes on levels, so that the edges point the same way. It works in four
 steps: find the [rank](./ranks) of each node, find the

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # `dot` komut satırı aracından geçiş
@@ -55,8 +55,7 @@ Her birinin ne yaptığı ve uygunluk sınıfı için
 ## `-T<format>` — çıktı biçimi
 
 `renderSvg` yalnızca SVG üretir; başka her şey için `render(g, format, opts?)`
-kullanın. @knowvah/dot-engine'in `OutputFormat` birleşim türü şu `-T`
-hedeflerini kapsar:
+kullanın. Kapsadığı `-T` hedefleri şunlardır:
 
 | `-T` değeri | @knowvah/dot-engine `format` dizesi | Notlar |
 |---|---|---|
@@ -64,10 +63,16 @@ hedeflerini kapsar:
 | `-Tdot` | `'dot'` | Yerleşim öznitelikleri (`pos`, `bb`, ...) eklenmiş DOT kaynağı |
 | `-Txdot` | `'xdot'` | DOT + `_draw_`/`_ldraw_` xdot yönergeleri |
 | `-Tjson` | `'json'` | JSON olarak tüm graf |
+| `-Tjson0` | `'json0'` | Çizim adımları olmadan `json` |
 | `-Tplain` | `'plain'` | Boşlukla ayrılmış düğüm/kenar geometrisi |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, ayrıca kenarlardaki port koordinatları |
 | `-Timap` | `'imap'` | Sunucu taraflı HTML görsel haritası |
+| `-Timap_np` | `'imap-np'` | Her düğüm için bir dikdörtgen içeren, kenar çizgileri için hiçbir şey içermeyen `imap` |
 | `-Tcmapx` | `'cmapx'` | İstemci taraflı HTML `<map>` öğesi |
+| `-Tcmapx_np` | `'cmapx-np'` | Her düğüm için bir dikdörtgen içeren, kenar çizgileri için hiçbir şey içermeyen `cmapx` |
+
+`OutputFormat` türü `'json0'`, `'imap-np'` ve `'cmapx-np'` değerlerini listelemez:
+TypeScript'te `'json0' as OutputFormat` gibi bir tür dönüşümü yazın.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

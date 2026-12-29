@@ -1,6 +1,6 @@
 ---
 description: Smíchejte v jednom popisku tučné písmo, barvy a velikosti
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 Na co dávat pozor:
 
-- Jen to vypadá jako HTML. Existují pouze prvky z této stránky a prvky pro
-  [tabulky](./html-tables).
+- Jen to vypadá jako HTML. Existují pouze prvky z této stránky, prvky pro
+  [tabulky](./html-tables) a [`MATH`](./math#math) pro vzorce.
 - Uzavřete každý prvek: `<BR/>`, ne `<BR>`.
 - `&`, `<` a `>` v textu pište jako `&amp;`, `&lt;` a `&gt;`.
 - `\n` a další kódy se zpětným lomítkem nefungují. Použijte `<BR/>`.

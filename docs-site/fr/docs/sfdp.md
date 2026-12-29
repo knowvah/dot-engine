@@ -1,6 +1,6 @@
 ---
 description: Dessiner des milliers de nœuds
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -130,8 +130,8 @@ Pour les étiquettes d’arêtes que vous dessinez comme des nœuds. Un nœud co
 deux nœuds entre lesquels il se trouve. `1` et `2` ne font que le tirer vers là, et souvent
 ne font rien.
 
-Dans dot-engine, `1` et `3` s’arrêtent avec une erreur si vous définissez aussi
-`overlap=prism`. Graphviz plante.
+N’utilisez pas `1` ou `3` avec `overlap=prism` : dot-engine s’arrête alors avec une erreur,
+et Graphviz plante.
 
 ```dot sample engine=sfdp
 graph {

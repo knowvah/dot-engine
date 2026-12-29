@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -47,7 +47,7 @@ okunabilir** yetkili kaynağı
 dosyasıdır. Araçlar bunu rapor zamanında birleştirir: `PARITY-dot.md`, **kabul edilen
 farkları** **takip edilen** birikimden ayırır ve kural kapısı izin listesini
 buradan alır. Aşağıdaki düzyazı bölümleri her kaydı açıklar (A1 geçerlidir;
-A2, A3, A6b ve A8 kapatılmıştır ve geçmiş olarak saklanır; A10'un, graphviz 16.1.3 kimliklerini taramalardan çıkardığından beri geçerli kaydı yoktur). İki CI testi bu listenin fark edilmeden
+A2, A3, A6b, A8, A11, A13 ve A18 kapatılmıştır ve geçmiş olarak saklanır; A10 geçerlidir, ancak kimlikleri taramalardan çıktığından beri kaydı yoktur). İki CI testi bu listenin fark edilmeden
 çürümesini önler: `accepted-divergences.test.ts` kabul edilen her grafın hâlâ
 farklılaştığını doğrular, `registry-staleness.test.ts` ise motor başına bir kayıttaki
 bir girdi işlenmiş tarama satırıyla artık eşleşmediğinde başarısız olur.
@@ -154,10 +154,10 @@ kimlik, `graphs-arrowsize`/`nshare-arrows_dot`, aynı sürüklenmeyi parça say�
 değişimi olmadan daha küçük, yalnızca konumsal bir fark olarak gösterir). Motor
 hattı düzeyinde `test/corpus/accepted-divergences-engines.json` aracılığıyla kabul
 edilir; `parity-report.ts` bunu `PARITY-twopi.md` ile birleştirir — `accepted.ts`'in
-dot hattı `PARITY-dot.md` için yaptığı birleştirmenin aynısı. Dokuz kimliğin
-hepsi artık twopi xdot hattında `oracle-nondeterministic` olarak okunur, çünkü
-yerel sürümün kendisi bunlarda değişiklik gösterir: aşağıdaki karar paragrafına
-bakın.
+dot hattı `PARITY-dot.md` için yaptığı birleştirmenin aynısı. [U13](#u13)'e kadar dokuz
+kimliğin hepsi twopi xdot hattında `oracle-nondeterministic` olarak okunuyordu,
+çünkü yerel sürümün kendisi bunlarda değişiklik gösteriyordu: aşağıdaki karar
+paragrafına bakın.
 
 `oldarrows` kök neden analizi (2026-07-28), ailenin nokta sayısı belirtisinin tam
 değişim noktasını belirledi. `i`–`Z`–`I` yelpazesi bir halka çapı üzerinde doğrusaldır
@@ -284,7 +284,7 @@ tarama bir önceki görevin port durumundan önceye aitti.
 `neato` geçme oranı %90,5'ten yükseldi; çünkü 16.1 ayrıştırmasındaki birleştirilmiş
 stress çekirdekleri üretim kD yoluna ulaştı (16.1 sonrası takip işleri, bölüm 5, T15):
 çözücü kayması nedeniyle ayrışan 83 kimlik artık geçiyor; bunların arasında daha önce
-kabul edilen kimlik başına kalıntı `2619_2` de var ve kabulü kaldırıldı; graphviz 16.1.2'de ±0.5pt dışındaki iki `neato` kimliği `2784` (A10) ve `2371`'di (A1 kayması); 16.1.3'te `2784` bir sonraki `dot` taramasına kadar (#358) taramaların dışındadır ve `2371` tek kalandır.)
+kabul edilen kimlik başına kalıntı `2619_2` de var ve kabulü kaldırıldı; graphviz 16.1.2'de ±0.5pt dışındaki iki `neato` kimliği `2784` (A10) ve `2371`'di (A1 kayması); 16.1.3'te `2784` taramaların dışındadır (A10) ve `2371` tek kalandır.)
 
 (2026-07-11'de 762 öğede yapılan ilk tarama ±0.5pt içinde 263/311/260 ölçmüştü —
 güncel oranlara sıçrama, o tarihten beri girilen kimlik başına düzeltmelerden
@@ -333,7 +333,7 @@ portun R-ağacı C'de olduğu gibi dikdörtgenleri değerle kopyalamaya başlay�
 kaydeder. (sfdp `42` A1 sürüklenmesidir, bkz.
 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
 
-**sfdp çözücü kaymasının başladığı yer (bölüm 10, T2).** Araçlandırılmış yerel sfdp, küçük id'lerde port ile karşılaştırılarak izlendiğinde, itme kuvvetindeki `pow(dist, 1-p)` ifadesinin son bitinde ilk kez ayrışır (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). `flatedge` üzerinde `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` yerelde `...8811p+2`, portta `...8812p+2` verir; `graphs-p` ve `1767` aynı şekilde başlar. Uyarlamalı soğutma bu biti büyütür: `x[0]`'a 5. yinelemede ulaşır, `max|dx|` 100. yinelemede 2.4e-9, 200'de 3.9e-5 olur ve adım 244. yinelemede döner. Bunu iki denetimli çalıştırma doğrular. Yerelin bitleri tam bu 8 çağrıda uygulandığında `flatedge`'in 62090 satırlık izi aynıdır ve macOS'un gerçek `pow`'u bir Node-API eklentisinin arkasındayken geçmeyen 292 id'den 288'inin izi bit bit aynıdır (diğer 4, hepsi `overlap=false`, yalnızca `xfinal`'da ayrışır). Çözücüde, çok düzeyli kısımda, quadtree'de ve seyrek kodda işlem sırası ve birleştirme dışlandı. Bu, ana makinenin libm'idir ve A1 kapsamında kabul edilmiştir (aşağıdaki bilinen boşluklar listesindeki `pow` maddesine bakın); `src/` değişmedi, bu yüzden sayılar 929'da 632 olarak kalır. Yalnızca macOS'ta yapılan deney 929'da yaklaşık 923'e ulaştı; bu, kâhinin `pow`'unu ölçer ve kütüphanenin her ana makinede yapabileceği bir şey değildir. İtme kuvvetinde `Math.pow`, 292'den 153'ünü geçirir ancak bugün geçen 6 id'yi geriletir, bu yüzden uygulanmadı. Tablodaki sfdp satırı [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)'dekine eşittir: 3 ayrışan artı 291 kabul edilen graphviz 16.1.3'te 294 eder ve bir id (`linux.x86-neatosplines_neato1`) orada kâhin tarafında belirlenimsiz olarak listelenir.
+**sfdp çözücü kaymasının başladığı yer (bölüm 10, T2).** Araçlandırılmış yerel sfdp, küçük id'lerde port ile karşılaştırılarak izlendiğinde, itme kuvvetindeki `pow(dist, 1-p)` ifadesinin son bitinde ilk kez ayrışır (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). `flatedge` üzerinde `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` yerelde `...8811p+2`, portta `...8812p+2` verir; `graphs-p` ve `1767` aynı şekilde başlar. Uyarlamalı soğutma bu biti büyütür: `x[0]`'a 5. yinelemede ulaşır, `max|dx|` 100. yinelemede 2.4e-9, 200'de 3.9e-5 olur ve adım 244. yinelemede döner. Bunu iki denetimli çalıştırma doğrular. Yerelin bitleri tam bu 8 çağrıda uygulandığında `flatedge`'in 62090 satırlık izi aynıdır ve macOS'un gerçek `pow`'u bir Node-API eklentisinin arkasındayken geçmeyen 292 id'den 288'inin izi bit bit aynıdır (diğer 4, hepsi `overlap=false`, yalnızca `xfinal`'da ayrışır). Çözücüde, çok düzeyli kısımda, quadtree'de ve seyrek kodda işlem sırası ve birleştirme dışlandı. Bu, ana makinenin libm'idir ve A1 kapsamında kabul edilmiştir (aşağıdaki bilinen boşluklar listesindeki `pow` maddesine bakın); `src/` değişmedi, bu yüzden sayılar o taramadaki gibi 929'da 632 olarak kaldı. Yalnızca macOS'ta yapılan deney 929'da yaklaşık 923'e ulaştı; bu, kâhinin `pow`'unu ölçer ve kütüphanenin her ana makinede yapabileceği bir şey değildir. İtme kuvvetinde `Math.pow`, 292'den 153'ünü geçirir ancak bugün geçen 6 id'yi geriletir, bu yüzden uygulanmadı. Tablodaki sfdp satırı [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)'dekine eşittir: 955'te 663 geçer ve diğer 292 kabul edilmiştir.
 
 Aşağıdaki sınıf kabulü, aklanan kümeyi resmileştirir; güncel sayılar motor başına
 panolarda
@@ -1040,10 +1040,6 @@ birleşik değer karar verir. graphviz!5265'e ([U12](#u12)) kadar işlev
 `makeMultiSpline` bu durumda her birleşik 2-döngü için düz yönlendirmeye geri
 dönüyordu. [#450](https://github.com/knowvah/dot-engine/issues/450)'den beri 1e-6'dan
 az dışarıda kalan bir uç nokta, her iki tarafta da en yakın üçgeni alır.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1358,8 +1354,8 @@ okunabilir. `dot`, `osage` ve `patchwork` üzerinde ikisi de geçer.
 `2783`, `2784` ile aynı biçimdedir ve taramalara graphviz 16.1.2'de girdi.
 16.1.2'de onun 15 port hatası satırının kayıt girdisi yoktu; bu yüzden panolar
 bunları kabul edilmemiş port hataları olarak gösteriyordu; `2784`'ün `twopi`,
-`neato`, `fdp` ve `sfdp` üzerindeki `json` satırları da öyle. `1ac8efd5`'ten
-yukarıdaki 16.1.3 girdilerine kadar 30 satırın hiçbirinin girdisi yoktu.
+`neato`, `fdp` ve `sfdp` üzerindeki `json` satırları da öyle. `2784`'ün
+girdilerini kaldıran `1ac8efd5`'ten beri iki kimliğin de girdisi yoktur.
 
 **Ne olur.** `lib/pack/pack.c`, bir bileşenin kapladığı hücreleri bir `PointSet`
 içinde tutar. `2784` için (3e16 pt yüksekliğinde tek bir düğüm, `splines="ortho"`)
@@ -1748,8 +1744,8 @@ değildir.
 
 **`dot` taraması, 26 kimlik**, yerleşimin bildirdiği ilk hataya göre. 25'i 16.1.1'de
 taramadaydı (`2781` ve `2781_1` dışında hepsi conformant'tı; bu ikisi
-structural-match'ti). Diğer 1'i [#298](https://github.com/knowvah/dot-engine/issues/298)
-tarafından kabul edildi: `2746`. 16.1.3'te yeniden çalıştırılan tarama onu kâhin
+structural-match'ti). Diğer biri, `2746`,
+[#298](https://github.com/knowvah/dot-engine/issues/298) tarafından kabul edildi. 16.1.3'te yeniden çalıştırılan tarama onu kâhin
 hatası olarak kaydeder.
 
 | ilk hata | kimlikler |

@@ -1,6 +1,6 @@
 ---
 description: 에지를 곡선, 직선, 또는 직각으로 그리세요
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,9 @@ digraph {
 - **`ortho`는** [포트](./ports)를 무시하고 레이블 자리를 만들지 않습니다.
   `label` 대신 [`xlabel`](./label-position#xlabel)을 사용하세요.
 - dot을 제외하면, 노드를 돌아가는 곡선에는 겹치지 않는 노드가 필요합니다.
-- **`compound`는** fdp용입니다. 에지가 클러스터도 돌아갑니다. twopi에서는
-  Graphviz가 직선을 그리는 곳에서 순환이 곡선으로 그려질 수 있습니다.
+- **`compound`는** fdp용입니다. 에지가 클러스터도 돌아갑니다.
+- twopi에서는 Graphviz가 직선을 그리는 곳에서 순환의 에지가 곡선이 될 수
+  있습니다.
 - 알지 못하는 값을 주면 경고가 나오고, 아무것도 바뀌지 않습니다.
 
 ## radius {#radius}

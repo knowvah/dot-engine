@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Primeiros passos
 
@@ -10,7 +10,7 @@ para WASM.
 
 ::: tip Novo na biblioteca?
 Leia primeiro a [Visão geral](/pt-br/guide/overview) — ela mapeia o pipeline
-(interpretar/construir → layout → renderizar / ler geometria) e os três pontos
+(interpretar/construir → layout → renderizar / ler geometria) e os pontos
 de entrada (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`)
 para que você saiba qual porta usar antes de instalar.
 :::
@@ -25,8 +25,9 @@ npm i @knowvah/dot-engine
 
 Zero dependências em tempo de execução. O pacote `canvas` é uma dependência peer
 opcional, necessária apenas para a medição de texto fiel ao host no Node — veja
-[Medição de texto](/pt-br/guide/text-measurement). O pacote traz três pontos de
-entrada (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`),
+[Medição de texto](/pt-br/guide/text-measurement). O pacote traz quatro pontos de
+entrada (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`),
 cada um com suas próprias declarações de tipos `.d.ts`, mapas de declaração e
 mapas de código-fonte — "ir para a definição" leva ao código-fonte TypeScript
 real, que é distribuído junto com a build.
@@ -79,7 +80,7 @@ traz uma introdução de um parágrafo.
 
 ## Próximos passos
 
-- [Visão geral](/pt-br/guide/overview) — o modelo mental e os três pontos de entrada.
+- [Visão geral](/pt-br/guide/overview) — o modelo mental e os pontos de entrada.
 - [Mecanismos de layout](/pt-br/guide/engines) — os oito mecanismos e quando usar cada um.
 - [Construir um grafo em código](/pt-br/guide/build-a-graph) — o construtor `createGraph`.
 - [Receitas](/pt-br/guide/recipes) — soluções executáveis orientadas a tarefas.

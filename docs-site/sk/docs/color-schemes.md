@@ -1,6 +1,6 @@
 ---
 description: Používajte farby, ktoré sa k sebe hodia
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,8 +20,8 @@ digraph {
 ```
 
 Toto sú schémy z ColorBrewer, vytvorené pre mapy. Názov má dve časti: názov rodiny a
-počet farieb, ktoré chcete, od 3 po 8, 9, 11 alebo 12. `blues3` má teda tri modré a
-`blues9` ich má deväť. Vezmite najmenšiu, ktorá má farieb dosť: jej farby sa najľahšie
+počet farieb, ktoré chcete. Najmenej ich je 3; najviac 8, 9, 11 alebo 12,
+čo závisí od rodiny. `blues3` má teda tri modré a `blues9` ich má deväť. Vezmite najmenšiu, ktorá má farieb dosť: jej farby sa najľahšie
 rozlišujú.
 
 ## colorscheme {#colorscheme}

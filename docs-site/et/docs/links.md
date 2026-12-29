@@ -1,6 +1,6 @@
 ---
 description: Muutke sõlmed ja servad klõpsatavaks
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Serval on link joonel ja kõigil selle siltidel.
 
 Tekst, mis ilmub, kui kursor peatub millegi kohal. See töötab ka ilma lingita. Link, millel
 pole atribuuti `tooltip`, näitab silti.
+
+Teie enda lehel on täiteta sõlmel kohtspikker ainult tema tekstil ja
+kontuuril. Täitke see määranguga [`style=filled`](./fills) või lisage lehele see CSS:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

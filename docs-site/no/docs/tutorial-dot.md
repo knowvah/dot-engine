@@ -1,6 +1,6 @@
 ---
 description: Fra to noder til klynger og records, steg for steg
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -199,7 +199,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -228,8 +228,9 @@ Disse hjelper når en tegning blir trang:
   [Lengde og vekt for kanter](./edge-length#weight).
 - **Færre linjer.** `concentrate=true` slår sammen kanter som går side om side. Se
   [Parallelle og delte kanter](./parallel-edges#concentrate).
-- **En fast størrelse.** `size="6,4"` skalerer en tegning som er større, med tekst og alt.
-  Se [Tegningens størrelse](./drawing-size#size).
+- **En største størrelse.** Med `size="6,4"` gjøres en større tegning mindre til den får
+  plass på 6 ganger 4 tommer, teksten medregnet. Se
+  [Tegningens størrelse](./drawing-size#size).
 
 ```dot sample
 digraph {

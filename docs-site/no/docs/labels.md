@@ -1,6 +1,6 @@
 ---
 description: Skriv teksten til en node, en kant eller en graf
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,13 +62,13 @@ Teksten brytes aldri i linjer for deg. En lang etikett gir en bred node.
 <KeywordFacts ids="type:escString" />
 
 Noen koder står for et navn. Sett en slik etikett én gang, for alle noder eller kanter, så
-viser hver av dem sitt eget. De virker i etiketter, verktøytips og lenker. Pek på en node
-for å se verktøytipset.
+viser hver av dem sitt eget. De virker i etiketter og lenker slik de er; i et verktøytips skriver du to
+omvendte skråstreker. Pek på en node for å se verktøytipset.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +81,10 @@ For å skrive en omvendt skråstrek bruker du to: `"C:\\temp"`.
 
 - `\N` er navnet på noden. Den virker bare på noder.
 - `\G` er navnet på grafen, eller klyngen, som en etikett hører til.
-- `\L` er selve etiketten. Den er for lenker, ikke for etiketter. I et verktøytips får du
-  bare en `L`, også i Graphviz.
+- `\L` er selve etiketten. Den er for lenker og verktøytips, ikke for etiketter.
+
+I et [verktøytips](./links#tooltip) trenger disse kodene og `\E`, `\T` og `\H` to omvendte
+skråstreker: `\\N`. Med én får du bare bokstaven. Slik er det også i Graphviz.
 
 ```dot sample
 digraph shop {

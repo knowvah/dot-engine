@@ -1,6 +1,6 @@
 ---
 description: エッジを曲線、直線、直角で描きます
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -46,8 +46,8 @@ digraph {
 
 - **`ortho`** は[ポート](./ports)を無視し、ラベルの場所も作りません。`label` の代わりに [`xlabel`](./label-position#xlabel) を使ってください。
 - dot 以外では、ノードを避ける曲線には、ノードが重なっていないことが必要です。
-- **`compound`** は fdp 向けで、エッジがクラスターも避けて通ります。twopi では、
-  Graphviz が直線を描くところで、閉路が曲線で描かれることがあります。
+- **`compound`** は fdp 向けで、エッジがクラスターも避けて通ります。
+- twopi では、Graphviz が直線を描くところで、閉路のエッジが曲線になることがあります。
 - 認識できない値の場合は、警告が出て、何も変わりません。
 
 ## radius {#radius}

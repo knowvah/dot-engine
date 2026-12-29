@@ -1,6 +1,6 @@
 ---
 description: Disegna migliaia di nodi
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Per le etichette degli archi che disegni come nodi. Un nodo conta come etichetta
 nome comincia con `|edgelabel|`. Con `3` o `4`, va a metà tra i due nodi tra cui si trova. `1`
 e `2` lo tirano soltanto lì, e spesso non fanno nulla.
 
-In dot-engine, `1` e `3` si fermano con un errore se imposti anche `overlap=prism`. Graphviz
-va in crash.
+Non usare `1` o `3` insieme a `overlap=prism`: dot-engine allora si ferma con un errore, e
+Graphviz va in crash.
 
 ```dot sample engine=sfdp
 graph {

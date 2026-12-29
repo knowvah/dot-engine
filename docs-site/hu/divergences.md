@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -45,8 +45,8 @@ Annak **géppel olvasható** forrása, hogy mely gráfok *elfogadottak* (az alá
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Az eszközök jelentéskészítéskor összekapcsolják vele a többit: a `PARITY-dot.md` szétválasztja az **elfogadott eltéréseket**
 a **nyomon követett** hátraléktól, a szabálykapu pedig ebből veszi az engedélyezőlistáját. Az
-alábbi prózai szakaszok minden bejegyzést megmagyaráznak (az A1 élő; az A2, az A3, az A6b és az A8 lezárt, és
-történetként maradt meg; az A10-nek nincs élő bejegyzése, mióta a graphviz 16.1.3 kivette az id-it a végigfuttatásokból, és történetként maradt meg). Két CI-teszt akadályozza meg, hogy ez a lista észrevétlenül elrohadjon:
+alábbi prózai szakaszok minden bejegyzést megmagyaráznak (az A1 élő; az A2, az A3, az A6b, az A8, az A11, az A13 és az A18 lezárt, és
+történetként maradt meg; az A10 élő, de nincs bejegyzése, mióta az id-i kikerültek a végigfuttatásokból). Két CI-teszt akadályozza meg, hogy ez a lista észrevétlenül elrohadjon:
 az `accepted-divergences.test.ts` érvényesíti, hogy minden elfogadott gráf továbbra is eltér,
 a `registry-staleness.test.ts` pedig elbukik, ha egy motoronkénti nyilvántartás bejegyzése
 már nem egyezik a rögzített végigfuttatási sorával.
@@ -151,9 +151,9 @@ a `graphs-arrowsize`/`nshare-arrows_dot`, ugyanazt a sodródást mutatja kisebb,
 csak pozícióbeli eltérésként, darabszám-átbillenés nélkül). A motorsáv szintjén elfogadva a
 `test/corpus/accepted-divergences-engines.json` útján, amelyet a `parity-report.ts` a
 `PARITY-twopi.md`-be kapcsol — ugyanazt az összekapcsolást végzi az `accepted.ts`
-a dot-sáv `PARITY-dot.md` fájljához. Most mind a kilenc azonosító
-`oracle-nondeterministic` értéket mutat a twopi xdot sávon, mert maga a natív is
-változik rajtuk: lásd a lenti, döntésről szóló bekezdést.
+a dot-sáv `PARITY-dot.md` fájljához. A [U13](#u13) előtt mind a kilenc azonosító
+`oracle-nondeterministic` értéket mutatott a twopi xdot sávon, mert maga a natív is
+változott rajtuk: lásd a lenti, döntésről szóló bekezdést.
 
 Az `oldarrows` gyökérokelemzése (2026-07-28) kijelölte a család pontszám-tünetének
 pontos átbillenési helyét. Az `i`–`Z`–`I` legyező egy gyűrűátmérőn kollineáris, és a
@@ -271,8 +271,8 @@ id került a `dot` felmérés conformant-halmazába, köztük a `2783` és a `27
 A `neato` átmenési aránya 90.5%-ról nőtt, amikor a 16.1 diszasszemblyjének összevont
 stresszmagjai elérték az éles kD-utat (16.1 utáni folytatások, 5. rész, T15): 83
 azonosító, amely megoldó-sodródás miatt tért el, most átmegy, köztük a korábban
-elfogadott azonosítónkénti maradék `2619_2`, amelynek elfogadását visszavonták; a graphviz 16.1.2-nél a két ±0.5 pt-on kívüli `neato` azonosító a `2784` (A10) és a `2371` (A1-sodródás) volt; a 16.1.3-nál a `2784` a következő `dot`
-felmérésig kikerült a végigfuttatásokból (#358), és a `2371` az egyetlen.)
+elfogadott azonosítónkénti maradék `2619_2`, amelynek elfogadását visszavonták; a graphviz 16.1.2-nél a két ±0.5 pt-on kívüli `neato` azonosító a `2784` (A10) és a `2371` (A1-sodródás) volt; a 16.1.3-nál a `2784` kikerült
+a végigfuttatásokból (A10), és a `2371` az egyetlen.)
 
 (Az első végigfuttatás, 2026-07-11-én 762 elemnél, 263/311/260 elemet mért
 ±0.5 pt-on belül — a mostani arányokra ugrást azóta beérkezett azonosítónkénti
@@ -317,7 +317,7 @@ port R-fája érték szerint másolta a téglalapokat, ahogy a C is. A `2471` na
 futásról futásra változik, ezért a sora egy futást rögzít. (Az sfdp `42` A1-sodródás, lásd
 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
 
-**Hol kezdődik az sfdp megoldójának eltérése (10. rész, T2).** Egy műszerezett natív sfdp, kis id-kön a porttal szemben nyomon követve, először a taszítóerő `pow(dist, 1-p)` kifejezésének utolsó bitjén tér el (`lib/sfdpgen/spring_electrical.c:625,617`; port: `spring-electrical.ts:260`). A `flatedge` esetén a `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` natívan `...8811p+2`-t, a portban `...8812p+2`-t ad; a `graphs-p` és az `1767` ugyanígy kezdődik. Az adaptív hűtés felerősíti a bitet: az 5. iterációban eléri `x[0]`-t, `max|dx|` a 100. iterációban 2.4e-9, a 200.-ban 3.9e-5, a lépés pedig a 244. iterációban átbillen. Ezt két ellenőrzött futás igazolja. A natív bitjeivel pontosan ennél a 8 hívásnál a `flatedge` 62090 soros nyoma azonos, a macOS valódi `pow`-jával egy Node-API-bővítmény mögött pedig a 292 nem teljesítő id közül 288 bitazonos nyomot ad (a másik 4, mind `overlap=false`, csak `xfinal`-nál tér el). A műveletsorrendet és a fúziót a megoldóban, a multilevelben, a quadtree-ben és a ritka kódban kizártuk. Ez a gazdagép libm-je, az A1 alatt elfogadva (lásd a `pow` pontot az alábbi ismert hiányok listájában); a `src/` nem változott, így a számok 632 a 929-ből maradnak. A csak macOS-en futó kísérlet nagyjából 923-ig jutott 929-ből; ez az orákulum `pow`-ját méri, nem olyasmi, amit a könyvtár minden gazdagépen meg tud tenni. A `Math.pow` a taszítóerőben a 292-ből 153-at teljesít, de 6 ma teljesítő id-t visszavet, ezért nem alkalmaztuk. A táblázat sfdp sora megegyezik a [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) soráéval: 3 eltérő plusz 291 elfogadott adja a 294-et a graphviz 16.1.3-nál, és egy id (`linux.x86-neatosplines_neato1`) szerepel ott nemdeterminisztikusként az orákulumnál.
+**Hol kezdődik az sfdp megoldójának eltérése (10. rész, T2).** Egy műszerezett natív sfdp, kis id-kön a porttal szemben nyomon követve, először a taszítóerő `pow(dist, 1-p)` kifejezésének utolsó bitjén tér el (`lib/sfdpgen/spring_electrical.c:625,617`; port: `spring-electrical.ts:260`). A `flatedge` esetén a `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` natívan `...8811p+2`-t, a portban `...8812p+2`-t ad; a `graphs-p` és az `1767` ugyanígy kezdődik. Az adaptív hűtés felerősíti a bitet: az 5. iterációban eléri `x[0]`-t, `max|dx|` a 100. iterációban 2.4e-9, a 200.-ban 3.9e-5, a lépés pedig a 244. iterációban átbillen. Ezt két ellenőrzött futás igazolja. A natív bitjeivel pontosan ennél a 8 hívásnál a `flatedge` 62090 soros nyoma azonos, a macOS valódi `pow`-jával egy Node-API-bővítmény mögött pedig a 292 nem teljesítő id közül 288 bitazonos nyomot ad (a másik 4, mind `overlap=false`, csak `xfinal`-nál tér el). A műveletsorrendet és a fúziót a megoldóban, a multilevelben, a quadtree-ben és a ritka kódban kizártuk. Ez a gazdagép libm-je, az A1 alatt elfogadva (lásd a `pow` pontot az alábbi ismert hiányok listájában); a `src/` nem változott, így a számok az akkori végigfuttatás 632 a 929-ből értékén maradtak. A csak macOS-en futó kísérlet nagyjából 923-ig jutott 929-ből; ez az orákulum `pow`-ját méri, nem olyasmi, amit a könyvtár minden gazdagépen meg tud tenni. A `Math.pow` a taszítóerőben a 292-ből 153-at teljesít, de 6 ma teljesítő id-t visszavet, ezért nem alkalmaztuk. A táblázat sfdp sora megegyezik a [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) soráéval: 955-ből 663 átmegy, a másik 292 elfogadott.
 
 Az alábbi osztályelfogadás a felmentett halmazt formalizálja; az élő számok a motoronkénti
 irányítópultokon találhatók
@@ -1036,11 +1036,6 @@ sima és az összevont előjel bizonyíthatóan egyezik, a nullához közeli ese
 [#450](https://github.com/knowvah/dot-engine/issues/450) óta egy 1e-6-nál kevesebbel kívül eső
 végpont a legközelebbi háromszöget kapja, mindkét oldalon.
 
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
-
 ---
 
 ### A9. libm trigonometria 1 ULP → CDT körön fekvő döntetlen átbillenés (`circo`/`twopi` multispline) {#a9-libm-trig-1-ulp-→-cdt-cocircular-tie-flip-circo-twopi-multispline}
@@ -1376,8 +1371,8 @@ lefut, a portolt változat hibát dob). A natív 180–410 s-ig tart ezeken a be
 A `2783` ugyanolyan szerkezetű, mint a `2784`, és a graphviz 16.1.2-nél került a
 végigfuttatásokba. A 16.1.2-nél a 15 portolási hibasorának nem volt nyilvántartási bejegyzése,
 ezért a vezérlőpultok elfogadatlan portolási hibákként mutatták őket; ugyanígy a `2784` `json`
-sorait a `twopi`, `neato`, `fdp` és `sfdp` motoron. Az `1ac8efd5`-től a fenti 16.1.3-as
-bejegyzésekig a 30 sor egyikének sem volt ilyen.
+sorait a `twopi`, `neato`, `fdp` és `sfdp` motoron. Az `1ac8efd5` óta, amely kivonta a `2784`
+bejegyzéseit, a két azonosító egyikének sincs ilyen.
 
 **Mi történik.** A `lib/pack/pack.c` egy `PointSet`-ben jegyzi fel az összetevő
 által elfoglalt cellákat. A `2784` esetén (egyetlen 3e16 pt magas csúcs,
@@ -1734,8 +1729,8 @@ ezért nincs ebben a táblázatban.
 
 **`dot` felmérés, 26 id**, az elrendezés által jelzett első hiba szerint. 25 a 16.1.1-nél benne
 volt a felmérésben (mind conformant volt, kivéve a `2781` és a `2781_1` azonosítót, amelyek
-structural-match voltak). A másik 1-et a
-[#298](https://github.com/knowvah/dot-engine/issues/298) engedte be: `2746`. A felmérés
+structural-match voltak). A másikat, a `2746`-ot, a
+[#298](https://github.com/knowvah/dot-engine/issues/298) engedte be. A felmérés
 16.1.3-nál végzett újrafuttatása orákulumhibaként rögzíti.
 
 | első hiba | id-k |

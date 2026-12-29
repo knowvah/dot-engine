@@ -1,6 +1,6 @@
 ---
 description: Utiliser des couleurs qui vont bien ensemble
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Ce sont les palettes de ColorBrewer, faites pour les cartes. Le nom a deux parties : celui de
-la famille, et le nombre de couleurs voulu, de 3 jusqu’à 8, 9, 11 ou 12. Ainsi `blues3` a
-trois bleus et `blues9` en a neuf. Prenez la plus petite qui en a assez : ses couleurs sont
-les plus faciles à distinguer.
+la famille, et le nombre de couleurs voulu. Le minimum est 3 ; le maximum est 8, 9, 11 ou 12,
+selon la famille. Ainsi `blues3` a trois bleus et `blues9` en a neuf. Prenez la plus petite qui
+en a assez : ses couleurs sont les plus faciles à distinguer.
 
 ## colorscheme {#colorscheme}
 

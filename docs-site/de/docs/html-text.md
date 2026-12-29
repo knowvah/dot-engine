@@ -1,6 +1,6 @@
 ---
 description: Fett, Farben und Größen in einem Label mischen
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 Worauf Sie achten sollten:
 
-- Es sieht nur wie HTML aus. Die Elemente auf dieser Seite und die für
-  [Tabellen](./html-tables) sind alle, die es gibt.
+- Es sieht nur wie HTML aus. Es gibt nur die Elemente auf dieser Seite, die für
+  [Tabellen](./html-tables) und [`MATH`](./math#math) für Formeln.
 - Schließen Sie jedes Element: `<BR/>`, nicht `<BR>`.
 - Schreiben Sie `&`, `<` und `>` im Text als `&amp;`, `&lt;` und `&gt;`.
 - `\n` und andere Codes mit einem Backslash funktionieren nicht. Verwenden Sie `<BR/>`.

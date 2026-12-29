@@ -1,6 +1,6 @@
 ---
 description: ノードの位置を指定して、描くだけにします
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -111,8 +111,7 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-図を左下に移動せず、数値をそのままにします。dot-engine でこれを行うのは `nop`
-だけです。neato はこれを無視しますが、Graphviz では違います。位置が書かれるテキスト形式で確認できます。
+図を左下に移動せず、数値をそのままにします。dot-engine では `nop` でだけ働きます。Graphviz では neato でも働きます。位置が書かれるテキスト形式で確認できます。
 
 ```dot sample engine=nop
 graph {

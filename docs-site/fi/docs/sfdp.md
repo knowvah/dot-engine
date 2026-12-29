@@ -1,5 +1,5 @@
 ---
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 description: Piirrä tuhansia solmuja
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -129,8 +129,8 @@ Kaarten nimiöille, jotka piirrät solmuina. Solmu lasketaan nimiöksi, jos sen 
 merkkijonolla `|edgelabel|`. Arvolla `3` tai `4` se menee niiden kahden solmun puoliväliin,
 joiden välissä se on. `1` ja `2` vain vetävät sitä sinne eivätkä usein tee mitään.
 
-dot-enginessä `1` ja `3` pysähtyvät virheeseen, jos asetat myös `overlap=prism`. Graphviz
-kaatuu.
+Älä käytä arvoa `1` tai `3` yhdessä asetuksen `overlap=prism` kanssa: dot-engine pysähtyy
+silloin virheeseen, ja Graphviz kaatuu.
 
 ```dot sample engine=sfdp
 graph {

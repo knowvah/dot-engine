@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 What to watch for:
 
-- It only looks like HTML. The elements on this page and those for
-  [tables](./html-tables) are all there are.
+- It only looks like HTML. There are only the elements on this page,
+  those for [tables](./html-tables), and [`MATH`](./math#math) for formulas.
 - Close every element: `<BR/>`, not `<BR>`.
 - Write `&`, `<` and `>` in the text as `&amp;`, `&lt;` and `&gt;`.
 - `\n` and other codes with a backslash do not work. Use `<BR/>`.

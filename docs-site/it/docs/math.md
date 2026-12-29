@@ -1,6 +1,6 @@
 ---
 description: Scrivi una formula in un'etichetta
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` è ancora il [nome del nodo](./labels#syntax-escape-n), e `\n` inizia una nuova riga, ma
   solo se non segue una lettera: `\nu` è una lettera greca.
 - Non ha effetto sui record e sulle etichette in stile HTML, e dà un avviso.
+
+## Formule su più righe {#lines}
+
+Metti le righe in un ambiente come `aligned`. Ogni `&` è un punto in cui le righe vengono
+allineate, e `\\` inizia la riga successiva.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Da un documento LaTeX, copia una formula, con il `\begin{…}` e l'`\end{…}` che la
+racchiudono: senza, `&` è un errore. Lascia fuori `\documentclass`, `\usepackage` e
+`\begin{document}`. Un'etichetta contiene una formula, non un documento.
 
 ## MATH {#math}
 

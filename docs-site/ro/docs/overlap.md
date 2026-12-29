@@ -1,6 +1,6 @@
 ---
 description: Împiedicați nodurile să se acopere între ele
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -60,7 +60,7 @@ graph {
 ```
 
 Fără `+`, numărul spune cu cât sunt mărite nodurile: `0.5` adaugă jumătate din dimensiunea
-lor. `overlap=false` îl ignoră atunci.
+lor. Cu `overlap=false`, un număr fără `+` nu face nimic.
 
 ## esep {#esep}
 
@@ -99,9 +99,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Pentru `prism`: cât de mare este desenul înainte de a începe. Sub zero, numărul este
-înmulțit cu dimensiunea medie a unui nod. Peste zero, scalează desenul. Cu `0` nu se
-scalează nimic, ceea ce dă un rezultat mai strâns.
+Pentru `prism`, care mai întâi scalează desenul și apoi elimină suprapunerile. Un număr peste
+zero este chiar factorul de scalare. Unul sub zero este înmulțit cu dimensiunea medie a unui
+nod. Cu `0` nu se scalează nimic, ceea ce dă un rezultat mai strâns.
 
 ```dot sample engine=neato
 graph {

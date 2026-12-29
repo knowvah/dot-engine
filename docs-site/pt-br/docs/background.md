@@ -1,6 +1,6 @@
 ---
 description: Desenhe suas próprias formas atrás do grafo
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Se há um erro nas operações, nada é desenhado, e há um aviso.
 
 | Operação | Desenha |
 |---|---|
-| `E x y w h`, `e x y w h` | Uma elipse em volta de `x y`, com a meia largura e a meia altura que `w` e `h` dizem; `E` é preenchida |
+| `E x y w h`, `e x y w h` | Uma elipse em volta de `x y`; `w` é a metade da largura dela e `h` a metade da altura; `E` é preenchida |
 | `P n …`, `p n …` | Um polígono com `n` cantos, cada um com um `x` e um `y`; `P` é preenchido |
 | `L n …` | Uma linha por `n` pontos |
 | `b n …`, `B n …` | Uma curva com `n` pontos de controle; `b` é preenchida |

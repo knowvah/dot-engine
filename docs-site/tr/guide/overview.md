@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Genel bakış
 
@@ -89,11 +89,11 @@ yeniden işlendiğinde bu değerler okunur ve grafın `_draw_` veya `_background
 özniteliği yeniden oynatılır; bu yüzden ikinci bir `xdot` işlemesi, yerelde
 olduğu gibi ilkinden farklıdır.
 
-## Üç giriş noktası — hangi kapı?
+## Giriş noktaları — hangi kapı? {#uc-giris-noktası-—-hangi-kapı}
 
-@knowvah/dot-engine üç giriş noktasıyla gelir: kök paket diğer ikisindeki her şeyi yeniden
-dışa aktarır; bu yüzden yalnızca daha dar bir içe aktarma yüzeyi istediğinizde onun
-ötesine geçmeniz gerekir.
+@knowvah/dot-engine dört giriş noktasıyla gelir. Kök paket `/api` ve `/render` içindeki her
+şeyi yeniden dışa aktarır; bu yüzden o ikisine yalnızca daha dar bir içe aktarma yüzeyi
+istediğinizde ihtiyaç duyarsınız. `/topfish` ayrıdır.
 
 | Yapmak istediğim…                                      | Kullanılacak                           |
 |--------------------------------------------------------|-----------------------------------------|

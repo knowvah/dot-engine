@@ -1,6 +1,6 @@
 ---
 description: 2 つのノードからクラスターとレコードまで、一歩ずつ進みます
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -184,7 +184,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -213,7 +213,7 @@ digraph {
   [エッジの長さと重み](./edge-length#weight) を参照してください。
 - **線を減らす。** `concentrate=true` は、並んで走るエッジをまとめます。
   [平行なエッジと共有するエッジ](./parallel-edges#concentrate) を参照してください。
-- **固定の大きさ。** `size="6,4"` は、それより大きい図をテキストごと縮小します。[図の大きさ](./drawing-size#size) を参照してください。
+- **最大の大きさ。** `size="6,4"` を指定すると、それより大きい図は、テキストも含めて 6 × 4 インチに収まるまで縮小されます。[図の大きさ](./drawing-size#size) を参照してください。
 
 ```dot sample
 digraph {

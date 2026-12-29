@@ -1,6 +1,6 @@
 ---
 description: De la două noduri la clustere și înregistrări, pas cu pas
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -198,7 +198,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -227,8 +227,8 @@ Acestea ajută când un desen devine aglomerat:
   Vedeți [Lungimea și ponderea muchiilor](./edge-length#weight).
 - **Mai puține linii.** `concentrate=true` unește muchiile care merg una lângă alta. Vedeți
   [Muchii paralele și comune](./parallel-edges#concentrate).
-- **O dimensiune fixă.** `size="6,4"` scalează un desen mai mare, cu tot cu text. Vedeți
-  [Dimensiunea desenului](./drawing-size#size).
+- **O dimensiune maximă.** Cu `size="6,4"`, un desen mai mare este micșorat până încape în
+  6 pe 4 inch, cu tot cu text. Vedeți [Dimensiunea desenului](./drawing-size#size).
 
 ```dot sample
 digraph {

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migrer depuis l’outil en ligne de commande `dot`
@@ -57,8 +57,8 @@ chacun d’eux et sa classe de conformité.
 ## `-T<format>` — le format de sortie
 
 `renderSvg` ne produit que du SVG ; utilisez `render(g, format, opts?)` pour
-tout le reste. L’union `OutputFormat` de @knowvah/dot-engine couvre les cibles
-`-T` suivantes :
+tout le reste. Voici les cibles
+`-T` qu’il couvre :
 
 | Valeur de `-T` | Chaîne `format` de @knowvah/dot-engine | Remarques |
 |---|---|---|
@@ -66,10 +66,16 @@ tout le reste. L’union `OutputFormat` de @knowvah/dot-engine couvre les cibles
 | `-Tdot` | `'dot'` | source DOT avec attributs de disposition (`pos`, `bb`, ...) ajoutés |
 | `-Txdot` | `'xdot'` | DOT + instructions xdot `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | graphe complet en JSON |
+| `-Tjson0` | `'json0'` | `json` sans les instructions de dessin |
 | `-Tplain` | `'plain'` | géométrie des nœuds et arêtes séparée par des espaces |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, plus les coordonnées des ports sur les arêtes |
 | `-Timap` | `'imap'` | carte-image HTML côté serveur |
+| `-Timap_np` | `'imap-np'` | `imap` avec un rectangle pour chaque nœud et rien pour les lignes des arêtes |
 | `-Tcmapx` | `'cmapx'` | élément HTML `<map>` côté client |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` avec un rectangle pour chaque nœud et rien pour les lignes des arêtes |
+
+Le type `OutputFormat` ne liste pas `'json0'`, `'imap-np'` et `'cmapx-np'` : en
+TypeScript, écrivez une conversion de type, telle que `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });
