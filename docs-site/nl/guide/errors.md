@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -160,6 +160,7 @@ andere code noemt.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Gebruik (`ctx` is geen `GvcContext`, `g` is geen object, `format` is geen string); `TypeError` `ERR_INVALID_ARG_VALUE` (geen renderer voor `format`). Renderfouten propageren niet-omwikkeld |
 | `setImageSizer(sizer)` | Gebruik (geen functie of `null`) |
 | `setImageResolver(fn)` | Gebruik (geen functie of `null`) |
+| `setMathRenderer(renderer)` | Gebruik (geen `render`-functie en niet `null`) |
 | `setTextMeasurer(measurer)` | Gebruik (geen `TextMeasurer` of `undefined`) |
 
 ### Welke functies vreemde throws omwikkelen

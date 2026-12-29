@@ -1,5 +1,5 @@
 ---
-sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
+sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -18,7 +18,7 @@ behandeld als een defect, niet als geaccepteerd gedrag.
 > „overeenkomen” en „conform” naar dat toleranties-oordeel. Volledige definitie:
 > [Conformiteit](./conformance.md).
 
-Waar de uitvoer *wel* verschilt, valt dat in precies een van drie klassen:
+Waar de uitvoer *wel* verschilt, valt dat in precies een van vier klassen:
 
 1. **Geaccepteerde afwijkingen** — verschillen die we hebben onderzocht, tot op de
    grondoorzaak begrijpen en **bewust niet conform hebben gemaakt**. Elk is begrensd,
@@ -29,6 +29,10 @@ Waar de uitvoer *wel* verschilt, valt dat in precies een van drie klassen:
    [`test/corpus/PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md).
 3. **Niet-doelen** — bewuste afbakeningen van de scope (formaten en mechanismen die we
    nooit hebben willen reproduceren).
+4. **Meegenomen upstream-fixes (U-serie)** — een upstream-defect in het orakel dat wij
+   hebben verholpen en als merge request voor graphviz hebben ingediend. De orakelbuild
+   neemt de fix als patch mee, zodat de port en het orakel overeenkomen. Zie
+   [Meegenomen upstream-fixes](#u-series).
 
 De gezaghebbende, continu bijgewerkte registers zijn
 [`PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md)
@@ -42,7 +46,7 @@ hieronder) is
 De tooling voegt die samen bij het genereren van het rapport: `PARITY-dot.md` scheidt
 **geaccepteerde afwijkingen** van de **gevolgde** backlog, en de regels-gate haalt zijn
 toelatingslijst eruit. De proza-secties hieronder lichten elke vermelding toe (A1 is actueel; A2, A3, A6b en A8 zijn gesloten en
-bewaard als geschiedenis; A10 heeft geen actuele vermelding meer sinds graphviz 16.1.3 zijn id's uit de doorlopen haalde, en wordt bewaard als geschiedenis). Twee
+bewaard als geschiedenis; A10 heeft geen actuele vermelding meer sinds graphviz 16.1.3 zijn id's uit de doorlopen haalde). Twee
 CI-tests voorkomen dat deze lijst ongemerkt veroudert: `accepted-divergences.test.ts` dwingt af dat elke
 geaccepteerde graaf nog steeds afwijkt, en `registry-staleness.test.ts` faalt wanneer een vermelding in een
 register per engine niet meer overeenkomt met haar vastgelegde sweep-rij.
@@ -118,9 +122,9 @@ doorlicht in plaats van onder `dot`. Het eerlijke plafond van dat werk is A1 te
 kanttekening over platforms heen weg te nemen; de resultaten tot nu toe (hieronder)
 blijven binnen dat plafond: `circo`/`twopi`/`osage` hebben elk een handvol echte
 A1/A9-gevallen blootgelegd en tot de grondoorzaak herleid, en `neato`/`fdp`/`sfdp` zitten
-nu op 99.9/97.3/69.0% binnen 0.5pt van native over het universum van 942 items (graphviz 16.1.3, gemeten vóór #336), wat
+nu op 100/98,6/69,4% binnen 0.5pt van native over het universum van 955 items (graphviz 16.1.3), wat
 betekent dat de geporteerde rekenkunde (`fma.ts`, `arm-pow.ts`, overeenkomende PRNG) voor
-de meeste grafen standhoudt — en elk afwijkend id van het universum van 942 items wordt afzonderlijk door
+de meeste grafen standhoudt — en elk afwijkend id van het universum van 955 items wordt afzonderlijk door
 injectie toegeschreven (solverdrift vs. portdefect) in plaats van als niet-geanalyseerde
 drift te worden achtergelaten. Zie de karakterisering van de iteratieve engines hieronder.
 
@@ -149,7 +153,9 @@ andere 2 id's, `graphs-arrowsize`/`nshare-arrows_dot`, tonen dezelfde drift als 
 verschil in alleen positie, zonder omslag van het aantal passtukken). Geaccepteerd op
 enginespoor-niveau via `test/corpus/accepted-divergences-engines.json`, door
 `parity-report.ts` samengevoegd in `PARITY-twopi.md` — dezelfde samenvoeging die
-`accepted.ts` uitvoert voor het dot-spoor `PARITY-dot.md`.
+`accepted.ts` uitvoert voor het dot-spoor `PARITY-dot.md`. Alle negen id's luiden nu
+`oracle-nondeterministic` op het xdot-spoor van twopi, omdat native er zelf op varieert:
+zie de alinea over de uitspraak hieronder.
 
 De `oldarrows`-RCA (2026-07-28) wees de exacte omslagplek van het
 puntaantal-symptoom van de familie aan. Zijn `i`–`Z`–`I`-waaier ligt collineair op een
@@ -167,12 +173,29 @@ obstakelverzameling van elke kant reproduceert de beslissing van elke kant exact
 injecteren van de pre-routerings-`ND_pos` van het orakel in de port levert 0 verschillen
 op (`attribution-twopi.json`) — routering en uitvoer zijn byte-getrouw.
 
-**Native herhaalt deze randen niet (2026-12-13, #336).** Native tekent `Z->I` en `i->Z`
-van run tot run op twee of drie manieren, omdat GTS randen op allocatieadres ordent.
-Sinds #336 heeft de port één rand fout waar het er twee waren, gemeten tegen de tekening
-die native het vaakst maakt; tegen een run die `Z->I` recht tekent, is de port slechter
-dan voorheen. De tekst hierboven beschrijft de toestand vóór #336. Om een besluit wordt
-gevraagd in [#391](https://github.com/knowvah/dot-engine/issues/391).
+**Native herhaalt deze kanten sinds [U13](#u13) (2026-12-26).** Daarvoor tekende native
+`Z->I` en `i->Z` van run tot run op twee of drie manieren, omdat GTS kanten op
+allocatieadres ordent en de overlapverwijdering van twopi trianguleert via
+`lib/neatogen/overlap.c:call_tri`. De negen id's luiden daarom `oracle-nondeterministic`
+op het xdot-spoor van twopi, vijf ervan door een vastzetting (*pin*) in
+`test/corpus/oracle-nondeterministic.json`
+([#391](https://github.com/knowvah/dot-engine/issues/391)). Nu geven 40 van 40 runs voor
+elk id één uitvoer. De port tekent `i->Z` sinds #336 zoals native, en routeert `Z->I`
+waar native hem recht tekent: 10, 20 of 36 tekenbewerkingsverschillen, alle op die kant.
+Het injecteren van de pre-routeringsposities van native geeft 0 verschillen bij alle negen
+(`attribution-twopi.json`), dus het bovenstaande mechanisme geldt nog steeds; alleen de
+kant die verschilt, en de zijde die hem buigt, zijn veranderd. De vastzettingen zijn weg,
+en de negen vermeldingen in `accepted-divergences-engines.json` accepteren de rijen.
+
+**Vastzettingen.** De lijst met vastzettingen is leeg. Een vastzetting markeert een rij
+waarvan de native uitvoer varieert op een manier die de drie extra trekkingen van de
+doorloop vaak missen; het commentaar in het bestand zegt hoe u er een meet. Het eigen
+verslag van de doorloop van zulke trekkingen wordt per native build bewaard
+(`oracle-env.ts:oracleBuildSig`), omdat een meegenomen patch de variatie kan beëindigen.
+
+<a id="a1-fdp-b143-json"></a>`graphs-b143` op fdp `json` was ook vastgezet: native gaf twee
+verzamelingen posities van kantlabels. Sinds [U13](#u13) geeft het er één (40 van 40
+runs), en de port is er gelijk aan.
 
 `1855` is de radiale/ster-**spiegel**variant van hetzelfde pre-routerings-FP-mechanisme
 van PRISM (geaccepteerd 2026-07-11): zijn 31 bladeren liggen exact op één cirkel, zodat de
@@ -187,8 +210,9 @@ bladposities terugzetten laat de hele lay-out terugslaan naar de spiegel van de 
 Volledige RCA: `.agent-notes/twopi-radial-drift-rca.md` (beslissingsjournaal
 2026-07-11).
 
-Dezelfde ster wijkt ook af op het `circo`-spoor (geaccepteerd 2026-10-16, 599
-draw-op-verschillen, hooguit 0.71pt). De port volgt clangs FMA-contractie en
+Dezelfde ster week ook af op het `circo`-spoor (geaccepteerd 2026-10-16, 599
+draw-op-verschillen, hooguit 0.71pt) tot [U13](#u13), en slaagt sindsdien: de
+triangulatie hangt niet meer af van allocatieadressen. Het verslag volgt. De port volgt clangs FMA-contractie en
 evaluatievolgorde in `circpos.c`, zodat 31 van de 32 posities die PRISM ingaan
 bit-exact zijn. De laatste wijkt 1 ULP af, omdat V8 en Apples libm `cos`/`sin`
 bij drie kindhoeken in `positionChildren` verschillend afronden. De
@@ -206,19 +230,39 @@ toegeschreven, zoals hieronder beschreven — `engine-walk.ts` legt voor deze dr
 „Iteratieve engines (karakterisering ±0.5)” van
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 uitdrukkelijk **niet** vergelijkbaar met de deterministische slagingspercentages van ±0.01
-elders in dit document. Actuele aantallen ten opzichte van graphviz 16.1.3 (universum van 942 items; het slagings-% laat
+elders in dit document. Actuele aantallen ten opzichte van graphviz 16.1.3 (universum van 955 items; het slagings-% laat
 invoer weg die het C-orakel niet kan renderen en invoer waarvan de native uitvoer van run tot run
 verschilt, volgens [Conformiteit](./conformance.md)):
 
 | engine | surveyed | binnen ±0.5pt | niet-conform | port-fout / timeout | orakelfout | orakel niet-deterministisch |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
-| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
-| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
+| `neato` | 955 | 954 (100%) | 0 | 0 | 1 | 0 |
+| `fdp`   | 955 | 936 (98.6%) | 13 | 0 | 6 | 0 |
+| `sfdp`  | 955 | 663 (69.4%) | 292 | 0 | 0 | 0 |
 
-De niet-deterministische invoeren, waarvan de native uitvoer van run tot run verschilt, zijn buiten elk slagingspercentage gelaten: 3 op `fdp`, 1 op `neato` en 1 op `sfdp`. Graphviz 16.1.3 ordent de knopen van fdp op aanmaak ([#362](https://github.com/knowvah/dot-engine/issues/362)), waardoor vijf van de acht van `fdp` bij 16.1.2 deterministisch werden. Vier ervan slagen nu en `2475_1` wijkt af door solverdrift. De portfout van `fdp` is `1879` (`splines=compound`: randroutering die clusters vermijdt is niet geport, [#354](https://github.com/knowvah/dot-engine/issues/354)). Het kwam terug in de doorlopen toen de survey bij 16.1.3 opnieuw liep: sinds [#314](https://github.com/knowvah/dot-engine/issues/314) draait native vanuit de corpuswortel, waar het zijn afbeelding vindt. `neato` en `sfdp` hebben geen portfout. `2783`, de portfout van elke engine bij 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), verliet bij 16.1.3 elke doorloop ([#358](https://github.com/knowvah/dot-engine/issues/358)). Vier van de zeven orakelfouten van `fdp` zijn de [renderskip](#render-skip-16-1-2) op `fdp` zelf.
+Geen enkele invoer is nog niet-deterministisch. De uitvoer van native varieerde van run
+tot run totdat graphviz zonder GTS ging trianguleren ([U13](#u13)). `share-b51` en
+`graphs-b143` op `fdp`, en `linux.x86-neatosplines_neato1` op `sfdp`, luiden nu bij elke
+trekking hetzelfde en slagen. `2620` en `windows-proc3d` op `fdp` ook (40 van 40 runs,
+2026-12-26), en ze wijken af door solverdrift. `1879` op `fdp` (`splines=compound`) was
+een portfout totdat kantroutering die clusters vermijdt werd geport
+([#354](https://github.com/knowvah/dot-engine/issues/354)); nu wijkt het alleen nog af
+door solverdrift. Vier van de zes orakelfouten van `fdp` zijn de
+[renderskip](#render-skip-16-1-2) op `fdp` zelf.
 
-(Het universum groeide bij graphviz 16.1.3 van 933 naar 942 zonder portwijziging. 11 id's kwamen in de conformant-verzameling van de `dot`-survey: `1367` (byte-getrouwe invoer, `678646ad`), de vijf id's van #314 waarvan native de afbeeldingen nu vindt, en vijf invoeren die #298 toeliet. `2783` en `2784` verlieten die verzameling (#358).)
+(Het universum kromp op 2026-12-25 van 957 naar 955: `2783` en `2784` verlieten de
+doorlopen van deze engines, `circo` en `twopi`
+([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).)
+
+(Native fdp crashte vroeger op `2239` en, in sommige runs, op `2620`. Patch `0011`
+([U8](#u8)) beëindigt beide crashes. `2239` rendert nu elke keer op dezelfde manier en
+de port verschilt alleen door solverdrift; `2620` ook sinds [U13](#u13).)
+
+(Het universum groeide van 942 naar 957 met de volledige doorlopen van 2026-12-16 tot
+12-18: 15 id's kwamen in de conformant-verzameling van de `dot`-survey, waaronder `2783`
+en `2784`.)
+
+(Het universum groeide bij graphviz 16.1.3 van 933 naar 942 zonder portwijziging. 11 id's kwamen in de conformant-verzameling van de `dot`-survey: `1367` (byte-getrouwe invoer, `678646ad`), de vijf id's van #314 waarvan native de afbeeldingen nu vindt, en vijf invoeren die #298 toeliet. `2783` en `2784` verlieten die verzameling.)
 
 (Het universum groeide bij graphviz 16.1.2 van 898 naar 933 zonder portwijziging:
 53 id's die eerdere portcorrecties al conformant hadden gemaakt, kwamen in de doorlopen
@@ -229,7 +273,7 @@ voorafging aan de portstatus van de vorige missie.
 Het slagingspercentage van `neato` steeg van 90.5% toen de samengevoegde stress-kernels
 van de 16.1-disassemblage het kD-productiepad bereikten (post-16.1-vervolgwerk, deel 5,
 T15): 83 id's die door solverdrift afweken, slagen nu, onder meer het eerder
-geaccepteerde residu per id `2619_2`, waarvan de acceptatie is ingetrokken; bij graphviz 16.1.2 waren de twee `neato`-id's buiten ±0.5pt `2784` (A10) en `2371` (A1-drift); bij 16.1.3 is `2784` uit de doorlopen en is `2371` de enige.)
+geaccepteerde residu per id `2619_2`, waarvan de acceptatie is ingetrokken; bij graphviz 16.1.2 waren de twee `neato`-id's buiten ±0.5pt `2784` (A10) en `2371` (A1-drift); bij 16.1.3 is `2784` uit de doorlopen tot de volgende `dot`-survey (#358) en is `2371` de enige.)
 
 (De eerste sweep, 2026-07-11 bij 762 items, mat 263/311/260 binnen
 ±0.5pt — de sprong naar de huidige percentages kwam door sindsdien doorgevoerde
@@ -237,33 +281,52 @@ correcties per id, voornamelijk de niet-geporteerde `user_pos`/`P_SET`-afhandeli
 neato, de consolidatie van de engine-initialisatie en de correctie van `setEdgeType`
 als macro vs. functie.)
 
-Anders dan bij de eerste sweep is elke afwijkende rij van het universum van 942 items
-afzonderlijk toegeschreven ten opzichte van graphviz 16.1.3: het injectietestharnas
+Anders dan bij de eerste sweep zijn de afwijkende rijen van het universum van 955 items
+alle afzonderlijk toegeschreven ten opzichte van graphviz 16.1.3: het injectietestharnas
 (`test/corpus/attribute-divergence.ts`) voert de pre-routerings-`ND_pos` van het native
-orakel in de port in en vergelijkt opnieuw, en elk huidig afwijkend id is
-`drift-exonerated` (routering en uitvoer van de port reproduceren het orakel exact zodra
-de solverdrift is weggenomen), op fdp `2717` (een [openstaande 16.1.2-portering](#pending-16-1-2-ports)),
-fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): zeven van zijn subgrafen delen één naam, dus het harnas kan
-hun boxen niet plaatsen) en sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)) na. De zes fdp-rijen `2768`,
-`2768_1`, `2768_2`, `2769`, `2769_1` en `2769_2` luiden `drift-exonerated`, maar
-zijn het deterministische defect [#224](https://github.com/knowvah/dot-engine/issues/224); ze worden niet onder A1 geaccepteerd. Eén is een afzonderlijk geaccepteerd restgeval per id: de host-libm-`pow`-drift van sfdp `241_0` (opnieuw gediagnosticeerd door T28; de injectierij luidt sinds `12dddc48` `drift-exonerated`). De NaN-lay-out van sfdp `2556` was een tweede; die komt sinds [#208](https://github.com/knowvah/dot-engine/issues/208) overeen met native en de acceptatie ervan is ingetrokken ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` slaagt sinds
+orakel in de port in en vergelijkt opnieuw, en elk afwijkend id is `drift-exonerated`
+(routering en uitvoer van de port reproduceren het orakel exact zodra de solverdrift is
+weggenomen). De laatste die werden toegeschreven, waren de sfdp-nieuwkomers `2753` en
+`2754` ([#257](https://github.com/knowvah/dot-engine/issues/257)) en `2825`
+([#421](https://github.com/knowvah/dot-engine/issues/421)), op 2026-12-26. fdp `1436` was
+een uitzondering tot [#211](https://github.com/knowvah/dot-engine/issues/211), en fdp
+`2717` totdat [#303](https://github.com/knowvah/dot-engine/issues/303) de `mapc` van
+16.1.2 porte (zie [16.1.2-porteringen](#pending-16-1-2-ports)): de port geeft nu de
+meerderheidslay-out van native. Bij graphviz 16.1.2 varieerde de eigen uitvoer van native
+voor `2717` tussen twee lay-outs (de meerderheid in 13 tot 18 van 20 trekkingen, per
+formaat); 16.1.3 geeft alleen de meerderheidslay-out, en `2717` slaagt in elke doorloop.
+fdp `1436`, `2760`, `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` en `2769_2` waren één
+deterministisch defect ([#224](https://github.com/knowvah/dot-engine/issues/224)) en
+slagen in elke doorloop sinds het is verholpen: twee clusters, of een cluster en een
+knoop, met één naam delen in de native `deriveGraph` een afgeleide knoop, en de port
+bouwde er twee. Als een kant het eerste van twee zusterclusters met één naam verlaat,
+krijgt native een segfault (`agedge` op een knoop van een andere graaf); de port tekent de
+graaf en negeert die kant terwijl hij de knopen van het cluster plaatst. Eén was een
+afzonderlijk geaccepteerd restgeval per id: de host-libm-`pow`-drift van sfdp `241_0`
+(opnieuw gediagnosticeerd door T28; de injectierij luidt sinds `12dddc48`
+`drift-exonerated`). Ze ligt sinds [#450](https://github.com/knowvah/dot-engine/issues/450)
+onder 0,01 pt en de acceptatie ervan is ingetrokken. De NaN-lay-out van sfdp `2556` was
+een tweede; die komt sinds [#208](https://github.com/knowvah/dot-engine/issues/208)
+overeen met native en de acceptatie ervan is ingetrokken
+([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` slaagt sinds
 `fix(T9): start swapped cdt faces at the new diagonal as gts does` (zie de fdp-alinea
 onder A9). fdp `2471` en sfdp `2371` hielden na injectie eerder
-afwijkende posities van edge-labels (`lp`), dat wil zeggen dat de xlabel-plaatser een
+afwijkende posities van kantlabels (`lp`), dat wil zeggen dat de xlabel-plaatser een
 andere kandidaat koos. `2471` is opgelost sinds de `dotneato_closest` van de port
 afrondt zoals de gefuseerde de Casteljau-evaluatie en DIST2 van clang: de ankers van
-edge-labels verschilden 1–2 ULP, wat de strikte omsluitingstest van de plaatser deed
+kantlabels verschilden 1–2 ULP, wat de strikte omsluitingstest van de plaatser deed
 omslaan. `2371` is opgelost sinds de R-tree van de port rechthoeken als waarde kopieert,
 zoals C doet. De native fdp-lay-out van `2471` varieert van run tot run, dus zijn rij
 legt één run vast.
 (sfdp `42` is A1-drift, zie [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
+
+**Waar de solverdrift van sfdp begint (deel 10, T2).** Een geïnstrumenteerde native sfdp, op kleine ids naast de port getraceerd, wijkt voor het eerst af in het laatste bit van `pow(dist, 1-p)` in de afstotingskracht (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). Bij `flatedge` geeft `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` native `...8811p+2` en in de port `...8812p+2`; `graphs-p` en `1767` beginnen op dezelfde manier. Adaptieve afkoeling versterkt het bit: het bereikt `x[0]` in iteratie 5, `max|dx|` is 2.4e-9 in iteratie 100 en 3.9e-5 in 200, en de stap kantelt in iteratie 244. Twee gecontroleerde runs bevestigen het. Met de bits van native bij precies die 8 aanroepen is de trace van 62090 regels van `flatedge` identiek, en met de echte `pow` van macOS achter een Node-API-addon hebben 288 van de 292 ids die niet slaagden bitidentieke traces (de andere 4, alle `overlap=false`, verschillen alleen bij `xfinal`). Volgorde van bewerkingen en fusie in de solver, multilevel, quadtree en sparse code zijn uitgesloten. Dit is de libm van de host, geaccepteerd onder A1 (zie het `pow`-punt in de lijst met bekende hiaten hieronder); `src/` is niet gewijzigd, dus de aantallen blijven 632 van 929. Het experiment dat alleen op macOS draaide, haalde ongeveer 923 van 929; dat meet de `pow` van het orakel en is niet iets wat de bibliotheek op elke host kan. `Math.pow` in de afstotingskracht slaagt voor 153 van de 292 maar laat 6 ids die nu slagen terugvallen, en is daarom niet toegepast. De sfdp-rij van de tabel is gelijk aan die van [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3 afwijkend plus 291 geaccepteerd geeft de 294 bij graphviz 16.1.3, en één id (`linux.x86-neatosplines_neato1`) staat daar als niet-deterministisch bij het orakel.
+
 De klasse-acceptatie hieronder formaliseert de vrijgesproken verzameling; actuele aantallen
 in de dashboards per engine
 ([`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md),
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
-
-**Waar de solverdrift van sfdp begint (deel 10, T2).** Een geïnstrumenteerde native sfdp, op kleine ids naast de port getraceerd, wijkt voor het eerst af in het laatste bit van `pow(dist, 1-p)` in de afstotingskracht (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). Bij `flatedge` geeft `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` native `...8811p+2` en in de port `...8812p+2`; `graphs-p` en `1767` beginnen op dezelfde manier. Adaptieve afkoeling versterkt het bit: het bereikt `x[0]` in iteratie 5, `max|dx|` is 2.4e-9 in iteratie 100 en 3.9e-5 in 200, en de stap kantelt in iteratie 244. Twee gecontroleerde runs bevestigen het. Met de bits van native bij precies die 8 aanroepen is de trace van 62090 regels van `flatedge` identiek, en met de echte `pow` van macOS achter een Node-API-addon hebben 288 van de 292 ids die niet slaagden bitidentieke traces (de andere 4, alle `overlap=false`, verschillen alleen bij `xfinal`). Volgorde van bewerkingen en fusie in de solver, multilevel, quadtree en sparse code zijn uitgesloten. Dit is de libm van de host, geaccepteerd onder A1 (zie het `pow`-punt in de lijst met bekende hiaten hieronder); `src/` is niet gewijzigd, dus de aantallen blijven 632 van 929. Het experiment dat alleen op macOS draaide, haalde ongeveer 923 van 929; dat meet de `pow` van het orakel en is niet iets wat de bibliotheek op elke host kan. `Math.pow` in de afstotingskracht slaagt voor 153 van de 292 maar laat 6 ids die nu slagen terugvallen, en is daarom niet toegepast. De sfdp-rij van de tabel is gelijk aan die van [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 1 afwijkend plus 291 geaccepteerd geeft de 292 bij graphviz 16.1.3, en één id (`linux.x86-neatosplines_neato`) staat daar als niet-deterministisch bij het orakel.
 
 **A1-drift-klasse-acceptatie (iteratieve engines, berekend lidmaatschap).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -546,11 +609,23 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 ### A4. Orakel in een erkend defecte toestand (de familie init_rank / pathplan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
 > **Sinds graphviz 16.1.2 schrijft het orakel niets voor deze familie.** `dot` slaat het
-> renderen nu over wanneer de lay-out een fout meldt, dus `1581`, `1939`, `2470`, `2471`,
-> `2796`, `2825` en `graphs-structs` zijn orakelfouten in de survey, geen rijen met
+> renderen nu over wanneer de lay-out een fout meldt, dus `1939`, `2470`, `2471` en
+> `2796` zijn orakelfouten in de survey, geen rijen met
 > conformant of diverged; `1435` blijft ongemoeid. De port rendert ze nog steeds zoals
 > hieronder beschreven. Zie [16.1.2-renderskip](#render-skip-16-1-2). De tekst hieronder
 > beschrijft de toestand tot en met graphviz 16.1.1.
+>
+> **`graphs-structs` is geen lid meer.** Een afrondingsfout zette het eindpunt van zijn
+> record-port-kant buiten de routeringsveelhoek. Het gepatchte orakel neemt dat punt
+> sinds graphviz!5265 ([U12](#u12)): het routeert de kant, en de port is er sinds
+> [#450](https://github.com/knowvah/dot-engine/issues/450) gelijk aan.
+>
+> **`1581` en `2825` zijn geen leden meer.** Elk heeft een knoop in een cluster en in een
+> rankset die erna is gedeclareerd, wat de rangen van het cluster brak.
+> graphviz!5195 heeft die oorzaak verholpen ([U2](#u2)). Het gepatchte orakel heeft de fix
+> en de port volgt die sinds [#376](https://github.com/knowvah/dot-engine/issues/376):
+> beide grafen krijgen zonder fout een lay-out, en de port is gelijk aan native. Wat hieronder
+> over ze wordt gezegd, is de toestand van vóór die fix.
 
 **Getroffen (graphviz 16.1-sweep):** `1435` (structural-match, maxΔ 0.39 op
 één spline-controlepunt; was 503 ten opzichte van het 15.x-orakel — de daling is niet
@@ -603,8 +678,9 @@ byte-identiek aan het orakel). Zie
 `.agent-notes/2825-rebuild-vlists-abort.md` voor de volledige mechanismetrace
 van beide delen. `1581` bereikt de inconsistente toestand helemaal niet (een
 *andere* upstream-clustervensterbug, niet `rebuild_vlists`), dus hij legt
-zijn overlevende graaf volledig uit — die kloof blijft open. De orakel-uitvoer
-op `1581` is herstelpuin zonder upstream-gedefinieerde semantiek. Bewijs:
+zijn overlevende graaf volledig uit; die kloof is gedicht met
+[#376](https://github.com/knowvah/dot-engine/issues/376). De orakel-uitvoer
+op `1581` was herstelpuin zonder upstream-gedefinieerde semantiek. Bewijs:
 [`1581`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1581.md). Bij
 elk van deze invoeren is het volgens graphviz zelf het **C-orakel** dat defect is: `2471`, `1939` en `1435` zijn
 [`xfail(strict=True)`](https://gitlab.com/graphviz/graphviz/-/blob/9d6e3abfd2c7/tests/test_regression.py)
@@ -614,9 +690,10 @@ upstream (issues
 [#1435](https://gitlab.com/graphviz/graphviz/-/issues/1435), vgl.
 [#2796](https://gitlab.com/graphviz/graphviz/-/issues/2796)); de enige
 oplossingspoging, [concept-MR !4849](https://gitlab.com/graphviz/graphviz/-/merge_requests/4849),
-blijft een ongemergd concept (laatst bewerkt 2026-03-20). `graphs-structs` is de
+blijft een ongemergd concept (laatst bewerkt 2026-03-20). `graphs-structs` was de
 oeroude klasse van record-routeringsverlies (#102/#242/#274/#1323) die stabiele
-graphviz 15.0.0 correct rendert — een regressie van het dev-build-orakel.
+graphviz 15.0.0 correct rendert — een regressie van het dev-build-orakel, verholpen door
+graphviz!5265 ([U12](#u12)).
 
 **Wat C doet.** Bij de `init_rank`-leden (`2796`, `2471`, `1939`) sluit
 de hulpgraaf voor x-coördinaten van native dot een gerichte cyclus via
@@ -684,7 +761,7 @@ records):
 [`1939`](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/comparisons/1939.md),
 [`1435`](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/comparisons/1435.md),
 [`graphs-structs`](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/comparisons/graphs-structs.md),
-[`2796 addendum na de correctie`](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/comparisons/2796-post.md)
+[`2796 post-fix addendum`](https://github.com/knowvah/dot-engine/blob/main/plans/verify-oracle-bug-family/comparisons/2796-post.md)
 (basislijn van vóór de correctie bewaard in
 [`2796-cluster-ranking.md`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-2796-cluster-ranking/comparisons/2796-cluster-ranking.md)).
 Diagnose-artefacten: `.agent-notes/2471-stale-cluster-windows-missing-reset.md`,
@@ -692,41 +769,70 @@ Diagnose-artefacten: `.agent-notes/2471-stale-cluster-windows-missing-reset.md`,
 
 ### A5. Ongeldige invoerbytes (representatie van codering) {#a5-invalid-input-bytes-encoding-representation}
 
-**Getroffen:** `1367` (diverged, maxΔ 0 — precies één structureel verschil).
+**Getroffen:** geen in de survey sinds #207. `1367` was de enige vermelding (diverged,
+maxΔ 0, één structureel verschil); het is nu **conformant** en de acceptatie ervan is
+ingetrokken. Wat onder A5 blijft, is de eigen beperking van de string-API en de twee
+alinea's daaronder.
 
-**Wat verschilt.** Het invoerbestand bevat een kale UTF-8-vervolgbyte (`0x80`)
-in een knoopnaam. C behandelt kale vervolgbytes 0x80–0xBF als „geldige
-tekens die zichzelf vertegenwoordigen” (`lib/common/utils.c:1200-1207`, geen
-waarschuwing), en de `<title>`-tekst van knoopnamen omzeilt tekenset-conversie volledig
-(`agnameof`-bytes stromen rechtstreeks naar `gvputs_xml`). De orakel-SVG
-bevat dus de ruwe byte en is **geen geldige UTF-8** ondanks de gedeclareerde
-codering. De port decodeert invoer met ongeldige UTF-8 via de latin1-terugval
-(`0x80 → U+0080`) en geeft goedgevormde UTF-8 uit (`\xc2\x80`).
+**Wat verschilde.** `1367` bevat een kale UTF-8-vervolgbyte (`0x80`) in een knoopnaam. C
+behandelt kale vervolgbytes 0x80–0xBF als „geldige tekens die zichzelf vertegenwoordigen”
+(`lib/common/utils.c:htmlEntityUTF8`, geen waarschuwing), en de `<title>`-tekst van
+knoopnamen omzeilt tekenset-conversie volledig (`agnameof`-bytes stromen rechtstreeks naar
+`gvputs_xml`). De orakel-SVG bevat dus de ruwe byte en is **geen geldige UTF-8** ondanks de
+gedeclareerde codering. Het corpus-testharnas decodeerde zo’n bestand vroeger als Latin-1
+(`0x80 → U+0080`), dus de port gaf welgevormde UTF-8 uit (`\xc2\x80`).
 
-**Waarom geaccepteerd.** De I/O-grens van de port zijn JS-strings (browserbibliotheek).
-Een ruwe ongeldige byte kan niet de rondreis maken door de stringretourwaarde van `renderSvg`;
-byte-voor-byte evenaren van C zou betekenen dat de uitvoercodering voor elke
-gebruiker wordt beschadigd. De latin1-terugval spiegelt de eigen „als Latin-1 behandeld”-herstelsemantiek van C
-(`utils.c:1249`). Dit is een beperking onder de code — de
-representatielaag — geen draagbaar gedrag dat we weigerden te porten.
-Al het overige in 1367 is conformant: elementaantallen (23 polyline /
-103 text / 44 polygon / 24 path) en alle coördinaten komen overeen na de
-decorate-correctie (T6).
+**Hoe het is gesloten.**
+[ADR-0005](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0005-byte-faithful-input.md)
+geeft de port het bytemodel van C. `parse` neemt de bytes van het bestand als `Uint8Array`;
+een byte die niet tot een welgevormde UTF-8-reeks behoort, wordt meegedragen als één
+ongepaarde lage surrogaat (U+DC00 + byte), gemeten als één byte en door `encodeBytes` weer
+als die byte geschreven. De corpus-workers lezen en schrijven nu bytes, dus dezelfde
+wijziging sloot de rest van de familie: `1472` (labelbreedtes, het aantal bytes van xdot
+`T`, beide waarschuwingen over de Latin-1-terugval; byte-gelijk aan native op `-Tdot` en
+`-Txdot`), de `plain`-rijen van `graphs-b56` op zeven engines, en de `json`-rijen van
+`share-Latin1` en `windows-Latin1`.
 
-**Hetzelfde geldt voor HTML-`SIDES`-waarschuwingen.** `sidesfn`
-(`lib/common/htmllex.c`) waarschuwt eenmaal voor elke byte van de waarde die niet
-`l`, `t`, `r` of `b` is. Het print de byte met `%c` en de ondertekende `char`-waarde
-ervan met `%d`. Bij een niet-ASCII-letter (`é` is `0xC3 0xA9`) schrijft de native
-versie twee losse bytes, dus ook de stderr daarvan is geen geldige UTF-8. De port
-print dezelfde twee waarschuwingen met dezelfde getallen (`-61`, `-87`). Omdat de
-waarschuwingen JS-strings zijn, toont hij elke byte als het teken met dat
-Latin-1-codepoint (`Ã`, `©`).
+**Wat een string nog steeds niet kan.** `renderSvg`, `tryRenderSvg` en `renderSvgAsync`
+nemen een string aan, en `parse(string)` ook. Een string kan niet zeggen „de byte `0x80`”:
+U+0080 is de geldige reeks van twee bytes `C2 80`, en dat is wat de port ervoor meet en
+schrijft. Een aanroeper die het resultaat van native nodig heeft voor een bestand dat geen
+geldige UTF-8 is, geeft `parse` de bytes. Dit is het contract van de API, geen afwijking op
+enige corpusrij. De andere restgevallen staan in ADR-0005: een welgevormde reeks van
+meerdere bytes in byte-invoer met `charset=latin1` (C zet die byte voor byte om, de port
+behoudt het teken), en HTML-achtige labels die ongeldige bytes bevatten.
 
-**Hetzelfde geldt voor sommige numerieke tekenverwijzingen in labels.** `htmlEntityUTF8` (`lib/common/utils.c`) schrijft de waarde van een verwijzing zelf als één tot drie bytes. Voor `&#127;`, `&#2047;`, een surrogaat (`&#55296;` tot `&#57343;`) en elke waarde boven `0xFFFF` (`&#128512;` geeft `FF 98 80`) zijn die bytes geen geldige UTF-8, en de native versie schrijft ze ongewijzigd. De port schrijft het teken dat de verwijzing aanduidt. De tekstbreedte wordt per byte geschat, dus ook de breedte van het label kan afwijken. HTML-labels worden niet geraakt: expat decodeert hun verwijzingen naar geldige UTF-8.
+**HTML-`SIDES`-waarschuwingen tonen een byte als een teken.** `sidesfn`
+(`lib/common/htmllex.c`) waarschuwt eenmaal voor elke byte van de waarde die niet `l`, `t`,
+`r` of `b` is. Het drukt de byte af met `%c` en de ondertekende `char`-waarde ervan met
+`%d`. Bij een niet-ASCII-letter (`é` is `0xC3 0xA9`) schrijft native twee losse bytes, dus
+ook de stderr daarvan is geen geldige UTF-8. De port drukt dezelfde twee waarschuwingen af
+met dezelfde getallen (`-61`, `-87`). Omdat de waarschuwingen JS-strings zijn, toont hij
+elke byte als het teken met dat Latin-1-codepoint (`Ã`, `©`). #207 heeft dit zo gelaten
+(buiten de scope ervan).
 
-**Bewijs.**
-[`1367`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
-vergelijkingspagina (render naast elkaar + bewijsrecord).
+**Sommige numerieke tekenverwijzingen in labels behouden hun teken.** `htmlEntityUTF8`
+(`lib/common/utils.c`) schrijft de waarde van een verwijzing zelf als één tot drie bytes.
+Voor `&#127;`, `&#2047;`, een surrogaat (`&#55296;` tot `&#57343;`) en elke waarde boven
+`0xFFFF` (`&#128512;` geeft `FF 98 80`) zijn die bytes geen geldige UTF-8, en native
+schrijft ze ongewijzigd. De port schrijft het teken dat de verwijzing aanduidt (U+FFFD voor
+een surrogaat). De tekstbreedte wordt per byte geschat, dus ook de breedte van het label
+kan afwijken. HTML-labels worden niet geraakt: expat decodeert hun verwijzingen naar
+geldige UTF-8. Het bytemodel zou de bytes van native nu kunnen bevatten, maar die
+schrijven zou de uitvoer van string-invoer veranderen, wat de uitspraak over #207
+uitsloot; de vraag is [#339](https://github.com/knowvah/dot-engine/issues/339).
+
+**Een ruwe DEL onder `charset=latin1` behoudt zijn ene byte.** `latin1ToUTF8`
+(`lib/common/utils.c`) schrijft een waarde alleen als één byte wanneer die onder `0x7F`
+ligt, dus in een graaf met `charset=latin1` schrijft native de byte `7F` als `C1 BF`, wat
+geen geldige UTF-8 is. De port behoudt U+007F, zoals bij `&#127;`, bij string- en
+byte-invoer; het is dezelfde vraag, #339.
+
+**Bewijs.** Voor `1367`, de toestand vóór #207:
+[vergelijkingspagina](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
+(render naast elkaar + bewijsrecord). Voor de sluiting: de tabel met reach-rijen in
+[`plans/issue-207-byte-input/harness/survey-head.md`](https://github.com/knowvah/dot-engine/blob/main/plans/issue-207-byte-input/harness/survey-head.md)
+en de 45 orakelprobes die `src/common/html-entities.bytes.test.ts` opnieuw afspeelt.
 
 ---
 
@@ -916,19 +1022,19 @@ Destijds werd dit als gecompileerd artefact geaccepteerd; nu voegt de port ook d
 samen.
 Volledige diagnose: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
-**Geëmuleerde uitzondering (niet geaccepteerd): `triang.c:ccw`.** Eén samenvoegplek
-wordt wél bit-voor-bit gereproduceerd in plaats van geaccepteerd: de `ccw` van pathplan
-compileert tot `fnmul`+`fmadd` (exact eerste product − afgerond tweede), zodat een
-querypunt dat bit-gelijk is aan een segmenteindpunt ISCW/ISCCW test in plaats van
-ISON. `shortest.c:pointintri` verwerpt dan eindpunten die polygoonhoekpunten zijn
-(„destination point not in any triangle”) en `makeMultiSpline` valt terug
-op gewone routering voor elke samengevoegde 2-cyclus — een groot, discreet,
-corpusbreed gedrag dat de port moet evenaren. Anders dan de plaatsen `solve3`/`poly_init`
-hierboven (diep in gecompileerde expressiebomen, oplossing weerlegd), is `ccw`
-een enkele zelfstandige gecompileerde functie met heldere semantiek, dus
-`src/pathplan/triang.ts` emuleert hem: een snel pad met gewone doubles met
-een conservatieve foutgrens waar het gewone en samengevoegde teken aantoonbaar overeenkomen, en
-een exact pad met Dekker-product + dyadische BigInt voor de bijna-nulgevallen.
+**Geëmuleerde uitzondering (niet geaccepteerd): `visibility.c:area2`.** Eén samenvoegplek
+wordt wél bit-voor-bit gereproduceerd in plaats van geaccepteerd: de `area2` van pathplan
+compileert tot `fnmul`+`fmadd` (exact eerste product − afgerond tweede), zodat het teken
+ervan niet voor elk punt op een segment 0 is, zelfs niet voor een querypunt dat bit-gelijk
+is aan een segmenteindpunt. `src/pathplan/visibility.ts` voegt hetzelfde product samen, en
+`src/pathplan/triang.ts:area2Sign` bepaalt het teken: het gewone verschil beslist waar het
+gewone en het samengevoegde teken aantoonbaar overeenkomen, en de samengevoegde waarde
+doet dat voor de bijna-nulgevallen. Tot graphviz!5265 ([U12](#u12)) heette de functie
+`triang.c:ccw`, en `Pshortestpath` faalde wanneer dat teken een eindpunt buiten elke
+driehoek plaatste („destination point not in any triangle”): `makeMultiSpline` viel dan
+terug op gewone routering voor elke samengevoegde 2-cyclus. Sinds
+[#450](https://github.com/knowvah/dot-engine/issues/450) neemt een eindpunt dat minder dan
+1e-6 buiten ligt de dichtstbijzijnde driehoek, aan beide kanten.
 
 ---
 
@@ -942,9 +1048,11 @@ van het orakel verschillen. Symmetrische lay-outs (even grote knopen op een rang
 de vierhoeken van de router in reële rekenkunde **exact cocirculair**, zodat het exacte
 incircle-predicaat op een mesrand staat: de invoer-ULP laat zijn teken omslaan,
 de diagonaal van de constrained-Delaunay slaat om, en de corridorpolygoon die in het orakel
-`Pshortestpath` laat falen („destination point not in any triangle” →
-terugval op gewone spline) slaagt in de port (of omgekeerd). De resulterende
-splines verschillen ~0.2–0.5pt. Zus van de (inmiddels gesloten) **A3**/**A8**: een onherleidbare
+`Pshortestpath` liet falen („destination point not in any triangle” →
+terugval op gewone spline) slaagde in de port (of omgekeerd). De resulterende
+splines verschilden ~0.2–0.5pt. Sinds graphviz!5265 ([U12](#u12)) faalt een corridor niet
+meer doordat afronding een hoekpunt erbuiten zet, dus dit effect van de klasse is
+verdwenen; een omgeklapte diagonaal kan nog steeds een andere corridor kiezen. Zus van de (inmiddels gesloten) **A3**/**A8**: een onherleidbare
 drijvendekomma-portabiliteitsbeperking onder de bronsemantiek van C — evenaren
 zou vereisen dat de exacte `sin`/`cos`-afronding van Apple-libm in JS wordt gereproduceerd.
 
@@ -973,9 +1081,11 @@ via dezelfde aanroep loopt waar de waarde van het orakel NIET de correct
 afgeronde is — geen enkel deterministisch hypot-beleid komt bij beide met het orakel overeen).
 `2168_1` zat oorspronkelijk in deze klasse maar werd
 conformant zodra de port de fp-gecontraheerde `ccw` van het orakel emuleerde
-(pathplan `triang.ts`): zijn corridorfalen wordt bepaald door de met FMA samengevoegde
-verwerping van eindpunten die hoekpunten zijn in `pointintri`, wat de port nu
-bit-voor-bit reproduceert, zodat de ULP-gelijkstand van de CDT-diagonaal daar niet meer naar boven komt.
+(pathplan `triang.ts`): zijn corridorfalen werd bepaald door de met FMA samengevoegde
+verwerping van eindpunten die hoekpunten zijn in `pointintri`, wat de port
+bit-voor-bit reproduceerde, zodat de ULP-gelijkstand van de CDT-diagonaal daar niet meer naar boven kwam. Sinds
+graphviz!5265 ([U12](#u12)) faalt de corridor aan geen van beide kanten, en is `2168_1`
+gelijk aan native op neato, circo, fdp en sfdp.
 
 **Waarom geaccepteerd (onherleidbaarheid bewezen met een gecontroleerd experiment).** De
 CDT zelf is vrijgesproken: de `mkSurface` van de port is een getrouwe port van de incrementele
@@ -1049,7 +1159,7 @@ als bij twopi `1855`. Geaccepteerd 2026-07-11; volledige RCA:
 die ochtend een artefact was van een verouderde orakel-binary, geen port-
 regressie).
 
-**osage `1855` — uitsmering van de fp-contract bij obstakelhoekpunten.** Anders dan de twopi-
+**osage `1855` — uitsmering van de fp-contract bij obstakelhoekpunten (osage, verholpen).** Anders dan de twopi-
 `1855`-vermelding voor radiale spiegeling hierboven: onder osage zijn de knoopmiddelpunten bit-exact
 gelijk aan het orakel, en de 110 tekenbewerkingsverschillen zijn drie door obstakels gerouteerde kanten
 die aan de spiegelzijde van een knooprij zijn geplaatst (X bit-exact, Y gespiegeld). De
@@ -1066,7 +1176,11 @@ spiegelzijde oplost. Gecontroleerd experiment: de exacte obstakelcoördinaten va
 verder onaangeroerde port injecteren levert **nul** afwijkende
 kanten op, wat de keten van legale schikking, zichtbaarheid, Dijkstra en spline
 volledig vrijspreekt; alleen de libm-`cos`/`sin` van C injecteren is een no-op. Geaccepteerd
-2026-07-11; volledige RCA: `.agent-notes/osage-spline-family-rca.md`.
+2026-07-11; volledige RCA: `.agent-notes/osage-spline-family-rca.md`. Verholpen door
+`af7e291b`, dat de samengevoegde multiply-adds van het orakel modelleert: in de sweep van
+2026-12-16 slaagt osage `1855` op xdot, json en plain, dus de vermeldingen voor engines,
+json en plain zijn ingetrokken. Dezelfde sweep trekt de json-vermeldingen in voor fdp
+`2183`, `56` en `graphs-viewport`, die nu conform zijn.
 
 **b29-familie (twopi, opgelost).** De vier b29-varianten deelden één mesrand: het
 kantlabel `EqmtTyp` (`Node14732->Node14731`) zat op een exacte gelijkstand bij de
@@ -1134,7 +1248,12 @@ waarde 18.0, en de dyna-kop-portselectie van `closestSide` slaat TOP/BOTTOM om b
 die exacte gelijkstand; knoopposities en boxen zijn verder bit-identiek aan het
 orakel; **ingetrokken 2026-10-18** — conform sinds de DIST2 van de port de gefuseerde vorm van clang gebruikt, die die exacte gelijkstand beslist zoals C).
 
-**sfdp-enginespoor — `241_0` (geherclassificeerd A9 → A1, 2026-10-23).**
+**sfdp-enginespoor — `241_0` (geherclassificeerd A9 → A1, 2026-10-23; ingetrokken
+2026-12-24).** Sinds graphviz!5265
+([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) heeft het geen
+verschil boven 0,01 pt: de drift hieronder is er nog en verschuift alleen de laatste
+cijfers, omdat beide kanten nu elke corridor van de graaf routeren (native leidt vier
+eindpunten door de nieuwe tak). De rest van deze alinea is geschiedenis.
 <a id="a9-sfdp-fp-ties"></a> Het xdot-enginespoor van sfdp (`parity-sfdp.json`,
 native `dot -Ksfdp -Txdot`, ±0.5) vermeldde `241_0` hier als de cocirculaire
 CDT-incircle-gelijkstand. `fix(T28)` diagnosticeerde het opnieuw met een geïnstrumenteerde
@@ -1149,7 +1268,7 @@ native sfdp:
   identiek. Het routeringsrestverschil dat met geïnjecteerde posities zichtbaar was, was
   deels een injectieartefact en deels V8's `Math.sin(9π/8)` (op arm64 1 ULP ernaast) in de 8-hoek van het obstakel,
   die de port nu uit de host-libm neemt (de fix die ook circo `241_0` conformant maakte).
-  Wat overblijft is A1-drift.
+  Wat overbleef was A1-drift.
 
 > **sfdp `42` geherclassificeerd van A9 → A1-drift (graphviz 16.1-sync).** Het stond
 > hier vermeld als een CDT-/libm-incircle-gelijkstand. De missie vond iets anders
@@ -1179,7 +1298,7 @@ afwijkingsinvoer voor platte kanten toont een 1-ULP-verschil bij 2 van 6 (Δ 7.1
 5.7e-14) — de mesrand van de splitsdrempel die het aantal onderverdelingen laat omslaan.
 Onherleidbaar: geen enkele draagbare hypot reproduceert Apple-libm (het precedent `arm-pow.ts`
 voor dezelfde grens). `sfdp.241_0`, ooit onder deze klasse geaccepteerd,
-is sinds T28 A1-drift (zie hierboven). `sfdp.42` maakt **geen** deel uit van deze
+was sinds T28 A1-drift en is ingetrokken (zie hierboven). `sfdp.42` maakt **geen** deel uit van deze
 klasse: zijn registervermelding is A1 (`comparisons/sfdp-42.md`), en de sonde hierboven
 verklaarde die niet.
 
@@ -1203,15 +1322,25 @@ enkele knoop met lege naam (nadat de attributie-injector was gecorrigeerd om kno
 niet-geïnjecteerde lege knoop die zijn aangrenzende kanten meesleepte. De sfdp-`2095`-acceptatie was
 dezelfde blinde vlek — een verse regeneratie van de sfdp-attributie (2026-07-22) met de gecorrigeerde
 injector bevestigde dat ook die tot 0 injecteert, en de acceptatie ervan is verwijderd (zie de
-notitie `2095 geherclassificeerd` hierboven).
+notitie `2095 reclassified` hierboven).
 
-**sfdp `2168_3` — Apple-libm-`sin` 1 ULP in `poly_init` (gesloten, onherleidbaar).** **Betrokken:** sfdp `2168_3` (alleen stderr: de port geeft één extra `Pshortestpath`-waarschuwing; de xdot-enginespoorrun slaagt, omdat beide kanten terugvallen op rechte lijnen). **Wat verschilt:** `shapes.c:2329` berekent `temp = GAP / sin(gamma)` (port `src/common/poly-sizing.ts:379`); voor gamma = 1.0092081171617377 geeft macOS-libm 0.8464104077694533, V8 de correct afgeronde waarde 0.8464104077694532 (1 ULP). Het verschil bereikt de multispline-router (`neatosplines.c:428,444` → `multispline.c:598`) als routerpunt 10/18, y 28.391789367446776 tegenover …78; het cocirculaire trapezium (punten 9, 10, 15, 16) wordt dan met een andere Delaunay-diagonaal getrianguleerd, waardoor het corridorpolygoon van kant 1 verschilt en `Pshortestpath` faalt op het polygoon van de port. **Waarom geaccepteerd:** een gecontroleerd experiment dat alleen die `sin`-waarde injecteert maakt stderr, driehoeken, polygonen en xdot identiek aan native (`atan2` alleen niet); de sfdp-posities zijn bitgelijk, en het incircle-predicaat, pathplan, de hypot in `makeObstacle` en de rekenvolgorde van de outline-ring zijn uitgesloten. Overeenkomen vereist een bitexact model van Apples `sin`, waarvan de broncode niet openbaar is; geen enkele draagbare code kan het reproduceren (dezelfde grens als het precedent `arm-pow.ts`). **Bewijs:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), rij 2026-10-20 T13.
+**sfdp `2168_3` — Apple-libm-`sin` 1 ULP in `poly_init` (opgelost 2026-12-24).** Sinds graphviz!5265 ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) routeren beide kanten de kant en drukken ze niets af, en de xdot is byte-gelijk; het `sin`-verschil is er nog en verandert geen uitvoer. De rest van deze alinea is geschiedenis. **Betrokken:** sfdp `2168_3` (alleen stderr: de port geeft één extra `Pshortestpath`-waarschuwing; de xdot-enginespoorrun slaagt, omdat beide kanten terugvallen op rechte lijnen). **Wat verschilt:** `shapes.c:2329` berekent `temp = GAP / sin(gamma)` (port `src/common/poly-sizing.ts:379`); voor gamma = 1.0092081171617377 geeft macOS-libm 0.8464104077694533, V8 de correct afgeronde waarde 0.8464104077694532 (1 ULP). Het verschil bereikt de multispline-router (`neatosplines.c:428,444` → `multispline.c:598`) als routerpunt 10/18, y 28.391789367446776 tegenover …78; het cocirculaire trapezium (punten 9, 10, 15, 16) wordt dan met een andere Delaunay-diagonaal getrianguleerd, waardoor het corridorpolygoon van kant 1 verschilt en `Pshortestpath` faalt op het polygoon van de port. **Waarom geaccepteerd:** een gecontroleerd experiment dat alleen die `sin`-waarde injecteert maakt stderr, driehoeken, polygonen en xdot identiek aan native (`atan2` alleen niet); de sfdp-posities zijn bitgelijk, en het incircle-predicaat, pathplan, de hypot in `makeObstacle` en de rekenvolgorde van de outline-ring zijn uitgesloten. Overeenkomen vereist een bitexact model van Apples `sin`, waarvan de broncode niet openbaar is; geen enkele draagbare code kan het reproduceren (dezelfde grens als het precedent `arm-pow.ts`). **Bewijs:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), rij 2026-10-20 T13.
 
 ---
 
 ### A10. V8 `Map`-groottelimiet bij polyomino-pakking (`2784`, vijf op pakking gebaseerde engines) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
-**Stand bij graphviz 16.1.3: geen actuele vermelding.** De wijziging in de paginering van 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) maakt `2783` en `2784` tot structural match in de `dot`-survey, waardoor ze uit de conformant-verzameling en elke doorloop verdwenen, en hun registervermeldingen zijn ingetrokken. De limiet zelf is ongewijzigd en geldt weer als ze terugkeren in de doorlopen. De rest van deze sectie beschrijft graphviz 16.1.2.
+**Stand bij graphviz 16.1.3: actueel, maar buiten de doorlopen en zonder vermeldingen
+sinds 2026-12-25** (laatste alinea van deze sectie). 16.1.3 verzadigt de paginagrootte
+([#358](https://github.com/knowvah/dot-engine/issues/358),
+`lib/common/emit.c:init_job_pagination`), en de port ook, dus `2783` en `2784` zijn
+conformant in de `dot`-survey. De limiet zelf is ongewijzigd. De port gooit
+`Map maximum size exceeded` op beide id's, op alle vijf engines, in xdot, `json` en
+imagemap (30 van 30 runs, 2026-12-14). Het gepatchte 16.1.3-orakel voltooit: op `2783`
+met `circo` drukt het stap 2147483647 en 2.011.656.764 cellen af, dezelfde getallen die de
+port bereikt, met 68,4 GB resident (2026-12-15).
+
+De rest van deze sectie beschrijft graphviz 16.1.2.
 
 **Getroffen:** `2784` en `2783` op `circo`, `twopi`, `neato`, `fdp` en `sfdp`. De port
 gooit een fout in de xdot-, `json`- en imagemap-sweeps van alle vijf engines. In de
@@ -1224,7 +1353,8 @@ wanneer de machine belast is. Op `dot`, `osage` en `patchwork` slagen beide.
 `2783` heeft dezelfde vorm als `2784` en kwam bij graphviz 16.1.2 in de sweeps. Zijn 15
 port-foutrijen hebben nog geen registervermelding, dus de dashboards tonen ze als
 niet-geaccepteerde portfouten; dat geldt ook voor de `json`-rijen van `2784` op `twopi`,
-`neato`, `fdp` en `sfdp`.
+`neato`, `fdp` en `sfdp`. Van `1ac8efd5` tot de 16.1.3-vermeldingen hierboven had geen van
+de 30 rijen er een.
 
 **Wat er gebeurt.** `lib/pack/pack.c` legt de cellen die een component inneemt vast in
 een `PointSet`. Voor `2784` (een enkele knoop van 3e16 pt hoog, `splines="ortho"`) heeft de
@@ -1236,21 +1366,25 @@ is een JavaScript-`Map`, die door V8 op 2^24 items is begrensd, dus hij gooit
 **Waarom geaccepteerd.** Een runtime-limiet onder de code, geen logische leemte; de oorzaak is
 de getrouwe rekenkunde van `97fcccd8` (daarvoor berekende de port een kleine,
 onjuiste lay-out en bereikte de limiet nooit). De geaccepteerde uitkomst is een gegooide
-fout in plaats van een `diverged`-oordeel, dus de vermeldingen in
-`accepted-divergences-engines.json`, `accepted-divergences-json.json` en
-`accepted-divergences-map.json` declareren `verdict: "port-error"` met
-`errIncludes: "Map maximum size exceeded"`: ze accepteren een port-fout alleen als
-die deze melding bevat. Een andere mislukking op `2784` zou opduiken als een niet-geaccepteerde
-fout, en `registry-staleness.test.ts` zou de vermelding als verouderd markeren. Bewijs:
+fout in plaats van een `diverged`-oordeel, dus tot 2026-12-26 declareerden de
+vermeldingen in `accepted-divergences-engines.json`, `accepted-divergences-json.json` en
+`accepted-divergences-map.json` `verdict: "port-error"` met
+`errIncludes: "Map maximum size exceeded"`. Bewijs:
 [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/2784-pack-cells.md).
 
-### A11. Volgorde van Delaunay-vlakken in GTS bij gedegenereerde invoer — onherleidbaar {#a11-gts-delaunay-face-order-on-degenerate-input}
+**Sinds 2026-12-25 uitgesloten van de doorlopen.** Beide id's staan voor deze vijf engines
+in `test/corpus/engine-exclusions.json`: native heeft elke keer minuten en ongeveer 65 GB
+nodig om deze limiet te bevestigen. Hun registervermeldingen zijn ingetrokken. Een andere
+mislukking op deze id's zou niet meer in de doorlopen verschijnen.
 
-**Getroffen:** Lay-outs die via GTS trianguleren (`lib/neatogen/delaunay.c`; het 16.1-orakel linkt GTS 0.7.6) bij gedegenereerde invoer: punten op randen of cocirculaire roosters.
+### A11. Volgorde van Delaunay-vlakken in GTS bij gedegenereerde invoer — GESLOTEN {#a11-gts-delaunay-face-order-on-degenerate-input}
 
-**Wat afwijkt.** De port nummert Delaunay-vlakken en ordent de buren van elk vlak (`neigh`) op aanmaakvolgorde. Native GTS nummert vlakken in `GHashTable`-volgorde: `closest_face` itereert een tabel met pointers als sleutel, waardoor vlak-id's en buurvolgorde afhangen van heapadressen en per run verschillen. Alles wat uit de vlakvolgorde volgt, kan daarom afwijken van een gegeven native run.
-
-**Waarom geaccepteerd.** Er bestaat geen deterministisch doel. 60 runs van het native binaire bestand op één gedegenereerde invoer gaven 22 verschillende uitvoeren, ook met ASLR uit en `MallocNanoZone=0`; de variatie is een eigenschap van het orakel onder de code, geen fout van de port. Vergelijk vlakken op hoekpuntenverzameling, niet op id. Bewijs: GTS-notities uit deel 3 (`.agent-notes/post-16-1-followups-3.md`, "GTS face vertex order and nondeterminism").
+Gesloten door [U13](#u13): het orakel trianguleert zonder GTS en geeft zijn vlakken in één
+vaste volgorde die de port volgt
+([#433](https://github.com/knowvah/dot-engine/issues/433)). GTS nummerde vlakken in de
+volgorde van een tabel met pointers als sleutel, dus de eigen volgorde van native
+veranderde tussen runs: 60 runs op één gedegenereerde invoer gaven 22 uitvoeren.
+`test/triangulation/oracle.test.ts` vergelijkt de vlakken met die van C, op volgorde.
 
 ### A12. Geen voorvoegsel `<stdin>: ` bij lexerfouten {#a12-no-stdin-prefix-on-lexer-errors}
 
@@ -1258,15 +1392,16 @@ fout, en `registry-staleness.test.ts` zou de vermelding als verouderd markeren. 
 
 **Wat afwijkt.** De native `dot`-CLI die standaardinvoer leest, drukt `<stdin>: syntax error in line N …` af; de port drukt hetzelfde bericht af zonder het voorvoegsel `<stdin>: `.
 
-**Waarom geaccepteerd.** `aagerror` (`lib/cgraph/scan.l:157`) voegt `InputFile: ` alleen toe als `InputFile` is gezet. De CLI zet het op `<stdin>` bij het lezen van standaardinvoer; het bibliotheekingangspunt `agmemread`, dat de port spiegelt, laat het ongezet en drukt geen voorvoegsel af. De port heeft geen CLI, dus er is niets te melden. De stderr-sonde normaliseert het voorvoegsel bij vergelijking.
+**Waarom geaccepteerd.** `aagerror` (`lib/cgraph/scan.l:157`) voegt `InputFile: ` alleen toe als `InputFile` is gezet. De CLI zet het op `<stdin>` bij het lezen van standaardinvoer; het bibliotheekingangspunt `agmemread`, dat de port spiegelt, laat het ongezet en drukt geen voorvoegsel af. De port heeft geen CLI, dus er is geen `InputFile` om te melden. De stderr-sonde normaliseert het voorvoegsel bij vergelijking.
 
-### A13. Vrijgegeven vulkleur in de `_background`-weergave (svg) {#a13-freed-fill-in-the-background-replay}
+### A13. Vrijgegeven vulkleur in de `_background`-weergave (svg) — GESLOTEN {#a13-freed-fill-in-the-background-replay}
 
-**Getroffen:** svg-uitvoer voor een invoer met een met de hand geschreven `_background` (of `_draw_` van de graaf) waarvan de eerste gevulde bewerking geen eigen vulkleur heeft, op een graaf met een kleurverloop-`bgcolor` zoals `bgcolor="red:blue"`.
-
-**Wat afwijkt.** Native drukt `fill=""` af op die bewerking; de port drukt de eerste stop van het verloop af. xdot wordt omgezet naar RGBA en komt overeen met de port, dus alleen svg verschilt.
-
-**Waarom geaccepteerd.** `emit_background` geeft `clrs[0]` vrij (`lib/common/emit.c:1518`) terwijl de vultoestand van svg er nog naar wijst (`gvrender_resolve_color` behoudt `color->u.string = name`, `lib/gvc/gvrender.c:193`), dus de native uitvoer is vrijgegeven geheugen, geen kleur; het was `fill=""` in 8 van 8 gemeten runs. De port drukt de kleur af die C bedoelde. Geen corpusinvoer bereikt dit; `src/gvc/emit-xdot.test.ts` legt het vast.
+graphviz 16.1.3 geeft de stopkleuren van een kleurverloop-`bgcolor` vrij nadat `emit_xdot`
+de tekenbewerkingen van de graaf heeft afgespeeld, niet ervoor (upstream-issue
+[2884](https://gitlab.com/graphviz/graphviz/-/issues/2884)). Een bewerking zonder eigen
+vulkleur drukt nu ook in de native uitvoer de eerste stop van het verloop af, zoals de
+port altijd deed. `src/gvc/emit-xdot.test.ts` en `draw-replay-a13` vergelijken de twee
+exact.
 
 ### A14. Eén hulprand per paar zusterclusters (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
@@ -1293,7 +1428,113 @@ Bewijs: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Waarom geaccepteerd.** Dit is een beveiligingsfix, genomen op beslissing van de maintainer (#319, 2026-12-11) in plaats van de ADR-0003-regel dat alleen een meegedragen upstream-fix het gedrag van de port mag wijzigen: de uitvoer van native laat niet-vertrouwde DOT attributen, zoals event handlers, aan de SVG toevoegen. Upstream-issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` legt de geëscapete uitvoer vast voor de probe `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
+### A16. Een onvolledig teken aan het einde van een xdot-string vervalt {#a16-partial-character-in-an-xdot-string}
+
+**Getroffen:** xdot-tekst die met de hand of door een ander hulpmiddel is geschreven,
+wanneer het aantal bytes van een string binnen een teken van meerdere bytes eindigt. Zulke
+tekst komt uit drie bronnen: `_background`, een opgeslagen tekenattribuut dat `-Tjson`
+terugleest (bijvoorbeeld `_tldraw_`), en een attribuut dat `getDrawOps` leest omdat de
+renderer het niet heeft vervangen (bijvoorbeeld `_draw_` op een onzichtbare knoop).
+Graphviz schrijft zo’n aantal nooit. Van geen corpusinvoer is bekend dat hij er een bevat.
+
+**Wat afwijkt.** De string eindigt bij zijn laatste volledige teken. Native
+(`lib/xdot/xdot.c:parseString`) houdt ook de eerste bytes van het volgende teken, die geen
+geldige UTF-8 zijn: `T 1 2 0 5 1 -ÿ` heeft in de port de tekst `""` en in native de ene
+byte `C3`. Een melding die de string noemt, verandert mee: voor `S 5 -bold中` waarschuwt
+native dat de stijl `bold` + `E4` niet wordt ondersteund, en de port leest de ondersteunde
+stijl `bold` en drukt niets af. Het aantal bewerkingen en de parsefoutvlag zijn gelijk:
+beide stoppen bij het aantal en laten de bewerkingen erna vallen, zonder waarschuwing.
+
+**Waarom geaccepteerd.** Uitspraak van de maintainer over
+[#330](https://github.com/knowvah/dot-engine/issues/330): de stroom bewerkingen volgt C,
+en het onvolledige teken vervalt. `src/xdot/parse-string-bytes.test.ts` legt het vast
+tegenover de uitvoer van libxdot.
+
+### A17. Topologische fisheye: eindige posities waar C door nul deelt {#a17-topological-fisheye}
+
+**Getroffen:** alleen `@knowvah/dot-engine/topfish`, voor een graaf van één knoop, een
+graaf waarvan alle knopen op één plaats of op één lijn liggen, of een graaf met zoveel
+knopen op één plaats dat een hele omgeving (tot 41 items) geen uitgestrektheid heeft.
+
+**Wat afwijkt.** De `rescale_layout_polar` van Smyrna (`lib/topfish/rescale_layout.c`)
+deelt door de hoogte van de lay-out en door de gemiddelde kantlengte rond elk item, en
+geeft NaN of oneindig wanneer een daarvan 0 is. De port geeft altijd eindige posities
+binnen het gebied. Hij toont de focus ook als een eigen item wanneer er meer dan
+`fineNodes` knopen op liggen, waar C die kan samenvoegen. Vier dingen hebben geen effect op
+welke beelden juist zijn, maar maken dat die van de port verschillen van een gegeven
+uitvoering van Smyrna: de volgorde van buren (die van C volgt geheugenadressen), de keuze
+tussen twee diagonalen van punten op een cirkel, de willekeurige getallen (hier vast), en
+het gebied, dat niet op gehele getallen wordt afgekapt.
+
+**Waarom geaccepteerd.** Een viewer kan geen knoop op NaN tekenen.
+[ADR-0009](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0009-topological-fisheye.md)
+noemt elk verschil met de reden. `test/topfish/oracle.test.ts` vergelijkt elke stap met die
+van C en legt vast voor welke grafen C geen eindige positie geeft;
+`src/topfish/topfish.test.ts` controleert die van de port op dezelfde grafen.
+
+### A18. Overlapverwijdering: de Delaunay-kanten van punten op één cirkel — GESLOTEN {#a18-delaunay-edges}
+
+Gesloten door [U13](#u13): het orakel volgt nu dezelfde regels als de port
+([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md)),
+en alle 14 geaccepteerde xdot-rijen slagen, net als hun `json`-, imagemap- en
+`plain`-rijen. Er is geen vermelding over. Van 2026-12-23
+([#430](https://github.com/knowvah/dot-engine/issues/430)) tot dan nam de port de diagonaal
+vanuit het laagst genummerde van vier punten op een cirkel, waar native die nam die GTS
+toevallig bereikte, en behield de port kanten van het convexe omhulsel die GTS wegliet. De
+[vergelijkingspagina](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md)
+bewaart het verslag.
+
 ---
+
+## Meegenomen upstream-fixes (U-serie) {#u-series}
+
+Het conformiteitsorakel is graphviz 16.1.3 plus de patches in
+`test/corpus/oracle-patches/`
+([ADR-0003](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0003-upstream-fix-forward.md),
+[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+De fix van U1 is na de tag 16.1.3 upstream gemerged, als `e0c59b69a` (graphviz 17.0.0). De
+meegenomen patch is nu die gemergede commit, met cherry-pick op de tag 16.1.3 gezet.
+Een rij komt pas in de U-serie zodra haar upstream merge request is ingediend (ADR-0003,
+D2); de patch wordt vanaf dan meegenomen, en de port volgt de C-fix. Een fix die alleen als
+fork-branch of fork-issue bestaat, blijft waar hij is (bijvoorbeeld onder A15 of deel 10).
+Een vermelding in de U-serie is geen geaccepteerde delta: de port en het gepatchte orakel
+komen overeen, en de patch vervalt wanneer de fix een release bereikt die wij vastpinnen.
+
+U2 tot U4 werden op 2026-12-12 meegenomen, vóór de port
+([#374](https://github.com/knowvah/dot-engine/issues/374)). De port volgt U2 sinds
+[#376](https://github.com/knowvah/dot-engine/issues/376), U3 sinds
+[#377](https://github.com/knowvah/dot-engine/issues/377) en U4 sinds
+[#378](https://github.com/knowvah/dot-engine/issues/378).
+
+| U# | Fix | Upstream (MR/issue) | Patch | Status | Verwijderen wanneer |
+|---|---|---|---|---|---|
+| U1 {#u1} | `canon` in `-Tplain` en `-Tplain-ext` leest geen vrijgegeven geheugen meer wanneer het een label afdrukt dat geen aanhalingstekens nodig heeft ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | upstream gemerged (17.0.0), overgezet op 16.1.3 | bij de verplaatsing van de pin naar een release die `e0c59b69a` bevat |
+| U2 {#u2} | Een knoop in zowel een cluster als een rankset verlaat het cluster, welke van de twee ook eerst in de invoer staat, zodat clusters en ranksets niet meer worden samengevoegd: `rank.c:collapse_sets` verwerkt de ranksets vóór de clusters. Verandert 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 en 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (upstream `7bc51aef8`) | upstream gemerged, overgezet op 16.1.3; de port volgt het sinds [#376](https://github.com/knowvah/dot-engine/issues/376) | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U3 {#u3} | Een verzameling die zowel op de eerste als op de laatste rang is vastgelegd, blijft op de eerste, met een waarschuwing, in plaats van een cyclus te maken (`trouble in init_rank`): `rank.c:minmax_edges`. Een verzameling staat op de eerste rang als `min` of `source`, en op de laatste als `max` of `sink`. Verandert 1328 en 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (upstream `4807dd738`) | upstream gemerged, overgezet op 16.1.3; de port volgt het sinds [#377](https://github.com/knowvah/dot-engine/issues/377) | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U4 {#u4} | `concentrate=true`: koppen van samengevoegde kanten worden op hun eigen knoop afgesneden, herhaalde kanten van en naar clusters worden één keer getekend, en kanten naar verschillende poorten van een knoop vallen niet meer weg. Verandert 2764, 2764_1, 2765, 2765_1 en graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (upstream `864ff4d98`, `9d92fadfd`, `8ef1a9aee`) | upstream gemerged, overgezet op 16.1.3; de port volgt het sinds [#378](https://github.com/knowvah/dot-engine/issues/378) | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U5 {#u5} | neato geeft een veelhoek niet meer tweemaal vrij, en lekt niet meer, wanneer het routeren van een enkele kant mislukt: `multispline.c:genroute`, `neatosplines.c:makeSpline` | [graphviz!5184](https://gitlab.com/graphviz/graphviz/-/merge_requests/5184) / [graphviz#2883](https://gitlab.com/graphviz/graphviz/-/issues/2883) | `0007`, `0008`, `0009` (upstream `6ff8b0fc9` zonder de verhoging van de plugin-revisie, `842a7cf1f`, `54fcdfaab`) | upstream gemerged, overgezet op 16.1.3; alleen geheugen, niets te porten | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U6 {#u6} | `mode=hier` met meer dimensies dan knopen schrijft niet meer voorbij de richtingsvectoren: `stress.c:sparse_stress_subspace_majorization_kD` | [graphviz!5193](https://gitlab.com/graphviz/graphviz/-/merge_requests/5193) / [graphviz#2888](https://gitlab.com/graphviz/graphviz/-/issues/2888) | `0010` (upstream `7ca2a9cbe`) | upstream gemerged, overgezet op 16.1.3; de port volgt het | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U7 {#u7} | `mode=KK` met `model=circuit` of `model=mds` indexeert zijn matrices op knoop-id, niet op volgnummer. `model=circuit` geeft nu een circuit-lay-out op een samenhangende graaf; daarvoor waarschuwde het altijd en gebruikte het kortste paden: `circuit.c:circuit_model`, `neatoinit.c:mds_model` | [graphviz!5194](https://gitlab.com/graphviz/graphviz/-/merge_requests/5194) / [graphviz#2889](https://gitlab.com/graphviz/graphviz/-/issues/2889) | `0012` (upstream `4e1ec91f8`) | upstream gemerged, overgezet op 16.1.3; de port volgt het | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U8 {#u8} | fdp wist de pointers naar afgeleide knopen wanneer het de afgeleide graaf vrijgeeft, en geeft die vrij wanneer een clusterlay-out mislukt: `fdpgen/layout.c` | [graphviz!5198](https://gitlab.com/graphviz/graphviz/-/merge_requests/5198), [graphviz!5200](https://gitlab.com/graphviz/graphviz/-/merge_requests/5200) / [graphviz#2891](https://gitlab.com/graphviz/graphviz/-/issues/2891) | `0011`, `0013`, `0014`, `0015` (upstream `e1cdadf8f`, `5d3e7ce8d`, `a8503da7c`, `92b342996`) | upstream gemerged, overgezet op 16.1.3; de port wist ze ook, zonder verandering in de uitvoer | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U9 {#u9} | `gvpack` houdt zijn clusterklonen uit de invoerrecords en stopt alleen bij fouten, niet bij waarschuwingen | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (upstream `9f697e4cc`, `b257aea96`, `ff376b9dd`) | upstream gemerged, overgezet op 16.1.3; `gvpack` is niet geport | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U10 {#u10} | `TB_balance` telt kantgewichten op in 64 bits: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | upstream gemerged, overgezet op 16.1.3; niets te porten: de port telt gewichten op als doubles, die niet omslaan | bij de verplaatsing van de pin naar een release die de gemergede fix bevat |
+| U11 {#u11} | De overlapverwijdering van prism beschouwt twee knopen alleen als overlappend wanneer ze dat ook doen. Sinds Graphviz 12.0.0 telden twee willekeurige knopen op ongeveer dezelfde hoogte mee, hoe ver uit elkaar ook, dus prism hield ze uit elkaar en kon een lay-out die ruimte had niet inkrimpen. Een NaN-positie laat de sweep niet meer crashen: `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | ingediend | een release die hem bevat is vastgepind |
+| U12 {#u12} | Een eindpunt van een kant dat een afrondingsfout net buiten de routeringsveelhoek zet (minder dan 1e-6), laat `Pshortestpath` niet meer falen: de dichtstbijzijnde driehoek neemt het op. Daarvoor verloor dot de kant, en tekenden de andere engines haar, en eventuele parallelle kanten, op één terugvalpad: `shortest.c:Pshortestpath`, `findtri`; `triang.c:ccw` wordt `area2`. Verandert graphs-structs, tree-doc-dotguide-structs, tree-doc-infosrc-record en tree-graphs-directed-structs op dot, en sommige van 2168_1 tot 2168_4, 241_0, 241_1, 42 en tree-graphs-undirected-ngk10_4 op circo, twopi, neato, fdp en sfdp | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`, `0028` | ingediend; de port volgt het sinds [#450](https://github.com/knowvah/dot-engine/issues/450) | een release die hem bevat is vastgepind |
+| U13 {#u13} | De Delaunay-triangulatie gebruikt GTS niet meer. Ze is exact, neemt de diagonaal vanuit het laagst genummerde van de punten op één cirkel, en geeft bij elke run hetzelfde resultaat. Ze dient de overlapverwijdering van prism, `smoothing` van sfdp, en de kantroutering om obstakels, waar andere driehoeken een andere route kunnen geven: `delaunay.c:delaunay_tri`, `get_triangles`, `UG_graph`, `mkSurface`; nieuw zijn `triangulation.c`, `delaunator.c`, `constrained.c`, `predicates.c`. Maakt een einde aan A11 en A18 | [graphviz!5266](https://gitlab.com/graphviz/graphviz/-/merge_requests/5266), [graphviz!5267](https://gitlab.com/graphviz/graphviz/-/merge_requests/5267), [graphviz!5268](https://gitlab.com/graphviz/graphviz/-/merge_requests/5268), [graphviz!5269](https://gitlab.com/graphviz/graphviz/-/merge_requests/5269) / [graphviz#2920](https://gitlab.com/graphviz/graphviz/-/issues/2920) | `0029` tot `0036` | ingediend (de laatste drie als concept); de port volgt het sinds [#433](https://github.com/knowvah/dot-engine/issues/433) | een release die hem bevat is vastgepind |
+
+**Geschiedenis van U1.** Tot patch 0001 was het vrijgegeven label een geaccepteerde
+orakelbug (klasse A4, "canon() use-after-free"). `canon` (`lib/common/output.c`) gaf de
+met `agstrdup` gemaakte verwijzing vrij voordat het de string teruggaf, dus native drukte
+een leeg of onzinnig label af voor tekst zoals `\N` gevolgd door andere tekst. De port
+drukte de juiste tekst af. Het gepatchte orakel drukt die tekst ook af. Van de 64
+geaccepteerde `plain`-vermeldingen die erop berustten, zijn er 57 ingetrokken: elk id op
+elke engine behalve `graphs-b56`. De 7 vermeldingen voor `graphs-b56` bleven, met een
+nieuwe reden: native schrijft de ruwe Latin-1-byte van dat label onder `charset=latin1`,
+en de port drukte UTF-8 af. #207 heeft ook die 7 ingetrokken: met byte-invoer schrijft de
+port dezelfde ruwe byte ([A5](#a5-invalid-input-bytes-encoding-representation)).
+Upstream heeft het defect bij de bron verholpen: de gemergede `e0c59b69a` zorgt dat
+`agstrcanon` (`lib/cgraph/write.c`) altijd de buffer van de aanroeper teruggeeft, en op
+16.1.3 heeft die commit de oorspronkelijke patch van `output.c` vervangen.
 
 ## Openstaande 16.1.1-porteringen {#pending-16-1-1-ports}
 
@@ -1319,24 +1560,56 @@ sweep.
 
 ## Openstaande 16.1.2-porteringen {#pending-16-1-2-ports}
 
-Het orakel is van graphviz 16.1.1 naar 16.1.2 gegaan ([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
+Het orakel is van graphviz 16.1.1 naar 16.1.2 gegaan
+([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
 De classificatie van de herbasislijn (`plans/graphviz-16-1-2-rebaseline/classification/`)
 voerde elk resultaat dat veranderde terug op een oorzaak. Slechts twee upstream-wijzigingen
 verschuiven een corpusresultaat: de renderskip, beschreven in de volgende sectie, en de
-`mapc`-wijziging hieronder. Dit zijn geen geaccepteerde delta's: elk is openstaand werk in
-zijn issue.
+`mapc`-wijziging. Geen van beide is een geaccepteerde delta. De `mapc`-wijziging is geport
+([#303](https://github.com/knowvah/dot-engine/issues/303)): `mapc` zoekt de naam van een
+kanteindpunt nu op in de clustermap en houdt het cluster wanneer `is_a_cluster` geldt, dus
+een eindpunt dat een cluster met `cluster=true` of met afwijkende hoofdletters noemt, wordt
+een clusterkant, zoals in native. Zijn enige corpus-id, fdp `2717` (native crashte bij
+16.1.1 en rendert bij 16.1.2), had een extra knoop `domestic_cats`; het is nu gelijk aan de
+meerderheidslay-out van native op svg, xdot, `-Tdot`, `plain` en `json`, en de imagemap was
+al conform. De `2717` van native is niet-deterministisch: over 20 trekkingen per formaat
+geeft hij een van twee lay-outs, de meerderheid in 13 (`plain`) tot 18 (`json`) ervan
+(`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). De renderskip is niet geport
+([#299](https://github.com/knowvah/dot-engine/issues/299)): de port houdt het gedrag van
+libgvc aan en rendert na een lay-outfout. Zijn 26 `dot`-survey-id's en 5 engine-id's zijn
+orakelfouten, en zijn 3 goldens behouden hun 16.1.1-referentie; zie
+[16.1.2-renderskip](#render-skip-16-1-2).
 
-| issue | upstream-wijziging | id's die bij 16.1.2 verschoven | engines |
-|---|---|---|---|
-| [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc` bepaalt met `is_a_cluster` of een subgraaf een cluster is, niet aan de hand van het naamvoorvoegsel `cluster` | 1: `2717`. Native crashte bij 16.1.1 en rendert bij 16.1.2; de port voegt nog steeds een knoop `domestic_cats` toe en wijkt af in de xdot-, `json`- en `plain`-sweeps (de imagemap is conformant) | `fdp` |
-| [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` slaat het renderen over wanneer de lay-out een fout meldt | 34 survey-id's, 5 engine-id's en 3 goldens: zie [16.1.2-renderskip](#render-skip-16-1-2) | alle |
-| [#300](https://github.com/knowvah/dot-engine/issues/300) | `flat_edges` slaat zelflussen over in de `other`-scan | geen in het doorlopen corpus | `dot` |
-| [#301](https://github.com/knowvah/dot-engine/issues/301) | `conc_slope` valt terug wanneer een knoop geen in- of uitgaande kanten heeft | geen in het doorlopen corpus | `dot` |
-| [#302](https://github.com/knowvah/dot-engine/issues/302) | `reallyroutespline` mislukt wanneer er geen splitspunt wordt gevonden | geen in het doorlopen corpus (de in quarantaine geplaatste invoer `2746` crasht native niet meer; het is nu een renderskip) | alle |
+Graphviz 16.1.2 voegt zeven invoeren toe.
+[#298](https://github.com/knowvah/dot-engine/issues/298) liet er zes toe tot het corpus:
+`2745`, `2762`, `2762_1`, `2764`, `2764_1` en `2870_3`. `2762`, `2762_1`, `2764` en
+`2764_1` zijn conform op svg, xdot, `-Tdot`, `plain`, `json` en de imagemap; `2745` was een
+renderskip totdat het gepatchte orakel graphviz!5211 opnam ([U3](#u3)). `2764` en `2764_1`
+zijn de upstream-invoeren voor de terugval van `conc_slope` wanneer een knoop geen in- of
+uitgaande kanten heeft, die [#301](https://github.com/knowvah/dot-engine/issues/301) porte:
+op die twee invoeren beperkte de port toen de eindhelling van één kant zoals 16.1.2 doet,
+en de tekening was dezelfde, omdat het curvestuk dat die helling vormt binnen de kopknoop
+ligt. Toen verschoof er geen uitvoer op de 21 `concentrate=true`-invoeren van het corpus
+(126 rijen van id en formaat op `dot`), die van henzelf inbegrepen. Sinds graphviz!5212
+([U4](#u4)) wordt de herhaalde kant die de terugval bereikte niet gerouteerd, dus geen van
+beide invoeren bereikt hem nog.
+`2870_3` wierp in de port totdat [#300](https://github.com/knowvah/dot-engine/issues/300)
+de wijziging porte die het in native verhielp (`flat_edges` slaat zelflussen over in de
+`other`-scan, dus een gelabelde lus op rang 0 voegt geen lege rang meer toe); het is nu
+conform op dezelfde zes formaten. De zevende, `2760`, stond in quarantaine als
+`oracle-crash`: native 16.1.2 sterft erop met een segmentation fault, en upstream markeert
+zijn test als verwacht falend. Het gepatchte 16.1.3-orakel rendert het ([U2](#u2)), en de
+port is er sinds [#376](https://github.com/knowvah/dot-engine/issues/376) op dezelfde zes
+formaten gelijk aan, dus [#357](https://github.com/knowvah/dot-engine/issues/357) liet het
+toe. Het ongepatchte 16.1.3 sterft er nog steeds op met een segmentation fault.
 
-De zeven invoeren die 16.1.2 toevoegt (`2745`, `2760`, `2762`, `2762_1`, `2764`, `2764_1`,
-`2870_3`) staan in quarantaine als `pending-input` en worden niet doorlopen totdat
-[#298](https://github.com/knowvah/dot-engine/issues/298) ze toelaat.
+[#298](https://github.com/knowvah/dot-engine/issues/298) liet ook zes invoeren toe die als
+`oracle-crash` in quarantaine stonden maar het orakel niet laten crashen: `2746`, `2761`,
+`2761_1`, en drie bestanden buiten `tests/`, `tree-doc-infosrc-record`,
+`tree-doc-dotguide-structs` en `tree-graphs-directed-structs`. Native 16.1.2 eindigt op elk
+met 1 met een lay-outfout, dus alle zes waren renderskips; `2761` en `2761_1` renderen
+sinds het orakel [U2](#u2) meeneemt, en de drie `tree-*`-id's sinds het [U12](#u12)
+meeneemt.
 
 **Stand bij graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) en [#314](https://github.com/knowvah/dot-engine/issues/314) zijn gesloten en geport, en [#299](https://github.com/knowvah/dot-engine/issues/299) is gesloten als niet geport (de renderskip, volgende sectie).
 
@@ -1344,59 +1617,168 @@ De zeven invoeren die 16.1.2 toevoegt (`2745`, `2760`, `2762`, `2762_1`, `2764`,
 
 Het orakel is van graphviz 16.1.2 naar 16.1.3 gegaan
 ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
-De classificatie van de herbasislijn (`plans/graphviz-16-1-3-rebaseline/classification/`) herleidde elk resultaat dat veranderde tot een oorzaak: een wijziging in 16.1.3, een port-commit op main, een verouderd register of native variantie. Twee upstream-wijzigingen verschuiven een corpusresultaat. Geen van beide is een geaccepteerde delta; elk is openstaand werk op zijn issue, gevolgd vanuit [#363](https://github.com/knowvah/dot-engine/issues/363).
+De classificatie van de herbasislijn (`plans/graphviz-16-1-3-rebaseline/classification/`) herleidde elk resultaat dat veranderde tot een oorzaak: een wijziging in 16.1.3, een port-commit op main, een verouderd register of native variantie. Twee upstream-wijzigingen verschuiven een corpusresultaat. Geen van beide is een geaccepteerde delta; elk is openstaand werk op zijn issue, gevolgd vanuit [#363](https://github.com/knowvah/dot-engine/issues/363), tenzij zijn rij zegt dat het geport is.
 
 | issue | upstream-wijziging | id's die bij 16.1.3 verschoven | engines |
 |---|---|---|---|
-| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` en `init_job_pagination` verzadigen (`f9c0849b3`, `9602a6669`) | 2: `2783` en `2784`, conformant → structural-match in de `dot`-survey. Beide verdwijnen uit elke doorloop (56 rijen) | `dot`; elke engine-doorloop verliest ze |
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` en `init_job_pagination` verzadigen (`f9c0849b3`, `9602a6669`) | 2: `2783` en `2784`, conformant → structural-match in de `dot`-survey. Beide verdwijnen uit elke doorloop (56 rijen). Geport: beide zijn weer gelijk aan native op `dot`, en de tabellen veranderen bij de volgende survey | `dot`; elke engine-doorloop verliest ze |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` en `genPorts` van fdp ordenen knopen op `ND_id` (`eb0eda57c`, upstream 2879) | 10 rijen op 7 id's, alle orakel-niet-deterministisch bij 16.1.2 en nu deterministisch. `1652`, `2108`, `2371` en `2475_2` slagen; `2475_1` wijkt af door solverdrift; op `json` is `share-b124` conformant en `tree-doc-infosrc-plugins` geaccepteerd. De port ordent al op aanmaak, zoals 16.1.3 | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | verzadiging van gewicht in `basic_merge`; tekstoperaties van `_background`; ontsnapte backslashes in `parseString`; `pack` leest `sortv` als zonder teken | geen in de corpusdoorlopen of de goldens | `dot`; xdot; xdot; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | verzadiging van gewicht in `basic_merge` (#359: geport, met de rest van `basic_merge` en `merge_oneway`. Een graaf waarvan de samengevoegde gewichten boven INT_MAX uitkwamen, wierp en wordt nu getekend. De andere gewichtssommen slaan om zoals die van native sinds [#403](https://github.com/knowvah/dot-engine/issues/403): `merge_chain`, de factor `group` en de `merge` van newrank. Een som die omslaat naar een negatief gewicht werpt de fout van de 32-bitsgrens, waar native crasht of met 1 eindigt; zie [#397](https://github.com/knowvah/dot-engine/issues/397)); tekstbewerkingen van `_background`; ge-escapete backslashes in `parseString` (#361: het parsen is geport, met [#330](https://github.com/knowvah/dot-engine/issues/330); de tekstbewerkingen die het aan `_background` levert, worden pas met #360 getekend); `pack` leest `sortv` als zonder teken (#365: geport. Een negatieve `sortv` slaat nu om en sorteert zijn component als laatste, zoals native doet; de port las hem vroeger als 0 en sorteerde hem als eerste. Het lezen volgt de libc van macOS, die hooguit 512 tekens van het getal leest en glibc niet, dus een op Linux gebouwd orakel leest een langere `sortv` anders. De componenten van dot krijgen alleen een `sortv` uit een `_cc_<n>`-subgraaf van de gebruiker, die de port nog niet hergebruikt, [#349](https://github.com/knowvah/dot-engine/issues/349)) | geen in de corpusdoorlopen of de goldens | `dot`; xdot; xdot; `pack` |
 
-Graphviz 16.1.3 voegt zeven invoeren toe. Ze staan in quarantaine als `pending-input`
-totdat [#357](https://github.com/knowvah/dot-engine/issues/357) ze toelaat.
+### Invoeren van 16.1.3 {#inputs-16-1-3}
+
+Graphviz 16.1.3 voegt zeven invoeren toe: `2750`, `2753`, `2754`, `2879`, `2880`,
+`xdot_span` en `xdot_slash_span`. Ze stonden in quarantaine als `pending-input` totdat
+[#357](https://github.com/knowvah/dot-engine/issues/357) ze toeliet, met `2760` (vorige
+sectie).
+
+- **Conform op `dot`:** zes ervan en `2760` zijn gelijk aan de gepatchte native 16.1.3 op
+  svg, xdot, `-Tdot`, `plain`, `json` en de imagemap.
+  - `2753` en `2754` zijn twee keer dezelfde invoer: `flat_edges` met `nslimit1=0`.
+  - `2880` gebruikt `splines=ortho`.
+  - `xdot_span` en `xdot_slash_span` tekenen aan geen van beide kanten een
+    `T`-bewerking. De tweede stap van upstream voor `xdot_slash_span` (`neato -n1`) wacht
+    op [#399](https://github.com/knowvah/dot-engine/issues/399).
+- **`2750` op `dot`:** native eindigt met 1 zonder uitvoer. De exit komt uit de
+  bibliotheek, niet uit de renderskip van de opdracht `dot` (volgende sectie):
+  `lib/common/ns.c:x_cutval` meldt `Error: overflow when computing edge weight sum` en
+  stopt. De port drukt dezelfde regel af en werpt een `RenderError`
+  (`src/layout/dot/ns-range.ts:cutvalOverflow`). Zijn surveyrij luidt dus `oracle-error`.
+- **Andere engines:** op de zeven andere engines zijn alle acht id's gelijk aan native op
+  dezelfde zes formaten, behalve deze:
+
+| id's | engine | verschil | oorzaak | issue |
+|---|---|---|---|---|
+| `2753`, `2754` | `sfdp` | de driehoek is in een andere oriëntatie getekend | [A1](#a1-floating-point-determinism-force-directed-engines): `pow(dist, 2)` in `spring_electrical_embedding` rondt een bijna-gelijkstand anders af in de libm van macOS en de `pow` van de port; `pcp_rotate` maakt van de drift een rotatie | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2750` | `sfdp` | posities driften hooguit 0,037 pt | A1, dezelfde bijna-gelijkstand van `pow` | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+
+De acht id's hebben nog geen rijen in de survey of de doorlopen. Ze komen in de survey en de
+doorlopen bij de volgende volledige uitvoering van de maintainer. De classificatie staat in
+`plans/issue-357-corpus-1613-inputs/classification.md`.
 
 ## Renderskip van 16.1.2 (in afwachting van #299) {#render-skip-16-1-2}
 
-Graphviz 16.1.3 behoudt de skip.
+Graphviz 16.1.3 behoudt de skip; de aantallen in deze sectie zijn die van 16.1.3.
 
-Sinds graphviz 16.1.2 rendert het `dot`-commando niet wanneer de lay-out een fout meldde
-(upstream-commit `19b33b581`, `cmd/dot/dot.c:main`): het eindigt met 1 en schrijft niets.
+Sinds graphviz 16.1.2 rendert de opdracht `dot` niet wanneer de lay-out een fout meldde
+(upstream-commit `19b33b581`, `cmd/dot/dot.c:main`): ze eindigt met 1 en schrijft niets.
 Graphviz 16.1.1 eindigde ook met 1, maar schreef het half uitgelegde document. De port
 rendert deze invoeren nog steeds, zoals 16.1.1 deed.
-Of de port volgt, is [#299](https://github.com/knowvah/dot-engine/issues/299), dat op een uitspraak van de maintainer wacht; tot dan verandert er
-voor de bibliotheek niets.
+
+De maintainer heeft over [#299](https://github.com/knowvah/dot-engine/issues/299) beslist:
+niet geport. Bij een lay-outfout (`agerr` op foutniveau) schrijft de native `dot` 16.1.2
+niets en eindigt met 1. De port rendert de tekening en meldt de fout via `console.error`,
+of aan een met `agseterrf` ingestelde handler, zoals `gvLayout` gevolgd door `gvRender` van
+libgvc doet. Een tekening die na een gemelde fout is gerenderd, komt uit een lay-out die
+halverwege is mislukt, dus ze kan onvolledig zijn.
+
+Een programma dat de skip van `dot` wil, kan die uit de foutmelding opbouwen: installeer
+een handler met `agseterrf`, render, herstel de vorige handler (de aanroep geeft die
+terug), en gooi de tekening weg wanneer de handler het stuk `"Error"` heeft ontvangen. Elk
+bericht bereikt de handler in stukken: het niveau (`"Error"` of `"Warning"`), dan `": "`,
+dan de tekst. De handler geldt voor het hele proces, niet per render, en vervangt de
+console: zonder handler gaan fouten naar `console.error` en waarschuwingen naar
+`console.warn`.
+
+- De upstream-wijziging zit in de opdracht, niet in de bibliotheek. In
+  `cmd/dot/dot.c:main` (regels 70-77 bij 16.1.2) roept de lus over de invoergrafen
+  `agreseterrors()` aan na `gvLayoutJobs` en roept `gvRenderJobs` alleen aan wanneer die 0
+  teruggeeft. De tak `-P` (`gvPluginsGraph`, regels 61-63) berekent nog steeds de lay-out
+  en rendert zonder de controle.
+  `agreseterrors` (`lib/cgraph/agerror.c:185`) geeft het hoogste foutniveau terug dat
+  `agerr` sinds de laatste reset zag en wist het, dus een waarschuwing slaat het renderen
+  niet over en een fout wel.
+- Geen bibliotheekfunctie roept `agreseterrors` aan. Bij 16.1.2 zijn de aanroepers `dot`
+  (`cmd/dot/dot.c:71` en `:75`) en de Qt-GUI `gvedit` (`cmd/gvedit/csettings.cpp:405`),
+  twee programma’s.
+- Een programma dat tegen libgvc linkt en `gvLayout` en daarna `gvRender` aanroept, krijgt
+  dus na een lay-outfout nog steeds de tekening. De port is een bibliotheek en doet wat
+  libgvc doet.
+
+De probe is `digraph { ordering=bogus; a -> b }`
+(`plans/issue-299-render-skip-docs/harness/`):
+
+| build | exit | uitvoer | foutmelding |
+|---|---|---|---|
+| native `dot` 16.1.2 gepatcht, `-Tsvg` | 1 | 0 bytes | stderr `Error: ordering 'bogus' not recognized.` |
+| native `dot` 16.1.1 gepatcht, `-Tsvg` | 1 | 1306 bytes | dezelfde regel |
+| port, `renderSvg(src, 'dot')` | n/a | 1294 bytes, 2 knopen | `console.error`: `Error: ordering 'bogus' not recognized.` |
+| port, met een door `agseterrf` ingestelde handler | n/a | de tekening | de handler ontvangt `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` |
 
 Zonder native document valt er niets te vergelijken, dus elke rij hieronder is een
-orakelfout, geen afwijking en geen geaccepteerde delta.
+orakelfout, geen afwijking en geen geaccepteerde delta. Niet elke `oracle-error`-rij is
+een renderskip: de native exit van `2750` komt uit de bibliotheek
+([invoeren van 16.1.3](#inputs-16-1-3)), dus die staat niet in deze tabel.
 
-**`dot`-survey, 34 id's** (alle waren conformant bij 16.1.1, behalve `2781` en
-`2781_1`, die structural matches waren), naar de eerste fout die de lay-out meldt:
+**`dot`-survey, 26 id's**, naar de eerste fout die de lay-out meldt. 25 zaten bij 16.1.1 in
+de survey (alle conform behalve `2781` en `2781_1`, die structural matches waren). De
+andere 1 werd toegelaten door
+[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. De herhaling van de
+survey bij 16.1.3 legt die vast als orakelfout.
 
 | eerste fout | id's |
 |---|---|
-| `trouble in init_rank` | `1213-1`, `1213-2`, `1328`, `1939`, `2471`, `2796` |
+| `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
-| `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs` |
+| `in routesplines, Pshortestpath failed` | `1332`, `2470` |
+| `in routesplines, Proutespline failed` | `2746` |
 | `in routesplines, illegal values of prev … and next …` | `2723` |
 | `lost … edge` | `1323`, `1323_1` |
-| `install_in_rank` | `1581` |
-| `rebuild_vlists: lead is null for rank 1` | `2825` |
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
-| `No or improper image file` | `2619_1`, `2619_2`, en `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
+| `No or improper image file` | `2619_1`, `2619_2` |
 
-De laatste vijf (`1879` tot `2821_2`) mislukken alleen omdat de sweeps native vanuit de
-repositorywortel draaien, waar de afbeeldingsbestanden die hun labels noemen niet worden
-gevonden ([#314](https://github.com/knowvah/dot-engine/issues/314)); vanuit hun eigen map gedraaid renderen beide graphviz-versies ze.
+Vier andere id's, `1581`, `2761`, `2761_1` en `2825`, stonden in de tabel
+(`install_in_rank`, en `rebuild_vlists: lead is null for rank 1`) totdat het gepatchte
+orakel graphviz!5195 opnam ([U2](#u2)). Native rendert ze nu alle vier, en de port is er
+sinds [#376](https://github.com/knowvah/dot-engine/issues/376) gelijk aan. Hun surveyrijen
+blijven orakelfouten tot de volgende volledige survey. Op `2761` en `2761_1` wierp de port
+vroeger, omdat de lay-out van een ingepakt component een mislukte stap van de
+kruisingsminimalisatie negeert ([#235](https://github.com/knowvah/dot-engine/issues/235)).
+Dat hiaat staat nog open in de code, maar geen bekende invoer bereikt het nog.
 
-**Elke andere sweep.** De sweeps `-Tdot`, xdot, `json`, imagemap en `plain` en alle zeven
-engine-sweeps nemen hun id's uit de conformant-verzameling van de survey, dus de 18 van deze
-id's die in die verzameling zaten worden niet meer doorlopen op enige engine of enig
-formaat: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`,
-`1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` en
-`graphs-structs`. Hun geaccepteerde vermeldingen in de registers per engine zijn
-ingetrokken. De meeste ervan renderen native nog op de andere engines (89 van de
-126 paren van id en engine), dus de engines verliezen dekking die ze zouden kunnen behouden.
+Twee andere id's, `1328` en `2745`, stonden in de rij `trouble in init_rank` totdat het
+gepatchte orakel graphviz!5211 opnam ([U3](#u3)). Native rendert beide nu, met een
+waarschuwing, en de port is er sinds
+[#377](https://github.com/knowvah/dot-engine/issues/377) gelijk aan. Hun surveyrijen
+blijven orakelfouten tot de volgende volledige survey.
+
+Vier andere id's, `graphs-structs`, `tree-doc-infosrc-record`,
+`tree-doc-dotguide-structs` en `tree-graphs-directed-structs`, stonden in de rij
+`Pshortestpath failed` totdat het gepatchte orakel graphviz!5265 opnam ([U12](#u12)).
+Native routeert hun record-port-kant nu, en de port is er sinds
+[#450](https://github.com/knowvah/dot-engine/issues/450) gelijk aan. Hun surveyrijen
+blijven orakelfouten tot de volgende volledige survey. `1332` en `2470` falen nog steeds,
+aan beide kanten: eerst komt `triangulation failed`, en de tot dan gemaakte driehoeken
+liggen 9,8 en 450 pt van het eindpunt.
+
+Sinds [#302](https://github.com/knowvah/dot-engine/issues/302) meldt de port de
+`in routesplines, Proutespline failed` en `lost 00 1 edge` van `2746` zoals native, en
+schrijft nog steeds een document waar native er geen schrijft (de renderskip, niet geport,
+[#299](https://github.com/knowvah/dot-engine/issues/299)); de test is
+`src/layout/dot/proutespline-fail-2746.test.ts`.
+
+Vijf andere id's, `1879`, `2619`, `2821_0`, `2821_1` en `2821_2`, stonden in de
+afbeeldingsrij tot [#314](https://github.com/knowvah/dot-engine/issues/314): het
+testharnas draaide native vanuit de repositorywortel, waar de afbeeldingen die hun invoer
+noemt niet worden gevonden. Native draait nu vanuit de corpuswortel, zoals de testsuite
+van upstream, en de port-workers bepalen de afmetingen van afbeeldingen zoals native
+(`test/corpus/corpus-image-sizer.ts`). De herhaling van de survey bij 16.1.3 vond alle vijf
+conform, en ze kwamen terug in elke doorloop.
+
+**Elke andere doorloop.** De doorlopen `-Tdot`, xdot, `json`, imagemap en `plain` en alle
+zeven enginedoorlopen nemen hun id's uit de conformant-verzameling van de survey. Van de 29
+surveyde id's die bij 16.1.2 niet meer renderden (de 25 hierboven, en `1328`, `1581`,
+`2825` en `graphs-structs`, die weer renderen), zaten er 16 in die verzameling, dus die 16
+worden niet meer doorlopen op enige engine of enig formaat: `1213-1`, `1213-2`, `1323`,
+`1323_1`, `1328`, `1332`, `1581`, `1939`, `2470`, `2471`, `2516`, `2619_1`, `2619_2`,
+`2796`, `2825` en `graphs-structs`. Hun geaccepteerde vermeldingen in de registers per
+engine zijn ingetrokken. De meeste ervan renderen native nog op de andere engines (89 van
+de 112 paren van id en engine), dus de engines verliezen dekking die ze zouden kunnen
+behouden.
+`1879` en `2619` ontbraken ook in de doorlopen tot #314, en kwamen terug bij de herhaling
+van 16.1.3; `1328`, `1581`, `2825` en `graphs-structs` komen terug bij de volgende
+volledige survey.
 
 **Op de engine zelf, 5 id's** (xdot-, `json`-, imagemap- en `plain`-rijen, alle geslaagd
 bij 16.1.1):
@@ -1463,7 +1845,7 @@ pijlpuntcorrectie **niet** verhelpt — het is een verschil in **x-coördinaat**
 - **`2825`** — afwijkend ten tijde van deze pijlpuntcorrectie door een `element-count`-
   oorzaak op het hoogste niveau die los staat van conc_opp_flag (er wordt daar geen samenvoeging van een tegengesteld paar
   getriggerd); inmiddels gesloten door de missie fix-2825-rebuild-vlists,
-  zie A4 hierboven.
+  zie A4 hierboven. Het krijgt sinds #376 zonder fout een lay-out.
 
 Dit zijn gevolgde x-coördinaat-/structurele punten, **geen** pijlpuntbugs.
 
@@ -1474,10 +1856,8 @@ De fidelity-missie 2.0 liet niet-geporte attribuutwaarden luid falen (zie de
 [Fouten en uitzonderingen](https://github.com/knowvah/dot-engine/blob/main/docs-site/guide/errors.md)).
 Ze liet het volgende achter, vastgelegd in `plans/v2-fidelity/decision-journal.md`.
 
-**Luid, niet geport.** `overlap=voronoi` met overlappende knopen gooit nog steeds
-`UNSUPPORTED_FEATURE` in neato, twopi, circo en sfdp: de Voronoi-aanpasser
-zelf (het algoritme van `vAdjust`) is niet geport. De overlaptest die beslist
-of er wordt gegooid is die van C zelf (`countOverlap` over de knooppolygonen van `poly.c`).
+**Luid.** Alleen `label_scheme=1` en `3` van sfdp met `overlap=prism` of `false`, waarop
+native crasht ([hieronder](#native-crashes-port-gaps)).
 
 **Bekende hiaten, nog steeds stil.** De port rendert deze zonder fout en
 wijkt af van native Graphviz. Gevonden door de missie `v2-silent-gaps`
@@ -1500,7 +1880,7 @@ wijkt af van native Graphviz. Gevonden door de missie `v2-silent-gaps`
   Gediagnosticeerd met een geïnstrumenteerde native sfdp: posities blijven bit-identiek
   tot één afstotende-krachtterm, `pow(dist, 1 - p)` (`spring_electrical.c`,
   `p = -1`, dus `pow(x, 2)`), 1 ulp minder teruggeeft dan `x*x` van macOS-libm
-  (`pow(1.4116727416983157, 2)`: libm `1.9928198986540394`, correct afgerond
+  (`pow(1.4116727416983157, 2)`: libm `1.9928199296540394`, correct afgerond
   `…396`; macOS `pow(v, 2) != v*v` voor 20 van 16201 getrokken `v`). Dat verandert
   de `Fnorm` van de iteratie in het laatste bit; de adaptieve afkoeling van sfdp versterkt dat
   tot een andere (vaak gespiegelde) lay-out. De `armPow` van de port is de
@@ -1532,7 +1912,6 @@ wijkt af van native Graphviz. Gevonden door de missie `v2-silent-gaps`
   `tree-doc-infosrc-plugins` en `tree-doc-dotguide-compound` (één cluster-`bb`
   1.6e-14 verschoven) wijken alleen daardoor af: met de waarden van macOS
   ingevoegd zijn ze gelijk aan native (graphviz 16.1.3).
-- **Native crashes die de port definieert.** Native Graphviz eindigt met 139 bij neato `mode=KK` met `model=mds` en een rand met `len` in vrijwel elke run (1 overlevende op ongeveer 1500; `mds_model` indexeert `GD_dist` met een 1-gebaseerd volgnummer: heap-overflow). De port laat cellen buiten bereik vallen en zijn resultaat komt op 0,01 overeen met die overlevende. `circuit_model` indexeert met de 1-gebaseerde `AGSEQ` (`circuit.c:46`), dus rij 0 van zijn matrix wordt nooit geschreven en de matrix is singulier bij elke graaf, samenhangend of niet: native `mode=KK` met `model=circuit` levert nooit een circuit-layout op. Als het proces overleeft, drukt het `Warning: graph <name> is disconnected. Hence, the circuit model` af en valt het terug op kortste paden; dezelfde fout leest voorbij de array met rijpointers wanneer de laatst aangemaakte knoop een rand heeft, dus native eindigt meestal met 139 (ongeveer 3 van de 4 runs op de proefgraaf). De port neemt altijd het overlevende pad: de waarschuwing, dan kortste paden, samenhangend of niet. Met `pack=true` crashte native bij elke run (0 overlevenden op meer dan 3000 voor elk van twee grafen); bij besluit waarschuwt de port per component onder een eigen naam (`_neato_cc0`, `_neato_cc1`, ...), gebruikt kortste paden en pakt in. Voor die combinatie bestaat geen native uitvoer; de layout is gelijk aan native `model=shortpath` voor dezelfde graaf.
 - **VPSC-gelijkstanden volgen aanmaakvolgorde, niet heap-adres.** Native `IncVPSC::splitBlocks` doorloopt een op heap-adres gesorteerde `std::set<Block*>` terwijl het er elementen in invoegt, en `CmpNodePos` beslist gelijke posities op adres, dus de native uitvoer voor `overlap=vpsc|ipsep` en beperkte `mode=ipsep` varieert van run tot run bij gelijke posities (één geval gaf 21 verschillende resultaten in 300 runs). De port ordent gelijkstanden op aanmaakvolgorde en bezoekt altijd nieuwe blokken, dus zijn uitvoer is deterministisch. Gelijkstanden van sweep-gebeurtenissen volgen libc++: de port bevat een port van de `std::sort` ervan, dus de volgorde bij gelijkstand komt overeen met native. Ze komt overeen met een gesamplede native run in de gecontroleerde gelijkstandgevallen. Het geval met 40 knopen (`dir1 n40`), dat eerder met geen van 29 gesamplede native resultaten overeenkwam, is verklaard: in 332 native runs gaf de `libvpsc.a` van het orakel 17 verschillende uitvoeren, terwijl een native kopie die alleen `Blocks` op aanmaakindex ordent er 1 gaf in 332, en de port is er bit voor bit aan gelijk. De adresvolgorde van blokken is in dat geval het hele verschil; de bewering is alleen gemeten op `dir1 n40` (vervolgpunt 110).
 
 ### `dim`, `dimen` en `z` (neato, sfdp) {#dim-dimen-and-z-neato-sfdp}
@@ -1543,19 +1922,37 @@ neato en sfdp leggen in elke modus uit in `dim` dimensies, begrensd op `MAXDIM` 
 
 Elk punt zegt wat native doet en wat de port doet.
 
-- **`mode=hier dim=4` op twee knopen.** Native schrijft voorbij `directions` (`lib/neatogen/stress.c:514`) en breekt in sommige runs af (exit 133 in 5 van 16 runs). De port rendert.
 - **`mode=hier dim=3` met `len=0.001`.** Native sterft door een signaal: 3 van 8 runs bij 19 knopen (SIGBUS) en 8 van 8 bij 27 knopen (SIGBUS, SIGSEGV, SIGTRAP). De stack is `mfm_alloc` onder `stress_majorization_kD_mkernel`, wat heapcorruptie toont; de exacte plek is niet bewezen. De port rendert, en waar native overleeft (19 knopen, 5 van 8 runs) is hij byte-gelijk.
-- **De tweede layouts van fdp op één graaf variëren in native met heapadressen.** `deriveGraph` en `genPorts` vergelijken knoopwijzers (`lib/fdpgen/layout.c:466,501,637`). Over elk 12 native runs valt render 2 van `graphs-fdp` als `plain` in 2 klassen (1 en 11 runs) en `1581` als `dot` in 2 klassen (8 en 4 runs); de port is byte-gelijk aan de klasse van 1 run van `plain` en binnen 5e-13 van de klasse van 4 runs van `dot`. Een native build met die drie vergelijkingen op `ND_id` herhaalt 8 van 8 en is bij `plain` byte-gelijk aan de port. Een keuze alleen van de port: het native `attach_attrs` eindigt met `undoClusterEdges` (`lib/common/output.c:403-404`). De `json`- en `json0`-schrijvers van de port maken de proxy's ongedaan voordat ze schrijven, zoals C doet; de `dot`- en `xdot`-schrijvers lezen de `__0:`-proxy's, dus voor hen vindt het ongedaan maken plaats bij de volgende layout, niet bij het renderen.
+- **De tweede layouts van fdp op één graaf variëren in native met heapadressen.** `deriveGraph` en `genPorts` vergelijken knoopwijzers (`lib/fdpgen/layout.c:466,501,637`). Over elk 12 native runs valt render 2 van `graphs-fdp` als `plain` in 2 klassen (1 en 11 runs) en `1581` als `dot` in 2 klassen (8 en 4 runs); de port is byte-gelijk aan de klasse van 1 run van `plain` en binnen 5e-13 van de klasse van 4 runs van `dot`. Een native build met die drie vergelijkingen op `ND_id` herhaalt 8 van 8 en is bij `plain` byte-gelijk aan de port. Een keuze alleen van de port: het native `attach_attrs` eindigt met `undoClusterEdges` (`lib/common/output.c:403-404`). De `json`- en `json0`-schrijvers van de port maken de proxy's ongedaan voordat ze schrijven, zoals C doet; de `dot`- en `xdot`-schrijvers lezen de `__0:`-proxy's, dus voor hen vindt het ongedaan maken plaats bij de volgende layout, niet bij het renderen. Fork-issue: https://gitlab.com/knowvah/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
 - **neato op een subgraaf.** Native eindigde met 139 bij het uitleggen van beide subgrafen van de ene geteste graaf, een gewone subgraaf en een cluster. De port geeft uitvoer terug.
 - **`sep` of `esep` zonder getal.** Bij een lege waarde, spaties of een losse `+` geeft
   `sscanf` EOF terug, wat `parseFactor` (`lib/neatogen/adjust.c:1019`) als succes opvat:
   native gaat verder met twee niet-geïnitialiseerde getallen. De port leest geen marge
   uit het attribuut, dus geldt de standaardmarge.
 
+### Native crashes en hangs in de porteringen van 2026-12 {#native-crashes-port-gaps}
+
+- **`label_scheme=1` of `3` met `overlap=prism` of `false` (sfdp).** Native crasht bij elke
+  run: `get_edge_label_matrix` (`lib/sfdpgen/post_process.c`) laat `x00` voor deze schema’s
+  null, en `StressMajorizationSmoother_smooth` leest het. De port werpt
+  `UNSUPPORTED_FEATURE`. De schema’s `2` en `4` renderen, maar native zelf varieerde op
+  sommige grafen van run tot run toen het voor het laatst werd gemeten, met GTS
+  ([U13](#u13)).
+- **`splines=compound` met een kant die binnen een andere knoop begint (fdp).** Native
+  stopt nooit: `Pobspath` (`lib/pathplan/cvt.c`) loopt terug vanaf een knoop zonder
+  voorganger en leest `dad[-1]`. De port beëindigt die terugloop en tekent de kant.
+- **Kantgewichten waarvan de snedewaarden boven 2147483647 uitkomen (dot).** Native telt
+  snedewaarden op in een `int` (`treeupdate`, `lib/common/ns.c`). Wanneer zo’n som
+  omslaat, blijft native vaak eindeloos lussen of crasht. De port houdt de exacte som aan
+  en tekent de graaf. Waar native er ook een tekent, waren de twee gelijk
+  ([#403](https://github.com/knowvah/dot-engine/issues/403)).
+- **`ratio` met kantlabels onder `neato -n2` of `-n3`.** Native leest labeltekst die het
+  al heeft vrijgegeven, en crasht. De port behoudt de labels.
+
 ### Resultaten van deel 11
 
 - **Lange strings in `xdot`- en `dot`-uitvoer (gesloten).** Native breekt een waarde tussen aanhalingstekens af met een afsluitende backslash na 128 kolommen, of na de `linelength` van de hoofdgraaf als die 0 of minstens 60 is (`lib/cgraph/write.c:160-195,670-677`). De port breekt `_draw_`-familiestrings nu op dezelfde manier af, byte-gelijk aan native.
-- **fdp `json` en `json0` met randen naar clusters (gesloten).** Native maakt de clusterrand-proxy's ongedaan voordat json wordt geschreven (`lib/common/output.c:403`); de port drukte de `__0:`-proxy's af en maakt ze nu eerst ongedaan. Native fdp eindigt met 139 op `2717` in elk formaat, dus er is geen referentie.
+- **fdp `json` en `json0` met randen naar clusters (gesloten).** Native maakt de clusterrand-proxy's ongedaan voordat json wordt geschreven (`lib/common/output.c:403`); de port drukte de `__0:`-proxy's af en maakt ze nu eerst ongedaan. Native 16.1.1 fdp eindigde met 139 op `2717` in elk formaat; 16.1.2 rendert het, en sinds [#303](https://github.com/knowvah/dot-engine/issues/303) is de `json` van de port gelijk aan de meerderheidslay-out van native (de `2717` van native varieerde bij 16.1.2 tussen twee; 16.1.3 geeft alleen die ene).
 - **2-D `mode=sgd` (geaccepteerd, A1).** De port modelleert macOS' libm `hypot` op `lib/neatogen/sgd.c:223` met `src/common/libm-hypot.ts`. De layout wijkt nog steeds van native af in het laatste bit van `exp` (`sgd.c:216`), met maximaal 0,01 punt op de geteste graaf. Een macOS-model van `exp` is niet gepland (#133, PR 119). Wanneer de twee knopen van een term samenvallen, is de lay-out NaN, net als die van native ([#208](https://github.com/knowvah/dot-engine/issues/208); zie [A6b](#a6b-degenerate-nan-layout)).
 - **Een subgraaf gerenderd vóór zijn wortel, bij fdp en osage (gesloten).** Native drukt opgeslagen attribuutwaarden af (een latere render behoudt `_draw_`, `_ldraw_` en `xdotversion` van een eerdere), drukt `inf` en `nan` af zoals de printf van C en test de splinebox van elke rand tegen de paginaclip (`edge_in_box`, `lib/common/emit.c:2692`). De port doet nu alle drie en evenaart native, behalve één bounding-boxwaarde van een cluster bij fdp's eigen drift (1.6e-11 tegen -3.3e-11). Native fdp varieert zelf met heapadressen (`lib/fdpgen/layout.c:466,501,637`), ook bij de eerste render van `graphs-fdp`, dus de vergelijking gebruikt native zonder die vergelijkingen. Als neveneffect krijgt `1581` als svg twee lege `<g id="edgeN">`-groepen voor gelabelde zelflussen, zoals native.
 
@@ -1602,6 +1999,12 @@ Dit zijn bewuste scope-afbakeningen, geen bugs. De bibliotheek richt zich op **S
   `agmemread` `NULL` terug en print de CLI niets; `parse` geeft in plaats daarvan een
   lege ongerichte graaf terug en `renderSvg` rendert die, omdat de API per aanroep één
   `Graph` en één SVG teruggeeft.
+- **Het renderen overslaan na een lay-outfout.** Sinds graphviz 16.1.2 schrijft de opdracht
+  `dot` niets en eindigt ze met 1 wanneer de lay-out een fout meldt. Geen
+  bibliotheekfunctie doet dit, dus de port rendert zoals `gvLayout` en `gvRender` van
+  libgvc en meldt de fout via `console.error` of `agseterrf`
+  ([16.1.2-renderskip](#render-skip-16-1-2),
+  [#299](https://github.com/knowvah/dot-engine/issues/299)).
 - **Native-only mechanismen** vervangen door browserveilige equivalenten: dynamisch
   laden van plug-ins (`dlopen`) is vervangen door statische registratie van engines/renderers;
   bestandsleesacties (lettertypen, afbeeldingen, configuratie) zijn vervangen door door de aanroeper geleverde

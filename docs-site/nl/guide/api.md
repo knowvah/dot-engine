@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # API-referentie
@@ -14,16 +14,16 @@ overload.
 > Typedeclaraties (`.d.ts`) worden uitgegeven door `npm run build` (de stap
 > `build:types` draait `tsc -p tsconfig.build.json`). De `exports`-map in
 > `package.json` koppelt `types`-condities aan elk toegangspunt, zodat
-> `@knowvah/dot-engine`, `@knowvah/dot-engine/api` en
-> `@knowvah/dot-engine/render` alle drie hun typen oplossen in editors en
-> downstream-builds.
+> `@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` en `@knowvah/dot-engine/topfish` alle hun typen oplossen in
+> editors en downstream-builds.
 >
 > De build geeft ook declaratiemaps (`.d.ts.map`) en JS-source-maps uit, en het
 > pakket levert zijn `src/`-bronnen mee — zodat "ga naar definitie" rechtstreeks
 > naar de echte TypeScript springt, waardoor het eenvoudig is de code te lezen
 > en een PR te openen.
 
-Deze pagina is opgebouwd rond de drie toegangspunten (het
+Deze pagina is opgebouwd per toegangspunt (het
 [Overzicht](/nl/guide/overview) behandelt wanneer u welk gebruikt): het
 rootpakket `@knowvah/dot-engine` (parsen + renderen in één aanroep, plus
 procesbrede configuratie), `@knowvah/dot-engine/api` (een graaf in code bouwen,
@@ -32,7 +32,9 @@ meerdere formaten en ruwe tekenbewerkingen). Elke onderstaande functie wordt
 ook opnieuw geëxporteerd vanuit het rootpakket (`export * from
 './api/index.js'` / `export * from './render/index.js'` in `src/index.ts`) —
 alles importeren uit `@knowvah/dot-engine` werkt, maar de subpad-imports maken
-explicieter met welke laag u werkt.
+explicieter met welke laag u werkt. De uitzondering is
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), dat alleen door zijn eigen
+toegangspunt wordt geëxporteerd.
 
 ## `@knowvah/dot-engine` (root)
 
@@ -88,17 +90,29 @@ function parse(dotSource: string | Uint8Array): Graph;
 function encodeBytes(text: string): Uint8Array;
 ```
 
-Parseert DOT naar het in-memory graafmodel **zonder** het uit te leggen.
-Nuttig om de graaf te inspecteren of te transformeren — of om hem door te geven
-aan `getLayout` van `@knowvah/dot-engine/api` / `render` van
+Parseert DOT naar het in-memory graafmodel **zonder** de lay-out te berekenen. Nuttig om
+de graaf met [`readGraph`](#readgraph) te inspecteren, hem te transformeren, of hem door
+te geven aan `getLayout` van `@knowvah/dot-engine/api` / `render` van
 `@knowvah/dot-engine/render` — vóór het renderen.
+
+**Byte-invoer.** Graphviz leest bytes, en een DOT-bestand hoeft geen geldige UTF-8 te
+zijn (een oud Latin-1-bestand bijvoorbeeld). Geef zo’n bestand door als `Uint8Array`: een
+byte die niet tot een welgevormde UTF-8-reeks behoort, wordt behouden, gemeten en
+geschreven zoals graphviz dat doet. In de strings die de bibliotheek teruggeeft, verschijnt
+hij als één ongepaarde lage surrogaat (U+DC00 + de byte). Schrijf zulke uitvoer met
+`encodeBytes`, dat de surrogaat weer in die byte omzet waar `TextEncoder` U+FFFD zou
+schrijven; voor geldige UTF-8 is `encodeBytes` van de uitvoer van een render gelijk aan
+`TextEncoder`. De `Uint8Array` moet uit het eigen realm van de aanroeper komen
+(`instanceof`): kopieer er een uit een iframe of een `vm`-context eerst met
+`new Uint8Array(other)`. `renderSvg`, `tryRenderSvg` en `renderSvgAsync` nemen alleen
+strings aan.
 
 - **Werpt** `ParseError` bij syntaxfouten of schendingen van de kantrichting
   (bijv. `->` in een ongerichte graaf). `ParseError` breidt `DotEngineError` uit
   en implementeert `GvError` met `type: 'syntax'`; het draagt een
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE` als
-  `dotSource` geen string is. [Fouten en uitzonderingen](/nl/guide/errors),
-  [Referentie](/reference/).
+  `dotSource` geen string en geen `Uint8Array` is.
+  [Fouten en uitzonderingen](/nl/guide/errors), [Referentie](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
 
@@ -130,7 +144,8 @@ Fouten van de aanroeper werpen in plaats daarvan een standaard `TypeError` /
 `RangeError` / `Error` met een `code`. `isGvError` controleert op een
 string-`type` en -`code`, zodat het ook werkt over dubbele bundels heen. Zie
 [Fouten en uitzonderingen](/nl/guide/errors) voor elke code en wat elke functie
-kan werpen, [Typen](/nl/guide/types) voor de vorm van `GvError`, en
+kan werpen, [Typen](/nl/guide/types#renderresult-en-fouten) voor de vorm van `GvError` en
+de typen `Expectation` en `DotEngineErrorOptions`, en
 [Referentie](/reference/) voor de ledenlijst van `GvErrorCode`.
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -140,14 +155,15 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Registreert (of wist, met `null`) de procesbrede tekstmeter die tijdens de
-lay-out wordt geraadpleegd om labels te dimensioneren. Wissen valt terug op de
-standaard van de bibliotheek (browser: `CanvasTextMeasurer`; headless/Node:
-`EstimateTextMeasurer`, tenzij er een LUT-meter is aangesloten — zie
+Registreert (of wist, met `undefined`) de procesbrede tekstmeter die tijdens de lay-out
+wordt geraadpleegd om labels te dimensioneren; `null` werpt een `TypeError` met `code`
+`ERR_INVALID_ARG_TYPE`. `getTextMeasurer` geeft `undefined` terug tenzij de aanroeper er
+een heeft ingesteld. Wissen valt terug op de standaard van de bibliotheek (browser:
+`CanvasTextMeasurer`; Worker: hetzelfde over een `OffscreenCanvas`; headless/Node:
+`EstimateTextMeasurer`, met de LUT-meter alleen als opt-in — zie
 [Tekstmeting](/nl/guide/text-measurement) voor de volledige oplosvolgorde en de
-implementaties `CanvasTextMeasurer` / `EstimateTextMeasurer` /
-`LutTextMeasurer` die naast deze functies worden geëxporteerd).
-[Referentie](/reference/).
+implementaties `CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` die naast
+deze functies worden geëxporteerd). [Referentie](/reference/).
 
 ### `setImageSizer` / `setImageResolver`
 
@@ -308,10 +324,21 @@ herstelt de console.
 De functie ontvangt elk bericht in de stukken die Graphviz schrijft: `"Warning"`
 of `"Error"`, dan `": "`, dan de tekst met zijn regeleinde. Een vervolgregel
 heeft geen voorvoegsel. Door de stukken samen te voegen krijgt u de tekst die
-het native `dot` naar stderr schrijft. De tekst wordt zonder escaping
-doorgegeven; alleen het consolepad escapet stuurtekens. De instelling geldt voor
-het hele proces en blijft behouden over renders heen. Berichten die het native
-Graphviz buiten zijn fout-API om schrijft, zoals de trapeziumfouten van ortho,
+het native `dot` naar stderr schrijft. Schrijf die tekst met `encodeBytes`: een bericht
+kan een ongepaarde lage surrogaat bevatten die voor één byte staat, zoals beschreven voor
+byte-invoer onder [`parse`](#parse-parseerror). Twee berichten kunnen er ook bij
+string-invoer een bevatten, omdat Graphviz hun tekst binnen een teken afkapt: de
+waarschuwing over een getal dat overloopt in een naam (voor `2é` is de tekst `2` en
+U+DCC3, de eerste byte van `é`), en het fragment van 80 bytes in de fout over een niet
+afgesloten string of HTML-string. Een console toont er U+FFFD voor, `JSON.stringify`
+schrijft het als `\udcXX`, en `encodeURIComponent` werpt. Als uw functie werpt, mislukt
+de `parse` of render die het bericht afdrukte.
+
+De tekst wordt zonder escaping doorgegeven; alleen het consolepad escapet stuurtekens.
+Een bericht kan strings uit de DOT-bron bevatten, dus escape stuurtekens zelf voordat u
+een bericht uit een niet-vertrouwde bron naar een terminal of een log schrijft. De
+instelling geldt voor het hele proces en blijft behouden over renders heen. Berichten die
+het native Graphviz buiten zijn fout-API om schrijft, zoals de trapeziumfouten van ortho,
 gaan nog steeds naar de console.
 
 ```ts
@@ -357,10 +384,15 @@ uit en rendert. `renderSvgInto` rendert en vervangt de kinderen van het element
 met id `id`, en saniteert de SVG standaard (`trusted: true` slaat dat over;
 `sanitize` vervangt de ingebouwde schoonmaker). Mislukkingen, inclusief foute
 argumenten, zijn promise-rejections met dezelfde foutklassen als `renderSvg`;
-een ontbrekend element-id wordt afgewezen met `ERR_INVALID_ARG_VALUE`.
+een ontbrekend element-id wordt afgewezen met `ERR_INVALID_ARG_VALUE`, een `id` die geen
+string is met `ERR_INVALID_ARG_TYPE`, een ontbrekend `document` of een ontbrekende
+`DOMParser` met `ERR_INVALID_STATE` (een `Error`, geen `TypeError`), en SVG die niet te
+parsen is met een `RenderError`. Geef buiten een browser `document` en `domParser` mee
+(elk object met `parseFromString(text, type)`; het type ervan is
+[`SvgParserLike`](/nl/guide/types#svgparserlike)).
 Lettertypeproblemen worden nooit afgewezen; ze komen terug in `fontIssues`. Zie
 [Gebruik in de browser](/nl/guide/browser) en [Afbeeldingen](/nl/guide/images),
-en [Referentie](/reference/).
+[Typen](/nl/guide/types) voor de vormen van het resultaat, en [Referentie](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -395,7 +427,18 @@ die controle nodig hebt — bijvoorbeeld om een deelverzameling van engines te
 registreren, een eigen `LayoutEngine` of `RendererPlugin` toe te voegen, of
 dezelfde uitgelegde graaf naar meerdere formaten te renderen zonder de lay-out
 opnieuw te draaien (roep `layout` één keer aan, daarna `renderWithContext` voor
-elk formaat, en ten slotte `freeLayout`). [Referentie](/reference/).
+elk formaat, en ten slotte `freeLayout`). `bestRenderer(format)` geeft de geregistreerde
+renderer van de hoogste kwaliteit voor een formaat terug. `imageSizer`, `imageResolver` en
+`mathRenderer` op een context hebben voorrang op de globale `setImageSizer`,
+`setImageResolver` en `setMathRenderer`. `inlineImages` (standaard `false`) doet wat de
+optie [`inlineImages`](#inlineimages) van `render` doet: de SVG-renderer vraagt de met
+`setImageResolver` geregistreerde resolver om elke afbeelding en inlinet bij een treffer
+een `data:`-URI. `LayoutEngine`, `RendererPlugin`, `DebugOptions` en `RenderJob` (waarnaar
+een renderer schrijft) kunnen als typen worden geïmporteerd, en de enums waarmee een
+renderer vergelijkt, zoals `PenType`, als waarden; zie
+[Typen](/nl/guide/types#typen-van-gvccontext) voor wat elk doet en de beperkingen ervan,
+en [Compatibiliteit van de typen](/nl/guide/types#compatibiliteit-van-de-typen) voor wat
+er zonder major-versie aan mag veranderen. [Referentie](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -418,7 +461,7 @@ Maakt een verse graaf aan die klaar is om te worden doorgegeven aan `render` /
 `getLayout` / `getDrawOps`. Standaardwaarden: `directed: true`, `strict: false`,
 `name: ''`. Geeft een `GvGraphBuilder` terug — `addNode`, `addEdge`,
 `addSubgraph`, `setAttr`/`getAttr`, `setHtmlAttr` (voor labels met
-HTML-tabellen) en een eigenschap `.graph` die de ondoorzichtige `Graph`-handle
+HTML-tabellen) en een eigenschap `.graph` die de `Graph`-handle
 blootstelt. Zie [Een graaf bouwen in code](/nl/guide/build-a-graph) en
 [Referentie](/reference/) voor de volledige interfaces
 `GvGraphBuilder`/`GvNode`/`GvEdge`.
@@ -430,11 +473,12 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 ```
 
 Lagere hulpfunctie voor het invoegen van kanten die ten grondslag ligt aan
-`GvGraphBuilder.addEdge` — rechtstreeks geëxporteerd voor aanroepers die met de
-interne `Node`-/`Edge`-verwijzingen werken (bijv. kanten toegevoegd aan een graaf
-die door `parse()` is teruggegeven) in plaats van met de ondoorzichtige
-`GvNode`-/`GvEdge`-handles van de builder. De meeste aanroepers gebruiken in
-plaats daarvan beter `createGraph(...).addEdge(tail, head, attrs?)`.
+`GvGraphBuilder.addEdge` — rechtstreeks geëxporteerd voor aanroepers die met de knopen en
+kanten van het interne model werken (bijv. kanten toegevoegd aan een graaf die door
+`parse()` is teruggegeven) in plaats van met de ondoorzichtige `GvNode`-/`GvEdge`-handles
+van de builder. `Node` en `Edge` kunnen als typen worden geïmporteerd; zie
+[Typen](/nl/guide/types#graph). De meeste aanroepers gebruiken in plaats daarvan beter
+`createGraph(...).addEdge(tail, head, attrs?)`.
 
 - **`name`** — kantsleutel; standaard `''` (anoniem). Genegeerd bij
   strict-graafdeduplicatie, die uitsluitend op `(tail, head)` vergelijkt
@@ -449,10 +493,6 @@ Zie [Een graaf bouwen in code](/nl/guide/build-a-graph) en
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 Geeft een gewone, naar JSON te serialiseren momentopname terug van de berekende
@@ -479,14 +519,53 @@ coördinatenstelsel en [Typen](/nl/guide/types) / [Referentie](/reference/) voor
 de volledige veldenlijsten van `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`,
 `ClusterGeometry` en `BoundsGeometry`.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Een alleen-lezen weergave van wat een geparste (of gebouwde) graaf bevat: de knopen,
+kanten, subgrafen, attributen en opgeslagen posities, zonder de lay-out te berekenen.
+Alles lezen kost tijd die meegroeit met de grootte van de graaf, dus het is geschikt voor
+zeer grote bestanden.
+
+- **Onderscheid knopen op `index`, niet op `name`.** `"b"` en `<b>` zijn twee knopen die
+  allebei `b` heten; `htmlName` zegt welke als `<...>` is geschreven. Een kant benoemt zijn
+  uiteinden met de knoopindex (`tail`, `head`).
+- **Attributen** zijn die van het item zelf en de standaardwaarden die golden toen het werd
+  aangemaakt. Een attribuut dat nooit is ingesteld, ontbreekt; een attribuut dat op `""`
+  is ingesteld, wordt als `""` teruggegeven.
+- **Subgrafen** komen uit `subgraphs()`, clusters en andere op elke diepte, elk na de
+  subgraaf die haar bevat. `parent` is de index van die subgraaf, of `null` voor de graaf
+  zelf.
+- **De attributen van een subgraaf** zijn alleen die welke in die subgraaf zijn ingesteld.
+  Waarden die ze van de omringende graaf heeft gekopieerd, ontbreken, dus in `xdot`-tekst
+  wordt de `_draw_` van de pagina niet herhaald op een gewone `{ ... }`. De eigen
+  attributen van de graaf, zoals `bgcolor`, komen uit `attributes()` van de reader.
+- **Een waarde met `html: true`** is in het bestand als `<...>` geschreven. Toon haar als
+  tekst; voeg haar niet als opmaak in een pagina in.
+- **De weergave is live.** `render(g, 'dot')` slaat zijn lay-out in de graaf op, dus een
+  leesactie daarna geeft de nieuwe `pos`, `width` en `height` terug. Wijzig de graaf niet
+  terwijl u erover itereert. `position()` is het begin van `pos`, in punten met y omhoog,
+  of `null`.
+- **Werpt** `TypeError` `ERR_INVALID_ARG_TYPE` als `g` geen object is.
+
+Zie [het recept](/nl/guide/recipes#_7b-de-knopen-en-kanten-van-een-dot-bestand-opsommen-zonder-lay-out)
+voor een uitgewerkt voorbeeld en
+[Typen](/nl/guide/types#een-geparste-graaf-lezen-readgraph) voor `GraphReader`,
+`NodeView`, `EdgeView`, `SubgraphView` en `AttributeView`. [Referentie](/reference/).
+
 ### `Graph`
 
-Ondoorzichtig handletype dat opnieuw uit het interne model wordt geëxporteerd.
-Alleen het *type* wordt blootgesteld (niet de muteerbare klasse) — annoteer er
-een variabele mee die de `.graph` van een builder of een `parse()`-resultaat
-bevat, maar construeer of inspecteer de velden ervan niet rechtstreeks; gebruik
-de builder, `getLayout` of `getDrawOps` om de toestand terug te lezen.
-[Referentie](/reference/).
+Handletype dat opnieuw uit het interne model wordt geëxporteerd. Alleen het *type* wordt
+blootgesteld (niet de muteerbare klasse) — annoteer er een variabele mee die de `.graph`
+van een builder of een `parse()`-resultaat bevat, maar construeer of inspecteer de velden
+ervan niet rechtstreeks; gebruik [`readGraph`](#readgraph) om de knopen, kanten, subgrafen
+en attributen te lezen die hij bevat, en `getLayout` of `getDrawOps` voor berekende
+geometrie. Sommige van de typen die zijn leden gebruiken (`Node`, `Edge`, `GraphInfo`,
+`GraphKind`, `AttrKind`, `IdMap`) kunnen ook worden geïmporteerd, alleen als typen; zie
+[Typen](/nl/guide/types#graph). [Referentie](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -529,6 +608,7 @@ geregistreerd — en ook geen effect op niet-SVG-formaten. Als de optie niet is
 ingesteld, is de uitvoer byte-identiek aan die van vóór het bestaan van deze
 optie.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -572,8 +652,10 @@ interface AsyncRenderOptions extends RenderOptions {
 Asynchrone tegenhanger van `render`: dezelfde formaten en opties
 `engine`/`inlineImages`, plus asynchrone afbeeldingshooks per aanroep en
 vooraf ophalen van lettertypen. Elke afbeeldingshook draait hooguit één keer per
-afzonderlijke `src`; een throw of reject telt als een misser. De uitvoer is voor
-de opmaakformaten niet-gesaniteerde markup; zie de README-sectie "Security".
+afzonderlijke `src`; een throw of reject telt als een misser. `src` komt uit de DOT-tekst,
+dus een hook die haar ophaalt of leest, moet met een toelatingslijst bepalen wat hij
+accepteert. De uitvoer is voor de opmaakformaten niet-gesaniteerde markup; zie de
+README-sectie "Security".
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
 
@@ -602,6 +684,13 @@ lijst met soorten bewerkingen en een uitgewerkt canvasvoorbeeld, en
 `XdotOp`-union en de vormen `Xdot`/`XdotColor`.
 
 ## `@knowvah/dot-engine/topfish`
+
+Een weergave voor grafen die te groot zijn om volledig te tonen: rond één knoop blijft het
+detail behouden, en verre knopen worden samengevoegd tot minder items. Het is een port van
+de topologische fisheye in Smyrna, de viewer van Graphviz. Ze heeft posities nodig, dus
+bereken eerst de lay-out of lees opgeslagen posities met [`readGraph`](#readgraph). Ze
+werkt alleen met getallen en laadt de parser en de lay-outs niet, dus ze is geschikt voor
+een web worker.
 
 ### `createFisheye`
 
@@ -638,6 +727,31 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Bereidt de graaf eenmalig voor; `focus` geeft daarna de weergave rond een willekeurige
+knoop, geschaald om `size` te vullen vanaf de hoek op 0, 0. Het voorbereiden van 150.000
+knopen duurt ongeveer een seconde, en elke focus ruim minder dan een tiende daarvan.
+
+- **Een item** is één knoop of meerdere samengevoegde knopen. `ids`, `counts`,
+  `representatives` en `positions` (x, dan y) hebben één vermelding per item: de naam, het
+  aantal knopen dat het bevat, een van die knopen, en de plaats ervan.
+- **`ids`** benoemen dezelfde knopen met hetzelfde nummer in elke weergave van één
+  `Fisheye`, zodat u een item van de ene focus naar de volgende kunt volgen.
+- **`itemOf`** heeft één vermelding per knoop: de plaats van zijn item in `ids`.
+- **`edges`** zijn paren van plaatsen in `ids`, elk paar één keer, en geen van een item
+  naar zichzelf.
+- **`fineNodes`** is ongeveer hoeveel knopen rond de focus niet worden samengevoegd;
+  **`coarsening`** is hoeveel keer meer knopen elk grover niveau omvat; **`distortion`** is
+  hoe sterk items gelijkmatig worden uitgespreid; **`dist2Limit`** voegt alleen knopen
+  samen die hooguit twee kanten van elkaar liggen, niet drie.
+- **De arrays zijn van u.** Elke weergave heeft nieuwe arrays, die een worker kan
+  overdragen. `createFisheye` kopieert uit zijn invoer wat het nodig heeft.
+- **Dezelfde invoer geeft dezelfde weergaven.** Ze kunnen afwijken van die van Smyrna,
+  waarvan de eigen weergaven per uitvoering verschillen: zie
+  [Bekende afwijkingen](/nl/divergences#a17-topological-fisheye).
+- **Werpt** `TypeError` `ERR_INVALID_ARG_TYPE` voor een argument van het verkeerde type,
+  en `RangeError` `ERR_OUT_OF_RANGE` voor een index zonder knoop, een positie die niet
+  eindig is, of een optie of grootte buiten haar bereik.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
