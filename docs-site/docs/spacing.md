@@ -16,7 +16,7 @@ digraph {
 ```
 
 neato, fdp and sfdp have no spaces to set. There, the length of the edges decides:
-see [Edge length and weight](./edge-length).
+see [Edge length and weight](./edge-length) and [Removing overlaps](./overlap).
 
 ## nodesep {#nodesep}
 

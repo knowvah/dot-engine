@@ -71,3 +71,11 @@
 | 2026-12-29 | T8 | Text in `_background` is not drawn, in native neither (SVG, PostScript) | graphviz.org lists the command without saying so |
 | 2026-12-29 | T8 | The colour schemes stand in seven entries of up to six, with one stripe each | 35 headings would say nothing more. The page carries the notice that the ColorBrewer licence asks for |
 | 2026-12-29 | T8 | Five earlier pages now link to the new ones | They were waiting for the pages |
+| 2026-12-29 | T9 | #506 filed: `start=random` gives the same drawing each time. New cases added to #492 (`samplepoints` with `overlap=voronoi`) | Found by drawing the settings on native and dot-engine, some 250 graphs |
+| 2026-12-29 | T9 | The two sfdp samples that differ from native stay | Only the turn of the drawing differs, which is the accepted drift. The page says so |
+| 2026-12-29 | T9 | `defaultdist` counts only with `mode=KK`; `linelength` below 60 is ignored, and only 0 means no limit; `sep` without a `+` does nothing with `overlap=false` | Drawings, `stuff.c:265`, `write.c:747` |
+| 2026-12-29 | T9 | The 55 formats that are not available stand in four entries, by what to use instead | 55 headings would say the same |
+| 2026-12-29 | T9 | Links to seven papers on the engine pages; nothing copied | Decision 5 |
+| 2026-12-29 | T1 fix | `type:splineType` moved to `routing`, since `splines` uses it; `start` is `partial` with the default 1; notes of `defaultdist`, `samplepoints` and `vertices`; `cmapx_np` and `imap_np` have no visible effect | Found while writing T9. The outline follows |
+| 2026-12-29 | T9 | **For the user:** `guide/render-formats.md` and `guide/migrate-from-c-cli.md` do not list `json0`, `cmapx-np` and `imap-np` | Not in the write-set, and in 23 translations |
+| 2026-12-29 | T7 to T9 | All 36 pages opened in a browser: every sample drew, no errors, nothing wider than the page | T7 had not been opened before |

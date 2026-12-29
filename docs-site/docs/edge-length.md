@@ -71,7 +71,7 @@ In dot, it must be a whole number; `0` also works, and means that the edge does 
 matter for the layout.
 
 In **fdp**, a higher weight pulls the nodes to the distance that `len` asks for. In
-**neato**, this is so only with `mode=KK`. In its other modes, and in circo, osage
+**neato**, this is so only with [`mode=KK`](./neato#mode). In its other modes, and in circo, osage
 and sfdp, `weight` does nothing.
 
 ```dot sample engine=neato

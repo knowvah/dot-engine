@@ -22,7 +22,7 @@ digraph {
 
 It is on the graph only. The positions are those of the finished layout, in points,
 with `0 0` at the bottom left. So you have to know where the nodes are: run the
-layout first and read them from the output.
+layout first and [read them from the output](./results).
 
 The drawing does not grow for the shapes. What sticks out is cut off.
 
