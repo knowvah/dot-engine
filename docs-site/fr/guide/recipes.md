@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Recettes
@@ -63,6 +63,7 @@ de bord de disposition est ce que vous payez réellement.
 
 ## 3. Choisir l’axe y pour votre moteur de rendu
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -337,6 +338,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Voir `/reference` pour la signature complète d’`addEdge` et son comportement de
+dédoublonnage sur les graphes stricts.
+
+## 7b. Lister les nœuds et les arêtes d’un fichier DOT sans calculer la disposition
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -360,8 +366,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Voir `/reference` pour la signature complète d’`addEdge` et son comportement de
-dédoublonnage sur les graphes stricts.
+**Pourquoi :** `readGraph` lit ce que dit le fichier sans calculer de disposition ; son coût
+en temps suit donc la taille du graphe et il convient aux très gros fichiers. Les nœuds se
+distinguent par `index`, pas par nom : `"b"` et `<b>` sont deux nœuds qui s’appellent tous
+deux `b`, et les arêtes donnent leurs extrémités sous forme d’indices dans `nodes()`. Une
+valeur avec `html: true` a été écrite sous la forme `<...>` dans le fichier ; c’est une
+entrée non fiable, affichez-la donc comme du texte et ne l’insérez jamais dans une page
+comme balisage. Voir [`readGraph`](/fr/guide/api#readgraph) pour le reste des règles.
 
 ## 8. Tout assembler
 

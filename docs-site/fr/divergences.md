@@ -1,5 +1,5 @@
 ---
-sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
+sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -20,7 +20,7 @@ répertoriée est traitée comme un défaut, et non comme un comportement accept
 > [Conformité](./conformance.md).
 
 Lorsque la sortie *diffère* effectivement, elle relève d’exactement une de ces
-trois classes :
+quatre classes :
 
 1. **Écarts acceptés** — des différences que nous avons étudiées, dont nous
    comprenons la cause racine et que nous avons **délibérément choisi de ne pas
@@ -33,6 +33,10 @@ trois classes :
    [`test/corpus/PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md).
 3. **Non-objectifs** — des limites de périmètre intentionnelles (des formats et
    des mécanismes que nous n’avons jamais cherché à reproduire).
+4. **Correctifs amont embarqués (série U)** — un défaut amont de l’oracle que nous avons
+   corrigé et déposé comme merge request graphviz. Le build de l’oracle embarque le
+   correctif sous forme de patch ; le portage et l’oracle concordent donc. Voir
+   [Correctifs amont embarqués](#u-series).
 
 Les registres de référence, mis à jour en continu, sont
 [`PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md)
@@ -47,7 +51,8 @@ L’outillage la joint au moment de produire les rapports : `PARITY-dot.md`
 sépare les **écarts acceptés** du retard **suivi**, et la porte de contrôle des
 règles en tire sa liste d’autorisations. Les sections en prose ci-dessous
 expliquent chaque entrée (A1 est active ; A2, A3, A6b et A8 sont closes et conservées à
-titre d’historique ; A10 n’a plus d’entrée active depuis que graphviz 16.1.3 a sorti ses identifiants des balayages, et est conservée à titre d’historique). Deux tests d’intégration continue empêchent cette
+titre d’historique ; A10 n’a plus d’entrée active depuis que graphviz 16.1.3 a sorti ses
+identifiants des balayages). Deux tests d’intégration continue empêchent cette
 liste de se périmer en silence : `accepted-divergences.test.ts` vérifie que chaque
 graphe accepté diverge toujours, et `registry-staleness.test.ts` échoue lorsqu’une
 entrée d’un registre par moteur ne correspond plus à sa ligne de balayage validée.
@@ -132,12 +137,12 @@ divergence active sur la plateforme de référence », jamais d’éliminer la r
 inter-plateformes ; les résultats obtenus jusqu’ici (ci-dessous) respectent ce
 plafond : `circo`/`twopi`/`osage` ont chacun fait apparaître et expliqué par
 leur cause racine une poignée d’instances authentiques de A1/A9, et
-`neato`/`fdp`/`sfdp` se situent désormais à 99.9/97.3/69.0 % à moins de 0.5pt du
-natif sur l’univers de 942 éléments (graphviz 16.1.3, mesuré avant #336), ce qui signifie que l’arithmétique
+`neato`/`fdp`/`sfdp` se situent désormais à 100/98.6/69.4 % à moins de 0.5pt du
+natif sur l’univers de 955 éléments (graphviz 16.1.3), ce qui signifie que l’arithmétique
 portée (`fma.ts`, `arm-pow.ts`, PRNG concordant) tient pour la plupart des
-graphes — et chaque identifiant divergent de l’univers de 942 éléments est attribué individuellement
-par injection (dérive du solveur ou défaut du portage) au lieu d’être laissé en
-dérive non triée. Voir la caractérisation des moteurs itératifs ci-dessous.
+graphes — et chaque identifiant divergent de l’univers de 955 éléments est attribué
+individuellement par injection (dérive du solveur ou défaut du portage) au lieu d’être
+laissé en dérive non triée. Voir la caractérisation des moteurs itératifs ci-dessous.
 
 **Acceptation au niveau de la piste d’un moteur : famille des flèches de twopi.** <a id="a1-twopi-arrows-family"></a>
 Le bloc de citation ci-dessus décrit le relevé SVG du moteur dot, où A1 ne
@@ -171,7 +176,9 @@ d’un écart de position plus faible, sans bascule du nombre de morceaux).
 Accepté au niveau de la piste du moteur via
 `test/corpus/accepted-divergences-engines.json`, joint à `PARITY-twopi.md` par
 `parity-report.ts` — la même jointure que `accepted.ts` effectue pour
-`PARITY-dot.md` sur la piste dot.
+`PARITY-dot.md` sur la piste dot. Les neuf identifiants indiquent désormais
+`oracle-nondeterministic` sur la piste xdot de twopi, parce que le natif lui-même varie sur
+eux : voir le paragraphe sur la décision ci-dessous.
 
 L’analyse de cause racine d’`oldarrows` (2026-07-28) a localisé le point exact
 de bascule du symptôme de nombre de points de la famille. Son éventail
@@ -192,13 +199,31 @@ côté, et injecter dans le portage le `ND_pos` pré-routage de l’oracle donne
 différence (`attribution-twopi.json`) — le routage et l’émission sont fidèles à
 l’octet.
 
-**Le natif ne répète pas ces arêtes (2026-12-13, #336).** Le natif dessine `Z->I` et
-`i->Z` de deux ou trois façons d’une exécution à l’autre, car GTS ordonne les arêtes par
-adresse d’allocation. Depuis #336, le portage a une arête fausse au lieu de deux, par
-rapport au dessin le plus fréquent du natif ; face à une exécution qui dessine `Z->I`
-droite, le portage est moins bon qu’avant. Le texte ci-dessus décrit l’état antérieur à
-#336. Une décision est demandée dans
-[#391](https://github.com/knowvah/dot-engine/issues/391).
+**Le natif répète ces arêtes depuis [U13](#u13) (2026-12-26).** Avant, le natif dessinait
+`Z->I` et `i->Z` de deux ou trois façons d’une exécution à l’autre, parce que GTS ordonne
+les arêtes par adresse d’allocation et que la suppression de chevauchements de twopi
+triangule au moyen de `lib/neatogen/overlap.c:call_tri`. Les neuf identifiants indiquent
+donc `oracle-nondeterministic` sur la piste xdot de twopi, cinq d’entre eux par un
+épinglage dans `test/corpus/oracle-nondeterministic.json`
+([#391](https://github.com/knowvah/dot-engine/issues/391)). Désormais, 40 exécutions sur 40
+donnent une même sortie pour chaque identifiant. Le portage dessine `i->Z` comme le natif
+depuis #336, et route `Z->I` là où le natif la dessine droite : 10, 20 ou 36 différences
+d’opérations de dessin, toutes sur cette arête. Injecter les positions natives d’avant
+routage donne 0 différence sur les neuf (`attribution-twopi.json`) ; le mécanisme ci-dessus
+tient donc toujours ; seules l’arête qui diffère et le côté qui la courbe ont changé. Les
+épinglages ont disparu, et les neuf entrées de `accepted-divergences-engines.json`
+acceptent les lignes.
+
+**Épinglages.** La liste des épinglages est vide. Un épinglage marque une ligne dont la
+sortie native varie d’une manière que les trois tirages supplémentaires du balayage manquent
+souvent ; le commentaire du fichier dit comment en mesurer une. Le relevé que le balayage
+tient lui-même de ces tirages est conservé par build natif
+(`oracle-env.ts:oracleBuildSig`), parce qu’un correctif embarqué peut mettre fin à la
+variation.
+
+<a id="a1-fdp-b143-json"></a>`graphs-b143` sur `json` de fdp était épinglé aussi : le natif
+donnait deux jeux de positions d’étiquettes d’arêtes. Il n’en donne qu’un depuis
+[U13](#u13) (40 exécutions sur 40), et le portage lui est égal.
 
 `1855` est la variante **en miroir** radiale/en étoile du même mécanisme FP de
 PRISM avant routage (acceptée le 2026-07-11) : ses 31 feuilles sont exactement
@@ -215,9 +240,11 @@ rétablir que les 5 positions de feuilles divergentes à l’ULP rebascule toute
 disposition vers le miroir du portage. Analyse complète :
 `.agent-notes/twopi-radial-drift-rca.md` (journal de décisions 2026-07-11).
 
-La même étoile diverge sur la piste `circo` (accepté le 2026-10-16, 599
-différences d’opérations de dessin, au plus 0.71pt). Le portage reproduit la
-contraction FMA et l’ordre d’évaluation de clang dans `circpos.c`, si bien que
+La même étoile divergeait sur la piste `circo` (accepté le 2026-10-16, 599
+différences d’opérations de dessin, au plus 0.71pt) jusqu’à [U13](#u13), et réussit
+depuis : la triangulation ne dépend plus des adresses d’allocation. Le relevé suit. Le
+portage reproduit la contraction FMA et l’ordre d’évaluation de clang dans `circpos.c`, si
+bien que
 31 des 32 positions qui entrent dans PRISM sont exactes au bit près. La dernière
 diffère de 1 ULP, car V8 et la libm d’Apple arrondissent `cos`/`sin`
 différemment pour trois angles d’enfants dans `positionChildren`. La
@@ -237,20 +264,45 @@ divergents est attribué, comme décrit plus bas —
 (±0.5 characterization) », de
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 explicitement **non comparable** aux taux de réussite déterministes à ±0.01
-donnés ailleurs dans ce document. Compteurs actuels face à graphviz 16.1.3 (univers de 942 éléments ;
+donnés ailleurs dans ce document. Compteurs actuels face à graphviz 16.1.3 (univers de 955 éléments ;
 le pourcentage de réussite laisse de côté les entrées que l’oracle C ne peut pas
 rendre et les entrées dont la sortie native varie d’une exécution à l’autre,
 conformément à [Conformité](./conformance.md)) :
 
 | moteur | relevées | à ±0.5pt | non conformes | erreur du portage / délai dépassé | erreur de l’oracle | oracle non déterministe |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
-| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
-| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
+| `neato` | 955 | 954 (100%) | 0 | 0 | 1 | 0 |
+| `fdp`   | 955 | 936 (98.6%) | 13 | 0 | 6 | 0 |
+| `sfdp`  | 955 | 663 (69.4%) | 292 | 0 | 0 | 0 |
 
-Les entrées non déterministes, dont la sortie native varie d’une exécution à l’autre, sont exclues de chaque taux de réussite : 3 pour `fdp`, 1 chacun pour `neato` et `sfdp`. Graphviz 16.1.3 ordonne les nœuds de fdp par création ([#362](https://github.com/knowvah/dot-engine/issues/362)), ce qui a rendu déterministes cinq des huit de `fdp` en 16.1.2. Quatre d’entre eux réussissent désormais, et `2475_1` diverge par dérive du solveur. L’erreur de portage de `fdp` est `1879` (`splines=compound` : le routage d’arêtes évitant les clusters n’est pas porté, [#354](https://github.com/knowvah/dot-engine/issues/354)). Il a rejoint les balayages quand le relevé a été relancé en 16.1.3 : depuis [#314](https://github.com/knowvah/dot-engine/issues/314), le natif s’exécute depuis la racine du corpus, où son image est trouvée. `neato` et `sfdp` n’ont aucune erreur de portage. `2783`, l’erreur de portage de chaque moteur en 16.1.2 ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), a quitté tous les balayages en 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358)). Quatre des sept erreurs de l’oracle de `fdp` sont le [saut de rendu](#render-skip-16-1-2) sur `fdp` lui-même.
+Plus aucune entrée n’est non déterministe. La sortie du natif variait d’une exécution à
+l’autre jusqu’à ce que graphviz triangule sans GTS ([U13](#u13)). `share-b51` et
+`graphs-b143` sur `fdp`, et `linux.x86-neatosplines_neato1` sur `sfdp`, se lisent désormais
+de la même façon à chaque tirage, et réussissent. `2620` et `windows-proc3d` sur `fdp` aussi
+(40 exécutions sur 40, 2026-12-26), et divergent par dérive du solveur. `1879` sur `fdp`
+(`splines=compound`) était une erreur de portage jusqu’au portage du routage d’arêtes
+évitant les clusters
+([#354](https://github.com/knowvah/dot-engine/issues/354)) ; il diverge désormais par la
+seule dérive du solveur. Quatre des six erreurs de l’oracle de `fdp` sont le
+[saut de rendu](#render-skip-16-1-2) sur `fdp` lui-même.
 
-(L’univers est passé de 933 à 942 éléments avec graphviz 16.1.3 sans changement du portage. 11 identifiants sont entrés dans l’ensemble conformant du relevé `dot` : `1367` (entrée fidèle à l’octet, `678646ad`), les cinq identifiants de #314 dont le natif trouve désormais les images, et cinq entrées admises par #298. `2783` et `2784` l’ont quitté (#358).)
+(L’univers est passé de 957 à 955 éléments le 2026-12-25 : `2783` et `2784` ont quitté les
+balayages de ces moteurs, de `circo` et de `twopi`
+([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).)
+
+(Le fdp natif plantait sur `2239` et, dans certaines exécutions, sur `2620`. Le correctif
+`0011` ([U8](#u8)) met fin aux deux plantages. `2239` se rend désormais de la même façon à
+chaque fois et le portage ne diffère que par la dérive du solveur ; il en va de même de
+`2620` depuis [U13](#u13).)
+
+(L’univers est passé de 942 à 957 éléments avec les balayages complets du 2026-12-16 au
+12-18 : 15 identifiants sont entrés dans l’ensemble conformant du relevé `dot`, `2783` et
+`2784` parmi eux.)
+
+(L’univers est passé de 933 à 942 éléments avec graphviz 16.1.3 sans changement du portage.
+11 identifiants sont entrés dans l’ensemble conformant du relevé `dot` : `1367` (entrée
+fidèle à l’octet, `678646ad`), les cinq identifiants de #314 dont le natif trouve désormais
+les images, et cinq entrées admises par #298. `2783` et `2784` l’ont quitté.)
 
 (L’univers est passé de 898 à 933 éléments avec graphviz 16.1.2 sans changement du portage : 53 identifiants que des correctifs antérieurs du portage avaient déjà rendus conformant sont entrés dans les balayages quand le relevé `dot` a été relancé, et les 18 identifiants du saut de rendu en sont sortis.)
 
@@ -261,7 +313,7 @@ Le taux de réussite de `neato` a augmenté depuis 90.5 % lorsque les noyaux de 
 fusionnés du désassemblage de 16.1 ont atteint le chemin kD de production (suites
 post-16.1, partie 5, T15) : 83 identifiants qui divergeaient par dérive du solveur
 réussissent désormais, parmi eux le résidu par identifiant précédemment accepté
-`2619_2`, dont l’acceptation est retirée ; en graphviz 16.1.2, les deux identifiants `neato` hors de ±0.5pt étaient `2784` (A10) et `2371` (dérive A1) ; en 16.1.3, `2784` est sorti des balayages et `2371` est le seul.)
+`2619_2`, dont l’acceptation est retirée ; en graphviz 16.1.2, les deux identifiants `neato` hors de ±0.5pt étaient `2784` (A10) et `2371` (dérive A1) ; en 16.1.3, `2784` est sorti des balayages jusqu’au prochain relevé `dot` (#358) et `2371` est le seul.)
 
 (Le premier balayage, le 2026-07-11 à 762 éléments, mesurait 263/311/260 à
 ±0.5pt — le bond vers les taux actuels vient de correctifs par identifiant
@@ -269,33 +321,52 @@ intégrés depuis, principalement la gestion non portée de `user_pos`/`P_SET` d
 neato, la consolidation de l’initialisation des moteurs et la correction
 macro-contre-fonction de `setEdgeType`.)
 
-Contrairement au premier balayage, chaque ligne divergente de l’univers de 942 éléments est attribuée individuellement par rapport à graphviz 16.1.3 : le banc
-d’injection (`test/corpus/attribute-divergence.ts`) fournit au portage le `ND_pos`
-pré-routage de l’oracle natif et recompare, et chaque identifiant divergent actuel
-est `drift-exonerated` (le routage et l’émission du portage reproduisent
-exactement l’oracle dès que la dérive du solveur est supprimée), sauf `2717` pour fdp (un [portage 16.1.2 en attente](#pending-16-1-2-ports)), `1436` pour fdp
-([#211](https://github.com/knowvah/dot-engine/issues/211) : sept de ses sous-graphes portent le même nom, le banc ne peut donc pas placer
-leurs boîtes) et `graphs-clustlabel` pour sfdp ([#315](https://github.com/knowvah/dot-engine/issues/315)). Les six lignes fdp `2768`,
-`2768_1`, `2768_2`, `2769`, `2769_1` et `2769_2` indiquent `drift-exonerated` mais
-relèvent du défaut déterministe [#224](https://github.com/knowvah/dot-engine/issues/224) ; elles ne sont pas acceptées sous A1. Un est un résidu par identifiant accepté séparément : la dérive de `pow` de la libm de l’hôte pour `241_0` sur
-sfdp (rediagnostiquée par T28 ; sa ligne d’injection indique `drift-exonerated` depuis `12dddc48`). La disposition NaN de `2556` pour sfdp en était un second ; elle est égale au natif depuis [#208](https://github.com/knowvah/dot-engine/issues/208) et son acceptation est retirée ([A6b](#a6b-degenerate-nan-layout)). `241_0` pour fdp passe depuis
-`fix(T9): start swapped cdt faces at the new diagonal as gts does` (voir le paragraphe fdp sous A9). `2471` pour fdp et
-`2371` pour sfdp conservaient des positions d’étiquettes d’arête (`lp`) qui différaient
-après injection, c’est-à-dire que le placeur de xlabels choisissait un autre candidat.
-`2471` s’est résolu dès que le `dotneato_closest` du portage a arrondi comme
-l’évaluation de De Casteljau fusionnée et le DIST2 de clang : les ancres des étiquettes
-d’arête différaient de 1 à 2 ULP, ce qui faisait basculer le test d’inclusion strict du
-placeur. `2371` s’est résolu dès que l’arbre R du portage a copié les rectangles par
-valeur, comme le fait C. La disposition fdp native de `2471` varie d’une exécution à
-l’autre ; sa ligne n’enregistre donc qu’une exécution. (`42` de sfdp relève de la dérive A1, voir
-[`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
+Contrairement au premier balayage, les lignes divergentes de l’univers de 955 éléments sont
+toutes attribuées individuellement par rapport à graphviz 16.1.3 : le banc d’injection
+(`test/corpus/attribute-divergence.ts`) fournit au portage le `ND_pos` pré-routage de
+l’oracle natif et recompare, et chaque identifiant divergent est `drift-exonerated` (le
+routage et l’émission du portage reproduisent exactement l’oracle dès que la dérive du
+solveur est supprimée). Les derniers à être attribués ont été les nouveaux venus de sfdp
+`2753` et `2754` ([#257](https://github.com/knowvah/dot-engine/issues/257)) et `2825`
+([#421](https://github.com/knowvah/dot-engine/issues/421)), le 2026-12-26. `1436` pour fdp
+était une exception jusqu’à [#211](https://github.com/knowvah/dot-engine/issues/211), et
+`2717` pour fdp jusqu’à ce que [#303](https://github.com/knowvah/dot-engine/issues/303)
+porte le `mapc` de 16.1.2 (voir [portages 16.1.2](#pending-16-1-2-ports)) : le portage donne
+désormais la disposition majoritaire du natif. Avec graphviz 16.1.2, la sortie native
+elle-même pour `2717` variait entre deux dispositions (la majoritaire dans 13 à 18 tirages
+sur 20, selon le format) ; 16.1.3 ne donne que la disposition majoritaire, et `2717` réussit
+à chaque balayage. `1436`, `2760`, `2768`, `2768_1`, `2768_2`, `2769`, `2769_1` et `2769_2`
+pour fdp étaient un même défaut déterministe
+([#224](https://github.com/knowvah/dot-engine/issues/224)) et réussissent à chaque balayage
+depuis sa correction : deux clusters, ou un cluster et un nœud, de même nom partagent un
+nœud dérivé dans le `deriveGraph` natif, et le portage en construisait deux. Si une arête
+part du premier de deux clusters frères de même nom, le natif provoque une erreur de
+segmentation (`agedge` sur un nœud d’un autre graphe) ; le portage dessine le graphe et
+ignore cette arête pendant qu’il place les nœuds du cluster. L’un était un résidu par
+identifiant accepté séparément : la dérive de `pow` de la libm de l’hôte pour `241_0` sur
+sfdp (rediagnostiquée par T28 ; sa ligne d’injection indique `drift-exonerated` depuis
+`12dddc48`). Elle est inférieure à 0.01 pt depuis
+[#450](https://github.com/knowvah/dot-engine/issues/450) et son acceptation est retirée. La
+disposition NaN de `2556` pour sfdp en était un second ; elle est égale au natif depuis
+[#208](https://github.com/knowvah/dot-engine/issues/208) et son acceptation est retirée
+([A6b](#a6b-degenerate-nan-layout)). `241_0` pour fdp passe depuis
+`fix(T9): start swapped cdt faces at the new diagonal as gts does` (voir le paragraphe fdp
+sous A9). `2471` pour fdp et `2371` pour sfdp conservaient des positions d’étiquettes
+d’arête (`lp`) qui différaient après injection, c’est-à-dire que le placeur de xlabels
+choisissait un autre candidat. `2471` s’est résolu dès que le `dotneato_closest` du portage
+a arrondi comme l’évaluation de De Casteljau fusionnée et le DIST2 de clang : les ancres des
+étiquettes d’arête différaient de 1 à 2 ULP, ce qui faisait basculer le test d’inclusion
+strict du placeur. `2371` s’est résolu dès que l’arbre R du portage a copié les rectangles
+par valeur, comme le fait C. La disposition fdp native de `2471` varie d’une exécution à
+l’autre ; sa ligne n’enregistre donc qu’une exécution. (`42` de sfdp relève de la dérive A1,
+voir [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
 L’acceptation de classe ci-dessous formalise l’ensemble disculpé ;
 compteurs à jour dans les tableaux de bord par moteur
 ([`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md),
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Où commence la dérive du solveur de sfdp (partie 10, T2).** Un sfdp natif instrumenté, tracé face au portage sur de petits ids, diffère d'abord au dernier bit de `pow(dist, 1-p)` dans la force de répulsion (`lib/sfdpgen/spring_electrical.c:625,617` ; portage `spring-electrical.ts:260`). Sur `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` donne `...8811p+2` en natif et `...8812p+2` dans le portage ; `graphs-p` et `1767` commencent de la même façon. Le refroidissement adaptatif amplifie ce bit : il atteint `x[0]` à l'itération 5, `max|dx|` vaut 2.4e-9 à l'itération 100 et 3.9e-5 à 200, et le pas bascule à l'itération 244. Deux exécutions contrôlées le confirment. Avec les bits du natif à exactement ces 8 appels, la trace de 62090 lignes de `flatedge` est identique, et avec le vrai `pow` de macOS derrière un addon Node-API, 288 des 292 ids qui ne passaient pas ont des traces identiques bit à bit (les 4 autres, tous `overlap=false`, ne diffèrent qu'à `xfinal`). L'ordre des opérations et la fusion dans le solveur, le multiniveau, le quadtree et le code creux ont été écartés. C'est la libm de l'hôte, acceptée sous A1 (voir l'élément `pow` dans la liste des lacunes connues plus bas) ; `src/` n'a pas changé, donc les comptes restent à 632 sur 929. L'expérience réservée à macOS a atteint environ 923 sur 929 ; cela mesure le `pow` de l'oracle et non quelque chose que la bibliothèque sait faire sur tout hôte. `Math.pow` dans la force de répulsion passe 153 des 292 mais fait régresser 6 ids qui passent aujourd'hui, il n'a donc pas été appliqué. La ligne sfdp du tableau est égale à celle de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) : 1 divergent plus 291 acceptés donne les 292 avec graphviz 16.1.2, et un id (`linux.x86-neatosplines_neato`) y figure comme non déterministe côté oracle.
+**Où commence la dérive du solveur de sfdp (partie 10, T2).** Un sfdp natif instrumenté, tracé face au portage sur de petits ids, diffère d'abord au dernier bit de `pow(dist, 1-p)` dans la force de répulsion (`lib/sfdpgen/spring_electrical.c:625,617` ; portage `spring-electrical.ts:260`). Sur `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` donne `...8811p+2` en natif et `...8812p+2` dans le portage ; `graphs-p` et `1767` commencent de la même façon. Le refroidissement adaptatif amplifie ce bit : il atteint `x[0]` à l'itération 5, `max|dx|` vaut 2.4e-9 à l'itération 100 et 3.9e-5 à 200, et le pas bascule à l'itération 244. Deux exécutions contrôlées le confirment. Avec les bits du natif à exactement ces 8 appels, la trace de 62090 lignes de `flatedge` est identique, et avec le vrai `pow` de macOS derrière un addon Node-API, 288 des 292 ids qui ne passaient pas ont des traces identiques bit à bit (les 4 autres, tous `overlap=false`, ne diffèrent qu'à `xfinal`). L'ordre des opérations et la fusion dans le solveur, le multiniveau, le quadtree et le code creux ont été écartés. C'est la libm de l'hôte, acceptée sous A1 (voir l'élément `pow` dans la liste des lacunes connues plus bas) ; `src/` n'a pas changé, donc les comptes restent à 632 sur 929. L'expérience réservée à macOS a atteint environ 923 sur 929 ; cela mesure le `pow` de l'oracle et non quelque chose que la bibliothèque sait faire sur tout hôte. `Math.pow` dans la force de répulsion passe 153 des 292 mais fait régresser 6 ids qui passent aujourd'hui, il n'a donc pas été appliqué. La ligne sfdp du tableau est égale à celle de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) : 3 divergents plus 291 acceptés donnent les 294 avec graphviz 16.1.3, et un id (`linux.x86-neatosplines_neato1`) y figure comme non déterministe côté oracle.
 
 **Acceptation de la classe A1-drift (moteurs itératifs, appartenance calculée).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -608,12 +679,23 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 ### A4. Oracle dans un état reconnu comme défaillant (la famille init_rank / pathplan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
 > **Depuis graphviz 16.1.2, l’oracle n’écrit rien pour cette famille.** `dot`
-> ne rend plus rien lorsque la disposition signale une erreur : `1581`, `1939`,
-> `2470`, `2471`, `2796`, `2825` et `graphs-structs` sont donc des erreurs de
-> l’oracle dans le relevé, et non des lignes conformant ou diverged ; `1435` n’est
-> pas touché. Le portage les rend toujours comme décrit ci-dessous. Voir
-> [saut de rendu 16.1.2](#render-skip-16-1-2). Le texte ci-dessous décrit l’état
-> jusqu’à graphviz 16.1.1.
+> ne rend plus rien lorsque la disposition signale une erreur : `1939`, `2470`, `2471` et
+> `2796` sont donc des erreurs de l’oracle dans le relevé, et non des lignes conformant ou
+> diverged ; `1435` n’est pas touché. Le portage les rend toujours comme décrit
+> ci-dessous. Voir [saut de rendu 16.1.2](#render-skip-16-1-2). Le texte ci-dessous décrit
+> l’état jusqu’à graphviz 16.1.1.
+>
+> **`graphs-structs` n’en fait plus partie.** Une erreur d’arrondi plaçait l’extrémité de
+> son arête de port de record hors du polygone de routage. L’oracle patché accepte ce point
+> depuis graphviz!5265 ([U12](#u12)) : il route l’arête, et le portage lui est égal depuis
+> [#450](https://github.com/knowvah/dot-engine/issues/450).
+>
+> **`1581` et `2825` n’en font plus partie.** Chacun a un nœud dans un cluster et dans un
+> ensemble de rang déclaré après lui, ce qui cassait les rangs du cluster. graphviz!5195 a
+> corrigé cette cause ([U2](#u2)). L’oracle patché contient le correctif et le portage le
+> suit depuis [#376](https://github.com/knowvah/dot-engine/issues/376) : les deux graphes se
+> disposent sans erreur, et le portage est égal au natif. Ce qui est dit d’eux ci-dessous
+> est l’état antérieur à ce correctif.
 
 **Concernés (balayage graphviz 16.1) :** `1435` (structural-match, maxΔ 0.39 sur
 un point de contrôle de spline ; il valait 503 face à l’oracle 15.x — la baisse
@@ -672,9 +754,10 @@ sur les graphes sains et ne modifie la sortie que sur ce chemin d’abandon.
 l’oracle). Voir `.agent-notes/2825-rebuild-vlists-abort.md` pour le suivi
 complet du mécanisme des deux parties. `1581` n’atteint jamais l’état
 incohérent (c’est un *autre* bogue amont de fenêtre de cluster, pas
-`rebuild_vlists`) et dispose donc intégralement son graphe survivant — cet écart
-reste ouvert. La sortie de l’oracle sur `1581` est un débris de récupération
-sans sémantique définie par l’amont. Preuves :
+`rebuild_vlists`) et dispose donc intégralement son graphe survivant ; cet écart s’est
+refermé avec [#376](https://github.com/knowvah/dot-engine/issues/376). La sortie de
+l’oracle sur `1581` était un débris de récupération sans sémantique définie par l’amont.
+Preuves :
 [`1581`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1581.md).
 Sur chacune de ces entrées, c’est l’**oracle C** qui est défaillant, de l’aveu
 même de graphviz : `2471`, `1939` et `1435` sont
@@ -686,9 +769,10 @@ en amont (tickets
 [#2796](https://gitlab.com/graphviz/graphviz/-/issues/2796)) ; la seule
 tentative de correctif, la [MR brouillon !4849](https://gitlab.com/graphviz/graphviz/-/merge_requests/4849),
 reste un brouillon non fusionné (dernière modification le 2026-03-20).
-`graphs-structs` relève de l’ancienne classe de perte de routage des records
+`graphs-structs` relevait de l’ancienne classe de perte de routage des records
 (#102/#242/#274/#1323) que graphviz 15.0.0 stable rend correctement — une
-régression de l’oracle en build de développement.
+régression de l’oracle en build de développement, corrigée par graphviz!5265
+([U12](#u12)).
 
 **Ce que fait C.** Sur les membres `init_rank` (`2796`, `2471`, `1939`), le
 graphe auxiliaire des coordonnées x de dot natif ferme un cycle orienté par les
@@ -770,44 +854,74 @@ Artefacts de diagnostic : `.agent-notes/2471-stale-cluster-windows-missing-reset
 
 ### A5. Octets d’entrée invalides (représentation de l’encodage) {#a5-invalid-input-bytes-encoding-representation}
 
-**Concerné :** `1367` (diverged, maxΔ 0 — exactement une différence
-structurelle).
+**Concerné :** aucun dans le relevé depuis #207. `1367` était la seule entrée
+(diverged, maxΔ 0, une différence structurelle) ; il est désormais **conformant** et son
+acceptation est retirée. Ce qui reste sous A5 est la limite propre à l’API en chaînes et
+les deux paragraphes qui la suivent.
 
-**Ce qui diffère.** Le fichier d’entrée contient un octet de queue UTF-8 isolé
-(`0x80`) à l’intérieur d’un nom de nœud. C traite les octets de queue isolés
-0x80–0xBF comme des « caractères valides se représentant eux-mêmes »
-(`lib/common/utils.c:1200-1207`, sans avertissement), et le texte `<title>` du
-nom de nœud contourne entièrement la conversion de jeu de caractères (les
-octets d’`agnameof` vont directement à `gvputs_xml`). Le SVG de l’oracle
-contient donc l’octet brut et **n’est pas de l’UTF-8 valide** malgré
-l’encodage déclaré. Le portage décode l’entrée UTF-8 invalide avec le repli
-latin1 (`0x80 → U+0080`) et émet de l’UTF-8 bien formé (`\xc2\x80`).
+**Ce qui différait.** `1367` contient un octet de queue UTF-8 isolé (`0x80`) à l’intérieur
+d’un nom de nœud. C traite les octets de queue isolés 0x80–0xBF comme des « caractères
+valides se représentant eux-mêmes » (`lib/common/utils.c:htmlEntityUTF8`, sans
+avertissement), et le texte `<title>` du nom de nœud contourne entièrement la conversion de
+jeu de caractères (les octets d’`agnameof` vont directement à `gvputs_xml`). Le SVG de
+l’oracle contient donc l’octet brut et **n’est pas de l’UTF-8 valide** malgré l’encodage
+déclaré. Le banc du corpus décodait un tel fichier en Latin-1 (`0x80 → U+0080`), si bien
+que le portage émettait de l’UTF-8 bien formé (`\xc2\x80`).
 
-**Pourquoi c’est accepté.** La frontière d’E/S du portage, ce sont les chaînes
-JS (bibliothèque pour navigateur). Un octet brut invalide ne peut pas faire
-l’aller-retour via la valeur de retour sous forme de chaîne de `renderSvg` ;
-égaler C à l’octet reviendrait à corrompre l’encodage de sortie pour chaque
-consommateur. Le repli latin1 reflète la propre sémantique de récupération de C,
-« traité comme Latin-1 » (`utils.c:1249`). C’est une contrainte située sous le
-code — la couche de représentation — et non un comportement portable que nous
-aurions refusé de porter. Tout le reste de 1367 est conforme : nombres
-d’éléments (23 polyline / 103 text / 44 polygon / 24 path) et toutes les
-coordonnées concordent après le correctif decorate (T6).
+**Comment il a été clos.**
+[ADR-0005](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0005-byte-faithful-input.md)
+donne au portage le modèle d’octets de C. `parse` prend les octets du fichier sous forme de
+`Uint8Array` ; un octet qui n’appartient à aucune séquence UTF-8 bien formée est transporté
+comme un surrogate bas non apparié (U+DC00 + octet), mesuré comme un octet, et réécrit
+comme cet octet par `encodeBytes`. Les workers du corpus lisent et écrivent désormais des
+octets ; le même changement a donc clos le reste de la famille : `1472` (largeurs
+d’étiquettes, le décompte d’octets de l’opération `T` de xdot, les deux avertissements de
+repli en Latin-1 ; égal à l’octet au natif sur `-Tdot` et `-Txdot`), les lignes `plain` de
+`graphs-b56` sur sept moteurs, et les lignes `json` de `share-Latin1` et `windows-Latin1`.
 
-**Il en va de même pour les avertissements HTML `SIDES`.** `sidesfn`
-(`lib/common/htmllex.c`) avertit une fois pour chaque octet de la valeur qui n’est
-pas `l`, `t`, `r` ou `b`. Elle affiche l’octet avec `%c` et sa valeur `char` signée
-avec `%d`. Pour une lettre non ASCII (`é` vaut `0xC3 0xA9`), la version native écrit
-deux octets isolés, si bien que son stderr n’est pas non plus de l’UTF-8 valide. Le
-portage affiche les deux mêmes avertissements avec les mêmes nombres (`-61`, `-87`).
-Comme ses avertissements sont des chaînes JS, il montre chaque octet comme le
-caractère ayant ce point de code Latin-1 (`Ã`, `©`).
+**Ce qu’une chaîne ne peut toujours pas faire.** `renderSvg`, `tryRenderSvg` et
+`renderSvgAsync` prennent une chaîne, tout comme `parse(string)`. Une chaîne n’a aucun moyen
+de dire « l’octet `0x80` » : U+0080 est la séquence valide de deux octets `C2 80`, et c’est
+ce que le portage mesure et écrit pour lui. Un appelant qui a besoin du résultat du natif
+pour un fichier qui n’est pas de l’UTF-8 valide donne les octets à `parse`. C’est le contrat
+de l’API, et non une divergence sur une ligne du corpus. Les autres cas résiduels sont
+énumérés dans ADR-0005 : une séquence multi-octets bien formée dans une entrée en octets
+`charset=latin1` (C la convertit octet par octet, le portage garde le caractère), et les
+étiquettes de type HTML qui contiennent des octets invalides.
 
-**Il en va de même pour certaines références numériques de caractère dans les libellés.** `htmlEntityUTF8` (`lib/common/utils.c`) écrit lui-même la valeur d'une référence sur un à trois octets. Pour `&#127;`, `&#2047;`, un substitut (`&#55296;` à `&#57343;`) et toute valeur supérieure à `0xFFFF` (`&#128512;` donne `FF 98 80`), ces octets ne sont pas de l'UTF-8 valide, et la version native les écrit tels quels. Le portage écrit le caractère que désigne la référence. La largeur du texte est estimée octet par octet, donc la largeur du libellé peut aussi différer. Les libellés HTML ne sont pas concernés : expat décode leurs références en UTF-8 valide.
+**Les avertissements HTML `SIDES` montrent un octet comme un caractère.** `sidesfn`
+(`lib/common/htmllex.c`) avertit une fois pour chaque octet de la valeur qui n’est pas `l`,
+`t`, `r` ou `b`. Elle affiche l’octet avec `%c` et sa valeur `char` signée avec `%d`. Pour
+une lettre non ASCII (`é` vaut `0xC3 0xA9`), la version native écrit deux octets isolés, si
+bien que son stderr n’est pas non plus de l’UTF-8 valide. Le portage affiche les deux mêmes
+avertissements avec les mêmes nombres (`-61`, `-87`). Comme ses avertissements sont des
+chaînes JS, il montre chaque octet comme le caractère ayant ce point de code Latin-1 (`Ã`,
+`©`). #207 a laissé cela tel quel (hors de son périmètre).
 
-**Preuves.** Page de comparaison de
-[`1367`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
-(rendu côte à côte + dossier de preuves).
+**Certaines références numériques de caractère dans les étiquettes gardent leur
+caractère.** `htmlEntityUTF8` (`lib/common/utils.c`) écrit lui-même la valeur d’une
+référence sur un à trois octets. Pour `&#127;`, `&#2047;`, un surrogate (`&#55296;` à
+`&#57343;`) et toute valeur supérieure à `0xFFFF` (`&#128512;` donne `FF 98 80`), ces
+octets ne sont pas de l’UTF-8 valide, et la version native les écrit tels quels. Le portage
+écrit le caractère que désigne la référence (U+FFFD pour un surrogate). La largeur du texte
+est estimée octet par octet, donc la largeur de l’étiquette peut aussi différer. Les
+étiquettes HTML ne sont pas concernées : expat décode leurs références en UTF-8 valide. Le
+modèle d’octets pourrait désormais contenir les octets du natif, mais les écrire changerait
+la sortie pour une entrée sous forme de chaîne, ce que la décision sur #207 excluait ; la
+question est [#339](https://github.com/knowvah/dot-engine/issues/339).
+
+**Un DEL brut sous `charset=latin1` garde son unique octet.** `latin1ToUTF8`
+(`lib/common/utils.c`) n’écrit une valeur sur un octet que lorsqu’elle est inférieure à
+`0x7F` ; dans un graphe `charset=latin1`, le natif écrit donc l’octet `7F` comme `C1 BF`,
+qui n’est pas de l’UTF-8 valide. Le portage garde U+007F, comme il le fait pour `&#127;`,
+pour une entrée en chaîne comme en octets ; c’est la même question, #339.
+
+**Preuves.** Pour `1367`, l’état antérieur à #207 :
+[page de comparaison](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
+(rendu côte à côte + dossier de preuves). Pour la clôture : le tableau des lignes atteintes
+dans
+[`plans/issue-207-byte-input/harness/survey-head.md`](https://github.com/knowvah/dot-engine/blob/main/plans/issue-207-byte-input/harness/survey-head.md)
+et les 45 sondes de l’oracle rejouées par `src/common/html-entities.bytes.test.ts`.
 
 ---
 
@@ -1014,21 +1128,23 @@ fusionne désormais.
 Diagnostic complet :
 `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
-**Exception émulée (non acceptée) : `triang.c:ccw`.** Un site de contraction EST
-reproduit au bit près plutôt qu’accepté : le `ccw` de pathplan se compile en
-`fnmul`+`fmadd` (produit exact moins second produit arrondi), si bien qu’un
-point de requête égal au bit près à une extrémité de segment est testé
-ISCW/ISCCW au lieu de ISON. `shortest.c:pointintri` rejette alors les
-extrémités qui sont des sommets de polygone (« destination point not in any
-triangle ») et `makeMultiSpline` retombe sur le routage simple pour chaque
-2-cycle fusionné — un comportement massif, discret, à l’échelle du corpus, que
-le portage doit égaler. Contrairement aux sites `solve3`/`poly_init` ci-dessus
-(au fond d’arbres d’expressions compilés, correctif réfuté), `ccw` est une
-fonction compilée unique et autonome à la sémantique nette, si bien que
-`src/pathplan/triang.ts` l’émule : un chemin rapide en double simple avec une
-borne d’erreur conservatrice là où les signes simple et fusionné concordent de
-façon démontrable, et un chemin exact par produit de Dekker + BigInt dyadique
-pour les cas proches de zéro.
+**Exception émulée (non acceptée) : `visibility.c:area2`.** Un site de contraction EST
+reproduit au bit près plutôt qu’accepté : le `area2` de pathplan se compile en
+`fnmul`+`fmadd` (produit exact moins second produit arrondi), si bien que son signe n’est
+pas 0 pour tout point d’un segment, pas même pour un point de requête égal au bit près à
+une extrémité de segment. `src/pathplan/visibility.ts` fusionne le même produit, et
+`src/pathplan/triang.ts:area2Sign` prend le signe : la différence simple décide là où les
+signes simple et fusionné concordent de façon démontrable, et la valeur fusionnée le fait
+pour les cas proches de zéro. Jusqu’à graphviz!5265 ([U12](#u12)), la fonction était
+`triang.c:ccw`, et `Pshortestpath` échouait lorsque ce signe plaçait une extrémité hors de
+tous les triangles (« destination point not in any triangle ») : `makeMultiSpline` retombait
+alors sur le routage simple pour chaque 2-cycle fusionné. Depuis
+[#450](https://github.com/knowvah/dot-engine/issues/450), une extrémité située à moins de
+1e-6 à l’extérieur prend le triangle le plus proche, des deux côtés.
+<!-- Code review: the translated divergences pages still describe
+triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
+the only signal. Revisit if the next translation pass skips divergences.md or
+graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1043,10 +1159,13 @@ dispositions symétriques (nœuds de même taille sur un rang/anneau) rendent le
 quadrilatères du routeur **exactement cocirculaires** en arithmétique réelle, si
 bien que le prédicat d’incercle exact se trouve sur le fil du rasoir : l’ULP en
 entrée inverse son signe, la diagonale de la triangulation de Delaunay
-contrainte bascule, et le polygone de couloir qui fait échouer `Pshortestpath`
+contrainte bascule, et le polygone de couloir qui faisait échouer `Pshortestpath`
 dans l’oracle (« destination point not in any triangle » → repli en spline
-simple) réussit dans le portage (ou inversement). Les splines obtenues diffèrent
-d’environ 0.2–0.5pt. Cousin des **A3**/**A8** (désormais closes) : une contrainte irréductible de
+simple) réussissait dans le portage (ou inversement). Les splines obtenues différaient
+d’environ 0.2–0.5pt. Depuis graphviz!5265 ([U12](#u12)), un couloir n’échoue plus parce que
+l’arrondi place un sommet à l’extérieur ; cet effet de la classe a donc disparu ; une
+diagonale basculée peut encore choisir un autre couloir. Cousin des **A3**/**A8**
+(désormais closes) : une contrainte irréductible de
 portabilité en virgule flottante située sous la sémantique du source C — égaler
 exigerait de reproduire en JS l’arrondi exact des `sin`/`cos` de libm d’Apple.
 
@@ -1077,9 +1196,10 @@ valeur de l’oracle n’est PAS celle arrondie correctement — aucune politiqu
 `hypot` déterministe n’égale l’oracle sur les deux). `2168_1` figurait à
 l’origine dans cette classe mais est devenu conforme dès que le portage a émulé
 le `ccw` contracté en FP de l’oracle (`triang.ts` de pathplan) : son échec de
-couloir est gouverné par le rejet des extrémités-sommets de `pointintri` sous
-FMA, que le portage reproduit désormais au bit près, si bien que l’égalité d’ULP
-de la diagonale CDT n’y apparaît plus.
+couloir était gouverné par le rejet des extrémités-sommets de `pointintri` sous
+FMA, que le portage reproduisait au bit près, si bien que l’égalité d’ULP
+de la diagonale CDT n’y apparaissait plus. Depuis graphviz!5265 ([U12](#u12)), le couloir
+n’échoue d’aucun côté, et `2168_1` est égal au natif sur neato, circo, fdp et sfdp.
 
 **Pourquoi c’est accepté (irréductibilité prouvée par une expérience
 contrôlée).** Le CDT lui-même est disculpé : le `mkSurface` du portage est un
@@ -1161,7 +1281,7 @@ analyse de cause racine complète : `.agent-notes/twopi-2470-rca.md` (qui
 documente aussi que la « réussite » matinale de cet identifiant était un
 artefact d’un binaire d’oracle périmé, et non une régression du portage).
 
-**osage `1855` — bavure fp-contract sur les sommets d’obstacle.** Distinct de
+**osage `1855` — bavure fp-contract sur les sommets d’obstacle (osage, corrigé).** Distinct de
 l’entrée de miroir radial de twopi `1855` ci-dessus : sous osage, les centres de
 nœuds sont exacts au bit près par rapport à l’oracle, et les 110 différences
 d’opérations de dessin sont trois arêtes routées autour d’obstacles placées du
@@ -1181,7 +1301,11 @@ de C dans le portage par ailleurs intact donne **zéro** arête divergente,
 disculpant entièrement l’arrangement légal, la visibilité, Dijkstra et la chaîne
 de splines ; injecter seulement les `cos`/`sin` de libm de C est sans effet.
 Accepté le 2026-07-11 ; analyse de cause racine complète :
-`.agent-notes/osage-spline-family-rca.md`.
+`.agent-notes/osage-spline-family-rca.md`. Corrigé par `af7e291b`, qui modélise les
+multiplications-additions fusionnées de l’oracle : dans le balayage du 2026-12-16, `1855`
+d’osage réussit sur xdot, json et plain ; ses entrées des moteurs, json et plain sont donc
+retirées. Le même balayage retire les entrées json de fdp `2183`, `56` et `graphs-viewport`,
+désormais conformes.
 
 **Famille b29 (twopi, corrigée).** Les quatre variantes b29 partageaient un même fil du
 rasoir : l’étiquette d’arête `EqmtTyp` (`Node14732->Node14731`) se trouvait sur une
@@ -1258,7 +1382,12 @@ simple ULP au-dessus de `node8.y` autour de la valeur exactement symétrique
 cette égalité exacte ; les positions et boîtes des nœuds sont par ailleurs
 identiques au bit près à l’oracle ; **retiré le 2026-10-18** — il est conforme depuis que le DIST2 du portage prend la forme fusionnée de clang, qui tranche cette égalité exacte comme C).
 
-**Piste du moteur sfdp — `241_0` (reclassé de A9 à A1, 2026-10-23).**
+**Piste du moteur sfdp — `241_0` (reclassé de A9 à A1, 2026-10-23 ; retiré le
+2026-12-24).** Il n’a plus de différence supérieure à 0.01 pt depuis graphviz!5265
+([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) : la dérive
+ci-dessous est toujours là et ne déplace que les derniers chiffres, parce que les deux
+côtés routent désormais chaque couloir du graphe (le natif fait passer quatre extrémités
+par la nouvelle branche). Le reste de ce paragraphe est historique.
 <a id="a9-sfdp-fp-ties"></a> La piste xdot du moteur sfdp (`parity-sfdp.json`,
 `dot -Ksfdp -Txdot` natif, ±0.5) y répertoriait `241_0` comme l’égalité d’incercle
 cocirculaire du CDT. `fix(T28)` l’a rediagnostiquée avec un sfdp natif instrumenté :
@@ -1273,14 +1402,14 @@ cocirculaire du CDT. `fix(T28)` l’a rediagnostiquée avec un sfdp natif instru
   résidu de routage observé avec les positions injectées était en partie un artefact de
   l’injection et en partie le `Math.sin(9π/8)` de V8 (décalé de 1 ULP sur arm64) dans l’octogone de l’obstacle, que le
   portage prend désormais dans la libm de l’hôte (le correctif qui a aussi rendu `241_0`
-  de circo conforme). Ce qui reste est de la dérive A1.
+  de circo conforme). Ce qui restait était de la dérive A1.
 
 > **`42` de sfdp reclassé de A9 à A1-drift (synchronisation graphviz 16.1).** Il
 > était répertorié ici comme une égalité d’incercle CDT/libm. La mission a
 > constaté autre chose ([`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md)) : l’ancienne
 > bascule de couloir était un mauvais portage FMA côté portage dans la géométrie
-> du couloir multispline, corrigé par `f66ac638` (`fix(neato): mirror fma
-> contraction in multispline routing geometry`) ; avec les positions natives
+> du couloir multispline, corrigé par `f66ac638` (`fix(neato): mirror fma contraction in multispline
+> routing geometry`) ; avec les positions natives
 > injectées, le portage reproduit désormais exactement le xdot natif. Le résidu
 > restant (décalages de nœuds de 0.06-0.65 pt) est de la dérive itérative,
 > amorcée par un désaccord de 1 ULP entre le `pow(dist, 2)` de libm d’Apple et le
@@ -1308,7 +1437,7 @@ cas sur 6 (Δ 7.1e-15 et 5.7e-14) — le fil du rasoir du seuil de scission qui
 fait basculer le nombre de subdivisions. Irréductible : aucun `hypot` portable ne
 reproduit celui de libm d’Apple (le précédent d’`arm-pow.ts` pour la même
 frontière). `sfdp.241_0`, jadis accepté dans cette classe,
-relève de la dérive A1 depuis T28 (voir ci-dessus). `sfdp.42` ne relève **pas** de cette classe :
+relevait de la dérive A1 depuis T28 et est retiré (voir ci-dessus). `sfdp.42` ne relève **pas** de cette classe :
 son entrée de registre est A1 (`comparisons/sfdp-42.md`), et la sonde ci-dessus
 ne l’a pas expliqué.
 
@@ -1333,15 +1462,25 @@ correction de l’injecteur d’attribution pour qu’il accepte les nœuds nomm
 non injecté qui entraînait ses arêtes incidentes. L’acceptation de `2095` pour
 sfdp relevait du même angle mort — une nouvelle régénération de l’attribution
 sfdp (2026-07-22) avec l’injecteur corrigé a confirmé qu’il s’injecte lui aussi à
-0, et son acceptation a été retirée (voir la note `2095 reclassé` ci-dessus).
+0, et son acceptation a été retirée (voir la note `2095 reclassified` ci-dessus).
 
-**sfdp `2168_3` — `sin` d'Apple libm à 1 ULP dans `poly_init` (clos, irréductible).** **Concerné :** sfdp `2168_3` (stderr uniquement : le portage émet un avertissement `Pshortestpath` supplémentaire ; le parcours de la piste xdot passe, car les deux côtés retombent sur des lignes droites). **Ce qui diffère :** `shapes.c:2329` calcule `temp = GAP / sin(gamma)` (portage `src/common/poly-sizing.ts:379`) ; pour gamma = 1.0092081171617377, la libm de macOS renvoie 0.8464104077694533, V8 la valeur correctement arrondie 0.8464104077694532 (1 ULP). L'écart atteint le routeur multispline (`neatosplines.c:428,444` → `multispline.c:598`) comme point de routeur 10/18, y 28.391789367446776 contre …78 ; le trapèze cocirculaire (points 9, 10, 15, 16) est alors triangulé avec une autre diagonale de Delaunay, de sorte que le polygone de couloir de l'arête 1 diffère et que `Pshortestpath` échoue sur le polygone du portage. **Pourquoi accepté :** une expérience contrôlée n'injectant que cette valeur de `sin` rend stderr, triangles, polygones et xdot identiques au natif (`atan2` seul ne suffit pas) ; les positions sfdp sont identiques au bit près, et le prédicat incircle, pathplan, le hypot de `makeObstacle` et l'ordre arithmétique de l'anneau de contour ont été écartés. Y correspondre exige un modèle exact au bit du `sin` d'Apple, dont le source n'est pas public ; aucun code portable ne peut le reproduire (même frontière que le précédent `arm-pow.ts`). **Preuve :** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), ligne 2026-10-20 T13.
+**sfdp `2168_3` — `sin` d’Apple libm à 1 ULP dans `poly_init` (résolu le 2026-12-24).** Depuis graphviz!5265 ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)), les deux côtés routent l’arête et n’affichent rien, et le xdot est égal à l’octet ; la différence de `sin` est toujours là et ne change aucune sortie. Le reste de ce paragraphe est historique. **Concerné :** sfdp `2168_3` (stderr uniquement : le portage émet un avertissement `Pshortestpath` supplémentaire ; le parcours de la piste xdot passe, car les deux côtés retombent sur des lignes droites). **Ce qui diffère :** `shapes.c:2329` calcule `temp = GAP / sin(gamma)` (portage `src/common/poly-sizing.ts:379`) ; pour gamma = 1.0092081171617377, la libm de macOS renvoie 0.8464104077694533, V8 la valeur correctement arrondie 0.8464104077694532 (1 ULP). L’écart atteint le routeur multispline (`neatosplines.c:428,444` → `multispline.c:598`) comme point de routeur 10/18, y 28.391789367446776 contre …78 ; le trapèze cocirculaire (points 9, 10, 15, 16) est alors triangulé avec une autre diagonale de Delaunay, de sorte que le polygone de couloir de l’arête 1 diffère et que `Pshortestpath` échoue sur le polygone du portage. **Pourquoi accepté :** une expérience contrôlée n’injectant que cette valeur de `sin` rend stderr, triangles, polygones et xdot identiques au natif (`atan2` seul ne suffit pas) ; les positions sfdp sont identiques au bit près, et le prédicat incircle, pathplan, le hypot de `makeObstacle` et l’ordre arithmétique de l’anneau de contour ont été écartés. Y correspondre exige un modèle exact au bit du `sin` d’Apple, dont le source n’est pas public ; aucun code portable ne peut le reproduire (même frontière que le précédent `arm-pow.ts`). **Preuve :** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), ligne 2026-10-20 T13.
 
 ---
 
 ### A10. Limite de taille de `Map` de V8 dans l’empaquetage de polyominos (`2784`, cinq moteurs à empaquetage) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
-**État avec graphviz 16.1.3 : aucune entrée active.** Le changement de pagination de 16.1.3 ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) fait de `2783` et `2784` des structural-match dans le relevé `dot` ; ils ont donc quitté son ensemble conformant et tous les balayages, et leurs entrées de registre sont retirées. La limite elle-même est inchangée et s’applique de nouveau s’ils rejoignent les balayages. Le reste de cette section décrit graphviz 16.1.2.
+**État avec graphviz 16.1.3 : actif, mais hors des balayages et sans entrées depuis le
+2026-12-25** (dernier paragraphe de cette section). 16.1.3 sature la taille de page
+([#358](https://github.com/knowvah/dot-engine/issues/358),
+`lib/common/emit.c:init_job_pagination`), et le portage aussi ; `2783` et `2784` sont donc
+conformant dans le relevé `dot`. La limite elle-même est inchangée. Le portage lève
+`Map maximum size exceeded` sur les deux identifiants, sur les cinq moteurs, en xdot,
+`json` et imagemap (30 exécutions sur 30, 2026-12-14). L’oracle patché 16.1.3 termine : sur
+`2783` avec `circo`, il affiche le pas 2147483647 et 2 011 656 764 cellules, les mêmes
+nombres que ceux que le portage atteint, à 68.4 Go résidents (2026-12-15).
+
+Le reste de cette section décrit graphviz 16.1.2.
 
 **Concernés :** `2784` et `2783` sur `circo`, `twopi`, `neato`, `fdp` et `sfdp`.
 Le portage lève une erreur sur les balayages xdot, `json` et imagemap des cinq
@@ -1352,10 +1491,11 @@ lève une erreur). Le natif met de 180 à 410 s sur ces entrées, de sorte qu’
 ligne `json` ou imagemap peut aussi apparaître comme une erreur de l’oracle quand
 la machine est chargée. Sur `dot`, `osage` et `patchwork`, les deux réussissent.
 
-`2783` a la même forme que `2784` et est entré dans les balayages avec graphviz 16.1.2. Ses
-15 lignes d’erreur du portage n’ont pas encore d’entrée de registre ; les tableaux
-de bord les affichent donc comme des erreurs de portage non acceptées, tout comme
-les lignes `json` de `2784` sur `twopi`, `neato`, `fdp` et `sfdp`.
+`2783` a la même forme que `2784` et est entré dans les balayages avec graphviz 16.1.2. Avec 16.1.2, ses
+15 lignes d’erreur du portage n’avaient pas d’entrée de registre ; les tableaux de bord les
+affichaient donc comme des erreurs de portage non acceptées, tout comme les lignes `json` de
+`2784` sur `twopi`, `neato`, `fdp` et `sfdp`. De `1ac8efd5` jusqu’aux entrées 16.1.3
+ci-dessus, aucune des 30 lignes n’en avait.
 
 **Ce qui se passe.** `lib/pack/pack.c` consigne les cellules qu’occupe une
 composante dans un `PointSet`. Pour `2784` (un unique nœud de 3e16 pt de haut,
@@ -1369,21 +1509,25 @@ JavaScript, que V8 plafonne à 2^24 entrées ; il lève donc
 une lacune logique ; la cause est l’arithmétique fidèle de `97fcccd8` (avant
 elle, le portage calculait une petite disposition erronée et n’atteignait jamais
 la limite). Le résultat accepté est une erreur levée plutôt qu’un verdict
-`diverged` ; les entrées de `accepted-divergences-engines.json`,
-`accepted-divergences-json.json` et `accepted-divergences-map.json` déclarent donc
-`verdict: "port-error"` avec `errIncludes: "Map maximum size exceeded"` : elles
-n’acceptent une erreur du portage que si elle porte ce message. Un autre échec sur
-`2784` apparaîtrait comme une faute non acceptée, et
-`registry-staleness.test.ts` signalerait l’entrée comme périmée. Preuves :
+`diverged` ; jusqu’au 2026-12-26, les entrées de `accepted-divergences-engines.json`,
+`accepted-divergences-json.json` et `accepted-divergences-map.json` déclaraient donc
+`verdict: "port-error"` avec `errIncludes: "Map maximum size exceeded"`. Preuves :
 [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/2784-pack-cells.md).
 
-### A11. Ordre des faces de Delaunay dans GTS sur entrée dégénérée — irréductible {#a11-gts-delaunay-face-order-on-degenerate-input}
+**Exclus des balayages depuis le 2026-12-25.** Les deux identifiants figurent dans
+`test/corpus/engine-exclusions.json` pour ces cinq moteurs : le natif a besoin de plusieurs
+minutes et d’environ 65 Go à chaque fois pour confirmer cette limite. Leurs entrées de
+registre sont retirées. Un autre échec sur ces identifiants n’apparaîtrait plus dans les
+balayages.
 
-**Concerné :** Les mises en page qui trianguent via GTS (`lib/neatogen/delaunay.c` ; l’oracle 16.1 lie GTS 0.7.6) lorsque l’entrée est dégénérée : points situés sur des arêtes ou grilles cocirculaires.
+### A11. Ordre des faces de Delaunay dans GTS sur entrée dégénérée — CLOS {#a11-gts-delaunay-face-order-on-degenerate-input}
 
-**Ce qui diffère.** Le port numérote les faces de Delaunay et ordonne les voisins de chaque face (`neigh`) selon l’ordre de création. Le GTS natif numérote les faces dans l’ordre de `GHashTable` : `closest_face` itère une table indexée par pointeur, si bien que les identifiants de face et l’ordre des voisins dépendent des adresses du tas et varient d’une exécution à l’autre. Tout ce qui découle de l’ordre des faces peut donc différer d’une exécution native donnée.
-
-**Pourquoi c’est accepté.** Il n’existe aucune cible déterministe. 60 exécutions du binaire natif sur une même entrée dégénérée ont produit 22 sorties distinctes, même avec ASLR désactivé et `MallocNanoZone=0` ; la variation est une propriété de l’oracle située sous le code, non un défaut du port. Comparez les faces par ensemble de sommets, non par identifiant. Preuve : notes GTS de la partie 3 (`.agent-notes/post-16-1-followups-3.md`, « GTS face vertex order and nondeterminism »).
+Clos par [U13](#u13) : l’oracle triangule sans GTS, et donne ses faces dans un ordre fixe
+unique que le portage suit ([#433](https://github.com/knowvah/dot-engine/issues/433)). GTS
+numérotait les faces dans l’ordre d’une table indexée par pointeur, si bien que l’ordre du
+natif lui-même changeait d’une exécution à l’autre : 60 exécutions sur une même entrée
+dégénérée ont donné 22 sorties. `test/triangulation/oracle.test.ts` compare les faces avec
+celles de C, dans l’ordre.
 
 ### A12. Pas de préfixe `<stdin>: ` sur les erreurs du lexer {#a12-no-stdin-prefix-on-lexer-errors}
 
@@ -1391,15 +1535,16 @@ n’acceptent une erreur du portage que si elle porte ce message. Un autre éche
 
 **Ce qui diffère.** La CLI native `dot` lisant l’entrée standard affiche `<stdin>: syntax error in line N …` ; le port affiche le même message sans le préfixe `<stdin>: `.
 
-**Pourquoi c’est accepté.** `aagerror` (`lib/cgraph/scan.l:157`) n’ajoute `InputFile: ` que lorsque `InputFile` est défini. La CLI le fixe à `<stdin>` en lisant l’entrée standard ; le point d’entrée de bibliothèque `agmemread`, que le port reproduit, le laisse non défini et n’affiche aucun préfixe. Le port n’a pas de CLI, donc rien à signaler. La sonde stderr normalise le préfixe lors de la comparaison.
+**Pourquoi c’est accepté.** `aagerror` (`lib/cgraph/scan.l:157`) n’ajoute `InputFile: ` que lorsque `InputFile` est défini. La CLI le fixe à `<stdin>` en lisant l’entrée standard ; le point d’entrée de bibliothèque `agmemread`, que le port reproduit, le laisse non défini et n’affiche aucun préfixe. Le port n’a pas de CLI, il n’y a donc pas d’`InputFile` à signaler. La sonde stderr normalise le préfixe lors de la comparaison.
 
-### A13. Couleur de remplissage libérée dans la relecture de `_background` (svg) {#a13-freed-fill-in-the-background-replay}
+### A13. Couleur de remplissage libérée dans la relecture de `_background` (svg) — CLOS {#a13-freed-fill-in-the-background-replay}
 
-**Concerné :** Sortie svg pour une entrée dont le `_background` (ou le `_draw_` du graphe) écrit à la main a une première opération remplie sans couleur de remplissage propre, sur un graphe ayant un `bgcolor` en dégradé tel que `bgcolor="red:blue"`.
-
-**Ce qui diffère.** Le natif affiche `fill=""` sur cette opération ; le port affiche le premier arrêt du dégradé. xdot se résout en RGBA et concorde avec le port, de sorte que seul svg diffère.
-
-**Pourquoi c’est accepté.** `emit_background` libère `clrs[0]` (`lib/common/emit.c:1518`) alors que l’état de remplissage de svg pointe encore dessus (`gvrender_resolve_color` conserve `color->u.string = name`, `lib/gvc/gvrender.c:193`) ; la sortie native est donc de la mémoire libérée, pas une couleur ; c’était `fill=""` dans 8 exécutions mesurées sur 8. Le port affiche la couleur que C voulait. Aucune entrée du corpus n’atteint ce cas ; `src/gvc/emit-xdot.test.ts` le fige.
+graphviz 16.1.3 libère les couleurs d’arrêt d’un `bgcolor` en dégradé après que `emit_xdot`
+a rejoué les opérations de dessin du graphe, et non avant (issue amont
+[2884](https://gitlab.com/graphviz/graphviz/-/issues/2884)). Une opération sans couleur de
+remplissage propre affiche désormais le premier arrêt du dégradé dans la sortie native
+aussi, comme le portage l’a toujours fait. `src/gvc/emit-xdot.test.ts` et `draw-replay-a13`
+comparent les deux exactement.
 
 ### A14. Une arête auxiliaire par paire de clusters frères (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
@@ -1428,6 +1573,104 @@ Preuve : [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 ---
 
+### A16. Un caractère partiel à la fin d’une chaîne xdot est abandonné {#a16-partial-character-in-an-xdot-string}
+
+**Concerné :** du texte xdot écrit à la main ou par un autre outil, quand le nombre d’octets d’une chaîne se termine à l’intérieur d’un caractère multi-octets. Ce texte vient de trois endroits : `_background`, un attribut de dessin stocké que `-Tjson` relit (par exemple `_tldraw_`), et un attribut que `getDrawOps` lit parce que le moteur de rendu ne l’a pas remplacé (par exemple `_draw_` sur un nœud invisible). Graphviz n’écrit jamais un tel nombre. Aucune entrée du corpus connue n’en contient un.
+
+**Ce qui diffère.** La chaîne s’arrête à son dernier caractère entier. Le natif (`lib/xdot/xdot.c:parseString`) garde aussi les premiers octets du suivant, qui ne sont pas de l’UTF-8 valide : `T 1 2 0 5 1 -ÿ` a le texte `""` dans le portage et l’unique octet `C3` en natif. Un message qui nomme la chaîne change avec elle : pour `S 5 -bold中`, le natif avertit que le style `bold` + `E4` n’est pas pris en charge, et le portage lit le style pris en charge `bold` et n’affiche rien. Le nombre d’opérations et l’indicateur d’erreur d’analyse sont les mêmes : les deux s’arrêtent au nombre et abandonnent les opérations qui suivent, sans avertissement.
+
+**Pourquoi c’est accepté.** Décision du mainteneur sur [#330](https://github.com/knowvah/dot-engine/issues/330) : le flux d’opérations suit C, et le caractère partiel est abandonné. `src/xdot/parse-string-bytes.test.ts` le fige par comparaison avec la sortie de libxdot.
+
+### A17. Fisheye topologique : positions finies là où C divise par zéro {#a17-topological-fisheye}
+
+**Concerné :** `@knowvah/dot-engine/topfish` uniquement, pour un graphe d’un seul nœud, un
+graphe dont tous les nœuds sont au même endroit ou sur une même ligne, ou un graphe ayant
+tant de nœuds au même endroit qu’un voisinage entier (jusqu’à 41 éléments) n’a aucune
+étendue.
+
+**Ce qui diffère.** Le `rescale_layout_polar` de Smyrna (`lib/topfish/rescale_layout.c`)
+divise par la hauteur de la disposition et par la longueur d’arête moyenne autour de chaque
+élément, et donne NaN ou l’infini quand l’une vaut 0. Le portage donne toujours des
+positions finies à l’intérieur de la zone. Il montre aussi le foyer comme un élément à part
+quand plus de `fineNodes` nœuds se trouvent dessus, là où C peut le fusionner. Quatre choses
+n’ont aucun effet sur le fait que les images soient justes, mais font différer celles du
+portage d’une exécution donnée de Smyrna : l’ordre des voisins (celui de C suit les adresses
+mémoire), le choix entre les deux diagonales de points sur un cercle, les nombres aléatoires
+(fixés ici), et la zone, qui n’est pas ramenée à des nombres entiers.
+
+**Pourquoi c’est accepté.** Un visualiseur ne peut pas dessiner un nœud à NaN.
+[ADR-0009](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0009-topological-fisheye.md)
+énumère chaque différence avec sa raison. `test/topfish/oracle.test.ts` compare chaque étape
+avec celle de C et épingle les graphes pour lesquels C ne donne pas de position finie ;
+`src/topfish/topfish.test.ts` vérifie celles du portage sur les mêmes graphes.
+
+### A18. Suppression des chevauchements : les arêtes de Delaunay de points sur un même cercle — CLOS {#a18-delaunay-edges}
+
+Clos par [U13](#u13) : l’oracle suit désormais les mêmes règles que le portage
+([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md)),
+et les 14 lignes xdot acceptées réussissent toutes, comme leurs lignes `json`, imagemap et
+`plain`. Il ne reste aucune entrée. Du 2026-12-23
+([#430](https://github.com/knowvah/dot-engine/issues/430)) jusque-là, le portage prenait la
+diagonale partant du point de plus petit numéro parmi quatre points sur un cercle, là où le
+natif prenait celle que GTS atteignait en premier par hasard, et le portage gardait des
+arêtes de l’enveloppe convexe que GTS omettait. La
+[page de comparaison](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md)
+conserve la trace.
+
+---
+
+## Correctifs amont embarqués (série U) {#u-series}
+
+L’oracle de conformité est graphviz 16.1.3 plus les correctifs de
+`test/corpus/oracle-patches/`
+([ADR-0003](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0003-upstream-fix-forward.md),
+[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+Le correctif de U1 a été fusionné en amont après le tag 16.1.3, sous `e0c59b69a`
+(graphviz 17.0.0). Le correctif embarqué est désormais ce commit fusionné, reporté par
+cherry-pick sur le tag 16.1.3.
+Une ligne n’entre dans la série U qu’une fois sa merge request amont déposée
+(ADR-0003, D2) ; le correctif est embarqué à partir de là, et le portage suit le correctif
+C. Un correctif qui n’existe que comme branche ou issue d’un fork reste là où il est (par
+exemple sous A15 ou la partie 10). Une entrée de la série U n’est pas un écart accepté : le
+portage et l’oracle patché concordent, et le correctif est retiré quand le correctif amont
+atteint une version que nous épinglons.
+
+U2 à U4 ont été embarqués le 2026-12-12, avant le portage
+([#374](https://github.com/knowvah/dot-engine/issues/374)). Le portage suit U2 depuis
+[#376](https://github.com/knowvah/dot-engine/issues/376), U3 depuis
+[#377](https://github.com/knowvah/dot-engine/issues/377) et U4 depuis
+[#378](https://github.com/knowvah/dot-engine/issues/378).
+
+| U# | Correctif | Amont (MR/issue) | Patch | État | Retirer quand |
+|---|---|---|---|---|---|
+| U1 {#u1} | `canon` dans `-Tplain` et `-Tplain-ext` ne lit plus de mémoire libérée quand il affiche une étiquette qui n’a pas besoin de guillemets ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (amont `e0c59b69a`) | fusionné en amont (17.0.0), embarqué sur 16.1.3 | au passage de l’épinglage à une version qui contient `e0c59b69a` |
+| U2 {#u2} | Un nœud qui est à la fois dans un cluster et dans un ensemble de rang quitte le cluster, quel que soit celui des deux qui vient en premier dans l’entrée ; les clusters et les ensembles de rang ne sont donc plus joints : `rank.c:collapse_sets` traite les ensembles de rang avant les clusters. Change 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 et 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (amont `7bc51aef8`) | fusionné en amont, embarqué sur 16.1.3 ; le portage le suit depuis [#376](https://github.com/knowvah/dot-engine/issues/376) | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U3 {#u3} | Un ensemble contraint à la fois au premier et au dernier rang reste au premier, avec un avertissement, au lieu de créer un cycle (`trouble in init_rank`) : `rank.c:minmax_edges`. Un ensemble est au premier rang avec `min` ou `source`, et au dernier avec `max` ou `sink`. Change 1328 et 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (amont `4807dd738`) | fusionné en amont, embarqué sur 16.1.3 ; le portage le suit depuis [#377](https://github.com/knowvah/dot-engine/issues/377) | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U4 {#u4} | `concentrate=true` : les têtes des arêtes fusionnées sont découpées à leur propre nœud, les arêtes répétées vers et depuis les clusters sont dessinées une seule fois, et les arêtes vers des ports différents d’un nœud ne sont plus abandonnées. Change 2764, 2764_1, 2765, 2765_1 et graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (amont `864ff4d98`, `9d92fadfd`, `8ef1a9aee`) | fusionné en amont, embarqué sur 16.1.3 ; le portage le suit depuis [#378](https://github.com/knowvah/dot-engine/issues/378) | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U5 {#u5} | neato ne libère plus un polygone deux fois, ni ne laisse de fuite, quand le routage d’une seule arête échoue : `multispline.c:genroute`, `neatosplines.c:makeSpline` | [graphviz!5184](https://gitlab.com/graphviz/graphviz/-/merge_requests/5184) / [graphviz#2883](https://gitlab.com/graphviz/graphviz/-/issues/2883) | `0007`, `0008`, `0009` (amont `6ff8b0fc9` sans son incrément de révision de plugin, `842a7cf1f`, `54fcdfaab`) | fusionné en amont, embarqué sur 16.1.3 ; mémoire seulement, rien à porter | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U6 {#u6} | `mode=hier` avec plus de dimensions que de nœuds n’écrit plus au-delà des vecteurs de direction : `stress.c:sparse_stress_subspace_majorization_kD` | [graphviz!5193](https://gitlab.com/graphviz/graphviz/-/merge_requests/5193) / [graphviz#2888](https://gitlab.com/graphviz/graphviz/-/issues/2888) | `0010` (amont `7ca2a9cbe`) | fusionné en amont, embarqué sur 16.1.3 ; le portage le suit | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U7 {#u7} | `mode=KK` avec `model=circuit` ou `model=mds` indexe ses matrices par identifiant de nœud, et non par numéro de séquence. `model=circuit` donne désormais une disposition circuit sur un graphe connexe ; avant, il avertissait toujours et utilisait les plus courts chemins : `circuit.c:circuit_model`, `neatoinit.c:mds_model` | [graphviz!5194](https://gitlab.com/graphviz/graphviz/-/merge_requests/5194) / [graphviz#2889](https://gitlab.com/graphviz/graphviz/-/issues/2889) | `0012` (amont `4e1ec91f8`) | fusionné en amont, embarqué sur 16.1.3 ; le portage le suit | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U8 {#u8} | fdp efface les pointeurs vers les nœuds dérivés quand il libère le graphe dérivé, et le libère quand la disposition d’un cluster échoue : `fdpgen/layout.c` | [graphviz!5198](https://gitlab.com/graphviz/graphviz/-/merge_requests/5198), [graphviz!5200](https://gitlab.com/graphviz/graphviz/-/merge_requests/5200) / [graphviz#2891](https://gitlab.com/graphviz/graphviz/-/issues/2891) | `0011`, `0013`, `0014`, `0015` (amont `e1cdadf8f`, `5d3e7ce8d`, `a8503da7c`, `92b342996`) | fusionné en amont, embarqué sur 16.1.3 ; le portage les efface aussi, sans changement de sortie | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U9 {#u9} | `gvpack` garde ses clones de clusters hors des enregistrements d’entrée, et ne s’arrête que sur les erreurs, pas sur les avertissements | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (amont `9f697e4cc`, `b257aea96`, `ff376b9dd`) | fusionné en amont, embarqué sur 16.1.3 ; `gvpack` n’est pas porté | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U10 {#u10} | `TB_balance` additionne les poids d’arêtes sur 64 bits : `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (amont `fc6e494c4`) | fusionné en amont, embarqué sur 16.1.3 ; rien à porter : le portage additionne les poids en doubles, qui ne bouclent pas | au passage de l’épinglage à une version qui contient le correctif fusionné |
+| U11 {#u11} | La suppression de chevauchements Prism ne considère que deux nœuds se chevauchent que s’ils le font. Depuis Graphviz 12.0.0, deux nœuds à une hauteur similaire comptaient, si éloignés qu’ils soient, si bien que prism les tenait écartés et ne pouvait pas réduire une disposition qui avait de la place. Une position NaN ne fait plus planter le balayage : `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | déposé | une version qui le contient est épinglée |
+| U12 {#u12} | Une extrémité d’arête qu’une erreur d’arrondi place juste à l’extérieur du polygone de routage (de moins de 1e-6) ne fait plus échouer `Pshortestpath` : le triangle le plus proche la prend. Avant, dot perdait l’arête, et les autres moteurs la dessinaient, ainsi que les arêtes parallèles, sur un même chemin de repli : `shortest.c:Pshortestpath`, `findtri` ; `triang.c:ccw` devient `area2`. Change graphs-structs, tree-doc-dotguide-structs, tree-doc-infosrc-record et tree-graphs-directed-structs sur dot, et certains de 2168_1 à 2168_4, 241_0, 241_1, 42 et tree-graphs-undirected-ngk10_4 sur circo, twopi, neato, fdp et sfdp | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`, `0028` | déposé ; le portage le suit depuis [#450](https://github.com/knowvah/dot-engine/issues/450) | une version qui le contient est épinglée |
+| U13 {#u13} | La triangulation de Delaunay n’utilise plus GTS. Elle est exacte, prend la diagonale partant du point de plus petit numéro parmi des points sur un même cercle, et donne le même résultat à chaque exécution. Elle sert à la suppression de chevauchements prism, au `smoothing` de sfdp et au routage des arêtes autour des obstacles, où d’autres triangles peuvent donner un autre tracé : `delaunay.c:delaunay_tri`, `get_triangles`, `UG_graph`, `mkSurface` ; nouveaux `triangulation.c`, `delaunator.c`, `constrained.c`, `predicates.c`. Met fin à A11 et A18 | [graphviz!5266](https://gitlab.com/graphviz/graphviz/-/merge_requests/5266), [graphviz!5267](https://gitlab.com/graphviz/graphviz/-/merge_requests/5267), [graphviz!5268](https://gitlab.com/graphviz/graphviz/-/merge_requests/5268), [graphviz!5269](https://gitlab.com/graphviz/graphviz/-/merge_requests/5269) / [graphviz#2920](https://gitlab.com/graphviz/graphviz/-/issues/2920) | `0029` à `0036` | déposé (les trois dernières comme brouillons) ; le portage le suit depuis [#433](https://github.com/knowvah/dot-engine/issues/433) | une version qui le contient est épinglée |
+
+**Historique de U1.** Jusqu’au correctif 0001, l’étiquette libérée était un bogue accepté de
+l’oracle (classe A4, « canon() use-after-free »). `canon` (`lib/common/output.c`) libérait
+la référence issue d’`agstrdup` avant de renvoyer la chaîne ; le natif affichait donc une
+étiquette vide ou illisible pour un texte comme `\N` suivi d’un autre texte. Le portage
+affichait le texte correct. L’oracle patché affiche ce texte aussi. Des 64 entrées `plain`
+acceptées qui reposaient sur ce bogue, 57 sont retirées : chaque identifiant sur chaque
+moteur, sauf `graphs-b56`. Les 7 entrées `graphs-b56` sont restées, avec une nouvelle
+raison : le natif écrit l’octet Latin-1 brut de cette étiquette sous `charset=latin1`, et le
+portage affichait de l’UTF-8. #207 a retiré ces 7 aussi : avec une entrée en octets, le
+portage écrit le même octet brut ([A5](#a5-invalid-input-bytes-encoding-representation)).
+L’amont a corrigé le défaut à sa source : le `e0c59b69a` fusionné fait qu’`agstrcanon`
+(`lib/cgraph/write.c`) renvoie toujours le tampon de l’appelant, et avec 16.1.3 ce commit a
+remplacé le correctif `output.c` d’origine.
+
 ## Portages 16.1.1 en attente {#pending-16-1-1-ports}
 
 L’oracle est passé de graphviz 16.1.0 à 16.1.1 ([ADR-0002](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0002-graphviz-16.1.1-oracle.md)). Chaque changement amont ci-dessous éloigne certains identifiants du portage, qui suit encore 16.1.0 à cet endroit, tant que le changement n’est pas porté. Les comptes proviennent de la classification de la remise à niveau de référence (`plans/graphviz-16-1-1-rebaseline/classification/`), qui a ramené à une cause chaque changement de verdict entre les deux oracles. Ce ne sont pas des écarts acceptés : chacun est un travail ouvert sur son ticket.
@@ -1450,7 +1693,7 @@ changement est porté. Le tableau est conservé comme historique. Les 34
 identifiants de #158, les 4 de #160, `2783` (#164) et 14 entrées ajoutées par 16.1.1
 sont de nouveau conformant sur `dot` et de retour dans chaque balayage.
 
-## Portages 16.1.2 en attente {#pending-16-1-2-ports}
+## Portages 16.1.2 {#pending-16-1-2-ports}
 
 L’oracle est passé de graphviz 16.1.1 à 16.1.2
 ([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
@@ -1458,80 +1701,242 @@ La classification de la remise à niveau de référence
 (`plans/graphviz-16-1-2-rebaseline/classification/`) a ramené à une cause chaque
 résultat qui a changé. Seuls deux changements amont déplacent un résultat du
 corpus : le saut de rendu, décrit dans la section suivante, et le changement de
-`mapc` ci-dessous. Ce ne sont pas des écarts acceptés : chacun est un travail
-ouvert sur son ticket.
+`mapc`. Aucun des deux n’est un écart accepté. Le changement de `mapc` est porté
+([#303](https://github.com/knowvah/dot-engine/issues/303)) : `mapc` cherche désormais le
+nom de l’extrémité d’une arête dans la table des clusters et garde le cluster quand
+`is_a_cluster` est vrai, si bien qu’une extrémité qui nomme un cluster `cluster=true` ou un
+cluster à la casse différente devient une arête de cluster, comme en natif. Son seul
+identifiant du corpus, `2717` pour fdp (le natif plantait en 16.1.1 et rend en 16.1.2),
+avait un nœud `domestic_cats` en trop ; il est désormais égal à la disposition majoritaire
+du natif en svg, xdot, `-Tdot`, `plain` et `json`, et l’imagemap était déjà conformant.
+Le `2717` natif est non déterministe : sur 20 tirages par format, il donne l’une de deux
+dispositions, la majoritaire dans 13 (`plain`) à 18 (`json`) d’entre eux
+(`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). Le saut de rendu n’est pas porté
+([#299](https://github.com/knowvah/dot-engine/issues/299)) : le portage garde le
+comportement de libgvc et rend après une erreur de disposition. Ses 26 identifiants du
+relevé `dot` et 5 identifiants de moteur sont des erreurs de l’oracle, et ses 3 goldens
+gardent leur référence 16.1.1 ; voir [saut de rendu 16.1.2](#render-skip-16-1-2).
 
-| ticket | changement amont | identifiants déplacés en 16.1.2 | moteurs |
-|---|---|---|---|
-| [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc` décide si un sous-graphe est un cluster avec `is_a_cluster`, et non par le préfixe de nom `cluster` | 1 : `2717`. Le natif plantait en 16.1.1 et rend en 16.1.2 ; le portage ajoute encore un nœud `domestic_cats` et diverge sur les balayages xdot, `json` et `plain` (l’imagemap est conformant) | `fdp` |
-| [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` ne rend plus rien quand la disposition signale une erreur | 34 identifiants du relevé, 5 identifiants de moteur et 3 goldens : voir [saut de rendu 16.1.2](#render-skip-16-1-2) | tous |
-| [#300](https://github.com/knowvah/dot-engine/issues/300) | `flat_edges` saute les boucles dans le parcours `other` | aucun dans le corpus balayé | `dot` |
-| [#301](https://github.com/knowvah/dot-engine/issues/301) | `conc_slope` se rabat sur une valeur par défaut quand un nœud n’a ni arête entrante ni arête sortante | aucun dans le corpus balayé | `dot` |
-| [#302](https://github.com/knowvah/dot-engine/issues/302) | `reallyroutespline` échoue quand aucun point de découpe n’est trouvé | aucun dans le corpus balayé (l’entrée en quarantaine `2746` ne plante plus en natif ; c’est désormais un saut de rendu) | tous |
+Graphviz 16.1.2 ajoute sept entrées. [#298](https://github.com/knowvah/dot-engine/issues/298)
+en a admis six dans le corpus : `2745`, `2762`, `2762_1`, `2764`, `2764_1`
+et `2870_3`. `2762`, `2762_1`, `2764` et `2764_1` sont conformant en svg, xdot,
+`-Tdot`, `plain`, `json` et imagemap ; `2745` était un saut de rendu jusqu’à ce que
+l’oracle patché prenne graphviz!5211 ([U3](#u3)). `2764` et
+`2764_1` sont les entrées amont pour le repli de `conc_slope` quand un nœud n’a pas
+d’arêtes entrantes ou sortantes, que [#301](https://github.com/knowvah/dot-engine/issues/301)
+a porté : sur ces deux entrées, le portage contraignait alors la pente d’extrémité d’une
+arête comme le fait 16.1.2, et le dessin était le même, parce que le morceau du tracé que
+cette pente façonne se trouve à l’intérieur du nœud de tête. Aucune sortie n’a alors bougé
+sur les 21 entrées `concentrate=true` du corpus (126 lignes d’identifiant et de format sur
+`dot`), les leurs comprises. Depuis graphviz!5212 ([U4](#u4)), l’arête répétée qui
+atteignait le repli n’est pas routée, si bien qu’aucune des deux entrées ne l’atteint plus.
+`2870_3` levait une exception dans le portage jusqu’à ce que
+[#300](https://github.com/knowvah/dot-engine/issues/300) porte le changement qui le
+corrigeait en natif (`flat_edges` saute les boucles dans le parcours `other`, si bien
+qu’une boucle étiquetée de rang 0 n’ajoute plus de rang vide) ; il est désormais conformant
+sur les mêmes six formats. La septième, `2760`, était en quarantaine comme `oracle-crash` :
+le natif 16.1.2 y meurt d’une erreur de segmentation, et l’amont marque son test comme un
+échec attendu. L’oracle patché 16.1.3 le rend ([U2](#u2)), et le portage lui est égal sur
+les mêmes six formats depuis
+[#376](https://github.com/knowvah/dot-engine/issues/376), si bien que
+[#357](https://github.com/knowvah/dot-engine/issues/357) l’a admis.
+Le 16.1.3 d’origine meurt toujours d’une erreur de segmentation dessus.
 
-Les sept entrées qu’ajoute 16.1.2 (`2745`, `2760`, `2762`, `2762_1`, `2764`, `2764_1`,
-`2870_3`) sont en quarantaine comme `pending-input` et ne sont pas balayées tant que
-[#298](https://github.com/knowvah/dot-engine/issues/298) ne les admet pas.
+[#298](https://github.com/knowvah/dot-engine/issues/298) a aussi admis six entrées qui
+étaient en quarantaine comme `oracle-crash` mais ne font pas planter l’oracle :
+`2746`, `2761`, `2761_1`, et trois fichiers hors de `tests/`,
+`tree-doc-infosrc-record`, `tree-doc-dotguide-structs` et
+`tree-graphs-directed-structs`. Le natif 16.1.2 sort avec le code 1 sur chacune avec une
+erreur de disposition, si bien que les six étaient des sauts de rendu ; `2761` et `2761_1`
+se rendent depuis que l’oracle embarque [U2](#u2), et les trois identifiants `tree-*`
+depuis qu’il embarque [U12](#u12).
 
-**État avec graphviz 16.1.3 :** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) et [#314](https://github.com/knowvah/dot-engine/issues/314) sont clos et portés, et [#299](https://github.com/knowvah/dot-engine/issues/299) est clos comme non porté (le saut de rendu, section suivante).
+**État avec graphviz 16.1.3 :** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
+et [#314](https://github.com/knowvah/dot-engine/issues/314) sont clos et portés, et
+[#299](https://github.com/knowvah/dot-engine/issues/299) est clos comme non porté (le saut
+de rendu, section suivante).
 
 ## Portages 16.1.3 {#pending-16-1-3-ports}
 
-L’oracle est passé de graphviz 16.1.2 à 16.1.3 ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). La classification de la remise à niveau de référence (`plans/graphviz-16-1-3-rebaseline/classification/`) a ramené à une cause chaque résultat qui a changé : un changement de 16.1.3, un commit du portage sur main, un registre périmé ou une variance native. Deux changements amont déplacent un résultat du corpus. Aucun n’est un écart accepté : chacun est un travail ouvert sur son ticket, suivi depuis [#363](https://github.com/knowvah/dot-engine/issues/363).
+L’oracle est passé de graphviz 16.1.2 à 16.1.3
+([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+La classification de la remise à niveau de référence
+(`plans/graphviz-16-1-3-rebaseline/classification/`) a ramené à une cause chaque résultat
+qui a changé : un changement de 16.1.3, un commit du portage sur main, un registre périmé
+ou une variance native. Deux changements amont déplacent un résultat du corpus. Aucun n’est
+un écart accepté : chacun est un travail ouvert sur son ticket, suivi depuis
+[#363](https://github.com/knowvah/dot-engine/issues/363), sauf si sa ligne dit qu’il est
+porté.
 
 | ticket | changement amont | identifiants déplacés en 16.1.3 | moteurs |
 |---|---|---|---|
-| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` et `init_job_pagination` saturent (`f9c0849b3`, `9602a6669`) | 2 : `2783` et `2784`, conformant → structural-match dans le relevé `dot`. Les deux quittent tous les balayages (56 lignes) | `dot` ; chaque balayage de moteur les perd |
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` et `init_job_pagination` saturent (`f9c0849b3`, `9602a6669`) | 2 : `2783` et `2784`, conformant → structural-match dans le relevé `dot`. Les deux ont quitté tous les balayages (56 lignes). Porté : les deux sont de nouveau égaux au natif sur `dot`, et les tableaux changent au prochain relevé | `dot` ; chaque balayage de moteur les perd |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` et `genPorts` de fdp ordonnent les nœuds par `ND_id` (`eb0eda57c`, amont 2879) | 10 lignes sur 7 identifiants, tous non déterministes côté oracle en 16.1.2 et déterministes désormais. `1652`, `2108`, `2371` et `2475_2` réussissent ; `2475_1` diverge par dérive du solveur ; en `json`, `share-b124` est conformant et `tree-doc-infosrc-plugins` accepté. Le portage ordonne déjà par création, comme 16.1.3 | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | saturation des poids dans `basic_merge` ; opérations de texte `_background` ; `parseString` avec barres obliques inverses échappées ; `pack` lit `sortv` comme non signé | aucun dans les balayages du corpus ni dans les goldens | `dot` ; xdot ; xdot ; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | saturation des poids dans `basic_merge` (#359 : porté, avec le reste de `basic_merge` et `merge_oneway`. Un graphe dont les poids fusionnés dépassaient INT_MAX levait une exception et se dessine désormais. Les autres sommes de poids bouclent comme celles du natif depuis [#403](https://github.com/knowvah/dot-engine/issues/403) : `merge_chain`, le facteur `group` et le `merge` de newrank. Une somme qui boucle vers un poids négatif lève l’erreur de limite de 32 bits, là où le natif plante ou sort avec le code 1 ; voir [#397](https://github.com/knowvah/dot-engine/issues/397)) ; opérations de texte `_background` ; `parseString` avec barres obliques inverses échappées (#361 : l’analyse est portée, avec [#330](https://github.com/knowvah/dot-engine/issues/330) ; les opérations de texte qu’elle alimente dans `_background` ne sont pas dessinées avant #360) ; `pack` lit `sortv` comme non signé (#365 : porté. Un `sortv` négatif boucle désormais et classe sa composante en dernier, comme le natif ; le portage le lisait auparavant comme 0 et le classait en premier. La lecture suit la libc de macOS, qui lit au plus 512 caractères du nombre, ce que glibc ne fait pas, si bien qu’un oracle construit sous Linux lit différemment un `sortv` plus long. Les composantes de dot n’obtiennent un `sortv` que d’un sous-graphe utilisateur `_cc_<n>`, que le portage ne réutilise pas encore, [#349](https://github.com/knowvah/dot-engine/issues/349)) | aucun dans les balayages du corpus ni dans les goldens | `dot` ; xdot ; xdot ; `pack` |
 
-Graphviz 16.1.3 ajoute sept entrées. Elles sont en quarantaine comme `pending-input` tant que [#357](https://github.com/knowvah/dot-engine/issues/357) ne les admet pas.
+### Entrées 16.1.3 {#inputs-16-1-3}
 
-## Saut de rendu 16.1.2 (en attente de #299) {#render-skip-16-1-2}
+Graphviz 16.1.3 ajoute sept entrées : `2750`, `2753`, `2754`, `2879`, `2880`,
+`xdot_span` et `xdot_slash_span`. Elles étaient en quarantaine comme `pending-input`
+jusqu’à ce que [#357](https://github.com/knowvah/dot-engine/issues/357) les admette,
+avec `2760` (section précédente).
 
-Graphviz 16.1.3 conserve le saut.
+- **Conformant sur `dot` :** six d’entre elles et `2760` sont égales au natif patché 16.1.3
+  en svg, xdot, `-Tdot`, `plain`, `json` et imagemap.
+  - `2753` et `2754` sont deux fois la même entrée : `flat_edges` avec `nslimit1=0`.
+  - `2880` utilise `splines=ortho`.
+  - `xdot_span` et `xdot_slash_span` ne dessinent d’opération `T` d’aucun côté.
+    La seconde étape amont pour `xdot_slash_span` (`neato -n1`) attend
+    [#399](https://github.com/knowvah/dot-engine/issues/399).
+- **`2750` sur `dot` :** le natif sort avec le code 1 sans sortie. La sortie du programme
+  vient de la bibliothèque, et non du saut de rendu de la commande `dot` (section
+  suivante) : `lib/common/ns.c:x_cutval` signale `Error: overflow when computing edge
+  weight sum` et quitte. Le portage affiche la même ligne et lève une `RenderError`
+  (`src/layout/dot/ns-range.ts:cutvalOverflow`). Sa ligne de relevé indique donc
+  `oracle-error`.
+- **Autres moteurs :** sur les sept autres moteurs, les huit identifiants sont égaux au
+  natif sur les mêmes six formats, sauf ceux-ci :
+
+| identifiants | moteur | différence | cause | ticket |
+|---|---|---|---|---|
+| `2753`, `2754` | `sfdp` | le triangle est dessiné dans une autre orientation | [A1](#a1-floating-point-determinism-force-directed-engines) : `pow(dist, 2)` dans `spring_electrical_embedding` arrondit une quasi-égalité différemment dans la libm de macOS et dans le `pow` du portage ; `pcp_rotate` transforme la dérive en rotation | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2750` | `sfdp` | les positions dérivent d’au plus 0.037 pt | A1, la même quasi-égalité de `pow` | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+
+Les huit identifiants n’ont pas encore de lignes dans le relevé ni dans les balayages. Ils
+entreront dans le relevé et les balayages à la prochaine exécution complète du mainteneur.
+La classification est `plans/issue-357-corpus-1613-inputs/classification.md`.
+
+## Saut de rendu 16.1.2 (non porté, #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 conserve le saut ; les nombres de cette section sont ceux de 16.1.3.
 
 Depuis graphviz 16.1.2, la commande `dot` ne rend rien lorsque la disposition a
 signalé une erreur (commit amont `19b33b581`, `cmd/dot/dot.c:main`) : elle sort
-avec le code 1 et n’écrit rien. Graphviz 16.1.1 sortait aussi avec le code 1, mais écrivait le document
-à moitié disposé. Le portage rend toujours ces entrées, comme le faisait 16.1.1.
-Savoir si le portage suit relève de [#299](https://github.com/knowvah/dot-engine/issues/299), qui attend une décision du mainteneur ; d’ici là,
-rien ne change dans la bibliothèque à ce sujet.
+avec le code 1 et n’écrit rien. Graphviz 16.1.1 sortait aussi avec le code 1, mais
+écrivait le document à moitié disposé. Le portage rend toujours ces entrées, comme le
+faisait 16.1.1.
+
+Le mainteneur a tranché sur [#299](https://github.com/knowvah/dot-engine/issues/299) :
+non porté. Sur une erreur de disposition (`agerr` au niveau erreur), le `dot` natif 16.1.2
+n’écrit rien et sort avec le code 1. Le portage rend le dessin et signale l’erreur par
+`console.error`, ou à un gestionnaire défini avec `agseterrf`, comme le font `gvLayout`
+suivi de `gvRender` dans libgvc. Un dessin rendu après une erreur signalée vient d’une
+disposition qui a échoué en cours de route ; il peut donc être incomplet.
+
+Un programme qui veut le saut de `dot` peut le construire à partir du signalement d’erreur :
+installez un gestionnaire avec `agseterrf`, rendez, restaurez le gestionnaire précédent
+(l’appel le renvoie) et abandonnez le dessin quand le gestionnaire a reçu le morceau
+`"Error"`. Chaque message atteint le gestionnaire en morceaux : le niveau (`"Error"`
+ou `"Warning"`), puis `": "`, puis le texte. Le gestionnaire vaut pour tout le processus,
+et non par rendu, et remplace la console : sans gestionnaire, les erreurs vont à
+`console.error` et les avertissements à `console.warn`.
+
+- Le changement amont est dans la commande, pas dans la bibliothèque. Dans
+  `cmd/dot/dot.c:main` (lignes 70-77 en 16.1.2), la boucle sur les graphes d’entrée
+  appelle `agreseterrors()` après `gvLayoutJobs` et n’appelle `gvRenderJobs` que
+  lorsqu’il renvoie 0. La branche `-P` (`gvPluginsGraph`, lignes 61-63) calcule toujours
+  la disposition et rend sans cette vérification.
+  `agreseterrors` (`lib/cgraph/agerror.c:185`) renvoie le plus haut niveau d’erreur
+  qu’`agerr` a vu depuis la dernière réinitialisation et l’efface ; un avertissement ne
+  saute donc pas le rendu, une erreur si.
+- Aucune fonction de bibliothèque n’appelle `agreseterrors`. En 16.1.2, ses appelants sont
+  `dot` (`cmd/dot/dot.c:71` et `:75`) et l’interface Qt `gvedit`
+  (`cmd/gvedit/csettings.cpp:405`), deux programmes.
+- Un programme qui se lie à libgvc et appelle `gvLayout` puis `gvRender` obtient donc
+  toujours le dessin après une erreur de disposition. Le portage est une bibliothèque et
+  fait ce que fait libgvc.
+
+La sonde est `digraph { ordering=bogus; a -> b }`
+(`plans/issue-299-render-skip-docs/harness/`) :
+
+| build | code de sortie | sortie | signalement d’erreur |
+|---|---|---|---|
+| `dot` natif 16.1.2 patché, `-Tsvg` | 1 | 0 octet | stderr `Error: ordering 'bogus' not recognized.` |
+| `dot` natif 16.1.1 patché, `-Tsvg` | 1 | 1306 octets | la même ligne |
+| portage, `renderSvg(src, 'dot')` | n/a | 1294 octets, 2 nœuds | `console.error` : `Error: ordering 'bogus' not recognized.` |
+| portage, avec un gestionnaire défini par `agseterrf` | n/a | le dessin | le gestionnaire reçoit `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` |
 
 Sans document natif, il n’y a rien à comparer : chaque ligne ci-dessous est donc
-une erreur de l’oracle, et non une divergence ni un écart accepté.
+une erreur de l’oracle, et non une divergence ni un écart accepté. Toute ligne
+`oracle-error` n’est pas un saut de rendu : la sortie native de `2750` vient de la
+bibliothèque ([entrées 16.1.3](#inputs-16-1-3)) ; il n’est donc pas dans ce tableau.
 
-**Relevé `dot`, 34 identifiants** (tous étaient conformant en 16.1.1 sauf `2781` et
-`2781_1`, qui étaient des structural-match), selon la première erreur signalée par la disposition :
+**Relevé `dot`, 26 identifiants**, selon la première erreur signalée par la disposition. 25
+étaient dans le relevé en 16.1.1 (tous conformant sauf `2781` et `2781_1`, qui étaient des
+structural-match). L’autre a été admis par
+[#298](https://github.com/knowvah/dot-engine/issues/298) : `2746`. La relance du relevé en
+16.1.3 l’enregistre comme une erreur de l’oracle.
 
 | première erreur | identifiants |
 |---|---|
-| `trouble in init_rank` | `1213-1`, `1213-2`, `1328`, `1939`, `2471`, `2796` |
+| `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
-| `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs` |
+| `in routesplines, Pshortestpath failed` | `1332`, `2470` |
+| `in routesplines, Proutespline failed` | `2746` |
 | `in routesplines, illegal values of prev … and next …` | `2723` |
 | `lost … edge` | `1323`, `1323_1` |
-| `install_in_rank` | `1581` |
-| `rebuild_vlists: lead is null for rank 1` | `2825` |
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
-| `No or improper image file` | `2619_1`, `2619_2`, et `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
+| `No or improper image file` | `2619_1`, `2619_2` |
 
-Les cinq derniers (`1879` à `2821_2`) échouent uniquement parce que les balayages
-lancent le natif depuis la racine du dépôt, où les fichiers image que nomment leurs
-étiquettes sont introuvables
-([#314](https://github.com/knowvah/dot-engine/issues/314)) ; lancés depuis leur propre répertoire, les deux versions de graphviz les rendent.
+Quatre autres identifiants, `1581`, `2761`, `2761_1` et `2825`, étaient dans le tableau
+(`install_in_rank`, et `rebuild_vlists: lead is null for rank 1`) jusqu’à ce que l’oracle
+patché prenne graphviz!5195 ([U2](#u2)). Le natif rend désormais les quatre, et le portage
+lui est égal depuis [#376](https://github.com/knowvah/dot-engine/issues/376). Leurs lignes
+de relevé restent des erreurs de l’oracle jusqu’au prochain relevé complet. Sur `2761` et
+`2761_1`, le portage levait une exception, parce que la disposition d’une composante
+empaquetée ignore une étape de minimisation des croisements qui échoue
+([#235](https://github.com/knowvah/dot-engine/issues/235)). Cette lacune est toujours
+ouverte dans le code, mais aucune entrée connue ne l’atteint plus.
 
-La relance du relevé en 16.1.3 les a trouvés tous les cinq conformant, et ils ont rejoint tous les balayages.
+Deux autres identifiants, `1328` et `2745`, étaient dans la ligne `trouble in init_rank`
+jusqu’à ce que l’oracle patché prenne graphviz!5211 ([U3](#u3)). Le natif rend désormais
+les deux, avec un avertissement, et le portage lui est égal depuis
+[#377](https://github.com/knowvah/dot-engine/issues/377). Leurs lignes de relevé restent
+des erreurs de l’oracle jusqu’au prochain relevé complet.
+
+Quatre autres identifiants, `graphs-structs`, `tree-doc-infosrc-record`,
+`tree-doc-dotguide-structs` et `tree-graphs-directed-structs`, étaient dans la ligne
+`Pshortestpath failed` jusqu’à ce que l’oracle patché prenne graphviz!5265
+([U12](#u12)). Le natif route désormais leur arête de port de record, et le portage lui est
+égal depuis [#450](https://github.com/knowvah/dot-engine/issues/450). Leurs lignes de
+relevé restent des erreurs de l’oracle jusqu’au prochain relevé complet. `1332` et `2470`
+échouent toujours, des deux côtés : `triangulation failed` vient d’abord, et les triangles
+formés jusque-là sont à 9.8 et 450 pt de l’extrémité.
+<!-- Code review: these distances and the four-end-point count of sfdp 241_0
+come from an uncommitted findtri trace of libpathplan. Revisit if the figures
+must be re-derived, for example when graphviz!5265 changes upstream. -->
+
+Depuis [#302](https://github.com/knowvah/dot-engine/issues/302), le portage signale
+`in routesplines, Proutespline failed` et `lost 00 1 edge` de `2746` comme le fait le
+natif, et écrit toujours un document là où le natif n’en écrit aucun (le saut de rendu, non
+porté, [#299](https://github.com/knowvah/dot-engine/issues/299)) ; le test est
+`src/layout/dot/proutespline-fail-2746.test.ts`.
+
+Cinq autres identifiants, `1879`, `2619`, `2821_0`, `2821_1` et `2821_2`, figuraient dans
+la ligne des images jusqu’à
+[#314](https://github.com/knowvah/dot-engine/issues/314) : le banc lançait le natif depuis
+la racine du dépôt, où les images que nomment leurs entrées sont introuvables. Le natif
+s’exécute désormais depuis la racine du corpus, comme le fait la suite de tests amont, et
+les workers du portage dimensionnent les images comme le natif
+(`test/corpus/corpus-image-sizer.ts`). La relance du relevé en 16.1.3 les a trouvés tous
+les cinq conformant, et ils ont rejoint tous les balayages.
 
 **Tous les autres balayages.** Les balayages `-Tdot`, xdot, `json`, imagemap et `plain` et
 les sept balayages de moteur prennent leurs identifiants dans l’ensemble conformant du
-relevé ; les 18 de ces identifiants qui figuraient dans cet ensemble ne sont donc plus balayés sur aucun moteur ni
-format : `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`,
-`1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` et
-`graphs-structs`. Leurs entrées acceptées dans les registres par moteur sont
-retirées. La plupart d’entre eux se rendent encore en natif sur les autres moteurs (89 des
-126 paires identifiant-moteur), de sorte que les moteurs perdent une couverture qu’ils pourraient conserver.
+relevé. Des 29 identifiants relevés qui ont cessé de se rendre en 16.1.2 (les 25
+ci-dessus, et `1328`, `1581`, `2825` et `graphs-structs`, qui se rendent de nouveau), 16
+étaient dans cet ensemble ; ces 16 ne sont donc plus balayés sur aucun moteur ni format :
+`1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1939`, `2470`, `2471`,
+`2516`, `2619_1`, `2619_2`, `2796`, `2825` et `graphs-structs`. Leurs entrées acceptées
+dans les registres par moteur sont retirées. La plupart d’entre eux se rendent encore en
+natif sur les autres moteurs (89 des 112 paires identifiant-moteur), de sorte que les
+moteurs perdent une couverture qu’ils pourraient conserver.
+<!-- Code review: the "89 of the 112" count was taken before #377 made 1328
+render on dot, and before #450 made graphs-structs. Revisit if the other-engine pair counts are re-derived. -->
+`1879` et `2619` étaient aussi hors des balayages jusqu’à #314, et les ont rejoints à la
+relance en 16.1.3 ; `1328`, `1581`, `2825` et `graphs-structs` les rejoindront au prochain
+relevé complet.
 
 **Sur le moteur lui-même, 5 identifiants** (lignes xdot, `json`, imagemap et `plain`, toutes
 réussies en 16.1.1) :
@@ -1542,11 +1947,12 @@ réussies en 16.1.1) :
 | `fdp` | `1221`, `1767`, `2721`, `graphs-b53` | `node … is contained in two non-comparable clusters` (le portage n’affiche pas encore celle-ci, [#256](https://github.com/knowvah/dot-engine/issues/256)) |
 
 Les registres d’erreurs de l’oracle étiquettent ces cinq `native-crash`, parce que le
-classifieur n’a pas d’autre classe pour « toutes les tentatives ont échoué » ; le natif sort avec le code 1 sans
-rien écrire et ne plante pas.
+classifieur n’a pas d’autre classe pour « toutes les tentatives ont échoué » ; le natif
+sort avec le code 1 sans rien écrire et ne plante pas.
 
 **Goldens, 3 :** `pt-issue-31-inline`, `pt-issue-31-rubebe` et
-`pt-issue-31-zuduxu` gardent leur référence graphviz 16.1.1, car 16.1.2 et 16.1.3 n’en écrivent aucune (`test/golden/inputs/PROVENANCE.md`).
+`pt-issue-31-zuduxu` gardent leur référence graphviz 16.1.1, car 16.1.2 et 16.1.3 n’en
+écrivent aucune (`test/golden/inputs/PROVENANCE.md`).
 
 ## Longue traîne suivie (attributs de `dot` et cas limites) {#tracked-long-tail-dot-attribute-edge-case}
 
@@ -1603,7 +2009,7 @@ non un défaut de pointe de flèche :
 - **`2825`** — au moment de ce correctif de pointe de flèche, divergeait pour une
   cause `element-count` de haut niveau sans rapport avec conc_opp_flag (aucune
   fusion de paire opposée n’y est déclenchée) ; depuis clos par la mission
-  fix-2825-rebuild-vlists, voir A4 ci-dessus.
+  fix-2825-rebuild-vlists, voir A4 ci-dessus. Il se dispose sans erreur depuis #376.
 
 Ce sont des éléments suivis relatifs aux abscisses / à la structure, **et non**
 des bogues de pointes de flèche.
@@ -1615,11 +2021,8 @@ portées (voir le tableau `UNSUPPORTED_FEATURE` dans
 [Erreurs et exceptions](https://github.com/knowvah/dot-engine/blob/main/docs-site/guide/errors.md)).
 Elle a laissé ce qui suit, consigné dans `plans/v2-fidelity/decision-journal.md`.
 
-**Bruyant, non porté.** `overlap=voronoi` avec des nœuds qui se chevauchent
-lève encore `UNSUPPORTED_FEATURE` dans neato, twopi, circo et sfdp : l’ajusteur
-de Voronoï lui-même (l’algorithme de `vAdjust`) n’est pas porté. Le test de
-chevauchement qui décide de lever l’erreur est celui de C (`countOverlap` sur
-les polygones de nœuds de `poly.c`).
+**Bruyant.** Seuls `label_scheme=1` et `3` de sfdp avec `overlap=prism` ou `false`, sur
+lesquels le natif plante ([ci-dessous](#native-crashes-port-gaps)).
 
 **Écarts connus, encore silencieux.** Le portage rend ces cas sans erreur et
 diffère de Graphviz natif. Trouvés par la mission `v2-silent-gaps`
@@ -1647,7 +2050,7 @@ acceptés.
   identiques au bit près jusqu’à ce qu’un terme de force répulsive,
   `pow(dist, 1 - p)` (`spring_electrical.c`, `p = -1` donc `pow(x, 2)`), renvoie
   1 ulp de moins que `x*x` avec la libm de macOS (`pow(1.4116727416983157, 2)` :
-  libm `1.9928198986540394`, arrondi correct `…396` ; sous macOS `pow(v, 2) !=
+  libm `1.9928199296540394`, arrondi correct `…396` ; sous macOS `pow(v, 2) !=
   v*v` pour 20 des 16201 `v` échantillonnés). Cela change le `Fnorm` de
   l’itération au dernier bit ; le refroidissement adaptatif de sfdp l’amplifie
   en une disposition différente (souvent en miroir). Le `armPow` du portage est
@@ -1680,7 +2083,6 @@ acceptés.
   `tree-doc-infosrc-plugins` et `tree-doc-dotguide-compound` (un `bb` de cluster
   décalé de 1.6e-14) diffèrent pour cette seule raison : avec les valeurs de
   macOS injectées, elles égalent le natif (graphviz 16.1.3).
-- **Plantages natifs que le portage définit.** Le Graphviz natif se termine avec 139 sur neato `mode=KK` avec `model=mds` et une arête portant `len` dans presque chaque exécution (1 survivant sur environ 1500 ; `mds_model` indexe `GD_dist` par un numéro de séquence base 1 : débordement de tas). Le port abandonne les cellules hors plage, et son résultat coïncide avec ce survivant à 0,01. `circuit_model` indexe par l'`AGSEQ` base 1 (`circuit.c:46`) : la ligne 0 de sa matrice n'est donc jamais écrite et la matrice est singulière sur tout graphe, connexe ou non ; le `mode=KK` natif avec `model=circuit` ne produit jamais de disposition circuit. Quand le processus survit, il affiche `Warning: graph <name> is disconnected. Hence, the circuit model` et se rabat sur les plus courts chemins ; le même défaut lit au-delà du tableau de pointeurs de lignes quand le dernier nœud créé a une arête, si bien que le natif se termine le plus souvent avec 139 (environ 3 exécutions sur 4 sur le graphe de test). Le port prend toujours le chemin du survivant : l'avertissement, puis les plus courts chemins, graphe connexe ou non. Avec `pack=true`, le natif a planté à chaque exécution (0 survivant sur plus de 3000 pour chacun de deux graphes) ; par décision, le port avertit par composante sous son propre nom (`_neato_cc0`, `_neato_cc1`, ...), utilise les plus courts chemins et empaquette. Il n'existe pas de sortie native pour cette combinaison ; la disposition équivaut au `model=shortpath` natif pour le même graphe.
 - **L'ordre des égalités de VPSC suit l'ordre de création, pas l'adresse de tas.** Le `IncVPSC::splitBlocks` natif parcourt un `std::set<Block*>` ordonné par adresse de tas tout en y insérant, et `CmpNodePos` départage les positions égales par l'adresse ; la sortie native pour `overlap=vpsc|ipsep` et `mode=ipsep` contraint varie donc d'une exécution à l'autre en cas d'égalité de positions (un cas a donné 21 résultats distincts en 300 exécutions). Le port ordonne les égalités par ordre de création et visite toujours les nouveaux blocs, de sorte que sa sortie est déterministe. Les égalités des événements de balayage suivent libc++ : le port contient un port de son `std::sort`, de sorte que l'ordre des égalités correspond au natif. Elle égale une exécution native échantillonnée sur les cas d'égalité vérifiés. Le cas de 40 nœuds (`dir1 n40`), qui ne correspondait auparavant à aucun des 29 résultats natifs échantillonnés, est expliqué : sur 332 exécutions natives, la `libvpsc.a` de l'oracle a donné 17 sorties distinctes, alors qu'une copie native ordonnant seulement `Blocks` par indice de création en a donné 1 sur 332, et le port lui est égal au bit près. L'ordre des adresses de blocs est toute la différence pour ce cas ; l'affirmation n'est mesurée que sur `dir1 n40` (suivi 110).
 
 ### `dim`, `dimen` et `z` (neato, sfdp) {#dim-dimen-and-z-neato-sfdp}
@@ -1691,19 +2093,39 @@ neato et sfdp calculent la disposition en `dim` dimensions dans tous les modes, 
 
 Chaque élément dit ce que fait le natif et ce que fait le portage.
 
-- **`mode=hier dim=4` sur deux nœuds.** Le natif écrit au-delà de `directions` (`lib/neatogen/stress.c:514`) et, dans certaines exécutions, s'interrompt (sortie 133 dans 5 exécutions sur 16). Le portage produit un rendu.
 - **`mode=hier dim=3` avec `len=0.001`.** Le natif meurt par signal : 3 exécutions sur 8 à 19 nœuds (SIGBUS) et 8 sur 8 à 27 nœuds (SIGBUS, SIGSEGV, SIGTRAP). La pile est `mfm_alloc` sous `stress_majorization_kD_mkernel`, ce qui montre une corruption du tas ; le site exact n'est pas prouvé. Le portage produit un rendu, et là où le natif survit (19 nœuds, 5 exécutions sur 8) il est identique à l'octet près.
 - **Les deuxièmes dispositions de fdp sur un même graphe varient avec les adresses du tas en natif.** `deriveGraph` et `genPorts` comparent des pointeurs de nœuds (`lib/fdpgen/layout.c:466,501,637`). Sur 12 exécutions natives chacun, le rendu 2 de `graphs-fdp` en `plain` tombe dans 2 classes (1 et 11 exécutions) et `1581` en `dot` dans 2 classes (8 et 4 exécutions) ; le portage est identique à l'octet près à la classe à 1 exécution de `plain` et à moins de 5e-13 de la classe à 4 exécutions de `dot`. Un natif reconstruit avec ces trois comparaisons sur `ND_id` se répète 8 fois sur 8 et est identique à l'octet près au portage sur `plain`. Un choix propre au portage : `attach_attrs` natif se termine par `undoClusterEdges` (`lib/common/output.c:403-404`). Les écrivains `json` et `json0` du portage annulent les proxys avant d’écrire, comme le fait C ; ses écrivains `dot` et `xdot` lisent les proxys `__0:`, donc pour eux l’annulation s’exécute au prochain layout, non au rendu.
+  Issue du fork : https://gitlab.com/knowvah/graphviz/-/work_items/4 (branche `fix/fdp-pointer-compare`).
 - **neato sur un sous-graphe.** Le natif est sorti avec 139 en disposant l'un et l'autre des sous-graphes du seul graphe testé, un sous-graphe simple et un cluster. Le portage renvoie une sortie.
 - **`sep` ou `esep` sans nombre.** Pour une valeur vide, des espaces ou un `+` seul,
   `sscanf` renvoie EOF, que `parseFactor` (`lib/neatogen/adjust.c:1019`) prend pour un
   succès : le natif continue avec deux nombres non initialisés. Le portage ne lit aucune
   marge dans l’attribut ; la marge par défaut s’applique donc.
 
+### Plantages et blocages natifs dans les portages de 2026-12 {#native-crashes-port-gaps}
+
+- **`label_scheme=1` ou `3` avec `overlap=prism` ou `false` (sfdp).** Le natif plante à
+  chaque exécution : `get_edge_label_matrix` (`lib/sfdpgen/post_process.c`) laisse `x00` nul
+  pour ces schémas, et `StressMajorizationSmoother_smooth` le lit. Le portage lève
+  `UNSUPPORTED_FEATURE`. Les schémas `2` et `4` se rendent, mais le natif lui-même variait
+  d’une exécution à l’autre sur certains graphes lors de la dernière mesure, avec GTS
+  ([U13](#u13)).
+- **`splines=compound` avec une arête qui part de l’intérieur d’un autre nœud (fdp).**
+  Le natif ne se termine jamais : `Pobspath` (`lib/pathplan/cvt.c`) revient en arrière
+  depuis un nœud qui n’a pas de prédécesseur et lit `dad[-1]`. Le portage arrête ce
+  parcours et dessine l’arête.
+- **Poids d’arêtes dont les valeurs de coupe dépassent 2147483647 (dot).** Le natif
+  additionne les valeurs de coupe dans un `int` (`treeupdate`, `lib/common/ns.c`). Quand
+  une telle somme boucle, le natif tourne souvent en boucle indéfiniment ou plante. Le
+  portage garde la somme exacte et dessine le graphe. Là où le natif en dessine un aussi,
+  les deux étaient égaux ([#403](https://github.com/knowvah/dot-engine/issues/403)).
+- **`ratio` avec des étiquettes d’arêtes sous `neato -n2` ou `-n3`.** Le natif lit un texte
+  d’étiquette qu’il a déjà libéré, et plante. Le portage garde les étiquettes.
+
 ### Résultats de la partie 11
 
 - **Longues chaînes dans la sortie `xdot` et `dot` (clos).** Le natif coupe une valeur entre guillemets par une barre oblique inverse finale après 128 colonnes, ou après le `linelength` du graphe racine lorsqu’il vaut 0 ou au moins 60 (`lib/cgraph/write.c:160-195,670-677`). Le portage coupe désormais de même les chaînes de la famille `_draw_`, à l’identique octet pour octet du natif.
-- **fdp `json` et `json0` avec des arêtes vers des clusters (clos).** Le natif annule les proxys d’arêtes de cluster avant d’écrire le json (`lib/common/output.c:403`) ; le portage imprimait les proxys `__0:` et les annule maintenant d’abord. Le fdp natif se termine par 139 sur `2717` dans tous les formats, il n’a donc pas de référence.
+- **fdp `json` et `json0` avec des arêtes vers des clusters (clos).** Le natif annule les proxys d’arêtes de cluster avant d’écrire le json (`lib/common/output.c:403`) ; le portage imprimait les proxys `__0:` et les annule maintenant d’abord. Le fdp natif 16.1.1 sortait avec le code 139 sur `2717` dans tous les formats ; 16.1.2 le rend, et depuis [#303](https://github.com/knowvah/dot-engine/issues/303) le `json` du portage est égal à la disposition majoritaire du natif (le `2717` natif variait entre deux dispositions en 16.1.2 ; 16.1.3 ne donne que celle-là).
 - **`mode=sgd` en 2-D (accepté, A1).** Le portage modélise le `hypot` de la libm de macOS à `lib/neatogen/sgd.c:223` avec `src/common/libm-hypot.ts`. Le layout diffère encore du natif au dernier bit de `exp` (`sgd.c:216`), d’au plus 0,01 point sur le graphe testé. Aucun modèle de `exp` de macOS n’est prévu (#133, PR 119). Lorsque les deux nœuds d’un terme coïncident, la disposition est NaN, comme celle du natif ([#208](https://github.com/knowvah/dot-engine/issues/208) ; voir [A6b](#a6b-degenerate-nan-layout)).
 - **Un sous-graphe rendu avant sa racine, sur fdp et osage (clos).** Le natif imprime les valeurs d’attributs stockées (un rendu ultérieur conserve les `_draw_`, `_ldraw_` et `xdotversion` d’un rendu antérieur), imprime `inf` et `nan` comme le printf de C, et teste la boîte de spline de chaque arête contre le découpage de page (`edge_in_box`, `lib/common/emit.c:2692`). Le portage fait désormais les trois et égale le natif, sauf une valeur de boîte englobante de cluster à la dérive propre de fdp (1.6e-11 contre -3.3e-11). Le fdp natif varie lui-même avec les adresses du tas (`lib/fdpgen/layout.c:466,501,637`), y compris au premier rendu de `graphs-fdp` ; la comparaison utilise donc le natif sans ces comparaisons. En effet de bord, `1581` en svg gagne deux groupes `<g id="edgeN">` vides pour les boucles étiquetées, comme le natif.
 
@@ -1753,6 +2175,12 @@ cible le **SVG** (ainsi que les formats texte intermédiaires `json` / `xdot` /
   `agmemread` renvoie `NULL` et la CLI n’affiche rien ; `parse` renvoie à la place un
   graphe non orienté vide et `renderSvg` le rend, parce que l’API renvoie un `Graph` et
   un SVG par appel.
+- **Sauter le rendu après une erreur de disposition.** Depuis graphviz 16.1.2, la commande
+  `dot` n’écrit rien et sort avec le code 1 quand la disposition signale une erreur. Aucune
+  fonction de bibliothèque ne le fait ; le portage rend donc comme le font `gvLayout` et
+  `gvRender` de libgvc et signale l’erreur par `console.error` ou `agseterrf`
+  ([saut de rendu 16.1.2](#render-skip-16-1-2),
+  [#299](https://github.com/knowvah/dot-engine/issues/299)).
 - **Mécanismes propres au natif** remplacés par des équivalents sûrs pour le
   navigateur : le chargement dynamique de greffons (`dlopen`) est remplacé par
   l’enregistrement statique des moteurs/moteurs de rendu ; les lectures du

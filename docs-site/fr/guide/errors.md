@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -162,6 +162,7 @@ ligne nomme un autre code.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Usage (`ctx` n’est pas un `GvcContext`, `g` n’est pas un objet, `format` n’est pas une chaîne) ; `TypeError` `ERR_INVALID_ARG_VALUE` (aucun moteur de rendu pour `format`). Les échecs de rendu se propagent sans enveloppe |
 | `setImageSizer(sizer)` | Usage (n’est ni une fonction ni `null`) |
 | `setImageResolver(fn)` | Usage (n’est ni une fonction ni `null`) |
+| `setMathRenderer(renderer)` | Usage (pas de fonction `render` et différent de `null`) |
 | `setTextMeasurer(measurer)` | Usage (n’est ni un `TextMeasurer` ni `undefined`) |
 
 ### Quelles fonctions enveloppent les levées d’exceptions étrangères
