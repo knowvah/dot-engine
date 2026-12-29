@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # レシピ
@@ -46,6 +46,7 @@ for (const n of layout.nodes) {
 
 ## 3. レンダラーに合わせて y 軸を選ぶ
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -251,6 +252,10 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+`addEdge` の完全なシグネチャと、strict グラフでの重複排除の動作については、`/reference` を参照してください。
+
+## 7b. レイアウトせずに DOT ファイルのノードとエッジを一覧する {#_7b-list-the-nodes-and-edges-of-a-dot-file-without-a-layout}
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -274,7 +279,7 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-`addEdge` の完全なシグネチャと、strict グラフでの重複排除の動作については、`/reference` を参照してください。
+**理由:** `readGraph` はレイアウトを実行せずに、ファイルに書かれている内容を読みます。そのため、かかる時間はグラフの大きさに比例し、非常に大きなファイルに適しています。ノードは名前ではなく `index` で区別します。`"b"` と `<b>` は、どちらも `b` という名前の 2 つのノードです。また、エッジは両端を `nodes()` へのインデックスとして返します。`html: true` の値は、ファイル内で `<...>` として書かれたものです。これは信頼できない入力なので、テキストとして表示し、マークアップとしてページに挿入しないでください。残りの規則については [`readGraph`](/ja/guide/api#readgraph) を参照してください。
 
 ## 8. まとめ
 

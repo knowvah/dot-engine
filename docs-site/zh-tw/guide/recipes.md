@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # 實作範例
@@ -19,7 +19,7 @@ b.addEdge('client', 'server', { label: 'HTTP GET' });
 const svg = render(b.graph, 'svg');
 ```
 
-**原因：**當您的圖結構來自應用程式資料，而不是靜態的 DOT 字串時，`createGraph` 會提供建構器；`render` 則一次呼叫就完成版面配置與序列化。完整的建構器 API（子圖、屬性、與 `parse` 的比較）請見 `/guide/build-a-graph`。
+**原因**：當您的圖結構來自應用程式資料，而不是靜態的 DOT 字串時，`createGraph` 會提供建構器；`render` 則一次呼叫就完成版面配置與序列化。完整的建構器 API（子圖、屬性、與 `parse` 的比較）請見 `/guide/build-a-graph`。
 
 ## 2. 僅做版面配置而不轉譯，再讀取幾何
 
@@ -42,10 +42,11 @@ for (const n of layout.nodes) {
 }
 ```
 
-**原因：**`getLayout` 是對已計算完成的幾何進行讀取的純函式——它本身不會執行版面配置。如果在任何版面配置呼叫執行之前就呼叫它，它會擲出一個 `code` 為 `ERR_INVALID_STATE` 的 `Error`（"getLayout requires a laid-out graph"；請見[錯誤與例外](/zh-tw/guide/errors)），而不是回傳過時或全為零的座標。如果您只需要幾何、不需要轉譯後的字串，請捨棄 `render` 的回傳值——您真正需要的是版面配置這個副作用。
+**原因**：`getLayout` 只是讀取已計算完成的幾何——它本身不會執行版面配置。如果在任何版面配置呼叫執行之前就呼叫它，它會擲出一個 `code` 為 `ERR_INVALID_STATE` 的 `Error`（"getLayout requires a laid-out graph"；請見[錯誤與例外](/zh-tw/guide/errors)），而不是回傳過時或全為零的座標。如果您只需要幾何、不需要轉譯後的字串，請捨棄 `render` 的回傳值——您真正需要的是版面配置這個副作用。
 
 ## 3. 為您的轉譯器選擇 y 軸
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -56,7 +57,7 @@ const screenLayout = getLayout(g);
 const nativeLayout = getLayout(g, { yAxis: 'up' });
 ```
 
-**原因：**graphviz 在 y 軸朝上的座標系中計算版面配置；大多數使用端（canvas、DOM、瀏覽器中的 SVG）則需要 y 軸朝下。`getLayout` 預設為 `'down'`，因此多數呼叫者不需要這個選項。精確的翻轉公式，以及 `bounds` 在兩種模式下有何不同，請見 `/guide/geometry`。
+**原因**：graphviz 在 y 軸朝上的座標系中計算版面配置；大多數使用端（canvas、DOM、瀏覽器中的 SVG）則需要 y 軸朝下。`getLayout` 預設為 `'down'`，因此多數呼叫者不需要這個選項。精確的翻轉公式，以及 `bounds` 在兩種模式下有何不同，請見 `/guide/geometry`。
 
 ## 4. 對齊 `render()` 的 SVG 座標框架與 `getLayout()` 的座標框架
 
@@ -104,7 +105,7 @@ const offset = { dx: rendered.x - anchor.x, dy: rendered.y - anchor.y };
 // { x: scrapedX - offset.dx, y: scrapedY - offset.dy }
 ```
 
-**原因：**只要有一次比對成功就能完全決定偏移量，因為它是純平移，而不是縮放或旋轉（假設使用預設的 `size=`/`rotate=`）。只有當您要從原始 SVG 中讀取 `getLayout` 未公開的內容時，才需要這麼做——目前無可避免的一個常見情況，請見範例 5。
+**原因**：只要有一次比對成功就能完全決定偏移量，因為它是純平移，而不是縮放或旋轉（假設使用預設的 `size=`/`rotate=`）。只有當您要從原始 SVG 中讀取 `getLayout` 未公開的內容時，才需要這麼做——目前無可避免的一個常見情況，請見範例 5。
 
 ## 5. 還原邊標籤的位置
 
@@ -126,7 +127,7 @@ for (const e of layout.edges) {
 }
 ```
 
-**原因：**`EdgeGeometry.label` 僅在 graphviz 實際為該邊的 `label` 屬性放置了置中標籤時才會出現；沒有標籤的邊則直接省略該欄位。`getLayout` 只回傳計算出的*位置*——不含標籤字串或其量測後的方框——因此若您的轉譯器需要自行繪製標籤，請將此位置與您自己端已量測的該標籤文字大小搭配使用（例如，以建立邊時所用的同一組 tail/head 為鍵，回傳您自己的每條邊標籤大小對應表）。
+**原因**：`EdgeGeometry.label` 僅在 graphviz 實際為該邊的 `label` 屬性放置了置中標籤時才會出現；沒有標籤的邊則直接省略該欄位。`getLayout` 只回傳計算出的*位置*——不含標籤字串或其量測後的方框——因此若您的轉譯器需要自行繪製標籤，請將此位置與您自己端已量測的該標籤文字大小搭配使用（例如，以建立邊時所用的同一組 tail/head 為鍵，回傳您自己的每條邊標籤大小對應表）。
 
 `taillabel` 與 `headlabel` 連接埠標籤也以相同方式傳回，分別位於 `tailLabel` 與 `headLabel`：
 
@@ -163,7 +164,7 @@ for (const e of getLayout(b.graph).edges) {
 }
 ```
 
-**原因：**當某一端帶有箭頭時，版面配置會縮短樣條以便騰出空間，並記錄箭頭應到達的位置——頭端是 `ep`，尾端是 `sp`。當該端沒有箭頭時，兩者皆不存在，因此上面的檢查同時也等於在判斷「這一端到底需不需要箭頭」。從樣條最後的方向外推箭頭尖端，雖然方向正確，但深度只是猜測；這些值才是 graphviz 自己計算出的結果。
+**原因**：當某一端帶有箭頭時，版面配置會縮短樣條以便騰出空間，並記錄箭頭應到達的位置——頭端是 `ep`，尾端是 `sp`。當該端沒有箭頭時，兩者皆不存在，因此上面的檢查同時也等於在判斷「這一端到底需不需要箭頭」。從樣條最後的方向外推箭頭尖端，雖然方向正確，但深度只是猜測；這些值才是 graphviz 自己計算出的結果。
 
 請注意，它們是節點邊界上的連接點。Graphviz 自己的轉譯器會依與筆寬相關的量，把它所繪製的多邊形從這些點向內縮，因此請繪製*到* `ep`，而不要預期它等於轉譯後箭頭的尖端。
 
@@ -201,7 +202,7 @@ const clustersByCallerId = new Map(
 // clustersByCallerId.get('web-tier') -> { name, x, y, width, height }
 ```
 
-**原因：**`ClusterGeometry.name` 會原封不動地回傳您給 `addSubgraph` 的名稱——@knowvah/dot-engine 不會自行創造、重新編號或以其他方式轉換它。如果您的領域模型是以自己的 id 作為叢集的鍵（而不是 graphviz 能接受的名稱），請在建構圖的同時自行維護 id 到名稱的對應，並在版面配置後重新以您的鍵整理 `clusters` 快照；不要嘗試從 graphviz 自己的名稱中還原意義。
+**原因**：`ClusterGeometry.name` 會原封不動地回傳您給 `addSubgraph` 的名稱——@knowvah/dot-engine 不會自行創造、重新編號或以其他方式轉換它。如果您的領域模型是以自己的 id 作為叢集的鍵（而不是 graphviz 能接受的名稱），請在建構圖的同時自行維護 id 到名稱的對應，並在版面配置後重新以您的鍵整理 `clusters` 快照；不要嘗試從 graphviz 自己的名稱中還原意義。
 
 ## 6b. 繪製您自己的叢集標題區塊
 
@@ -213,7 +214,7 @@ for (const c of getLayout(b.graph).clusters) {
 }
 ```
 
-**原因：**版面配置會在叢集方框內為叢集標題預留空間，然後決定它的位置——並遵循 `labelloc`、`labeljust`、`rankdir`，以及標籤本身量測出的大小。`ClusterGeometry.label` 公開了這個已解析的位置，因此自行繪製標題區塊的使用端可以直接讀取它，而不必重新量測文字，再自行推導一個必須與引擎一致的偏移量。
+**原因**：版面配置會在叢集方框內為叢集標題預留空間，然後決定它的位置——並遵循 `labelloc`、`labeljust`、`rankdir`，以及標籤本身量測出的大小。`ClusterGeometry.label` 公開了這個已解析的位置，因此自行繪製標題區塊的使用端可以直接讀取它，而不必重新量測文字，再自行推導一個必須與引擎一致的偏移量。
 
 `label.x`/`label.y` 是標籤空間的**中心**，這不同於方框的 `x`/`y`（那是一個角落）。`render()` 輸出的 `<text>` 所帶的則是*基線*，它位於中心下方——因此若您是在比對轉譯輸出，請拿中心比對中心，不要拿輸出的 `y` 比對。
 
@@ -239,7 +240,7 @@ for (const [from, to] of dependencies) {
 const svg = render(b.graph, 'svg');
 ```
 
-**原因：**建構器的 `addEdge` 會依名稱解析 `tail`/`head`，若節點尚不存在，會在首次使用時建立它——您永遠不必在串接資料驅動的邊清單之前預先宣告節點。在 `strict` 圖上，重複相同的 `(tail, head)` 配對會回傳既有的邊，而不是新增一條平行邊，這與 cgraph 的 `agedge` 去重複約定相符。
+**原因**：建構器的 `addEdge` 會依名稱解析 `tail`/`head`，若節點尚不存在，會在首次使用時建立它——您永遠不必在串接資料驅動的邊清單之前預先宣告節點。在 `strict` 圖上，重複相同的 `(tail, head)` 配對會回傳既有的邊，而不是新增一條平行邊，這與 cgraph 的 `agedge` 去重複約定相符。
 
 如果您是在 `parse()` 產生的圖（而不是 `createGraph()`）上加入邊，請直接對您已持有的 `Node` 參考，使用 `@knowvah/dot-engine` 提供的較低階 `addEdge(g, tail, head, name?)`：
 
@@ -251,6 +252,10 @@ const a = g.nodes.get('a')!;
 const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
+
+完整的 `addEdge` 簽章及其在 strict 圖中的去重複行為，請見 `/reference`。
+
+## 7b. 不做版面配置，列出 DOT 檔案中的節點與邊 {#_7b-list-the-nodes-and-edges-of-a-dot-file-without-a-layout}
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
@@ -275,7 +280,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-完整的 `addEdge` 簽章及其在 strict 圖中的去重複行為，請見 `/reference`。
+**原因**：`readGraph` 讀取檔案寫了什麼，但不執行版面配置，
+因此耗費的時間與圖的大小成比例，適合非常大的檔案。
+節點是以 `index` 而不是以名稱區分：`"b"` 與 `<b>` 是兩個都名為 `b` 的節點，
+而邊是以 `nodes()` 中的索引給出它的兩端。
+帶有 `html: true` 的值在檔案中寫成 `<...>`；它是不受信任的輸入，
+因此請以文字顯示它，絕不要把它當作標記插入頁面。
+其餘規則請見 [`readGraph`](/zh-tw/guide/api#readgraph)。
 
 ## 8. 整合起來
 

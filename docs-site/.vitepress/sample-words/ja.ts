@@ -10,7 +10,7 @@ export const ja: SampleWords = {
   worker: '担当者', team: 'チーム', company: '会社', plan: '計画', build: '構築', write: '執筆', test: 'テスト',
   ship: '出荷', eleven: '十一', 'a hundred': '百', has: '持つ', person: '人', car: '車', owner: '所有者',
   far: '遠い', left: '左', middle: '中央', right: '右', end: '終わり', start: '始まり', first: '1番目',
-  second: '2番目', along: '辺に', 'the edge': '沿って', 'a long label': '長いラベル', 'all the same': 'すべて同じ',
+  second: '2番目', along: 'エッジに', 'the edge': '沿って', 'a long label': '長いラベル', 'all the same': 'すべて同じ',
   yes: 'はい', no: 'いいえ', 'a long text': '長いテキスト', wake: '起きる', eat: '食べる', work: '働く', parent: '親',
   child: '子', brother: '兄', sister: '妹', apple: 'りんご', pear: 'なし', plum: 'すもも', red: '赤',
   green: '緑', blue: '青', other: 'その他', user: 'ユーザー', teams: 'チーム一覧', below: '下', up: '上へ',

@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # 实践方案集
@@ -19,7 +19,7 @@ b.addEdge('client', 'server', { label: 'HTTP GET' });
 const svg = render(b.graph, 'svg');
 ```
 
-**原因：**当图的结构来自应用数据而不是静态 DOT 字符串时，`createGraph` 为您提供一个构建器；`render` 则一次调用完成布局和序列化。完整的构建器 API（子图、属性、与 `parse` 的对比）见 `/guide/build-a-graph`。
+**原因**：当图的结构来自应用数据而不是静态 DOT 字符串时，`createGraph` 为您提供一个构建器；`render` 则一次调用完成布局和序列化。完整的构建器 API（子图、属性、与 `parse` 的对比）见 `/guide/build-a-graph`。
 
 ## 2. 只布局不渲染，然后读取几何信息
 
@@ -42,10 +42,11 @@ for (const n of layout.nodes) {
 }
 ```
 
-**原因：**`getLayout` 是对已经算好的几何信息的纯读取器——它自己不会运行布局。如果在任何布局调用运行之前调用它，它会抛出一个 `code` 为 `ERR_INVALID_STATE` 的 `Error`（“getLayout requires a laid-out graph”；参见[错误与异常](/zh-cn/guide/errors)），而不是返回过期的或全为零的坐标。如果您只需要几何信息，而不需要渲染出的字符串，可以丢弃 `render` 的返回值——您真正付出代价换来的，是布局这一副作用。
+**原因**：`getLayout` 是对已经算好的几何信息的纯读取器——它自己不会运行布局。如果在任何布局调用运行之前调用它，它会抛出一个 `code` 为 `ERR_INVALID_STATE` 的 `Error`（“getLayout requires a laid-out graph”；参见[错误与异常](/zh-cn/guide/errors)），而不是返回过期的或全为零的坐标。如果您只需要几何信息，而不需要渲染出的字符串，可以丢弃 `render` 的返回值——您真正付出代价换来的，是布局这一副作用。
 
 ## 3. 为您的渲染器选择 y 轴方向
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -56,7 +57,7 @@ const screenLayout = getLayout(g);
 const nativeLayout = getLayout(g, { yAxis: 'up' });
 ```
 
-**原因：**Graphviz 在 y 轴向上的坐标系中计算布局；大多数使用方（canvas、DOM、浏览器中的 SVG）需要 y 轴向下。`getLayout` 默认使用 `'down'`，因此大多数调用者无需设置该选项。确切的翻转公式，以及 `bounds` 在两种模式下的差异，参见 `/guide/geometry`。
+**原因**：Graphviz 在 y 轴向上的坐标系中计算布局；大多数使用方（canvas、DOM、浏览器中的 SVG）需要 y 轴向下。`getLayout` 默认使用 `'down'`，因此大多数调用者无需设置该选项。确切的翻转公式，以及 `bounds` 在两种模式下的差异，参见 `/guide/geometry`。
 
 ## 4. 对齐 `render()` 的 SVG 坐标系与 `getLayout()` 的坐标系
 
@@ -103,7 +104,7 @@ const offset = { dx: rendered.x - anchor.x, dy: rendered.y - anchor.y };
 // { x: scrapedX - offset.dx, y: scrapedY - offset.dy }
 ```
 
-**原因：**因为它是纯平移，而不是缩放或旋转（假设使用默认的 `size=`/`rotate=`），所以一次匹配就足以完全确定偏移量。只有当您要从原始 SVG 中读取 `getLayout` 未暴露的内容时，才需要这样做——目前无法避免这样做的一种常见情形，见方案 5。
+**原因**：因为它是纯平移，而不是缩放或旋转（假设使用默认的 `size=`/`rotate=`），所以一次匹配就足以完全确定偏移量。只有当您要从原始 SVG 中读取 `getLayout` 未暴露的内容时，才需要这样做——目前无法避免这样做的一种常见情形，见方案 5。
 
 ## 5. 恢复边标签的位置
 
@@ -125,7 +126,7 @@ for (const e of layout.edges) {
 }
 ```
 
-**原因：**只有当 Graphviz 确实为某条边的 `label` 属性放置了居中标签时，`EdgeGeometry.label` 才会存在；没有标签的边会直接省略该字段。`getLayout` 只返回算出的*位置*——不包含标签字符串或其测量出的框——因此，如果您的渲染器需要自己绘制标签，请把这个位置与您自己一侧已经为该标签文本测量出的尺寸配合使用（例如，回传您自己按边保存的标签尺寸映射，其键与构建这条边时所用的 tail/head 对相同）。
+**原因**：只有当 Graphviz 确实为某条边的 `label` 属性放置了居中标签时，`EdgeGeometry.label` 才会存在；没有标签的边会直接省略该字段。`getLayout` 只返回算出的*位置*——不包含标签字符串或其测量出的框——因此，如果您的渲染器需要自己绘制标签，请把这个位置与您自己一侧已经为该标签文本测量出的尺寸配合使用（例如，回传您自己按边保存的标签尺寸映射，其键与构建这条边时所用的 tail/head 对相同）。
 
 `taillabel` 和 `headlabel` 端口标签以同样的方式返回，分别位于 `tailLabel` 和 `headLabel` 上：
 
@@ -162,7 +163,7 @@ for (const e of getLayout(b.graph).edges) {
 }
 ```
 
-**原因：**当某一端带有箭头时，布局会缩短样条，为箭头留出空间，并记录箭头应到达的位置——头端为 `ep`，尾端为 `sp`。当该端没有箭头时，两者都不存在，因此上面的检查同时也相当于“这一端是否需要箭头”。从样条的最终方向外推箭尖，方向可以得到正确，但深度只是猜测；这些值才是 Graphviz 自己算出的。
+**原因**：当某一端带有箭头时，布局会缩短样条，为箭头留出空间，并记录箭头应到达的位置——头端为 `ep`，尾端为 `sp`。当该端没有箭头时，两者都不存在，因此上面的检查同时也相当于“这一端是否需要箭头”。从样条的最终方向外推箭尖，方向可以得到正确，但深度只是猜测；这些值才是 Graphviz 自己算出的。
 
 请注意，它们是节点边界上的附着点。Graphviz 自己的渲染器会将所绘制的多边形，按与线宽（penwidth）有关的量，从这些点向内缩进，所以请绘制*到* `ep`，而不要指望它等于所渲染箭头的箭尖。
 
@@ -200,7 +201,7 @@ const clustersByCallerId = new Map(
 // clustersByCallerId.get('web-tier') -> { name, x, y, width, height }
 ```
 
-**原因：**`ClusterGeometry.name` 原样回传您给 `addSubgraph` 的名称——@knowvah/dot-engine 不会自行创造、重新编号或以其他方式转换它。如果您的领域模型用自己的 id（而不是 Graphviz 能接受的名称）作为簇的键，请在构建图时自行保存 id 到名称的映射，并在布局之后对 `clusters` 快照重新设键；不要试图从 Graphviz 自己的名称中还原含义。
+**原因**：`ClusterGeometry.name` 原样回传您给 `addSubgraph` 的名称——@knowvah/dot-engine 不会自行创造、重新编号或以其他方式转换它。如果您的领域模型用自己的 id（而不是 Graphviz 能接受的名称）作为簇的键，请在构建图时自行保存 id 到名称的映射，并在布局之后对 `clusters` 快照重新设键；不要试图从 Graphviz 自己的名称中还原含义。
 
 ## 6b. 绘制您自己的簇标题块 {#6b-draw-your-own-cluster-title-block}
 
@@ -212,7 +213,7 @@ for (const c of getLayout(b.graph).clusters) {
 }
 ```
 
-**原因：**布局会在簇的框内为簇标题预留空间，然后确定它的位置——遵循 `labelloc`、`labeljust`、`rankdir` 以及标签自身测量出的尺寸。`ClusterGeometry.label` 公布了这一已确定的位置，因此自行绘制标题块的使用方可以直接读取它，而不必重新测量文本、重新推导一个必须与引擎一致的偏移量。
+**原因**：布局会在簇的框内为簇标题预留空间，然后确定它的位置——遵循 `labelloc`、`labeljust`、`rankdir` 以及标签自身测量出的尺寸。`ClusterGeometry.label` 公布了这一已确定的位置，因此自行绘制标题块的使用方可以直接读取它，而不必重新测量文本、重新推导一个必须与引擎一致的偏移量。
 
 `label.x`/`label.y` 是标签空间的**中心**，这与框的 `x`/`y`（一个角点）不同。`render()` 输出的 `<text>` 带的是*基线*，而基线位于中心的下方——所以如果您要与渲染输出进行匹配，请把中心与中心比较，而不要与输出的 `y` 比较。
 
@@ -238,7 +239,7 @@ for (const [from, to] of dependencies) {
 const svg = render(b.graph, 'svg');
 ```
 
-**原因：**构建器的 `addEdge` 按名称解析 `tail`/`head`，如果节点尚不存在，则在首次使用时创建它——在连接由数据驱动的边列表之前，您无需预先声明节点。在 `strict` 图上，重复相同的 `(tail, head)` 对会返回已有的边，而不是添加一条平行边，这与 cgraph 的 `agedge` 去重约定一致。
+**原因**：构建器的 `addEdge` 按名称解析 `tail`/`head`，如果节点尚不存在，则在首次使用时创建它——在连接由数据驱动的边列表之前，您无需预先声明节点。在 `strict` 图上，重复相同的 `(tail, head)` 对会返回已有的边，而不是添加一条平行边，这与 cgraph 的 `agedge` 去重约定一致。
 
 如果您是在 `parse()` 而非 `createGraph()` 生成的图上添加边，请直接对您已持有的 `Node` 引用使用 `@knowvah/dot-engine` 中较底层的 `addEdge(g, tail, head, name?)`：
 
@@ -250,6 +251,10 @@ const a = g.nodes.get('a')!;
 const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
+
+完整的 `addEdge` 签名及其在 strict 图中的去重行为，参见 `/reference`。
+
+## 7b. 不做布局，列出 DOT 文件中的节点和边
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
@@ -274,7 +279,11 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-完整的 `addEdge` 签名及其在 strict 图中的去重行为，参见 `/reference`。
+**原因**：`readGraph` 读取文件所写的内容而不运行任何布局，因此耗时随图的规模同步增长，
+适合非常大的文件。节点靠 `index` 区分，而不是靠名称：`"b"` 和 `<b>` 是两个节点，
+名称都是 `b`，边则以指向 `nodes()` 的下标给出两端。带有 `html: true` 的值在文件中
+写作 `<...>`；它是不可信输入，因此请将其作为文本显示，切勿作为标记插入页面。
+其余规则见 [`readGraph`](/zh-cn/guide/api#readgraph)。
 
 ## 8. 综合运用
 

@@ -62,7 +62,7 @@ Graphviz ネイティブの座標をそのまま返します。xdot の描画オ
 
 @knowvah/dot-engine が登録している 8 つのレイアウトアルゴリズムのひとつで、名前で選択します
 （`renderSvg(dot, engine)`）。`dot`（階層型/層状）、`neato`
-（バネモデル、Kamada–Kawai）、`fdp`（力指向）、`sfdp`（多重スケールの
+（ばねモデル、Kamada–Kawai）、`fdp`（力指向）、`sfdp`（多重スケールの
 力指向、大規模グラフ向け）、`circo`（円形）、`twopi`（放射状）、
 `osage`（クラスター型）、`patchwork`（スクエア化されたツリーマップ）があります。
 [レイアウトエンジン](/ja/guide/engines)を参照してください。

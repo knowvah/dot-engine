@@ -63,7 +63,7 @@ const svg = render(g, 'svg', { engine: 'dot' });
 const json = render(g, 'json');
 ```
 
-**不支援：**點陣圖格式（`-Tpng`、`-Tjpg`、`-Tgif`...）、`-Tps`/`-Tpdf`/`-Teps`，以及 GUI／互動式後端。這些是刻意劃定的範圍界線——完整的非目標清單請參閱[已知差異](/zh-tw/divergences)。如果您需要點陣圖，請轉譯成 `'svg'`，再於下游轉換（無頭瀏覽器、`resvg` 或類似工具）。
+**不支援**：點陣圖格式（`-Tpng`、`-Tjpg`、`-Tgif`...）、`-Tps`/`-Tpdf`/`-Teps`，以及 GUI／互動式後端。這些是刻意劃定的範圍界線——完整的非目標清單請參閱[已知差異](/zh-tw/divergences)。如果您需要點陣圖，請轉譯成 `'svg'`，再於下游轉換（無頭瀏覽器、`resvg` 或類似工具）。
 
 ## `-Gname=val` / `-Nname=val` / `-Ename=val`——屬性
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # 레시피
@@ -58,6 +58,7 @@ for (const n of layout.nodes) {
 
 ## 3. 렌더러에 맞는 y축 선택하기
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -310,6 +311,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+`addEdge`의 전체 시그니처와 strict 그래프 중복 제거 동작은 `/reference`를
+참조하세요.
+
+## 7b. 레이아웃 없이 DOT 파일의 노드와 에지 나열하기 {#_7b-list-the-nodes-and-edges-of-a-dot-file-without-a-layout}
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -333,8 +339,12 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-`addEdge`의 전체 시그니처와 strict 그래프 중복 제거 동작은 `/reference`를
-참조하세요.
+**이유:** `readGraph`는 레이아웃을 실행하지 않고 파일에 적힌 내용을 읽으므로, 그래프
+크기에 비례하는 시간이 들며 아주 큰 파일에 적합합니다. 노드는 이름이 아니라 `index`로
+구별합니다. `"b"`와 `<b>`는 둘 다 이름이 `b`인 서로 다른 두 노드이며, 에지는 양 끝을
+`nodes()`의 인덱스로 알려 줍니다. `html: true`인 값은 파일에 `<...>`로 작성된 것입니다.
+신뢰할 수 없는 입력이므로 텍스트로 표시하고, 페이지에 마크업으로 삽입하지 마세요.
+나머지 규칙은 [`readGraph`](/ko/guide/api#readgraph)를 참조하세요.
 
 ## 8. 종합하기
 
