@@ -12,7 +12,8 @@ For T12 (Spanish) and T13 (the other languages). The rules of
    One more exception: a translated page lies one folder deeper, so an `import` from
    `../.vitepress/` becomes `../../.vitepress/`. Only `docs:build` finds that error.
 2. **Samples are byte-identical**: every fence, also `graphviz`, `ts`, `bash`. The words
-   that a live sample shows are translated when the site is built, from
+   that a graph shows (`dot`, `dot sample` and `graphviz` fences in `docs/` and `guide/`)
+   are translated when the site is built, from
    `docs-site/.vitepress/sample-words/<language>.ts`. When the text speaks of such a word
    (`Bank`, `draft`), use the translated one. Words in other fences stay English.
 3. **Code words** in backticks stay as they are, and all of them stay. The one exception
