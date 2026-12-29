@@ -7,7 +7,8 @@ import { LANGUAGE } from './language.js';
 import { LAYOUT } from './layout.js';
 import { NODES } from './nodes.js';
 import { OUTPUT } from './output.js';
+import { TUTORIALS } from './tutorials.js';
 
 export const CLAIMS: Claims = {
-  ...LANGUAGE, ...NODES, ...EDGES, ...LAYOUT, ...ENGINES, ...OUTPUT,
+  ...LANGUAGE, ...NODES, ...EDGES, ...LAYOUT, ...ENGINES, ...OUTPUT, ...TUTORIALS,
 };

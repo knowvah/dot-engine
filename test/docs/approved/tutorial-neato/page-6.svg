@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="259pt" height="253pt"
+     viewBox="0.00 0.00 259.00 253.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 249.22)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-249.22 254.77,-249.22 254.77,4 -4,4"/>
+<!-- mail server -->
+<g id="node1" class="node">
+<title>mail server</title>
+<polygon fill="none" stroke="black" points="161.06,-140.58 82.47,-140.58 82.47,-104.58 161.06,-104.58 161.06,-140.58"/>
+<text xml:space="preserve" text-anchor="middle" x="121.77" y="-118.38" font-family="Times,serif" font-size="14.00">mail server</text>
+</g>
+<!-- web server -->
+<g id="node2" class="node">
+<title>web server</title>
+<polygon fill="none" stroke="black" points="250.77,-87.98 173.74,-87.98 173.74,-51.98 250.77,-51.98 250.77,-87.98"/>
+<text xml:space="preserve" text-anchor="middle" x="212.25" y="-65.78" font-family="Times,serif" font-size="14.00">web server</text>
+</g>
+<!-- mail server&#45;&#45;web server -->
+<g id="edge1" class="edge">
+<title>mail server&#45;&#45;web server</title>
+<path fill="none" stroke="black" d="M153.41,-104.18C162.18,-99.09 171.7,-93.56 180.47,-88.45"/>
+</g>
+<!-- file server -->
+<g id="node3" class="node">
+<title>file server</title>
+<polygon fill="none" stroke="black" points="157.73,-36 85.38,-36 85.38,0 157.73,0 157.73,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="121.56" y="-13.8" font-family="Times,serif" font-size="14.00">file server</text>
+</g>
+<!-- mail server&#45;&#45;file server -->
+<g id="edge2" class="edge">
+<title>mail server&#45;&#45;file server</title>
+<path fill="none" stroke="black" d="M121.73,-104.37C121.69,-85.29 121.63,-55.49 121.59,-36.36"/>
+</g>
+<!-- database -->
+<g id="node4" class="node">
+<title>database</title>
+<polygon fill="none" stroke="black" points="64.19,-194.38 0,-194.38 0,-158.38 64.19,-158.38 64.19,-194.38"/>
+<text xml:space="preserve" text-anchor="middle" x="32.1" y="-172.18" font-family="Times,serif" font-size="14.00">database</text>
+</g>
+<!-- mail server&#45;&#45;database -->
+<g id="edge3" class="edge">
+<title>mail server&#45;&#45;database</title>
+<path fill="none" stroke="black" d="M91.16,-140.95C82.03,-146.43 72.01,-152.43 62.87,-157.92"/>
+</g>
+<!-- backup -->
+<g id="node5" class="node">
+<title>backup</title>
+<polygon fill="none" stroke="black" points="241.21,-191.96 184.78,-191.96 184.78,-155.96 241.21,-155.96 241.21,-191.96"/>
+<text xml:space="preserve" text-anchor="middle" x="213" y="-169.76" font-family="Times,serif" font-size="14.00">backup</text>
+</g>
+<!-- mail server&#45;&#45;backup -->
+<g id="edge4" class="edge">
+<title>mail server&#45;&#45;backup</title>
+<path fill="none" stroke="black" d="M154.44,-140.99C164.26,-146.52 174.95,-152.53 184.47,-157.9"/>
+</g>
+<!-- printer -->
+<g id="node6" class="node">
+<title>printer</title>
+<polygon fill="none" stroke="black" points="150.59,-245.22 96.59,-245.22 96.59,-209.22 150.59,-209.22 150.59,-245.22"/>
+<text xml:space="preserve" text-anchor="middle" x="123.59" y="-223.02" font-family="Times,serif" font-size="14.00">printer</text>
+</g>
+<!-- mail server&#45;&#45;printer -->
+<g id="edge5" class="edge">
+<title>mail server&#45;&#45;printer</title>
+<path fill="none" stroke="black" d="M122.08,-140.81C122.41,-159.9 122.93,-189.71 123.27,-208.85"/>
+</g>
+<!-- phones -->
+<g id="node7" class="node">
+<title>phones</title>
+<polygon fill="none" stroke="black" points="58.61,-89.1 2.95,-89.1 2.95,-53.1 58.61,-53.1 58.61,-89.1"/>
+<text xml:space="preserve" text-anchor="middle" x="30.78" y="-66.9" font-family="Times,serif" font-size="14.00">phones</text>
+</g>
+<!-- mail server&#45;&#45;phones -->
+<g id="edge6" class="edge">
+<title>mail server&#45;&#45;phones</title>
+<path fill="none" stroke="black" d="M89.18,-104.14C79.28,-98.55 68.5,-92.45 58.93,-87.03"/>
+</g>
+</g>
+</svg>
+<!-- sample f843cef8e122a7c3 -->
