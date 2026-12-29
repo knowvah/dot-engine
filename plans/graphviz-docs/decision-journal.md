@@ -30,3 +30,4 @@
 | 2026-12-29 | B2 | **The user approved** the outline, the pilots `cluster-edges` and `html-tables`, an 8 GB heap for the docs build, and `metaChunk` | Answers to the four questions at the STOP |
 | 2026-12-29 | B3 | The heap size goes in `docs:build` in `package.json`, for the `vitepress build` step only | It then holds for local builds and for the Docs workflow alike |
 | 2026-12-29 | T5 | **The user agreed** to add `scripts/docs-i18n-status.mjs`, `test/docs/i18n-status.test.ts` and `test/docs/translation-lint.test.ts` to the write-set | The spec wants `docs:i18n-status` and the link lint to honour `pending`, but did not list the files that do it |
+| 2026-12-29 | T1 fix | `ALIGN` and `VALIGN` of a TABLE do work, for a table with `FIXEDSIZE` in a larger cell. The catalog and holes.md said they never do | T5 read `htmltable.c:1521`. Native and dot-engine then agreed in all 24 graphs tried. graphviz.org was right |

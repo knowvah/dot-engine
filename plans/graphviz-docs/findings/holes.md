@@ -71,7 +71,7 @@ Each row was checked against the source or a drawing of native Graphviz.
 | `docs/shapes.md` | outdated | Nodes have eight style values. | `radial`, `striped` and `wedged` change a node too. |
 | `docs/shapes.md` | wrong | `STYLE` takes only `ROUNDED` and `RADIAL` in tables, and only `RADIAL` in cells. | `SOLID`, `DASHED`, `DOTTED`, `INVIS` and `INVISIBLE` work as well, and `ROUNDED` in cells. Commit 5c66f46 of that repository corrects it. |
 | `docs/shapes.md` | wrong | `TITLE` and `TOOLTIP` are used only if the element has an `HREF`. | `<TD TITLE="tip">` alone writes `<a xlink:title="tip">`. |
-| `docs/shapes.md` | wrong | `ALIGN` and `VALIGN` of a table and `CELLSPACING` of a cell place or space things. | Accepted, but the drawing does not change. |
+| `docs/shapes.md` | wrong | `CELLSPACING` of a cell sets the space around it. | Accepted, but the drawing does not change. |
 | `docs/outputs/vml.md` | outdated | The page is still there, though it says VML was removed in 8.0.1. | No plugin registers `vml` or `vmlz`. |
 | `docs/outputs/gtk.md` | outdated | Opens a GTK window. | No plugin registers `gtk`. |
 

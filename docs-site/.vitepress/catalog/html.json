@@ -549,21 +549,21 @@
     "appliesTo": ["graph", "cluster", "node", "edge"],
     "engines": "all",
     "type": "string",
-    "default": null,
+    "default": "CENTER",
     "minimum": null,
     "values": ["LEFT", "CENTER", "RIGHT"],
     "status": "works",
     "statusNote": null,
     "evidence": {
-      "c": "lib/common/htmllex.c:434",
+      "c": "lib/common/htmltable.c:1523",
       "port": "src/common/htmltable-attr-warn.ts:100",
-      "render": "dot svg: digraph{a[label=<<TABLE ALIGN=\"LEFT\"><TR><TD>x</TD></TR></TABLE>>]}"
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"150\" HEIGHT=\"100\"><TABLE FIXEDSIZE=\"TRUE\" WIDTH=\"50\" HEIGHT=\"50\" ALIGN=\"LEFT\"><TR><TD>x</TD></TR></TABLE></TD></TR></TABLE>>]}"
     },
-    "noVisibleEffect": "Accepted, but it does not move the table, in Graphviz either. Use the attribute on the TD around it.",
+    "noVisibleEffect": null,
     "assets": [
       {
         "ref": "graphviz.org:docs/shapes.md",
-        "state": "wrong"
+        "state": "current"
       }
     ],
     "topic": "html-tables"
@@ -1141,21 +1141,21 @@
     "appliesTo": ["graph", "cluster", "node", "edge"],
     "engines": "all",
     "type": "string",
-    "default": null,
+    "default": "MIDDLE",
     "minimum": null,
     "values": ["TOP", "MIDDLE", "BOTTOM"],
     "status": "works",
     "statusNote": null,
     "evidence": {
-      "c": "lib/common/htmllex.c:454",
+      "c": "lib/common/htmltable.c:1539",
       "port": "src/common/htmltable-attr-warn.ts:98",
-      "render": "dot svg: digraph{a[label=<<TABLE VALIGN=\"TOP\"><TR><TD>x</TD></TR></TABLE>>]}"
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"150\" HEIGHT=\"100\"><TABLE FIXEDSIZE=\"TRUE\" WIDTH=\"50\" HEIGHT=\"50\" VALIGN=\"TOP\"><TR><TD>x</TD></TR></TABLE></TD></TR></TABLE>>]}"
     },
-    "noVisibleEffect": "Accepted, but it does not move the table, in Graphviz either. Use the attribute on the TD around it.",
+    "noVisibleEffect": null,
     "assets": [
       {
         "ref": "graphviz.org:docs/shapes.md",
-        "state": "wrong"
+        "state": "current"
       }
     ],
     "topic": "html-tables"
