@@ -72,7 +72,14 @@ describe('DotSample strings', () => {
     expect(template).toContain(':aria-label="t.dotSource"');
     expect(template).toContain(':aria-label="t.renderedSvg"');
     expect(template).toContain('{{ t.reset }}');
-    expect(template).toContain('{{ t.renderFailed }}');
+    expect(template).not.toContain('{{ error }}');
+  });
+
+  it.each([['DotSample', SAMPLE], ['Playground', PLAYGROUND]])('%s shows messages in the box', (_name, vue) => {
+    const box = /<DrawMessages[^]*?\/>/.exec(templateOf(vue))![0];
+    expect(box).toContain(':heading="failed ? t.renderFailed : t.drawnWithWarnings"');
+    expect(box).toContain(':messages="messages"');
+    expect(box).toContain(':note="failed && svg ? t.oldDrawing : undefined"');
   });
 
   it('does not load the explorer', () => {

@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT 源代码',
     renderedSvg: '渲染后的 SVG',
     renderFailed: '渲染失败',
+    drawnWithWarnings: '已绘制，但有警告',
+    oldDrawing: '显示的是最后一次成功绘制的图。',
     clickToEnlarge: '点击放大',
     rendering: '渲染中…',
     close: '关闭',

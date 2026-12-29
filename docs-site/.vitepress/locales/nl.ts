@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT-broncode',
     renderedSvg: 'Gerenderde SVG',
     renderFailed: 'Renderen mislukt',
+    drawnWithWarnings: 'Getekend, maar met waarschuwingen',
+    oldDrawing: 'U ziet de laatste tekening die lukte.',
     clickToEnlarge: 'Klik om te vergroten',
     rendering: 'bezig met renderen…',
     close: 'Sluiten',

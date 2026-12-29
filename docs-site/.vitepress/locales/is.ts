@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT-frumkóði',
     renderedSvg: 'Teiknað SVG',
     renderFailed: 'Teiknun mistókst',
+    drawnWithWarnings: 'Teiknað, en með viðvörunum',
+    oldDrawing: 'Teikningin er sú síðasta sem tókst.',
     clickToEnlarge: 'Smelltu til að stækka',
     rendering: 'teiknar…',
     close: 'Loka',

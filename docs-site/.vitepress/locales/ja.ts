@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT ソース',
     renderedSvg: 'レンダリング結果の SVG',
     renderFailed: 'レンダリングに失敗しました',
+    drawnWithWarnings: '描画しましたが、警告があります',
+    oldDrawing: '表示されているのは、最後に成功した描画です。',
     clickToEnlarge: 'クリックして拡大',
     rendering: 'レンダリング中…',
     close: '閉じる',

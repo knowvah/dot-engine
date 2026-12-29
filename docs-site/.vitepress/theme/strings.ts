@@ -25,8 +25,12 @@ export interface ComponentStrings {
   dotSource: string;
   /** Playground and live-sample output pane aria-label. */
   renderedSvg: string;
-  /** GoldenGallery fallback when a render error has no friendly message; live samples put it before the message. */
+  /** GoldenGallery fallback when a render error has no friendly message; heading of the error box under an editor. */
   renderFailed: string;
+  /** Heading of the box under an editor when the text is drawn, but with warnings. */
+  drawnWithWarnings: string;
+  /** In the error box: the drawing beside the text is an older one. */
+  oldDrawing: string;
   /** GoldenGallery thumbnail tooltip. */
   clickToEnlarge: string;
   /** GoldenGallery placeholder while a golden renders; also the large viewer's while it loads. */
@@ -49,6 +53,8 @@ export const EN_COMPONENTS: ComponentStrings = {
   dotSource: 'DOT source',
   renderedSvg: 'Rendered SVG',
   renderFailed: 'Render failed',
+  drawnWithWarnings: 'Drawn, with warnings',
+  oldDrawing: 'The drawing is the last one that worked.',
   clickToEnlarge: 'Click to enlarge',
   rendering: 'rendering…',
   close: 'Close',

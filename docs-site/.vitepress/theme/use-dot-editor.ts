@@ -6,7 +6,7 @@
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue';
 // Aliased in .vitepress/config.ts to the real engine source (src/index.ts),
 // so the docs always run the library exactly as shipped.
-import { renderSvg } from '@knowvah/dot-engine';
+import { agseterrf, renderSvg } from '@knowvah/dot-engine';
 // Client-side DOT syntax highlighting, reusing the SAME grammar the docs code
 // blocks use (single source of truth). Shiki runs in the browser here over a
 // transparent-textarea overlay with its pure-JS regex engine (no WASM); the
@@ -16,6 +16,7 @@ import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import githubLight from '@shikijs/themes/github-light';
 import githubDark from '@shikijs/themes/github-dark';
 import { dotLang } from '../dot.tmLanguage';
+import { drawWithMessages } from './draw-messages';
 
 const RENDER_DELAY_MS = 250;
 
@@ -35,9 +36,12 @@ function sharedHighlighter(): Promise<HighlighterCore> {
 }
 
 export interface DotEditor {
-  /** The last good drawing; it stays when `error` is set. */
+  /** The last good drawing; it stays when `failed` is set. */
   svg: Ref<string>;
-  error: Ref<string>;
+  /** True while the text cannot be drawn. */
+  failed: Ref<boolean>;
+  /** What to tell the reader: errors, and warnings once the text or the engine was changed. */
+  messages: Ref<string[]>;
   highlighted: Ref<string>;
   /** True once the highlighter has painted a layer. */
   overlaid: Ref<boolean>;
@@ -49,13 +53,15 @@ export interface DotEditor {
 
 export function useDotEditor(source: Ref<string>, engine: Ref<string>): DotEditor {
   const svg = ref('');
-  const error = ref('');
+  const failed = ref(false);
+  const messages = ref<string[]>([]);
   const highlighted = ref('');
   const overlaid = ref(false);
   const highlightEl = ref<HTMLElement | null>(null);
   let highlighter: HighlighterCore | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let started = false;
+  const original = { source: source.value, engine: engine.value };
 
   function paintHighlight(): void {
     if (!highlighter) return;
@@ -78,12 +84,12 @@ export function useDotEditor(source: Ref<string>, engine: Ref<string>): DotEdito
   }
 
   function renderNow(): void {
-    try {
-      svg.value = renderSvg(source.value, engine.value);
-      error.value = '';
-    } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e);
-    }
+    const drawn = drawWithMessages({ renderSvg, agseterrf }, source.value, engine.value);
+    const changed = source.value !== original.source || engine.value !== original.engine;
+    failed.value = drawn.svg === null;
+    // A page's own samples may warn on purpose; that is not the reader's mistake.
+    messages.value = failed.value || changed ? drawn.messages : [];
+    if (drawn.svg !== null) svg.value = drawn.svg;
   }
 
   function scheduleRender(): void {
@@ -108,5 +114,5 @@ export function useDotEditor(source: Ref<string>, engine: Ref<string>): DotEdito
   watch(engine, scheduleRender);
   onBeforeUnmount(() => clearTimeout(timer));
 
-  return { svg, error, highlighted, overlaid, highlightEl, syncScroll, start };
+  return { svg, failed, messages, highlighted, overlaid, highlightEl, syncScroll, start };
 }

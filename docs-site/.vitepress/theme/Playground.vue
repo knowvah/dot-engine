@@ -7,6 +7,7 @@ import { pickStrings } from './strings';
 import { svgToPng } from './svg-to-png';
 import { useDotEditor } from './use-dot-editor';
 import ExploreOverlay from './ExploreOverlay.vue';
+import DrawMessages from './DrawMessages.vue';
 
 const DEFAULT_DOT = `digraph G {
   rankdir=LR;
@@ -30,7 +31,7 @@ const source = ref(props.initial ?? DEFAULT_DOT);
 const engine = ref(props.engine ?? 'dot');
 const exploring = ref(false);
 
-const { svg, error, highlighted, overlaid, highlightEl, syncScroll, start } =
+const { svg, failed, messages, highlighted, overlaid, highlightEl, syncScroll, start } =
   useDotEditor(source, engine);
 onMounted(start);
 
@@ -61,7 +62,7 @@ async function exportPng(): Promise<void> {
   try {
     downloadBlob(await svgToPng(svg.value), `${EXPORT_BASENAME}.png`);
   } catch (e) {
-    error.value = `PNG export failed: ${e instanceof Error ? e.message : String(e)}`;
+    messages.value = [`PNG export failed: ${e instanceof Error ? e.message : String(e)}`];
   }
 }
 </script>
@@ -76,13 +77,13 @@ async function exportPng(): Promise<void> {
         </select>
       </label>
       <div class="gv-export">
-        <button type="button" :disabled="!svg || !!error" @click="exploring = true">
+        <button type="button" :disabled="!svg || failed" @click="exploring = true">
           {{ t.explore }}
         </button>
-        <button type="button" :disabled="!svg || !!error" @click="exportSvg">
+        <button type="button" :disabled="!svg || failed" @click="exportSvg">
           {{ t.exportSvg }}
         </button>
-        <button type="button" :disabled="!svg || !!error" @click="exportPng">
+        <button type="button" :disabled="!svg || failed" @click="exportPng">
           {{ t.exportPng }}
         </button>
       </div>
@@ -107,10 +108,15 @@ async function exportPng(): Promise<void> {
         ></textarea>
       </div>
       <div class="gv-output" :aria-label="t.renderedSvg">
-        <pre v-if="error" class="gv-error">{{ error }}</pre>
-        <div v-else class="gv-svg" v-html="svg"></div>
+        <div class="gv-svg" :class="{ old: failed }" v-html="svg"></div>
       </div>
     </div>
+    <DrawMessages
+      :heading="failed ? t.renderFailed : t.drawnWithWarnings"
+      :messages="messages"
+      :failed="failed"
+      :note="failed && svg ? t.oldDrawing : undefined"
+    />
     <ExploreOverlay
       v-if="exploring"
       :source="source"
@@ -228,11 +234,8 @@ async function exportPng(): Promise<void> {
   max-width: 100%;
   height: auto;
 }
-.gv-error {
-  color: var(--vp-c-danger-1);
-  white-space: pre-wrap;
-  font-size: 0.8rem;
-  margin: 0;
+.gv-svg.old {
+  opacity: 0.35;
 }
 @media (max-width: 640px) {
   .gv-panes {

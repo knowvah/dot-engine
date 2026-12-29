@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'Codul sursă DOT',
     renderedSvg: 'SVG randat',
     renderFailed: 'Randarea a eșuat',
+    drawnWithWarnings: 'Desenat, dar cu avertismente',
+    oldDrawing: 'Se vede ultimul desen reușit.',
     clickToEnlarge: 'Faceți clic pentru mărire',
     rendering: 'se randează…',
     close: 'Închideți',

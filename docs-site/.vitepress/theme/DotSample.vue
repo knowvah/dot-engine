@@ -11,6 +11,7 @@ import { useData } from 'vitepress';
 import { scopeSvgIds } from '../sample-fence';
 import { pickStrings } from './strings';
 import { useDotEditor } from './use-dot-editor';
+import DrawMessages from './DrawMessages.vue';
 
 /** How far below the window a sample starts to draw. */
 const LOAD_MARGIN = '200px';
@@ -29,7 +30,7 @@ const t = computed(() => pickStrings(lang.value, theme.value.componentsByLang));
 const original = decodeURIComponent(props.source);
 const text = ref(original);
 const engine = computed(() => props.engine);
-const { svg, error, highlighted, overlaid, highlightEl, syncScroll, start } =
+const { svg, failed, messages, highlighted, overlaid, highlightEl, syncScroll, start } =
   useDotEditor(text, engine);
 
 const scope = `${useId()}-`;
@@ -93,11 +94,21 @@ onBeforeUnmount(() => observer?.disconnect());
       </button>
     </div>
     <div class="ds-output">
-      <div class="ds-svg" role="group" :aria-label="t.renderedSvg" v-html="drawing"></div>
-      <div role="status">
-        <pre v-if="error" class="ds-error">{{ t.renderFailed }}: {{ error }}</pre>
-      </div>
+      <div
+        class="ds-svg"
+        :class="{ old: failed }"
+        role="group"
+        :aria-label="t.renderedSvg"
+        v-html="drawing"
+      ></div>
     </div>
+    <DrawMessages
+      class="ds-messages"
+      :heading="failed ? t.renderFailed : t.drawnWithWarnings"
+      :messages="messages"
+      :failed="failed"
+      :note="failed && svg ? t.oldDrawing : undefined"
+    />
   </div>
 </template>
 
@@ -191,12 +202,11 @@ onBeforeUnmount(() => observer?.disconnect());
   max-width: 100%;
   height: auto;
 }
-.ds-error {
-  color: #b3261e; /* the pane is white in both themes */
-  white-space: pre-wrap;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  margin: 0.5rem 0 0;
+.ds-svg.old {
+  opacity: 0.35;
+}
+.ds-messages {
+  grid-column: 1 / -1;
 }
 @media (max-width: 640px) {
   .dot-sample {

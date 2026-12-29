@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'Zdrojový kód DOT',
     renderedSvg: 'Vykreslené SVG',
     renderFailed: 'Vykreslení selhalo',
+    drawnWithWarnings: 'Nakresleno, ale s varováními',
+    oldDrawing: 'Zobrazena je poslední kresba, která se podařila.',
     clickToEnlarge: 'Klikněte pro zvětšení',
     rendering: 'vykresluje se…',
     close: 'Zavřít',
