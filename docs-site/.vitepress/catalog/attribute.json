@@ -2915,8 +2915,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "A default for all nodes, as in node [layer=…], is ignored (#505).",
     "evidence": {
       "c": "lib/common/emit.c:1601",
       "port": "src/common/layers.ts:130",
