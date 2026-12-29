@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Receitas
@@ -62,6 +62,7 @@ geometria e nunca da string renderizada, descarte o valor de retorno de
 
 ## 3. Escolher o eixo y para o seu renderizador
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -328,6 +329,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Veja `/reference` para a assinatura completa de `addEdge` e seu comportamento de
+deduplicação em grafos strict.
+
+## 7b. Listar os nós e as arestas de um arquivo DOT sem calcular o layout
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -351,8 +357,14 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Veja `/reference` para a assinatura completa de `addEdge` e seu comportamento de
-deduplicação em grafos strict.
+**Por quê:** `readGraph` lê o que o arquivo diz sem calcular o layout, por isso
+o tempo gasto cresce na proporção do tamanho do grafo e ele serve para arquivos
+muito grandes. Os nós são distinguidos pelo `index`, não pelo nome: `"b"` e
+`<b>` são dois nós que se chamam ambos `b`, e as arestas informam suas pontas
+como índices em `nodes()`. Um valor com `html: true` foi escrito como `<...>` no
+arquivo; ele é entrada não confiável, então mostre-o como texto e nunca o insira
+em uma página como marcação. Veja
+[`readGraph`](/pt-br/guide/api#readgraph) para as demais regras.
 
 ## 8. Juntando tudo
 

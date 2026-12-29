@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Referência de tipos
@@ -21,10 +21,68 @@ quadro.
 
 ### `Graph`
 
-Um handle opaco para o modelo interno de grafo. Devolvido por `parse()` e por
-`createGraph().graph`. Passe-o a `render`, `getLayout` e `getDrawOps`; não o
-construa nem o inspecione diretamente — o construtor e o parser são as únicas
-maneiras suportadas de produzir um.
+Um handle para o modelo interno de grafo. Devolvido por `parse()` e por
+`createGraph().graph`. Passe-o a `readGraph`, `render`, `getLayout` e
+`getDrawOps`; não o construa nem o inspecione diretamente — o construtor e o
+parser são as únicas maneiras suportadas de produzir um, e `readGraph` é a forma
+de ler o que ele contém.
+
+`@knowvah/dot-engine/api` e a entrada raiz também exportam alguns dos tipos que
+seus membros usam, para que o código possa nomeá-los, por exemplo para anotar os
+nós passados a `addEdge`:
+
+| Tipo | O que é |
+|---|---|
+| `Node` | Um nó do modelo interno |
+| `Edge` | Uma aresta do modelo interno; `addEdge` retorna uma |
+| `GraphInfo` | O estado de layout que um grafo carrega (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` ou `'strict-undirected'` |
+| `AttrKind` | O tipo de objeto ao qual um atributo pertence: `'graph'`, `'node'` ou `'edge'` |
+| `IdMap` | Os ids numéricos que o grafo dá a objetos sem nome próprio e os registrados para nomes locais (que começam com `%`) |
+
+São apenas tipos: `Node`, `Edge` e `IdMap` são classes dentro da biblioteca, mas
+nenhuma entrada exporta um construtor. Eles espelham o cgraph e carregam estado
+de layout.
+
+Os tipos que os membros deles usam vêm das mesmas duas entradas, exceto os do
+próprio renderizador (`TextlabelT`, os rótulos de um `Edge.info`, e
+`GvcContext`), que a entrada raiz exporta:
+
+| Tipo | O que é |
+|---|---|
+| `AttrMap` | Os valores dos atributos de um grafo, nó ou aresta (`attrs`), por nome. Uma classe, exportada apenas como tipo. `get` retorna o texto de um valor; a iteração retorna a string armazenada, na qual um valor no estilo HTML começa com um caractere de marcação |
+| `NodeInfo` | O estado de layout que um nó carrega (`Node.info`). `width` e `height` são em polegadas, `coord` em pontos |
+| `EdgeInfo` | O estado de layout que uma aresta carrega (`Edge.info`): suas portas, rótulos e `spl`, a spline |
+| `EdgeList` | Uma lista de arestas e o seu `size`, como `NodeInfo` as guarda |
+| `Point` | `x` e `y` |
+| `Box` | Um retângulo: `ll` (inferior esquerdo) e `ur` (superior direito) |
+| `Port` | Onde uma aresta toca um nó: um ponto relativo ao centro do nó e como recortar ali |
+| `Spline` | As curvas de uma aresta: uma lista de `Bezier` e a caixa delimitadora delas |
+| `Bezier` | Uma curva: seus pontos de controle e as pontas de seta `sp` e `ep`, com os indicadores (flags) que dizem se estão definidas |
+| `ArrowDrawOp` | Uma forma de uma ponta de seta: um `polygon`, `ellipse`, `polyline` ou `bezier`, restringido por `kind`, em pontos |
+| `LayoutParams` | Os parâmetros de layout no nível do grafo: `size`, `ratio`, `dpi`, `margin` e assim por diante |
+| `RatioKind` | Como `ratio` foi informado: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` ou `'expand'` |
+| `FontnameKind` | O `fontnames` do grafo como número: 0 (nomes nativos, o padrão), 1 (`ps`) ou 2 (`svg`) |
+| `RankTable` | Os ranks de um layout dot: um array de `RankEntry` |
+| `RankEntry` | Um rank: seus nós em ordem e sua altura |
+| `AdjMatrix` | Uma matriz de bits que o dot mantém para as arestas dentro de um rank |
+
+O último grupo é o estado de trabalho de um mecanismo de layout, mantido em
+`Node.info.alg`. Só é útil para código que trabalha dentro daquele mecanismo:
+
+| Tipo | O que é |
+|---|---|
+| `NodeAlgData` | A união dos tipos abaixo, restringida por `kind` |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Reservados: dot, neato e patchwork não armazenam nenhum registro, então nenhum nó tem um destes |
+| `FdpAlgData`, `FdpDndata` | fdp: um nó do grafo de entrada e um nó de um grafo derivado |
+| `CircoNData`, `CircoCData` | circo: o registro com que um nó começa e o registro de trabalho que o substitui e que os nós conservam depois de um layout (todos menos o primeiro) |
+| `TwopiAlgData` | twopi: o lugar do nó na árvore de anéis |
+| `OsageAlgData` | osage: o cluster que é dono do nó |
+
+Esses tipos permitem nomear o que você tem em mãos; não são a forma de lê-lo.
+Para ler um grafo, use [`readGraph`](#ler-um-grafo-analisado-readgraph); para ler
+sua geometria, use [`getLayout`](#snapshot-de-geometria-getlayout); e para
+construir um grafo, use `createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -87,6 +145,18 @@ interface GvGraphBuilder {
 }
 ```
 
+Devolvido por `createGraph(...)`. `addSubgraph` devolve um construtor aninhado
+restrito àquele subgrafo; os nós adicionados por meio dele também são membros do
+grafo raiz. `.graph` é o ponto de entrega para `render`/`getLayout`/`getDrawOps`.
+Veja [Construir um grafo em código](/pt-br/guide/build-a-graph).
+
+## Ler um grafo analisado (`readGraph`)
+
+`readGraph(g)` retorna estas visões dos nós, arestas, subgrafos e atributos de um
+grafo, sem layout. Veja [`readGraph`](/pt-br/guide/api#readgraph) para as regras.
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -99,6 +169,14 @@ interface GraphReader {
 }
 ```
 
+`directed` é true para `digraph`. `attributes()` dá os atributos definidos para
+o próprio grafo, como `bgcolor`. `nodes()`, `edges()` e `subgraphs()` iteram em
+ordem de criação. Os quatro recomeçam a cada vez que são iterados. A visão é
+viva: as contagens e iterações mostram o grafo como ele está no momento da
+leitura.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -109,6 +187,17 @@ interface NodeView {
 }
 ```
 
+- `index`: o lugar do nó em `nodes()`, a partir de 0; é isto, e não `name`, a sua
+  identidade.
+- `name`: o nome como texto; `htmlName` é true se ele foi escrito como `<...>`.
+- `attributes()`: seus próprios atributos e os valores padrão de `node [...]` em
+  vigor quando ele foi criado. Um que nunca foi definido está ausente; um
+  definido como `""` é `""`.
+- `position()`: o começo de `pos`, em pontos com y apontando para cima, ou `null`
+  se não há `pos` ou se ele não começa com dois números finitos.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -117,6 +206,14 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: o lugar da aresta em `edges()`, a partir de 0.
+- `tail` / `head`: o `NodeView.index` do nó de onde a aresta parte e do nó aonde
+  ela chega.
+- `attributes()`: seus próprios atributos e os valores padrão de `edge [...]` em
+  vigor quando ela foi criada, pelas mesmas regras dos de um nó.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -127,6 +224,17 @@ interface SubgraphView {
 }
 ```
 
+- `index`: o lugar do subgrafo em `subgraphs()`, a partir de 0; é isto, e não
+  `name`, a sua identidade.
+- `name`: o nome como texto. Um escrito sem nome tem o nome que o graphviz lhe
+  dá, `%` e um número.
+- `parent`: o `SubgraphView.index` do subgrafo que contém este, ou `null` se é o
+  próprio grafo que o contém.
+- `attributes()`: apenas o que foi definido neste subgrafo. Um valor que ele
+  copiou do grafo ao redor está ausente.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -135,10 +243,9 @@ interface AttributeView {
 }
 ```
 
-Devolvido por `createGraph(...)`. `addSubgraph` devolve um construtor aninhado
-restrito àquele subgrafo; os nós adicionados por meio dele também são membros do
-grafo raiz. `.graph` é o ponto de entrega para `render`/`getLayout`/`getDrawOps`.
-Veja [Construir um grafo em código](/pt-br/guide/build-a-graph).
+`value` é o texto; para uma string HTML, a marcação entre `<` e `>`. `html` é
+true se o valor foi escrito como `<...>`: ele vem do arquivo, então mostre-o como
+texto e nunca o insira em uma página como marcação.
 
 ## Snapshot de geometria (`getLayout`)
 
@@ -308,35 +415,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 Opções de `render`. `engine` tem como padrão `'dot'`. `inlineImages` (novo) tem
 como padrão `false`; quando `true`, o emissor de SVG incorpora imagens externas
 (`image=`/HTML `<IMG>`) como URIs `data:` consultando o resolver registrado por
@@ -348,15 +426,65 @@ passagem direta de `src`. Não tem efeito em formatos que não sejam SVG. Veja
 e `plain` contam y a partir do topo do desenho, como faz `dot -y`. `svg`,
 `cmapx` e `imap` sempre fazem isso e não mudam.
 
-`nop` desenha um grafo que já tem posições, como faz `neato -n`. Só o motor
+`nop` desenha um grafo que já tem posições, como faz `neato -n`. Só o mecanismo
 `neato` a lê. `1` mantém as posições dos nós, `2` também as das arestas, e `3`
 recorta essas arestas novamente nos nós. Um nó sem posição gera `RENDER_ERROR`.
-Os motores `nop` e `nop2` fazem o mesmo que `1` e `2`.
+Os mecanismos `nop` e `nop2` fazem o mesmo que `1` e `2`.
 
 ::: warning `yAxis` não é um campo de `RenderOptions`
 `yAxis` pertence a `getLayout`. `render` escreve em seus formatos de texto
 coordenadas nativas com y para cima, a menos que você defina `yInvert`.
 :::
+
+### Renderização (assíncrona): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Aquilo em que `renderAsync` se resolve: a saída `output` no formato solicitado e
+as variantes de fonte web que falharam ou excederam o tempo limite
+(`fontIssues`, vazio quando todas carregaram). Problemas de fonte nunca rejeitam.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Aquilo em que `renderSvgAsync` se resolve: o mesmo, com a saída chamada `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+Aquilo em que `renderSvgInto` se resolve: o elemento `<svg>` raiz que ele inseriu
+na página e os problemas de fonte.
+
+### Renderização (assíncrona): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+Aquilo em que `AsyncRenderOptions.imageSizer` se resolve: o tamanho intrínseco de
+uma imagem em pixels, ou `null` quando não há resultado (assim como um throw ou
+uma rejeição).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+Aquilo em que `AsyncRenderOptions.imageResolver` se resolve: os bytes da imagem
+(com um tipo MIME opcional; caso contrário, inferido da extensão do arquivo), ou
+`null` quando não há resultado. Consultado apenas quando `inlineImages` é `true`.
 
 ### `DrawOpsOptions`
 
@@ -418,9 +546,25 @@ type XdotColor =
 ```
 
 Uma cor xdot de preenchimento/traço já resolvida: uma cor sólida ou um gradiente
-linear/radial (`XdotLinearGrad`/`XdotRadialGrad` carregam, cada um,
-`x0,y0,x1,y1[,r0,r1]` mais um array
-`stops: { frac: number; color: string }[]`).
+linear/radial (`XdotLinearGrad`/`XdotRadialGrad`, abaixo).
+
+### Tipos de carga `Xdot*`
+
+As cargas de `XdotOp` e `XdotColor`, exportadas por `@knowvah/dot-engine/render`
+e pela entrada raiz. Comprimentos e coordenadas são em pontos, com y para cima.
+
+| Tipo | Campos | O que é |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | O centro e os semieixos de uma elipse, ou o canto inferior esquerdo, a largura e a altura de uma imagem |
+| `XdotPolyline` | `pts` | Os pontos de um polígono, curva de Bézier ou polilinha: um array de `XdotPoint` |
+| `XdotPoint` | `x`, `y`, `z` | Um ponto; `z` é sempre 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Uma linha de texto; `x`, `y` está na linha de base, na extremidade esquerda, no centro ou na extremidade direita do texto, conforme `align` indica |
+| `XdotAlign` | | `'left'`, `'center'` ou `'right'` |
+| `XdotFont` | `size`, `name` | A fonte do texto que vem a seguir |
+| `XdotImage` | `pos`, `name` | Uma imagem e o `XdotRect` que ela preenche. `name` é o caminho ou URL que o grafo informa: não confiável quando o código DOT também não é, então verifique-o antes de carregá-lo |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | Um gradiente de um ponto a outro |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | Um gradiente de um círculo a outro |
+| `XdotColorStop` | `frac`, `color` | Uma entrada de `stops`: uma posição ao longo do gradiente, de 0 a 1, e a cor ali. `color`, assim como o `clr` de um `XdotColor`, é texto não verificado: um atributo `_draw_` no código DOT pode colocar qualquer coisa ali, então escape-o |
 
 ## Pacote raiz (`@knowvah/dot-engine`)
 
@@ -438,6 +582,81 @@ Um nome de mecanismo de layout. O registro é aberto (mecanismos personalizados
 podem ser registrados em um `GvcContext`), então qualquer string é aceita;
 `(string & {})` mantém o autocompletar do editor para os embutidos sem fechar o
 conjunto. Veja [Mecanismos de layout](/pt-br/guide/engines).
+
+### Tipos de `GvcContext`
+
+O que um [`GvcContext`](/pt-br/guide/api#gvccontext-renderwithcontext) recebe:
+
+| Tipo | O que é |
+|---|---|
+| `LayoutEngine` | Um mecanismo de layout para `register`: um nome `type`, `layout(g)` e `cleanup(g)` |
+| `RendererPlugin` | Um formato de saída para `register`: um nome `type`, um `quality` e os métodos chamados para cada parte do desenho |
+| `DebugOptions` | O `options.debug` do construtor: indicadores (flags) reservados para diagnósticos de layout. O contexto os armazena, mas nada os lê ainda, então definir um não tem efeito |
+| `DebugRecord` | O que `DebugOptions.emit` receberia, restringido por `kind`. Nada envia um ainda |
+
+Um `RendererPlugin` seu desenha ele mesmo a spline e as pontas de seta de uma
+aresta, em `beginEdge`, a partir de `e.info`. Em seguida, a biblioteca envia os
+rótulos da aresta por `textspan`, `mapLabel`, `attachmentPolyline`, `beginAnchor`
+e `endAnchor`, e, para um rótulo no estilo HTML, também pelos métodos de forma,
+`usershape` e `emitMapRect`, como faz para todo renderizador. Depois deles, ela
+chama `endEdge`. Portanto, o que um plugin desenha em `endEdge` vem depois dos
+rótulos.
+
+A versão 2.21 e todas as anteriores a ela não enviavam os rótulos de uma aresta.
+Um renderizador escrito para uma delas pode precisar de uma mudança:
+
+- Se ele desenha os rótulos a partir de `e.info`, deve parar, ou cada rótulo
+  aparece duas vezes.
+- Se ele desenha a spline em `endEdge`, deve fazer isso em `beginEdge`, ou os
+  rótulos vêm primeiro.
+- Se ele abre um link em volta da aresta inteira, deve fechá-lo também em
+  `beginEdge`, ou os links dos rótulos ficam aninhados nele.
+- Se ele envolve um renderizador embutido: os renderizadores svg e de mapa agora
+  desenham uma aresta em `beginEdge`, não em `endEdge`, então verifique onde o
+  wrapper acrescenta a própria saída.
+
+Não desenhe nada, preenchimento incluído, enquanto `job.obj.pen` for
+`PenType.None`. A biblioteca retém o texto de um objeto assim, mas ainda chama os
+métodos de forma.
+
+Toda string que os métodos de um plugin recebem ou leem de `job` vem do código
+DOT sem escape, inclusive cores e nomes de fontes, então escape-as para o formato
+que você escreve.
+
+Estes são os tipos que os métodos de um plugin recebem, ou alcançam por meio de
+`job`. A entrada raiz os exporta, apenas como tipos:
+
+| Tipo | O que é |
+|---|---|
+| `RenderJob` | Uma renderização: `write` acrescenta à saída, e `obj` é o estado do objeto que está sendo desenhado. Também guarda a caixa do grafo, as configurações de página e a camada. Uma classe, exportada apenas como tipo |
+| `ObjState` | A caneta, o preenchimento, o texto do rótulo, os links e as dicas do objeto (`job.obj`). Enquanto a caixa, a borda ou o preenchimento de uma tabela ou célula HTML é desenhado, ele é em vez disso um estado de pintura compartilhado: `type` é `Node`, e ele não tem pai, rótulo nem link. A biblioteca o constrói; não escreva um você mesmo |
+| `GVColor` | Uma cor, restringida por `type`: `'rgba'` (cada parte de 0 a 1), `'hsva'` (0 a 1), `'string'` (texto, normalmente um nome, não verificado) ou `'none'` |
+| `TextSpan` | Uma linha de texto de rótulo com sua fonte, tamanho, cor e justificação, para `textspan`. `mathSvg` guarda o desenho se a linha for uma fórmula |
+| `TextlabelT` | Um rótulo inteiro, para `mapLabel`: seu texto, fonte, posição e tamanho |
+
+Os enums que esses tipos usam também são valores. Importe um para comparar com
+ele, por exemplo `job.obj?.pen === PenType.None`:
+
+| Enum | Membros | Onde é usado |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: a parte que está sendo desenhada. A primeira letra é o grafo, um cluster, a ponta inicial (tail) ou final (head) de uma aresta, um nó ou uma aresta. `TDraw` e `HDraw` nunca ocorrem ali: um renderizador desenha ele mesmo as pontas de seta, durante `EDraw` |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, que nada chama ainda |
+
+### `SvgParserLike`
+
+A parte de `DOMParser` que `renderSvgInto` usa: `parseFromString(source,
+'image/svg+xml')`, retornando um `Document`. Passe um como
+`RenderSvgIntoOptions.domParser` quando a janela do documento não tiver
+`DOMParser` (ou, para um documento sem janela, quando o escopo global não tiver).
+
+Ele precisa informar marcação ruim como o `DOMParser` faz, com um elemento
+`parsererror` no resultado, ou lançar um erro; caso contrário, um documento
+parcial é inserido. A análise também não pode executar nenhum script nem carregar
+nenhum recurso, porque o limpador embutido trabalha sobre o documento analisado.
 
 ### `ImageSizer`
 
@@ -483,7 +702,7 @@ pedaços que o Graphviz nativo escreve no stderr. O valor de retorno é ignorado
 `agseterrf` retorna a função anterior; `null` restaura o console. Veja
 [`agseterrf`](/pt-br/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -503,6 +722,12 @@ interface TextSize {
 }
 ```
 
+Medição de texto plugável, instalada por `setTextMeasurer` (três embutidos são
+distribuídos: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
+`yoffsetCenterline`/`yoffsetLayout` são métricas verticais opcionais (linha de
+base→linha central, linha de base→ascendente); omita-as para recair nos padrões
+calibrados pelo pango. Veja [Medição de texto](/pt-br/guide/text-measurement).
+
 ```ts
 interface TextVariantFlags {
   readonly bold?: boolean;
@@ -510,11 +735,8 @@ interface TextVariantFlags {
 }
 ```
 
-Medição de texto plugável, instalada por `setTextMeasurer` (três embutidos são
-distribuídos: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
-`yoffsetCenterline`/`yoffsetLayout` são métricas verticais opcionais (linha de
-base→linha central, linha de base→ascendente); omita-as para recair nos padrões
-calibrados pelo pango. Veja [Medição de texto](/pt-br/guide/text-measurement).
+A variante de fonte em que um rótulo é medido, como o `textfont_t.flags` do
+graphviz a carrega; um campo ausente significa sem negrito, sem itálico.
 
 ### `RenderResult` e erros
 
@@ -543,6 +765,22 @@ interface GvError {
 primeira falha, em vez de lançar. Ela retorna para qualquer entrada DOT e só
 lança para argumentos inválidos. As entradas de `errors` são dados simples, sem
 `cause` e sem stack.
+
+`expected` lista o que o parser teria aceitado na posição do erro.
+`GvExpectation` é um apelido (alias) do próprio `Expectation` do parser, uma
+união discriminada por `type`; os dois nomes são exportados. Também o são os seus
+membros e os tipos que eles usam:
+
+| Tipo | `type` | Outros campos |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: o texto exato; `ignoreCase`: se maiúsculas e minúsculas importam |
+| `ClassExpectation` | `'class'` | `parts`: os caracteres, como `ClassParts`; `inverted`: qualquer caractere menos esses; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Nenhum: qualquer caractere |
+| `EndExpectation` | `'end'` | Nenhum: o fim da entrada |
+| `OtherExpectation` | `'other'` | `description`: o nome de uma regra da gramática |
+
+`ClassParts` é um array cujos itens são caracteres únicos ou `ClassRange`s; um
+`ClassRange` é um par, o primeiro e o último caractere de um intervalo.
 
 Todo erro do dot-engine lançado estende o `DotEngineError` abstrato e implementa
 `GvError`:
@@ -588,6 +826,29 @@ padrão cujo `code` é um `UsageErrorCode` (`'ERR_INVALID_ARG_TYPE' |
 são `GvError`s. Chamadores que querem erros estruturados sem `try`/`catch` devem
 usar `tryRenderSvg`. Veja [Erros e exceções](/pt-br/guide/errors) para cada
 código.
+
+`DotEngineErrorOptions` é o tipo das `options` que os construtores de
+`DotEngineError`, `RenderError` e `InternalError` recebem: o `ErrorOptions` padrão
+(`cause`) mais `context`.
+
+## Compatibilidade dos tipos
+
+O pacote segue o semver, e estas regras dizem o que conta como mudança
+incompatível em um tipo exportado. Uma mudança incompatível exige uma versão
+principal.
+
+- **Exportações.** Remover ou renomear uma exportação é uma mudança incompatível.
+- **Campos.** Renomear, excluir ou mudar o tipo de um campo de um tipo exportado
+  é incompatível. Acrescentar um não é: um campo novo tem um valor padrão
+  sensato, então o código existente continua funcionando.
+- **Interfaces que você implementa** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Um novo membro obrigatório ou um parâmetro alterado é
+  incompatível. Membros novos são opcionais, com um padrão sensato quando
+  ausentes.
+
+<!-- Code review: these rules do not say whether a change to which methods are
+called, or in what order, is breaking. Revisit if the maintainer rules on it
+(ADR-0007, amendment of 2026-12-24). -->
 
 ## Relações
 
@@ -639,6 +900,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (aninhado) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

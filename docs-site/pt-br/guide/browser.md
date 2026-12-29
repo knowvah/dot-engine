@@ -1,5 +1,5 @@
 ---
-sourceHash: 895435e377f7ee4c116dd8a9140e0f632f2e8f58daf584d8860773325108ca3b
+sourceHash: f36e60a808ca0d3a064c369b1b8d9ba39ab1b74e86fdf071af2a3fbea1d00864
 ---
 # Uso no navegador
 
@@ -84,6 +84,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## Renderizar dentro de uma página: `renderSvgInto`
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -133,6 +134,7 @@ API assíncrona carrega as fontes pelo conjunto de fontes do próprio Worker
 As fontes em um Worker são separadas das da página: registre-as no Worker com a
 API `FontFace` (regras CSS `@font-face` não chegam aos Workers).
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';

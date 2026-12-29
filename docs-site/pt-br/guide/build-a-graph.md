@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Construir um grafo em código
 
@@ -25,7 +25,7 @@ const svg = render(b.graph, 'svg');
 ```
 
 `createGraph` retorna um `GvGraphBuilder`. Sua propriedade `.graph` é o objeto
-`Graph` opaco aceito por `render`, `getLayout` e `getDrawOps`.
+`Graph` aceito por `render`, `getLayout` e `getDrawOps`.
 
 ## Opções
 
@@ -46,7 +46,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Adiciona um subgrafo nomeado; retorna um `GvGraphBuilder` aninhado |
 | `setAttr(k, v)` | Define um atributo no nível do grafo |
 | `getAttr(k)` | Lê um atributo no nível do grafo |
-| `.graph` | O `Graph` subjacente (identificador opaco para layout/renderização) |
+| `.graph` | O `Graph` subjacente (um identificador para layout/renderização) |
 
 ## Atributos
 
@@ -59,6 +59,19 @@ b.setAttr('rankdir', 'LR');
 
 Qualquer atributo DOT válido é aceito; o @knowvah/dot-engine os repassa ao
 mecanismo de layout sem alteração.
+
+### Valores de string HTML
+
+`node.setHtmlAttr('label', '<b>bold</b>')` define um valor de string HTML, como
+`label=<<b>bold</b>>` faz no texto DOT. `getAttr` informa esse valor como
+U+0001 seguido da sua marcação: `node.getAttr('label')` é
+`'\u0001<b>bold</b>'`. O prefixo apenas informa a marca (flag): não é assim que
+o valor é armazenado, e uma string que contém U+0001 é texto simples em todos os
+outros lugares. Portanto, `setAttr(k, getAttr(k))` em um valor de string HTML
+define o texto simples `\u0001<b>bold</b>`; use `setHtmlAttr` para copiar uma
+string HTML. Um valor simples que começa com U+0001 é lido da mesma forma por
+`getAttr`; para distinguir os dois, leia o grafo com `readGraph`, cujo
+`AttributeView.html` é true somente para uma string HTML.
 
 ## Subgrafos
 
@@ -79,6 +92,15 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+Um novo subgrafo começa com os atributos de grafo que seu pai tem naquele
+momento, como o `agsubg` do graphviz os copia. Um cluster adicionado sob uma
+raiz com um `label` também mostra esse rótulo. Dê ao cluster `label: ''`, ou
+qualquer outro valor, para impedir isso. `getAttr` no subgrafo retorna o valor
+herdado.
+
+Definir um atributo no pai mais tarde não altera os subgrafos que já existem.
+Um subgrafo criado depois da mudança vê o novo valor:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -93,6 +115,12 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+Um grafo construído dessa forma é desenhado como é desenhado o mesmo grafo
+escrito como texto DOT, e isso coincide com o graphviz nos casos que os testes
+fixam. Uma diferença conhecida afeta ambos: com `newrank=true`, a saída `-Tdot`
+pode listar um nó de preenchimento (*fill node*) dentro do seu cluster onde o
+graphviz não lista; o svg coincide.
 
 ## Comparação com `parse`
 
