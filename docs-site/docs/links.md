@@ -131,7 +131,7 @@ The same for the `taillabel`.
 
 ```dot sample
 digraph {
-  edge [labeldistance=2.5]
+  edge [labeldistance=2.5 labelangle=-45]
   a -> b [taillabel=out,
     tailURL="https://example.com/tail",
     tailtooltip="The tail",

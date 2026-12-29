@@ -18,14 +18,18 @@ digraph {
 
 You may have read that invisible edges between nodes of one rank put them in order.
 They do not turn around an order that dot has already found. This is so in Graphviz
-too.
+since version 16.1.1 too; before, it worked.
 
 ## ordering {#ordering}
 
 <KeywordFacts ids="attribute:ordering" />
 
-With `out`, the edges that leave a node go from left to right in the order in which
-you wrote them. With `in`, this is so for the edges that come in.
+With `out`, the edges that leave a node should go from left to right in the order in
+which you wrote them. With `in`, this is so for the edges that come in.
+
+Often it does not work: it cannot turn around an order that dot has already found, in
+Graphviz since version 16.1.1 too. Name the nodes in the order you want instead, as
+above.
 
 ```dot sample
 digraph {

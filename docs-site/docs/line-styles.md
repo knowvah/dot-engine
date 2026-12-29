@@ -95,7 +95,8 @@ digraph {
 }
 ```
 
-On a cluster, only the box disappears; its nodes stay.
+On an edge, write `invis`: with `invisible` the arrowhead stays, in Graphviz too. On a
+cluster, only the box disappears; its nodes stay.
 
 ## rounded {#rounded}
 

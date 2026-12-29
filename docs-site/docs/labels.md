@@ -81,13 +81,14 @@ To write a backslash, use two: `"C:\\temp"`.
 
 - `\N` is the name of the node. It works only on nodes.
 - `\G` is the name of the graph, or of the cluster, that a label belongs to.
-- `\L` is the label itself. It is for tooltips and links, not for labels.
+- `\L` is the label itself. It is for links, not for labels. In a tooltip you only get
+  an `L`, in Graphviz too.
 
 ```dot sample
 digraph shop {
   label="This is \G"
   a [label="node \N of \G"]
-  b [label="point at me", tooltip="\L!"]
+  b [label="link", URL="#\L"]
 }
 ```
 

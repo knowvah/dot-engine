@@ -27,9 +27,10 @@ Nodes do not overlap. In fdp, an edge can also
 
 <KeywordFacts ids="attribute:K" />
 
-The length that an edge should have, in inches. Edges with a
-[`len`](./edge-length#len) keep to that. It is for the whole graph; in a cluster it
-does nothing.
+The length that an edge should have, in inches, if it has no
+[`len`](./edge-length#len) of its own. A larger `K` also pushes all nodes further
+apart, so that the other edges get longer too. It is for the whole graph; in a
+cluster it does nothing.
 
 ```dot sample engine=fdp
 graph {

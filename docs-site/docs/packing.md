@@ -31,9 +31,10 @@ How the parts are put together. In dot it turns packing on, too.
 
 - **`node`** fits the shapes of the parts into each other.
 - **`clust`** also keeps clusters whole.
-- **`graph`** treats each part as a rectangle. Write it in quotes, because `graph` is
-  a keyword.
+- **`graph`** treats each part as a rectangle.
 - **`array`** puts the parts in a table.
+
+Write `"node"` and `"graph"` in quotes, because these two are keywords.
 
 ```dot sample
 digraph {

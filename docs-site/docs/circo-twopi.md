@@ -27,6 +27,7 @@ graph {
 <KeywordFacts ids="attribute:mindist" />
 
 The least distance between nodes, in inches. A smaller number makes smaller rings.
+Do not go below 0: dot-engine then takes `1`, and Graphviz `0`.
 
 ```dot sample engine=circo
 graph {
@@ -82,7 +83,8 @@ graph {
 }
 ```
 
-If there is no such node, twopi writes a warning and chooses one itself.
+If there is no such node, the engine chooses one itself. In Graphviz, twopi also
+writes a warning.
 
 ## Read more
 

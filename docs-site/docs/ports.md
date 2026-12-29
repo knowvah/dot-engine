@@ -44,7 +44,7 @@ node.
 A side keeps its place when you turn the drawing with [`rankdir`](./direction): `n` is always the
 top. If there is no such port, there is a warning, and the edge goes to the node.
 
-With [`splines=ortho`](./routing#splines), ports and sides do nothing.
+With [`splines=ortho`](./routing#splines), edges do not go to ports and sides.
 
 ## headport and tailport {#headport}
 

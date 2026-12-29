@@ -37,7 +37,7 @@ digraph {
 }
 ```
 
-A cluster does not take this over from the graph around it.
+A cluster takes this over from the graph if the graph sets it first.
 
 ## labeljust {#labeljust}
 
