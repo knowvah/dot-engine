@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Polski',
   lang: 'pl-PL',
+  pending: ['docs/'],
   ui: {
     overview: 'Przegląd',
     guide: 'Przewodnik',
+    docs: 'Dokumentacja',
     showcase: 'Galeria',
     playground: 'Plac zabaw',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Kliknij, aby powiększyć',
     rendering: 'renderowanie…',
     close: 'Zamknij',
+    reset: 'Resetuj',
     staleNotice: 'Angielska wersja tej strony zmieniła się od czasu tłumaczenia.',
     staleLink: 'Przeczytaj aktualną stronę po angielsku',
   },

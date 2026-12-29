@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Русский',
   lang: 'ru-RU',
+  pending: ['docs/'],
   ui: {
     overview: 'Обзор',
     guide: 'Руководство',
+    docs: 'Документация',
     showcase: 'Галерея',
     playground: 'Песочница',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Нажмите, чтобы увеличить',
     rendering: 'рендеринг…',
     close: 'Закрыть',
+    reset: 'Сбросить',
     staleNotice: 'Английская версия этой страницы изменилась после перевода.',
     staleLink: 'Читать актуальную английскую страницу',
   },

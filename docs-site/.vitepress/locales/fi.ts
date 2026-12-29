@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Suomi',
   lang: 'fi-FI',
+  pending: ['docs/'],
   ui: {
     overview: 'Yleiskatsaus',
     guide: 'Opas',
+    docs: 'Dokumentaatio',
     showcase: 'Galleria',
     playground: 'Leikkikenttä',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Suurenna napsauttamalla',
     rendering: 'renderöidään…',
     close: 'Sulje',
+    reset: 'Palauta',
     staleNotice: 'Tämän sivun englanninkielinen versio on muuttunut käännöksen jälkeen.',
     staleLink: 'Lue nykyinen englanninkielinen sivu',
   },

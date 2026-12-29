@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Čeština',
   lang: 'cs-CZ',
+  pending: ['docs/'],
   ui: {
     overview: 'Přehled',
     guide: 'Příručka',
+    docs: 'Dokumentace',
     showcase: 'Galerie',
     playground: 'Hřiště',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Klikněte pro zvětšení',
     rendering: 'vykresluje se…',
     close: 'Zavřít',
+    reset: 'Obnovit',
     staleNotice: 'Anglická verze této stránky se od překladu změnila.',
     staleLink: 'Přečtěte si aktuální anglickou stránku',
   },

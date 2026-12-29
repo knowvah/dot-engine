@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
  * User-visible strings of the site's interactive components (Playground,
- * GoldenGallery, the stale-translation banner), with English defaults.
+ * DotSample, GoldenGallery, the stale-translation banner), with English defaults.
  *
  * This module is client-safe — no Node built-ins — because the theme
  * components import it. Each locale supplies its own `ComponentStrings` in
@@ -21,11 +21,11 @@ export interface ComponentStrings {
   explore: string;
   exportSvg: string;
   exportPng: string;
-  /** Playground editor aria-label; GoldenGallery source `<summary>`. */
+  /** Playground and live-sample editor aria-label; GoldenGallery source `<summary>`. */
   dotSource: string;
-  /** Playground output pane aria-label. */
+  /** Playground and live-sample output pane aria-label. */
   renderedSvg: string;
-  /** GoldenGallery fallback when a render error has no friendly message. */
+  /** GoldenGallery fallback when a render error has no friendly message; live samples put it before the message. */
   renderFailed: string;
   /** GoldenGallery thumbnail tooltip. */
   clickToEnlarge: string;
@@ -33,6 +33,8 @@ export interface ComponentStrings {
   rendering: string;
   /** Close-button aria-label of the large viewer. */
   close: string;
+  /** Live-sample button that brings the original text back. */
+  reset: string;
   /** Stale-translation banner body. */
   staleNotice: string;
   /** Stale-translation banner link to the English page. */
@@ -50,6 +52,7 @@ export const EN_COMPONENTS: ComponentStrings = {
   clickToEnlarge: 'Click to enlarge',
   rendering: 'rendering…',
   close: 'Close',
+  reset: 'Reset',
   staleNotice:
     'The English version of this page has changed since it was translated.',
   staleLink: 'Read the current English page',

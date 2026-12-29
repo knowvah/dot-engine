@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Íslenska',
   lang: 'is-IS',
+  pending: ['docs/'],
   ui: {
     overview: 'Yfirlit',
     guide: 'Handbók',
+    docs: 'Skjölun',
     showcase: 'Sýningarsalur',
     playground: 'Sandkassi',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Smelltu til að stækka',
     rendering: 'teiknar…',
     close: 'Loka',
+    reset: 'Endurstilla',
     staleNotice: 'Enska útgáfa þessarar síðu hefur breyst síðan hún var þýdd.',
     staleLink: 'Lestu núverandi ensku síðuna',
   },

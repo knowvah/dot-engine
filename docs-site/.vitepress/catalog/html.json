@@ -1,0 +1,2021 @@
+[
+  {
+    "id": "html:B",
+    "kind": "html",
+    "name": "B",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:622",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<<B>x</B>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-edge-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-edge-xlabel",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-graph-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:BR",
+    "kind": "html",
+    "name": "BR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:643",
+      "port": "src/common/htmltable-attr-warn.ts:214",
+      "render": "dot svg: digraph{a[label=<x<BR/>y>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:BR.ALIGN",
+    "kind": "html",
+    "name": "BR.ALIGN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": ["LEFT", "CENTER", "RIGHT"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:512",
+      "port": "src/common/htmltable-attr-warn.ts:100",
+      "render": "dot svg: digraph{a[label=<xxxxxxxx<BR ALIGN=\"LEFT\"/>y<BR ALIGN=\"LEFT\"/>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:FONT",
+    "kind": "html",
+    "name": "FONT",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:619",
+      "port": "src/common/htmltable-attr-warn.ts:212",
+      "render": "dot svg: digraph{a[label=<<FONT COLOR=\"red\">x</FONT>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:FONT.COLOR",
+    "kind": "html",
+    "name": "FONT.COLOR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:color",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:490",
+      "port": "src/common/htmltable-attr-warn.ts:179",
+      "render": "dot svg: digraph{a[label=<<FONT COLOR=\"red\">x</FONT>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:FONT.FACE",
+    "kind": "html",
+    "name": "FONT.FACE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:491",
+      "port": "src/common/htmltable-attr-warn.ts:199",
+      "render": "dot svg: digraph{a[label=<<FONT FACE=\"Courier\">x</FONT>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:FONT.POINT-SIZE",
+    "kind": "html",
+    "name": "FONT.POINT-SIZE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "double",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:492",
+      "port": "src/common/htmltable-attr-warn.ts:199",
+      "render": "dot svg: digraph{a[label=<<FONT POINT-SIZE=\"30\">x</FONT>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:HR",
+    "kind": "html",
+    "name": "HR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:646",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR><HR/><TR><TD>y</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:I",
+    "kind": "html",
+    "name": "I",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:634",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<<I>x</I>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-head-tail-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:IMG",
+    "kind": "html",
+    "name": "IMG",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:650",
+      "port": "src/common/htmltable-attr-warn.ts:213",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD><IMG SRC=\"i.png\"/></TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:IMG.SCALE",
+    "kind": "html",
+    "name": "IMG.SCALE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": "FALSE",
+    "minimum": null,
+    "values": ["FALSE", "TRUE", "WIDTH", "HEIGHT", "BOTH"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:502",
+      "port": "src/common/htmltable-attr-warn.ts:203",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"100\" HEIGHT=\"100\"><IMG SRC=\"i.png\" SCALE=\"BOTH\"/></TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:IMG.SRC",
+    "kind": "html",
+    "name": "IMG.SRC",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:503",
+      "port": "src/common/htmltable-attr-warn.ts:203",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD><IMG SRC=\"i.png\"/></TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:MATH",
+    "kind": "html",
+    "name": "MATH",
+    "origin": "dot-engine",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": null,
+      "port": "src/common/htmltable-parse-math.ts:36",
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "docs-site/guide/api.md",
+        "state": "current"
+      }
+    ],
+    "topic": "math"
+  },
+  {
+    "id": "html:O",
+    "kind": "html",
+    "name": "O",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:631",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<<O>x</O>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:S",
+    "kind": "html",
+    "name": "S",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:625",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<<S>x</S>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:SUB",
+    "kind": "html",
+    "name": "SUB",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:640",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<x<SUB>2</SUB>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:SUP",
+    "kind": "html",
+    "name": "SUP",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:637",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<x<SUP>2</SUP>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:TABLE",
+    "kind": "html",
+    "name": "TABLE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:608",
+      "port": "src/common/htmltable-attr-warn.ts:210",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-html-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.ALIGN",
+    "kind": "html",
+    "name": "TABLE.ALIGN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": "CENTER",
+    "minimum": null,
+    "values": ["LEFT", "CENTER", "RIGHT"],
+    "status": "partial",
+    "statusNote": "With LEFT, the table keeps its own width. Graphviz draws it as wide as it is high.",
+    "evidence": {
+      "c": "lib/common/htmltable.c:1523",
+      "port": "src/common/htmltable-attr-warn.ts:100",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"150\" HEIGHT=\"100\"><TABLE FIXEDSIZE=\"TRUE\" WIDTH=\"50\" HEIGHT=\"50\" ALIGN=\"LEFT\"><TR><TD>x</TD></TR></TABLE></TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.BGCOLOR",
+    "kind": "html",
+    "name": "TABLE.BGCOLOR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:colorList",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:435",
+      "port": "src/common/htmltable-attr-warn.ts:177",
+      "render": "dot svg: digraph{a[label=<<TABLE BGCOLOR=\"red\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-linear",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.BORDER",
+    "kind": "html",
+    "name": "TABLE.BORDER",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": "1",
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:436",
+      "port": "src/common/htmltable-attr-warn.ts:166",
+      "render": "dot svg: digraph{a[label=<<TABLE BORDER=\"5\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-gap-concentrate-html-ports",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-gap-selfloop-record-html",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.CELLBORDER",
+    "kind": "html",
+    "name": "TABLE.CELLBORDER",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:437",
+      "port": "src/common/htmltable-attr-warn.ts:178",
+      "render": "dot svg: digraph{a[label=<<TABLE CELLBORDER=\"4\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.CELLPADDING",
+    "kind": "html",
+    "name": "TABLE.CELLPADDING",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": "2",
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:438",
+      "port": "src/common/htmltable-attr-warn.ts:167",
+      "render": "dot svg: digraph{a[label=<<TABLE CELLPADDING=\"9\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.CELLSPACING",
+    "kind": "html",
+    "name": "TABLE.CELLSPACING",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": "2",
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:439",
+      "port": "src/common/htmltable-attr-warn.ts:168",
+      "render": "dot svg: digraph{a[label=<<TABLE CELLSPACING=\"9\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.COLOR",
+    "kind": "html",
+    "name": "TABLE.COLOR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:color",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:440",
+      "port": "src/common/htmltable-attr-warn.ts:179",
+      "render": "dot svg: digraph{a[label=<<TABLE COLOR=\"red\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.COLUMNS",
+    "kind": "html",
+    "name": "TABLE.COLUMNS",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": ["*"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:441",
+      "port": "src/common/htmltable-attr-warn.ts:179",
+      "render": "dot svg: digraph{a[label=<<TABLE COLUMNS=\"*\"><TR><TD>x</TD><TD>y</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.FIXEDSIZE",
+    "kind": "html",
+    "name": "TABLE.FIXEDSIZE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:bool",
+    "default": "FALSE",
+    "minimum": null,
+    "values": ["TRUE", "FALSE"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:442",
+      "port": "src/common/htmltable-attr-warn.ts:99",
+      "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"90\" HEIGHT=\"90\" FIXEDSIZE=\"TRUE\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.GRADIENTANGLE",
+    "kind": "html",
+    "name": "TABLE.GRADIENTANGLE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:443",
+      "port": "src/common/htmltable-attr-warn.ts:169",
+      "render": "dot svg: digraph{a[label=<<TABLE GRADIENTANGLE=\"90\" BGCOLOR=\"red:blue\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-linear",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.HEIGHT",
+    "kind": "html",
+    "name": "TABLE.HEIGHT",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:444",
+      "port": "src/common/htmltable-attr-warn.ts:170",
+      "render": "dot svg: digraph{a[label=<<TABLE HEIGHT=\"200\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.HREF",
+    "kind": "html",
+    "name": "TABLE.HREF",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:445",
+      "port": "src/common/htmltable-attr-warn.ts:181",
+      "render": "dot svg: digraph{a[label=<<TABLE HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.ID",
+    "kind": "html",
+    "name": "TABLE.ID",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:446",
+      "port": "src/common/htmltable-attr-warn.ts:181",
+      "render": "dot svg: digraph{a[label=<<TABLE ID=\"q\" HREF=\"x\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.PORT",
+    "kind": "html",
+    "name": "TABLE.PORT",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:447",
+      "port": "src/common/htmltable-attr-warn.ts:181",
+      "render": "dot svg: digraph{a[label=<<TABLE PORT=\"p\"><TR><TD>x</TD></TR></TABLE>>];a:p:w->b}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.ROWS",
+    "kind": "html",
+    "name": "TABLE.ROWS",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": ["*"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:448",
+      "port": "src/common/htmltable-attr-warn.ts:181",
+      "render": "dot svg: digraph{a[label=<<TABLE ROWS=\"*\"><TR><TD>x</TD></TR><TR><TD>y</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.SIDES",
+    "kind": "html",
+    "name": "TABLE.SIDES",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:449",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE SIDES=\"LT\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.STYLE",
+    "kind": "html",
+    "name": "TABLE.STYLE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": ["ROUNDED", "RADIAL", "SOLID", "DOTTED", "DASHED", "INVIS", "INVISIBLE"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:450",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE STYLE=\"ROUNDED\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.TARGET",
+    "kind": "html",
+    "name": "TABLE.TARGET",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:451",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE TARGET=\"_top\" HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.TITLE",
+    "kind": "html",
+    "name": "TABLE.TITLE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:452",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE TITLE=\"t\" HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.TOOLTIP",
+    "kind": "html",
+    "name": "TABLE.TOOLTIP",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:453",
+      "port": "src/common/htmltable-attr-warn.ts:183",
+      "render": "dot svg: digraph{a[label=<<TABLE TOOLTIP=\"t\" HREF=\"http://x/\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TABLE.VALIGN",
+    "kind": "html",
+    "name": "TABLE.VALIGN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": "MIDDLE",
+    "minimum": null,
+    "values": ["TOP", "MIDDLE", "BOTTOM"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmltable.c:1539",
+      "port": "src/common/htmltable-attr-warn.ts:98",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"150\" HEIGHT=\"100\"><TABLE FIXEDSIZE=\"TRUE\" WIDTH=\"50\" HEIGHT=\"50\" VALIGN=\"TOP\"><TR><TD>x</TD></TR></TABLE></TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TABLE.WIDTH",
+    "kind": "html",
+    "name": "TABLE.WIDTH",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:455",
+      "port": "src/common/htmltable-attr-warn.ts:171",
+      "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"200\"><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD",
+    "kind": "html",
+    "name": "TD",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:615",
+      "port": "src/common/htmltable-attr-warn.ts:211",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-html-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.ALIGN",
+    "kind": "html",
+    "name": "TD.ALIGN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": "CENTER",
+    "minimum": null,
+    "values": ["LEFT", "CENTER", "RIGHT", "TEXT"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:459",
+      "port": "src/common/htmltable-attr-warn.ts:100",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"200\" ALIGN=\"LEFT\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.BALIGN",
+    "kind": "html",
+    "name": "TD.BALIGN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": "CENTER",
+    "minimum": null,
+    "values": ["LEFT", "CENTER", "RIGHT"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:460",
+      "port": "src/common/htmltable-attr-warn.ts:188",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"100\" BALIGN=\"LEFT\">x<BR/>yyyy</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.BGCOLOR",
+    "kind": "html",
+    "name": "TD.BGCOLOR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:colorList",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:461",
+      "port": "src/common/htmltable-attr-warn.ts:177",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD BGCOLOR=\"red\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-linear",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.BORDER",
+    "kind": "html",
+    "name": "TD.BORDER",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": "the table's CELLBORDER, or its BORDER",
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:462",
+      "port": "src/common/htmltable-attr-warn.ts:166",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD BORDER=\"5\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-rounded-grad",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.CELLPADDING",
+    "kind": "html",
+    "name": "TD.CELLPADDING",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": "the table's CELLPADDING",
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:463",
+      "port": "src/common/htmltable-attr-warn.ts:167",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD CELLPADDING=\"9\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.CELLSPACING",
+    "kind": "html",
+    "name": "TD.CELLSPACING",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:464",
+      "port": "src/common/htmltable-attr-warn.ts:168",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD CELLSPACING=\"9\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "Accepted, but the space between cells is always that of the table, in Graphviz too.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.COLOR",
+    "kind": "html",
+    "name": "TD.COLOR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:color",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:465",
+      "port": "src/common/htmltable-attr-warn.ts:179",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD COLOR=\"red\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.COLSPAN",
+    "kind": "html",
+    "name": "TD.COLSPAN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": "1",
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:466",
+      "port": "src/common/htmltable-attr-warn.ts:190",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD COLSPAN=\"2\">x</TD></TR><TR><TD>y</TD><TD>z</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.FIXEDSIZE",
+    "kind": "html",
+    "name": "TD.FIXEDSIZE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:bool",
+    "default": "FALSE",
+    "minimum": null,
+    "values": ["TRUE", "FALSE"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:467",
+      "port": "src/common/htmltable-attr-warn.ts:99",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"50\" HEIGHT=\"50\" FIXEDSIZE=\"TRUE\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.GRADIENTANGLE",
+    "kind": "html",
+    "name": "TD.GRADIENTANGLE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:468",
+      "port": "src/common/htmltable-attr-warn.ts:169",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD GRADIENTANGLE=\"90\" BGCOLOR=\"red:blue\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.HEIGHT",
+    "kind": "html",
+    "name": "TD.HEIGHT",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:469",
+      "port": "src/common/htmltable-attr-warn.ts:170",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD HEIGHT=\"200\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.HREF",
+    "kind": "html",
+    "name": "TD.HREF",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:470",
+      "port": "src/common/htmltable-attr-warn.ts:181",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.ID",
+    "kind": "html",
+    "name": "TD.ID",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:471",
+      "port": "src/common/htmltable-attr-warn.ts:181",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD ID=\"q\" HREF=\"x\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.PORT",
+    "kind": "html",
+    "name": "TD.PORT",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:472",
+      "port": "src/common/htmltable-attr-warn.ts:181",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD PORT=\"p\">x</TD><TD>yyyyyy</TD></TR></TABLE>>];a:p->b}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.ROWSPAN",
+    "kind": "html",
+    "name": "TD.ROWSPAN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": "1",
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:473",
+      "port": "src/common/htmltable-attr-warn.ts:192",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD ROWSPAN=\"2\">x</TD><TD>y</TD></TR><TR><TD>z</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.SIDES",
+    "kind": "html",
+    "name": "TD.SIDES",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:474",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD SIDES=\"LT\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.STYLE",
+    "kind": "html",
+    "name": "TD.STYLE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": null,
+    "minimum": null,
+    "values": ["ROUNDED", "RADIAL", "SOLID", "DOTTED", "DASHED", "INVIS", "INVISIBLE"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:475",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD STYLE=\"ROUNDED\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.TARGET",
+    "kind": "html",
+    "name": "TD.TARGET",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:476",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD TARGET=\"_top\" HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.TITLE",
+    "kind": "html",
+    "name": "TD.TITLE",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:477",
+      "port": "src/common/htmltable-attr-warn.ts:182",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD TITLE=\"t\" HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.TOOLTIP",
+    "kind": "html",
+    "name": "TD.TOOLTIP",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "type:escString",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:478",
+      "port": "src/common/htmltable-attr-warn.ts:183",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD TOOLTIP=\"t\" HREF=\"http://x/\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": "It ends up in the SVG file and shows with a link or a pointer, not in the drawing.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "wrong"
+      }
+    ],
+    "topic": "html-table-looks"
+  },
+  {
+    "id": "html:TD.VALIGN",
+    "kind": "html",
+    "name": "TD.VALIGN",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "string",
+    "default": "MIDDLE",
+    "minimum": null,
+    "values": ["TOP", "MIDDLE", "BOTTOM"],
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:479",
+      "port": "src/common/htmltable-attr-warn.ts:98",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD HEIGHT=\"200\" VALIGN=\"TOP\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TD.WIDTH",
+    "kind": "html",
+    "name": "TD.WIDTH",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": "int",
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:480",
+      "port": "src/common/htmltable-attr-warn.ts:171",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"200\">x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-cluster-id-attr",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TH",
+    "kind": "html",
+    "name": "TH",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:612",
+      "port": "src/common/htmltable-lex-chardata.ts:31",
+      "render": "dot svg: digraph{a[label=<<TABLE><TH><TD>x</TD></TH></TABLE>>]}"
+    },
+    "noVisibleEffect": "It is another name for TR, not a header cell, so replacing one with the other changes nothing.",
+    "assets": [],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:TR",
+    "kind": "html",
+    "name": "TR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:612",
+      "port": "src/common/htmltable-lex-chardata.ts:31",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-htmltable-grad-radial",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-label",
+        "state": "current"
+      },
+      {
+        "ref": "golden:circo-html-label",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:U",
+    "kind": "html",
+    "name": "U",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:628",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<<U>x</U>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-fonts",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  },
+  {
+    "id": "html:VR",
+    "kind": "html",
+    "name": "VR",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:648",
+      "port": "src/common/htmltable-lex.ts:30",
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD>x</TD><VR/><TD>y</TD></TR></TABLE>>]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-table-styling",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-html-combined",
+        "state": "current"
+      }
+    ],
+    "topic": "html-tables"
+  },
+  {
+    "id": "html:comment",
+    "kind": "html",
+    "name": "comment",
+    "origin": "graphviz",
+    "appliesTo": ["graph", "cluster", "node", "edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/htmllex.c:828",
+      "port": "src/common/htmltable-lex-expat.ts:220",
+      "render": "dot svg: digraph{a[label=<x<!-- y -->>]}"
+    },
+    "noVisibleEffect": "A comment is never drawn.",
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/shapes.md",
+        "state": "current"
+      }
+    ],
+    "topic": "html-text"
+  }
+]

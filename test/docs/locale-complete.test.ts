@@ -10,6 +10,7 @@ import {
   stringsForLang,
   TRANSLATABLE_EXCLUDES,
   type NavLabels,
+  type NavLink,
   type SidebarGroup,
 } from '../../docs-site/.vitepress/i18n.js';
 import {
@@ -21,6 +22,10 @@ import {
 const FIXTURE_ROOT = fileURLToPath(new URL('./fixtures/site/', import.meta.url));
 const FIXTURE_LOCALES = ['xx', 'yy'];
 const XX_UI: NavLabels = { ...EN, guide: 'Gyde', englishOnly: '(Inglish)' };
+
+/** The links of a nav, also those in a menu. */
+const flat = (nav: (NavLink | SidebarGroup)[]): NavLink[] =>
+  nav.flatMap((item) => ('items' in item ? item.items : [item]));
 
 describe('assertLocaleComplete', () => {
   it('names the missing translatable page', () => {
@@ -45,8 +50,32 @@ describe('assertLocaleComplete', () => {
   });
 });
 
+describe('pending pages', () => {
+  it('may be missing, while the others may not', () => {
+    const complete = (pending: string[]) => () =>
+      assertLocaleComplete(
+        FIXTURE_ROOT, 'xx', [...TRANSLATABLE_EXCLUDES, ...pending], FIXTURE_LOCALES,
+      );
+    expect(complete(['guide/api.md'])).not.toThrow();
+    expect(complete(['docs/'])).toThrow(/missing 1 of 3 pages/);
+  });
+
+  it('have an English link in the nav until they are translated', () => {
+    const docs = (pending: string[]) => flat(navFor('/xx', XX_UI, pending))
+      .filter(({ link }) => link.endsWith('/docs/'));
+    expect(docs(['docs/'])).toEqual([{ text: 'Docs (Inglish)', link: '/docs/' }]);
+    expect(docs([])).toEqual([{ text: 'Docs', link: '/xx/docs/' }]);
+  });
+
+  it('are not pending any more in a locale that has labels for the docs', () => {
+    const state = Object.values(LOCALES).map(({ pending = [], docs }) =>
+      pending.includes('docs/') !== (docs !== undefined));
+    expect(state).toEqual(Object.keys(LOCALES).map(() => true));
+  });
+});
+
 describe('navFor / sidebarFor', () => {
-  const nav = navFor('/xx', XX_UI);
+  const nav = flat(navFor('/xx', XX_UI));
 
   it('prefixes translated pages and keeps English-only ones unprefixed', () => {
     expect(nav.find((i) => i.link === '/xx/guide/getting-started')?.text).toBe('Gyde');
@@ -71,11 +100,17 @@ describe('navFor / sidebarFor', () => {
     expect(navFor('', EN)).toEqual([
       { text: 'Overview', link: '/guide/overview' },
       { text: 'Guide', link: '/guide/getting-started' },
+      { text: 'Docs', link: '/docs/' },
       { text: 'Showcase', link: '/showcase/' },
       { text: 'Playground', link: '/playground' },
-      { text: 'API', link: '/guide/api' },
-      { text: 'Conformance', link: '/conformance' },
-      { text: 'Parity', link: '/engines' },
+      {
+        text: 'Reference',
+        items: [
+          { text: 'API', link: '/guide/api' },
+          { text: 'Conformance', link: '/conformance' },
+          { text: 'Parity', link: '/engines' },
+        ],
+      },
     ]);
   });
 

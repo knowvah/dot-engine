@@ -4,13 +4,18 @@ import { dotMarkdown } from '@knowvah/vitepress-plugin-dot/markdown-it';
 import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { dotLang } from './dot.tmLanguage.js';
+import { sampleMarkdown, type MarkdownLike } from './sample-fence.js';
+import { docsFrontmatter, docsSidebar } from './docs-pages.js';
+import { EN_DOCS, type DocsStrings } from './theme/docs-strings.js';
 import type { ComponentStrings } from './theme/strings.js';
 import {
   assertLocaleComplete,
   COMPONENTS_BY_LANG,
+  DOCS_DIR,
   EN,
   LOCALES,
   navFor,
+  PENDING_BY_PREFIX,
   sidebarFor,
   TRANSLATABLE_EXCLUDES,
 } from './i18n.js';
@@ -18,15 +23,21 @@ import {
 /** The default theme's config plus this site's component-strings table. */
 export interface SiteThemeConfig extends DefaultTheme.Config {
   componentsByLang?: Readonly<Record<string, ComponentStrings>>;
+  /** `lang` → docs labels, for the locales that have the docs. */
+  docsByLang?: Readonly<Record<string, DocsStrings>>;
+  /** Locale prefix → English pages it does not have yet (theme/pending.ts). */
+  pendingByPrefix?: Readonly<Record<string, readonly string[]>>;
 }
 
 /** A file of the library's own source. */
 const source = (file: string) => fileURLToPath(new URL(`../../src/${file}`, import.meta.url));
 
 const DOCS_ROOT = path.resolve(import.meta.dirname, '..');
-for (const prefix of Object.keys(LOCALES)) {
-  assertLocaleComplete(DOCS_ROOT, prefix, TRANSLATABLE_EXCLUDES);
+for (const [prefix, { pending = [] }] of Object.entries(LOCALES)) {
+  assertLocaleComplete(DOCS_ROOT, prefix, [...TRANSLATABLE_EXCLUDES, ...pending]);
 }
+
+const docsStringsFor = (prefix: string): DocsStrings => LOCALES[prefix]?.docs ?? EN_DOCS;
 
 /**
  * The `locales:` block — root English plus every registered translation.
@@ -38,7 +49,13 @@ function localesConfig() {
     root: {
       label: 'English',
       lang: 'en-US',
-      themeConfig: { nav: navFor('', EN), sidebar: sidebarFor('', EN) },
+      themeConfig: {
+        nav: navFor('', EN),
+        sidebar: {
+          [`/${DOCS_DIR}`]: docsSidebar(DOCS_ROOT, '', EN.docs, EN_DOCS),
+          '/': sidebarFor('', EN),
+        },
+      },
     },
     ...Object.fromEntries(
       Object.entries(LOCALES).map(([prefix, loc]) => [
@@ -47,8 +64,13 @@ function localesConfig() {
           label: loc.label,
           lang: loc.lang,
           themeConfig: {
-            nav: navFor(`/${prefix}`, loc.ui),
-            sidebar: sidebarFor(`/${prefix}`, loc.ui),
+            nav: navFor(`/${prefix}`, loc.ui, loc.pending),
+            sidebar: {
+              ...(loc.docs && {
+                [`/${prefix}/${DOCS_DIR}`]: docsSidebar(DOCS_ROOT, prefix, loc.ui.docs, loc.docs),
+              }),
+              [`/${prefix}/`]: sidebarFor(`/${prefix}`, loc.ui),
+            },
           },
         },
       ]),
@@ -68,6 +90,14 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     'no native binary, no WASM. Runs in the browser.',
   lang: 'en-US',
   cleanUrls: true,
+  // Keeps the nav and sidebars of all 24 languages in one shared file. Without
+  // it every page carries a copy, and the site nears the 1 GB limit of GitHub
+  // Pages (plans/graphviz-docs/findings/size-test.md).
+  metaChunk: true,
+  transformPageData({ relativePath, frontmatter }) {
+    const added = docsFrontmatter(DOCS_ROOT, relativePath, docsStringsFor);
+    return added ? { frontmatter: { ...frontmatter, ...added } } : undefined;
+  },
   locales: localesConfig(),
   markdown: {
     // Register the DOT grammar so ```dot fences highlight (Shiki bundles none).
@@ -83,13 +113,16 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     //   real source. (Build mode would resolve @knowvah/dot-engine from
     //   node_modules — a published snapshot, not this repo's src.)
     // - wrapperClass 'dot-figure': reuse the existing custom.css styling.
-    config: (md) =>
+    config: (md) => {
       dotMarkdown(md, {
         renderLanguage: 'graphviz',
         mode: 'client',
         useCurrentColor: true,
         wrapperClass: 'dot-figure',
-      }),
+      });
+      // ```dot sample fences become live samples (theme/DotSample.vue).
+      sampleMarkdown(md as MarkdownLike);
+    },
   },
   head: [
     // The mark comes from @knowvah/theme, copied into docs-site/public/ by
@@ -108,6 +141,10 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     // components resolve theirs with `pickStrings` (theme/strings.ts), since
     // the filesystem-reading registry cannot reach the client bundle.
     componentsByLang: COMPONENTS_BY_LANG,
+    docsByLang: Object.fromEntries(
+      Object.values(LOCALES).flatMap(({ lang, docs }) => (docs ? [[lang, docs] as const] : [])),
+    ),
+    pendingByPrefix: PENDING_BY_PREFIX,
     socialLinks: [
       { icon: 'github', link: 'https://github.com/knowvah/dot-engine' },
     ],

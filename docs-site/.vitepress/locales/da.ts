@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Dansk',
   lang: 'da-DK',
+  pending: ['docs/'],
   ui: {
     overview: 'Overblik',
     guide: 'Guide',
+    docs: 'Dokumentation',
     showcase: 'Galleri',
     playground: 'Legeplads',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Klik for at forstørre',
     rendering: 'renderer…',
     close: 'Luk',
+    reset: 'Nulstil',
     staleNotice: 'Den engelske version af denne side er ændret, siden den blev oversat.',
     staleLink: 'Læs den aktuelle engelske side',
   },

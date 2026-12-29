@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Svenska',
   lang: 'sv-SE',
+  pending: ['docs/'],
   ui: {
     overview: 'Översikt',
     guide: 'Guide',
+    docs: 'Dokumentation',
     showcase: 'Galleri',
     playground: 'Lekplats',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Klicka för att förstora',
     rendering: 'renderar…',
     close: 'Stäng',
+    reset: 'Återställ',
     staleNotice: 'Den engelska versionen av sidan har ändrats sedan den översattes.',
     staleLink: 'Läs den aktuella engelska sidan',
   },

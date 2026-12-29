@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Română',
   lang: 'ro-RO',
+  pending: ['docs/'],
   ui: {
     overview: 'Prezentare generală',
     guide: 'Ghid',
+    docs: 'Documentație',
     showcase: 'Galerie',
     playground: 'Zonă de testare',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Faceți clic pentru mărire',
     rendering: 'se randează…',
     close: 'Închideți',
+    reset: 'Resetați',
     staleNotice: 'Versiunea în engleză a acestei pagini s-a modificat de la traducere.',
     staleLink: 'Citiți pagina actuală în engleză',
   },

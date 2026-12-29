@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: '한국어',
   lang: 'ko-KR',
+  pending: ['docs/'],
   ui: {
     overview: '개요',
     guide: '가이드',
+    docs: '문서',
     showcase: '쇼케이스',
     playground: '플레이그라운드',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: '클릭하여 확대',
     rendering: '렌더링 중…',
     close: '닫기',
+    reset: '초기화',
     staleNotice: '이 페이지의 영어 원문이 번역 이후 변경되었습니다.',
     staleLink: '최신 영어 페이지 읽기',
   },

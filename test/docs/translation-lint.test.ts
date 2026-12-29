@@ -17,6 +17,7 @@ import {
 import {
   CHECKS,
   checkComponents,
+  checkLinks,
   englishOnlyMatcher,
   extractInternalLinks,
   lintPage,
@@ -32,10 +33,10 @@ import {
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 const FIXTURE = fileURLToPath(new URL('./fixtures/lint/', import.meta.url));
 
-function contextFor(root: string, prefix: string): LinkContext {
+function contextFor(root: string, prefix: string, pending: readonly string[] = []): LinkContext {
   return {
     prefix,
-    isEnglishOnly: englishOnlyMatcher(TRANSLATABLE_EXCLUDES),
+    isEnglishOnly: englishOnlyMatcher([...TRANSLATABLE_EXCLUDES, ...pending]),
     staticAssets: staticAssetsOf(root),
   };
 }
@@ -53,7 +54,7 @@ describe('translated pages of registered locales', () => {
   for (const prefix of prefixes) {
     const locale = LOCALES[prefix];
     if (!locale) continue;
-    const ctx = contextFor(REPO, prefix);
+    const ctx = contextFor(REPO, prefix, locale.pending);
     const strings = { en: EN_COMPONENTS, locale: locale.components };
     describe(prefix, () => {
       for (const rel of listTranslatedPages(REPO, prefix)) {
@@ -185,6 +186,16 @@ describe('helpers', () => {
       '/reference/types',
     ]);
     expect(['/showcase/dot', '/guide/api', '/engines/x'].filter(only)).toEqual([]);
+  });
+
+  it('lets a page link to the English docs only while they are pending', () => {
+    const page = parsePage('[a](/docs/ports) [b](/xx/docs/ports)\n');
+    const messages = (pending: string[]): string[] =>
+      checkLinks(page, contextFor(FIXTURE, 'xx', pending), 'xx/a.md').map((x) => x.message);
+    expect(messages(['docs/'])).toEqual([]);
+    expect(messages([])).toEqual([
+      'link /docs/ports must be prefixed /xx/ (or be English-only/static)',
+    ]);
   });
 
   it('parses front matter keys and link values', () => {

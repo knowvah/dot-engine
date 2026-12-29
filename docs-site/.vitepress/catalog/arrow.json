@@ -1,0 +1,586 @@
+[
+  {
+    "id": "arrow:box",
+    "kind": "arrow",
+    "name": "box",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:96",
+      "port": "src/common/arrows-constants.ts:148",
+      "render": "dot svg: digraph{a->b[arrowhead=box]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-box",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:crow",
+    "kind": "arrow",
+    "name": "crow",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:94",
+      "port": "src/common/arrows-constants.ts:146",
+      "render": "dot svg: digraph{a->b[arrowhead=crow]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-crow",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:curve",
+    "kind": "arrow",
+    "name": "curve",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:112",
+      "port": "src/common/arrows-constants.ts:158",
+      "render": "dot svg: digraph{a->b[arrowhead=curve]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-curve",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:diamond",
+    "kind": "arrow",
+    "name": "diamond",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:97",
+      "port": "src/common/arrows-constants.ts:149",
+      "render": "dot svg: digraph{a->b[arrowhead=diamond]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-diamond",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:dot",
+    "kind": "arrow",
+    "name": "dot",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:98",
+      "port": "src/common/arrows-constants.ts:150",
+      "render": "dot svg: digraph{a->b[arrowhead=dot]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-dot",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:e",
+    "kind": "arrow",
+    "name": "e",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:87",
+      "port": "src/common/arrows-constants.ts:136",
+      "render": "dot svg: digraph{a->b[arrowhead=ediamond]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:empty",
+    "kind": "arrow",
+    "name": "empty",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:111",
+      "port": "src/common/arrows-constants.ts:157",
+      "render": "dot svg: digraph{a->b[arrowhead=empty]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:half",
+    "kind": "arrow",
+    "name": "half",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:88",
+      "port": "src/common/arrows-constants.ts:137",
+      "render": "dot svg: digraph{a->b[arrowhead=halfopen]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:icurve",
+    "kind": "arrow",
+    "name": "icurve",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:113",
+      "port": "src/common/arrows-constants.ts:159",
+      "render": "dot svg: digraph{a->b[arrowhead=icurve]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-curve",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:inv",
+    "kind": "arrow",
+    "name": "inv",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:102",
+      "port": "src/common/arrows-constants.ts:152",
+      "render": "dot svg: digraph{a->b[arrowhead=inv]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:invempty",
+    "kind": "arrow",
+    "name": "invempty",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:78",
+      "port": "src/common/arrows-constants.ts:125",
+      "render": "dot svg: digraph{a->b[arrowhead=invempty]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:l",
+    "kind": "arrow",
+    "name": "l",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "partial",
+    "statusNote": "In front of none it does nothing, where Graphviz draws a short gap (#485).",
+    "evidence": {
+      "c": "lib/common/arrows.c:85",
+      "port": "src/common/arrows-constants.ts:135",
+      "render": "dot svg: digraph{a->b[arrowhead=lbox]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:multiple",
+    "kind": "arrow",
+    "name": "multiple",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:201",
+      "port": "src/common/arrows.ts:134",
+      "render": "dot svg: digraph{a->b[arrowhead=boxoldiamondvee]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:none",
+    "kind": "arrow",
+    "name": "none",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:99",
+      "port": "src/common/arrows-constants.ts:151",
+      "render": "dot svg: digraph{a->b[arrowhead=none]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:normal",
+    "kind": "arrow",
+    "name": "normal",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:93",
+      "port": "src/common/arrows-constants.ts:145",
+      "render": "dot svg: digraph{a->b[arrowhead=normal]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:o",
+    "kind": "arrow",
+    "name": "o",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "partial",
+    "statusNote": "In front of none it does nothing, where Graphviz draws a short gap (#485).",
+    "evidence": {
+      "c": "lib/common/arrows.c:83",
+      "port": "src/common/arrows-constants.ts:133",
+      "render": "dot svg: digraph{a->b[arrowhead=obox]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:open",
+    "kind": "arrow",
+    "name": "open",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:107",
+      "port": "src/common/arrows-constants.ts:155",
+      "render": "dot svg: digraph{a->b[arrowhead=open]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "graphviz.org:docs/attr-types/arrowType.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:r",
+    "kind": "arrow",
+    "name": "r",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "partial",
+    "statusNote": "In front of none it does nothing, where Graphviz draws a short gap (#485).",
+    "evidence": {
+      "c": "lib/common/arrows.c:84",
+      "port": "src/common/arrows-constants.ts:134",
+      "render": "dot svg: digraph{a->b[arrowhead=rbox]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:tee",
+    "kind": "arrow",
+    "name": "tee",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:95",
+      "port": "src/common/arrows-constants.ts:147",
+      "render": "dot svg: digraph{a->b[arrowhead=tee]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-tee",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  },
+  {
+    "id": "arrow:vee",
+    "kind": "arrow",
+    "name": "vee",
+    "origin": "graphviz",
+    "appliesTo": ["edge"],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "lib/common/arrows.c:103",
+      "port": "src/common/arrows-constants.ts:153",
+      "render": "dot svg: digraph{a->b[arrowhead=vee]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/arrows.md",
+        "state": "current"
+      },
+      {
+        "ref": "golden:dot-arrow-crow",
+        "state": "current"
+      }
+    ],
+    "topic": "arrows"
+  }
+]

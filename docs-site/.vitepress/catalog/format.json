@@ -1,0 +1,1800 @@
+[
+  {
+    "id": "format:ascii",
+    "kind": "format",
+    "name": "ascii",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/ascii/gvplugin_ascii.c:123",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ascii.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:bmp",
+    "kind": "format",
+    "name": "bmp",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gdiplus/gvdevice_gdiplus.cpp:64",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/bmp.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:canon",
+    "kind": "format",
+    "name": "canon",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use dot.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:774",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:cgimage",
+    "kind": "format",
+    "name": "cgimage",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvrender_quartz.c:500",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/cgimage.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:cmap",
+    "kind": "format",
+    "name": "cmap",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use cmapx.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_map.c:272",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:cmapx",
+    "kind": "format",
+    "name": "cmapx",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_map.c:274",
+      "port": "src/render/map.ts:578",
+      "render": "dot cmapx: digraph{a[URL=x]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
+  },
+  {
+    "id": "format:cmapx_np",
+    "kind": "format",
+    "name": "cmapx_np",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": "In dot-engine its name is cmapx-np.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_map.c:276",
+      "port": "src/render/map.ts:585",
+      "render": "dot cmapx-np: digraph{a[URL=x]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
+  },
+  {
+    "id": "format:dot",
+    "kind": "format",
+    "name": "dot",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:772",
+      "port": "src/render/dot.ts:473",
+      "render": "dot dot: digraph{a->b}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/engines.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
+  },
+  {
+    "id": "format:dot_json",
+    "kind": "format",
+    "name": "dot_json",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use json0 or json.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_json.c:776",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:emf",
+    "kind": "format",
+    "name": "emf",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gdiplus/gvrender_gdiplus.cpp:341",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:emfplus",
+    "kind": "format",
+    "name": "emfplus",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gdiplus/gvrender_gdiplus.cpp:342",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:eps",
+    "kind": "format",
+    "name": "eps",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_ps.c:530",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/eps.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:exr",
+    "kind": "format",
+    "name": "exr",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvdevice_quartz.c:96",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/exr.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:fig",
+    "kind": "format",
+    "name": "fig",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_fig.c:518",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/fig.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:gd",
+    "kind": "format",
+    "name": "gd",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvdevice_gd.c:216",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/gd.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:gd2",
+    "kind": "format",
+    "name": "gd2",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvdevice_gd.c:217",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/gd.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:gif",
+    "kind": "format",
+    "name": "gif",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvdevice_gd.c:203",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/gif.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:gv",
+    "kind": "format",
+    "name": "gv",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use dot, which writes the same.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:773",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:icns",
+    "kind": "format",
+    "name": "icns",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvdevice_quartz.c:97",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:ico",
+    "kind": "format",
+    "name": "ico",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gdk/gvdevice_gdk.c:96",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ico.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:imap",
+    "kind": "format",
+    "name": "imap",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_map.c:273",
+      "port": "src/render/map.ts:564",
+      "render": "dot imap: digraph{a[URL=x]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
+  },
+  {
+    "id": "format:imap_np",
+    "kind": "format",
+    "name": "imap_np",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": "In dot-engine its name is imap-np.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_map.c:275",
+      "port": "src/render/map.ts:571",
+      "render": "dot imap-np: digraph{a[URL=x]}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "image-maps"
+  },
+  {
+    "id": "format:ismap",
+    "kind": "format",
+    "name": "ismap",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use imap or cmapx.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_map.c:271",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/imap.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:jp2",
+    "kind": "format",
+    "name": "jp2",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvdevice_quartz.c:102",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jp2.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:jpe",
+    "kind": "format",
+    "name": "jpe",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvdevice_gd.c:207",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jpg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:jpeg",
+    "kind": "format",
+    "name": "jpeg",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvdevice_gd.c:208",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jpg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:jpg",
+    "kind": "format",
+    "name": "jpg",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvdevice_gd.c:209",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/jpg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:json",
+    "kind": "format",
+    "name": "json",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_json.c:774",
+      "port": "src/render/json.ts:685",
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
+  },
+  {
+    "id": "format:json0",
+    "kind": "format",
+    "name": "json0",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_json.c:775",
+      "port": "src/render/json.ts:662",
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
+  },
+  {
+    "id": "format:kitty",
+    "kind": "format",
+    "name": "kitty",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/kitty/gvdevice_kitty.c:110",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/kitty.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:kittyz",
+    "kind": "format",
+    "name": "kittyz",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/kitty/gvdevice_kitty.c:112",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/kitty.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:metafile",
+    "kind": "format",
+    "name": "metafile",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gdiplus/gvrender_gdiplus.cpp:339",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:pct",
+    "kind": "format",
+    "name": "pct",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvdevice_quartz.c:103",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pct.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:pdf",
+    "kind": "format",
+    "name": "pdf",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/pango/gvrender_pango.c:572",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pdf.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:pic",
+    "kind": "format",
+    "name": "pic",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_pic.c:493",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pic.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:pict",
+    "kind": "format",
+    "name": "pict",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvdevice_quartz.c:104",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pct.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:plain",
+    "kind": "format",
+    "name": "plain",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:775",
+      "port": "src/render/map.ts:357",
+      "render": "dot plain: digraph{a->b}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/plain.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
+  },
+  {
+    "id": "format:plain-ext",
+    "kind": "format",
+    "name": "plain-ext",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:776",
+      "port": "src/render/map.ts:380",
+      "render": "dot plain-ext: digraph{a->b}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/plain.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
+  },
+  {
+    "id": "format:png",
+    "kind": "format",
+    "name": "png",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Convert the svg output with another tool.",
+    "evidence": {
+      "c": "plugin/pango/gvrender_pango.c:565",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/png.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:pov",
+    "kind": "format",
+    "name": "pov",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_pov.c:763",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/pov.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:ps",
+    "kind": "format",
+    "name": "ps",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_ps.c:528",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ps.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:ps2",
+    "kind": "format",
+    "name": "ps2",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_ps.c:529",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/ps2.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:psd",
+    "kind": "format",
+    "name": "psd",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvdevice_quartz.c:106",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/psd.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:sgi",
+    "kind": "format",
+    "name": "sgi",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/quartz/gvdevice_quartz.c:107",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/sgi.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:svg",
+    "kind": "format",
+    "name": "svg",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_svg.c:837",
+      "port": "src/render/svg.ts:113",
+      "render": "dot svg: digraph{a}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/svg.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "svg"
+  },
+  {
+    "id": "format:svg_inline",
+    "kind": "format",
+    "name": "svg_inline",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use svg and remove what comes before the svg element.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_svg.c:841",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/svg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:svgz",
+    "kind": "format",
+    "name": "svgz",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Compress the svg output yourself.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_svg.c:839",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/svg.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:tga",
+    "kind": "format",
+    "name": "tga",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/devil/gvdevice_devil.c:114",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tga.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:tif",
+    "kind": "format",
+    "name": "tif",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gdiplus/gvdevice_gdiplus.cpp:70",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tif.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:tiff",
+    "kind": "format",
+    "name": "tiff",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gdiplus/gvdevice_gdiplus.cpp:71",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tif.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:tk",
+    "kind": "format",
+    "name": "tk",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_tk.c:370",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/tk.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:vrml",
+    "kind": "format",
+    "name": "vrml",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvrender_gd_vrml.c:835",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vrml.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:vt",
+    "kind": "format",
+    "name": "vt",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/vt/gvplugin_vt.c:325",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:vt-24bit",
+    "kind": "format",
+    "name": "vt-24bit",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/vt/gvplugin_vt.c:326",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:vt-4up",
+    "kind": "format",
+    "name": "vt-4up",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/vt/gvplugin_vt.c:327",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:vt-6up",
+    "kind": "format",
+    "name": "vt-6up",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/vt/gvplugin_vt.c:328",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:vt-8up",
+    "kind": "format",
+    "name": "vt-8up",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/vt/gvplugin_vt.c:329",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:vt-8up2",
+    "kind": "format",
+    "name": "vt-8up2",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/vt/gvplugin_vt.c:330",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/vt.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:wbmp",
+    "kind": "format",
+    "name": "wbmp",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/gd/gvdevice_gd.c:204",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/wbmp.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:webp",
+    "kind": "format",
+    "name": "webp",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/webp/gvdevice_webp.c:124",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/webp.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:x11",
+    "kind": "format",
+    "name": "x11",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/xlib/gvdevice_xlib.c:575",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/xlib.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:xdot",
+    "kind": "format",
+    "name": "xdot",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "works",
+    "statusNote": null,
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:777",
+      "port": "src/render/dot.ts:61",
+      "render": "dot xdot: digraph{a->b}"
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      },
+      {
+        "ref": "docs-site/guide/render-formats.md",
+        "state": "current"
+      }
+    ],
+    "topic": "formats"
+  },
+  {
+    "id": "format:xdot1.2",
+    "kind": "format",
+    "name": "xdot1.2",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use xdot with the attribute xdotversion=1.2.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:778",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:xdot1.4",
+    "kind": "format",
+    "name": "xdot1.4",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use xdot with the attribute xdotversion=1.4.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_dot.c:779",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/canon.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:xdot_json",
+    "kind": "format",
+    "name": "xdot_json",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE. Use json.",
+    "evidence": {
+      "c": "plugin/core/gvrender_core_json.c:777",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/json.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  },
+  {
+    "id": "format:xlib",
+    "kind": "format",
+    "name": "xlib",
+    "origin": "graphviz",
+    "appliesTo": [],
+    "engines": "all",
+    "type": null,
+    "default": null,
+    "minimum": null,
+    "values": null,
+    "status": "throws",
+    "statusNote": "Not available: naming it raises a TypeError with the code ERR_INVALID_ARG_VALUE.",
+    "evidence": {
+      "c": "plugin/xlib/gvdevice_xlib.c:574",
+      "port": null,
+      "render": null
+    },
+    "noVisibleEffect": null,
+    "assets": [
+      {
+        "ref": "graphviz.org:docs/outputs/xlib.md",
+        "state": "current"
+      }
+    ],
+    "topic": "not-supported"
+  }
+]

@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: '繁體中文',
   lang: 'zh-TW',
+  pending: ['docs/'],
   ui: {
     overview: '概覽',
     guide: '指南',
+    docs: '文件',
     showcase: '範例集',
     playground: '遊樂場',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: '按一下放大',
     rendering: '轉譯中…',
     close: '關閉',
+    reset: '重設',
     staleNotice: '本頁的英文版本在翻譯後已有變更。',
     staleLink: '閱讀目前的英文頁面',
   },

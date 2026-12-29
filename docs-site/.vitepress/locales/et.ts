@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Eesti',
   lang: 'et-EE',
+  pending: ['docs/'],
   ui: {
     overview: 'Ülevaade',
     guide: 'Juhend',
+    docs: 'Dokumentatsioon',
     showcase: 'Galerii',
     playground: 'Mänguväljak',
     api: 'API',
@@ -54,6 +56,7 @@ const locale: DocsLocale = {
     clickToEnlarge: 'Klõpsake suurendamiseks',
     rendering: 'renderdamine…',
     close: 'Sulge',
+    reset: 'Lähtesta',
     staleNotice: 'Selle lehe ingliskeelne versioon on pärast tõlkimist muutunud.',
     staleLink: 'Lugege praegust ingliskeelset lehte',
   },
