@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Reseptit
@@ -62,6 +62,7 @@ asettelun sivuvaikutuksesta maksat.
 
 ## 3. Valitse y-akseli renderöijällesi
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -141,7 +142,7 @@ siirrosta eikä skaalauksesta tai kierrosta (olettaen oletusarvoiset
 jotakin, mitä `getLayout` ei tarjoa — katso resepti 5, jossa on yksi yleinen
 tapaus, jossa tämä on nykyisin väistämätöntä.
 
-## 5. Kaarten selitteiden sijaintien selvittäminen
+## 5. Kaarten nimiöiden sijaintien selvittäminen
 
 ```ts
 import { createGraph, render, getLayout } from '@knowvah/dot-engine';
@@ -162,15 +163,15 @@ for (const e of layout.edges) {
 ```
 
 **Miksi:** `EdgeGeometry.label` on olemassa vain kaarelle, jonka `label`-
-attribuutille graphviz todella sijoitti keskitetyn selitteen; kaaret ilman
+attribuutille graphviz todella sijoitti keskitetyn nimiön; kaaret ilman
 sitä jättävät kentän pois. `getLayout` palauttaa vain lasketun *sijainnin* —
-ei selitteen merkkijonoa eikä sen mitattua laatikkoa — joten jos renderöijäsi
-piirtää selitteen itse, yhdistä tämä sijainti siihen kokoon, jonka olet jo
-mitannut kyseiselle selitetekstille omalla puolellasi (esim. palauttamalla
-oman kaarikohtaisen selitekokokarttasi, avaimena sama tail/head-pari, jota
+ei nimiön merkkijonoa eikä sen mitattua laatikkoa — joten jos renderöijäsi
+piirtää nimiön itse, yhdistä tämä sijainti siihen kokoon, jonka olet jo
+mitannut kyseiselle nimiötekstille omalla puolellasi (esim. palauttamalla
+oman kaarikohtaisen nimiökokokarttasi, avaimena sama tail/head-pari, jota
 käytit kaaren rakentamiseen).
 
-Porttiselitteet `taillabel` ja `headlabel` palautuvat samalla tavalla kentissä
+Porttinimiöt `taillabel` ja `headlabel` palautuvat samalla tavalla kentissä
 `tailLabel` ja `headLabel`:
 
 ```ts
@@ -184,11 +185,11 @@ for (const e of getLayout(b.graph).edges) {
 ```
 
 Kukin on olemassa vasta, kun asettelu on sijoittanut sen — samalla ehdolla,
-jolla `render()` lähettää selitteen `<text>`-elementin — joten renderöityä
+jolla `render()` lähettää nimiön `<text>`-elementin — joten renderöityä
 SVG:tä ei tarvitse kaapia näiden sijaintien selvittämiseksi.
 
 `xlabel` palautuu kentässä `xlabel`, samalla vain-sijoitettu-ehdolla. Se
-kannattaa lukea eikä arvioida: graphviz sijoittaa ulkoisen selitteen
+kannattaa lukea eikä arvioida: graphviz sijoittaa ulkoisen nimiön
 voimahaulla ehdokaspaikkojen joukosta, ei siirtämällä splinen keskipistettä,
 joten mikään `label`- tai `points`-arvoille tehty laskutoimitus ei tuota
 samaa tulosta.
@@ -279,13 +280,13 @@ for (const c of getLayout(b.graph).clusters) {
 
 **Miksi:** asettelu varaa klusterin laatikon sisältä tilaa klusterin
 nimiölle ja ratkaisee sitten, minne se sijoitetaan — ottaen huomioon
-`labelloc`, `labeljust`, `rankdir` ja selitteen oman mitatun koon.
+`labelloc`, `labeljust`, `rankdir` ja nimiön oman mitatun koon.
 `ClusterGeometry.label` julkaisee tämän ratkaistun sijoittelun, joten oman
 nimiölohkonsa piirtävä käyttäjä lukee sen sen sijaan, että mittaisi tekstin
 uudelleen ja johtaisi siirtymän, jonka pitäisi olla yhtäpitävä moottorin
 kanssa.
 
-`label.x`/`label.y` ovat selitetilan **keskipiste**, toisin kuin laatikon
+`label.x`/`label.y` ovat nimiötilan **keskipiste**, toisin kuin laatikon
 `x`/`y`, joka on kulma. `render()`-funktion lähettämä `<text>` kantaa sen
 sijaan *perusviivan*, joka on keskipisteen alapuolella — joten jos vertaat
 renderöityyn tulosteeseen, vertaa keskipisteitä keskipisteisiin, älä
@@ -333,6 +334,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Katso `/reference` täydestä `addEdge`-allekirjoituksesta ja sen
+strict-graafin deduplikointikäyttäytymisestä.
+
+## 7b. DOT-tiedoston solmujen ja kaarten luettelointi ilman asettelua
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -356,8 +362,14 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Katso `/reference` täydestä `addEdge`-allekirjoituksesta ja sen
-strict-graafin deduplikointikäyttäytymisestä.
+**Miksi:** `readGraph` lukee, mitä tiedostossa sanotaan, ilman että asettelua lasketaan,
+joten siihen kuluva aika kasvaa samassa tahdissa graafin koon kanssa, ja se sopii hyvin
+suurille tiedostoille. Solmut erotetaan toisistaan `index`-arvon, ei nimen, perusteella:
+`"b"` ja `<b>` ovat kaksi solmua, joiden molempien nimi on `b`, ja kaaret ilmoittavat
+päänsä indekseinä `nodes()`-luetteloon. Arvo, jolla on `html: true`, kirjoitettiin
+tiedostoon muodossa `<...>`; se on epäluotettavaa syötettä, joten näytä se tekstinä äläkä
+koskaan lisää sitä sivulle merkintäkielenä. Muut säännöt löytyvät kohdasta
+[`readGraph`](/fi/guide/api#readgraph).
 
 ## 8. Kaikki yhteen
 

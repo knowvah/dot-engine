@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Yleiskatsaus
 
@@ -8,7 +8,7 @@ DOT-lähdekoodi (tai koodissa rakennettu graafi) menee sisään, ulos tulee SVG 
 tai kuvakartta — laskettuna kokonaan TypeScriptillä ilman natiivia
 Graphviz-binääriä ja ilman WASM:ia. Jos et ole vielä renderöinyt mitään, aloita sivulta
 [Aloitus](/fi/guide/getting-started); tämä sivu on sen yläpuolella oleva kartta —
-mitä kirjasto tekee ja minkä kolmesta sisääntulopisteestä kannattaa valita.
+mitä kirjasto tekee ja mikä sen sisääntulopisteistä kannattaa valita.
 
 ## Mikä on DOT? Mikä on Graphviz?
 
@@ -80,7 +80,7 @@ Erillistä ”aja asettelu” -kutsua ei ole: `renderSvg` ja `render` käynnist�
 asettelun osana renderöintiä, ja lasketut koordinaatit (solmujen sijainnit,
 kaarten splinit, rajauslaatikko) säilyvät `Graph`-objektissa sen jälkeen.
 `getLayout` ei aja asettelua uudelleen — se lukee geometrian, jonka aiempi `render`-kutsu
-on jo laskenut, joten se kutsutaan aina *renderin jälkeen*, samalle
+on jo laskenut, joten se kutsutaan aina *`render`-kutsun jälkeen*, samalle
 graafille.
 
 Renderöinti muuttaa graafia, kuten Graphvizissä. `dot`-, `xdot`- tai
@@ -102,17 +102,21 @@ suppeamman tuontipinnan.
 | Jäsentää DOT:n renderöimättä sitä                       | `@knowvah/dot-engine` — `parse(dot)`             |
 | Määrittää tekstin mittauksen tai kuvien ratkaisun globaalisti | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Rakentaa graafin koodissa ilman DOT-tekstiä             | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Lukea DOT-tiedoston solmut, kaaret, aligraafit ja attribuutit ilman asettelua | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Lukea takaisin lasketut solmujen/kaarten/klusterien sijainnit | `@knowvah/dot-engine/api` — `getLayout`          |
 | Renderöidä muuhun kuin SVG-muotoon (JSON, xdot, DOT, kuvakartta) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Ohjata omaa canvas-/WebGL-/PDF-taustaa                  | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Näyttää hyvin suuren graafin niin, että yhden solmun ympäristö näkyy tarkasti | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` on *rakenna + tarkasta* -ovi: muodosta graafi
-ohjelmallisesti ja lue siitä geometria. `@knowvah/dot-engine/render` on
-*ulostulo*-ovi: muuta graafi (joko `parse()`-funktiosta tai rakentajasta)
-serialisoiduksi muodoksi tai jäsennellyksi piirto-operaatioiden virraksi. Juuripaketti
-`@knowvah/dot-engine` vie uudelleen molemmat sekä yhden kutsun `renderSvg`-apufunktion
-ja globaalit asetuskoukut — useimmat projektit tuovat vain
-juuripaketista.
+ohjelmallisesti, lue `readGraph`-funktiolla, mitä jäsennetty tai rakennettu graafi sisältää
+(ilman asettelua), ja lue siitä laskettu geometria `getLayout`-funktiolla asettelun jälkeen.
+`@knowvah/dot-engine/render` on *ulostulo*-ovi: muuta graafi (joko `parse()`-funktiosta tai
+rakentajasta) serialisoiduksi muodoksi tai jäsennellyksi piirto-operaatioiden virraksi.
+Juuripaketti `@knowvah/dot-engine` vie uudelleen molemmat sekä yhden kutsun
+`renderSvg`-apufunktion ja globaalit asetuskoukut — useimmat projektit tuovat vain
+juuripaketista. `@knowvah/dot-engine/topfish` on näistä erillinen: se ottaa sijainnit
+numeroina, eikä juuripaketti vie sitä uudelleen.
 
 ## Koordinaatistot lyhyesti
 

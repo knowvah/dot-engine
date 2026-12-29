@@ -1,5 +1,5 @@
 ---
-sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
+sourceHash: 234a480c5a51b8b0185f6b454796ca0c3be314cdba6fb83e3c41a65d55c9d21f
 ---
 
 # Oma renderöinti xdotin piirto-operaatioilla
@@ -16,6 +16,7 @@ function getDrawOps(g: Graph, opts?: { engine?: string }): XdotOp[];
 
 ## Peruskäyttö
 
+<!-- ts-check: prelude declare function setFillColor(color: unknown): void; declare function setStrokeColor(color: unknown): void; declare function setFont(name: string, size: number): void; declare function fillEllipse(x: number, y: number, w: number, h: number): void; declare function strokeEllipse(x: number, y: number, w: number, h: number): void; declare function fillPolygon(pts: unknown): void; declare function strokePolygon(pts: unknown): void; declare function drawText(x: number, y: number, text: string, align: string): void; -->
 ```ts
 import { createGraph, getDrawOps } from '@knowvah/dot-engine';
 
@@ -70,7 +71,7 @@ for (const op of ops) {
 | `'filled_bezier'` | `op.bezier: XdotPolyline` | Täytä suljettu Bézier-käyrä |
 | `'unfilled_bezier'` | `op.bezier: XdotPolyline` | Piirrä avoimen Bézier-käyrän viiva |
 | `'polyline'` | `op.polyline: XdotPolyline` | Piirrä murtoviiva |
-| `'text'` | `op.text: XdotText` | Piirrä tekstiselite |
+| `'text'` | `op.text: XdotText` | Piirrä tekstinimiö |
 | `'fill_color'` | `op.color: string` | Aseta nykyinen täyttöväri |
 | `'pen_color'` | `op.color: string` | Aseta nykyinen viivaväri |
 | `'grad_fill_color'` | `op.gradColor: XdotColor` | Aseta liukuväritäyttö |
@@ -101,8 +102,8 @@ piirtämistä y-alas-pinnalle:
 const screenY = canvasHeight - op.ellipse.y;
 ```
 
-Operaatiot saapuvat piirtojärjestyksessä: ensin graafin tausta ja selite,
-sitten kunkin klusterin kehys ja selite (klusteri ennen sen sisällä olevia
+Operaatiot saapuvat piirtojärjestyksessä: ensin graafin tausta ja nimiö,
+sitten kunkin klusterin kehys ja nimiö (klusteri ennen sen sisällä olevia
 klustereita), sitten solmut, sitten kaaret.
 
 ## Kattavuus
@@ -111,14 +112,14 @@ klustereita), sitten solmut, sitten kaaret.
 mukaan lukien:
 - solmun muotojen operaatiot (`filled_ellipse`, `filled_polygon`,
   `unfilled_polygon` jne.)
-- teksti- ja selite-operaatiot (`text`)
+- teksti- ja nimiö-operaatiot (`text`)
 - fonttioperaatiot (`font`)
 - värinasetusoperaatiot (`fill_color`, `pen_color`), myös solmun omat
   `color`-/`fillcolor`-attribuutit
 - kaarten piirto-operaatiot (`unfilled_bezier` splinelle sekä `pen_color` /
   `fill_color` / `filled_polygon` nuolenkärjelle)
 - klusterien operaatiot (kehys ja täyttö kunkin piirretyn klusterin
-  `_draw_`:sta, sen selite `_ldraw_`:sta); moottorit, jotka eivät piirrä
+  `_draw_`:sta, sen nimiö `_ldraw_`:sta); moottorit, jotka eivät piirrä
   klusteria (circo, twopi sekä neato jokaisen sellaisen klusterin osalta, joka
   ei ole suoraan juurigraafissa), eivät tuota sille yhtään
 
@@ -132,7 +133,7 @@ tahansa asettelu kirjoittaa `bb`:n, myöhempi asettelu lukee nämä arvot ja
 graafin `_draw_` tai `_background` toistetaan. Toinen `xdot`-renderöinti eroaa
 siksi ensimmäisestä, kuten natiivissakin.
 
-## Canvas-esimerkki (vain solmujen selitteet)
+## Canvas-esimerkki (vain solmujen nimiöt)
 
 ```ts
 import { parse, getDrawOps } from '@knowvah/dot-engine';

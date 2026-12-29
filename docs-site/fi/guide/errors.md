@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -56,12 +56,12 @@ syvään sisäkkäistä, että jäsentimen pino loppui.
 | `type` | `semantic` |
 | Koodit | `HTML_PARSE_ERROR` |
 | Kentät | `tag` (virheellinen token). Ei `location`- eikä `expected`-kenttää |
-| Kutsujan toimenpide | Ei mitään. Löytääksesi virheellisen selitteen vertaa renderöityä tulostetta odottamaasi |
+| Kutsujan toimenpide | Ei mitään. Löytääksesi virheellisen nimiön vertaa renderöityä tulostetta odottamaasi |
 
-HTML-tyyppisen selitteen jäsennin nostaa `HtmlParseError`-virheen tuntemattomasta
+HTML-tyyppisen nimiön jäsennin nostaa `HtmlParseError`-virheen tuntemattomasta
 elementistä, virheellisestä attribuutista tai väärin sijoitetusta `<TABLE>`-,
-`<HR>`- tai `<VR>`-elementistä. Asetteluvaihe nappaa sen ja jättää selitteen
-ilman sisältöä, kuten Graphviz: graafi renderöityy silti, tyhjällä selitteellä.
+`<HR>`- tai `<VR>`-elementistä. Asetteluvaihe nappaa sen ja jättää nimiön
+ilman sisältöä, kuten Graphviz: graafi renderöityy silti, tyhjällä nimiöllä.
 Mikään julkinen funktio ei välitä sitä eteenpäin.
 
 `HtmlParseError` ei ole viety pakettijuuresta. Jos sellainen joskus päätyy
@@ -102,7 +102,7 @@ Mikään, mitä DOTin kirjoittaja voi muuttaa, ei luotettavasti vältä
 | `EDGE_OP_DIRECTED_IN_UNDIRECTED` | `ParseError` | `syntax` | `->` suuntaamattomassa graafissa | `graph { a -> b }` | Käytä `--` | `parse`, `renderSvg` |
 | `EDGE_OP_UNDIRECTED_IN_DIRECTED` | `ParseError` | `syntax` | `--` suunnatussa graafissa (digraph) | `digraph { a -- b }` | Käytä `->` | `parse`, `renderSvg` |
 | `GENERIC_ERROR` | `ParseError` | `syntax` | Lähdekoodi liian syvään sisäkkäistä jäsennettäväksi | Patologisesti sisäkkäiset aligraafit | Litistä DOT | `parse`, `renderSvg` |
-| `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Virheellinen HTML-tyyppinen selite | Tuntematon elementti, virheellinen attribuutti | Ei mitään: selite renderöityy tyhjänä | Ei mikään (napataan sisäisesti) |
+| `HTML_PARSE_ERROR` | `HtmlParseError` | `semantic` | Virheellinen HTML-tyyppinen nimiö | Tuntematon elementti, virheellinen attribuutti | Ei mitään: nimiö renderöityy tyhjänä | Ei mikään (napataan sisäisesti) |
 | `RENDER_ERROR` | `RenderError` | `render` | Kohtalokas asettelu- tai renderöintivirhe, jonka Graphviz myös ilmoittaisi | Virheellinen syöte asetteluvaiheelle | Muuta graafia | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNKNOWN_LAYOUT` | `RenderError` | `semantic` | Graafin `layout=`-attribuutti nimeää moottorin, jota ei ole rekisteröity | `layout="foo"` | Korjaa attribuutti | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
 | `UNSUPPORTED_FEATURE` | `RenderError` | `semantic` | Graafi pyytää Graphviz-ominaisuutta, jota dot-engine ei ole portannut | sfdp arvolla `label_scheme=1` | Vältä ominaisuutta | `renderSvg`, `render`, `getDrawOps`, `GvcContext.layout` |
@@ -132,7 +132,7 @@ tuettuun arvoon.
 
 | Moottori | Attribuutti ja arvo | Laukeaa, kun | Tarvittava Graphviz-ominaisuus |
 |--------|--------------------|------------|-------------------------|
-| sfdp | `label_scheme=1` tai `3` | Solmu nimeltä `|edgelabel|...` on olemassa ja `overlap` on `prism` tai `false`, ei oletus `prism0`. Natiivi Graphviz kaatuu tällaiseen graafiin | Kaariselitesolmujen käsittely (`edge_labeling_scheme`) |
+| sfdp | `label_scheme=1` tai `3` | Solmu nimeltä `|edgelabel|...` on olemassa ja `overlap` on `prism` tai `false`, ei oletus `prism0`. Natiivi Graphviz kaatuu tällaiseen graafiin | Kaarinimiösolmujen käsittely (`edge_labeling_scheme`) |
 | kaikki moottorit | Solmun muoto, joka piirretään portaamattomalla `round_corners`-erikoistapauksella | Solmu käyttää kyseistä muotoa. Viesti: `special shape N not yet ported` | Muodon `round_corners`-piirtohaara. Tämä on sisäinen vartija muodon numerolle, jolla ei ole piirtotapausta; mikään nimetty muoto ei tiettävästi saavuta sitä |
 
 Haaraudu `err.code === 'UNSUPPORTED_FEATURE'`-ehdon, älä tekstin perusteella.
@@ -160,6 +160,7 @@ rivi nimeä toista koodia.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Käyttö (`ctx` ei ole `GvcContext`, `g` ei ole olio, `format` ei ole merkkijono); `TypeError` `ERR_INVALID_ARG_VALUE` (muodolle `format` ei ole renderöijää). Renderöintivirheet välittyvät kääräisemättöminä |
 | `setImageSizer(sizer)` | Käyttö (ei funktio eikä `null`) |
 | `setImageResolver(fn)` | Käyttö (ei funktio eikä `null`) |
+| `setMathRenderer(renderer)` | Käyttö (ei `render`-funktiota eikä `null`) |
 | `setTextMeasurer(measurer)` | Käyttö (ei `TextMeasurer` eikä `undefined`) |
 
 ### Mitkä funktiot käärivät vieraat heitot
