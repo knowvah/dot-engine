@@ -27,8 +27,14 @@ const ATTRIBUTE_NAME = /^[A-Za-z_]\w*$/;
 
 const parseSource = (file: string, text: string): ts.SourceFile =>
   ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
-const readSource = (file: string): ts.SourceFile =>
-  parseSource(file, readFileSync(join(ROOT, file), 'utf8'));
+
+/** Parsing is what takes the time, so each file is parsed once. */
+const parsed = new Map<string, ts.SourceFile>();
+function readSource(file: string): ts.SourceFile {
+  const source = parsed.get(file) ?? parseSource(file, readFileSync(join(ROOT, file), 'utf8'));
+  parsed.set(file, source);
+  return source;
+}
 
 function visit(node: ts.Node, see: (node: ts.Node) => void): void {
   see(node);
@@ -57,9 +63,11 @@ function textsOf(argument: ts.Expression): ts.StringLiteralLike[] {
 }
 
 /** The attribute names that one file looks up. */
-export function lookupsIn(file: string, text: string): Names {
+export const lookupsIn = (file: string, text: string): Names => lookupsOf(parseSource(file, text));
+
+function lookupsOf(source: ts.SourceFile): Names {
   const found: Names = new Map();
-  visit(parseSource(file, text), (node) => {
+  visit(source, (node) => {
     if (!ts.isCallExpression(node) || !looksUpAttribute(node)) return;
     for (const name of node.arguments.flatMap(textsOf)) {
       if (ATTRIBUTE_NAME.test(name.text)) found.set(name.text, place(name));
@@ -77,7 +85,7 @@ function sourceFiles(directory: string): string[] {
 
 export function attributeLookups(): Names {
   return new Map(sourceFiles('src').flatMap((file) =>
-    [...lookupsIn(file, readFileSync(join(ROOT, file), 'utf8'))]));
+    [...lookupsOf(readSource(file))]));
 }
 
 /** What a constant or function of this name is; an error when it has gone. */

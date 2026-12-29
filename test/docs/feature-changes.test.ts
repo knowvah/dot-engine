@@ -9,7 +9,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { FeatureEntry } from '../../docs-site/.vitepress/catalog/schema.js';
 import { anchorOf, CATALOG } from '../../docs-site/.vitepress/docs-pages.js';
 import {
@@ -21,6 +21,9 @@ import {
 } from '../helpers/feature-sources.js';
 import { readTopicPage } from '../helpers/docs-samples.js';
 import { assignments, withoutFeature } from '../helpers/without-feature.js';
+
+/** Some tests here read all of `src/`. With coverage, in CI, that takes longer than 5 s. */
+vi.setConfig({ testTimeout: 60_000 });
 
 const DOCS = join(ROOT, 'docs-site/docs');
 const PAGES = new Map(readdirSync(DOCS).sort().map((file) =>
