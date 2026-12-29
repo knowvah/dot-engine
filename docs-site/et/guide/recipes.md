@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Retseptid
@@ -53,7 +53,7 @@ for (const n of layout.nodes) {
 
 **Miks:** `getLayout` on puhas lugeja juba arvutatud geomeetria kohal — see ei
 käivita ise paigutust. Kui kutsute seda enne, kui ükski paigutuskutse on
-töötanud, viskab see `Error`-i koodiga `ERR_INVALID_STATE` („getLayout requires
+töötanud, viskab see `Error`-i, mille `code` on `ERR_INVALID_STATE` („getLayout requires
 a laid-out graph“; vt [Vead ja erandid](/et/guide/errors)), selle asemel et
 anda tagasi aegunud või nullitud koordinaate. Kui vajate ainult geomeetriat ega
 vaja kunagi renderdatud sõne, jätke `render`-i tagastusväärtus kasutamata —
@@ -61,6 +61,7 @@ tegelikult maksate just paigutuse kõrvalmõju eest.
 
 ## 3. Renderdaja y-telje valimine
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -323,6 +324,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Täieliku `addEdge` signatuuri ja selle strict-graafi dedubleerimiskäitumise
+leiate aadressilt `/reference`.
+
+## 7b. DOT-faili sõlmede ja servade loetlemine ilma paigutuseta
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -346,8 +352,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Täieliku `addEdge` signatuuri ja selle strict-graafi dedubleerimiskäitumise
-leiate aadressilt `/reference`.
+**Miks:** `readGraph` loeb, mida fail ütleb, ilma paigutust käivitamata, nii et
+selle aeg kasvab võrdeliselt graafi suurusega ja see sobib väga suurtele failidele. Sõlmi
+eristatakse `index`-i, mitte nime järgi: `"b"` ja `<b>` on kaks sõlme, mille mõlema nimi
+on `b`, ja servad annavad oma otsad indeksitena loendisse `nodes()`. Väärtus,
+millel on `html: true`, oli failis kirjutatud kujul `<...>`; see on ebausaldusväärne
+sisend, seega näidake seda tekstina ja ärge kunagi lisage seda lehele märgistusena.
+Ülejäänud reegleid vt [`readGraph`](/et/guide/api#readgraph).
 
 ## 8. Kõik kokku
 

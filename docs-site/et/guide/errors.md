@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -73,7 +73,7 @@ jõuab, tuvastab selle `err instanceof DotEngineError && err.code === 'HTML_PARS
 | `type` | `render` koodi `RENDER_ERROR` puhul; `semantic` koodide `UNKNOWN_LAYOUT` ja `UNSUPPORTED_FEATURE` puhul |
 | Koodid | `RENDER_ERROR`, `UNKNOWN_LAYOUT`, `UNSUPPORTED_FEATURE` |
 | Väljad | `cause`, kui tõrge mähkis mõnda teist viga. `location`-it ei ole |
-| Kutsuja tegevus | `RENDER_ERROR`: muutke graafi. `UNKNOWN_LAYOUT`: parandage atribuut `layout=`. `UNSUPPORTED_FEATURE`: vältige funktsiooni (näiteks sfdp koos `label_scheme=1`-ga; vt [tabelit](#unsupported-feature-referenz)) |
+| Kutsuja tegevus | `RENDER_ERROR`: muutke graafi. `UNKNOWN_LAYOUT`: parandage atribuut `layout=`. `UNSUPPORTED_FEATURE`: vältige funktsiooni (näiteks sfdp koos `label_scheme=1`-ga; vt [tabelit](#unsupported-feature-reference)) |
 
 ### `InternalError`
 
@@ -116,7 +116,7 @@ Miski, mida DOT-i autor saaks muuta, ei väldi `InternalError`-it usaldusväärs
 Registreerimata mootori argument lükatakse tagasi ka siis, kui DOT-lähtekood
 määrab kehtiva atribuudi `layout=`. Argumenti kontrollitakse esimesena.
 
-## `UNSUPPORTED_FEATURE` teatmik {#unsupported-feature-referenz}
+## `UNSUPPORTED_FEATURE` teatmik {#unsupported-feature-reference}
 
 Iga allolev atribuudiväärtus paneb paigutuse viskama `RenderError`-i koodiga
 `UNSUPPORTED_FEATURE` seal, kus natiivne Graphviz käivitaks algoritmi, mida
@@ -155,6 +155,7 @@ nimeta teist koodi.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Kasutus (`ctx` ei ole `GvcContext`, `g` ei ole objekt, `format` ei ole sõne); `TypeError` `ERR_INVALID_ARG_VALUE` (vormingule `format` ei ole renderdajat). Renderdustõrked levivad mähkimata |
 | `setImageSizer(sizer)` | Kasutus (ei ole funktsioon ega `null`) |
 | `setImageResolver(fn)` | Kasutus (ei ole funktsioon ega `null`) |
+| `setMathRenderer(renderer)` | Kasutus (puudub funktsioon `render` ja ei ole `null`) |
 | `setTextMeasurer(measurer)` | Kasutus (ei ole `TextMeasurer` ega `undefined`) |
 
 ### Millised funktsioonid mähivad võõraid throw'e

@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # API teatmik
@@ -13,14 +13,15 @@ iga ülelaadimist.
 > Tüübideklaratsioonid (`.d.ts`) väljastab `npm run build` (samm `build:types`
 > käivitab `tsc -p tsconfig.build.json`). `package.json` kaart `exports` seob
 > igale sisendile `types`-tingimused, nii et `@knowvah/dot-engine`,
-> `@knowvah/dot-engine/api` ja `@knowvah/dot-engine/render` lahendavad kõik
+> `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` ja `@knowvah/dot-engine/topfish` lahendavad kõik
 > tüübid redaktorites ja järgnevates ehitustes.
 >
 > Ehitus väljastab ka deklaratsioonikaardid (`.d.ts.map`) ja JS-i lähtekaardid,
 > ning pakett tarnib oma `src/` lähtekoodi — nii viib „mine definitsiooni juurde“
 > otse päris TypeScripti, mis teeb koodi lugemise ja PR-i avamise lihtsaks.
 
-See leht on korraldatud kolme sisendpunkti järgi ([Ülevaade](/et/guide/overview)
+See leht on korraldatud sisendpunktide järgi ([Ülevaade](/et/guide/overview)
 selgitab, millal millegi järele haarata): juurpakett `@knowvah/dot-engine`
 (parse + render ühe kutsega, pluss protsessiülene konfiguratsioon),
 `@knowvah/dot-engine/api` (graafi koostamine koodis, arvutatud geomeetria
@@ -29,7 +30,9 @@ toored joonistusoperatsioonid). Iga allolev funktsioon eksporditakse uuesti ka
 juurpaketist (`export * from './api/index.js'` /
 `export * from './render/index.js'` failis `src/index.ts`) — kõige importimine
 paketist `@knowvah/dot-engine` töötab, kuid alamteega impordid on selgemad selles,
-millist kihti te puudutate.
+millist kihti te puudutate. Erand on
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), mida ekspordib ainult
+selle enda sisendpunkt.
 
 ## `@knowvah/dot-engine` (juur)
 
@@ -52,7 +55,7 @@ vt allpool [`GvcContext` / `renderWithContext`](#gvccontext-renderwithcontext).
 - **Viskab** `DotEngineError`-i mis tahes sisendiprobleemi korral: `ParseError`,
   kui `dotSource` on kehtetu, `RenderError`, kui paigutus või renderdamine
   ebaõnnestub, `InternalError` (koos `cause`-iga) dot-engine'i vea korral.
-  `TypeError`-i koodiga `ERR_INVALID_ARG_TYPE` / `ERR_INVALID_ARG_VALUE`, kui
+  `TypeError`, mille `code` on `ERR_INVALID_ARG_TYPE` / `ERR_INVALID_ARG_VALUE`, kui
   `dotSource` või `engine` on kehtetu (sh mootorinimi, mis ei ole registreeritud).
   Vt [Vead ja erandid](/et/guide/errors).
 
@@ -84,15 +87,27 @@ function encodeBytes(text: string): Uint8Array;
 ```
 
 Parsib DOT-i mälusiseseks graafimudeliks **ilma** seda paigutamata. Kasulik
-graafi kontrollimiseks või teisendamiseks — või selle andmiseks
-`@knowvah/dot-engine/api` funktsioonile `getLayout` / `@knowvah/dot-engine/render`
-funktsioonile `render` — enne renderdamist.
+graafi kontrollimiseks funktsiooniga [`readGraph`](#readgraph), selle teisendamiseks või
+selle andmiseks `@knowvah/dot-engine/api` funktsioonile `getLayout` /
+`@knowvah/dot-engine/render` funktsioonile `render` — enne renderdamist.
+
+**Baidisisend.** Graphviz loeb baite ja DOT-fail ei pea olema kehtiv UTF-8
+(näiteks vana Latin-1 fail). Andke selline fail `Uint8Array`-na: bait, mis
+ei kuulu ühtegi korrektsesse UTF-8 jadasse, säilitatakse, mõõdetakse ja kirjutatakse nii,
+nagu Graphviz seda teeb. Teegi tagastatud sõnedes esineb see ühe
+paariliseta alumise surrogaadina (U+DC00 + bait). Kirjutage selline väljund
+funktsiooniga `encodeBytes`, mis muudab selle tagasi selleks baidiks seal, kus `TextEncoder`
+kirjutaks U+FFFD; kehtiva UTF-8 puhul võrdub renderduse väljundi `encodeBytes`
+`TextEncoder`-iga.
+`Uint8Array` peab pärinema kutsuja enda realmist (`instanceof`): iframe'ist või `vm`
+kontekstist pärit massiiv kopeerige enne kujul `new Uint8Array(other)`.
+`renderSvg`, `tryRenderSvg` ja `renderSvgAsync` võtavad ainult sõnesid.
 
 - **Viskab** `ParseError`-i süntaksivigade või serva suuna rikkumiste korral (nt
   `->` suunamata graafis). `ParseError` laiendab `DotEngineError`-it ja
   implementeerib `GvError`-i väärtusega `type: 'syntax'`; sellel on
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE`, kui
-  `dotSource` ei ole sõne. [Vead ja erandid](/et/guide/errors),
+  `dotSource` ei ole sõne ega `Uint8Array`. [Vead ja erandid](/et/guide/errors),
   [Teatmik](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
@@ -125,7 +140,8 @@ mähiti. Kutsuja eksimused viskavad selle asemel standardse `TypeError`-i /
 `RangeError`-i / `Error`-i koos `code`-iga. `isGvError` kontrollib sõne-`type`-i
 ja `code`-i olemasolu, seega töötab see üle dubleeritud komplektide. Iga koodi
 ja selle kohta, mida iga funktsioon visata võib, vt
-[Vead ja erandid](/et/guide/errors), `GvError`-i kuju kohta [Tüübid](/et/guide/types)
+[Vead ja erandid](/et/guide/errors), `GvError`-i kuju ning tüüpide `Expectation` ja
+`DotEngineErrorOptions` kohta [Tüübid](/et/guide/types#renderresult-ja-vead)
 ning `GvErrorCode`-i liikmete loendi kohta [Teatmik](/reference/).
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -135,13 +151,15 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Registreerib (või tühistab väärtusega `null`) protsessiülese tekstimõõtja, mida
-paigutuse ajal siltide suuruse määramiseks küsitakse. Tühistamine taastab
-teegi vaikeväärtuse (brauser: `CanvasTextMeasurer`; peata/Node:
-`EstimateTextMeasurer`, välja arvatud juhul, kui LUT-mõõtja on ühendatud — täieliku
+Registreerib (või tühistab väärtusega `undefined`) protsessiülese tekstimõõtja, mida
+paigutuse ajal siltide suuruse määramiseks küsitakse; `null` viskab `TypeError`-i, mille
+`code` on `ERR_INVALID_ARG_TYPE`. `getTextMeasurer` tagastab `undefined`, kui kutsuja
+pole mõõtjat seadnud. Tühistamine taastab teegi vaikeväärtuse (brauser:
+`CanvasTextMeasurer`; Worker: sama `OffscreenCanvas`-i peal; peata/Node:
+`EstimateTextMeasurer`, kusjuures LUT-mõõtja tuleb ainult eraldi valida — täieliku
 lahendusjärjekorra ning nende funktsioonidega koos eksporditud
-`CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` teostuste
-kohta vt [Teksti mõõtmine](/et/guide/text-measurement)).
+`CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` teostuste kohta vt
+[Teksti mõõtmine](/et/guide/text-measurement)).
 [Teatmik](/reference/).
 
 ### `setImageSizer` / `setImageResolver`
@@ -218,7 +236,7 @@ See töötab Node'is ja brauseris. Fail on umbes 1,8 MB, gzip-iga 0,7 MB, seega 
 see ainult siis, kui graafis on valemeid. Plugina npm-i lehel on kirjas, mida see ei
 toeta.
 
-Atribuut `labelformat=latex` muudab tipu, serva, klastri või graafi atribuudid `label`,
+Atribuut `labelformat=latex` muudab sõlme, serva, klastri või graafi atribuudid `label`,
 `xlabel`, `headlabel` ja `taillabel` valemiks:
 
 ```dot
@@ -255,7 +273,7 @@ dekodeerita. Ükski neist paojadadest ei tööta `<MATH>`-is.
 `Install a math renderer`, kui renderdajat pole. Üksikasjad lähevad veavoogu (vt
 [`agseterrf`](#agseterrf)); renderdamine ei nurju.
 
-**Piirangud.** `labelformat` ei mõjuta record-tippe ega HTML-laadseid silte ja annab
+**Piirangud.** `labelformat` ei mõjuta record-sõlmi ega HTML-laadseid silte ja annab
 nende puhul hoiatuse. SVG saab joonise; xdot, json ja `getDrawOps` saavad LaTeX-i
 lähteteksti tekstina. Serv, millel on `labelaligned=true`, hoiab oma valemid püsti.
 
@@ -295,10 +313,26 @@ konsooli: hoiatused meetodiga `console.warn`, vead meetodiga `console.error`.
 Funktsioon saab iga teate tükkidena, nii nagu Graphviz need kirjutab:
 `"Warning"` või `"Error"`, seejärel `": "` ja siis tekst koos reavahetusega.
 Jätkurea ees pole prefiksit. Tükkide ühendamisel saadakse tekst, mille natiivne
-`dot` stderr-i kirjutab. Tekst antakse edasi ilma põgenduseta; juhtmärke
-põgenetakse ainult konsooliteel. Säte kehtib kogu protsessile ja säilib
-renderduste vahel. Teated, mida natiivne Graphviz kirjutab oma veateegist mööda,
-näiteks ortho trapetsite tõrked, lähevad endiselt konsooli.
+`dot` stderr-i kirjutab. Kirjutage see tekst funktsiooniga `encodeBytes`: teade võib
+sisaldada paariliseta alumist surrogaati, mis tähistab üht baiti, nagu on kirjeldatud
+baidisisendi juures jaotises [`parse`](#parse-parseerror). Kaks teadet võivad seda
+sisaldada ka sõnesisendi korral, sest Graphviz lõikab nende teksti märgi keskelt:
+hoiatus arvu kohta, mis läheb üle nimeks (`2é` korral on tekst `2` ja U+DCC3, märgi
+`é` esimene bait), ja 80-baidine väljavõte veateates lõpetamata sõne või HTML-sõne
+kohta. Konsool näitab selle asemel U+FFFD, `JSON.stringify` kirjutab selle kujul
+`\udcXX` ja `encodeURIComponent` viskab vea. Kui teie funktsioon viskab, ebaõnnestub
+teate trükkinud `parse` või renderdus.
+
+Tekst antakse edasi ilma põgenduseta; juhtmärke põgendatakse ainult konsooliteel.
+Teade võib sisaldada sõnesid DOT-lähtekoodist, seega põgendage juhtmärgid ise, enne kui
+kirjutate ebausaldusväärsest allikast pärit teate terminali või logisse.
+Säte kehtib kogu protsessile ja säilib renderduste vahel. Teated, mida natiivne Graphviz
+kirjutab oma veateegist mööda, näiteks ortho trapetsite tõrked, lähevad endiselt
+konsooli.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -343,9 +377,15 @@ renderdab ja asendab elemendi id-ga `id` lapsed, puhastades SVG vaikimisi
 (`trusted: true` jätab selle vahele; `sanitize` asendab sisseehitatud puhastaja).
 Ebaõnnestumised, sh vigased argumendid, on lubaduse tagasilükkamised samade
 veaklassidega nagu `renderSvg`-il; puuduva elemendi id tagasilükkab koodiga
-`ERR_INVALID_ARG_VALUE`. Fondiprobleemid ei lükka kunagi tagasi; need tulevad
+`ERR_INVALID_ARG_VALUE`, mittesõnelise `id` koodiga `ERR_INVALID_ARG_TYPE`, puuduva
+`document`-i või `DOMParser`-i koodiga `ERR_INVALID_STATE` (`Error`, mitte `TypeError`)
+ja parsimatu SVG veaga `RenderError`. Väljaspool brauserit andke `document` ja
+`domParser` (mis tahes objekt, millel on `parseFromString(text, type)`; selle tüüp on
+[`SvgParserLike`](/et/guide/types#svgparserlike)).
+Fondiprobleemid ei lükka kunagi tagasi; need tulevad
 tagasi väljal `fontIssues`. Vt [Kasutamine brauseris](/et/guide/browser) ja
-[Piltidega töötamine](/et/guide/images) ning [Teatmik](/reference/).
+[Piltidega töötamine](/et/guide/images), tulemuste kujude kohta [Tüübid](/et/guide/types)
+ning [Teatmik](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -380,6 +420,17 @@ vajate seda kontrolli — näiteks et registreerida mootorite alamhulk, lisada
 oma `LayoutEngine` või `RendererPlugin` või renderdada sama paigutatud graaf
 mitmesse vormingusse paigutust uuesti käivitamata (kutsuge `layout` üks kord,
 seejärel `renderWithContext` iga vormingu jaoks, seejärel `freeLayout`).
+`bestRenderer(format)` tagastab vormingu jaoks kõrgeima kvaliteediga registreeritud
+renderdaja. Konteksti `imageSizer`, `imageResolver` ja `mathRenderer` on globaalsete
+`setImageSizer`, `setImageResolver` ja `setMathRenderer` ees ülimuslikud.
+`inlineImages` (vaikimisi `false`) teeb sama mis `render`-i valik
+[`inlineImages`](#inlineimages): SVG-renderdaja küsib iga pildi jaoks
+`setImageResolver`-iga registreeritud resolverilt ja tabamuse korral liidab sisse `data:`
+URI. `LayoutEngine`, `RendererPlugin`, `DebugOptions` ja `RenderJob`
+(see, millesse renderdaja kirjutab) saab importida tüüpidena ning loendeid (enum), millega
+renderdaja võrdleb, näiteks `PenType`, väärtustena; mida igaüks teeb ja millised on selle
+piirid, vt [Tüübid](/et/guide/types#gvccontext-tuubid), ning mis võib neis ilma uue
+põhiversioonita muutuda, vt [Tüüpide ühilduvus](/et/guide/types#tuupide-uhilduvus).
 [Teatmik](/reference/).
 
 ## `@knowvah/dot-engine/api`
@@ -403,7 +454,7 @@ Loob värske graafi, mis on valmis üleandmiseks funktsioonidele `render` /
 `getLayout` / `getDrawOps`. Vaikeväärtused: `directed: true`, `strict: false`,
 `name: ''`. Tagastab `GvGraphBuilder`-i — `addNode`, `addEdge`, `addSubgraph`,
 `setAttr`/`getAttr`, `setHtmlAttr` (HTML-tabelisiltide jaoks) ning omaduse
-`.graph`, mis paljastab läbipaistmatu `Graph`-käepideme. Vt
+`.graph`, mis paljastab `Graph`-käepideme. Vt
 [Graafi koostamine koodis](/et/guide/build-a-graph) ning täielike
 `GvGraphBuilder`/`GvNode`/`GvEdge` liideste kohta [Teatmik](/reference/).
 
@@ -414,10 +465,11 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 ```
 
 Madalama taseme serva lisamise abifunktsioon, mis on `GvGraphBuilder.addEdge`-i
-aluseks — eksporditud otse kutsujatele, kes töötavad sisemiste
-`Node`/`Edge`-viidetega (nt servad, mis on lisatud `parse()`-i tagastatud
+aluseks — eksporditud otse kutsujatele, kes töötavad sisemise mudeli sõlmede ja
+servadega (nt servad, mis on lisatud `parse()`-i tagastatud
 graafile), mitte koostaja läbipaistmatute `GvNode`/`GvEdge` käepidemetega.
-Enamik kutsujaid peaks selle asemel kasutama
+`Node` ja `Edge` saab importida tüüpidena; vt
+[Tüübid](/et/guide/types#graph). Enamik kutsujaid peaks selle asemel kasutama
 `createGraph(...).addEdge(tail, head, attrs?)`.
 
 - **`name`** — serva võti; vaikimisi `''` (anonüümne). Strict-graafi
@@ -435,10 +487,6 @@ Vt [Graafi koostamine koodis](/et/guide/build-a-graph) ja
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
 ```
 
-```ts
-function readGraph(g: Graph): GraphReader;
-```
-
 Tagastab graafi arvutatud geomeetria tavalise, JSON-iks serialiseeritava
 hetktõmmise — sõlmede positsioonid, servade splaini kontrollpunktid, servasildid,
 klastrite piirdekastid ja graafi üldised piirid — kõik punktides.
@@ -451,7 +499,7 @@ klastrite piirdekastid ja graafi üldised piirid — kõik punktides.
   `(0, 0)`. `'up'` tagastab natiivsed Graphvizi koordinaadid (alguspunkt vasakul
   all, y kasvab ülespoole), kus `bounds.x`/`bounds.y` on toores vasak alumine
   nurk.
-- **Viskab** `Error`-i koodiga `ERR_INVALID_STATE`, kui `g` ei ole paigutatud;
+- **Viskab** `Error`-i, mille `code` on `ERR_INVALID_STATE`, kui `g` ei ole paigutatud;
   `TypeError` `ERR_INVALID_ARG_TYPE` / `ERR_INVALID_ARG_VALUE` vigase `g` või
   `opts` korral. Vt [Vead ja erandid](/et/guide/errors).
 
@@ -462,13 +510,53 @@ väljaloendid `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`, `ClusterGeometry
 ja `BoundsGeometry` kohta aga jaotistest [Tüübid](/et/guide/types) ja
 [Teatmik](/reference/).
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Kirjutuskaitstud vaade sellele, mida parsitud (või koostatud) graaf sisaldab: selle
+sõlmed, servad, alamgraafid, atribuudid ja salvestatud asukohad, ilma seda paigutamata.
+Kõige lugemise aeg kasvab võrdeliselt graafi suurusega, seega sobib see väga suurtele
+failidele.
+
+- **Eristage sõlmi `index`-i, mitte `name`-i järgi.** `"b"` ja `<b>` on kaks sõlme,
+  mille mõlema nimi on `b`; `htmlName` ütleb, kumb oli kirjutatud kujul `<...>`.
+  Serv nimetab oma otsad sõlme indeksiga (`tail`, `head`).
+- **Atribuudid** on üksuse enda omad ja selle loomise ajal kehtinud
+  vaikeväärtused. Atribuut, mida pole kunagi seatud, puudub; väärtuseks `""` seatu
+  tagastatakse kui `""`.
+- **Alamgraafid** tulevad meetodist `subgraphs()`, klastrid ja muud mis tahes sügavusel,
+  igaüks pärast seda, mis teda sisaldab. `parent` on selle indeks või `null`
+  graafi enda puhul.
+- **Alamgraafi atribuudid** on ainult need, mis on selles alamgraafis seatud. Väärtused, mille
+  see kopeeris ümbritsevalt graafilt, puuduvad, nii et `xdot`-tekstis lehe
+  `_draw_` ei kordu tavalisel `{ ... }` alamgraafil. Graafi enda atribuudid,
+  näiteks `bgcolor`, tulevad lugeja meetodist `attributes()`.
+- **Väärtus, millel on `html: true`**, oli failis kirjutatud kujul `<...>`. Näidake seda
+  tekstina; ärge lisage seda lehele märgistusena.
+- **Vaade on elav.** `render(g, 'dot')` salvestab oma paigutuse graafi, nii et
+  sellejärgne lugemine tagastab uued `pos`, `width` ja `height`. Ärge muutke
+  graafi selle läbimise ajal. `position()` on atribuudi `pos` algus, punktides,
+  y osutab üles, või `null`.
+- **Viskab** `TypeError` `ERR_INVALID_ARG_TYPE`, kui `g` ei ole objekt.
+
+Töönäite leiate [retseptist](/et/guide/recipes#_7b-dot-faili-solmede-ja-servade-loetlemine-ilma-paigutuseta) ning
+tüübid `GraphReader`, `NodeView`, `EdgeView`, `SubgraphView` ja `AttributeView`
+jaotisest [Tüübid](/et/guide/types#parsitud-graafi-lugemine-readgraph). [Teatmik](/reference/).
+
 ### `Graph`
 
-Läbipaistmatu käepidemetüüp, mis on sisemisest mudelist uuesti eksporditud.
-Paljastatakse ainult *tüüp* (mitte muudetav klass) — annoteerige sellega
-muutuja, mis hoiab koostaja `.graph`-i või `parse()` tulemust, kuid ärge
-konstrueerige ega kontrollige selle välju otse; kasutage oleku tagasilugemiseks
-koostajat, `getLayout`-i või `getDrawOps`-i. [Teatmik](/reference/).
+Käepidemetüüp, mis on sisemisest mudelist uuesti eksporditud. Paljastatakse ainult
+*tüüp* (mitte muudetav klass) — annoteerige sellega muutuja, mis hoiab koostaja
+`.graph`-i või `parse()` tulemust, kuid ärge konstrueerige ega kontrollige selle välju
+otse; kasutage [`readGraph`](#readgraph)-i, et lugeda selles olevaid sõlmi, servi,
+alamgraafe ja atribuute, ning `getLayout`-i või `getDrawOps`-i arvutatud geomeetria jaoks.
+Mõne tüübi, mida selle liikmed kasutavad (`Node`, `Edge`, `GraphInfo`, `GraphKind`,
+`AttrKind`, `IdMap`), saab samuti importida, ainult tüübina; vt
+[Tüübid](/et/guide/types#graph).
+[Teatmik](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -510,6 +598,7 @@ läbilaskmine. See ei mõjuta midagi, kui resolverit ei ole registreeritud
 jätmisel on väljund baidi-baidilt identne sellega, mis oli enne selle valiku
 olemasolu.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -552,7 +641,8 @@ interface AsyncRenderOptions extends RenderOptions {
 `render`-i asünkroonne vaste: samad vormingud ning valikud `engine`/`inlineImages`,
 pluss kutsepõhised asünkroonsed pildikonksud ja fondi eellaadimine. Iga pildikonks
 käivitatakse iga erineva `src`-i kohta kõige rohkem üks kord; viskamine või
-tagasilükkamine on möödalask. Väljund on märgendivormingute puhul
+tagasilükkamine on möödalask. `src` tuleb DOT-tekstist, seega peaks konks, mis seda
+toob või loeb, hoidma lubatute loendit sellest, mida see vastu võtab. Väljund on märgendivormingute puhul
 puhastamata märgend; vt README jaotist „Security“.
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
@@ -582,6 +672,13 @@ kujude `Xdot`/`XdotColor` kohta [Tüübid](/et/guide/types) ja
 [Teatmik](/reference/).
 
 ## `@knowvah/dot-engine/topfish`
+
+Vaade graafidele, mis on täielikult näitamiseks liiga suured: üksikasjad jäävad ühe
+sõlme ümber alles ja kaugemad sõlmed liidetakse vähemateks üksusteks. See on Graphvizi
+vaaturi Smyrna topoloogilise kalasilma portimine. See vajab asukohti, seega paigutage
+graaf kõigepealt või lugege salvestatud asukohad funktsiooniga [`readGraph`](#readgraph).
+See töötab ainult arvudega ja ei laadi ei parserit ega paigutusi, seega sobib see
+veebiworkerisse.
 
 ### `createFisheye`
 
@@ -618,6 +715,31 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Valmistab graafi ette üks kord; seejärel annab `focus` vaate mis tahes sõlme ümber,
+skaleerituna täitma `size`-i alates selle nurgast punktis 0, 0. 150 000 sõlme
+ettevalmistamine võtab umbes sekundi ja iga fookus tublisti alla kümnendiku sekundist.
+
+- **Üksus** on üks sõlm või mitu kokku liidetud sõlme. Väljadel `ids`, `counts`,
+  `representatives` ja `positions` (x, siis y) on üks kirje üksuse kohta: selle nimi,
+  mitu sõlme see sisaldab, üks neist sõlmedest ja selle koht.
+- **`ids`** nimetavad samu sõlmi sama numbriga ühe `Fisheye` igas
+  vaates, nii et saate üksust jälgida ühest fookusest järgmisse.
+- **`itemOf`** sisaldab ühte kirjet sõlme kohta: selle üksuse koht loendis `ids`.
+- **`edges`** on kohtade paarid loendis `ids`, iga paar üks kord ja mitte ükski üksusest
+  iseendasse.
+- **`fineNodes`** on ligikaudu see, mitu sõlme fookuse ümber jääb liitmata;
+  **`coarsening`** on see, mitu korda rohkem sõlmi katab iga jämedam tasand;
+  **`distortion`** on see, kui tugevalt üksusi ühtlaselt laiali jaotatakse; **`dist2Limit`**
+  liidab ainult sõlmi, mis on teineteisest kõige rohkem kahe serva, mitte kolme kaugusel.
+- **Massiivid on teie omad.** Igal vaatel on uued massiivid, mida worker saab üle anda.
+  `createFisheye` kopeerib sisendist, mida vajab.
+- **Sama sisend annab samad vaated.** Need võivad erineda Smyrna omadest, mille enda
+  vaated erinevad käivituskorrast teise: vt
+  [Teadaolevad erinevused](/et/divergences#a17-topological-fisheye).
+- **Viskab** `TypeError` `ERR_INVALID_ARG_TYPE` vale tüüpi argumendi korral
+  ja `RangeError` `ERR_OUT_OF_RANGE` indeksi korral, millele ei vasta sõlme, asukoha korral,
+  mis ei ole lõplik, või valiku või suuruse korral, mis on väljaspool oma vahemikku.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
