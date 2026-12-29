@@ -11,6 +11,9 @@ For T12 (Spanish) and T13 (the other languages). The rules of
    `<script setup>` and `<template>` blocks do not change, except visible text in them.
    One more exception: a translated page lies one folder deeper, so an `import` from
    `../.vitepress/` becomes `../../.vitepress/`. Only `docs:build` finds that error.
+   Another: where the translated title has the same anchor as an entry of the page
+   (`# Cluster` and `{#cluster}`), it gets the anchor of the English title:
+   `# Cluster {#clusters}`. Only `docs:build` finds that error too.
 2. **Samples are byte-identical**: every fence, also `graphviz`, `ts`, `bash`. Words in
    a sample stay English, so quote them in English when the text speaks of them.
 3. **Code words** in backticks stay as they are, and all of them stay. The one exception
@@ -27,6 +30,10 @@ For T12 (Spanish) and T13 (the other languages). The rules of
 9. The credit line at the end: translate it, keep names and licence.
 10. Numbers: the decimal sign of DOT is always a point in code. In text, use that of the
     language. Thousands with the separator of the language.
+
+## Other languages
+
+Their terms and titles are in `terms/<language>.md`, one file each.
 
 ## Spanish
 

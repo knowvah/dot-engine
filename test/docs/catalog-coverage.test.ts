@@ -99,6 +99,9 @@ describe('labelOf', () => {
   });
 });
 
+/** A folder without docs pages, as for a language that is not translated yet. */
+const NO_PAGES = join(SITE, 'no-such-folder');
+
 describe('what a page gets', () => {
   const data = (path: string) => docsFrontmatter(SITE, path, () => EN_DOCS);
 
@@ -136,7 +139,7 @@ describe('what a page gets', () => {
   });
 
   it('is not linked in a locale that has no such page', () => {
-    const rows = data('de/docs/cluster-edges.md')!.keywords!;
+    const rows = docsFrontmatter(NO_PAGES, 'de/docs/cluster-edges.md', () => EN_DOCS)!.keywords!;
     expect(rows.map(({ link }) => link)).toEqual([null, null, null]);
   });
 });
@@ -152,6 +155,6 @@ describe('docsSidebar', () => {
       ],
     });
     expect(groups.filter(({ items }) => items.length === 0)).toEqual([]);
-    expect(docsSidebar(SITE, 'de', 'Docs', EN_DOCS)).toHaveLength(1);
+    expect(docsSidebar(NO_PAGES, 'de', 'Docs', EN_DOCS)).toHaveLength(1);
   });
 });
