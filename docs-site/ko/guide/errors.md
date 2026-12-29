@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -155,6 +155,7 @@ DOT 작성자가 무엇을 바꾸어도 `InternalError`를 확실하게 피할 �
 | `renderWithContext(ctx, g, format, inlineImages?)` | 사용(`ctx`가 `GvcContext`가 아님, `g`가 객체가 아님, `format`이 문자열이 아님), `TypeError` `ERR_INVALID_ARG_VALUE`(`format`에 대한 렌더러가 없음). 렌더링 실패는 감싸지 않고 전파됩니다 |
 | `setImageSizer(sizer)` | 사용(함수 또는 `null`이 아님) |
 | `setImageResolver(fn)` | 사용(함수 또는 `null`이 아님) |
+| `setMathRenderer(renderer)` | 사용(`render` 함수가 없고 `null`도 아님) |
 | `setTextMeasurer(measurer)` | 사용(`TextMeasurer` 또는 `undefined`가 아님) |
 
 ### 외부 throw를 감싸는 함수

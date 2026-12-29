@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # 개요
 
@@ -8,7 +8,7 @@ sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
 이미지 맵 — 가 나오며, 모든 계산은 네이티브 Graphviz 바이너리나 WASM 없이 TypeScript만으로
 이루어집니다. 아직 아무것도 렌더링해 보지 않았다면
 [시작하기](/ko/guide/getting-started)부터 보세요. 이 페이지는 그 위에 놓인 지도로,
-라이브러리가 무엇을 하는지, 그리고 세 가지 진입점 중 어느 것을 사용해야 하는지를 설명합니다.
+라이브러리가 무엇을 하는지, 그리고 여러 진입점 중 어느 것을 사용해야 하는지를 설명합니다.
 
 ## DOT란? Graphviz란? {#what-is-dot-what-is-graphviz}
 
@@ -26,7 +26,7 @@ digraph {
 
 입력 형식은 이것이 전부입니다. 노드를 선언하고, `->`(방향 있음) 또는 `--`(방향 없음)로
 연결하고, `[...]` 안에 속성을 지정합니다. 구문, 서브그래프, 포트, HTML 유사 레이블,
-모든 속성을 포함한 전체 문법은 표준 **[DOT 언어 레퍼런스](https://graphviz.org/doc/info/lang.html)**에
+모든 속성을 포함한 전체 문법은 표준 [**DOT 언어 레퍼런스**](https://graphviz.org/doc/info/lang.html)에
 정의되어 있습니다(전체 [속성 목록](https://graphviz.org/doc/info/attrs.html)도 함께 있습니다).
 `@knowvah/dot-engine`은 업스트림과 똑같이 그 언어를 파싱하므로, C 도구가 받아들이는 DOT라면
 이 라이브러리도 받아들입니다.
@@ -89,15 +89,21 @@ digraph pipeline {
 | 렌더링하지 않고 DOT만 파싱                               | `@knowvah/dot-engine` — `parse(dot)`             |
 | 텍스트 측정이나 이미지 해석을 전역으로 설정               | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | DOT 텍스트 없이 코드로 그래프 만들기                      | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| 레이아웃 없이 DOT 파일의 노드, 에지, 서브그래프, 속성 읽기 | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | 계산된 노드/에지/클러스터 위치 읽기                       | `@knowvah/dot-engine/api` — `getLayout`          |
 | SVG가 아닌 형식(JSON, xdot, DOT, 이미지 맵)으로 렌더링    | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | 사용자 지정 캔버스/WebGL/PDF 백엔드 구동                  | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| 아주 큰 그래프를 한 노드 주변은 상세하게 보여 주기        | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
-`@knowvah/dot-engine/api`는 *빌드 + 검사*의 문입니다. 그래프를 프로그래밍 방식으로 구성하고
-거기서 지오메트리를 읽습니다. `@knowvah/dot-engine/render`는 *출력*의 문입니다. (`parse()`나
-빌더로 만든) 그래프를 직렬화된 형식이나 구조화된 그리기 연산 스트림으로 바꿉니다. 루트
+`@knowvah/dot-engine/api`는 *빌드 + 검사*의 문입니다. 그래프를 프로그래밍 방식으로
+구성하고, 파싱하거나 만든 그래프에 담긴 것을 `readGraph`로 읽고(레이아웃 없음),
+레이아웃한 뒤에는 `getLayout`으로 계산된 지오메트리를 읽습니다.
+`@knowvah/dot-engine/render`는 *출력*의 문입니다. (`parse()`나 빌더로 만든) 그래프를
+직렬화된 형식이나 구조화된 그리기 연산 스트림으로 바꿉니다. 루트
 `@knowvah/dot-engine` 패키지는 둘 다 다시 내보내며, 여기에 한 번에 처리하는 편의 함수
 `renderSvg`와 전역 설정 훅도 포함합니다 — 대부분의 프로젝트는 루트에서만 임포트합니다.
+`@knowvah/dot-engine/topfish`는 따로 있습니다. 위치를 숫자로 받으며, 루트는 이를 다시
+내보내지 않습니다.
 
 ## 좌표계 간단히 {#coordinate-frames-briefly}
 

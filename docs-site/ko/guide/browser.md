@@ -1,5 +1,5 @@
 ---
-sourceHash: 895435e377f7ee4c116dd8a9140e0f632f2e8f58daf584d8860773325108ca3b
+sourceHash: f36e60a808ca0d3a064c369b1b8d9ba39ab1b74e86fdf071af2a3fbea1d00864
 ---
 # 브라우저에서 사용하기
 
@@ -61,7 +61,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 - **`fontTimeoutMs`**(기본값 `3000`)는 글꼴별이 아니라 모든 글꼴이 공유하는 하나의
   마감 시간입니다.
-- **`fontIssues`**는 `{ face, reason }`의 목록입니다. `reason: 'failed'`는 글꼴에서
+- **`fontIssues`는** `{ face, reason }`의 목록입니다. `reason: 'failed'`는 글꼴에서
   오류가 났거나(예: 404) 로드가 거부되었다는 뜻이고, `reason: 'timeout'`은 `fontTimeoutMs`
   안에 로드되지 않았다는 뜻입니다. 두 경우 모두 레이아웃은 대체 글꼴로 진행됩니다. 각
   문제는 `console.warn`으로도 출력됩니다. 글꼴 문제로 프라미스가 거부되는 일은 없습니다.
@@ -74,6 +74,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## 페이지에 렌더링하기: `renderSvgInto` {#rendering-into-a-page-rendersvginto}
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -120,6 +121,7 @@ setImageSizer((src) => {
 Worker의 글꼴은 페이지의 글꼴과 별개입니다. Worker 안에서 `FontFace` API로 등록하세요(CSS
 `@font-face` 규칙은 Worker에 적용되지 않습니다).
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';

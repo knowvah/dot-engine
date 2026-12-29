@@ -1,5 +1,5 @@
 ---
-sourceHash: 5adedf304ed3717b602b9f4cc54a10f403c3ab37a8306bc067767eac53a013c5
+sourceHash: 628fb4ce8ae27cd361d1f51fa82a1bc09de4c88790b645127d23b532a234ad7d
 ---
 # 이미지 다루기
 
@@ -142,6 +142,7 @@ const { svg } = await renderSvgAsync(
 있습니다. `setImageResolver`가 원시 바이트를 제공하고, `render(g, 'svg', { inlineImages: true })`가
 이를 삽입합니다.
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { render, setImageResolver } from '@knowvah/dot-engine';
 import type { ImageResolver } from '@knowvah/dot-engine';
@@ -195,7 +196,7 @@ CSP 임베드, 또는 후속 네트워크 요청 없이 자체 완결형 문자�
 그래프를 사용자가 제공한다면(플레이그라운드, 임의의 DOT를 렌더링하는 임베드) 페이지의 `img-src`
 정책을 처음부터 고려하세요.
 
-**인라인된 이미지(`data:` URI)**에는 다음만 있으면 됩니다:
+**인라인된 이미지**(`data:` URI)에는 다음만 있으면 됩니다:
 
 ```
 img-src 'self' data:
@@ -216,7 +217,7 @@ Content-Security-Policy: img-src 'self' data:
 이는 엄격한 설정입니다 — 바이트가 이미 SVG 문자열에 삽입되어 있으므로 외부 이미지 호스트에는
 전혀 접속하지 않습니다.
 
-반면 **호스팅된 이미지(위의 1번 방법)**는 표시하는 환경이 그 이미지가 실제로 있는 곳에서 가져올
+반면 **호스팅된 이미지**(위의 1번 방법)는 표시하는 환경이 그 이미지가 실제로 있는 곳에서 가져올
 수 있어야 합니다. 사용자가 제공한 그래프가 임의의 `image=` URL을 참조할 수 있다면 가능한 모든
 호스트를 허용 목록에 올리는 것은 대개 비현실적이므로, 플레이그라운드/임베드 페이지는 느슨한
 설정이 필요할 수 있습니다:

@@ -70,7 +70,7 @@ digraph {
 ```
 
 DOT가 처음이신가요? 그래프를 기술하는 작고 단순한 텍스트 언어이며, 구문 안내서로는
-표준 **[DOT 언어 레퍼런스](https://graphviz.org/doc/info/lang.html)**가 있습니다.
+표준 **[DOT 언어 레퍼런스](https://graphviz.org/doc/info/lang.html)가** 있습니다.
 [개요](/ko/guide/overview#what-is-dot-what-is-graphviz)에도 한 단락짜리 입문 설명이 있습니다.
 
 ## 다음 단계 {#next-steps}
