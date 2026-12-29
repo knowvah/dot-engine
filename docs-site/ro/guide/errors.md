@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -159,6 +159,7 @@ Ramificați după `err.code === 'UNSUPPORTED_FEATURE'`, nu după text.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Utilizare (`ctx` nu este un `GvcContext`, `g` nu este obiect, `format` nu este șir); `TypeError` `ERR_INVALID_ARG_VALUE` (niciun randator pentru `format`). Eșecurile de randare se propagă neînvelite |
 | `setImageSizer(sizer)` | Utilizare (nu este funcție sau `null`) |
 | `setImageResolver(fn)` | Utilizare (nu este funcție sau `null`) |
+| `setMathRenderer(renderer)` | Utilizare (nu are funcția `render` și nu este `null`) |
 | `setTextMeasurer(measurer)` | Utilizare (nu este un `TextMeasurer` sau `undefined`) |
 
 ### Ce funcții învelesc aruncările externe

@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # Referință API
@@ -14,8 +14,8 @@ fiecare supraîncărcare.
 > Declarațiile de tipuri (`.d.ts`) sunt emise de `npm run build` (pasul
 > `build:types` rulează `tsc -p tsconfig.build.json`). Harta `exports` din
 > `package.json` leagă condițiile `types` pentru fiecare intrare, astfel că
-> `@knowvah/dot-engine`, `@knowvah/dot-engine/api` și
-> `@knowvah/dot-engine/render` își rezolvă toate tipurile în editoare și în
+> `@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` și `@knowvah/dot-engine/topfish` își rezolvă toate tipurile în editoare și în
 > build-urile din aval.
 >
 > Build-ul emite și hărți de declarații (`.d.ts.map`) și source maps JS, iar
@@ -23,7 +23,7 @@ fiecare supraîncărcare.
 > la TypeScript-ul real, ceea ce face ușoară citirea codului și deschiderea
 > unui PR.
 
-Această pagină este organizată după cele trei puncte de intrare
+Această pagină este organizată după punctele de intrare
 ([Prezentare generală](/ro/guide/overview) explică când să recurgeți la
 fiecare): pachetul rădăcină `@knowvah/dot-engine` (analizare + randare într-un
 singur apel, plus configurare globală la nivel de proces),
@@ -33,7 +33,9 @@ operații de desenare brute). Fiecare funcție de mai jos este reexportată și
 din pachetul rădăcină (`export * from './api/index.js'` /
 `export * from './render/index.js'` în `src/index.ts`) — importul tuturor
 din `@knowvah/dot-engine` funcționează, dar importurile pe subcăi sunt mai
-explicite despre stratul pe care îl atingeți.
+explicite despre stratul pe care îl atingeți. Excepția este
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), pe care îl exportă doar
+propriul său punct de intrare.
 
 ## `@knowvah/dot-engine` (rădăcină)
 
@@ -92,15 +94,27 @@ function encodeBytes(text: string): Uint8Array;
 ```
 
 Analizează DOT în modelul de graf din memorie **fără** a-l aranja. Util pentru
-inspectarea sau transformarea grafului — sau pentru a-l transmite lui
-`getLayout` din `@knowvah/dot-engine/api` / lui `render` din
+inspectarea grafului cu [`readGraph`](#readgraph), transformarea lui sau transmiterea lui
+către `getLayout` din `@knowvah/dot-engine/api` / `render` din
 `@knowvah/dot-engine/render` — înainte de randare.
+
+**Intrare ca octeți.** Graphviz citește octeți, iar un fișier DOT nu trebuie neapărat să
+fie UTF-8 valid (un fișier Latin-1 vechi, de exemplu). Transmiteți un astfel de fișier ca
+`Uint8Array`: un octet care nu face parte din nicio secvență UTF-8 bine formată este
+păstrat, măsurat și scris așa cum o face graphviz. În șirurile pe care le returnează
+biblioteca, el apare ca un singur surogat inferior nepereche (U+DC00 + octetul). Scrieți o
+astfel de ieșire cu `encodeBytes`, care îl transformă înapoi în acel octet acolo unde
+`TextEncoder` ar scrie U+FFFD; pentru UTF-8 valid, `encodeBytes` aplicat ieșirii unei
+randări este egal cu `TextEncoder`. `Uint8Array` trebuie să provină din realm-ul propriu
+al apelantului (`instanceof`): copiați mai întâi unul dintr-un iframe sau dintr-un context
+`vm` cu `new Uint8Array(other)`. `renderSvg`, `tryRenderSvg` și `renderSvgAsync` primesc
+doar șiruri.
 
 - **Aruncă** `ParseError` pentru erori de sintaxă sau încălcări ale direcției
   muchiilor (de exemplu `->` într-un graf neorientat). `ParseError` extinde
   `DotEngineError` și implementează `GvError` cu `type: 'syntax'`; poartă un
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE`
-  dacă `dotSource` nu este un șir. [Erori și excepții](/ro/guide/errors),
+  dacă `dotSource` nu este nici șir, nici `Uint8Array`. [Erori și excepții](/ro/guide/errors),
   [Referință](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
@@ -133,7 +147,8 @@ este un bug dot-engine; `cause` păstrează eroarea originală când una a fost
 `Error` standard cu un `code`. `isGvError` verifică existența unor `type` și
 `code` de tip șir, deci funcționează între pachete duplicate. Consultați
 [Erori și excepții](/ro/guide/errors) pentru fiecare cod și pentru ce poate
-arunca fiecare funcție, [Tipuri](/ro/guide/types) pentru forma `GvError` și
+arunca fiecare funcție, [Tipuri](/ro/guide/types#renderresult-si-erorile) pentru forma
+`GvError` și tipurile `Expectation` și `DotEngineErrorOptions`, și
 [Referință](/reference/) pentru lista de membri a lui `GvErrorCode`.
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -143,14 +158,15 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Înregistrează (sau șterge, cu `null`) măsurătorul de text global la nivel de
-proces, consultat în timpul aranjării pentru dimensionarea etichetelor. Ștergerea
-revine la valoarea implicită a bibliotecii (browser: `CanvasTextMeasurer`;
-fără interfață/Node: `EstimateTextMeasurer`, cu excepția cazului în care este
-conectat un măsurător LUT — consultați [Măsurarea textului](/ro/guide/text-measurement)
-pentru ordinea completă de rezolvare și pentru implementările
-`CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` exportate
-alături de aceste funcții). [Referință](/reference/).
+Înregistrează (sau șterge, cu `undefined`) măsurătorul de text global la nivel de
+proces, consultat în timpul aranjării pentru dimensionarea etichetelor; `null` aruncă un
+`TypeError` cu `code` `ERR_INVALID_ARG_TYPE`. `getTextMeasurer` returnează `undefined`
+dacă apelantul nu a setat unul. Ștergerea revine la valoarea implicită a bibliotecii
+(browser: `CanvasTextMeasurer`; Worker: același, peste un `OffscreenCanvas`; fără
+interfață/Node: `EstimateTextMeasurer`, măsurătorul LUT fiind doar opțional — consultați
+[Măsurarea textului](/ro/guide/text-measurement) pentru ordinea completă de rezolvare și
+pentru implementările `CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer`
+exportate alături de aceste funcții). [Referință](/reference/).
 
 ### `setImageSizer` / `setImageResolver`
 
@@ -285,7 +301,7 @@ pentru stilul afișat separat. Returnează:
   `id`-uri;
 - sau `{ error }` dacă nu poate desena sursa ori nu cunoaște `format`.
 
-Apelul este sincron, pentru că și așezarea este. Transmiteți `null` pentru a elimina
+Apelul este sincron, pentru că și aranjarea este. Transmiteți `null` pentru a elimina
 randatorul.
 
 **Securitate:** dot-engine scrie `svg` în ieșire neschimbat, deci randatorul trebuie să
@@ -313,11 +329,22 @@ consola.
 Funcția primește fiecare mesaj în bucățile pe care le scrie Graphviz:
 `"Warning"` sau `"Error"`, apoi `": "`, apoi textul cu sfârșitul de linie. O
 linie de continuare nu are prefix. Prin alăturarea bucăților se obține textul pe
-care `dot` nativ îl scrie pe stderr. Textul este transmis fără escapare; doar
-calea consolei escapează caracterele de control. Setarea este la nivel de proces
-și se păstrează între randări. Mesajele pe care Graphviz nativ le scrie în afara
-API-ului său de erori, cum sunt erorile de trapezoizi din ortho, ajung în
-continuare în consolă.
+care `dot` nativ îl scrie pe stderr. Scrieți acel text cu `encodeBytes`: un mesaj
+poate conține un surogat inferior nepereche care ține locul unui octet, cum este descris
+pentru intrarea ca octeți la [`parse`](#parse-parseerror). Două mesaje pot conține unul și
+pentru intrarea de tip șir, deoarece Graphviz le taie textul în interiorul unui caracter:
+avertismentul despre un număr lipit de un nume (pentru `2é`, textul este `2` și U+DCC3,
+primul octet al lui `é`) și extrasul de 80 de octeți din eroarea despre un șir sau un șir
+HTML neînchis. O consolă afișează U+FFFD pentru el, `JSON.stringify` îl scrie `\udcXX`,
+iar `encodeURIComponent` aruncă o excepție. Dacă funcția dumneavoastră aruncă o excepție,
+`parse` sau randarea care a afișat mesajul eșuează.
+
+Textul este transmis fără escapare; doar calea consolei escapează caracterele de control.
+Un mesaj poate purta șiruri din sursa DOT, deci escapați dumneavoastră caracterele de
+control înainte de a scrie unul dintr-o sursă care nu prezintă încredere într-un terminal
+sau într-un jurnal. Setarea este la nivel de proces și se păstrează între randări.
+Mesajele pe care Graphviz nativ le scrie în afara API-ului său de erori, cum sunt erorile
+de trapezoizi din ortho, ajung în continuare în consolă.
 
 ```ts
 const messages: string[] = [];
@@ -362,10 +389,15 @@ randează. `renderSvgInto` randează și înlocuiește copiii elementului cu id-
 `id`, igienizând implicit SVG-ul (`trusted: true` omite igienizarea; `sanitize`
 înlocuiește curățitorul încorporat). Eșecurile, inclusiv argumentele greșite,
 sunt respingeri de promisiune cu aceleași clase de erori ca `renderSvg`; un id
-de element lipsă respinge cu `ERR_INVALID_ARG_VALUE`. Problemele de fonturi nu
-resping niciodată; se întorc în `fontIssues`. Consultați
+de element lipsă respinge cu `ERR_INVALID_ARG_VALUE`, un `id` care nu este șir cu
+`ERR_INVALID_ARG_TYPE`, un `document` sau un `DOMParser` lipsă cu `ERR_INVALID_STATE` (o
+`Error`, nu un `TypeError`), iar un SVG care nu poate fi analizat cu un `RenderError`. În
+afara unui browser, transmiteți `document` și `domParser` (orice obiect cu
+`parseFromString(text, type)`; tipul său este
+[`SvgParserLike`](/ro/guide/types#svgparserlike)).
+Problemele de fonturi nu resping niciodată; se întorc în `fontIssues`. Consultați
 [Utilizare în browser](/ro/guide/browser) și [Lucrul cu imagini](/ro/guide/images),
-precum și [Referință](/reference/).
+[Tipuri](/ro/guide/types) pentru formele rezultatelor și [Referință](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -401,6 +433,17 @@ acestea direct doar când aveți nevoie de acest control — de exemplu, pentru 
 `RendererPlugin` personalizat ori pentru a randa același graf aranjat în mai
 multe formate fără a relua aranjarea (apelați `layout` o dată, apoi
 `renderWithContext` pentru fiecare format, apoi `freeLayout`).
+`bestRenderer(format)` returnează randatorul înregistrat de cea mai înaltă calitate pentru
+un format. `imageSizer`, `imageResolver` și `mathRenderer` de pe un context au prioritate
+față de `setImageSizer`, `setImageResolver` și `setMathRenderer` globale. `inlineImages`
+(implicit `false`) face ce face opțiunea [`inlineImages`](#inlineimages) a lui `render`:
+randatorul SVG cere resolverului înregistrat cu `setImageResolver` fiecare imagine și
+inserează un URI `data:` când o găsește. `LayoutEngine`, `RendererPlugin`, `DebugOptions`
+și `RenderJob` (cel în care scrie un randator) pot fi importate ca tipuri, iar enumerările
+cu care compară un randator, cum ar fi `PenType`, ca valori; vedeți
+[Tipuri](/ro/guide/types#tipurile-gvccontext) pentru ce face fiecare și limitele lui, și
+[Compatibilitatea tipurilor](/ro/guide/types#compatibilitatea-tipurilor) pentru ce se poate
+schimba în ele fără o versiune majoră.
 [Referință](/reference/).
 
 ## `@knowvah/dot-engine/api`
@@ -424,7 +467,7 @@ Creează un graf nou, gata de predat lui `render` / `getLayout` /
 `getDrawOps`. Valori implicite: `directed: true`, `strict: false`, `name: ''`.
 Returnează un `GvGraphBuilder` — `addNode`, `addEdge`, `addSubgraph`,
 `setAttr`/`getAttr`, `setHtmlAttr` (pentru etichete de tip tabel HTML) și o
-proprietate `.graph` care expune mânerul opac `Graph`. Consultați
+proprietate `.graph` care expune mânerul `Graph`. Consultați
 [Construirea unui graf în cod](/ro/guide/build-a-graph) și
 [Referință](/reference/) pentru interfețele complete
 `GvGraphBuilder`/`GvNode`/`GvEdge`.
@@ -437,9 +480,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 
 Funcție ajutătoare de nivel inferior pentru inserarea muchiilor, aflată la baza
 lui `GvGraphBuilder.addEdge` — exportată direct pentru apelanții care lucrează
-cu referințele interne `Node`/`Edge` (de exemplu muchii adăugate pe un graf
+cu nodurile și muchiile modelului intern (de exemplu muchii adăugate pe un graf
 returnat de `parse()`), nu cu mânerele opace `GvNode`/`GvEdge` ale
-constructorului. Majoritatea apelanților ar trebui să folosească în schimb
+constructorului. `Node` și `Edge` pot fi importate ca tipuri; vedeți
+[Tipuri](/ro/guide/types#graph). Majoritatea apelanților ar trebui să folosească în schimb
 `createGraph(...).addEdge(tail, head, attrs?)`.
 
 - **`name`** — cheia muchiei; implicit `''` (anonimă). Ignorată pentru
@@ -455,10 +499,6 @@ Consultați [Construirea unui graf în cod](/ro/guide/build-a-graph) și
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 Returnează o instantanee simplă, serializabilă în JSON, a geometriei calculate
@@ -485,13 +525,54 @@ de coordonate și [Tipuri](/ro/guide/types) / [Referință](/reference/) pentru
 listele complete de câmpuri `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`,
 `ClusterGeometry` și `BoundsGeometry`.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+O vizualizare doar pentru citire a ceea ce conține un graf analizat (sau construit):
+nodurile, muchiile, subgrafurile, atributele și pozițiile stocate, fără a-l aranja.
+Citirea întregului conținut durează proporțional cu dimensiunea grafului, deci se
+potrivește fișierelor foarte mari.
+
+- **Deosebiți nodurile după `index`, nu după `name`.** `"b"` și `<b>` sunt două noduri
+  care se numesc amândouă `b`; `htmlName` spune care a fost scris ca `<...>`. O muchie
+  își numește capetele prin indexul nodului (`tail`, `head`).
+- **Atributele** sunt cele proprii ale elementului și valorile implicite în vigoare când
+  a fost creat. Unul care nu a fost setat niciodată lipsește; unul setat la `""` este
+  returnat ca `""`.
+- **Subgrafurile** vin din `subgraphs()`, clusterele și celelalte, la orice adâncime,
+  fiecare după cel care îl conține. `parent` este indexul aceluia, sau `null` pentru
+  graful însuși.
+- **Atributele unui subgraf** sunt doar cele setate în acel subgraf. Valorile pe care le-a
+  copiat din graful din jur lipsesc, așa că în textul `xdot` `_draw_` al paginii nu se
+  repetă pe un simplu `{ ... }`. Atributele grafului însuși, cum ar fi `bgcolor`, vin din
+  `attributes()` al cititorului.
+- **O valoare cu `html: true`** a fost scrisă ca `<...>` în fișier. Afișați-o ca text; nu
+  o inserați într-o pagină ca marcaj.
+- **Vizualizarea este vie.** `render(g, 'dot')` își stochează aranjarea în graf, deci o
+  citire de după el returnează noile `pos`, `width` și `height`. Nu modificați graful în
+  timp ce iterați peste el. `position()` este începutul lui `pos`, în puncte, cu y în sus,
+  sau `null`.
+- **Aruncă** `TypeError` `ERR_INVALID_ARG_TYPE` dacă `g` nu este un obiect.
+
+Vedeți [rețeta](/ro/guide/recipes#_7b-listati-nodurile-si-muchiile-unui-fisier-dot-fara-a-calcula-aranjarea)
+pentru un exemplu detaliat și
+[Tipuri](/ro/guide/types#citirea-unui-graf-analizat-readgraph) pentru `GraphReader`,
+`NodeView`, `EdgeView`, `SubgraphView` și `AttributeView`. [Referință](/reference/).
+
 ### `Graph`
 
-Tip de mâner opac, reexportat din modelul intern. Este expus doar *tipul* (nu
+Tip de mâner, reexportat din modelul intern. Este expus doar *tipul* (nu
 clasa mutabilă) — adnotați cu el o variabilă care deține `.graph` al unui
 constructor sau rezultatul unui `parse()`, dar nu construiți și nu inspectați
-direct câmpurile sale; folosiți constructorul, `getLayout` sau `getDrawOps`
-pentru a citi starea. [Referință](/reference/).
+direct câmpurile sale; folosiți [`readGraph`](#readgraph) pentru a citi nodurile,
+muchiile, subgrafurile și atributele pe care le conține, și `getLayout` sau `getDrawOps`
+pentru geometria calculată. Unele dintre tipurile pe care le folosesc membrii săi (`Node`,
+`Edge`, `GraphInfo`, `GraphKind`, `AttrKind`, `IdMap`) pot fi și ele importate, doar ca
+tipuri; vedeți [Tipuri](/ro/guide/types#graph).
+[Referință](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -534,6 +615,7 @@ dacă un resolver este înregistrat prin `setImageResolver` (mai sus) — și nu
 efect asupra formatelor care nu sunt SVG. Nesetată, ieșirea este identică la
 nivel de octet cu cea de dinainte ca această opțiune să existe.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -577,8 +659,9 @@ Corespondentul asincron al lui `render`: aceleași formate și opțiuni
 `engine`/`inlineImages`, plus cârlige asincrone de imagine per apel și
 preîncărcarea fonturilor. Fiecare cârlig de imagine rulează cel mult o dată
 pentru fiecare `src` distinct; o aruncare sau o respingere este un eșec de
-rezolvare (miss). Ieșirea este marcaj neigienizat pentru formatele de marcaj;
-consultați secțiunea „Security” din README.
+rezolvare (miss). `src` vine din textul DOT, deci un cârlig care îl preia sau îl citește
+ar trebui să aibă o listă de permisiuni cu ce acceptă. Ieșirea este marcaj neigienizat
+pentru formatele de marcaj; consultați secțiunea „Security” din README.
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
 
@@ -607,6 +690,13 @@ pentru lista tipurilor de operații și un exemplu detaliat cu canvas, iar
 `XdotOp` și formele `Xdot`/`XdotColor`.
 
 ## `@knowvah/dot-engine/topfish`
+
+O vizualizare pentru grafuri prea mari pentru a fi afișate în întregime: detaliul rămâne în
+jurul unui singur nod, iar nodurile îndepărtate se unesc în mai puține elemente. Este un
+port al ochiului de pește topologic din vizualizatorul Smyrna al Graphviz. Are nevoie de
+poziții, deci aranjați mai întâi graful sau citiți pozițiile stocate cu
+[`readGraph`](#readgraph). Lucrează doar cu numere și nu încarcă nici analizorul, nici
+aranjările, deci se potrivește unui web worker.
 
 ### `createFisheye`
 
@@ -643,6 +733,31 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Pregătește graful o singură dată; apoi `focus` dă vizualizarea din jurul oricărui nod,
+scalată ca să umple `size` pornind din colțul său de la 0, 0. Pregătirea a 150 000 de
+noduri durează cam o secundă, iar fiecare focar mult sub o zecime de secundă.
+
+- **Un element** este un nod sau mai multe unite. `ids`, `counts`, `representatives` și
+  `positions` (x, apoi y) au câte o intrare pentru fiecare element: numele său, câte
+  noduri conține, unul dintre acele noduri și locul său.
+- **`ids`** numesc aceleași noduri cu același număr în fiecare vizualizare a unui
+  `Fisheye`, deci puteți urmări un element de la un focar la următorul.
+- **`itemOf`** are o intrare pentru fiecare nod: locul elementului său în `ids`.
+- **`edges`** sunt perechi de locuri din `ids`, fiecare pereche o singură dată, și niciuna
+  de la un element la el însuși.
+- **`fineNodes`** este aproximativ câte noduri din jurul focarului rămân neunite;
+  **`coarsening`** este de câte ori mai multe noduri acoperă fiecare nivel mai grosier;
+  **`distortion`** este cât de puternic sunt răspândite uniform elementele;
+  **`dist2Limit`** unește doar noduri aflate la cel mult două muchii distanță, nu trei.
+- **Tablourile sunt ale dumneavoastră.** Fiecare vizualizare are tablouri noi, pe care un
+  worker le poate transfera. `createFisheye` copiază din intrarea sa ce îi trebuie.
+- **Aceeași intrare dă aceleași vizualizări.** Ele pot diferi de cele din Smyrna, care
+  diferă și între ele de la o rulare la alta: vedeți
+  [Divergențe cunoscute](/ro/divergences#a17-topological-fisheye).
+- **Aruncă** `TypeError` `ERR_INVALID_ARG_TYPE` pentru un argument de tip greșit și
+  `RangeError` `ERR_OUT_OF_RANGE` pentru un index fără nod, o poziție care nu este finită
+  sau o opțiune ori o dimensiune în afara intervalului său.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

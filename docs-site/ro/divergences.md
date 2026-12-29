@@ -1,5 +1,5 @@
 ---
-sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
+sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -18,7 +18,7 @@ un comportament acceptat.
 > „conform” se referă la acest verdict de toleranță. Definiția completă:
 > [Conformitate](./conformance.md).
 
-Acolo unde ieșirea *chiar* diferă, ea se încadrează în exact una dintre trei clase:
+Acolo unde ieșirea *chiar* diferă, ea se încadrează în exact una dintre patru clase:
 
 1. **Diferențe acceptate** — deosebiri pe care le-am investigat, le-am înțeles până la
    cauza rădăcină și am ales **în mod deliberat să nu le facem conforme**. Fiecare este
@@ -29,6 +29,10 @@ Acolo unde ieșirea *chiar* diferă, ea se încadrează în exact una dintre tre
    [`test/corpus/PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md).
 3. **Non-obiective** — limite intenționate ale domeniului (formate și mecanisme pe care
    nu ne-am propus niciodată să le reproducem).
+4. **Corecturi upstream preluate (seria U)** — un defect upstream din oracol pe care l-am
+   remediat și l-am trimis ca merge request la graphviz. Build-ul oracolului preia remedierea
+   ca patch, astfel că portarea și oracolul concordă. Vedeți
+   [Corecturi upstream preluate](#u-series).
 
 Evidențele autoritative, actualizate continuu, sunt
 [`PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md)
@@ -107,17 +111,19 @@ potențială se află în coordonatele fine ale nodurilor.
 design — din aceeași familie cu sensibilitățile `hypot`/FMA de la A3/A8 (între timp închise). Nu există nicio
 cale de a garanta rezultate transcendente/FMA identice bit cu bit pe toate mediile de
 execuție țintă, deci un prag pe octeți ar fi netestabil, nu doar costisitor. **Evaluarea lui A1**
-(spre deosebire de simpla lui menționare ca rezervă) a cerut un flux separat de paritate cu motorul nativ
+(spre deosebire de simpla lui menționare ca rezervă) a cerut un flux separat de paritate cu
+motorul nativ
 — construit pe 2026-07-11 ca `test/corpus/engine-walk.ts` + `parity-report.ts`, care sondează
 fiecare intrare cu propriul motor, în loc de `dot`. Plafonul onest al acestei activități este
 **restrângerea** lui A1 la „nicio divergență activă pe platforma de referință”, niciodată
 eliminarea rezervei privind platformele multiple; rezultatele de până acum (mai jos) respectă acest
-plafon: `circo`/`twopi`/`osage` au scos la iveală și au elucidat până la cauza rădăcină
-câteva instanțe autentice A1/A9, iar `neato`/`fdp`/`sfdp` se situează acum la 99.9/97.3/69.0%
-în limita a 0.5pt față de nativ pe universul de 942 de elemente (graphviz 16.1.3, măsurat înainte de #336), ceea ce înseamnă că aritmetica
-portată (`fma.ts`, `arm-pow.ts`, PRNG potrivit) se menține pentru majoritatea grafurilor — iar
-fiecare id divergent din universul de 942 de elemente este atribuit individual prin injecție (derivă a solverului față de
-defect al portării), nu lăsat ca derivă netriată. Vedeți mai jos caracterizarea motoarelor iterative.
+plafon: `circo`/`twopi`/`osage` au scos fiecare la iveală și au elucidat până la cauza rădăcină
+câteva instanțe autentice A1/A9, iar `neato`/`fdp`/`sfdp` se situează acum la 100/98.6/69.4%
+în limita a 0.5pt față de nativ pe universul de 955 de elemente (graphviz 16.1.3), ceea ce
+înseamnă că aritmetica portată (`fma.ts`, `arm-pow.ts`, PRNG potrivit) se menține pentru
+majoritatea grafurilor — iar fiecare id divergent din universul de 955 de elemente este
+atribuit individual prin injecție (derivă a solverului față de defect al portării), nu lăsat ca
+derivă netriată. Vedeți mai jos caracterizarea motoarelor iterative.
 
 **Acceptarea pe flux de motor: familia de săgeți twopi.** <a id="a1-twopi-arrows-family"></a>
 Citatul de mai sus descrie sondajul SVG al motorului dot, în care A1 nu se potrivește cu niciun
@@ -144,7 +150,9 @@ rezolvarea iterativă PRISM, inversează numărul de segmente al spline-ului pot
 poziție mai mică, fără inversarea numărului de piese). Acceptată la nivelul
 fluxului de motor prin `test/corpus/accepted-divergences-engines.json`, îmbinat în
 `PARITY-twopi.md` de `parity-report.ts` — aceeași îmbinare pe care o execută `accepted.ts`
-pentru `PARITY-dot.md` al fluxului dot.
+pentru `PARITY-dot.md` al fluxului dot. Toate cele nouă id-uri sunt acum
+`oracle-nondeterministic` pe fluxul xdot twopi, deoarece nativul însuși variază pe ele: vedeți
+paragraful cu decizia de mai jos.
 
 Analiza cauzei rădăcină `oldarrows` (2026-07-28) a identificat locul exact al inversării
 simptomului numărului de puncte al familiei. Evantaiul `i`–`Z`–`I` este coliniar pe un diametru
@@ -162,13 +170,29 @@ setul de obstacole extras din fiecare parte reproduce exact decizia fiecăreia, 
 injectarea lui `ND_pos` dinaintea rutării din oracol în portare dă 0 diferențe
 (`attribution-twopi.json`) — rutarea și emiterea sunt fidele octet cu octet.
 
-**Programul nativ nu repetă aceste muchii (2026-12-13, #336).** Programul nativ
-desenează `Z->I` și `i->Z` în două sau trei feluri de la o rulare la alta, deoarece GTS
-ordonează muchiile după adresa de alocare. De la #336 portarea are o muchie greșită în
-loc de două, măsurat față de desenul pe care programul nativ îl produce cel mai des;
-față de o rulare care desenează `Z->I` drept, portarea este mai slabă decât înainte.
-Textul de mai sus descrie starea dinainte de #336. O decizie este cerută în
-[#391](https://github.com/knowvah/dot-engine/issues/391).
+**Programul nativ repetă aceste muchii de la [U13](#u13) (2026-12-26).** Înainte de aceasta,
+nativul desena `Z->I` și `i->Z` în două sau trei feluri de la o rulare la alta, deoarece GTS
+ordonează muchiile după adresa de alocare, iar eliminarea suprapunerilor din twopi triangulează
+prin `lib/neatogen/overlap.c:call_tri`. De aceea cele nouă id-uri erau
+`oracle-nondeterministic` pe fluxul xdot twopi, cinci dintre ele printr-o fixare (*pin*) în
+`test/corpus/oracle-nondeterministic.json`
+([#391](https://github.com/knowvah/dot-engine/issues/391)). Acum 40 din 40 de rulări dau o
+singură ieșire pentru fiecare id. De la #336 portarea desenează `i->Z` ca nativul și rutează
+`Z->I` acolo unde nativul o desenează drept: 10, 20 sau 36 de diferențe de operații de desenare,
+toate pe acea muchie. Injectarea pozițiilor native dinaintea rutării dă 0 diferențe pe toate
+cele nouă (`attribution-twopi.json`), deci mecanismul de mai sus rămâne valabil; s-au schimbat
+doar muchia care diferă și partea care o curbează. Fixările au dispărut, iar cele nouă intrări din
+`accepted-divergences-engines.json` acceptă rândurile.
+
+**Fixări (pins).** Lista de fixări este goală. O fixare marchează un rând a cărui ieșire nativă
+variază într-un fel pe care cele trei extrageri suplimentare ale parcurgerii îl ratează adesea;
+comentariul din fișier spune cum se măsoară una. Propria evidență a parcurgerii despre astfel de
+extrageri este păstrată pentru fiecare build nativ (`oracle-env.ts:oracleBuildSig`), deoarece un
+patch preluat poate pune capăt variației.
+
+<a id="a1-fdp-b143-json"></a>Și `graphs-b143` pe `json` cu fdp era fixat: nativul dădea două
+seturi de poziții ale etichetelor de muchie. De la [U13](#u13) dă unul singur (40 din 40 de
+rulări), iar portarea este egală cu el.
 
 `1855` este varianta **în oglindă** radială/stea a aceluiași mecanism FP PRISM dinaintea
 rutării (acceptat 2026-07-11): cele 31 de frunze ale sale sunt exact cocirculare, astfel că
@@ -182,8 +206,9 @@ reproduce oracolul nod cu nod (3e-14), iar restaurarea doar a celor 5 poziții d
 divergente la ULP răstoarnă întreaga aranjare înapoi la oglinda portării. Analiza completă a cauzei rădăcină: `.agent-notes/twopi-radial-drift-rca.md` (jurnalul de decizii
 2026-07-11).
 
-Aceeași stea diverge și pe pista `circo` (acceptat 2026-10-16, 599 diferențe de
-operații de desenare, cel mult 0.71pt). Portul reproduce contracția FMA și
+Aceeași stea diverge pe fluxul `circo` (acceptat 2026-10-16, 599 de diferențe de operații de
+desenare, cel mult 0.71pt) până la [U13](#u13) și trece de atunci: triangularea nu mai depinde
+de adresele de alocare. Consemnarea urmează. Portul reproduce contracția FMA și
 ordinea de evaluare a clang din `circpos.c`, astfel încât 31 din cele 32 de
 poziții care intră în PRISM sunt exacte la nivel de bit. Ultima diferă cu 1 ULP,
 deoarece V8 și libm de la Apple rotunjesc `cos`/`sin` diferit la trei unghiuri
@@ -201,82 +226,122 @@ pentru aceste trei, iar `parity-report.ts` le afișează într-o secțiune separ
 „Iterative engines (±0.5 characterization)”, din
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md),
 în mod explicit **necomparabilă** cu ratele de reușită deterministe de ±0.01 din restul
-acestui document. Numerele curente față de graphviz 16.1.3 (univers de 942 de elemente; procentul de reușită exclude
-intrările pe care oracolul C nu le poate randa și intrările la care ieșirea nativă variază de la o
-rulare la alta, conform [Conformitate](./conformance.md)):
+acestui document. Numerele curente față de graphviz 16.1.3 (univers de 955 de elemente; procentul
+de reușită exclude intrările pe care oracolul C nu le poate randa și intrările la care ieșirea
+nativă variază de la o rulare la alta, conform [Conformitate](./conformance.md)):
 
-| motor | sondate | în limita ±0.5pt | neconforme | eroare portare / timeout | eroare oracol | oracol nedeterminist |
+| motor | sondate | în limita ±0.5pt | neconforme | eroare de portare / timeout | eroare de oracol | oracol nedeterminist |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
-| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
-| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
+| `neato` | 955 | 954 (100%) | 0 | 0 | 1 | 0 |
+| `fdp`   | 955 | 936 (98.6%) | 13 | 0 | 6 | 0 |
+| `sfdp`  | 955 | 663 (69.4%) | 292 | 0 | 0 | 0 |
 
-Intrările nedeterministe, la care ieșirea nativă variază de la o rulare la alta, sunt
-excluse din fiecare rată de reușită: 3 la `fdp`, câte 1 la `neato` și `sfdp`. Graphviz
-16.1.3 ordonează nodurile lui fdp după crearea lor
-([#362](https://github.com/knowvah/dot-engine/issues/362)), ceea ce a făcut deterministe cinci
-dintre cele opt ale lui `fdp` de la 16.1.2. Patru dintre ele trec acum, iar `2475_1`
-diverge prin deriva solverului. Eroarea de portare a lui `fdp` este `1879` (`splines=compound`:
-rutarea muchiilor care ocolesc clusterele nu este portată,
-[#354](https://github.com/knowvah/dot-engine/issues/354)). A reintrat în
-parcurgeri când sondajul a fost rulat din nou la 16.1.3: de la
-[#314](https://github.com/knowvah/dot-engine/issues/314), nativul rulează din
-rădăcina corpusului, unde imaginea sa este găsită. `neato` și `sfdp` nu au nicio eroare de portare.
-`2783`, eroarea de portare a fiecărui motor la 16.1.2
-([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)),
-a ieșit din fiecare parcurgere la 16.1.3
-([#358](https://github.com/knowvah/dot-engine/issues/358)). Patru dintre cele șapte erori de
-oracol ale lui `fdp` sunt [omiterea randării](#render-skip-16-1-2) pe `fdp` însuși.
+Nicio intrare nu mai este nedeterministă. Ieșirea nativului varia de la o rulare la alta până
+când graphviz a ajuns să trianguleze fără GTS ([U13](#u13)). `share-b51` și `graphs-b143` pe
+`fdp`, precum și `linux.x86-neatosplines_neato1` pe `sfdp`, dau acum același rezultat la fiecare
+extragere și trec. La fel și `2620` și `windows-proc3d` pe `fdp` (40 din 40 de rulări,
+2026-12-26), care diverg prin deriva solverului. `1879` pe `fdp` (`splines=compound`) a fost o
+eroare de portare până când a fost portată rutarea muchiilor care ocolește clusterele
+([#354](https://github.com/knowvah/dot-engine/issues/354)); acum diverge doar prin deriva
+solverului. Patru dintre cele șase erori de oracol ale `fdp` sunt chiar
+[omiterea randării](#render-skip-16-1-2) pe `fdp`.
 
-(Universul a crescut de la 933 la 942 la graphviz 16.1.3 fără nicio modificare a portării.
-11 id-uri au intrat în mulțimea conformant a sondajului `dot`: `1367` (intrare fidelă la nivel de octet,
-`678646ad`), cele cinci id-uri #314 ale căror imagini nativul le găsește acum și cinci intrări
-pe care le-a admis #298. `2783` și `2784` au ieșit din ea (#358).)
+(Universul s-a micșorat de la 957 la 955 pe 2026-12-25: `2783` și `2784` au ieșit din
+parcurgerile acestor motoare, ale `circo` și ale `twopi`
+([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).)
 
-(Universul a crescut de la 898 la 933 la graphviz 16.1.2 fără nicio modificare a portării:
-53 de id-uri pe care corecturile anterioare ale portării le făcuseră deja conformant au intrat
-în parcurgeri când sondajul `dot` a fost rulat din nou, iar cele 18 id-uri cu randare omisă au ieșit.)
+(fdp nativ se prăbușea pe `2239` și, în unele rulări, pe `2620`. Patch-ul `0011` ([U8](#u8)) pune
+capăt ambelor prăbușiri. `2239` se randează acum la fel de fiecare dată, iar portarea diferă doar
+prin deriva solverului; la fel și `2620` de la [U13](#u13).)
 
-(Rata de reușită a lui `fdp` a crescut de la 77.5% pentru că parcurgerea anterioară înregistrată
-era anterioară stării portării din misiunea precedentă.
-Rata de reușită a lui `neato` a crescut de la 90.5% când nucleele de stress fuzionate
-din dezasamblarea 16.1 au ajuns pe calea kD de producție (continuări post-16.1, partea
-5, T15): 83 de id-uri care divergeau din cauza derivei solverului trec acum, printre ele
-reziduul pe id acceptat anterior `2619_2`, a cărui acceptare este retrasă; la graphviz 16.1.2 cele două id-uri `neato` din afara ±0.5pt erau `2784` (A10) și `2371` (derivă A1); la 16.1.3 `2784` este în afara parcurgerilor, iar `2371` este singurul.)
+(Universul a crescut de la 942 la 957 cu parcurgerile complete din 2026-12-16 până la 12-18:
+15 id-uri au intrat în mulțimea conformant a sondajului `dot`, printre ele `2783` și `2784`.)
 
-(Prima trecere, 2026-07-11, la 762 de elemente, a măsurat 263/311/260 în limita
-±0.5pt — saltul la ratele actuale a venit din remedieri pe id integrate de atunci,
-în principal gestionarea neportată `user_pos`/`P_SET` din neato, consolidarea
-inițializării motoarelor și remedierea `setEdgeType` între macro și funcție.)
+(Universul a crescut de la 933 la 942 la graphviz 16.1.3 fără o modificare a portării.
+11 id-uri au intrat în mulțimea conformant a sondajului `dot`: `1367` (intrare fidelă la nivel
+de octet, `678646ad`), cele cinci id-uri din #314 ale căror imagini nativul le găsește acum și
+cinci intrări admise de #298. `2783` și `2784` au ieșit din ea.)
 
-Spre deosebire de prima trecere, fiecare rând divergent din universul de 942 de elemente este
-atribuit individual față de graphviz 16.1.3: instrumentul de injecție
-(`test/corpus/attribute-divergence.ts`) alimentează portarea cu `ND_pos` dinaintea rutării din
-oracolul nativ și compară din nou, iar fiecare id divergent curent este `drift-exonerated` (rutarea
-și emiterea portării reproduc exact oracolul odată ce deriva solverului este eliminată), cu excepția lui fdp `2717` (o [portare în așteptare pentru 16.1.2](#pending-16-1-2-ports)),
-fdp `1436` ([#211](https://github.com/knowvah/dot-engine/issues/211): șapte dintre subgrafurile sale au același nume, deci instrumentul nu le poate
-plasa casetele) și sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)). Cele șase rânduri fdp `2768`,
-`2768_1`, `2768_2`, `2769`, `2769_1` și `2769_2` indică `drift-exonerated`, dar
-sunt defectul determinist [#224](https://github.com/knowvah/dot-engine/issues/224); ele nu sunt acceptate la A1. Unul este un rezidu acceptat separat pe id: deriva `pow` din libm-ul gazdei a lui sfdp `241_0`
-(rediagnosticată de T28; rândul său de injecție indică `drift-exonerated` din `12dddc48`). Aspectul NaN al lui sfdp `2556` a fost un al doilea; este egal cu cel nativ din [#208](https://github.com/knowvah/dot-engine/issues/208), iar acceptarea lui este retrasă ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` trece de la `fix(T9): start
-swapped cdt faces at the new diagonal as gts does` (vedeți paragraful despre fdp
-de la A9). fdp `2471` și sfdp `2371`
-păstrau anterior poziții ale etichetelor de muchie (`lp`) care difereau după injecție,
-adică plasatorul de xlabel alegea un candidat diferit. `2471` s-a rezolvat când
-`dotneato_closest` din portare a început să rotunjească precum evaluarea de Casteljau
-fuzionată și DIST2 ale lui clang: ancorele etichetelor de muchie difereau cu 1–2 ULP,
-ceea ce înclina testul strict de incluziune al plasatorului. `2371` s-a rezolvat când
-arborele R al portării a început să copieze dreptunghiurile prin valoare, așa cum face
-C. Aspectul fdp nativ al lui `2471` variază de la o rulare la alta, deci rândul său
-înregistrează o singură rulare. (sfdp `42` este derivă A1, vedeți
+(Universul a crescut de la 898 la 933 la graphviz 16.1.2 fără o modificare a portării:
+53 de id-uri pe care remedieri anterioare ale portării le făcuseră deja conforme au intrat în
+parcurgeri când sondajul `dot` a fost rulat din nou, iar cele 18 id-uri cu randarea omisă au
+ieșit.)
+
+(Rata de reușită a `fdp` a crescut de la 77.5% deoarece parcurgerea comisă anterior preceda
+starea portării din misiunea precedentă. Rata `neato` a crescut de la 90.5% când nucleele de
+stres fuzionate ale dezasamblării 16.1 au ajuns pe calea kD de producție (post-16.1 follow-ups
+partea 5, T15): 83 de id-uri care divergeau prin deriva solverului trec acum, printre ele
+reziduul pe id `2619_2`, acceptat anterior, a cărui acceptare este retrasă; la graphviz 16.1.2,
+cele două id-uri `neato` din afara ±0.5pt erau `2784` (A10) și `2371` (derivă A1); la 16.1.3,
+`2784` este în afara parcurgerilor până la următorul sondaj `dot` (#358), iar `2371` este
+singurul.)
+
+(Prima trecere, din 2026-07-11, la 762 de elemente, a măsurat 263/311/260 în limita ±0.5pt —
+saltul la ratele actuale provine din remedieri pe id aduse de atunci, în principal tratarea
+neportată a `user_pos`/`P_SET` din neato, consolidarea inițializării motoarelor și remedierea
+`setEdgeType` macro față de funcție.)
+
+Spre deosebire de prima trecere, rândurile divergente din universul de 955 de elemente sunt toate
+atribuite individual față de graphviz 16.1.3: instrumentul de injecție
+(`test/corpus/attribute-divergence.ts`) alimentează portarea cu `ND_pos` dinaintea rutării al
+oracolului nativ și compară din nou, iar fiecare id divergent este `drift-exonerated` (rutarea și
+emiterea portării reproduc exact oracolul odată ce deriva solverului este eliminată). Ultimele
+atribuite au fost noile intrări sfdp `2753` și `2754`
+([#257](https://github.com/knowvah/dot-engine/issues/257)) și `2825`
+([#421](https://github.com/knowvah/dot-engine/issues/421)), pe 2026-12-26. fdp `1436` a fost o
+excepție până la [#211](https://github.com/knowvah/dot-engine/issues/211), iar fdp `2717` până
+când [#303](https://github.com/knowvah/dot-engine/issues/303) a portat `mapc` din 16.1.2
+(vedeți [portările 16.1.2](#pending-16-1-2-ports)): portarea dă acum aranjarea majoritară a
+nativului. La graphviz 16.1.2, ieșirea proprie a nativului pentru `2717` varia între două
+aranjări (cea majoritară în 13 până la 18 din 20 de extrageri, în funcție de format); 16.1.3 dă
+doar aranjarea majoritară, iar `2717` trece în fiecare parcurgere. fdp `1436`, `2760`, `2768`,
+`2768_1`, `2768_2`, `2769`, `2769_1` și `2769_2` au fost un singur defect determinist
+([#224](https://github.com/knowvah/dot-engine/issues/224)) și trec în fiecare parcurgere de când
+a fost remediat: două clustere, sau un cluster și un nod, cu același nume au în comun un nod
+derivat în `deriveGraph` nativ, iar portarea construia două. Dacă o muchie pleacă din primul
+dintre două clustere surori cu același nume, nativul face segfault (`agedge` pe un nod din alt
+graf); portarea desenează graful și ignoră acea muchie cât timp așază nodurile clusterului. A
+existat un reziduu pe id acceptat separat: deriva `pow` din libm-ul gazdei la sfdp `241_0`
+(rediagnosticată de T28; rândul său de injecție este `drift-exonerated` de la `12dddc48`). De la
+[#450](https://github.com/knowvah/dot-engine/issues/450) este sub 0.01 pt, iar acceptarea sa este
+retrasă. Aranjarea NaN a sfdp `2556` a fost al doilea; de la
+[#208](https://github.com/knowvah/dot-engine/issues/208) este egală cu nativul, iar acceptarea
+sa este retrasă ([A6b](#a6b-degenerate-nan-layout)). fdp `241_0` trece de la
+`fix(T9): start swapped cdt faces at the new diagonal as gts does` (vedeți paragraful fdp de sub
+A9). fdp `2471` și sfdp `2371` păstrau poziții de etichete de muchie (`lp`) care diferau și după
+injecție, adică plasatorul xlabel alegea alt candidat. `2471` s-a rezolvat odată ce
+`dotneato_closest` din portare a rotunjit ca evaluarea de Casteljau fuzionată a clang și ca
+DIST2: ancorele etichetelor de muchie diferiseră cu 1-2 ULP, ceea ce înclina testul strict de
+incluziune al plasatorului. `2371` s-a rezolvat odată ce R-tree-ul portării a copiat
+dreptunghiurile prin valoare, ca C. Aranjarea fdp nativă a lui `2471` variază de la o rulare la
+alta, deci rândul său înregistrează o singură rulare. (sfdp `42` este derivă A1, vedeți
 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
+
+**Unde începe deriva solverului sfdp (partea 10, T2).** Un sfdp nativ instrumentat, urmărit
+față de port pe id-uri mici, diferă prima dată la ultimul bit al lui `pow(dist, 1-p)` din forța
+de respingere (`lib/sfdpgen/spring_electrical.c:625,617`; portul `spring-electrical.ts:260`).
+Pe `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` dă nativ `...8811p+2` și în
+port `...8812p+2`; `graphs-p` și `1767` încep la fel. Răcirea adaptivă amplifică bitul: ajunge
+la `x[0]` în iterația 5, `max|dx|` este 2.4e-9 în iterația 100 și 3.9e-5 în 200, iar pasul se
+răstoarnă în iterația 244. Două rulări controlate o confirmă. Cu biții nativului la exact
+aceste 8 apeluri, urma de 62 090 de linii a lui `flatedge` este identică, iar cu `pow`-ul real
+din macOS în spatele unui addon Node-API, 288 din cele 292 de id-uri care nu treceau au urme
+identice bit cu bit (celelalte 4, toate `overlap=false`, diferă doar la `xfinal`). Ordinea
+operațiilor și fuziunea din solver, multilevel, quadtree și codul rar au fost excluse. Este
+libm al gazdei, acceptată sub A1 (vezi elementul `pow` din lista golurilor cunoscute de mai
+jos); `src/` nu s-a schimbat, deci numerele rămân 632 din 929. Experimentul doar pe macOS a
+ajuns la aproximativ 923 din 929; măsoară `pow`-ul oracolului și nu este ceva ce biblioteca
+poate face pe orice gazdă. `Math.pow` în forța de respingere trece 153 din cele 292, dar
+regresează 6 id-uri care trec azi, așa că nu a fost aplicat. Rândul sfdp din tabel este egal cu
+cel din [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3
+divergente plus 291 acceptate dau 294 la graphviz 16.1.3, iar un id
+(`linux.x86-neatosplines_neato1`) apare acolo ca nedeterminist la oracol.
+
 Acceptarea pe clasă de mai jos formalizează mulțimea exonerată; numerătorile live se află în
 panourile pe motor
 ([`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md),
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
-
-**Unde începe deriva solverului sfdp (partea 10, T2).** Un sfdp nativ instrumentat, urmărit față de port pe id-uri mici, diferă prima dată la ultimul bit al lui `pow(dist, 1-p)` din forța de respingere (`lib/sfdpgen/spring_electrical.c:625,617`; portul `spring-electrical.ts:260`). Pe `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` dă nativ `...8811p+2` și în port `...8812p+2`; `graphs-p` și `1767` încep la fel. Răcirea adaptivă amplifică bitul: ajunge la `x[0]` în iterația 5, `max|dx|` este 2.4e-9 în iterația 100 și 3.9e-5 în 200, iar pasul se răstoarnă în iterația 244. Două rulări controlate o confirmă. Cu biții nativului la exact aceste 8 apeluri, urma de 62090 de linii a lui `flatedge` este identică, iar cu `pow`-ul real din macOS în spatele unui addon Node-API, 288 din cele 292 de id-uri care nu treceau au urme identice bit cu bit (celelalte 4, toate `overlap=false`, diferă doar la `xfinal`). Ordinea operațiilor și fuziunea din solver, multilevel, quadtree și codul rar au fost excluse. Este libm al gazdei, acceptată sub A1 (vezi elementul `pow` din lista golurilor cunoscute de mai jos); `src/` nu s-a schimbat, deci numerele rămân 632 din 929. Experimentul doar pe macOS a ajuns la aproximativ 923 din 929; măsoară `pow`-ul oracolului și nu este ceva ce biblioteca poate face pe orice gazdă. `Math.pow` în forța de respingere trece 153 din cele 292, dar regresează 6 id-uri care trec azi, așa că nu a fost aplicat. Rândul sfdp din tabel este egal cu cel din [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 1 divergent plus 291 acceptate dă 292 la graphviz 16.1.2, iar un id (`linux.x86-neatosplines_neato`) apare acolo ca nedeterminist la oracol.
 
 **Acceptarea clasei A1-drift (motoare iterative, membri calculați).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -556,15 +621,26 @@ C    376->76 : M273.31,-4.56 C268.33,-3.14 263.11,-1.9  258.11,-1.15 250.49,0   
 port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.59 241.88,-2.21 238.85,-2.94
 ```
 
-
 ### A4. Oracol într-o stare recunoscută ca defectă (familia init_rank / pathplan) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
 > **Începând cu graphviz 16.1.2 oracolul nu scrie nimic pentru această familie.** `dot` omite acum
-> randarea când aranjarea raportează o eroare, deci `1581`, `1939`, `2470`, `2471`, `2796`,
-> `2825` și `graphs-structs` sunt erori de oracol în sondaj, nu rânduri conformant sau
+> randarea când aranjarea raportează o eroare, deci `1939`, `2470`, `2471` și
+> `2796` sunt erori de oracol în sondaj, nu rânduri conformant sau
 > diverged; `1435` nu este afectat. Portarea le randează în continuare așa cum se descrie
 > mai jos. Vedeți [omiterea randării în 16.1.2](#render-skip-16-1-2). Textul de mai jos
 > descrie starea până la graphviz 16.1.1 inclusiv.
+>
+> **`graphs-structs` nu mai este membru.** O eroare de rotunjire punea capătul muchiei sale cu
+> port de înregistrare în afara poligonului de rutare. Oracolul cu patch-uri acceptă acel punct
+> de la graphviz!5265 ([U12](#u12)): rutează muchia, iar portarea este egală cu el de la
+> [#450](https://github.com/knowvah/dot-engine/issues/450).
+>
+> **`1581` și `2825` nu mai sunt membri.** Fiecare are un nod într-un cluster și într-un set de
+> ranguri declarat după el, ceea ce strica rangurile clusterului. graphviz!5195 a remediat acea
+> cauză ([U2](#u2)). Oracolul cu patch-uri are remedierea, iar portarea o urmează de la
+> [#376](https://github.com/knowvah/dot-engine/issues/376): ambele grafuri se așază fără eroare,
+> iar portarea este egală cu nativul. Ce se spune despre ele mai jos este starea dinaintea acelei
+> remedieri.
 
 **Afectate (parcurgerea graphviz 16.1):** `1435` (structural-match, maxΔ 0.39 pe
 un punct de control al unui spline; era 503 față de oracolul 15.x — scăderea nu a fost
@@ -617,7 +693,8 @@ identică octet cu octet cu oracolul). Vedeți
 `.agent-notes/2825-rebuild-vlists-abort.md` pentru urmărirea completă a mecanismului
 ambelor părți. `1581` nu ajunge niciodată în starea inconsistentă (un
 *alt* defect upstream al ferestrei de cluster, nu `rebuild_vlists`), deci își
-aranjează integral graful supraviețuitor — acea diferență rămâne deschisă. Ieșirea oracolului
+aranjează integral graful supraviețuitor; acea diferență s-a închis odată cu
+[#376](https://github.com/knowvah/dot-engine/issues/376). Ieșirea oracolului
 pe `1581` este reziduu de recuperare, fără semantică definită upstream. Dovadă:
 [`1581`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1581.md). Pe
 fiecare dintre aceste intrări **oracolul C** este cel defect, după propria
@@ -631,7 +708,8 @@ upstream (issue-urile
 remediere, [draft MR !4849](https://gitlab.com/graphviz/graphviz/-/merge_requests/4849),
 rămâne un draft nefuzionat (ultima editare 2026-03-20). `graphs-structs` este
 vechea clasă de pierdere a rutării pentru înregistrări (#102/#242/#274/#1323) pe care
-graphviz stabil 15.0.0 o randează corect — o regresie a oracolului din build-ul de dezvoltare.
+graphviz stabil 15.0.0 o randează corect — o regresie a oracolului din build-ul de dezvoltare,
+remediată de graphviz!5265 ([U12](#u12)).
 
 **Ce face C.** Pe membrii `init_rank` (`2796`, `2471`, `1939`),
 graful auxiliar al coordonatei x din dot nativ închide un ciclu orientat prin
@@ -705,41 +783,70 @@ Artefacte de diagnostic: `.agent-notes/2471-stale-cluster-windows-missing-reset.
 
 ### A5. Octeți de intrare invalizi (reprezentarea codificării) {#a5-invalid-input-bytes-encoding-representation}
 
-**Afectate:** `1367` (diverged, maxΔ 0 — exact o singură diferență structurală).
+**Afectate:** niciuna în sondaj de la #207. `1367` era singura intrare
+(diverged, maxΔ 0, o singură diferență structurală); acum este **conformant**, iar acceptarea
+sa este retrasă. Sub A5 rămân limita proprie a API-ului de șiruri și cele două paragrafe de sub ea.
 
-**Ce diferă.** Fișierul de intrare conține un octet final UTF-8 gol (`0x80`)
-în interiorul unui nume de nod. C tratează octeții finali goi 0x80–0xBF drept „caractere
-valide care se reprezintă pe ele însele” (`lib/common/utils.c:1200-1207`, fără
-avertisment), iar textul `<title>` al numelui de nod ocolește complet conversia setului de caractere
-(octeții `agnameof` ajung direct la `gvputs_xml`). SVG-ul oracolului conține deci octetul brut și
-**nu este UTF-8 valid**, în ciuda codificării declarate. Portarea decodează intrarea
-UTF-8 invalidă cu alternativa latin1
-(`0x80 → U+0080`) și emite UTF-8 bine format (`\xc2\x80`).
+**Ce diferea.** `1367` conține un octet final UTF-8 gol (`0x80`) în interiorul unui nume de nod.
+C tratează octeții finali goi 0x80–0xBF drept „caractere valide care se reprezintă pe ele însele”
+(`lib/common/utils.c:htmlEntityUTF8`, fără avertisment), iar textul `<title>` al numelui de nod
+ocolește complet conversia setului de caractere (octeții `agnameof` ajung direct la
+`gvputs_xml`). SVG-ul oracolului conține deci octetul brut și **nu este UTF-8 valid**, în ciuda
+codificării declarate. Instrumentul de corpus decoda un astfel de fișier ca Latin-1
+(`0x80 → U+0080`), astfel că portarea emitea UTF-8 bine format (`\xc2\x80`).
 
-**De ce este acceptată.** Granița de I/O a portării o reprezintă șirurile JS (bibliotecă pentru browser).
-Un octet brut invalid nu poate parcurge dus-întors valoarea șir returnată de `renderSvg`;
-potrivirea octet cu octet cu C ar însemna coruperea codificării ieșirii pentru fiecare
-consumator. Alternativa latin1 oglindește propria semantică de recuperare din C, „tratat ca Latin-1”
-(`utils.c:1249`). Aceasta este o constrângere de sub cod — stratul de
-reprezentare — nu un comportament portabil pe care am refuzat să-l portăm.
-Tot restul din 1367 este conform: numărul de elemente (23 polyline /
-103 text / 44 polygon / 24 path) și toate coordonatele se potrivesc după
-remedierea decorate (T6).
+**Cum a fost închisă.**
+[ADR-0005](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0005-byte-faithful-input.md)
+îi dă portării modelul de octeți al lui C. `parse` primește octeții fișierului ca `Uint8Array`; un
+octet care nu face parte din nicio secvență UTF-8 bine formată este purtat ca un surogat inferior
+nepereche (U+DC00 + octetul), este măsurat ca un octet și este scris înapoi ca acel octet de
+`encodeBytes`. Workerii de corpus citesc și scriu acum octeți, deci aceeași modificare a închis
+restul familiei: `1472` (lățimile etichetelor, numărul de octeți din `T` în xdot, ambele
+avertismente de rezervă Latin-1; egal octet cu octet cu nativul pe `-Tdot` și `-Txdot`), rândurile
+`plain` ale `graphs-b56` pe șapte motoare și rândurile `json` ale `share-Latin1` și
+`windows-Latin1`.
 
-**Același lucru se aplică avertismentelor HTML `SIDES`.** `sidesfn`
+**Ce tot nu poate face un șir.** `renderSvg`, `tryRenderSvg` și `renderSvgAsync` primesc un șir, la
+fel și `parse(string)`. Un șir nu are cum să spună „octetul `0x80`”: U+0080 este secvența validă de
+doi octeți `C2 80`, și aceasta este ceea ce portarea măsoară și scrie pentru el. Un apelant care are
+nevoie de rezultatul nativului pentru un fișier care nu este UTF-8 valid îi dă lui `parse` octeții.
+Acesta este contractul API-ului, nu o divergență pe vreun rând din corpus. Celelalte cazuri
+reziduale sunt enumerate în ADR-0005: o secvență bine formată pe mai mulți octeți într-o intrare de
+octeți `charset=latin1` (C o convertește octet cu octet, portarea păstrează caracterul) și
+etichetele de tip HTML care conțin octeți invalizi.
+
+**Avertismentele HTML `SIDES` arată un octet ca un caracter.** `sidesfn`
 (`lib/common/htmllex.c`) avertizează o dată pentru fiecare octet al valorii care nu
 este `l`, `t`, `r` sau `b`. Afișează octetul cu `%c` și valoarea sa `char` cu semn
 cu `%d`. Pentru o literă non-ASCII (`é` este `0xC3 0xA9`), versiunea nativă scrie
 doi octeți izolați, deci nici stderr-ul ei nu este UTF-8 valid. Portarea afișează
 aceleași două avertismente cu aceleași numere (`-61`, `-87`). Fiindcă avertismentele
 ei sunt șiruri JS, arată fiecare octet ca fiind caracterul cu acel punct de cod
-Latin-1 (`Ã`, `©`).
+Latin-1 (`Ã`, `©`). #207 a lăsat acest lucru așa cum era (în afara domeniului său).
 
-**Același lucru este valabil pentru unele referințe numerice de caracter din etichete.** `htmlEntityUTF8` (`lib/common/utils.c`) scrie singur valoarea unei referințe pe unu până la trei octeți. Pentru `&#127;`, `&#2047;`, un surogat (`&#55296;` până la `&#57343;`) și orice valoare peste `0xFFFF` (`&#128512;` dă `FF 98 80`), acești octeți nu sunt UTF-8 valid, iar versiunea nativă îi scrie așa cum sunt. Portul scrie caracterul pe care îl numește referința. Lățimea textului este estimată pe octet, astfel că și lățimea etichetei poate diferi. Etichetele HTML nu sunt afectate: expat le decodează referințele în UTF-8 valid.
+**Unele referințe numerice de caracter din etichete își păstrează caracterul.**
+`htmlEntityUTF8` (`lib/common/utils.c`) scrie singur valoarea unei referințe pe unu până la trei
+octeți. Pentru `&#127;`, `&#2047;`, un surogat (`&#55296;` până la `&#57343;`) și orice valoare
+peste `0xFFFF` (`&#128512;` dă `FF 98 80`), acești octeți nu sunt UTF-8 valid, iar versiunea
+nativă îi scrie așa cum sunt. Portarea scrie caracterul pe care îl numește referința (U+FFFD pentru
+un surogat). Lățimea textului este estimată pe octet, astfel că și lățimea etichetei poate diferi.
+Etichetele HTML nu sunt afectate: expat le decodează referințele în UTF-8 valid. Modelul de octeți
+ar putea acum păstra octeții nativului, dar scrierea lor ar schimba ieșirea pentru intrarea sub
+formă
+de șir, ceea ce decizia de la #207 a exclus; întrebarea este
+[#339](https://github.com/knowvah/dot-engine/issues/339).
 
-**Dovadă.**
-Pagina de comparare [`1367`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
-(randare alăturată + înregistrare de dovezi).
+**Un DEL brut sub `charset=latin1` își păstrează singurul octet.** `latin1ToUTF8`
+(`lib/common/utils.c`) scrie o valoare ca un singur octet doar când este sub `0x7F`, deci într-un
+graf `charset=latin1` nativul scrie octetul `7F` ca `C1 BF`, care nu este UTF-8 valid. Portarea
+păstrează U+007F, așa cum face pentru `&#127;`, atât la intrarea de șir, cât și la cea de octeți;
+este aceeași întrebare, #339.
+
+**Dovadă.** Pentru `1367`, starea dinainte de #207:
+[pagina de comparație](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
+(randare alăturată + înregistrare de dovezi). Pentru închidere: tabelul rândurilor atinse din
+[`plans/issue-207-byte-input/harness/survey-head.md`](https://github.com/knowvah/dot-engine/blob/main/plans/issue-207-byte-input/harness/survey-head.md)
+și cele 45 de probe ale oracolului rulate din nou de `src/common/html-entities.bytes.test.ts`.
 
 ---
 
@@ -884,7 +991,7 @@ infirmată: locurile de contracție sunt finite și enumerabile. Portarea
 oglindește acum fiecare contracție din `points2coeff` (`route.c:397-398`),
 `splineintersectsline` (371-372, 374, 360-361, 383-384), `solve3`
 (`solvers.c:41, 43, 46`) și `solve2`-ul său inclus (80, 85), iar
-`solve3`/`solve2`/`solve1` au fost portate din nou la forma din C. Toate cele 42.432 de apeluri capturate
+`solve3`/`solve2`/`solve1` au fost portate din nou la forma din C. Toate cele 42 432 de apeluri capturate
 `Proutespline` ale lui `2646` sunt identice bit cu bit cu oracolul (rândul din jurnal
 „T7 land”). Diagnoza inițială (încă valabilă pentru mecanism):
 `plans/residual-cleanup/analysis/2646-fp-contract.md`.
@@ -929,19 +1036,18 @@ La vremea respectivă a fost acceptat ca artefact de compilare; acum portarea î
 fuzionează și pe acesta.
 Diagnostic complet: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
-**Excepție emulată (neacceptată): `triang.c:ccw`.** Un loc de contracție
-ESTE reprodus bit cu bit în loc să fie acceptat: `ccw` din pathplan
-compilează în `fnmul`+`fmadd` (primul produs exact − al doilea rotunjit), astfel că un
-punct de interogare egal bit cu bit cu un capăt de segment testează ISCW/ISCCW în loc de
-ISON. `shortest.c:pointintri` respinge apoi capetele aflate în vârfurile poligonului
-(„destination point not in any triangle”), iar `makeMultiSpline` revine
-la rutarea simplă pentru fiecare ciclu de lungime 2 coalescent — un comportament mare, discret,
-la nivelul întregului corpus, pe care portarea trebuie să-l potrivească. Spre deosebire de locurile
-`solve3`/`poly_init` de mai sus (adânc în arbori de expresii compilați, remediere infirmată), `ccw` este
-o singură funcție compilată de sine stătătoare, cu semantică curată, deci
-`src/pathplan/triang.ts` o emulează: cale rapidă în dublă precizie simplă cu o
-margine de eroare conservatoare acolo unde semnele simplu și fuzionat coincid demonstrabil, și
-o cale exactă cu produs Dekker + BigInt diadic pentru cazurile apropiate de zero.
+**Excepție emulată (neacceptată): `visibility.c:area2`.** Un loc de contracție ESTE reprodus bit
+cu bit în loc să fie acceptat: `area2` din pathplan compilează în `fnmul`+`fmadd` (primul produs
+exact − al doilea rotunjit), astfel că semnul său nu este 0 pentru orice punct de pe un segment,
+nici măcar pentru un punct de interogare egal bit cu bit cu un capăt de segment.
+`src/pathplan/visibility.ts` fuzionează același produs, iar `src/pathplan/triang.ts:area2Sign`
+ia semnul: diferența simplă decide acolo unde semnele simplu și fuzionat coincid demonstrabil,
+iar valoarea fuzionată decide în cazurile apropiate de zero. Până la graphviz!5265
+([U12](#u12)) funcția era `triang.c:ccw`, iar `Pshortestpath` eșua când acel semn punea un capăt
+în afara tuturor triunghiurilor („destination point not in any triangle”): `makeMultiSpline`
+revenea atunci la rutarea simplă pentru fiecare ciclu de lungime 2 coalescent. De la
+[#450](https://github.com/knowvah/dot-engine/issues/450), un capăt aflat la mai puțin de 1e-6 în
+afară ia triunghiul cel mai apropiat, în ambele părți.
 
 ---
 
@@ -957,7 +1063,10 @@ incircle se află pe muchie de cuțit: ULP-ul de intrare îi inversează semnul,
 diagonala Delaunay constrânsă se inversează, iar poligonul de coridor care eșuează la
 `Pshortestpath` în oracol („destination point not in any triangle” →
 revenire la spline simplu) reușește în portare (sau invers). Spline-urile rezultate
-diferă cu ~0.2–0.5pt. Frate al lui **A3**/**A8** (acum închise): o constrângere ireductibilă de
+diferă cu ~0.2–0.5pt. De la graphviz!5265 ([U12](#u12)), un coridor nu mai eșuează pentru că
+rotunjirea pune un vârf în afară, deci acest efect al clasei a dispărut; o diagonală inversată
+poate alege în continuare alt coridor. Frate al lui **A3**/**A8** (acum închise): o
+constrângere ireductibilă de
 portabilitate în virgulă mobilă, aflată sub semantica sursei C — potrivirea
 ar cere reproducerea în JS a rotunjirii exacte `sin`/`cos` din libm Apple.
 
@@ -989,6 +1098,8 @@ conformă odată ce portarea a emulat `ccw`-ul cu fp-contract al oracolului
 (pathplan `triang.ts`): eșecul său de coridor este guvernat de respingerea cu FMA a capetelor-vârf în
 `pointintri`, pe care portarea o reproduce acum
 bit cu bit, deci egalitatea de ULP a diagonalei CDT nu mai apare acolo.
+De la graphviz!5265 ([U12](#u12)) coridorul nu eșuează în nicio parte, iar `2168_1` este egal cu nativul pe
+neato, circo, fdp și sfdp.
 
 **De ce este acceptată (ireductibilitate dovedită printr-un experiment controlat).**
 CDT-ul însuși este exonerat: `mkSurface` al portării este o portare fidelă a inserției incrementale din GTS
@@ -1063,7 +1174,8 @@ ca twopi `1855`. Acceptat 2026-07-11; analiza completă a cauzei rădăcină:
 id-ului de dimineață a fost un artefact al unui binar de oracol învechit, nu o regresie
 a portării).
 
-**osage `1855` — împrăștiere fp-contract la vârfurile obstacolelor.** Distinct de intrarea twopi
+**osage `1855` — împrăștiere fp-contract la vârfurile obstacolelor (osage, remediată).**
+Distinct de intrarea twopi
 `1855` cu oglindire radială de mai sus: sub osage centrele nodurilor sunt exacte bit cu bit față de
 oracol, iar cele 110 diferențe de operații de desenare sunt trei muchii rutate în jurul obstacolelor
 plasate pe partea în oglindă a unui rând de noduri (X exact bit cu bit, Y în oglindă). Vârfurile
@@ -1078,8 +1190,13 @@ de vizibilitate `clear()` — culoarul nu mai este blocat — adăugând ~20
 de muchii de vizibilitate, iar Dijkstra rezolvă egalitatea de homotopie sus/jos spre
 partea în oglindă. Experiment controlat: injectarea coordonatelor exacte ale obstacolelor din C în
 portarea altfel neatinsă dă **zero** muchii divergente, exonerând complet lanțul
-aranjării legale, al vizibilității, al Dijkstra și al spline-urilor; injectarea doar a `cos`/`sin` libm din C nu are niciun efect. Acceptat
+aranjării legale, al vizibilității, al Dijkstra și al spline-urilor; injectarea doar a
+`cos`/`sin` libm din C nu are niciun efect. Acceptat
 2026-07-11; analiza completă a cauzei rădăcină: `.agent-notes/osage-spline-family-rca.md`.
+Remediată de `af7e291b`, care modelează înmulțirile-adunări fuzionate ale oracolului: parcurgerea
+din 2026-12-16 găsește osage `1855` trecând pe xdot, json și plain, deci intrările sale de motor,
+json și plain sunt retrase. Aceeași parcurgere retrage intrările json pentru fdp `2183`, `56` și
+`graphs-viewport`, care sunt acum conforme.
 
 **Familia b29 (twopi, remediată).** Cele patru variante b29 împărțeau o singură muchie
 de cuțit: eticheta de muchie `EqmtTyp` (`Node14732->Node14731`) se afla pe o egalitate
@@ -1148,7 +1265,11 @@ aduce `node2.y` cu un singur ULP deasupra lui `node8.y` în jurul valorii exact 
 acea egalitate exactă; pozițiile și casetele nodurilor sunt în rest identice bit cu bit cu
 oracolul; **retras la 2026-10-18** — este conform de când DIST2 din portare folosește forma fuzionată a lui clang, care decide această egalitate exactă ca C).
 
-**Fluxul de motor sfdp — `241_0` (reclasificat A9 → A1, 2026-10-23).**
+**Fluxul de motor sfdp — `241_0` (reclasificat A9 → A1, 2026-10-23; retras 2026-12-24).** De la
+graphviz!5265 ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) nu mai are
+nicio diferență peste 0.01 pt: deriva descrisă mai jos există încă și mută doar ultimele cifre,
+deoarece ambele părți rutează acum fiecare coridor al grafului (nativul duce patru puncte de
+capăt prin noua ramură). Restul acestui paragraf este istorie.
 <a id="a9-sfdp-fp-ties"></a> Fluxul xdot de motor sfdp (`parity-sfdp.json`,
 `dot -Ksfdp -Txdot` nativ, ±0.5) lista aici `241_0` ca egalitate cocirculară incircle din
 CDT. `fix(T28)` l-a rediagnosticat cu un sfdp nativ instrumentat:
@@ -1192,7 +1313,7 @@ de deviație a muchiilor plate arată un dezacord de 1 ULP la 2 din 6 (Δ 7.1e-1
 5.7e-14) — muchia de cuțit a pragului de împărțire care inversează numărul de subdiviziuni.
 Ireductibil: niciun hypot portabil nu reproduce libm Apple (precedentul `arm-pow.ts`
 pentru aceeași limită). `sfdp.241_0`, acceptat cândva în această clasă,
-este derivă A1 din T28 (vedeți mai sus).
+este derivă A1 din T28 și este retras (vedeți mai sus).
 `sfdp.42` **nu** face parte din această clasă: intrarea sa din registru este A1 (`comparisons/sfdp-42.md`), iar
 sonda de mai sus nu a explicat-o.
 
@@ -1217,20 +1338,46 @@ același punct orb — o regenerare nouă a atribuirii sfdp (2026-07-22) cu inje
 a confirmat că și aceasta se injectează la 0, iar acceptarea ei a fost eliminată (vedeți nota
 `2095 reclassified` de mai sus).
 
-**sfdp `2168_3` — `sin` din libm Apple cu 1 ULP în `poly_init` (închis, ireductibil).** **Afectat:** sfdp `2168_3` (doar stderr: portul emite un avertisment `Pshortestpath` în plus; parcursul pistei xdot trece, deoarece ambele părți revin la linii drepte). **Ce diferă:** `shapes.c:2329` calculează `temp = GAP / sin(gamma)` (port `src/common/poly-sizing.ts:379`); pentru gamma = 1.0092081171617377, libm din macOS returnează 0.8464104077694533, V8 valoarea rotunjită corect 0.8464104077694532 (1 ULP). Diferența ajunge în routerul multispline (`neatosplines.c:428,444` → `multispline.c:598`) ca punct 10/18 al routerului, y 28.391789367446776 față de …78; trapezul cocircular (punctele 9, 10, 15, 16) este apoi triangulat cu altă diagonală Delaunay, astfel încât poligonul coridorului muchiei 1 diferă, iar `Pshortestpath` eșuează pe poligonul portului. **De ce este acceptat:** un experiment controlat care injectează doar acea valoare `sin` face stderr, triunghiurile, poligoanele și xdot identice cu cele native (`atan2` singur nu); pozițiile sfdp sunt identice bit cu bit, iar predicatul incircle, pathplan, hypot din `makeObstacle` și ordinea aritmetică a inelului de contur au fost excluse. Potrivirea cere un model exact la nivel de bit al `sin` din Apple, al cărui cod sursă nu este public; niciun cod portabil nu îl poate reproduce (aceeași limită ca precedentul `arm-pow.ts`). **Dovadă:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), rândul 2026-10-20 T13.
+**sfdp `2168_3` — `sin` din libm Apple cu 1 ULP în `poly_init` (rezolvat 2026-12-24).** De la
+graphviz!5265 ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) ambele
+părți rutează muchia și nu afișează nimic, iar xdot este egal octet cu octet; diferența de
+`sin` există încă și nu schimbă nicio ieșire. Restul acestui paragraf este istorie.
+**Afectat:** sfdp `2168_3` (doar stderr: portul emite un avertisment `Pshortestpath` în plus;
+parcursul pistei xdot de motor trece, deoarece ambele părți revin la linii drepte). **Ce
+diferă:** `shapes.c:2329` calculează `temp = GAP / sin(gamma)` (port
+`src/common/poly-sizing.ts:379`); pentru gamma = 1.0092081171617377, libm din macOS returnează
+0.8464104077694533, V8 valoarea rotunjită corect 0.8464104077694532 (1 ULP). Diferența ajunge
+în routerul multispline (`neatosplines.c:428,444` → `multispline.c:598`) ca punct 10/18 al
+routerului, y 28.391789367446776 față de …78; trapezul cocircular (punctele 9, 10, 15, 16) este
+apoi triangulat cu altă diagonală Delaunay, astfel încât poligonul coridorului muchiei 1
+diferă, iar `Pshortestpath` eșuează pe poligonul portului. **De ce este acceptat:** un
+experiment controlat care injectează doar acea valoare `sin` face stderr, triunghiurile,
+poligoanele și xdot identice cu cele native (`atan2` singur nu); pozițiile sfdp sunt identice
+bit cu bit, iar predicatul incircle, pathplan, hypot din `makeObstacle` și ordinea aritmetică a
+inelului de contur au fost excluse. Potrivirea cere un model exact la nivel de bit al `sin` din
+Apple, al cărui cod sursă nu este public; niciun cod portabil nu îl poate reproduce (aceeași
+limită ca precedentul `arm-pow.ts`). **Dovadă:**
+[`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md),
+rândul 2026-10-20 T13.
 
 ---
 
 ### A10. Limita de dimensiune a `Map` din V8 la împachetarea poliominourilor (`2784`, cinci motoare bazate pe împachetare) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
-**Stare la graphviz 16.1.3: nicio intrare activă.** Modificarea de paginare din 16.1.3
-([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) face din `2783` și
-`2784` structural matches în sondajul `dot`, așa că au ieșit din mulțimea sa conformant
-și din fiecare parcurgere, iar intrările lor din registre sunt retrase. Limita în sine
-nu s-a schimbat și se aplică din nou dacă ele reintră în parcurgeri. Restul acestei secțiuni
-descrie graphviz 16.1.2.
+**Stare la graphviz 16.1.3: activă, dar în afara parcurgerilor și fără intrări de la 2026-12-25**
+(ultimul paragraf al acestei secțiuni). 16.1.3 saturează dimensiunea paginii
+([#358](https://github.com/knowvah/dot-engine/issues/358),
+`lib/common/emit.c:init_job_pagination`), la fel și portarea, deci `2783` și `2784` sunt conformant
+în sondajul `dot`. Limita în sine este neschimbată. Portarea aruncă
+`Map maximum size exceeded` pe ambele id-uri, pe toate cele cinci motoare, în xdot, `json` și
+imagemap (30 din 30 de rulări, 2026-12-14). Oracolul 16.1.3 cu patch-uri se termină: pe `2783`
+cu `circo` tipărește pasul 2147483647 și 2 011 656 764 de celule, aceleași numere la care ajunge
+portarea, cu 68.4 GB rezidenți (2026-12-15).
 
-**Afectate:** `2784` și `2783` pe `circo`, `twopi`, `neato`, `fdp` și `sfdp`. Portarea aruncă o eroare
+Restul acestei secțiuni descrie graphviz 16.1.2.
+
+**Afectate:** `2784` și `2783` pe `circo`, `twopi`, `neato`, `fdp` și `sfdp`. Portarea aruncă o
+eroare
 în parcurgerile xdot, `json` și imagemap ale tuturor celor cinci motoare. În parcurgerile
 `plain`, oracolul nativ însuși nu se termină în bugetul de 300 s al parcurgerii, așa că
 acele rânduri sunt erori de oracol (`2783` pe `sfdp` `plain-ext` este excepția: nativul
@@ -1238,36 +1385,40 @@ se termină, iar portarea aruncă o eroare). Nativul are nevoie de 180 până la
 aceste intrări, deci un rând `json` sau imagemap poate apărea și ca eroare de oracol când
 mașina este încărcată. Pe `dot`, `osage` și `patchwork` trec ambele.
 
-`2783` are aceeași formă ca `2784` și a intrat în parcurgeri la graphviz 16.1.2. Cele 15
-rânduri ale sale cu eroare de portare nu au încă o intrare în registru, deci tablourile de bord le arată
-ca erori de portare neacceptate; la fel și rândurile `json` ale lui `2784` pe `twopi`, `neato`,
-`fdp` și `sfdp`.
+`2783` are aceeași formă ca `2784` și a intrat în parcurgeri la graphviz 16.1.2. La
+16.1.2, cele 15 rânduri ale sale cu eroare de portare nu aveau o intrare în registru, deci
+tablourile de bord le arătau ca erori de portare neacceptate; la fel și rândurile `json` ale lui
+`2784` pe `twopi`, `neato`, `fdp` și `sfdp`. De la `1ac8efd5` până la intrările 16.1.3 de mai sus,
+niciunul dintre cele 30 de rânduri nu avea una.
 
 **Ce se întâmplă.** `lib/pack/pack.c` înregistrează celulele ocupate de o componentă într-un
 `PointSet`. Pentru `2784` (un singur nod înalt de 3e16 pt, `splines="ortho"`), aritmetica
-întreagă fidelă pentru `step`/plasare are nevoie de 2.011.656.764 de celule; nativul
-16.1.0 se termină în 482 s, folosind 67,3 GB rezidenți (vârf de 101 GB). `PointSet`-ul portării
+întreagă fidelă pentru `step`/plasare are nevoie de 2 011 656 764 de celule; nativul
+16.1.0 se termină în 482 s, folosind 67.3 GB rezidenți (vârf de 101 GB). `PointSet`-ul portării
 este un `Map` JavaScript, pe care V8 îl limitează la 2^24 intrări, așa că aruncă
 `Map maximum size exceeded`.
 
 **De ce este acceptată.** O limită de runtime aflată sub cod, nu o lacună de logică; cauza este
 aritmetica fidelă din `97fcccd8` (înainte de ea, portarea calcula o aranjare mică și
 greșită și nu atingea niciodată limita). Rezultatul acceptat este o eroare aruncată,
-nu un verdict `diverged`, așa că intrările din
+nu un verdict `diverged`, așa că până la 2026-12-26 intrările din
 `accepted-divergences-engines.json`, `accepted-divergences-json.json` și
-`accepted-divergences-map.json` declară `verdict: "port-error"` cu
-`errIncludes: "Map maximum size exceeded"`: ele acceptă o eroare de portare doar atunci când
-aceasta poartă acest mesaj. Un alt eșec pe `2784` ar apărea ca o eroare neacceptată,
-iar `registry-staleness.test.ts` ar semnala intrarea ca perimată. Dovezi:
+`accepted-divergences-map.json` declarau `verdict: "port-error"` cu
+`errIncludes: "Map maximum size exceeded"`. Dovezi:
 [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/2784-pack-cells.md).
 
-### A11. Ordinea fețelor Delaunay din GTS pe intrare degenerată — ireductibilă {#a11-gts-delaunay-face-order-on-degenerate-input}
+**Excluse din parcurgeri de la 2026-12-25.** Ambele id-uri sunt în
+`test/corpus/engine-exclusions.json` pentru aceste cinci motoare: nativul are nevoie de minute și
+de aproximativ 65 GB de fiecare dată ca să confirme această limită. Intrările lor din registre
+sunt retrase. O altă eroare pe aceste id-uri nu ar mai apărea în parcurgeri.
 
-**Afectate:** Aranjamente care triangulează prin GTS (`lib/neatogen/delaunay.c`; oracolul 16.1 leagă GTS 0.7.6) când intrarea este degenerată: puncte aflate pe muchii sau grile cociclice.
+### A11. Ordinea fețelor Delaunay din GTS pe intrare degenerată — ÎNCHISĂ {#a11-gts-delaunay-face-order-on-degenerate-input}
 
-**Ce diferă.** Portul numerotează fețele Delaunay și ordonează vecinii fiecărei fețe (`neigh`) după ordinea creării. GTS nativ numerotează fețele în ordinea `GHashTable`: `closest_face` parcurge un tabel indexat după pointer, deci id-urile fețelor și ordinea vecinilor depind de adresele din heap și diferă de la o rulare la alta. Tot ce derivă din ordinea fețelor poate, așadar, diferi de o anumită rulare nativă.
-
-**De ce este acceptată.** Nu există o țintă deterministă. 60 de rulări ale binarului nativ pe o singură intrare degenerată au dat 22 de ieșiri distincte, chiar cu ASLR dezactivat și `MallocNanoZone=0`; variația este o proprietate a oracolului aflată sub cod, nu un defect al portului. Comparați fețele după mulțimea de vârfuri, nu după id. Dovadă: notele GTS din partea 3 (`.agent-notes/post-16-1-followups-3.md`, „GTS face vertex order and nondeterminism”).
+Închisă de [U13](#u13): oracolul triangulează fără GTS și își dă fețele într-o singură ordine fixă,
+pe care portarea o urmează ([#433](https://github.com/knowvah/dot-engine/issues/433)). GTS numerota
+fețele în ordinea unui tabel indexat după pointer, deci ordinea proprie a nativului se schimba de la
+o rulare la alta: 60 de rulări pe o intrare degenerată au dat 22 de ieșiri.
+`test/triangulation/oracle.test.ts` compară fețele cu cele ale lui C, în ordine.
 
 ### A12. Fără prefixul `<stdin>: ` la erorile lexerului {#a12-no-stdin-prefix-on-lexer-errors}
 
@@ -1275,30 +1426,30 @@ iar `registry-staleness.test.ts` ar semnala intrarea ca perimată. Dovezi:
 
 **Ce diferă.** CLI-ul nativ `dot` care citește intrarea standard afișează `<stdin>: syntax error in line N …`; portul afișează același mesaj fără prefixul `<stdin>: `.
 
-**De ce este acceptată.** `aagerror` (`lib/cgraph/scan.l:157`) adaugă `InputFile: ` doar când `InputFile` este setat. CLI-ul îl setează la `<stdin>` la citirea intrării standard; punctul de intrare de bibliotecă `agmemread`, pe care portul îl oglindește, îl lasă nesetat și nu afișează prefix. Portul nu are CLI, deci nu e nimic de raportat. Sonda stderr normalizează prefixul la comparare.
+**De ce este acceptată.** `aagerror` (`lib/cgraph/scan.l:157`) adaugă `InputFile: ` doar când `InputFile` este setat. CLI-ul îl setează la `<stdin>` la citirea intrării standard; punctul de intrare de bibliotecă `agmemread`, pe care portul îl oglindește, îl lasă nesetat și nu afișează prefix. Portul nu are CLI, deci nu există niciun `InputFile` de raportat. Sonda stderr normalizează prefixul la comparare.
 
-### A13. Culoare de umplere eliberată în redarea `_background` (svg) {#a13-freed-fill-in-the-background-replay}
+### A13. Culoare de umplere eliberată în redarea `_background` (svg) — ÎNCHISĂ {#a13-freed-fill-in-the-background-replay}
 
-**Afectate:** Ieșirea svg pentru o intrare cu un `_background` scris de mână (sau `_draw_` al grafului) a cărui primă operație umplută nu are culoare de umplere proprie, pe un graf cu `bgcolor` în gradient, precum `bgcolor="red:blue"`.
-
-**Ce diferă.** Nativul afișează `fill=""` pe acea operație; portul afișează prima oprire a gradientului. xdot se rezolvă în RGBA și concordă cu portul, deci diferă doar svg.
-
-**De ce este acceptată.** `emit_background` eliberează `clrs[0]` (`lib/common/emit.c:1518`) în timp ce starea de umplere a svg încă indică spre el (`gvrender_resolve_color` păstrează `color->u.string = name`, `lib/gvc/gvrender.c:193`), deci ieșirea nativă este memorie eliberată, nu o culoare; a fost `fill=""` în 8 din 8 rulări măsurate. Portul afișează culoarea pe care a vrut-o C. Nicio intrare din corpus nu ajunge aici; `src/gvc/emit-xdot.test.ts` o fixează.
+graphviz 16.1.3 eliberează culorile de oprire ale unui `bgcolor` în gradient după ce `emit_xdot` a
+redat operațiile de desenare ale grafului, nu înainte (issue upstream
+[2884](https://gitlab.com/graphviz/graphviz/-/issues/2884)). O operație fără culoare de umplere
+proprie afișează acum prima oprire a gradientului și în ieșirea nativă, așa cum portul a făcut-o
+mereu. `src/gvc/emit-xdot.test.ts` și `draw-replay-a13` le compară exact pe cele două.
 
 ### A14. O muchie auxiliară pentru fiecare pereche de clustere surori (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
-**Afectate:** `2475_1` pe `dot`, un graf cu 5.711 de clustere surori. Cu heap-ul implicit al V8 (4.192 MB pe mașina de referință), randarea portării se încheie cu `JavaScript heap out of memory`, așa că sondajul dot îi dă acestui singur id un heap mai mare (`PORT_HEAP_MB` în `test/corpus/survey.ts`).
+**Afectate:** `2475_1` pe `dot`, un graf cu 5 711 de clustere surori. Cu heap-ul implicit al V8 (4 192 MB pe mașina de referință), randarea portării se încheie cu `JavaScript heap out of memory`, așa că sondajul dot îi dă acestui singur id un heap mai mare (`PORT_HEAP_MB` în `test/corpus/survey.ts`).
 
-**Ce se întâmplă.** `separate_subclust` (`lib/dotgen/position.c:454`) adaugă în graful de constrângeri al coordonatei x câte o muchie auxiliară pentru fiecare pereche de clustere surori ale căror intervale de `rank` se suprapun, iar toate rămân alocate până la `remove_aux_edges`. În `2475_1` se suprapune fiecare pereche: 16.304.905 de muchii. Nativul 16.1.0 consumă aproximativ 423 B pentru fiecare și atinge un vârf de 8,41 GB rezidenți. Portarea construiește aceleași muchii în aceeași ordine (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
+**Ce se întâmplă.** `separate_subclust` (`lib/dotgen/position.c:454`) adaugă în graful de constrângeri al coordonatei x câte o muchie auxiliară pentru fiecare pereche de clustere surori ale căror intervale de `rank` se suprapun, iar toate rămân alocate până la `remove_aux_edges`. În `2475_1` se suprapune fiecare pereche: 16 304 905 de muchii. Nativul 16.1.0 consumă aproximativ 423 B pentru fiecare și atinge un vârf de 8,41 GB rezidenți. Portarea construiește aceleași muchii în aceeași ordine (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
 
 **De ce este acceptată.** Creșterea aparține algoritmului C însuși, pătratică în numărul de clustere surori, iar vârful nativului singur este dublul heap-ului implicit al V8. Partea proprie a portării a dispărut: o muchie auxiliară costa 995 B, pentru că fiecare purta în plus două obiecte `Port` și un `Map` de atribute gol; acum costă 458 B. În tabel, `cN` reprezintă primele N clustere din `2475_1`, iar fiecare celulă dă vârful memoriei rezidente și timpul de execuție.
 
 | Intrare | Perechi de clustere | Nativ 16.1.0 | Portarea înainte de corecție | Portarea |
 |---|---:|---|---|---|
-| c400 | 79.800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
-| c800 | 319.600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
-| c1600 | 1.279.200 | 844 MB, 35 s | 2.424 MB, 131 s | 1.621 MB, 131 s |
-| `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
+| c400 | 79 800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
+| c800 | 319 600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
+| c1600 | 1 279 200 | 844 MB, 35 s | 2 424 MB, 131 s | 1 621 MB, 131 s |
+| `2475_1` | 16 304 905 | 8,41 GB, 1 412 s | `JavaScript heap out of memory` | 10,15 GB, 4 197 s, `conformant` |
 
 Dovezi: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
@@ -1310,7 +1461,112 @@ Dovezi: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **De ce este acceptată.** Aceasta este o remediere de securitate, făcută prin decizia mentenanței (#319, 2026-12-11) în locul regulii ADR-0003 potrivit căreia doar o remediere upstream preluată poate schimba comportamentul portului: ieșirea nativului lasă un DOT nesigur să adauge atribute, precum gestionari de evenimente, la SVG. Issue upstream: https://gitlab.com/knowvah/graphviz/-/work_items/20. `src/render/svg-color-sink.test.ts` fixează ieșirea cu escape pentru sonda `plans/issue-319-render-audit/harness/probes/review/color-sink.gv`.
 
+### A16. Un caracter parțial la sfârșitul unui șir xdot este eliminat {#a16-partial-character-in-an-xdot-string}
+
+**Afectate:** text xdot scris de mână sau de un alt instrument, când numărul de octeți al unui șir
+se termină în interiorul unui caracter pe mai mulți octeți. Un astfel de text vine din trei locuri:
+`_background`, un atribut de desenare stocat pe care `-Tjson` îl recitește (de exemplu
+`_tldraw_`) și unul pe care `getDrawOps` îl citește pentru că randatorul nu l-a înlocuit (de exemplu
+`_draw_` pe un nod invizibil). Graphviz nu scrie niciodată un astfel de număr. Nicio intrare din
+corpus nu se știe să conțină unul.
+
+**Ce diferă.** Șirul se termină la ultimul său caracter întreg. Nativul
+(`lib/xdot/xdot.c:parseString`) păstrează și primii octeți ai următorului, care nu sunt UTF-8
+valid: `T 1 2 0 5 1 -ÿ` are textul `""` în portare și singurul octet `C3` nativ. Un mesaj care
+numește șirul se schimbă odată cu el: pentru `S 5 -bold中`, nativul avertizează că stilul `bold` +
+`E4` nu este suportat, iar portarea citește stilul suportat `bold` și nu tipărește nimic. Numărul de
+operații și indicatorul de eroare de analiză sunt aceleași: ambele se opresc la număr și elimină
+operațiile de după el, fără avertisment.
+
+**De ce este acceptată.** Decizia mentenanței la
+[#330](https://github.com/knowvah/dot-engine/issues/330): fluxul de operații urmează C, iar
+caracterul parțial este eliminat. `src/xdot/parse-string-bytes.test.ts` îl fixează față de ieșirea
+libxdot.
+
+### A17. Ochi de pește topologic: poziții finite acolo unde C împarte la zero {#a17-topological-fisheye}
+
+**Afectate:** doar `@knowvah/dot-engine/topfish`, pentru un graf cu un singur nod, unul ale cărui
+noduri stau toate într-un loc sau pe o linie, sau unul cu atâtea noduri într-un loc încât o
+vecinătate întreagă (până la 41 de elemente) nu are întindere.
+
+**Ce diferă.** `rescale_layout_polar` din Smyrna (`lib/topfish/rescale_layout.c`) împarte la
+înălțimea aranjării și la lungimea medie a muchiilor din jurul fiecărui element și dă NaN sau
+infinit când una este 0. Portarea dă întotdeauna poziții finite în interiorul zonei. Arată și
+focarul ca element propriu când mai mult de `fineNodes` noduri stau pe el, acolo unde C îl poate
+contopi. Patru lucruri nu au niciun efect asupra cărora dintre imagini sunt corecte, dar fac ca
+imaginea portării să difere de o anumită rulare a Smyrna: ordinea vecinilor (cea a lui C urmează
+adresele de memorie), alegerea între două diagonale ale unor puncte de pe un cerc, numerele
+aleatoare (fixate aici) și zona, care nu este trunchiată la numere întregi.
+
+**De ce este acceptată.** Un vizualizator nu poate desena un nod la NaN.
+[ADR-0009](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0009-topological-fisheye.md)
+enumeră fiecare diferență cu motivul ei. `test/topfish/oracle.test.ts` compară fiecare pas cu cel al
+lui C și fixează pentru ce grafuri C nu dă o poziție finită; `src/topfish/topfish.test.ts` verifică
+pozițiile portării pe aceleași grafuri.
+
+### A18. Eliminarea suprapunerilor: muchiile Delaunay ale punctelor de pe un cerc — ÎNCHISĂ {#a18-delaunay-edges}
+
+Închisă de [U13](#u13): oracolul urmează acum aceleași reguli ca portarea
+([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md)),
+iar toate cele 14 rânduri xdot acceptate trec, la fel și rândurile lor `json`, imagemap și `plain`.
+Nu mai rămâne nicio intrare. De la 2026-12-23
+([#430](https://github.com/knowvah/dot-engine/issues/430)) până atunci, portarea lua diagonala din
+punctul cu cel mai mic număr dintre patru puncte de pe un cerc, unde nativul o lua pe cea la care
+ajungea întâmplător GTS, iar portarea păstra muchii ale înfășurătorii convexe pe care GTS le lăsa
+pe dinafară.
+[Pagina de comparație](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md)
+păstrează consemnarea.
+
 ---
+
+## Corecturi upstream preluate (seria U) {#u-series}
+
+Oracolul de conformitate este graphviz 16.1.3 plus patch-urile din
+`test/corpus/oracle-patches/`
+([ADR-0003](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0003-upstream-fix-forward.md),
+[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+Remedierea U1 a fost fuzionată upstream după eticheta 16.1.3, ca `e0c59b69a` (graphviz 17.0.0).
+Patch-ul preluat este acum acel commit fuzionat, adus prin cherry-pick pe eticheta 16.1.3.
+Un rând intră în seria U doar după ce merge request-ul său upstream este depus (ADR-0003, D2);
+patch-ul este preluat de atunci, iar portarea urmează remedierea din C. O remediere care există
+doar ca ramură de fork sau ca issue de fork rămâne unde este (de exemplu sub A15 sau în partea 10).
+O intrare din seria U nu este o diferență acceptată: portarea și oracolul cu patch-uri concordă,
+iar patch-ul este abandonat când remedierea ajunge într-o versiune pe care o fixăm.
+
+U2 până la U4 au fost preluate pe 2026-12-12, înaintea portării
+([#374](https://github.com/knowvah/dot-engine/issues/374)). Portarea urmează U2 de la
+[#376](https://github.com/knowvah/dot-engine/issues/376), U3 de la
+[#377](https://github.com/knowvah/dot-engine/issues/377) și U4 de la
+[#378](https://github.com/knowvah/dot-engine/issues/378).
+
+| U# | Remediere | Upstream (MR/issue) | Patch | Stare | Se abandonează când |
+|---|---|---|---|---|---|
+| U1 {#u1} | `canon` în `-Tplain` și `-Tplain-ext` nu mai citește memorie eliberată când tipărește o etichetă care nu are nevoie de ghilimele ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | fuzionat upstream (17.0.0), preluat pe 16.1.3 | la mutarea fixării pe o versiune care conține `e0c59b69a` |
+| U2 {#u2} | Un nod aflat și într-un cluster, și într-un set de ranguri iese din cluster oricare dintre cele două ar veni primul în intrare, deci clusterele și seturile de ranguri nu mai sunt unite: `rank.c:collapse_sets` rulează seturile de ranguri înaintea clusterelor. Schimbă 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 și 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (upstream `7bc51aef8`) | fuzionat upstream, preluat pe 16.1.3; portarea îl urmează de la [#376](https://github.com/knowvah/dot-engine/issues/376) | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U3 {#u3} | Un set constrâns atât la primul, cât și la ultimul rang rămâne pe primul, cu un avertisment, în loc să facă un ciclu (`trouble in init_rank`): `rank.c:minmax_edges`. Un set este pe primul rang ca `min` sau `source` și pe ultimul ca `max` sau `sink`. Schimbă 1328 și 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (upstream `4807dd738`) | fuzionat upstream, preluat pe 16.1.3; portarea îl urmează de la [#377](https://github.com/knowvah/dot-engine/issues/377) | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U4 {#u4} | `concentrate=true`: capetele muchiilor îmbinate sunt decupate la propriul nod, muchiile repetate către și dinspre clustere sunt desenate o singură dată, iar muchiile către porturi diferite ale unui nod nu mai sunt eliminate. Schimbă 2764, 2764_1, 2765, 2765_1 și graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (upstream `864ff4d98`, `9d92fadfd`, `8ef1a9aee`) | fuzionat upstream, preluat pe 16.1.3; portarea îl urmează de la [#378](https://github.com/knowvah/dot-engine/issues/378) | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U5 {#u5} | neato nu mai eliberează un poligon de două ori și nici nu pierde memorie când rutarea unei singure muchii eșuează: `multispline.c:genroute`, `neatosplines.c:makeSpline` | [graphviz!5184](https://gitlab.com/graphviz/graphviz/-/merge_requests/5184) / [graphviz#2883](https://gitlab.com/graphviz/graphviz/-/issues/2883) | `0007`, `0008`, `0009` (upstream `6ff8b0fc9` fără incrementarea reviziei pluginului, `842a7cf1f`, `54fcdfaab`) | fuzionat upstream, preluat pe 16.1.3; doar memorie, nimic de portat | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U6 {#u6} | `mode=hier` cu mai multe dimensiuni decât noduri nu mai scrie dincolo de vectorii de direcție: `stress.c:sparse_stress_subspace_majorization_kD` | [graphviz!5193](https://gitlab.com/graphviz/graphviz/-/merge_requests/5193) / [graphviz#2888](https://gitlab.com/graphviz/graphviz/-/issues/2888) | `0010` (upstream `7ca2a9cbe`) | fuzionat upstream, preluat pe 16.1.3; portarea îl urmează | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U7 {#u7} | `mode=KK` cu `model=circuit` sau `model=mds` își indexează matricele după id-ul nodului, nu după numărul de secvență. `model=circuit` dă acum o aranjare circuit pe un graf conex; înainte avertiza mereu și folosea drumurile cele mai scurte: `circuit.c:circuit_model`, `neatoinit.c:mds_model` | [graphviz!5194](https://gitlab.com/graphviz/graphviz/-/merge_requests/5194) / [graphviz#2889](https://gitlab.com/graphviz/graphviz/-/issues/2889) | `0012` (upstream `4e1ec91f8`) | fuzionat upstream, preluat pe 16.1.3; portarea îl urmează | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U8 {#u8} | fdp golește pointerii către nodurile derivate când eliberează graful derivat și îl eliberează când o aranjare de cluster eșuează: `fdpgen/layout.c` | [graphviz!5198](https://gitlab.com/graphviz/graphviz/-/merge_requests/5198), [graphviz!5200](https://gitlab.com/graphviz/graphviz/-/merge_requests/5200) / [graphviz#2891](https://gitlab.com/graphviz/graphviz/-/issues/2891) | `0011`, `0013`, `0014`, `0015` (upstream `e1cdadf8f`, `5d3e7ce8d`, `a8503da7c`, `92b342996`) | fuzionat upstream, preluat pe 16.1.3; portarea îi golește și ea, fără nicio schimbare în ieșire | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U9 {#u9} | `gvpack` își ține clonele de cluster în afara înregistrărilor de intrare și se oprește doar la erori, nu la avertismente | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (upstream `9f697e4cc`, `b257aea96`, `ff376b9dd`) | fuzionat upstream, preluat pe 16.1.3; `gvpack` nu este portat | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U10 {#u10} | `TB_balance` adună ponderile muchiilor pe 64 de biți: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | fuzionat upstream, preluat pe 16.1.3; nimic de portat: portarea adună ponderile ca numere double, care nu depășesc circular | la mutarea fixării pe o versiune care conține remedierea fuzionată |
+| U11 {#u11} | Eliminarea suprapunerilor Prism consideră că două noduri se suprapun doar când chiar se suprapun. De la Graphviz 12.0.0, orice două noduri aflate la o înălțime apropiată erau luate în calcul, oricât de departe, deci prism le ținea depărtate și nu putea micșora o aranjare care avea loc. O poziție NaN nu mai prăbușește baleiajul: `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | depus | se fixează o versiune care îl conține |
+| U12 {#u12} | Un capăt de muchie pe care o eroare de rotunjire îl pune chiar în afara poligonului de rutare (mai puțin de 1e-6) nu mai face `Pshortestpath` să eșueze: îl ia triunghiul cel mai apropiat. Înainte, dot pierdea muchia, iar celelalte motoare o desenau, împreună cu orice muchii paralele, pe o singură cale de rezervă: `shortest.c:Pshortestpath`, `findtri`; `triang.c:ccw` devine `area2`. Schimbă graphs-structs, tree-doc-dotguide-structs, tree-doc-infosrc-record și tree-graphs-directed-structs pe dot și unele dintre 2168_1 până la 2168_4, 241_0, 241_1, 42 și tree-graphs-undirected-ngk10_4 pe circo, twopi, neato, fdp și sfdp | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`, `0028` | depus; portarea îl urmează de la [#450](https://github.com/knowvah/dot-engine/issues/450) | se fixează o versiune care îl conține |
+| U13 {#u13} | Triangularea Delaunay nu mai folosește GTS. Este exactă, ia diagonala din punctul cu cel mai mic număr dintre cele de pe un cerc și dă același rezultat la fiecare rulare. Servește eliminării suprapunerilor din prism, `smoothing` din sfdp și rutării muchiilor în jurul obstacolelor, unde alte triunghiuri pot da altă rută: `delaunay.c:delaunay_tri`, `get_triangles`, `UG_graph`, `mkSurface`; noile `triangulation.c`, `delaunator.c`, `constrained.c`, `predicates.c`. Încheie A11 și A18 | [graphviz!5266](https://gitlab.com/graphviz/graphviz/-/merge_requests/5266), [graphviz!5267](https://gitlab.com/graphviz/graphviz/-/merge_requests/5267), [graphviz!5268](https://gitlab.com/graphviz/graphviz/-/merge_requests/5268), [graphviz!5269](https://gitlab.com/graphviz/graphviz/-/merge_requests/5269) / [graphviz#2920](https://gitlab.com/graphviz/graphviz/-/issues/2920) | `0029` to `0036` | depus (ultimele trei ca ciorne); portarea îl urmează de la [#433](https://github.com/knowvah/dot-engine/issues/433) | se fixează o versiune care îl conține |
+
+**Istoria U1.** Până la patch-ul 0001, eticheta eliberată era un defect de oracol acceptat
+(clasa A4, „canon() use-after-free”). `canon` (`lib/common/output.c`) elibera referința
+`agstrdup`-ată înainte de a returna șirul, deci nativul tipărea o etichetă goală sau cu gunoi
+pentru un text precum `\N` urmat de alt text. Portarea tipărea textul corect. Oracolul cu
+patch-uri tipărește și el acel text. Dintre cele 64 de intrări `plain` acceptate care se sprijineau
+pe el, 57 sunt retrase: fiecare id pe fiecare motor, cu excepția `graphs-b56`. Cele 7 intrări
+`graphs-b56` au rămas, cu un motiv nou: nativul scrie octetul brut Latin-1 al acelei etichete sub
+`charset=latin1`, iar portarea tipărea UTF-8. #207 le-a retras și pe acestea 7: cu intrare pe
+octeți, portarea scrie același octet brut ([A5](#a5-invalid-input-bytes-encoding-representation)).
+Upstream a remediat defectul la sursă: `e0c59b69a`, fuzionat, face `agstrcanon`
+(`lib/cgraph/write.c`) să returneze mereu bufferul apelantului, iar la 16.1.3 acel commit a
+înlocuit patch-ul `output.c` inițial.
 
 ## Portări în așteptare pentru 16.1.1 {#pending-16-1-1-ports}
 
@@ -1334,28 +1590,62 @@ sa este portată. Tabelul este păstrat ca istoric. Cele 34 de id-uri din #158, 
 `2783` (#164) și 14 intrări pe care 16.1.1 le-a adăugat sunt din nou conformant pe `dot`
 și au revenit în fiecare parcurgere.
 
-## Portări în așteptare pentru 16.1.2 {#pending-16-1-2-ports}
+## Portări 16.1.2 {#pending-16-1-2-ports}
 
-Oracolul a trecut de la graphviz 16.1.1 la 16.1.2 ([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
-Clasificarea re-liniei de bază (`plans/graphviz-16-1-2-rebaseline/classification/`) a urmărit
-până la o cauză fiecare rezultat care s-a schimbat. Doar două modificări upstream mută un
-rezultat din corpus: omiterea randării, descrisă în secțiunea următoare, și modificarea `mapc`
-de mai jos. Acestea nu sunt diferențe acceptate: fiecare este muncă deschisă în issue-ul ei.
+Oracolul a trecut de la graphviz 16.1.1 la 16.1.2
+([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
+Clasificarea re-liniei de bază (`plans/graphviz-16-1-2-rebaseline/classification/`) a urmărit până
+la o cauză fiecare rezultat care s-a schimbat. Doar două modificări upstream mută un rezultat din
+corpus: omiterea randării, descrisă în secțiunea următoare, și modificarea `mapc`. Niciuna nu este
+o diferență acceptată. Modificarea `mapc` este portată
+([#303](https://github.com/knowvah/dot-engine/issues/303)): `mapc` caută acum numele unui capăt de
+muchie în harta clusterelor și păstrează clusterul când `is_a_cluster` este adevărat, deci un capăt
+care numește un cluster `cluster=true` sau cu altă capitalizare devine o muchie de cluster, ca în
+nativ. Singurul său id din corpus, fdp `2717` (nativul se prăbușea la 16.1.1 și randează la 16.1.2),
+avea un nod în plus, `domestic_cats`; acum este egal cu aranjarea majoritară a nativului pe svg,
+xdot, `-Tdot`, `plain` și `json`, iar imagemap era deja conformant. `2717` nativ este
+nedeterminist: în 20 de extrageri per format dă una dintre două aranjări, cea majoritară în 13
+(`plain`) până la 18 (`json`) dintre ele (`plans/issue-303-mapc-is-a-cluster/harness/survey.md`).
+Omiterea randării nu este portată ([#299](https://github.com/knowvah/dot-engine/issues/299)):
+portarea păstrează comportamentul libgvc și randează după o eroare de aranjare. Cele 26 de id-uri
+ale sale din sondajul `dot` și cele 5 id-uri de motor sunt erori de oracol, iar cele 3 goldens își
+păstrează referința 16.1.1; vedeți [omiterea randării în 16.1.2](#render-skip-16-1-2).
 
-| issue | modificare upstream | id-uri mutate la 16.1.2 | motoare |
-|---|---|---|---|
-| [#303](https://github.com/knowvah/dot-engine/issues/303) | `mapc` decide dacă un subgraf este cluster cu `is_a_cluster`, nu după prefixul de nume `cluster` | 1: `2717`. Nativul se bloca la 16.1.1 și randează la 16.1.2; portarea adaugă în continuare un nod `domestic_cats` și diverge în parcurgerile xdot, `json` și `plain` (imagemap este conformant) | `fdp` |
-| [#299](https://github.com/knowvah/dot-engine/issues/299) | `dot` omite randarea când aranjarea raportează o eroare | 34 de id-uri din sondaj, 5 id-uri de motor și 3 goldens: vedeți [omiterea randării în 16.1.2](#render-skip-16-1-2) | toate |
-| [#300](https://github.com/knowvah/dot-engine/issues/300) | `flat_edges` sare peste buclele proprii în scanarea `other` | niciunul în corpusul parcurs | `dot` |
-| [#301](https://github.com/knowvah/dot-engine/issues/301) | `conc_slope` folosește o variantă de rezervă când un nod nu are muchii de intrare sau de ieșire | niciunul în corpusul parcurs | `dot` |
-| [#302](https://github.com/knowvah/dot-engine/issues/302) | `reallyroutespline` eșuează când nu se găsește niciun punct de împărțire | niciunul în corpusul parcurs (intrarea în carantină `2746` nu mai blochează nativul; este acum o randare omisă) | toate |
+Graphviz 16.1.2 adaugă șapte intrări. [#298](https://github.com/knowvah/dot-engine/issues/298) a
+admis șase dintre ele în corpus: `2745`, `2762`, `2762_1`, `2764`, `2764_1` și `2870_3`. `2762`,
+`2762_1`, `2764` și `2764_1` sunt conformant pe svg, xdot, `-Tdot`, `plain`, `json` și imagemap;
+`2745` a fost o randare omisă până când oracolul cu patch-uri a preluat graphviz!5211
+([U3](#u3)). `2764` și `2764_1` sunt intrările upstream pentru varianta de rezervă a lui
+`conc_slope` când un nod nu are muchii de intrare sau de ieșire, pe care
+[#301](https://github.com/knowvah/dot-engine/issues/301) a portat-o: pe acele două intrări,
+portarea constrângea atunci panta de capăt a unei muchii așa cum face 16.1.2, iar desenul era
+același, deoarece bucata de rută pe care o modelează acea pantă se află în interiorul nodului de
+la vârf. Atunci nicio ieșire nu s-a mutat pe cele 21 de intrări `concentrate=true` din corpus
+(126 de rânduri de id și format pe `dot`), inclusiv ale lor. De la graphviz!5212 ([U4](#u4)),
+muchia repetată care ajungea la varianta de rezervă nu mai este rutată, deci niciuna dintre
+intrări nu mai ajunge la ea.
+`2870_3` arunca o eroare în portare până când
+[#300](https://github.com/knowvah/dot-engine/issues/300) a portat modificarea care a remediat-o
+nativ (`flat_edges` sare peste buclele proprii în scanarea `other`, deci o buclă etichetată de rang
+0 nu mai adaugă un rang gol); acum este conformant pe aceleași șase formate. A șaptea, `2760`, era
+în carantină ca `oracle-crash`: nativul 16.1.2 moare cu o eroare de segmentare pe ea, iar upstream
+marchează testul ei drept eșec așteptat. Oracolul 16.1.3 cu patch-uri o randează ([U2](#u2)), iar
+portarea este egală cu el pe aceleași șase formate de la
+[#376](https://github.com/knowvah/dot-engine/issues/376), deci
+[#357](https://github.com/knowvah/dot-engine/issues/357) a admis-o. 16.1.3 curat moare în
+continuare cu o eroare de segmentare pe ea.
 
-Cele șapte intrări pe care 16.1.2 le adaugă (`2745`, `2760`, `2762`, `2762_1`, `2764`, `2764_1`,
-`2870_3`) sunt în carantină ca `pending-input` și nu sunt parcurse până când
-[#298](https://github.com/knowvah/dot-engine/issues/298) nu le admite.
+[#298](https://github.com/knowvah/dot-engine/issues/298) a admis și șase intrări care erau în
+carantină ca `oracle-crash`, dar nu prăbușesc oracolul: `2746`, `2761`, `2761_1` și trei fișiere
+din afara `tests/`, `tree-doc-infosrc-record`, `tree-doc-dotguide-structs` și
+`tree-graphs-directed-structs`. Nativul 16.1.2 se oprește cu 1 pe fiecare cu o eroare de aranjare,
+deci toate șase erau randări omise; `2761` și `2761_1` se randează de când oracolul preia
+[U2](#u2), iar cele trei id-uri `tree-*` de când preia [U12](#u12).
 
-**Stare la graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298), [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
-și [#314](https://github.com/knowvah/dot-engine/issues/314) sunt închise și portate, iar [#299](https://github.com/knowvah/dot-engine/issues/299) este închis ca
+**Stare la graphviz 16.1.3:** [#298](https://github.com/knowvah/dot-engine/issues/298),
+[#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
+și [#314](https://github.com/knowvah/dot-engine/issues/314) sunt închise și portate, iar
+[#299](https://github.com/knowvah/dot-engine/issues/299) este închis ca
 neportat (omiterea randării, secțiunea următoare).
 
 ## Portări 16.1.3 {#pending-16-1-3-ports}
@@ -1367,60 +1657,163 @@ Clasificarea re-liniei de bază
 s-a schimbat: o modificare din 16.1.3, un commit de portare pe main, un registru perimat
 sau variația nativului. Două modificări upstream mută un rezultat din corpus. Niciuna nu este o
 diferență acceptată; fiecare este muncă deschisă în issue-ul ei, urmărită din
-[#363](https://github.com/knowvah/dot-engine/issues/363).
+[#363](https://github.com/knowvah/dot-engine/issues/363), cu excepția cazului în care rândul ei
+spune că este portată.
 
 | issue | modificare upstream | id-uri mutate la 16.1.3 | motoare |
 |---|---|---|---|
-| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` și `init_job_pagination` saturează (`f9c0849b3`, `9602a6669`) | 2: `2783` și `2784`, conformant → structural-match în sondajul `dot`. Ambele ies din fiecare parcurgere (56 de rânduri) | `dot`; fiecare parcurgere de motor le pierde |
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | `ranksep` și `init_job_pagination` saturează (`f9c0849b3`, `9602a6669`) | 2: `2783` și `2784`, conformant → structural-match în sondajul `dot`. Ambele au ieșit din fiecare parcurgere (56 de rânduri). Portat: ambele sunt din nou egale cu nativul pe `dot`, iar tabelele se schimbă la următorul sondaj | `dot`; fiecare parcurgere de motor le pierde |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | `deriveGraph` și `genPorts` din fdp ordonează nodurile după `ND_id` (`eb0eda57c`, upstream 2879) | 10 rânduri pe 7 id-uri, toate oracol-nedeterministe la 16.1.2 și deterministe acum. `1652`, `2108`, `2371` și `2475_2` trec; `2475_1` diverge prin deriva solverului; pe `json`, `share-b124` este conformant, iar `tree-doc-infosrc-plugins` acceptat. Portarea ordonează deja după creare, ca 16.1.3 | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | saturarea ponderii în `basic_merge`; operațiile de text `_background`; `parseString` cu bară inversă escapată; `pack` citește `sortv` ca fără semn | niciunul în parcurgerile corpusului sau în goldens | `dot`; xdot; xdot; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | saturarea ponderii în `basic_merge` (#359: portată, împreună cu restul lui `basic_merge` și cu `merge_oneway`. Un graf ale cărui ponderi îmbinate depășeau INT_MAX arunca o eroare și acum se desenează. Celelalte sume de ponderi depășesc circular ca ale nativului de la [#403](https://github.com/knowvah/dot-engine/issues/403): `merge_chain`, factorul `group` și `merge` din newrank. O sumă care ajunge prin depășire la o pondere negativă aruncă eroarea de limită pe 32 de biți, acolo unde nativul se prăbușește sau se oprește cu 1; vedeți [#397](https://github.com/knowvah/dot-engine/issues/397)); operațiile de text `_background`; `parseString` cu bare inverse escapate (#361: analiza este portată, odată cu [#330](https://github.com/knowvah/dot-engine/issues/330); operațiile de text pe care le alimentează în `_background` nu sunt desenate până la #360); `pack` citește `sortv` ca fără semn (#365: portată. Un `sortv` negativ se înfășoară acum și își sortează componenta ultima, ca nativul; portarea îl citea ca 0 și o sorta prima. Citirea urmează libc din macOS, care citește cel mult 512 caractere din număr, iar glibc nu, deci un oracol construit pe Linux citește altfel un `sortv` mai lung. Componentele lui dot primesc un `sortv` doar de la un subgraf `_cc_<n>` al utilizatorului, pe care portarea nu îl refolosește încă, [#349](https://github.com/knowvah/dot-engine/issues/349)) | niciunul în parcurgerile corpusului sau în goldens | `dot`; xdot; xdot; `pack` |
 
-Graphviz 16.1.3 adaugă șapte intrări. Sunt în carantină ca `pending-input`
-până când [#357](https://github.com/knowvah/dot-engine/issues/357) le admite.
+### Intrările 16.1.3 {#inputs-16-1-3}
 
-## Omiterea randării în 16.1.2 (în așteptarea #299) {#render-skip-16-1-2}
+Graphviz 16.1.3 adaugă șapte intrări: `2750`, `2753`, `2754`, `2879`, `2880`, `xdot_span` și
+`xdot_slash_span`. Au fost în carantină ca `pending-input` până când
+[#357](https://github.com/knowvah/dot-engine/issues/357) le-a admis, împreună cu `2760`
+(secțiunea anterioară).
 
-Graphviz 16.1.3 păstrează omiterea.
+- **Conformant pe `dot`:** șase dintre ele și `2760` sunt egale cu nativul 16.1.3 cu patch-uri pe
+  svg, xdot, `-Tdot`, `plain`, `json` și imagemap.
+  - `2753` și `2754` sunt aceeași intrare de două ori: `flat_edges` cu `nslimit1=0`.
+  - `2880` folosește `splines=ortho`.
+  - `xdot_span` și `xdot_slash_span` nu desenează nicio operație `T` în nicio parte.
+    Al doilea pas upstream pentru `xdot_slash_span` (`neato -n1`) așteaptă
+    [#399](https://github.com/knowvah/dot-engine/issues/399).
+- **`2750` pe `dot`:** nativul se oprește cu 1 fără ieșire. Oprirea vine din bibliotecă, nu din
+  omiterea randării a comenzii `dot` (secțiunea următoare):
+  `lib/common/ns.c:x_cutval` raportează `Error: overflow when computing edge
+  weight sum` și iese. Portarea tipărește aceeași linie și aruncă un
+  `RenderError` (`src/layout/dot/ns-range.ts:cutvalOverflow`). Astfel rândul său din sondaj este
+  `oracle-error`.
+- **Alte motoare:** pe celelalte șapte motoare, toate cele opt id-uri sunt egale cu nativul pe
+  aceleași șase formate, cu excepția acestora:
+
+| id-uri | motor | diferență | cauză | issue |
+|---|---|---|---|---|
+| `2753`, `2754` | `sfdp` | triunghiul este desenat în altă orientare | [A1](#a1-floating-point-determinism-force-directed-engines): `pow(dist, 2)` din `spring_electrical_embedding` rotunjește diferit o cvasi-egalitate în libm din macOS și în `pow` al portării; `pcp_rotate` transformă deriva într-o rotație | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2750` | `sfdp` | pozițiile derivă cu cel mult 0.037 pt | A1, aceeași cvasi-egalitate `pow` | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+
+Cele opt id-uri nu au încă rânduri de sondaj sau de parcurgere. Ele intră în sondaj și în
+parcurgeri la următoarea rulare completă a mentenanței. Clasificarea este în
+`plans/issue-357-corpus-1613-inputs/classification.md`.
+
+## Omiterea randării în 16.1.2 (neportată, #299) {#render-skip-16-1-2}
+
+Graphviz 16.1.3 păstrează omiterea; numerele din această secțiune sunt la 16.1.3.
 
 Începând cu graphviz 16.1.2, comanda `dot` nu randează când aranjarea a raportat o
 eroare (commit upstream `19b33b581`, `cmd/dot/dot.c:main`): se oprește cu codul 1 și nu scrie
 nimic. Graphviz 16.1.1 se oprea tot cu 1, dar scria documentul aranjat pe jumătate. Portarea
 randează în continuare aceste intrări, ca 16.1.1.
-Dacă portarea urmează este [#299](https://github.com/knowvah/dot-engine/issues/299), care așteaptă o decizie a mentenanței; până atunci
-nimic din bibliotecă nu se schimbă pentru asta.
+
+Mentenanța a decis la [#299](https://github.com/knowvah/dot-engine/issues/299): nu se portează.
+La o eroare de aranjare (`agerr` la nivel de eroare), `dot` 16.1.2 nativ nu scrie nimic și se
+oprește cu 1. Portarea randează desenul și raportează eroarea prin `console.error` sau către un
+handler setat cu `agseterrf`, așa cum face libgvc cu `gvLayout` urmat de `gvRender`. Un desen
+randat după o eroare raportată provine dintr-o aranjare care a eșuat pe parcurs, deci poate fi
+incomplet.
+
+Un program care vrea omiterea din `dot` o poate construi din raportul de erori: instalați un handler
+cu `agseterrf`, randați, restabiliți handlerul anterior (apelul îl returnează) și abandonați desenul
+când handlerul a primit bucata `"Error"`. Fiecare mesaj ajunge la handler în bucăți: nivelul
+(`"Error"` sau `"Warning"`), apoi `": "`, apoi textul. Handlerul este la nivel de proces, nu per
+randare, și înlocuiește consola: fără handler, erorile merg la `console.error`, iar avertismentele
+la `console.warn`.
+
+- Modificarea upstream este în comandă, nu în bibliotecă. În `cmd/dot/dot.c:main` (liniile 70-77
+  la 16.1.2), bucla peste grafurile de intrare apelează `agreseterrors()` după `gvLayoutJobs` și
+  apelează `gvRenderJobs` doar când acesta returnează 0. Ramura `-P` (`gvPluginsGraph`, liniile
+  61-63) încă așază și randează fără verificare.
+  `agreseterrors` (`lib/cgraph/agerror.c:185`) returnează cel mai înalt nivel de eroare pe care
+  `agerr` l-a văzut de la ultima resetare și îl șterge, deci un avertisment nu omite randarea, iar
+  o eroare o omite.
+- Nicio funcție de bibliotecă nu apelează `agreseterrors`. La 16.1.2, apelanții săi sunt `dot`
+  (`cmd/dot/dot.c:71` și `:75`) și interfața Qt `gvedit`
+  (`cmd/gvedit/csettings.cpp:405`), două programe.
+- Deci un program care leagă libgvc și apelează `gvLayout`, apoi `gvRender`, primește în
+  continuare desenul după o eroare de aranjare. Portarea este o bibliotecă și face ce face libgvc.
+
+Proba este `digraph { ordering=bogus; a -> b }`
+(`plans/issue-299-render-skip-docs/harness/`):
+
+| build | cod de ieșire | ieșire | raportul erorii |
+|---|---|---|---|
+| `dot` 16.1.2 nativ cu patch-uri, `-Tsvg` | 1 | 0 octeți | stderr `Error: ordering 'bogus' not recognized.` |
+| `dot` 16.1.1 nativ cu patch-uri, `-Tsvg` | 1 | 1306 octeți | aceeași linie |
+| portare, `renderSvg(src, 'dot')` | n/a | 1294 de octeți, 2 noduri | `console.error`: `Error: ordering 'bogus' not recognized.` |
+| portare, cu un handler setat de `agseterrf` | n/a | desenul | handlerul primește `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` |
 
 Fără un document nativ nu există nimic de comparat, deci fiecare rând de mai jos este o
-eroare de oracol, nu o divergență și nu o diferență acceptată.
+eroare de oracol, nu o divergență și nu o diferență acceptată. Nu fiecare rând `oracle-error` este
+o randare omisă: oprirea nativă a lui `2750` vine din bibliotecă
+([intrările 16.1.3](#inputs-16-1-3)), deci nu este în acest tabel.
 
-**Sondajul `dot`, 34 de id-uri** (toate erau conformant la 16.1.1, cu excepția `2781` și
-`2781_1`, care erau structural matches), după prima eroare raportată de aranjare:
+**Sondajul `dot`, 26 de id-uri**, după prima eroare raportată de aranjare. 25 erau în sondaj la
+16.1.1 (toate conformant, cu excepția `2781` și `2781_1`, care erau structural matches). Celălalt
+1 a fost admis de [#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Sondajul rulat
+din nou la 16.1.3 îl înregistrează ca eroare de oracol.
 
 | prima eroare | id-uri |
 |---|---|
-| `trouble in init_rank` | `1213-1`, `1213-2`, `1328`, `1939`, `2471`, `2796` |
+| `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
-| `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs` |
+| `in routesplines, Pshortestpath failed` | `1332`, `2470` |
+| `in routesplines, Proutespline failed` | `2746` |
 | `in routesplines, illegal values of prev … and next …` | `2723` |
 | `lost … edge` | `1323`, `1323_1` |
-| `install_in_rank` | `1581` |
-| `rebuild_vlists: lead is null for rank 1` | `2825` |
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
-| `No or improper image file` | `2619_1`, `2619_2` și `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
+| `No or improper image file` | `2619_1`, `2619_2` |
 
-Ultimele cinci (`1879` până la `2821_2`) eșuează doar pentru că parcurgerile rulează nativul
-din rădăcina depozitului, unde fișierele de imagine numite de etichetele lor nu sunt găsite
-([#314](https://github.com/knowvah/dot-engine/issues/314)); rulate din propriul director, ambele versiuni de graphviz le randează.
-Sondajul rulat din nou la 16.1.3 le-a găsit pe toate cinci conformant, iar ele au reintrat în fiecare parcurgere.
+Alte patru id-uri, `1581`, `2761`, `2761_1` și `2825`, erau în tabel (`install_in_rank` și
+`rebuild_vlists: lead is null for rank 1`) până când oracolul cu patch-uri a preluat
+graphviz!5195 ([U2](#u2)). Nativul le randează acum pe toate patru, iar portarea este egală cu el
+de la [#376](https://github.com/knowvah/dot-engine/issues/376). Rândurile lor din sondaj rămân
+erori de oracol până la următorul sondaj complet. Pe `2761` și `2761_1`, portarea arunca o eroare,
+deoarece aranjarea unei componente împachetate ignoră un pas eșuat de minimizare a intersecțiilor
+([#235](https://github.com/knowvah/dot-engine/issues/235)). Acea lacună este încă deschisă în cod,
+dar nicio intrare cunoscută nu mai ajunge la ea.
 
-**Fiecare altă parcurgere.** Parcurgerile `-Tdot`, xdot, `json`, imagemap și `plain` și
-toate cele șapte parcurgeri de motor își iau id-urile din mulțimea conformant a sondajului,
-deci cele 18 dintre aceste id-uri care erau în acea mulțime nu mai sunt parcurse pe niciun
-motor și în niciun format: `1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`,
-`1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` și
-`graphs-structs`. Intrările lor acceptate din registrele per motor au fost
-retrase. Cele mai multe dintre ele se randează în continuare nativ pe celelalte motoare (89 din
-cele 126 de perechi de id și motor), deci motoarele pierd acoperire pe care ar fi putut să o păstreze.
+Alte două id-uri, `1328` și `2745`, erau în rândul `trouble in init_rank` până când oracolul cu
+patch-uri a preluat graphviz!5211 ([U3](#u3)). Nativul le randează acum pe ambele, cu un
+avertisment, iar portarea este egală cu el de la
+[#377](https://github.com/knowvah/dot-engine/issues/377). Rândurile lor din sondaj rămân erori de
+oracol până la următorul sondaj complet.
+
+Alte patru id-uri, `graphs-structs`, `tree-doc-infosrc-record`, `tree-doc-dotguide-structs` și
+`tree-graphs-directed-structs`, erau în rândul `Pshortestpath failed` până când oracolul cu
+patch-uri a preluat graphviz!5265 ([U12](#u12)). Nativul le rutează acum muchia cu port de
+înregistrare, iar portarea este egală cu el de la
+[#450](https://github.com/knowvah/dot-engine/issues/450). Rândurile lor din sondaj rămân erori de
+oracol până la următorul sondaj complet. `1332` și `2470` eșuează în continuare, în ambele părți:
+`triangulation failed` vine întâi, iar triunghiurile făcute până atunci sunt la 9.8 și 450 pt de
+punctul de capăt.
+
+De la [#302](https://github.com/knowvah/dot-engine/issues/302), portarea raportează
+`in routesplines, Proutespline failed` și `lost 00 1 edge` pentru `2746` ca nativul și tot scrie
+un document acolo unde nativul nu scrie niciunul (omiterea randării, neportată,
+[#299](https://github.com/knowvah/dot-engine/issues/299)); testul este
+`src/layout/dot/proutespline-fail-2746.test.ts`.
+
+Alte cinci id-uri, `1879`, `2619`, `2821_0`, `2821_1` și `2821_2`, erau în rândul de imagini până
+la [#314](https://github.com/knowvah/dot-engine/issues/314): instrumentul rula nativul din
+rădăcina depozitului, unde imaginile numite de intrările lor nu sunt găsite. Nativul rulează acum
+din rădăcina corpusului, ca suita de teste upstream, iar workerii portării dimensionează imaginile
+ca nativul (`test/corpus/corpus-image-sizer.ts`). Sondajul rulat din nou la 16.1.3 le-a găsit pe
+toate cinci conformant, iar ele au reintrat în fiecare parcurgere.
+
+**Fiecare altă parcurgere.** Parcurgerile `-Tdot`, xdot, `json`, imagemap și `plain` și toate
+cele șapte parcurgeri de motor își iau id-urile din mulțimea conformant a sondajului. Din cele
+29 de id-uri sondate care au încetat să se randeze la 16.1.2 (cele 25 de mai sus, plus `1328`,
+`1581`, `2825` și `graphs-structs`, care se randează din nou), 16 erau în acea mulțime, deci acele
+16 nu mai sunt parcurse pe niciun motor și în niciun format: `1213-1`, `1213-2`, `1323`,
+`1323_1`, `1328`, `1332`, `1581`, `1939`, `2470`, `2471`, `2516`, `2619_1`, `2619_2`, `2796`,
+`2825` și `graphs-structs`. Intrările lor acceptate din registrele per motor au fost retrase. Cele
+mai multe dintre ele se randează în continuare nativ pe celelalte motoare (89 din cele 112 perechi
+de id și motor), deci motoarele pierd acoperire pe care ar fi putut să o păstreze.
+`1879` și `2619` au fost și ele în afara parcurgerilor până la #314 și au reintrat la rularea din
+nou la 16.1.3; `1328`, `1581`, `2825` și `graphs-structs` reintră la următorul sondaj complet.
 
 **Pe motorul însuși, 5 id-uri** (rânduri xdot, `json`, imagemap și `plain`, toate
 trecute la 16.1.1):
@@ -1432,7 +1825,7 @@ trecute la 16.1.1):
 
 Registrele de erori de oracol etichetează aceste cinci `native-crash`, deoarece
 clasificatorul nu are altă clasă pentru „fiecare încercare a eșuat”; nativul se oprește cu 1 fără
-ieșire și nu se blochează.
+ieșire și nu se prăbușește.
 
 **Goldens, 3:** `pt-issue-31-inline`, `pt-issue-31-rubebe` și
 `pt-issue-31-zuduxu` își păstrează referința graphviz 16.1.1, deoarece 16.1.2 și
@@ -1483,11 +1876,11 @@ vârfului de săgeată **nu** îl abordează — este o diferență de poziție 
   în sine este acum corectă (b69 primește poligoanele de vârf de săgeată lipsă). Vedeți
   nota de agent `b69-concentrate-undermerge` pentru cauza rădăcină pe coordonata x.
 - **`1453`** — încă diverge pe o cauză `element-count` la nivel superior, fără legătură
-  cu vârful de săgeată `conc_opp_flag`.
+  cu vârful de săgeată conc_opp_flag.
 - **`2825`** — la momentul acestei remedieri a vârfului de săgeată, diverga pe o cauză
   `element-count` la nivel superior, fără legătură cu conc_opp_flag (acolo nu se declanșează
   nicio îmbinare de pereche opusă); între timp închisă de misiunea fix-2825-rebuild-vlists,
-  vedeți A4 mai sus.
+  vedeți A4 mai sus. Se așază fără eroare de la #376.
 
 Acestea sunt elemente urmărite de coordonată x / structurale, **nu** defecte de vârf de săgeată.
 
@@ -1498,10 +1891,8 @@ Misiunea de fidelitate 2.0 a făcut ca valorile de atribute neportate să eșuez
 [Erori și excepții](https://github.com/knowvah/dot-engine/blob/main/docs-site/guide/errors.md)).
 Ea a lăsat următoarele, consemnate în `plans/v2-fidelity/decision-journal.md`.
 
-**Zgomotos, neportat.** `overlap=voronoi` cu noduri suprapuse încă aruncă
-`UNSUPPORTED_FEATURE` în neato, twopi, circo și sfdp: ajustorul Voronoi
-însuși (algoritmul `vAdjust`) nu este portat. Testul de suprapunere care decide
-dacă se aruncă excepția este cel propriu lui C (`countOverlap` peste poligoanele de noduri din `poly.c`).
+**Zgomotos.** Doar `label_scheme=1` și `3` din sfdp cu `overlap=prism` sau `false`, unde nativul
+se prăbușește ([mai jos](#native-crashes-port-gaps)).
 
 **Lacune cunoscute, încă tăcute.** Portarea le randează fără eroare și
 diferă de Graphviz nativ. Găsite de misiunea `v2-silent-gaps`
@@ -1524,7 +1915,7 @@ diferă de Graphviz nativ. Găsite de misiunea `v2-silent-gaps`
   Diagnosticat cu un sfdp nativ instrumentat: pozițiile rămân identice bit cu bit
   până când un termen al forței de respingere, `pow(dist, 1 - p)` (`spring_electrical.c`,
   `p = -1`, deci `pow(x, 2)`), returnează cu 1 ulp mai puțin decât `x*x` din libm macOS
-  (`pow(1.4116727416983157, 2)`: libm `1.9928198986540394`, corect rotunjit
+  (`pow(1.4116727416983157, 2)`: libm `1.9928199296540394`, corect rotunjit
   `…396`; în macOS `pow(v, 2) != v*v` pentru 20 din 16201 de `v` eșantionate). Aceasta schimbă
   `Fnorm` al iterației la ultimul bit; răcirea adaptivă a sfdp o amplifică
   într-o aranjare diferită (adesea în oglindă). `armPow` al portării este `pow`-ul
@@ -1556,7 +1947,6 @@ diferă de Graphviz nativ. Găsite de misiunea `v2-silent-gaps`
   `tree-doc-dotguide-compound` (un `bb` de cluster deplasat cu 1.6e-14) diferă
   doar din acest motiv: cu valorile macOS injectate sunt egale cu nativul
   (graphviz 16.1.3).
-- **Prăbușiri native pe care portarea le definește.** Graphviz nativ se încheie cu 139 la neato `mode=KK` cu `model=mds` și o muchie cu `len` în aproape fiecare rulare (1 supraviețuitor din aproximativ 1500; `mds_model` indexează `GD_dist` cu un număr de secvență în bază 1: depășire de heap). Portul elimină celulele din afara intervalului, iar rezultatul său coincide cu acel supraviețuitor la 0,01. `circuit_model` indexează cu `AGSEQ` în bază 1 (`circuit.c:46`), deci rândul 0 al matricei sale nu este scris niciodată, iar matricea este singulară pe orice graf, conex sau nu: `mode=KK` nativ cu `model=circuit` nu produce niciodată un aranjament circuit. Când procesul supraviețuiește, afișează `Warning: graph <name> is disconnected. Hence, the circuit model` și revine la drumurile cele mai scurte; aceeași eroare citește dincolo de tabloul de pointeri de rând când ultimul nod creat are o muchie, deci nativul se încheie de obicei cu 139 (aproximativ 3 rulări din 4 pe graful de probă). Portul alege întotdeauna calea supraviețuitoare: avertismentul, apoi drumurile cele mai scurte, graf conex sau nu. Cu `pack=true`, nativul s-a prăbușit la fiecare rulare (0 supraviețuitori din peste 3000 pe fiecare din două grafuri); prin decizie, portul avertizează pe componentă sub un nume propriu (`_neato_cc0`, `_neato_cc1`, ...), folosește drumurile cele mai scurte și împachetează. Nu există ieșire nativă pentru această combinație; aranjamentul este egal cu `model=shortpath` nativ pentru același graf.
 - **Ordinea egalităților din VPSC urmează ordinea creării, nu adresa de heap.** `IncVPSC::splitBlocks` nativ parcurge un `std::set<Block*>` ordonat după adresa de heap în timp ce inserează în el, iar `CmpNodePos` departajează egalitățile de poziție după adresă, deci ieșirea nativă pentru `overlap=vpsc|ipsep` și `mode=ipsep` constrâns variază de la o rulare la alta când pozițiile sunt egale (un caz a dat 21 de rezultate distincte în 300 de rulări). Portul ordonează egalitățile după ordinea creării și vizitează mereu blocurile noi, deci ieșirea sa este deterministă. Egalitățile evenimentelor de baleiaj urmează libc++: portul conține un port al `std::sort`-ului său, deci ordinea egalităților coincide cu cea nativă. Este egală cu o rulare nativă eșantionată în cazurile de egalitate verificate. Cazul cu 40 de noduri (`dir1 n40`), care înainte nu coincidea cu niciunul din 29 de rezultate native eșantionate, este explicat: în 332 de rulări native, `libvpsc.a` al oracolului a dat 17 ieșiri distincte, în timp ce o copie nativă care ordonează doar `Blocks` după indexul de creare a dat 1 în 332, iar portul îi este egal bit cu bit. Ordinea adreselor blocurilor este întreaga diferență în acel caz; afirmația este măsurată doar pe `dir1 n40` (urmărire 110).
 
 ### `dim`, `dimen` și `z` (neato, sfdp) {#dim-dimen-and-z-neato-sfdp}
@@ -1567,16 +1957,36 @@ neato și sfdp așază în `dim` dimensiuni în fiecare mod, limitate la `MAXDIM
 
 Fiecare element spune ce face nativul și ce face portul.
 
-- **`mode=hier dim=4` pe două noduri.** Nativul scrie dincolo de `directions` (`lib/neatogen/stress.c:514`) și, în unele rulări, se oprește brusc (ieșire 133 în 5 din 16 rulări). Portul redă.
 - **`mode=hier dim=3` cu `len=0.001`.** Nativul moare prin semnal: 3 din 8 rulări la 19 noduri (SIGBUS) și 8 din 8 la 27 de noduri (SIGBUS, SIGSEGV, SIGTRAP). Stiva este `mfm_alloc` sub `stress_majorization_kD_mkernel`, ceea ce arată corupere a heap-ului; locul exact nu este dovedit. Portul redă, iar unde nativul supraviețuiește (19 noduri, 5 din 8 rulări) este identic octet cu octet.
 - **A doua așezare a lui fdp pe același graf variază în nativ cu adresele heap-ului.** `deriveGraph` și `genPorts` compară pointeri de noduri (`lib/fdpgen/layout.c:466,501,637`). Pe câte 12 rulări native, redarea 2 a lui `graphs-fdp` ca `plain` cade în 2 clase (1 și 11 rulări), iar `1581` ca `dot` în 2 clase (8 și 4 rulări); portul este identic octet cu octet cu clasa de 1 rulare a lui `plain` și în limita de 5e-13 față de clasa de 4 rulări a lui `dot`. Un nativ recompilat cu cele trei comparații pe `ND_id` se repetă 8 din 8 și este identic octet cu octet cu portul pe `plain`. O alegere doar a portului: `attach_attrs` nativ se încheie cu `undoClusterEdges` (`lib/common/output.c:403-404`). Scriitorii `json` și `json0` ai portului anulează proxy-urile înainte de scriere, ca C; scriitorii `dot` și `xdot` citesc proxy-urile `__0:`, deci pentru ei anularea rulează la următorul layout, nu la randare.
+  Issue de fork: https://gitlab.com/knowvah/graphviz/-/work_items/4 (ramura
+  `fix/fdp-pointer-compare`).
 - **neato pe un subgraf.** Nativul a ieșit cu 139 la așezarea ambelor subgrafuri ale singurului graf testat, un subgraf simplu și un cluster. Portul returnează o ieșire.
 - **`sep` sau `esep` fără un număr.** Pentru o valoare goală, spații sau un `+` singur,
   `sscanf` întoarce EOF, pe care `parseFactor` (`lib/neatogen/adjust.c:1019`) îl ia
   drept succes: programul nativ continuă cu două numere neinițializate. Portarea nu
   citește nicio margine din atribut, deci se aplică marginea implicită.
 
-### Rezultatele părții 11
+### Prăbușiri native și blocaje din portările 2026-12 {#native-crashes-port-gaps}
+
+- **`label_scheme=1` sau `3` cu `overlap=prism` sau `false` (sfdp).** Nativul se prăbușește la
+  fiecare rulare: `get_edge_label_matrix` (`lib/sfdpgen/post_process.c`) lasă `x00` nul pentru
+  aceste scheme, iar `StressMajorizationSmoother_smooth` îl citește. Portarea aruncă
+  `UNSUPPORTED_FEATURE`. Schemele `2` și `4` se randează, dar nativul însuși varia între rulări pe
+  unele grafuri la ultima măsurare, cu GTS ([U13](#u13)).
+- **`splines=compound` cu o muchie care începe în interiorul altui nod (fdp).** Nativul nu se
+  termină niciodată: `Pobspath` (`lib/pathplan/cvt.c`) merge înapoi de la un nod fără predecesor și
+  citește `dad[-1]`. Portarea încheie acel drum și desenează muchia.
+- **Ponderi de muchie ale căror valori de tăiere trec de 2147483647 (dot).** Nativul adună valorile
+  de tăiere într-un `int` (`treeupdate`, `lib/common/ns.c`). Când o astfel de sumă depășește
+  circular, nativul adesea ciclează la nesfârșit sau se prăbușește. Portarea păstrează suma
+  exactă și
+  desenează graful. Acolo unde și nativul desenează unul, cele două au fost egale
+  ([#403](https://github.com/knowvah/dot-engine/issues/403)).
+- **`ratio` cu etichete de muchie sub `neato -n2` sau `-n3`.** Nativul citește textul unei
+  etichete pe care a eliberat-o deja și se prăbușește. Portarea păstrează etichetele.
+
+### Rezultatele părții 11 {#part-11-outcomes}
 
 - **Șiruri lungi în ieșirea `xdot` și `dot` (închis).** Nativul rupe o valoare între ghilimele cu o bară inversă finală după 128 de coloane, sau după `linelength` al grafului rădăcină când acesta este 0 sau cel puțin 60 (`lib/cgraph/write.c:160-195,670-677`). Portul rupe acum șirurile familiei `_draw_` la fel, identic octet cu octet cu nativul.
 - **fdp `json` și `json0` cu muchii către clustere (închis).** Nativul anulează proxy-urile muchiilor de cluster înainte de a scrie json (`lib/common/output.c:403`); portul tipărea proxy-urile `__0:` și acum le anulează mai întâi. Fdp nativ 16.1.1 se termina cu 139 pe `2717` în orice format; 16.1.2 îl randează, iar de la [#303](https://github.com/knowvah/dot-engine/issues/303) `json` al portului este egal cu aspectul majoritar al nativului (`2717` nativ varia între două la 16.1.2; 16.1.3 îl dă doar pe acesta).
@@ -1626,6 +2036,12 @@ Acestea sunt limite deliberate ale domeniului, nu defecte. Biblioteca vizează *
   returnează `NULL`, iar CLI-ul nu afișează nimic; `parse` returnează în schimb un graf
   neorientat gol, iar `renderSvg` îl randează, deoarece API-ul returnează un `Graph` și
   un SVG per apel.
+- **Omiterea randării după o eroare de aranjare.** Începând cu graphviz 16.1.2, comanda `dot` nu
+  scrie nimic și se oprește cu 1 când aranjarea raportează o eroare. Nicio funcție de bibliotecă nu
+  face asta, deci portarea randează ca `gvLayout` și `gvRender` din libgvc și raportează eroarea
+  prin `console.error` sau `agseterrf`
+  ([omiterea randării în 16.1.2](#render-skip-16-1-2),
+  [#299](https://github.com/knowvah/dot-engine/issues/299)).
 - **Mecanisme exclusiv native** înlocuite cu echivalente sigure pentru browser: încărcarea dinamică
   a pluginurilor (`dlopen`) este înlocuită de înregistrarea statică a motoarelor/randatoarelor;
   citirile din sistemul de fișiere (fonturi, imagini, configurare) sunt înlocuite de

@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Prezentare generală
 
@@ -8,7 +8,7 @@ sursa DOT (sau un graf construit în cod) intră, iar SVG — sau JSON, xdot, DO
 hartă de imagine — iese, calculat integral în TypeScript, fără binar
 Graphviz nativ și fără WASM. Dacă nu ați randat încă nimic, începeți cu
 [Primii pași](/ro/guide/getting-started); această pagină este harta de deasupra
-acesteia — ce face biblioteca și pe care dintre cele trei puncte de intrare să îl alegeți.
+acesteia — ce face biblioteca și pe care dintre punctele sale de intrare să îl alegeți.
 
 ## Ce este DOT? Ce este Graphviz? {#what-is-dot-what-is-graphviz}
 
@@ -102,17 +102,21 @@ suprafață de import mai îngustă.
 | Analizez DOT fără a-l randa                          | `@knowvah/dot-engine` — `parse(dot)`             |
 | Configurez global măsurarea textului sau rezolvarea imaginilor | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Construiesc un graf în cod, fără text DOT                      | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Citesc nodurile, muchiile, subgrafurile și atributele unui fișier DOT fără a calcula aranjarea | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Citesc înapoi pozițiile calculate ale nodurilor/muchiilor/clusterelor           | `@knowvah/dot-engine/api` — `getLayout`          |
 | Randez într-un alt format decât SVG (JSON, xdot, DOT, hartă de imagine) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Controlez un backend propriu canvas/WebGL/PDF                  | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Afișez un graf foarte mare cu detalii în jurul unui singur nod      | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` este ușa *construire + inspectare*: construiți un graf
-programatic și citiți geometria de pe el. `@knowvah/dot-engine/render` este ușa
-*ieșirii*: transformați un graf (provenit din `parse()` sau din constructor) într-un
-format serializat sau într-un flux structurat de operații de desenare. Pachetul rădăcină
-`@knowvah/dot-engine` le reexportă pe ambele, plus funcția de conveniență `renderSvg`
-dintr-un singur pas și hook-urile de configurare globală — majoritatea proiectelor
-importă doar din rădăcină.
+programatic, citiți cu `readGraph` ce conține un graf analizat sau construit
+(fără aranjare) și, după aranjare, citiți de pe el geometria calculată cu `getLayout`.
+`@knowvah/dot-engine/render` este ușa *ieșirii*: transformați un graf (provenit din `parse()`
+sau din constructor) într-un format serializat sau într-un flux structurat de operații de
+desenare. Pachetul rădăcină `@knowvah/dot-engine` le reexportă pe ambele, plus funcția de
+conveniență `renderSvg` dintr-un singur pas și hook-urile de configurare globală —
+majoritatea proiectelor importă doar din rădăcină. `@knowvah/dot-engine/topfish` stă separat:
+primește pozițiile ca numere, iar rădăcina nu îl reexportă.
 
 ## Sisteme de coordonate, pe scurt
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Rețete
@@ -63,6 +63,7 @@ ceea ce plătiți de fapt.
 
 ## 3. Alegeți axa y pentru randatorul dumneavoastră
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -86,7 +87,7 @@ cadre de coordonate diferite, iar diferența nu se reduce la inversarea axei y:
 emițătorul SVG al lui `render` neagă fiecare coordonată y înainte de a scrie o
 primitivă de formă, apoi înfășoară întregul desen într-un singur `<g
 transform="scale(..) rotate(..) translate(tx,ty)">` care înglobează
-marginile paginii, chenarul și orice scalare/rotire din `size=`. `getLayout`
+spațierea paginii, marginea și orice scalare din `size=` sau rotire. `getLayout`
 omite toate acestea — returnează coordonate de model normalizate la o origine
 `(0, 0)`, fără nicio geometrie de pagină.
 
@@ -331,6 +332,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Semnătura completă a lui `addEdge` și comportamentul său de deduplicare în
+grafurile stricte le găsiți la `/reference`.
+
+## 7b. Listați nodurile și muchiile unui fișier DOT fără a calcula aranjarea
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -354,8 +360,14 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Semnătura completă a lui `addEdge` și comportamentul său de deduplicare în
-grafurile stricte le găsiți la `/reference`.
+**De ce:** `readGraph` citește ce spune fișierul fără a calcula vreo aranjare,
+deci costul său crește proporțional cu dimensiunea grafului și se potrivește
+fișierelor foarte mari. Nodurile se deosebesc după `index`, nu după nume: `"b"`
+și `<b>` sunt două noduri care se numesc amândouă `b`, iar muchiile își dau
+capetele ca indici în `nodes()`. O valoare cu `html: true` a fost scrisă ca
+`<...>` în fișier; este o intrare care nu prezintă încredere, așa că afișați-o ca
+text și nu o inserați niciodată într-o pagină ca marcaj. Pentru restul regulilor
+vedeți [`readGraph`](/ro/guide/api#readgraph).
 
 ## 8. Totul laolaltă
 
