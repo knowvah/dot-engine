@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CATALOG_KINDS, type FeatureEntry } from './catalog/schema.js';
+import { translateDefault } from './default-words/index.js';
 import { ALL_LOCALE_PREFIXES, DOCS_DIR, type SidebarGroup } from './i18n.js';
 import type { DocsGroupId, DocsStrings, KeywordRow } from './theme/docs-strings.js';
 
@@ -146,10 +147,11 @@ function keywordRows(root: string, prefix: string, entries: readonly FeatureEntr
   };
   return entries.map((entry) => {
     const type = entry.type === null ? undefined : byId.get(entry.type);
-    const { id, kind, appliesTo, engines, minimum, status, statusNote } = entry;
+    const { id, kind, appliesTo, engines, status, statusNote } = entry;
     return {
-      id, kind, appliesTo, engines, minimum, status, statusNote,
-      default: entry.default,
+      id, kind, appliesTo, engines, status, statusNote,
+      default: translateDefault(entry.default, prefix),
+      minimum: translateDefault(entry.minimum, prefix),
       label: labelOf(entry),
       anchor: anchorOf(entry),
       link: linkTo(entry),
