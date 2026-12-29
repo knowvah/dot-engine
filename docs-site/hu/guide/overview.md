@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Áttekintés
 
@@ -8,7 +8,7 @@ DOT forráskód (vagy kódból felépített gráf) megy be, SVG — vagy JSON, x
 esetleg képtérkép — jön ki, teljes egészében TypeScriptben kiszámítva, natív
 Graphviz bináris és WASM nélkül. Ha még nem renderelt semmit, kezdje az
 [Első lépések](/hu/guide/getting-started) oldalon; ez az oldal az afölötti
-térkép — mit csinál a könyvtár, és a három belépési pontja közül melyikhez
+térkép — mit csinál a könyvtár, és a belépési pontjai közül melyikhez
 érdemes nyúlni.
 
 ## Mi a DOT? Mi a Graphviz? {#what-is-dot-what-is-graphviz}
@@ -103,17 +103,22 @@ szűkebb importfelületet szeretne.
 | A DOT-ot feldolgozni renderelés nélkül | `@knowvah/dot-engine` — `parse(dot)` |
 | A szövegmérést vagy a képfeloldást globálisan beállítani | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Gráfot felépíteni kódból, DOT szöveg nélkül | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Egy DOT fájl csúcsait, éleit, részgráfjait és attribútumait elrendezés nélkül kiolvasni | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | A kiszámított csúcs-/él-/klaszterpozíciókat visszaolvasni | `@knowvah/dot-engine/api` — `getLayout` |
 | Az SVG-től eltérő formátumba renderelni (JSON, xdot, DOT, képtérkép) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Egyéni canvas/WebGL/PDF háttérrendszert meghajtani | `@knowvah/dot-engine/render` — `getDrawOps` |
+| Egy nagyon nagy gráfot egy csúcs körül részletesen megjeleníteni | `@knowvah/dot-engine/topfish` — `createFisheye` |
 
 A `@knowvah/dot-engine/api` az *építő + vizsgáló* ajtó: programozottan
-felépíthet egy gráfot, és kiolvashatja belőle a geometriát. A
-`@knowvah/dot-engine/render` a *kimeneti* ajtó: egy gráfot (akár a `parse()`-ból,
-akár az építőből) szerializált formátummá vagy strukturált rajzolásiművelet-folyammá
-alakít. A gyökér `@knowvah/dot-engine` csomag mindkettőt újra exportálja, plusz az
-egylépéses `renderSvg` kényelmi függvényt és a globális konfigurációs kampókat —
-a legtöbb projekt csak a gyökérből importál.
+felépíthet egy gráfot, a `readGraph` függvénnyel kiolvashatja, mit tartalmaz egy
+feldolgozott vagy felépített gráf (elrendezés nélkül), az elrendezés után pedig a
+`getLayout` függvénnyel a kiszámított geometriát. A `@knowvah/dot-engine/render` a
+*kimeneti* ajtó: egy gráfot (akár a `parse()`-ból, akár az építőből) szerializált
+formátummá vagy strukturált rajzolásiművelet-folyammá alakít. A gyökér
+`@knowvah/dot-engine` csomag mindkettőt újra exportálja, plusz az egylépéses
+`renderSvg` kényelmi függvényt és a globális konfigurációs kampókat — a legtöbb
+projekt csak a gyökérből importál. A `@knowvah/dot-engine/topfish` külön áll: a
+pozíciókat számokként veszi át, és a gyökér nem exportálja újra.
 
 ## Koordinátarendszerek röviden
 

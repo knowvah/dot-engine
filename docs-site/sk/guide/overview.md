@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Prehľad
 
@@ -8,7 +8,7 @@ na vstupe je zdrojový kód DOT (alebo graf zostavený v kóde), na výstupe SVG
 mapa obrázka — a všetko sa počíta výlučne v TypeScripte, bez natívnej binárky
 Graphviz a bez WASM. Ak ste ešte nič nevykreslili, začnite na stránke
 [Začíname](/sk/guide/getting-started); táto stránka je mapa, ktorá sa nad ňou nachádza —
-čo knižnica robí a ktorý z jej troch vstupných bodov zvoliť.
+čo knižnica robí a ktorý z jej vstupných bodov zvoliť.
 
 ## Čo je DOT? Čo je Graphviz? {#what-is-dot-what-is-graphviz}
 
@@ -102,17 +102,21 @@ importné rozhranie.
 | Naparsovať DOT bez vykreslenia                         | `@knowvah/dot-engine` — `parse(dot)`             |
 | Globálne nastaviť meranie textu alebo riešenie obrázkov | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Zostaviť graf v kóde, bez textu DOT                    | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Prečítať uzly, hrany, podgrafy a atribúty súboru DOT bez rozloženia | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Prečítať späť vypočítané polohy uzlov/hrán/klastrov     | `@knowvah/dot-engine/api` — `getLayout`          |
 | Vykresliť do iného formátu než SVG (JSON, xdot, DOT, mapa obrázka) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Ovládať vlastný backend pre canvas/WebGL/PDF            | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Zobraziť veľmi veľký graf s podrobnosťami okolo jedného uzla | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` sú dvere na *zostavenie a prehliadanie*: graf sa programovo
-skonštruuje a geometria sa z neho číta. `@knowvah/dot-engine/render` sú dvere na
+skonštruuje, pomocou `readGraph` sa prečíta, čo naparsovaný alebo zostavený graf obsahuje
+(bez rozloženia), a po rozložení sa z neho pomocou `getLayout` prečíta vypočítaná geometria. `@knowvah/dot-engine/render` sú dvere na
 *výstup*: graf (z `parse()` alebo z buildera) sa premení na serializovaný
 formát alebo štruktúrovaný prúd kresliacich operácií. Koreňový balík
 `@knowvah/dot-engine` re-exportuje oboje, navyše jednorazovú pohodlnú funkciu `renderSvg`
 a globálne konfiguračné háčiky — väčšina projektov importuje iba
-z koreňového balíka.
+z koreňového balíka. `@knowvah/dot-engine/topfish` stojí bokom: pozície prijíma ako čísla
+a koreňový balík ho nere-exportuje.
 
 ## Súradnicové sústavy v skratke {#coordinate-frames-briefly}
 

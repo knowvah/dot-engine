@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Referință de tipuri
@@ -21,10 +21,69 @@ scurt observația despre axa y oriunde câmpurile unui tip depind de cadru.
 
 ### `Graph`
 
-Un mâner opac către modelul intern al grafului. Returnat de `parse()` și de
-`createGraph().graph`. Transmiteți-l lui `render`, `getLayout` și `getDrawOps`;
-nu îl construiți și nu îl inspectați direct — constructorul și analizorul sunt
-singurele moduri acceptate de a produce unul.
+Un mâner către modelul intern al grafului. Returnat de `parse()` și de
+`createGraph().graph`. Transmiteți-l lui `readGraph`, `render`, `getLayout` și
+`getDrawOps`; nu îl construiți și nu îl inspectați direct — constructorul și analizorul
+sunt singurele moduri acceptate de a produce unul, iar `readGraph` este modalitatea de a
+citi ce conține.
+
+`@knowvah/dot-engine/api` și punctul de intrare rădăcină exportă și unele dintre tipurile
+pe care le folosesc membrii săi, astfel încât codul să le poată numi, de exemplu pentru a
+adnota nodurile transmise lui `addEdge`:
+
+| Tip | Ce este |
+|---|---|
+| `Node` | Un nod al modelului intern |
+| `Edge` | O muchie a modelului intern; `addEdge` returnează una |
+| `GraphInfo` | Starea de aranjare pe care o poartă un graf (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` sau `'strict-undirected'` |
+| `AttrKind` | Felul de obiect căruia îi aparține un atribut: `'graph'`, `'node'` sau `'edge'` |
+| `IdMap` | Id-urile numerice pe care graful le dă obiectelor fără nume propriu și cele înregistrate pentru numele locale (care încep cu `%`) |
+
+Sunt doar tipuri: `Node`, `Edge` și `IdMap` sunt clase în interiorul bibliotecii, dar
+niciun punct de intrare nu exportă un constructor. Ele oglindesc cgraph și poartă starea
+de aranjare.
+
+Tipurile pe care le folosesc membrii lor provin din aceleași două puncte de intrare, cu
+excepția celor proprii randatorului (`TextlabelT`, etichetele unui `Edge.info`, și
+`GvcContext`), pe care le exportă punctul de intrare rădăcină:
+
+| Tip | Ce este |
+|---|---|
+| `AttrMap` | Valorile atributelor unui graf, nod sau muchie (`attrs`), după nume. O clasă, exportată doar ca tip. `get` returnează textul unei valori; iterarea returnează șirul stocat, în care o valoare de tip HTML începe cu un caracter de marcare |
+| `NodeInfo` | Starea de aranjare pe care o poartă un nod (`Node.info`). `width` și `height` sunt în inci, `coord` în puncte |
+| `EdgeInfo` | Starea de aranjare pe care o poartă o muchie (`Edge.info`): porturile, etichetele și `spl`, spline-ul |
+| `EdgeList` | O listă de muchii și `size` al ei, așa cum le țin `NodeInfo` |
+| `Point` | `x` și `y` |
+| `Box` | Un dreptunghi: `ll` (stânga jos) și `ur` (dreapta sus) |
+| `Port` | Locul în care o muchie atinge un nod: un punct relativ la centrul nodului și modul de decupare acolo |
+| `Spline` | Curbele unei muchii: o listă de `Bezier` și caseta lor de încadrare |
+| `Bezier` | O curbă: punctele sale de control și vârfurile de săgeată `sp` și `ep`, cu indicatorii care spun dacă sunt setate |
+| `ArrowDrawOp` | O formă a unui vârf de săgeată: un `polygon`, `ellipse`, `polyline` sau `bezier`, restrâns după `kind`, în puncte |
+| `LayoutParams` | Parametrii de aranjare la nivel de graf: `size`, `ratio`, `dpi`, `margin` și așa mai departe |
+| `RatioKind` | Cum a fost dat `ratio`: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` sau `'expand'` |
+| `FontnameKind` | `fontnames` al grafului ca număr: 0 (nume native, implicit), 1 (`ps`) sau 2 (`svg`) |
+| `RankTable` | Rangurile unei aranjări dot: un tablou de `RankEntry` |
+| `RankEntry` | Un rang: nodurile sale în ordine și înălțimea sa |
+| `AdjMatrix` | O matrice de biți pe care dot o ține pentru muchiile din interiorul unui rang |
+
+Ultima grupă este starea de lucru a unui singur motor de aranjare, păstrată în
+`Node.info.alg`. Este utilă doar codului care lucrează în interiorul acelui motor:
+
+| Tip | Ce este |
+|---|---|
+| `NodeAlgData` | Uniunea tipurilor de mai jos, restrânsă după `kind` |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Rezervate: dot, neato și patchwork nu stochează nicio înregistrare, deci niciun nod nu are una dintre acestea |
+| `FdpAlgData`, `FdpDndata` | fdp: un nod al grafului de intrare și un nod al unui graf derivat |
+| `CircoNData`, `CircoCData` | circo: înregistrarea cu care pornește un nod și înregistrarea de lucru care o înlocuiește și pe care nodurile o păstrează după o aranjare (toate, în afară de primul) |
+| `TwopiAlgData` | twopi: locul nodului în arborele de inele |
+| `OsageAlgData` | osage: clusterul căruia îi aparține nodul |
+
+Aceste tipuri vă permit să numiți ce aveți în mână; ele nu sunt modalitatea de a-l citi.
+Pentru a citi un graf folosiți [`readGraph`](#citirea-unui-graf-analizat-readgraph),
+pentru a-i citi geometria folosiți
+[`getLayout`](#instantaneea-de-geometrie-getlayout), iar pentru a construi un graf
+folosiți `createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -88,6 +147,20 @@ interface GvGraphBuilder {
 }
 ```
 
+Returnat de `createGraph(...)`. `addSubgraph` returnează un constructor
+imbricat, cu domeniul limitat la acel subgraf; nodurile adăugate prin el sunt
+și membre ale grafului rădăcină. `.graph` este punctul de predare către
+`render`/`getLayout`/`getDrawOps`. Consultați
+[Construirea unui graf în cod](/ro/guide/build-a-graph).
+
+## Citirea unui graf analizat (`readGraph`)
+
+`readGraph(g)` returnează aceste vizualizări ale nodurilor, muchiilor, subgrafurilor și
+atributelor unui graf, fără aranjare. Pentru reguli vedeți
+[`readGraph`](/ro/guide/api#readgraph).
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -100,6 +173,14 @@ interface GraphReader {
 }
 ```
 
+`directed` este adevărat pentru `digraph`. `attributes()` dă atributele setate pentru
+graful însuși, cum ar fi `bgcolor`. `nodes()`, `edges()` și `subgraphs()` iterează în
+ordinea creării. Toate patru o iau de la început de fiecare dată când sunt iterate.
+Vizualizarea este vie: numărătorile și iterările arată graful așa cum este în momentul
+citirii.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -110,6 +191,17 @@ interface NodeView {
 }
 ```
 
+- `index`: locul nodului în `nodes()`, de la 0; acesta, nu `name`, este identitatea
+  lui.
+- `name`: numele ca text; `htmlName` este adevărat dacă a fost scris ca `<...>`.
+- `attributes()`: atributele proprii și valorile implicite `node [...]` în vigoare când
+  a fost creat. Unul care nu a fost setat niciodată lipsește; unul setat la `""` este
+  `""`.
+- `position()`: începutul lui `pos`, în puncte, cu y în sus, sau `null` dacă nu există
+  `pos` ori acesta nu începe cu două numere finite.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -118,6 +210,14 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: locul muchiei în `edges()`, de la 0.
+- `tail` / `head`: `NodeView.index` al nodului din care pleacă muchia și al celui în
+  care ajunge.
+- `attributes()`: atributele proprii și valorile implicite `edge [...]` în vigoare când
+  a fost creată, după aceleași reguli ca la un nod.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -128,6 +228,17 @@ interface SubgraphView {
 }
 ```
 
+- `index`: locul subgrafului în `subgraphs()`, de la 0; acesta, nu `name`, este
+  identitatea lui.
+- `name`: numele ca text. Unul scris fără nume are numele pe care i-l dă graphviz, `%`
+  și un număr.
+- `parent`: `SubgraphView.index` al subgrafului care îl conține pe acesta, sau `null`
+  dacă îl conține graful însuși.
+- `attributes()`: doar ce a fost setat în acest subgraf. O valoare pe care a copiat-o
+  din graful din jur lipsește.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -136,11 +247,9 @@ interface AttributeView {
 }
 ```
 
-Returnat de `createGraph(...)`. `addSubgraph` returnează un constructor
-imbricat, cu domeniul limitat la acel subgraf; nodurile adăugate prin el sunt
-și membre ale grafului rădăcină. `.graph` este punctul de predare către
-`render`/`getLayout`/`getDrawOps`. Consultați
-[Construirea unui graf în cod](/ro/guide/build-a-graph).
+`value` este textul; pentru un șir HTML, marcajul dintre `<` și `>`. `html` este adevărat
+dacă valoarea a fost scrisă ca `<...>`: ea vine din fișier, așa că afișați-o ca text și nu
+o inserați niciodată într-o pagină ca marcaj.
 
 ## Instantaneea de geometrie (`getLayout`)
 
@@ -311,35 +420,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 Opțiuni pentru `render`. `engine` are implicit `'dot'`. `inlineImages` (nou)
 are implicit `false`; când este `true`, emițătorul SVG inserează direct
 imaginile externe (`image=`/HTML `<IMG>`) ca URI `data:`, consultând
@@ -361,6 +441,55 @@ produce `RENDER_ERROR`. Motoarele `nop` și `nop2` fac același lucru ca `1` și
 `yAxis` ține de `getLayout`. `render` scrie în formatele text coordonate native
 cu y în sus, dacă nu setați `yInvert`.
 :::
+
+### Randare (asincron): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+La ce se rezolvă `renderAsync`: `output` randat în formatul cerut și fonturile web
+(faces) care au eșuat sau au depășit timpul (`fontIssues`, gol când toate s-au încărcat).
+Problemele de fonturi nu resping niciodată.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+La ce se rezolvă `renderSvgAsync`: același lucru, cu ieșirea numită `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+La ce se rezolvă `renderSvgInto`: elementul rădăcină `<svg>` pe care l-a inserat în
+pagină și problemele de fonturi.
+
+### Randare (asincron): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+La ce se rezolvă `AsyncRenderOptions.imageSizer`: dimensiunea intrinsecă a unei imagini
+în pixeli, sau `null` pentru o ratare (la fel ca o aruncare sau o respingere).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+La ce se rezolvă `AsyncRenderOptions.imageResolver`: octeții imaginii (cu un tip MIME
+opțional, altfel dedus din extensia fișierului), sau `null` pentru o ratare. Este
+consultat doar când `inlineImages` este `true`.
 
 ### `DrawOpsOptions`
 
@@ -422,8 +551,25 @@ type XdotColor =
 ```
 
 O culoare xdot de umplere/contur rezolvată: o culoare plină sau un gradient
-liniar/radial (`XdotLinearGrad`/`XdotRadialGrad` poartă fiecare
-`x0,y0,x1,y1[,r0,r1]` plus un tablou `stops: { frac: number; color: string }[]`).
+liniar/radial (`XdotLinearGrad`/`XdotRadialGrad`, mai jos).
+
+### Tipurile de conținut `Xdot*`
+
+Conținutul din `XdotOp` și `XdotColor`, exportat de `@knowvah/dot-engine/render` și de
+punctul de intrare rădăcină. Lungimile și coordonatele sunt în puncte, cu y în sus.
+
+| Tip | Câmpuri | Ce este |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | Centrul și semiaxele unei elipse, sau colțul din stânga jos, lățimea și înălțimea unei imagini |
+| `XdotPolyline` | `pts` | Punctele unui poligon, ale unei curbe Bézier sau ale unei linii poligonale: un tablou de `XdotPoint` |
+| `XdotPoint` | `x`, `y`, `z` | Un punct; `z` este întotdeauna 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Un rând de text; `x`, `y` este pe linia de bază, la capătul stâng, centrul sau capătul drept al textului, după cum spune `align` |
+| `XdotAlign` | | `'left'`, `'center'` sau `'right'` |
+| `XdotFont` | `size`, `name` | Fontul pentru textul care urmează |
+| `XdotImage` | `pos`, `name` | O imagine și `XdotRect` pe care îl umple. `name` este calea sau URL-ul dat de graf: nu prezintă încredere când sursa DOT nu prezintă, deci verificați-l înainte de a-l încărca |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | Un gradient de la un punct la altul |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | Un gradient de la un cerc la altul |
+| `XdotColorStop` | `frac`, `color` | O intrare din `stops`: o poziție de-a lungul gradientului, de la 0 la 1, și culoarea de acolo. `color`, ca și `clr` al unui `XdotColor`, este text neverificat: un atribut `_draw_` din sursa DOT poate pune orice acolo, deci aplicați-i escapare |
 
 ## Pachetul rădăcină (`@knowvah/dot-engine`)
 
@@ -441,6 +587,78 @@ Un nume de motor de aranjare. Registrul este deschis (motoare personalizate pot
 fi înregistrate pe un `GvcContext`), deci orice șir este acceptat;
 `(string & {})` păstrează autocompletarea din editor pentru cele încorporate
 fără a închide mulțimea. Consultați [Motoare de aranjare](/ro/guide/engines).
+
+### Tipurile `GvcContext`
+
+Ce primește un [`GvcContext`](/ro/guide/api#gvccontext-renderwithcontext):
+
+| Tip | Ce este |
+|---|---|
+| `LayoutEngine` | Un motor de aranjare pentru `register`: un nume `type`, `layout(g)` și `cleanup(g)` |
+| `RendererPlugin` | Un format de ieșire pentru `register`: un nume `type`, un `quality` și metodele apelate pentru fiecare parte a desenului |
+| `DebugOptions` | `options.debug` al constructorului: indicatori rezervați pentru diagnosticarea aranjării. Contextul îi stochează, dar nimic nu îi citește încă, deci setarea unuia nu are efect |
+| `DebugRecord` | Ce ar primi `DebugOptions.emit`, restrâns după `kind`. Nimic nu trimite încă vreunul |
+
+Un `RendererPlugin` propriu desenează singur spline-ul și vârfurile de săgeată ale unei
+muchii, în `beginEdge`, din `e.info`. Biblioteca trimite apoi etichetele muchiei prin
+`textspan`, `mapLabel`, `attachmentPolyline`, `beginAnchor` și `endAnchor`, iar pentru o
+etichetă html și prin metodele de formă, `usershape` și `emitMapRect`, așa cum face pentru
+fiecare randator. După ele apelează `endEdge`. Ce desenează un plugin în `endEdge` vine
+deci după etichete.
+
+Versiunea 2.21 și toate versiunile dinaintea ei nu trimiteau etichetele unei muchii. Un
+randator scris pentru una dintre ele poate avea nevoie de o modificare:
+
+- Dacă desenează etichetele din `e.info`, trebuie să înceteze, altfel fiecare etichetă
+  apare de două ori.
+- Dacă desenează spline-ul în `endEdge`, ar trebui să o facă în `beginEdge`, altfel
+  etichetele vin primele.
+- Dacă deschide un link în jurul întregii muchii, ar trebui să îl închidă tot în
+  `beginEdge`, altfel linkurile etichetelor sunt imbricate în el.
+- Dacă învelește un randator încorporat: randatorii svg și map desenează acum o muchie în
+  `beginEdge`, nu în `endEdge`, deci verificați unde își adaugă învelișul propria ieșire.
+
+Nu desenați nimic, inclusiv umplerea, cât timp `job.obj.pen` este `PenType.None`.
+Biblioteca reține textul unui astfel de obiect, dar tot apelează metodele de formă.
+
+Fiecare șir pe care metodele unui plugin îl primesc sau îl citesc din `job` vine din sursa
+DOT fără escapare, inclusiv culorile și numele de fonturi, deci aplicați-le escaparea
+pentru formatul pe care îl scrieți.
+
+Acestea sunt tipurile pe care metodele unui plugin le primesc sau la care ajung prin
+`job`. Punctul de intrare rădăcină le exportă, doar ca tipuri:
+
+| Tip | Ce este |
+|---|---|
+| `RenderJob` | O randare: `write` adaugă la ieșire, iar `obj` este starea obiectului care se desenează. Mai conține caseta grafului, setările de pagină și stratul. O clasă, exportată doar ca tip |
+| `ObjState` | Penița, umplerea, textul etichetei, linkurile și indiciile obiectului (`job.obj`). Cât timp se desenează caseta, bordura sau umplerea unui tabel sau a unei celule html, este în schimb o stare de pictare comună: `type` este `Node` și nu are părinte, etichetă sau link. Biblioteca o construiește; nu scrieți dumneavoastră una |
+| `GVColor` | O culoare, restrânsă după `type`: `'rgba'` (fiecare parte de la 0 la 1), `'hsva'` (de la 0 la 1), `'string'` (text, de obicei un nume, neverificat) sau `'none'` |
+| `TextSpan` | Un rând de text de etichetă cu fontul, dimensiunea, culoarea și alinierea sa, pentru `textspan`. `mathSvg` conține desenul dacă rândul este o formulă |
+| `TextlabelT` | O etichetă întreagă, pentru `mapLabel`: textul, fontul, poziția și dimensiunea ei |
+
+Enumerările pe care le folosesc aceste tipuri sunt și valori. Importați una pentru a
+compara cu ea, de exemplu `job.obj?.pen === PenType.None`:
+
+| Enumerare | Membri | Unde se folosește |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: partea care se desenează. Prima literă este graful, un cluster, coada sau capul unei muchii, un nod sau o muchie. `TDraw` și `HDraw` nu apar niciodată acolo: un randator desenează singur vârfurile de săgeată, în timpul `EDraw` |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, pe care nimic nu îl apelează încă |
+
+### `SvgParserLike`
+
+Partea din `DOMParser` pe care o folosește `renderSvgInto`: `parseFromString(source,
+'image/svg+xml')`, care returnează un `Document`. Transmiteți unul ca
+`RenderSvgIntoOptions.domParser` acolo unde fereastra documentului nu are `DOMParser`
+(sau, pentru un document fără fereastră, domeniul global nu are).
+
+Trebuie să raporteze marcajul greșit așa cum face `DOMParser`, cu un element
+`parsererror` în rezultat, sau să arunce o excepție; altfel se inserează un document
+parțial. Analiza nu trebuie nici să ruleze vreun script și nici să încarce vreo resursă,
+pentru că curățitorul încorporat lucrează pe documentul analizat.
 
 ### `ImageSizer`
 
@@ -487,7 +705,7 @@ bucățile pe care Graphviz nativ le scrie pe stderr. Valoarea returnată este
 ignorată. `agseterrf` returnează funcția anterioară; `null` restabilește
 consola. Vezi [`agseterrf`](/ro/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -507,6 +725,13 @@ interface TextSize {
 }
 ```
 
+Măsurare de text conectabilă, instalată prin `setTextMeasurer` (se livrează trei
+implementări încorporate: `EstimateTextMeasurer`, `LutTextMeasurer`,
+`CanvasTextMeasurer`). `yoffsetCenterline`/`yoffsetLayout` sunt metrici
+verticale opționale (linia de bază→linia centrală, linia de bază→ascendent);
+omiteți-le pentru a reveni la valorile implicite calibrate pango. Consultați
+[Măsurarea textului](/ro/guide/text-measurement).
+
 ```ts
 interface TextVariantFlags {
   readonly bold?: boolean;
@@ -514,12 +739,8 @@ interface TextVariantFlags {
 }
 ```
 
-Măsurare de text conectabilă, instalată prin `setTextMeasurer` (se livrează trei
-implementări încorporate: `EstimateTextMeasurer`, `LutTextMeasurer`,
-`CanvasTextMeasurer`). `yoffsetCenterline`/`yoffsetLayout` sunt metrici
-verticale opționale (linia de bază→linia centrală, linia de bază→ascendent);
-omiteți-le pentru a reveni la valorile implicite calibrate pango. Consultați
-[Măsurarea textului](/ro/guide/text-measurement).
+Varianta de font în care se măsoară o etichetă, așa cum o poartă `textfont_t.flags` din
+graphviz; un câmp absent înseamnă nici aldin, nici cursiv.
 
 ### `RenderResult` și erorile
 
@@ -548,6 +769,22 @@ interface GvError {
 eșec, în loc să arunce. Returnează pentru orice intrare DOT și aruncă doar
 pentru argumente invalide. Intrările din `errors` sunt date simple, fără
 `cause` și fără stivă.
+
+`expected` enumeră ce ar fi acceptat analizorul la poziția erorii. `GvExpectation` este un
+alias al tipului `Expectation` propriu analizorului, o uniune discriminată după `type`;
+ambele nume sunt exportate. La fel sunt și membrii ei, precum și tipurile pe care le
+folosesc:
+
+| Tip | `type` | Alte câmpuri |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: textul exact; `ignoreCase`: dacă literele mari și mici contează |
+| `ClassExpectation` | `'class'` | `parts`: caracterele, ca `ClassParts`; `inverted`: orice caracter în afară de acelea; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Niciunul: orice caracter |
+| `EndExpectation` | `'end'` | Niciunul: sfârșitul intrării |
+| `OtherExpectation` | `'other'` | `description`: numele unei reguli de gramatică |
+
+`ClassParts` este un tablou ale cărui elemente sunt caractere singure sau `ClassRange`; un
+`ClassRange` este o pereche, primul și ultimul caracter al unui interval.
 
 Fiecare eroare dot-engine aruncată extinde clasa abstractă `DotEngineError` și
 implementează `GvError`:
@@ -593,6 +830,25 @@ dot-engine. Greșelile apelantului aruncă un `TypeError` / `RangeError` /
 care doresc erori structurate fără `try`/`catch` ar trebui să folosească în
 schimb `tryRenderSvg`. Consultați [Erori și excepții](/ro/guide/errors) pentru
 fiecare cod.
+
+`DotEngineErrorOptions` este tipul lui `options` pe care îl primesc constructorii
+`DotEngineError`, `RenderError` și `InternalError`: standardul `ErrorOptions` (`cause`)
+plus `context`.
+
+## Compatibilitatea tipurilor
+
+Pachetul urmează semver, iar aceste reguli spun ce contează drept modificare
+incompatibilă (breaking) a unui tip exportat. O modificare incompatibilă cere o versiune
+majoră.
+
+- **Exporturi.** Eliminarea sau redenumirea unui export este incompatibilă.
+- **Câmpuri.** Redenumirea, ștergerea sau schimbarea tipului unui câmp dintr-un tip
+  exportat este incompatibilă. Adăugarea unuia nu este: un câmp nou are o valoare
+  implicită rezonabilă, deci codul existent funcționează în continuare.
+- **Interfețe pe care le implementați** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Un membru nou obligatoriu sau un parametru schimbat este
+  incompatibil. Membrii noi sunt opționali, cu o valoare implicită rezonabilă când
+  lipsesc.
 
 ## Relații
 
@@ -644,6 +900,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (imbricat) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

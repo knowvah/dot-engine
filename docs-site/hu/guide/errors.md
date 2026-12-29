@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -159,6 +159,7 @@ más kódot nem nevez meg.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Használati (a `ctx` nem `GvcContext`, a `g` nem objektum, a `format` nem sztring); `TypeError` `ERR_INVALID_ARG_VALUE` (nincs renderelő a `format`-hoz). A renderelési hibák becsomagolatlanul propagálódnak |
 | `setImageSizer(sizer)` | Használati (nem függvény és nem `null`) |
 | `setImageResolver(fn)` | Használati (nem függvény és nem `null`) |
+| `setMathRenderer(renderer)` | Használati (nincs `render` függvény, és nem `null`) |
 | `setTextMeasurer(measurer)` | Használati (nem `TextMeasurer` és nem `undefined`) |
 
 ### Mely függvények csomagolják be az idegen dobásokat

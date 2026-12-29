@@ -1,5 +1,5 @@
 ---
-sourceHash: 12e049203426e13c7eb44063b32533dd79b0c4da6f11ebcabd9896a019643825
+sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -18,7 +18,7 @@ különbség hibának számít, nem elfogadott viselkedésnek.
 > „megfelelő” (conformant) erre a tűrésen alapuló minősítésre utal. A teljes definíció:
 > [Megfelelőség](./conformance.md).
 
-Ahol a kimenet *valóban* eltér, ott az pontosan a három osztály egyikébe esik:
+Ahol a kimenet *valóban* eltér, ott az pontosan a négy osztály egyikébe esik:
 
 1. **Elfogadott eltérések** — olyan különbségek, amelyeket kivizsgáltunk, a gyökérokig
    megértettünk, és **szándékosan úgy döntöttünk, hogy nem tesszük őket megfelelővé**. Mindegyik korlátos,
@@ -30,6 +30,10 @@ Ahol a kimenet *valóban* eltér, ott az pontosan a három osztály egyikébe es
    fájlban találhatók.
 3. **Nem-célok** — szándékos hatókörhatárok (olyan formátumok és mechanizmusok, amelyek
    reprodukálását soha nem tűztük ki célul).
+4. **Magunkkal vitt upstream-javítások (U-sorozat)** — az orákulum egy upstream hibája, amelyet
+   kijavítottunk, és graphviz merge requestként beadtunk. Az orákulum-build foltként viszi
+   magával a javítást, így a port és az orákulum egyezik. Lásd
+   [Magunkkal vitt upstream-javítások](#u-series).
 
 A mérvadó, folyamatosan frissített nyilvántartások a
 [`PARITY-dot.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-dot.md)
@@ -73,6 +77,8 @@ rugómodell-alapú motorok). A `dot` motor *elrendezését* **nem** érinti ez a
 iteratív modell-determinizmus; a korábbi `dot` spline-vezetési
 lebegőpontos eltérések (A3, A8) lezártak, és alább történetként maradtak meg.
 
+<!-- Code review: GVBINDIR=/tmp/ghl1613-carried (and the sibling /tmp/ghl* dirs) sit in world-writable /tmp, so on a shared host another user could pre-create the directory and plant plugin libraries the native oracle would dlopen. Revisit if the oracle runs on a shared or multi-user machine or in CI with untrusted co-tenants. -->
+
 > **Hatókör, történetileg meg nem mért fenntartás — mára részben megmérve.** A
 > **fő dot-motoros SVG-felmérés** (`test/corpus/survey.ts`) továbbra is
 > **csak dot**: a natív orákulum a `GVBINDIR=/tmp/ghl1613-carried` alatt fut, amely
@@ -114,11 +120,11 @@ minden bemenetet a saját motorjával mér fel a `dot` helyett. A munka őszinte
 hogy az A1-et „nincs aktív eltérés a referenciaplatformon” szintre **szűkítsük**, és a
 platformok közötti fenntartást soha ne szüntessük meg; az eddigi eredmények (alább) tartják ezt a
 plafont: a `circo`/`twopi`/`osage` mindegyike felszínre hozott és gyökérokig elemzett néhány
-valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 942 elemes univerzumon (graphviz 16.1.3, #336 előtt mérve) 99.9/97.3/69.0%-ban
-van 0.5 pt-on belül a natívtól, vagyis a portolt
-aritmetika (`fma.ts`, `arm-pow.ts`, összehangolt PRNG) a legtöbb gráfnál tartja magát — és
-a 942 elemes univerzum minden eltérő azonosítója egyenként injektálással van tulajdonítva (megoldó-
-sodródás vs. portolási hiba), nem pedig osztályozatlan sodródásként hagyva. Lásd az alábbi iteratív motorok jellemzését.
+valódi A1/A9 esetet, a `neato`/`fdp`/`sfdp` pedig most a 955 elemes univerzumon (graphviz 16.1.3) 100/98.6/69.4%-ban
+van 0.5 pt-on belül a natívtól, vagyis a portolt aritmetika (`fma.ts`, `arm-pow.ts`, összehangolt
+PRNG) a legtöbb gráfnál tartja magát — és a 955 elemes univerzum minden eltérő azonosítója egyenként
+injektálással van tulajdonítva (megoldó-sodródás vs. portolási hiba), nem pedig osztályozatlan
+sodródásként hagyva. Lásd az alábbi iteratív motorok jellemzését.
 
 **Motorsáv-elfogadás: a twopi nyílcsalád.** <a id="a1-twopi-arrows-family"></a>
 A fenti idézetblokk a dot-motoros SVG-felmérést írja le, ahol az A1 nulla
@@ -145,7 +151,9 @@ a `graphs-arrowsize`/`nshare-arrows_dot`, ugyanazt a sodródást mutatja kisebb,
 csak pozícióbeli eltérésként, darabszám-átbillenés nélkül). A motorsáv szintjén elfogadva a
 `test/corpus/accepted-divergences-engines.json` útján, amelyet a `parity-report.ts` a
 `PARITY-twopi.md`-be kapcsol — ugyanazt az összekapcsolást végzi az `accepted.ts`
-a dot-sáv `PARITY-dot.md` fájljához.
+a dot-sáv `PARITY-dot.md` fájljához. Most mind a kilenc azonosító
+`oracle-nondeterministic` értéket mutat a twopi xdot sávon, mert maga a natív is
+változik rajtuk: lásd a lenti, döntésről szóló bekezdést.
 
 Az `oldarrows` gyökérokelemzése (2026-07-28) kijelölte a család pontszám-tünetének
 pontos átbillenési helyét. Az `i`–`Z`–`I` legyező egy gyűrűátmérőn kollineáris, és a
@@ -163,13 +171,30 @@ mindkét oldal kiírt akadályhalmazán pontosan reprodukálja mindkét oldal d�
 és az orákulum útvonalvezetés előtti `ND_pos` értékének a portolt változatba injektálása 0 eltérést ad
 (`attribution-twopi.json`) — az útvonalvezetés és a kibocsátás bájtra hű.
 
-**A natív program nem ismétli meg ezeket az éleket (2026-12-13, #336).** A natív program
-a `Z->I` és az `i->Z` élt futásról futásra kétféle vagy háromféle módon rajzolja, mert a
-GTS a foglalási cím szerint rendezi az éleket. #336 óta a portolt változatban kettő
-helyett egy él hibás, a natív program leggyakoribb rajzához mérve; egy olyan futáshoz
-képest, amely a `Z->I` élt egyenesen rajzolja, a portolt változat rosszabb, mint
-korábban. A fenti szöveg a #336 előtti állapotot írja le. Döntést itt kérünk:
-[#391](https://github.com/knowvah/dot-engine/issues/391).
+**[U13](#u13) óta (2026-12-26) a natív program megismétli ezeket az éleket.** Előtte a natív
+program a `Z->I` és az `i->Z` élt futásról futásra kétféle vagy háromféle módon rajzolta, mert
+a GTS a foglalási cím szerint rendezi az éleket, a twopi átfedéseltávolítása pedig a
+`lib/neatogen/overlap.c:call_tri` útján háromszögel. Ezért a kilenc azonosító a twopi xdot
+sávon `oracle-nondeterministic` értéket mutat, közülük öt a
+`test/corpus/oracle-nondeterministic.json` fájlbeli rögzítés (*pin*) révén
+([#391](https://github.com/knowvah/dot-engine/issues/391)). Most 40 futásból 40 egyetlen
+kimenetet ad mindegyik azonosítóra. A port #336 óta úgy rajzolja az `i->Z` élt, ahogy a natív,
+a `Z->I` élt pedig ott vezeti, ahol a natív egyenesen rajzolja: 10, 20 vagy 36
+rajzolásiművelet-eltérés, mind ezen az élen. A natív útvonalvezetés előtti pozícióinak
+injektálása mind a kilencen 0 eltérést ad (`attribution-twopi.json`), így a fenti mechanizmus
+továbbra is érvényes; csak az eltérő él, és az őt meghajlító oldal változott meg. A rögzítések
+megszűntek, és az `accepted-divergences-engines.json` fájl kilenc bejegyzése fogadja el a
+sorokat.
+
+**Rögzítések.** A rögzítések listája üres. A rögzítés olyan sort jelöl meg, amelynek natív
+kimenete úgy változik, hogy a végigfuttatás három további futása gyakran nem veszi észre; a
+fájl megjegyzése leírja, hogyan kell egyet mérni. A végigfuttatás saját feljegyzése az ilyen
+futásokról natív buildenként marad meg (`oracle-env.ts:oracleBuildSig`), mert egy magunkkal
+vitt folt véget vethet a változásnak.
+
+<a id="a1-fdp-b143-json"></a>A `graphs-b143` az fdp `json` sávján is rögzítve volt: a natív
+kétféle élcímke-pozíciókészletet adott. [U13](#u13) óta egyfélét ad (40 futásból 40), és a port
+egyezik vele.
 
 Az `1855` ugyanazon útvonalvezetés előtti PRISM lebegőpontos mechanizmus sugaras/csillag
 **tükör** változata (2026-07-11-én elfogadva): 31 levele pontosan körön fekvő, így a
@@ -184,8 +209,9 @@ ULP-eltérő levélpozíció visszaállítása az egész elrendezést visszabill
 tükörállapotába. Teljes gyökérokelemzés: `.agent-notes/twopi-radial-drift-rca.md` (döntési napló,
 2026-07-11).
 
-Ugyanez a csillag a `circo` sávon is eltér (elfogadva 2026-10-16, 599
-rajzművelet-eltérés, legfeljebb 0.71 pt). A portolt változat követi a clang
+Ugyanez a csillag a `circo` sávon is eltért (elfogadva 2026-10-16, 599
+rajzművelet-eltérés, legfeljebb 0.71 pt) [U13](#u13)-ig, és azóta átmegy: a háromszögelés már
+nem függ a foglalási címektől. Az alábbiak a történeti leírás. A portolt változat követi a clang
 FMA-összevonását és kiértékelési sorrendjét a `circpos.c` fájlban, így a
 PRISM-be belépő 32 pozícióból 31 bitre pontos. Az utolsó 1 ULP-vel tér el, mert
 a V8 és az Apple libm a `cos`/`sin` értékét három gyermekszögnél eltérően
@@ -204,19 +230,38 @@ tulajdonítva van, ahogy alább olvasható — az `engine-walk.ts` ezekhez a há
 „Iteratív motorok (±0.5 jellemzés)” szakaszban jeleníti meg őket a
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) fájlban,
 kifejezetten **nem** összevethetően a dokumentum többi részében szereplő ±0.01-es determinisztikus
-átmenési arányokkal. Jelenlegi számok a graphviz 16.1.3 ellen (942 elemes univerzum; az átmenési arány kihagyja
+átmenési arányokkal. Jelenlegi számok a graphviz 16.1.3 ellen (955 elemes univerzum; az átmenési arány kihagyja
 azokat a bemeneteket, amelyeket a C orákulum nem tud renderelni, és azokat, amelyeknél a natív kimenet
 futásról futásra változik, a [Megfelelőség](./conformance.md) szerint):
 
 | motor | felmért | ±0.5 pt-on belül | nem megfelelő | portolási hiba / időtúllépés | orákulumhiba | orákulum nem determinisztikus |
 |---|---:|---:|---:|---:|---:|---:|
-| `neato` | 942 | 939 (99.9%) | 1 | 0 | 1 | 1 |
-| `fdp`   | 942 | 907 (97.3%) | 24 | 1 | 7 | 3 |
-| `sfdp`  | 942 | 649 (69.0%) | 292 | 0 | 0 | 1 |
+| `neato` | 955 | 954 (100%) | 0 | 0 | 1 | 0 |
+| `fdp`   | 955 | 936 (98.6%) | 13 | 0 | 6 | 0 |
+| `sfdp`  | 955 | 663 (69.4%) | 292 | 0 | 0 | 0 |
 
-Azok a nem determinisztikus bemenetek, amelyeknél a natív kimenet futásról futásra változik, minden átmenési arányból kimaradnak: 3 az `fdp`-nél, 1-1 a `neato`-nál és az `sfdp`-nél. A graphviz 16.1.3 az fdp csomópontjait létrehozási sorrendbe rendezi ([#362](https://github.com/knowvah/dot-engine/issues/362)), ami az `fdp` nyolcából ötöt determinisztikussá tett a 16.1.2-nél. Közülük négy most átmegy, a `2475_1` pedig megoldó-sodródás miatt tér el. Az `fdp` portolási hibája az `1879` (`splines=compound`: a klasztereket kerülő élirányítás nincs portolva, [#354](https://github.com/knowvah/dot-engine/issues/354)). Visszakerült a végigfuttatásokba, amikor a felmérést újrafuttatták a 16.1.3-nál: a [#314](https://github.com/knowvah/dot-engine/issues/314) óta a natív a korpusz gyökeréből fut, ahol a képét megtalálja. A `neato`-nak és az `sfdp`-nek nincs portolási hibája. A `2783`, minden motor portolási hibája a 16.1.2-nél ([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)), a 16.1.3-nál kikerült minden végigfuttatásból ([#358](https://github.com/knowvah/dot-engine/issues/358)). Az `fdp` hét orákulumhibájából négy a [renderelési kihagyás](#render-skip-16-1-2) magán az `fdp`-n.
+Már egyetlen bemenet sem nemdeterminisztikus. A natív kimenet futásról futásra változott, amíg
+a graphviz GTS nélkül nem kezdett háromszögelni ([U13](#u13)). A `share-b51` és a `graphs-b143`
+az `fdp`-n, valamint a `linux.x86-neatosplines_neato1` az `sfdp`-n most minden futáskor
+ugyanazt adja, és átmegy. A `2620` és a `windows-proc3d` az `fdp`-n szintén (40 futásból 40,
+2026-12-26), és megoldó-sodródás miatt tér el. Az `1879` az `fdp`-n (`splines=compound`)
+portolási hiba volt, amíg a klasztereket kerülő élvezetést át nem portolták
+([#354](https://github.com/knowvah/dot-engine/issues/354)); most már csak a megoldó-sodródás
+miatt tér el. Az `fdp` hat orákulumhibájából négy a [renderelési kihagyás](#render-skip-16-1-2)
+magán az `fdp`-n.
 
-(Az univerzum 933-ról 942-re nőtt a graphviz 16.1.3-nál portolási változás nélkül. 11 id került a `dot` felmérés conformant-halmazába: az `1367` (bájthű bemenet, `678646ad`), az öt #314-es id, amelyek képeit a natív most megtalálja, és öt bemenet, amelyet a #298 beengedett. A `2783` és a `2784` kikerült belőle (#358).)
+(Az univerzum 957-ről 955-re csökkent 2026-12-25-én: a `2783` és a `2784` kikerült e motorok, a
+`circo` és a `twopi` végigfuttatásaiból
+([A10](#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines)).)
+
+(A natív fdp korábban összeomlott a `2239`-en, és egyes futásokban a `2620`-on. A `0011` folt
+([U8](#u8)) mindkét összeomlást megszünteti. A `2239` most minden alkalommal ugyanúgy
+renderelődik, és a port csak megoldó-sodródásban tér el; [U13](#u13) óta a `2620` is.)
+
+(Az univerzum 942-ről 957-re nőtt a 2026-12-16-tól 12-18-ig tartó teljes végigfuttatásokkal: 15
+id került a `dot` felmérés conformant-halmazába, köztük a `2783` és a `2784`.)
+
+(Az univerzum 933-ról 942-re nőtt a graphviz 16.1.3-nál portolási változás nélkül. 11 id került a `dot` felmérés conformant-halmazába: az `1367` (bájthű bemenet, `678646ad`), az öt #314-es id, amelyek képeit a natív most megtalálja, és öt bemenet, amelyet a #298 beengedett. A `2783` és a `2784` kikerült belőle.)
 
 (Az univerzum 898-ról 933-ra nőtt a graphviz 16.1.2-nél portolási változás nélkül: 53 id, amelyet korábbi portolási javítások már conformant-tá tettek, akkor került a végigfuttatásokba, amikor a `dot` felmérést újrafuttatták, a 18 renderelési kihagyásos id pedig kikerült.)
 
@@ -226,40 +271,59 @@ Azok a nem determinisztikus bemenetek, amelyeknél a natív kimenet futásról f
 A `neato` átmenési aránya 90.5%-ról nőtt, amikor a 16.1 diszasszemblyjének összevont
 stresszmagjai elérték az éles kD-utat (16.1 utáni folytatások, 5. rész, T15): 83
 azonosító, amely megoldó-sodródás miatt tért el, most átmegy, köztük a korábban
-elfogadott azonosítónkénti maradék `2619_2`, amelynek elfogadását visszavonták; a graphviz 16.1.2-nél a két ±0.5 pt-on kívüli `neato` azonosító a `2784` (A10) és a `2371` (A1-sodródás) volt; a 16.1.3-nál a `2784` kikerült a végigfuttatásokból, és a `2371` az egyetlen.)
+elfogadott azonosítónkénti maradék `2619_2`, amelynek elfogadását visszavonták; a graphviz 16.1.2-nél a két ±0.5 pt-on kívüli `neato` azonosító a `2784` (A10) és a `2371` (A1-sodródás) volt; a 16.1.3-nál a `2784` a következő `dot`
+felmérésig kikerült a végigfuttatásokból (#358), és a `2371` az egyetlen.)
 
 (Az első végigfuttatás, 2026-07-11-én 762 elemnél, 263/311/260 elemet mért
 ±0.5 pt-on belül — a mostani arányokra ugrást azóta beérkezett azonosítónkénti
 javítások hozták, főként a neato portolatlan `user_pos`/`P_SET` kezelése, a motorinicializálás
 összevonása és a `setEdgeType` makró-vs-függvény javítás.)
 
-Az első végigfuttatással ellentétben a 942 elemes univerzum minden eltérő sora egyenként tulajdonítva van a graphviz 16.1.3 ellenében: az injektáló eszköz
-(`test/corpus/attribute-divergence.ts`) a natív orákulum útvonalvezetés előtti
-`ND_pos` értékét a portolt változatba táplálja, és újra összehasonlít, és minden
-jelenlegi eltérő azonosító `drift-exonerated` (a portolt változat útvonalvezetése
-és kibocsátása pontosan reprodukálja az orákulumot, amint a megoldósodródást
-eltávolítjuk), az fdp `2717` (egy [függő 16.1.2-portolás](#pending-16-1-2-ports)), az fdp `1436`
-([#211](https://github.com/knowvah/dot-engine/issues/211): hét részgráfja ugyanazt a nevet viseli, ezért az eszköz nem tudja elhelyezni
-a dobozaikat) és az sfdp `graphs-clustlabel` ([#315](https://github.com/knowvah/dot-engine/issues/315)) kivételével. A hat fdp sor, a `2768`,
-`2768_1`, `2768_2`, `2769`, `2769_1` és `2769_2`, `drift-exonerated`-nek látszik, de
-a [#224](https://github.com/knowvah/dot-engine/issues/224) determinisztikus hiba; ezek nincsenek elfogadva az A1 alatt. Egy külön elfogadott, azonosítónkénti maradék: az sfdp `241_0`
-hoszt-libm `pow` sodródása (a T28 újradiagnosztizálta; injekciós sora `12dddc48` óta `drift-exonerated`). Az sfdp `2556` NaN elrendezése a második volt; a [#208](https://github.com/knowvah/dot-engine/issues/208) óta megegyezik a natívval, és az elfogadása kivonásra került ([A6b](#a6b-degenerate-nan-layout)). Az fdp `241_0` átmegy a(z)
-`fix(T9): start swapped cdt faces at the new diagonal as gts does` óta (lásd az fdp bekezdést az A9 alatt). Az fdp `2471` és az sfdp `2371` élfeliratainak pozíciói (`lp`) korábban
-injektálás után is eltértek, vagyis az xlabel-elhelyező másik jelöltet választott. A
-`2471` megszűnt, amint a portolt `dotneato_closest` úgy kerekít, mint a clang összevont
-de Casteljau-kiértékelése és DIST2-je: az élfeliratok horgonypontjai 1–2 ULP-vel tértek
-el, ami átbillentette az elhelyező szigorú tartalmazási tesztjét. A `2371` megszűnt,
-amint a port R-fája érték szerint másolja a téglalapokat, ahogy a C is. A `2471` natív
-fdp elrendezése futásról futásra változik, ezért a sora egy futást rögzít. (Az sfdp
-`42` A1-sodródás, lásd
+Az első végigfuttatással ellentétben a 955 elemes univerzum minden eltérő sora egyenként
+tulajdonítva van a graphviz 16.1.3 ellenében: az injektáló eszköz
+(`test/corpus/attribute-divergence.ts`) a natív orákulum útvonalvezetés előtti `ND_pos` értékét
+a portolt változatba táplálja, és újra összehasonlít, és minden eltérő azonosító
+`drift-exonerated` (a port élvezetése és kibocsátása pontosan reprodukálja az orákulumot, amint
+a megoldó-sodródást eltávolítjuk). Utolsóként az sfdp újonnan érkezett `2753` és `2754`
+([#257](https://github.com/knowvah/dot-engine/issues/257)), valamint a `2825`
+([#421](https://github.com/knowvah/dot-engine/issues/421)) azonosítóját tulajdonítottuk,
+2026-12-26-án. Az fdp `1436` kivétel volt a
+[#211](https://github.com/knowvah/dot-engine/issues/211)-ig, az fdp `2717` pedig addig, amíg a
+[#303](https://github.com/knowvah/dot-engine/issues/303) át nem portolta a 16.1.2 `mapc`-jét
+(lásd [16.1.2-portolások](#pending-16-1-2-ports)): a port most a natív többségi elrendezését
+adja. A graphviz 16.1.2-nél a natív saját kimenete a `2717`-re két elrendezés között
+váltakozott (a többségi a 20 futásból 13–18-ban, formátumtól függően); a 16.1.3 csak a többségi
+elrendezést adja, és a `2717` minden végigfuttatásban átmegy. Az fdp `1436`, `2760`, `2768`,
+`2768_1`, `2768_2`, `2769`, `2769_1` és `2769_2` egyetlen determinisztikus hiba volt
+([#224](https://github.com/knowvah/dot-engine/issues/224)), és a javítása óta minden
+végigfuttatásban átmegy: két azonos nevű klaszter, vagy egy azonos nevű klaszter és csúcs a
+natív `deriveGraph`-ban közös származtatott csúcson osztozik, a port pedig kettőt épített. Ha
+egy él két azonos nevű testvérklaszter közül az elsőből indul ki, a natív szegmentálási hibával
+leáll (`agedge` egy másik gráf csúcsán); a port kirajzolja a gráfot, és a klaszter csúcsainak
+elhelyezése közben figyelmen kívül hagyja azt az élt. Egy külön elfogadott, azonosítónkénti
+maradék volt az sfdp `241_0` hoszt-libm `pow` sodródása (a T28 újradiagnosztizálta; injektálási
+sora `12dddc48` óta `drift-exonerated`). A
+[#450](https://github.com/knowvah/dot-engine/issues/450) óta 0.01 pt alatt van, és az
+elfogadása visszavonásra került. Az sfdp `2556` NaN elrendezése a második volt; a
+[#208](https://github.com/knowvah/dot-engine/issues/208) óta megegyezik a natívval, és az
+elfogadása visszavonásra került ([A6b](#a6b-degenerate-nan-layout)). Az fdp `241_0` a
+`fix(T9): start swapped cdt faces at the new diagonal as gts does` óta átmegy (lásd az fdp
+bekezdést az A9 alatt). Az fdp `2471` és az sfdp `2371` korábban injektálás után is eltérő
+élcímke-pozíciókat (`lp`) tartott meg, vagyis az xlabel-elhelyező másik jelöltet választott. A
+`2471` megszűnt, amint a port `dotneato_closest` függvénye úgy kerekített, mint a clang
+összevont de Casteljau-kiértékelése és DIST2-je: az élcímkék horgonypontjai 1–2 ULP-vel tértek
+el, ami átbillentette az elhelyező szigorú tartalmazási tesztjét. A `2371` megszűnt, amint a
+port R-fája érték szerint másolta a téglalapokat, ahogy a C is. A `2471` natív fdp elrendezése
+futásról futásra változik, ezért a sora egy futást rögzít. (Az sfdp `42` A1-sodródás, lásd
 [`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md).)
-Az alábbi osztályelfogadás a felmentett halmazt formalizálja; az élő számok a
-motoronkénti irányítópultokon találhatók
+
+**Hol kezdődik az sfdp megoldójának eltérése (10. rész, T2).** Egy műszerezett natív sfdp, kis id-kön a porttal szemben nyomon követve, először a taszítóerő `pow(dist, 1-p)` kifejezésének utolsó bitjén tér el (`lib/sfdpgen/spring_electrical.c:625,617`; port: `spring-electrical.ts:260`). A `flatedge` esetén a `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` natívan `...8811p+2`-t, a portban `...8812p+2`-t ad; a `graphs-p` és az `1767` ugyanígy kezdődik. Az adaptív hűtés felerősíti a bitet: az 5. iterációban eléri `x[0]`-t, `max|dx|` a 100. iterációban 2.4e-9, a 200.-ban 3.9e-5, a lépés pedig a 244. iterációban átbillen. Ezt két ellenőrzött futás igazolja. A natív bitjeivel pontosan ennél a 8 hívásnál a `flatedge` 62090 soros nyoma azonos, a macOS valódi `pow`-jával egy Node-API-bővítmény mögött pedig a 292 nem teljesítő id közül 288 bitazonos nyomot ad (a másik 4, mind `overlap=false`, csak `xfinal`-nál tér el). A műveletsorrendet és a fúziót a megoldóban, a multilevelben, a quadtree-ben és a ritka kódban kizártuk. Ez a gazdagép libm-je, az A1 alatt elfogadva (lásd a `pow` pontot az alábbi ismert hiányok listájában); a `src/` nem változott, így a számok 632 a 929-ből maradnak. A csak macOS-en futó kísérlet nagyjából 923-ig jutott 929-ből; ez az orákulum `pow`-ját méri, nem olyasmi, amit a könyvtár minden gazdagépen meg tud tenni. A `Math.pow` a taszítóerőben a 292-ből 153-at teljesít, de 6 ma teljesítő id-t visszavet, ezért nem alkalmaztuk. A táblázat sfdp sora megegyezik a [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) soráéval: 3 eltérő plusz 291 elfogadott adja a 294-et a graphviz 16.1.3-nál, és egy id (`linux.x86-neatosplines_neato1`) szerepel ott nemdeterminisztikusként az orákulumnál.
+
+Az alábbi osztályelfogadás a felmentett halmazt formalizálja; az élő számok a motoronkénti
+irányítópultokon találhatók
 ([`PARITY-neato.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-neato.md),
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
-
-**Hol kezdődik az sfdp megoldójának eltérése (10. rész, T2).** Egy műszerezett natív sfdp, kis id-kön a porttal szemben nyomon követve, először a taszítóerő `pow(dist, 1-p)` kifejezésének utolsó bitjén tér el (`lib/sfdpgen/spring_electrical.c:625,617`; port: `spring-electrical.ts:260`). A `flatedge` esetén a `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` natívan `...8811p+2`-t, a portban `...8812p+2`-t ad; a `graphs-p` és az `1767` ugyanígy kezdődik. Az adaptív hűtés felerősíti a bitet: az 5. iterációban eléri `x[0]`-t, `max|dx|` a 100. iterációban 2.4e-9, a 200.-ban 3.9e-5, a lépés pedig a 244. iterációban átbillen. Ezt két ellenőrzött futás igazolja. A natív bitjeivel pontosan ennél a 8 hívásnál a `flatedge` 62090 soros nyoma azonos, a macOS valódi `pow`-jával egy Node-API-bővítmény mögött pedig a 292 nem teljesítő id közül 288 bitazonos nyomot ad (a másik 4, mind `overlap=false`, csak `xfinal`-nál tér el). A műveletsorrendet és a fúziót a megoldóban, a multilevelben, a quadtree-ben és a ritka kódban kizártuk. Ez a gazdagép libm-je, az A1 alatt elfogadva (lásd a `pow` pontot az alábbi ismert hiányok listájában); a `src/` nem változott, így a számok 632 a 929-ből maradnak. A csak macOS-en futó kísérlet nagyjából 923-ig jutott 929-ből; ez az orákulum `pow`-ját méri, nem olyasmi, amit a könyvtár minden gazdagépen meg tud tenni. A `Math.pow` a taszítóerőben a 292-ből 153-at teljesít, de 6 ma teljesítő id-t visszavet, ezért nem alkalmaztuk. A táblázat sfdp sora megegyezik a [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md) soráéval: 1 eltérő plusz 291 elfogadott adja a 292-t a graphviz 16.1.2-nél, és egy id (`linux.x86-neatosplines_neato`) szerepel ott nemdeterminisztikusként az orákulumnál.
 
 **Az A1-drift osztályelfogadás (iteratív motorok, számított tagság).**
 <a id="a1-drift-iterative-engines"></a> A `test/corpus/accepted-divergences-engines.json`
@@ -543,13 +607,24 @@ port 376->76 : M277.29,-4.51 C268.27,-1.69 257.65,0.32  247.89,-1.15 244.92,-1.5
 
 ### A4. Elismerten hibás állapotú orákulum (az init_rank / pathplan család) {#a4-oracle-in-an-acknowledged-broken-state-the-init-rank-pathplan-family}
 
-> **A graphviz 16.1.2 óta az orákulum semmit sem ír ehhez a családhoz.** A `dot`
-> már nem renderel, ha az elrendezés hibát jelez, ezért az `1581`, `1939`, `2470`,
-> `2471`, `2796`, `2825` és `graphs-structs` orákulumhibák a felmérésben, nem
-> conformant vagy diverged sorok; az `1435` érintetlen. A portolt változat ezeket
-> továbbra is az alábbiak szerint rendereli. Lásd [16.1.2 renderelési
-> kihagyás](#render-skip-16-1-2). Az alábbi szöveg a graphviz 16.1.1-ig tartó
-> állapotot írja le.
+> **A graphviz 16.1.2 óta az orákulum semmit sem ír ehhez a családhoz.** A `dot` már nem
+> renderel, ha az elrendezés hibát jelez, ezért az `1939`, `2470`, `2471` és `2796`
+> orákulumhibák a felmérésben, nem conformant vagy diverged sorok; az `1435` érintetlen. A
+> portolt változat ezeket továbbra is az alábbiak szerint rendereli. Lásd [16.1.2 renderelési
+> kihagyás](#render-skip-16-1-2). Az alábbi szöveg a graphviz 16.1.1-ig tartó állapotot írja
+> le.
+>
+> **A `graphs-structs` már nem tag.** Egy kerekítési hiba a rekordport-élének végpontját a
+> vezetési sokszögön kívülre tette. A foltozott orákulum a graphviz!5265 ([U12](#u12)) óta
+> elfogadja ezt a pontot: elvezeti az élt, és a port a
+> [#450](https://github.com/knowvah/dot-engine/issues/450) óta egyezik vele.
+>
+> **Az `1581` és a `2825` már nem tag.** Mindkettőben van egy csúcs, amely egy klaszterben és
+> egy utána deklarált rangkészletben is benne van, ami elrontotta a klaszter rangjait. A
+> graphviz!5195 kijavította ezt az okot ([U2](#u2)). A foltozott orákulum tartalmazza a
+> javítást, és a port a [#376](https://github.com/knowvah/dot-engine/issues/376) óta követi:
+> mindkét gráf hiba nélkül elrendeződik, és a port egyezik a natívval. Amit alább róluk
+> mondunk, az a javítás előtti állapot.
 
 **Érintett (graphviz 16.1 végigfuttatás):** `1435` (structural-match, maxΔ 0.39
 egyetlen spline-kontrollponton; a 15.x orákulummal szemben 503 volt — a csökkenést
@@ -603,8 +678,9 @@ A `2825` most `conformant` (4 elemű kimenet,
 bájtra azonos az orákuluméval). A mindkét rész teljes mechanizmus-nyomkövetését lásd:
 `.agent-notes/2825-rebuild-vlists-abort.md`. Az `1581` egyáltalán nem jut el
 az inkonzisztens állapotba (egy *másik* upstream klaszterablak-hiba, nem a `rebuild_vlists`), így
-a megmaradt gráfját teljes egészében elrendezi — ez a rés nyitva marad. Az orákulum kimenete
-az `1581`-en helyreállítási törmelék, upstream által definiált szemantika nélkül. Bizonyíték:
+a megmaradt gráfját teljes egészében elrendezte; ez a rés a
+[#376](https://github.com/knowvah/dot-engine/issues/376)-tal lezárult. Az orákulum kimenete
+az `1581`-en helyreállítási törmelék volt, upstream által definiált szemantika nélkül. Bizonyíték:
 [`1581`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1581.md).
 Mindegyik bemeneten a **C orákulum** a hibás, a
 graphviz saját beismerése szerint: a `2471`, az `1939` és az `1435`
@@ -617,7 +693,8 @@ upstream (hibajegyek:
 kísérlet, a [draft MR !4849](https://gitlab.com/graphviz/graphviz/-/merge_requests/4849),
 beolvasztatlan vázlat maradt (utoljára szerkesztve 2026-03-20). A `graphs-structs` a
 régi rekordvezetési-veszteség osztály (#102/#242/#274/#1323), amelyet a stabil
-graphviz 15.0.0 helyesen renderel — a fejlesztői build orákulumának regressziója.
+graphviz 15.0.0 helyesen renderel — a fejlesztői build orákulumának regressziója, amelyet a
+graphviz!5265 ([U12](#u12)) javított ki.
 
 **Mit csinál a C.** Az `init_rank` tagokon (`2796`, `2471`, `1939`)
 a natív dot x-koordináta segédgráfja irányított kört zár be a klaszterfal-korlát
@@ -692,41 +769,71 @@ Diagnosztikai artefaktumok: `.agent-notes/2471-stale-cluster-windows-missing-res
 
 ### A5. Érvénytelen bemeneti bájtok (kódolási reprezentáció) {#a5-invalid-input-bytes-encoding-representation}
 
-**Érintett:** `1367` (diverged, maxΔ 0 — pontosan egy szerkezeti eltérés).
+**Érintett:** a felmérésben a #207 óta egy sem. Az `1367` volt az egyetlen bejegyzés (diverged,
+maxΔ 0, egy szerkezeti eltérés); most **conformant**, és az elfogadását visszavontuk. Az A5
+alatt a sztring-API saját korlátja és az alatta levő két bekezdés marad.
 
-**Mi tér el.** A bemeneti fájl egy csúcsnév belsejében csupasz UTF-8 folytatóbájtot (`0x80`)
+**Mi tért el.** Az `1367` egy csúcsnév belsejében csupasz UTF-8 folytatóbájtot (`0x80`)
 tartalmaz. A C a csupasz 0x80–0xBF folytatóbájtokat „önmagukat reprezentáló érvényes
-karaktereknek” tekinti (`lib/common/utils.c:1200-1207`, nincs
-figyelmeztetés), és a csúcsnév `<title>` szövege teljesen megkerüli a karakterkészlet-átalakítást
-(az `agnameof` bájtjai közvetlenül a `gvputs_xml`-be folynak). Az orákulum SVG-je ezért
-a nyers bájtot tartalmazza, és a deklarált kódolása ellenére **nem érvényes UTF-8**. A portolt változat
-az érvénytelen UTF-8 bemenetet latin1 tartalékkal dekódolja
-(`0x80 → U+0080`), és jól formázott UTF-8-at bocsát ki (`\xc2\x80`).
+karaktereknek” tekinti (`lib/common/utils.c:htmlEntityUTF8`, nincs figyelmeztetés), és a
+csúcsnév `<title>` szövege teljesen megkerüli a karakterkészlet-átalakítást (az `agnameof`
+bájtjai közvetlenül a `gvputs_xml`-be folynak). Az orákulum SVG-je ezért a nyers bájtot
+tartalmazza, és a deklarált kódolása ellenére **nem érvényes UTF-8**. A korpusz tesztkerete
+korábban az ilyen fájlt Latin-1-ként dekódolta (`0x80 → U+0080`), így a port jól formázott
+UTF-8-at bocsátott ki (`\xc2\x80`).
 
-**Miért elfogadott.** A portolt változat I/O-határa JS-sztringek (böngészős könyvtár).
-Egy nyers érvénytelen bájt nem tud körbefordulni a `renderSvg` sztring-visszatérési
-értékén; a C-vel való bájtegyeztetés a kimeneti kódolás megrongálását jelentené minden
-fogyasztó számára. A latin1 tartalék tükrözi a C saját „Latin-1-ként kezelt” helyreállítási
-szemantikáját (`utils.c:1249`). Ez egy, a kód alatti — a reprezentációs réteg — korlát,
-nem egy hordozható viselkedés, amelynek portolását elutasítottuk.
-Az 1367-ben minden más megfelelő: az elemszámok (23 polyline /
-103 text / 44 polygon / 24 path) és az összes koordináta egyezik a
-decorate (T6) javítás után.
+**Hogyan zárult le.** Az
+[ADR-0005](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0005-byte-faithful-input.md)
+a portnak a C bájtmodelljét adja. A `parse` a fájl bájtjait `Uint8Array` formában kapja; az a
+bájt, amely nem része jól formázott UTF-8 sorozatnak, egyetlen pár nélküli alacsony
+helyettesítőként (U+DC00 + bájt) utazik, egy bájtnak számít a mérésben, és az `encodeBytes`
+ugyanazt a bájtot írja vissza. A korpusz workerei most bájtokat olvasnak és írnak, így ugyanez
+a változtatás lezárta a család többi tagját is: az `1472`-t (címkeszélességek, az xdot `T`
+bájtszáma, mindkét Latin-1 tartalék figyelmeztetés; `-Tdot` és `-Txdot` esetén bájtra egyenlő a
+natívval), a `graphs-b56` `plain` sorait hét motoron, valamint a `share-Latin1` és a
+`windows-Latin1` `json` sorait.
 
-**Ugyanez vonatkozik a HTML `SIDES` figyelmeztetésekre.** A `sidesfn`
-(`lib/common/htmllex.c`) az érték minden olyan bájtjára egyszer figyelmeztet, amely
-nem `l`, `t`, `r` vagy `b`. A bájtot `%c`-vel, az előjeles `char` értékét `%d`-vel
-írja ki. Nem ASCII betű esetén (`é` = `0xC3 0xA9`) a natív változat két különálló
-bájtot ír, így a stderr-je sem érvényes UTF-8. A port ugyanazt a két figyelmeztetést
-írja ki ugyanazokkal a számokkal (`-61`, `-87`). Mivel a figyelmeztetései
-JS-sztringek, minden bájtot az adott Latin-1 kódpontú karakterként jelenít meg (`Ã`,
-`©`).
+**Amire egy sztring továbbra sem képes.** A `renderSvg`, a `tryRenderSvg` és a `renderSvgAsync`
+sztringet vár, akárcsak a `parse(string)`. Egy sztringben nem lehet kifejezni „a `0x80`
+bájtot”: az U+0080 az érvényes, kétbájtos `C2 80` sorozat, és a port ezt méri és írja ki érte.
+Annak a hívónak, akinek egy nem érvényes UTF-8 fájlra a natív eredményére van szüksége, a
+`parse`-nak a bájtokat kell adnia. Ez az API szerződése, nem eltérés egyetlen korpuszsoron sem.
+A többi fennmaradó esetet az ADR-0005 sorolja fel: egy jól formázott többbájtos sorozat egy
+`charset=latin1` bájtos bemenetben (a C bájtonként alakítja át, a port megtartja a karaktert),
+valamint az érvénytelen bájtokat tartalmazó HTML-szerű címkék.
 
-**Ugyanez érvényes egyes numerikus karakterhivatkozásokra a címkékben.** A `htmlEntityUTF8` (`lib/common/utils.c`) maga írja ki a hivatkozás értékét egy–három bájtként. A `&#127;`, a `&#2047;`, egy helyettesítő (`&#55296;`–`&#57343;`) és minden `0xFFFF` feletti érték esetén (`&#128512;` eredménye `FF 98 80`) ezek a bájtok nem érvényes UTF-8-at alkotnak, és a natív változat változatlanul kiírja őket. A port a hivatkozás által megnevezett karaktert írja ki. A szöveg szélességét bájtonként becsli, így a címke szélessége is eltérhet. A HTML-címkéket ez nem érinti: az expat érvényes UTF-8-ra dekódolja a hivatkozásaikat.
+**A HTML `SIDES` figyelmeztetések a bájtot karakterként mutatják.** A `sidesfn`
+(`lib/common/htmllex.c`) az érték minden olyan bájtjára egyszer figyelmeztet, amely nem `l`,
+`t`, `r` vagy `b`. A bájtot `%c`-vel, az előjeles `char` értékét `%d`-vel írja ki. Nem ASCII
+betű esetén (`é` = `0xC3 0xA9`) a natív változat két különálló bájtot ír, így a stderr-je sem
+érvényes UTF-8. A port ugyanazt a két figyelmeztetést írja ki ugyanazokkal a számokkal (`-61`,
+`-87`). Mivel a figyelmeztetései JS-sztringek, minden bájtot az adott Latin-1 kódpontú
+karakterként jelenít meg (`Ã`, `©`). A #207 ezt úgy hagyta, ahogy volt (a hatókörén kívül
+esett).
 
-**Bizonyíték.**
-az [`1367`](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
-összehasonlító oldal (egymás melletti renderelés + bizonyítékrekord).
+**A címkék egyes numerikus karakterhivatkozásai megtartják a karakterüket.** A `htmlEntityUTF8`
+(`lib/common/utils.c`) maga írja ki a hivatkozás értékét egy–három bájtként. A `&#127;`, a
+`&#2047;`, egy helyettesítő (`&#55296;`–`&#57343;`) és minden `0xFFFF` feletti érték esetén
+(`&#128512;` eredménye `FF 98 80`) ezek a bájtok nem érvényes UTF-8-at alkotnak, és a natív
+változat változatlanul kiírja őket. A port a hivatkozás által megnevezett karaktert írja ki
+(helyettesítő esetén U+FFFD-t). A szöveg szélességét bájtonként becsli, így a címke szélessége
+is eltérhet. A HTML-címkéket ez nem érinti: az expat érvényes UTF-8-ra dekódolja a
+hivatkozásaikat. A bájtmodell most már el tudná tárolni a natív bájtjait, de a kiírásuk
+megváltoztatná a sztringbemenet kimenetét, amit a #207-ről szóló döntés kizárt; a kérdés a
+[#339](https://github.com/knowvah/dot-engine/issues/339).
+
+**A nyers DEL `charset=latin1` mellett megtartja egyetlen bájtját.** A `latin1ToUTF8`
+(`lib/common/utils.c`) csak akkor ír egy értéket egy bájtként, ha `0x7F` alatt van, így egy
+`charset=latin1` gráfban a natív a `7F` bájtot `C1 BF`-ként írja ki, ami nem érvényes UTF-8. A
+port megtartja az U+007F-et, ahogy a `&#127;` esetén is, sztringes és bájtos bemeneten
+egyaránt; ez ugyanaz a kérdés, #339.
+
+**Bizonyíték.** Az `1367`-hez, a #207 előtti állapot: [összehasonlító
+oldal](https://github.com/knowvah/dot-engine/blob/main/plans/fix-element-count-bucket/comparisons/1367.md)
+(egymás melletti renderelés + bizonyítékrekord). A lezáráshoz: az elérési sorok táblázata a
+[`plans/issue-207-byte-input/harness/survey-head.md`](https://github.com/knowvah/dot-engine/blob/main/plans/issue-207-byte-input/harness/survey-head.md)
+fájlban, valamint a `src/common/html-entities.bytes.test.ts` által visszajátszott 45
+orákulumpróba.
 
 ---
 
@@ -915,19 +1022,24 @@ Akkoriban ezt fordítási műtermékként elfogadtuk; a portolt változat ma má
 összevonja.
 Teljes diagnózis: `plans/ortho-2620-residual/analysis/2620-ortho-route.md`.
 
-**Emulált kivétel (nem elfogadott): `triang.c:ccw`.** Egy összevonási
-helyet bitre pontosan reprodukálunk ahelyett, hogy elfogadnánk: a pathplan `ccw` függvénye
-`fnmul`+`fmadd` műveletekké fordul (pontos első szorzat − kerekített második), így egy
-szakaszvégponttal bitre egyenlő lekérdezési pont ISON helyett ISCW/ISCCW eredményt ad. A
-`shortest.c:pointintri` ekkor elutasítja a sokszögcsúcs-végpontokat
-(„destination point not in any triangle”), és a `makeMultiSpline` sima
-vezetésre esik vissza minden összevont 2-ciklusnál — nagy, diszkrét,
-korpuszszintű viselkedés, amelyet a portolt változatnak egyeznie kell. A fenti `solve3`/`poly_init`
-helyekkel ellentétben (lefordított kifejezésfák mélyén, a javítás megcáfolva), a `ccw`
-egyetlen önálló lefordított függvény tiszta szemantikával, ezért
-a `src/pathplan/triang.ts` emulálja: sima double gyors útvonal
-konzervatív hibahatárral, ahol a sima és az összevont előjel bizonyíthatóan egyezik, és
-egy pontos Dekker-szorzatos + diadikus BigInt útvonal a nullához közeli esetekre.
+**Emulált kivétel (nem elfogadott): `visibility.c:area2`.** Egy összevonási helyet bitre
+pontosan reprodukálunk ahelyett, hogy elfogadnánk: a pathplan `area2` függvénye `fnmul`+`fmadd`
+műveletekké fordul (pontos első szorzat − kerekített második), így az előjele nem 0 egy szakasz
+minden pontjára, még a szakaszvégponttal bitre egyenlő lekérdezési pontra sem. A
+`src/pathplan/visibility.ts` ugyanazt a szorzatot vonja össze, a
+`src/pathplan/triang.ts:area2Sign` pedig az előjelet veszi: a sima különbség dönt ott, ahol a
+sima és az összevont előjel bizonyíthatóan egyezik, a nullához közeli esetekben pedig az
+összevont érték. A graphviz!5265 ([U12](#u12))-ig a függvény a `triang.c:ccw` volt, és a
+`Pshortestpath` meghiúsult, amikor ez az előjel egy végpontot minden háromszögön kívülre tett
+(„destination point not in any triangle”): a `makeMultiSpline` ekkor minden összevont
+2-ciklusnál sima vezetésre esett vissza. A
+[#450](https://github.com/knowvah/dot-engine/issues/450) óta egy 1e-6-nál kevesebbel kívül eső
+végpont a legközelebbi háromszöget kapja, mindkét oldalon.
+
+<!-- Code review: the translated divergences pages still describe
+triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
+the only signal. Revisit if the next translation pass skips divergences.md or
+graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -943,7 +1055,9 @@ csúcsok egy rangon/gyűrűn) az útvonalvezető négyszögeit valós aritmetik�
 a korlátozott Delaunay-átló átbillen, és az a folyosósokszög, amely az
 orákulumban elbukik a `Pshortestpath` lépésen („destination point not in any triangle” →
 sima spline tartalék), a portolt változatban sikerül (vagy fordítva). Az eredő
-splinek ~0.2–0.5 pt-tal térnek el. Az (immár lezárt) **A3**/**A8** testvére: egy redukálhatatlan
+splinek ~0.2–0.5 pt-tal tértek el. A graphviz!5265 ([U12](#u12)) óta egy folyosó már nem
+hiúsul meg azért, mert a kerekítés egy csúcsot kívülre tesz, így az osztálynak ez a hatása
+megszűnt; egy átbillent átló még választhat másik folyosót. Az (immár lezárt) **A3**/**A8** testvére: egy redukálhatatlan
 lebegőpontos hordozhatósági korlát a C forrásszemantika alatt — az egyeztetés
 az Apple libm pontos `sin`/`cos` kerekítésének JS-beli reprodukálását igényelné.
 
@@ -970,11 +1084,12 @@ címkejelölt-átbillenéssé kaszkádol. Egy helyesen kerekített hypot javít�
 MEGCÁFOLTUK: a `2343`-at kijavította, de regresszálta a `2168_3`-at, amelynek nyolcszög-méretezése
 ugyanazon a híváson megy át, ahol az orákulum értéke NEM a helyesen
 kerekített — nincs olyan determinisztikus hypot-szabály, amely mindkettőn egyezne az orákulummal).
-Az `2168_1` eredetileg ebbe az osztályba tartozott, de
-conformant lett, amint a portolt változat emulálta az orákulum fp-összevont `ccw`
-függvényét (pathplan `triang.ts`): a folyosóhibáját az FMA-val kiszámított
-`pointintri` csúcsvégpont-elutasítás szabályozza, amelyet a portolt változat most
-bitre pontosan reprodukál, így a CDT-átló ULP-döntetlen már nem bukkan fel ott.
+Az `2168_1` eredetileg ebbe az osztályba tartozott, de conformant lett, amint a portolt
+változat emulálta az orákulum fp-összevont `ccw` függvényét (pathplan `triang.ts`): a
+folyosóhibáját az FMA-val kiszámított `pointintri` csúcsvégpont-elutasítás szabályozta, amelyet
+a portolt változat bitre pontosan reprodukált, így a CDT-átló ULP-döntetlen már nem bukkant fel
+ott. A graphviz!5265 ([U12](#u12)) óta a folyosó egyik oldalon sem hiúsul meg, és az `2168_1`
+egyezik a natívval neato, circo, fdp és sfdp esetén.
 
 **Miért elfogadott (a redukálhatatlanságot egy kontrollált kísérlet bizonyítja).** Maga a
 CDT tisztázott: a portolt változat `mkSurface` függvénye a GTS
@@ -1049,7 +1164,7 @@ mint a twopi `1855`. Elfogadva 2026-07-11; teljes gyökérokelemzés:
 reggeli „átmenése” egy elavult orákulum-bináris műterméke volt, nem a portolt változat
 regressziója).
 
-**osage `1855` — akadálycsúcs-fp-contract szétkenődés.** A fenti twopi
+**osage `1855` — akadálycsúcs-fp-contract szétkenődés (osage, javítva).** A fenti twopi
 `1855` sugaras tükör bejegyzéstől különböző: az osage alatt a csúcsközéppontok bitre pontosak
 az orákulumhoz képest, és a 110 rajzolásiművelet-eltérés három akadályvezetésű él,
 amelyet egy csúcssor tükör oldalára tettek (X bitre pontos, Y tükrözött). A
@@ -1065,7 +1180,11 @@ tükör oldalra oldja fel. Kontrollált kísérlet: a C pontos akadálykoordiná
 az egyébként érintetlen portolt változatba injektálása **nulla** eltérő
 élt ad, teljesen tisztázva a legális elrendezést, a láthatóságot, a Dijkstrát és a spline-
 láncot; a C libm `cos`/`sin` értékeinek önálló injektálása hatástalan. Elfogadva
-2026-07-11; teljes gyökérokelemzés: `.agent-notes/osage-spline-family-rca.md`.
+2026-07-11; teljes gyökérokelemzés: `.agent-notes/osage-spline-family-rca.md`. Az `af7e291b` javította ki, amely az orákulum
+összevont szorzás-összeadásait modellezi: a 2026-12-16-i végigfuttatásban az osage `1855` átmegy
+xdot, json és plain esetén, így a motor-, json- és plain-bejegyzései megszűntek. Ugyanez a
+végigfuttatás vonja vissza az fdp `2183`, `56` és `graphs-viewport` json-bejegyzéseit, amelyek
+most megfelelnek.
 
 **b29 család (twopi, javítva).** A négy b29 változat egyetlen élen táncoló döntetlenen
 osztozott: az `EqmtTyp` élcímke (`Node14732->Node14731`) egy pontos placeLabels
@@ -1134,7 +1253,11 @@ a `node2.y` értéket egyetlen ULP-vel a `node8.y` fölé teszi a pontosan szimm
 értéket ezen a pontos döntetlenen; a csúcspozíciók és dobozok egyébként bitre azonosak az
 orákuluméval; **kivezetve 2026-10-18** — megfelel, mióta a port DIST2-je a clang összevont alakját használja, amely ezt a pontos döntetlent a C-vel azonosan dönti el).
 
-**sfdp motorsáv — `241_0` (átsorolva A9 → A1, 2026-10-23).**
+**sfdp motorsáv — `241_0` (átsorolva A9 → A1, 2026-10-23; visszavonva 2026-12-24).** A
+graphviz!5265 ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) óta nincs
+0.01 pt feletti eltérése: az alábbi sodródás továbbra is megvan, és csak az utolsó számjegyeket
+mozdítja el, mert most mindkét oldal elvezeti a gráf minden folyosóját (a natív négy végpontot
+az új ágon keresztül fogad el). A bekezdés többi része történeti leírás.
 <a id="a9-sfdp-fp-ties"></a> Az sfdp xdot motorsáv (`parity-sfdp.json`,
 natív `dot -Ksfdp -Txdot`, ±0.5) itt a `241_0`-t a CDT körön fekvő incircle döntetlenként
 tartotta nyilván. A `fix(T28)` ezt újradiagnosztizálta egy műszerezett natív sfdp-vel:
@@ -1154,8 +1277,8 @@ tartotta nyilván. A `fix(T28)` ezt újradiagnosztizálta egy műszerezett natí
 > CDT/libm incircle döntetlenként szerepelt. A küldetés mást talált
 > ([`comparisons/sfdp-42.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/sfdp-42.md)): az egykori folyosó-átbillenés
 > portolási oldali FMA-félreportolás volt a multispline folyosógeometriában,
-> amelyet a `f66ac638` javított (`fix(neato): mirror fma contraction in
-> multispline routing geometry`); injektált natív pozíciókkal a portolt változat
+> amelyet a `f66ac638` javított (`fix(neato): mirror fma contraction in multispline
+> routing geometry`); injektált natív pozíciókkal a portolt változat
 > most pontosan reprodukálja a natív xdot-ot. A megmaradt maradék (0.06-0.65 pt
 > csúcseltolódás) iteratív sodródás, amelyet a legdurvább szinten az Apple-libm
 > `pow(dist, 2)` és a portolt ARM `pow` közötti egyetlen 1 ULP-s eltérés indít el,
@@ -1178,7 +1301,7 @@ lapos él-eltérési bemeneteken 1 ULP-s eltérést látunk 6-ból 2-nél (Δ 7.
 5.7e-14) — a felosztási küszöb élen táncoló pontja, amely átbillenti a felosztásszámot.
 Redukálhatatlan: nincs olyan hordozható hypot, amely reprodukálná az Apple libm-et (az `arm-pow.ts`
 precedens ugyanarra a határra). Az `sfdp.241_0`, amelyet egykor ebben az osztályban fogadtunk el,
-a T28 óta A1-drift (lásd fent). Az `sfdp.42` **nem** ennek az
+a T28 óta A1-drift volt, és visszavonták (lásd fent). Az `sfdp.42` **nem** ennek az
 osztálynak a része: a nyilvántartásbeli bejegyzése A1 (`comparisons/sfdp-42.md`),
 és a fenti próba nem magyarázta meg.
 
@@ -1204,52 +1327,87 @@ ugyanez a vakfolt volt — egy friss sfdp-tulajdonítási újragenerálás (2026
 injektorral megerősítette, hogy az is 0-ra injektálódik, és az elfogadását eltávolítottuk (lásd a
 fenti `2095 reclassified` megjegyzést).
 
-**sfdp `2168_3` — az Apple libm `sin` 1 ULP eltérése a `poly_init`-ben (lezárva, visszavezethetetlen).** **Érintett:** sfdp `2168_3` (csak stderr: a port egy extra `Pshortestpath` figyelmeztetést ír ki; az xdot motorsáv bejárása sikeres, mert mindkét oldal egyenes vonalra esik vissza). **Mi tér el:** a `shapes.c:2329` a `temp = GAP / sin(gamma)` kifejezést számolja (port `src/common/poly-sizing.ts:379`); gamma = 1.0092081171617377 esetén a macOS libm 0.8464104077694533-at ad, a V8 a helyesen kerekített 0.8464104077694532-t (1 ULP). Az eltérés a multispline útválasztóba (`neatosplines.c:428,444` → `multispline.c:598`) az útválasztó 10/18. pontjaként jut el, y 28.391789367446776 vs …78; a körön fekvő trapézt (9, 10, 15, 16. pont) ekkor más Delaunay-átlóval háromszögeli, így az 1. él folyosópoligonja eltér, és a `Pshortestpath` a port poligonján meghiúsul. **Miért elfogadott:** egy kontrollált kísérlet, amely csak ezt a `sin`-értéket injektálja, a stderrt, a háromszögeket, a poligonokat és az xdot-ot a natívval azonossá teszi (az `atan2` önmagában nem); az sfdp pozíciók bitazonosak, az incircle predikátum, a pathplan, a `makeObstacle` hypot és a körvonalgyűrű aritmetikai sorrendje kizárva. Az egyezéshez az Apple `sin` bitpontos modellje kellene, amelynek forrása nem nyilvános; hordozható kód nem tudja reprodukálni (ugyanaz a határ, mint az `arm-pow.ts` precedensnél). **Bizonyíték:** [`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md), 2026-10-20 T13 sor.
+**sfdp `2168_3` — az Apple libm `sin` 1 ULP eltérése a `poly_init`-ben (lezárva 2026-12-24).**
+A graphviz!5265 ([U12](#u12), [#450](https://github.com/knowvah/dot-engine/issues/450)) óta
+mindkét oldal elvezeti az élt, és semmit sem ír ki, az xdot pedig bájtra egyenlő; a `sin`
+eltérés továbbra is megvan, és egyetlen kimenetet sem változtat meg. A bekezdés többi része
+történeti leírás. **Érintett:** sfdp `2168_3` (csak stderr: a port egy extra `Pshortestpath`
+figyelmeztetést ír ki; az xdot motorsáv bejárása sikeres, mert mindkét oldal egyenes vonalra
+esik vissza). **Mi tér el:** a `shapes.c:2329` a `temp = GAP / sin(gamma)` kifejezést számolja
+(port `src/common/poly-sizing.ts:379`); gamma = 1.0092081171617377 esetén a macOS libm
+0.8464104077694533-at ad, a V8 a helyesen kerekített 0.8464104077694532-t (1 ULP). Az eltérés a
+multispline útválasztóba (`neatosplines.c:428,444` → `multispline.c:598`) az útválasztó 10/18.
+pontjaként jut el, y 28.391789367446776 vs …78; a körön fekvő trapézt (9, 10, 15, 16. pont)
+ekkor más Delaunay-átlóval háromszögeli, így az 1. él folyosópoligonja eltér, és a
+`Pshortestpath` a port poligonján meghiúsul. **Miért elfogadott:** egy kontrollált kísérlet,
+amely csak ezt a `sin`-értéket injektálja, a stderrt, a háromszögeket, a poligonokat és az
+xdot-ot a natívval azonossá teszi (az `atan2` önmagában nem); az sfdp pozíciók bitazonosak, az
+incircle predikátum, a pathplan, a `makeObstacle` hypot és a körvonalgyűrű aritmetikai
+sorrendje kizárva. Az egyezéshez az Apple `sin` bitpontos modellje kellene, amelynek forrása
+nem nyilvános; hordozható kód nem tudja reprodukálni (ugyanaz a határ, mint az `arm-pow.ts`
+precedensnél). **Bizonyíték:**
+[`plans/post-16-1-followups-2/decision-journal.md`](https://github.com/knowvah/dot-engine/blob/main/plans/post-16-1-followups-2/decision-journal.md),
+2026-10-20 T13 sor.
 
 ---
 
 ### A10. V8 `Map` méretkorlát a poliominó-pakolásban (`2784`, öt pakoláson alapuló motor) {#a10-v8-map-size-limit-in-polyomino-packing-2784-five-pack-based-engines}
 
-**Állapot a graphviz 16.1.3-nál: nincs élő bejegyzés.** A 16.1.3 lapozási változása ([#358](https://github.com/knowvah/dot-engine/issues/358), `lib/common/emit.c:init_job_pagination`) a `2783`-at és a `2784`-et structural-match-csé teszi a `dot` felmérésben, így kikerültek annak conformant-halmazából és minden végigfuttatásból, nyilvántartási bejegyzéseiket pedig visszavonták. Maga a korlát változatlan, és újra érvényes, ha visszakerülnek a végigfuttatásokba. A szakasz többi része a graphviz 16.1.2-t írja le.
+**Állapot a graphviz 16.1.3-nál: élő, de 2026-12-25 óta kikerült a végigfuttatásokból, és
+nincsenek bejegyzései** (a szakasz utolsó bekezdése). A 16.1.3 telíti az oldalméretet
+([#358](https://github.com/knowvah/dot-engine/issues/358),
+`lib/common/emit.c:init_job_pagination`), és a port is, így a `2783` és a `2784` conformant a
+`dot` felmérésben. Maga a korlát változatlan. A port `Map maximum size exceeded` hibát dob
+mindkét azonosítón, mind az öt motoron, xdot, `json` és imagemap esetén (30 futásból 30,
+2026-12-14). A foltozott 16.1.3 orákulum lefut: a `2783`-on `circo` motorral a 2147483647
+lépést és 2 011 656 764 cellát ír ki, ugyanazokat a számokat, amelyeket a port elér, 68.4 GB
+rezidens memóriánál (2026-12-15).
 
-**Érintett:** a `2784` és a `2783` a `circo`, `twopi`, `neato`, `fdp` és `sfdp` motoron.
-A portolt változat hibát dob mind az öt motor xdot, `json` és imagemap végigfuttatásán.
-A `plain` végigfuttatásokon maga a natív orákulum sem fut le a végigfuttatás 300 s-os
-időkeretén belül, így ezek a sorok orákulumhibák (kivétel a `2783` az `sfdp` `plain-ext`
-végigfuttatásán: a natív lefut, a portolt változat hibát dob). A natív 180–410 s-ig tart
-ezeken a bemeneteken, így egy `json` vagy imagemap sor is orákulumhibának látszhat, ha a
-gép terhelt. A `dot`, `osage` és `patchwork` motoron mindkettő átmegy.
+A szakasz többi része a graphviz 16.1.2-t írja le.
 
-A `2783` ugyanolyan szerkezetű, mint a `2784`, és a graphviz 16.1.2-nél került a végigfuttatásokba. A
-15 portolási hibasorának még nincs nyilvántartási bejegyzése, ezért a vezérlőpultok elfogadatlan portolási
-hibákként mutatják őket; ugyanígy a `2784` `json` sorait a `twopi`, `neato`, `fdp` és
-`sfdp` motoron.
+**Érintett:** a `2784` és a `2783` a `circo`, `twopi`, `neato`, `fdp` és `sfdp` motoron. A
+portolt változat hibát dob mind az öt motor xdot, `json` és imagemap végigfuttatásán. A `plain`
+végigfuttatásokon maga a natív orákulum sem fut le a végigfuttatás 300 s-os időkeretén belül,
+így ezek a sorok orákulumhibák (kivétel a `2783` az `sfdp` `plain-ext` végigfuttatásán: a natív
+lefut, a portolt változat hibát dob). A natív 180–410 s-ig tart ezeken a bemeneteken, így egy
+`json` vagy imagemap sor is orákulumhibának látszhat, ha a gép terhelt. A `dot`, `osage` és
+`patchwork` motoron mindkettő átmegy.
+
+A `2783` ugyanolyan szerkezetű, mint a `2784`, és a graphviz 16.1.2-nél került a
+végigfuttatásokba. A 16.1.2-nél a 15 portolási hibasorának nem volt nyilvántartási bejegyzése,
+ezért a vezérlőpultok elfogadatlan portolási hibákként mutatták őket; ugyanígy a `2784` `json`
+sorait a `twopi`, `neato`, `fdp` és `sfdp` motoron. Az `1ac8efd5`-től a fenti 16.1.3-as
+bejegyzésekig a 30 sor egyikének sem volt ilyen.
 
 **Mi történik.** A `lib/pack/pack.c` egy `PointSet`-ben jegyzi fel az összetevő
 által elfoglalt cellákat. A `2784` esetén (egyetlen 3e16 pt magas csúcs,
 `splines="ortho"`) a hű egész `step`/elhelyezési aritmetika 2 011 656 764 cellát
-igényel; a natív 16.1.0 482 s alatt fut le 67.3 GB rezidens memóriával (101 GB
-csúcs). A portolt változat `PointSet`-je egy JavaScript `Map`, amelyet a V8 2^24
+igényel; a natív 16.1.0 futása, 67.3 GB rezidens memóriával (101 GB csúcs),
+482 s alatt fejeződik be. A portolt változat `PointSet`-je egy JavaScript `Map`, amelyet a V8 2^24
 bejegyzésben korlátoz, ezért `Map maximum size exceeded` hibát dob.
 
-**Miért elfogadott.** A kód alatti futásidejű korlát, nem logikai hiány; az ok a
-`97fcccd8` hű aritmetikája (előtte a portolt változat kis, hibás elrendezést
-számolt, és sosem érte el a korlátot). Az elfogadott kimenet egy eldobott hiba,
-nem `diverged` ítélet, ezért az `accepted-divergences-engines.json`,
-`accepted-divergences-json.json` és `accepted-divergences-map.json` bejegyzései
-`verdict: "port-error"` értéket deklarálnak `errIncludes: "Map maximum size exceeded"`
-feltétellel: csak akkor fogadnak el portolási hibát, ha az ezt az üzenetet hordozza.
-Egy másféle hiba a `2784` esetén el nem fogadott hibaként jelenne meg, és a
-`registry-staleness.test.ts` elavultként jelölné meg a bejegyzést. Bizonyíték:
+**Miért elfogadott.** A kód alatti futásidejű korlát, nem logikai hiány; az ok a `97fcccd8` hű
+aritmetikája (előtte a portolt változat kis, hibás elrendezést számolt, és sosem érte el a
+korlátot). Az elfogadott kimenet egy eldobott hiba, nem `diverged` ítélet, ezért 2026-12-26-ig
+az `accepted-divergences-engines.json`, `accepted-divergences-json.json` és
+`accepted-divergences-map.json` bejegyzései `verdict: "port-error"` értéket deklaráltak
+`errIncludes: "Map maximum size exceeded"` feltétellel. Bizonyíték:
 [`comparisons/2784-pack-cells.md`](https://github.com/knowvah/dot-engine/blob/main/comparisons/2784-pack-cells.md).
 
-### A11. A GTS Delaunay-lapjainak sorrendje elfajult bemeneten — nem csökkenthető {#a11-gts-delaunay-face-order-on-degenerate-input}
+**2026-12-25 óta kizárva a végigfuttatásokból.** Ezen az öt motoron mindkét azonosító szerepel
+a `test/corpus/engine-exclusions.json` fájlban: a natívnak percekre és körülbelül 65 GB
+memóriára van szüksége minden alkalommal ennek a korlátnak az igazolásához. A nyilvántartási
+bejegyzéseik megszűntek. Egy másféle hiba ezeken az azonosítókon már nem jelenne meg a
+végigfuttatásokban.
 
-**Érintett:** A GTS-en keresztül háromszögelő elrendezések (`lib/neatogen/delaunay.c`; a 16.1-es orákulum a GTS 0.7.6-ot linkeli) elfajult bemenet esetén: éleken fekvő pontok vagy kocirkuláris rácsok.
+### A11. A GTS Delaunay-lapjainak sorrendje elfajult bemeneten — LEZÁRVA {#a11-gts-delaunay-face-order-on-degenerate-input}
 
-**Mi tér el.** A port a Delaunay-lapokat létrehozási sorrendben számozza, és minden lap szomszédait (`neigh`) is így rendezi. A natív GTS `GHashTable`-sorrendben számozza a lapokat: a `closest_face` mutatóval kulcsolt táblát jár be, így a lapazonosítók és a szomszédsági sorrend a heap-címektől függ, és futásonként változik. A lapsorrendből származtatott minden így eltérhet egy adott natív futástól.
-
-**Miért elfogadott.** Determinisztikus cél nincs. A natív bináris 60 futtatása egyetlen elfajult bemeneten 22 különböző kimenetet adott, kikapcsolt ASLR és `MallocNanoZone=0` mellett is; az ingadozás az orákulum kód alatti tulajdonsága, nem a port hibája. A lapokat csúcshalmaz, ne azonosító szerint hasonlítsa össze. Bizonyíték: a 3. rész GTS-jegyzetei (`.agent-notes/post-16-1-followups-3.md`, „GTS face vertex order and nondeterminism”).
+[U13](#u13) zárta le: az orákulum GTS nélkül háromszögel, és a lapjait egyetlen rögzített
+sorrendben adja, amelyet a port követ
+([#433](https://github.com/knowvah/dot-engine/issues/433)). A GTS egy mutatóval kulcsolt tábla
+sorrendjében számozta a lapokat, így maga a natív sorrendje is változott a futások között:
+egyetlen elfajult bemeneten 60 futás 22 kimenetet adott. A `test/triangulation/oracle.test.ts`
+a lapokat a C lapjaival hasonlítja össze, sorrendben.
 
 ### A12. Nincs `<stdin>: ` előtag a lexer hibáin {#a12-no-stdin-prefix-on-lexer-errors}
 
@@ -1257,15 +1415,16 @@ Egy másféle hiba a `2784` esetén el nem fogadott hibaként jelenne meg, és a
 
 **Mi tér el.** A szabványos bemenetet olvasó natív `dot` CLI `<stdin>: syntax error in line N …` üzenetet ír; a port ugyanazt az üzenetet a `<stdin>: ` előtag nélkül írja.
 
-**Miért elfogadott.** Az `aagerror` (`lib/cgraph/scan.l:157`) csak akkor fűzi hozzá az `InputFile: ` előtagot, ha az `InputFile` be van állítva. A CLI szabványos bemenet olvasásakor `<stdin>`-re állítja; a port által tükrözött `agmemread` könyvtári belépési pont nem állítja be, és nem ír előtagot. A portnak nincs CLI-je, így nincs mit jelenteni. A stderr-szonda az összehasonlításkor normalizálja az előtagot.
+**Miért elfogadott.** Az `aagerror` (`lib/cgraph/scan.l:157`) csak akkor fűzi hozzá az `InputFile: ` előtagot, ha az `InputFile` be van állítva. A CLI szabványos bemenet olvasásakor `<stdin>`-re állítja; a port által tükrözött `agmemread` könyvtári belépési pont nem állítja be, és nem ír előtagot. A portnak nincs CLI-je, így nincs `InputFile`, amelyet jelenthetne. A stderr-szonda az összehasonlításkor normalizálja az előtagot.
 
-### A13. Felszabadított kitöltőszín a `_background` visszajátszásában (svg) {#a13-freed-fill-in-the-background-replay}
+### A13. Felszabadított kitöltőszín a `_background` visszajátszásában (svg) — LEZÁRVA {#a13-freed-fill-in-the-background-replay}
 
-**Érintett:** svg-kimenet olyan bemenetre, amelynek kézzel írt `_background` (vagy gráf-`_draw_`) attribútumában az első kitöltött műveletnek nincs saját kitöltőszíne, és a gráf színátmenetes `bgcolor` értéket használ, például `bgcolor="red:blue"`.
-
-**Mi tér el.** A natív ezen a műveleten `fill=""` értéket ír ki; a port a színátmenet első színpontját. Az xdot RGBA-vá oldódik fel, és egyezik a porttal, így csak az svg tér el.
-
-**Miért elfogadott.** Az `emit_background` felszabadítja a `clrs[0]` elemet (`lib/common/emit.c:1518`), miközben az svg kitöltési állapota még rá mutat (a `gvrender_resolve_color` meghagyja a `color->u.string = name` értéket, `lib/gvc/gvrender.c:193`), így a natív kimenet felszabadított memória, nem szín; a mért 8 futtatásból mind a 8-ban `fill=""` volt. A port azt a színt írja ki, amelyet a C szánt. A korpusz egyetlen bemenete sem éri el ezt; a `src/gvc/emit-xdot.test.ts` rögzíti.
+A graphviz 16.1.3 a színátmenetes `bgcolor` színpontjait azután szabadítja fel, hogy az
+`emit_xdot` visszajátszotta a gráf rajzolási műveleteit, nem előtte (upstream issue
+[2884](https://gitlab.com/graphviz/graphviz/-/issues/2884)). A saját kitöltőszín nélküli
+művelet most a natív kimenetben is a színátmenet első színpontját írja ki, ahogy a port mindig
+is tette. A `src/gvc/emit-xdot.test.ts` és a `draw-replay-a13` pontosan összehasonlítja a
+kettőt.
 
 ### A14. Egy segédél minden testvérklaszter-párra (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
@@ -1292,7 +1451,111 @@ Bizonyíték: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 
 **Miért elfogadott.** Ez biztonsági javítás, karbantartói döntéssel hozták (#319, 2026-12-11) az ADR-0003 szabálya helyett, amely szerint csak egy átvitt upstream-javítás változtathatja meg a port viselkedését: a natív kimenet lehetővé teszi, hogy a nem megbízható DOT attribútumokat, például eseménykezelőket adjon az SVG-hez. Upstream issue: https://gitlab.com/knowvah/graphviz/-/work_items/20. A `src/render/svg-color-sink.test.ts` rögzíti az escape-elt kimenetet a `plans/issue-319-render-audit/harness/probes/review/color-sink.gv` próbához.
 
+### A16. Az xdot-sztring végén levő csonka karakter elmarad {#a16-partial-character-in-an-xdot-string}
+
+**Érintett:** kézzel vagy más eszközzel írt xdot-szöveg, amikor egy sztring bájtszáma egy
+többbájtos karakter belsejében ér véget. Ilyen szöveg három helyről jöhet: a `_background`-ból,
+egy tárolt rajzattribútumból, amelyet a `-Tjson` visszaolvas (például `_tldraw_`), és egyből,
+amelyet a `getDrawOps` azért olvas, mert a renderelő nem cserélte le (például `_draw_` egy
+láthatatlan csúcson). A Graphviz sosem ír ilyen számot. Nem ismert olyan korpuszbemenet, amely
+tartalmazna ilyet.
+
+**Mi tér el.** A sztring az utolsó teljes karakterénél ér véget. A natív
+(`lib/xdot/xdot.c:parseString`) a következő karakter első bájtjait is megtartja, amelyek nem
+érvényes UTF-8: a `T 1 2 0 5 1 -ÿ` szövege a portban `""`, natívan pedig a `C3` egyetlen bájt.
+A sztringet megnevező üzenet vele együtt változik: az `S 5 -bold中` esetén a natív arra
+figyelmeztet, hogy a `bold` + `E4` stílus nem támogatott, a port pedig a támogatott `bold`
+stílust olvassa, és semmit sem ír ki. A műveletek száma és az elemzési hibajelző ugyanaz:
+mindkettő a számnál megáll, és figyelmeztetés nélkül eldobja az utána levő műveleteket.
+
+**Miért elfogadott.** Karbantartói döntés a
+[#330](https://github.com/knowvah/dot-engine/issues/330)-ban: a műveletsorozat a C-t követi, a
+csonka karakter pedig elmarad. A `src/xdot/parse-string-bytes.test.ts` rögzíti a libxdot
+kimenetéhez képest.
+
+### A17. Topologikus halszem: véges pozíciók ott, ahol a C nullával oszt {#a17-topological-fisheye}
+
+**Érintett:** csak a `@knowvah/dot-engine/topfish`, egyetlen csúcsból álló gráfra, olyanra,
+amelynek minden csúcsa egy helyen vagy egy egyenesen fekszik, vagy olyanra, amelyben annyi
+csúcs van egy helyen, hogy egy egész szomszédságnak (legfeljebb 41 elem) nincs kiterjedése.
+
+**Mi tér el.** A Smyrna `rescale_layout_polar` függvénye (`lib/topfish/rescale_layout.c`) az
+elrendezés magasságával és az egyes elemek körüli átlagos élhosszal oszt, és NaN-t vagy
+végtelent ad, ha valamelyik 0. A port mindig véges pozíciókat ad a területen belül. A fókuszt
+is saját elemként mutatja, ha `fineNodes`-nál több csúcs fekszik rajta, ahol a C összevonhatja.
+Négy dolognak nincs hatása arra, mely képek helyesek, de a port képeit eltérővé teszi a Smyrna
+egy adott futásáétól: a szomszédok sorrendje (a C-é a memóriacímeket követi), a körön fekvő
+pontok két átlója közötti választás, a véletlenszámok (itt rögzítettek), és a terület, amelyet
+nem csonkol egész számokra.
+
+**Miért elfogadott.** Egy megjelenítő nem tud NaN helyre csúcsot rajzolni. Az
+[ADR-0009](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0009-topological-fisheye.md)
+minden eltérést az okával együtt felsorol. A `test/topfish/oracle.test.ts` minden lépést
+összehasonlít a C-ével, és rögzíti, mely gráfokra nem ad a C véges pozíciót; a
+`src/topfish/topfish.test.ts` a port pozícióit ellenőrzi ugyanezeken a gráfokon.
+
+### A18. Átfedéseltávolítás: egy körön fekvő pontok Delaunay-élei — LEZÁRVA {#a18-delaunay-edges}
+
+[U13](#u13) zárta le: az orákulum most ugyanazokat a szabályokat követi, mint a port
+([ADR-0010](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0010-exact-delaunay-triangulation.md)),
+és mind a 14 elfogadott xdot-sor átmegy, akárcsak a `json`-, imagemap- és `plain`-soraik.
+Egyetlen bejegyzés sem maradt. 2026-12-23-tól
+([#430](https://github.com/knowvah/dot-engine/issues/430)) addig a port az átlót a körön fekvő
+négy pont közül a legkisebb sorszámútól húzta, ahol a natív azt vette, amelyet a GTS éppen
+elért, és a port megtartotta a konvex burok azon éleit, amelyeket a GTS kihagyott. Az
+[összehasonlító
+oldal](https://github.com/knowvah/dot-engine/blob/main/comparisons/delaunay-a18.md) őrzi a
+feljegyzést.
+
 ---
+
+## Magunkkal vitt upstream-javítások (U-sorozat) {#u-series}
+
+A megfelelőségi orákulum a graphviz 16.1.3 és a `test/corpus/oracle-patches/` foltjai
+([ADR-0003](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0003-upstream-fix-forward.md),
+[ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)).
+Az U1 javítása a 16.1.3 címke után került be upstreambe `e0c59b69a` néven (graphviz 17.0.0). A
+magunkkal vitt folt most ez a beolvasztott commit, a 16.1.3 címkére cherry-pickelve. Egy sor
+csak akkor kerül be az U-sorozatba, ha az upstream merge requestje be van adva (ADR-0003, D2);
+a foltot onnantól visszük magunkkal, és a port követi a C javítását. Az a javítás, amely csak
+fork-ágként vagy fork-issue-ként létezik, ott marad, ahol van (például az A15 vagy a 10. rész
+alatt). Az U-sorozat bejegyzése nem elfogadott eltérés: a port és a foltozott orákulum egyezik,
+a foltot pedig elhagyjuk, amikor a javítás eléri az általunk rögzített kiadást.
+
+Az U2–U4 2026-12-12-én került be, a port előtt
+([#374](https://github.com/knowvah/dot-engine/issues/374)). A port az U2-t a
+[#376](https://github.com/knowvah/dot-engine/issues/376), az U3-at a
+[#377](https://github.com/knowvah/dot-engine/issues/377), az U4-et pedig a
+[#378](https://github.com/knowvah/dot-engine/issues/378) óta követi.
+
+| U# | Javítás | Upstream (MR/issue) | Folt | Állapot | Akkor hagyható el, ha |
+|---|---|---|---|---|---|
+| U1 {#u1} | A `-Tplain` és `-Tplain-ext` `canon` függvénye többé nem olvas felszabadított memóriát, amikor idézőjelet nem igénylő címkét ír ki ([#266](https://github.com/knowvah/dot-engine/issues/266)) | [graphviz!5152](https://gitlab.com/graphviz/graphviz/-/merge_requests/5152) / [graphviz#2876](https://gitlab.com/graphviz/graphviz/-/issues/2876) | `0001-cgraph-agstrcanon-fix-always-return-the-caller-s-buf.patch` (upstream `e0c59b69a`) | upstreambe beolvasztva (17.0.0), a 16.1.3-ra átvéve | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza az `e0c59b69a` commitot |
+| U2 {#u2} | Az a csúcs, amely klaszterben és rangkészletben is benne van, kikerül a klaszterből, akármelyik is áll előbb a bemenetben, így a klaszterek és a rangkészletek többé nem kapcsolódnak össze: a `rank.c:collapse_sets` a rangkészleteket a klaszterek előtt futtatja. Megváltoztatja: 1308, 1308_1, 1514, 1581, 2521, 2759, 2759_1, 2760, 2761, 2761_1, 2762, 2762_1 és 2825 | [graphviz!5195](https://gitlab.com/graphviz/graphviz/-/merge_requests/5195) / [graphviz#2760](https://gitlab.com/graphviz/graphviz/-/issues/2760) | `0002-dotgen-rank-fix-collapse-rank-sets-before-clusters.patch` (upstream `7bc51aef8`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; a port a [#376](https://github.com/knowvah/dot-engine/issues/376) óta követi | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U3 {#u3} | Az a halmaz, amely az első és az utolsó rangra is kényszerítve van, figyelmeztetéssel az elsőn marad, ahelyett hogy kört alkotna (`trouble in init_rank`): `rank.c:minmax_edges`. Egy halmaz `min` vagy `source` esetén az első, `max` vagy `sink` esetén az utolsó rangon van. Megváltoztatja: 1328 és 2745 | [graphviz!5211](https://gitlab.com/graphviz/graphviz/-/merge_requests/5211) / [graphviz#2745](https://gitlab.com/graphviz/graphviz/-/issues/2745) | `0003-dotgen-minmax_edges-fix-do-not-put-one-set-on-both-t.patch` (upstream `4807dd738`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; a port a [#377](https://github.com/knowvah/dot-engine/issues/377) óta követi | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U4 {#u4} | `concentrate=true`: az összevont élek feje a saját csúcsuknál van levágva, a klaszterekbe és klaszterekből vezető ismételt élek egyszer rajzolódnak ki, és egy csúcs különböző portjaira mutató élek többé nem maradnak el. Megváltoztatja: 2764, 2764_1, 2765, 2765_1 és graphs-b15 | [graphviz!5212](https://gitlab.com/graphviz/graphviz/-/merge_requests/5212) / [graphviz#732](https://gitlab.com/graphviz/graphviz/-/issues/732), [graphviz#695](https://gitlab.com/graphviz/graphviz/-/issues/695), [graphviz#449](https://gitlab.com/graphviz/graphviz/-/issues/449) | `0004-common-clip_and_install-fix-detect-reversed-edges-by.patch`, `0005-dotgen-fix-concentrate-repeated-edges-to-and-from-cl.patch`, `0006-dotgen-mergevirtual-fix-compare-ports-when-reusing-a.patch` (upstream `864ff4d98`, `9d92fadfd`, `8ef1a9aee`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; a port a [#378](https://github.com/knowvah/dot-engine/issues/378) óta követi | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U5 {#u5} | A neato többé nem szabadít fel kétszer egy sokszöget, és nem szivárogtat, ha egyetlen él vezetése meghiúsul: `multispline.c:genroute`, `neatosplines.c:makeSpline` | [graphviz!5184](https://gitlab.com/graphviz/graphviz/-/merge_requests/5184) / [graphviz#2883](https://gitlab.com/graphviz/graphviz/-/issues/2883) | `0007`, `0008`, `0009` (upstream `6ff8b0fc9` a bővítményrevízió léptetése nélkül, `842a7cf1f`, `54fcdfaab`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; csak memória, nincs mit portolni | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U6 {#u6} | A csúcsok számánál több dimenziójú `mode=hier` többé nem ír az irányvektorok mögé: `stress.c:sparse_stress_subspace_majorization_kD` | [graphviz!5193](https://gitlab.com/graphviz/graphviz/-/merge_requests/5193) / [graphviz#2888](https://gitlab.com/graphviz/graphviz/-/issues/2888) | `0010` (upstream `7ca2a9cbe`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; a port követi | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U7 {#u7} | A `mode=KK` `model=circuit` vagy `model=mds` mellett a mátrixait csúcsazonosító, nem sorszám szerint indexeli. A `model=circuit` most circuit elrendezést ad összefüggő gráfon; korábban mindig figyelmeztetett, és legrövidebb utakat használt: `circuit.c:circuit_model`, `neatoinit.c:mds_model` | [graphviz!5194](https://gitlab.com/graphviz/graphviz/-/merge_requests/5194) / [graphviz#2889](https://gitlab.com/graphviz/graphviz/-/issues/2889) | `0012` (upstream `4e1ec91f8`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; a port követi | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U8 {#u8} | Az fdp törli a származtatott csúcsok mutatóit, amikor felszabadítja a származtatott gráfot, és felszabadítja azt, ha egy klaszter elrendezése meghiúsul: `fdpgen/layout.c` | [graphviz!5198](https://gitlab.com/graphviz/graphviz/-/merge_requests/5198), [graphviz!5200](https://gitlab.com/graphviz/graphviz/-/merge_requests/5200) / [graphviz#2891](https://gitlab.com/graphviz/graphviz/-/issues/2891) | `0011`, `0013`, `0014`, `0015` (upstream `e1cdadf8f`, `5d3e7ce8d`, `a8503da7c`, `92b342996`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; a port is törli őket, a kimenet változása nélkül | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U9 {#u9} | A `gvpack` a klaszterklónjait nem keveri a bemeneti rekordok közé, és csak hibákra áll le, figyelmeztetésekre nem | [graphviz!5202](https://gitlab.com/graphviz/graphviz/-/merge_requests/5202), [graphviz!5203](https://gitlab.com/graphviz/graphviz/-/merge_requests/5203), [graphviz!5221](https://gitlab.com/graphviz/graphviz/-/merge_requests/5221) / [graphviz#2239](https://gitlab.com/graphviz/graphviz/-/issues/2239), [graphviz#2892](https://gitlab.com/graphviz/graphviz/-/issues/2892) | `0016`, `0017`, `0018` (upstream `9f697e4cc`, `b257aea96`, `ff376b9dd`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; a `gvpack` nincs portolva | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U10 {#u10} | A `TB_balance` 64 biten összegzi az élsúlyokat: `common/ns.c` | [graphviz!5230](https://gitlab.com/graphviz/graphviz/-/merge_requests/5230) / [graphviz#2899](https://gitlab.com/graphviz/graphviz/-/issues/2899) | `0019` (upstream `fc6e494c4`) | upstreambe beolvasztva, a 16.1.3-ra átvéve; nincs mit portolni: a port double-ként adja össze a súlyokat, amelyek nem csordulnak körbe | a rögzített verziót olyan kiadásra léptetjük, amely tartalmazza a beolvasztott javítást |
+| U11 {#u11} | A prism átfedéseltávolítás csak akkor tekint két csúcsot átfedőnek, ha valóban azok. A Graphviz 12.0.0 óta bármely két hasonló magasságban levő csúcs annak számított, bármilyen messze is volt egymástól, így a prism távol tartotta őket, és nem tudta összehúzni azt az elrendezést, amelyben volt hely. A NaN pozíció többé nem omlasztja össze a pásztázást: `overlap.c:get_overlap_graph`, `comp_scan_points` | [graphviz!5263](https://gitlab.com/graphviz/graphviz/-/merge_requests/5263) / [graphviz#2919](https://gitlab.com/graphviz/graphviz/-/issues/2919), [graphviz#2556](https://gitlab.com/graphviz/graphviz/-/issues/2556) | `0025`, `0026` | beadva | olyan kiadást rögzítünk, amely tartalmazza |
+| U12 {#u12} | Az az élvégpont, amelyet egy kerekítési hiba éppen a vezetési sokszögön kívülre tesz (1e-6-nál kevesebbel), többé nem hiúsítja meg a `Pshortestpath` lépést: a legközelebbi háromszög fogadja be. Korábban a dot elveszítette az élt, a többi motor pedig azt és a vele párhuzamos éleket egyetlen tartalék útvonalon rajzolta ki: `shortest.c:Pshortestpath`, `findtri`; a `triang.c:ccw` `area2` lesz. Megváltoztatja a graphs-structs, tree-doc-dotguide-structs, tree-doc-infosrc-record és tree-graphs-directed-structs gráfot dot motoron, valamint a 2168_1–2168_4, 241_0, 241_1, 42 és tree-graphs-undirected-ngk10_4 egy részét circo, twopi, neato, fdp és sfdp motoron | [graphviz!5265](https://gitlab.com/graphviz/graphviz/-/merge_requests/5265) | `0027`, `0028` | beadva; a port a [#450](https://github.com/knowvah/dot-engine/issues/450) óta követi | olyan kiadást rögzítünk, amely tartalmazza |
+| U13 {#u13} | A Delaunay-háromszögelés többé nem használ GTS-t. Pontos, egy körön fekvő pontok közül a legkisebb sorszámútól húzza az átlót, és minden futáskor ugyanazt az eredményt adja. A prism átfedéseltávolítást, az sfdp `smoothing` beállítását és az akadályok körüli élvezetést szolgálja ki, ahol más háromszögek más útvonalat adhatnak: `delaunay.c:delaunay_tri`, `get_triangles`, `UG_graph`, `mkSurface`; új `triangulation.c`, `delaunator.c`, `constrained.c`, `predicates.c`. Lezárja az A11-et és az A18-at | [graphviz!5266](https://gitlab.com/graphviz/graphviz/-/merge_requests/5266), [graphviz!5267](https://gitlab.com/graphviz/graphviz/-/merge_requests/5267), [graphviz!5268](https://gitlab.com/graphviz/graphviz/-/merge_requests/5268), [graphviz!5269](https://gitlab.com/graphviz/graphviz/-/merge_requests/5269) / [graphviz#2920](https://gitlab.com/graphviz/graphviz/-/issues/2920) | `0029` – `0036` | beadva (az utolsó három vázlatként); a port a [#433](https://github.com/knowvah/dot-engine/issues/433) óta követi | olyan kiadást rögzítünk, amely tartalmazza |
+
+**Az U1 története.** A 0001-es foltig a felszabadított címke elfogadott orákulumhiba volt (A4
+osztály, „canon() use-after-free”). A `canon` (`lib/common/output.c`) felszabadította az
+`agstrdup`-olt referenciát, mielőtt visszaadta a sztringet, így a natív üres vagy szemét címkét
+írt ki az olyan szövegre, mint a `\N`, amelyet más szöveg követ. A port a helyes szöveget írta
+ki. A foltozott orákulum is ezt a szöveget írja ki. A rá épülő 64 elfogadott `plain`
+bejegyzésből 57 megszűnt: minden azonosító minden motoron, a `graphs-b56` kivételével. A 7
+`graphs-b56` bejegyzés új indoklással megmaradt: a natív a címke nyers Latin-1 bájtját írja ki
+`charset=latin1` mellett, a port pedig UTF-8-at írt ki. A #207 ezt a 7-et is megszüntette:
+bájtos bemenettel a port ugyanazt a nyers bájtot írja ki
+([A5](#a5-invalid-input-bytes-encoding-representation)). Az upstream a forrásánál javította ki
+a hibát: a beolvasztott `e0c59b69a` révén az `agstrcanon` (`lib/cgraph/write.c`) mindig a hívó
+pufferét adja vissza, és a 16.1.3-nál ez a commit váltotta fel az eredeti `output.c` foltot.
 
 ## Függő 16.1.1-portolások {#pending-16-1-1-ports}
 
@@ -1316,86 +1579,236 @@ változása át van portolva. A táblázat történeti anyagként marad meg. A #
 #160 4 id-je, a `2783` (#164) és 14, a 16.1.1 által hozzáadott bemenet ismét conformant a `dot` motoron, és
 újra szerepel minden végigfuttatásban.
 
-## Függő 16.1.2-portolások {#pending-16-1-2-ports}
+## 16.1.2-portolások {#pending-16-1-2-ports}
 
 Az orákulum a graphviz 16.1.1-ről a 16.1.2-re váltott
 ([ADR-0004](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0004-graphviz-16.1.2-oracle.md)).
-Az újraalapozás osztályozása
-(`plans/graphviz-16-1-2-rebaseline/classification/`) minden megváltozott eredményt
-egy okra vezetett vissza. A korpusz eredményei közül csak két upstream-változás mozdít el
-valamit: a renderelési kihagyás, amelyet a következő szakasz ír le, és az alábbi `mapc`-változás.
-Ezek nem elfogadott eltérések: mindegyik nyitott munka a saját issue-jában.
+Az újraalapozás osztályozása (`plans/graphviz-16-1-2-rebaseline/classification/`) minden
+megváltozott eredményt egy okra vezetett vissza. Csak két upstream-változás mozdít el
+korpuszeredményt: a renderelési kihagyás, amelyet a következő szakasz ír le, és a
+`mapc`-változás. Egyik sem elfogadott eltérés. A `mapc`-változás portolva van
+([#303](https://github.com/knowvah/dot-engine/issues/303)): a `mapc` most egy élvégpont nevét a
+klasztertérképben keresi meg, és akkor tartja meg a klasztert, ha az `is_a_cluster` teljesül,
+így az a végpont, amely `cluster=true` vagy más kis-/nagybetűs írású klasztert nevez meg,
+klaszteréllé válik, mint a natívban. Az egyetlen érintett korpuszazonosítónak, az fdp
+`2717`-nek (a natív a 16.1.1-nél összeomlott, a 16.1.2-nél renderel) volt egy extra
+`domestic_cats` csúcsa; most egyezik a natív többségi elrendezésével svg, xdot, `-Tdot`,
+`plain` és `json` esetén, az imagemap pedig már conformant volt. A natív `2717`-e
+nemdeterminisztikus: formátumonként 20 futás alatt két elrendezés egyikét adja, a többségit
+közülük 13 (`plain`) – 18 (`json`) alkalommal
+(`plans/issue-303-mapc-is-a-cluster/harness/survey.md`). A renderelési kihagyás nincs portolva
+([#299](https://github.com/knowvah/dot-engine/issues/299)): a port megtartja a libgvc
+viselkedését, és elrendezési hiba után is renderel. Az érintett 26 `dot` felmérési azonosító és
+5 motorazonosító orákulumhiba, a 3 goldenje pedig megtartja a 16.1.1-es referenciáját; lásd
+[16.1.2 renderelési kihagyás](#render-skip-16-1-2).
 
-| issue | upstream-változás | a 16.1.2-nél elmozdult id-k | motorok |
-|---|---|---|---|
-| [#303](https://github.com/knowvah/dot-engine/issues/303) | a `mapc` az `is_a_cluster` segítségével dönti el, hogy egy részgráf klaszter-e, nem a `cluster` névelőtag alapján | 1: `2717`. A natív a 16.1.1-nél összeomlott, a 16.1.2-nél renderel; a portolt változat még mindig hozzáad egy `domestic_cats` csúcsot, és eltér az xdot, `json` és `plain` végigfuttatásokon (az imagemap conformant) | `fdp` |
-| [#299](https://github.com/knowvah/dot-engine/issues/299) | a `dot` nem renderel, ha az elrendezés hibát jelez | 34 felmérési id, 5 motor-id és 3 golden: lásd [16.1.2 renderelési kihagyás](#render-skip-16-1-2) | mind |
-| [#300](https://github.com/knowvah/dot-engine/issues/300) | a `flat_edges` kihagyja a hurokéleket az `other` bejárásban | nincs a végigfuttatott korpuszban | `dot` |
-| [#301](https://github.com/knowvah/dot-engine/issues/301) | a `conc_slope` tartalékértékre vált, ha egy csúcsnak nincs be- vagy kimenő éle | nincs a végigfuttatott korpuszban | `dot` |
-| [#302](https://github.com/knowvah/dot-engine/issues/302) | a `reallyroutespline` hibázik, ha nem talál felosztási pontot | nincs a végigfuttatott korpuszban (a karanténba tett `2746` bemenet natívan már nem omlik össze; most renderelési kihagyás) | mind |
+A graphviz 16.1.2 hét bemenetet ad hozzá. A
+[#298](https://github.com/knowvah/dot-engine/issues/298) közülük hatot beengedett a korpuszba:
+`2745`, `2762`, `2762_1`, `2764`, `2764_1` és `2870_3`. A `2762`, `2762_1`, `2764` és `2764_1`
+conformant svg, xdot, `-Tdot`, `plain`, `json` és imagemap esetén; a `2745` renderelési
+kihagyás volt, amíg a foltozott orákulum át nem vette a graphviz!5211-et ([U3](#u3)). A `2764`
+és a `2764_1` az upstream bemenetei a `conc_slope` tartalékára arra az esetre, amikor egy
+csúcsnak nincs be- vagy kimenő éle, amit a
+[#301](https://github.com/knowvah/dot-engine/issues/301) portolt: ezen a két bemeneten a port
+akkor az egyik él végmeredekségét úgy korlátozta, ahogy a 16.1.2, és a rajz ugyanaz volt, mert
+az útvonalnak az a darabja, amelyet ez a meredekség alakít, a fejcsúcson belül van. A korpusz
+21 `concentrate=true` bemenetén (a `dot` motoron 126 azonosító–formátum sor) akkor egyetlen
+kimenet sem mozdult el, ezt a kettőt is beleértve. A graphviz!5212 ([U4](#u4)) óta a tartalékot
+elérő ismételt él nincs elvezetve, így már egyik bemenet sem éri el. A `2870_3` hibát dobott a
+portban, amíg a [#300](https://github.com/knowvah/dot-engine/issues/300) át nem portolta azt a
+változtatást, amely natívan kijavította (a `flat_edges` kihagyja a hurokéleket az `other`
+bejárásban, így egy címkézett, 0. rangú hurokél többé nem ad hozzá üres rangot); most
+conformant ugyanezen a hat formátumon. A hetedik, a `2760`, `oracle-crash` címkével karanténba
+került: a natív 16.1.2 szegmentálási hibával leáll rajta, az upstream pedig várt hibaként
+jelöli meg a tesztjét. A foltozott 16.1.3 orákulum rendereli ([U2](#u2)), és a port a
+[#376](https://github.com/knowvah/dot-engine/issues/376) óta egyezik vele ugyanezen a hat
+formátumon, ezért a [#357](https://github.com/knowvah/dot-engine/issues/357) beengedte. Az
+eredeti 16.1.3 továbbra is szegmentálási hibával leáll rajta.
 
-A 16.1.2 által hozzáadott hét bemenet (`2745`, `2760`, `2762`, `2762_1`, `2764`, `2764_1`,
-`2870_3`) `pending-input`-ként karanténban van, és nincs végigfuttatva, amíg a
-[#298](https://github.com/knowvah/dot-engine/issues/298) be nem engedi őket.
+A [#298](https://github.com/knowvah/dot-engine/issues/298) hat olyan bemenetet is beengedett,
+amelyek `oracle-crash` címkével karanténban voltak, de nem omlasztják össze az orákulumot:
+`2746`, `2761`, `2761_1`, valamint három, a `tests/` könyvtáron kívüli fájlt:
+`tree-doc-infosrc-record`, `tree-doc-dotguide-structs` és `tree-graphs-directed-structs`. A
+natív 16.1.2 mindegyiken elrendezési hibával 1-es kóddal lép ki, így mind a hat renderelési
+kihagyás volt; a `2761` és a `2761_1` azóta renderelődik, hogy az orákulum magával viszi az
+[U2](#u2)-t, a három `tree-*` azonosító pedig azóta, hogy az [U12](#u12)-t.
 
-**Állapot a graphviz 16.1.3-nál:** a [#298](https://github.com/knowvah/dot-engine/issues/298), a [#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303) és a [#314](https://github.com/knowvah/dot-engine/issues/314) lezárva és portolva, a [#299](https://github.com/knowvah/dot-engine/issues/299) pedig portolatlanként lezárva (a renderelési kihagyás, következő szakasz).
+**Állapot a graphviz 16.1.3-nál:** a [#298](https://github.com/knowvah/dot-engine/issues/298),
+a
+[#300](https://github.com/knowvah/dot-engine/issues/300)–[#303](https://github.com/knowvah/dot-engine/issues/303)
+és a [#314](https://github.com/knowvah/dot-engine/issues/314) lezárva és portolva, a
+[#299](https://github.com/knowvah/dot-engine/issues/299) pedig portolatlanként lezárva (a
+renderelési kihagyás, következő szakasz).
 
 ## 16.1.3-portolások {#pending-16-1-3-ports}
 
-Az orákulum a graphviz 16.1.2-ről a 16.1.3-ra váltott ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). Az újraalapozás osztályozása (`plans/graphviz-16-1-3-rebaseline/classification/`) minden megváltozott eredményt egy okra vezetett vissza: egy 16.1.3-as változásra, egy portolási commitra a main-en, elavult nyilvántartásra vagy natív szórásra. Két upstream-változás mozdít el korpuszeredményt. Egyik sem elfogadott eltérés: mindegyik nyitott munka a saját issue-jában, a [#363](https://github.com/knowvah/dot-engine/issues/363)-ból követve.
+Az orákulum a graphviz 16.1.2-ről a 16.1.3-ra váltott ([ADR-0006](https://github.com/knowvah/dot-engine/blob/main/docs/adr/0006-graphviz-16.1.3-oracle.md)). Az újraalapozás osztályozása (`plans/graphviz-16-1-3-rebaseline/classification/`) minden megváltozott eredményt egy okra vezetett vissza: egy 16.1.3-as változásra, egy portolási commitra a main-en, elavult nyilvántartásra vagy natív szórásra. Két upstream-változás mozdít el korpuszeredményt. Egyik sem elfogadott eltérés: mindegyik nyitott munka a saját issue-jában, a [#363](https://github.com/knowvah/dot-engine/issues/363)-ból követve, hacsak a sora nem mondja, hogy portolva van.
 
 | issue | upstream-változás | a 16.1.3-nál elmozdult id-k | motorok |
 |---|---|---|---|
-| [#358](https://github.com/knowvah/dot-engine/issues/358) | a `ranksep` és az `init_job_pagination` telítődik (`f9c0849b3`, `9602a6669`) | 2: `2783` és `2784`, conformant → structural-match a `dot` felmérésben. Mindkettő kikerül minden végigfuttatásból (56 sor) | `dot`; minden motor-végigfuttatás elveszti őket |
+| [#358](https://github.com/knowvah/dot-engine/issues/358) | a `ranksep` és az `init_job_pagination` telítődik (`f9c0849b3`, `9602a6669`) | 2: `2783` és `2784`, conformant → structural-match a `dot` felmérésben. Mindkettő kikerült minden végigfuttatásból (56 sor). Portolva: mindkettő újra egyezik a natívval a `dot` motoron, a táblázatok pedig a következő felméréskor változnak | `dot`; minden motor-végigfuttatás elveszti őket |
 | [#362](https://github.com/knowvah/dot-engine/issues/362) | az fdp `deriveGraph` és `genPorts` függvénye a csomópontokat `ND_id` szerint rendezi (`eb0eda57c`, upstream 2879) | 10 sor 7 id-n, mind orákulum-nem determinisztikus volt a 16.1.2-nél, és most determinisztikus. Az `1652`, `2108`, `2371` és `2475_2` átmegy; a `2475_1` megoldó-sodródás miatt tér el; `json`-nál a `share-b124` conformant, a `tree-doc-infosrc-plugins` pedig elfogadott. A portolás már létrehozási sorrendben rendez, ahogy a 16.1.3 | `fdp` |
-| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | súlytelítődés a `basic_merge`-ben; `_background` szövegműveletek; `parseString` escape-elt visszaperjelekkel; a `pack` előjel nélkülként olvassa a `sortv`-t | nincs a korpusz végigfuttatásaiban vagy a golden fájlokban | `dot`; xdot; xdot; `pack` |
+| [#359](https://github.com/knowvah/dot-engine/issues/359), [#360](https://github.com/knowvah/dot-engine/issues/360), [#361](https://github.com/knowvah/dot-engine/issues/361), [#365](https://github.com/knowvah/dot-engine/issues/365) | súlytelítődés a `basic_merge`-ben (#359: portolva, a `basic_merge` és a `merge_oneway` többi részével együtt. Az a gráf, amelynek összevont súlyai túllépték az INT_MAX-ot, hibát dobott, most pedig kirajzolódik. A többi súlyösszeg a [#403](https://github.com/knowvah/dot-engine/issues/403) óta úgy csordul körbe, mint a natívé: `merge_chain`, a `group` szorzó és a newrank `merge` függvénye. A negatív súlyba átforduló összeg a 32 bites korlát hibáját dobja, ahol a natív összeomlik vagy 1-es kóddal lép ki; lásd [#397](https://github.com/knowvah/dot-engine/issues/397)); `_background` szövegműveletek; `parseString` escape-elt visszaperjelek (#361: az elemzés portolva, a [#330](https://github.com/knowvah/dot-engine/issues/330)-cal együtt; az általa a `_background`-ban táplált szövegműveletek a #360-ig nem rajzolódnak ki); a `pack` előjel nélkülként olvassa a `sortv`-t (#365: portolva. A negatív `sortv` most körbecsordul, és az összetevőjét utolsónak rendezi, ahogy a natív; a port korábban 0-nak olvasta, és elsőnek rendezte. Az olvasás a macOS libc-t követi, amely a számnak legfeljebb 512 karakterét olvassa be, a glibc viszont nem korlátozza így, ezért a Linuxon épített orákulum a hosszabb `sortv`-t másként olvassa. A dot összetevői csak a felhasználó `_cc_<n>` részgráfjából kapnak `sortv`-t, amelyet a port még nem használ újra, [#349](https://github.com/knowvah/dot-engine/issues/349)) | nincs a korpusz végigfuttatásaiban vagy a golden fájlokban | `dot`; xdot; xdot; `pack` |
 
-A graphviz 16.1.3 hét bemenetet ad hozzá. `pending-input`-ként karanténban vannak, amíg a [#357](https://github.com/knowvah/dot-engine/issues/357) be nem engedi őket.
+### A 16.1.3 bemenetei {#inputs-16-1-3}
 
-## 16.1.2 renderelési kihagyás (a #299-re vár) {#render-skip-16-1-2}
+A graphviz 16.1.3 hét bemenetet ad hozzá: `2750`, `2753`, `2754`, `2879`, `2880`, `xdot_span`
+és `xdot_slash_span`. `pending-input` címkével karanténban voltak, amíg a
+[#357](https://github.com/knowvah/dot-engine/issues/357) be nem engedte őket, a `2760`-nal
+együtt (előző szakasz).
 
-A graphviz 16.1.3 megtartja a kihagyást.
+- **Conformant a `dot` motoron:** közülük hat és a `2760` egyezik a natív foltozott 16.1.3-mal
+  svg, xdot, `-Tdot`, `plain`, `json` és imagemap esetén.
+  - A `2753` és a `2754` ugyanaz a bemenet kétszer: `flat_edges` `nslimit1=0` mellett.
+  - A `2880` `splines=ortho`-t használ.
+  - Az `xdot_span` és az `xdot_slash_span` egyik oldalon sem rajzol `T` műveletet. Az upstream
+    második lépése az `xdot_slash_span`-hez (`neato -n1`) a
+    [#399](https://github.com/knowvah/dot-engine/issues/399)-re vár.
+- **`2750` a `dot` motoron:** a natív kimenet nélkül, 1-es kóddal lép ki. A kilépés a
+  könyvtárból jön, nem a `dot` parancs renderelési kihagyásából (következő szakasz): a
+  `lib/common/ns.c:x_cutval` kiírja az `Error: overflow when computing edge weight sum`
+  üzenetet, és kilép. A port ugyanazt a sort írja ki, és `RenderError` hibát dob
+  (`src/layout/dot/ns-range.ts:cutvalOverflow`). Ezért a felmérési sora `oracle-error`.
+- **Többi motor:** a másik hét motoron mind a nyolc azonosító egyezik a natívval ugyanezen a
+  hat formátumon, az alábbiak kivételével:
 
-A graphviz 16.1.2 óta a `dot` parancs nem renderel, ha az elrendezés hibát jelzett
-(upstream commit `19b33b581`, `cmd/dot/dot.c:main`): 1-es kóddal kilép, és semmit
-sem ír. A graphviz 16.1.1 is 1-gyel lépett ki, de kiírta a félig elrendezett
-dokumentumot. A portolt változat ezeket a bemeneteket továbbra is rendereli, ahogy a 16.1.1.
-Hogy a portolt változat követi-e, az a [#299](https://github.com/knowvah/dot-engine/issues/299), amely karbantartói döntésre vár; addig
-a könyvtárban semmi sem változik emiatt.
+| id-k | motor | eltérés | ok | issue |
+|---|---|---|---|---|
+| `2753`, `2754` | `sfdp` | a háromszög más tájolásban rajzolódik ki | [A1](#a1-floating-point-determinism-force-directed-engines): a `spring_electrical_embedding` `pow(dist, 2)` hívása egy döntetlenközeli értéket másként kerekít a macOS libm-ben és a port `pow` függvényében; a `pcp_rotate` a sodródást elforgatássá alakítja | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+| `2750` | `sfdp` | a pozíciók legfeljebb 0.037 pt-tal sodródnak | A1, ugyanaz a döntetlenközeli `pow` | [#257](https://github.com/knowvah/dot-engine/issues/257) |
+
+A nyolc azonosítónak még nincs felmérési vagy végigfuttatási sora. A karbantartó következő
+teljes futásakor kerülnek be a felmérésbe és a végigfuttatásokba. Az osztályozás a
+`plans/issue-357-corpus-1613-inputs/classification.md`.
+
+## 16.1.2 renderelési kihagyás (nincs portolva, #299) {#render-skip-16-1-2}
+
+A graphviz 16.1.3 megtartja a kihagyást; a szakasz számai a 16.1.3-ra vonatkoznak.
+
+A graphviz 16.1.2 óta a `dot` parancs nem renderel, ha az elrendezés hibát jelzett (upstream
+commit `19b33b581`, `cmd/dot/dot.c:main`): 1-es kóddal kilép, és semmit sem ír. A graphviz
+16.1.1 is 1-gyel lépett ki, de kiírta a félig elrendezett dokumentumot. A portolt változat
+ezeket a bemeneteket továbbra is rendereli, ahogy a 16.1.1.
+
+A karbantartó döntött a [#299](https://github.com/knowvah/dot-engine/issues/299)-ben: nincs
+portolva. Elrendezési hiba esetén (`agerr` hibaszinten) a natív `dot` 16.1.2 semmit sem ír, és
+1-es kóddal lép ki. A port kirendereli a rajzot, és a hibát a `console.error` útján, vagy az
+`agseterrf`-fel beállított kezelőnek jelenti, ahogy a libgvc `gvLayout`, majd `gvRender` hívása
+is. A jelentett hiba után renderelt rajz olyan elrendezésből származik, amely félúton
+meghiúsult, ezért hiányos lehet.
+
+Az a program, amelynek a `dot` kihagyása kell, felépítheti a hibajelentésből: telepítsen
+kezelőt az `agseterrf`-fel, rendereljen, állítsa vissza az előző kezelőt (a hívás visszaadja),
+és dobja el a rajzot, ha a kezelő megkapta az `"Error"` darabot. Minden üzenet darabokban
+érkezik a kezelőhöz: a szint (`"Error"` vagy `"Warning"`), majd `": "`, majd a szöveg. A kezelő
+az egész folyamatra érvényes, nem renderelésenként, és a konzolt helyettesíti: kezelő nélkül a
+hibák a `console.error`-ra, a figyelmeztetések a `console.warn`-ra mennek.
+
+- Az upstream változás a parancsban van, nem a könyvtárban. A `cmd/dot/dot.c:main`-ben (70–77.
+  sor a 16.1.2-nél) a bemeneti gráfokon futó ciklus a `gvLayoutJobs` után meghívja az
+  `agreseterrors()` függvényt, és csak akkor hívja a `gvRenderJobs`-t, ha az 0-t ad vissza. A
+  `-P` ág (`gvPluginsGraph`, 61–63. sor) továbbra is az ellenőrzés nélkül rendez el és
+  renderel. Az `agreseterrors` (`lib/cgraph/agerror.c:185`) a legutóbbi visszaállítás óta az
+  `agerr` által látott legmagasabb hibaszintet adja vissza, és törli azt, így egy
+  figyelmeztetés nem hagyja ki a renderelést, egy hiba viszont igen.
+- Egyetlen könyvtári függvény sem hívja az `agreseterrors`-t. A 16.1.2-nél a hívói a `dot`
+  (`cmd/dot/dot.c:71` és `:75`) és a Qt-s grafikus felület, a `gvedit`
+  (`cmd/gvedit/csettings.cpp:405`), vagyis két program.
+- Ezért az a program, amely a libgvc-t linkeli, és a `gvLayout`, majd a `gvRender` függvényt
+  hívja, elrendezési hiba után is megkapja a rajzot. A port könyvtár, és azt teszi, amit a
+  libgvc.
+
+A próba a `digraph { ordering=bogus; a -> b }` (`plans/issue-299-render-skip-docs/harness/`):
+
+| build | kilépés | kimenet | hibajelentés |
+|---|---|---|---|
+| natív `dot` 16.1.2 foltozott, `-Tsvg` | 1 | 0 bájt | stderr `Error: ordering 'bogus' not recognized.` |
+| natív `dot` 16.1.1 foltozott, `-Tsvg` | 1 | 1306 bájt | ugyanaz a sor |
+| port, `renderSvg(src, 'dot')` | n. a. | 1294 bájt, 2 csúcs | `console.error`: `Error: ordering 'bogus' not recognized.` |
+| port, `agseterrf`-fel beállított kezelővel | n. a. | a rajz | a kezelő ezt kapja: `"Error"`, `": "`, `"ordering 'bogus' not recognized.\n"` |
 
 Natív dokumentum nélkül nincs mit összehasonlítani, ezért az alábbi sorok mindegyike
-orákulumhiba, nem eltérés és nem elfogadott eltérés.
+orákulumhiba, nem eltérés és nem elfogadott eltérés. Nem minden `oracle-error` sor renderelési
+kihagyás: a `2750` natív kilépése a könyvtárból jön ([a 16.1.3 bemenetei](#inputs-16-1-3)),
+ezért nincs ebben a táblázatban.
 
-**`dot` felmérés, 34 id** (mind conformant volt a 16.1.1-nél, kivéve a `2781` és a
-`2781_1` azonosítót, amelyek structural-match voltak), az elrendezés által jelzett első hiba szerint:
+**`dot` felmérés, 26 id**, az elrendezés által jelzett első hiba szerint. 25 a 16.1.1-nél benne
+volt a felmérésben (mind conformant volt, kivéve a `2781` és a `2781_1` azonosítót, amelyek
+structural-match voltak). A másik 1-et a
+[#298](https://github.com/knowvah/dot-engine/issues/298) engedte be: `2746`. A felmérés
+16.1.3-nál végzett újrafuttatása orákulumhibaként rögzíti.
 
 | első hiba | id-k |
 |---|---|
-| `trouble in init_rank` | `1213-1`, `1213-2`, `1328`, `1939`, `2471`, `2796` |
+| `trouble in init_rank` | `1213-1`, `1213-2`, `1939`, `2471`, `2796` |
 | `in checkpath, all bounding boxes are below threshold` | `2773`, `2773_1`, `2774`, `2774_1`, `2776`, `2778`, `2780` |
 | `Edge length … larger than maximum … allowed` | `1314`, `2758`, `2776_1`, `2781`, `2781_1` |
-| `in routesplines, Pshortestpath failed` | `1332`, `2470`, `graphs-structs` |
+| `in routesplines, Pshortestpath failed` | `1332`, `2470` |
+| `in routesplines, Proutespline failed` | `2746` |
 | `in routesplines, illegal values of prev … and next …` | `2723` |
 | `lost … edge` | `1323`, `1323_1` |
-| `install_in_rank` | `1581` |
-| `rebuild_vlists: lead is null for rank 1` | `2825` |
 | `Syntax error: non-space string used before <TABLE>` | `2516` |
-| `No or improper image file` | `2619_1`, `2619_2`, valamint `1879`, `2619`, `2821_0`, `2821_1`, `2821_2` |
+| `No or improper image file` | `2619_1`, `2619_2` |
 
-Az utolsó öt (`1879`-től `2821_2`-ig) csak azért hibázik, mert a végigfuttatások a natívat
-a tároló gyökeréből indítják, ahol a címkéik által megnevezett képfájlok nem találhatók
-([#314](https://github.com/knowvah/dot-engine/issues/314)); a saját könyvtárukból indítva a graphviz mindkét verziója rendereli őket.
+További négy azonosító, az `1581`, `2761`, `2761_1` és `2825`, a táblázatban volt
+(`install_in_rank`, illetve `rebuild_vlists: lead is null for rank 1`), amíg a foltozott
+orákulum át nem vette a graphviz!5195-öt ([U2](#u2)). A natív most mind a négyet rendereli, és
+a port a [#376](https://github.com/knowvah/dot-engine/issues/376) óta egyezik vele. A felmérési
+soraik a következő teljes felmérésig orákulumhibák maradnak. A `2761`-en és a `2761_1`-en a
+port korábban hibát dobott, mert egy pakolt összetevő elrendezése figyelmen kívül hagyja a
+sikertelen kereszteződés-minimalizálási lépést
+([#235](https://github.com/knowvah/dot-engine/issues/235)). Ez a rés még megvan a kódban, de
+ismert bemenet már nem éri el.
 
-A felmérés újrafuttatása a 16.1.3-nál mind az ötöt conformant-nak találta, és visszakerültek minden végigfuttatásba.
+További két azonosító, az `1328` és a `2745`, a `trouble in init_rank` sorban volt, amíg a
+foltozott orákulum át nem vette a graphviz!5211-et ([U3](#u3)). A natív most mindkettőt
+rendereli, figyelmeztetéssel, és a port a
+[#377](https://github.com/knowvah/dot-engine/issues/377) óta egyezik vele. A felmérési soraik a
+következő teljes felmérésig orákulumhibák maradnak.
 
-**Minden más végigfuttatás.** A `-Tdot`, xdot, `json`, imagemap és `plain` végigfuttatások, valamint
-mind a hét motor-végigfuttatás az id-iket a felmérés conformant halmazából veszik, így ezek közül a
-18 id, amely ebben a halmazban volt, többé egyetlen motoron vagy formátumon sincs végigfuttatva:
-`1213-1`, `1213-2`, `1323`, `1323_1`, `1328`, `1332`, `1581`, `1879`,
-`1939`, `2470`, `2471`, `2516`, `2619`, `2619_1`, `2619_2`, `2796`, `2825` és
-`graphs-structs`. Az elfogadott bejegyzéseik a motononkénti nyilvántartásokban
-megszűntek. Legtöbbjüket a natív a többi motoron még rendereli (a 126 id–motor párból 89-et),
+További négy azonosító, a `graphs-structs`, `tree-doc-infosrc-record`,
+`tree-doc-dotguide-structs` és `tree-graphs-directed-structs`, a `Pshortestpath failed` sorban
+volt, amíg a foltozott orákulum át nem vette a graphviz!5265-öt ([U12](#u12)). A natív most
+elvezeti a rekordportos élüket, és a port a
+[#450](https://github.com/knowvah/dot-engine/issues/450) óta egyezik vele. A felmérési soraik a
+következő teljes felmérésig orákulumhibák maradnak. Az `1332` és a `2470` továbbra is hibázik,
+mindkét oldalon: előbb a `triangulation failed` jön, és az addig elkészült háromszögek 9.8,
+illetve 450 pt-ra vannak a végponttól.
+
+<!-- Code review: these distances and the four-end-point count of sfdp 241_0
+come from an uncommitted findtri trace of libpathplan. Revisit if the figures
+must be re-derived, for example when graphviz!5265 changes upstream. -->
+
+A [#302](https://github.com/knowvah/dot-engine/issues/302) óta a port a `2746`
+`in routesplines, Proutespline failed` és `lost 00 1 edge` üzenetét úgy jelenti, mint a natív,
+és továbbra is ír dokumentumot, ahol a natív nem ír semmit (a renderelési kihagyás, nincs
+portolva, [#299](https://github.com/knowvah/dot-engine/issues/299)); a teszt a
+`src/layout/dot/proutespline-fail-2746.test.ts`.
+
+További öt azonosító, az `1879`, `2619`, `2821_0`, `2821_1` és `2821_2`, a képes sorban
+szerepelt a [#314](https://github.com/knowvah/dot-engine/issues/314)-ig: a tesztkeret a natívat
+a tároló gyökeréből indította, ahol a bemeneteik által megnevezett képek nem találhatók. A
+natív most a korpusz gyökeréből fut, ahogy az upstream tesztcsomagja, a port workerei pedig úgy
+méretezik a képeket, mint a natív (`test/corpus/corpus-image-sizer.ts`). A felmérés 16.1.3-nál
+végzett újrafuttatása mind az ötöt conformant-nak találta, és visszakerültek minden
+végigfuttatásba.
+
+**Minden más végigfuttatás.** A `-Tdot`, xdot, `json`, imagemap és `plain` végigfuttatások,
+valamint mind a hét motor-végigfuttatás az id-iket a felmérés conformant-halmazából veszik. A
+16.1.2-nél renderelni megszűnt 29 felmért azonosítóból (a fenti 25, valamint `1328`, `1581`,
+`2825` és `graphs-structs`, amelyek újra renderelődnek) 16 volt ebben a halmazban, így ez a 16
+többé egyetlen motoron vagy formátumon sincs végigfuttatva: `1213-1`, `1213-2`, `1323`,
+`1323_1`, `1328`, `1332`, `1581`, `1939`, `2470`, `2471`, `2516`, `2619_1`, `2619_2`, `2796`,
+`2825` és `graphs-structs`. Az elfogadott bejegyzéseik a motoronkénti nyilvántartásokban
+megszűntek. Legtöbbjüket a natív a többi motoron még rendereli (a 112 id–motor párból 89-et),
 így a motorok olyan lefedettséget veszítenek, amelyet megtarthatnának.
+
+<!-- Code review: the "89 of the 112" count was taken before #377 made 1328
+render on dot, and before #450 made graphs-structs. Revisit if the other-engine pair counts are re-derived. -->
+
+Az `1879` és a `2619` a #314-ig szintén nem szerepelt a végigfuttatásokban, és a 16.1.3-as
+újrafuttatáskor visszakerült; az `1328`, `1581`, `2825` és `graphs-structs` a következő teljes
+felméréskor kerül vissza.
 
 **Magán a motoron, 5 id** (xdot, `json`, imagemap és `plain` sorok, mind
 átmentek a 16.1.1-nél):
@@ -1460,7 +1873,7 @@ eltérés (x-hálózati szimplex / iránytűport), nem nyílhegy-hiba:
 - **`2825`** — e nyílhegy-javítás idején a legfelső szintű
   `element-count` okból tért el, amely nem függ össze a conc_opp_flag-gel (ott nem
   vált ki ellenpár-összevonást); azóta lezárta a fix-2825-rebuild-vlists küldetés,
-  lásd fent az A4-et.
+  lásd fent az A4-et. A #376 óta hiba nélkül elrendeződik.
 
 Ezek nyomon követett x-koordináta / szerkezeti tételek, **nem** nyílhegy-hibák.
 
@@ -1471,10 +1884,8 @@ A 2.0 hűségi küldetés a portolatlan attribútumértékeket hangos hibává t
 [Hibák és kivételek](https://github.com/knowvah/dot-engine/blob/main/docs-site/guide/errors.md)).
 A következőket hagyta meg, amelyek a `plans/v2-fidelity/decision-journal.md` fájlban vannak rögzítve.
 
-**Hangos, portolatlan.** Az `overlap=voronoi` átfedő csúcsokkal továbbra is
-`UNSUPPORTED_FEATURE` hibát dob a neatóban, twopiban, circóban és sfdp-ben: maga a Voronoi-igazító
-(a `vAdjust` algoritmusa) nincs portolva. Az az átfedésteszt, amely eldönti,
-hogy dobjon-e hibát, a C sajátja (`countOverlap` a `poly.c` csúcssokszögein).
+**Hangos.** Csak az sfdp `label_scheme=1` és `3` értéke `overlap=prism` vagy `false` mellett,
+amelyeken a natív összeomlik ([alább](#native-crashes-port-gaps)).
 
 **Ismert hiányosságok, még mindig néma.** A portolt változat ezeket hiba nélkül rendereli, és
 eltér a natív Graphviz-től. A `v2-silent-gaps` küldetés találta meg
@@ -1497,7 +1908,7 @@ eltér a natív Graphviz-től. A `v2-silent-gaps` küldetés találta meg
   Műszerezett natív sfdp-vel diagnosztizálva: a pozíciók bitre azonosak maradnak,
   amíg egy taszítóerő-tag, a `pow(dist, 1 - p)` (`spring_electrical.c`,
   `p = -1`, tehát `pow(x, 2)`), a macOS libm-től 1 ulp-pal kisebbet nem ad, mint `x*x`
-  (`pow(1.4116727416983157, 2)`: libm `1.9928198986540394`, helyesen kerekítve
+  (`pow(1.4116727416983157, 2)`: libm `1.9928199296540394`, helyesen kerekítve
   `…396`; macOS `pow(v, 2) != v*v` a mintavételezett 16201 `v` értékből 20-nál). Ez megváltoztatja
   az iteráció `Fnorm` értékét az utolsó bitben; az sfdp adaptív hűtése felerősíti ezt
   egy másik (gyakran tükrözött) elrendezéssé. A portolt `armPow` az ARM
@@ -1529,7 +1940,6 @@ eltér a natív Graphviz-től. A `v2-silent-gaps` küldetés találta meg
   `tree-doc-dotguide-compound` sorai (egy klaszter `bb` értéke 1.6e-14-gyel
   eltolva) kizárólag emiatt térnek el: a macOS értékeit beinjektálva megegyeznek
   a natívval (graphviz 16.1.3).
-- **Natív összeomlások, amelyeket a portolt változat definiál.** A natív Graphviz neato `mode=KK` és `model=mds` mellett, `len` értékű éllel szinte minden futtatáskor 139-es kóddal lép ki (kb. 1500 futtatásból 1 éli túl; a `mds_model` a `GD_dist` tömböt 1-alapú sorszámmal indexeli: heap-túlcsordulás). A port eldobja a tartományon kívüli cellákat, és az eredménye 0,01 pontossággal megegyezik azzal a túlélővel. A `circuit_model` az 1-alapú `AGSEQ` szerint indexel (`circuit.c:46`), ezért a mátrixának 0. sora soha nem íródik, és a mátrix minden gráfon szinguláris, összefüggőn és nem összefüggőn is: a natív `mode=KK` `model=circuit` mellett sosem ad circuit elrendezést. Ha a folyamat túléli, kiírja a következőt: `Warning: graph <name> is disconnected. Hence, the circuit model`, és a legrövidebb utakra tér vissza; ugyanez a hiba a sorutató-tömbön túl olvas, ha az utoljára létrehozott csomópontnak van éle, ezért a natív program többnyire 139-cel lép ki (a próbagráfon a futtatások kb. 3/4-ében). A port mindig a túlélő utat választja: a figyelmeztetést, majd a legrövidebb utakat, összefüggő gráfon és nem összefüggőn is. `pack=true` mellett a natív program minden futtatáskor összeomlott (két gráf mindegyikén 3000 feletti futtatásból 0 túlélő); döntés alapján a port komponensenként, saját név alatt (`_neato_cc0`, `_neato_cc1`, ...) figyelmeztet, a legrövidebb utakat használja, és csomagol. Erre a kombinációra nincs natív kimenet; az elrendezés megegyezik a natív `model=shortpath` eredményével ugyanarra a gráfra.
 - **A VPSC egyenlőségi sorrendje a létrehozás sorrendjét követi, nem a heapcímet.** A natív `IncVPSC::splitBlocks` egy heapcím szerint rendezett `std::set<Block*>` halmazt jár be, miközben elemeket szúr be, a `CmpNodePos` pedig a pozíciók egyenlőségét a cím alapján dönti el, így az `overlap=vpsc|ipsep` és a kényszerített `mode=ipsep` natív kimenete egyenlő pozíciók esetén futtatásról futtatásra változik (egy esetben 300 futtatás 21 különböző eredményt adott). A port az egyenlőségeket létrehozási sorrend szerint rendezi, és mindig meglátogatja az új blokkokat, így a kimenete determinisztikus. A pásztázóvonal-események egyenlőségei a libc++-t követik: a port tartalmazza a `std::sort` portját, így az egyenlőségi sorrend megegyezik a natívval. A vizsgált egyenlőségi eseteken megegyezik egy mintavételezett natív futtatással. A 40 csomópontos eset (`dir1 n40`), amely korábban a 29 mintavételezett natív eredmény egyikével sem egyezett, magyarázatot kapott: 332 natív futtatásban az orákulum `libvpsc.a` könyvtára 17 különböző kimenetet adott, míg egy natív másolat, amely csak a `Blocks` halmazt rendezi létrehozási index szerint, 332-ből 1 kimenetet adott, és a port ezzel bitre pontosan megegyezik. A blokkok címsorrendje ennek az esetnek a teljes különbsége; az állítás csak a `dir1 n40` esetre van mérve (110. követő elem).
 
 ### `dim`, `dimen` és `z` (neato, sfdp) {#dim-dimen-and-z-neato-sfdp}
@@ -1540,19 +1950,36 @@ A neato és az sfdp minden módban `dim` dimenzióban rendez el, a C `MAXDIM` (1
 
 Minden pont megmondja, mit csinál a natív és mit a port.
 
-- **`mode=hier dim=4` két csomóponton.** A natív a `directions` mögé ír (`lib/neatogen/stress.c:514`), és egyes futásokban megszakad (kilépési kód 133, 16 futásból 5-ben). A port kirajzol.
 - **`mode=hier dim=3` `len=0.001`-gyel.** A natív jelzéstől hal meg: 8 futásból 3 19 csomópontnál (SIGBUS) és 8-ból 8 27 csomópontnál (SIGBUS, SIGSEGV, SIGTRAP). A verem `mfm_alloc` a `stress_majorization_kD_mkernel` alatt, ami heapsérülést mutat; a pontos hely nincs bizonyítva. A port kirajzol, és ahol a natív túléli (19 csomópont, 8-ból 5 futás), bájtra azonos.
-- **Az fdp második elrendezései ugyanazon a gráfon a natívban a heapcímekkel változnak.** A `deriveGraph` és a `genPorts` csomópontmutatókat hasonlít össze (`lib/fdpgen/layout.c:466,501,637`). Egyenként 12 natív futás alatt a `graphs-fdp` 2. renderelése `plain`-ként 2 osztályba esik (1 és 11 futás), az `1581` `dot`-ként 2 osztályba (8 és 4 futás); a port bájtra azonos a `plain` 1 futásos osztályával, és 5e-13-on belül van a `dot` 4 futásos osztályától. Az a natív build, amely e három összehasonlítást `ND_id`-n végzi, 8-ból 8-szor ismétlődik, és `plain`-en bájtra azonos a porttal. Csak a port döntése: a natív `attach_attrs` `undoClusterEdges`-szel végződik (`lib/common/output.c:403-404`). A port `json` és `json0` író függvényei az írás előtt visszavonják a proxykat, ahogy a C is; a `dot` és `xdot` írói a `__0:` proxykat olvassák, ezért náluk a visszavonás a következő elrendezéskor történik, nem rendereléskor.
+- **Az fdp második elrendezései ugyanazon a gráfon a natívban a heapcímekkel változnak.** A `deriveGraph` és a `genPorts` csomópontmutatókat hasonlít össze (`lib/fdpgen/layout.c:466,501,637`). Egyenként 12 natív futás alatt a `graphs-fdp` 2. renderelése `plain`-ként 2 osztályba esik (1 és 11 futás), az `1581` `dot`-ként 2 osztályba (8 és 4 futás); a port bájtra azonos a `plain` 1 futásos osztályával, és 5e-13-on belül van a `dot` 4 futásos osztályától. Az a natív build, amely e három összehasonlítást `ND_id`-n végzi, 8-ból 8-szor ismétlődik, és `plain`-en bájtra azonos a porttal. Csak a port döntése: a natív `attach_attrs` `undoClusterEdges`-szel végződik (`lib/common/output.c:403-404`). A port `json` és `json0` író függvényei az írás előtt visszavonják a proxykat, ahogy a C is; a `dot` és `xdot` írói a `__0:` proxykat olvassák, ezért náluk a visszavonás a következő elrendezéskor történik, nem rendereléskor. Fork issue: https://gitlab.com/knowvah/graphviz/-/work_items/4 (branch `fix/fdp-pointer-compare`).
 - **neato egy részgráfon.** A natív 139-cel lépett ki az egyetlen tesztelt gráf mindkét részgráfjának elrendezésekor, egy sima részgráfnál és egy klaszternél. A port kimenetet ad vissza.
 - **`sep` vagy `esep` szám nélkül.** Üres értéknél, szóközöknél vagy egyetlen `+` jelnél
   az `sscanf` EOF-ot ad vissza, amelyet a `parseFactor` (`lib/neatogen/adjust.c:1019`)
   sikernek vesz: a natív program két inicializálatlan számmal folytatja. A portolt
   változat nem olvas margót az attribútumból, ezért az alapértelmezett margó érvényes.
 
+### Natív összeomlások és lefagyások a 2026-12-es portolásokban {#native-crashes-port-gaps}
+
+- **`label_scheme=1` vagy `3`, `overlap=prism` vagy `false` mellett (sfdp).** A natív minden
+  futáskor összeomlik: a `get_edge_label_matrix` (`lib/sfdpgen/post_process.c`) ezeknél a
+  sémáknál az `x00`-t null értéken hagyja, a `StressMajorizationSmoother_smooth` pedig olvassa.
+  A port `UNSUPPORTED_FEATURE` hibát dob. A `2` és `4` séma renderelődik, de a natív maga is
+  változott a futások között egyes gráfokon a legutóbbi méréskor, GTS-sel ([U13](#u13)).
+- **`splines=compound` olyan éllel, amely egy másik csúcson belül indul (fdp).** A natív sosem
+  ér véget: a `Pobspath` (`lib/pathplan/cvt.c`) egy előd nélküli csúcsból visszafelé lép, és a
+  `dad[-1]`-et olvassa. A port befejezi ezt a visszalépést, és kirajzolja az élt.
+- **Olyan élsúlyok, amelyek vágási értékei túllépik a 2147483647-et (dot).** A natív `int`-ben
+  adja össze a vágási értékeket (`treeupdate`, `lib/common/ns.c`). Amikor egy ilyen összeg
+  körbecsordul, a natív gyakran végtelen ciklusba kerül vagy összeomlik. A port a pontos
+  összeget tartja meg, és kirajzolja a gráfot. Ahol a natív is rajzol, a kettő egyenlő volt
+  ([#403](https://github.com/knowvah/dot-engine/issues/403)).
+- **`ratio` élcímkékkel `neato -n2` vagy `-n3` mellett.** A natív már felszabadított
+  címkeszöveget olvas, és összeomlik. A port megtartja a címkéket.
+
 ### A 11. rész eredményei
 
 - **Hosszú karakterláncok az `xdot` és `dot` kimenetben (lezárva).** A natív idézőjeles értéket záró fordított perjellel tör 128 oszlop után, vagy a gyökérgráf `linelength` értéke után, ha az 0 vagy legalább 60 (`lib/cgraph/write.c:160-195,670-677`). A port most ugyanígy tördeli a `_draw_` család karakterláncait, bájtra azonosan a natívval.
-- **fdp `json` és `json0` klaszterekhez vezető élekkel (lezárva).** A natív a json írása előtt visszavonja a klaszterél-proxykat (`lib/common/output.c:403`); a port kiírta a `__0:` proxykat, most előbb visszavonja őket. A natív fdp a `2717`-en minden formátumban 139-cel lép ki, így nincs referenciája.
+- **fdp `json` és `json0` klaszterekhez vezető élekkel (lezárva).** A natív a json írása előtt visszavonja a klaszterél-proxykat (`lib/common/output.c:403`); a port kiírta a `__0:` proxykat, most előbb visszavonja őket. A natív 16.1.1 fdp a `2717`-en minden formátumban 139-cel lépett ki; a 16.1.2 rendereli, és a [#303](https://github.com/knowvah/dot-engine/issues/303) óta a port `json` kimenete egyezik a natív többségi elrendezésével (a natív `2717`-e a 16.1.2-nél kettő között váltakozott; a 16.1.3 csak azt az egyet adja).
 - **2-D `mode=sgd` (elfogadva, A1).** A port a macOS libm `hypot` függvényét a `lib/neatogen/sgd.c:223` helyen a `src/common/libm-hypot.ts` modellel modellezi. Az elrendezés továbbra is eltér a natívtól az `exp` (`sgd.c:216`) utolsó bitjében, a tesztelt gráfon legfeljebb 0,01 ponttal. A macOS `exp` modellje nincs tervben (#133, PR 119). Ha egy tag két csúcsa egybeesik, az elrendezés NaN, ahogyan a natívé is ([#208](https://github.com/knowvah/dot-engine/issues/208); lásd: [A6b](#a6b-degenerate-nan-layout)).
 - **A gyökere előtt renderelt részgráf, fdp és osage esetén (lezárva).** A natív a tárolt attribútumértékeket írja ki (egy későbbi renderelés megtartja egy korábbi `_draw_`, `_ldraw_` és `xdotversion` értékét), az `inf` és `nan` értéket a C printf módján írja ki, és minden él spline-dobozát az oldalvágáshoz teszteli (`edge_in_box`, `lib/common/emit.c:2692`). A port most mindhármat teszi, és egyezik a natívval, kivéve egy klaszter határolódoboz-értékét az fdp saját sodródásánál (1.6e-11 a -3.3e-11 ellen). A natív fdp maga is változik a heap-címekkel (`lib/fdpgen/layout.c:466,501,637`), a `graphs-fdp` első renderelését is beleértve, ezért az összehasonlítás ezen összehasonlítások nélküli natívot használja. Mellékhatásként az `1581` svg-ként két üres `<g id="edgeN">` csoportot kap a címkézett önhurkokhoz, ahogy a natív is.
 
@@ -1599,6 +2026,12 @@ Ezek szándékos hatókörhatárok, nem hibák. A könyvtár az **SVG**-t céloz
   értéket ad, és a CLI nem ír ki semmit; a `parse` ehelyett üres irányítatlan gráfot ad
   vissza, a `renderSvg` pedig renderel, mert az API hívásonként egy `Graph`-ot és egy
   SVG-t ad vissza.
+- **A renderelés kihagyása elrendezési hiba után.** A graphviz 16.1.2 óta a `dot` parancs
+  semmit sem ír, és 1-es kóddal lép ki, ha az elrendezés hibát jelez. Egyetlen könyvtári
+  függvény sem teszi ezt, ezért a port úgy renderel, ahogy a libgvc `gvLayout` és `gvRender`
+  függvénye, és a hibát a `console.error` vagy az `agseterrf` útján jelenti ([16.1.2
+  renderelési kihagyás](#render-skip-16-1-2),
+  [#299](https://github.com/knowvah/dot-engine/issues/299)).
 - **Natív-csak mechanizmusok** böngészőbiztos megfelelőkkel helyettesítve: a dinamikus
   bővítménybetöltést (`dlopen`) statikus motor-/renderelő-regisztráció váltja fel;
   a fájlrendszer-olvasásokat (betűtípusok, képek, konfiguráció) a hívó által megadott

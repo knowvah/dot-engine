@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -87,7 +87,7 @@ k vám dostal, identifikuje ho
 | Polia | `cause` (pôvodná chyba, ak bola obalená) |
 | Čo má urobiť volajúci | Nahlásiť chybu spolu so zdrojovým kódom DOT, ktorý ju vyvolal |
 
-Nič, čo môže autor DOT zmeniť, sa `InternalError` spoľahlivo nevyhne.
+Žiadna zmena, ktorú môže urobiť autor DOT, chybe `InternalError` spoľahlivo nezabráni.
 
 ## Referencia kódov
 
@@ -158,6 +158,7 @@ neuvádza iný kód.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Použitie (`ctx` nie je `GvcContext`, `g` nie je objekt, `format` nie je reťazec); `TypeError` `ERR_INVALID_ARG_VALUE` (pre `format` neexistuje vykresľovač). Zlyhania vykreslenia sa propagujú neobalené |
 | `setImageSizer(sizer)` | Použitie (nie je funkcia ani `null`) |
 | `setImageResolver(fn)` | Použitie (nie je funkcia ani `null`) |
+| `setMathRenderer(renderer)` | Použitie (nemá funkciu `render` a nie je `null`) |
 | `setTextMeasurer(measurer)` | Použitie (nie je `TextMeasurer` ani `undefined`) |
 
 ### Ktoré funkcie obaľujú cudzie výnimky

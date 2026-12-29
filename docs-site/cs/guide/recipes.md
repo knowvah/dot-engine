@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Recepty
@@ -61,6 +61,7 @@ platíte právě za vedlejší efekt rozvržení.
 
 ## 3. Volba osy y pro váš vykreslovač
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -216,7 +217,7 @@ jen odhadne; toto jsou hodnoty, které vypočetl samotný Graphviz.
 
 Všimněte si, že jde o body připojení na hranici uzlu. Vlastní vykreslovač
 Graphviz od nich odsazuje mnohoúhelník, který kreslí, o hodnotu závislou na
-`penwidth`, takže kreslete *k* bodu `ep` a neočekávejte, že se bude rovnat
+penwidth, takže kreslete *k* bodu `ep` a neočekávejte, že se bude rovnat
 špičce vykreslené šipky.
 
 ## 6. Zpětné mapování názvů clusterů z @knowvah/dot-engine na vaše vlastní
@@ -323,6 +324,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Úplnou signaturu `addEdge` a její chování při deduplikaci ve strict grafu
+najdete na `/reference`.
+
+## 7b. Výpis uzlů a hran souboru DOT bez rozvržení
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -346,8 +352,14 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Úplnou signaturu `addEdge` a její chování při deduplikaci ve strict grafu
-najdete na `/reference`.
+**Proč:** `readGraph` čte, co říká soubor, aniž by spouštěl rozvržení, takže
+jeho doba běhu roste úměrně velikosti grafu a hodí se i na velmi velké soubory.
+Uzly se rozlišují podle `index`, ne podle názvu: `"b"` a `<b>` jsou dva uzly,
+které se oba jmenují `b`, a hrany udávají své konce jako indexy do `nodes()`.
+Hodnota s `html: true` byla v souboru zapsána jako `<...>`; jde o nedůvěryhodný
+vstup, proto ji zobrazte jako text a nikdy ji nevkládejte do stránky jako
+značkování. Ostatní pravidla najdete u
+[`readGraph`](/cs/guide/api#readgraph).
 
 ## 8. Vše dohromady
 

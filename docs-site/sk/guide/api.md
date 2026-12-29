@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # Referencia API
@@ -13,7 +13,8 @@ vyčerpávajúce signatúry, každé pole a každé preťaženie.
 > Deklarácie typov (`.d.ts`) vytvára `npm run build` (krok `build:types`
 > spúšťa `tsc -p tsconfig.build.json`). Mapa `exports` v `package.json`
 > prepája podmienky `types` pre každý vstupný bod, takže `@knowvah/dot-engine`,
-> `@knowvah/dot-engine/api` aj `@knowvah/dot-engine/render` sa v editoroch
+> `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` aj `@knowvah/dot-engine/topfish` sa v editoroch
 > a následných zostaveniach rozpoznajú aj z hľadiska typov.
 >
 > Zostavenie vytvára aj mapy deklarácií (`.d.ts.map`) a mapy zdrojov JS
@@ -21,7 +22,7 @@ vyčerpávajúce signatúry, každé pole a každé preťaženie.
 > vás zavedie priamo do skutočného TypeScriptu, vďaka čomu je jednoduché
 > prečítať si kód a otvoriť PR.
 
-Táto stránka je usporiadaná podľa troch vstupných bodov ([Prehľad](/sk/guide/overview)
+Táto stránka je usporiadaná podľa vstupných bodov ([Prehľad](/sk/guide/overview)
 uvádza, kedy po ktorom siahnuť): koreňový balík `@knowvah/dot-engine` (parsovanie
 + vykreslenie jedným volaním, plus konfigurácia platná pre celý proces),
 `@knowvah/dot-engine/api` (zostavenie grafu v kóde, čítanie vypočítanej
@@ -30,7 +31,9 @@ a surové kresliace operácie). Každá nižšie uvedená funkcia sa re-exportuj
 z koreňového balíka (`export * from './api/index.js'` /
 `export * from './render/index.js'` v `src/index.ts`) — import všetkého
 z `@knowvah/dot-engine` funguje, ale importy cez podcesty jasnejšie vyjadrujú,
-ktorej vrstvy sa dotýkate.
+ktorej vrstvy sa dotýkate. Výnimkou je
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), ktorý exportuje iba
+jeho vlastný vstupný bod.
 
 ## `@knowvah/dot-engine` (koreň)
 
@@ -87,15 +90,27 @@ function encodeBytes(text: string): Uint8Array;
 ```
 
 Spracuje DOT do modelu grafu v pamäti **bez** vytvorenia rozloženia. Hodí sa
-na kontrolu alebo transformáciu grafu — alebo na jeho odovzdanie funkcii
-`getLayout` z `@knowvah/dot-engine/api` či `render` z
+na kontrolu grafu pomocou [`readGraph`](#readgraph), na jeho transformáciu alebo
+na odovzdanie funkcii `getLayout` z `@knowvah/dot-engine/api` či `render` z
 `@knowvah/dot-engine/render` — pred vykreslením.
+
+**Vstup v bajtoch.** Graphviz číta bajty a súbor DOT nemusí byť platné UTF-8
+(napríklad starý súbor v Latin-1). Taký súbor odovzdajte ako `Uint8Array`: bajt,
+ktorý nepatrí do žiadnej správne utvorenej sekvencie UTF-8, sa zachová, zmeria
+a zapíše tak, ako to robí graphviz. V reťazcoch, ktoré knižnica vracia, sa objaví
+ako jeden nespárovaný dolný surrogate (U+DC00 + bajt). Takýto výstup zapisujte
+pomocou `encodeBytes`, ktorá ho premení späť na tento bajt tam, kde by
+`TextEncoder` zapísal U+FFFD; pre platné UTF-8 sa `encodeBytes` výstupu
+vykreslenia rovná `TextEncoder`. `Uint8Array` musí pochádzať z vlastnej sféry
+(realm) volajúceho (`instanceof`): pole z iframu alebo z kontextu `vm` najprv
+skopírujte pomocou `new Uint8Array(other)`. `renderSvg`, `tryRenderSvg` a
+`renderSvgAsync` prijímajú iba reťazce.
 
 - **Vyhodí** `ParseError` pri syntaktických chybách alebo porušení smeru hrán
   (napr. `->` v neorientovanom grafe). `ParseError` rozširuje `DotEngineError`
   a implementuje `GvError` s `type: 'syntax'`; nesie
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE`,
-  ak `dotSource` nie je reťazec. [Chyby a výnimky](/sk/guide/errors),
+  ak `dotSource` nie je reťazec ani `Uint8Array`. [Chyby a výnimky](/sk/guide/errors),
   [Referencia](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
@@ -128,7 +143,8 @@ volajúceho vyhodia namiesto toho štandardný `TypeError` / `RangeError` /
 `Error` s `code`. `isGvError` kontroluje reťazcové `type` a `code`, takže
 funguje aj medzi duplicitnými balíkmi. Každý kód a to, čo môže ktorá funkcia
 vyhodiť, nájdete v časti [Chyby a výnimky](/sk/guide/errors), tvar `GvError`
-v časti [Typy](/sk/guide/types) a zoznam členov `GvErrorCode` v
+a typy `Expectation` a `DotEngineErrorOptions` v časti
+[Typy](/sk/guide/types#renderresult-a-chyby) a zoznam členov `GvErrorCode` v
 [Referencii](/reference/).
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -138,13 +154,16 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Zaregistruje (alebo s `null` zruší) merač textu platný pre celý proces, ktorý
-sa pri rozložení používa na určenie veľkosti popisov. Zrušenie sa vráti
-k predvolenej hodnote knižnice (prehliadač: `CanvasTextMeasurer`; bezhlavý
-režim/Node: `EstimateTextMeasurer`, pokiaľ nie je zapojený merač LUT) —
-úplné poradie rozhodovania a implementácie `CanvasTextMeasurer` /
-`EstimateTextMeasurer` / `LutTextMeasurer` exportované spolu s týmito
-funkciami nájdete v časti [Meranie textu](/sk/guide/text-measurement).
+Zaregistruje (alebo s `undefined` zruší) merač textu platný pre celý proces,
+ktorý sa pri rozložení používa na určenie veľkosti popisov; `null` vyhodí
+`TypeError` s `code` `ERR_INVALID_ARG_TYPE`. `getTextMeasurer` vracia
+`undefined`, pokiaľ volajúci žiadny nenastavil. Zrušenie sa vráti k predvolenej
+hodnote knižnice (prehliadač: `CanvasTextMeasurer`; Worker: ten istý nad
+`OffscreenCanvas`; bezhlavý režim/Node: `EstimateTextMeasurer`, merač LUT iba na
+výslovné zapnutie) — úplné poradie rozhodovania a implementácie
+`CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer` exportované
+spolu s týmito funkciami nájdete v časti
+[Meranie textu](/sk/guide/text-measurement).
 [Referencia](/reference/).
 
 ### `setImageSizer` / `setImageResolver`
@@ -222,7 +241,7 @@ Funguje v Node aj v prehliadači. Súbor má asi 1,8 MB, s gzipom 0,7 MB, preto 
 importujte, len keď graf obsahuje vzorce. Stránka modulu na npm uvádza, čo nepodporuje.
 
 Atribút `labelformat=latex` urobí z `label`, `xlabel`, `headlabel` a `taillabel` uzla,
-hrany, zhluku alebo grafu vzorec:
+hrany, klastra alebo grafu vzorec:
 
 ```dot
 digraph {
@@ -298,11 +317,27 @@ Vracia funkciu, ktorú nahrádza, a `null` obnoví konzolu.
 Funkcia dostane každú správu po častiach, tak ako ju zapisuje Graphviz:
 `"Warning"` alebo `"Error"`, potom `": "` a nakoniec text s koncom riadka.
 Pokračovací riadok nemá žiadnu predponu. Spojením častí vznikne text, ktorý
-natívny `dot` vypisuje na stderr. Text sa odovzdáva bez escapovania; riadiace
-znaky escapuje iba cesta cez konzolu. Nastavenie platí pre celý proces a
-pretrváva naprieč vykresleniami. Správy, ktoré natívny Graphviz zapisuje mimo
-svojho chybového API, napríklad zlyhania lichobežníkov v ortho, stále idú do
-konzoly.
+natívny `dot` vypisuje na stderr. Tento text zapisujte pomocou
+`encodeBytes`: správa môže obsahovať nespárovaný dolný surrogate, ktorý zastupuje
+jeden bajt, ako je opísané pri vstupe v bajtoch v časti
+[`parse`](#parse-parseerror). Dve správy ho môžu obsahovať aj pri vstupe
+v reťazci, pretože Graphviz ich text rozreže uprostred znaku: varovanie o čísle,
+ktoré prechádza do názvu (pri `2é` je text `2` a U+DCC3, prvý bajt znaku `é`),
+a 80-bajtový úryvok v chybe o neukončenom reťazci alebo HTML reťazci. Konzola
+namiesto neho ukáže U+FFFD, `JSON.stringify` ho zapíše ako `\udcXX` a
+`encodeURIComponent` vyhodí výnimku. Ak vaša funkcia vyhodí výnimku, `parse` alebo
+vykreslenie, ktoré správu vypísalo, zlyhá.
+
+Text sa odovzdáva bez escapovania; riadiace znaky escapuje iba cesta cez konzolu.
+Správa môže niesť reťazce zo zdroja DOT, preto riadiace znaky pred zápisom správy
+z nedôveryhodného zdroja do terminálu alebo záznamu escapujte sami. Nastavenie
+platí pre celý proces a pretrváva naprieč vykresleniami. Správy, ktoré natívny
+Graphviz zapisuje mimo svojho chybového API, napríklad zlyhania lichobežníkov
+v ortho, stále idú do konzoly.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -347,10 +382,15 @@ a vykreslí. `renderSvgInto` vykreslí a nahradí potomkov elementu s id `id`,
 pričom SVG predvolene sanitizuje (`trusted: true` to preskočí; `sanitize`
 nahradí vstavaný čistič). Zlyhania, vrátane nesprávnych argumentov, sú
 zamietnutia promise s rovnakými triedami chýb ako `renderSvg`; chýbajúce id
-elementu zamietne s `ERR_INVALID_ARG_VALUE`. Problémy s písmami nikdy
-nezamietnu; vrátia sa v `fontIssues`. Pozrite
-[Použitie v prehliadači](/sk/guide/browser) a [Práca s obrázkami](/sk/guide/images)
-a [Referenciu](/reference/).
+elementu zamietne s `ERR_INVALID_ARG_VALUE`, `id`, ktoré nie je reťazec,
+s `ERR_INVALID_ARG_TYPE`, chýbajúci `document` alebo `DOMParser`
+s `ERR_INVALID_STATE` (`Error`, nie `TypeError`) a SVG, ktoré sa nedá
+spracovať, s `RenderError`. Mimo prehliadača odovzdajte `document` a
+`domParser` (ľubovoľný objekt s `parseFromString(text, type)`; jeho typ je
+[`SvgParserLike`](/sk/guide/types#svgparserlike)).
+Problémy s písmami nikdy nezamietnu; vrátia sa v `fontIssues`. Pozrite
+[Použitie v prehliadači](/sk/guide/browser) a [Práca s obrázkami](/sk/guide/images),
+tvary výsledkov v časti [Typy](/sk/guide/types) a [Referenciu](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -385,7 +425,19 @@ vtedy, keď takúto kontrolu potrebujete — napríklad na registráciu podmnož
 modulov, pridanie vlastného `LayoutEngine` alebo `RendererPlugin`, alebo na
 vykreslenie toho istého rozloženého grafu do viacerých formátov bez opätovného
 spustenia rozloženia (zavolajte `layout` raz, potom `renderWithContext` pre
-každý formát a nakoniec `freeLayout`). [Referencia](/reference/).
+každý formát a nakoniec `freeLayout`). `bestRenderer(format)` vráti
+najkvalitnejší zaregistrovaný vykresľovač pre daný formát. `imageSizer`,
+`imageResolver` a `mathRenderer` na kontexte majú prednosť pred globálnymi
+`setImageSizer`, `setImageResolver` a `setMathRenderer`. `inlineImages`
+(predvolene `false`) robí to, čo voľba [`inlineImages`](#inlineimages) funkcie
+`render`: vykresľovač SVG sa pre každý obrázok opýta resolvera zaregistrovaného
+cez `setImageResolver` a pri zhode vloží URI `data:`. `LayoutEngine`,
+`RendererPlugin`, `DebugOptions` a `RenderJob` (to, do čoho vykresľovač zapisuje)
+možno importovať ako typy a enumy, s ktorými vykresľovač porovnáva, napríklad
+`PenType`, ako hodnoty; čo ktorý robí a aké má obmedzenia, nájdete v časti
+[Typy](/sk/guide/types#typy-pre-gvccontext) a čo sa v nich môže zmeniť bez hlavnej
+verzie, v časti [Kompatibilita typov](/sk/guide/types#kompatibilita-typov).
+[Referencia](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -408,7 +460,7 @@ Vytvorí čerstvý graf pripravený na odovzdanie funkciám `render` / `getLayou
 `getDrawOps`. Predvolené hodnoty: `directed: true`, `strict: false`,
 `name: ''`. Vráti `GvGraphBuilder` — `addNode`, `addEdge`, `addSubgraph`,
 `setAttr`/`getAttr`, `setHtmlAttr` (pre popisy v podobe HTML tabuliek)
-a vlastnosť `.graph`, ktorá sprístupňuje nepriehľadný úchyt `Graph`. Pozrite
+a vlastnosť `.graph`, ktorá sprístupňuje úchyt `Graph`. Pozrite
 [Zostavenie grafu v kóde](/sk/guide/build-a-graph) a [Referenciu](/reference/)
 pre úplné rozhrania `GvGraphBuilder`/`GvNode`/`GvEdge`.
 
@@ -420,9 +472,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 
 Nízkoúrovňová pomocná funkcia na vkladanie hrán, na ktorej stojí
 `GvGraphBuilder.addEdge` — exportovaná priamo pre volajúcich pracujúcich
-s internými referenciami `Node`/`Edge` (napr. hrany pridané do grafu vráteného
-z `parse()`) namiesto nepriehľadných úchytov `GvNode`/`GvEdge` buildera.
-Väčšina volajúcich by mala namiesto toho použiť
+s uzlami a hranami interného modelu (napr. hrany pridané do grafu vráteného
+z `parse()`) namiesto nepriehľadných úchytov `GvNode`/`GvEdge` buildera. `Node`
+a `Edge` možno importovať ako typy; pozrite
+[Typy](/sk/guide/types#graph). Väčšina volajúcich by mala namiesto toho použiť
 `createGraph(...).addEdge(tail, head, attrs?)`.
 
 - **`name`** — kľúč hrany; predvolene `''` (anonymná). Pri odstraňovaní
@@ -438,10 +491,6 @@ Pozrite [Zostavenie grafu v kóde](/sk/guide/build-a-graph) a
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 Vráti obyčajnú snímku vypočítanej geometrie grafu serializovateľnú do JSON —
@@ -465,12 +514,52 @@ v časti [Čítanie vypočítanej geometrie](/sk/guide/geometry) a úplné zozna
 polí `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`, `ClusterGeometry`
 a `BoundsGeometry` v časti [Typy](/sk/guide/types) / [Referencia](/reference/).
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Pohľad iba na čítanie na to, čo obsahuje naparsovaný (alebo zostavený) graf: jeho
+uzly, hrany, podgrafy, atribúty a uložené pozície, bez vytvorenia rozloženia.
+Čas na prečítanie všetkého rastie úmerne veľkosti grafu, takže sa hodí na veľmi
+veľké súbory.
+
+- **Uzly rozlišujte podľa `index`, nie podľa `name`.** `"b"` a `<b>` sú dva uzly,
+  ktoré sa oba volajú `b`; `htmlName` hovorí, ktorý z nich bol zapísaný ako
+  `<...>`. Hrana udáva svoje konce indexom uzla (`tail`, `head`).
+- **Atribúty** sú vlastné atribúty položky a predvolené hodnoty platné v čase jej
+  vytvorenia. Atribút, ktorý sa nikdy nenastavil, chýba; atribút nastavený na `""`
+  sa vráti ako `""`.
+- **Podgrafy** pochádzajú zo `subgraphs()`, klastre aj ostatné v ľubovoľnej
+  hĺbke, každý po tom, ktorý ho obsahuje. `parent` je index tohto nadradeného,
+  alebo `null` pre samotný graf.
+- **Atribúty podgrafu** sú iba tie, ktoré sa nastavili v danom podgrafe. Hodnoty,
+  ktoré skopíroval z okolitého grafu, chýbajú, takže v texte `xdot` sa `_draw_`
+  stránky na obyčajnom `{ ... }` neopakuje. Vlastné atribúty grafu, napríklad
+  `bgcolor`, pochádzajú z `attributes()` čítačky.
+- **Hodnota s `html: true`** bola v súbore zapísaná ako `<...>`. Zobrazte ju ako
+  text; nevkladajte ju do stránky ako značkovanie.
+- **Pohľad je živý.** `render(g, 'dot')` uloží svoje rozloženie do grafu, takže
+  čítanie po ňom vráti nové `pos`, `width` a `height`. Počas iterovania nad grafom
+  ho nemeňte. `position()` je začiatok `pos`, v bodoch s osou y smerujúcou nahor,
+  alebo `null`.
+- **Vyhodí** `TypeError` `ERR_INVALID_ARG_TYPE`, ak `g` nie je objekt.
+
+Prepracovaný príklad nájdete [v recepte](/sk/guide/recipes#_7b-vypisanie-uzlov-a-hran-suboru-dot-bez-rozlozenia)
+a `GraphReader`, `NodeView`, `EdgeView`, `SubgraphView` a `AttributeView` v časti
+[Typy](/sk/guide/types#precitanie-naparsovaneho-grafu-readgraph). [Referencia](/reference/).
+
 ### `Graph`
 
-Typ nepriehľadného úchytu re-exportovaný z interného modelu. Vystavený je iba
+Typ úchytu re-exportovaný z interného modelu. Vystavený je iba
 *typ* (nie meniteľná trieda) — použite ho na anotáciu premennej s `.graph`
 buildera alebo výsledkom `parse()`, ale jeho polia priamo nevytvárajte
-ani neskúmajte; stav čítajte späť cez builder, `getLayout` alebo `getDrawOps`.
+ani neskúmajte; uzly, hrany, podgrafy a atribúty, ktoré obsahuje, čítajte pomocou
+[`readGraph`](#readgraph) a vypočítanú geometriu pomocou `getLayout` alebo
+`getDrawOps`. Niektoré z typov, ktoré používajú jeho členy (`Node`, `Edge`,
+`GraphInfo`, `GraphKind`, `AttrKind`, `IdMap`), možno tiež importovať, iba ako
+typy; pozrite [Typy](/sk/guide/types#graph).
 [Referencia](/reference/).
 
 ## `@knowvah/dot-engine/render`
@@ -514,6 +603,7 @@ URI `data:` namiesto surového prepustenia `xlink:href="src"`. Nemá žiadny
 — a nemá účinok na formáty iné než SVG. Ak nie je nastavená, výstup je
 bajt po bajte rovnaký ako predtým, než táto voľba existovala.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -556,7 +646,9 @@ interface AsyncRenderOptions extends RenderOptions {
 Asynchrónny náprotivok `render`: rovnaké formáty a voľby `engine`/`inlineImages`,
 plus asynchrónne háčiky pre obrázky pre jednotlivé volania a vopred načítanie
 písem. Každý háčik pre obrázky sa spustí najviac raz pre každé odlišné `src`;
-vyhodenie výnimky alebo zamietnutie sa počíta ako netrafenie. Výstup je pri
+vyhodenie výnimky alebo zamietnutie sa počíta ako netrafenie. `src` pochádza
+z textu DOT, takže háčik, ktorý ho načítava zo siete alebo číta, by mal mať
+zoznam povolených hodnôt, ktoré prijíma. Výstup je pri
 značkovacích formátoch nesanitizovaná značkovacia syntax; pozrite časť
 „Security“ v README.
 
@@ -587,6 +679,13 @@ a úplný zjednotený typ `XdotOp` a tvary `Xdot`/`XdotColor` v časti
 [Typy](/sk/guide/types) / [Referencia](/reference/).
 
 ## `@knowvah/dot-engine/topfish`
+
+Pohľad na grafy, ktoré sú príliš veľké na to, aby sa zobrazili celé: podrobnosti
+ostávajú okolo jedného uzla a vzdialené uzly sa zlučujú do menšieho počtu
+položiek. Je to port topologického rybieho oka z prehliadača Smyrna, ktorý patrí
+do Graphvizu. Potrebuje pozície, takže graf najprv rozložte alebo prečítajte
+uložené pozície pomocou [`readGraph`](#readgraph). Pracuje iba s číslami a
+nenačítava parser ani moduly rozloženia, takže sa hodí do web workera.
 
 ### `createFisheye`
 
@@ -623,6 +722,31 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Graf pripraví raz; `focus` potom dá pohľad okolo ľubovoľného uzla, prispôsobený
+tak, aby vyplnil `size` od svojho rohu v bode 0, 0. Príprava 150 000 uzlov trvá
+asi sekundu a každé zaostrenie výrazne menej než desatinu sekundy.
+
+- **Položka** je jeden uzol alebo niekoľko zlúčených. `ids`, `counts`,
+  `representatives` a `positions` (x, potom y) majú jeden záznam na položku: jej
+  názov, koľko uzlov obsahuje, jeden z týchto uzlov a jej miesto.
+- **`ids`** pomenúvajú tie isté uzly tým istým číslom v každom pohľade jedného
+  `Fisheye`, takže položku možno sledovať od jedného ohniska k ďalšiemu.
+- **`itemOf`** má jeden záznam na uzol: miesto jeho položky v `ids`.
+- **`edges`** sú dvojice miest v `ids`, každá dvojica raz a žiadna z položky do
+  nej samej.
+- **`fineNodes`** je približný počet uzlov okolo ohniska, ktoré ostanú
+  nezlúčené; **`coarsening`** je, koľkonásobne viac uzlov pokrýva každá hrubšia
+  úroveň; **`distortion`** je, ako silno sa položky rovnomerne rozprestierajú;
+  **`dist2Limit`** zlučuje iba uzly vzdialené najviac dve hrany, nie tri.
+- **Polia sú vaše.** Každý pohľad má nové, ktoré môže worker preniesť (transfer).
+  `createFisheye` si zo vstupu skopíruje, čo potrebuje.
+- **Rovnaký vstup dáva rovnaké pohľady.** Môžu sa líšiť od pohľadov Smyrny,
+  ktorej vlastné sa líšia od behu k behu: pozrite
+  [Známe odchýlky](/sk/divergences#a17-topological-fisheye).
+- **Vyhodí** `TypeError` `ERR_INVALID_ARG_TYPE` pri argumente nesprávneho typu
+  a `RangeError` `ERR_OUT_OF_RANGE` pri indexe bez uzla, pozícii, ktorá nie je
+  konečná, alebo voľbe či veľkosti mimo jej rozsahu.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Típusreferencia
@@ -21,10 +21,69 @@ mezői keretfüggők.
 
 ### `Graph`
 
-A belső gráfmodell átlátszatlan kezelője. A `parse()` és a
-`createGraph().graph` adja vissza. Adja át a `render`, a `getLayout` és a
-`getDrawOps` függvénynek; ne hozza létre és ne vizsgálja közvetlenül — az építő
-és az értelmező az egyetlen támogatott mód egy előállítására.
+A belső gráfmodell kezelője. A `parse()` és a `createGraph().graph` adja vissza.
+Adja át a `readGraph`, a `render`, a `getLayout` és a `getDrawOps` függvénynek; ne
+hozza létre és ne vizsgálja közvetlenül — az építő és az értelmező az egyetlen
+támogatott mód egy előállítására, a tartalmát pedig a `readGraph` függvénnyel lehet
+kiolvasni.
+
+A `@knowvah/dot-engine/api` és a gyökér belépési pont a tagjai által használt
+típusok némelyikét is exportálja, hogy a kód megnevezhesse őket, például az
+`addEdge`-nek átadott csúcsok annotálásához:
+
+| Típus | Mi ez |
+|---|---|
+| `Node` | A belső modell egy csúcsa |
+| `Edge` | A belső modell egy éle; az `addEdge` ilyet ad vissza |
+| `GraphInfo` | A gráf által hordozott elrendezési állapot (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` vagy `'strict-undirected'` |
+| `AttrKind` | Az az objektumfajta, amelyhez egy attribútum tartozik: `'graph'`, `'node'` vagy `'edge'` |
+| `IdMap` | A numerikus azonosítók, amelyeket a gráf a saját névvel nem rendelkező objektumoknak ad, valamint a helyi nevekhez (amelyek `%`-kal kezdődnek) feljegyzettek |
+
+Ezek csak típusok: a `Node`, az `Edge` és az `IdMap` a könyvtáron belül osztály, de
+egyik belépési pont sem exportál konstruktort. A cgraph tükörképei, és elrendezési
+állapotot hordoznak.
+
+A tagjaik által használt típusok ugyanebből a két belépési pontból jönnek, a renderelő
+sajátjait kivéve (`TextlabelT`, egy `Edge.info` címkéi, és `GvcContext`), amelyeket a
+gyökér belépési pont exportál:
+
+| Típus | Mi ez |
+|---|---|
+| `AttrMap` | Egy gráf, csúcs vagy él attribútumértékei (`attrs`) név szerint. Osztály, csak típusként exportálva. A `get` egy érték szövegét adja vissza; a bejárás a tárolt sztringet adja, amelyben a HTML-szerű érték egy jelölőkarakterrel kezdődik |
+| `NodeInfo` | A csúcs által hordozott elrendezési állapot (`Node.info`). A `width` és a `height` hüvelykben, a `coord` pontban van |
+| `EdgeInfo` | Az él által hordozott elrendezési állapot (`Edge.info`): a portjai, címkéi és a `spl`, a spline |
+| `EdgeList` | Élek listája és a `size` értéke, ahogy a `NodeInfo` tartalmazza |
+| `Point` | `x` és `y` |
+| `Box` | Téglalap: `ll` (bal alsó) és `ur` (jobb felső) |
+| `Port` | Ahol egy él érinti a csúcsot: a csúcs középpontjához viszonyított pont, és az ott való levágás módja |
+| `Spline` | Egy él görbéi: `Bezier` elemek listája és a befoglaló dobozuk |
+| `Bezier` | Egy görbe: a vezérlőpontjai, valamint az `sp` és `ep` nyílhegycsúcsok a jelzőkkel, amelyek megmondják, be vannak-e állítva |
+| `ArrowDrawOp` | Egy nyílhegy egy alakzata: `polygon`, `ellipse`, `polyline` vagy `bezier`, a `kind` alapján szűkítve, pontban |
+| `LayoutParams` | A gráfszintű elrendezési paraméterek: `size`, `ratio`, `dpi`, `margin` és így tovább |
+| `RatioKind` | Hogyan adták meg a `ratio` értéket: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` vagy `'expand'` |
+| `FontnameKind` | A gráf `fontnames` értéke számként: 0 (natív nevek, az alapértelmezés), 1 (`ps`) vagy 2 (`svg`) |
+| `RankTable` | Egy dot elrendezés rangjai: `RankEntry` elemek tömbje |
+| `RankEntry` | Egy rang: a csúcsai sorrendben, és a magassága |
+| `AdjMatrix` | Bitmátrix, amelyet a dot az egy rangon belüli élekhez tart fenn |
+
+Az utolsó csoport egy elrendezésmotor munkaállapota, amely a `Node.info.alg`
+mezőben van. Csak annak a kódnak hasznos, amely azon a motoron belül dolgozik:
+
+| Típus | Mi ez |
+|---|---|
+| `NodeAlgData` | Az alábbi típusok uniója, a `kind` alapján szűkítve |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Fenntartott: a dot, a neato és a patchwork nem tárol rekordot, így egyetlen csúcsnak sincs ilyenje |
+| `FdpAlgData`, `FdpDndata` | fdp: a bemeneti gráf egy csúcsa, és egy származtatott gráf egy csúcsa |
+| `CircoNData`, `CircoCData` | circo: az a rekord, amellyel egy csúcs indul, és a munkarekord, amely felváltja, és amelyet a csúcsok az elrendezés után is megtartanak (az elsőt kivéve mind) |
+| `TwopiAlgData` | twopi: a csúcs helye a gyűrűk fájában |
+| `OsageAlgData` | osage: a csúcsot birtokló klaszter |
+
+Ezek a típusok arra valók, hogy megnevezhesse, ami a kezében van; nem a kiolvasás
+módjai. Egy gráf kiolvasásához használja a
+[`readGraph`](#egy-feldolgozott-graf-olvasasa-readgraph) függvényt, a geometriájához a
+[`getLayout`](#geometriai-pillanatkep-getlayout) függvényt, gráf építéséhez pedig a
+`createGraph` függvényt.
 
 ### `CreateGraphOptions`
 
@@ -87,6 +146,19 @@ interface GvGraphBuilder {
 }
 ```
 
+A `createGraph(...)` adja vissza. Az `addSubgraph` az adott részgráfra szűkített
+beágyazott építőt ad vissza; a rajta keresztül hozzáadott csúcsok a gyökérgráf
+tagjai is. A `.graph` az átadási pont a `render`/`getLayout`/`getDrawOps`
+felé. Lásd: [Gráf felépítése kódból](/hu/guide/build-a-graph).
+
+## Egy feldolgozott gráf olvasása (`readGraph`)
+
+A `readGraph(g)` ezeket a nézeteket adja vissza egy gráf csúcsairól, éleiről,
+részgráfjairól és attribútumairól, elrendezés nélkül. A szabályokat lásd:
+[`readGraph`](/hu/guide/api#readgraph).
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -99,6 +171,14 @@ interface GraphReader {
 }
 ```
 
+A `directed` a `digraph` esetén igaz. Az `attributes()` a magára a gráfra beállított
+attribútumokat adja, például a `bgcolor` értékét. A `nodes()`, az `edges()` és a
+`subgraphs()` a létrehozás sorrendjében halad. Mind a négy minden bejáráskor elölről
+kezdi. A nézet élő: a számlálók és a bejárások a gráfot az olvasás pillanatában
+mutatják.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -109,6 +189,15 @@ interface NodeView {
 }
 ```
 
+- `index`: a csúcs helye a `nodes()`-ban, 0-tól; ez az azonossága, nem a `name`.
+- `name`: a név szövegként; a `htmlName` igaz, ha `<...>` alakban írták.
+- `attributes()`: a saját attribútumai és a létrehozásakor érvényes `node [...]`
+  alapértelmezések. A soha be nem állított hiányzik; a `""` értékre állított `""`.
+- `position()`: a `pos` kezdete pontban, felfelé mutató y-nal, vagy `null`, ha nincs
+  `pos`, vagy nem két véges számmal kezdődik.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -117,6 +206,14 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: az él helye az `edges()`-ben, 0-tól.
+- `tail` / `head`: annak a csúcsnak a `NodeView.index` értéke, amelyből az él indul,
+  illetve amelyhez tart.
+- `attributes()`: a saját attribútumai és a létrehozásakor érvényes `edge [...]`
+  alapértelmezések, a csúcséival azonos szabályok szerint.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -127,6 +224,16 @@ interface SubgraphView {
 }
 ```
 
+- `index`: a részgráf helye a `subgraphs()`-ban, 0-tól; ez az azonossága, nem a `name`.
+- `name`: a név szövegként. A név nélkül írt részgráf neve az, amelyet a graphviz ad
+  neki: `%` és egy szám.
+- `parent`: annak a részgráfnak a `SubgraphView.index` értéke, amely ezt tartalmazza,
+  vagy `null`, ha maga a gráf.
+- `attributes()`: csak az, amit ebben a részgráfban állítottak be. A körülötte lévő
+  gráfból másolt érték hiányzik.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -135,10 +242,9 @@ interface AttributeView {
 }
 ```
 
-A `createGraph(...)` adja vissza. Az `addSubgraph` az adott részgráfra szűkített
-beágyazott építőt ad vissza; a rajta keresztül hozzáadott csúcsok a gyökérgráf
-tagjai is. A `.graph` az átadási pont a `render`/`getLayout`/`getDrawOps`
-felé. Lásd: [Gráf felépítése kódból](/hu/guide/build-a-graph).
+A `value` a szöveg; HTML-sztringnél a `<` és `>` közötti jelölőkód. A `html` igaz, ha az
+értéket `<...>` alakban írták: a fájlból származik, ezért szövegként jelenítse meg, és
+soha ne illessze be egy oldalba jelölőkódként.
 
 ## Geometriai pillanatkép (`getLayout`)
 
@@ -309,35 +415,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 A `render` opciói. Az `engine` alapértéke `'dot'`. Az `inlineImages` (új)
 alapértéke `false`; ha `true`, az SVG-kibocsátó a külső képeket
 (`image=`/HTML `<IMG>`) `data:` URI-ként beágyazza, a `setImageResolver`
@@ -359,6 +436,55 @@ teszi, mint az `1` és a `2`.
 A `yAxis` a `getLayout` beállítása. A `render` a szöveges formátumokban natív,
 felfelé növekvő y koordinátákat ír, hacsak nem állítja be a `yInvert` opciót.
 :::
+
+### Aszinkron renderelés: `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Erre oldódik fel a `renderAsync`: a kért formátumú renderelt `output`, valamint a
+meghiúsult vagy időtúllépéssel végződött webes betűkészletek (`fontIssues`, üres, ha
+mind betöltődött). A betűtípus-problémák soha nem utasítanak el.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Erre oldódik fel a `renderSvgAsync`: ugyanaz, csak a kimenet neve `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+Erre oldódik fel a `renderSvgInto`: az oldalba beszúrt gyökér `<svg>` elem és a
+betűtípus-problémák.
+
+### Aszinkron renderelés: `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+Erre oldódik fel az `AsyncRenderOptions.imageSizer`: egy kép belső mérete pixelben,
+vagy `null` találatmulasztásnál (ugyanígy kivétel vagy elutasítás esetén).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+Erre oldódik fel az `AsyncRenderOptions.imageResolver`: a kép bájtjai (opcionális
+MIME-típussal, különben a fájlkiterjesztésből következtetve), vagy `null`
+találatmulasztásnál. Csak akkor kérdezi le, ha az `inlineImages` értéke `true`.
 
 ### `DrawOpsOptions`
 
@@ -420,8 +546,26 @@ type XdotColor =
 ```
 
 Feloldott xdot kitöltő-/vonalszín: egyszínű, vagy lineáris/sugaras színátmenet
-(az `XdotLinearGrad`/`XdotRadialGrad` mindegyike `x0,y0,x1,y1[,r0,r1]` értékeket
-hordoz, plusz egy `stops: { frac: number; color: string }[]` tömböt).
+(`XdotLinearGrad`/`XdotRadialGrad`, lásd lent).
+
+### `Xdot*` adattípusok
+
+Az `XdotOp` és az `XdotColor` adatai, amelyeket a `@knowvah/dot-engine/render` és a
+gyökér belépési pont exportál. A hosszak és koordináták pontban vannak, felfelé növekvő
+y-nal.
+
+| Típus | Mezők | Mi ez |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | Egy ellipszis középpontja és féltengelyei, vagy egy kép bal alsó sarka, szélessége és magassága |
+| `XdotPolyline` | `pts` | Egy sokszög, Bézier-görbe vagy töröttvonal pontjai: `XdotPoint` elemek tömbje |
+| `XdotPoint` | `x`, `y`, `z` | Egy pont; a `z` mindig 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Egy sornyi szöveg; az `x`, `y` az alapvonalon van, a szöveg bal végén, közepén vagy jobb végén, ahogy az `align` megadja |
+| `XdotAlign` | | `'left'`, `'center'` vagy `'right'` |
+| `XdotFont` | `size`, `name` | A következő szöveg betűtípusa |
+| `XdotImage` | `pos`, `name` | Egy kép és az `XdotRect`, amelyet kitölt. A `name` a gráf által megadott útvonal vagy URL: nem megbízható, ha a DOT-forrás sem az, ezért betöltés előtt ellenőrizze |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | Színátmenet egyik ponttól a másikig |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | Színátmenet egyik körtől a másikig |
+| `XdotColorStop` | `frac`, `color` | A `stops` egy bejegyzése: egy pozíció az átmenet mentén, 0 és 1 között, és az ottani szín. A `color`, ahogy az `XdotColor` `clr` mezője is, ellenőrizetlen szöveg: a DOT-forrás egy `_draw_` attribútuma bármit tehet oda, ezért escape-elje |
 
 ## Gyökércsomag (`@knowvah/dot-engine`)
 
@@ -439,6 +583,80 @@ Elrendezésmotor neve. A nyilvántartás nyitott (egyéni motorok regisztrálhat
 `GvcContext`-en), ezért bármely sztring elfogadott; a `(string & {})` megtartja a
 szerkesztő automatikus kiegészítését a beépítettekhez anélkül, hogy lezárná a
 halmazt. Lásd: [Elrendezésmotorok](/hu/guide/engines).
+
+### `GvcContext` típusai
+
+Amit egy [`GvcContext`](/hu/guide/api#gvccontext-renderwithcontext) fogad:
+
+| Típus | Mi ez |
+|---|---|
+| `LayoutEngine` | A `register` metódusnak átadható elrendezésmotor: egy `type` név, `layout(g)` és `cleanup(g)` |
+| `RendererPlugin` | A `register` metódusnak átadható kimeneti formátum: egy `type` név, egy `quality`, és a rajz egyes részeinél hívott metódusok |
+| `DebugOptions` | A konstruktor `options.debug` értéke: az elrendezési diagnosztikának fenntartott jelzők. A kontextus tárolja őket, de még semmi sem olvassa, így a beállításuknak nincs hatása |
+| `DebugRecord` | Amit a `DebugOptions.emit` kapna, a `kind` alapján szűkítve. Még semmi sem küld ilyet |
+
+A saját `RendererPlugin` maga rajzolja meg egy él splinejét és nyílhegyeit a
+`beginEdge`-ben, az `e.info` alapján. A könyvtár ezután az él címkéit a `textspan`,
+a `mapLabel`, az `attachmentPolyline`, a `beginAnchor` és az `endAnchor` metóduson
+keresztül küldi, HTML-címkénél pedig az alakzatmetódusokon, a `usershape` és az
+`emitMapRect` metóduson is, ahogy minden renderelőnek. Utánuk hívja az `endEdge`-et.
+Amit egy bővítmény az `endEdge`-ben rajzol, az tehát a címkék után következik.
+
+A 2.21-es verzió és minden korábbi verzió nem küldte el az élek címkéit. Az ezek
+valamelyikéhez írt renderelőt módosítani kellhet:
+
+- Ha a címkéket az `e.info` alapján rajzolja, ezt abba kell hagynia, különben minden
+  címke kétszer jelenik meg.
+- Ha a splinet az `endEdge`-ben rajzolja, azt a `beginEdge`-ben kell tennie, különben
+  a címkék jönnek előbb.
+- Ha az egész él köré nyit hivatkozást, azt is a `beginEdge`-ben kell lezárnia,
+  különben a címkék hivatkozásai beleágyazódnak.
+- Ha beépített renderelőt csomagol be: az svg és a map renderelő az élt már a
+  `beginEdge`-ben rajzolja, nem az `endEdge`-ben, ezért ellenőrizze, hol adja hozzá a
+  burkoló a saját kimenetét.
+
+Ne rajzoljon semmit, a kitöltést sem, amíg a `job.obj.pen` értéke `PenType.None`. A
+könyvtár az ilyen objektum szövegét visszatartja, de az alakzatmetódusokat ekkor is
+meghívja.
+
+Minden sztring, amelyet egy bővítmény metódusai megkapnak vagy a `job`-ból olvasnak,
+a DOT-forrásból származik escape-elés nélkül, a színeket és betűtípusneveket is
+beleértve, ezért escape-elje őket az Ön által írt formátumhoz.
+
+Ezeket a típusokat kapják meg egy bővítmény metódusai, vagy érik el a `job`-on
+keresztül. A gyökér belépési pont exportálja őket, csak típusként:
+
+| Típus | Mi ez |
+|---|---|
+| `RenderJob` | Egy renderelés: a `write` hozzáfűz a kimenethez, az `obj` pedig az éppen rajzolt objektum állapota. Tartalmazza a gráf dobozát, az oldalbeállításokat és a réteget is. Osztály, csak típusként exportálva |
+| `ObjState` | Az objektum tolla, kitöltése, címkeszövege, hivatkozásai és buboréksúgói (`job.obj`). Egy HTML-táblázat vagy -cella dobozának, szegélyének vagy kitöltésének rajzolása közben ehelyett megosztott rajzállapot: a `type` értéke `Node`, és nincs szülője, címkéje vagy hivatkozása. A könyvtár építi fel; ne írjon ilyet maga |
+| `GVColor` | Egy szín, a `type` alapján szűkítve: `'rgba'` (minden rész 0 és 1 között), `'hsva'` (0 és 1 között), `'string'` (szöveg, általában név, ellenőrizetlen) vagy `'none'` |
+| `TextSpan` | Egy sornyi címkeszöveg a betűtípusával, méretével, színével és igazításával, a `textspan` számára. A `mathSvg` tartalmazza a rajzot, ha a sor képlet |
+| `TextlabelT` | Egy teljes címke, a `mapLabel` számára: a szövege, betűtípusa, pozíciója és mérete |
+
+Az e típusok által használt felsorolt típusok (enumok) értékek is. Importálja
+valamelyiket, hogy összehasonlíthasson vele, például `job.obj?.pen === PenType.None`:
+
+| Enum | Tagok | Hol használják |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: az éppen rajzolt rész. Az első betű a gráf, egy klaszter, egy él farka vagy feje, egy csúcs vagy egy él. A `TDraw` és a `HDraw` ott sosem fordul elő: a renderelő maga rajzolja a nyílhegyeket, az `EDraw` során |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, amelyet még semmi sem hív |
+
+### `SvgParserLike`
+
+A `DOMParser` azon része, amelyet a `renderSvgInto` használ:
+`parseFromString(source, 'image/svg+xml')`, amely `Document`-et ad vissza. Adjon át
+ilyet `RenderSvgIntoOptions.domParser`-ként, ha a dokumentum ablakában nincs
+`DOMParser` (vagy ablak nélküli dokumentumnál a globális hatókörben nincs).
+
+A hibás jelölőkódot úgy kell jeleznie, ahogy a `DOMParser` teszi, az eredményben egy
+`parsererror` elemmel, vagy kivételt kell dobnia; különben részleges dokumentum kerül
+beszúrásra. Az értelmezés nem futtathat szkriptet és nem tölthet be erőforrást sem,
+mert a beépített tisztító az értelmezett dokumentumon dolgozik.
 
 ### `ImageSizer`
 
@@ -484,7 +702,7 @@ ahogy a natív Graphviz a stderr-re írja őket. A visszatérési értéket figy
 kívül hagyja. Az `agseterrf` az előző függvényt adja vissza; a `null`
 visszaállítja a konzolt. Lásd: [`agseterrf`](/hu/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -504,6 +722,12 @@ interface TextSize {
 }
 ```
 
+Cserélhető szövegmérés, a `setTextMeasurer`-rel telepítve (három beépített
+érkezik: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`). Az
+`yoffsetCenterline`/`yoffsetLayout` opcionális függőleges metrikák (alapvonal→
+középvonal, alapvonal→emelkedés); elhagyásukkor a pango-kalibrált
+alapértékekre esik vissza. Lásd: [Szövegmérés](/hu/guide/text-measurement).
+
 ```ts
 interface TextVariantFlags {
   readonly bold?: boolean;
@@ -511,11 +735,8 @@ interface TextVariantFlags {
 }
 ```
 
-Cserélhető szövegmérés, a `setTextMeasurer`-rel telepítve (három beépített
-érkezik: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`). Az
-`yoffsetCenterline`/`yoffsetLayout` opcionális függőleges metrikák (alapvonal→
-középvonal, alapvonal→emelkedés); elhagyásukkor a pango-kalibrált
-alapértékekre esik vissza. Lásd: [Szövegmérés](/hu/guide/text-measurement).
+A betűváltozat, amelyben egy címkét mérnek, ahogy a graphviz `textfont_t.flags` mezője
+hordozza; a hiányzó mező nem félkövéret, nem dőltet jelent.
 
 ### `RenderResult` és a hibák
 
@@ -544,6 +765,22 @@ kivételdobás helyett `{ svg }`-t ad vissza siker esetén, vagy `{ errors: [one
 az első hibánál. Bármely DOT-bemenetre visszatér, és csak érvénytelen
 argumentumokra dob. Az `errors` bejegyzései egyszerű adatok `cause` és verem
 nélkül.
+
+Az `expected` felsorolja, mit fogadott volna el az értelmező a hiba helyén. A
+`GvExpectation` az értelmező saját `Expectation` típusának álneve, a `type` alapján
+megkülönböztetett unió; mindkét név exportálva van. Ugyanígy a tagjai és az általuk
+használt típusok:
+
+| Típus | `type` | További mezők |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: a pontos szöveg; `ignoreCase`: számít-e a kis- és nagybetű |
+| `ClassExpectation` | `'class'` | `parts`: a karakterek `ClassParts` alakban; `inverted`: bármely karakter, kivéve ezeket; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Nincs: bármely karakter |
+| `EndExpectation` | `'end'` | Nincs: a bemenet vége |
+| `OtherExpectation` | `'other'` | `description`: egy nyelvtani szabály neve |
+
+A `ClassParts` olyan tömb, amelynek elemei egyes karakterek vagy `ClassRange`-ek; a
+`ClassRange` egy pár: egy tartomány első és utolsó karaktere.
 
 Minden eldobott dot-engine-hiba az absztrakt `DotEngineError`-t terjeszti ki, és
 implementálja a `GvError`-t:
@@ -589,6 +826,27 @@ dobnak, amelynek `code` értéke egy `UsageErrorCode` (`'ERR_INVALID_ARG_TYPE' |
 `GvError`-ok. Azoknak a hívóknak, akik strukturált hibákat szeretnének
 `try`/`catch` nélkül, a `tryRenderSvg`-t érdemes használniuk. Minden kódot lásd:
 [Hibák és kivételek](/hu/guide/errors).
+
+A `DotEngineErrorOptions` annak az `options` argumentumnak a típusa, amelyet a
+`DotEngineError`, a `RenderError` és az `InternalError` konstruktora fogad: a szabványos
+`ErrorOptions` (`cause`) és a `context`.
+
+## A típusok kompatibilitása
+
+A csomag a semvert követi, és ezek a szabályok mondják meg, mi számít egy exportált
+típus törő változásának. A törő változáshoz főverzió szükséges.
+
+- **Exportok.** Egy export eltávolítása vagy átnevezése törő változás.
+- **Mezők.** Egy exportált típus mezőjének átnevezése, törlése vagy típusának
+  megváltoztatása törő változás. Mező hozzáadása nem az: az új mezőnek értelmes
+  alapértelmezett értéke van, így a meglévő kód továbbra is működik.
+- **Az Ön által megvalósított interfészek** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Új kötelező tag vagy megváltozott paraméter törő változás. Az új
+  tagok opcionálisak, és hiányukban értelmes alapértelmezés érvényes.
+
+<!-- Code review: these rules do not say whether a change to which methods are
+called, or in what order, is breaking. Revisit if the maintainer rules on it
+(ADR-0007, amendment of 2026-12-24). -->
 
 ## Kapcsolatok
 
@@ -640,6 +898,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (beágyazott) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |

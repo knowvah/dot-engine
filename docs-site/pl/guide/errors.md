@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -159,6 +159,7 @@ inny kod.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Użycie (`ctx` nie jest `GvcContext`, `g` nie jest obiektem, `format` nie jest łańcuchem); `TypeError` `ERR_INVALID_ARG_VALUE` (brak renderera dla `format`). Porażki renderowania propagują się nieopakowane |
 | `setImageSizer(sizer)` | Użycie (nie funkcja ani `null`) |
 | `setImageResolver(fn)` | Użycie (nie funkcja ani `null`) |
+| `setMathRenderer(renderer)` | Użycie (brak funkcji `render` i nie `null`) |
 | `setTextMeasurer(measurer)` | Użycie (nie `TextMeasurer` ani `undefined`) |
 
 ### Które funkcje opakowują obce rzucenia

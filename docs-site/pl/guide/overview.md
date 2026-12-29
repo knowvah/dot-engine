@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Przegląd
 
@@ -9,7 +9,7 @@ otrzymujesz SVG — albo JSON, xdot, DOT lub mapę obrazu — obliczone w cało�
 w TypeScripcie, bez natywnej binarki Graphviz i bez WASM. Jeśli to Twój pierwszy
 kontakt z renderowaniem, zacznij od
 [Pierwszych kroków](/pl/guide/getting-started); ta strona jest mapą ponad nimi —
-pokazuje, co robi biblioteka i po który z jej trzech punktów wejścia sięgnąć.
+pokazuje, co robi biblioteka i po który z jej punktów wejścia sięgnąć.
 
 ## Czym jest DOT? Czym jest Graphviz? {#what-is-dot-what-is-graphviz}
 
@@ -103,16 +103,21 @@ powierzchni importu.
 | Sparsować DOT bez renderowania                          | `@knowvah/dot-engine` — `parse(dot)`             |
 | Skonfigurować globalnie pomiar tekstu lub rozwiązywanie obrazów | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Zbudować graf w kodzie, bez tekstu DOT                  | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Odczytać węzły, krawędzie, podgrafy i atrybuty pliku DOT bez obliczania układu | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Odczytać obliczone pozycje węzłów / krawędzi / klastrów  | `@knowvah/dot-engine/api` — `getLayout`          |
 | Wyrenderować do formatu innego niż SVG (JSON, xdot, DOT, mapa obrazu) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Obsłużyć własny backend canvas/WebGL/PDF                 | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Pokazać bardzo duży graf ze szczegółami wokół jednego węzła | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` to drzwi *budowania i inspekcji*: konstruujesz graf
-programowo i odczytujesz z niego geometrię. `@knowvah/dot-engine/render` to drzwi
-*wyjścia*: zamieniasz graf (z `parse()` lub z buildera) na zserializowany format
-albo ustrukturyzowany strumień operacji rysowania. Pakiet główny `@knowvah/dot-engine`
-re-eksportuje oba, a do tego jednorazową funkcję `renderSvg` i globalne haki
-konfiguracyjne — większość projektów importuje wyłącznie z pakietu głównego.
+programowo, odczytujesz za pomocą `readGraph` (bez układu), co zawiera sparsowany lub
+zbudowany graf, a po obliczeniu układu odczytujesz z niego za pomocą `getLayout` obliczoną
+geometrię. `@knowvah/dot-engine/render` to drzwi *wyjścia*: zamieniasz graf (z `parse()` lub
+z buildera) na zserializowany format albo ustrukturyzowany strumień operacji rysowania.
+Pakiet główny `@knowvah/dot-engine` re-eksportuje oba, a do tego jednorazową funkcję
+`renderSvg` i globalne haki konfiguracyjne — większość projektów importuje wyłącznie z
+pakietu głównego. `@knowvah/dot-engine/topfish` stoi osobno: przyjmuje pozycje jako liczby,
+a pakiet główny go nie re-eksportuje.
 
 ## Układy współrzędnych w skrócie
 

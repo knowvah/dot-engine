@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -158,6 +158,7 @@ kód.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Použití (`ctx` není `GvcContext`, `g` není objekt, `format` není řetězec); `TypeError` `ERR_INVALID_ARG_VALUE` (pro `format` neexistuje vykreslovač). Selhání vykreslení se propagují neobalená |
 | `setImageSizer(sizer)` | Použití (není funkce ani `null`) |
 | `setImageResolver(fn)` | Použití (není funkce ani `null`) |
+| `setMathRenderer(renderer)` | Použití (nemá funkci `render` a není `null`) |
 | `setTextMeasurer(measurer)` | Použití (není `TextMeasurer` ani `undefined`) |
 
 ### Které funkce obalují cizí throw

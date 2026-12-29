@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Budowanie grafu w kodzie
 
@@ -23,7 +23,7 @@ b.addEdge('a', 'c', { style: 'dashed' });
 const svg = render(b.graph, 'svg');
 ```
 
-`createGraph` zwraca `GvGraphBuilder`. Jego właściwość `.graph` to nieprzezroczysty
+`createGraph` zwraca `GvGraphBuilder`. Jego właściwość `.graph` to
 obiekt `Graph` akceptowany przez `render`, `getLayout` i `getDrawOps`.
 
 ## Opcje
@@ -45,7 +45,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Dodaje nazwany podgraf; zwraca zagnieżdżony `GvGraphBuilder` |
 | `setAttr(k, v)` | Ustawia atrybut na poziomie grafu |
 | `getAttr(k)` | Odczytuje atrybut na poziomie grafu |
-| `.graph` | Bazowy `Graph` (nieprzezroczysty uchwyt dla układu/renderowania) |
+| `.graph` | Bazowy `Graph` (uchwyt dla układu/renderowania) |
 
 ## Atrybuty
 
@@ -58,6 +58,18 @@ b.setAttr('rankdir', 'LR');
 
 Akceptowany jest każdy poprawny atrybut DOT; @knowvah/dot-engine przekazuje je
 silnikowi układu bez zmian.
+
+### Wartości będące łańcuchami HTML
+
+`node.setHtmlAttr('label', '<b>bold</b>')` ustawia wartość będącą łańcuchem HTML, tak jak
+`label=<<b>bold</b>>` w tekście DOT. `getAttr` podaje taką wartość jako U+0001, po którym
+następują jej znaczniki: `node.getAttr('label')` to `'\u0001<b>bold</b>'`. Przedrostek tylko
+sygnalizuje tę flagę: wartość nie jest w ten sposób przechowywana, a łańcuch zawierający
+U+0001 wszędzie indziej jest zwykłym tekstem. Dlatego `setAttr(k, getAttr(k))` na wartości
+będącej łańcuchem HTML ustawia zwykły tekst `\u0001<b>bold</b>`; do kopiowania łańcucha HTML
+użyj `setHtmlAttr`. Zwykła wartość zaczynająca się od U+0001 odczytuje się przez `getAttr`
+tak samo; aby je rozróżnić, odczytaj graf za pomocą `readGraph`, którego `AttributeView.html`
+ma wartość true tylko dla łańcucha HTML.
 
 ## Podgrafy
 
@@ -78,6 +90,14 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+Nowy podgraf zaczyna z tymi atrybutami grafu, które jego rodzic ma w tej chwili, tak jak
+kopiuje je `agsubg` z Graphviza. Klaster dodany pod grafem głównym z `label` też pokazuje tę
+etykietę. Aby temu zapobiec, nadaj klastrowi `label: ''` lub dowolną inną wartość. `getAttr`
+na podgrafie zwraca odziedziczoną wartość.
+
+Późniejsze ustawienie atrybutu w rodzicu nie zmienia podgrafów, które już istnieją. Podgraf
+utworzony po zmianie widzi nową wartość:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -92,6 +112,11 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+Graf zbudowany w ten sposób rysuje się tak samo jak ten sam graf zapisany jako tekst DOT,
+i jest to zgodne z Graphviz w przypadkach przypiętych w testach. Jedna znana różnica dotyczy
+obu: przy `newrank=true` wyjście `-Tdot` może wymieniać węzeł wypełniający wewnątrz jego
+klastra, gdzie Graphviz tego nie robi; svg jest zgodne.
 
 ## Porównanie z `parse`
 

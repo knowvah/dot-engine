@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Sestavení grafu v kódu
 
@@ -24,7 +24,7 @@ b.addEdge('a', 'c', { style: 'dashed' });
 const svg = render(b.graph, 'svg');
 ```
 
-`createGraph` vrací `GvGraphBuilder`. Jeho vlastnost `.graph` je neprůhledný
+`createGraph` vrací `GvGraphBuilder`. Jeho vlastnost `.graph` je
 objekt `Graph`, který přijímají `render`, `getLayout` a `getDrawOps`.
 
 ## Volby
@@ -46,7 +46,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Přidá pojmenovaný podgraf; vrací vnořený `GvGraphBuilder` |
 | `setAttr(k, v)` | Nastaví atribut na úrovni grafu |
 | `getAttr(k)` | Přečte atribut na úrovni grafu |
-| `.graph` | Podkladový `Graph` (neprůhledný úchyt pro rozvržení/vykreslení) |
+| `.graph` | Podkladový `Graph` (úchyt pro rozvržení/vykreslení) |
 
 ## Atributy
 
@@ -59,6 +59,19 @@ b.setAttr('rankdir', 'LR');
 
 Přijat je libovolný platný atribut DOT; @knowvah/dot-engine je předá
 modulu rozvržení beze změny.
+
+### Hodnoty typu HTML řetězec
+
+`node.setHtmlAttr('label', '<b>bold</b>')` nastaví hodnotu typu HTML řetězec,
+stejně jako `label=<<b>bold</b>>` v textu DOT. `getAttr` takovou hodnotu vrací
+jako U+0001 následovaný jejím značkováním: `node.getAttr('label')` je
+`'\u0001<b>bold</b>'`. Předpona jen hlásí příznak: hodnota takto uložena není
+a řetězec obsahující U+0001 je všude jinde prostý text. `setAttr(k, getAttr(k))`
+u hodnoty typu HTML řetězec tedy nastaví prostý text `\u0001<b>bold</b>`;
+k zkopírování HTML řetězce použijte `setHtmlAttr`. Prostá hodnota, která začíná
+znakem U+0001, se přes `getAttr` čte stejně; chcete-li je rozlišit, přečtěte
+graf pomocí `readGraph`, jehož `AttributeView.html` je true pouze pro HTML
+řetězec.
 
 ## Podgrafy
 
@@ -79,6 +92,15 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+Nový podgraf začíná s atributy grafu, které má v tu chvíli jeho rodič, stejně
+jako je kopíruje `agsubg` v graphviz. Cluster přidaný pod kořen, který má
+`label`, tento popisek také zobrazí. Chcete-li tomu zabránit, dejte clusteru
+`label: ''` nebo jakoukoli jinou hodnotu. `getAttr` na podgrafu vrací zděděnou
+hodnotu.
+
+Pozdější nastavení atributu na rodiči nezmění podgrafy, které už existují.
+Podgraf vytvořený po změně vidí novou hodnotu:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -93,6 +115,11 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+Graf sestavený tímto způsobem se vykreslí stejně jako tentýž graf zapsaný jako
+text DOT a v případech, které testy připínají, to odpovídá graphviz. Jeden známý
+rozdíl se týká obou: s `newrank=true` může výstup `-Tdot` uvést výplňový uzel
+uvnitř jeho clusteru, kde to graphviz neudělá; svg se shoduje.
 
 ## Srovnání s `parse`
 

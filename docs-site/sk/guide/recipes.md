@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Recepty
@@ -61,6 +61,7 @@ zahoďte — platíte práve za vedľajší účinok v podobe rozloženia.
 
 ## 3. Voľba osi y pre váš vykresľovač
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -326,6 +327,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Úplnú signatúru `addEdge` a jeho správanie pri odstraňovaní duplicít v strict
+grafoch nájdete v `/reference`.
+
+## 7b. Vypísanie uzlov a hrán súboru DOT bez rozloženia
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -349,8 +355,14 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Úplnú signatúru `addEdge` a jeho správanie pri odstraňovaní duplicít v strict
-grafoch nájdete v `/reference`.
+**Prečo:** `readGraph` číta, čo súbor hovorí, bez spustenia rozloženia, takže
+jeho čas rastie úmerne veľkosti grafu a hodí sa na veľmi veľké súbory. Uzly sa
+rozlišujú podľa `index`, nie podľa názvu: `"b"` a `<b>` sú dva uzly, ktoré sa
+oba volajú `b`, a hrany udávajú svoje konce ako indexy do `nodes()`. Hodnota
+s `html: true` bola v súbore zapísaná ako `<...>`; je to nedôveryhodný vstup,
+preto ju zobrazte ako text a nikdy ju nevkladajte do stránky ako značkovanie.
+Ostatné pravidlá nájdete v časti
+[`readGraph`](/sk/guide/api#readgraph).
 
 ## 8. Všetko dohromady
 
