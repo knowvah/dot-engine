@@ -3,12 +3,13 @@
  * Renders every live sample in the docs, and checks that the keyword of an
  * entry matters to its sample: without the keyword, the drawing is another one.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FeatureEntry } from '../../docs-site/.vitepress/catalog/schema.js';
 import { CATALOG } from '../../docs-site/.vitepress/docs-pages.js';
-import { render, renderSvg, parse, type OutputFormat } from '../../src/index.js';
+import { SAMPLE_IMAGES } from '../../docs-site/.vitepress/sample-images.js';
+import { parse, render, renderSvg, setImageSizer, type OutputFormat } from '../../src/index.js';
 import {
   MAX_SAMPLE_COLUMNS, MAX_SAMPLE_LINES, readTopicPage, type Entry, type Sample,
 } from '../helpers/docs-samples.js';
@@ -18,6 +19,10 @@ const DOCS = fileURLToPath(new URL('../../docs-site/docs/', import.meta.url));
 const PAGES = readdirSync(DOCS).sort().map((file) =>
   [file, readTopicPage(readFileSync(`${DOCS}${file}`, 'utf8'))] as const);
 const FEATURES = new Map(CATALOG.map((feature) => [feature.id, feature]));
+
+// As theme/sample-images.ts does on the site. packages/mathjax/test draws the formulas.
+beforeAll(() => setImageSizer((src) => SAMPLE_IMAGES[src] ?? null));
+afterAll(() => setImageSizer(null));
 
 /** Features that a drawing must depend on. */
 const matters = ({ status, noVisibleEffect }: FeatureEntry): boolean =>
@@ -96,6 +101,17 @@ describe('the check that a keyword matters', () => {
       return withoutFeature(source, f, CATALOG) === source;
     });
     expect(untouched.map(({ id }) => id)).toEqual([]);
+  });
+});
+
+describe('the pictures in the samples', () => {
+  const PUBLIC = fileURLToPath(new URL('../../docs-site/public', import.meta.url));
+
+  it.each(Object.entries(SAMPLE_IMAGES))('%s has the size that the samples assume', (src, size) => {
+    expect(existsSync(PUBLIC + src)).toBe(true);
+    const svg = readFileSync(PUBLIC + src, 'utf8');
+    expect(/<svg [^>]*width="(\d+)" height="(\d+)"/.exec(svg)?.slice(1).map(Number))
+      .toEqual([size.w, size.h]);
   });
 });
 
