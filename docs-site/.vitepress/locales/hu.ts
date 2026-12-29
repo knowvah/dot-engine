@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT-forráskód',
     renderedSvg: 'Renderelt SVG',
     renderFailed: 'A renderelés sikertelen',
+    drawnWithWarnings: 'Megrajzolva, de figyelmeztetésekkel',
+    oldDrawing: 'Az utolsó sikeres rajz látható.',
     clickToEnlarge: 'Kattintson a nagyításhoz',
     rendering: 'renderelés…',
     close: 'Bezárás',

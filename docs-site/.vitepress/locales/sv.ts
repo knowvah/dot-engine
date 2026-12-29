@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT-källkod',
     renderedSvg: 'Renderad SVG',
     renderFailed: 'Renderingen misslyckades',
+    drawnWithWarnings: 'Ritad, men med varningar',
+    oldDrawing: 'Bilden är den senaste som lyckades.',
     clickToEnlarge: 'Klicka för att förstora',
     rendering: 'renderar…',
     close: 'Stäng',

@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT-lähdekoodi',
     renderedSvg: 'Renderöity SVG',
     renderFailed: 'Renderöinti epäonnistui',
+    drawnWithWarnings: 'Piirretty, mutta varoituksia tuli',
+    oldDrawing: 'Kuva on viimeisin onnistunut piirros.',
     clickToEnlarge: 'Suurenna napsauttamalla',
     rendering: 'renderöidään…',
     close: 'Sulje',

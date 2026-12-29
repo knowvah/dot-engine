@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'Código-fonte DOT',
     renderedSvg: 'SVG renderizado',
     renderFailed: 'Falha na renderização',
+    drawnWithWarnings: 'Desenhado, mas com avisos',
+    oldDrawing: 'O desenho exibido é o último que funcionou.',
     clickToEnlarge: 'Clique para ampliar',
     rendering: 'renderizando…',
     close: 'Fechar',

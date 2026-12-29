@@ -53,6 +53,8 @@ const locale: DocsLocale = {
     dotSource: 'DOT kaynak kodu',
     renderedSvg: 'İşlenmiş SVG',
     renderFailed: 'İşleme başarısız oldu',
+    drawnWithWarnings: 'Çizildi, ancak uyarılar var',
+    oldDrawing: 'Görünen, başarılı olan son çizimdir.',
     clickToEnlarge: 'Büyütmek için tıklayın',
     rendering: 'işleniyor…',
     close: 'Kapat',

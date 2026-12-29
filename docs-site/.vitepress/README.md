@@ -66,6 +66,10 @@ write one is in `plans/graphviz-docs/page-format.md`. `docs-pages.ts` finds the
 pages, builds their sidebar, and gives each page the catalog entries it shows.
 A new page needs no registration if its name is in `DOCS_GROUPS`.
 
+The box under a live sample or the playground shows Graphviz's errors and warnings
+(`theme/DrawMessages.vue`). Warnings show only after the reader changes something, so a
+sample may warn on purpose.
+
 ### When a feature changes
 
 The catalog maps each feature to the page that explains it (`topic`). The tests in
