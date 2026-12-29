@@ -62,3 +62,6 @@
 | 2026-12-29 | T6 | The formulas in the samples are tested in `packages/mathjax/test`; the other tests draw them without a renderer | The types of MathJax do not compile in the root project |
 | 2026-12-29 | T6 | `imagescale` is explained as `true` or nothing. `width`, `height` and `both` do not stretch the picture | The SVG has `preserveAspectRatio="xMinYMin meet"`, in native too. graphviz.org says that they stretch it |
 | 2026-12-29 | T6 | Every sample and claim on the 17 pages was drawn by native and dot-engine. All drawings were looked at, and all pages opened in a browser | 123 samples drawn, no errors |
+| 2026-12-29 | T7 | #504 filed: an arrow prefix without a shape (`half`, `o`) | Found by drawing 56 arrow names on native and dot-engine |
+| 2026-12-29 | T7 | `samehead` takes the place of a port, and `concentrate` keeps edges with different labels apart in dot only | First drafts said otherwise; drawings showed it |
+| 2026-12-29 | T7 | `label-position` now links to `edge-labels` | It was waiting for the page |

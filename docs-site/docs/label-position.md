@@ -17,7 +17,7 @@ digraph {
 }
 ```
 
-For labels on edges, see the attributes of the edge.
+For labels on edges, see [Edge labels](./edge-labels).
 
 ## labelloc {#labelloc}
 
