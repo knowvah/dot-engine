@@ -69,6 +69,10 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     'no native binary, no WASM. Runs in the browser.',
   lang: 'en-US',
   cleanUrls: true,
+  // Keeps the nav and sidebars of all 24 languages in one shared file. Without
+  // it every page carries a copy, and the site nears the 1 GB limit of GitHub
+  // Pages (plans/graphviz-docs/findings/size-test.md).
+  metaChunk: true,
   locales: localesConfig(),
   markdown: {
     // Register the DOT grammar so ```dot fences highlight (Shiki bundles none).

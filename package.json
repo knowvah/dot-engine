@@ -88,7 +88,7 @@
     "docs:api": "typedoc",
     "docs:dev": "npm run docs:brand && npm run docs:copy-reports && npm run docs:copy-goldens && npm run docs:i18n-hashes && npm run docs:api && vitepress dev docs-site",
     "predocs:build": "npm run parser:regen",
-    "docs:build": "npm run docs:brand && npm run docs:copy-reports && npm run docs:copy-goldens && npm run docs:i18n-hashes && npm run docs:api && vitepress build docs-site",
+    "docs:build": "npm run docs:brand && npm run docs:copy-reports && npm run docs:copy-goldens && npm run docs:i18n-hashes && npm run docs:api && NODE_OPTIONS=--max-old-space-size=8192 vitepress build docs-site",
     "docs:preview": "vitepress preview docs-site",
     "release": "semantic-release",
     "publish:check": "npm run typecheck && npm run build && npm run check:packed-types && npm pack --dry-run",
