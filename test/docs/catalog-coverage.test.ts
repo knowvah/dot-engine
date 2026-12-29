@@ -53,6 +53,11 @@ describe('coverageProblems', () => {
     expect(problems(md, feature('one'), feature('two'))).toEqual([`planted: ${message}`]);
   });
 
+  it('waits for the docs of a feature that has a docs task', () => {
+    const later = { ...feature('two'), docsTask: 123 };
+    expect(problems(entry('attribute:one', 'one'), feature('one'), later)).toEqual([]);
+  });
+
   it('does not count a sample below the next heading, or an entry inside a fence', () => {
     const md = `${entry('attribute:one', 'one', '')}## Next\n\n${SAMPLE}\n`
       + '```md\n<KeywordFacts ids="attribute:two" />\n```\n';

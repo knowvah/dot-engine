@@ -54,6 +54,7 @@ describe('catalogProblems', () => {
     ['an unknown field', { extra: 1 }, 'unknown field "extra"'],
     ['a wrong field type', { minimum: 3 }, 'minimum is not a string or null'],
     ['a bad evidence location', { evidence: { ...GOOD.evidence, port: 'src/index.ts' } }, 'port evidence "src/index.ts" is not a file:line'],
+    ['a docs task that is no issue number', { docsTask: 'soon' }, 'docsTask is not the number of an issue'],
     ['a type that is not in the catalog', { type: 'type:nosuch' }, 'type "type:nosuch" is not in the catalog'],
   ])('rejects %s', (_what, change, message) => {
     expect(planted(change)).toEqual([`attribute:planted: ${message}`]);
@@ -66,6 +67,10 @@ describe('catalogProblems', () => {
 
   it('rejects an id that is used twice', () => {
     expect(catalogProblems([GOOD, GOOD])).toEqual(['attribute:planted: id is used 2 times']);
+  });
+
+  it('accepts the number of a docs task', () => {
+    expect(planted({ docsTask: 123 })).toEqual([]);
   });
 
   it('asks for no C evidence for a dot-engine addition', () => {

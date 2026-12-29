@@ -114,7 +114,8 @@ That the site is independent of the Graphviz project is on the contents page.
 
 ## Checks
 
-`npx vitest run test/docs` finds a feature without an entry, an entry that is no
-feature, a wrong anchor, a sample that is too large or fails, and a keyword that
-does nothing in its sample. `npm run docs:build` finds dead links. Neither can
-tell whether a sentence is true, or whether a drawing looks good.
+`npx vitest run test/docs` finds an attribute or a link to a heading that does not
+exist, a feature without an entry, an entry that is no feature, a wrong anchor, a
+sample that is too large or fails, and a keyword that does nothing in its sample.
+`npm run docs:build` finds dead links. Neither can tell whether a sentence is true,
+or whether a drawing looks good.

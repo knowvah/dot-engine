@@ -425,7 +425,7 @@
     "evidence": {
       "c": "lib/common/arrows.c:93",
       "port": "src/common/arrows-constants.ts:145",
-      "render": "dot svg: digraph{a->b[arrowhead=normal]}"
+      "render": "dot svg: digraph{edge[arrowhead=dot];a->b[arrowhead=normal]}"
     },
     "noVisibleEffect": null,
     "assets": [

@@ -349,7 +349,7 @@
     "evidence": {
       "c": "lib/common/shapes.c:3976",
       "port": "src/common/shapes.ts:201",
-      "render": "dot svg: digraph{a[shapefile=\"i.png\"]}"
+      "render": "dot svg: digraph{a[shape=custom]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -523,7 +523,7 @@
     "evidence": {
       "c": "lib/common/shapes.c:296",
       "port": "src/common/shapes.ts:92",
-      "render": "dot svg: digraph{a[label=\"L\" shape=ellipse];a->b}"
+      "render": "dot svg: digraph{node[shape=box];a[shape=ellipse]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -1007,7 +1007,7 @@
     "evidence": {
       "c": "lib/common/shapes.c:297",
       "port": "src/common/shapes.ts:93",
-      "render": "dot svg: digraph{a[label=\"L\" shape=oval];a->b}"
+      "render": "dot svg: digraph{node[shape=box];a[shape=oval]}"
     },
     "noVisibleEffect": null,
     "assets": [

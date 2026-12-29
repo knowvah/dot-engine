@@ -813,7 +813,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:442",
       "port": "src/common/htmltable-attr-warn.ts:99",
-      "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"90\" HEIGHT=\"90\" FIXEDSIZE=\"TRUE\"><TR><TD>x</TD></TR></TABLE>>]}"
+      "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"30\" HEIGHT=\"30\" FIXEDSIZE=\"TRUE\"><TR><TD>xxxxxxxx</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -1482,7 +1482,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:467",
       "port": "src/common/htmltable-attr-warn.ts:99",
-      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"50\" HEIGHT=\"50\" FIXEDSIZE=\"TRUE\">x</TD></TR></TABLE>>]}"
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"30\" HEIGHT=\"30\" FIXEDSIZE=\"TRUE\">xxxxxxxx</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
     "assets": [

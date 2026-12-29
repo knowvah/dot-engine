@@ -29,7 +29,7 @@ batches 1–3, 4–5, 6, and each language group of 7.
 | [1](batch-1/overview.md) | T1 feature list, T3 size test, T4 sample component | — | [x] |
 | [2](batch-2/overview.md) | T2 assets, holes report, outline | **STOP: outline review** | [x] |
 | [3](batch-3/overview.md) | T5 page format, index, two pilot topics | **STOP: look review** | [x] |
-| [4](batch-4/overview.md) | T6–T9 English topics | — | [ ] |
+| [4](batch-4/overview.md) | T14a tests that the docs follow the code, T6–T9 English topics | — | [ ] |
 | [5](batch-5/overview.md) | T10 tutorials, T11 plugins page | hand over for PR | [ ] |
 | [6](batch-6/overview.md) | T12 Spanish | **STOP: Spanish review** | [ ] |
 | [7](batch-7/overview.md) | T13 other 22 languages | hand over a group at a time | [ ] |

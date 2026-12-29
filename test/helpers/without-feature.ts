@@ -6,7 +6,7 @@
 import type { FeatureEntry } from '../../docs-site/.vitepress/catalog/schema.js';
 
 /** `name = value` in DOT, with the span it takes. */
-interface Assignment {
+export interface Assignment {
   name: string;
   /** Without quotes. */
   value: string;
@@ -26,7 +26,7 @@ function valueEnd(source: string, at: number): number {
   return source.length;
 }
 
-function assignments(source: string): Assignment[] {
+export function assignments(source: string): Assignment[] {
   const found: Assignment[] = [];
   const pattern = /([A-Za-z_]\w*)\s*=\s*/g;
   for (let m = pattern.exec(source); m; m = pattern.exec(source)) {
@@ -69,6 +69,12 @@ function withoutStyle(source: string, style: string): string {
     const kept = items.filter((item) => item.replace(/\(.*/, '') !== style);
     return kept.length === items.length ? value : kept.join(',') || null;
   });
+}
+
+/** Leaves out `arrowhead=dot`, or every arrow when the name is only part of one, as in `odot`. */
+function withoutArrow(source: string, arrow: string): string {
+  const rest = dropAttributes(source, (a) => ARROW_ATTRIBUTES.includes(a.name) && a.value === arrow);
+  return rest === source ? dropAttributes(source, (a) => ARROW_ATTRIBUTES.includes(a.name)) : rest;
 }
 
 /** `TD.ALIGN` leaves its elements; `HR` takes the tags and leaves what is in them. */
@@ -143,7 +149,7 @@ export function withoutFeature(
       return dropAttributes(source, (a) => names.has(a.name));
     }
     case 'shape': return dropAttributes(source, (a) => a.name === 'shape' && a.value === name);
-    case 'arrow': return dropAttributes(source, (a) => ARROW_ATTRIBUTES.includes(a.name));
+    case 'arrow': return withoutArrow(source, name);
     case 'style': return withoutStyle(source, name);
     case 'color': return dropAttributes(source, (a) => COLOR_ATTRIBUTES.includes(a.name));
     case 'html': return withoutHtml(source, name);

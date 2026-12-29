@@ -66,6 +66,21 @@ write one is in `plans/graphviz-docs/page-format.md`. `docs-pages.ts` finds the
 pages, builds their sidebar, and gives each page the catalog entries it shows.
 A new page needs no registration if its name is in `DOCS_GROUPS`.
 
+### When a feature changes
+
+The catalog maps each feature to the page that explains it (`topic`). The tests in
+`test/docs/` compare it with the code. When one fails, first make sure that the
+change in the code was meant. If it was, change the docs, not the code:
+
+- **Added:** add an entry to the catalog, and write its entry on the page. To do
+  the page later, open an issue and set `"docsTask": <its number>`; take that out
+  when the page is done.
+- **Removed:** take out the entry on the page, what else speaks of it, and the
+  catalog entry. The message lists the places.
+- **Changed:** correct the catalog entry (default, values, status) and the text.
+
+Not every change is noticed: `feature-changes.test.ts` says what it cannot see.
+
 ## English-only pages
 
 Generated reports (`parity*.md`, `engines.md`, `perf.md`) and the TypeDoc

@@ -89,7 +89,7 @@ export function readTopicPage(md: string): TopicPage {
 
 /**
  * Differences between the catalog and the pages: a feature of a written page
- * without an entry, an entry that names no feature of its page, a heading
+ * without an entry or a docs task, an entry that names no feature of its page, a heading
  * whose id is not the anchor other pages link to, an entry without a sample.
  */
 export function coverageProblems(
@@ -100,7 +100,8 @@ export function coverageProblems(
     const features = new Map(catalog.filter((f) => f.topic === topic).map((f) => [f.id, f]));
     const listed = entries.flatMap(({ ids }) => ids);
     return [
-      ...[...features.keys()].filter((id) => !listed.includes(id)).map((id) => `${id} has no entry`),
+      ...[...features.values()].filter((f) => !listed.includes(f.id) && f.docsTask === undefined)
+        .map(({ id }) => `${id} has no entry`),
       ...listed.filter((id) => !features.has(id)).map((id) => `${id} is not a feature of this page`),
       ...listed.filter((id, i) => listed.indexOf(id) < i).map((id) => `${id} has two entries`),
       ...entries.flatMap((entry) => entryProblems(entry, features)),

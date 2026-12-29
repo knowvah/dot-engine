@@ -663,7 +663,7 @@
     "evidence": {
       "c": "lib/cgraph/grammar.y:72",
       "port": "src/parser/graph-attr-syms.ts:17",
-      "render": "dot svg: strict digraph{a->b[key=k];a->b[key=k color=red]}"
+      "render": "dot svg: digraph{a->b[key=k];a->b[key=k color=red]}"
     },
     "noVisibleEffect": null,
     "assets": [],
