@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="206pt" height="44pt"
+     viewBox="0.00 0.00 206.00 44.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="one" class="layer">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+</g>
+</g>
+<g id="three" class="layer">
+<g id="three_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<!-- c -->
+<g id="three_node3_three" class="node">
+<title>c</title>
+<ellipse fill="none" stroke="black" cx="171" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="171" y="-13.8" font-family="Times,serif" font-size="14.00">c</text>
+</g>
+</g>
+</g>
+</svg>
+<!-- sample 23748ef119a328a8 -->

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="278pt" height="260pt"
+     viewBox="0.00 0.00 278.00 260.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 256.2)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-256.2 274.09,-256.2 274.09,4 -4,4"/>
+<!-- hub -->
+<g id="node1" class="node">
+<title>hub</title>
+<polygon fill="none" stroke="black" points="175.32,-144.38 94.01,-144.38 94.01,-108.38 175.32,-108.38 175.32,-144.38"/>
+<text xml:space="preserve" text-anchor="middle" x="134.67" y="-122.18" font-family="Times,serif" font-size="14.00">a long label</text>
+</g>
+<!-- one -->
+<g id="node2" class="node">
+<title>one</title>
+<polygon fill="none" stroke="black" points="270.09,-74.08 216.09,-74.08 216.09,-38.08 270.09,-38.08 270.09,-74.08"/>
+<text xml:space="preserve" text-anchor="middle" x="243.09" y="-51.88" font-family="Times,serif" font-size="14.00">one</text>
+</g>
+<!-- hub&#45;&#45;one -->
+<g id="edge1" class="edge">
+<title>hub&#45;&#45;one</title>
+<path fill="none" stroke="black" d="M163.15,-107.91C179.47,-97.33 199.83,-84.13 215.92,-73.7"/>
+</g>
+<!-- two -->
+<g id="node3" class="node">
+<title>two</title>
+<polygon fill="none" stroke="black" points="91.49,-36 37.49,-36 37.49,0 91.49,0 91.49,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="64.49" y="-13.8" font-family="Times,serif" font-size="14.00">two</text>
+</g>
+<!-- hub&#45;&#45;two -->
+<g id="edge2" class="edge">
+<title>hub&#45;&#45;two</title>
+<path fill="none" stroke="black" d="M122.76,-107.99C109.86,-88.06 89.38,-56.44 76.45,-36.47"/>
+</g>
+<!-- three -->
+<g id="node4" class="node">
+<title>three</title>
+<polygon fill="none" stroke="black" points="54,-215.68 0,-215.68 0,-179.68 54,-179.68 54,-215.68"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-193.48" font-family="Times,serif" font-size="14.00">three</text>
+</g>
+<!-- hub&#45;&#45;three -->
+<g id="edge3" class="edge">
+<title>hub&#45;&#45;three</title>
+<path fill="none" stroke="black" d="M106.94,-144.74C90.74,-155.47 70.38,-168.95 54.26,-179.63"/>
+</g>
+<!-- four -->
+<g id="node5" class="node">
+<title>four</title>
+<polygon fill="none" stroke="black" points="232.95,-252.2 178.95,-252.2 178.95,-216.2 232.95,-216.2 232.95,-252.2"/>
+<text xml:space="preserve" text-anchor="middle" x="205.95" y="-230" font-family="Times,serif" font-size="14.00">four</text>
+</g>
+<!-- hub&#45;&#45;four -->
+<g id="edge4" class="edge">
+<title>hub&#45;&#45;four</title>
+<path fill="none" stroke="black" d="M146.76,-144.67C159.87,-164.49 180.67,-195.95 193.8,-215.82"/>
+</g>
+</g>
+</svg>
+<!-- sample b3dc339b28a2c695 -->

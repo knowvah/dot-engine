@@ -81,6 +81,27 @@ change in the code was meant. If it was, change the docs, not the code:
 
 Not every change is noticed: `feature-changes.test.ts` says what it cannot see.
 
+### When a drawing or a sentence is out of date
+
+- **A drawing has changed** (`approved-drawings.test.ts`). Each sample has an approved
+  drawing in `test/docs/approved/`. `npm run docs:review` shows old and new side by
+  side, with the text; `npm run docs:review -- fonts` shows one page. If the change was
+  meant, correct the text where it no longer fits, then run `npm run docs:accept`. Do
+  the same after you add or edit a sample.
+- **A claim is not true any more** (`claims.test.ts`). `test/docs/claims/` has
+  sentences from the pages, with graphs that show that they are true. Correct the
+  sentence and its claim. When you write about behaviour, add a claim.
+- **A bug is fixed.** A claim with `bug(<issue>, …)` fails then. Take out what the page
+  says about the difference, and set the status in the catalog.
+- **A default or a minimum has changed** (`defaults.test.ts`). Correct the catalog.
+- **An unknown word** (`leftovers.test.ts`). A name in code style is no feature, and in
+  no sample: correct it, or add it to the list in the test.
+
+`npm run docs:status` lists the features whose docs are still to be written.
+`npm run docs:native` compares samples and claims with native Graphviz. It needs the
+oracle build, so it runs on the maintainer's machine only; run it when the oracle
+changes.
+
 ## English-only pages
 
 Generated reports (`parity*.md`, `engines.md`, `perf.md`) and the TypeDoc

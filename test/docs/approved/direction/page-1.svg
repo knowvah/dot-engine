@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="254pt" height="44pt"
+     viewBox="0.00 0.00 254.00 44.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 250.3,-40 250.3,4 -4,4"/>
+<!-- order -->
+<g id="node1" class="node">
+<title>order</title>
+<ellipse fill="none" stroke="black" cx="31.41" cy="-18" rx="31.41" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="31.41" y="-13.8" font-family="Times,serif" font-size="14.00">order</text>
+</g>
+<!-- pay -->
+<g id="node2" class="node">
+<title>pay</title>
+<ellipse fill="none" stroke="black" cx="125.82" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="125.82" y="-13.8" font-family="Times,serif" font-size="14.00">pay</text>
+</g>
+<!-- order&#45;&gt;pay -->
+<g id="edge1" class="edge">
+<title>order&#45;&gt;pay</title>
+<path fill="none" stroke="black" d="M63.18,-18C70.87,-18 79.21,-18 87.19,-18"/>
+<polygon fill="black" stroke="black" points="87,-21.5 97,-18 87,-14.5 87,-21.5"/>
+</g>
+<!-- send -->
+<g id="node3" class="node">
+<title>send</title>
+<ellipse fill="none" stroke="black" cx="217.56" cy="-18" rx="28.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="217.56" y="-13.8" font-family="Times,serif" font-size="14.00">send</text>
+</g>
+<!-- pay&#45;&gt;send -->
+<g id="edge2" class="edge">
+<title>pay&#45;&gt;send</title>
+<path fill="none" stroke="black" d="M153.26,-18C160.7,-18 168.95,-18 176.97,-18"/>
+<polygon fill="black" stroke="black" points="176.92,-21.5 186.92,-18 176.92,-14.5 176.92,-21.5"/>
+</g>
+</g>
+</svg>
+<!-- sample a383ab7458feed2b -->

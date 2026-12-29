@@ -18,6 +18,8 @@ export interface Sample {
   source: string;
   /** Line of the opening fence, from 1. */
   line: number;
+  /** The id of the heading above, or null when it has none. */
+  heading: string | null;
 }
 
 export interface Entry {
@@ -62,7 +64,8 @@ class PageReader implements TopicPage {
     this.fence = null;
     const info = parseSampleInfo(fence.info);
     if (!info) return;
-    const sample = { engine: info.engine, source: fence.lines.join('\n'), line: fence.line };
+    const source = fence.lines.join('\n');
+    const sample = { engine: info.engine, source, line: fence.line, heading: this.heading };
     this.samples.push(sample);
     this.entry?.samples.push(sample);
   }

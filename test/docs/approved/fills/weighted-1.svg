@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="152pt" height="44pt"
+     viewBox="0.00 0.00 152.00 44.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 148,-40 148,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<defs>
+<linearGradient id="node1_l_0" gradientUnits="userSpaceOnUse" x1="0" y1="-18" x2="54" y2="-18" >
+<stop offset="0.299" style="stop-color:gold;stop-opacity:1.;"/>
+<stop offset="0.300" style="stop-color:white;stop-opacity:1.;"/>
+</linearGradient>
+</defs>
+<ellipse fill="url(#node1_l_0)" stroke="black" cx="27" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="117" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-13.8" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="red" stroke-width="3" d="M54.4,-18C57.67,-18 61.08,-18 64.57,-18"/>
+<path fill="none" stroke="blue" stroke-width="3" d="M64.57,-18C68.05,-18 71.59,-18 75.11,-18"/>
+<polygon fill="blue" stroke="blue" stroke-width="3" points="75.08,-21.5 85.08,-18 75.08,-14.5 75.08,-21.5"/>
+</g>
+</g>
+</svg>
+<!-- sample b1ba27072cd61adf -->

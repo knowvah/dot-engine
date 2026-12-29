@@ -63,7 +63,7 @@ const idle = ({ ids, samples }: Entry): string[] =>
     .map(({ id }) => id);
 
 const planted = (id: string, source: string, engine = 'dot'): string[] =>
-  idle({ heading: null, ids: [id], samples: [{ engine, source, line: 1 }] });
+  idle({ heading: null, ids: [id], samples: [{ engine, source, line: 1, heading: null }] });
 
 describe('the check that a keyword matters', () => {
   it.each([

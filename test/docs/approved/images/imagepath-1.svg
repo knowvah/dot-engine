@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="113pt" height="62pt"
+     viewBox="0.00 0.00 113.00 62.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 57.74)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-57.74 108.65,-57.74 108.65,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="52.33" cy="-26.87" rx="52.33" ry="26.87"/>
+<image xlink:href="/img/key.svg" width="96px" height="48px" preserveAspectRatio="xMinYMin meet" x="4.3259" y="-50.8701"/>
+</g>
+</g>
+</svg>
+<!-- sample 43e859182d270976 -->

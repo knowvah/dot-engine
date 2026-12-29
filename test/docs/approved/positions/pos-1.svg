@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="280pt" height="120pt"
+     viewBox="0.00 0.00 280.00 120.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 115.54)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-115.54 276.28,-115.54 276.28,4 -4,4"/>
+<!-- left -->
+<g id="node1" class="node">
+<title>left</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-23.24" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-19.04" font-family="Times,serif" font-size="14.00">left</text>
+</g>
+<!-- x -->
+<g id="node3" class="node">
+<title>x</title>
+<ellipse fill="none" stroke="black" cx="100.83" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="100.83" y="-13.8" font-family="Times,serif" font-size="14.00">x</text>
+</g>
+<!-- left&#45;&#45;x -->
+<g id="edge1" class="edge">
+<title>left&#45;&#45;x</title>
+<path fill="none" stroke="black" d="M54.07,-21.32C60.49,-20.86 67.34,-20.38 73.76,-19.92"/>
+</g>
+<!-- right -->
+<g id="node2" class="node">
+<title>right</title>
+<ellipse fill="none" stroke="black" cx="243" cy="-23.24" rx="29.28" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="243" y="-19.04" font-family="Times,serif" font-size="14.00">right</text>
+</g>
+<!-- x&#45;&#45;right -->
+<g id="edge2" class="edge">
+<title>x&#45;&#45;right</title>
+<path fill="none" stroke="black" d="M128.25,-19.01C152.77,-19.91 188.63,-21.23 213.72,-22.16"/>
+</g>
+<!-- y -->
+<g id="node4" class="node">
+<title>y</title>
+<ellipse fill="none" stroke="black" cx="83.18" cy="-93.54" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="83.18" y="-89.34" font-family="Times,serif" font-size="14.00">y</text>
+</g>
+<!-- x&#45;&#45;y -->
+<g id="edge3" class="edge">
+<title>x&#45;&#45;y</title>
+<path fill="none" stroke="black" d="M96.65,-35.9C93.86,-47.86 90.19,-63.52 87.39,-75.51"/>
+</g>
+</g>
+</svg>
+<!-- sample 2e3b2a58cf2f2a32 -->

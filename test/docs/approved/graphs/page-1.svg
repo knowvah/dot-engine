@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="71pt" height="188pt"
+     viewBox="0.00 0.00 71.00 188.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-184 66.82,-184 66.82,4 -4,4"/>
+<!-- wake -->
+<g id="node1" class="node">
+<title>wake</title>
+<ellipse fill="none" stroke="black" cx="31.41" cy="-162" rx="31.41" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="31.41" y="-157.8" font-family="Times,serif" font-size="14.00">wake</text>
+</g>
+<!-- eat -->
+<g id="node2" class="node">
+<title>eat</title>
+<ellipse fill="none" stroke="black" cx="31.41" cy="-90" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="31.41" y="-85.8" font-family="Times,serif" font-size="14.00">eat</text>
+</g>
+<!-- wake&#45;&gt;eat -->
+<g id="edge1" class="edge">
+<title>wake&#45;&gt;eat</title>
+<path fill="none" stroke="black" d="M31.41,-143.7C31.41,-136.41 31.41,-127.73 31.41,-119.54"/>
+<polygon fill="black" stroke="black" points="34.91,-119.62 31.41,-109.62 27.91,-119.62 34.91,-119.62"/>
+</g>
+<!-- work -->
+<g id="node3" class="node">
+<title>work</title>
+<ellipse fill="none" stroke="black" cx="31.41" cy="-18" rx="30.88" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="31.41" y="-13.8" font-family="Times,serif" font-size="14.00">work</text>
+</g>
+<!-- eat&#45;&gt;work -->
+<g id="edge2" class="edge">
+<title>eat&#45;&gt;work</title>
+<path fill="none" stroke="black" d="M25.53,-72.05C24.74,-64.57 24.49,-55.58 24.78,-47.14"/>
+<polygon fill="black" stroke="black" points="28.26,-47.51 25.45,-37.3 21.28,-47.04 28.26,-47.51"/>
+</g>
+<!-- work&#45;&gt;eat -->
+<g id="edge3" class="edge">
+<title>work&#45;&gt;eat</title>
+<path fill="none" stroke="black" d="M37.27,-35.79C38.07,-43.25 38.33,-52.24 38.05,-60.69"/>
+<polygon fill="black" stroke="black" points="34.57,-60.33 37.39,-70.54 41.55,-60.8 34.57,-60.33"/>
+</g>
+</g>
+</svg>
+<!-- sample 6c4f453d4698ea1f -->

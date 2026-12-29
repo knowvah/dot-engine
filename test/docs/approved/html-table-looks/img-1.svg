@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="262pt" height="84pt"
+     viewBox="0.00 0.00 262.00 84.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 80)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-80 258.21,-80 258.21,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="none" stroke="black" points="0,0 0,-76 254.21,-76 254.21,0 0,0"/>
+<polygon fill="none" stroke="black" points="3,-3 3,-73 29.21,-73 29.21,-3 3,-3"/>
+<text xml:space="preserve" text-anchor="start" x="6" y="-32.4" font-family="Times,serif" font-size="14.00">key</text>
+<polygon fill="none" stroke="black" points="31.21,-3 31.21,-73 109.21,-73 109.21,-3 31.21,-3"/>
+<image xlink:href="/img/key.svg" width="72px" height="48px" preserveAspectRatio="xMinYMin meet" x="34.2139" y="-62"/>
+<polygon fill="none" stroke="black" points="111.21,-3 111.21,-73 251.21,-73 251.21,-3 111.21,-3"/>
+<image xlink:href="/img/key.svg" width="128px" height="64px" preserveAspectRatio="xMinYMin meet" x="117.214" y="-70"/>
+</g>
+</g>
+</svg>
+<!-- sample 66384465a25ddcae -->

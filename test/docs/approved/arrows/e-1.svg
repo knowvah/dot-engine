@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="196pt" height="98pt"
+     viewBox="0.00 0.00 196.00 98.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 94)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-94 192.23,-94 192.23,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- ediamond -->
+<g id="node2" class="node">
+<title>ediamond</title>
+<ellipse fill="none" stroke="black" cx="139.12" cy="-18" rx="49.12" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="139.12" y="-13.8" font-family="Times,serif" font-size="14.00">ediamond</text>
+</g>
+<!-- a&#45;&gt;ediamond -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;ediamond</title>
+<path fill="none" stroke="black" d="M54.38,-18C57.59,-18 60.99,-18 64.51,-18"/>
+<polygon fill="none" stroke="black" points="64.65,-18 76.65,-10 88.65,-18 76.65,-26 64.65,-18"/>
+</g>
+<!-- b -->
+<g id="node3" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-72" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-67.8" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- halfopen -->
+<g id="node4" class="node">
+<title>halfopen</title>
+<ellipse fill="none" stroke="black" cx="139.12" cy="-72" rx="44.82" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="139.12" y="-67.8" font-family="Times,serif" font-size="14.00">halfopen</text>
+</g>
+<!-- b&#45;&gt;halfopen -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;halfopen</title>
+<path fill="none" stroke="black" d="M54.38,-72C60.39,-72 67.03,-72 73.87,-72"/>
+<polygon fill="black" stroke="black" points="93.69,-72 73.69,-81 83.89,-72 73.69,-72 73.69,-72 93.69,-72"/>
+</g>
+</g>
+</svg>
+<!-- sample ccf8c12fd3a34994 -->

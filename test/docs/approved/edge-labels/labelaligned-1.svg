@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="199pt" height="98pt"
+     viewBox="0.00 0.00 199.00 98.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 94)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-94 195.03,-94 195.03,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-45" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-40.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="164.03" cy="-72" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="164.03" y="-67.8" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path id="edge1_p"  fill="none" stroke="black" d="M53.4,-50.08C74.05,-54.21 103.46,-60.09 126.62,-64.72"/>
+<polygon fill="black" stroke="black" points="125.77,-68.12 136.26,-66.65 127.14,-61.25 125.77,-68.12"/>
+<text xml:space="preserve" text-anchor="middle" font-family="Times,serif" font-size="14.00"><textPath xlink:href="#edge1_p" startOffset="50%"><tspan x="0" dy="4.2">along</tspan></textPath></text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="none" stroke="black" cx="164.03" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="164.03" y="-13.8" font-family="Times,serif" font-size="14.00">c</text>
+</g>
+<!-- a&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>a&#45;&gt;c</title>
+<path id="edge2_p"  fill="none" stroke="black" d="M52.6,-38.66C58.91,-37.12 65.69,-35.53 72,-34.2 89.86,-30.42 109.83,-26.8 126.49,-23.95"/>
+<polygon fill="black" stroke="black" points="126.67,-27.47 135.95,-22.35 125.51,-20.57 126.67,-27.47"/>
+<text xml:space="preserve" text-anchor="middle" font-family="Times,serif" font-size="14.00"><textPath xlink:href="#edge2_p" startOffset="50%"><tspan x="0" dy="4.2">the edge</tspan></textPath></text>
+</g>
+</g>
+</svg>
+<!-- sample 22f49e62df76dcf2 -->

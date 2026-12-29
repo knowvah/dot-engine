@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="252pt" height="44pt"
+     viewBox="0.00 0.00 252.00 44.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 247.91,-40 247.91,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<path fill="none" stroke="black" d="M73.91,-32.73C73.91,-34.53 57.34,-36 36.95,-36 16.56,-36 0,-34.53 0,-32.73 0,-32.73 0,-3.27 0,-3.27 0,-1.47 16.56,0 36.95,0 57.34,0 73.91,-1.47 73.91,-3.27 73.91,-3.27 73.91,-32.73 73.91,-32.73"/>
+<path fill="none" stroke="black" d="M73.91,-32.73C73.91,-30.92 57.34,-29.45 36.95,-29.45 16.56,-29.45 0,-30.92 0,-32.73"/>
+<text xml:space="preserve" text-anchor="middle" x="36.95" y="-13.8" font-family="Times,serif" font-size="14.00">a database</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="none" stroke="black" points="165.52,-36 92.38,-36 92.38,-32 88.38,-32 88.38,-28 92.38,-28 92.38,-8 88.38,-8 88.38,-4 92.38,-4 92.38,0 165.52,0 165.52,-36"/>
+<polyline fill="none" stroke="black" points="92.38,-32 96.38,-32 96.38,-28 92.38,-28"/>
+<polyline fill="none" stroke="black" points="92.38,-8 96.38,-8 96.38,-4 92.38,-4"/>
+<text xml:space="preserve" text-anchor="middle" x="128.95" y="-13.8" font-family="Times,serif" font-size="14.00">a program</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<polygon fill="none" stroke="black" points="243.91,-36 188,-36 184,-32 184,0 239.91,0 243.91,-4 243.91,-36"/>
+<polyline fill="none" stroke="black" points="239.91,-32 184,-32"/>
+<polyline fill="none" stroke="black" points="239.91,-32 239.91,0"/>
+<polyline fill="none" stroke="black" points="239.91,-32 243.91,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="213.95" y="-13.8" font-family="Times,serif" font-size="14.00">a server</text>
+</g>
+</g>
+</svg>
+<!-- sample 64b04a340f5cf261 -->

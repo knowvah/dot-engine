@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="336pt" height="73pt"
+     viewBox="0.00 0.00 336.00 73.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 68.8)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-68.8 332.1,-68.8 332.1,4 -4,4"/>
+<!-- ribosite -->
+<g id="node1" class="node">
+<title>ribosite</title>
+<polygon fill="none" stroke="black" points="32,-38.4 32,-39.9 30.5,-41.4 32,-42.9 32,-44.4 30.5,-44.4 29,-42.9 27.5,-44.4 26,-44.4 26,-42.9 27.5,-41.4 26,-39.9 26,-38.4 27.5,-38.4 29,-39.9 30.5,-38.4 32,-38.4"/>
+<polyline fill="none" stroke="black" points="29,-32.4 29,-33.9"/>
+<polyline fill="none" stroke="black" points="29,-35.4 29,-36.9"/>
+<polyline fill="none" stroke="black" points="0,-32.4 57.99,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="29" y="-4.2" font-family="Times,serif" font-size="14.00">ribosite</text>
+</g>
+<!-- proteasesite -->
+<g id="node2" class="node">
+<title>proteasesite</title>
+<polygon fill="none" stroke="black" points="120,-38.4 120,-39.9 118.5,-41.4 120,-42.9 120,-44.4 118.5,-44.4 117,-42.9 115.5,-44.4 114,-44.4 114,-42.9 115.5,-41.4 114,-39.9 114,-38.4 115.5,-38.4 117,-39.9 118.5,-38.4 120,-38.4"/>
+<polyline fill="none" stroke="black" points="117,-39.9 117,-32.4"/>
+<polyline fill="none" stroke="black" points="75.96,-32.4 158.04,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-4.2" font-family="Times,serif" font-size="14.00">proteasesite</text>
+</g>
+<!-- rnastab -->
+<g id="node3" class="node">
+<title>rnastab</title>
+<polygon fill="none" stroke="black" points="205.5,-38.4 207,-39.9 207,-42.9 205.5,-44.4 202.5,-44.4 201,-42.9 201,-39.9 202.5,-38.4 205.5,-38.4"/>
+<polyline fill="none" stroke="black" points="204,-32.4 204,-33.9"/>
+<polyline fill="none" stroke="black" points="204,-35.4 204,-36.9"/>
+<polyline fill="none" stroke="black" points="175.78,-32.4 232.21,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="204" y="-4.2" font-family="Times,serif" font-size="14.00">rnastab</text>
+</g>
+<!-- proteinstab -->
+<g id="node4" class="node">
+<title>proteinstab</title>
+<polygon fill="none" stroke="black" points="290.5,-38.4 292,-39.9 292,-42.9 290.5,-44.4 287.5,-44.4 286,-42.9 286,-39.9 287.5,-38.4 290.5,-38.4"/>
+<polyline fill="none" stroke="black" points="289,-38.4 289,-32.4"/>
+<polyline fill="none" stroke="black" points="249.89,-32.4 328.1,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-4.2" font-family="Times,serif" font-size="14.00">proteinstab</text>
+</g>
+</g>
+</svg>
+<!-- sample 8ad95c99313aa639 -->

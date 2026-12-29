@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="319pt" height="73pt"
+     viewBox="0.00 0.00 319.00 73.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 68.8)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-68.8 314.97,-68.8 314.97,4 -4,4"/>
+<!-- fivepoverhang -->
+<g id="node1" class="node">
+<title>fivepoverhang</title>
+<polygon fill="none" stroke="black" points="0,-33.9 24,-33.9 24,-39.9 0,-39.9 0,-33.9"/>
+<polygon fill="none" stroke="black" points="12,-24.9 24,-24.9 24,-30.9 12,-30.9 12,-24.9"/>
+<polyline fill="none" stroke="black" points="24,-32.4 96.86,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="48.43" y="-4.2" font-family="Times,serif" font-size="14.00">fivepoverhang</text>
+</g>
+<!-- threepoverhang -->
+<g id="node2" class="node">
+<title>threepoverhang</title>
+<polygon fill="none" stroke="black" points="217.96,-33.9 217.96,-39.9 193.96,-39.9 193.96,-33.9 217.96,-33.9"/>
+<polygon fill="none" stroke="black" points="205.96,-24.9 205.96,-30.9 193.96,-30.9 193.96,-24.9 205.96,-24.9"/>
+<polyline fill="none" stroke="black" points="114.89,-32.4 193.96,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="166.43" y="-4.2" font-family="Times,serif" font-size="14.00">threepoverhang</text>
+</g>
+<!-- noverhang -->
+<g id="node3" class="node">
+<title>noverhang</title>
+<polygon fill="none" stroke="black" points="259.93,-33.9 271.93,-33.9 271.93,-39.9 259.93,-39.9 259.93,-33.9"/>
+<polygon fill="none" stroke="black" points="259.93,-24.9 271.93,-24.9 271.93,-30.9 259.93,-30.9 259.93,-24.9"/>
+<polygon fill="none" stroke="black" points="274.93,-24.9 286.93,-24.9 286.93,-30.9 274.93,-30.9 274.93,-24.9"/>
+<polygon fill="none" stroke="black" points="274.93,-33.9 286.93,-33.9 286.93,-39.9 274.93,-39.9 274.93,-33.9"/>
+<polyline fill="none" stroke="black" points="286.93,-32.4 310.97,-32.4"/>
+<polyline fill="none" stroke="black" points="259.93,-32.4 235.88,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="273.43" y="-4.2" font-family="Times,serif" font-size="14.00">noverhang</text>
+</g>
+</g>
+</svg>
+<!-- sample bbfe68987c0d7a86 -->

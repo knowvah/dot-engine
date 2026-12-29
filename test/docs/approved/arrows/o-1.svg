@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="197pt" height="206pt"
+     viewBox="0.00 0.00 197.00 206.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-202 193.32,-202 193.32,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- odiamond -->
+<g id="node2" class="node">
+<title>odiamond</title>
+<ellipse fill="none" stroke="black" cx="139.66" cy="-18" rx="49.66" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="139.66" y="-13.8" font-family="Times,serif" font-size="14.00">odiamond</text>
+</g>
+<!-- a&#45;&gt;odiamond -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;odiamond</title>
+<path fill="none" stroke="black" d="M54.22,-18C57.54,-18 61.05,-18 64.68,-18"/>
+<polygon fill="none" stroke="black" points="64.73,-18 76.73,-10 88.73,-18 76.73,-26 64.73,-18"/>
+</g>
+<!-- b -->
+<g id="node3" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-72" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-67.8" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- lnormal -->
+<g id="node4" class="node">
+<title>lnormal</title>
+<ellipse fill="none" stroke="black" cx="139.66" cy="-72" rx="41.07" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="139.66" y="-67.8" font-family="Times,serif" font-size="14.00">lnormal</text>
+</g>
+<!-- b&#45;&gt;lnormal -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;lnormal</title>
+<path fill="none" stroke="black" d="M54.22,-72C61.53,-72 69.78,-72 78.19,-72"/>
+<polygon fill="black" stroke="black" points="78.17,-72 78.17,-79 98.17,-72 78.17,-72"/>
+</g>
+<!-- c -->
+<g id="node5" class="node">
+<title>c</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-126" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-121.8" font-family="Times,serif" font-size="14.00">c</text>
+</g>
+<!-- rnormal -->
+<g id="node6" class="node">
+<title>rnormal</title>
+<ellipse fill="none" stroke="black" cx="139.66" cy="-126" rx="41.61" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="139.66" y="-121.8" font-family="Times,serif" font-size="14.00">rnormal</text>
+</g>
+<!-- c&#45;&gt;rnormal -->
+<g id="edge3" class="edge">
+<title>c&#45;&gt;rnormal</title>
+<path fill="none" stroke="black" d="M54.22,-126C61.46,-126 69.62,-126 77.94,-126"/>
+<polygon fill="black" stroke="black" points="97.75,-126 77.75,-119 77.75,-126 97.75,-126"/>
+</g>
+<!-- d -->
+<g id="node7" class="node">
+<title>d</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-180" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-175.8" font-family="Times,serif" font-size="14.00">d</text>
+</g>
+<!-- olbox -->
+<g id="node8" class="node">
+<title>olbox</title>
+<ellipse fill="none" stroke="black" cx="139.66" cy="-180" rx="33.03" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="139.66" y="-175.8" font-family="Times,serif" font-size="14.00">olbox</text>
+</g>
+<!-- d&#45;&gt;olbox -->
+<g id="edge4" class="edge">
+<title>d&#45;&gt;olbox</title>
+<path fill="none" stroke="black" d="M54.22,-180C63.73,-180 74.83,-180 85.81,-180"/>
+<polygon fill="none" stroke="black" points="105.79,-180 105.79,-188 89.79,-188 89.79,-180 105.79,-180"/>
+<polyline fill="none" stroke="black" points="89.79,-180 85.79,-180"/>
+</g>
+</g>
+</svg>
+<!-- sample 1d165081145f945f -->

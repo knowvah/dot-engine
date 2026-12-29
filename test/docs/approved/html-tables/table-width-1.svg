@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="166pt" height="58pt"
+     viewBox="0.00 0.00 166.00 58.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 54)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-54 162,-54 162,4 -4,4"/>
+<!-- least -->
+<g id="node1" class="node">
+<title>least</title>
+<polygon fill="none" stroke="black" points="0,0 0,-50 90,-50 90,0 0,0"/>
+<polygon fill="none" stroke="black" points="3,-24.2 3,-47 15.21,-47 15.21,-24.2 3,-24.2"/>
+<text xml:space="preserve" text-anchor="start" x="6" y="-30" font-family="Times,serif" font-size="14.00">a</text>
+<polygon fill="none" stroke="black" points="17.21,-24.2 17.21,-47 30.21,-47 30.21,-24.2 17.21,-24.2"/>
+<text xml:space="preserve" text-anchor="start" x="20.21" y="-30" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- fixed -->
+<g id="node2" class="node">
+<title>fixed</title>
+<polygon fill="none" stroke="black" points="108,0 108,-50 158,-50 158,0 108,0"/>
+<polygon fill="none" stroke="black" points="111,-24.2 111,-47 163.28,-47 163.28,-24.2 111,-24.2"/>
+<text xml:space="preserve" text-anchor="start" x="114" y="-30" font-family="Times,serif" font-size="14.00">too long</text>
+</g>
+</g>
+</svg>
+<!-- sample 58ffdfd66ecf15b9 -->

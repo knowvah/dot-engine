@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="274pt" height="73pt"
+     viewBox="0.00 0.00 274.00 73.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 68.8)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-68.8 269.88,-68.8 269.88,4 -4,4"/>
+<!-- primersite -->
+<g id="node1" class="node">
+<title>primersite</title>
+<polygon fill="none" stroke="black" points="48.38,-35.4 36.38,-47.4 36.38,-41.4 18.19,-41.4 18.19,-35.4 48.38,-35.4"/>
+<polyline fill="none" stroke="black" points="0,-32.4 72.76,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="36.38" y="-4.2" font-family="Times,serif" font-size="14.00">primersite</text>
+</g>
+<!-- restrictionsite -->
+<g id="node2" class="node">
+<title>restrictionsite</title>
+<polygon fill="none" stroke="black" points="153.9,-35.4 124.85,-35.4 124.85,-41.4 118.85,-41.4 118.85,-29.4 147.9,-29.4 147.9,-23.4 153.9,-23.4 153.9,-35.4"/>
+<polyline fill="none" stroke="black" points="90.28,-32.4 118.85,-32.4"/>
+<polyline fill="none" stroke="black" points="153.9,-32.4 182.48,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="136.38" y="-4.2" font-family="Times,serif" font-size="14.00">restrictionsite</text>
+</g>
+<!-- insulator -->
+<g id="node3" class="node">
+<title>insulator</title>
+<polygon fill="none" stroke="black" points="239.38,-38.4 239.38,-26.4 227.38,-26.4 227.38,-38.4 239.38,-38.4"/>
+<polyline fill="none" stroke="black" points="242.38,-41.4 242.38,-23.4 224.38,-23.4 224.38,-41.4 242.38,-41.4"/>
+<polyline fill="none" stroke="black" points="242.38,-32.4 265.88,-32.4"/>
+<polyline fill="none" stroke="black" points="200.88,-32.4 224.38,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="233.38" y="-4.2" font-family="Times,serif" font-size="14.00">insulator</text>
+</g>
+</g>
+</svg>
+<!-- sample 8b44f9900dd5925c -->

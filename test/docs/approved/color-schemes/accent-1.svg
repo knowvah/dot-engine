@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="224pt" height="206pt"
+     viewBox="0.00 0.00 224.00 206.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-202 220,-202 220,4 -4,4"/>
+<!-- pastel1 -->
+<g id="node1" class="node">
+<title>pastel1</title>
+<polygon fill="#fbb4ae" stroke="black" stroke-width="0.5" points="0,0 27,0 27,-36 0,-36 0,0"/>
+<polygon fill="#b3cde3" stroke="black" stroke-width="0.5" points="27,0 54,0 54,-36 27,-36 27,0"/>
+<polygon fill="#ccebc5" stroke="black" stroke-width="0.5" points="54,0 81,0 81,-36 54,-36 54,0"/>
+<polygon fill="#decbe4" stroke="black" stroke-width="0.5" points="81,0 108,0 108,-36 81,-36 81,0"/>
+<polygon fill="#fed9a6" stroke="black" stroke-width="0.5" points="108,0 135,0 135,-36 108,-36 108,0"/>
+<polygon fill="#ffffcc" stroke="black" stroke-width="0.5" points="135,0 162,0 162,-36 135,-36 135,0"/>
+<polygon fill="#e5d8bd" stroke="black" stroke-width="0.5" points="162,0 189,0 189,-36 162,-36 162,0"/>
+<polygon fill="#fddaec" stroke="black" stroke-width="0.5" points="189,0 216,0 216,-36 189,-36 189,0"/>
+<polygon fill="none" stroke="black" points="216,-36 0,-36 0,0 216,0 216,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-13.8" font-family="Times,serif" font-size="14.00">pastel1</text>
+</g>
+<!-- paired -->
+<g id="node2" class="node">
+<title>paired</title>
+<polygon fill="#a6cee3" stroke="black" stroke-width="0.5" points="0,-54 27,-54 27,-90 0,-90 0,-54"/>
+<polygon fill="#1f78b4" stroke="black" stroke-width="0.5" points="27,-54 54,-54 54,-90 27,-90 27,-54"/>
+<polygon fill="#b2df8a" stroke="black" stroke-width="0.5" points="54,-54 81,-54 81,-90 54,-90 54,-54"/>
+<polygon fill="#33a02c" stroke="black" stroke-width="0.5" points="81,-54 108,-54 108,-90 81,-90 81,-54"/>
+<polygon fill="#fb9a99" stroke="black" stroke-width="0.5" points="108,-54 135,-54 135,-90 108,-90 108,-54"/>
+<polygon fill="#e31a1c" stroke="black" stroke-width="0.5" points="135,-54 162,-54 162,-90 135,-90 135,-54"/>
+<polygon fill="#fdbf6f" stroke="black" stroke-width="0.5" points="162,-54 189,-54 189,-90 162,-90 162,-54"/>
+<polygon fill="#ff7f00" stroke="black" stroke-width="0.5" points="189,-54 216,-54 216,-90 189,-90 189,-54"/>
+<polygon fill="none" stroke="black" points="216,-90 0,-90 0,-54 216,-54 216,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-67.8" font-family="Times,serif" font-size="14.00">paired</text>
+</g>
+<!-- dark2 -->
+<g id="node3" class="node">
+<title>dark2</title>
+<polygon fill="#1b9e77" stroke="black" stroke-width="0.5" points="0,-108 27,-108 27,-144 0,-144 0,-108"/>
+<polygon fill="#d95f02" stroke="black" stroke-width="0.5" points="27,-108 54,-108 54,-144 27,-144 27,-108"/>
+<polygon fill="#7570b3" stroke="black" stroke-width="0.5" points="54,-108 81,-108 81,-144 54,-144 54,-108"/>
+<polygon fill="#e7298a" stroke="black" stroke-width="0.5" points="81,-108 108,-108 108,-144 81,-144 81,-108"/>
+<polygon fill="#66a61e" stroke="black" stroke-width="0.5" points="108,-108 135,-108 135,-144 108,-144 108,-108"/>
+<polygon fill="#e6ab02" stroke="black" stroke-width="0.5" points="135,-108 162,-108 162,-144 135,-144 135,-108"/>
+<polygon fill="#a6761d" stroke="black" stroke-width="0.5" points="162,-108 189,-108 189,-144 162,-144 162,-108"/>
+<polygon fill="#666666" stroke="black" stroke-width="0.5" points="189,-108 216,-108 216,-144 189,-144 189,-108"/>
+<polygon fill="none" stroke="black" points="216,-144 0,-144 0,-108 216,-108 216,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-121.8" font-family="Times,serif" font-size="14.00">dark2</text>
+</g>
+<!-- accent -->
+<g id="node4" class="node">
+<title>accent</title>
+<polygon fill="#7fc97f" stroke="black" stroke-width="0.5" points="0,-162 27,-162 27,-198 0,-198 0,-162"/>
+<polygon fill="#beaed4" stroke="black" stroke-width="0.5" points="27,-162 54,-162 54,-198 27,-198 27,-162"/>
+<polygon fill="#fdc086" stroke="black" stroke-width="0.5" points="54,-162 81,-162 81,-198 54,-198 54,-162"/>
+<polygon fill="#ffff99" stroke="black" stroke-width="0.5" points="81,-162 108,-162 108,-198 81,-198 81,-162"/>
+<polygon fill="#386cb0" stroke="black" stroke-width="0.5" points="108,-162 135,-162 135,-198 108,-198 108,-162"/>
+<polygon fill="#f0027f" stroke="black" stroke-width="0.5" points="135,-162 162,-162 162,-198 135,-198 135,-162"/>
+<polygon fill="#bf5b17" stroke="black" stroke-width="0.5" points="162,-162 189,-162 189,-198 162,-198 162,-162"/>
+<polygon fill="#666666" stroke="black" stroke-width="0.5" points="189,-162 216,-162 216,-198 189,-198 189,-162"/>
+<polygon fill="none" stroke="black" points="216,-198 0,-198 0,-162 216,-162 216,-198"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-175.8" font-family="Times,serif" font-size="14.00">accent</text>
+</g>
+</g>
+</svg>
+<!-- sample a08adb8120cbc8a6 -->

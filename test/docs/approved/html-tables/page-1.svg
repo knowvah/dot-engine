@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="73pt" height="78pt"
+     viewBox="0.00 0.00 73.00 78.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 74.4)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-74.4 69.31,-74.4 69.31,4 -4,4"/>
+<!-- user -->
+<g id="node1" class="node">
+<title>user</title>
+<polygon fill="none" stroke="black" points="0,0 0,-70.4 65.31,-70.4 65.31,0 0,0"/>
+<polygon fill="none" stroke="black" points="1,-46.6 1,-69.4 64.31,-69.4 64.31,-46.6 1,-46.6"/>
+<text xml:space="preserve" text-anchor="start" x="20.99" y="-52.4" font-family="Times,serif" font-size="14.00">user</text>
+<polygon fill="none" stroke="black" points="1,-23.8 1,-46.6 37.32,-46.6 37.32,-23.8 1,-23.8"/>
+<text xml:space="preserve" text-anchor="start" x="13.71" y="-29.6" font-family="Times,serif" font-size="14.00">id</text>
+<polygon fill="none" stroke="black" points="37.32,-23.8 37.32,-46.6 64.31,-46.6 64.31,-23.8 37.32,-23.8"/>
+<text xml:space="preserve" text-anchor="start" x="43.42" y="-29.6" font-family="Times,serif" font-size="14.00">int</text>
+<polygon fill="none" stroke="black" points="1,-1 1,-23.8 37.32,-23.8 37.32,-1 1,-1"/>
+<text xml:space="preserve" text-anchor="start" x="4" y="-6.8" font-family="Times,serif" font-size="14.00">name</text>
+<polygon fill="none" stroke="black" points="37.32,-1 37.32,-23.8 64.31,-23.8 64.31,-1 37.32,-1"/>
+<text xml:space="preserve" text-anchor="start" x="40.32" y="-6.8" font-family="Times,serif" font-size="14.00">text</text>
+</g>
+</g>
+</svg>
+<!-- sample a6e251e7839d2e80 -->

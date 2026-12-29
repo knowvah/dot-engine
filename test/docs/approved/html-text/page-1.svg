@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="123pt" height="59pt"
+     viewBox="0.00 0.00 123.00 59.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 54.91)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-54.91 119.01,-54.91 119.01,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="57.5" cy="-25.46" rx="57.5" ry="25.46"/>
+<text xml:space="preserve" text-anchor="start" x="38.46" y="-27.86" font-family="Times,serif" font-weight="bold" font-size="14.00">Water</text>
+<text xml:space="preserve" text-anchor="start" x="24.84" y="-13.86" font-family="Times,serif" font-size="14.00">H</text>
+<text xml:space="preserve" text-anchor="start" x="34.95" y="-13.86" font-family="Times,serif" baseline-shift="sub" font-size="14.00">2</text>
+<text xml:space="preserve" text-anchor="start" x="41.95" y="-13.86" font-family="Times,serif" font-size="14.00">O at </text>
+<text xml:space="preserve" text-anchor="start" x="69.17" y="-13.86" font-family="Times,serif" font-size="14.00" fill="red">90°</text>
+</g>
+</g>
+</svg>
+<!-- sample 84b804c854ba3968 -->

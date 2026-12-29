@@ -124,7 +124,9 @@ render/labels · `gvc` context/pipeline · `cdt` containers · `ast` strings
   attribute, value, shape, HTML element, engine, format, escape) updates its entry
   in `docs-site/.vitepress/catalog/` in the same PR, and its page or a `docsTask`
   issue. `test/docs/feature-changes.test.ts` finds most, not all, that are
-  forgotten; see `docs-site/.vitepress/README.md`.
+  forgotten. A drawing or a sentence in the docs that no longer fits fails a test in
+  `test/docs/` too; see `docs-site/.vitepress/README.md`. Look at a changed drawing
+  (`npm run docs:review`) before you run `npm run docs:accept`.
 - A mission/batch with any quarantined or excluded case is not complete until
   its comparison page exists and is referenced in the decision journal.
 

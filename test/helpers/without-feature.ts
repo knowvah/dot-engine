@@ -159,3 +159,13 @@ export function withoutFeature(
     case 'format': return source;
   }
 }
+
+/** `source` with another value for an attribute, in DOT or in an HTML-like label. */
+export function withValue(
+  source: string, { kind, name }: Pick<FeatureEntry, 'kind' | 'name'>, value: string,
+): string {
+  if (kind === 'attribute') return rewrite(source, (a) => (a.name === name ? value : a.value));
+  const [element, attribute] = name.split('.');
+  return source.replace(new RegExp(`<${element}\\b[^>]*>`, 'gi'), (tag) =>
+    tag.replace(new RegExp(`(\\s${attribute}\\s*=\\s*)(?:"[^"]*"|'[^']*')`, 'i'), `$1"${value}"`));
+}

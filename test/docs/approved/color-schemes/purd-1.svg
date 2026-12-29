@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="224pt" height="314pt"
+     viewBox="0.00 0.00 224.00 314.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 310)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-310 220,-310 220,4 -4,4"/>
+<!-- ylorrd -->
+<g id="node1" class="node">
+<title>ylorrd</title>
+<polygon fill="#ffffb2" stroke="black" stroke-width="0.5" points="0,0 43.2,0 43.2,-36 0,-36 0,0"/>
+<polygon fill="#fecc5c" stroke="black" stroke-width="0.5" points="43.2,0 86.4,0 86.4,-36 43.2,-36 43.2,0"/>
+<polygon fill="#fd8d3c" stroke="black" stroke-width="0.5" points="86.4,0 129.6,0 129.6,-36 86.4,-36 86.4,0"/>
+<polygon fill="#f03b20" stroke="black" stroke-width="0.5" points="129.6,0 172.8,0 172.8,-36 129.6,-36 129.6,0"/>
+<polygon fill="#bd0026" stroke="black" stroke-width="0.5" points="172.8,0 216,0 216,-36 172.8,-36 172.8,0"/>
+<polygon fill="none" stroke="black" points="216,-36 0,-36 0,0 216,0 216,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-13.8" font-family="Times,serif" font-size="14.00">ylorrd</text>
+</g>
+<!-- ylorbr -->
+<g id="node2" class="node">
+<title>ylorbr</title>
+<polygon fill="#ffffd4" stroke="black" stroke-width="0.5" points="0,-54 43.2,-54 43.2,-90 0,-90 0,-54"/>
+<polygon fill="#fed98e" stroke="black" stroke-width="0.5" points="43.2,-54 86.4,-54 86.4,-90 43.2,-90 43.2,-54"/>
+<polygon fill="#fe9929" stroke="black" stroke-width="0.5" points="86.4,-54 129.6,-54 129.6,-90 86.4,-90 86.4,-54"/>
+<polygon fill="#d95f0e" stroke="black" stroke-width="0.5" points="129.6,-54 172.8,-54 172.8,-90 129.6,-90 129.6,-54"/>
+<polygon fill="#993404" stroke="black" stroke-width="0.5" points="172.8,-54 216,-54 216,-90 172.8,-90 172.8,-54"/>
+<polygon fill="none" stroke="black" points="216,-90 0,-90 0,-54 216,-54 216,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-67.8" font-family="Times,serif" font-size="14.00">ylorbr</text>
+</g>
+<!-- ylgnbu -->
+<g id="node3" class="node">
+<title>ylgnbu</title>
+<polygon fill="#ffffcc" stroke="black" stroke-width="0.5" points="0,-108 43.2,-108 43.2,-144 0,-144 0,-108"/>
+<polygon fill="#a1dab4" stroke="black" stroke-width="0.5" points="43.2,-108 86.4,-108 86.4,-144 43.2,-144 43.2,-108"/>
+<polygon fill="#41b6c4" stroke="black" stroke-width="0.5" points="86.4,-108 129.6,-108 129.6,-144 86.4,-144 86.4,-108"/>
+<polygon fill="#2c7fb8" stroke="black" stroke-width="0.5" points="129.6,-108 172.8,-108 172.8,-144 129.6,-144 129.6,-108"/>
+<polygon fill="#253494" stroke="black" stroke-width="0.5" points="172.8,-108 216,-108 216,-144 172.8,-144 172.8,-108"/>
+<polygon fill="none" stroke="black" points="216,-144 0,-144 0,-108 216,-108 216,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-121.8" font-family="Times,serif" font-size="14.00">ylgnbu</text>
+</g>
+<!-- ylgn -->
+<g id="node4" class="node">
+<title>ylgn</title>
+<polygon fill="#ffffcc" stroke="black" stroke-width="0.5" points="0,-162 43.2,-162 43.2,-198 0,-198 0,-162"/>
+<polygon fill="#c2e699" stroke="black" stroke-width="0.5" points="43.2,-162 86.4,-162 86.4,-198 43.2,-198 43.2,-162"/>
+<polygon fill="#78c679" stroke="black" stroke-width="0.5" points="86.4,-162 129.6,-162 129.6,-198 86.4,-198 86.4,-162"/>
+<polygon fill="#31a354" stroke="black" stroke-width="0.5" points="129.6,-162 172.8,-162 172.8,-198 129.6,-198 129.6,-162"/>
+<polygon fill="#006837" stroke="black" stroke-width="0.5" points="172.8,-162 216,-162 216,-198 172.8,-198 172.8,-162"/>
+<polygon fill="none" stroke="black" points="216,-198 0,-198 0,-162 216,-162 216,-198"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-175.8" font-family="Times,serif" font-size="14.00">ylgn</text>
+</g>
+<!-- rdpu -->
+<g id="node5" class="node">
+<title>rdpu</title>
+<polygon fill="#feebe2" stroke="black" stroke-width="0.5" points="0,-216 43.2,-216 43.2,-252 0,-252 0,-216"/>
+<polygon fill="#fbb4b9" stroke="black" stroke-width="0.5" points="43.2,-216 86.4,-216 86.4,-252 43.2,-252 43.2,-216"/>
+<polygon fill="#f768a1" stroke="black" stroke-width="0.5" points="86.4,-216 129.6,-216 129.6,-252 86.4,-252 86.4,-216"/>
+<polygon fill="#c51b8a" stroke="black" stroke-width="0.5" points="129.6,-216 172.8,-216 172.8,-252 129.6,-252 129.6,-216"/>
+<polygon fill="#7a0177" stroke="black" stroke-width="0.5" points="172.8,-216 216,-216 216,-252 172.8,-252 172.8,-216"/>
+<polygon fill="none" stroke="black" points="216,-252 0,-252 0,-216 216,-216 216,-252"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-229.8" font-family="Times,serif" font-size="14.00">rdpu</text>
+</g>
+<!-- purd -->
+<g id="node6" class="node">
+<title>purd</title>
+<polygon fill="#f1eef6" stroke="black" stroke-width="0.5" points="0,-270 43.2,-270 43.2,-306 0,-306 0,-270"/>
+<polygon fill="#d7b5d8" stroke="black" stroke-width="0.5" points="43.2,-270 86.4,-270 86.4,-306 43.2,-306 43.2,-270"/>
+<polygon fill="#df65b0" stroke="black" stroke-width="0.5" points="86.4,-270 129.6,-270 129.6,-306 86.4,-306 86.4,-270"/>
+<polygon fill="#dd1c77" stroke="black" stroke-width="0.5" points="129.6,-270 172.8,-270 172.8,-306 129.6,-306 129.6,-270"/>
+<polygon fill="#980043" stroke="black" stroke-width="0.5" points="172.8,-270 216,-270 216,-306 172.8,-306 172.8,-270"/>
+<polygon fill="none" stroke="black" points="216,-306 0,-306 0,-270 216,-270 216,-306"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-283.8" font-family="Times,serif" font-size="14.00">purd</text>
+</g>
+</g>
+</svg>
+<!-- sample e297e3ded5bd324d -->

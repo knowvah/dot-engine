@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="170pt" height="44pt"
+     viewBox="0.00 0.00 170.00 44.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 166,-40 166,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="18" cy="-18" rx="18" ry="18"/>
+<polyline fill="none" stroke="black" points="29.91,-31.5 6.09,-31.5"/>
+<polyline fill="none" stroke="black" points="29.91,-4.5 6.09,-4.5"/>
+<text xml:space="preserve" text-anchor="middle" x="18" y="-13.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="none" stroke="black" points="81,-36 54,-18 81,0 108,-18 81,-36"/>
+<polyline fill="none" stroke="black" points="63,-24 63,-12"/>
+<polyline fill="none" stroke="black" points="72,-6 90,-6"/>
+<polyline fill="none" stroke="black" points="99,-12 99,-24"/>
+<polyline fill="none" stroke="black" points="90,-30 72,-30"/>
+<text xml:space="preserve" text-anchor="middle" x="81" y="-13.8" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<polygon fill="none" stroke="black" points="162,-36 126,-36 126,0 162,0 162,-36"/>
+<polyline fill="none" stroke="black" points="138,-36 126,-24"/>
+<polyline fill="none" stroke="black" points="126,-12 138,0"/>
+<polyline fill="none" stroke="black" points="150,0 162,-12"/>
+<polyline fill="none" stroke="black" points="162,-24 150,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="144" y="-13.8" font-family="Times,serif" font-size="14.00">c</text>
+</g>
+</g>
+</svg>
+<!-- sample d6d900522131ce08 -->
