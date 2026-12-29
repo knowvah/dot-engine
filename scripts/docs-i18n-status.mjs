@@ -17,6 +17,7 @@
 // plain node; a test pins TRANSLATABLE_EXCLUDES and the prefix rule to it).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { hashSource, parseSourceHash, englishSourceFor, LOCALE_PREFIX_PATTERN, REPO_ROOT, SITE_DIR } from './i18n-hash.mjs';
 import { localizeGoldens, listLocalePrefixes } from '../docs-site/copy-goldens.mjs';
 
@@ -91,8 +92,11 @@ function classifyPage(root, prefix, rel) {
   return recorded === hashSource(source, root) ? 'ok' : 'stale';
 }
 
-/** Status of the translated pages of one locale, plus its missing pages. */
-export function localeStatus(root, prefix, localeDirs) {
+/**
+ * Status of the translated pages of one locale, plus its missing pages, without
+ * those that its module lists as `pending`.
+ */
+export function localeStatus(root, prefix, localeDirs, pending = []) {
   const status = { prefix, missing: [], stale: [], noHash: [], orphaned: [] };
   const dir = join(root, SITE_DIR, prefix);
   const own = existsSync(dir) ? walkMarkdown(dir, (rel) => rel.startsWith('showcase/')) : [];
@@ -101,7 +105,9 @@ export function localeStatus(root, prefix, localeDirs) {
     if (kind !== 'ok') status[kind].push(rel);
   }
   const have = new Set(own);
-  status.missing = englishPages(root, localeDirs).filter((rel) => !have.has(rel));
+  status.missing = englishPages(root, localeDirs).filter(
+    (rel) => !have.has(rel) && !isExcluded(rel, pending),
+  );
   return status;
 }
 
@@ -120,8 +126,9 @@ export function staleHashes(statuses) {
 }
 
 /** Human-readable report lines for one locale. */
-export function formatLocale(status, goldenIds) {
+export function formatLocale(status, goldenIds, pending = []) {
   const lines = [`${status.prefix}:`];
+  if (pending.length > 0) lines.push(`  English only until translated: ${pending.join(', ')}`);
   const groups = [
     ['missing pages', status.missing],
     ['stale pages', status.stale],
@@ -140,12 +147,23 @@ function readJson(path) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
 }
 
-function collect(root) {
+/** The `pending` list of a locale's module: English pages it does not have yet. */
+export async function pendingOf(root, prefix) {
+  const file = join(root, LOCALES_DIR, `${prefix}.ts`);
+  if (!existsSync(file)) return [];
+  return (await import(pathToFileURL(file).href)).default.pending ?? [];
+}
+
+async function collect(root) {
   const locales = detectLocales(root);
   const manifest = readJson(join(root, MANIFEST_FILE)) ?? [];
-  return locales.map((prefix) => ({
-    status: localeStatus(root, prefix, locales),
-    goldenIds: missingGoldenIds(manifest, readJson(join(root, LOCALES_DIR, 'goldens', `${prefix}.json`))),
+  return Promise.all(locales.map(async (prefix) => {
+    const pending = await pendingOf(root, prefix);
+    return {
+      status: localeStatus(root, prefix, locales, pending),
+      goldenIds: missingGoldenIds(manifest, readJson(join(root, LOCALES_DIR, 'goldens', `${prefix}.json`))),
+      pending,
+    };
   }));
 }
 
@@ -158,14 +176,16 @@ export function writeHashes(root, statuses) {
   return map;
 }
 
-function main(args) {
-  const results = collect(REPO_ROOT);
+async function main(args) {
+  const results = await collect(REPO_ROOT);
   if (args.includes('--write-hashes')) {
     writeHashes(REPO_ROOT, results.map((r) => r.status));
     return;
   }
   if (results.length === 0) console.log('[docs-i18n-status] no locales found');
-  for (const { status, goldenIds } of results) console.log(formatLocale(status, goldenIds));
+  for (const { status, goldenIds, pending } of results) {
+    console.log(formatLocale(status, goldenIds, pending));
+  }
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (import.meta.main) await main(process.argv.slice(2));

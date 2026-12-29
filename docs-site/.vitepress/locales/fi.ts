@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Suomi',
   lang: 'fi-FI',
+  pending: ['docs/'],
   ui: {
     overview: 'Yleiskatsaus',
     guide: 'Opas',
+    docs: 'Dokumentaatio',
     showcase: 'Galleria',
     playground: 'Leikkikenttä',
     api: 'API',

@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Eesti',
   lang: 'et-EE',
+  pending: ['docs/'],
   ui: {
     overview: 'Ülevaade',
     guide: 'Juhend',
+    docs: 'Dokumentatsioon',
     showcase: 'Galerii',
     playground: 'Mänguväljak',
     api: 'API',

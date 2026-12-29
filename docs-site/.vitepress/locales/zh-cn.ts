@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: '简体中文',
   lang: 'zh-CN',
+  pending: ['docs/'],
   ui: {
     overview: '概览',
     guide: '指南',
+    docs: '文档',
     showcase: '示例集',
     playground: '演练场',
     api: 'API',

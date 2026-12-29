@@ -42,3 +42,14 @@
 .dot-figure-error {
   color: var(--vp-c-danger-1);
 }
+
+/*
+ * The nav needs more room than a 1440px window has in several languages. The
+ * default space between its items is 24px.
+ */
+@media (min-width: 768px) and (max-width: 1599px) {
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuGroup .button {
+    padding: 0 8px;
+  }
+}

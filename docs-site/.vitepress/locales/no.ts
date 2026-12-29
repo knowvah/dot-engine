@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Norsk',
   lang: 'no-NO',
+  pending: ['docs/'],
   ui: {
     overview: 'Oversikt',
     guide: 'Veiledning',
+    docs: 'Dokumentasjon',
     showcase: 'Galleri',
     playground: 'Lekeplass',
     api: 'API',

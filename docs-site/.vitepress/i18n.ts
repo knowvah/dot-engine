@@ -51,6 +51,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import type { DocsStrings } from './theme/docs-strings.js';
 import { EN_COMPONENTS, pickStrings, type ComponentStrings } from './theme/strings.js';
 
 /** Nav and sidebar labels — one field per text in the English config. */
@@ -58,6 +59,8 @@ export interface NavLabels {
   // nav
   overview: string;
   guide: string;
+  /** The Graphviz docs under `/docs/`. */
+  docs: string;
   showcase: string;
   playground: string;
   api: string;
@@ -112,6 +115,14 @@ export interface DocsLocale {
   ui: NavLabels;
   /** Playground / GoldenGallery / stale-banner strings. */
   components: ComponentStrings;
+  /**
+   * English pages this locale does not have yet, written like
+   * `TRANSLATABLE_EXCLUDES`. The build accepts that they are missing, and the
+   * nav links to the English ones and marks them.
+   */
+  pending?: readonly string[];
+  /** Labels of the docs. Needed once `docs/` is not pending. */
+  docs?: DocsStrings;
 }
 
 /**
@@ -138,6 +149,9 @@ export const TRANSLATABLE_EXCLUDES: readonly string[] = [
   'reference/',
   'showcase/',
 ];
+
+/** The Graphviz docs, relative to `docs-site/`. */
+export const DOCS_DIR = 'docs/';
 
 const localesDir = path.join(import.meta.dirname, 'locales');
 
@@ -174,6 +188,14 @@ export const COMPONENTS_BY_LANG: Readonly<Record<string, ComponentStrings>> =
     Object.values(LOCALES).map((loc) => [loc.lang, loc.components] as const),
   );
 
+/** Locale prefix → English pages it does not have yet, for locales with such a list. */
+export const PENDING_BY_PREFIX: Readonly<Record<string, readonly string[]>> =
+  Object.fromEntries(
+    Object.entries(LOCALES).flatMap(([prefix, { pending }]) =>
+      pending ? [[prefix, pending] as const] : [],
+    ),
+  );
+
 /** Component strings for `lang`; English for the root or an unknown `lang`. */
 export function stringsForLang(lang: string): ComponentStrings {
   return pickStrings(lang, COMPONENTS_BY_LANG);
@@ -187,7 +209,7 @@ export interface NavLink {
   link: string;
 }
 
-/** A sidebar group of links. */
+/** A sidebar group of links; in the nav, a menu. */
 export interface SidebarGroup {
   text: string;
   items: NavLink[];
@@ -268,6 +290,7 @@ export function assertLocaleComplete(
 export const EN: NavLabels = {
   overview: 'Overview',
   guide: 'Guide',
+  docs: 'Docs',
   showcase: 'Showcase',
   playground: 'Playground',
   api: 'API',
@@ -324,16 +347,28 @@ function linker(prefix: string, ui: NavLabels): {
   };
 }
 
-export function navFor(prefix: string, ui: NavLabels): NavLink[] {
+export function navFor(
+  prefix: string,
+  ui: NavLabels,
+  pending: readonly string[] = [],
+): (NavLink | SidebarGroup)[] {
   const { page, english } = linker(prefix, ui);
+  const docs = isExcluded(DOCS_DIR, pending) ? english : page;
   return [
     page(ui.overview, '/guide/overview'),
     page(ui.guide, '/guide/getting-started'),
+    docs(ui.docs, `/${DOCS_DIR}`),
     page(ui.showcase, '/showcase/'),
     page(ui.playground, '/playground'),
-    page(ui.api, '/guide/api'),
-    page(ui.conformance, '/conformance'),
-    english(ui.parity, '/engines'),
+    // One menu, or the nav is too wide for a small desktop window in most languages.
+    {
+      text: ui.reference,
+      items: [
+        page(ui.api, '/guide/api'),
+        page(ui.conformance, '/conformance'),
+        english(ui.parity, '/engines'),
+      ],
+    },
   ];
 }
 

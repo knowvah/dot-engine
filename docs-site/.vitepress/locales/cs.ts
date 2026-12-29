@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Čeština',
   lang: 'cs-CZ',
+  pending: ['docs/'],
   ui: {
     overview: 'Přehled',
     guide: 'Příručka',
+    docs: 'Dokumentace',
     showcase: 'Galerie',
     playground: 'Hřiště',
     api: 'API',

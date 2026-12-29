@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   ALL_LOCALE_PREFIXES,
+  LOCALES as SITE_LOCALES,
   TRANSLATABLE_EXCLUDES,
 } from '../../docs-site/.vitepress/i18n.js';
 
@@ -29,10 +30,11 @@ interface StatusMod {
   detectLocales(root: string): string[];
   englishPages(root: string, localeDirs: string[]): string[];
   englishUrl(rel: string): string;
-  localeStatus(root: string, prefix: string, localeDirs: string[]): Status;
+  localeStatus(root: string, prefix: string, localeDirs: string[], pending?: readonly string[]): Status;
+  pendingOf(root: string, prefix: string): Promise<readonly string[]>;
   missingGoldenIds(manifest: unknown[], translations: unknown): string[];
   staleHashes(statuses: Status[]): Record<string, string>;
-  formatLocale(s: Status, goldenIds: string[]): string;
+  formatLocale(s: Status, goldenIds: string[], pending?: readonly string[]): string;
   writeHashes(root: string, statuses: Status[]): Record<string, string>;
 }
 
@@ -108,6 +110,13 @@ describe('localeStatus', () => {
     ]);
   });
 
+  it('does not report pending pages as missing, and still reports the others', () => {
+    expect(status.localeStatus(ROOT, 'yy', LOCALES, ['guide/']).missing).toEqual([
+      'conformance.md',
+      'divergences.md',
+    ]);
+  });
+
   it('is not stale until the English source changes', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'i18n-status-'));
     try {
@@ -179,6 +188,11 @@ describe('report', () => {
     );
   });
 
+  it('names what is pending', () => {
+    const lines = status.formatLocale(status.localeStatus(ROOT, 'xx', LOCALES), [], ['docs/']).split('\n');
+    expect(lines.slice(0, 2)).toEqual(['xx:', '  English only until translated: docs/']);
+  });
+
   it('exits 0 with stale pages present', () => {
     const r = spawnSync('node', [here('../../scripts/docs-i18n-status.mjs')], { encoding: 'utf8' });
     expect(r.status).toBe(0);
@@ -188,6 +202,12 @@ describe('report', () => {
 describe('agreement with i18n.ts', () => {
   it('uses the same excludes', () => {
     expect(status.TRANSLATABLE_EXCLUDES).toEqual([...TRANSLATABLE_EXCLUDES]);
+  });
+
+  it('reads the same pending lists', async () => {
+    for (const [prefix, { pending = [] }] of Object.entries(SITE_LOCALES)) {
+      expect(await status.pendingOf(here('../../'), prefix)).toEqual(pending);
+    }
   });
 
   it('recognizes every registered prefix', () => {

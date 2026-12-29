@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: '日本語',
   lang: 'ja-JP',
+  pending: ['docs/'],
   ui: {
     overview: '概要',
     guide: 'ガイド',
+    docs: 'ドキュメント',
     showcase: 'ショーケース',
     playground: 'プレイグラウンド',
     api: 'API',

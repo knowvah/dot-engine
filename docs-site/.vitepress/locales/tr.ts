@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Türkçe',
   lang: 'tr-TR',
+  pending: ['docs/'],
   ui: {
     overview: 'Genel bakış',
     guide: 'Kılavuz',
+    docs: 'Belgeler',
     showcase: 'Galeri',
     playground: 'Deneme Alanı',
     api: 'API',

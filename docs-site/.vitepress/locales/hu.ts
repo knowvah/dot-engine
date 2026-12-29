@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Magyar',
   lang: 'hu-HU',
+  pending: ['docs/'],
   ui: {
     overview: 'Áttekintés',
     guide: 'Útmutató',
+    docs: 'Dokumentáció',
     showcase: 'Galéria',
     playground: 'Játszótér',
     api: 'API',

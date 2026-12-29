@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Íslenska',
   lang: 'is-IS',
+  pending: ['docs/'],
   ui: {
     overview: 'Yfirlit',
     guide: 'Handbók',
+    docs: 'Skjölun',
     showcase: 'Sýningarsalur',
     playground: 'Sandkassi',
     api: 'API',

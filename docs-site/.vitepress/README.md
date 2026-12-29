@@ -13,8 +13,9 @@ A language exists when `docs-site/.vitepress/locales/<prefix>.ts` exists.
 `import()`, never `import.meta.glob` — see the header of `i18n.ts`), and
 `config.ts` generates that language's nav, sidebar and switcher entry from
 the module's `ui` labels. A locale module is data only: `label`, `lang`,
-`ui` (nav/sidebar labels, including `englishOnly`) and `components`
-(Playground, gallery and stale-banner strings). Import nothing from it but
+`ui` (nav/sidebar labels, including `englishOnly`), `components`
+(Playground, gallery and stale-banner strings), and `pending` or `docs` (see
+"Pages a language does not have yet"). Import nothing from it but
 types — Node loads it directly.
 
 ## Adding a language
@@ -45,6 +46,25 @@ registered locale** until it is translated, because VitePress does not fall
 back to English for a missing page — the language switcher would link to a
 404. Either translate the page into every locale in the same change, or
 delete a locale's module until it catches up.
+
+## Pages a language does not have yet
+
+A locale module can list directories in `pending`, such as `['docs/']`. The
+build, the link lint and `docs:i18n-status` then accept that the locale lacks
+those pages, and its nav links to the English ones and says so. The language
+switcher of an English page would lead to a 404 there, so `theme/pending.ts`
+goes to the start page of the language.
+
+To add the docs to a language: translate `docs-site/docs/` into
+`docs-site/<prefix>/docs/`, remove `docs/` from `pending`, and give the module
+its `docs` labels (`DocsStrings` in `theme/docs-strings.ts`), all in one change.
+
+## The Graphviz docs
+
+The pages under `docs-site/docs/` describe the features in `catalog/`. How to
+write one is in `plans/graphviz-docs/page-format.md`. `docs-pages.ts` finds the
+pages, builds their sidebar, and gives each page the catalog entries it shows.
+A new page needs no registration if its name is in `DOCS_GROUPS`.
 
 ## English-only pages
 

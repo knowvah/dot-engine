@@ -41,6 +41,10 @@ Added with the user's agreement on 2026-12-29:
 - `scripts/docs-i18n-status.mjs`, `test/docs/i18n-status.test.ts` and
   `test/docs/translation-lint.test.ts`, only to honour `pending`
 - `package.json`, only the heap size of `docs:build`
+- New files, so that the docs do not crowd others: `docs-pages.ts`,
+  `theme/{docs-strings,use-keywords,pending}.ts` in `docs-site/.vitepress/`,
+  `test/docs/pending-pages.test.ts`, and
+  `test/helpers/{docs-samples,without-feature}.ts`
 
 ## Read-set
 

@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Русский',
   lang: 'ru-RU',
+  pending: ['docs/'],
   ui: {
     overview: 'Обзор',
     guide: 'Руководство',
+    docs: 'Документация',
     showcase: 'Галерея',
     playground: 'Песочница',
     api: 'API',

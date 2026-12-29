@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Română',
   lang: 'ro-RO',
+  pending: ['docs/'],
   ui: {
     overview: 'Prezentare generală',
     guide: 'Ghid',
+    docs: 'Documentație',
     showcase: 'Galerie',
     playground: 'Zonă de testare',
     api: 'API',

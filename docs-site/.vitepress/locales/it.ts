@@ -4,9 +4,11 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Italiano',
   lang: 'it-IT',
+  pending: ['docs/'],
   ui: {
     overview: 'Panoramica',
     guide: 'Guida',
+    docs: 'Documentazione',
     showcase: 'Galleria',
     playground: 'Area di prova',
     api: 'API',
