@@ -1034,7 +1034,7 @@ Kontraktionsstellen sind endlich und aufzählbar. Die Portierung bildet jetzt je
 Kontraktion in `points2coeff` (`route.c:397-398`), `splineintersectsline` (371-372,
 374, 360-361, 383-384), `solve3` (`solvers.c:41, 43, 46`) und dem darin inlinierten
 `solve2` (80, 85) nach, und `solve3`/`solve2`/`solve1` sind in die Form von C neu
-portiert. Alle 42.432 aufgezeichneten `Proutespline`-Aufrufe von `2646` sind bitidentisch
+portiert. Alle 42 432 aufgezeichneten `Proutespline`-Aufrufe von `2646` sind bitidentisch
 mit dem Orakel (Journalzeile „T7 land“). Ursprüngliche Diagnose (für den Mechanismus
 weiterhin gültig): `plans/residual-cleanup/analysis/2646-fp-contract.md`.
 
@@ -1412,7 +1412,7 @@ Einträge** (letzter Absatz dieses Abschnitts). 16.1.3 sättigt die Seitengröß
 und `2784` im `dot`-Survey conformant. Die Grenze selbst ist unverändert. Die
 Portierung wirft `Map maximum size exceeded` bei beiden IDs, auf allen fünf Engines, in
 xdot, `json` und Imagemap (30 von 30 Läufen, 2026-12-14). Das gepatchte 16.1.3-Orakel
-läuft durch: Bei `2783` mit `circo` gibt es Schritt 2147483647 und 2.011.656.764 Zellen
+läuft durch: Bei `2783` mit `circo` gibt es Schritt 2147483647 und 2 011 656 764 Zellen
 aus, dieselben Zahlen, die die Portierung erreicht, bei 68,4 GB resident (2026-12-15).
 
 Der Rest dieses Abschnitts beschreibt graphviz 16.1.2.
@@ -1435,7 +1435,7 @@ Dashboards sie als nicht akzeptierte Portierungsfehler, ebenso die `json`-Zeilen
 **Was passiert.** `lib/pack/pack.c` hält die Zellen, die eine Komponente belegt, in
 einem `PointSet` fest. Für `2784` (ein einzelner, 3e16 pt hoher Knoten,
 `splines="ortho"`) braucht die originalgetreue ganzzahlige `step`-/Platzierungsarithmetik
-2.011.656.764 Zellen; nativ 16.1.0 ist nach 482 s mit 67,3 GB resident (101 GB Spitze)
+2 011 656 764 Zellen; nativ 16.1.0 ist nach 482 s mit 67,3 GB resident (101 GB Spitze)
 fertig. Das `PointSet` der Portierung ist eine JavaScript-`Map`, die V8 auf 2^24
 Einträge begrenzt, daher wirft sie `Map maximum size exceeded`.
 
@@ -1483,18 +1483,18 @@ Stoppfarbe des Verlaufs aus, wie es die Portierung schon immer tat.
 
 ### A14. Eine Hilfskante je Paar von Geschwister-Clustern (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
-**Betroffen:** `2475_1` auf `dot`, ein Graph mit 5.711 Geschwister-Clustern. Unter dem Standard-Heap von V8 (4.192 MB auf dem Referenzrechner) endet das Rendern der Portierung mit `JavaScript heap out of memory`; der dot-Survey gibt deshalb dieser einen ID einen größeren Heap (`PORT_HEAP_MB` in `test/corpus/survey.ts`).
+**Betroffen:** `2475_1` auf `dot`, ein Graph mit 5 711 Geschwister-Clustern. Unter dem Standard-Heap von V8 (4 192 MB auf dem Referenzrechner) endet das Rendern der Portierung mit `JavaScript heap out of memory`; der dot-Survey gibt deshalb dieser einen ID einen größeren Heap (`PORT_HEAP_MB` in `test/corpus/survey.ts`).
 
-**Was geschieht.** `separate_subclust` (`lib/dotgen/position.c:454`) fügt dem Constraint-Graphen der x-Koordinate für jedes Paar von Geschwister-Clustern, deren `rank`-Bereiche sich überlappen, eine Hilfskante hinzu, und alle bleiben bis `remove_aux_edges` alloziert. In `2475_1` überlappt jedes Paar: 16.304.905 Kanten. Das native 16.1.0 verbraucht für jede etwa 423 B und erreicht in der Spitze 8,41 GB resident. Die Portierung baut dieselben Kanten in derselben Reihenfolge (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
+**Was geschieht.** `separate_subclust` (`lib/dotgen/position.c:454`) fügt dem Constraint-Graphen der x-Koordinate für jedes Paar von Geschwister-Clustern, deren `rank`-Bereiche sich überlappen, eine Hilfskante hinzu, und alle bleiben bis `remove_aux_edges` alloziert. In `2475_1` überlappt jedes Paar: 16 304 905 Kanten. Das native 16.1.0 verbraucht für jede etwa 423 B und erreicht in der Spitze 8,41 GB resident. Die Portierung baut dieselben Kanten in derselben Reihenfolge (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
 
 **Warum akzeptiert.** Das Wachstum ist das des C-Algorithmus selbst, quadratisch in der Zahl der Geschwister-Cluster, und schon die Spitze des nativen Laufs ist das Doppelte des Standard-Heaps von V8. Der eigene Anteil der Portierung ist beseitigt: Eine Hilfskante kostete zuvor 995 B, weil jede zusätzlich zwei `Port`-Objekte und eine leere Attribut-`Map` trug; jetzt kostet sie 458 B. In der Tabelle steht `cN` für die ersten N Cluster von `2475_1`, und jede Zelle nennt die Spitze des residenten Speichers und die Laufzeit.
 
 | Eingabe | Cluster-Paare | Nativ 16.1.0 | Portierung vor der Korrektur | Portierung |
 |---|---:|---|---|---|
-| c400 | 79.800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
-| c800 | 319.600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
-| c1600 | 1.279.200 | 844 MB, 35 s | 2.424 MB, 131 s | 1.621 MB, 131 s |
-| `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
+| c400 | 79 800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
+| c800 | 319 600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
+| c1600 | 1 279 200 | 844 MB, 35 s | 2 424 MB, 131 s | 1 621 MB, 131 s |
+| `2475_1` | 16 304 905 | 8,41 GB, 1 412 s | `JavaScript heap out of memory` | 10,15 GB, 4 197 s, `conformant` |
 
 Belege: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 

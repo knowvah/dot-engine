@@ -4,7 +4,7 @@ sourceHash: 4f103b67cadc4305b03bbde67366f31ec27c8f66f121320883bbc22d911b29ff
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
-# Cluster {#clusters}
+# I cluster
 
 Un cluster è una parte del grafo con un riquadro intorno, e senza nulla dentro che non gli
 appartenga.

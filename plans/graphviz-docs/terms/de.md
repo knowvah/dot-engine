@@ -96,7 +96,7 @@ The rules are in [translation-notes.md](../translation-notes.md).
 | biology-shapes | Formen der synthetischen Biologie |
 | circo-twopi | circo und twopi: Kreise |
 | cluster-edges | Kanten zu Clustern |
-| clusters | Cluster |
+| clusters | Cluster zeichnen |
 | color-schemes | Farbschemata |
 | colors | Farben |
 | direction | Richtung |

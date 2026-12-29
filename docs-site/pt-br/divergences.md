@@ -968,7 +968,7 @@ refutada: os pontos de contração são finitos e enumeráveis. O port agora
 espelha toda contração em `points2coeff` (`route.c:397-398`),
 `splineintersectsline` (371-372, 374, 360-361, 383-384), `solve3`
 (`solvers.c:41, 43, 46`) e seu `solve2` embutido (80, 85), e
-`solve3`/`solve2`/`solve1` foram portados de novo para a forma do C. Todas as 42.432 chamadas capturadas de
+`solve3`/`solve2`/`solve1` foram portados de novo para a forma do C. Todas as 42 432 chamadas capturadas de
 `Proutespline` de `2646` são idênticas bit a bit ao oráculo (linha do diário
 “T7 land”). Diagnóstico original (ainda válido para o mecanismo):
 `plans/residual-cleanup/analysis/2646-fp-contract.md`.
@@ -1331,7 +1331,7 @@ nota `2095 reclassificado` acima).
 são conformant no survey do `dot`. O limite em si não mudou. O port lança
 `Map maximum size exceeded` nos dois ids, nos cinco mecanismos, em xdot, `json` e
 imagemap (30 de 30 execuções, 2026-12-14). O oráculo 16.1.3 com patches conclui: em `2783`
-com `circo` ele imprime o step 2147483647 e 2.011.656.764 células, os mesmos números a que o
+com `circo` ele imprime o step 2147483647 e 2 011 656 764 células, os mesmos números a que o
 port chega, com 68,4 GB residentes (2026-12-15).
 
 O restante desta seção descreve o graphviz 16.1.2.
@@ -1352,7 +1352,7 @@ mostravam como erros do port não aceitos, e o mesmo ocorria com as linhas `json
 
 **O que acontece.** `lib/pack/pack.c` registra as células que um componente ocupa em
 um `PointSet`. Para `2784` (um único nó com 3e16 pt de altura, `splines="ortho"`), a
-aritmética inteira fiel de `step`/posicionamento precisa de 2.011.656.764 células; o nativo
+aritmética inteira fiel de `step`/posicionamento precisa de 2 011 656 764 células; o nativo
 16.1.0 conclui em 482 s usando 67,3 GB residentes (pico de 101 GB). O `PointSet` do port
 é um `Map` do JavaScript, que o V8 limita a 2^24 entradas, então ele lança
 `Map maximum size exceeded`.
@@ -1390,18 +1390,18 @@ O graphviz 16.1.3 libera as cores das paradas de um `bgcolor` em gradiente depoi
 
 ### A14. Uma aresta auxiliar por par de clusters irmãos (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
-**Afetados:** `2475_1` no `dot`, um grafo com 5.711 clusters irmãos. Com o heap padrão do V8 (4.192 MB na máquina de referência), a renderização do port termina em `JavaScript heap out of memory`; por isso a pesquisa do dot dá a este único id um heap maior (`PORT_HEAP_MB` em `test/corpus/survey.ts`).
+**Afetados:** `2475_1` no `dot`, um grafo com 5 711 clusters irmãos. Com o heap padrão do V8 (4 192 MB na máquina de referência), a renderização do port termina em `JavaScript heap out of memory`; por isso a pesquisa do dot dá a este único id um heap maior (`PORT_HEAP_MB` em `test/corpus/survey.ts`).
 
-**O que acontece.** `separate_subclust` (`lib/dotgen/position.c:454`) adiciona ao grafo de restrições da coordenada x uma aresta auxiliar para cada par de clusters irmãos cujos intervalos de `rank` se sobrepõem, e todas permanecem alocadas até `remove_aux_edges`. Em `2475_1` todos os pares se sobrepõem: 16.304.905 arestas. O nativo 16.1.0 gasta cerca de 423 B em cada uma e atinge um pico de 8,41 GB residentes. O port constrói as mesmas arestas na mesma ordem (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
+**O que acontece.** `separate_subclust` (`lib/dotgen/position.c:454`) adiciona ao grafo de restrições da coordenada x uma aresta auxiliar para cada par de clusters irmãos cujos intervalos de `rank` se sobrepõem, e todas permanecem alocadas até `remove_aux_edges`. Em `2475_1` todos os pares se sobrepõem: 16 304 905 arestas. O nativo 16.1.0 gasta cerca de 423 B em cada uma e atinge um pico de 8,41 GB residentes. O port constrói as mesmas arestas na mesma ordem (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
 
 **Por que aceito.** O crescimento é do próprio algoritmo em C, quadrático no número de clusters irmãos, e o pico do nativo sozinho é o dobro do heap padrão do V8. A parte própria do port foi removida: uma aresta auxiliar custava 995 B, porque cada uma carregava também dois objetos `Port` e um `Map` de atributos vazio; agora custa 458 B. Na tabela, `cN` são os primeiros N clusters de `2475_1`, e cada célula traz o pico de memória residente e o tempo de execução.
 
 | Entrada | Pares de clusters | Nativo 16.1.0 | Port antes da correção | Port |
 |---|---:|---|---|---|
-| c400 | 79.800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
-| c800 | 319.600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
-| c1600 | 1.279.200 | 844 MB, 35 s | 2.424 MB, 131 s | 1.621 MB, 131 s |
-| `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
+| c400 | 79 800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
+| c800 | 319 600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
+| c1600 | 1 279 200 | 844 MB, 35 s | 2 424 MB, 131 s | 1 621 MB, 131 s |
+| `2475_1` | 16 304 905 | 8,41 GB, 1 412 s | `JavaScript heap out of memory` | 10,15 GB, 4 197 s, `conformant` |
 
 Evidência: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 

@@ -977,7 +977,7 @@ weerlegd: de samenvoegplaatsen zijn eindig en opsombaar. De port
 spiegelt nu elke samenvoeging in `points2coeff` (`route.c:397-398`),
 `splineintersectsline` (371-372, 374, 360-361, 383-384), `solve3`
 (`solvers.c:41, 43, 46`) en de ingebedde `solve2` (80, 85), en
-`solve3`/`solve2`/`solve1` zijn opnieuw naar de vorm van C geport. Alle 42.432 vastgelegde
+`solve3`/`solve2`/`solve1` zijn opnieuw naar de vorm van C geport. Alle 42 432 vastgelegde
 `Proutespline`-aanroepen van `2646` zijn bit-identiek aan het orakel (journaalrij
 „T7 land”). Oorspronkelijke diagnose (nog steeds geldig voor het mechanisme):
 `plans/residual-cleanup/analysis/2646-fp-contract.md`.
@@ -1337,7 +1337,7 @@ sinds 2026-12-25** (laatste alinea van deze sectie). 16.1.3 verzadigt de paginag
 conformant in de `dot`-survey. De limiet zelf is ongewijzigd. De port gooit
 `Map maximum size exceeded` op beide id's, op alle vijf engines, in xdot, `json` en
 imagemap (30 van 30 runs, 2026-12-14). Het gepatchte 16.1.3-orakel voltooit: op `2783`
-met `circo` drukt het stap 2147483647 en 2.011.656.764 cellen af, dezelfde getallen die de
+met `circo` drukt het stap 2147483647 en 2 011 656 764 cellen af, dezelfde getallen die de
 port bereikt, met 68,4 GB resident (2026-12-15).
 
 De rest van deze sectie beschrijft graphviz 16.1.2.
@@ -1350,15 +1350,15 @@ uitzondering: native wordt klaar en de port gooit een fout). Native doet er 180 
 over op deze invoeren, dus een `json`- of imagemap-rij kan ook als orakelfout luiden
 wanneer de machine belast is. Op `dot`, `osage` en `patchwork` slagen beide.
 
-`2783` heeft dezelfde vorm als `2784` en kwam bij graphviz 16.1.2 in de sweeps. Zijn 15
-port-foutrijen hebben nog geen registervermelding, dus de dashboards tonen ze als
-niet-geaccepteerde portfouten; dat geldt ook voor de `json`-rijen van `2784` op `twopi`,
+`2783` heeft dezelfde vorm als `2784` en kwam bij graphviz 16.1.2 in de sweeps. Bij
+16.1.2 hadden zijn 15 port-foutrijen geen registervermelding, dus de dashboards toonden ze
+als niet-geaccepteerde portfouten; dat gold ook voor de `json`-rijen van `2784` op `twopi`,
 `neato`, `fdp` en `sfdp`. Van `1ac8efd5` tot de 16.1.3-vermeldingen hierboven had geen van
 de 30 rijen er een.
 
 **Wat er gebeurt.** `lib/pack/pack.c` legt de cellen die een component inneemt vast in
 een `PointSet`. Voor `2784` (een enkele knoop van 3e16 pt hoog, `splines="ortho"`) heeft de
-getrouwe gehele-getal-rekenkunde voor `step`/plaatsing 2.011.656.764 cellen nodig; native
+getrouwe gehele-getal-rekenkunde voor `step`/plaatsing 2 011 656 764 cellen nodig; native
 16.1.0 voltooit in 482 s met 67,3 GB resident (101 GB piek). De `PointSet` van de port
 is een JavaScript-`Map`, die door V8 op 2^24 items is begrensd, dus hij gooit
 `Map maximum size exceeded`.
@@ -1405,18 +1405,18 @@ exact.
 
 ### A14. Eén hulprand per paar zusterclusters (`2475_1`, dot) {#a14-one-auxiliary-edge-per-pair-of-sibling-clusters}
 
-**Getroffen:** `2475_1` op `dot`, een graaf met 5.711 zusterclusters. Onder de standaard-heap van V8 (4.192 MB op de referentiemachine) eindigt het renderen van de port in `JavaScript heap out of memory`; de dot-survey geeft daarom dit ene id een grotere heap (`PORT_HEAP_MB` in `test/corpus/survey.ts`).
+**Getroffen:** `2475_1` op `dot`, een graaf met 5 711 zusterclusters. Onder de standaard-heap van V8 (4 192 MB op de referentiemachine) eindigt het renderen van de port in `JavaScript heap out of memory`; de dot-survey geeft daarom dit ene id een grotere heap (`PORT_HEAP_MB` in `test/corpus/survey.ts`).
 
-**Wat er gebeurt.** `separate_subclust` (`lib/dotgen/position.c:454`) voegt aan de constraintgraaf van de x-coördinaat één hulprand toe voor elk paar zusterclusters waarvan de `rank`-bereiken overlappen, en ze blijven allemaal gealloceerd tot `remove_aux_edges`. In `2475_1` overlapt elk paar: 16.304.905 randen. Native 16.1.0 besteedt ongeveer 423 B aan elke rand en piekt op 8,41 GB resident. De port bouwt dezelfde randen in dezelfde volgorde (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
+**Wat er gebeurt.** `separate_subclust` (`lib/dotgen/position.c:454`) voegt aan de constraintgraaf van de x-coördinaat één hulprand toe voor elk paar zusterclusters waarvan de `rank`-bereiken overlappen, en ze blijven allemaal gealloceerd tot `remove_aux_edges`. In `2475_1` overlapt elk paar: 16 304 905 randen. Native 16.1.0 besteedt ongeveer 423 B aan elke rand en piekt op 8,41 GB resident. De port bouwt dezelfde randen in dezelfde volgorde (`separateSubclust`, `src/layout/dot/position-cluster.ts`).
 
 **Waarom geaccepteerd.** De groei is die van het C-algoritme zelf, kwadratisch in het aantal zusterclusters, en de piek van native alleen al is het dubbele van de standaard-heap van V8. Het eigen aandeel van de port is weg: een hulprand kostte eerst 995 B, omdat elke rand ook twee `Port`-objecten en een lege attribuut-`Map` droeg; nu kost hij 458 B. In de tabel is `cN` de eerste N clusters van `2475_1`, en elke cel geeft de piek van het residente geheugen en de looptijd.
 
 | Invoer | Clusterparen | Native 16.1.0 | Port vóór de correctie | Port |
 |---|---:|---|---|---|
-| c400 | 79.800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
-| c800 | 319.600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
-| c1600 | 1.279.200 | 844 MB, 35 s | 2.424 MB, 131 s | 1.621 MB, 131 s |
-| `2475_1` | 16.304.905 | 8,41 GB, 1.412 s | `JavaScript heap out of memory` | 10,15 GB, 4.197 s, `conformant` |
+| c400 | 79 800 | 89 MB, 0,8 s | 539 MB, 6,0 s | 374 MB, 5,4 s |
+| c800 | 319 600 | 257 MB, 4,8 s | 812 MB, 27 s | 665 MB, 26 s |
+| c1600 | 1 279 200 | 844 MB, 35 s | 2 424 MB, 131 s | 1 621 MB, 131 s |
+| `2475_1` | 16 304 905 | 8,41 GB, 1 412 s | `JavaScript heap out of memory` | 10,15 GB, 4 197 s, `conformant` |
 
 Bewijs: [issue #145](https://github.com/knowvah/dot-engine/issues/145).
 

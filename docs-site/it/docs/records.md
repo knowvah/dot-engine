@@ -4,7 +4,7 @@ sourceHash: 2fd9f121a52e5f3d536e6cc638f4250445a460ec11453834123d6150ccc7c8a0
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
-# Record {#records}
+# I record
 
 Un record è un rettangolo diviso in campi, tutti scritti in un'unica etichetta. Si scrive in
 poco, il che lo rende adatto a tabelle semplici e strutture di dati.

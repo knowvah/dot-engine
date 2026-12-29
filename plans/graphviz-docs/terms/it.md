@@ -96,7 +96,7 @@ The rules are in [translation-notes.md](../translation-notes.md).
 | biology-shapes | Forme per la biologia sintetica |
 | circo-twopi | circo e twopi: cerchi |
 | cluster-edges | Archi verso i cluster |
-| clusters | Cluster |
+| clusters | I cluster |
 | color-schemes | Schemi di colori |
 | colors | Colori |
 | direction | Direzione |
@@ -136,7 +136,7 @@ The rules are in [translation-notes.md](../translation-notes.md).
 | ports | Dove gli archi toccano un nodo |
 | positions | Le tue posizioni |
 | ranks | Ranghi |
-| records | Record |
+| records | I record |
 | results | Che cosa scrive il layout |
 | rotation | Rotazione |
 | routing | Instradamento degli archi |
