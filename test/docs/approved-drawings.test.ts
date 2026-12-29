@@ -4,12 +4,13 @@
  * changes, the text beside it may be wrong: see docs-site/.vitepress/README.md.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { SAMPLE_IMAGES } from '../../docs-site/.vitepress/sample-images.js';
 import { setImageSizer } from '../../src/index.js';
 import {
-  approvedText, drawingMessage, drawingsOf, readApproved, stateOf, unusedDrawings,
+  approvedText, drawingMessage, drawingsOf, flawMessage, flawOf, readApproved, stateOf,
+  unusedDrawings,
 } from '../helpers/docs-drawings.js';
 import { TOPIC_PAGES } from '../helpers/docs-pages.js';
+import { installSampleAssets, removeSampleAssets } from '../helpers/docs-sample-assets.js';
 import { reviewHtml, sectionAt } from '../tools/docs-review.js';
 
 const PAGE = [
@@ -18,8 +19,8 @@ const PAGE = [
   '```dot sample engine=neato', 'graph { b }', '```', '## thin {#thin}', 'Thin lines.',
 ].join('\n');
 
-beforeAll(() => setImageSizer((src) => SAMPLE_IMAGES[src] ?? null));
-afterAll(() => setImageSizer(null));
+beforeAll(installSampleAssets);
+afterAll(removeSampleAssets);
 
 describe('the check of a drawing', () => {
   const drawings = drawingsOf('lines', PAGE);
@@ -39,6 +40,22 @@ describe('the check of a drawing', () => {
     expect(stateOf(sample, approved.replaceAll('ry="18"', 'ry="18.004"'))).toBe('same');
     expect(stateOf({ ...sample, source: 'graph { a [style=bold]; }' }, approved)).toBe('edited');
     expect(stateOf({ ...sample, engine: 'neato' }, approved)).toBe('edited');
+  });
+
+  it('finds a drawing that nobody can approve', async () => {
+    const flaw = (source: string): string | null => flawOf({ ...sample, source });
+    expect(flaw('graph { a [image="/img/key.svg"] }')).toBeNull();
+    expect(flaw('graph { a [labelformat=latex, label="x^2"] }')).toBeNull();
+    expect(flaw('graph { a [labelformat=latex, label="\\\\frac{"] }')).toMatch(/^is drawn with an error: Error: /);
+    expect(flaw('graph { a -> }')).toMatch(/^is drawn with an error: /);
+    removeSampleAssets();
+    setImageSizer(() => ({ w: 9, h: 9 }));
+    try {
+      expect(flaw('graph { a [image="/x.svg"] }')).toMatch(/^has a picture that is not in the file: \/x\.svg\./);
+      expect(flaw('graph { a [labelformat=latex, label="x^2"] }')).toContain('no math renderer');
+    } finally {
+      await installSampleAssets();
+    }
   });
 
   it('says what to do', () => {
@@ -70,6 +87,14 @@ describe.each([...TOPIC_PAGES])('the samples of %s', (page, md) => {
       return state === 'same' ? [] : [drawingMessage(drawing, state)];
     });
     expect(messages).toEqual([]);
+  });
+
+  it('show what a reader sees', () => {
+    const flaws = drawingsOf(page, md).flatMap((drawing) => {
+      const flaw = flawOf(drawing.sample);
+      return flaw === null ? [] : [flawMessage(drawing, flaw)];
+    });
+    expect(flaws).toEqual([]);
   });
 });
 

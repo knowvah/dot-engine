@@ -88,6 +88,9 @@ Not every change is noticed: `feature-changes.test.ts` says what it cannot see.
   side, with the text; `npm run docs:review -- fonts` shows one page. If the change was
   meant, correct the text where it no longer fits, then run `npm run docs:accept`. Do
   the same after you add or edit a sample.
+- **A drawing does not show what a reader sees** (the same test). It was drawn with an
+  error, or its picture is not in the file. `docs:accept` keeps nothing then. What the
+  samples need is set up in `test/helpers/docs-sample-assets.ts`.
 - **A claim is not true any more** (`claims.test.ts`). `test/docs/claims/` has
   sentences from the pages, with graphs that show that they are true. Correct the
   sentence and its claim. When you write about behaviour, add a claim.

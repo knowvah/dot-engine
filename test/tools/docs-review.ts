@@ -7,13 +7,12 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { SAMPLE_IMAGES } from '../../docs-site/.vitepress/sample-images.js';
-import { setImageSizer } from '../../src/index.js';
 import {
-  APPROVED, approvedText, drawingsOf, readApproved, stateOf, unusedDrawings,
+  APPROVED, approvedText, drawingsOf, flawMessage, flawOf, readApproved, stateOf, unusedDrawings,
   type Drawing, type DrawingState,
 } from '../helpers/docs-drawings.js';
 import { TOPIC_PAGES } from '../helpers/docs-pages.js';
+import { installSampleAssets } from '../helpers/docs-sample-assets.js';
 import { ROOT } from '../helpers/feature-sources.js';
 
 /** `build/` is not in git. */
@@ -67,6 +66,11 @@ function findChanges(drawings: readonly Drawing[]): Change[] {
 }
 
 function accept(changes: readonly Change[], unused: readonly string[]): void {
+  const flaws = changes.flatMap(({ drawing }) => {
+    const flaw = flawOf(drawing.sample);
+    return flaw === null ? [] : [flawMessage(drawing, flaw)];
+  });
+  if (flaws.length > 0) throw new Error(`Nothing was kept.\n${flaws.join('\n')}`);
   for (const { drawing, after } of changes) {
     const path = join(APPROVED, drawing.file);
     mkdirSync(dirname(path), { recursive: true });
@@ -76,11 +80,11 @@ function accept(changes: readonly Change[], unused: readonly string[]): void {
   console.log(`Kept ${changes.length} drawings, and removed ${unused.length} without a sample.`);
 }
 
-function main(args: readonly string[]): void {
+async function main(args: readonly string[]): Promise<void> {
   const names = args.filter((arg) => arg !== '--accept');
   const unknown = names.filter((name) => !TOPIC_PAGES.has(name));
   if (unknown.length > 0) throw new Error(`no such page in docs-site/docs: ${unknown.join(', ')}`);
-  setImageSizer((src) => SAMPLE_IMAGES[src] ?? null);
+  await installSampleAssets();
   const drawings = [...TOPIC_PAGES].flatMap(([page, md]) => drawingsOf(page, md));
   const isAsked = (page: string): boolean => names.length === 0 || names.includes(page);
   const changes = findChanges(drawings.filter(({ page }) => isAsked(page)));
@@ -98,4 +102,4 @@ function main(args: readonly string[]): void {
   console.log(`${changes.length} drawings to look at: ${pathToFileURL(REPORT).href}`);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv.slice(2));
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main(process.argv.slice(2));

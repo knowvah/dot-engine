@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compareSvg, ENGINE_TOLERANCE_CLASS } from '../golden/compare.js';
-import { by, drawHere } from './docs-render.js';
+import { by, drawHere, type Drawn } from './docs-render.js';
 import type { Sample } from './docs-samples.js';
 import { readTopicPage } from './docs-samples.js';
 import { ROOT } from './feature-sources.js';
@@ -38,9 +38,21 @@ export function drawingsOf(page: string, md: string): Drawing[] {
 const stamp = ({ engine, source }: Sample): string =>
   `<!-- sample ${createHash('sha256').update(`${engine}\n${source}`).digest('hex').slice(0, 16)} -->\n`;
 
+/** With the pictures in it, so that the file shows them wherever it is opened. */
+const drawSample = ({ engine, source }: Sample): Drawn =>
+  drawHere(by(engine, source), { inlineImages: true });
+
 /** What the file of a sample holds: the drawing, and the hash of the text it was made from. */
-export const approvedText = (sample: Sample): string =>
-  drawHere(by(sample.engine, sample.source)).text + stamp(sample);
+export const approvedText = (sample: Sample): string => drawSample(sample).text + stamp(sample);
+
+/** Why nobody can approve the drawing: it does not show what a reader sees. Else null. */
+export function flawOf(sample: Sample): string | null {
+  const { failed, messages, text } = drawSample(sample);
+  if (failed || /\bError: /.test(messages)) return `is drawn with an error: ${messages.trim()}`;
+  const link = /<image [^>]*href="(?!data:)([^"]*)"/.exec(text)?.[1];
+  return link === undefined ? null
+    : `has a picture that is not in the file: ${link}. Add it to docs-site/.vitepress/sample-images.ts`;
+}
 
 /** Compares the drawing with the approved one, `null` when there is none. */
 export function stateOf(sample: Sample, approved: string | null, now = approvedText(sample)): DrawingState {
@@ -68,6 +80,9 @@ const REASONS: Readonly<Record<Exclude<DrawingState, 'same'>, string>> = {
   edited: 'was edited.',
   changed: 'is drawn differently now, although its text is the same.',
 };
+
+export const flawMessage = ({ page, sample }: Drawing, flaw: string): string =>
+  `docs-site/docs/${page}.md:${sample.line}: this sample ${flaw}`;
 
 export function drawingMessage({ page, sample }: Drawing, state: Exclude<DrawingState, 'same'>): string {
   return [
