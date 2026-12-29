@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Überblick
 
@@ -8,7 +8,7 @@ DOT-Quelltext (oder ein im Code aufgebauter Graph) geht hinein, SVG — oder JSO
 oder eine Image-Map — kommt heraus, vollständig in TypeScript berechnet, ohne natives
 Graphviz-Binary und ohne WASM. Wenn Sie noch nichts gerendert haben, beginnen Sie bei
 [Erste Schritte](/de/guide/getting-started); diese Seite ist die Landkarte darüber — was die
-Bibliothek tut und welchen ihrer drei Einstiegspunkte Sie wählen sollten.
+Bibliothek tut und welchen ihrer Einstiegspunkte Sie wählen sollten.
 
 ## Was ist DOT? Was ist Graphviz?
 
@@ -102,17 +102,22 @@ schmalere Importfläche wünschen.
 | DOT parsen, ohne es zu rendern                          | `@knowvah/dot-engine` — `parse(dot)`             |
 | Textvermessung oder Bildauflösung global konfigurieren  | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Einen Graphen im Code aufbauen, ohne DOT-Text           | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Die Knoten, Kanten, Teilgraphen und Attribute einer DOT-Datei ohne Layout lesen | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Berechnete Knoten-/Kanten-/Cluster-Positionen auslesen   | `@knowvah/dot-engine/api` — `getLayout`          |
 | In ein anderes Format als SVG rendern (JSON, xdot, DOT, Image-Map) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Ein eigenes Canvas-/WebGL-/PDF-Backend ansteuern         | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Einen sehr großen Graphen mit Details rund um einen Knoten anzeigen | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` ist die Tür zum *Aufbauen und Untersuchen*: einen Graphen
-programmatisch konstruieren und Geometrie davon auslesen. `@knowvah/dot-engine/render` ist
-die *Ausgabe*-Tür: einen Graphen (aus `parse()` oder dem Builder) in ein serialisiertes
-Format oder einen strukturierten Draw-Op-Strom umwandeln. Das Wurzelpaket
-`@knowvah/dot-engine` re-exportiert beide, dazu die One-Shot-Komfortfunktion `renderSvg`
-und die globalen Konfigurations-Hooks — die meisten Projekte importieren ausschließlich
-aus dem Wurzelpaket.
+programmatisch konstruieren, mit `readGraph` lesen, was ein geparster oder aufgebauter
+Graph enthält (ohne Layout), und nach dem Layout die berechnete Geometrie mit `getLayout`
+davon auslesen. `@knowvah/dot-engine/render` ist die *Ausgabe*-Tür: einen Graphen (aus
+`parse()` oder dem Builder) in ein serialisiertes Format oder einen strukturierten
+Draw-Op-Strom umwandeln. Das Wurzelpaket `@knowvah/dot-engine` re-exportiert beide, dazu
+die One-Shot-Komfortfunktion `renderSvg` und die globalen Konfigurations-Hooks — die
+meisten Projekte importieren ausschließlich aus dem Wurzelpaket.
+`@knowvah/dot-engine/topfish` steht für sich: Es nimmt Positionen als Zahlen entgegen, und
+das Wurzelpaket re-exportiert es nicht.
 
 ## Koordinatensysteme, kurz
 

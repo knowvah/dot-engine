@@ -1,5 +1,5 @@
 ---
-sourceHash: 895435e377f7ee4c116dd8a9140e0f632f2e8f58daf584d8860773325108ca3b
+sourceHash: f36e60a808ca0d3a064c369b1b8d9ba39ab1b74e86fdf071af2a3fbea1d00864
 ---
 # Gebruik in de browser
 
@@ -81,6 +81,7 @@ const { svg, fontIssues } = await renderSvgAsync(
 
 ## Renderen in een pagina: `renderSvgInto`
 
+<!-- ts-check: prelude declare const dot: string; -->
 ```ts
 import { renderSvgInto } from '@knowvah/dot-engine';
 
@@ -130,6 +131,7 @@ en laadt de asynchrone API lettertypen via de eigen lettertypeset van de Worker
 Lettertypen in een Worker staan los van die van de pagina: registreer ze in de Worker
 met de `FontFace`-API (CSS-`@font-face`-regels bereiken Workers niet).
 
+<!-- ts-check: skip Worker script; needs the webworker lib, which conflicts with dom -->
 ```ts
 // graph-worker.ts (module worker)
 import { renderSvgAsync } from '@knowvah/dot-engine';

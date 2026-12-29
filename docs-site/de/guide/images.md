@@ -1,5 +1,5 @@
 ---
-sourceHash: 5adedf304ed3717b602b9f4cc54a10f403c3ab37a8306bc067767eac53a013c5
+sourceHash: 628fb4ce8ae27cd361d1f51fa82a1bc09de4c88790b645127d23b532a234ad7d
 ---
 # Bilder
 
@@ -152,6 +152,7 @@ Verwenden Sie die Inlining-API, um einen einzigen, in sich geschlossenen SVG-Str
 ganz ohne externen Abruf zu erzeugen: `setImageResolver` liefert die rohen Bytes, und
 `render(g, 'svg', { inlineImages: true })` bettet sie ein.
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { render, setImageResolver } from '@knowvah/dot-engine';
 import type { ImageResolver } from '@knowvah/dot-engine';

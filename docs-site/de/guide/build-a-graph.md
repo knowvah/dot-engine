@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Einen Graphen im Code aufbauen
 
@@ -25,7 +25,7 @@ const svg = render(b.graph, 'svg');
 ```
 
 `createGraph` gibt einen `GvGraphBuilder` zurück. Seine Eigenschaft `.graph` ist das
-opake `Graph`-Objekt, das `render`, `getLayout` und `getDrawOps` akzeptieren.
+`Graph`-Objekt, das `render`, `getLayout` und `getDrawOps` akzeptieren.
 
 ## Optionen
 
@@ -46,7 +46,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Fügt einen benannten Teilgraphen hinzu; gibt einen verschachtelten `GvGraphBuilder` zurück |
 | `setAttr(k, v)` | Setzt ein Attribut auf Graphebene |
 | `getAttr(k)` | Liest ein Attribut auf Graphebene |
-| `.graph` | Der zugrunde liegende `Graph` (opakes Handle für Layout/Rendering) |
+| `.graph` | Der zugrunde liegende `Graph` (ein Handle für Layout/Rendering) |
 
 ## Attribute
 
@@ -59,6 +59,18 @@ b.setAttr('rankdir', 'LR');
 
 Jedes gültige DOT-Attribut wird akzeptiert; @knowvah/dot-engine reicht es unverändert an
 die Layout-Engine durch.
+
+### HTML-String-Werte
+
+`node.setHtmlAttr('label', '<b>bold</b>')` setzt einen HTML-String-Wert, wie
+`label=<<b>bold</b>>` es im DOT-Text tut. `getAttr` meldet einen solchen Wert als U+0001,
+gefolgt von seinem Markup: `node.getAttr('label')` ist `'\u0001<b>bold</b>'`. Das Präfix
+meldet nur das Kennzeichen: So wird der Wert nicht gespeichert, und eine Zeichenkette, die
+U+0001 enthält, ist überall sonst reiner Text. `setAttr(k, getAttr(k))` auf einem
+HTML-String-Wert setzt also den reinen Text `\u0001<b>bold</b>`; verwenden Sie
+`setHtmlAttr`, um einen HTML-String zu kopieren. Ein reiner Wert, der mit U+0001 beginnt,
+liest sich über `getAttr` genauso; um die beiden zu unterscheiden, lesen Sie den Graphen
+mit `readGraph`, dessen `AttributeView.html` nur für einen HTML-String true ist.
 
 ## Teilgraphen
 
@@ -79,6 +91,15 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+Ein neuer Teilgraph beginnt mit den Graphattributen, die sein Elterngraph in diesem Moment
+hat, so wie `agsubg` von Graphviz sie kopiert. Ein Cluster, der unter einer Wurzel mit
+`label` hinzugefügt wird, zeigt dieses Label ebenfalls. Geben Sie dem Cluster `label: ''`
+oder einen beliebigen anderen Wert, um das zu verhindern. `getAttr` auf dem Teilgraphen
+gibt den geerbten Wert zurück.
+
+Wird später ein Attribut am Elterngraphen gesetzt, ändert das die bereits vorhandenen
+Teilgraphen nicht. Ein Teilgraph, der nach der Änderung angelegt wird, sieht den neuen Wert:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -93,6 +114,11 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+Ein so aufgebauter Graph wird gezeichnet wie derselbe als DOT-Text geschriebene Graph, und
+das stimmt in den Fällen, die die Tests fixieren, mit Graphviz überein. Eine bekannte
+Abweichung betrifft beide: Mit `newrank=true` kann die `-Tdot`-Ausgabe einen Füllknoten
+innerhalb seines Clusters aufführen, wo Graphviz das nicht tut; das SVG stimmt überein.
 
 ## Vergleich mit `parse`
 

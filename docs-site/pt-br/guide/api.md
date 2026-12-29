@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # Referência da API
@@ -13,14 +13,14 @@ exaustivas, todos os campos e todas as sobrecargas.
 > As declarações de tipo (`.d.ts`) são emitidas por `npm run build` (a etapa
 > `build:types` executa `tsc -p tsconfig.build.json`). O mapa `exports` do
 > `package.json` conecta condições `types` para cada entrada, de modo que
-> `@knowvah/dot-engine`, `@knowvah/dot-engine/api` e `@knowvah/dot-engine/render`
-> resolvem tipos nos editores e em builds downstream.
+> `@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`
+> e `@knowvah/dot-engine/topfish` resolvem tipos nos editores e em builds downstream.
 >
 > A build também emite mapas de declaração (`.d.ts.map`) e source maps de JS, e
 > o pacote distribui seus fontes em `src/` — assim, "ir para a definição" leva
 > direto ao TypeScript real, o que facilita ler o código e abrir um PR.
 
-Esta página é organizada pelos três pontos de entrada (a
+Esta página é organizada por ponto de entrada (a
 [Visão geral](/pt-br/guide/overview) explica quando recorrer a cada um): o pacote
 raiz `@knowvah/dot-engine` (parse + render em uma única chamada, mais a
 configuração global do processo), `@knowvah/dot-engine/api` (construir um grafo
@@ -29,7 +29,9 @@ em código, ler de volta a geometria calculada) e `@knowvah/dot-engine/render`
 também é reexportada pelo pacote raiz (`export * from './api/index.js'` /
 `export * from './render/index.js'` em `src/index.ts`) — importar tudo de
 `@knowvah/dot-engine` funciona, mas as importações por subcaminho deixam mais
-explícito em qual camada você está mexendo.
+explícito em qual camada você está mexendo. A exceção é
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), que só é exportado
+pelo seu próprio ponto de entrada.
 
 ## `@knowvah/dot-engine` (raiz)
 
@@ -86,15 +88,27 @@ function encodeBytes(text: string): Uint8Array;
 ```
 
 Analisa o DOT para o modelo de grafo em memória **sem** calcular o layout. É
-útil para inspecionar ou transformar o grafo — ou para entregá-lo ao `getLayout`
-de `@knowvah/dot-engine/api` ou ao `render` de `@knowvah/dot-engine/render` —
-antes de renderizar.
+útil para inspecionar o grafo com [`readGraph`](#readgraph), transformá-lo ou
+entregá-lo ao `getLayout` de `@knowvah/dot-engine/api` ou ao `render` de
+`@knowvah/dot-engine/render` — antes de renderizar.
+
+**Entrada em bytes.** O Graphviz lê bytes, e um arquivo DOT não precisa ser
+UTF-8 válido (um arquivo Latin-1 antigo, por exemplo). Passe um arquivo assim
+como um `Uint8Array`: um byte que não faz parte de nenhuma sequência UTF-8 bem
+formada é mantido, medido e escrito como o graphviz faz. Nas strings que a
+biblioteca retorna, ele aparece como um substituto baixo sem par (U+DC00 + o
+byte). Escreva essa saída com `encodeBytes`, que o transforma de volta nesse
+byte onde `TextEncoder` escreveria U+FFFD; para UTF-8 válido, `encodeBytes` da
+saída de uma renderização é igual a `TextEncoder`. O `Uint8Array` precisa vir do
+próprio realm do chamador (`instanceof`): copie antes um que venha de um iframe
+ou de um contexto `vm` com `new Uint8Array(other)`. `renderSvg`, `tryRenderSvg`
+e `renderSvgAsync` aceitam apenas strings.
 
 - **Lança** `ParseError` para erros de sintaxe ou violações de direção de aresta
   (por exemplo, `->` em um grafo não direcionado). `ParseError` estende
   `DotEngineError` e implementa `GvError` com `type: 'syntax'`; carrega um
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE` se
-  `dotSource` não for uma string. [Erros e exceções](/pt-br/guide/errors),
+  `dotSource` não for nem uma string nem um `Uint8Array`. [Erros e exceções](/pt-br/guide/errors),
   [Referência](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
@@ -127,7 +141,8 @@ do chamador lançam, em vez disso, um `TypeError` / `RangeError` / `Error` padr�
 com um `code`. `isGvError` verifica a presença de `type` e `code` como strings,
 então funciona entre bundles duplicados. Veja
 [Erros e exceções](/pt-br/guide/errors) para cada código e o que cada função
-pode lançar, [Tipos](/pt-br/guide/types) para o formato de `GvError` e a
+pode lançar, [Tipos](/pt-br/guide/types#renderresult-e-erros) para o formato de
+`GvError` e os tipos `Expectation` e `DotEngineErrorOptions`, e a
 [Referência](/reference/) para a lista de membros de `GvErrorCode`.
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -137,10 +152,13 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Registra (ou limpa, com `null`) o medidor de texto global do processo,
-consultado durante o layout para dimensionar rótulos. Limpá-lo volta ao padrão
-da biblioteca (navegador: `CanvasTextMeasurer`; headless/Node:
-`EstimateTextMeasurer`, a menos que um medidor LUT esteja conectado — veja
+Registra (ou limpa, com `undefined`) o medidor de texto global do processo,
+consultado durante o layout para dimensionar rótulos; `null` lança um
+`TypeError` com `code` `ERR_INVALID_ARG_TYPE`. `getTextMeasurer` retorna
+`undefined`, a menos que o chamador tenha definido um. Limpá-lo volta ao padrão
+da biblioteca (navegador: `CanvasTextMeasurer`; Worker: o mesmo sobre um
+`OffscreenCanvas`; headless/Node: `EstimateTextMeasurer`, com o medidor LUT
+apenas por adesão explícita (opt-in) — veja
 [Medição de texto](/pt-br/guide/text-measurement) para a ordem de resolução
 completa e as implementações `CanvasTextMeasurer` / `EstimateTextMeasurer` /
 `LutTextMeasurer` exportadas junto com essas funções).
@@ -299,11 +317,28 @@ que substitui, e `null` restaura o console.
 A função recebe cada mensagem nos pedaços que o Graphviz escreve: `"Warning"` ou
 `"Error"`, depois `": "`, depois o texto com o seu fim de linha. Uma linha de
 continuação não tem prefixo. Juntar os pedaços resulta no texto que o `dot`
-nativo imprime no stderr. O texto é passado sem escape; apenas o caminho do
-console escapa caracteres de controle. A configuração vale para o processo
-inteiro e persiste entre renderizações. As mensagens que o Graphviz nativo
+nativo imprime no stderr. Escreva esse texto com `encodeBytes`: uma mensagem
+pode conter um substituto baixo sem par que representa um byte, como descrito
+para a entrada em bytes em [`parse`](#parse-parseerror). Duas mensagens podem
+conter um também com entrada em string, porque o Graphviz corta o texto delas
+dentro de um caractere: o aviso sobre um número que emenda em um nome (para
+`2é`, o texto é `2` e U+DCC3, o primeiro byte de `é`) e o trecho de 80 bytes no
+erro sobre uma string ou string HTML não terminada. Um console mostra U+FFFD no
+lugar dele, `JSON.stringify` o escreve como `\udcXX` e `encodeURIComponent` lança
+um erro. Se a sua função lançar um erro, o `parse` ou a renderização que
+imprimiu a mensagem falha.
+
+O texto é passado sem escape; apenas o caminho do console escapa caracteres de
+controle. Uma mensagem pode carregar strings do código-fonte DOT, então escape
+você mesmo os caracteres de controle antes de escrever em um terminal ou em um
+log uma mensagem vinda de uma fonte não confiável. A configuração vale para o
+processo inteiro e persiste entre renderizações. As mensagens que o Graphviz nativo
 escreve fora da sua API de erros, como as falhas de trapézio do ortho, continuam
 indo para o console.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -348,10 +383,16 @@ e renderiza. `renderSvgInto` renderiza e substitui os filhos do elemento com id
 `id`, sanitizando o SVG por padrão (`trusted: true` pula a sanitização;
 `sanitize` substitui o limpador embutido). Falhas, inclusive argumentos
 inválidos, são rejeições de promise com as mesmas classes de erro de `renderSvg`;
-um id de elemento ausente rejeita com `ERR_INVALID_ARG_VALUE`. Problemas de fonte
-nunca rejeitam; eles voltam em `fontIssues`. Veja
+um id de elemento ausente rejeita com `ERR_INVALID_ARG_VALUE`, um `id` que não
+é string com `ERR_INVALID_ARG_TYPE`, um `document` ou `DOMParser` ausente com
+`ERR_INVALID_STATE` (um `Error`, não um `TypeError`) e um SVG que não pode ser
+analisado com um `RenderError`. Fora de um navegador, passe `document` e
+`domParser` (qualquer objeto com `parseFromString(text, type)`; o tipo dele é
+[`SvgParserLike`](/pt-br/guide/types#svgparserlike)). Problemas de fonte nunca
+rejeitam; eles voltam em `fontIssues`. Veja
 [Uso no navegador](/pt-br/guide/browser) e
-[Trabalhar com imagens](/pt-br/guide/images), e a [Referência](/reference/).
+[Trabalhar com imagens](/pt-br/guide/images), [Tipos](/pt-br/guide/types) para
+os formatos dos resultados e a [Referência](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -386,7 +427,20 @@ quando precisar desse controle — por exemplo, para registrar um subconjunto de
 mecanismos, adicionar um `LayoutEngine` ou `RendererPlugin` personalizado, ou
 renderizar o mesmo grafo com layout calculado para vários formatos sem executar o
 layout de novo (chame `layout` uma vez, depois `renderWithContext` para cada
-formato e, por fim, `freeLayout`). [Referência](/reference/).
+formato e, por fim, `freeLayout`). `bestRenderer(format)` retorna o
+renderizador registrado de maior qualidade para um formato. `imageSizer`,
+`imageResolver` e `mathRenderer` em um contexto têm precedência sobre os
+`setImageSizer`, `setImageResolver` e `setMathRenderer` globais. `inlineImages`
+(padrão `false`) faz o que a opção [`inlineImages`](#inlineimages) de `render`
+faz: o renderizador SVG pede cada imagem ao resolver registrado com
+`setImageResolver` e, quando a obtém, a incorpora como um URI `data:`.
+`LayoutEngine`, `RendererPlugin`, `DebugOptions` e `RenderJob` (aquilo em que um
+renderizador escreve) podem ser importados como tipos, e os enums com os quais
+um renderizador compara, como `PenType`, como valores; veja
+[Tipos](/pt-br/guide/types#tipos-de-gvccontext) para o que cada um faz e os seus
+limites, e [Compatibilidade dos tipos](/pt-br/guide/types#compatibilidade-dos-tipos)
+para o que pode mudar neles sem uma versão principal.
+[Referência](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -409,7 +463,7 @@ Cria um grafo novo, pronto para ser entregue a `render` / `getLayout` /
 `getDrawOps`. Padrões: `directed: true`, `strict: false`, `name: ''`. Devolve um
 `GvGraphBuilder` — `addNode`, `addEdge`, `addSubgraph`, `setAttr`/`getAttr`,
 `setHtmlAttr` (para rótulos de tabela HTML) e uma propriedade `.graph` que expõe
-o handle opaco `Graph`. Veja [Construir um grafo em código](/pt-br/guide/build-a-graph)
+o handle `Graph`. Veja [Construir um grafo em código](/pt-br/guide/build-a-graph)
 e a [Referência](/reference/) para as interfaces completas
 `GvGraphBuilder`/`GvNode`/`GvEdge`.
 
@@ -421,9 +475,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 
 Auxiliar de inserção de arestas de nível mais baixo, subjacente a
 `GvGraphBuilder.addEdge` — exportado diretamente para chamadores que trabalham
-com as referências internas `Node`/`Edge` (por exemplo, arestas adicionadas a um
+com os nós e as arestas do modelo interno (por exemplo, arestas adicionadas a um
 grafo devolvido por `parse()`) em vez dos handles opacos `GvNode`/`GvEdge` do
-construtor. A maioria dos chamadores deve usar
+construtor. `Node` e `Edge` podem ser importados como tipos; veja
+[Tipos](/pt-br/guide/types#graph). A maioria dos chamadores deve usar
 `createGraph(...).addEdge(tail, head, attrs?)`.
 
 - **`name`** — chave da aresta; o padrão é `''` (anônima). Ignorada na
@@ -439,10 +494,6 @@ Veja [Construir um grafo em código](/pt-br/guide/build-a-graph) e a
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 Devolve um snapshot simples e serializável em JSON da geometria calculada do
@@ -470,13 +521,55 @@ coordenadas e [Tipos](/pt-br/guide/types) / [Referência](/reference/) para as
 listas completas de campos de `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`,
 `ClusterGeometry` e `BoundsGeometry`.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Uma visão somente leitura do que um grafo analisado (ou construído) contém: seus
+nós, arestas, subgrafos, atributos e posições armazenadas, sem calcular o
+layout. Ler tudo leva um tempo proporcional ao tamanho do grafo, por isso ela
+serve para arquivos muito grandes.
+
+- **Distinga os nós pelo `index`, não pelo `name`.** `"b"` e `<b>` são dois nós
+  que se chamam ambos `b`; `htmlName` diz qual deles foi escrito como `<...>`.
+  Uma aresta identifica suas pontas pelo índice do nó (`tail`, `head`).
+- **Atributos** são os próprios do item e os valores padrão em vigor quando ele
+  foi criado. Um que nunca foi definido está ausente; um definido como `""` é
+  retornado como `""`.
+- **Subgrafos** vêm de `subgraphs()`, clusters e outros em qualquer
+  profundidade, cada um depois daquele que o contém. `parent` é o índice desse,
+  ou `null` para o próprio grafo.
+- **Os atributos de um subgrafo** são apenas os definidos naquele subgrafo.
+  Valores que ele copiou do grafo ao redor estão ausentes, por isso no texto
+  `xdot` o `_draw_` da página não se repete em um `{ ... }` simples. Os
+  atributos do próprio grafo, como `bgcolor`, vêm do `attributes()` do reader.
+- **Um valor com `html: true`** foi escrito como `<...>` no arquivo. Mostre-o
+  como texto; não o insira em uma página como marcação.
+- **A visão é viva.** `render(g, 'dot')` grava seu layout no grafo, por isso uma
+  leitura depois dele retorna os novos `pos`, `width` e `height`. Não altere o
+  grafo enquanto itera sobre ele. `position()` é o começo de `pos`, em pontos
+  com y apontando para cima, ou `null`.
+- **Lança** `TypeError` `ERR_INVALID_ARG_TYPE` se `g` não for um objeto.
+
+Veja [a receita](/pt-br/guide/recipes#_7b-listar-os-nos-e-as-arestas-de-um-arquivo-dot-sem-calcular-o-layout)
+para um exemplo completo e
+[Tipos](/pt-br/guide/types#ler-um-grafo-analisado-readgraph) para `GraphReader`,
+`NodeView`, `EdgeView`, `SubgraphView` e `AttributeView`.
+[Referência](/reference/).
+
 ### `Graph`
 
-Tipo de handle opaco reexportado do modelo interno. Apenas o *tipo* é exposto
-(não a classe mutável) — use-o para anotar uma variável que guarda o `.graph` de
-um construtor ou o resultado de `parse()`, mas não construa nem inspecione seus
-campos diretamente; use o construtor, `getLayout` ou `getDrawOps` para ler o
-estado de volta. [Referência](/reference/).
+Tipo de handle reexportado do modelo interno. Apenas o *tipo* é exposto (não a
+classe mutável) — use-o para anotar uma variável que guarda o `.graph` de um
+construtor ou o resultado de `parse()`, mas não construa nem inspecione seus
+campos diretamente; use [`readGraph`](#readgraph) para ler os nós, arestas,
+subgrafos e atributos que ele contém, e `getLayout` ou `getDrawOps` para a
+geometria calculada. Alguns dos tipos que seus membros usam (`Node`, `Edge`,
+`GraphInfo`, `GraphKind`, `AttrKind`, `IdMap`) também podem ser importados,
+apenas como tipos; veja [Tipos](/pt-br/guide/types#graph).
+[Referência](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -518,6 +611,7 @@ menos que um resolver esteja registrado via `setImageResolver` (acima) — e
 nenhum efeito em formatos que não sejam SVG. Se não for definida, a saída é
 idêntica, byte a byte, à de antes de essa opção existir.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -561,7 +655,9 @@ interface AsyncRenderOptions extends RenderOptions {
 Contrapartida assíncrona de `render`: mesmos formatos e opções
 `engine`/`inlineImages`, mais hooks assíncronos de imagem por chamada e
 pré-carregamento de fontes. Cada hook de imagem é executado no máximo uma vez por
-`src` distinto; um throw ou reject conta como ausência de resultado. A saída é
+`src` distinto; um throw ou reject conta como ausência de resultado. `src` vem do
+texto DOT, então um hook que o busque ou leia deve ter uma lista de permissões
+do que aceita. A saída é
 marcação não sanitizada para os formatos de marcação; veja a seção "Security" do
 README.
 
@@ -592,6 +688,13 @@ tipos de operação e um exemplo completo de canvas, e [Tipos](/pt-br/guide/type
 `Xdot`/`XdotColor`.
 
 ## `@knowvah/dot-engine/topfish`
+
+Uma visão para grafos grandes demais para mostrar por inteiro: o detalhe fica em
+volta de um nó, e os nós distantes se mesclam em menos itens. É um port do olho
+de peixe topológico do Smyrna, o visualizador do Graphviz. Ela precisa de
+posições, então calcule antes o layout do grafo ou leia as armazenadas com
+[`readGraph`](#readgraph). Funciona apenas com números e não carrega nem o
+parser nem os layouts, por isso é adequada a um web worker.
 
 ### `createFisheye`
 
@@ -628,6 +731,33 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Prepara o grafo uma vez; depois, `focus` dá a visão em volta de qualquer nó,
+dimensionada para preencher `size` a partir do seu canto em 0, 0. Preparar
+150.000 nós leva cerca de um segundo, e cada foco bem menos de um décimo de
+segundo.
+
+- **Um item** é um nó ou vários nós mesclados. `ids`, `counts`,
+  `representatives` e `positions` (x, depois y) têm uma entrada por item: seu
+  nome, quantos nós ele contém, um desses nós e seu lugar.
+- **`ids`** nomeiam os mesmos nós com o mesmo número em todas as visões de um
+  `Fisheye`, para que você possa acompanhar um item de um foco ao próximo.
+- **`itemOf`** tem uma entrada por nó: o lugar do seu item em `ids`.
+- **`edges`** são pares de lugares em `ids`, cada par uma única vez, e nenhum de
+  um item para ele mesmo.
+- **`fineNodes`** é aproximadamente quantos nós em volta do foco ficam sem
+  mesclar; **`coarsening`** é quantas vezes mais nós cada nível mais grosseiro
+  abrange; **`distortion`** é a intensidade com que os itens são espalhados
+  uniformemente; **`dist2Limit`** mescla apenas nós a no máximo duas arestas de
+  distância, não três.
+- **Os arrays são seus.** Cada visão tem arrays novos, que um worker pode
+  transferir. `createFisheye` copia o que precisa da entrada.
+- **A mesma entrada dá as mesmas visões.** Elas podem diferir das do Smyrna,
+  cujas próprias visões diferem de uma execução para outra: veja
+  [Divergências conhecidas](/pt-br/divergences#a17-topological-fisheye).
+- **Lança** `TypeError` `ERR_INVALID_ARG_TYPE` para um argumento do tipo errado,
+  e `RangeError` `ERR_OUT_OF_RANGE` para um índice sem nó, uma posição que não é
+  finita ou uma opção ou tamanho fora do seu intervalo.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

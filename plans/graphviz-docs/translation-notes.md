@@ -26,7 +26,16 @@ For T12 (Spanish) and T13 (the other languages). The rules of
    the engine, menu names, package names.
 9. The credit line at the end: translate it, keep names and licence.
 10. Numbers: the decimal sign of DOT is always a point in code. In text, use that of the
-    language. Thousands with the separator of the language.
+    language. Thousands with the separator of the language, but on the known divergences
+    with a no-break space: that page has decimal points too.
+11. **No title equals an entry of its page.** `# Cluster` and `{#cluster}` get the same
+    anchor, and only `docs:build` finds that. Choose another title (`# Cluster zeichnen`,
+    `# I cluster`). An anchor on the title does not help: the test of the structure
+    refuses it.
+
+## Other languages
+
+Their terms and titles are in `terms/<language>.md`, one file each.
 
 ## Spanish
 

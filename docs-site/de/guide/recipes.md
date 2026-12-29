@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Rezepte
@@ -63,6 +63,7 @@ gerenderte Zeichenkette nie benötigen, verwerfen Sie den Rückgabewert von
 
 ## 3. Die y-Achse für Ihren Renderer wählen
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -88,7 +89,7 @@ nicht nur die Spiegelung der y-Achse: Der SVG-Emitter von `render` negiert vor
 dem Schreiben eines Formprimitivs jede y-Koordinate und umhüllt dann die
 gesamte Zeichnung mit einem einzigen `<g transform="scale(..)
 rotate(..) translate(tx,ty)">`, in das Graphvizs Seitenrand, Außenabstand und
-jede Skalierung bzw. Drehung über `size=`/`rotate=` einfließen. `getLayout`
+jede Skalierung durch `size=` oder Drehung einfließen. `getLayout`
 überspringt all das — die Funktion liefert Modellkoordinaten, auf den Ursprung
 `(0, 0)` normalisiert und ganz ohne Seitengeometrie.
 
@@ -337,6 +338,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Die vollständige Signatur von `addEdge` und ihr Verhalten bei der
+Deduplizierung in strikten Graphen finden Sie unter `/reference`.
+
+## 7b. Knoten und Kanten einer DOT-Datei ohne Layout auflisten
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -360,8 +366,14 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Die vollständige Signatur von `addEdge` und ihr Verhalten bei der
-Deduplizierung in strikten Graphen finden Sie unter `/reference`.
+**Warum:** `readGraph` liest, was in der Datei steht, ohne ein Layout zu berechnen. Die
+Laufzeit wächst daher im Gleichschritt mit der Größe des Graphen, und die Funktion eignet
+sich für sehr große Dateien. Knoten werden über `index` unterschieden, nicht über den
+Namen: `"b"` und `<b>` sind zwei Knoten, die beide `b` heißen, und Kanten geben ihre Enden
+als Indizes in `nodes()` an. Ein Wert mit `html: true` wurde in der Datei als `<...>`
+geschrieben; er ist nicht vertrauenswürdige Eingabe, zeigen Sie ihn also als Text an und
+fügen Sie ihn niemals als Markup in eine Seite ein. Die übrigen Regeln finden Sie unter
+[`readGraph`](/de/guide/api#readgraph).
 
 ## 8. Alles zusammengesetzt
 

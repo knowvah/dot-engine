@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Recepten
@@ -63,6 +63,7 @@ neveneffect van de lay-out is waar u daadwerkelijk voor betaalt.
 
 ## 3. De y-as kiezen voor uw renderer
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -333,6 +334,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Zie `/reference` voor de volledige signatuur van `addEdge` en het
+dedupliceringsgedrag bij strict-grafen.
+
+## 7b. De knopen en kanten van een DOT-bestand opsommen zonder lay-out
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -356,8 +362,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Zie `/reference` voor de volledige signatuur van `addEdge` en het
-dedupliceringsgedrag bij strict-grafen.
+**Waarom:** `readGraph` leest wat er in het bestand staat zonder een lay-out te berekenen,
+dus de benodigde tijd groeit mee met de grootte van de graaf en het is geschikt voor zeer
+grote bestanden. Knopen worden onderscheiden door `index`, niet door hun naam: `"b"` en
+`<b>` zijn twee knopen die allebei `b` heten, en kanten geven hun uiteinden als indexen in
+`nodes()`. Een waarde met `html: true` is in het bestand als `<...>` geschreven; het is
+niet-vertrouwde invoer, dus toon haar als tekst en voeg haar nooit als opmaak in een
+pagina in. Zie [`readGraph`](/nl/guide/api#readgraph) voor de rest van de regels.
 
 ## 8. Alles samengevoegd
 

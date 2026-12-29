@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -161,6 +161,7 @@ nomini un altro codice.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Uso (`ctx` non è un `GvcContext`, `g` non oggetto, `format` non stringa); `TypeError` `ERR_INVALID_ARG_VALUE` (nessun renderer per `format`). I fallimenti di rendering si propagano non incapsulati |
 | `setImageSizer(sizer)` | Uso (non è una funzione né `null`) |
 | `setImageResolver(fn)` | Uso (non è una funzione né `null`) |
+| `setMathRenderer(renderer)` | Uso (nessuna funzione `render` e non è `null`) |
 | `setTextMeasurer(measurer)` | Uso (non è un `TextMeasurer` né `undefined`) |
 
 ### Quali funzioni incapsulano i throw estranei

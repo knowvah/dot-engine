@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Overzicht
 
@@ -8,7 +8,7 @@ DOT-broncode (of een in code opgebouwde graaf) gaat erin, SVG — of JSON, xdot,
 of een image map — komt eruit, volledig in TypeScript berekend, zonder native
 Graphviz-binary en zonder WASM. Hebt u nog niets gerenderd, begin dan bij
 [Aan de slag](/nl/guide/getting-started); deze pagina is de kaart die erboven hangt — wat de
-bibliotheek doet en welke van de drie ingangen u moet kiezen.
+bibliotheek doet en welke van haar ingangen u moet kiezen.
 
 ## Wat is DOT? Wat is Graphviz? {#what-is-dot-what-is-graphviz}
 
@@ -102,17 +102,21 @@ smaller importoppervlak wilt.
 | DOT parseren zonder te renderen                         | `@knowvah/dot-engine` — `parse(dot)`             |
 | Tekstmeting of afbeeldingsresolutie globaal configureren | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Een graaf in code bouwen, zonder DOT-tekst              | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| De knopen, kanten, subgrafen en attributen van een DOT-bestand lezen zonder lay-out | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Berekende knoop-/kant-/clusterposities uitlezen          | `@knowvah/dot-engine/api` — `getLayout`          |
 | Naar een ander formaat dan SVG renderen (JSON, xdot, DOT, image map) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Een eigen canvas-/WebGL-/PDF-backend aansturen           | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Een zeer grote graaf tonen met detail rond één knoop      | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` is de deur voor *bouwen en inspecteren*: een graaf
-programmatisch construeren en er geometrie uit uitlezen. `@knowvah/dot-engine/render` is
-de *uitvoer*-deur: een graaf (uit `parse()` of de builder) omzetten in een
-geserialiseerd formaat of een gestructureerde draw-op-stroom. Het rootpakket
-`@knowvah/dot-engine` re-exporteert beide, plus de one-shot-gemaksfunctie `renderSvg`
-en de globale configuratiehooks — de meeste projecten importeren uitsluitend
-uit het rootpakket.
+programmatisch construeren, met `readGraph` lezen wat een geparste of gebouwde graaf
+bevat (zonder lay-out), en er na de lay-out met `getLayout` de berekende geometrie uit
+uitlezen. `@knowvah/dot-engine/render` is de *uitvoer*-deur: een graaf (uit `parse()` of
+de builder) omzetten in een geserialiseerd formaat of een gestructureerde draw-op-stroom.
+Het rootpakket `@knowvah/dot-engine` re-exporteert beide, plus de one-shot-gemaksfunctie
+`renderSvg` en de globale configuratiehooks — de meeste projecten importeren uitsluitend
+uit het rootpakket. `@knowvah/dot-engine/topfish` staat apart: het neemt posities als
+getallen, en het rootpakket re-exporteert het niet.
 
 ## Coördinatenstelsels, in het kort
 
