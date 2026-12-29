@@ -1,5 +1,5 @@
 ---
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 description: Tegyen képet egy csúcsba
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-A `width`, a `height` és a `both` csak a képnek szánt helyet változtatja meg, egy irányban vagy
-mindkettőben. Az SVG nem nyújtja meg a képet, ezért az a hely tetejére vagy bal szélére
-kerülhet. Ez a Graphvizben is így van. Használja a `true` értéket.
+`width`, `height` vagy `both` értékkel csak a képnek szánt hely nő: szélességben, magasságban
+vagy mindkettőben. Az SVG nem nyújtja meg a képet, ezért az a hely tetején vagy bal szélén
+maradhat. Ez a Graphvizben is így van. Használja a `true` értéket.
 
 Egy túl kicsi, [`fixedsize=true`](./node-size#fixedsize) beállítású csúcsban a kép mindig
 lekicsinyedik. `imagescale=true` mellett középre is kerül.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-A Graphvizben azok a könyvtárak, amelyekben a képeket keresi. A dot-engine nem nyit meg fájlt,
-ezért ez hatástalan: a teljes címet írja az `image` attribútumba. A Graphvizben az `image` ekkor
-tartalmazhatja csupán egy fájl nevét, `/` nélkül.
+Azoknak a könyvtáraknak a listája, amelyekben a Graphviz a képet keresi, ha az `image` csak egy
+fájl neve, `/` nélkül. A dot-engine nem nyit meg fájlt, ezért ez itt hatástalan: a teljes címet
+írja az `image` attribútumba.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
 description: Blandaðu feitletri, litum og stærðum í einu merki
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 Það sem þarf að gæta að:
 
-- Það líkist aðeins HTML. Einindin á þessari síðu og þau fyrir [töflur](./html-tables) eru
-  allt sem til er.
+- Það líkist aðeins HTML. Til eru aðeins einindin á þessari síðu,
+  þau fyrir [töflur](./html-tables) og [`MATH`](./math#math) fyrir formúlur.
 - Lokaðu hverju einindi: `<BR/>`, ekki `<BR>`.
 - Skrifaðu `&`, `<` og `>` í textanum sem `&amp;`, `&lt;` og `&gt;`.
 - `\n` og aðrir kóðar með öfugu skástriki virka ekki. Notaðu `<BR/>`.

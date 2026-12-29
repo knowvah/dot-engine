@@ -1,6 +1,6 @@
 ---
 description: 在标签中书写公式
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -48,6 +48,23 @@ digraph {
 - `\N` 仍然是[节点的名称](./labels#syntax-escape-n)，`\n`
   仍然换行，但仅当后面不跟字母时：`\nu` 是一个希腊字母。
 - 它对记录和类 HTML 标签不起作用，并给出警告。
+
+## 多行公式 {#lines}
+
+把各行放在 `aligned` 之类的环境中。每个 `&` 是各行对齐的位置，`\\` 开始下一行。
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+从 LaTeX 文档中复制一个公式时，要连同它外面的 `\begin{…}` 和 `\end{…}`：没有它们，`&` 就是错误。请去掉 `\documentclass`、`\usepackage` 和
+`\begin{document}`。标签容纳的是一个公式，而不是一份文档。
 
 ## MATH {#math}
 

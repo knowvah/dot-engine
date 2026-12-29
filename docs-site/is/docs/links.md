@@ -1,6 +1,6 @@
 ---
 description: Gerðu hnúta og leggi smellanlega
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ digraph {
 
 Textinn sem birtist þegar bendillinn hvílir á einhverju. Hann virkar líka án tengils.
 Tengill án `tooltip` sýnir merkið.
+
+Á þinni eigin síðu hefur hnútur án fyllingar aðeins ábendingu á textanum og útlínunni. Fylltu
+hann með [`style=filled`](./fills), eða bættu þessu CSS við síðuna:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

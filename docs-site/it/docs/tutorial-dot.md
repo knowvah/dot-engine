@@ -1,6 +1,6 @@
 ---
 description: Da due nodi a cluster e record, un passo alla volta
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -198,7 +198,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -227,8 +227,8 @@ Questi accorgimenti aiutano quando un disegno si affolla:
   [Lunghezza e peso degli archi](./edge-length#weight).
 - **Meno linee.** `concentrate=true` unisce gli archi che corrono affiancati. Vedi
   [Archi paralleli e condivisi](./parallel-edges#concentrate).
-- **Una dimensione fissa.** `size="6,4"` riduce in scala un disegno che è più grande, testo
-  compreso. Vedi [Dimensioni del disegno](./drawing-size#size).
+- **Una dimensione massima.** Con `size="6,4"`, un disegno più grande viene rimpicciolito finché
+  sta in 6 per 4 pollici, testo compreso. Vedi [Dimensioni del disegno](./drawing-size#size).
 
 ```dot sample
 digraph {

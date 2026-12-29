@@ -1,6 +1,6 @@
 ---
 description: Rysuj tysiące węzłów
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -129,8 +129,8 @@ Dla etykiet krawędzi, które rysujesz jako węzły. Węzeł liczy się jako ety
 zaczyna się od `|edgelabel|`. Z `3` albo `4` trafia na środek między dwoma węzłami, pomiędzy
 którymi stoi. `1` i `2` tylko go tam przyciągają i często nic nie robią.
 
-W dot-engine `1` i `3` kończą się błędem, jeśli ustawisz też `overlap=prism`. Graphviz ulega
-awarii.
+Nie używaj `1` ani `3` razem z `overlap=prism`: dot-engine kończy się wtedy błędem, a
+Graphviz ulega awarii.
 
 ```dot sample engine=sfdp
 graph {

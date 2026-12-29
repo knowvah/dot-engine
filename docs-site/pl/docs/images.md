@@ -1,6 +1,6 @@
 ---
 description: Umieść obraz w węźle
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -61,8 +61,8 @@ digraph {
 }
 ```
 
-`width`, `height` i `both` zmieniają tylko przestrzeń na obraz, w jednym kierunku lub w
-obu. SVG nie rozciąga obrazu, więc może on skończyć u góry lub po lewej stronie tej
+Gdy wartością jest `width`, `height` lub `both`, rośnie tylko przestrzeń na obraz: jej
+szerokość, wysokość albo jedno i drugie. SVG nie rozciąga obrazu, więc może on skończyć u góry lub po lewej stronie tej
 przestrzeni. W Graphvizie też tak jest. Użyj `true`.
 
 W węźle z [`fixedsize=true`](./node-size#fixedsize), który jest za mały, obraz zawsze się
@@ -97,9 +97,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-W Graphvizie to katalogi, w których szuka on obrazów. dot-engine nie otwiera plików, więc
-ten atrybut nic nie robi: w `image` wpisz cały adres. W Graphvizie `image` może wtedy
-zawierać tylko nazwę pliku, bez `/`.
+Lista katalogów, w których Graphviz szuka obrazu, jeśli `image` to tylko nazwa pliku,
+bez `/`. dot-engine nie otwiera plików, więc tutaj ten atrybut nic nie robi: w `image`
+wpisz cały adres.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
 description: 繪製數千個節點
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -123,8 +123,7 @@ graph {
 開頭的節點就視為標籤。設為 `3` 或 `4` 時，它會移到所介於的兩個節點的中間。
 `1` 和 `2` 只是把它往那裡拉，而且常常沒有任何作用。
 
-在 dot-engine 中，如果您同時設定 `overlap=prism`，
-`1` 和 `3` 會以錯誤停止。Graphviz 則會當機。
+不要把 `1` 或 `3` 與 `overlap=prism` 一起使用：那樣 dot-engine 會以錯誤停止，Graphviz 則會當機。
 
 ```dot sample engine=sfdp
 graph {

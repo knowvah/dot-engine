@@ -1,5 +1,5 @@
 ---
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 description: Piirrä kaaret kaarevina, suorina tai suorakulmaisina
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -49,8 +49,8 @@ Hyvä tietää:
   [`xlabel`](./label-position#xlabel) eikä `label`.
 - dotia lukuun ottamatta solmuja kiertävät käyrät vaativat, että solmut eivät mene
   päällekkäin.
-- **`compound`** on fdp:tä varten: kaaret, jotka kiertävät myös klusterit. twopissa sykli
-  voidaan piirtää käyrinä, vaikka Graphviz piirtää suorat viivat.
+- **`compound`** on fdp:tä varten: kaaret, jotka kiertävät myös klusterit.
+- twopissa syklin kaaret voivat olla käyriä, vaikka Graphviz piirtää suorat viivat.
 - Arvosta, jota se ei tunne, tulee varoitus, eikä mikään muutu.
 
 ## radius {#radius}

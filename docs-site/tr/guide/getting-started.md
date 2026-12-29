@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Başlarken
 
@@ -9,7 +9,7 @@ TypeScript ile, C olmadan: yerel Graphviz ikilisi yok, WASM portu yok.
 
 ::: tip Kitaplığa yeni misiniz?
 Önce [Genel bakış](/tr/guide/overview) sayfasını okuyun — işlem hattını
-(ayrıştır/oluştur → yerleşim → işle / geometriyi oku) ve üç giriş noktasını
+(ayrıştır/oluştur → yerleşim → işle / geometriyi oku) ve giriş noktalarını
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`) haritalar;
 böylece kurulumdan önce hangi kapıyı kullanacağınızı bilirsiniz.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Çalışma zamanı bağımlılığı yoktur. `canvas` paketi isteğe bağlı bir eş bağımlılıktır
 (peer dependency); yalnızca Node'da ana makineye sadık metin ölçümü için gerekir —
-bkz. [Metin ölçümü](/tr/guide/text-measurement). Paket üç giriş noktasıyla gelir
-(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`); her birinin
+bkz. [Metin ölçümü](/tr/guide/text-measurement). Paket dört giriş noktasıyla gelir
+(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`); her birinin
 kendi `.d.ts` tür bildirimleri, bildirim eşlemeleri ve kaynak eşlemeleri vardır —
 “tanıma git” gerçek TypeScript kaynağına atlar; kaynak, derlemenin yanında dağıtılır.
 
@@ -77,7 +78,7 @@ paragraflık bir başlangıç yazısı vardır.
 
 ## Sonraki adımlar
 
-- [Genel bakış](/tr/guide/overview) — zihinsel model ve üç giriş noktası.
+- [Genel bakış](/tr/guide/overview) — zihinsel model ve giriş noktaları.
 - [Yerleşim motorları](/tr/guide/engines) — sekiz motor ve her birinin ne zaman kullanılacağı.
 - [Kodla graf oluşturma](/tr/guide/build-a-graph) — `createGraph` oluşturucusu.
 - [Tarifler](/tr/guide/recipes) — göreve yönelik, çalıştırılabilir çözümler.

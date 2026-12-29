@@ -1,6 +1,6 @@
 ---
 description: Bruk farger som passer godt sammen
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,8 +20,9 @@ digraph {
 ```
 
 Dette er skjemaene fra ColorBrewer, laget for kart. Navnet har to deler: navnet på familien, og
-hvor mange farger du vil ha, fra 3 opp til 8, 9, 11 eller 12. Så `blues3` har tre blåfarger og
-`blues9` har ni. Ta det minste som har nok: fargene i det er lettest å skille fra hverandre.
+hvor mange farger du vil ha. Det minste er 3; det største er 8, 9, 11 eller 12, noe som kommer an på
+familien. Så `blues3` har tre blåfarger og `blues9` har ni. Ta det minste som har nok: fargene i
+det er lettest å skille fra hverandre.
 
 ## colorscheme {#colorscheme}
 

@@ -1,6 +1,6 @@
 ---
 description: 绘制数千个节点
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -122,8 +122,7 @@ graph {
 用于以节点形式绘制的边标签。名称以 `|edgelabel|` 开头的节点视为标签。设为 `3` 或 `4` 时，它移到它所在其间的两个节点的中间。
 `1` 和 `2` 只是把它往那里拉，往往不起任何作用。
 
-在 dot-engine 中，如果同时设置了 `overlap=prism`，
-`1` 和 `3` 会以错误停止。Graphviz 则会崩溃。
+不要把 `1` 或 `3` 与 `overlap=prism` 一起使用：那样 dot-engine 会以错误停止，Graphviz 则会崩溃。
 
 ```dot sample engine=sfdp
 graph {

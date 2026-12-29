@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -45,9 +45,9 @@ klass 1), on
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Tööriistad liidavad selle aruande koostamise ajal: `PARITY-dot.md` eraldab **aktsepteeritud deltad**
 **jälgitavast** mahajäämusest ja reeglivärav võtab sealt oma lubatute loendi. Allolevad
-proosajaotised selgitavad iga kirjet (A1 on kehtiv; A2, A3, A6b ja A8 on suletud
-ja säilitatud ajaloona; A10-l pole olnud kehtivat kirjet, sest graphviz 16.1.3 võttis selle
-id-d läbimistest välja). Kaks CI testi ei lase sel loendil vaikselt vananeda:
+proosajaotised selgitavad iga kirjet (A1 on kehtiv; A2, A3, A6b, A8, A11, A13 ja A18 on suletud
+ja säilitatud ajaloona; A10 on kehtiv, kuid sel pole kirjeid, sest selle
+id-d lahkusid läbimistest). Kaks CI testi ei lase sel loendil vaikselt vananeda:
 `accepted-divergences.test.ts` nõuab, et iga aktsepteeritud graaf erineks endiselt,
 ja `registry-staleness.test.ts` ebaõnnestub, kui mootorikohase registri kirje ei
 vasta enam oma sisseviidud läbimise reale.
@@ -153,8 +153,8 @@ lahendusest allavoolu ümber sobitatud splaini lõikude arvu (ülejäänud 2 id-
 ainult asukoha deltana ilma lõikude arvu ümberlülituseta). Aktsepteeritud mootoriraja
 tasemel failiga `test/corpus/accepted-divergences-engines.json`, mille `parity-report.ts`
 ühendab faili `PARITY-twopi.md` — sama ühendus, mida `accepted.ts` teeb
-dot-raja `PARITY-dot.md` jaoks. Kõik üheksa id-d on nüüd twopi xdot-rajal
-`oracle-nondeterministic`, sest natiivne ise varieerub neil: vt allpool
+dot-raja `PARITY-dot.md` jaoks. Kuni muudatuseni [U13](#u13) olid kõik üheksa id-d twopi xdot-rajal
+`oracle-nondeterministic`, sest natiivne ise varieerus neil: vt allpool
 otsuse lõiku.
 
 `oldarrows` RCA (2026-07-28) kinnitas pere punktide arvu sümptomi täpse
@@ -274,7 +274,7 @@ jõudsid tootmise kD-rajale (16.1-järgsed järeltööd, 5. osa, T15): 83 id-d, 
 lahendaja triivi tõttu, läbivad nüüd, nende hulgas varem aktsepteeritud id-põhine jääk
 `2619_2`, mille aktsepteerimine on tühistatud; graphviz 16.1.2 puhul olid kaks `neato` id-d
 väljaspool ±0.5pt `2784` (A10) ja `2371` (A1 triiv); versioonil 16.1.3 on `2784` läbimistest
-väljas kuni järgmise `dot` uuringuni (#358) ja `2371`
+väljas (A10) ja `2371`
 on ainus.)
 
 (Esimene pühkimine (2026-07-11, 762 kirjega) mõõtis 263/311/260 piires
@@ -338,15 +338,14 @@ kutses teevad `flatedge` 62090-realise jälje identseks ja kui macOS-i päris
 bitiliselt identsed (ülejäänud 4, kõik `overlap=false`, erinevad ainult
 `xfinal` juures). Tehete järjekord ja liitmine lahendajas, mitmetasandilisuses, nelipuus ja
 hõredas koodis välistati. See on hosti libm, aktsepteeritud A1 all (vt `pow`
-punkti allolevas teadaolevate lünkade loendis); `src/` ei muutunud, seega jäävad arvud
-632 peale 929-st. Ainult macOS-il tehtud eksperiment jõudis umbes 923-ni 929-st, mis
+punkti allolevas teadaolevate lünkade loendis); `src/` ei muutunud, seega jäid arvud
+selle läbimise 632 peale 929-st. Ainult macOS-il tehtud eksperiment jõudis umbes 923-ni 929-st, mis
 mõõdab oraakli `pow`-i ega ole midagi, mida teek saaks igal hostil
 teha. `Math.pow` tõukejõus läbib 292-st 153, kuid tekitab regressiooni 6
 praegu läbival id-l, seega seda ei rakendatud. Tabeli sfdp rida võrdub faili
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)
 omaga:
-3 lahknevat pluss 291 aktsepteeritut annab graphviz 16.1.3 puhul 294 ja üks id
-(`linux.x86-neatosplines_neato1`) on seal märgitud oraakli mittedeterministlikuks.
+663 955-st läbivad ja ülejäänud 292 on aktsepteeritud.
 
 Allolev klassiaktsepteerimine vormistab süüst vabastatud hulga; jooksvad arvud
 on mootorikohastes töölaudades
@@ -1059,10 +1058,6 @@ lõpp-punkti väljapoole iga kolmnurka („destination point not in any triangle
 `makeMultiSpline` langes siis iga kokku liidetud 2-tsükli puhul tagasi tavalisele marsruutimisele.
 Alates teemast [#450](https://github.com/knowvah/dot-engine/issues/450) võtab vähem kui 1e-6 väljas olev lõpp-punkt mõlemal poolel
 lähima kolmnurga.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1382,8 +1377,8 @@ Mootoritel `dot`, `osage` ja `patchwork` on mõlemad edukad.
 `2783`-l on sama kuju mis `2784`-l ja see liitus läbimistega graphviz 16.1.2 puhul. Versioonil
 16.1.2 polnud selle 15 pordivea real registrikirjet, seega näitasid töölauad neid
 aktsepteerimata pordivigadena ning nii ka `2784` `json` ridu mootoritel `twopi`,
-`neato`, `fdp` ja `sfdp`. Alates `1ac8efd5`-st kuni ülaltoodud 16.1.3 kirjeteni
-polnud neist 30 reast ühelgi kirjet.
+`neato`, `fdp` ja `sfdp`. Alates `1ac8efd5`-st, mis eemaldas `2784` kirjed,
+pole kummalgi id-l kirjet.
 
 **Mis juhtub.** `lib/pack/pack.c` salvestab komponendi hõivatud lahtrid
 `PointSet`-i. `2784` puhul (üks 3e16 pt kõrgune sõlm, `splines="ortho"`) vajab
@@ -1697,8 +1692,8 @@ teegist ([16.1.3 sisendid](#inputs-16-1-3)), seega pole see tabelis.
 
 **`dot` uuring, 26 id-d**, esimese paigutuse teatatud vea järgi. 25 olid
 uuringus versioonil 16.1.1 (kõik vastavad peale `2781` ja `2781_1`, mis olid
-struktuuriliselt vastavad). Ülejäänud 1 võttis vastu
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Versioonil 16.1.3 korratud
+struktuuriliselt vastavad). Ülejäänud, `2746`, võttis vastu
+[#298](https://github.com/knowvah/dot-engine/issues/298). Versioonil 16.1.3 korratud
 uuring märgib selle oraakli veaks.
 
 | esimene viga | id-d |

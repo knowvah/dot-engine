@@ -1,7 +1,7 @@
 ---
 description: Dai uno stile alle celle di una tabella, rendile link e collegaci degli archi
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -35,8 +35,8 @@ singole.
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Lo spessore delle linee, in punti; `0` significa nessuna linea. `BORDER` di una tabella è la
-linea che la circonda, e vale anche per le celle. Per impostare le celle in modo diverso, usa
-`CELLBORDER` per tutte, o `BORDER` su una.
+linea che la circonda, e vale anche per le celle. Per dare alle celle una linea diversa da quella
+della tabella, usa `CELLBORDER` per tutte, o `BORDER` su una.
 
 ```dot sample
 digraph {

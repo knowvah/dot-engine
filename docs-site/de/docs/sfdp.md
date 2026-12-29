@@ -1,6 +1,6 @@
 ---
 description: Tausende von Knoten zeichnen
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Für Kantenlabels, die Sie als Knoten zeichnen. Ein Knoten zählt als Label, wen
 `|edgelabel|` beginnt. Mit `3` oder `4` kommt er in die Mitte zwischen den beiden Knoten,
 zwischen denen er steht. `1` und `2` ziehen ihn nur dorthin und bewirken oft nichts.
 
-In dot-engine brechen `1` und `3` mit einem Fehler ab, wenn Sie auch `overlap=prism` setzen.
-Graphviz stürzt ab.
+Verwenden Sie `1` oder `3` nicht zusammen mit `overlap=prism`: dot-engine bricht dann mit einem
+Fehler ab, und Graphviz stürzt ab.
 
 ```dot sample engine=sfdp
 graph {

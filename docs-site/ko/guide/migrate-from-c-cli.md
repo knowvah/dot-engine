@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # `dot` 명령줄 도구에서 마이그레이션
@@ -55,8 +55,7 @@ render(g, 'svg', { engine: 'neato' });
 ## `-T<format>` — 출력 형식
 
 `renderSvg`는 SVG 전용이며, 그 밖의 형식에는 `render(g, format, opts?)`를
-사용합니다. @knowvah/dot-engine의 `OutputFormat` 유니온은 다음 `-T` 대상을
-포함합니다.
+사용합니다. 이것이 다루는 `-T` 대상은 다음과 같습니다.
 
 | `-T` 값 | @knowvah/dot-engine `format` 문자열 | 비고 |
 |---|---|---|
@@ -64,10 +63,16 @@ render(g, 'svg', { engine: 'neato' });
 | `-Tdot` | `'dot'` | 레이아웃 속성(`pos`, `bb`, ...)이 추가된 DOT 소스 |
 | `-Txdot` | `'xdot'` | DOT + `_draw_`/`_ldraw_` xdot 명령 |
 | `-Tjson` | `'json'` | 전체 그래프를 JSON으로 출력 |
+| `-Tjson0` | `'json0'` | 그리기 단계가 없는 `json` |
 | `-Tplain` | `'plain'` | 공백으로 구분된 노드/에지 지오메트리 |
 | `-Tplain-ext` | `'plain-ext'` | `plain`에 에지의 포트 좌표 추가 |
 | `-Timap` | `'imap'` | 서버 측 HTML 이미지 맵 |
+| `-Timap_np` | `'imap-np'` | 노드마다 사각형 하나가 있고 에지의 선에는 아무것도 없는 `imap` |
 | `-Tcmapx` | `'cmapx'` | 클라이언트 측 HTML `<map>` 요소 |
+| `-Tcmapx_np` | `'cmapx-np'` | 노드마다 사각형 하나가 있고 에지의 선에는 아무것도 없는 `cmapx` |
+
+`OutputFormat` 타입에는 `'json0'`, `'imap-np'`, `'cmapx-np'`가 없습니다.
+TypeScript에서는 `'json0' as OutputFormat`처럼 캐스트를 쓰세요.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

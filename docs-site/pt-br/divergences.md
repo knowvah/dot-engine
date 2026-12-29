@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -46,8 +46,8 @@ abaixo) é
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 As ferramentas o cruzam no momento do relatório: o `PARITY-dot.md` separa os **deltas aceitos**
 do backlog **rastreado**, e o portão de regras obtém sua lista de permissões a partir dele. As
-seções em prosa abaixo explicam cada entrada (A1 está ativa; A2, A3, A6b e A8 estão encerradas e
-mantidas como histórico; A10 não tem entrada ativa desde que o graphviz 16.1.3 tirou seus ids dos percursos). Dois
+seções em prosa abaixo explicam cada entrada (A1 está ativa; A2, A3, A6b, A8, A11, A13 e A18 estão encerradas e
+mantidas como histórico; A10 está ativa, mas não tem entradas desde que seus ids saíram dos percursos). Dois
 testes de CI impedem que esta lista apodreça em silêncio: `accepted-divergences.test.ts` garante que todo grafo
 aceito ainda diverge, e `registry-staleness.test.ts` falha quando uma entrada de um registro por mecanismo
 deixa de corresponder à sua linha de varredura registrada.
@@ -149,8 +149,8 @@ abaixo de 1 ULP, a jusante da solução iterativa do PRISM, inverte a contagem d
 apenas de posição, sem inversão da contagem de peças). Aceito no nível da
 trilha de mecanismo via `test/corpus/accepted-divergences-engines.json`, cruzado com
 `PARITY-twopi.md` pelo `parity-report.ts` — o mesmo cruzamento que o `accepted.ts` faz
-para o `PARITY-dot.md` da trilha dot. Os nove ids agora indicam `oracle-nondeterministic`
-na trilha xdot do twopi, porque o próprio nativo varia neles: veja o parágrafo da decisão
+para o `PARITY-dot.md` da trilha dot. Até a [U13](#u13), os nove ids indicavam
+`oracle-nondeterministic` na trilha xdot do twopi, porque o próprio nativo variava neles: veja o parágrafo da decisão
 abaixo.
 
 A análise de causa raiz de `oldarrows` (2026-07-28) identificou o ponto exato da inversão
@@ -267,7 +267,7 @@ era anterior ao estado do port da missão anterior.
 A taxa de aprovação do `neato` subiu de 90.5% quando os kernels de stress fundidos do
 desassembly do 16.1 chegaram ao caminho kD de produção (continuações pós-16.1, parte 5,
 T15): 83 ids que divergiam por deriva do solucionador agora passam, entre eles o resíduo
-por id aceito anteriormente `2619_2`, cuja aceitação foi retirada; no graphviz 16.1.2 os dois ids do `neato` fora de ±0.5pt eram `2784` (A10) e `2371` (deriva A1); no 16.1.3, `2784` está fora dos percursos até o próximo survey do `dot` (#358) e `2371` é o único.)
+por id aceito anteriormente `2619_2`, cuja aceitação foi retirada; no graphviz 16.1.2 os dois ids do `neato` fora de ±0.5pt eram `2784` (A10) e `2371` (deriva A1); no 16.1.3, `2784` está fora dos percursos (A10) e `2371` é o único.)
 
 (A primeira varredura, em 2026-07-11 com 762 itens, mediu 263/311/260 dentro de
 ±0.5pt — o salto para as taxas atuais veio de correções por id feitas desde então,
@@ -316,7 +316,7 @@ painéis de cada mecanismo
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Onde começa a deriva do solver do sfdp (parte 10, T2).** Um sfdp nativo instrumentado, rastreado contra o port em ids pequenos, diverge pela primeira vez no último bit de `pow(dist, 1-p)` na força repulsiva (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). Em `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` dá `...8811p+2` no nativo e `...8812p+2` no port; `graphs-p` e `1767` começam do mesmo modo. O resfriamento adaptativo amplifica o bit: ele chega a `x[0]` na iteração 5, `max|dx|` é 2.4e-9 na iteração 100 e 3.9e-5 na 200, e o passo inverte na iteração 244. Duas execuções controladas confirmam. Com os bits do nativo em exatamente essas 8 chamadas, o trace de 62090 linhas de `flatedge` fica idêntico, e com o `pow` real do macOS atrás de um addon Node-API, 288 dos 292 ids que não passavam têm traces idênticos bit a bit (os outros 4, todos `overlap=false`, diferem só em `xfinal`). Ordem das operações e fusão no solver, multinível, quadtree e código esparso foram descartados. É a libm do host, aceita em A1 (veja o item `pow` na lista de lacunas conhecidas abaixo); `src/` não mudou, então as contagens continuam em 632 de 929. O experimento só de macOS chegou a cerca de 923 de 929; isso mede o `pow` do oráculo e não é algo que a biblioteca consiga fazer em qualquer host. `Math.pow` na força repulsiva passa em 153 dos 292, mas faz 6 ids que hoje passam regredirem, por isso não foi aplicado. A linha sfdp da tabela é igual à de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3 divergentes mais 291 aceitos dão os 294 no graphviz 16.1.3, e um id (`linux.x86-neatosplines_neato1`) consta lá como não determinístico do oráculo.
+**Onde começa a deriva do solver do sfdp (parte 10, T2).** Um sfdp nativo instrumentado, rastreado contra o port em ids pequenos, diverge pela primeira vez no último bit de `pow(dist, 1-p)` na força repulsiva (`lib/sfdpgen/spring_electrical.c:625,617`; port `spring-electrical.ts:260`). Em `flatedge`, `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` dá `...8811p+2` no nativo e `...8812p+2` no port; `graphs-p` e `1767` começam do mesmo modo. O resfriamento adaptativo amplifica o bit: ele chega a `x[0]` na iteração 5, `max|dx|` é 2.4e-9 na iteração 100 e 3.9e-5 na 200, e o passo inverte na iteração 244. Duas execuções controladas confirmam. Com os bits do nativo em exatamente essas 8 chamadas, o trace de 62090 linhas de `flatedge` fica idêntico, e com o `pow` real do macOS atrás de um addon Node-API, 288 dos 292 ids que não passavam têm traces idênticos bit a bit (os outros 4, todos `overlap=false`, diferem só em `xfinal`). Ordem das operações e fusão no solver, multinível, quadtree e código esparso foram descartados. É a libm do host, aceita em A1 (veja o item `pow` na lista de lacunas conhecidas abaixo); `src/` não mudou, então as contagens ficaram nos 632 de 929 daquele percurso. O experimento só de macOS chegou a cerca de 923 de 929; isso mede o `pow` do oráculo e não é algo que a biblioteca consiga fazer em qualquer host. `Math.pow` na força repulsiva passa em 153 dos 292, mas faz 6 ids que hoje passam regredirem, por isso não foi aplicado. A linha sfdp da tabela é igual à de [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 663 de 955 passam e os outros 292 são aceitos.
 
 **Aceitação da classe A1-drift (mecanismos iterativos, pertinência calculada).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -1025,10 +1025,6 @@ extremidade fora de todos os triângulos (“destination point not in any triang
 o `makeMultiSpline` então recorria ao roteamento simples para todo ciclo de 2 coalescido.
 Desde a [#450](https://github.com/knowvah/dot-engine/issues/450), uma extremidade menos de 1e-6 para fora toma o
 triângulo mais próximo, nos dois lados.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1347,8 +1343,8 @@ está carregada. No `dot`, no `osage` e no `patchwork`, ambos passam.
 O `2783` tem a mesma forma do `2784` e entrou nas varreduras no graphviz 16.1.2. No
 16.1.2, suas 15 linhas de erro do port não tinham entrada no registro, então os dashboards as
 mostravam como erros do port não aceitos, e o mesmo ocorria com as linhas `json` do `2784` em
-`twopi`, `neato`, `fdp` e `sfdp`. De `1ac8efd5` até as entradas do 16.1.3 acima, nenhuma das
-30 linhas tinha uma.
+`twopi`, `neato`, `fdp` e `sfdp`. Desde `1ac8efd5`, que retirou as entradas do `2784`,
+nenhum dos dois ids tem uma.
 
 **O que acontece.** `lib/pack/pack.c` registra as células que um componente ocupa em
 um `PointSet`. Para `2784` (um único nó com 3e16 pt de altura, `splines="ortho"`), a
@@ -1667,8 +1663,8 @@ biblioteca ([entradas do 16.1.3](#inputs-16-1-3)), por isso ele não está nesta
 
 **Survey do `dot`, 26 ids**, pelo primeiro erro que o layout relata. 25 estavam no
 survey no 16.1.1 (todos conformant, exceto `2781` e `2781_1`, que eram
-structural matches). O outro 1 foi admitido pela
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. A nova execução
+structural matches). O outro, `2746`, foi admitido pela
+[#298](https://github.com/knowvah/dot-engine/issues/298). A nova execução
 do survey no 16.1.3 o registra como erro do oráculo.
 
 | primeiro erro | ids |

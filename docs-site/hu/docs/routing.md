@@ -1,6 +1,6 @@
 ---
 description: Rajzoljon görbe, egyenes vagy derékszögű éleket
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -50,8 +50,9 @@ Jó tudni:
   attribútumot.
 - A dot kivételével a csúcsokat megkerülő görbékhez olyan csúcsok kellenek, amelyek nem fedik
   át egymást.
-- A **`compound`** az fdp motorhoz való: a klasztereket is megkerülő élek. A twopi motorban
-  egy gráfbeli kör görbékkel rajzolódhat ki ott, ahol a Graphviz egyenes vonalakat rajzol.
+- A **`compound`** az fdp motorhoz való: a klasztereket is megkerülő élek.
+- A twopi motorban egy gráfbeli kör élei görbék lehetnek ott, ahol a Graphviz egyenes vonalakat
+  rajzol.
 - Ismeretlen értéknél figyelmeztetés jelenik meg, és semmi sem változik.
 
 ## radius {#radius}

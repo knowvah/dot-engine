@@ -93,9 +93,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-With `true`, and with `mode=ipsep`, edges point down. With `hier`, nodes are also put
-on levels. In dot-engine, `hier` can put a node a few points away from where Graphviz
-has it.
+Works with `mode=ipsep`. With `diredgeconstraints=true`, edges point down. With
+`diredgeconstraints=hier`, nodes are also put on levels. In dot-engine, that value can
+put a node a few points away from where Graphviz has it.
 
 ```dot sample engine=neato
 digraph {

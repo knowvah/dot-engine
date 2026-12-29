@@ -1,6 +1,6 @@
 ---
 description: Die Zeichnung eines Netzwerks anpassen
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -94,9 +94,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Mit `true` und mit `mode=ipsep` zeigen Kanten nach unten. Mit `hier` werden Knoten außerdem auf
-Ebenen gesetzt. In dot-engine kann `hier` einen Knoten einige Punkte (pt) entfernt von der
-Stelle setzen, an der Graphviz ihn hat.
+Funktioniert mit `mode=ipsep`. Mit `diredgeconstraints=true` zeigen Kanten nach unten. Mit
+`diredgeconstraints=hier` werden Knoten außerdem auf Ebenen gesetzt. In dot-engine kann dieser
+Wert einen Knoten einige Punkte (pt) entfernt von der Stelle setzen, an der Graphviz ihn hat.
 
 ```dot sample engine=neato
 digraph {

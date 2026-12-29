@@ -1,6 +1,6 @@
 ---
 description: Écrivez une formule dans une étiquette
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -51,6 +51,25 @@ digraph {
   mais seulement si aucune lettre ne suit : `\nu` est une lettre grecque.
 - Il ne fait rien pour les enregistrements (records) et les étiquettes de type HTML, et donne un
   avertissement.
+
+## Formules sur plusieurs lignes {#lines}
+
+Mettez les lignes dans un environnement tel que `aligned`. Chaque `&` est un endroit où les
+lignes sont alignées, et `\\` commence la ligne suivante.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+D’un document LaTeX, copiez une formule, avec le `\begin{…}` et le `\end{…}` qui l’entourent :
+sans eux, `&` est une erreur. Laissez de côté `\documentclass`, `\usepackage` et
+`\begin{document}`. Une étiquette contient une formule, pas un document.
 
 ## MATH {#math}
 

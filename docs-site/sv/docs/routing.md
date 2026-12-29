@@ -1,6 +1,6 @@
 ---
 description: Rita kanter böjda, raka eller med räta vinklar
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ Bra att veta:
 - **`ortho`** ignorerar [portar](./ports), och gör ingen plats för etiketter: använd
   [`xlabel`](./label-position#xlabel) i stället för `label`.
 - Utom i dot kräver kurvor runt noderna noder som inte överlappar.
-- **`compound`** är för fdp: kanter som också går runt kluster. I twopi kan en cykel ritas med
-  kurvor där Graphviz ritar raka linjer.
+- **`compound`** är för fdp: kanter som också går runt kluster.
+- I twopi kan kanterna i en cykel vara kurvor där Graphviz ritar raka linjer.
 - För ett värde som den inte känner till kommer en varning, och ingenting ändras.
 
 ## radius {#radius}

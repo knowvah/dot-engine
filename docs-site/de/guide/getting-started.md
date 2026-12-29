@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Erste Schritte
 
@@ -9,7 +9,7 @@ reinem TypeScript, ohne C: kein natives Graphviz-Binary und keine WASM-Portierun
 
 ::: tip Neu bei der Bibliothek?
 Lesen Sie zuerst den [Überblick](/de/guide/overview) — er zeigt die Pipeline
-(Parsen/Aufbauen → Layout → Rendern / Geometrie auslesen) und die drei Einstiegspunkte
+(Parsen/Aufbauen → Layout → Rendern / Geometrie auslesen) und die Einstiegspunkte
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), damit Sie vor
 der Installation wissen, welche Tür Sie nehmen.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Keine Laufzeitabhängigkeiten. Das Paket `canvas` ist eine optionale Peer-Abhängigkeit, die
 nur für hostgetreue Textvermessung in Node benötigt wird — siehe
-[Textvermessung](/de/guide/text-measurement). Das Paket liefert drei Einstiegspunkte
-(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), jeweils mit
+[Textvermessung](/de/guide/text-measurement). Das Paket liefert vier Einstiegspunkte
+(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), jeweils mit
 eigenen `.d.ts`-Typdeklarationen, Declaration Maps und Source Maps — „Zur Definition
 springen“ landet im echten TypeScript-Quelltext, der dem Build beiliegt.
 
@@ -76,7 +77,7 @@ enthält eine einabsätzige Einführung.
 
 ## Nächste Schritte
 
-- [Überblick](/de/guide/overview) — das Denkmodell und die drei Einstiegspunkte.
+- [Überblick](/de/guide/overview) — das Denkmodell und die Einstiegspunkte.
 - [Layout-Engines](/de/guide/engines) — die acht Engines und wann Sie welche einsetzen.
 - [Einen Graphen im Code aufbauen](/de/guide/build-a-graph) — der Builder `createGraph`.
 - [Rezepte](/de/guide/recipes) — aufgabenorientierte, lauffähige Lösungen.

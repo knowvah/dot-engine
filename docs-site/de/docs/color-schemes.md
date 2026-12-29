@@ -1,6 +1,6 @@
 ---
 description: Farben verwenden, die gut zusammenpassen
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Dies sind die Schemata von ColorBrewer, für Landkarten gemacht. Der Name hat zwei Teile: den der
-Familie und wie viele Farben Sie wollen, von 3 bis 8, 9, 11 oder 12. `blues3` hat also drei
-Blautöne und `blues9` neun. Nehmen Sie das kleinste, das genug hat: Seine Farben lassen sich am
-leichtesten unterscheiden.
+Familie und wie viele Farben Sie wollen. Die kleinste Zahl ist 3; die größte ist 8, 9, 11 oder 12,
+je nach Familie. `blues3` hat also drei Blautöne und `blues9` neun. Nehmen Sie das kleinste, das
+genug hat: Seine Farben lassen sich am leichtesten unterscheiden.
 
 ## colorscheme {#colorscheme}
 

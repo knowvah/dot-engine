@@ -1,6 +1,6 @@
 ---
 description: 노드를 더 크게, 더 작게, 또는 모두 같게 만듭니다
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,8 +49,8 @@ graph {
 `true`이면 텍스트가 들어가지 않더라도 노드는 지정한 크기 그대로입니다.
 그러면 텍스트가 밖으로 삐져나오고 경고가 나옵니다.
 
-`shape`는 윤곽선에는 같은 일을 하지만, 레이아웃은 텍스트의 자리를
-남겨 둡니다. 이름이 긴 작은 기호에 사용하세요. 경고는 없습니다.
+`fixedsize=shape`이어도 윤곽선은 정확히 그 크기이지만, 레이아웃은 텍스트의
+자리를 남겨 둡니다. 이름이 긴 작은 기호에 사용하세요. 경고는 없습니다.
 
 ```dot sample
 graph {

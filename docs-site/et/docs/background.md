@@ -1,6 +1,6 @@
 ---
 description: Joonistage graafi taha oma kujundeid
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Kui käskudes on viga, ei joonistata midagi ja on hoiatus.
 
 | Käsk | Joonistab |
 |---|---|
-| `E x y w h`, `e x y w h` | Ellipsi ümber `x y`, nii poollaiuse ja poolkõrgusega, nagu ütlevad `w` ja `h`; `E` on täidetud |
+| `E x y w h`, `e x y w h` | Ellips ümber `x y`; `w` on pool selle laiusest ja `h` pool kõrgusest; `E` on täidetud |
 | `P n …`, `p n …` | Hulknurga `n` nurgaga, igaühel `x` ja `y`; `P` on täidetud |
 | `L n …` | Joone läbi `n` punkti |
 | `b n …`, `B n …` | Kõvera `n` juhtpunktiga; `b` on täidetud |

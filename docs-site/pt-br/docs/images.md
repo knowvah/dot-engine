@@ -1,6 +1,6 @@
 ---
 description: Ponha uma imagem em um nó
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -61,8 +61,9 @@ digraph {
 }
 ```
 
-`width`, `height` e `both` mudam apenas o espaço para a imagem, em uma direção ou nas duas. Um
-SVG não estica uma imagem, por isso ela pode acabar no topo ou à esquerda desse espaço. É assim
+Com `width`, `height` ou `both` como valor, apenas o espaço para a imagem cresce: na largura,
+na altura ou nas duas. Um SVG não estica uma imagem, por isso ela pode acabar no topo ou à
+esquerda desse espaço. É assim
 também no Graphviz. Use `true`.
 
 Em um nó com [`fixedsize=true`](./node-size#fixedsize) que seja pequeno demais, a imagem sempre
@@ -97,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-No Graphviz, os diretórios em que ele procura imagens. O dot-engine não abre arquivos, portanto
-isto não faz nada: escreva o endereço completo em `image`. No Graphviz, `image` pode então
-conter apenas o nome de um arquivo, sem `/`.
+Uma lista de diretórios em que o Graphviz procura uma imagem se `image` é apenas o nome de um
+arquivo, sem `/`. O dot-engine não abre arquivos, portanto isto não faz nada aqui: escreva o
+endereço completo em `image`.
 
 ```dot sample
 digraph {

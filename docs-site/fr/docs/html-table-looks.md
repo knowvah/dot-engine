@@ -1,7 +1,7 @@
 ---
 description: Mettez en forme les cellules d’un tableau, ajoutez des liens, reliez-y des arêtes
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ Cette première ligne de réglages mérite d’être retenue : elle donne un ta
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 L’épaisseur des traits, en points ; `0` veut dire aucun trait. Le `BORDER` d’un tableau est le
-trait qui l’entoure, et compte aussi pour les cellules. Pour régler les cellules à part,
-utilisez `CELLBORDER` pour toutes, ou `BORDER` sur une seule.
+trait qui l’entoure, et compte aussi pour les cellules. Pour donner aux cellules un autre
+trait qu’au tableau, utilisez `CELLBORDER` pour toutes, ou `BORDER` sur une seule.
 
 ```dot sample
 digraph {

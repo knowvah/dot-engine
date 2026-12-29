@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migracja z narzędzia wiersza poleceń `dot`
@@ -55,8 +55,8 @@ Co robi każdy z nich i jaką ma klasę zgodności, opisuje strona
 ## `-T<format>` — format wyjściowy
 
 `renderSvg` obsługuje tylko SVG; do wszystkiego innego użyj
-`render(g, format, opts?)`. Unia `OutputFormat` w @knowvah/dot-engine obejmuje
-te cele `-T`:
+`render(g, format, opts?)`. Oto cele
+`-T`, które obejmuje:
 
 | Wartość `-T` | Łańcuch `format` w @knowvah/dot-engine | Uwagi |
 |---|---|---|
@@ -64,10 +64,16 @@ te cele `-T`:
 | `-Tdot` | `'dot'` | źródło DOT z dodanymi atrybutami układu (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + instrukcje xdot `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | pełny graf jako JSON |
+| `-Tjson0` | `'json0'` | `json` bez operacji rysowania |
 | `-Tplain` | `'plain'` | geometria węzłów i krawędzi rozdzielona białymi znakami |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, plus współrzędne portów na krawędziach |
 | `-Timap` | `'imap'` | mapa obrazu HTML po stronie serwera |
+| `-Timap_np` | `'imap-np'` | `imap` z prostokątem dla każdego węzła i niczym dla linii krawędzi |
 | `-Tcmapx` | `'cmapx'` | element HTML `<map>` po stronie klienta |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` z prostokątem dla każdego węzła i niczym dla linii krawędzi |
+
+Typ `OutputFormat` nie wymienia `'json0'`, `'imap-np'` i `'cmapx-np'`: w
+TypeScript zapisz rzutowanie, na przykład `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

@@ -1,6 +1,6 @@
 ---
 description: 在一个标签中混用粗体、颜色和字号
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,7 +18,7 @@ COLOR="red">90°</FONT>>]
 
 需要注意：
 
-- 它只是看起来像 HTML。本页和[表格](./html-tables)页面上的元素就是全部元素。
+- 它只是看起来像 HTML。只有本页的元素、[表格](./html-tables)页面上的元素，以及用于公式的 [`MATH`](./math#math)。
 - 闭合每个元素：写 `<BR/>`，不能写 `<BR>`。
 - 文字中的 `&`、`<` 和 `>` 要写成 `&amp;`、`&lt;` 和 `&gt;`。
 - `\n` 和其他带反斜杠的代码无效。请使用 `<BR/>`。

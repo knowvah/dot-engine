@@ -1,6 +1,6 @@
 ---
 description: Desenați muchiile curbe, drepte sau cu unghiuri drepte
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,8 +49,8 @@ Bine de știut:
   [`xlabel`](./label-position#xlabel) în loc de `label`.
 - Cu excepția lui dot, curbele care ocolesc nodurile au nevoie de noduri care nu se
   suprapun.
-- **`compound`** este pentru fdp: muchii care ocolesc și clusterele. În twopi, un ciclu poate
-  fi desenat cu curbe acolo unde Graphviz desenează linii drepte.
+- **`compound`** este pentru fdp: muchii care ocolesc și clusterele.
+- În twopi, muchiile unui ciclu pot fi curbe acolo unde Graphviz desenează linii drepte.
 - Pentru o valoare pe care nu o cunoaște, apare un avertisment și nu se schimbă nimic.
 
 ## radius {#radius}

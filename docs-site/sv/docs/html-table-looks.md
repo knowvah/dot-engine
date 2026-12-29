@@ -1,7 +1,7 @@
 ---
 description: Ge tabellens celler en stil, länka dem och förbind kanter med dem
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ Den första raden med inställningar är värd att komma ihåg: den ger en tabel
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Linjernas tjocklek, i punkter; `0` är ingen linje. `BORDER` på en tabell är linjen runt den,
-och gäller också för cellerna. Om du vill ställa in cellerna för sig, använd `CELLBORDER` för
-alla, eller `BORDER` på en.
+och gäller också för cellerna. Om du vill ge cellerna en annan linje än tabellen, använd
+`CELLBORDER` för alla, eller `BORDER` på en.
 
 ```dot sample
 digraph {

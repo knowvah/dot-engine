@@ -1,6 +1,6 @@
 ---
 description: Spravte uzly a hrany klikateľnými
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Na hrane je odkaz na čiare a na všetkých jej popiskoch.
 
 Text, ktorý sa objaví, keď ukazovateľ spočinie na niečom. Funguje aj bez odkazu. Odkaz bez
 `tooltip` zobrazuje popisok.
+
+Na vašej vlastnej stránke má uzol bez výplne bublinu len na svojom texte a obryse.
+Vyplňte ho pomocou [`style=filled`](./fills) alebo do stránky pridajte toto CSS:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

@@ -41,9 +41,9 @@ below) is
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 The tooling joins it at report time: `PARITY-dot.md` splits **accepted deltas** from
 the **tracked** backlog, and the rules gate sources its allowlist from it. The
-prose sections below explain each entry (A1 is live; A2, A3, A6b and A8 are closed
-and kept as history; A10 has had no live entry since graphviz 16.1.3 took its
-ids out of the walks). Two CI tests keep this list from silently rotting:
+prose sections below explain each entry (A1 is live; A2, A3, A6b, A8, A11, A13 and
+A18 are closed and kept as history; A10 is live, but has no entries since its ids
+left the walks). Two CI tests keep this list from silently rotting:
 `accepted-divergences.test.ts` enforces that every accepted graph still diverges,
 and `registry-staleness.test.ts` fails when an entry in a per-engine registry no
 longer matches its committed walk row.
@@ -149,9 +149,9 @@ solve flips the fitted spline's segment count (the other 2 ids,
 position-only delta with no piece-count flip). Accepted at the engine-track
 level via `test/corpus/accepted-divergences-engines.json`, joined into
 `PARITY-twopi.md` by `parity-report.ts` — the same join `accepted.ts` performs
-for the dot-track `PARITY-dot.md`. All nine ids now read `oracle-nondeterministic`
-on the twopi xdot track, because native itself varies on them: see the ruling
-paragraph below.
+for the dot-track `PARITY-dot.md`. Until [U13](#u13), all nine ids read
+`oracle-nondeterministic` on the twopi xdot track, because native itself varied on
+them: see the ruling paragraph below.
 
 The `oldarrows` RCA (2026-07-28) pinned the exact flip site of the family's
 point-count symptom. Its `i`–`Z`–`I` fan is collinear on a ring diameter, and
@@ -273,8 +273,7 @@ production kD path (post-16.1 follow-ups part 5, T15): 83 ids that had
 diverged by solver drift now pass, among them the formerly accepted per-id
 residual `2619_2`, whose acceptance is retired; at graphviz 16.1.2 the
 two `neato` ids outside ±0.5pt were `2784` (A10) and `2371` (A1 drift); at
-16.1.3 `2784` is out of the walks until the next `dot` survey (#358) and `2371`
-is the only one.)
+16.1.3 `2784` is out of the walks (A10) and `2371` is the only one.)
 
 (The first sweep, 2026-07-11 at 762 items, measured 263/311/260 within
 ±0.5pt — the jump to the current rates came from per-id fixes landed since,
@@ -338,13 +337,12 @@ bit-identical traces (the other 4, all `overlap=false`, differ only at
 `xfinal`). Operation order and fusion in the solver, multilevel, quadtree and
 sparse code were ruled out. This is host libm, accepted under A1 (see the `pow`
 item in the list of known gaps below); `src/` did not change, so the counts
-stay at 632 of 929. The macOS-only experiment reached about 923 of 929, which
+stayed at 632 of 929, as the walk of that time had them. The macOS-only experiment reached about 923 of 929, which
 measures the oracle's `pow` and is not something the library can do on every
 host. `Math.pow` in the repulsive force passes 153 of the 292 but regresses 6
 ids that pass today, so it was not applied. The table's sfdp row equals
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md)'s:
-3 diverged plus 291 accepted gives the 294 at graphviz 16.1.3, and one id
-(`linux.x86-neatosplines_neato1`) is listed there as oracle-nondeterministic.
+663 of 955 pass and the other 292 are accepted.
 
 The class acceptance below formalizes the exonerated set; live counts in
 the per-engine dashboards
@@ -1066,10 +1064,6 @@ end point outside of every triangle ("destination point not in any triangle"):
 `makeMultiSpline` then fell back to plain routing for every coalesced 2-cycle.
 Since [#450](https://github.com/knowvah/dot-engine/issues/450) an end point less than 1e-6 outside takes the nearest
 triangle, on both sides.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1395,8 +1389,8 @@ when the machine is loaded. On `dot`, `osage` and `patchwork` both pass.
 `2783` has the same shape as `2784` and entered the walks at graphviz 16.1.2. At
 16.1.2 its 15 port-error rows had no registry entry, so the dashboards showed them
 as unaccepted port errors, and so they did `2784`'s `json` rows on `twopi`,
-`neato`, `fdp` and `sfdp`. From `1ac8efd5` until the 16.1.3 entries above,
-none of the 30 rows had one.
+`neato`, `fdp` and `sfdp`. Since `1ac8efd5`, which retired the entries of `2784`,
+neither `2783` nor `2784` has an entry.
 
 **What happens.** `lib/pack/pack.c` records the cells a component occupies in
 a `PointSet`. For `2784` (a single node 3e16 pt tall, `splines="ortho"`) the

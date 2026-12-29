@@ -1,12 +1,12 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # 快速开始
 
 @knowvah/dot-engine 是 [Graphviz](https://graphviz.org/) 的忠实 TypeScript 移植版。它解析 DOT 语言，运行 Graphviz 的布局引擎，并输出 SVG——纯 TypeScript 实现，无需 C：没有原生 Graphviz 二进制文件，也没有 WASM 移植版。
 
 ::: tip 初次接触这个库？
-请先阅读[概览](/zh-cn/guide/overview)——它梳理了流水线（解析/构建 → 布局 → 渲染 / 读取几何信息）以及三个入口点（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），让您在安装之前就知道该走哪个入口。
+请先阅读[概览](/zh-cn/guide/overview)——它梳理了流水线（解析/构建 → 布局 → 渲染 / 读取几何信息）以及各个入口点（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），让您在安装之前就知道该走哪个入口。
 :::
 
 ## 安装
@@ -18,7 +18,7 @@ npm i @knowvah/dot-engine
 ```
 
 零运行时依赖。`canvas` 包是可选的对等依赖，仅在 Node 中需要与宿主字体一致的文本测量时才用到——
-参见[文本测量](/zh-cn/guide/text-measurement)。该包提供三个入口点（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`），每个入口都带有各自的 `.d.ts` 类型声明、声明映射和源映射——“跳转到定义”会直接进入真正的
+参见[文本测量](/zh-cn/guide/text-measurement)。该包提供四个入口点（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`、`@knowvah/dot-engine/topfish`），每个入口都带有各自的 `.d.ts` 类型声明、声明映射和源映射——“跳转到定义”会直接进入真正的
 TypeScript 源代码，源代码与构建产物一同发布。
 
 如需改为从源代码构建：
@@ -67,7 +67,7 @@ digraph {
 
 ## 后续步骤
 
-- [概览](/zh-cn/guide/overview)——心智模型与三个入口点。
+- [概览](/zh-cn/guide/overview)——心智模型与入口点。
 - [布局引擎](/zh-cn/guide/engines)——八种引擎及其适用场景。
 - [用代码构建图](/zh-cn/guide/build-a-graph)——`createGraph` 构建器。
 - [实践方案](/zh-cn/guide/recipes)——面向任务、可直接运行的解决方案。

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # 从 `dot` 命令行工具迁移
@@ -45,7 +45,7 @@ render(g, 'svg', { engine: 'neato' });
 
 ## `-T<format>` — 输出格式
 
-`renderSvg` 仅支持 SVG；其他格式请使用 `render(g, format, opts?)`。@knowvah/dot-engine 的 `OutputFormat` 联合类型涵盖以下 `-T` 目标：
+`renderSvg` 仅支持 SVG；其他格式请使用 `render(g, format, opts?)`。这些是它涵盖的 `-T` 目标：
 
 | `-T` 值 | @knowvah/dot-engine 的 `format` 字符串 | 说明 |
 |---|---|---|
@@ -53,10 +53,15 @@ render(g, 'svg', { engine: 'neato' });
 | `-Tdot` | `'dot'` | 附带布局属性（`pos`、`bb` 等）的 DOT 源代码 |
 | `-Txdot` | `'xdot'` | DOT 加上 `_draw_`/`_ldraw_` xdot 指令 |
 | `-Tjson` | `'json'` | 完整的图，JSON 格式 |
+| `-Tjson0` | `'json0'` | 不含绘制步骤的 `json` |
 | `-Tplain` | `'plain'` | 以空白分隔的节点/边几何数据 |
 | `-Tplain-ext` | `'plain-ext'` | `plain`，另外在边上附带端口坐标 |
 | `-Timap` | `'imap'` | 服务器端 HTML 图像映射 |
+| `-Timap_np` | `'imap-np'` | `imap`，每个节点有一个矩形，边的线条则什么都没有 |
 | `-Tcmapx` | `'cmapx'` | 客户端 HTML `<map>` 元素 |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx`，每个节点有一个矩形，边的线条则什么都没有 |
+
+`OutputFormat` 类型没有列出 `'json0'`、`'imap-np'` 和 `'cmapx-np'`：在 TypeScript 中，请写类型断言，例如 `'json0' as OutputFormat`。
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -44,9 +44,9 @@ níže), je
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Nástroje jej připojují při tvorbě reportu: `PARITY-dot.md` odděluje **akceptované
 odchylky** od **sledovaného** backlogu a brána pravidel z něj čerpá svůj seznam
-povolených. Textové sekce níže vysvětlují každý záznam (A1 je živá; A2, A3, A6b a A8 jsou
-uzavřeny a ponechány jako historie; A10 nemá žádný živý záznam od chvíle, kdy graphviz 16.1.3
-vyřadil její id z průchodů). Dva testy v CI brání tomu, aby tento seznam
+povolených. Textové sekce níže vysvětlují každý záznam (A1 je živá; A2, A3, A6b, A8, A11, A13 a
+A18 jsou uzavřeny a ponechány jako historie; A10 je živá, ale nemá žádné záznamy od chvíle, kdy
+její id opustila průchody). Dva testy v CI brání tomu, aby tento seznam
 nepozorovaně zetlel: `accepted-divergences.test.ts` vynucuje, že každý akceptovaný
 graf se stále liší, a `registry-staleness.test.ts` selže, když záznam v registru
 některého modulu přestane odpovídat svému zapsanému řádku průchodu.
@@ -153,8 +153,8 @@ překlopí počet segmentů fitovaného splinu (zbylá 2 id,
 rozdíl pouze v pozici bez překlopení počtu kusů). Akceptováno na úrovni stopy
 modulu přes `test/corpus/accepted-divergences-engines.json`, připojeno do
 `PARITY-twopi.md` pomocí `parity-report.ts` — stejné připojení, jaké provádí
-`accepted.ts` pro `PARITY-dot.md` na stopě dot. Všech devět id nyní na xdot stopě twopi hlásí
-`oracle-nondeterministic`, protože se na nich mění sama nativní verze: viz odstavec o
+`accepted.ts` pro `PARITY-dot.md` na stopě dot. Až do [U13](#u13) všech devět id na xdot stopě twopi hlásilo
+`oracle-nondeterministic`, protože se na nich měnila sama nativní verze: viz odstavec o
 rozhodnutí níže.
 
 Analýza příčiny u `oldarrows` (2026-07-28) určila přesné místo překlopení
@@ -272,8 +272,7 @@ Míra úspěšnosti `neato` vzrostla z 90.5 %, když fúzovaná stresová jádra
 16.1 dorazila do produkční cesty kD (následné práce po 16.1, část 5, T15): 83 id, která
 se lišila kvůli driftu řešiče, nyní prochází, mezi nimi dříve přijatý zbytek pro
 jednotlivé id `2619_2`, jehož přijetí je zrušeno; u graphviz 16.1.2 byla dvě id `neato` mimo
-±0.5pt `2784` (A10) a `2371` (drift A1); u 16.1.3 je `2784` mimo průchody do příštího průzkumu
-`dot` (#358) a `2371` je jediné.)
+±0.5pt `2784` (A10) a `2371` (drift A1); u 16.1.3 je `2784` mimo průchody (A10) a `2371` je jediné.)
 
 (První průchod, 2026-07-11 při 762 položkách, naměřil 263/311/260 v rámci
 ±0.5pt — skok na současné míry přinesly od té doby nasazené opravy jednotlivých id,
@@ -326,13 +325,11 @@ stopa `flatedge` shodná a se skutečným `pow` z macOS za doplňkem Node-API m�
 které neprošly, bitově shodné stopy (zbylé 4, všechny `overlap=false`, se liší jen u `xfinal`).
 Pořadí operací a fúze v řešiči, multilevelu, quadtree a řídkém kódu byly vyloučeny. Jde o libm
 hostitele, přijatou v rámci A1 (viz položku `pow` v seznamu známých mezer níže); `src/` se
-nezměnil, počty tedy zůstávají na 632 z 929. Experiment pouze na macOS dosáhl asi 923 z 929;
+nezměnil, počty tedy zůstaly na 632 z 929 z tehdejšího průchodu. Experiment pouze na macOS dosáhl asi 923 z 929;
 měří `pow` orákula a není to nic, co by knihovna zvládla na každém hostiteli. `Math.pow` v
 odpudivé síle projde 153 z 292, ale zhorší 6 idů, které dnes procházejí, proto nebyl použit.
 Řádek sfdp v tabulce se rovná řádku v
-[`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3 odlišné
-plus 291 přijatých dává 294 u graphviz 16.1.3 a jedno id (`linux.x86-neatosplines_neato1`) je
-tam vedeno jako nedeterministické u orákula.
+[`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 663 z 955 prochází a zbývajících 292 je přijatých.
 
 Akceptace třídy níže formalizuje vyviněnou množinu; aktuální počty v přehledech
 jednotlivých modulů
@@ -1030,10 +1027,6 @@ případech blízkých nule. Do graphviz!5265 ([U12](#u12)) se funkce jmenovala 
 („destination point not in any triangle“): `makeMultiSpline` se pak u každého sloučeného
 2-cyklu vracelo k prostému vedení. Od [#450](https://github.com/knowvah/dot-engine/issues/450)
 převezme na obou stranách koncový bod ležící mimo o méně než 1e-6 nejbližší trojúhelník.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1364,8 +1357,8 @@ imagemap může při zatíženém stroji také vypadat jako chyba orákula. Na `
 `2783` má stejný tvar jako `2784` a do průchodů vstoupilo u graphviz 16.1.2. U 16.1.2 jeho 15
 řádků s chybou portace nemělo záznam v registru, takže je dashboardy ukazovaly jako
 neakceptované chyby portace, a stejně tak řádky `json` u `2784` na `twopi`, `neato`, `fdp` a
-`sfdp`. Od `1ac8efd5` až do výše uvedených záznamů pro 16.1.3 neměl záznam žádný z těch 30
-řádků.
+`sfdp`. Od `1ac8efd5`, který vyřadil záznamy pro `2784`,
+nemá záznam ani jedno z těch dvou id.
 
 **Co se děje.** `lib/pack/pack.c` zaznamenává buňky, které komponenta zabírá, do `PointSet`. U
 `2784` (jediný uzel vysoký 3e16 pt, `splines="ortho"`) věrná celočíselná aritmetika
@@ -1749,8 +1742,8 @@ ukončení nativní verze u `2750` pochází z knihovny ([vstupy z 16.1.3](#inpu
 této tabulce není.
 
 **Průzkum `dot`, 26 id**, podle první chyby, kterou rozvržení ohlásí. 25 jich bylo v průzkumu u
-16.1.1 (všechna conformant kromě `2781` a `2781_1`, která byla structural-match). Zbývající 1
-připustil [#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Opětovný průzkum u
+16.1.1 (všechna conformant kromě `2781` a `2781_1`, která byla structural-match). Další jedno, `2746`,
+připustil [#298](https://github.com/knowvah/dot-engine/issues/298). Opětovný průzkum u
 16.1.3 je zaznamenává jako chybu orákula.
 
 | první chyba | id |

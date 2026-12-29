@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # Renderizar para outros formatos
@@ -34,6 +34,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` também aceita três nomes que o tipo não lista. Em TypeScript, escreva uma conversão
+de tipo, como `'json0' as OutputFormat`.
+
+| Nome | O que é |
+|---|---|
+| `'json0'` | `'json'` sem as etapas de desenho |
+| `'imap-np'` | `'imap'` com um retângulo para cada nó e nada para as linhas das arestas |
+| `'cmapx-np'` | `'cmapx'` com um retângulo para cada nó e nada para as linhas das arestas |
 
 ## Quando usar cada um
 

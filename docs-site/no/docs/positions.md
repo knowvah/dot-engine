@@ -1,6 +1,6 @@
 ---
 description: Si hvor nodene skal, og bare tegn
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -117,8 +117,8 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-Lar tallene være som de er i stedet for å flytte tegningen ned til venstre. I dot-engine gjør
-bare `nop` dette; neato ignorerer den, men ikke i Graphviz. Du ser det i tekstformatene, der
+Lar tallene være som de er i stedet for å flytte tegningen ned til venstre. I dot-engine
+virker den bare med `nop`. I Graphviz virker den med neato også. Du ser det i tekstformatene, der
 posisjonene står.
 
 ```dot sample engine=nop

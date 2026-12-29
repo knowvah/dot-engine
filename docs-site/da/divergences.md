@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -46,8 +46,9 @@ nedenfor), er
 Værktøjerne forbinder den ved rapporttidspunktet: `PARITY-dot.md` adskiller **accepterede
 afvigelser** fra den **sporede** efterslæbskø, og regel-gaten henter sin
 tilladelsesliste derfra. Prosaafsnittene nedenfor forklarer hver post (A1 er aktiv;
-A2, A3, A6b og A8 er lukkede og bevaret som historik; A10 har ingen aktiv post, siden graphviz 16.1.3 tog
-dets id'er ud af kørslerne). To CI-tests forhindrer, at denne liste stille
+A2, A3, A6b, A8, A11, A13 og
+A18 er lukkede og bevaret som historik; A10 er aktiv, men har ingen poster, siden dens id'er
+forlod kørslerne). To CI-tests forhindrer, at denne liste stille
 rådner op: `accepted-divergences.test.ts` sikrer, at hver accepteret graf stadig
 afviger, og `registry-staleness.test.ts` fejler, når en post i et register pr.
 motor ikke længere stemmer overens med sin committede kørselsrække.
@@ -151,8 +152,9 @@ løsning, vipper den tilpassede splines segmentantal (de øvrige 2 id'er,
 rent positionsdelta uden vip i stykketallet). Accepteret på motorsporniveau
 via `test/corpus/accepted-divergences-engines.json`, forbundet i
 `PARITY-twopi.md` af `parity-report.ts` — den samme forbindelse, som `accepted.ts` udfører
-for dot-sporets `PARITY-dot.md`. Alle ni id'er lyder nu `oracle-nondeterministic`
-på twopi's xdot-spor, fordi det native program selv varierer på dem: se afsnittet om
+for dot-sporets `PARITY-dot.md`. Indtil [U13](#u13) lød alle ni id'er
+`oracle-nondeterministic` på twopi's xdot-spor, fordi det native program selv varierede på
+dem: se afsnittet om
 afgørelsen nedenfor.
 
 `oldarrows`-RCA'en (2026-07-28) udpegede det præcise vippested for familiens
@@ -271,7 +273,7 @@ mission.
 Beståprocenten for `neato` steg fra 90.5%, da de sammensmeltede stress-kerner fra
 16.1-disassemblyen nåede den produktive kD-sti (post-16.1-opfølgninger del 5, T15): 83
 id'er, der afveg på grund af solver-drift, består nu, blandt dem den tidligere
-accepterede rest pr. id `2619_2`, hvis accept er trukket tilbage; ved graphviz 16.1.2 var de to `neato`-id'er uden for ±0.5pt `2784` (A10) og `2371` (A1-drift); ved 16.1.3 er `2784` ude af kørslerne indtil næste `dot`-undersøgelse (#358), og `2371` er den eneste.)
+accepterede rest pr. id `2619_2`, hvis accept er trukket tilbage; ved graphviz 16.1.2 var de to `neato`-id'er uden for ±0.5pt `2784` (A10) og `2371` (A1-drift); ved 16.1.3 er `2784` ude af kørslerne (A10), og `2371` er den eneste.)
 
 (Den første kørsel, 2026-07-11 ved 762 elementer, målte 263/311/260 inden for
 ±0.5pt — springet til de nuværende rater kom fra rettelser pr. id, som er landet siden,
@@ -321,7 +323,7 @@ dashboards pr. motor
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Hvor sfdp's solverdrift begynder (del 10, T2).** En instrumenteret nativ sfdp, sporet mod porten på små id'er, afviger første gang i sidste bit af `pow(dist, 1-p)` i frastødningskraften (`lib/sfdpgen/spring_electrical.c:625,617`; porten `spring-electrical.ts:260`). På `flatedge` giver `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` nativt og `...8812p+2` i porten; `graphs-p` og `1767` begynder på samme måde. Adaptiv køling forstærker bitten: den når `x[0]` i iteration 5, `max|dx|` er 2.4e-9 i iteration 100 og 3.9e-5 i 200, og trinnet vipper i iteration 244. To kontrollerede kørsler bekræfter det. Med nativets bit ved netop disse 8 kald bliver `flatedge`s spor på 62090 linjer identisk, og med macOS' rigtige `pow` bag et Node-API-tilføjelsesmodul har 288 af de 292 id'er, der ikke bestod, bit-identiske spor (de øvrige 4, alle `overlap=false`, adskiller sig kun ved `xfinal`). Rækkefølge af operationer og fusion i solveren, multilevel, quadtree og sparse-kode er udelukket. Det er værtens libm, accepteret under A1 (se `pow`-punktet i listen over kendte huller nedenfor); `src/` blev ikke ændret, så tallene forbliver 632 af 929. Eksperimentet, der kun kørte på macOS, nåede cirka 923 af 929; det måler orakelets `pow` og er ikke noget, biblioteket kan på enhver vært. `Math.pow` i frastødningskraften består 153 af de 292, men får 6 id'er, der består i dag, til at gå tilbage, så den blev ikke anvendt. Tabellens sfdp-række er lig med den i [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3 afvigende plus 291 accepterede giver de 294 ved graphviz 16.1.3, og ét id (`linux.x86-neatosplines_neato1`) står der som ikke-deterministisk hos oraklet.
+**Hvor sfdp's solverdrift begynder (del 10, T2).** En instrumenteret nativ sfdp, sporet mod porten på små id'er, afviger første gang i sidste bit af `pow(dist, 1-p)` i frastødningskraften (`lib/sfdpgen/spring_electrical.c:625,617`; porten `spring-electrical.ts:260`). På `flatedge` giver `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` nativt og `...8812p+2` i porten; `graphs-p` og `1767` begynder på samme måde. Adaptiv køling forstærker bitten: den når `x[0]` i iteration 5, `max|dx|` er 2.4e-9 i iteration 100 og 3.9e-5 i 200, og trinnet vipper i iteration 244. To kontrollerede kørsler bekræfter det. Med nativets bit ved netop disse 8 kald bliver `flatedge`s spor på 62090 linjer identisk, og med macOS' rigtige `pow` bag et Node-API-tilføjelsesmodul har 288 af de 292 id'er, der ikke bestod, bit-identiske spor (de øvrige 4, alle `overlap=false`, adskiller sig kun ved `xfinal`). Rækkefølge af operationer og fusion i solveren, multilevel, quadtree og sparse-kode er udelukket. Det er værtens libm, accepteret under A1 (se `pow`-punktet i listen over kendte huller nedenfor); `src/` blev ikke ændret, så tallene forblev de 632 af 929 fra den kørsel. Eksperimentet, der kun kørte på macOS, nåede cirka 923 af 929; det måler orakelets `pow` og er ikke noget, biblioteket kan på enhver vært. `Math.pow` i frastødningskraften består 153 af de 292, men får 6 id'er, der består i dag, til at gå tilbage, så den blev ikke anvendt. Tabellens sfdp-række er lig med den i [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 663 af 955 består, og de øvrige 292 er accepterede.
 
 **Klasseaccept af A1-drift (iterative motorer, beregnet medlemskab).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -1347,8 +1349,8 @@ når maskinen er belastet. På `dot`, `osage` og `patchwork` består begge.
 `2783` har samme form som `2784` og kom med i kørslerne ved graphviz 16.1.2. Ved
 16.1.2 havde dets 15 porteringsfejl-rækker ingen registerpost, så dashboards viste
 dem som uaccepterede porteringsfejl; det samme gjorde de `2784`'s `json`-rækker på
-`twopi`, `neato`, `fdp` og `sfdp`. Fra `1ac8efd5` og indtil 16.1.3-posterne ovenfor
-havde ingen af de 30 rækker en.
+`twopi`, `neato`, `fdp` og `sfdp`. Siden `1ac8efd5`, som pensionerede posterne for `2784`,
+har ingen af de to id'er en.
 
 **Hvad der sker.** `lib/pack/pack.c` registrerer de celler, en komponent optager,
 i et `PointSet`. For `2784` (en enkelt knude, 3e16 pt høj, `splines="ortho"`)
@@ -1671,8 +1673,8 @@ biblioteket ([16.1.3-input](#inputs-16-1-3)), så den er ikke i denne tabel.
 
 **`dot`-undersøgelsen, 26 id'er**, efter den første fejl, layoutet melder. 25 var i
 undersøgelsen ved 16.1.1 (alle conformant undtagen `2781` og `2781_1`, som var
-structural-match). Den anden 1 kom med ved
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Den nye kørsel af
+structural-match). Den sidste, `2746`, kom med ved
+[#298](https://github.com/knowvah/dot-engine/issues/298). Den nye kørsel af
 undersøgelsen ved 16.1.3 registrerer den som en orakelfejl.
 
 | første fejl | id'er |

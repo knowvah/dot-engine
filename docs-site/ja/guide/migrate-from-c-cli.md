@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # C の `dot` コマンドラインツールからの移行
@@ -45,7 +45,7 @@ render(g, 'svg', { engine: 'neato' });
 
 ## `-T<format>` — 出力形式
 
-`renderSvg` は SVG 専用です。それ以外には `render(g, format, opts?)` を使ってください。@knowvah/dot-engine の `OutputFormat` ユニオンは、次の `-T` ターゲットをカバーします。
+`renderSvg` は SVG 専用です。それ以外には `render(g, format, opts?)` を使ってください。これがカバーする `-T` ターゲットは次のとおりです。
 
 | `-T` の値 | @knowvah/dot-engine の `format` 文字列 | 備考 |
 |---|---|---|
@@ -53,10 +53,15 @@ render(g, 'svg', { engine: 'neato' });
 | `-Tdot` | `'dot'` | レイアウト属性（`pos`、`bb`、...）が追加された DOT ソース |
 | `-Txdot` | `'xdot'` | DOT に `_draw_` / `_ldraw_` の xdot 命令を加えたもの |
 | `-Tjson` | `'json'` | グラフ全体の JSON |
+| `-Tjson0` | `'json0'` | 描画手順を含まない `json` |
 | `-Tplain` | `'plain'` | 空白区切りのノード / エッジのジオメトリ |
 | `-Tplain-ext` | `'plain-ext'` | `plain` に、エッジのポート座標を加えたもの |
 | `-Timap` | `'imap'` | サーバーサイドの HTML イメージマップ |
+| `-Timap_np` | `'imap-np'` | 各ノードに長方形を 1 つ置き、エッジの線には何も置かない `imap` |
 | `-Tcmapx` | `'cmapx'` | クライアントサイドの HTML `<map>` 要素 |
+| `-Tcmapx_np` | `'cmapx-np'` | 各ノードに長方形を 1 つ置き、エッジの線には何も置かない `cmapx` |
+
+`OutputFormat` 型には `'json0'`、`'imap-np'`、`'cmapx-np'` が含まれません。TypeScript では、`'json0' as OutputFormat` のようにキャストを書いてください。
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

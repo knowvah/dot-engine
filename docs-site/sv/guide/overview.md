@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Översikt
 
@@ -91,11 +91,11 @@ renderas igen läses dessa värden, och grafens `_draw_` eller `_background`
 spelas upp på nytt, så en andra `xdot`-rendering skiljer sig från den första,
 precis som native.
 
-## De tre ingångspunkterna — vilken dörr?
+## Ingångspunkterna — vilken dörr? {#de-tre-ingangspunkterna-—-vilken-dorr}
 
-@knowvah/dot-engine levereras med tre ingångspunkter: rotpaketet återexporterar allt
-från de andra två, så du behöver bara gå förbi det när du vill ha en
-smalare importyta.
+@knowvah/dot-engine levereras med fyra ingångspunkter. Rotpaketet återexporterar allt
+från `/api` och `/render`, så du behöver bara de två när du vill ha en
+smalare importyta. `/topfish` är separat.
 
 | Jag vill …                                            | Använd                                 |
 |--------------------------------------------------------|-----------------------------------------|

@@ -1,5 +1,5 @@
 ---
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 description: Keverjen egy címkében vastag betűt, színeket és méreteket
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 Mire kell figyelni:
 
-- Csak úgy néz ki, mint a HTML. Az ezen az oldalon és a [táblázatoknál](./html-tables)
-  szereplő elemeken kívül nincs más.
+- Csak úgy néz ki, mint a HTML. Csak az ezen az oldalon szereplő elemek, a
+  [táblázatoknál](./html-tables) szereplők és a képletekhez a [`MATH`](./math#math) létezik.
 - Zárjon le minden elemet: `<BR/>`, nem `<BR>`.
 - A szövegben a `&`, a `<` és a `>` jelet `&amp;`, `&lt;` és `&gt;` alakban írja.
 - A `\n` és a többi fordított perjeles kód nem működik. Használja a `<BR/>` elemet.

@@ -1,6 +1,6 @@
 ---
 description: Használjon egymáshoz illő színeket
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Ezek a ColorBrewer térképekhez készült sémái. A név két részből áll: a családéból, és abból,
-hány színt szeretne, 3-tól 8-ig, 9-ig, 11-ig vagy 12-ig. Így a `blues3` három kéket, a
-`blues9` pedig kilencet tartalmaz. Azt a legkisebbet válassza, amelyben elég van: annak a
-színeit a legkönnyebb megkülönböztetni.
+hány színt szeretne. A legkevesebb 3; a legtöbb 8, 9, 11 vagy 12, ez a családtól függ. Így a
+`blues3` három kéket, a `blues9` pedig kilencet tartalmaz. Azt a legkisebbet válassza, amelyben
+elég van: annak a színeit a legkönnyebb megkülönböztetni.
 
 ## colorscheme {#colorscheme}
 

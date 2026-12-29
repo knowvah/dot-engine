@@ -1,6 +1,6 @@
 ---
 description: Lisää solmuun kuva
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-`width`, `height` ja `both` muuttavat vain kuvalle varattua tilaa, yhteen tai molempiin
-suuntiin. SVG ei venytä kuvaa, joten kuva voi päätyä tuon tilan yläreunaan tai vasempaan
-reunaan. Näin on myös Graphvizissä. Käytä arvoa `true`.
+Kun arvo on `width`, `height` tai `both`, vain kuvalle varattu tila kasvaa: leveyssuunnassa,
+korkeussuunnassa tai molemmissa. SVG ei venytä kuvaa, joten kuva voi päätyä tuon tilan
+yläreunaan tai vasempaan reunaan. Näin on myös Graphvizissä. Käytä arvoa `true`.
 
 Jos solmussa on [`fixedsize=true`](./node-size#fixedsize) ja se on liian pieni, kuva
 pienenee aina. Arvolla `imagescale=true` se myös keskitetään.
@@ -99,9 +99,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-Graphvizissä hakemistot, joista se etsii kuvia. dot-engine ei avaa tiedostoja, joten tämä ei
-tee mitään: kirjoita koko osoite `image`-attribuuttiin. Graphvizissä `image` voi tällöin
-sisältää pelkän tiedoston nimen, ilman `/`-merkkiä.
+Luettelo hakemistoista, joista Graphviz etsii kuvaa, jos `image` on pelkkä tiedoston nimi,
+ilman `/`-merkkiä. dot-engine ei avaa tiedostoja, joten tämä ei tee tässä mitään:
+kirjoita koko osoite `image`-attribuuttiin.
 
 ```dot sample
 digraph {

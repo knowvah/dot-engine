@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Yleiskatsaus
 
@@ -90,11 +90,11 @@ Renderöinti muuttaa graafia, kuten Graphvizissä. `dot`-, `xdot`- tai
 `_draw_` tai `_background` toistetaan, joten toinen `xdot`-renderöinti eroaa
 ensimmäisestä, kuten natiivissakin.
 
-## Kolme sisääntulopistettä — mikä ovi?
+## Sisääntulopisteet — mikä ovi? {#kolme-sisaantulopistetta-—-mika-ovi}
 
-@knowvah/dot-engine sisältää kolme sisääntulopistettä: juuripaketti vie uudelleen kaiken
-kahdesta muusta, joten sen ohi tarvitsee mennä vain, kun haluat
-suppeamman tuontipinnan.
+@knowvah/dot-engine sisältää neljä sisääntulopistettä. Juuripaketti vie uudelleen kaiken
+poluista `/api` ja `/render`, joten niitä kahta tarvitset vain, kun haluat
+suppeamman tuontipinnan. `/topfish` on erillinen.
 
 | Haluan…                                               | Käytä                                  |
 |--------------------------------------------------------|-----------------------------------------|

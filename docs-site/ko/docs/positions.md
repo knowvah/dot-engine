@@ -1,6 +1,6 @@
 ---
 description: 노드가 놓일 곳을 정하고, 그리기만 하세요
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -120,8 +120,7 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 그림을 왼쪽 아래로 옮기지 않고 수치를 그대로 둡니다. dot-engine에서는
-`nop`만 이렇게 합니다. neato는 이 속성을 무시하지만, Graphviz에서는 그렇지
-않습니다. 결과는 위치가 담기는 텍스트 형식에서 볼 수 있습니다.
+`nop`에서만 동작합니다. Graphviz에서는 neato에서도 동작합니다. 결과는 위치가 담기는 텍스트 형식에서 볼 수 있습니다.
 
 ```dot sample engine=nop
 graph {

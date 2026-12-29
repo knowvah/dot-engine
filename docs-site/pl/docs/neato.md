@@ -1,6 +1,6 @@
 ---
 description: Dostrój rysunek sieci
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -93,9 +93,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Z `true` i z `mode=ipsep` krawędzie są skierowane w dół. Z `hier` węzły są też umieszczane na
-poziomach. W dot-engine `hier` może umieścić węzeł o kilka punktów od miejsca, w którym ma go
-Graphviz.
+Działa z `mode=ipsep`. Z `diredgeconstraints=true` krawędzie są skierowane w dół. Z
+`diredgeconstraints=hier` węzły są też umieszczane na poziomach. W dot-engine ta wartość może
+umieścić węzeł o kilka punktów od miejsca, w którym ma go Graphviz.
 
 ```dot sample engine=neato
 digraph {

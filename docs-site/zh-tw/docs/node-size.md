@@ -1,6 +1,6 @@
 ---
 description: 讓節點變大、變小或全都一樣大
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -42,7 +42,7 @@ graph {
 
 設為 `true` 時，節點的大小就是您設定的大小，即使文字放不下。文字會超出節點，並產生警告。
 
-設為 `shape` 時，對輪廓做同樣的事，但版面配置會為文字保留空間。適合用於名稱很長的小符號。不會有警告。
+設為 `fixedsize=shape` 時，輪廓的大小也正是該大小，但版面配置會為文字保留空間。適合用於名稱很長的小符號。不會有警告。
 
 ```dot sample
 graph {

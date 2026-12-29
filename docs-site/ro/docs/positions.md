@@ -1,6 +1,6 @@
 ---
 description: Spuneți unde merg nodurile și doar desenați
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -117,8 +117,8 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-Lasă numerele cum sunt, în loc să mute desenul în stânga jos. În dot-engine numai `nop` face
-asta; neato îl ignoră, deși nu și în Graphviz. Se vede în formatele text, unde sunt
+Lasă numerele cum sunt, în loc să mute desenul în stânga jos. În dot-engine funcționează numai
+cu `nop`. În Graphviz funcționează și cu neato. Se vede în formatele text, unde sunt
 pozițiile.
 
 ```dot sample engine=nop

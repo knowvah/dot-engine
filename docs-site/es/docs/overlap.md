@@ -1,6 +1,6 @@
 ---
 description: Evita que los nodos se tapen unos a otros
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,7 +62,7 @@ graph {
 ```
 
 Sin el `+`, el número indica en cuánto se agrandan los nodos: `0.5` añade la mitad de su
-tamaño. `overlap=false` lo ignora en ese caso.
+tamaño. Con `overlap=false`, un número sin el `+` no hace nada.
 
 ## esep {#esep}
 
@@ -101,9 +101,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Para `prism`: el tamaño que tiene el dibujo antes de que empiece. Por debajo de cero, el
-número se multiplica por el tamaño medio de un nodo. Por encima de cero, escala el dibujo.
-Con `0` no se escala nada, lo que da un resultado más compacto.
+Para `prism`, que primero escala el dibujo y después elimina los solapamientos. Un número
+por encima de cero es la propia escala. Uno por debajo de cero se multiplica por el tamaño
+medio de un nodo. Con `0` no se escala nada, lo que da un resultado más compacto.
 
 ```dot sample engine=neato
 graph {

@@ -1,6 +1,6 @@
 ---
 description: Schreiben Sie eine Formel in ein Label
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -50,6 +50,25 @@ digraph {
 - `\N` ist weiterhin der [Name des Knotens](./labels#syntax-escape-n), und `\n` beginnt eine
   neue Zeile, aber nur, wenn kein Buchstabe folgt: `\nu` ist ein griechischer Buchstabe.
 - Es bewirkt nichts bei Records und HTML-artigen Labels und erzeugt eine Warnung.
+
+## Formeln über mehrere Zeilen {#lines}
+
+Setzen Sie die Zeilen in eine Umgebung wie `aligned`. Jedes `&` ist eine Stelle, an der die Zeilen
+ausgerichtet werden, und `\\` beginnt die nächste Zeile.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Aus einem LaTeX-Dokument kopieren Sie eine Formel, mit dem `\begin{…}` und dem `\end{…}` um sie
+herum: Ohne sie ist `&` ein Fehler. Lassen Sie `\documentclass`, `\usepackage` und
+`\begin{document}` weg. Ein Label enthält eine Formel, kein Dokument.
 
 ## MATH {#math}
 

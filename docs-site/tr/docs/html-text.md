@@ -1,6 +1,6 @@
 ---
 description: Tek bir etikette kalın yazıyı, renkleri ve boyutları karıştırın
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 Dikkat etmeniz gerekenler:
 
-- Yalnızca HTML'ye benzer. Var olan öğeler, bu sayfadakiler ile
-  [tablolar](./html-tables) için olanlardan ibarettir.
+- Yalnızca HTML'ye benzer. Yalnızca bu sayfadaki öğeler,
+  [tablolar](./html-tables) için olanlar ve formüller için [`MATH`](./math#math) vardır.
 - Her öğeyi kapatın: `<BR/>` yazın, `<BR>` değil.
 - Metindeki `&`, `<` ve `>` karakterlerini `&amp;`, `&lt;` ve `&gt;` olarak yazın.
 - `\n` ve ters eğik çizgili diğer kodlar çalışmaz. `<BR/>` kullanın.

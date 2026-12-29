@@ -1,5 +1,5 @@
 ---
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 description: Tegye a csúcsokat nagyobbá, kisebbé vagy mind egyformává
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -49,8 +49,8 @@ vannak megadva.
 `true` értékkel a csúcs pontosan akkora, amekkorára beállította, akkor is, ha a szöveg nem fér
 el benne. Ilyenkor a szöveg kilóg, és figyelmeztetést kap.
 
-A `shape` érték ugyanezt teszi a körvonallal, de az elrendezés helyet hagy a szövegnek.
-Használja hosszú nevű kis szimbólumokhoz. Nincs figyelmeztetés.
+`fixedsize=shape` értékkel a körvonal is pontosan akkora, de az elrendezés helyet hagy a
+szövegnek. Használja hosszú nevű kis szimbólumokhoz. Nincs figyelmeztetés.
 
 ```dot sample
 graph {

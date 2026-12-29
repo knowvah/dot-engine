@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Aloitus
 
@@ -9,7 +9,7 @@ puhtaana TypeScriptinä — ilman C:tä: ei natiivia Graphviz-binääriä eikä 
 
 ::: tip Uusi kirjaston parissa?
 Lue ensin [Yleiskatsaus](/fi/guide/overview) — se kartoittaa putken
-(jäsennä/rakenna → asettelu → renderöi / lue geometria) ja kolme sisääntulopistettä
+(jäsennä/rakenna → asettelu → renderöi / lue geometria) ja sisääntulopisteet
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), jotta tiedät,
 mitä ovea käyttää, ennen kuin asennat mitään.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Ei ajonaikaisia riippuvuuksia. `canvas`-paketti on valinnainen vertaisriippuvuus
 (peer dependency), jota tarvitaan vain isäntäympäristöä myötäilevään tekstin mittaukseen
-Nodessa — katso [Tekstin mittaus](/fi/guide/text-measurement). Paketti sisältää kolme
-sisääntulopistettä (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`),
+Nodessa — katso [Tekstin mittaus](/fi/guide/text-measurement). Paketti sisältää neljä
+sisääntulopistettä (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`),
 joilla jokaisella on omat `.d.ts`-tyyppimäärittelynsä, määrittelykarttansa ja lähdekarttansa —
 ”siirry määrittelyyn” vie oikeaan TypeScript-lähdekoodiin, joka toimitetaan
 koosteen rinnalla.
@@ -77,7 +78,7 @@ on yhden kappaleen johdanto.
 
 ## Seuraavat askeleet
 
-- [Yleiskatsaus](/fi/guide/overview) — ajattelumalli ja kolme sisääntulopistettä.
+- [Yleiskatsaus](/fi/guide/overview) — ajattelumalli ja sisääntulopisteet.
 - [Asettelumoottorit](/fi/guide/engines) — kahdeksan moottoria ja milloin kutakin käytetään.
 - [Graafin rakentaminen koodissa](/fi/guide/build-a-graph) — `createGraph`-rakentaja.
 - [Reseptit](/fi/guide/recipes) — tehtäväkeskeisiä, ajettavia ratkaisuja.

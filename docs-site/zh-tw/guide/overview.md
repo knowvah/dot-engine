@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # 概覽
 
@@ -65,9 +65,9 @@ digraph pipeline {
 
 轉譯會改變圖，與 Graphviz 一致。`dot`、`xdot` 或 `json` 轉譯之後，`g.attrs` 中保存著版面配置屬性（`pos`、`width`、`height`、`bb` 與繪製屬性）；任何版面配置都會寫入 `bb`。再次轉譯同一個 `Graph` 會讀取這些值，並且會重播圖的 `_draw_` 或 `_background`，因此第二次 `xdot` 轉譯與第一次不同，與原生一致。
 
-## 三個進入點——該選哪一個？ {#the-three-entry-points-which-door}
+## 進入點——該選哪一個？ {#the-three-entry-points-which-door}
 
-@knowvah/dot-engine 提供三個進入點：根套件會重新匯出另外兩個的所有內容，因此只有在您想要較窄的匯入範圍時，才需要繞過它。
+@knowvah/dot-engine 提供四個進入點。根套件會重新匯出 `/api` 和 `/render` 的所有內容，因此只有在您想要較窄的匯入範圍時，才需要那兩個。`/topfish` 是獨立的。
 
 | 我想要…                                            | 使用                                    |
 |--------------------------------------------------------|-----------------------------------------|

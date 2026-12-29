@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migreren vanaf de `dot`-commandoregeltool
@@ -56,7 +56,7 @@ conformiteitsklasse ervan.
 ## `-T<format>` — het uitvoerformaat
 
 `renderSvg` geeft alleen SVG; gebruik `render(g, format, opts?)` voor al het
-andere. De `OutputFormat`-union van @knowvah/dot-engine dekt deze `-T`-doelen:
+andere. Dit zijn de `-T`-doelen die deze functie dekt:
 
 | `-T`-waarde | @knowvah/dot-engine-`format`-string | Opmerkingen |
 |---|---|---|
@@ -64,10 +64,16 @@ andere. De `OutputFormat`-union van @knowvah/dot-engine dekt deze `-T`-doelen:
 | `-Tdot` | `'dot'` | DOT-broncode met toegevoegde lay-out-attributen (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + xdot-instructies `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | volledige graaf als JSON |
+| `-Tjson0` | `'json0'` | `json` zonder de tekenstappen |
 | `-Tplain` | `'plain'` | door witruimte gescheiden geometrie van knopen en kanten |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, plus poortcoördinaten op kanten |
 | `-Timap` | `'imap'` | server-side HTML-afbeeldingskaart |
+| `-Timap_np` | `'imap-np'` | `imap` met een rechthoek voor elke knoop en niets voor de lijnen van kanten |
 | `-Tcmapx` | `'cmapx'` | client-side HTML-`<map>`-element |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` met een rechthoek voor elke knoop en niets voor de lijnen van kanten |
+
+Het type `OutputFormat` vermeldt `'json0'`, `'imap-np'` en `'cmapx-np'` niet: schrijf in
+TypeScript een cast, zoals `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

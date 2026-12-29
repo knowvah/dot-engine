@@ -1,6 +1,6 @@
 ---
 description: Düğümlerin birbirini örtmesini önleyin
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -61,7 +61,8 @@ graph {
 ```
 
 `+` olmadan sayı, düğümlerin ne kadar büyütüleceğini söyler: `0.5` boyutlarının yarısını
-ekler. O zaman `overlap=false` onu yok sayar.
+ekler. `overlap=false` ile `+` olmayan bir
+sayı hiçbir şey yapmaz.
 
 ## esep {#esep}
 
@@ -99,9 +100,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-`prism` için: başlamadan önce çizimin ne kadar büyük olacağı. Sıfırın altında sayı, bir
-düğümün ortalama boyutuyla çarpılır. Sıfırın üstünde çizimi ölçekler. `0` ile hiçbir şey
-ölçeklenmez, bu da daha sıkı bir sonuç verir.
+`prism` içindir; o, önce çizimi ölçekler, sonra çakışmaları giderir. Sıfırın üstündeki bir
+sayı ölçeğin kendisidir. Sıfırın altındaki bir sayı, bir düğümün ortalama boyutuyla
+çarpılır. `0` ile hiçbir şey ölçeklenmez, bu da daha sıkı bir sonuç verir.
 
 ```dot sample engine=neato
 graph {

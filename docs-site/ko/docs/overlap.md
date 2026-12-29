@@ -1,6 +1,6 @@
 ---
 description: 노드가 서로 가리지 않게 하세요
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,7 +62,7 @@ graph {
 ```
 
 `+`가 없으면 그 수는 노드를 얼마나 크게 만들지를 나타냅니다. `0.5`는 크기의
-절반을 더합니다. 이 경우 `overlap=false`는 그 값을 무시합니다.
+절반을 더합니다. `overlap=false`에서는 `+` 없는 수는 아무 일도 하지 않습니다.
 
 ## esep {#esep}
 
@@ -101,9 +101,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-`prism`에 쓰는 속성으로, 시작하기 전에 그림이 얼마나 큰지 정합니다. 0보다
-작으면 그 수에 노드의 평균 크기를 곱합니다. 0보다 크면 그림의 배율을
-바꿉니다. `0`이면 배율을 바꾸지 않아 더 촘촘한 결과가 나옵니다.
+먼저 그림의 배율을 바꾼 다음 겹침을 없애는 `prism`에 쓰는 속성입니다. 0보다
+큰 수는 그 자체가 배율입니다. 0보다 작은 수에는 노드의 평균 크기를
+곱합니다. `0`이면 배율을 바꾸지 않아 더 촘촘한 결과가 나옵니다.
 
 ```dot sample engine=neato
 graph {

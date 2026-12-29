@@ -1,6 +1,6 @@
 ---
 description: 在一個標籤中混用粗體、顏色和大小
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,7 +18,7 @@ COLOR="red">90°</FONT>>]
 
 需要注意的事項：
 
-- 它只是看起來像 HTML。只有本頁和[表格](./html-tables)頁面中的元素存在。
+- 它只是看起來像 HTML。只有本頁中的元素、[表格](./html-tables)頁面中的元素，以及用於公式的 [`MATH`](./math#math)。
 - 每個元素都要結束：要寫 `<BR/>`，不是 `<BR>`。
 - 文字中的 `&`、`<` 和 `>` 要寫作 `&amp;`、`&lt;` 和 `&gt;`。
 - `\n` 和其他帶反斜線的代碼無效。請使用 `<BR/>`。

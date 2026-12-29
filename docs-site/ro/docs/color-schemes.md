@@ -1,6 +1,6 @@
 ---
 description: Folosiți culori care merg bine împreună
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Acestea sunt schemele din ColorBrewer, făcute pentru hărți. Numele are două părți: cel al
-familiei și câte culori doriți, de la 3 până la 8, 9, 11 sau 12. Astfel, `blues3` are trei
-nuanțe de albastru, iar `blues9` are nouă. Luați-o pe cea mai mică ce are destule: culorile ei
-se deosebesc cel mai ușor.
+familiei și câte culori doriți. Minimul este 3; maximul este 8, 9, 11 sau 12, în funcție de
+familie. Astfel, `blues3` are trei nuanțe de albastru, iar `blues9` are nouă. Luați-o pe cea
+mai mică ce are destule: culorile ei se deosebesc cel mai ușor.
 
 ## colorscheme {#colorscheme}
 

@@ -1,6 +1,6 @@
 ---
 description: Kasutage värve, mis sobivad hästi kokku
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,8 +20,8 @@ digraph {
 ```
 
 Need on ColorBreweri skeemid, tehtud kaartide jaoks. Nimel on kaks osa: perekonna oma ja
-see, mitu värvi soovite, alates 3-st kuni 8, 9, 11 või 12-ni. Nii on `blues3` skeemis kolm
-sinist ja `blues9` skeemis üheksa. Võtke väikseim, milles neid on piisavalt: selle värve on
+see, mitu värvi soovite. Vähim on 3; suurim on 8, 9, 11 või 12, mis oleneb perekonnast.
+Nii on `blues3` skeemis kolm sinist ja `blues9` skeemis üheksa. Võtke väikseim, milles neid on piisavalt: selle värve on
 kõige lihtsam eristada.
 
 ## colorscheme {#colorscheme}

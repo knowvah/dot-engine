@@ -1,6 +1,6 @@
 ---
 description: Napíšte text uzla, hrany alebo grafu
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,13 +62,14 @@ Text sa nikdy nezalamuje za vás. Z dlhého popisku vznikne široký uzol.
 <KeywordFacts ids="type:escString" />
 
 Niektoré kódy zastupujú názov. Nastavte takýto popisok raz pre všetky uzly alebo hrany a každý
-zobrazí svoj vlastný. Fungujú v popiskoch, bublinách (tooltip) a odkazoch. Ukážte na uzol
+zobrazí svoj vlastný. V popiskoch a odkazoch fungujú tak, ako sú;
+v bubline (tooltip) napíšte dve spätné lomky. Ukážte na uzol
 a uvidíte jeho bublinu.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +82,10 @@ Ak chcete napísať spätnú lomku, použite dve: `"C:\\temp"`.
 
 - `\N` je názov uzla. Funguje len na uzloch.
 - `\G` je názov grafu alebo klastra, ktorému popisok patrí.
-- `\L` je samotný popisok. Je určený pre odkazy, nie pre popisky. V bubline dostanete len
-  `L`, aj v Graphvize.
+- `\L` je samotný popisok. Je určený pre odkazy a bubliny, nie pre popisky.
+
+V [bubline](./links#tooltip) potrebujú tieto kódy aj `\E`, `\T` a `\H` dve spätné
+lomky: `\\N`. S jednou dostanete len písmeno. Tak je to aj v Graphvize.
 
 ```dot sample
 digraph shop {

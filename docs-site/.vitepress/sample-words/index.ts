@@ -31,8 +31,11 @@ export const SAMPLE_WORDS: Readonly<Record<string, SampleWords>> = {
   'zh-cn': zhCn, 'zh-tw': zhTw,
 };
 
+/** The folders with samples in the words of the lists. The other pages are reports. */
+const SECTIONS: readonly string[] = ['docs', 'guide'];
+
 /** The sample as a page shows it. The first folder of a translated page is its language. */
 export function translateForPage(source: string, page: string): string {
-  const locale = page.split('/')[0]!;
-  return Object.hasOwn(SAMPLE_WORDS, locale) ? translateSample(source, SAMPLE_WORDS[locale]!) : source;
+  const [locale, section] = page.split('/') as [string, string?];
+  return SECTIONS.includes(section ?? '') && Object.hasOwn(SAMPLE_WORDS, locale) ? translateSample(source, SAMPLE_WORDS[locale]!) : source;
 }

@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # はじめに
 
@@ -7,7 +7,7 @@ sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
 DOT 言語を解析し、Graphviz のレイアウトエンジンを実行して、SVG を出力します。すべて純粋な TypeScript で動作し、C は使いません。ネイティブの Graphviz バイナリも WASM 移植版もありません。
 
 ::: tip このライブラリは初めてですか?
-最初に[概要](/ja/guide/overview)をお読みください。パイプライン（解析/構築 → レイアウト → レンダリング / ジオメトリの読み取り）と 3 つのエントリポイント（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`）を整理してあるので、インストールする前にどの入口を使うべきかがわかります。
+最初に[概要](/ja/guide/overview)をお読みください。パイプライン（解析/構築 → レイアウト → レンダリング / ジオメトリの読み取り）と各エントリポイント（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`）を整理してあるので、インストールする前にどの入口を使うべきかがわかります。
 :::
 
 ## インストール {#install}
@@ -19,7 +19,7 @@ npm i @knowvah/dot-engine
 ```
 
 ランタイム依存はゼロです。`canvas` パッケージはオプションのピア依存で、Node でホスト環境に忠実なテキスト計測を行いたい場合にだけ必要です。詳しくは
-[テキスト計測](/ja/guide/text-measurement)を参照してください。このパッケージは 3 つのエントリポイント（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`）を提供し、それぞれに `.d.ts` 型宣言、宣言マップ、ソースマップが付属しています。「定義へ移動」を使うと、ビルド成果物と一緒に配布される実際の TypeScript ソースにジャンプできます。
+[テキスト計測](/ja/guide/text-measurement)を参照してください。このパッケージは 4 つのエントリポイント（`@knowvah/dot-engine`、`@knowvah/dot-engine/api`、`@knowvah/dot-engine/render`、`@knowvah/dot-engine/topfish`）を提供し、それぞれに `.d.ts` 型宣言、宣言マップ、ソースマップが付属しています。「定義へ移動」を使うと、ビルド成果物と一緒に配布される実際の TypeScript ソースにジャンプできます。
 
 代わりにソースからビルドする場合は次のとおりです。
 
@@ -65,7 +65,7 @@ DOT は初めてですか? グラフを記述するための小さなプレー�
 
 ## 次のステップ {#next-steps}
 
-- [概要](/ja/guide/overview) — メンタルモデルと 3 つのエントリポイント。
+- [概要](/ja/guide/overview) — メンタルモデルとエントリポイント。
 - [レイアウトエンジン](/ja/guide/engines) — 8 つのエンジンと、それぞれをいつ使うか。
 - [コードでグラフを構築する](/ja/guide/build-a-graph) — `createGraph` ビルダー。
 - [レシピ](/ja/guide/recipes) — 作業単位で、そのまま実行できる解決策。

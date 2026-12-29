@@ -1,6 +1,6 @@
 ---
 description: 从两个节点到簇和记录，一步一步来
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -188,7 +188,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -217,7 +217,7 @@ digraph {
   [边的长度和权重](./edge-length#weight)。
 - **更少的线。** `concentrate=true` 把并行的边合在一起。参阅
   [平行边和共用边](./parallel-edges#concentrate)。
-- **固定大小。** `size="6,4"` 会把比它大的图形连同文字一起缩放。参阅[图形的大小](./drawing-size#size)。
+- **最大尺寸。** 使用 `size="6,4"` 时，更大的图形会被缩小，直到能放进 6 × 4 英寸，文字也包括在内。参阅[图形的大小](./drawing-size#size)。
 
 ```dot sample
 digraph {

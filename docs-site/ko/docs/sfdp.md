@@ -1,6 +1,6 @@
 ---
 description: 노드 수천 개를 그리세요
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -130,8 +130,8 @@ graph {
 자신이 사이에 놓인 두 노드의 중간으로 갑니다. `1`과 `2`는 그쪽으로
 당기기만 하며, 아무 효과가 없는 경우가 많습니다.
 
-dot-engine에서는 `overlap=prism`도 설정하면 `1`과 `3`이 오류를 내고
-멈춥니다. Graphviz는 비정상 종료됩니다.
+`1`이나 `3`을 `overlap=prism`과 함께 사용하지 마세요. 그러면 dot-engine은
+오류를 내고 멈추며, Graphviz는 비정상 종료됩니다.
 
 ```dot sample engine=sfdp
 graph {

@@ -61,9 +61,9 @@ digraph {
 }
 ```
 
-`width`, `height` and `both` change only the space for the picture, in one
-direction or both. An SVG does not stretch a picture, so it may end up at the top
-or at the left of that space. This is so in Graphviz too. Use `true`.
+With `width`, `height` or `both` as the value, only the space for the picture grows:
+in its width, its height, or both. An SVG does not stretch a picture, so it may end up
+at the top or at the left of that space. This is so in Graphviz too. Use `true`.
 
 In a node with [`fixedsize=true`](./node-size#fixedsize) that is too small, the
 picture always shrinks. With `imagescale=true` it is also centred.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-In Graphviz, the directories in which it looks for pictures. dot-engine opens no
-files, so this does nothing: write the whole address in `image`. In Graphviz,
-`image` may then hold only the name of a file, without a `/`.
+A list of directories in which Graphviz looks for a picture if `image` is only the
+name of a file, without a `/`. dot-engine opens no files, so this does nothing here:
+write the whole address in `image`.
 
 ```dot sample
 digraph {

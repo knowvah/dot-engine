@@ -1,6 +1,6 @@
 ---
 description: 레이블에 수식을 씁니다
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -53,6 +53,26 @@ digraph {
   줄을 시작하지만, 뒤에 글자가 없을 때만 그렇습니다. `\nu`는 그리스
   문자입니다.
 - 레코드와 HTML 유사 레이블에서는 아무 일도 하지 않으며, 경고를 냅니다.
+
+## 여러 줄 수식 {#lines}
+
+줄들을 `aligned` 같은 환경에 넣으세요. 각 `&`는 줄을 맞추는 자리이고,
+`\\`는 다음 줄을 시작합니다.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+LaTeX 문서에서는 수식 하나를 둘러싼 `\begin{…}`과 `\end{…}`까지 함께
+복사하세요. 이것이 없으면 `&`는 오류가 됩니다. `\documentclass`,
+`\usepackage`, `\begin{document}`는 빼세요. 레이블에는 문서가 아니라 수식이
+들어갑니다.
 
 ## MATH {#math}
 

@@ -7,6 +7,7 @@ import {
   scopeSvgIds,
   type FenceRule,
   type MarkdownLike,
+  type TranslateSample,
 } from '../../docs-site/.vitepress/sample-fence.js';
 import { renderSvg } from '../../src/index.js';
 
@@ -14,10 +15,10 @@ const PAGE = 'docs/colors.md';
 const DELEGATED = '<pre>highlighted</pre>';
 
 /** Renders one fence through the rule, as markdown-it calls it. */
-function renderFence(info: string, content: string): string {
-  const delegate: FenceRule = () => DELEGATED;
+function renderFence(info: string, content: string, translate?: TranslateSample): string {
+  const delegate: FenceRule = (tokens, idx) => DELEGATED + tokens[idx]!.content;
   const md: MarkdownLike = { renderer: { rules: { fence: delegate } } };
-  sampleMarkdown(md);
+  sampleMarkdown(md, translate);
   return md.renderer.rules.fence!([{ info, content }], 0, {}, { relativePath: PAGE }, {});
 }
 
@@ -64,8 +65,16 @@ describe('parseSampleInfo', () => {
 
 describe('sampleMarkdown', () => {
   it('leaves other fences to the next rule', () => {
-    expect(renderFence('dot', 'graph {}')).toBe(DELEGATED);
-    expect(renderFence('graphviz', 'graph {}')).toBe(DELEGATED);
+    expect(renderFence('dot', 'graph {}')).toBe(`${DELEGATED}graph {}`);
+    expect(renderFence('graphviz', 'graph {}')).toBe(`${DELEGATED}graph {}`);
+  });
+
+  it('gives a graph the words of the page, drawn, live or as source', () => {
+    const translate: TranslateSample = (source, page) => source.replace('apple', page);
+    for (const info of ['dot', 'graphviz engine=neato', 'dot sample']) {
+      expect(decodeURIComponent(renderFence(info, 'graph { apple }\n', translate))).toContain(`graph { ${PAGE} }`);
+    }
+    expect(renderFence('ts', 'const apple = 1;', translate)).toBe(`${DELEGATED}const apple = 1;`);
   });
 
   it('emits the component with its engine', () => {

@@ -1,6 +1,6 @@
 ---
 description: 使用彼此搭配的顏色
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,7 +18,7 @@ digraph {
 }
 ```
 
-這些是為地圖製作的 ColorBrewer 配色。名稱分兩部分：色系的名稱，以及您要幾種顏色，從 3 到 8、9、11 或 12。所以 `blues3` 有三種藍色，`blues9` 有九種。請選數量足夠的最小者：它的顏色最容易區分。
+這些是為地圖製作的 ColorBrewer 配色。名稱分兩部分：色系的名稱，以及您要幾種顏色。最少為 3；最多為 8、9、11 或 12，視色系而定。所以 `blues3` 有三種藍色，`blues9` 有九種。請選數量足夠的最小者：它的顏色最容易區分。
 
 ## colorscheme {#colorscheme}
 

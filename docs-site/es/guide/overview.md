@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Visión general
 
@@ -90,11 +90,11 @@ renderizar de nuevo el mismo `Graph` se leen esos valores y se reproduce el
 `_draw_` o `_background` del grafo, de modo que un segundo renderizado `xdot`
 difiere del primero, igual que en el nativo.
 
-## Los tres puntos de entrada: ¿qué puerta?
+## Los puntos de entrada: ¿qué puerta? {#los-tres-puntos-de-entrada-¿que-puerta}
 
-@knowvah/dot-engine incluye tres puntos de entrada: el paquete raíz reexporta todo
-lo de los otros dos, así que solo necesitas ir más allá de él cuando quieras una
-superficie de importación más reducida.
+@knowvah/dot-engine incluye cuatro puntos de entrada. El paquete raíz reexporta todo
+lo de `/api` y `/render`, así que solo necesitas esos dos cuando quieras una
+superficie de importación más reducida. `/topfish` va aparte.
 
 | Quiero…                                               | Usar                                   |
 |--------------------------------------------------------|-----------------------------------------|

@@ -43,7 +43,7 @@ export const EDGES: Claims = {
     bug(496, lacks('One straight line, also through nodes', 'digraph { splines=line; a -> b -> c -> a }', 'M54,-36.09C54,-60.25 54,-103.36 54,-132.32')),
     lacks('No edges are drawn', 'digraph { splines=none; a -> b }', 'class="edge"'),
     same('dot starts with `true`, the other engines with `line`', by('neato', 'graph { a -- b -- c -- a }'), by('neato', 'graph { splines=line; a -- b -- c -- a }')),
-    bug(495, differ('In twopi, a cycle may be drawn with curves where Graphviz draws straight lines.', by('twopi', 'digraph { splines=compound; a -> b; b -> c; c -> a }'), by('twopi', 'digraph { splines=polyline; a -> b; b -> c; c -> a }'))),
+    bug(495, differ('In twopi, the edges of a cycle may be curves where Graphviz draws straight lines.', by('twopi', 'digraph { splines=compound; a -> b; b -> c; c -> a }'), by('twopi', 'digraph { splines=polyline; a -> b; b -> c; c -> a }'))),
     warns('For a value that it does not know, there is a warning, and nothing changes.', 'digraph { splines=wavy; a -> b }', 'Unknown "splines" value: "wavy"'),
     same('It works only with `splines=ortho`.', 'digraph { edge [radius=9]; a -> b }', 'digraph { a -> b }'),
   ],

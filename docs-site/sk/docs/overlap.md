@@ -1,6 +1,6 @@
 ---
 description: Zabráňte tomu, aby sa uzly navzájom zakrývali
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -61,7 +61,7 @@ graph {
 ```
 
 Bez `+` číslo hovorí, o koľko sa uzly zväčšia: `0.5` pridá polovicu ich veľkosti.
-`overlap=false` ho potom ignoruje.
+S `overlap=false` číslo bez `+` nerobí nič.
 
 ## esep {#esep}
 
@@ -100,8 +100,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Pre `prism`: aká veľká je kresba predtým, než začne. Pod nulou sa číslo vynásobí priemernou
-veľkosťou uzla. Nad nulou mení mierku kresby. S `0` sa mierka nemení, čo dáva tesnejší
+Pre `prism`, ktorý najprv zmení mierku kresby a potom odstráni prekrytia. Číslo
+nad nulou je samotná mierka. Číslo pod nulou sa vynásobí priemernou veľkosťou
+uzla. S `0` sa mierka nemení, čo dáva tesnejší
 výsledok.
 
 ```dot sample engine=neato

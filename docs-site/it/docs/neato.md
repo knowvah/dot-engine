@@ -1,6 +1,6 @@
 ---
 description: Regola il disegno di una rete
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -92,9 +92,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Con `true`, e con `mode=ipsep`, gli archi puntano verso il basso. Con `hier`, i nodi vengono
-anche messi su livelli. In dot-engine, `hier` può mettere un nodo a pochi punti di distanza da
-dove lo mette Graphviz.
+Funziona con `mode=ipsep`. Con `diredgeconstraints=true`, gli archi puntano verso il basso. Con
+`diredgeconstraints=hier`, i nodi vengono anche messi su livelli. In dot-engine, quel valore può
+mettere un nodo a pochi punti di distanza da dove lo mette Graphviz.
 
 ```dot sample engine=neato
 digraph {

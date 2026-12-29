@@ -1,6 +1,6 @@
 ---
 description: Skriv en formel i en etiket
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` er stadig [knudens navn](./labels#syntax-escape-n), og `\n` begynder en ny linje, men
   kun hvis der ikke følger et bogstav: `\nu` er et græsk bogstav.
 - Den gør ingenting for records og HTML-lignende etiketter og giver en advarsel.
+
+## Formler på flere linjer {#lines}
+
+Sæt linjerne i et miljø såsom `aligned`. Hvert `&` er et sted, hvor linjerne flugter, og `\\`
+begynder den næste linje.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Fra et LaTeX-dokument kopierer du én formel med `\begin{…}` og `\end{…}` omkring den: uden dem
+er `&` en fejl. Udelad `\documentclass`, `\usepackage` og `\begin{document}`. En etiket
+indeholder en formel, ikke et dokument.
 
 ## MATH {#math}
 

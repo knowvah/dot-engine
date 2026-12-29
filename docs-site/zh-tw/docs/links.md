@@ -1,6 +1,6 @@
 ---
 description: 讓節點和邊可以點按
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -45,6 +45,9 @@ digraph {
 <KeywordFacts ids="attribute:tooltip" />
 
 指標停在某物上時出現的文字。沒有連結時它也有作用。沒有 `tooltip` 的連結顯示標籤。
+
+在您自己的頁面上，沒有填滿的節點只在其文字和輪廓上有工具提示。請用 [`style=filled`](./fills) 填滿它，或把這段 CSS 加到頁面中：
+`g.node a > * { pointer-events: all }`。
 
 ```dot sample
 digraph {

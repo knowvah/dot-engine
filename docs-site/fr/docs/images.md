@@ -1,6 +1,6 @@
 ---
 description: Placez une image dans un nœud
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -62,9 +62,9 @@ digraph {
 }
 ```
 
-`width`, `height` et `both` ne changent que l’espace réservé à l’image, dans une direction ou les
-deux. Un SVG n’étire pas une image ; elle peut donc se retrouver en haut ou à gauche de cet
-espace. C’est le cas dans Graphviz aussi. Utilisez `true`.
+Avec la valeur `width`, `height` ou `both`, seul l’espace réservé à l’image grandit : en largeur,
+en hauteur, ou les deux. Un SVG n’étire pas une image ; elle peut donc se retrouver en haut ou à
+gauche de cet espace. C’est le cas dans Graphviz aussi. Utilisez `true`.
 
 Dans un nœud avec [`fixedsize=true`](./node-size#fixedsize) qui est trop petit, l’image
 rétrécit toujours. Avec `imagescale=true`, elle est aussi centrée.
@@ -98,9 +98,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-Dans Graphviz, les répertoires dans lesquels il cherche les images. dot-engine n’ouvre aucun
-fichier, cela ne fait donc rien : écrivez l’adresse complète dans `image`. Dans Graphviz,
-`image` peut alors contenir seulement le nom d’un fichier, sans `/`.
+Une liste de répertoires dans lesquels Graphviz cherche une image si `image` n’est que le nom
+d’un fichier, sans `/`. dot-engine n’ouvre aucun fichier, cela ne fait donc rien ici :
+écrivez l’adresse complète dans `image`.
 
 ```dot sample
 digraph {

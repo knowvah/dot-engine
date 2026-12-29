@@ -1,6 +1,6 @@
 ---
 description: Maak knopen groter, kleiner of allemaal even groot
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ punten.
 Met `true` heeft de knoop precies de grootte die u instelt, ook als de tekst niet past. Die
 steekt dan uit, met een waarschuwing.
 
-`shape` doet hetzelfde met de omtrek, maar de lay-out laat ruimte voor de tekst. Gebruik het
-voor kleine symbolen met lange namen. Er is geen waarschuwing.
+Met `fixedsize=shape` heeft ook de omtrek precies die grootte, maar de lay-out laat ruimte voor
+de tekst. Gebruik het voor kleine symbolen met lange namen. Er is geen waarschuwing.
 
 ```dot sample
 graph {

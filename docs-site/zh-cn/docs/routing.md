@@ -1,6 +1,6 @@
 ---
 description: 把边画成曲线、直线或直角线
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -46,7 +46,8 @@ digraph {
 
 - **`ortho`** 忽略[端口](./ports)，并且不为标签留空间：请使用 [`xlabel`](./label-position#xlabel) 代替 `label`。
 - 除 dot 外，绕过节点的曲线要求节点互不重叠。
-- **`compound`** 用于 fdp：使边也绕过簇。在 twopi 中，环路可能画成曲线，而 Graphviz 画直线。
+- **`compound`** 用于 fdp：使边也绕过簇。
+- 在 twopi 中，环路的边可能是曲线，而 Graphviz 画直线。
 - 对于它不认识的值，会给出警告，不做任何改变。
 
 ## radius {#radius}

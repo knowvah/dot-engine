@@ -46,8 +46,8 @@ in points.
 With `true`, the node has exactly the size you set, even if the text does not
 fit. It then sticks out, with a warning.
 
-`shape` does the same to the outline, but the layout leaves room for the text. Use
-it for small symbols with long names. There is no warning.
+With `fixedsize=shape`, the outline has exactly that size too, but the layout leaves
+room for the text. Use it for small symbols with long names. There is no warning.
 
 ```dot sample
 graph {

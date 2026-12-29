@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Üleminek käsurea tööriistalt `dot`
@@ -55,7 +55,7 @@ Iga mootori ülesande ja selle vastavusklassi kohta vt
 ## `-T<format>` — väljundvorming
 
 `renderSvg` on ainult SVG jaoks; kõige muu jaoks kasutage `render(g, format,
-opts?)`. @knowvah/dot-engine'i `OutputFormat`-liit katab need `-T` sihid:
+opts?)`. Need on `-T` sihid, mida see katab:
 
 | `-T` väärtus | @knowvah/dot-engine `format`-sõne | Märkused |
 |---|---|---|
@@ -63,10 +63,16 @@ opts?)`. @knowvah/dot-engine'i `OutputFormat`-liit katab need `-T` sihid:
 | `-Tdot` | `'dot'` | DOT-lähtekood lisatud paigutusatribuutidega (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + `_draw_`/`_ldraw_` xdot-käsud |
 | `-Tjson` | `'json'` | kogu graaf JSON-ina |
+| `-Tjson0` | `'json0'` | `json` ilma joonistussammudeta |
 | `-Tplain` | `'plain'` | tühikutega eraldatud sõlmede/servade geomeetria |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, lisaks portide koordinaadid servadel |
 | `-Timap` | `'imap'` | serveripoolne HTML-pildikaart |
+| `-Timap_np` | `'imap-np'` | `imap` ristkülikuga iga sõlme jaoks ja ilma millegita servade joonte jaoks |
 | `-Tcmapx` | `'cmapx'` | kliendipoolne HTML `<map>`-element |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` ristkülikuga iga sõlme jaoks ja ilma millegita servade joonte jaoks |
+
+Tüüp `OutputFormat` ei loetle väärtusi `'json0'`, `'imap-np'` ja `'cmapx-np'`: kirjutage
+TypeScriptis tüübiteisendus, näiteks `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

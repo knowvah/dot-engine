@@ -1,6 +1,6 @@
 ---
 description: Grafın arkasına kendi şekillerinizi çizin
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Komutlarda bir yanlış varsa hiçbir şey çizilmez ve bir uyarı verilir.
 
 | Komut | Çizdiği |
 |---|---|
-| `E x y w h`, `e x y w h` | `x y` çevresinde, `w` ve `h`'nin söylediği kadar yarı genişlikte ve yarı yükseklikte bir elips; `E` doludur |
+| `E x y w h`, `e x y w h` | `x y` çevresinde bir elips; `w` genişliğinin yarısı, `h` yüksekliğinin yarısıdır; `E` doludur |
 | `P n …`, `p n …` | Her biri bir `x` ve bir `y` olan `n` köşeli bir çokgen; `P` doludur |
 | `L n …` | `n` noktadan geçen bir çizgi |
 | `b n …`, `B n …` | `n` denetim noktalı bir eğri; `b` doludur |

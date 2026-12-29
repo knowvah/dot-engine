@@ -1,7 +1,7 @@
 ---
 description: Gi cellene i en tabell stil, gjør dem til lenker og koble kanter til dem
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,7 +34,7 @@ Den første linjen med innstillinger er verdt å huske: den gir en tabell med en
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Tykkelsen på linjene, i punkt; `0` er ingen linje. `BORDER` på en tabell er linjen rundt den,
-og gjelder også for cellene. For å stille inn cellene for seg bruker du `CELLBORDER` for alle,
+og gjelder også for cellene. For å gi cellene en annen linje enn tabellen bruker du `CELLBORDER` for alle,
 eller `BORDER` på én.
 
 ```dot sample

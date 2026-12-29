@@ -1,5 +1,5 @@
 ---
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 description: Käytä värejä, jotka sopivat hyvin yhteen
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -20,9 +20,9 @@ digraph {
 ```
 
 Nämä ovat ColorBrewerin teemat, jotka on tehty karttoja varten. Nimessä on kaksi osaa: perheen
-nimi ja se, montako väriä haluat, vähintään 3 ja enintään 8, 9, 11 tai 12. Niinpä `blues3`-teemassa
-on kolme sinistä ja `blues9`-teemassa yhdeksän. Ota pienin, jossa on tarpeeksi: sen värit on
-helpointa erottaa toisistaan.
+nimi ja se, montako väriä haluat. Vähintään 3; enintään 8, 9, 11 tai 12, mikä riippuu
+perheestä. Niinpä `blues3`-teemassa on kolme sinistä ja `blues9`-teemassa yhdeksän. Ota pienin,
+jossa on tarpeeksi: sen värit on helpointa erottaa toisistaan.
 
 ## colorscheme {#colorscheme}
 

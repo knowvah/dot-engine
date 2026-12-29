@@ -1,6 +1,6 @@
 ---
 description: Bir düğüme resim koyun
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -61,9 +61,9 @@ digraph {
 }
 ```
 
-`width`, `height` ve `both` yalnızca resme ayrılan alanı, tek yönde veya iki yönde
-değiştirir. SVG bir resmi esnetmez, bu yüzden resim o alanın üstünde veya solunda
-kalabilir. Graphviz'de de böyledir. `true` kullanın.
+Değer `width`, `height` veya `both` olduğunda yalnızca resme ayrılan alan büyür:
+genişliğinde, yüksekliğinde veya ikisinde birden. SVG bir resmi esnetmez, bu yüzden resim
+o alanın üstünde veya solunda kalabilir. Graphviz'de de böyledir. `true` kullanın.
 
 [`fixedsize=true`](./node-size#fixedsize) ayarlı, fazla küçük bir düğümde resim her zaman
 küçülür. `imagescale=true` ile ayrıca ortalanır.
@@ -97,9 +97,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-Graphviz'de, resimleri aradığı dizinlerdir. dot-engine hiçbir dosya açmaz, bu yüzden bu
-hiçbir şey yapmaz: adresin tamamını `image` içine yazın. Graphviz'de ise bu durumda
-`image` yalnızca bir dosyanın adını, `/` olmadan içerebilir.
+`image` yalnızca bir dosyanın adıysa, `/` içermiyorsa, Graphviz'in resmi aradığı
+dizinlerin listesidir. dot-engine hiçbir dosya açmaz, bu yüzden bu burada hiçbir şey
+yapmaz: adresin tamamını `image` içine yazın.
 
 ```dot sample
 digraph {

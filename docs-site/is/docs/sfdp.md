@@ -1,5 +1,5 @@
 ---
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 description: Teiknaðu þúsundir hnúta
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -128,7 +128,8 @@ Fyrir merki á leggjum sem þú teiknar sem hnúta. Hnútur telst merki ef nafn 
 `|edgelabel|`. Með `3` eða `4` fer hann á miðjuna milli hnútanna tveggja sem hann stendur á
 milli. `1` og `2` toga hann aðeins þangað, og gera oft ekkert.
 
-Í dot-engine stoppa `1` og `3` með villu ef þú stillir líka `overlap=prism`. Graphviz hrynur.
+Ekki nota `1` eða `3` með `overlap=prism`: þá stoppar dot-engine með villu, og Graphviz
+hrynur.
 
 ```dot sample engine=sfdp
 graph {

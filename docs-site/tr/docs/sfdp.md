@@ -1,6 +1,6 @@
 ---
 description: Binlerce düğüm çizin
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Düğüm olarak çizdiğiniz kenar etiketleri içindir. Bir düğüm, adı `|edg
 başlıyorsa etiket sayılır. `3` ya da `4` ile, arasında durduğu iki düğümün ortasına gider.
 `1` ve `2` onu yalnızca oraya doğru çeker ve çoğu kez bir şey yapmaz.
 
-dot-engine'de `1` ve `3`, ayrıca `overlap=prism` ayarlarsanız bir hatayla durur. Graphviz
-çöker.
+`1` ya da `3` değerini `overlap=prism` ile birlikte kullanmayın: o zaman dot-engine bir
+hatayla durur, Graphviz ise çöker.
 
 ```dot sample engine=sfdp
 graph {

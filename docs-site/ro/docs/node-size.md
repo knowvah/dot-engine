@@ -1,6 +1,6 @@
 ---
 description: Faceți nodurile mai mari, mai mici sau toate la fel
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ La un cluster, ele contează doar pentru unul fără nimic în el, în fdp. Acol
 Cu `true`, nodul are exact dimensiunea pe care o stabiliți, chiar dacă textul nu încape. Atunci
 textul iese în afară, cu un avertisment.
 
-`shape` face același lucru conturului, dar aranjarea lasă loc pentru text. Folosiți-l pentru
-simboluri mici cu nume lungi. Nu există avertisment.
+Cu `fixedsize=shape`, și conturul are exact acea dimensiune, dar aranjarea lasă loc pentru
+text. Folosiți-l pentru simboluri mici cu nume lungi. Nu există avertisment.
 
 ```dot sample
 graph {

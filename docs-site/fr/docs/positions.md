@@ -1,6 +1,6 @@
 ---
 description: Indiquer où vont les nœuds, et seulement dessiner
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -119,8 +119,8 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 Laisse les nombres tels quels au lieu de déplacer le dessin en bas à gauche. Dans dot-engine,
-seul `nop` le fait ; neato l’ignore, mais pas dans Graphviz. Vous le voyez dans les formats
-texte, où sont les positions.
+cela ne fonctionne qu’avec `nop`. Dans Graphviz, cela fonctionne aussi avec neato. Vous le voyez
+dans les formats texte, où sont les positions.
 
 ```dot sample engine=nop
 graph {

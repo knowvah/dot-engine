@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Přehled
 
@@ -89,11 +89,11 @@ kreslicí atributy); každé rozvržení zapíše `bb`. Opětovné vykreslení s
 `Graph` tyto hodnoty čte a `_draw_` nebo `_background` grafu se přehrává, takže
 druhé vykreslení `xdot` se liší od prvního, stejně jako u nativního.
 
-## Tři vstupní body — které dveře?
+## Vstupní body — které dveře? {#tri-vstupni-body-—-ktere-dvere}
 
-@knowvah/dot-engine dodává tři vstupní body: kořenový balíček reexportuje vše
-z těch dvou dalších, takže po nich sáhnete jen tehdy, když chcete
-užší povrch importu.
+@knowvah/dot-engine dodává čtyři vstupní body. Kořenový balíček reexportuje vše
+z `/api` a `/render`, takže tyto dva potřebujete jen tehdy, když chcete
+užší povrch importu. `/topfish` je samostatný.
 
 | Chci…                                                  | Použít                                  |
 |--------------------------------------------------------|-----------------------------------------|

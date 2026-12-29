@@ -1,6 +1,6 @@
 ---
 description: Von zwei Knoten zu Clustern und Records, Schritt für Schritt
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -204,7 +204,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -233,8 +233,8 @@ Diese helfen, wenn eine Zeichnung voll wird:
   [Länge und Gewicht von Kanten](./edge-length#weight).
 - **Weniger Linien.** `concentrate=true` verbindet Kanten, die nebeneinander laufen. Siehe
   [Parallele und gemeinsame Kanten](./parallel-edges#concentrate).
-- **Eine feste Größe.** `size="6,4"` skaliert eine Zeichnung, die größer ist, samt Text und
-  allem. Siehe [Größe der Zeichnung](./drawing-size#size).
+- **Eine Höchstgröße.** Mit `size="6,4"` wird eine größere Zeichnung verkleinert, bis sie in
+  6 mal 4 Zoll passt, samt Text. Siehe [Größe der Zeichnung](./drawing-size#size).
 
 ```dot sample
 digraph {

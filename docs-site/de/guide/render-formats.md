@@ -1,5 +1,5 @@
 ---
-sourceHash: 91734a77ccd994e207575249d86485d95bac98d6ddb3b38481e94ded257de4b9
+sourceHash: 4316f174ed89f7dd50f1674a990b67ff5e636cf0b4e75b18d2123201d8bbf947
 ---
 
 # In andere Formate rendern
@@ -34,6 +34,15 @@ type OutputFormat =
   | 'imap'       // HTML image-map (server-side; clickable areas)
   | 'cmapx';     // HTML client-side image-map
 ```
+
+`render` nimmt außerdem drei Namen an, die der Typ nicht aufführt. Schreiben Sie in TypeScript
+einen Cast, etwa `'json0' as OutputFormat`.
+
+| Name | Was es ist |
+|---|---|
+| `'json0'` | `'json'` ohne die Zeichenschritte |
+| `'imap-np'` | `'imap'` mit einem Rechteck für jeden Knoten und nichts für die Linien der Kanten |
+| `'cmapx-np'` | `'cmapx'` mit einem Rechteck für jeden Knoten und nichts für die Linien der Kanten |
 
 ## Wann welches Format
 

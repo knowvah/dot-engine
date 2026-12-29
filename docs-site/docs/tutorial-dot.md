@@ -195,7 +195,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -224,7 +224,8 @@ These help when a drawing gets crowded:
   [Edge length and weight](./edge-length#weight).
 - **Fewer lines.** `concentrate=true` joins edges that run side by side. See
   [Parallel and shared edges](./parallel-edges#concentrate).
-- **A fixed size.** `size="6,4"` scales a drawing that is larger, text and all. See
+- **A largest size.** With `size="6,4"`, a larger drawing is made smaller until it
+  fits in 6 by 4 inches, text included. See
   [Size of the drawing](./drawing-size#size).
 
 ```dot sample

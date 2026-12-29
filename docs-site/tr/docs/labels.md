@@ -1,6 +1,6 @@
 ---
 description: Bir düğümün, kenarın veya grafın metnini yazın
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,13 +62,14 @@ Metin sizin yerinize asla satırlara bölünmez. Uzun bir etiket geniş bir dü�
 <KeywordFacts ids="type:escString" />
 
 Bazı kodlar bir adın yerini tutar. Böyle bir etiketi tüm düğümler veya kenarlar için bir
-kez ayarlayın; her biri kendininkini gösterir. Etiketlerde, ipuçlarında ve bağlantılarda
-çalışırlar. İpucunu görmek için bir düğümün üzerine gelin.
+kez ayarlayın; her biri kendininkini gösterir. Etiketlerde ve bağlantılarda
+oldukları gibi çalışırlar; ipucunda iki ters eğik çizgi yazın. İpucunu görmek için bir
+düğümün üzerine gelin.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +82,10 @@ Bir ters eğik çizgi yazmak için iki tane kullanın: `"C:\\temp"`.
 
 - `\N`, düğümün adıdır. Yalnızca düğümlerde çalışır.
 - `\G`, etiketin ait olduğu grafın veya kümenin adıdır.
-- `\L`, etiketin kendisidir. Etiketler için değil, bağlantılar içindir. İpucunda yalnızca
-  bir `L` elde edersiniz; Graphviz'de de böyledir.
+- `\L`, etiketin kendisidir. Etiketler için değil, bağlantılar ve ipuçları içindir.
+
+Bir [ipucunda](./links#tooltip) bu kodlar ve `\E`, `\T` ve `\H` iki ters eğik çizgi
+ister: `\\N`. Bir tanesiyle yalnızca harfi elde edersiniz. Graphviz'de de böyledir.
 
 ```dot sample
 digraph shop {

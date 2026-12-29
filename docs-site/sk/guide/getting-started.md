@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Začíname
 
@@ -9,7 +9,7 @@ Parsuje jazyk DOT, spúšťa moduly rozloženia Graphviz a vytvára SVG — v
 
 ::: tip Ste v knižnici noví?
 Najprv si prečítajte [Prehľad](/sk/guide/overview) — zobrazuje pipeline
-(parsovanie/zostavenie → rozloženie → vykreslenie / čítanie geometrie) a tri vstupné body
+(parsovanie/zostavenie → rozloženie → vykreslenie / čítanie geometrie) a vstupné body
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), aby ste
 pred inštaláciou vedeli, ktoré dvere použiť.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Žiadne runtime závislosti. Balík `canvas` je voliteľná peer závislosť, potrebná
 iba pre meranie textu verné hostiteľovi v Node — pozrite si
-[Meranie textu](/sk/guide/text-measurement). Balík dodáva tri vstupné body
-(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), každý s
+[Meranie textu](/sk/guide/text-measurement). Balík dodáva štyri vstupné body
+(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), každý s
 vlastnými typovými deklaráciami `.d.ts`, mapami deklarácií a mapami zdrojového kódu — „prejsť na
 definíciu“ vás zavedie do skutočného zdrojového kódu v TypeScripte, ktorý sa dodáva spolu
 s buildom.
@@ -77,7 +78,7 @@ obsahuje úvod v jednom odseku.
 
 ## Ďalšie kroky
 
-- [Prehľad](/sk/guide/overview) — mentálny model a tri vstupné body.
+- [Prehľad](/sk/guide/overview) — mentálny model a vstupné body.
 - [Moduly rozloženia](/sk/guide/engines) — osem modulov a kedy ktorý použiť.
 - [Zostavenie grafu v kóde](/sk/guide/build-a-graph) — builder `createGraph`.
 - [Recepty](/sk/guide/recipes) — spustiteľné riešenia orientované na úlohy.

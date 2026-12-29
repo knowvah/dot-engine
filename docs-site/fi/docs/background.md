@@ -1,5 +1,5 @@
 ---
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 description: Piirrä omia muotoja graafin taakse
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -43,7 +43,7 @@ Jos operaatioissa on virhe, mitään ei piirretä, ja tulee varoitus.
 
 | Operaatio | Piirtää |
 |---|---|
-| `E x y w h`, `e x y w h` | Ellipsin pisteen `x y` ympärille, puolileveys `w` ja puolikorkeus `h`; `E` on täytetty |
+| `E x y w h`, `e x y w h` | Ellipsin pisteen `x y` ympärille; `w` on puolet sen leveydestä ja `h` puolet korkeudesta; `E` on täytetty |
 | `P n …`, `p n …` | Monikulmion, jossa on `n` kulmaa, kullakin `x` ja `y`; `P` on täytetty |
 | `L n …` | Viivan, joka kulkee `n` pisteen kautta |
 | `b n …`, `B n …` | Käyrän, jossa on `n` ohjauspistettä; `b` on täytetty |

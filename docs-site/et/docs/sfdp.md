@@ -1,6 +1,6 @@
 ---
 description: Joonistage tuhandeid sõlmi
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Servasiltide jaoks, mille joonistate sõlmedena. Sõlm loeb sildiks, kui selle n
 märkidega `|edgelabel|`. Väärtustega `3` või `4` läheb see keskele kahe sõlme vahele, mille
 vahel see seisab. `1` ja `2` ainult tõmbavad seda sinna ega tee sageli midagi.
 
-dot-engine'is peatuvad `1` ja `3` veaga, kui määrate ka `overlap=prism`. Graphviz jookseb
-kokku.
+Ärge kasutage väärtust `1` ega `3` koos määranguga `overlap=prism`: dot-engine peatub siis
+veaga ja Graphviz jookseb kokku.
 
 ```dot sample engine=sfdp
 graph {

@@ -1,6 +1,6 @@
 ---
 description: 使用彼此协调的颜色
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,7 +18,7 @@ digraph {
 }
 ```
 
-这些是 ColorBrewer 的方案，原本为地图制作。名称由两部分组成：色系名称，以及您需要的颜色数量，从 3 起，最多到 8、9、11 或 12。因此 `blues3` 有三种蓝色，`blues9` 有九种。请选用数量够用的最小方案：它的颜色最容易区分。
+这些是 ColorBrewer 的方案，原本为地图制作。名称由两部分组成：色系名称，以及您需要的颜色数量。最少为 3；最多为 8、9、11 或 12，取决于色系。因此 `blues3` 有三种蓝色，`blues9` 有九种。请选用数量够用的最小方案：它的颜色最容易区分。
 
 ## colorscheme {#colorscheme}
 

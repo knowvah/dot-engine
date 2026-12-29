@@ -1,6 +1,6 @@
 ---
 description: 두 개의 노드에서 클러스터와 레코드까지, 차근차근
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -210,7 +210,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -240,8 +240,8 @@ digraph {
 - **선 줄이기.** `concentrate=true`는 나란히 가는 에지를 합칩니다.
   [나란한 에지와 합친 에지](./parallel-edges#concentrate)를
   참조하세요.
-- **고정 크기.** `size="6,4"`는 그보다 큰 그림을 텍스트까지 통째로
-  줄입니다. [그림의 크기](./drawing-size#size)를 참조하세요.
+- **최대 크기.** `size="6,4"`를 지정하면 그보다 큰 그림은 텍스트까지 포함해
+  6 × 4인치에 들어갈 때까지 작아집니다. [그림의 크기](./drawing-size#size)를 참조하세요.
 
 ```dot sample
 digraph {

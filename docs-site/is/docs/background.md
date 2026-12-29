@@ -1,5 +1,5 @@
 ---
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 description: Teiknaðu þína eigin lögun aftan við grafið
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -43,7 +43,7 @@ Ef villa er í aðgerðunum er ekkert teiknað, og viðvörun kemur.
 
 | Aðgerð | Teiknar |
 |---|---|
-| `E x y w h`, `e x y w h` | Sporbaug umhverfis `x y`, með hálfa breidd og hæð eins og `w` og `h` segja; `E` er fyllt |
+| `E x y w h`, `e x y w h` | Sporbaug umhverfis `x y`; `w` er hálf breidd hans og `h` hálf hæð hans; `E` er fyllt |
 | `P n …`, `p n …` | Marghyrning með `n` horn, hvert með `x` og `y`; `P` er fyllt |
 | `L n …` | Línu gegnum `n` punkta |
 | `b n …`, `B n …` | Feril með `n` stýripunktum; `b` er fyllt |

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Ülevaade
 
@@ -89,11 +89,11 @@ Renderdamine muudab graafi, nagu Graphvizis. Pärast `dot`-, `xdot`- või
 `_background` esitatakse uuesti, nii et teine `xdot`-renderdus erineb esimesest,
 nagu natiivselgi.
 
-## Kolm sisenemispunkti — milline uks?
+## Sisenemispunktid — milline uks? {#kolm-sisenemispunkti-—-milline-uks}
 
-@knowvah/dot-engine tarnib kolm sisenemispunkti: juurpakett ekspordib uuesti kõik
-kahest teisest, nii et peate sellest mööda küünitama vaid siis, kui soovite
-kitsamat impordipinda.
+@knowvah/dot-engine tarnib neli sisenemispunkti. Juurpakett ekspordib uuesti kõik
+teedelt `/api` ja `/render`, nii et neid kahte vajate vaid siis, kui soovite
+kitsamat impordipinda. `/topfish` on eraldi.
 
 | Soovin …                                              | Kasutage                               |
 |--------------------------------------------------------|-----------------------------------------|

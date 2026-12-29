@@ -50,7 +50,7 @@ conformance class.
 ## `-T<format>` — the output format
 
 `renderSvg` is SVG-only; use `render(g, format, opts?)` for anything else.
-@knowvah/dot-engine's `OutputFormat` union covers these `-T` targets:
+These are the `-T` targets that `render` covers:
 
 | `-T` value | @knowvah/dot-engine `format` string | Notes |
 |---|---|---|
@@ -58,10 +58,16 @@ conformance class.
 | `-Tdot` | `'dot'` | DOT source with layout attributes (`pos`, `bb`, ...) added |
 | `-Txdot` | `'xdot'` | DOT + `_draw_`/`_ldraw_` xdot instructions |
 | `-Tjson` | `'json'` | full graph as JSON |
+| `-Tjson0` | `'json0'` | `json` without the drawing steps |
 | `-Tplain` | `'plain'` | whitespace-separated node/edge geometry |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, plus port coordinates on edges |
 | `-Timap` | `'imap'` | server-side HTML image map |
+| `-Timap_np` | `'imap-np'` | `imap` with a rectangle for each node and nothing for the lines of edges |
 | `-Tcmapx` | `'cmapx'` | client-side HTML `<map>` element |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` with a rectangle for each node and nothing for the lines of edges |
+
+The `OutputFormat` type does not list `'json0'`, `'imap-np'` and `'cmapx-np'`: in
+TypeScript, write a cast, such as `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

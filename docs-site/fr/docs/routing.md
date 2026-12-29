@@ -1,6 +1,6 @@
 ---
 description: Dessiner des arêtes courbes, droites ou à angles droits
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,9 @@ Bon à savoir :
 - **`ortho`** ignore les [ports](./ports), et ne laisse pas de place aux étiquettes : utilisez
   [`xlabel`](./label-position#xlabel) au lieu de `label`.
 - Sauf dans dot, les courbes autour des nœuds demandent des nœuds qui ne se chevauchent pas.
-- **`compound`** est pour fdp : des arêtes qui contournent aussi les clusters. Dans twopi, un
-  cycle peut être dessiné avec des courbes là où Graphviz dessine des lignes droites.
+- **`compound`** est pour fdp : des arêtes qui contournent aussi les clusters.
+- Dans twopi, les arêtes d’un cycle peuvent être des courbes là où Graphviz dessine des lignes
+  droites.
 - Pour une valeur qu’il ne connaît pas, il y a un avertissement, et rien ne change.
 
 ## radius {#radius}

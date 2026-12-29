@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Миграция с утилиты командной строки `dot`
@@ -55,8 +55,8 @@ render(g, 'svg', { engine: 'neato' });
 ## `-T<format>` — формат вывода
 
 `renderSvg` работает только с SVG; для всего остального используйте
-`render(g, format, opts?)`. Объединение `OutputFormat` в @knowvah/dot-engine
-охватывает следующие цели `-T`:
+`render(g, format, opts?)`. Вот цели `-T`,
+которые он охватывает:
 
 | Значение `-T` | Строка `format` в @knowvah/dot-engine | Примечания |
 |---|---|---|
@@ -64,10 +64,16 @@ render(g, 'svg', { engine: 'neato' });
 | `-Tdot` | `'dot'` | исходный код DOT с добавленными атрибутами компоновки (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + инструкции xdot `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | полный граф в виде JSON |
+| `-Tjson0` | `'json0'` | `json` без команд рисования |
 | `-Tplain` | `'plain'` | геометрия узлов и рёбер, разделённая пробельными символами |
 | `-Tplain-ext` | `'plain-ext'` | `plain` плюс координаты портов у рёбер |
 | `-Timap` | `'imap'` | серверная HTML-карта-изображение |
+| `-Timap_np` | `'imap-np'` | `imap` с прямоугольником для каждого узла и без областей для линий рёбер |
 | `-Tcmapx` | `'cmapx'` | клиентский HTML-элемент `<map>` |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` с прямоугольником для каждого узла и без областей для линий рёбер |
+
+Тип `OutputFormat` не перечисляет `'json0'`, `'imap-np'` и `'cmapx-np'`: в
+TypeScript напишите приведение типа, например `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

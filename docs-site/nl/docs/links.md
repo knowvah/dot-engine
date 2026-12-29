@@ -1,6 +1,6 @@
 ---
 description: Maak knopen en kanten klikbaar
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Op een kant zit de link op de lijn en op al haar labels.
 
 De tekst die verschijnt wanneer de muisaanwijzer op iets rust. Het werkt ook zonder link. Een
 link zonder `tooltip` toont het label.
+
+Op uw eigen pagina heeft een knoop zonder vulling alleen een tooltip op zijn tekst en zijn
+omtrek. Vul hem met [`style=filled`](./fills), of voeg deze CSS aan de pagina toe:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

@@ -34,8 +34,8 @@ lines.
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 The thickness of the lines, in points; `0` is no line. `BORDER` of a table is the
-line around it, and also counts for the cells. To set the cells apart, use
-`CELLBORDER` for all of them, or `BORDER` on one.
+line around it, and also counts for the cells. To give the cells another line
+than the table, use `CELLBORDER` for all of them, or `BORDER` on one.
 
 ```dot sample
 digraph {

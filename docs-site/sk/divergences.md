@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -46,8 +46,9 @@ nižšie), je
 Nástroje ho pripájajú v čase generovania reportu: `PARITY-dot.md` oddeľuje **akceptované
 odchýlky** od **sledovaného** nevybavenia a brána pravidiel z neho preberá svoj
 zoznam povolených. Prózové oddiely nižšie vysvetľujú každý záznam (A1 je živý;
-A2, A3, A6b a A8 sú uzavreté a ponechané ako história; A10 nemá žiadny živý záznam, odkedy
-graphviz 16.1.3 vyradil jeho id z prechodov). Dva testy v CI bránia tomu, aby tento zoznam
+A2, A3, A6b, A8, A11, A13 a A18
+sú uzavreté a ponechané ako história; A10 je živý, ale nemá žiadne záznamy, odkedy jeho id
+opustili prechody). Dva testy v CI bránia tomu, aby tento zoznam
 nepozorovane zastaral: `accepted-divergences.test.ts` zaisťuje, že každý akceptovaný graf sa
 stále líši, a `registry-staleness.test.ts` zlyhá, keď záznam v registri niektorého modulu už
 nezodpovedá svojmu commitnutému riadku prechodu.
@@ -151,8 +152,8 @@ iteratívnom riešení PRISM preklopí počet segmentov fitovaného splinu (ďal
 rozdiel iba v polohe bez preklopenia počtu kusov). Akceptované na úrovni stopy
 modulu cez `test/corpus/accepted-divergences-engines.json`, pripojené do
 `PARITY-twopi.md` nástrojom `parity-report.ts` — rovnaké pripojenie, aké vykonáva `accepted.ts`
-pre stopu dot v `PARITY-dot.md`. Všetkých deväť id teraz na stope xdot modulu twopi znie
-`oracle-nondeterministic`, pretože sa na nich mení sám natívny program: pozri odsek
+pre stopu dot v `PARITY-dot.md`. Až do [U13](#u13) všetkých deväť id na stope xdot modulu twopi znelo
+`oracle-nondeterministic`, pretože sa na nich menil sám natívny program: pozri odsek
 s rozhodnutím nižšie.
 
 Analýza príčiny `oldarrows` (2026-07-28) určila presné miesto preklopenia
@@ -274,7 +275,7 @@ Miera úspešnosti `neato` vzrástla z 90.5 %, keď zlúčené stress jadrá z d
 dosiahli produkčnú cestu kD (nadväzujúce práce po 16.1, časť 5, T15): 83 id, ktoré sa
 líšili kvôli driftu riešiča, teraz prechádza, medzi nimi predtým akceptovaný zvyšok pre
 jednotlivé id `2619_2`, ktorého akceptácia je zrušená; pri graphviz 16.1.2 boli dve id `neato` mimo ±0.5pt `2784` (A10) a `2371` (drift A1); pri 16.1.3 je
-`2784` mimo prechodov do ďalšieho prieskumu `dot` (#358) a `2371` je jediné.)
+`2784` mimo prechodov (A10) a `2371` je jediné.)
 
 (Prvý prieskum, 2026-07-11 pri 762 položkách, nameral 263/311/260 v rámci
 ±0.5pt — skok na súčasné miery spôsobili opravy po jednotlivých id pristáté odvtedy,
@@ -328,14 +329,12 @@ pri týchto 8 volaniach je 62 090-riadková stopa `flatedge` zhodná a so skuto
 macOS za doplnkom Node-API má 288 z 292 idov, ktoré neprešli, bitovo zhodné stopy (zvyšné 4,
 všetky `overlap=false`, sa líšia len pri `xfinal`). Poradie operácií a fúzia v riešiči,
 multileveli, quadtree a riedkom kóde boli vylúčené. Ide o libm hostiteľa, prijatú v rámci A1
-(pozri položku `pow` v zozname známych medzier nižšie); `src/` sa nezmenil, počty teda
-ostávajú na 632 z 929. Experiment len na macOS dosiahol približne 923 z 929; meria `pow`
+(pozri položku `pow` v zozname známych medzier nižšie); `src/` sa nezmenil, počty teda ostali na 632 z 929 z vtedajšieho prechodu. Experiment len na macOS dosiahol približne 923 z 929; meria `pow`
 orákula a nie je to nič, čo by knižnica zvládla na každom hostiteľovi. `Math.pow` v odpudivej
 sile prejde 153 z 292, ale zhorší 6 idov, ktoré dnes prechádzajú, preto nebol použitý.
 Riadok sfdp v tabuľke sa rovná riadku v
 [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md):
-3 odlišné plus 291 prijatých dáva 294 pri graphviz 16.1.3 a jedno id
-(`linux.x86-neatosplines_neato1`) je tam vedené ako nedeterministické pri orákule.
+663 z 955 prechádza a zvyšných 292 je prijatých.
 
 Akceptácia triedy nižšie formalizuje množinu očistených; živé počty v
 dashboardoch jednotlivých modulov
@@ -1034,10 +1033,6 @@ zlyhal, keď toto znamienko umiestnilo koncový bod mimo všetkých trojuholník
 2-cykle vrátil k obyčajnému vedeniu. Od
 [#450](https://github.com/knowvah/dot-engine/issues/450) koncový bod vzdialený od polygónu
 menej než 1e-6 preberá najbližší trojuholník, a to na oboch stranách.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1351,8 +1346,8 @@ Pri `dot`, `osage` a `patchwork` prechádzajú obe.
 `2783` má rovnaký tvar ako `2784` a do prechodov vstúpilo pri graphviz 16.1.2. V 16.1.2
 jeho 15 riadkov s chybou portu nemalo záznam v registri, takže ich dashboardy ukazovali
 ako neakceptované chyby portu, a rovnako aj riadky `json` pre `2784` pri `twopi`, `neato`,
-`fdp` a `sfdp`. Od `1ac8efd5` až do vyššie uvedených záznamov pre 16.1.3 nemal záznam žiadny
-z 30 riadkov.
+`fdp` a `sfdp`. Od `1ac8efd5`, ktorý vyradil záznamy pre `2784`,
+nemá záznam ani jedno z tých dvoch id.
 
 **Čo sa deje.** `lib/pack/pack.c` zaznamenáva bunky, ktoré komponent zaberá, do
 `PointSet`. Pre `2784` (jediný uzol vysoký 3e16 pt, `splines="ortho"`) verná
@@ -1707,8 +1702,8 @@ natívne ukončenie pri `2750` pochádza z knižnice ([vstupy 16.1.3](#inputs-16
 tejto tabuľke nie je.
 
 **Prieskum `dot`, 26 id**, podľa prvej chyby, ktorú rozloženie hlási. 25 bolo v prieskume pri
-16.1.1 (všetky conformant okrem `2781` a `2781_1`, ktoré boli structural-match). Zvyšné 1
-pripustilo [#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Opakovaný
+16.1.1 (všetky conformant okrem `2781` a `2781_1`, ktoré boli structural-match). Jedno ďalšie, `2746`,
+pripustilo [#298](https://github.com/knowvah/dot-engine/issues/298). Opakovaný
 prieskum pri 16.1.3 ho zaznamenáva ako chybu orákula.
 
 | prvá chyba | id |

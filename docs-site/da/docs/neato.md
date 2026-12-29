@@ -1,6 +1,6 @@
 ---
 description: Finjuster en tegning af et netværk
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -92,9 +92,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Med `true`, og med `mode=ipsep`, peger kanterne nedad. Med `hier` sættes knuderne også på
-niveauer. I dot-engine kan `hier` sætte en knude nogle få punkter væk fra, hvor Graphviz har
-den.
+Virker med `mode=ipsep`. Med `diredgeconstraints=true` peger kanterne nedad. Med
+`diredgeconstraints=hier` sættes knuderne også på niveauer. I dot-engine kan den værdi sætte
+en knude nogle få punkter væk fra, hvor Graphviz har den.
 
 ```dot sample engine=neato
 digraph {

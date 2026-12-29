@@ -1,6 +1,6 @@
 ---
 description: グラフの後ろに独自の図形を描きます
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -41,7 +41,7 @@ digraph {
 
 | コマンド | 描くもの |
 |---|---|
-| `E x y w h`、`e x y w h` | `x y` を中心とする楕円。半分の幅を `w`、半分の高さを `h` で指定する。`E` は塗りつぶし |
+| `E x y w h`、`e x y w h` | `x y` を中心とする楕円。`w` は幅の半分、`h` は高さの半分。`E` は塗りつぶし |
 | `P n …`、`p n …` | `n` 個の角を持つ多角形。各角は `x` と `y`。`P` は塗りつぶし |
 | `L n …` | `n` 個の点を通る線 |
 | `b n …`、`B n …` | `n` 個の制御点を持つ曲線。`b` は塗りつぶし |

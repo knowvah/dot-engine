@@ -1,6 +1,6 @@
 ---
 description: Gjør noder og kanter klikkbare
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ På en kant ligger lenken på linjen og på alle etikettene til kanten.
 
 Teksten som dukker opp når pekeren hviler på noe. Den virker uten en lenke også. En lenke
 uten et `tooltip` viser etiketten.
+
+På din egen side har en node uten fyll bare et verktøytips på teksten og omrisset sitt.
+Fyll den med [`style=filled`](./fills), eller legg til denne CSS-en på siden:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

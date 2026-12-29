@@ -1,6 +1,6 @@
 ---
 description: Ajuste o desenho de uma rede
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -93,9 +93,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Com `true`, e com `mode=ipsep`, as arestas apontam para baixo. Com `hier`, os nós também são
-colocados em níveis. No dot-engine, `hier` pode colocar um nó a alguns pontos de distância de
-onde o Graphviz o coloca.
+Funciona com `mode=ipsep`. Com `diredgeconstraints=true`, as arestas apontam para baixo. Com
+`diredgeconstraints=hier`, os nós também são colocados em níveis. No dot-engine, esse valor
+pode colocar um nó a alguns pontos de distância de onde o Graphviz o coloca.
 
 ```dot sample engine=neato
 digraph {

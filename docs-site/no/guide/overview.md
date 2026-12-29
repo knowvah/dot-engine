@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Oversikt
 
@@ -91,11 +91,11 @@ Rendering endrer grafen, som i Graphviz. Etter en `dot`-, `xdot`- eller
 spilles av på nytt, så en andre `xdot`-rendering skiller seg fra den første,
 slik native gjør.
 
-## De tre inngangspunktene — hvilken dør? {#the-three-entry-points-which-door}
+## Inngangspunktene — hvilken dør? {#the-three-entry-points-which-door}
 
-@knowvah/dot-engine leveres med tre inngangspunkter: rotpakken re-eksporterer alt
-fra de to andre, så du trenger bare å gå forbi den når du vil ha en
-smalere importflate.
+@knowvah/dot-engine leveres med fire inngangspunkter. Rotpakken re-eksporterer alt
+fra `/api` og `/render`, så du trenger bare de to når du vil ha en
+smalere importflate. `/topfish` står for seg selv.
 
 | Jeg vil …                                              | Bruk                                   |
 |--------------------------------------------------------|-----------------------------------------|

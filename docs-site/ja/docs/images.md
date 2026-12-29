@@ -1,6 +1,6 @@
 ---
 description: ノードに画像を入れます
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -56,7 +56,7 @@ digraph {
 }
 ```
 
-`width`、`height`、`both` は、画像用の場所だけを一方向または両方向に変えます。SVG は画像を引き伸ばさないので、画像はその場所の上や左に寄ることがあります。これは Graphviz でも同じです。`true` を使ってください。
+値が `width`、`height`、`both` の場合は、画像用の場所だけが大きくなります。大きくなるのは、幅、高さ、またはその両方です。SVG は画像を引き伸ばさないので、画像はその場所の上や左に寄ることがあります。これは Graphviz でも同じです。`true` を使ってください。
 
 [`fixedsize=true`](./node-size#fixedsize) で小さすぎるノードでは、画像は常に縮小されます。`imagescale=true` を指定すると、中央にも寄せられます。
 
@@ -89,8 +89,7 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-Graphviz では、画像を探すディレクトリです。dot-engine はファイルを開かないので、この属性は何もしません。`image` にはアドレス全体を書いてください。
-Graphviz では、この場合の `image` には `/` を含まないファイル名だけを書けます。
+`image` が `/` を含まないファイル名だけの場合に、Graphviz がその画像を探すディレクトリの一覧です。dot-engine はファイルを開かないので、ここでは何もしません。`image` にはアドレス全体を書いてください。
 
 ```dot sample
 digraph {

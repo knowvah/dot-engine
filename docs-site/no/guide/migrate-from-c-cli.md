@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migrering fra kommandolinjeverktøyet `dot`
@@ -55,7 +55,7 @@ samsvarsklasse den har.
 ## `-T<format>` — utdataformatet
 
 `renderSvg` kan bare gi SVG; bruk `render(g, format, opts?)` til alt annet.
-@knowvah/dot-engines `OutputFormat`-union dekker disse `-T`-målene:
+Dette er `-T`-målene den dekker:
 
 | `-T`-verdi | @knowvah/dot-engine `format`-streng | Merknader |
 |---|---|---|
@@ -63,10 +63,16 @@ samsvarsklasse den har.
 | `-Tdot` | `'dot'` | DOT-kildekode med layoutattributter (`pos`, `bb`, ...) lagt til |
 | `-Txdot` | `'xdot'` | DOT + xdot-instruksjoner i `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | hele grafen som JSON |
+| `-Tjson0` | `'json0'` | `json` uten tegnetrinnene |
 | `-Tplain` | `'plain'` | mellomromseparert node-/kantgeometri |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, pluss portkoordinater på kantene |
 | `-Timap` | `'imap'` | tjenerside HTML-bildekart |
+| `-Timap_np` | `'imap-np'` | `imap` med et rektangel for hver node og ingenting for linjene til kantene |
 | `-Tcmapx` | `'cmapx'` | klientside HTML-element `<map>` |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` med et rektangel for hver node og ingenting for linjene til kantene |
+
+Typen `OutputFormat` lister ikke opp `'json0'`, `'imap-np'` og `'cmapx-np'`: i TypeScript
+skriver du en cast, som `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

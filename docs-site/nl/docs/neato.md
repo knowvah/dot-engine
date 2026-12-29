@@ -1,6 +1,6 @@
 ---
 description: Een tekening van een netwerk afstellen
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -94,9 +94,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-Met `true`, en met `mode=ipsep`, wijzen kanten omlaag. Met `hier` worden de knopen ook op
-niveaus gezet. In dot-engine kan `hier` een knoop een paar punten verwijderd zetten van waar
-Graphviz hem heeft.
+Werkt met `mode=ipsep`. Met `diredgeconstraints=true` wijzen kanten omlaag. Met
+`diredgeconstraints=hier` worden de knopen ook op niveaus gezet. In dot-engine kan die waarde
+een knoop een paar punten verwijderd zetten van waar Graphviz hem heeft.
 
 ```dot sample engine=neato
 digraph {

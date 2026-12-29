@@ -1,6 +1,6 @@
 ---
 description: 한 레이블에 굵은 글자, 색, 크기를 섞습니다
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,9 @@ COLOR="red">90°</FONT>>]
 
 주의할 점:
 
-- HTML처럼 보일 뿐입니다. 요소는 이 페이지의 것과
-  [표](./html-tables)를 위한 것이 전부입니다.
+- HTML처럼 보일 뿐입니다. 요소는 이 페이지의 것,
+  [표](./html-tables)를 위한 것, 그리고 수식을 위한
+  [`MATH`](./math#math)가 전부입니다.
 - 모든 요소를 닫으세요. `<BR>`이 아니라 `<BR/>`입니다.
 - 텍스트의 `&`, `<`, `>`는 `&amp;`, `&lt;`, `&gt;`로 쓰세요.
 - `\n` 등 백슬래시 코드는 동작하지 않습니다. `<BR/>`을 사용하세요.

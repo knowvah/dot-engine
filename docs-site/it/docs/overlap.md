@@ -1,6 +1,6 @@
 ---
 description: Impedisci ai nodi di coprirsi a vicenda
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -59,7 +59,8 @@ graph {
 ```
 
 Senza il `+`, il numero dice di quanto i nodi vengono ingranditi: `0.5` aggiunge metà della
-loro dimensione. In tal caso `overlap=false` lo ignora.
+loro dimensione. Con `overlap=false`, un numero senza il
+`+` non ha effetto.
 
 ## esep {#esep}
 
@@ -98,9 +99,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Per `prism`: quanto è grande il disegno prima che inizi. Sotto lo zero, il numero viene
-moltiplicato per la dimensione media di un nodo. Sopra lo zero, scala il disegno. Con `0` non
-viene scalato nulla, il che dà un risultato più stretto.
+Per `prism`, che prima scala il disegno e poi elimina le sovrapposizioni. Un numero sopra lo zero
+è la scala stessa. Uno sotto lo zero viene moltiplicato per la dimensione media di un nodo. Con `0`
+non viene scalato nulla, il che dà un risultato più stretto.
 
 ```dot sample engine=neato
 graph {

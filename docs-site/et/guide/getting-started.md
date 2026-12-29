@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Alustamine
 
@@ -9,7 +9,7 @@ TypeScriptis — ilma C-ta: ei mingit natiivset Graphvizi binaari ega WASM-porti
 
 ::: tip Teek on teile uus?
 Lugege esmalt [Ülevaadet](/et/guide/overview) — see kirjeldab torujuhet
-(parsimine/koostamine → paigutus → renderdamine / geomeetria lugemine) ja kolme sisenemispunkti
+(parsimine/koostamine → paigutus → renderdamine / geomeetria lugemine) ja sisenemispunkte
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), et te enne
 paigaldamist teaksite, millist ust kasutada.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Null käitusaegset sõltuvust. Pakett `canvas` on valikuline peer-sõltuvus,
 mida on vaja ainult hostiga kooskõlas oleva teksti mõõtmise jaoks Node'is — vt
-[Teksti mõõtmine](/et/guide/text-measurement). Pakett sisaldab kolme sisenemispunkti
-(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), millest igaühel on
+[Teksti mõõtmine](/et/guide/text-measurement). Pakett sisaldab nelja sisenemispunkti
+(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), millest igaühel on
 oma `.d.ts` tüübideklaratsioonid, deklaratsioonikaardid ja lähtekoodikaardid — „mine definitsioonile“
 viib päris TypeScripti lähtekoodi juurde, mis tarnitakse koos
 ehitisega.
@@ -77,7 +78,7 @@ on ühe lõigu pikkune sissejuhatus.
 
 ## Järgmised sammud
 
-- [Ülevaade](/et/guide/overview) — mõttemudel ja kolm sisenemispunkti.
+- [Ülevaade](/et/guide/overview) — mõttemudel ja sisenemispunktid.
 - [Paigutusmootorid](/et/guide/engines) — kaheksa mootorit ja millal mida kasutada.
 - [Graafi koostamine koodis](/et/guide/build-a-graph) — koostaja `createGraph`.
 - [Retseptid](/et/guide/recipes) — ülesandekesksed, käivitatavad lahendused.

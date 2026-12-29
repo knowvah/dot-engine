@@ -1,6 +1,6 @@
 ---
 description: Rajzoljon saját alakzatokat a gráf mögé
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Ha a műveletekben hiba van, semmi sem rajzolódik ki, és figyelmeztetés jelen
 
 | Művelet | Mit rajzol |
 |---|---|
-| `E x y w h`, `e x y w h` | Ellipszis az `x y` pont körül, a `w` és a `h` által megadott fél szélességgel és magassággal; az `E` kitöltött |
+| `E x y w h`, `e x y w h` | Ellipszis az `x y` pont körül; a `w` a szélességének a fele, a `h` a magasságának a fele; az `E` kitöltött |
 | `P n …`, `p n …` | Sokszög `n` sarokkal, mindegyik egy `x` és egy `y`; a `P` kitöltött |
 | `L n …` | Vonal `n` ponton át |
 | `b n …`, `B n …` | Görbe `n` vezérlőponttal; a `b` kitöltött |

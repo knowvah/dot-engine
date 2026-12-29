@@ -1,5 +1,5 @@
 ---
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 description: Teiknaðu leggi sveigða, beina eða með réttum hornum
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -48,8 +48,8 @@ Gott að vita:
 - **`ortho`** hunsar [tengi](./ports), og gerir ekkert pláss fyrir merki: notaðu
   [`xlabel`](./label-position#xlabel) í stað `label`.
 - Nema í dot þurfa ferlar í kringum hnúta að hnútarnir skarist ekki.
-- **`compound`** er fyrir fdp: leggir sem fara líka í kringum klasa. Í twopi getur rás verið
-  teiknuð með sveigðum ferlum þar sem Graphviz teiknar beinar línur.
+- **`compound`** er fyrir fdp: leggir sem fara líka í kringum klasa.
+- Í twopi geta leggir í rás verið sveigðir ferlar þar sem Graphviz teiknar beinar línur.
 - Fyrir gildi sem það þekkir ekki kemur viðvörun, og ekkert breytist.
 
 ## radius {#radius}

@@ -1,5 +1,5 @@
 ---
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 description: Írja meg egy csúcs, él vagy gráf szövegét
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -62,13 +62,14 @@ A szöveget semmi sem tördeli sorokra Ön helyett. A hosszú címke széles cs�
 <KeywordFacts ids="type:escString" />
 
 Néhány kód egy nevet helyettesít. Egyszer állítson be egy ilyen címkét minden csúcsra vagy élre,
-és mindegyik a sajátját mutatja. Címkékben, buboréksúgókban és hivatkozásokban működnek. Vigye
-az egérmutatót egy csúcs fölé, hogy lássa a buboréksúgóját.
+és mindegyik a sajátját mutatja. Címkékben és hivatkozásokban változtatás nélkül működnek;
+buboréksúgóban írjon két fordított perjelet. Vigye az egérmutatót egy csúcs fölé, hogy lássa a
+buboréksúgóját.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +82,10 @@ Fordított perjel leírásához írjon kettőt: `"C:\\temp"`.
 
 - A `\N` a csúcs neve. Csak csúcsokon működik.
 - A `\G` annak a gráfnak vagy klaszternek a neve, amelyhez a címke tartozik.
-- A `\L` maga a címke. Hivatkozásokhoz való, nem címkékhez. Buboréksúgóban csak egy `L` betűt
-  kap, a Graphvizben is.
+- A `\L` maga a címke. Hivatkozásokhoz és buboréksúgókhoz való, nem címkékhez.
+
+[Buboréksúgóban](./links#tooltip) ezeknek a kódoknak és `\E`, `\T` és `\H` két
+fordított perjel kell: `\\N`. Eggyel csak a betűt kapja. Ez a Graphvizben is így van.
 
 ```dot sample
 digraph shop {

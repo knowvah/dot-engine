@@ -1,6 +1,6 @@
 ---
 description: Gör noder större, mindre eller alla lika stora
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -47,8 +47,8 @@ punkter.
 Med `true` får noden exakt den storlek du anger, även om texten inte får plats. Texten
 sticker då ut, med en varning.
 
-`shape` gör samma sak med konturen, men layouten lämnar plats för texten. Använd det för små
-symboler med långa namn. Det ges ingen varning.
+Med `fixedsize=shape` får även konturen exakt den storleken, men layouten lämnar plats för
+texten. Använd det för små symboler med långa namn. Det ges ingen varning.
 
 ```dot sample
 graph {

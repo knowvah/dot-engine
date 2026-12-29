@@ -1,5 +1,5 @@
 ---
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 description: Formázza egy táblázat celláit, tegye őket hivatkozássá, és kössön hozzájuk éleket
 outline: [2, 3]
 ---
@@ -34,8 +34,9 @@ A beállításoknak ezt az első sorát érdemes megjegyezni: egyszeres vonalú 
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 A vonalak vastagsága pontban; a `0` azt jelenti, hogy nincs vonal. A táblázat `BORDER`
-attribútuma a körülötte lévő vonal, és a cellákra is érvényes. Ha a cellákat ettől eltérően
-akarja beállítani, használja mindegyikre a `CELLBORDER`, egyre pedig a `BORDER` attribútumot.
+attribútuma a körülötte lévő vonal, és a cellákra is érvényes. Ha a celláknak a táblázatétól
+eltérő vonalat akar adni, használja mindegyikre a `CELLBORDER`, egyre pedig a `BORDER`
+attribútumot.
 
 ```dot sample
 digraph {

@@ -1,5 +1,5 @@
 ---
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 description: Írjon képletet egy címkébe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -49,6 +49,25 @@ digraph {
 - A `\N` továbbra is a [csúcs neve](./labels#syntax-escape-n), a `\n` pedig új sort kezd, de
   csak akkor, ha nem követi betű: a `\nu` egy görög betű.
 - Rekordoknál és HTML-szerű címkéknél hatástalan, és figyelmeztetést ad.
+
+## Többsoros képletek {#lines}
+
+Tegye a sorokat egy olyan környezetbe, mint az `aligned`. Minden `&` egy hely, ahol a sorok
+egymáshoz igazodnak, a `\\` pedig a következő sort kezdi.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Egy LaTeX-dokumentumból egyetlen képletet másoljon ki, a körülötte lévő `\begin{…}` és
+`\end{…}` paranccsal együtt: ezek nélkül a `&` hiba. A `\documentclass`, a `\usepackage` és a
+`\begin{document}` maradjon el. Egy címke képletet tartalmaz, nem dokumentumot.
 
 ## MATH {#math}
 

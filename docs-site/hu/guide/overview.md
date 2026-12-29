@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Áttekintés
 
@@ -91,11 +91,11 @@ ismételt renderelése beolvassa ezeket az értékeket, és a gráf `_draw_` vag
 `_background` attribútuma újra lejátszásra kerül, így a második `xdot`
 renderelés eltér az elsőtől, ahogy a natívnál is.
 
-## A három belépési pont — melyik ajtó?
+## A belépési pontok — melyik ajtó? {#a-harom-belepesi-pont-—-melyik-ajto}
 
-A @knowvah/dot-engine három belépési pontot szállít: a gyökércsomag újra
-exportál mindent a másik kettőből, így csak akkor kell túlnyúlnia rajta, ha
-szűkebb importfelületet szeretne.
+A @knowvah/dot-engine négy belépési pontot szállít. A gyökércsomag újra exportál mindent az
+`/api` és a `/render` útvonalról, így erre a kettőre csak akkor van szüksége, ha szűkebb
+importfelületet szeretne. A `/topfish` külön áll.
 
 | Szeretném… | Használja |
 |--------------------------------------------------------|-----------------------------------------|

@@ -1,6 +1,6 @@
 ---
 description: Rendez les nœuds plus grands, plus petits ou tous identiques
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,8 +49,9 @@ points.
 Avec `true`, le nœud a exactement la taille que vous définissez, même si le texte ne tient pas.
 Celui-ci dépasse alors, avec un avertissement.
 
-`shape` fait de même pour le contour, mais la disposition laisse de la place au texte.
-Utilisez-le pour de petits symboles avec de longs noms. Il n’y a pas d’avertissement.
+Avec `fixedsize=shape`, le contour a lui aussi exactement cette taille, mais la disposition
+laisse de la place au texte. Utilisez-le pour de petits symboles avec de longs noms. Il n’y a
+pas d’avertissement.
 
 ```dot sample
 graph {

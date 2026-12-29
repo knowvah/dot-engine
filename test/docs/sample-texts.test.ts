@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { KEPT, SAMPLE_TEXTS } from '../../docs-site/.vitepress/sample-words/words.js';
 import { translateForPage } from '../../docs-site/.vitepress/sample-words/index.js';
 import { TOPIC_PAGES } from '../helpers/docs-pages.js';
+import { DIAGRAMS } from '../helpers/docs-diagrams.js';
 import { readTopicPage } from '../helpers/docs-samples.js';
 import { translateSample, unknownTexts } from '../../docs-site/.vitepress/sample-texts.js';
 
@@ -73,6 +74,11 @@ describe('the words of the samples', () => {
     expect(missing.filter(isWord)).toEqual([]);
   });
 
+  it.each(DIAGRAMS)('are in the lists for the diagrams too: %s', (_page, sources) => {
+    const missing = sources.flatMap((source) => unknownTexts(source, known));
+    expect(missing.filter(isWord)).toEqual([]);
+  });
+
   it('are in one list only', () => {
     const translated = new Set<string>(SAMPLE_TEXTS);
     expect(KEPT.filter((text) => translated.has(text))).toEqual([]);
@@ -81,5 +87,6 @@ describe('the words of the samples', () => {
   it('are in the language of the page', () => {
     expect(translateForPage('digraph { apple }', 'es/docs/graphs.md')).toBe('digraph { manzana }');
     expect(translateForPage('digraph { apple }', 'docs/graphs.md')).toBe('digraph { apple }');
+    expect(translateForPage('digraph { apple }', 'es/divergences.md')).toBe('digraph { apple }');
   });
 });

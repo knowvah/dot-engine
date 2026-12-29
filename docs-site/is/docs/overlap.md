@@ -1,5 +1,5 @@
 ---
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 description: Komdu í veg fyrir að hnútar hylji hver annan
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -59,7 +59,7 @@ graph {
 ```
 
 Án `+` segir talan hve mikið hnútarnir eru stækkaðir: `0.5` bætir við helmingi af stærð þeirra.
-`overlap=false` hunsar það þá.
+Með `overlap=false` gerir tala án `+` ekkert.
 
 ## esep {#esep}
 
@@ -98,9 +98,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Fyrir `prism`: hve stór teikningin er áður en það byrjar. Undir núlli er talan margfölduð með
-meðalstærð hnúts. Yfir núlli skalar hún teikninguna. Með `0` er ekkert skalað, sem gefur
-þéttari niðurstöðu.
+Fyrir `prism`, sem fyrst skalar teikninguna og fjarlægir svo skörunina. Tala yfir núlli er
+skalinn sjálfur. Tala undir núlli er margfölduð með meðalstærð hnúts. Með `0` er ekkert
+skalað, sem gefur þéttari niðurstöðu.
 
 ```dot sample engine=neato
 graph {

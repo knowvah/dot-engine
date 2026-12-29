@@ -1,6 +1,6 @@
 ---
 description: Zvětšete uzly, zmenšete je, nebo je udělejte všechny stejné
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -46,7 +46,8 @@ U clusteru na nich záleží jen u takového, ve kterém nic není, ve fdp. Tam 
 S hodnotou `true` má uzel přesně velikost, kterou nastavíte, i když se text nevejde. Text
 pak přečnívá a objeví se varování.
 
-`shape` udělá totéž s obrysem, ale rozvržení nechá místo pro text. Použijte ho pro malé
+S `fixedsize=shape` má přesně tuto velikost i obrys, ale rozvržení
+nechá místo pro text. Použijte ho pro malé
 symboly s dlouhými názvy. Žádné varování není.
 
 ```dot sample

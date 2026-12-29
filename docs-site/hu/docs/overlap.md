@@ -1,6 +1,6 @@
 ---
 description: Ne takarják egymást a csúcsok
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,7 +62,7 @@ graph {
 ```
 
 A `+` nélkül a szám azt adja meg, mennyivel nagyobbak lesznek a csúcsok: a `0.5` a méretük
-felét adja hozzá. Az `overlap=false` ilyenkor figyelmen kívül hagyja.
+felét adja hozzá. `overlap=false` mellett a `+` nélküli szám hatástalan.
 
 ## esep {#esep}
 
@@ -101,9 +101,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-A `prism` módszerhez: mekkora a rajz, mielőtt elindul. Nulla alatt a szám a csúcsok átlagos
-méretével szorzódik. Nulla felett a rajzot méretezi. A `0` értékkel semmi sem méreteződik,
-ami tömörebb eredményt ad.
+A `prism` módszerhez, amely először átméretezi a rajzot, majd megszünteti az átfedéseket. A
+nulla feletti szám maga a méretezési tényező. A nulla alatti a csúcsok átlagos méretével
+szorzódik. A `0` értékkel semmi sem méreteződik, ami tömörebb eredményt ad.
 
 ```dot sample engine=neato
 graph {

@@ -1,6 +1,6 @@
 ---
 description: Yhdistä lihavointia, värejä ja kokoja yhdessä nimiössä
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -19,8 +19,8 @@ COLOR="red">90°</FONT>>]
 
 Huomaa nämä:
 
-- Se vain näyttää HTML:ltä. Tämän sivun elementit ja [taulukoiden](./html-tables) elementit
-  ovat kaikki, mitä on.
+- Se vain näyttää HTML:ltä. On vain tämän sivun elementit,
+  [taulukoiden](./html-tables) elementit ja [`MATH`](./math#math) kaavoja varten.
 - Sulje jokainen elementti: `<BR/>`, ei `<BR>`.
 - Kirjoita `&`, `<` ja `>` tekstiin muodoissa `&amp;`, `&lt;` ja `&gt;`.
 - `\n` ja muut kenoviivakoodit eivät toimi. Käytä `<BR/>`.

@@ -1,6 +1,6 @@
 ---
 description: Knoten und Kanten anklickbar machen
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -50,6 +50,10 @@ Bei einer Kante liegt der Link auf der Linie und auf allen ihren Labels.
 
 Der Text, der erscheint, wenn der Mauszeiger auf etwas ruht. Er funktioniert auch ohne Link.
 Ein Link ohne `tooltip` zeigt das Label.
+
+Auf Ihrer eigenen Seite hat ein Knoten ohne Füllung nur auf seinem Text und seinem Umriss einen
+Tooltip. Füllen Sie ihn mit [`style=filled`](./fills), oder fügen Sie der Seite dieses CSS hinzu:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

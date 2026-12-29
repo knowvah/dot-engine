@@ -1,5 +1,5 @@
 ---
-sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
+sourceHash: 488c3d744a40cac5194209ef1e741cd6a1fe61dfe6f698ccf2aaebcca514bd2f
 ---
 
 # Référence de l’API
@@ -260,7 +260,7 @@ dans une cellule de tableau :
 ```dot
 digraph {
   a [label=<Energy: <MATH>E = mc^2</MATH>>];
-  b [label=<<MATH><![CDATA[a < b & c]]></MATH>>];
+  b [label=<<MATH><![CDATA[a < b, c > d]]></MATH>>];
 }
 ```
 

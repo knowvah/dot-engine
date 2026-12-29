@@ -1,6 +1,6 @@
 ---
 description: Kanten gebogen, gerade oder mit rechten Winkeln zeichnen
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,8 +48,8 @@ Gut zu wissen:
 - **`ortho`** ignoriert [Ports](./ports) und macht keinen Platz für Labels: Benutzen Sie
   [`xlabel`](./label-position#xlabel) statt `label`.
 - Außer in dot setzen Kurven um die Knoten voraus, dass sich die Knoten nicht überlappen.
-- **`compound`** ist für fdp: Kanten, die auch um Cluster herumführen. In twopi wird ein Zyklus
-  möglicherweise mit Kurven gezeichnet, wo Graphviz gerade Linien zeichnet.
+- **`compound`** ist für fdp: Kanten, die auch um Cluster herumführen.
+- In twopi können die Kanten eines Zyklus Kurven sein, wo Graphviz gerade Linien zeichnet.
 - Bei einem Wert, den es nicht kennt, gibt es eine Warnung, und nichts ändert sich.
 
 ## radius {#radius}

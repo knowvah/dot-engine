@@ -1,6 +1,6 @@
 ---
 description: Powiedz, gdzie mają być węzły, i tylko rysuj
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -115,8 +115,8 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-Zostawia liczby bez zmian zamiast przesuwać rysunek do lewego dolnego rogu. W dot-engine robi to
-tylko `nop`; neato to ignoruje, choć w Graphvizie nie. Widać to w formatach tekstowych, w których
+Zostawia liczby bez zmian zamiast przesuwać rysunek do lewego dolnego rogu. W dot-engine działa to
+tylko z `nop`. W Graphvizie działa także z neato. Widać to w formatach tekstowych, w których
 są pozycje.
 
 ```dot sample engine=nop

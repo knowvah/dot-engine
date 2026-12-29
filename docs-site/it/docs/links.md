@@ -1,6 +1,6 @@
 ---
 description: Rendi cliccabili nodi e archi
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,6 +49,10 @@ Su un arco, il link è sulla linea e su tutte le sue etichette.
 
 Il testo che compare quando il puntatore si ferma su qualcosa. Funziona anche senza link. Un
 link senza `tooltip` mostra l'etichetta.
+
+Sulla tua pagina, un nodo senza riempimento ha un tooltip solo sul testo e sul contorno.
+Riempilo con [`style=filled`](./fills), oppure aggiungi questo CSS alla pagina:
+`g.node a > * { pointer-events: all }`.
 
 ```dot sample
 digraph {

@@ -1,6 +1,6 @@
 ---
 description: 그래프 뒤에 직접 모양을 그리세요
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ digraph {
 
 | 명령 | 그리는 것 |
 |---|---|
-| `E x y w h`, `e x y w h` | `x y`를 중심으로, 절반 너비는 `w`, 절반 높이는 `h`가 나타내는 타원. `E`는 채워짐 |
+| `E x y w h`, `e x y w h` | `x y`를 중심으로, `w`는 타원 너비의 절반, `h`는 높이의 절반. `E`는 채워짐 |
 | `P n …`, `p n …` | 모서리가 `n`개인 다각형이며, 각 모서리는 `x`와 `y`. `P`는 채워짐 |
 | `L n …` | `n`개의 점을 지나는 선 |
 | `b n …`, `B n …` | 제어점이 `n`개인 곡선. `b`는 채워짐 |

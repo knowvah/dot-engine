@@ -1,6 +1,6 @@
 ---
 description: Rób węzły większe, mniejsze albo wszystkie jednakowe
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -48,7 +48,8 @@ punktach.
 Przy `true` węzeł ma dokładnie ustawiony rozmiar, nawet jeśli tekst się nie mieści. Tekst
 wtedy wystaje i pojawia się ostrzeżenie.
 
-`shape` robi to samo z obrysem, ale układ zostawia miejsce na tekst. Użyj tej wartości dla
+Przy `fixedsize=shape` także obrys ma dokładnie ten rozmiar, ale układ zostawia miejsce na
+tekst. Użyj tej wartości dla
 małych symboli o długich nazwach. Nie ma ostrzeżenia.
 
 ```dot sample

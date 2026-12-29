@@ -1,6 +1,6 @@
 ---
 description: Nie pozwól, aby węzły zakrywały się nawzajem
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -59,7 +59,7 @@ graph {
 ```
 
 Bez `+` liczba mówi, o ile węzły są powiększane: `0.5` dodaje połowę ich rozmiaru.
-`overlap=false` wtedy ją ignoruje.
+Przy `overlap=false` liczba bez `+` nic nie robi.
 
 ## esep {#esep}
 
@@ -98,9 +98,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Dla `prism`: jak duży jest rysunek, zanim ta metoda zacznie działać. Poniżej zera liczba jest
-mnożona przez średni rozmiar węzła. Powyżej zera skaluje rysunek. Z `0` nic nie jest skalowane,
-co daje ciaśniejszy wynik.
+Dla `prism`, które najpierw skaluje rysunek, a potem usuwa nakładanie się. Liczba większa od
+zera to sama skala. Liczba mniejsza od zera jest mnożona przez średni rozmiar węzła. Z `0` nic
+nie jest skalowane, co daje ciaśniejszy wynik.
 
 ```dot sample engine=neato
 graph {

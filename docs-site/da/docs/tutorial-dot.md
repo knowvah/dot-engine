@@ -1,6 +1,6 @@
 ---
 description: Fra to knuder til clustere og records, trin for trin
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -199,7 +199,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -228,8 +228,9 @@ Disse hjælper, når en tegning bliver tæt:
   [Kanters længde og vægt](./edge-length#weight).
 - **Færre linjer.** `concentrate=true` samler kanter, der løber side om side. Se
   [Parallelle og fælles kanter](./parallel-edges#concentrate).
-- **En fast størrelse.** `size="6,4"` skalerer en tegning, der er større, med tekst og det
-  hele. Se [Tegningens størrelse](./drawing-size#size).
+- **En største størrelse.** Med `size="6,4"` gøres en større tegning mindre, indtil den kan
+  være på 6 gange 4 tommer, tekst iberegnet. Se
+  [Tegningens størrelse](./drawing-size#size).
 
 ```dot sample
 digraph {

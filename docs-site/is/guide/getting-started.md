@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # Fyrstu skref
 
@@ -9,7 +9,7 @@ TypeScript — án C: engin innbyggð Graphviz-keyrsluskrá og engin WASM-yfirf�
 
 ::: tip Nýr í safninu?
 Lestu fyrst [Yfirlit](/is/guide/overview) — það sýnir ferlið
-(þátta/smíða → uppsetning → teikna / lesa rúmfræði) og inngangspunktana þrjá
+(þátta/smíða → uppsetning → teikna / lesa rúmfræði) og inngangspunktana
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`) svo þú vitir
 hvaða dyr á að nota áður en þú setur upp.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 Engin keyrsluháð söfn. Pakkinn `canvas` er valfrjáls jafningjaháður pakki
 (peer dependency), sem aðeins þarf fyrir textamælingu sem fylgir hýsilnum í Node — sjá
-[Textamæling](/is/guide/text-measurement). Pakkinn kemur með þremur inngangspunktum
-(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), hver með
+[Textamæling](/is/guide/text-measurement). Pakkinn kemur með fjórum inngangspunktum
+(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), hver með
 eigin `.d.ts`-tegundalýsingum, skilgreiningarkortum (declaration maps) og frumkóðakortum — „fara á
 skilgreiningu“ stekkur inn í raunverulegan TypeScript-frumkóða, sem fylgir með
 byggingunni.
@@ -77,7 +78,7 @@ inniheldur stutta kynningu í einni málsgrein.
 
 ## Næstu skref
 
-- [Yfirlit](/is/guide/overview) — hugarlíkanið og inngangspunktarnir þrír.
+- [Yfirlit](/is/guide/overview) — hugarlíkanið og inngangspunktarnir.
 - [Uppsetningarvélar](/is/guide/engines) — vélarnar átta og hvenær á að nota hverja.
 - [Smíða graf í kóða](/is/guide/build-a-graph) — smiðurinn `createGraph`.
 - [Uppskriftir](/is/guide/recipes) — verkefnamiðaðar lausnir sem hægt er að keyra.

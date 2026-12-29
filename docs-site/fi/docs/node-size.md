@@ -1,6 +1,6 @@
 ---
 description: Tee solmuista suurempia, pienempiä tai kaikista samankokoisia
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -49,7 +49,8 @@ Silloin ne ovat pisteinä.
 Arvolla `true` solmu on täsmälleen asettamasi kokoinen, vaikka teksti ei mahtuisi. Silloin
 teksti työntyy ulos, ja saat varoituksen.
 
-`shape` tekee saman ääriviivalle, mutta asettelu jättää tilaa tekstille. Käytä sitä pieniin
+Asetuksella `fixedsize=shape` myös ääriviiva on täsmälleen sen kokoinen, mutta asettelu jättää
+tilaa tekstille. Käytä sitä pieniin
 symboleihin, joilla on pitkät nimet. Varoitusta ei tule.
 
 ```dot sample

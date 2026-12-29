@@ -1,6 +1,6 @@
 ---
 description: Bir ağın çizimini ayarlayın
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -94,9 +94,9 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-`true` ile ve `mode=ipsep` ile kenarlar aşağıyı gösterir. `hier` ile düğümler ayrıca
-düzeylere konur. dot-engine'de `hier`, bir düğümü Graphviz'deki yerinden birkaç punto uzağa
-koyabilir.
+`mode=ipsep` ile çalışır. `diredgeconstraints=true` ile kenarlar aşağıyı gösterir.
+`diredgeconstraints=hier` ile düğümler ayrıca düzeylere konur. dot-engine'de bu değer, bir
+düğümü Graphviz'deki yerinden birkaç punto uzağa koyabilir.
 
 ```dot sample engine=neato
 digraph {

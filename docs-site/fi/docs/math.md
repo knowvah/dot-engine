@@ -1,6 +1,6 @@
 ---
 description: Kirjoita kaava nimiöön
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -49,6 +49,25 @@ digraph {
 - `\N` on edelleen [solmun nimi](./labels#syntax-escape-n), ja `\n` aloittaa uuden rivin,
   mutta vain, jos perässä ei ole kirjainta: `\nu` on kreikkalainen kirjain.
 - Se ei tee mitään tietueille eikä HTML-tyylisille nimiöille, ja siitä tulee varoitus.
+
+## Usean rivin kaavat {#lines}
+
+Sijoita rivit ympäristöön, kuten `aligned`. Jokainen `&` on kohta, johon rivit
+tasataan, ja `\\` aloittaa seuraavan rivin.
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+Kopioi LaTeX-asiakirjasta yksi kaava ja sen ympärillä olevat `\begin{…}` ja `\end{…}`:
+ilman niitä `&` on virhe. Jätä pois `\documentclass`, `\usepackage` ja
+`\begin{document}`. Nimiössä on kaava, ei asiakirja.
 
 ## MATH {#math}
 

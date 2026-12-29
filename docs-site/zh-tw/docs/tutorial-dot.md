@@ -1,6 +1,6 @@
 ---
 description: 從兩個節點到叢集與記錄，一步一步來
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -183,7 +183,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -211,7 +211,7 @@ digraph {
   [邊的長度與權重](./edge-length#weight)。
 - **減少線條。** `concentrate=true` 會把並行的邊合併。請見
   [平行邊與共用邊](./parallel-edges#concentrate)。
-- **固定大小。** `size="6,4"` 會把超過這個大小的圖形連同文字一起縮小。請見
+- **最大尺寸。** 使用 `size="6,4"` 時，較大的圖形會縮小，直到能放進 6 × 4 英吋，文字也包含在內。請見
   [圖形的大小](./drawing-size#size)。
 
 ```dot sample

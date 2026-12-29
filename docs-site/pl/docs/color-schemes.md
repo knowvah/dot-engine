@@ -1,6 +1,6 @@
 ---
 description: Używaj kolorów, które dobrze do siebie pasują
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -20,8 +20,8 @@ digraph {
 ```
 
 Są to schematy ColorBrewer, stworzone dla map. Nazwa ma dwie części: nazwę rodziny oraz liczbę
-kolorów, które chcesz, od 3 do 8, 9, 11 albo 12. Tak więc `blues3` ma trzy odcienie
-niebieskiego, a `blues9` ma dziewięć. Weź najmniejszy, który ma ich dość: jego kolory najłatwiej
+kolorów, które chcesz. Najmniej to 3; najwięcej to 8, 9, 11 albo 12, zależnie od rodziny.
+Tak więc `blues3` ma trzy odcienie niebieskiego, a `blues9` ma dziewięć. Weź najmniejszy, który ma ich dość: jego kolory najłatwiej
 odróżnić.
 
 ## colorscheme {#colorscheme}

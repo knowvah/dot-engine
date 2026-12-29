@@ -1,6 +1,6 @@
 ---
 description: Gerðu hnúta stærri, minni eða alla jafnstóra
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -47,7 +47,8 @@ hvort tveggja.
 Með `true` hefur hnúturinn nákvæmlega þá stærð sem þú stillir, jafnvel þótt textinn
 rúmist ekki. Þá stendur textinn út fyrir, með viðvörun.
 
-`shape` gerir það sama við útlínuna, en uppsetningin skilur eftir pláss fyrir textann.
+Með `fixedsize=shape` fær útlínan líka nákvæmlega þá stærð, en uppsetningin skilur eftir
+pláss fyrir textann.
 Notaðu það fyrir lítil tákn með löngum nöfnum. Engin viðvörun kemur.
 
 ```dot sample

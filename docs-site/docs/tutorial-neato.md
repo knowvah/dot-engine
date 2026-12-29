@@ -143,7 +143,7 @@ graph {
   overlap=false
   node [shape=box]; course; institute; student
   node [shape=ellipse]
-  { node [label="name"]; name0; name1; name2 }
+  { node [label="the name"]; name0; name1; name2 }
   code; grade; number
   node [shape=diamond, style=filled, color=lightgrey]
   "C-I"; "S-C"; "S-I"

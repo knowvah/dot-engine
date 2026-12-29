@@ -1,7 +1,7 @@
 ---
 description: Estilize as células de uma tabela, crie links nelas e una arestas a elas
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -35,8 +35,8 @@ simples.
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 A espessura das linhas, em pontos; `0` é nenhuma linha. O `BORDER` de uma tabela é a linha em
-volta dela, e também vale para as células. Para definir as células à parte, use `CELLBORDER`
-para todas elas, ou `BORDER` em uma.
+volta dela, e também vale para as células. Para dar às células uma linha diferente da
+tabela, use `CELLBORDER` para todas elas, ou `BORDER` em uma.
 
 ```dot sample
 digraph {

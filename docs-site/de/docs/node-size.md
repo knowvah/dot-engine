@@ -1,6 +1,6 @@
 ---
 description: Knoten größer, kleiner oder alle gleich machen
-sourceHash: 02c7fb6637126027dfa1e63e93dc9bf28eb96c8cfb60a6410782b8fc6bb4170a
+sourceHash: 3aa3d79247d7c646dc239fd62a198d8b8f3631743bebd4d9ac7b655154afd1d4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -50,8 +50,8 @@ Punkt (pt).
 Mit `true` hat der Knoten genau die Größe, die Sie setzen, auch wenn der Text nicht passt.
 Er ragt dann heraus, mit einer Warnung.
 
-`shape` tut dasselbe mit dem Umriss, aber das Layout lässt Platz für den Text. Verwenden Sie
-es für kleine Symbole mit langen Namen. Es gibt keine Warnung.
+Mit `fixedsize=shape` hat auch der Umriss genau diese Größe, aber das Layout lässt Platz für den
+Text. Verwenden Sie es für kleine Symbole mit langen Namen. Es gibt keine Warnung.
 
 ```dot sample
 graph {

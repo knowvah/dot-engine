@@ -1,6 +1,6 @@
 ---
 description: Rysuj krawędzie zakrzywione, proste albo pod kątem prostym
-sourceHash: 5d0c9e7f64d50fa4749b8320c50822ef4953bfeaa652f8019f368e8b79b2284e
+sourceHash: 33ea7057e50342a8dd0ab93099ab42938be282fe1624152f35899bf9f7803a3a
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -47,8 +47,8 @@ Warto wiedzieć:
 - **`ortho`** ignoruje [porty](./ports) i nie robi miejsca na etykiety: użyj
   [`xlabel`](./label-position#xlabel) zamiast `label`.
 - Poza dot krzywe omijające węzły wymagają węzłów, które się nie nakładają.
-- **`compound`** jest dla fdp: krawędzie, które omijają także klastry. W twopi cykl może być
-  narysowany krzywymi tam, gdzie Graphviz rysuje linie proste.
+- **`compound`** jest dla fdp: krawędzie, które omijają także klastry.
+- W twopi krawędzie cyklu mogą być krzywymi tam, gdzie Graphviz rysuje linie proste.
 - Dla wartości, której nie zna, pojawia się ostrzeżenie i nic się nie zmienia.
 
 ## radius {#radius}

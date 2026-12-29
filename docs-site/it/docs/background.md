@@ -1,6 +1,6 @@
 ---
 description: Disegna le tue forme dietro il grafo
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Se c'è un errore nelle operazioni, non viene disegnato nulla, e c'è un avviso.
 
 | Operazione | Disegna |
 |---|---|
-| `E x y w h`, `e x y w h` | Un'ellisse intorno a `x y`, con la semilarghezza data da `w` e la semialtezza da `h`; `E` è riempita |
+| `E x y w h`, `e x y w h` | Un'ellisse intorno a `x y`; `w` è metà della sua larghezza e `h` metà della sua altezza; `E` è riempita |
 | `P n …`, `p n …` | Un poligono con `n` angoli, ciascuno una `x` e una `y`; `P` è riempito |
 | `L n …` | Una linea che passa per `n` punti |
 | `b n …`, `B n …` | Una curva con `n` punti di controllo; `b` è riempita |

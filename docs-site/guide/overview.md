@@ -87,11 +87,11 @@ Rendering changes the graph, as it does in Graphviz. After a `dot`, `xdot` or
 `Graph` again reads those values, and a graph `_draw_` or `_background` is
 replayed, so a second `xdot` render differs from the first, as native's does.
 
-## The three entry points — which door?
+## The entry points — which door? {#the-three-entry-points-—-which-door}
 
-@knowvah/dot-engine ships three entry points: the root package re-exports everything
-from the other two, so you only need to reach past it when you want a
-narrower import surface.
+@knowvah/dot-engine ships four entry points. The root package re-exports everything
+from `/api` and `/render`, so you only need those two when you want a
+narrower import surface. `/topfish` is separate.
 
 | I want to…                                            | Use                                    |
 |--------------------------------------------------------|-----------------------------------------|

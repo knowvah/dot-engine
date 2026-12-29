@@ -1,6 +1,6 @@
 ---
 description: 네트워크 그림을 조정하세요
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -96,9 +96,10 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-`true`고 `mode=ipsep`이면 에지가 아래를 향합니다. `hier`에서는 노드도
-단계에 놓입니다. dot-engine에서는 `hier`일 때 노드가 Graphviz의 위치에서
-몇 포인트 떨어진 곳에 놓일 수 있습니다.
+`mode=ipsep`에서 동작합니다. `diredgeconstraints=true`이면 에지가 아래를
+향합니다. `diredgeconstraints=hier`이면 노드도 단계에 놓입니다.
+dot-engine에서는 이 값일 때 노드가 Graphviz의 위치에서 몇 포인트 떨어진
+곳에 놓일 수 있습니다.
 
 ```dot sample engine=neato
 digraph {

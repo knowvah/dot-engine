@@ -1,6 +1,6 @@
 ---
 description: Desenhe milhares de nós
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ Para rótulos de arestas que você desenha como nós. Um nó conta como rótulo 
 começa com `|edgelabel|`. Com `3` ou `4`, ele vai para o meio entre os dois nós entre os
 quais está. `1` e `2` apenas o puxam para lá, e muitas vezes não fazem nada.
 
-No dot-engine, `1` e `3` param com um erro se você também define `overlap=prism`. O Graphviz
-trava e encerra.
+Não use `1` nem `3` junto com `overlap=prism`: o dot-engine então para com um erro, e o
+Graphviz trava e encerra.
 
 ```dot sample engine=sfdp
 graph {

@@ -1,6 +1,6 @@
 ---
 description: Misture negrito, cores e tamanhos em um único rótulo
-sourceHash: c9d266c7c21df3d43ba274b5d64214f7c6d23d7c1768138a9632a71296418ffe
+sourceHash: 75650274d17e15b8a315d398defc3b0abb650dbb248373b3a587b43a37adc870
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -18,8 +18,8 @@ COLOR="red">90°</FONT>>]
 
 O que observar:
 
-- Ele apenas se parece com HTML. Os elementos desta página e os das [tabelas](./html-tables)
-  são tudo o que existe.
+- Ele apenas se parece com HTML. Existem somente os elementos desta página, os das
+  [tabelas](./html-tables) e [`MATH`](./math#math) para fórmulas.
 - Feche todos os elementos: `<BR/>`, não `<BR>`.
 - Escreva `&`, `<` e `>` no texto como `&amp;`, `&lt;` e `&gt;`.
 - `\n` e outros códigos com barra invertida não funcionam. Use `<BR/>`.

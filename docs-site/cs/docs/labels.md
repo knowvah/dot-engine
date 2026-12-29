@@ -1,6 +1,6 @@
 ---
 description: Napište text uzlu, hrany nebo grafu
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,13 +62,14 @@ Text se za vás nikdy nezalamuje do řádků. Dlouhý popisek udělá široký u
 <KeywordFacts ids="type:escString" />
 
 Některé kódy zastupují název. Nastavte takový popisek jednou pro všechny uzly nebo hrany a
-každý ukáže ten svůj. Fungují v popiscích, tooltipech a odkazech. Najeďte na uzel a uvidíte
+každý ukáže ten svůj. V popiscích a odkazech fungují tak, jak jsou;
+v tooltipu napište dvě zpětná lomítka. Najeďte na uzel a uvidíte
 jeho popisek po najetí (tooltip).
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +82,10 @@ Chcete-li napsat zpětné lomítko, použijte dvě: `"C:\\temp"`.
 
 - `\N` je název uzlu. Funguje jen u uzlů.
 - `\G` je název grafu nebo clusteru, ke kterému popisek patří.
-- `\L` je samotný popisek. Je určen pro odkazy, ne pro popisky. V tooltipu dostanete jen
-  `L`, i v Graphvizu.
+- `\L` je samotný popisek. Je určen pro odkazy a tooltipy, ne pro popisky.
+
+V [tooltipu](./links#tooltip) potřebují tyto kódy i `\E`, `\T` a `\H` dvě zpětná
+lomítka: `\\N`. S jedním dostanete jen písmeno. Tak je to i v Graphvizu.
 
 ```dot sample
 digraph shop {

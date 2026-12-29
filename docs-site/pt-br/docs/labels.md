@@ -1,6 +1,6 @@
 ---
 description: Escreva o texto de um nó, aresta ou grafo
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -63,13 +63,13 @@ O texto nunca é quebrado em linhas para você. Um rótulo longo gera um nó lar
 <KeywordFacts ids="type:escString" />
 
 Alguns códigos representam um nome. Defina um rótulo assim uma vez, para todos os nós ou
-arestas, e cada um mostra o seu. Eles funcionam em rótulos, dicas (tooltips) e links. Aponte
-para um nó para ver a dica dele.
+arestas, e cada um mostra o seu. Eles funcionam como estão em rótulos e links; em uma dica
+(tooltip), escreva duas barras invertidas. Aponte para um nó para ver a dica dele.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -82,8 +82,10 @@ Para escrever uma barra invertida, use duas: `"C:\\temp"`.
 
 - `\N` é o nome do nó. Funciona somente em nós.
 - `\G` é o nome do grafo, ou do cluster, ao qual um rótulo pertence.
-- `\L` é o próprio rótulo. Serve para links, não para rótulos. Em uma dica você só obtém um
-  `L`, também no Graphviz.
+- `\L` é o próprio rótulo. Serve para links e dicas, não para rótulos.
+
+Em uma [dica](./links#tooltip), estes códigos e `\E`, `\T` e `\H` precisam de duas barras
+invertidas: `\\N`. Com uma, você só obtém a letra. É assim também no Graphviz.
 
 ```dot sample
 digraph shop {

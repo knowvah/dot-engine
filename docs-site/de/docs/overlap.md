@@ -1,6 +1,6 @@
 ---
 description: Verhindern, dass sich Knoten gegenseitig verdecken
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,7 +62,8 @@ graph {
 ```
 
 Ohne das `+` sagt die Zahl, um wie viel die Knoten vergrößert werden: `0.5` fügt die Hälfte ihrer
-Größe hinzu. `overlap=false` ignoriert es dann.
+Größe hinzu. Mit `overlap=false` bewirkt eine Zahl ohne das `+`
+nichts.
 
 ## esep {#esep}
 
@@ -101,9 +102,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Für `prism`: wie groß die Zeichnung ist, bevor es beginnt. Unter null wird die Zahl mit der
-durchschnittlichen Größe eines Knotens multipliziert. Über null skaliert sie die Zeichnung. Mit
-`0` wird nichts skaliert, was ein engeres Ergebnis ergibt.
+Für `prism`, das zuerst die Zeichnung skaliert und dann die Überlappungen entfernt. Eine Zahl über
+null ist der Skalierungsfaktor selbst. Eine unter null wird mit der durchschnittlichen Größe eines
+Knotens multipliziert. Mit `0` wird nichts skaliert, was ein engeres Ergebnis ergibt.
 
 ```dot sample engine=neato
 graph {

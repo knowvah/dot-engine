@@ -1,5 +1,5 @@
 ---
-sourceHash: 2201f4c2c8d9f8d2f92bf54a51ad59839f7bac47ac1f3f2fe4c9b91c404852a4
+sourceHash: 9c05feba0cd947cdcf3be4c5eb87223901e0fb1bb1eb2b965c09fd22e3550b26
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -45,9 +45,9 @@ hér á eftir) er
 [`test/corpus/accepted-divergences.json`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/accepted-divergences.json).
 Verkfærin tengja hana saman við skýrslugerð: `PARITY-dot.md` aðgreinir **samþykkt frávik** frá
 **rakta** vinnulistanum, og reglnahliðið sækir leyfislista sinn í hana. Textakaflarnir hér á eftir
-útskýra hverja færslu (A1 er virk; A2, A3, A6b og A8 eru lokuð og
-varðveitt sem saga; A10 hefur enga virka færslu síðan graphviz 16.1.3 tók id hennar út úr
-yfirferðunum). Tvær CI-prófanir koma í veg fyrir að þessi listi úreldist án þess að nokkur
+útskýra hverja færslu (A1 er virk; A2, A3, A6b, A8, A11, A13 og
+A18 eru lokuð og varðveitt sem saga; A10 er virk, en hefur engar færslur síðan id hennar fóru
+úr yfirferðunum). Tvær CI-prófanir koma í veg fyrir að þessi listi úreldist án þess að nokkur
 taki eftir: `accepted-divergences.test.ts` tryggir að hvert samþykkt graf víki enn,
 og `registry-staleness.test.ts` fellur þegar færsla í skrá vélar passar ekki lengur
 við innsettu yfirferðarlínuna sína.
@@ -152,9 +152,9 @@ lausn PRISM flippar hlutafjölda aðlöguðu splínunnar (hin 2 auðkennin,
 staðsetningarmun eingöngu, án flipps á hlutafjölda). Samþykkt á
 vélaferlisstigi með `test/corpus/accepted-divergences-engines.json`, tengt við
 `PARITY-twopi.md` með `parity-report.ts` — sama tenging og `accepted.ts` framkvæmir
-fyrir `PARITY-dot.md` á dot-ferlinum. Öll níu id lesast nú `oracle-nondeterministic`
-á xdot-ferli twopi, af því að innbyggða forritið er sjálft breytilegt á þeim: sjá
-úrskurðarmálsgreinina hér að neðan.
+fyrir `PARITY-dot.md` á dot-ferlinum. Fram að [U13](#u13) lásust öll níu id
+`oracle-nondeterministic` á xdot-ferli twopi, af því að innbyggða forritið var sjálft
+breytilegt á þeim: sjá úrskurðarmálsgreinina hér að neðan.
 
 Rótargreiningin á `oldarrows` (2026-07-28) negldi nákvæman flipp-stað á
 punktafjöldaeinkenni fjölskyldunnar. Blævængur `i`–`Z`–`I` liggur á beinni línu eftir þvermáli hrings, og
@@ -272,8 +272,7 @@ sundurliðun 16.1 náðu til kD-slóðar framleiðslu (eftirfylgni eftir 16.1, h
 83 auðkenni sem höfðu vikið vegna reks lausnarans standast nú, þar á meðal áður
 samþykktur afgangur fyrir einstakt auðkenni `2619_2`, en samþykkt hans er afturkölluð;
 í graphviz 16.1.2 voru auðkennin tvö í `neato` utan ±0.5pt `2784` (A10) og `2371` (A1-rek);
-í 16.1.3 er `2784` utan yfirferðanna fram að næstu `dot`-könnun (#358) og `2371`
-er eina auðkennið.)
+í 16.1.3 er `2784` utan yfirferðanna (A10) og `2371` er eina auðkennið.)
 
 (Fyrsta yfirferðin, 2026-07-11 við 762 atriði, mældi 263/311/260 innan
 ±0.5pt — stökkið í núverandi hlutföll kom frá lagfæringum fyrir einstök auðkenni sem hafa lent síðan,
@@ -327,7 +326,7 @@ mælaborðum hverrar vélar
 [`PARITY-fdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-fdp.md),
 [`PARITY-sfdp.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY-sfdp.md)).
 
-**Hvar rek sfdp-lausnarans byrjar (hluti 10, T2).** Tækjabúin innfædd útgáfa af sfdp, rakin á móti portinu á litlum id-um, víkur fyrst í síðasta bita `pow(dist, 1-p)` í fráhrindikraftinum (`lib/sfdpgen/spring_electrical.c:625,617`; portið `spring-electrical.ts:260`). Í `flatedge` gefur `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` í innfædda og `...8812p+2` í portinu; `graphs-p` og `1767` byrja eins. Aðlögunarkæling magnar bitann: hann nær `x[0]` í ítrun 5, `max|dx|` er 2.4e-9 í ítrun 100 og 3.9e-5 í 200, og skrefið snýst í ítrun 244. Tvær stýrðar keyrslur staðfesta þetta. Með bitum innfædda nákvæmlega í þessum 8 köllum er 62090 lína rakning `flatedge` eins, og með raunverulegu `pow` macOS á bak við Node-API viðbót hafa 288 af 292 id-um sem stóðust ekki bita-eins rakningar (hin 4, öll `overlap=false`, eru aðeins ólík við `xfinal`). Röð aðgerða og samruni í lausnaranum, margþrepa hlutanum, quadtree og gisnum kóða voru útilokuð. Þetta er libm gestgjafans, samþykkt undir A1 (sjá `pow`-liðinn í lista yfir þekktar eyður hér á eftir); `src/` breyttist ekki, svo tölurnar haldast 632 af 929. Tilraunin sem aðeins keyrði á macOS náði um 923 af 929; hún mælir `pow` véfréttarinnar og er ekki eitthvað sem bókasafnið getur gert á hverjum gestgjafa. `Math.pow` í fráhrindikraftinum stenst 153 af þessum 292 en lætur 6 id sem standast í dag versna, svo hún var ekki tekin í notkun. Sfdp-röð töflunnar er jöfn röðinni í [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 3 frábrugðin plús 291 samþykkt gefa 294 hjá graphviz 16.1.3, og eitt id (`linux.x86-neatosplines_neato1`) er þar skráð sem óákvarðandi hjá véfréttinni.
+**Hvar rek sfdp-lausnarans byrjar (hluti 10, T2).** Tækjabúin innfædd útgáfa af sfdp, rakin á móti portinu á litlum id-um, víkur fyrst í síðasta bita `pow(dist, 1-p)` í fráhrindikraftinum (`lib/sfdpgen/spring_electrical.c:625,617`; portið `spring-electrical.ts:260`). Í `flatedge` gefur `pow(0x1.e82070708b236p+0, 0x1.6666666666666p+1)` `...8811p+2` í innfædda og `...8812p+2` í portinu; `graphs-p` og `1767` byrja eins. Aðlögunarkæling magnar bitann: hann nær `x[0]` í ítrun 5, `max|dx|` er 2.4e-9 í ítrun 100 og 3.9e-5 í 200, og skrefið snýst í ítrun 244. Tvær stýrðar keyrslur staðfesta þetta. Með bitum innfædda nákvæmlega í þessum 8 köllum er 62090 lína rakning `flatedge` eins, og með raunverulegu `pow` macOS á bak við Node-API viðbót hafa 288 af 292 id-um sem stóðust ekki bita-eins rakningar (hin 4, öll `overlap=false`, eru aðeins ólík við `xfinal`). Röð aðgerða og samruni í lausnaranum, margþrepa hlutanum, quadtree og gisnum kóða voru útilokuð. Þetta er libm gestgjafans, samþykkt undir A1 (sjá `pow`-liðinn í lista yfir þekktar eyður hér á eftir); `src/` breyttist ekki, svo tölurnar héldust þær 632 af 929 úr þeirri yfirferð. Tilraunin sem aðeins keyrði á macOS náði um 923 af 929; hún mælir `pow` véfréttarinnar og er ekki eitthvað sem bókasafnið getur gert á hverjum gestgjafa. `Math.pow` í fráhrindikraftinum stenst 153 af þessum 292 en lætur 6 id sem standast í dag versna, svo hún var ekki tekin í notkun. Sfdp-röð töflunnar er jöfn röðinni í [`PARITY.md`](https://github.com/knowvah/dot-engine/blob/main/test/corpus/PARITY.md): 663 af 955 standast og hin 292 eru samþykkt.
 
 **Flokkssamþykki A1-rek (ítrekandi vélar, reiknuð aðild).**
 <a id="a1-drift-iterative-engines"></a> `test/corpus/accepted-divergences-engines.json`
@@ -1035,10 +1034,6 @@ endapunkt utan allra þríhyrninga („destination point not in any triangle“)
 `makeMultiSpline` féll þá aftur á einfalda leiðingu fyrir hvern samrunninn tveggja-hring.
 Frá [#450](https://github.com/knowvah/dot-engine/issues/450) fær endapunktur sem er minna en 1e-6 utan við næsta
 þríhyrning, báðum megin.
-<!-- Code review: the translated divergences pages still describe
-triang.c:ccw and the pre-#450 routing failure as current; the stale banner is
-the only signal. Revisit if the next translation pass skips divergences.md or
-graphviz!5265 ships in a pinned release. -->
 
 ---
 
@@ -1357,8 +1352,8 @@ imagemap-lína getur einnig birst sem villa í véfrétt þegar vélin er undir 
 `2783` hefur sömu gerð og `2784` og kom inn í yfirferðirnar í graphviz 16.1.2. Í
 16.1.2 höfðu 15 yfirfærsluvillulínur þess enga færslu í skrá, svo mælaborðin sýndu þær sem
 ósamþykktar yfirfærsluvillur, og það gerðu líka `json`-línur `2784` á `twopi`, `neato`, `fdp` og
-`sfdp`. Frá `1ac8efd5` og fram að 16.1.3-færslunum hér að ofan
-hafði engin af línunum 30 færslu.
+`sfdp`. Frá `1ac8efd5`, sem felldi færslur `2784` úr gildi,
+hefur hvorugt id færslu.
 
 **Hvað gerist.** `lib/pack/pack.c` skráir reitina sem hluti tekur upp í `PointSet`.
 Fyrir `2784` (einn hnútur sem er 3e16 pt hár, `splines="ortho"`) þarf trúr
@@ -1684,8 +1679,8 @@ safninu ([inntök 16.1.3](#inputs-16-1-3)), svo það er ekki í þessari töflu
 
 **`dot`-könnun, 26 id**, eftir fyrstu villu sem uppsetningin tilkynnir. 25 voru í
 könnuninni í 16.1.1 (öll conformant nema `2781` og `2781_1`, sem voru
-structural-match). Það eina sem eftir er var tekið inn af
-[#298](https://github.com/knowvah/dot-engine/issues/298): `2746`. Endurkeyrsla
+structural-match). Hitt, `2746`, var tekið inn af
+[#298](https://github.com/knowvah/dot-engine/issues/298). Endurkeyrsla
 könnunarinnar í 16.1.3 skráir það sem villu í véfrétt.
 
 | fyrsta villa | id |

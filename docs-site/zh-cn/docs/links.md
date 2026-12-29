@@ -1,6 +1,6 @@
 ---
 description: 让节点和边可以点击
-sourceHash: 7cca036ed81975f78442c29cdf054e8f1ade906525ced57ffb1603b2f3e74bb0
+sourceHash: 52fa22516de7f1b08b9a89e4f9380983b3857c4f8a5e58f337ca8b1a76b04149
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -44,6 +44,9 @@ digraph {
 <KeywordFacts ids="attribute:tooltip" />
 
 指针停在某个对象上时出现的文字。没有链接时它也有效。带链接但没有 `tooltip` 时显示标签。
+
+在您自己的页面上，没有填充的节点只在其文字和轮廓上有工具提示。请用 [`style=filled`](./fills) 填充它，或把这段 CSS 加到页面中：
+`g.node a > * { pointer-events: all }`。
 
 ```dot sample
 digraph {

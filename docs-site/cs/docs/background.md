@@ -1,6 +1,6 @@
 ---
 description: Kreslete za graf vlastní tvary
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Pokud je v operacích chyba, nenakreslí se nic a objeví se varování.
 
 | Operace | Kreslí |
 |---|---|
-| `E x y w h`, `e x y w h` | Elipsu kolem `x y` s poloviční šířkou podle `w` a poloviční výškou podle `h`; `E` je vyplněná |
+| `E x y w h`, `e x y w h` | Elipsu kolem `x y`; `w` je polovina její šířky a `h` polovina její výšky; `E` je vyplněná |
 | `P n …`, `p n …` | Mnohoúhelník s `n` rohy, každý dán `x` a `y`; `P` je vyplněný |
 | `L n …` | Čáru přes `n` bodů |
 | `b n …`, `B n …` | Křivku s `n` řídicími body; `b` je vyplněná |

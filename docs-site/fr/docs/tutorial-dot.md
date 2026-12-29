@@ -1,6 +1,6 @@
 ---
 description: De deux nœuds aux clusters et aux enregistrements, pas à pas
-sourceHash: 8151eba56ffa05247974a7837a13ed750b35c63b1973b6acd3babeb783323d2f
+sourceHash: 022a60f8dcebbed58abe506949b04158d068e89b217900c92e26d00212ccdeab
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -201,7 +201,7 @@ digraph {
   }
   subgraph cluster_layout {
     label="Layout"; style=filled; color="#80808030"; margin=30
-    ranks -> order -> places -> routes
+    ranks -> ordering -> places -> routes
     fonts -> sizes -> places
   }
   subgraph cluster_draw {
@@ -230,8 +230,8 @@ Ceci aide quand un dessin devient chargé :
   droite. Voir [Longueur et poids des arêtes](./edge-length#weight).
 - **Moins de lignes.** `concentrate=true` réunit les arêtes qui courent côte à côte. Voir
   [Arêtes parallèles et partagées](./parallel-edges#concentrate).
-- **Une taille fixe.** `size="6,4"` réduit à l’échelle un dessin plus grand, texte compris. Voir
-  [Taille du dessin](./drawing-size#size).
+- **Une taille maximale.** Avec `size="6,4"`, un dessin plus grand est réduit jusqu’à tenir dans
+  6 sur 4 pouces, texte compris. Voir [Taille du dessin](./drawing-size#size).
 
 ```dot sample
 digraph {

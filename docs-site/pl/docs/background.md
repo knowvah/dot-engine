@@ -1,6 +1,6 @@
 ---
 description: Narysuj własne kształty za grafem
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Jeśli w operacjach jest błąd, nic nie jest rysowane i pojawia się ostrzeżen
 
 | Operacja | Rysuje |
 |---|---|
-| `E x y w h`, `e x y w h` | Elipsę wokół `x y`, o połowie szerokości i wysokości podanej przez `w` i `h`; `E` jest wypełniona |
+| `E x y w h`, `e x y w h` | Elipsę wokół `x y`; `w` to połowa jej szerokości, a `h` połowa wysokości; `E` jest wypełniona |
 | `P n …`, `p n …` | Wielokąt o `n` rogach, z których każdy to `x` i `y`; `P` jest wypełniony |
 | `L n …` | Linię przez `n` punktów |
 | `b n …`, `B n …` | Krzywą o `n` punktach kontrolnych; `b` jest wypełniona |

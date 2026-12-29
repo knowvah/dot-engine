@@ -1,6 +1,6 @@
 ---
 description: 네트워크를 그리고, 길이와 겹침을 하나씩 바로잡아 보세요
-sourceHash: bb8398ffa5e433f35bab0f55fe18a2cf1a2bb5db8babb89251f78a6d9142a239
+sourceHash: 827b1563af042231c25b2bfe23fdb6f71f37fbd354c4b17b45b2ef4bcdafbc8d
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -149,7 +149,7 @@ graph {
   overlap=false
   node [shape=box]; course; institute; student
   node [shape=ellipse]
-  { node [label="name"]; name0; name1; name2 }
+  { node [label="the name"]; name0; name1; name2 }
   code; grade; number
   node [shape=diamond, style=filled, color=lightgrey]
   "C-I"; "S-C"; "S-I"

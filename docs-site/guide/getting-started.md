@@ -6,7 +6,7 @@ pure TypeScript — no C: no native Graphviz binary and no WASM port.
 
 ::: tip New to the library?
 Read the [Overview](/guide/overview) first — it maps the pipeline
-(parse/build → layout → render / read-geometry) and the three entry points
+(parse/build → layout → render / read-geometry) and the entry points
 (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`) so you know which
 door to use before you install.
 :::
@@ -21,8 +21,9 @@ npm i @knowvah/dot-engine
 
 Zero runtime dependencies. The `canvas` package is an optional peer
 dependency, only needed for host-faithful text measurement in Node — see
-[Text measurement](/guide/text-measurement). The package ships three entry
-points (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`), each with
+[Text measurement](/guide/text-measurement). The package ships four entry
+points (`@knowvah/dot-engine`, `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`), each with
 its own `.d.ts` type declarations, declaration maps, and source maps — "go to
 definition" jumps into the real TypeScript source, which ships alongside the
 build.
@@ -74,7 +75,7 @@ has a one-paragraph primer.
 
 ## Next steps
 
-- [Overview](/guide/overview) — the mental model and the three entry points.
+- [Overview](/guide/overview) — the mental model and the entry points.
 - [Layout engines](/guide/engines) — the eight engines and when to use each.
 - [Build a graph in code](/guide/build-a-graph) — the `createGraph` builder.
 - [Recipes](/guide/recipes) — task-oriented, runnable solutions.

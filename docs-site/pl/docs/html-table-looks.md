@@ -1,7 +1,7 @@
 ---
 description: Nadaj styl komórkom tabeli, zrób z nich linki i prowadź do nich krawędzie
 outline: [2, 3]
-sourceHash: a3aafe3125fa465cd0b3f9576b7d2817f7af6c3a2cacc91fe5e0403b9940f205
+sourceHash: 915d7bf22b5e2862a7a1aea71019a521889ff3db9e82be27a59dfed0aeaa7fd9
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -34,8 +34,8 @@ Ten pierwszy wiersz ustawień warto zapamiętać: daje tabelę z pojedynczymi li
 <KeywordFacts ids="html:TABLE.BORDER html:TABLE.CELLBORDER html:TD.BORDER" />
 
 Grubość linii w punktach; `0` oznacza brak linii. `BORDER` tabeli to linia wokół niej i
-dotyczy też komórek. Aby ustawić komórki osobno, użyj `CELLBORDER` dla wszystkich
-albo `BORDER` na jednej.
+dotyczy też komórek. Aby nadać komórkom inną linię niż
+tabeli, użyj `CELLBORDER` dla wszystkich albo `BORDER` na jednej.
 
 ```dot sample
 digraph {

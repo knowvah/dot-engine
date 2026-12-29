@@ -1,6 +1,6 @@
 ---
 description: 調整網路圖形
-sourceHash: a9f154cc6224c6ff99087c7d14ca50e7485713a15e63dd6e7b1e5ece3cdb8ad4
+sourceHash: cdef8494e2f4ab92fe3509d4ff0015e8fcfd9f20dc9acc2c0c10e221f7be28fe
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -87,7 +87,8 @@ graph {
 
 <KeywordFacts ids="attribute:diredgeconstraints" />
 
-設為 `true` 且使用 `mode=ipsep` 時，邊會朝下。使用 `hier` 時，節點還會放到層次上。在 dot-engine 中，`hier` 放置某個節點的位置，可能與 Graphviz 相差幾個點 (pt)。
+搭配 `mode=ipsep` 使用。設 `diredgeconstraints=true` 時，邊會朝下。設
+`diredgeconstraints=hier` 時，節點還會放到層次上。在 dot-engine 中，該值放置某個節點的位置，可能與 Graphviz 相差幾個點 (pt)。
 
 ```dot sample engine=neato
 digraph {

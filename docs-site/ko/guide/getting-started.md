@@ -1,5 +1,5 @@
 ---
-sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
+sourceHash: db8c674f2f18a6eae4ac9a4650c2c36c797ba2426e7c1ecb0f9989a1225961cb
 ---
 # 시작하기
 
@@ -9,7 +9,7 @@ sourceHash: a0e726c1265c3ad23449f195fb8803501c8d9fa9d668e955c18ad8e90254c043
 
 ::: tip 라이브러리가 처음이신가요?
 먼저 [개요](/ko/guide/overview)를 읽어 보세요. 파이프라인(파싱/빌드 → 레이아웃 →
-렌더링 / 지오메트리 읽기)과 세 가지 진입점(`@knowvah/dot-engine`,
+렌더링 / 지오메트리 읽기)과 진입점(`@knowvah/dot-engine`,
 `@knowvah/dot-engine/api`, `@knowvah/dot-engine/render`)을 정리해 두었으므로,
 설치하기 전에 어떤 문을 사용해야 할지 알 수 있습니다.
 :::
@@ -24,8 +24,9 @@ npm i @knowvah/dot-engine
 
 런타임 의존성은 없습니다. `canvas` 패키지는 선택적 피어 의존성이며, Node에서 호스트에
 충실한 텍스트 측정이 필요할 때만 사용합니다 — [텍스트 측정](/ko/guide/text-measurement)을
-참조하세요. 이 패키지는 세 가지 진입점(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
-`@knowvah/dot-engine/render`)을 제공하며, 각각 자체 `.d.ts` 타입 선언, 선언 맵, 소스 맵을
+참조하세요. 이 패키지는 네 가지 진입점(`@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+`@knowvah/dot-engine/render`,
+`@knowvah/dot-engine/topfish`)을 제공하며, 각각 자체 `.d.ts` 타입 선언, 선언 맵, 소스 맵을
 갖추고 있습니다 — "정의로 이동"을 하면 빌드와 함께 배포되는 실제 TypeScript 소스로
 이동합니다.
 
@@ -75,7 +76,7 @@ DOT가 처음이신가요? 그래프를 기술하는 작고 단순한 텍스트 
 
 ## 다음 단계 {#next-steps}
 
-- [개요](/ko/guide/overview) — 멘탈 모델과 세 가지 진입점.
+- [개요](/ko/guide/overview) — 멘탈 모델과 진입점.
 - [레이아웃 엔진](/ko/guide/engines) — 여덟 가지 엔진과 각각을 사용할 때.
 - [코드로 그래프 만들기](/ko/guide/build-a-graph) — `createGraph` 빌더.
 - [레시피](/ko/guide/recipes) — 작업 중심의 바로 실행 가능한 해결책.

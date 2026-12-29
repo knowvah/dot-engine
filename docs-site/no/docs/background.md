@@ -1,6 +1,6 @@
 ---
 description: Tegn dine egne former bak grafen
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Hvis det er en feil i operasjonene, tegnes ingenting, og det kommer en advarsel.
 
 | Operasjon | Tegner |
 |---|---|
-| `E x y w h`, `e x y w h` | En ellipse rundt `x y`, så halvbred som `w` og så halvhøy som `h` sier; `E` er fylt |
+| `E x y w h`, `e x y w h` | En ellipse rundt `x y`; `w` er halve bredden og `h` halve høyden; `E` er fylt |
 | `P n …`, `p n …` | Et polygon med `n` hjørner, hver med en `x` og en `y`; `P` er fylt |
 | `L n …` | En linje gjennom `n` punkter |
 | `b n …`, `B n …` | En kurve med `n` kontrollpunkter; `b` er fylt |

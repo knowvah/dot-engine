@@ -1,6 +1,6 @@
 ---
 description: 在標籤中撰寫公式
-sourceHash: 11da77939fc8f2decfb9da5885869712ec4b5d609f232c529343539779e7692c
+sourceHash: 2e2f161c21d5dc7a5f7bc7f276a5f5d8124ef4ce2eb99f5bb0fef06e94b88e00
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -45,6 +45,23 @@ digraph {
   [`fontcolor`](./fonts#fontcolor)。字型永遠是公式的字型。
 - `\N` 仍然是[節點的名稱](./labels#syntax-escape-n)，`\n` 會換行，但只有在後面沒有字母時才如此：`\nu` 是一個希臘字母。
 - 它對記錄和類 HTML 標籤沒有作用，並產生警告。
+
+## 多行公式 {#lines}
+
+把各行放在 `aligned` 之類的環境中。每個 `&` 是各行對齊的位置，`\\` 開始下一行。
+
+```dot sample
+digraph {
+  a [labelformat=latex,
+     label="\begin{aligned}
+y &= (x + 1)^2 \\
+  &= x^2 + 2x + 1
+\end{aligned}"]
+}
+```
+
+從 LaTeX 文件中複製一個公式時，要連同它外面的 `\begin{…}` 和 `\end{…}`：沒有它們，`&` 就是錯誤。請去掉 `\documentclass`、`\usepackage` 和
+`\begin{document}`。標籤容納的是一個公式，而不是一份文件。
 
 ## MATH {#math}
 

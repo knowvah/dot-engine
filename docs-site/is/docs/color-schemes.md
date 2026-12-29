@@ -1,5 +1,5 @@
 ---
-sourceHash: 5d2f9e3329cd7bf87b3b18d69a8ebc190afb03e157c51a39461afc70a9d93089
+sourceHash: 8b1aa80cdac34f58de386d5dfc31116d454101b233a54484a901caf7ca8970bd
 description: Notaðu liti sem fara vel saman
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -20,8 +20,8 @@ digraph {
 ```
 
 Þetta eru skemu ColorBrewer, gerð fyrir landakort. Nafnið hefur tvo hluta: nafn fjölskyldunnar,
-og hve marga liti þú vilt, frá 3 upp í 8, 9, 11 eða 12. Þannig hefur `blues3` þrjá bláa liti og
-`blues9` hefur níu. Taktu það minnsta sem hefur nógu marga: litina í því er auðveldast að
+og hve marga liti þú vilt. Fæstir eru þeir 3; flestir eru þeir 8, 9, 11 eða 12, sem fer eftir
+fjölskyldunni. Þannig hefur `blues3` þrjá bláa liti og `blues9` hefur níu. Taktu það minnsta sem hefur nógu marga: litina í því er auðveldast að
 greina í sundur.
 
 ## colorscheme {#colorscheme}

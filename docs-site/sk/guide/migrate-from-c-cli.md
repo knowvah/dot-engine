@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Migrácia z nástroja `dot` v príkazovom riadku
@@ -55,7 +55,7 @@ render(g, 'svg', { engine: 'neato' });
 ## `-T<format>` — výstupný formát
 
 `renderSvg` je iba pre SVG; na čokoľvek iné použite `render(g, format, opts?)`.
-Zjednotený typ `OutputFormat` v @knowvah/dot-engine pokrýva tieto ciele `-T`:
+Toto sú ciele `-T`, ktoré pokrýva:
 
 | Hodnota `-T` | Reťazec `format` v @knowvah/dot-engine | Poznámky |
 |---|---|---|
@@ -63,10 +63,16 @@ Zjednotený typ `OutputFormat` v @knowvah/dot-engine pokrýva tieto ciele `-T`:
 | `-Tdot` | `'dot'` | zdrojový kód DOT s pridanými atribútmi rozloženia (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + inštrukcie xdot `_draw_`/`_ldraw_` |
 | `-Tjson` | `'json'` | celý graf ako JSON |
+| `-Tjson0` | `'json0'` | `json` bez kresliacich krokov |
 | `-Tplain` | `'plain'` | geometria uzlov a hrán oddelená medzerami |
 | `-Tplain-ext` | `'plain-ext'` | `plain`, plus súradnice portov na hranách |
 | `-Timap` | `'imap'` | serverová HTML mapa obrázka |
+| `-Timap_np` | `'imap-np'` | `imap` s obdĺžnikom pre každý uzol a ničím pre čiary hrán |
 | `-Tcmapx` | `'cmapx'` | klientsky HTML element `<map>` |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx` s obdĺžnikom pre každý uzol a ničím pre čiary hrán |
+
+Typ `OutputFormat` neuvádza `'json0'`, `'imap-np'` ani `'cmapx-np'`: v
+TypeScripte napíšte pretypovanie, napríklad `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });

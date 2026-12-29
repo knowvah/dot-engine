@@ -19,7 +19,7 @@ export const SAMPLE_TEXTS = [
   'through', 'the longest line', 'code', 'some', 'shown', 'not shown', 'some <B>bold</B> text',
   'or not', 'login', 'draw', 'look', 'change it', 'A title at the top', 'start here', 'quickly',
   'where am I?', 'Two steps', 'wash the cups', 'dry the cups', 'then', 'plain text', 'step \\N',
-  'This is \\N', 'This is \\G', 'node \\N of \\G', 'shop', 'link', 'from \\T\\nto \\H\\n(\\E)',
+  'This is \\\\N', 'This is \\G', 'node \\N of \\G', 'shop', 'link', 'from \\T\\nto \\H\\n(\\E)',
   'home', 'the widest line\\nshort\\l', 'Open the page of a', 'from a to b', 'more', 'The start',
   'A step', 'The line', 'The label', 'in', 'The head', 'out', 'The tail', 'Energy:', 'make tea',
   'first_step', 'one long', 'label', 'another', 'long label', 'the whole line',
@@ -30,7 +30,11 @@ export const SAMPLE_TEXTS = [
   'a database', 'a program', 'a server', 'release', 'web', 'phone', 'copies of', 'save', 'fix',
   'draft', 'review', 'final', 'read the file', 'find the words', 'count them', 'trial',
   'check card', 'west', 'east', 'mail server', 'web server', 'file server', 'database', 'backup',
-  'printer', 'phones', 'join', 'least', 'fixed', 'root',
+  'printer', 'phones', 'join', 'least', 'fixed', 'root', 'the name', 'course', 'institute',
+  'student', 'grade', 'number', 'C-I', 'S-C', 'S-I', 'Read', 'file', 'lexer', 'parser', 'tree',
+  'errors', 'Layout', 'ranks', 'ordering', 'places', 'routes', 'fonts', 'sizes', 'Draw', 'shapes',
+  'labels', 'lines', 'page', 'colors', 'DOT source', 'layout engine', 'Build', 'Layout + Read',
+  'Render',
 ] as const;
 
 export type SampleWords = Readonly<Record<(typeof SAMPLE_TEXTS)[number], string>>;
@@ -44,5 +48,11 @@ export const KEPT: readonly string[] = [
   'pastel1', 'paired', 'dark2', 'accent', 'set3', 'set2', 'set1', 'pastel2', 'id', 'int', 'name',
   'text', '\\frac', '\\sqrt', '\\sum_', '\\Delta x', 'E = mc^2', 'x &lt; \\pi', 'edgelabel',
   'src', 'main.ts', 'ok', 'ok?', 'main', 'parse', 'run', 'init', 'cleanup', 'print', 'compare',
-  'regular',
+  'regular', '\\begin', 'aligned', '&= x^2 + 2x + 1\n\\end', 'svg', 'name0', 'name1', 'name2', '\\Gamma = \\frac',
+  'pipeline', 'types', 'api', 'eng', 'snap', 'Graph', 'createGraph()', 'parse()', '.graph',
+  'render()', 'getLayout()', '(dot · neato · fdp · sfdp ·', 'circo · twopi · osage · patchwork)',
+  'SVG / JSON / xdot /', 'DOT / imagemap', 'LayoutSnapshot', '(nodes, edges, bounds)',
+  'createGraph', 'GvGraphBuilder', 'GvNode', 'GvEdge', 'NodeGeometry', 'EdgeGeometry',
+  'ClusterGeometry', 'BoundsGeometry', 'OutputString', 'string', 'XdotOpArray', 'XdotOp[]',
+  'addNode', 'addEdge', 'GraphReader', 'readGraph', 'getLayout', 'render', 'getDrawOps',
 ];

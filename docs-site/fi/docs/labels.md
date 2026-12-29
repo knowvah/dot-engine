@@ -1,6 +1,6 @@
 ---
 description: Kirjoita solmun, kaaren tai graafin teksti
-sourceHash: 7608cd03c7bec321535c2ab69a63147c7e15e533b6fc4ef7a624c24a49cdd554
+sourceHash: c97db99bfabf9609ad2635fca38cb065651a4686c1ffc85d85493dcabc2cf19c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,13 +62,13 @@ Tekstiä ei koskaan rivitetä puolestasi. Pitkä nimiö tekee leveän solmun.
 <KeywordFacts ids="type:escString" />
 
 Jotkin koodit edustavat nimeä. Aseta tällainen nimiö kerran kaikille solmuille tai kaarille,
-niin jokainen näyttää omansa. Ne toimivat nimiöissä, vihjeteksteissä ja linkeissä. Osoita
-solmua, niin näet sen vihjetekstin.
+niin jokainen näyttää omansa. Ne toimivat sellaisinaan nimiöissä ja linkeissä; vihjetekstissä
+kirjoita kaksi kenoviivaa. Osoita solmua, niin näet sen vihjetekstin.
 
 ```dot sample
 digraph {
   node [label="step \N",
-        tooltip="This is \N"]
+        tooltip="This is \\N"]
   1 -> 2 -> 3
 }
 ```
@@ -81,8 +81,10 @@ Kenoviivan kirjoittamiseen tarvitaan kaksi: `"C:\\temp"`.
 
 - `\N` on solmun nimi. Se toimii vain solmuissa.
 - `\G` on sen graafin tai klusterin nimi, johon nimiö kuuluu.
-- `\L` on itse nimiö. Se on linkkejä varten, ei nimiöitä. Vihjetekstissä saat vain
-  `L`-kirjaimen, myös Graphvizissä.
+- `\L` on itse nimiö. Se on linkkejä ja vihjetekstejä varten, ei nimiöitä.
+
+[Vihjetekstissä](./links#tooltip) nämä koodit ja `\E`, `\T` ja `\H` tarvitsevat kaksi
+kenoviivaa: `\\N`. Yhdellä saat vain kirjaimen. Näin on myös Graphvizissä.
 
 ```dot sample
 digraph shop {

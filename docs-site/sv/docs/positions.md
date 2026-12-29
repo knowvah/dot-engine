@@ -1,6 +1,6 @@
 ---
 description: Säg var noderna ska vara, och bara rita
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -118,8 +118,8 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 Lämnar talen som de är i stället för att flytta ritningen till nederst till vänster. I
-dot-engine gör bara `nop` detta; neato ignorerar det, men inte i Graphviz. Du ser det i
-textformaten, där positionerna finns.
+dot-engine fungerar det bara med `nop`. I Graphviz fungerar det även med neato. Du ser det
+i textformaten, där positionerna finns.
 
 ```dot sample engine=nop
 graph {

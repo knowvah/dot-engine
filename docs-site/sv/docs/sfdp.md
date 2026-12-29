@@ -1,6 +1,6 @@
 ---
 description: Rita tusentals noder
-sourceHash: 060b27abafc9f21a8db0adc96fc9f7ef2e426e69fffb956a1ddfe71656e727d5
+sourceHash: 99854d89f4395cd0fd9bb8e760fdf01b51ebae518f342e2bed6018c5f8f2e01c
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -128,8 +128,8 @@ För kantetiketter som du ritar som noder. En nod räknas som etikett om dess na
 `|edgelabel|`. Med `3` eller `4` hamnar den mitt emellan de två noder som den står mellan. `1`
 och `2` drar den bara dit, och gör ofta ingenting.
 
-I dot-engine slutar `1` och `3` med ett fel om du också anger `overlap=prism`. Graphviz
-kraschar.
+Använd inte `1` eller `3` tillsammans med `overlap=prism`: då slutar dot-engine med ett fel,
+och Graphviz kraschar.
 
 ```dot sample engine=sfdp
 graph {

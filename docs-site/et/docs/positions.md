@@ -1,6 +1,6 @@
 ---
 description: Öelge, kuhu sõlmed lähevad, ja ainult joonistage
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -117,8 +117,8 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 Jätab arvud selliseks, nagu need on, selle asemel et nihutada joonist alla vasakule.
-dot-engine'is teeb seda ainult `nop`; neato eirab seda, kuid Graphvizis mitte. Seda näete
-tekstivormingutes, kus on asukohad.
+dot-engine'is töötab see ainult mootoriga `nop`. Graphvizis töötab see ka neato puhul. Seda
+näete tekstivormingutes, kus on asukohad.
 
 ```dot sample engine=nop
 graph {

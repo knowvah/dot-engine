@@ -1,6 +1,6 @@
 ---
 description: Rita egna former bakom grafen
-sourceHash: 2fd562211e91abdf700367ab73ab641d95f0d6116a5f71ebf9844cd6c767c6b9
+sourceHash: 0ab3ff4e9a7eaa620d3944ed11969dc4d10d84149863cfbe0add514369f2721f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -43,7 +43,7 @@ Om det finns ett misstag i operationerna ritas ingenting, och det kommer en varn
 
 | Operation | Ritar |
 |---|---|
-| `E x y w h`, `e x y w h` | En ellips runt `x y`, halva bredden enligt `w` och halva höjden enligt `h`; `E` är fylld |
+| `E x y w h`, `e x y w h` | En ellips runt `x y`; `w` är halva bredden och `h` halva höjden; `E` är fylld |
 | `P n …`, `p n …` | En polygon med `n` hörn, vart och ett ett `x` och ett `y`; `P` är fylld |
 | `L n …` | En linje genom `n` punkter |
 | `b n …`, `B n …` | En kurva med `n` kontrollpunkter; `b` är fylld |

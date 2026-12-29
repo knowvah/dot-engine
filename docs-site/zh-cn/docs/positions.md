@@ -1,6 +1,6 @@
 ---
 description: 指定节点的位置，只做绘制
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -111,7 +111,7 @@ graph {
 
 <KeywordFacts ids="attribute:notranslate" />
 
-让数值保持原样，而不把图形移到左下角。在 dot-engine 中只有 `nop` 会这样做；neato 忽略它，但 Graphviz 中的 neato 不忽略。在文本格式中可以看到这一点，位置就写在那里。
+让数值保持原样，而不把图形移到左下角。在 dot-engine 中它只对 `nop` 有效。在 Graphviz 中它对 neato 也有效。在文本格式中可以看到这一点，位置就写在那里。
 
 ```dot sample engine=nop
 graph {

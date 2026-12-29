@@ -1,6 +1,6 @@
 ---
 description: Diga para onde os nós vão, e apenas desenhe
-sourceHash: 281c79e482838bdf0320bf6727c6d70e243ddc9df35ec3d2412596a563dc2d07
+sourceHash: 691475cb7453378d49f4daadaac5de3df6c626f9d4fb9bd76c6e648be3f39253
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -118,7 +118,7 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 Deixa os números como estão em vez de deslocar o desenho para embaixo à esquerda. No
-dot-engine, apenas `nop` faz isso; neato o ignora, o que não acontece no Graphviz. Você vê
+dot-engine, funciona apenas com `nop`. No Graphviz, funciona também com neato. Você vê
 isso nos formatos de texto, onde estão as posições.
 
 ```dot sample engine=nop

@@ -1,6 +1,6 @@
 ---
 description: Voorkomen dat knopen elkaar bedekken
-sourceHash: 6646524e01b5ca0eca67dbbc04d3053f56b5a866752b8ae166878fa8fb88902b
+sourceHash: 16b74f2667aec126da4f1f18689a9ce219a33d8e2ad738fb9b3debdb89b9363f
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 
@@ -62,7 +62,7 @@ graph {
 ```
 
 Zonder de `+` zegt het getal met hoeveel de knopen groter worden gemaakt: `0.5` voegt de
-helft van hun grootte toe. `overlap=false` negeert het dan.
+helft van hun grootte toe. Met `overlap=false` doet een getal zonder de `+` niets.
 
 ## esep {#esep}
 
@@ -101,9 +101,9 @@ graph {
 
 <KeywordFacts ids="attribute:overlap_scaling" />
 
-Voor `prism`: hoe groot de tekening is voordat het begint. Onder nul wordt het getal
-vermenigvuldigd met de gemiddelde grootte van een knoop. Boven nul schaalt het de tekening.
-Met `0` wordt niets geschaald, wat een compacter resultaat geeft.
+Voor `prism`, dat eerst de tekening schaalt en daarna de overlappingen verwijdert. Een getal
+boven nul is zelf de schaalfactor. Een getal onder nul wordt vermenigvuldigd met de gemiddelde
+grootte van een knoop. Met `0` wordt niets geschaald, wat een compacter resultaat geeft.
 
 ```dot sample engine=neato
 graph {

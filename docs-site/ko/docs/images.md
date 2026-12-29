@@ -1,6 +1,6 @@
 ---
 description: 노드에 그림을 넣습니다
-sourceHash: 1c86ed44096538fef052c551f5517035f1ebfc4a1727137b7af619a0b9592307
+sourceHash: 3912bca11326a0f3e01ace40a008252be816c60515484fb77a50d91e847b1be4
 ---
 <!-- SPDX-License-Identifier: EPL-2.0 -->
 <script setup>
@@ -66,8 +66,8 @@ digraph {
 }
 ```
 
-`width`, `height`, `both`는 그림이 차지할 공간만 한 방향 또는 양
-방향으로 바꿉니다. SVG는 그림을 늘이지 않으므로, 그림이 그 공간의
+값이 `width`, `height`, `both`이면 그림이 차지할 공간만 커집니다.
+너비나 높이, 또는 둘 다 커집니다. SVG는 그림을 늘이지 않으므로, 그림이 그 공간의
 위쪽이나 왼쪽에 치우칠 수 있습니다. Graphviz에서도 마찬가지입니다.
 `true`를 사용하세요.
 
@@ -105,10 +105,9 @@ digraph {
 
 <KeywordFacts ids="attribute:imagepath" />
 
-Graphviz에서는 그림을 찾을 디렉터리입니다. dot-engine은 파일을 열지
-않으므로 이 속성은 아무 일도 하지 않습니다. `image`에 전체 주소를
-쓰세요. Graphviz에서는 이 경우 `image`에 `/` 없는 파일 이름만 쓸 수도
-있습니다.
+`image`가 `/` 없는 파일 이름뿐일 때 Graphviz가 그림을 찾는
+디렉터리의 목록입니다. dot-engine은 파일을 열지 않으므로 여기서는 아무
+일도 하지 않습니다. `image`에 전체 주소를 쓰세요.
 
 ```dot sample
 digraph {

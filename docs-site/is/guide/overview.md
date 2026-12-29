@@ -1,5 +1,5 @@
 ---
-sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
+sourceHash: 12af8c02f26a99370ad7c54313f473d8dd5397ec5d3048a30e2c37338028e969
 ---
 # Yfirlit
 
@@ -90,11 +90,11 @@ Teikning breytir grafinu, eins og í Graphviz. Eftir `dot`-, `xdot`- eða
 grafsins er spilað aftur, svo önnur `xdot`-teikning er frábrugðin þeirri fyrstu,
 eins og í upprunalega.
 
-## Inngangspunktarnir þrír — hvaða dyr?
+## Inngangspunktarnir — hvaða dyr? {#inngangspunktarnir-þrir-—-hvaða-dyr}
 
-@knowvah/dot-engine kemur með þremur inngangspunktum: rótarpakkinn endurflytur allt
-úr hinum tveimur, svo þú þarft aðeins að seilast framhjá honum þegar þú vilt
-þrengra innflutningsyfirborð.
+@knowvah/dot-engine kemur með fjórum inngangspunktum. Rótarpakkinn endurflytur allt
+úr `/api` og `/render`, svo þú þarft aðeins þá tvo þegar þú vilt
+þrengra innflutningsyfirborð. `/topfish` er sér.
 
 | Ég vil…                                               | Nota                                   |
 |--------------------------------------------------------|-----------------------------------------|

@@ -118,8 +118,8 @@ graph {
 <KeywordFacts ids="attribute:notranslate" />
 
 Leaves the numbers as they are instead of moving the drawing to the bottom left. In
-dot-engine only `nop` does this; neato ignores it, though not in Graphviz. You see it
-in the text formats, where the positions are.
+dot-engine it works only with `nop`. In Graphviz it works with neato as well. You see
+it in the text formats, where the positions are.
 
 ```dot sample engine=nop
 graph {

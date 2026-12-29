@@ -1,5 +1,5 @@
 ---
-sourceHash: 7638c760f4dc33297b8c499112956cda9094f2d9478dfb5e55ffa06926dea4fb
+sourceHash: f4d26e6623195de462d560dc1ecb7034b0e7de9a0ff657079753c55e352dfda5
 ---
 
 # Siirtyminen `dot`-komentorivityökalusta
@@ -57,8 +57,7 @@ ja mikä on sen yhdenmukaisuusluokka.
 ## `-T<format>` — tulostemuoto
 
 `renderSvg` tuottaa vain SVG:tä; käytä `render(g, format, opts?)`-funktiota
-kaikkeen muuhun. @knowvah/dot-engine:n `OutputFormat`-unioni kattaa nämä
-`-T`-kohteet:
+kaikkeen muuhun. Nämä ovat sen kattamat `-T`-kohteet:
 
 | `-T`-arvo | @knowvah/dot-engine `format`-merkkijono | Huomautuksia |
 |---|---|---|
@@ -66,10 +65,16 @@ kaikkeen muuhun. @knowvah/dot-engine:n `OutputFormat`-unioni kattaa nämä
 | `-Tdot` | `'dot'` | DOT-lähdekoodi, johon on lisätty asettelun attribuutit (`pos`, `bb`, ...) |
 | `-Txdot` | `'xdot'` | DOT + `_draw_`/`_ldraw_`-xdot-käskyt |
 | `-Tjson` | `'json'` | koko graafi JSON-muodossa |
+| `-Tjson0` | `'json0'` | `json` ilman piirtovaiheita |
 | `-Tplain` | `'plain'` | välilyönnein erotettu solmujen/kaarten geometria |
 | `-Tplain-ext` | `'plain-ext'` | `plain` sekä kaarten porttikoordinaatit |
 | `-Timap` | `'imap'` | palvelinpuolen HTML-kuvakartta |
+| `-Timap_np` | `'imap-np'` | `imap`, jossa on suorakulmio jokaiselle solmulle eikä mitään kaarten viivoille |
 | `-Tcmapx` | `'cmapx'` | asiakaspuolen HTML-`<map>`-elementti |
+| `-Tcmapx_np` | `'cmapx-np'` | `cmapx`, jossa on suorakulmio jokaiselle solmulle eikä mitään kaarten viivoille |
+
+`OutputFormat`-tyypissä ei ole arvoja `'json0'`, `'imap-np'` eikä `'cmapx-np'`: kirjoita
+TypeScriptissä tyyppimuunnos, kuten `'json0' as OutputFormat`.
 
 ```ts
 const svg = render(g, 'svg', { engine: 'dot' });
