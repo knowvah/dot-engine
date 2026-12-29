@@ -7,6 +7,6 @@ aside: false
 # Keywords A–Z
 
 Every keyword that dot-engine knows. Where a name means more than one thing, the
-words after it say which. Most keywords have no page yet; those show no link.
+words after it say which.
 
 <KeywordIndex />

@@ -4,7 +4,6 @@ import type { DocsLocale } from '../i18n.js';
 const locale: DocsLocale = {
   label: 'Español',
   lang: 'es-ES',
-  pending: ['docs/'],
   ui: {
     overview: 'Visión general',
     guide: 'Guía',
@@ -59,6 +58,44 @@ const locale: DocsLocale = {
     reset: 'Restablecer',
     staleNotice: 'La versión en inglés de esta página ha cambiado desde que se tradujo.',
     staleLink: 'Lee la página actual en inglés',
+  },
+  docs: {
+    contents: 'Contenido',
+    keywordIndex: 'Palabras clave de la A a la Z',
+    groups: {
+      start: 'Empieza aquí',
+      language: 'El lenguaje DOT',
+      nodes: 'Nodos',
+      text: 'Texto',
+      edges: 'Aristas',
+      arrangement: 'Disposición',
+      style: 'Color y estilo',
+      engines: 'Motores de diseño',
+      output: 'Enlaces y salida',
+    },
+    keyword: 'Palabra clave',
+    appliesTo: 'Se aplica a',
+    engines: 'Motores',
+    allEngines: 'todos',
+    value: 'Valor',
+    default: 'Predeterminado',
+    minimum: 'Mínimo',
+    status: 'Estado',
+    places: {
+      graph: 'grafo', cluster: 'clúster', subgraph: 'subgrafo', node: 'nodo', edge: 'arista',
+    },
+    statuses: {
+      works: 'funciona',
+      partial: 'funciona en parte',
+      ignored: 'se ignora',
+      throws: 'no se admite',
+      removed: 'eliminado',
+    },
+    kinds: {
+      attribute: 'atributo', type: 'tipo de valor', shape: 'forma', arrow: 'punta de flecha',
+      style: 'estilo', color: 'color', html: 'etiqueta de tipo HTML', syntax: 'lenguaje',
+      engine: 'motor de diseño', format: 'formato de salida',
+    },
   },
 };
 

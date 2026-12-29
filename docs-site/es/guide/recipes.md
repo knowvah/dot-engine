@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Recetario
@@ -63,6 +63,7 @@ pagando es el efecto secundario del diseño.
 
 ## 3. Elegir el eje y para tu renderizador
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -334,6 +335,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Consulta `/reference` para ver la firma completa de `addEdge` y su
+comportamiento de deduplicación en grafos estrictos.
+
+## 7b. Listar los nodos y las aristas de un archivo DOT sin calcular el diseño
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -357,8 +363,14 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Consulta `/reference` para ver la firma completa de `addEdge` y su
-comportamiento de deduplicación en grafos estrictos.
+**Por qué:** `readGraph` lee lo que dice el archivo sin calcular el diseño, así
+que tarda en proporción al tamaño del grafo y sirve para archivos muy grandes.
+Los nodos se distinguen por `index`, no por el nombre: `"b"` y `<b>` son dos
+nodos que se llaman `b`, y las aristas indican sus extremos como índices de
+`nodes()`. Un valor con `html: true` se escribió como `<...>` en el archivo; es
+una entrada que no es de confianza, así que muéstralo como texto y nunca lo
+insertes en una página como marcado. Consulta
+[`readGraph`](/es/guide/api#readgraph) para ver las demás reglas.
 
 ## 8. Todo junto
 
