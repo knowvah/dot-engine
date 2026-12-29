@@ -371,8 +371,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "With peripheries=2 or more, only one outline is drawn (#501).",
     "evidence": {
       "c": "lib/common/shapes.c:318",
       "port": "src/common/shapes.ts:114",

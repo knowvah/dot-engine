@@ -1090,8 +1090,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "With a TOOLTIP as well, TITLE is used. Graphviz uses the last of the two (#503).",
     "evidence": {
       "c": "lib/common/htmllex.c:452",
       "port": "src/common/htmltable-attr-warn.ts:182",
@@ -1763,8 +1763,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "With a TOOLTIP as well, TITLE is used. Graphviz uses the last of the two (#503).",
     "evidence": {
       "c": "lib/common/htmllex.c:477",
       "port": "src/common/htmltable-attr-warn.ts:182",

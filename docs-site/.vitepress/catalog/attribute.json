@@ -1609,8 +1609,8 @@
     "default": "14",
     "minimum": "1",
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "A size below 1, or one that is not a number, is not corrected on nodes and graphs (#502).",
     "evidence": {
       "c": "lib/common/input.c:727",
       "port": "src/common/edge-label-init.ts:77",
@@ -2196,7 +2196,7 @@
       "port": "src/common/graph-init.ts:319",
       "render": null
     },
-    "noVisibleEffect": null,
+    "noVisibleEffect": "dot-engine reads no files",
     "assets": [
       {
         "ref": "graphviz.org:docs/attrs/imagepath.md",
