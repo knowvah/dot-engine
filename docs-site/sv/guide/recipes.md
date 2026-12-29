@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Recept
@@ -60,6 +60,7 @@ layoutens sidoeffekt du egentligen betalar för.
 
 ## 3. Välj y-axel för din renderare
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -326,6 +327,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Se `/reference` för den fullständiga signaturen för `addEdge` och hur den
+deduplicerar på strikta grafer.
+
+## 7b. Lista noderna och kanterna i en DOT-fil utan layout
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -349,8 +355,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Se `/reference` för den fullständiga signaturen för `addEdge` och hur den
-deduplicerar på strikta grafer.
+**Varför:** `readGraph` läser vad filen säger utan att köra någon layout, så
+kostnaden växer i takt med grafens storlek och den passar för mycket stora filer. Noder
+skiljs åt med `index`, inte med namn: `"b"` och `<b>` är två noder som
+båda heter `b`, och kanter anger sina ändar som index i `nodes()`. Ett värde
+med `html: true` skrevs som `<...>` i filen; det är opålitlig indata, så
+visa det som text och sätt aldrig in det på en sida som märkkod. Se
+[`readGraph`](/sv/guide/api#readgraph) för resten av reglerna.
 
 ## 8. Allt samlat
 

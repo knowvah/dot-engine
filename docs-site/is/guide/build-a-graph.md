@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Smíða graf í kóða
 
@@ -24,7 +24,7 @@ b.addEdge('a', 'c', { style: 'dashed' });
 const svg = render(b.graph, 'svg');
 ```
 
-`createGraph` skilar `GvGraphBuilder`. Eigindi hans `.graph` er ógegnsæi
+`createGraph` skilar `GvGraphBuilder`. Eigindi hans `.graph` er
 `Graph`-hluturinn sem `render`, `getLayout` og `getDrawOps` taka við.
 
 ## Valkostir
@@ -46,7 +46,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Bætir við nefndu hlutneti; skilar nestuðum `GvGraphBuilder` |
 | `setAttr(k, v)` | Setur eigindi á grafstigi |
 | `getAttr(k)` | Les eigindi á grafstigi |
-| `.graph` | Undirliggjandi `Graph` (ógegnsætt hald fyrir uppsetningu/teikningu) |
+| `.graph` | Undirliggjandi `Graph` (hald fyrir uppsetningu/teikningu) |
 
 ## Eigindi
 
@@ -59,6 +59,19 @@ b.setAttr('rankdir', 'LR');
 
 Hvaða gilt DOT-eigindi sem er er tekið við; @knowvah/dot-engine sendir þau áfram til
 uppsetningarvélarinnar óbreytt.
+
+### Gildi sem HTML-strengir
+
+`node.setHtmlAttr('label', '<b>bold</b>')` setur gildi sem HTML-streng, eins og
+`label=<<b>bold</b>>` gerir í DOT-texta. `getAttr` skilar slíku gildi sem
+U+0001 og ívafsmálinu þar á eftir: `node.getAttr('label')` er
+`'\u0001<b>bold</b>'`. Forskeytið segir aðeins til um flaggið: gildið er ekki
+geymt þannig, og strengur sem inniheldur U+0001 er venjulegur texti alls staðar annars staðar.
+Því setur `setAttr(k, getAttr(k))` á gildi sem er HTML-strengur venjulega textann
+`\u0001<b>bold</b>`; notaðu `setHtmlAttr` til að afrita HTML-streng. Venjulegt gildi
+sem byrjar á U+0001 les eins í gegnum `getAttr`; til að greina þau tvö
+að skaltu lesa grafið með `readGraph`, þar sem `AttributeView.html` er aðeins satt
+fyrir HTML-streng.
 
 ## Hlutnet
 
@@ -79,6 +92,14 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+Nýtt hlutnet byrjar með þau grafeigindi sem foreldrið hefur á þeirri
+stundu, eins og `agsubg` í graphviz afritar þau. Klasi sem bætt er undir rót með
+`label` sýnir það merki líka. Gefðu klasanum `label: ''`, eða eitthvert annað gildi,
+til að koma í veg fyrir það. `getAttr` á hlutnetinu skilar erfða gildinu.
+
+Að setja eigindi á foreldrið síðar breytir ekki þeim undirnetum sem
+eru þegar til. Hlutnet sem er búið til eftir breytinguna sér nýja gildið:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -93,6 +114,11 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+Graf sem er smíðað á þennan hátt teiknast eins og sama graf skrifað sem DOT-texti, og
+það samsvarar graphviz í þeim tilvikum sem prófin festa. Einn þekktur munur
+á við um bæði: með `newrank=true` getur `-Tdot`-úttakið talið fyllihnút
+innan klasa síns þar sem graphviz gerir það ekki; SVG-ið samsvarar.
 
 ## Samanborið við `parse`
 

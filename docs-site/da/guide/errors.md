@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -158,6 +158,7 @@ navngiver en anden kode.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Brug (`ctx` er ikke en `GvcContext`, `g` er ikke et objekt, `format` er ikke en streng); `TypeError` `ERR_INVALID_ARG_VALUE` (ingen renderer til `format`). Renderfejl propageres uindpakket |
 | `setImageSizer(sizer)` | Brug (ikke en funktion eller `null`) |
 | `setImageResolver(fn)` | Brug (ikke en funktion eller `null`) |
+| `setMathRenderer(renderer)` | Brug (ingen `render`-funktion og ikke `null`) |
 | `setTextMeasurer(measurer)` | Brug (ikke en `TextMeasurer` eller `undefined`) |
 
 ### Hvilke funktioner pakker fremmede throws ind

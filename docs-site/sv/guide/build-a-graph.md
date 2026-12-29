@@ -1,5 +1,5 @@
 ---
-sourceHash: e65b96269cc394feac60d63c38c8f4ced8058d06a593f90fd14ed9606f9a6efa
+sourceHash: 07b7e7e3a7aa29b9677425a96afc5e05af6bd5e1124548e5bcbb758658dc840a
 ---
 # Bygg en graf i kod
 
@@ -24,7 +24,7 @@ b.addEdge('a', 'c', { style: 'dashed' });
 const svg = render(b.graph, 'svg');
 ```
 
-`createGraph` returnerar en `GvGraphBuilder`. Dess egenskap `.graph` är det ogenomskinliga
+`createGraph` returnerar en `GvGraphBuilder`. Dess egenskap `.graph` är det
 `Graph`-objekt som `render`, `getLayout` och `getDrawOps` tar emot.
 
 ## Alternativ
@@ -46,7 +46,7 @@ createGraph(opts?: {
 | `addSubgraph(name, attrs?)` | Lägg till en namngiven delgraf; returnerar en nästlad `GvGraphBuilder` |
 | `setAttr(k, v)` | Sätt ett attribut på grafnivå |
 | `getAttr(k)` | Läs ett attribut på grafnivå |
-| `.graph` | Den underliggande `Graph` (ogenomskinligt handtag för layout/rendering) |
+| `.graph` | Den underliggande `Graph` (ett handtag för layout/rendering) |
 
 ## Attribut
 
@@ -59,6 +59,19 @@ b.setAttr('rankdir', 'LR');
 
 Alla giltiga DOT-attribut accepteras; @knowvah/dot-engine skickar dem vidare till
 layoutmotorn oförändrade.
+
+### HTML-strängvärden
+
+`node.setHtmlAttr('label', '<b>bold</b>')` sätter ett HTML-strängvärde, precis som
+`label=<<b>bold</b>>` gör i DOT-text. `getAttr` rapporterar ett sådant värde som
+U+0001 följt av dess märkkod: `node.getAttr('label')` är
+`'\u0001<b>bold</b>'`. Prefixet rapporterar bara flaggan: det är inte så
+värdet lagras, och en sträng som innehåller U+0001 är ren text överallt annars.
+Därför sätter `setAttr(k, getAttr(k))` på ett HTML-strängvärde den rena texten
+`\u0001<b>bold</b>`; använd `setHtmlAttr` för att kopiera en HTML-sträng. Ett rent värde
+som börjar med U+0001 läses likadant genom `getAttr`; för att skilja de två
+åt, läs grafen med `readGraph`, vars `AttributeView.html` är sann endast
+för en HTML-sträng.
 
 ## Delgrafer
 
@@ -79,6 +92,14 @@ b.addEdge('test', 'deploy');
 const svg = render(b.graph, 'svg');
 ```
 
+En ny delgraf börjar med de grafattribut som dess förälder har i det
+ögonblicket, så som graphviz `agsubg` kopierar dem. Ett kluster som läggs till under en rot med en
+`label` visar den etiketten också. Ge klustret `label: ''`, eller något annat värde,
+för att stoppa det. `getAttr` på delgrafen returnerar det ärvda värdet.
+
+Att sätta ett attribut på föräldern senare ändrar inte de delgrafer som
+redan finns. En delgraf som skapas efter ändringen ser det nya värdet:
+
 ```ts
 const root = createGraph({ directed: true, name: 'G' });
 root.setAttr('label', 'R1');
@@ -93,6 +114,11 @@ b.getAttr('label');        // 'R2'
 a.setAttr('label', 'A');
 a.addSubgraph('cluster_c').getAttr('label'); // 'A'
 ```
+
+En graf som byggts på det här sättet ritas som samma graf skriven som DOT-text ritas, och
+det överensstämmer med graphviz i de fall som testerna låser. En känd skillnad
+påverkar båda: med `newrank=true` kan utdata från `-Tdot` lista en fyllnadsnod
+inuti dess kluster där graphviz inte gör det; svg-utdata överensstämmer.
 
 ## Jämfört med `parse`
 

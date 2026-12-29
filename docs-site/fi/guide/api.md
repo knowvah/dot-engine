@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # API-viite
@@ -14,15 +14,16 @@ kaikista ylikuormituksista.
 > Tyyppimäärittelyt (`.d.ts`) tuotetaan komennolla `npm run build`
 > (`build:types`-vaihe ajaa `tsc -p tsconfig.build.json`). `package.json`:n
 > `exports`-kartta kytkee `types`-ehdot kullekin sisääntulopisteelle, joten
-> `@knowvah/dot-engine`, `@knowvah/dot-engine/api` ja `@knowvah/dot-engine/render`
-> kaikki ratkaisevat tyypit editoreissa ja jatkokoontiversioissa.
+> `@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` ja `@knowvah/dot-engine/topfish` kaikki ratkaisevat tyypit
+> editoreissa ja jatkokoontiversioissa.
 >
 > Koontiversio tuottaa myös määrittelykartat (`.d.ts.map`) ja JS-lähdekartat, ja
 > paketti toimittaa omat `src/`-lähteensä — joten "siirry määrittelyyn" hyppää
 > suoraan oikeaan TypeScriptiin, mikä tekee koodin lukemisesta ja PR:n
 > avaamisesta helppoa.
 
-Tämä sivu on jäsennelty kolmen sisääntulopisteen mukaan
+Tämä sivu on jäsennelty sisääntulopisteiden mukaan
 ([Yleiskatsaus](/fi/guide/overview) kertoo, milloin mitäkin kannattaa käyttää):
 juuripaketti `@knowvah/dot-engine` (jäsennys + renderöinti yhdellä kutsulla sekä
 prosessikohtainen globaali konfiguraatio), `@knowvah/dot-engine/api` (graafin
@@ -32,7 +33,9 @@ Jokainen alla oleva funktio uudelleenviedään myös juuripaketista
 (`export * from './api/index.js'` / `export * from './render/index.js'`
 tiedostossa `src/index.ts`) — kaiken tuonti paketista `@knowvah/dot-engine`
 toimii, mutta alipolkutuonnit ovat eksplisiittisempiä siitä, mihin kerrokseen
-kosket.
+kosket. Poikkeus on
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), jonka vie vain sen oma
+sisääntulopiste.
 
 ## `@knowvah/dot-engine` (juuri)
 
@@ -90,17 +93,29 @@ function parse(dotSource: string | Uint8Array): Graph;
 function encodeBytes(text: string): Uint8Array;
 ```
 
-Jäsentää DOT-lähdekoodin muistissa olevaksi graafimalliksi ilman asettelua
-(**ei** asettele sitä). Hyödyllinen graafin tarkasteluun tai muokkaamiseen —
+Jäsentää DOT-lähdekoodin muistissa olevaksi graafimalliksi **ilman** asettelua.
+Hyödyllinen graafin tarkasteluun [`readGraph`](#readgraph)-funktiolla, sen muokkaamiseen
 tai sen välittämiseen `@knowvah/dot-engine/api`:n `getLayout`- /
 `@knowvah/dot-engine/render`:n `render`-funktiolle — ennen renderöintiä.
+
+**Tavusyöte.** Graphviz lukee tavuja, eikä DOT-tiedoston tarvitse olla kelvollista
+UTF-8:aa (esimerkiksi vanha Latin-1-tiedosto). Anna tällainen tiedosto `Uint8Array`-arvona:
+tavu, joka ei kuulu mihinkään hyvin muodostettuun UTF-8-jonoon, säilytetään, mitataan ja
+kirjoitetaan niin kuin graphviz tekee. Kirjaston palauttamissa merkkijonoissa se näkyy
+yhtenä parittomana alasurrogaattina (U+DC00 + tavu). Kirjoita tällainen tuloste
+`encodeBytes`-funktiolla, joka muuttaa sen takaisin kyseiseksi tavuksi, kun taas
+`TextEncoder` kirjoittaisi U+FFFD:n; kelvolliselle UTF-8:lle renderöinnin tulosteen
+`encodeBytes` on sama kuin `TextEncoder`. `Uint8Array`-arvon on oltava peräisin kutsujan
+omasta realmista (`instanceof`): kopioi iframesta tai `vm`-kontekstista saatu arvo ensin
+lausekkeella `new Uint8Array(other)`. `renderSvg`, `tryRenderSvg` ja `renderSvgAsync`
+ottavat vain merkkijonoja.
 
 - **Heittää** `ParseError`-virheen syntaksivirheistä tai kaarten suuntarikkomuksista
   (esim. `->` suuntaamattomassa graafissa). `ParseError` laajentaa
   `DotEngineError`-luokkaa ja toteuttaa `GvError`-rajapinnan arvolla
   `type: 'syntax'`; se kantaa kentän `location: { line, column, offset? }`.
-  `TypeError` `ERR_INVALID_ARG_TYPE`, jos `dotSource` ei ole merkkijono.
-  [Virheet ja poikkeukset](/fi/guide/errors), [Viite](/reference/).
+  `TypeError` `ERR_INVALID_ARG_TYPE`, jos `dotSource` ei ole merkkijono eikä
+  `Uint8Array`. [Virheet ja poikkeukset](/fi/guide/errors), [Viite](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
 
@@ -133,7 +148,8 @@ jos sellainen kääriytyi. Kutsujan virheet heittävät sen sijaan tavallisen
 tarkistaa merkkijonomuotoisen `type`- ja `code`-kentän, joten se toimii
 päällekkäisten bundlejen yli. Katso
 [Virheet ja poikkeukset](/fi/guide/errors) kaikista koodeista ja siitä, mitä
-kukin funktio voi heittää, [Tyypit](/fi/guide/types) `GvError`-muodosta ja
+kukin funktio voi heittää, [Tyypit](/fi/guide/types#renderresult-ja-virheet) `GvError`-muodosta sekä
+`Expectation`- ja `DotEngineErrorOptions`-tyypeistä ja
 [Viite](/reference/) `GvErrorCode`-tyypin jäsenluettelosta.
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -143,10 +159,12 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Rekisteröi (tai tyhjentää arvolla `null`) prosessikohtaisen globaalin
-tekstinmittaajan, jota asettelu käyttää selitteiden mitoittamiseen.
-Tyhjentäminen palauttaa kirjaston oletuksen (selain: `CanvasTextMeasurer`;
-päätön/Node: `EstimateTextMeasurer`, ellei LUT-mittaajaa ole kytketty — katso
+Rekisteröi (tai tyhjentää arvolla `undefined`) prosessikohtaisen globaalin
+tekstinmittaajan, jota asettelu käyttää nimiöiden mitoittamiseen; `null` heittää
+`TypeError`-virheen, jonka `code` on `ERR_INVALID_ARG_TYPE`. `getTextMeasurer` palauttaa
+`undefined`, ellei kutsuja ole asettanut mittaajaa. Tyhjentäminen palauttaa kirjaston
+oletuksen (selain: `CanvasTextMeasurer`; Worker: sama `OffscreenCanvas`-pinnan päällä;
+päätön/Node: `EstimateTextMeasurer`, ja LUT-mittaaja vain erikseen valittuna — katso
 [Tekstin mittaus](/fi/guide/text-measurement) täydestä ratkaisujärjestyksestä
 sekä näiden funktioiden rinnalla viedyistä `CanvasTextMeasurer`- /
 `EstimateTextMeasurer`- / `LutTextMeasurer`-toteutuksista).
@@ -208,7 +226,7 @@ interface MathRenderer {
 function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
-Selitteissä voi olla LaTeX-kaavoja. dot-engine ei piirrä niitä itse, vaan kutsuu tässä
+Nimiöissä voi olla LaTeX-kaavoja. dot-engine ei piirrä niitä itse, vaan kutsuu tässä
 rekisteröimääsi renderöijää. Liitännäisessä
 [`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
 on sellainen, ja MathJax on siinä valmiina:
@@ -237,7 +255,7 @@ digraph {
 }
 ```
 
-Tagi `<MATH>` lisää kaavan HTML-tyyppiseen selitteeseen, tekstin viereen tai taulukon
+Tagi `<MATH>` lisää kaavan HTML-tyyppiseen nimiöön, tekstin viereen tai taulukon
 soluun:
 
 ```dot
@@ -251,9 +269,9 @@ Kaava on tekstinsisäisessä tyylissä viereisen tekstin peruslinjalla, ja sen k
 tulevat ympäröivästä `<FONT>`-tagista. Tagilla ei ole attribuutteja, eikä se sisällä
 muita tageja. Kirjoita `&` ja `<` muodossa `&amp;` ja `&lt;`, tai laita lähdekoodi
 osioon `<![CDATA[...]]>`; siellä merkkien `<` ja `>` on oltava pareittain, muuten DOT ei
-löydä selitteen loppua.
+löydä nimiön loppua.
 
-**Ei siirrettävä.** C-kielisessä Graphvizissä ei ole kumpaakaan. Se piirtää selitteen,
+**Ei siirrettävä.** C-kielisessä Graphvizissä ei ole kumpaakaan. Se piirtää nimiön,
 jolla on `labelformat=latex`, tavallisena tekstinä ja ilmoittaa virheen tagista
 `<MATH>`.
 
@@ -265,12 +283,12 @@ on oma kaavansa. Laita niiden perään välilyönti: `x\n y` on kaksi riviä, mu
 tuntematon komento `\ny`. Entiteettejä, kuten `&amp;`, ei pureta. Mikään näistä ei toimi
 tagissa `<MATH>`.
 
-**Virheet.** Selitteessä näkyy `Invalid LaTeX`, kun renderöijä ilmoittaa virheestä, ja
+**Virheet.** Nimiössä näkyy `Invalid LaTeX`, kun renderöijä ilmoittaa virheestä, ja
 `Install a math renderer`, kun renderöijää ei ole. Yksityiskohdat menevät virhevirtaan
 (katso [`agseterrf`](#agseterrf)); renderöinti ei epäonnistu.
 
 **Rajoitukset.** `labelformat` ei vaikuta record-solmuihin eikä HTML-tyyppisiin
-selitteisiin, ja niissä se antaa varoituksen. SVG saa piirroksen; xdot, json ja
+nimiöihin, ja niissä se antaa varoituksen. SVG saa piirroksen; xdot, json ja
 `getDrawOps` saavat LaTeX-lähdekoodin tekstinä. Kaaren, jolla on `labelaligned=true`,
 kaavat pysyvät pystyssä.
 
@@ -281,7 +299,7 @@ erillistä kaavatyyliä varten. Se palauttaa:
   korkeudesta;
 - `svg`, hyvin muodostetun merkkauksen `<g>`-elementin sisälle. Origo on peruslinjan
   vasen pää, y osoittaa alaspäin ja yksi yksikkö on yksi piste. Piirrä värillä
-  `currentColor`, joka on selitteen `fontcolor`, äläkä käytä `id`-attribuutteja;
+  `currentColor`, joka on nimiön `fontcolor`, äläkä käytä `id`-attribuutteja;
 - tai `{ error }`, jos se ei osaa piirtää lähdekoodia tai ei tunne arvoa `format`.
 
 Kutsu on synkroninen, koska asettelukin on. Poista renderöijä antamalla `null`.
@@ -311,10 +329,26 @@ konsolin.
 Funktio saa jokaisen viestin osissa, joissa Graphviz sen kirjoittaa: `"Warning"`
 tai `"Error"`, sitten `": "` ja lopuksi teksti rivinvaihtoineen. Jatkorivillä ei
 ole etuliitettä. Osat yhdistämällä saadaan teksti, jonka natiivi `dot` tulostaa
-stderriin. Teksti välitetään ilman escape-merkintää; vain konsolipolku
-käsittelee ohjausmerkit escapella. Asetus on prosessikohtainen ja säilyy
-renderöintien yli. Viestit, jotka natiivi Graphviz kirjoittaa virhe-API:nsa ohi,
-kuten ortho-moduulin puolisuunnikasvirheet, menevät edelleen konsoliin.
+stderriin. Kirjoita tämä teksti `encodeBytes`-funktiolla: viestissä voi olla pariton
+alasurrogaatti, joka tarkoittaa yhtä tavua, kuten tavusyötteen kohdalla kuvataan
+kohdassa [`parse`](#parse-parseerror). Kahdessa viestissä sellainen voi olla myös
+merkkijonosyötteellä, koska Graphviz katkaisee niiden tekstin kesken merkin: varoituksessa
+numerosta, joka jatkuu suoraan nimeen (syötteellä `2é` teksti on `2` ja U+DCC3, merkin `é`
+ensimmäinen tavu), ja 80 tavun otteessa, joka on päättämätöntä merkkijonoa tai
+HTML-merkkijonoa koskevassa virheessä. Konsoli näyttää sen kohdalla U+FFFD:n,
+`JSON.stringify` kirjoittaa sen muodossa `\udcXX`, ja `encodeURIComponent` heittää
+virheen. Jos funktiosi heittää, viestin tulostanut `parse` tai renderöinti epäonnistuu.
+
+Teksti välitetään ilman escape-merkintää; vain konsolipolku käsittelee ohjausmerkit
+escapella. Viestissä voi olla DOT-lähdekoodin merkkijonoja, joten käsittele
+ohjausmerkit itse escapella, ennen kuin kirjoitat epäluotettavasta lähteestä tulleen
+viestin päätteelle tai lokiin. Asetus on prosessikohtainen ja säilyy renderöintien yli.
+Viestit, jotka natiivi Graphviz kirjoittaa virhe-API:nsa ohi, kuten ortho-moduulin
+puolisuunnikasvirheet, menevät edelleen konsoliin.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -360,10 +394,15 @@ lapsisolmut, ja puhdistaa SVG:n oletuksena (`trusted: true` ohittaa
 puhdistuksen; `sanitize` korvaa sisäänrakennetun puhdistimen). Epäonnistumiset,
 virheelliset argumentit mukaan lukien, ovat promisen hylkäyksiä samoilla
 virheluokilla kuin `renderSvg`-funktiossa; puuttuva elementin tunniste hylkää
-arvolla `ERR_INVALID_ARG_VALUE`. Fonttiongelmat eivät koskaan hylkää; ne
+arvolla `ERR_INVALID_ARG_VALUE`, muu kuin merkkijonomuotoinen `id` arvolla
+`ERR_INVALID_ARG_TYPE`, puuttuva `document` tai `DOMParser` arvolla `ERR_INVALID_STATE`
+(`Error`, ei `TypeError`) ja SVG, jota ei voi jäsentää, `RenderError`-virheellä.
+Selaimen ulkopuolella anna `document` ja `domParser` (mikä tahansa olio, jolla on
+`parseFromString(text, type)`; sen tyyppi on
+[`SvgParserLike`](/fi/guide/types#svgparserlike)). Fonttiongelmat eivät koskaan hylkää; ne
 palautuvat `fontIssues`-kentässä. Katso
 [Käyttö selaimessa](/fi/guide/browser) ja [Kuvien käyttö](/fi/guide/images)
-sekä [Viite](/reference/).
+[Tyypit](/fi/guide/types) tulosten muodoista ja [Viite](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -399,6 +438,18 @@ moottoreista, lisätäksesi oman `LayoutEngine`- tai `RendererPlugin`-liitännä
 tai renderöidäksesi saman asettelun saaneen graafin useaan muotoon ilman
 asettelun ajamista uudelleen (kutsu `layout` kerran, sitten
 `renderWithContext` kullekin muodolle ja lopuksi `freeLayout`).
+`bestRenderer(format)` palauttaa laadultaan parhaan muodolle rekisteröidyn renderöijän.
+Kontekstin `imageSizer`, `imageResolver` ja `mathRenderer` ohittavat globaalit
+`setImageSizer`-, `setImageResolver`- ja `setMathRenderer`-rekisteröinnit. `inlineImages`
+(oletus `false`) tekee saman kuin `render`-funktion valitsin
+[`inlineImages`](#inlineimages): SVG-renderöijä kysyy jokaista kuvaa
+`setImageResolver`-funktiolla rekisteröidyltä ratkaisijalta ja upottaa `data:`-URI:n, kun
+kuva löytyy. `LayoutEngine`, `RendererPlugin`, `DebugOptions` ja `RenderJob` (johon
+renderöijä kirjoittaa) voidaan tuoda tyyppeinä, ja enumit, joihin renderöijä vertaa, kuten
+`PenType`, arvoina; katso kohdasta [Tyypit](/fi/guide/types#gvccontext-tyypit), mitä
+kukin tekee ja mitä rajoituksia sillä on, ja kohdasta
+[Tyyppien yhteensopivuus](/fi/guide/types#tyyppien-yhteensopivuus), mikä niissä voi
+muuttua ilman uutta pääversiota.
 [Viite](/reference/).
 
 ## `@knowvah/dot-engine/api`
@@ -421,8 +472,8 @@ function createGraph(opts?: {
 Luo tuoreen graafin, joka on valmis luovutettavaksi funktioille `render` /
 `getLayout` / `getDrawOps`. Oletukset: `directed: true`, `strict: false`,
 `name: ''`. Palauttaa `GvGraphBuilder`-olion — `addNode`, `addEdge`,
-`addSubgraph`, `setAttr`/`getAttr`, `setHtmlAttr` (HTML-taulukkoselitteille)
-sekä `.graph`-ominaisuuden, joka paljastaa läpinäkymättömän `Graph`-kahvan.
+`addSubgraph`, `setAttr`/`getAttr`, `setHtmlAttr` (HTML-taulukkonimiöille)
+sekä `.graph`-ominaisuuden, joka paljastaa `Graph`-kahvan.
 Katso [Graafin rakentaminen koodissa](/fi/guide/build-a-graph) ja
 [Viite](/reference/) täydellisistä `GvGraphBuilder`-/`GvNode`-/`GvEdge`-
 rajapinnoista.
@@ -434,11 +485,11 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 ```
 
 Alemman tason kaaren lisäyksen apufunktio `GvGraphBuilder.addEdge`:n taustalla
-— viety suoraan kutsujille, jotka työskentelevät sisäisten
-`Node`-/`Edge`-viitteiden kanssa (esim. kaaret, jotka lisätään `parse()`-
-funktion palauttamaan graafiin) rakentajan läpinäkymättömien
-`GvNode`-/`GvEdge`-kahvojen sijaan. Useimpien kutsujien tulisi käyttää
-sen sijaan `createGraph(...).addEdge(tail, head, attrs?)`.
+— viety suoraan kutsujille, jotka työskentelevät sisäisen mallin solmujen ja kaarten
+kanssa (esim. kaaret, jotka lisätään `parse()`-funktion palauttamaan graafiin)
+rakentajan läpinäkymättömien `GvNode`-/`GvEdge`-kahvojen sijaan. `Node` ja `Edge`
+voidaan tuoda tyyppeinä; katso [Tyypit](/fi/guide/types#graph). Useimpien kutsujien
+tulisi käyttää sen sijaan `createGraph(...).addEdge(tail, head, attrs?)`.
 
 - **`name`** — kaaren avain; oletuksena `''` (nimetön). Ohitetaan strict-
   graafin deduplikoinnissa, joka vertaa vain parin `(tail, head)` perusteella
@@ -456,13 +507,9 @@ Katso [Graafin rakentaminen koodissa](/fi/guide/build-a-graph) ja
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
 ```
 
-```ts
-function readGraph(g: Graph): GraphReader;
-```
-
 Palauttaa tavallisen, JSON-serialisoitavan tilannekuvan graafin lasketusta
 geometriasta — solmujen sijainnit, kaarten splinen ohjauspisteet, kaarten
-selitteet, klusterien rajauslaatikot ja koko graafin rajat — kaikki pisteinä.
+nimiöt, klusterien rajauslaatikot ja koko graafin rajat — kaikki pisteinä.
 
 - **`g`** — täytyy olla jo asettelun saanut (`render(g, ...)`, `getDrawOps(g)`
   tai `ctx.layout(g, engine)` kautta); `getLayout`-kutsu graafille, jota ei ole
@@ -485,13 +532,53 @@ sekä [Tyypit](/fi/guide/types) / [Viite](/reference/) täydellisistä
 `LayoutSnapshot`-, `NodeGeometry`-, `EdgeGeometry`-, `ClusterGeometry`- ja
 `BoundsGeometry`-kenttäluetteloista.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Vain luettava näkymä siihen, mitä jäsennetty (tai rakennettu) graafi sisältää: sen
+solmut, kaaret, aligraafit, attribuutit ja tallennetut sijainnit, ilman asettelua.
+Kaiken lukemiseen kuluva aika kasvaa samassa tahdissa graafin koon kanssa, joten se sopii
+hyvin suurille tiedostoille.
+
+- **Erota solmut toisistaan `index`-arvon, älä `name`-arvon, perusteella.** `"b"` ja
+  `<b>` ovat kaksi solmua, joiden molempien nimi on `b`; `htmlName` kertoo, kumpi
+  kirjoitettiin muodossa `<...>`. Kaari ilmoittaa päänsä solmun indeksillä (`tail`,
+  `head`).
+- **Attribuutit** ovat kohteen omat sekä oletukset, jotka olivat voimassa sen
+  luontihetkellä. Attribuutti, jota ei koskaan asetettu, puuttuu; arvoon `""` asetettu
+  palautetaan arvona `""`.
+- **Aligraafit** saadaan funktiolla `subgraphs()`, klusterit ja muut millä tahansa
+  syvyydellä, kukin sen sisältävän aligraafin jälkeen. `parent` on tuon sisältävän
+  aligraafin indeksi tai `null`, jos se on itse graafi.
+- **Aligraafin attribuutit** ovat vain ne, jotka on asetettu kyseisessä aligraafissa.
+  Arvot, jotka se kopioi ympäröivältä graafilta, puuttuvat, joten `xdot`-tekstissä sivun
+  `_draw_` ei toistu pelkässä `{ ... }`-aligraafissa. Graafin omat attribuutit, kuten
+  `bgcolor`, saadaan lukijan `attributes()`-metodilla.
+- **Arvo, jolla on `html: true`**, kirjoitettiin tiedostoon muodossa `<...>`. Näytä se
+  tekstinä; älä lisää sitä sivulle merkintäkielenä.
+- **Näkymä on elävä.** `render(g, 'dot')` tallentaa asettelunsa graafiin, joten sen
+  jälkeinen luku palauttaa uudet `pos`-, `width`- ja `height`-arvot. Älä muuta graafia,
+  kun iteroit sitä. `position()` on `pos`-arvon alku pisteinä, y ylöspäin, tai `null`.
+- **Heittää** `TypeError`-virheen `ERR_INVALID_ARG_TYPE`, jos `g` ei ole olio.
+
+Katso läpikäyty esimerkki [reseptistä](/fi/guide/recipes#_7b-dot-tiedoston-solmujen-ja-kaarten-luettelointi-ilman-asettelua)
+sekä `GraphReader`, `NodeView`, `EdgeView`, `SubgraphView` ja `AttributeView` kohdasta
+[Tyypit](/fi/guide/types#jasennetyn-graafin-lukeminen-readgraph). [Viite](/reference/).
+
 ### `Graph`
 
-Läpinäkymätön kahvatyyppi, joka on viety uudelleen sisäisestä mallista. Vain
-*tyyppi* on esillä (ei muokattavaa luokkaa) — merkitse sillä muuttuja, joka
-sisältää rakentajan `.graph`-arvon tai `parse()`-tuloksen, mutta älä rakenna
-tai tarkastele sen kenttiä suoraan; käytä rakentajaa, `getLayout`- tai
-`getDrawOps`-funktiota tilan lukemiseen takaisin. [Viite](/reference/).
+Kahvatyyppi, joka on viety uudelleen sisäisestä mallista. Vain *tyyppi* on esillä (ei
+muokattavaa luokkaa) — merkitse sillä muuttuja, joka sisältää rakentajan `.graph`-arvon
+tai `parse()`-tuloksen, mutta älä rakenna tai tarkastele sen kenttiä suoraan; käytä
+[`readGraph`](#readgraph)-funktiota sen sisältämien solmujen, kaarten, aligraafien ja
+attribuuttien lukemiseen sekä `getLayout`- tai `getDrawOps`-funktiota lasketulle
+geometrialle. Jotkin sen jäsenten käyttämistä tyypeistä (`Node`, `Edge`, `GraphInfo`,
+`GraphKind`, `AttrKind`, `IdMap`) voidaan myös tuoda, vain tyyppeinä; katso
+[Tyypit](/fi/guide/types#graph).
+[Viite](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -535,6 +622,7 @@ vaikutusta, ellei ratkaisijaa ole rekisteröity `setImageResolver`-funktiolla
 tavu tavulta identtinen sen kanssa, mitä se oli ennen tämän valitsimen
 olemassaoloa.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -577,7 +665,8 @@ interface AsyncRenderOptions extends RenderOptions {
 `render`-funktion asynkroninen vastine: samat muodot ja `engine`-/
 `inlineImages`-valitsimet sekä kutsukohtaiset asynkroniset kuvakoukut ja
 fonttien esihaku. Kukin kuvakoukku ajetaan enintään kerran kutakin erillistä
-`src`-arvoa kohden; heitto tai hylkäys lasketaan huteriksi. Tuloste on
+`src`-arvoa kohden; heitto tai hylkäys lasketaan huteriksi. `src` tulee DOT-tekstistä, joten koukun, joka
+noutaa tai lukee sen, tulisi rajata hyväksymänsä arvot sallittujen luettelolla. Tuloste on
 puhdistamatonta merkintäkieltä merkintäkielimuodoille; katso README:n
 "Security"-osio.
 
@@ -609,6 +698,13 @@ luettelosta ja läpikäydystä canvas-esimerkistä sekä [Tyypit](/fi/guide/type
 muodoista.
 
 ## `@knowvah/dot-engine/topfish`
+
+Näkymä graafeille, jotka ovat liian suuria näytettäviksi kokonaan: yhden solmun ympäristö
+säilyy tarkkana, ja kaukaiset solmut yhdistyvät harvemmiksi kohteiksi. Se on portti
+Graphvizin katseluohjelman Smyrnan topologisesta kalansilmästä. Se tarvitsee sijainnit,
+joten laske graafin asettelu ensin tai lue tallennetut sijainnit
+[`readGraph`](#readgraph)-funktiolla. Se toimii pelkillä numeroilla eikä lataa jäsennintä
+eikä asettelumoottoreita, joten se sopii web workeriin.
 
 ### `createFisheye`
 
@@ -645,6 +741,33 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Valmistelee graafin kerran; sen jälkeen `focus` antaa näkymän minkä tahansa solmun
+ympäriltä, skaalattuna täyttämään koon `size` kulmasta 0, 0 alkaen. 150 000 solmun
+valmistelu kestää noin sekunnin ja kukin kohdistus selvästi alle kymmenesosasekunnin.
+
+- **Kohde** on yksi solmu tai useita yhdistettyjä. `ids`, `counts`, `representatives` ja
+  `positions` (x, sitten y) sisältävät yhden merkinnän kutakin kohdetta kohden: sen
+  nimen, montako solmua siinä on, yhden näistä solmuista ja sen paikan.
+- **`ids`** nimeävät samat solmut samalla numerolla yhden `Fisheye`-olion jokaisessa
+  näkymässä, joten voit seurata kohdetta kohdistuksesta toiseen.
+- **`itemOf`** sisältää yhden merkinnän kutakin solmua kohden: sen kohteen paikan
+  taulukossa `ids`.
+- **`edges`** ovat paikkapareja taulukossa `ids`, kukin pari kerran, eikä yksikään
+  kohteesta itseensä.
+- **`fineNodes`** on suunnilleen se, montako solmua kohdistuspisteen ympärillä pysyy
+  yhdistämättä; **`coarsening`** on se, kuinka moninkertaisen määrän solmuja kukin
+  karkeampi taso kattaa; **`distortion`** on se, kuinka voimakkaasti kohteet levitetään
+  tasaisesti; **`dist2Limit`** yhdistää vain solmuja, joiden väli on enintään kaksi
+  kaarta, ei kolme.
+- **Taulukot ovat sinun.** Jokaisessa näkymässä on uudet, jotka worker voi siirtää.
+  `createFisheye` kopioi syötteestään sen, mitä tarvitsee.
+- **Sama syöte antaa samat näkymät.** Ne voivat poiketa Smyrnan näkymistä, jotka
+  poikkeavat myös keskenään ajokerrasta toiseen: katso
+  [Tunnetut poikkeamat](/fi/divergences#a17-topological-fisheye).
+- **Heittää** `TypeError`-virheen `ERR_INVALID_ARG_TYPE`, jos argumentti on väärää
+  tyyppiä, ja `RangeError`-virheen `ERR_OUT_OF_RANGE`, jos indeksillä ei ole solmua,
+  sijainti ei ole äärellinen tai valitsin tai koko on sallitun välin ulkopuolella.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

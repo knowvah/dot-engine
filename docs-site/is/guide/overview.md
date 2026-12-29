@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Yfirlit
 
@@ -8,7 +8,7 @@ DOT-frumkóði (eða graf sem smíðað er í kóða) fer inn, og SVG — eða J
 myndakort (image map) — kemur út, allt reiknað í TypeScript án innbyggðrar
 Graphviz-keyrsluskrár og án WASM. Ef þú hefur ekki teiknað neitt enn skaltu byrja á
 [Fyrstu skref](/is/guide/getting-started); þessi síða er kortið sem situr þar fyrir
-ofan — hvað safnið er að gera og hvaða inngangspunkt af þremur á að velja.
+ofan — hvað safnið er að gera og hvaða inngangspunkt þess á að velja.
 
 ## Hvað er DOT? Hvað er Graphviz? {#what-is-dot-what-is-graphviz}
 
@@ -102,17 +102,22 @@ eins og í upprunalega.
 | Þátta DOT án þess að teikna það                         | `@knowvah/dot-engine` — `parse(dot)`             |
 | Stilla textamælingu eða myndaleysingu á heimsvísu       | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Smíða graf í kóða, án DOT-texta                         | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Lesa hnúta, leggi, hlutnet og eigindi DOT-skrár án uppsetningar | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Lesa til baka reiknaðar staðsetningar hnúta/leggja/klasa | `@knowvah/dot-engine/api` — `getLayout`          |
 | Teikna á annað snið en SVG (JSON, xdot, DOT, myndakort) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Knýja eigin canvas/WebGL/PDF-bakenda                    | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Sýna mjög stórt graf með smáatriðum umhverfis einn hnút  | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` eru *smíða + skoða* dyrnar: smíðaðu graf í
-kóða og lestu rúmfræði af því. `@knowvah/dot-engine/render` eru
+kóða, lestu það sem þáttað eða smíðað graf inniheldur með `readGraph`
+(án uppsetningar) og lestu reiknaða rúmfræði af því með `getLayout` eftir uppsetningu.
+`@knowvah/dot-engine/render` eru
 *úttaks*dyrnar: breyttu grafi (úr `parse()` eða smiðnum) í
 raðað snið eða skipulagðan straum teikniaðgerða. Rótarpakkinn `@knowvah/dot-engine`
 endurflytur báða, auk einskots-þægindafallsins `renderSvg` og
 alþjóðlegu stillingarkrókanna — flest verkefni flytja aðeins inn úr
-rótinni.
+rótinni. `@knowvah/dot-engine/topfish` stendur sér: það tekur við staðsetningum sem tölum
+og rótin endurflytur það ekki.
 
 ## Hnitakerfi, í stuttu máli
 

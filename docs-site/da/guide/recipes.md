@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Opskrifter
@@ -60,6 +60,7 @@ returværdi — det er layoutbivirkningen, du i virkeligheden betaler for.
 
 ## 3. Vælg y-aksen til din renderer
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -324,6 +325,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Se `/reference` for den fulde signatur for `addEdge` og dens
+deduplikeringsadfærd på strict-grafer.
+
+## 7b. Oplist knuderne og kanterne i en DOT-fil uden layout
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -347,8 +353,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Se `/reference` for den fulde signatur for `addEdge` og dens
-deduplikeringsadfærd på strict-grafer.
+**Hvorfor:** `readGraph` læser, hvad filen siger, uden at køre et layout, så det
+tager tid i takt med grafens størrelse og egner sig til meget store filer. Knuder
+skelnes fra hinanden på `index`, ikke på navn: `"b"` og `<b>` er to knuder, der
+begge hedder `b`, og kanter angiver deres ender som indekser i `nodes()`. En værdi
+med `html: true` var skrevet som `<...>` i filen; den er ikke-betroet input, så
+vis den som tekst, og indsæt den aldrig i en side som markup. Se
+[`readGraph`](/da/guide/api#readgraph) for resten af reglerne.
 
 ## 8. Sæt det hele sammen
 

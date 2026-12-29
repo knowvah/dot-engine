@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Uppskriftir
@@ -61,6 +61,7 @@ skaltu henda skilagildi `render` — það er hliðaráhrifin, uppsetningin, sem
 
 ## 3. Velja y-ásinn fyrir teiknivélina þína
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -324,6 +325,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Sjá `/reference` fyrir fulla undirskrift `addEdge` og hegðun hennar við
+afritun í strict-grafi.
+
+## 7b. Telja upp hnúta og leggi DOT-skrár án uppsetningar
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -347,8 +353,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Sjá `/reference` fyrir fulla undirskrift `addEdge` og hegðun hennar við
-afritun í strict-grafi.
+**Hvers vegna:** `readGraph` les það sem skráin segir án þess að reikna uppsetningu, svo
+tíminn sem það tekur vex í takt við stærð grafsins og það hentar mjög stórum skrám. Hnútar eru
+aðgreindir eftir `index`, ekki nafni: `"b"` og `<b>` eru tveir hnútar sem
+heita báðir `b`, og leggir gefa enda sína sem vísa inn í `nodes()`. Gildi
+með `html: true` var skrifað sem `<...>` í skránni; það er ótraust inntak, svo
+sýndu það sem texta og settu það aldrei inn í síðu sem ívafsmál. Sjá
+[`readGraph`](/is/guide/api#readgraph) um aðrar reglur.
 
 ## 8. Allt saman
 

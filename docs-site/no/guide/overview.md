@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Oversikt
 
@@ -8,7 +8,7 @@ DOT-kildekode (eller en graf bygget i kode) går inn, SVG — eller JSON, xdot, 
 eller et bildekart — kommer ut, beregnet helt og holdent i TypeScript uten
 innebygd Graphviz-binærfil og uten WASM. Hvis du ikke har rendret noe ennå, start med
 [Komme i gang](/no/guide/getting-started); denne siden er kartet som ligger
-over den — hva biblioteket gjør, og hvilket av de tre inngangspunktene du bør
+over den — hva biblioteket gjør, og hvilket av inngangspunktene du bør
 velge.
 
 ## Hva er DOT? Hva er Graphviz? {#what-is-dot-what-is-graphviz}
@@ -103,17 +103,21 @@ smalere importflate.
 | Parse DOT uten å rendre det                             | `@knowvah/dot-engine` — `parse(dot)`             |
 | Konfigurere tekstmåling eller bildeløsning globalt      | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Bygge en graf i kode, uten DOT-tekst                    | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Lese nodene, kantene, delgrafene og attributtene i en DOT-fil uten layout | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Lese tilbake beregnede node-, kant- og klyngeposisjoner | `@knowvah/dot-engine/api` — `getLayout`          |
 | Rendre til et annet format enn SVG (JSON, xdot, DOT, bildekart) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Styre en egen canvas-/WebGL-/PDF-backend                | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Vise en svært stor graf med detaljer rundt én node      | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` er *bygg + inspiser*-døren: konstruer en graf
-programmatisk og les geometri fra den. `@knowvah/dot-engine/render` er
+programmatisk, les hva en tolket eller bygget graf inneholder med `readGraph`
+(uten layout), og les beregnet geometri fra den med `getLayout` etter layout. `@knowvah/dot-engine/render` er
 *utdata*-døren: gjør en graf (fra enten `parse()` eller byggeren) om til et
 serialisert format eller en strukturert strøm av tegneoperasjoner. Rotpakken
 `@knowvah/dot-engine` re-eksporterer begge, pluss engangsfunksjonen
 `renderSvg` og de globale konfigurasjonskoblingene — de fleste prosjekter importerer
-bare fra roten.
+bare fra roten. `@knowvah/dot-engine/topfish` står for seg selv: den tar posisjoner som tall,
+og roten re-eksporterer den ikke.
 
 ## Koordinatrammer, kort fortalt {#coordinate-frames-briefly}
 
