@@ -1,5 +1,5 @@
 ---
-sourceHash: 5f496247d42c8dafbd1601d7177e0447930b3e642f9fcc467ca456978f9ff161
+sourceHash: 234a480c5a51b8b0185f6b454796ca0c3be314cdba6fb83e3c41a65d55c9d21f
 ---
 
 # Rendering personalizzato con le operazioni di disegno xdot
@@ -17,6 +17,7 @@ function getDrawOps(g: Graph, opts?: { engine?: string }): XdotOp[];
 
 ## Uso di base
 
+<!-- ts-check: prelude declare function setFillColor(color: unknown): void; declare function setStrokeColor(color: unknown): void; declare function setFont(name: string, size: number): void; declare function fillEllipse(x: number, y: number, w: number, h: number): void; declare function strokeEllipse(x: number, y: number, w: number, h: number): void; declare function fillPolygon(pts: unknown): void; declare function strokePolygon(pts: unknown): void; declare function drawText(x: number, y: number, text: string, align: string): void; -->
 ```ts
 import { createGraph, getDrawOps } from '@knowvah/dot-engine';
 

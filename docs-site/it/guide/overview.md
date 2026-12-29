@@ -1,5 +1,5 @@
 ---
-sourceHash: e0f6eee9ad2d6fad0cea6370af860acf0913ef68026858f21bdf619bb9bef060
+sourceHash: 7b0ad0a9b94379972ab446657640739bff9eeb1d787fa97aca64db0647e75611
 ---
 # Panoramica
 
@@ -8,7 +8,7 @@ il sorgente DOT (o un grafo costruito nel codice) entra, SVG — oppure JSON, xd
 image map — esce, calcolato interamente in TypeScript senza alcun binario nativo di
 Graphviz e senza WASM. Se non hai ancora renderizzato nulla, parti da
 [Primi passi](/it/guide/getting-started); questa pagina è la mappa che sta sopra — cosa fa la
-libreria e quale dei suoi tre punti di ingresso scegliere.
+libreria e quale dei suoi punti di ingresso scegliere.
 
 ## Che cos'è DOT? Che cos'è Graphviz? {#what-is-dot-what-is-graphviz}
 
@@ -102,17 +102,22 @@ superficie di importazione più ristretta.
 | Fare il parsing di DOT senza renderizzarlo              | `@knowvah/dot-engine` — `parse(dot)`             |
 | Configurare globalmente la misurazione del testo o la risoluzione delle immagini | `@knowvah/dot-engine` — `setTextMeasurer`, `setImageSizer`, `setImageResolver` |
 | Costruire un grafo nel codice, senza testo DOT          | `@knowvah/dot-engine/api` — `createGraph`, `addEdge` |
+| Leggere i nodi, gli archi, i sottografi e gli attributi di un file DOT senza layout | `@knowvah/dot-engine/api` — `readGraph(parse(dot))` |
 | Rileggere le posizioni calcolate di nodi/archi/cluster   | `@knowvah/dot-engine/api` — `getLayout`          |
 | Renderizzare in un formato diverso da SVG (JSON, xdot, DOT, image map) | `@knowvah/dot-engine/render` — `render(g, format, opts?)` |
 | Pilotare un backend personalizzato canvas/WebGL/PDF      | `@knowvah/dot-engine/render` — `getDrawOps`      |
+| Mostrare un grafo molto grande con il dettaglio attorno a un nodo | `@knowvah/dot-engine/topfish` — `createFisheye`  |
 
 `@knowvah/dot-engine/api` è la porta per *costruire e ispezionare*: costruisci un grafo
-in modo programmatico e leggi la geometria da esso. `@knowvah/dot-engine/render` è la
+in modo programmatico, leggi con `readGraph` che cosa contiene un grafo analizzato o
+costruito (senza layout) e leggi la geometria calcolata da esso con `getLayout` dopo il
+layout. `@knowvah/dot-engine/render` è la
 porta dell'*output*: trasforma un grafo (da `parse()` o dal builder) in un formato
 serializzato o in un flusso strutturato di operazioni di disegno. Il pacchetto radice
 `@knowvah/dot-engine` riesporta entrambi, più la funzione di comodo one-shot `renderSvg`
 e gli hook di configurazione globale — la maggior parte dei progetti importa solo
-dalla radice.
+dalla radice. `@knowvah/dot-engine/topfish` fa parte a sé: riceve le posizioni come numeri e
+la radice non lo riesporta.
 
 ## Sistemi di coordinate, in breve
 

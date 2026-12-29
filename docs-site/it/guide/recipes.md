@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Ricette
@@ -63,6 +63,7 @@ collaterale del layout.
 
 ## 3. Scegliere l'asse y per il tuo renderer
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -334,6 +335,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Per la firma completa di `addEdge` e il suo comportamento di deduplicazione nei
+grafi strict vedi `/reference`.
+
+## 7b. Elencare i nodi e gli archi di un file DOT senza layout
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -357,8 +363,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Per la firma completa di `addEdge` e il suo comportamento di deduplicazione nei
-grafi strict vedi `/reference`.
+**Perché:** `readGraph` legge ciò che dice il file senza eseguire un layout, quindi il suo
+costo in tempo cresce in proporzione alle dimensioni del grafo ed è adatto a file molto grandi.
+I nodi si distinguono per `index`, non per nome: `"b"` e `<b>` sono due nodi che si chiamano
+entrambi `b`, e gli archi danno i loro estremi come indici in `nodes()`. Un valore con
+`html: true` era scritto come `<...>` nel file; è input non attendibile, quindi mostralo come
+testo e non inserirlo mai in una pagina come markup. Vedi
+[`readGraph`](/it/guide/api#readgraph) per il resto delle regole.
 
 ## 8. Mettere tutto insieme
 
