@@ -234,6 +234,10 @@ async function exportPng(): Promise<void> {
   max-width: 100%;
   height: auto;
 }
+/* The whole shape shows the tooltip and is the link, also one without a fill. */
+.gv-svg :deep(:is(.node, .cluster) a > *) {
+  pointer-events: all;
+}
 .gv-svg.old {
   opacity: 0.35;
 }
