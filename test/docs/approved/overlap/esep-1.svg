@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="235pt" height="54pt"
+     viewBox="0.00 0.00 235.00 54.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 50.14)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-50.14 230.8,-50.14 230.8,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-20.94" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-16.74" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node3" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="199.8" cy="-20.94" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="199.8" y="-16.74" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- a&#45;&#45;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&#45;b</title>
+<path fill="none" stroke="black" d="M50.83,-11.94C67.98,-6.26 91.79,0 113.4,0 135.01,0 158.82,-6.26 175.97,-11.94"/>
+</g>
+<!-- m -->
+<g id="node2" class="node">
+<title>m</title>
+<ellipse fill="none" stroke="black" cx="113.4" cy="-28.14" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="113.4" y="-23.94" font-family="Times,serif" font-size="14.00">m</text>
+</g>
+</g>
+</svg>
+<!-- sample 954d2a2d5656394a -->

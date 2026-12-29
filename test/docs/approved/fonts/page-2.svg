@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="125pt" height="158pt"
+     viewBox="0.00 0.00 125.00 158.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 153.6)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-153.6 120.82,-153.6 120.82,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="58.41" y="-8.2" font-family="Courier,monospace" font-size="14.00">all the same</text>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="58.41" cy="-131.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="58.41" y="-127.4" font-family="Courier,monospace" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="58.41" cy="-42.8" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="58.41" y="-38.6" font-family="Courier,monospace" font-size="14.00">b</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="black" d="M58.41,-113.45C58.41,-101.76 58.41,-85.99 58.41,-72.42"/>
+<polygon fill="black" stroke="black" points="61.91,-72.72 58.41,-62.72 54.91,-72.72 61.91,-72.72"/>
+<text xml:space="preserve" text-anchor="middle" x="71.01" y="-83" font-family="Courier,monospace" font-size="14.00">yes</text>
+</g>
+</g>
+</svg>
+<!-- sample 36e515f858e7301c -->

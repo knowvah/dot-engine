@@ -46,6 +46,11 @@ export interface FeatureEntry {
   assets: { ref: string; state: (typeof ASSET_STATES)[number] }[];
   /** The page under `docs-site/docs/` that explains it. */
   topic: string | null;
+  /**
+   * The issue that will bring the docs up to date. A feature may then be merged
+   * without an entry on its page. Take it out when the docs are done.
+   */
+  docsTask?: number;
 }
 
 /** Says what is wrong with a value, or null. */
@@ -71,7 +76,7 @@ const listOf = (accepts: (item: unknown) => boolean): Check => (value) => {
 const isAsset = (item: unknown): boolean =>
   isObject(item) && isText(item.ref) && ASSET_STATES.includes(item.state as never);
 
-const FIELD_CHECKS: Record<keyof FeatureEntry, Check> = {
+const FIELD_CHECKS: Record<Exclude<keyof FeatureEntry, 'docsTask'>, Check> = {
   id: text,
   kind: oneOf(CATALOG_KINDS),
   name: text,
@@ -90,9 +95,12 @@ const FIELD_CHECKS: Record<keyof FeatureEntry, Check> = {
   topic: textOrNull,
 };
 
-function fieldProblems(entry: Fields): string[] {
+function fieldProblems({ docsTask, ...entry }: Fields): string[] {
   const unknown = Object.keys(entry).filter((field) => !(field in FIELD_CHECKS));
   const problems = unknown.map((field) => `unknown field "${field}"`);
+  if (docsTask !== undefined && !(Number.isInteger(docsTask) && Number(docsTask) > 0)) {
+    problems.push('docsTask is not the number of an issue');
+  }
   for (const [field, check] of Object.entries(FIELD_CHECKS)) {
     const problem = field in entry ? check(entry[field]) : 'is missing';
     if (problem !== null) problems.push(`${field} ${problem}`);

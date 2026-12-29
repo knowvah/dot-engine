@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="166pt" height="76pt"
+     viewBox="0.00 0.00 166.00 76.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 72)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-72 162,-72 162,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_x</title>
+<path fill="none" stroke="black" d="M20,-8C20,-8 138,-8 138,-8 144,-8 150,-14 150,-20 150,-20 150,-48 150,-48 150,-54 144,-60 138,-60 138,-60 20,-60 20,-60 14,-60 8,-54 8,-48 8,-48 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+</g>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<path fill="none" stroke="black" d="M58,-52C58,-52 28,-52 28,-52 22,-52 16,-46 16,-40 16,-40 16,-28 16,-28 16,-22 22,-16 28,-16 28,-16 58,-16 58,-16 64,-16 70,-22 70,-28 70,-28 70,-40 70,-40 70,-46 64,-52 58,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="43" y="-29.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<path fill="none" stroke="black" d="M137.5,-40C137.5,-40 133,-46 133,-46 130.75,-49 124.75,-52 121,-52 121,-52 109,-52 109,-52 105.25,-52 99.25,-49 97,-46 97,-46 92.5,-40 92.5,-40 90.25,-37 90.25,-31 92.5,-28 92.5,-28 97,-22 97,-22 99.25,-19 105.25,-16 109,-16 109,-16 121,-16 121,-16 124.75,-16 130.75,-19 133,-22 133,-22 137.5,-28 137.5,-28 139.75,-31 139.75,-37 137.5,-40"/>
+<text xml:space="preserve" text-anchor="middle" x="115" y="-29.8" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+</g>
+</svg>
+<!-- sample 62f01ee05b114602 -->

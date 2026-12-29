@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="224pt" height="260pt"
+     viewBox="0.00 0.00 224.00 260.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 256)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-256 220,-256 220,4 -4,4"/>
+<!-- rdbu -->
+<g id="node1" class="node">
+<title>rdbu</title>
+<polygon fill="#b2182b" stroke="black" stroke-width="0.5" points="0,0 30.86,0 30.86,-36 0,-36 0,0"/>
+<polygon fill="#ef8a62" stroke="black" stroke-width="0.5" points="30.86,0 61.71,0 61.71,-36 30.86,-36 30.86,0"/>
+<polygon fill="#fddbc7" stroke="black" stroke-width="0.5" points="61.71,0 92.57,0 92.57,-36 61.71,-36 61.71,0"/>
+<polygon fill="#f7f7f7" stroke="black" stroke-width="0.5" points="92.57,0 123.43,0 123.43,-36 92.57,-36 92.57,0"/>
+<polygon fill="#d1e5f0" stroke="black" stroke-width="0.5" points="123.43,0 154.29,0 154.29,-36 123.43,-36 123.43,0"/>
+<polygon fill="#67a9cf" stroke="black" stroke-width="0.5" points="154.29,0 185.14,0 185.14,-36 154.29,-36 154.29,0"/>
+<polygon fill="#2166ac" stroke="black" stroke-width="0.5" points="185.14,0 216,0 216,-36 185.14,-36 185.14,0"/>
+<polygon fill="none" stroke="black" points="216,-36 0,-36 0,0 216,0 216,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-13.8" font-family="Times,serif" font-size="14.00">rdbu</text>
+</g>
+<!-- puor -->
+<g id="node2" class="node">
+<title>puor</title>
+<polygon fill="#b35806" stroke="black" stroke-width="0.5" points="0,-54 30.86,-54 30.86,-90 0,-90 0,-54"/>
+<polygon fill="#f1a340" stroke="black" stroke-width="0.5" points="30.86,-54 61.71,-54 61.71,-90 30.86,-90 30.86,-54"/>
+<polygon fill="#fee0b6" stroke="black" stroke-width="0.5" points="61.71,-54 92.57,-54 92.57,-90 61.71,-90 61.71,-54"/>
+<polygon fill="#f7f7f7" stroke="black" stroke-width="0.5" points="92.57,-54 123.43,-54 123.43,-90 92.57,-90 92.57,-54"/>
+<polygon fill="#d8daeb" stroke="black" stroke-width="0.5" points="123.43,-54 154.29,-54 154.29,-90 123.43,-90 123.43,-54"/>
+<polygon fill="#998ec3" stroke="black" stroke-width="0.5" points="154.29,-54 185.14,-54 185.14,-90 154.29,-90 154.29,-54"/>
+<polygon fill="#542788" stroke="black" stroke-width="0.5" points="185.14,-54 216,-54 216,-90 185.14,-90 185.14,-54"/>
+<polygon fill="none" stroke="black" points="216,-90 0,-90 0,-54 216,-54 216,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-67.8" font-family="Times,serif" font-size="14.00">puor</text>
+</g>
+<!-- prgn -->
+<g id="node3" class="node">
+<title>prgn</title>
+<polygon fill="#762a83" stroke="black" stroke-width="0.5" points="0,-108 30.86,-108 30.86,-144 0,-144 0,-108"/>
+<polygon fill="#af8dc3" stroke="black" stroke-width="0.5" points="30.86,-108 61.71,-108 61.71,-144 30.86,-144 30.86,-108"/>
+<polygon fill="#e7d4e8" stroke="black" stroke-width="0.5" points="61.71,-108 92.57,-108 92.57,-144 61.71,-144 61.71,-108"/>
+<polygon fill="#f7f7f7" stroke="black" stroke-width="0.5" points="92.57,-108 123.43,-108 123.43,-144 92.57,-144 92.57,-108"/>
+<polygon fill="#d9f0d3" stroke="black" stroke-width="0.5" points="123.43,-108 154.29,-108 154.29,-144 123.43,-144 123.43,-108"/>
+<polygon fill="#7fbf7b" stroke="black" stroke-width="0.5" points="154.29,-108 185.14,-108 185.14,-144 154.29,-144 154.29,-108"/>
+<polygon fill="#1b7837" stroke="black" stroke-width="0.5" points="185.14,-108 216,-108 216,-144 185.14,-144 185.14,-108"/>
+<polygon fill="none" stroke="black" points="216,-144 0,-144 0,-108 216,-108 216,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-121.8" font-family="Times,serif" font-size="14.00">prgn</text>
+</g>
+<!-- piyg -->
+<g id="node4" class="node">
+<title>piyg</title>
+<polygon fill="#c51b7d" stroke="black" stroke-width="0.5" points="0,-162 30.86,-162 30.86,-198 0,-198 0,-162"/>
+<polygon fill="#e9a3c9" stroke="black" stroke-width="0.5" points="30.86,-162 61.71,-162 61.71,-198 30.86,-198 30.86,-162"/>
+<polygon fill="#fde0ef" stroke="black" stroke-width="0.5" points="61.71,-162 92.57,-162 92.57,-198 61.71,-198 61.71,-162"/>
+<polygon fill="#f7f7f7" stroke="black" stroke-width="0.5" points="92.57,-162 123.43,-162 123.43,-198 92.57,-198 92.57,-162"/>
+<polygon fill="#e6f5d0" stroke="black" stroke-width="0.5" points="123.43,-162 154.29,-162 154.29,-198 123.43,-198 123.43,-162"/>
+<polygon fill="#a1d76a" stroke="black" stroke-width="0.5" points="154.29,-162 185.14,-162 185.14,-198 154.29,-198 154.29,-162"/>
+<polygon fill="#4d9221" stroke="black" stroke-width="0.5" points="185.14,-162 216,-162 216,-198 185.14,-198 185.14,-162"/>
+<polygon fill="none" stroke="black" points="216,-198 0,-198 0,-162 216,-162 216,-198"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-175.8" font-family="Times,serif" font-size="14.00">piyg</text>
+</g>
+<!-- brbg -->
+<g id="node5" class="node">
+<title>brbg</title>
+<polygon fill="#8c510a" stroke="black" stroke-width="0.5" points="0,-216 30.86,-216 30.86,-252 0,-252 0,-216"/>
+<polygon fill="#d8b365" stroke="black" stroke-width="0.5" points="30.86,-216 61.71,-216 61.71,-252 30.86,-252 30.86,-216"/>
+<polygon fill="#f6e8c3" stroke="black" stroke-width="0.5" points="61.71,-216 92.57,-216 92.57,-252 61.71,-252 61.71,-216"/>
+<polygon fill="#f5f5f5" stroke="black" stroke-width="0.5" points="92.57,-216 123.43,-216 123.43,-252 92.57,-252 92.57,-216"/>
+<polygon fill="#c7eae5" stroke="black" stroke-width="0.5" points="123.43,-216 154.29,-216 154.29,-252 123.43,-252 123.43,-216"/>
+<polygon fill="#5ab4ac" stroke="black" stroke-width="0.5" points="154.29,-216 185.14,-216 185.14,-252 154.29,-252 154.29,-216"/>
+<polygon fill="#01665e" stroke="black" stroke-width="0.5" points="185.14,-216 216,-216 216,-252 185.14,-252 185.14,-216"/>
+<polygon fill="none" stroke="black" points="216,-252 0,-252 0,-216 216,-216 216,-252"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-229.8" font-family="Times,serif" font-size="14.00">brbg</text>
+</g>
+</g>
+</svg>
+<!-- sample ad0d8e5450874c18 -->

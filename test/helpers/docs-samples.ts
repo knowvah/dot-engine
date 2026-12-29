@@ -18,6 +18,8 @@ export interface Sample {
   source: string;
   /** Line of the opening fence, from 1. */
   line: number;
+  /** The id of the heading above, or null when it has none. */
+  heading: string | null;
 }
 
 export interface Entry {
@@ -62,7 +64,8 @@ class PageReader implements TopicPage {
     this.fence = null;
     const info = parseSampleInfo(fence.info);
     if (!info) return;
-    const sample = { engine: info.engine, source: fence.lines.join('\n'), line: fence.line };
+    const source = fence.lines.join('\n');
+    const sample = { engine: info.engine, source, line: fence.line, heading: this.heading };
     this.samples.push(sample);
     this.entry?.samples.push(sample);
   }
@@ -89,7 +92,7 @@ export function readTopicPage(md: string): TopicPage {
 
 /**
  * Differences between the catalog and the pages: a feature of a written page
- * without an entry, an entry that names no feature of its page, a heading
+ * without an entry or a docs task, an entry that names no feature of its page, a heading
  * whose id is not the anchor other pages link to, an entry without a sample.
  */
 export function coverageProblems(
@@ -100,7 +103,8 @@ export function coverageProblems(
     const features = new Map(catalog.filter((f) => f.topic === topic).map((f) => [f.id, f]));
     const listed = entries.flatMap(({ ids }) => ids);
     return [
-      ...[...features.keys()].filter((id) => !listed.includes(id)).map((id) => `${id} has no entry`),
+      ...[...features.values()].filter((f) => !listed.includes(f.id) && f.docsTask === undefined)
+        .map(({ id }) => `${id} has no entry`),
       ...listed.filter((id) => !features.has(id)).map((id) => `${id} is not a feature of this page`),
       ...listed.filter((id, i) => listed.indexOf(id) < i).map((id) => `${id} has two entries`),
       ...entries.flatMap((entry) => entryProblems(entry, features)),

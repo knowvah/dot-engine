@@ -47,6 +47,7 @@ interface FeatureEntry {
   noVisibleEffect: string | null; // reason, exempts it from the removal check
   assets: { ref: string; state: 'current' | 'wrong' | 'outdated' }[];
   topic: string | null;       // page under docs-site/docs/, set by T2
+  docsTask?: number;          // issue for docs still to be written (T14a)
 }
 ```
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="250pt" height="37pt"
+     viewBox="0.00 0.00 250.00 37.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 32.8)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-32.8 246.09,-32.8 246.09,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="14.4" cy="-14.4" rx="14.4" ry="14.4"/>
+<text xml:space="preserve" text-anchor="middle" x="14.4" y="-10.2" font-family="Times,serif" font-size="14.00">long text</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="61.4" cy="-14.4" rx="14.4" ry="14.4"/>
+<text xml:space="preserve" text-anchor="middle" x="61.4" y="-10.2" font-family="Times,serif" font-size="14.00">long text</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="none" stroke="black" cx="126.4" cy="-14.4" rx="14.4" ry="14.4"/>
+<text xml:space="preserve" text-anchor="middle" x="126.4" y="-10.2" font-family="Times,serif" font-size="14.00">long text</text>
+</g>
+<!-- d -->
+<g id="node4" class="node">
+<title>d</title>
+<ellipse fill="none" stroke="black" cx="209.4" cy="-14.4" rx="14.4" ry="14.4"/>
+<text xml:space="preserve" text-anchor="middle" x="209.4" y="-10.2" font-family="Times,serif" font-size="14.00">long text</text>
+</g>
+</g>
+</svg>
+<!-- sample d4214c44e9faa0f5 -->

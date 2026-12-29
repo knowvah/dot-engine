@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="184pt" height="132pt"
+     viewBox="0.00 0.00 184.00 132.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 128)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-128 180,-128 180,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="none" stroke="black" points="54,-124 0,-124 0,-88 54,-88 54,-124"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-101.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="none" stroke="black" points="54,-80 0,-80 0,-44 54,-44 54,-80"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-57.8" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- a&#45;&#45;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&#45;b</title>
+<path fill="none" stroke="black" d="M27,-87.92C27,-85.46 27,-82.94 27,-80.48"/>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<polygon fill="none" stroke="black" points="54,-36 0,-36 0,0 54,0 54,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">c</text>
+</g>
+<!-- b&#45;&#45;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&#45;c</title>
+<path fill="none" stroke="black" d="M27,-43.92C27,-41.46 27,-38.94 27,-36.48"/>
+</g>
+<!-- d -->
+<g id="node4" class="node">
+<title>d</title>
+<polygon fill="none" stroke="black" points="115,-124 61,-124 61,-88 115,-88 115,-124"/>
+<text xml:space="preserve" text-anchor="middle" x="88" y="-101.8" font-family="Times,serif" font-size="14.00">d</text>
+</g>
+<!-- e -->
+<g id="node5" class="node">
+<title>e</title>
+<polygon fill="none" stroke="black" points="115,-80 61,-80 61,-44 115,-44 115,-80"/>
+<text xml:space="preserve" text-anchor="middle" x="88" y="-57.8" font-family="Times,serif" font-size="14.00">e</text>
+</g>
+<!-- d&#45;&#45;e -->
+<g id="edge3" class="edge">
+<title>d&#45;&#45;e</title>
+<path fill="none" stroke="black" d="M88,-87.92C88,-85.46 88,-82.94 88,-80.48"/>
+</g>
+<!-- f -->
+<g id="node6" class="node">
+<title>f</title>
+<polygon fill="none" stroke="black" points="115,-36 61,-36 61,0 115,0 115,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="88" y="-13.8" font-family="Times,serif" font-size="14.00">f</text>
+</g>
+<!-- e&#45;&#45;f -->
+<g id="edge4" class="edge">
+<title>e&#45;&#45;f</title>
+<path fill="none" stroke="black" d="M88,-43.92C88,-41.46 88,-38.94 88,-36.48"/>
+</g>
+<!-- g -->
+<g id="node7" class="node">
+<title>g</title>
+<polygon fill="none" stroke="black" points="176,-124 122,-124 122,-88 176,-88 176,-124"/>
+<text xml:space="preserve" text-anchor="middle" x="149" y="-101.8" font-family="Times,serif" font-size="14.00">g</text>
+</g>
+<!-- h -->
+<g id="node8" class="node">
+<title>h</title>
+<polygon fill="none" stroke="black" points="176,-80 122,-80 122,-44 176,-44 176,-80"/>
+<text xml:space="preserve" text-anchor="middle" x="149" y="-57.8" font-family="Times,serif" font-size="14.00">h</text>
+</g>
+<!-- g&#45;&#45;h -->
+<g id="edge5" class="edge">
+<title>g&#45;&#45;h</title>
+<path fill="none" stroke="black" d="M149,-87.92C149,-85.46 149,-82.94 149,-80.48"/>
+</g>
+<!-- i -->
+<g id="node9" class="node">
+<title>i</title>
+<polygon fill="none" stroke="black" points="176,-36 122,-36 122,0 176,0 176,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="149" y="-13.8" font-family="Times,serif" font-size="14.00">i</text>
+</g>
+<!-- h&#45;&#45;i -->
+<g id="edge6" class="edge">
+<title>h&#45;&#45;i</title>
+<path fill="none" stroke="black" d="M149,-43.92C149,-41.46 149,-38.94 149,-36.48"/>
+</g>
+</g>
+</svg>
+<!-- sample 1855ad3db18ca50e -->

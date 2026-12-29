@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="102pt" height="116pt"
+     viewBox="0.00 0.00 102.00 116.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-112 97.95,-112 97.95,4 -4,4"/>
+<!-- first_step -->
+<g id="node1" class="node">
+<title>first_step</title>
+<ellipse fill="none" stroke="black" cx="46.98" cy="-90" rx="46.98" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="46.98" y="-85.8" font-family="Times,serif" font-size="14.00">first_step</text>
+</g>
+<!-- café -->
+<g id="node2" class="node">
+<title>café</title>
+<ellipse fill="none" stroke="black" cx="46.98" cy="-18" rx="27.65" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="46.98" y="-13.8" font-family="Times,serif" font-size="14.00">café</text>
+</g>
+<!-- first_step&#45;&gt;café -->
+<g id="edge1" class="edge">
+<title>first_step&#45;&gt;café</title>
+<path fill="none" stroke="black" d="M46.98,-71.7C46.98,-64.41 46.98,-55.73 46.98,-47.54"/>
+<polygon fill="black" stroke="black" points="50.48,-47.62 46.98,-37.62 43.48,-47.62 50.48,-47.62"/>
+</g>
+</g>
+</svg>
+<!-- sample fa2aa3b8a9f2b266 -->

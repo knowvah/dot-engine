@@ -16,6 +16,10 @@ LaTeX math already has a guide page (#469); link to it instead of repeating it.
 ## Write-set
 
 - `docs-site/docs/<topics listed for T6 in outline.md>`
+- New files for samples with pictures and formulas:
+  `docs-site/.vitepress/{sample-images,theme/sample-images,theme/sample-math}.ts`,
+  `docs-site/public/img/key.svg`, `packages/mathjax/test/docs-samples.test.ts`
+- `test/docs/samples.test.ts`, for the sizes of the pictures
 
 ## Read-set
 

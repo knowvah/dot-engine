@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="312pt" height="73pt"
+     viewBox="0.00 0.00 312.00 73.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 68.8)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-68.8 307.66,-68.8 307.66,4 -4,4"/>
+<!-- promoter -->
+<g id="node1" class="node">
+<title>promoter</title>
+<polygon fill="none" stroke="black" points="42.07,-50.4 16.83,-50.4 16.83,-32.4 22.83,-32.4 22.83,-44.4 42.07,-44.4 42.07,-41.4 54.07,-47.4 42.07,-53.4 42.07,-50.4"/>
+<polyline fill="none" stroke="black" points="0,-32.4 67.32,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="33.66" y="-4.2" font-family="Times,serif" font-size="14.00">promoter</text>
+</g>
+<!-- cds -->
+<g id="node2" class="node">
+<title>cds</title>
+<polygon fill="none" stroke="black" points="127.66,-58.8 85.66,-58.8 85.66,-6 127.66,-6 139.66,-32.4 127.66,-58.8"/>
+<text xml:space="preserve" text-anchor="middle" x="112.66" y="-28.2" font-family="Times,serif" font-size="14.00">cds</text>
+</g>
+<!-- terminator -->
+<g id="node3" class="node">
+<title>terminator</title>
+<polygon fill="none" stroke="black" points="197.66,-32.4 197.66,-38.4 203.66,-38.4 203.66,-44.4 185.66,-44.4 185.66,-38.4 191.66,-38.4 191.66,-32.4 197.66,-32.4"/>
+<polyline fill="none" stroke="black" points="157.5,-32.4 231.81,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="194.66" y="-4.2" font-family="Times,serif" font-size="14.00">terminator</text>
+</g>
+<!-- utr -->
+<g id="node4" class="node">
+<title>utr</title>
+<polygon fill="none" stroke="black" points="285.66,-32.4 285.66,-35.4 279.66,-41.4 273.66,-41.4 267.66,-35.4 267.66,-32.4 285.66,-32.4"/>
+<polyline fill="none" stroke="black" points="249.66,-32.4 303.66,-32.4"/>
+<text xml:space="preserve" text-anchor="middle" x="276.66" y="-4.2" font-family="Times,serif" font-size="14.00">utr</text>
+</g>
+</g>
+</svg>
+<!-- sample 30827d617f72649c -->

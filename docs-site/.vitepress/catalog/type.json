@@ -69,7 +69,7 @@
     "evidence": {
       "c": "lib/common/arrows.c:92",
       "port": "src/common/arrows.ts:125",
-      "render": "dot svg: digraph G { subgraph cluster_x { a; b } subgraph s { c; d } a; a -> b; a -> c [arrowsize=\"2\"]; b -> d; c -> d; d -> e; b -> e }"
+      "render": "dot svg: digraph{a->b[arrowhead=dot]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -150,7 +150,7 @@
     "evidence": {
       "c": "lib/common/colxlate.c:205",
       "port": "src/common/color.ts:388",
-      "render": "dot svg: digraph G { subgraph cluster_x { color=\"red\"; a; b } subgraph s { c; d } a; a -> b; a -> c; b -> d; c -> d; d -> e; b -> e }"
+      "render": "dot svg: digraph{a[fontcolor=red]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -699,7 +699,7 @@
         "state": "current"
       }
     ],
-    "topic": "positions"
+    "topic": "routing"
   },
   {
     "id": "type:startType",

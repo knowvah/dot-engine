@@ -36,7 +36,7 @@ Besides these pages there are the index and A–Z pages (T5), the tutorials (T10
 | Edges | [Arrowheads](#arrows) | Choose the ends of an edge | 26 | T7 |
 |  | [Where edges touch a node](#ports) | Start or end an edge at a side or a field | 7 | T7 |
 |  | [Edge labels](#edge-labels) | Label an edge, or only its ends | 10 | T7 |
-|  | [Edge routing](#routing) | Draw edges curved, straight or with right angles | 2 | T7 |
+|  | [Edge routing](#routing) | Draw edges curved, straight or with right angles | 3 | T7 |
 |  | [Parallel and shared edges](#parallel-edges) | Draw several edges between two nodes, or merge them | 5 | T7 |
 |  | [Edge length and weight](#edge-length) | Make an edge longer, shorter or straighter | 3 | T7 |
 |  | [Edges to clusters](#cluster-edges) | End an edge at the border of a cluster | 3 | T7 |
@@ -60,7 +60,7 @@ Besides these pages there are the index and A–Z pages (T5), the tutorials (T10
 |  | [sfdp: large graphs](#sfdp) | Draw thousands of nodes | 10 | T9 |
 |  | [circo and twopi: circles](#circo-twopi) | Draw rings, or circles around a centre | 5 | T9 |
 |  | [osage and patchwork: boxes](#osage-patchwork) | Pack clusters, or draw a treemap | 4 | T9 |
-|  | [Your own positions](#positions) | Say where nodes go, and only draw | 15 | T9 |
+|  | [Your own positions](#positions) | Say where nodes go, and only draw | 14 | T9 |
 |  | [Removing overlaps](#overlap) | Stop nodes from covering each other | 8 | T9 |
 |  | [Packing separate parts](#packing) | Arrange the parts of a graph that is not connected | 4 | T9 |
 | Links and output | [Links and tooltips](#links) | Make nodes and edges clickable | 20 | T9 |
@@ -213,7 +213,7 @@ A feature marked † is not documented by Graphviz. One marked ‡ works only in
 
 `docs/routing` (T7)
 
-`attribute:splines`‡, `attribute:radius`
+`attribute:splines`‡, `attribute:radius`, `type:splineType`
 
 #### Parallel and shared edges {#parallel-edges}
 
@@ -363,7 +363,7 @@ A feature marked † is not documented by Graphviz. One marked ‡ works only in
 
 `docs/positions` (T9)
 
-`engine:nop`, `engine:nop1`, `engine:nop2`, `attribute:pos`, `attribute:pin`, `attribute:inputscale`, `attribute:notranslate`‡, `attribute:normalize`, `attribute:start`, `attribute:z`, `attribute:dim`, `attribute:dimen`, `type:point`, `type:startType`, `type:splineType`
+`engine:nop`, `engine:nop1`, `engine:nop2`, `attribute:pos`, `attribute:pin`, `attribute:inputscale`, `attribute:notranslate`‡, `attribute:normalize`, `attribute:start`, `attribute:z`, `attribute:dim`, `attribute:dimen`, `type:point`, `type:startType`
 
 #### Removing overlaps {#overlap}
 

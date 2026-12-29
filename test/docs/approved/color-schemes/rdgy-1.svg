@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="224pt" height="206pt"
+     viewBox="0.00 0.00 224.00 206.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-202 220,-202 220,4 -4,4"/>
+<!-- spectral -->
+<g id="node1" class="node">
+<title>spectral</title>
+<polygon fill="#d53e4f" stroke="black" stroke-width="0.5" points="0,0 30.86,0 30.86,-36 0,-36 0,0"/>
+<polygon fill="#fc8d59" stroke="black" stroke-width="0.5" points="30.86,0 61.71,0 61.71,-36 30.86,-36 30.86,0"/>
+<polygon fill="#fee08b" stroke="black" stroke-width="0.5" points="61.71,0 92.57,0 92.57,-36 61.71,-36 61.71,0"/>
+<polygon fill="#ffffbf" stroke="black" stroke-width="0.5" points="92.57,0 123.43,0 123.43,-36 92.57,-36 92.57,0"/>
+<polygon fill="#e6f598" stroke="black" stroke-width="0.5" points="123.43,0 154.29,0 154.29,-36 123.43,-36 123.43,0"/>
+<polygon fill="#99d594" stroke="black" stroke-width="0.5" points="154.29,0 185.14,0 185.14,-36 154.29,-36 154.29,0"/>
+<polygon fill="#3288bd" stroke="black" stroke-width="0.5" points="185.14,0 216,0 216,-36 185.14,-36 185.14,0"/>
+<polygon fill="none" stroke="black" points="216,-36 0,-36 0,0 216,0 216,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-13.8" font-family="Times,serif" font-size="14.00">spectral</text>
+</g>
+<!-- rdylgn -->
+<g id="node2" class="node">
+<title>rdylgn</title>
+<polygon fill="#d73027" stroke="black" stroke-width="0.5" points="0,-54 30.86,-54 30.86,-90 0,-90 0,-54"/>
+<polygon fill="#fc8d59" stroke="black" stroke-width="0.5" points="30.86,-54 61.71,-54 61.71,-90 30.86,-90 30.86,-54"/>
+<polygon fill="#fee08b" stroke="black" stroke-width="0.5" points="61.71,-54 92.57,-54 92.57,-90 61.71,-90 61.71,-54"/>
+<polygon fill="#ffffbf" stroke="black" stroke-width="0.5" points="92.57,-54 123.43,-54 123.43,-90 92.57,-90 92.57,-54"/>
+<polygon fill="#d9ef8b" stroke="black" stroke-width="0.5" points="123.43,-54 154.29,-54 154.29,-90 123.43,-90 123.43,-54"/>
+<polygon fill="#91cf60" stroke="black" stroke-width="0.5" points="154.29,-54 185.14,-54 185.14,-90 154.29,-90 154.29,-54"/>
+<polygon fill="#1a9850" stroke="black" stroke-width="0.5" points="185.14,-54 216,-54 216,-90 185.14,-90 185.14,-54"/>
+<polygon fill="none" stroke="black" points="216,-90 0,-90 0,-54 216,-54 216,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-67.8" font-family="Times,serif" font-size="14.00">rdylgn</text>
+</g>
+<!-- rdylbu -->
+<g id="node3" class="node">
+<title>rdylbu</title>
+<polygon fill="#d73027" stroke="black" stroke-width="0.5" points="0,-108 30.86,-108 30.86,-144 0,-144 0,-108"/>
+<polygon fill="#fc8d59" stroke="black" stroke-width="0.5" points="30.86,-108 61.71,-108 61.71,-144 30.86,-144 30.86,-108"/>
+<polygon fill="#fee090" stroke="black" stroke-width="0.5" points="61.71,-108 92.57,-108 92.57,-144 61.71,-144 61.71,-108"/>
+<polygon fill="#ffffbf" stroke="black" stroke-width="0.5" points="92.57,-108 123.43,-108 123.43,-144 92.57,-144 92.57,-108"/>
+<polygon fill="#e0f3f8" stroke="black" stroke-width="0.5" points="123.43,-108 154.29,-108 154.29,-144 123.43,-144 123.43,-108"/>
+<polygon fill="#91bfdb" stroke="black" stroke-width="0.5" points="154.29,-108 185.14,-108 185.14,-144 154.29,-144 154.29,-108"/>
+<polygon fill="#4575b4" stroke="black" stroke-width="0.5" points="185.14,-108 216,-108 216,-144 185.14,-144 185.14,-108"/>
+<polygon fill="none" stroke="black" points="216,-144 0,-144 0,-108 216,-108 216,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-121.8" font-family="Times,serif" font-size="14.00">rdylbu</text>
+</g>
+<!-- rdgy -->
+<g id="node4" class="node">
+<title>rdgy</title>
+<polygon fill="#b2182b" stroke="black" stroke-width="0.5" points="0,-162 30.86,-162 30.86,-198 0,-198 0,-162"/>
+<polygon fill="#ef8a62" stroke="black" stroke-width="0.5" points="30.86,-162 61.71,-162 61.71,-198 30.86,-198 30.86,-162"/>
+<polygon fill="#fddbc7" stroke="black" stroke-width="0.5" points="61.71,-162 92.57,-162 92.57,-198 61.71,-198 61.71,-162"/>
+<polygon fill="#ffffff" stroke="black" stroke-width="0.5" points="92.57,-162 123.43,-162 123.43,-198 92.57,-198 92.57,-162"/>
+<polygon fill="#e0e0e0" stroke="black" stroke-width="0.5" points="123.43,-162 154.29,-162 154.29,-198 123.43,-198 123.43,-162"/>
+<polygon fill="#999999" stroke="black" stroke-width="0.5" points="154.29,-162 185.14,-162 185.14,-198 154.29,-198 154.29,-162"/>
+<polygon fill="#4d4d4d" stroke="black" stroke-width="0.5" points="185.14,-162 216,-162 216,-198 185.14,-198 185.14,-162"/>
+<polygon fill="none" stroke="black" points="216,-198 0,-198 0,-162 216,-162 216,-198"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-175.8" font-family="Times,serif" font-size="14.00">rdgy</text>
+</g>
+</g>
+</svg>
+<!-- sample 8a90047cab01172e -->

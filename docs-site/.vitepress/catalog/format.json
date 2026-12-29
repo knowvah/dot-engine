@@ -183,7 +183,7 @@
       "port": "src/render/map.ts:585",
       "render": "dot cmapx-np: digraph{a[URL=x]}"
     },
-    "noVisibleEffect": null,
+    "noVisibleEffect": "An image map is text. The drawing does not change.",
     "assets": [
       {
         "ref": "graphviz.org:docs/outputs/imap.md",
@@ -585,7 +585,7 @@
       "port": "src/render/map.ts:571",
       "render": "dot imap-np: digraph{a[URL=x]}"
     },
-    "noVisibleEffect": null,
+    "noVisibleEffect": "An image map is text. The drawing does not change.",
     "assets": [
       {
         "ref": "graphviz.org:docs/outputs/imap.md",

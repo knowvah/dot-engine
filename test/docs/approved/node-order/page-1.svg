@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="273pt" height="116pt"
+     viewBox="0.00 0.00 273.00 116.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-112 269.13,-112 269.13,4 -4,4"/>
+<!-- breakfast -->
+<g id="node1" class="node">
+<title>breakfast</title>
+<ellipse fill="none" stroke="black" cx="46.42" cy="-18" rx="46.42" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="46.42" y="-13.8" font-family="Times,serif" font-size="14.00">breakfast</text>
+</g>
+<!-- lunch -->
+<g id="node2" class="node">
+<title>lunch</title>
+<ellipse fill="none" stroke="black" cx="143.42" cy="-18" rx="32.49" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="143.42" y="-13.8" font-family="Times,serif" font-size="14.00">lunch</text>
+</g>
+<!-- dinner -->
+<g id="node3" class="node">
+<title>dinner</title>
+<ellipse fill="none" stroke="black" cx="229.42" cy="-18" rx="35.71" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="229.42" y="-13.8" font-family="Times,serif" font-size="14.00">dinner</text>
+</g>
+<!-- day -->
+<g id="node4" class="node">
+<title>day</title>
+<ellipse fill="none" stroke="black" cx="143.42" cy="-90" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="143.42" y="-85.8" font-family="Times,serif" font-size="14.00">day</text>
+</g>
+<!-- day&#45;&gt;breakfast -->
+<g id="edge1" class="edge">
+<title>day&#45;&gt;breakfast</title>
+<path fill="none" stroke="black" d="M125.63,-76.16C112.01,-66.33 92.89,-52.53 76.85,-40.96"/>
+<polygon fill="black" stroke="black" points="79.21,-38.35 69.06,-35.33 75.12,-44.02 79.21,-38.35"/>
+</g>
+<!-- day&#45;&gt;lunch -->
+<g id="edge2" class="edge">
+<title>day&#45;&gt;lunch</title>
+<path fill="none" stroke="black" d="M143.42,-71.7C143.42,-64.41 143.42,-55.73 143.42,-47.54"/>
+<polygon fill="black" stroke="black" points="146.92,-47.62 143.42,-37.62 139.92,-47.62 146.92,-47.62"/>
+</g>
+<!-- day&#45;&gt;dinner -->
+<g id="edge3" class="edge">
+<title>day&#45;&gt;dinner</title>
+<path fill="none" stroke="black" d="M160.01,-75.5C172.02,-65.73 188.52,-52.29 202.42,-40.98"/>
+<polygon fill="black" stroke="black" points="204.39,-43.89 209.93,-34.86 199.97,-38.46 204.39,-43.89"/>
+</g>
+</g>
+</svg>
+<!-- sample 37f9816d3dbd64f3 -->

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="298pt" height="60pt"
+     viewBox="0.00 0.00 298.00 60.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 56.04)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-56.04 294.34,-56.04 294.34,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="none" stroke="black" cx="79.32" cy="-26.02" rx="79.32" ry="26.02"/>
+<text xml:space="preserve" text-anchor="start" x="31.23" y="-19.82" font-family="Times,serif" font-size="14.00">one </text>
+<text xml:space="preserve" text-anchor="start" x="54.95" y="-19.82" font-family="Times,serif" font-size="14.00" fill="red">two </text>
+<text xml:space="preserve" text-anchor="start" x="79.45" y="-19.82" font-family="Times,serif" font-size="24.00" fill="red">three</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="233.32" cy="-26.02" rx="57.02" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="199.99" y="-22.82" font-family="Times,serif" font-size="14.00">some </text>
+<text xml:space="preserve" text-anchor="start" x="233.05" y="-22.82" font-family="Courier,monospace" font-size="14.00">code</text>
+</g>
+</g>
+</svg>
+<!-- sample b27e52399811f9fd -->

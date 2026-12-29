@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="262pt" height="113pt"
+     viewBox="0.00 0.00 262.00 113.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 109.05)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-109.05 258.23,-109.05 258.23,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="none" stroke="black" points="54,-58.09 27,-70.53 0,-58.09 0.03,-37.96 53.97,-37.96 54,-58.09"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-48.33" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="none" stroke="black" points="72,-46.96 99,-34.53 126,-46.96 125.97,-67.09 72.03,-67.09 72,-46.96"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-48.33" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<polygon fill="none" stroke="black" points="254.23,-64.93 212.04,-64.93 199,-105.05 185.96,-64.93 143.77,-64.93 177.9,-40.13 164.87,0 199,-24.8 233.13,0 220.1,-40.13 254.23,-64.93"/>
+<text xml:space="preserve" text-anchor="middle" x="199" y="-48.33" font-family="Times,serif" font-size="14.00">c</text>
+</g>
+</g>
+</svg>
+<!-- sample 73e2d8daa7d1af93 -->

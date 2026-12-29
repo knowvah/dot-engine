@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="80pt" height="80pt"
+     viewBox="0.00 0.00 80.00 80.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 76)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-76 76,-76 76,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<defs>
+<radialGradient id="node1_r_0" cx="50%" cy="50%" r="75%" fx="50%" fy="50%">
+<stop offset="0" style="stop-color:white;stop-opacity:1.;"/>
+<stop offset="1" style="stop-color:steelblue;stop-opacity:1.;"/>
+</radialGradient>
+</defs>
+<ellipse fill="url(#node1_r_0)" stroke="black" cx="36" cy="-36" rx="36" ry="36"/>
+<text xml:space="preserve" text-anchor="middle" x="36" y="-31.8" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+</g>
+</svg>
+<!-- sample 6e2153330ae1ddde -->

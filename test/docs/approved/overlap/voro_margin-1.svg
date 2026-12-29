@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="371pt" height="217pt"
+     viewBox="0.00 0.00 371.00 217.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 213.38)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-213.38 366.52,-213.38 366.52,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="none" stroke="black" points="108,-109.91 0,-109.91 0,-73.91 108,-73.91 108,-109.91"/>
+<text xml:space="preserve" text-anchor="middle" x="54" y="-87.71" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="none" stroke="black" points="362.52,-135.39 254.52,-135.39 254.52,-99.39 362.52,-99.39 362.52,-135.39"/>
+<text xml:space="preserve" text-anchor="middle" x="308.52" y="-113.19" font-family="Times,serif" font-size="14.00">b</text>
+</g>
+<!-- a&#45;&#45;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&#45;b</title>
+<path fill="none" stroke="black" d="M108.29,-97.34C151.36,-101.65 211.27,-107.65 254.32,-111.96"/>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<polygon fill="none" stroke="black" points="261.43,-36 153.43,-36 153.43,0 261.43,0 261.43,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="207.43" y="-13.8" font-family="Times,serif" font-size="14.00">c</text>
+</g>
+<!-- a&#45;&#45;c -->
+<g id="edge5" class="edge">
+<title>a&#45;&#45;c</title>
+<path fill="none" stroke="black" d="M92.32,-73.45C115.75,-62.16 145.62,-47.77 169.07,-36.48"/>
+</g>
+<!-- b&#45;&#45;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&#45;c</title>
+<path fill="none" stroke="black" d="M289.98,-99.16C271.85,-81.34 244.4,-54.35 226.2,-36.45"/>
+</g>
+<!-- d -->
+<g id="node4" class="node">
+<title>d</title>
+<polygon fill="none" stroke="black" points="208.9,-209.38 100.9,-209.38 100.9,-173.38 208.9,-173.38 208.9,-209.38"/>
+<text xml:space="preserve" text-anchor="middle" x="154.9" y="-187.18" font-family="Times,serif" font-size="14.00">d</text>
+</g>
+<!-- b&#45;&#45;d -->
+<g id="edge6" class="edge">
+<title>b&#45;&#45;d</title>
+<path fill="none" stroke="black" d="M270.15,-135.87C246.6,-147.21 216.56,-161.68 193.05,-173"/>
+</g>
+<!-- c&#45;&#45;d -->
+<g id="edge3" class="edge">
+<title>c&#45;&#45;d</title>
+<path fill="none" stroke="black" d="M201.91,-36.23C191.82,-69.52 170.52,-139.82 160.43,-173.13"/>
+</g>
+<!-- d&#45;&#45;a -->
+<g id="edge4" class="edge">
+<title>d&#45;&#45;a</title>
+<path fill="none" stroke="black" d="M136.4,-173.13C118.3,-155.3 90.9,-128.28 72.73,-110.37"/>
+</g>
+</g>
+</svg>
+<!-- sample f5e3b38c3da4a6e0 -->

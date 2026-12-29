@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="86pt" height="116pt"
+     viewBox="0.00 0.00 86.00 116.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-112 81.85,-112 81.85,4 -4,4"/>
+<!-- brother -->
+<g id="node1" class="node">
+<title>brother</title>
+<ellipse fill="none" stroke="black" cx="38.92" cy="-90" rx="38.92" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="38.92" y="-85.8" font-family="Times,serif" font-size="14.00">brother</text>
+</g>
+<!-- sister -->
+<g id="node2" class="node">
+<title>sister</title>
+<ellipse fill="none" stroke="black" cx="38.92" cy="-18" rx="31.42" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="38.92" y="-13.8" font-family="Times,serif" font-size="14.00">sister</text>
+</g>
+<!-- brother&#45;&#45;sister -->
+<g id="edge1" class="edge">
+<title>brother&#45;&#45;sister</title>
+<path fill="none" stroke="black" d="M38.92,-71.7C38.92,-60.85 38.92,-46.92 38.92,-36.1"/>
+</g>
+</g>
+</svg>
+<!-- sample be30a8456d0bb0c7 -->

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="228pt" height="37pt"
+     viewBox="0.00 0.00 228.00 37.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 32.8)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-32.8 223.8,-32.8 223.8,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="none" stroke="black" points="100.8,-28.8 0,-28.8 0,0 100.8,0 100.8,-28.8"/>
+<text xml:space="preserve" text-anchor="middle" x="50.4" y="-10.2" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="none" stroke="black" points="219.8,-28.8 119,-28.8 119,0 219.8,0 219.8,-28.8"/>
+<text xml:space="preserve" text-anchor="middle" x="169.4" y="-10.2" font-family="Times,serif" font-size="14.00">some text</text>
+</g>
+</g>
+</svg>
+<!-- sample 8b0955d87e2b106d -->

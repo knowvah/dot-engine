@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="138pt" height="138pt"
+     viewBox="0.00 0.00 138.00 138.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 134.38)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-134.38 134.38,-134.38 134.38,4 -4,4"/>
+<!-- rent -->
+<g id="node1" class="node">
+<title>rent</title>
+<polygon fill="gold" stroke="black" points="130.38,-130.38 0,-130.38 0,-61.36 130.38,-61.36 130.38,-130.38"/>
+<text xml:space="preserve" text-anchor="middle" x="65.19" y="-91.67" font-family="Times,serif" font-size="14.00">rent</text>
+</g>
+<!-- food -->
+<g id="node2" class="node">
+<title>food</title>
+<polygon fill="skyblue" stroke="black" points="97.79,-61.36 0,-61.36 0,0 97.79,0 97.79,-61.36"/>
+<text xml:space="preserve" text-anchor="middle" x="48.89" y="-26.48" font-family="Times,serif" font-size="14.00">food</text>
+</g>
+<!-- bus -->
+<g id="node3" class="node">
+<title>bus</title>
+<polygon fill="pink" stroke="black" points="130.38,-61.36 97.79,-61.36 97.79,0 130.38,0 130.38,-61.36"/>
+<text xml:space="preserve" text-anchor="middle" x="114.09" y="-26.48" font-family="Times,serif" font-size="14.00">bus</text>
+</g>
+</g>
+</svg>
+<!-- sample 2849d3b2280d485d -->

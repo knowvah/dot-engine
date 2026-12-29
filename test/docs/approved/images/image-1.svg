@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="204pt" height="62pt"
+     viewBox="0.00 0.00 204.00 62.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 57.74)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-57.74 200.33,-57.74 200.33,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="none" stroke="black" points="74,-45.87 0,-45.87 0,-7.87 74,-7.87 74,-45.87"/>
+<image xlink:href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogRVBMLTIuMCAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDk2IDQ4Ij4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iNDYiIHJ4PSI2IiBmaWxsPSIjZmZmNGQ2IiBzdHJva2U9IiNiNzc5MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I3NzkxZiIgc3Ryb2tlLXdpZHRoPSI2Ij4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjQiIHI9IjExIi8+CiAgICA8cGF0aCBkPSJNMzcgMjRIODJNNjYgMjRWMzZNNzggMjRWMzYiLz4KICA8L2c+Cjwvc3ZnPgo=" width="74px" height="38px" preserveAspectRatio="xMinYMin meet" x="0" y="-45.8701"/>
+<text xml:space="preserve" text-anchor="middle" x="37" y="-22.67" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="none" stroke="black" cx="144" cy="-26.87" rx="52.33" ry="26.87"/>
+<image xlink:href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogRVBMLTIuMCAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDk2IDQ4Ij4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iNDYiIHJ4PSI2IiBmaWxsPSIjZmZmNGQ2IiBzdHJva2U9IiNiNzc5MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I3NzkxZiIgc3Ryb2tlLXdpZHRoPSI2Ij4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjQiIHI9IjExIi8+CiAgICA8cGF0aCBkPSJNMzcgMjRIODJNNjYgMjRWMzZNNzggMjRWMzYiLz4KICA8L2c+Cjwvc3ZnPgo=" width="96px" height="48px" preserveAspectRatio="xMinYMin meet" x="96" y="-50.8701"/>
+</g>
+</g>
+</svg>
+<!-- sample 744d2c381e04d9ed -->

@@ -8,7 +8,7 @@
     "engines": ["neato"],
     "type": "double",
     "default": "0.99",
-    "minimum": "0",
+    "minimum": null,
     "values": null,
     "status": "works",
     "statusNote": "Only with mode=KK.",
@@ -953,7 +953,7 @@
     "minimum": "epsilon",
     "values": null,
     "status": "works",
-    "statusNote": null,
+    "statusNote": "Only with mode=KK.",
     "evidence": {
       "c": "lib/neatogen/stuff.c:265",
       "port": "src/layout/neato/kk.ts:99",
@@ -1344,7 +1344,7 @@
     "appliesTo": ["cluster", "node", "edge"],
     "engines": "all",
     "type": "type:colorList",
-    "default": "lightgrey for nodes, black for clusters",
+    "default": "lightgrey for nodes and clusters, the edge's color for arrows",
     "minimum": null,
     "values": null,
     "status": "works",
@@ -1609,8 +1609,8 @@
     "default": "14",
     "minimum": "1",
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "A size below 1, or one that is not a number, is not corrected on nodes and graphs (#502).",
     "evidence": {
       "c": "lib/common/input.c:727",
       "port": "src/common/edge-label-init.ts:77",
@@ -2196,7 +2196,7 @@
       "port": "src/common/graph-init.ts:319",
       "render": null
     },
-    "noVisibleEffect": null,
+    "noVisibleEffect": "dot-engine reads no files",
     "assets": [
       {
         "ref": "graphviz.org:docs/attrs/imagepath.md",
@@ -2915,8 +2915,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "A default for all nodes, as in node [layer=…], is ignored (#505).",
     "evidence": {
       "c": "lib/common/emit.c:1601",
       "port": "src/common/layers.ts:130",
@@ -3449,7 +3449,7 @@
     "engines": ["neato", "fdp"],
     "type": "int",
     "default": "200 in neato, 30 in mode sgd, 100 * number of nodes in mode KK; 600 in fdp",
-    "minimum": "0",
+    "minimum": "0 in fdp",
     "values": null,
     "status": "works",
     "statusNote": null,
@@ -3521,8 +3521,8 @@
     "default": "1",
     "minimum": "0",
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "A negative number counts as the default instead of 0 (#508).",
     "evidence": {
       "c": "lib/circogen/circular.c:29",
       "port": "src/layout/circo/circular.ts:126",
@@ -3943,8 +3943,8 @@
     "default": null,
     "minimum": null,
     "values": ["out", "in"],
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "Often does not keep the order, in Graphviz since 16.1.1 too (#507).",
     "evidence": {
       "c": "lib/common/input.c:716",
       "port": "src/layout/dot/mincross-build.ts:400",
@@ -4777,7 +4777,7 @@
     "evidence": {
       "c": "lib/common/input.c:585",
       "port": "src/common/graph-init.ts:214",
-      "render": "dot svg: digraph{ratio=2;a->b}"
+      "render": "dot svg: digraph{ratio=1;a->b}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -5142,13 +5142,13 @@
     "minimum": "3",
     "values": null,
     "status": "partial",
-    "statusNote": "With overlap=voronoi, a value below the default gives another layout than Graphviz (#492).",
+    "statusNote": "Works in image maps. With overlap=voronoi, dot-engine ignores it (#492).",
     "evidence": {
       "c": "lib/common/emit.c:1671",
       "port": "src/gvc/anchor.ts:273",
       "render": null
     },
-    "noVisibleEffect": null,
+    "noVisibleEffect": "Only image maps show it. The drawing does not change.",
     "assets": [
       {
         "ref": "graphviz.org:docs/attrs/samplepoints.md",
@@ -5597,11 +5597,11 @@
     "appliesTo": ["graph"],
     "engines": ["neato", "fdp", "sfdp"],
     "type": "type:startType",
-    "default": "random",
+    "default": "1",
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "random gives the same drawing each time. In Graphviz it is another one each time (#506).",
     "evidence": {
       "c": "lib/neatogen/neatoinit.c:921",
       "port": "src/layout/fdp/tlayout-parms.ts:136",
@@ -6107,7 +6107,7 @@
     "minimum": null,
     "values": null,
     "status": "ignored",
-    "statusNote": "Graphviz fills it with the corners of the shape in dot and json output; dot-engine does not (#493).",
+    "statusNote": "If you set it, Graphviz fills it with the corners of the shape in dot and json output; dot-engine does not (#493).",
     "evidence": {
       "c": "lib/common/input.c:750",
       "port": null,
@@ -6158,7 +6158,7 @@
     "engines": ["neato", "sfdp", "circo", "twopi"],
     "type": "double",
     "default": "0.05",
-    "minimum": "0",
+    "minimum": null,
     "values": null,
     "status": "works",
     "statusNote": null,

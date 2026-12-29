@@ -464,7 +464,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:640",
       "port": "src/common/htmltable-lex.ts:30",
-      "render": "dot svg: digraph{a[label=<x<SUB>2</SUB>>]}"
+      "render": "dot svg: digraph{a[label=<<SUB>x</SUB>>]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -491,7 +491,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:637",
       "port": "src/common/htmltable-lex.ts:30",
-      "render": "dot svg: digraph{a[label=<x<SUP>2</SUP>>]}"
+      "render": "dot svg: digraph{a[label=<<SUP>x</SUP>>]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -813,7 +813,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:442",
       "port": "src/common/htmltable-attr-warn.ts:99",
-      "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"90\" HEIGHT=\"90\" FIXEDSIZE=\"TRUE\"><TR><TD>x</TD></TR></TABLE>>]}"
+      "render": "dot svg: digraph{a[label=<<TABLE WIDTH=\"30\" HEIGHT=\"30\" FIXEDSIZE=\"TRUE\"><TR><TD>xxxxxxxx</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -1090,8 +1090,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "With a TOOLTIP as well, TITLE is used. Graphviz uses the last of the two (#503).",
     "evidence": {
       "c": "lib/common/htmllex.c:452",
       "port": "src/common/htmltable-attr-warn.ts:182",
@@ -1482,7 +1482,7 @@
     "evidence": {
       "c": "lib/common/htmllex.c:467",
       "port": "src/common/htmltable-attr-warn.ts:99",
-      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"50\" HEIGHT=\"50\" FIXEDSIZE=\"TRUE\">x</TD></TR></TABLE>>]}"
+      "render": "dot svg: digraph{a[label=<<TABLE><TR><TD WIDTH=\"30\" HEIGHT=\"30\" FIXEDSIZE=\"TRUE\">xxxxxxxx</TD></TR></TABLE>>]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -1763,8 +1763,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "With a TOOLTIP as well, TITLE is used. Graphviz uses the last of the two (#503).",
     "evidence": {
       "c": "lib/common/htmllex.c:477",
       "port": "src/common/htmltable-attr-warn.ts:182",

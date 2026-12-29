@@ -165,8 +165,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "Without a shape after it, it does nothing; Graphviz then changes the normal arrow (#504).",
     "evidence": {
       "c": "lib/common/arrows.c:87",
       "port": "src/common/arrows-constants.ts:136",
@@ -223,8 +223,8 @@
     "default": null,
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "Without a shape after it, it does nothing; Graphviz then changes the normal arrow (#504).",
     "evidence": {
       "c": "lib/common/arrows.c:88",
       "port": "src/common/arrows-constants.ts:137",
@@ -340,7 +340,7 @@
     "minimum": null,
     "values": null,
     "status": "partial",
-    "statusNote": "In front of none it does nothing, where Graphviz draws a short gap (#485).",
+    "statusNote": "Without a shape after it, it does nothing; Graphviz then changes the normal arrow (#504). In front of none, Graphviz draws a short gap (#485).",
     "evidence": {
       "c": "lib/common/arrows.c:85",
       "port": "src/common/arrows-constants.ts:135",
@@ -425,7 +425,7 @@
     "evidence": {
       "c": "lib/common/arrows.c:93",
       "port": "src/common/arrows-constants.ts:145",
-      "render": "dot svg: digraph{a->b[arrowhead=normal]}"
+      "render": "dot svg: digraph{edge[arrowhead=dot];a->b[arrowhead=normal]}"
     },
     "noVisibleEffect": null,
     "assets": [
@@ -448,7 +448,7 @@
     "minimum": null,
     "values": null,
     "status": "partial",
-    "statusNote": "In front of none it does nothing, where Graphviz draws a short gap (#485).",
+    "statusNote": "Without a shape after it, it does nothing; Graphviz then changes the normal arrow (#504). In front of none, Graphviz draws a short gap (#485).",
     "evidence": {
       "c": "lib/common/arrows.c:83",
       "port": "src/common/arrows-constants.ts:133",
@@ -506,7 +506,7 @@
     "minimum": null,
     "values": null,
     "status": "partial",
-    "statusNote": "In front of none it does nothing, where Graphviz draws a short gap (#485).",
+    "statusNote": "Without a shape after it, it does nothing; Graphviz then changes the normal arrow (#504). In front of none, Graphviz draws a short gap (#485).",
     "evidence": {
       "c": "lib/common/arrows.c:84",
       "port": "src/common/arrows-constants.ts:134",

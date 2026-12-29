@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="82pt" height="118pt"
+     viewBox="0.00 0.00 82.00 118.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 114)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-114 78,-114 78,4 -4,4"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<image xlink:href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogRVBMLTIuMCAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDk2IDQ4Ij4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iNDYiIHJ4PSI2IiBmaWxsPSIjZmZmNGQ2IiBzdHJva2U9IiNiNzc5MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I3NzkxZiIgc3Ryb2tlLXdpZHRoPSI2Ij4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjQiIHI9IjExIi8+CiAgICA8cGF0aCBkPSJNMzcgMjRIODJNNjYgMjRWMzZNNzggMjRWMzYiLz4KICA8L2c+Cjwvc3ZnPgo=" width="74px" height="38px" preserveAspectRatio="xMinYMin meet" x="0" y="-110"/>
+</g>
+<!-- login -->
+<g id="node2" class="node">
+<title>login</title>
+<ellipse fill="none" stroke="black" cx="37" cy="-18" rx="30.89" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="37" y="-13.8" font-family="Times,serif" font-size="14.00">login</text>
+</g>
+<!-- a&#45;&gt;login -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;login</title>
+<path fill="none" stroke="black" d="M37,-72.08C37,-64.69 37,-55.93 37,-47.68"/>
+<polygon fill="black" stroke="black" points="40.5,-47.69 37,-37.69 33.5,-47.69 40.5,-47.69"/>
+</g>
+</g>
+</svg>
+<!-- sample 51783b4292442866 -->

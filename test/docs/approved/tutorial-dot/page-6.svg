@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="338pt" height="44pt"
+     viewBox="0.00 0.00 338.00 44.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 334.32,-40 334.32,4 -4,4"/>
+<!-- read the file -->
+<g id="node1" class="node">
+<title>read the file</title>
+<polygon fill="none" stroke="black" points="82.85,-36 0,-36 0,0 82.85,0 82.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="41.42" y="-13.8" font-family="Times,serif" font-size="14.00">read the file</text>
+</g>
+<!-- find the words -->
+<g id="node2" class="node">
+<title>find the words</title>
+<polygon fill="none" stroke="black" points="215.72,-36 118.85,-36 118.85,0 215.72,0 215.72,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="167.29" y="-13.8" font-family="Times,serif" font-size="14.00">find the words</text>
+</g>
+<!-- read the file&#45;&gt;find the words -->
+<g id="edge1" class="edge">
+<title>read the file&#45;&gt;find the words</title>
+<path fill="none" stroke="black" d="M83.32,-18C90.99,-18 99.14,-18 107.22,-18"/>
+<polygon fill="black" stroke="black" points="107.04,-21.5 117.04,-18 107.04,-14.5 107.04,-21.5"/>
+</g>
+<!-- count them -->
+<g id="node3" class="node">
+<title>count them</title>
+<polygon fill="none" stroke="black" points="330.32,-36 251.72,-36 251.72,0 330.32,0 330.32,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="291.02" y="-13.8" font-family="Times,serif" font-size="14.00">count them</text>
+</g>
+<!-- find the words&#45;&gt;count them -->
+<g id="edge2" class="edge">
+<title>find the words&#45;&gt;count them</title>
+<path fill="none" stroke="black" d="M216.05,-18C223.93,-18 232.11,-18 240.04,-18"/>
+<polygon fill="black" stroke="black" points="239.9,-21.5 249.9,-18 239.9,-14.5 239.9,-21.5"/>
+</g>
+</g>
+</svg>
+<!-- sample 25ab862b8d174739 -->

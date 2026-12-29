@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0
 /**
- * Every feature of a written topic page has an entry there, and every entry is
- * a feature. Topics without a page yet are left alone until T10.
+ * Every feature of the catalog has an entry on its topic page, and every entry is
+ * a feature.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,9 +19,7 @@ const TOPICS = new Set(CATALOG.map(({ topic }) => topic!));
 const pageOf = (topic: string): string => join(SITE, 'docs', `${topic}.md`);
 
 const PAGES = new Map(
-  [...TOPICS]
-    .filter((topic) => existsSync(pageOf(topic)))
-    .map((topic) => [topic, readTopicPage(readFileSync(pageOf(topic), 'utf8'))]),
+  [...TOPICS].filter((topic) => existsSync(pageOf(topic))).map((topic) => [topic, readTopicPage(readFileSync(pageOf(topic), 'utf8'))]),
 );
 
 const feature = (name: string, kind: FeatureEntry['kind'] = 'attribute'): FeatureEntry => ({
@@ -53,6 +51,11 @@ describe('coverageProblems', () => {
     expect(problems(md, feature('one'), feature('two'))).toEqual([`planted: ${message}`]);
   });
 
+  it('waits for the docs of a feature that has a docs task', () => {
+    const later = { ...feature('two'), docsTask: 123 };
+    expect(problems(entry('attribute:one', 'one'), feature('one'), later)).toEqual([]);
+  });
+
   it('does not count a sample below the next heading, or an entry inside a fence', () => {
     const md = `${entry('attribute:one', 'one', '')}## Next\n\n${SAMPLE}\n`
       + '```md\n<KeywordFacts ids="attribute:two" />\n```\n';
@@ -63,8 +66,9 @@ describe('coverageProblems', () => {
 });
 
 describe('the topic pages', () => {
-  it('has the pilots', () => {
-    expect([...PAGES.keys()]).toEqual(expect.arrayContaining(['cluster-edges', 'html-tables']));
+  it('exist for the whole catalog', () => {
+    expect(CATALOG.filter(({ topic, docsTask }) => topic === null && docsTask === undefined)).toEqual([]);
+    expect([...TOPICS].filter((topic) => !PAGES.has(topic))).toEqual([]);
   });
 
   it('cover the features of their topics', () => {
@@ -74,6 +78,7 @@ describe('the topic pages', () => {
   it('are the pages that the sidebar knows', () => {
     const known: string[] = Object.values(DOCS_GROUPS).flat();
     expect([...TOPICS].filter((topic) => !known.includes(topic))).toEqual([]);
+    expect(known.filter((page) => !existsSync(pageOf(page)))).toEqual([]);
     const files = readdirSync(join(SITE, 'docs')).map((file) => file.replace(/\.md$/, ''));
     expect(files.filter((file) => !known.includes(file)).sort()).toEqual(['a-z', 'index']);
   });

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Pages: 1 -->
+<svg width="108pt" height="404pt"
+     viewBox="0.00 0.00 108.00 404.00"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 399.8)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-399.8 104,-399.8 104,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_shop</title>
+<polygon fill="none" stroke="black" points="11,-210 11,-387.8 89,-387.8 89,-210 11,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="50" y="-371.2" font-family="Times,serif" font-size="14.00">Shop</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_bank</title>
+<polygon fill="none" stroke="black" points="8,-8 8,-185.8 92,-185.8 92,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="50" y="-169.2" font-family="Times,serif" font-size="14.00">Bank</text>
+</g>
+<!-- cart -->
+<g id="node1" class="node">
+<title>cart</title>
+<ellipse fill="none" stroke="black" cx="50" cy="-337" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="50" y="-332.8" font-family="Times,serif" font-size="14.00">cart</text>
+</g>
+<!-- order -->
+<g id="node2" class="node">
+<title>order</title>
+<ellipse fill="none" stroke="black" cx="50" cy="-236" rx="31.41" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="50" y="-231.8" font-family="Times,serif" font-size="14.00">order</text>
+</g>
+<!-- cart&#45;&gt;order -->
+<g id="edge1" class="edge">
+<title>cart&#45;&gt;order</title>
+<path fill="none" stroke="black" d="M50,-318.76C50,-304.08 50,-282.71 50,-265.5"/>
+<polygon fill="black" stroke="black" points="53.5,-265.89 50,-255.89 46.5,-265.89 53.5,-265.89"/>
+</g>
+<!-- check -->
+<g id="node3" class="node">
+<title>check</title>
+<ellipse fill="none" stroke="black" cx="50" cy="-135" rx="33.55" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="50" y="-130.8" font-family="Times,serif" font-size="14.00">check</text>
+</g>
+<!-- order&#45;&gt;check -->
+<g id="edge3" class="edge">
+<title>order&#45;&gt;check</title>
+<path fill="none" stroke="black" d="M50,-210C50,-206 50,-201.71 50,-197.29"/>
+<polygon fill="black" stroke="black" points="53.5,-197.31 50,-187.31 46.5,-197.31 53.5,-197.31"/>
+</g>
+<!-- pay -->
+<g id="node4" class="node">
+<title>pay</title>
+<ellipse fill="none" stroke="black" cx="50" cy="-34" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="50" y="-29.8" font-family="Times,serif" font-size="14.00">pay</text>
+</g>
+<!-- check&#45;&gt;pay -->
+<g id="edge2" class="edge">
+<title>check&#45;&gt;pay</title>
+<path fill="none" stroke="black" d="M50,-116.76C50,-102.08 50,-80.71 50,-63.5"/>
+<polygon fill="black" stroke="black" points="53.5,-63.89 50,-53.89 46.5,-63.89 53.5,-63.89"/>
+</g>
+</g>
+</svg>
+<!-- sample bb516811caafb489 -->
