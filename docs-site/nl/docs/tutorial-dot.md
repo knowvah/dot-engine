@@ -76,7 +76,7 @@ digraph {
 ```
 
 Om iets voor alle knopen in te stellen, schrijft u `node [...]`, en voor alle kanten
-`edge [...]`. Dat geldt voor wat er **na** komt: hier kwam `draft` te vroeg om een
+`edge [...]`. Dat geldt voor wat er **na** komt: hier kwam `concept` te vroeg om een
 rechthoek te zijn.
 
 ```dot sample

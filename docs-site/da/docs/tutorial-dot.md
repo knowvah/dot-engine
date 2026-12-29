@@ -75,7 +75,7 @@ digraph {
 ```
 
 Vil du angive noget for alle knuder, så skriv `node [...]`, og for alle kanter `edge [...]`.
-Det gælder det, der kommer **efter**: her kom `draft` for tidligt til at blive et
+Det gælder det, der kommer **efter**: her kom `kladde` for tidligt til at blive et
 rektangel.
 
 ```dot sample

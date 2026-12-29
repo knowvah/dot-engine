@@ -28,7 +28,7 @@ Este nevoie de trei lucruri:
 1. `compound=true` pe graf.
 2. O muchie între două noduri reale, câte unul în fiecare cluster.
 3. `lhead`, `ltail` sau amândouă pe acea muchie, cu **numele** clusterului. Numele este aici
-   `cluster_bank`; `Bank` este doar eticheta lui.
+   `cluster_bank`; `Bancă` este doar eticheta lui.
 
 Numai motorul dot face acest lucru. Celelalte desenează muchia până la nod.
 

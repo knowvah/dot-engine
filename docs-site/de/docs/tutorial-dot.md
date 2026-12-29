@@ -77,7 +77,7 @@ digraph {
 ```
 
 Um etwas für alle Knoten festzulegen, schreiben Sie `node [...]`, und für alle Kanten
-`edge [...]`. Das gilt für das, was **danach** kommt: Hier kam `draft` zu früh, um ein
+`edge [...]`. Das gilt für das, was **danach** kommt: Hier kam `Entwurf` zu früh, um ein
 Rechteck zu sein.
 
 ```dot sample

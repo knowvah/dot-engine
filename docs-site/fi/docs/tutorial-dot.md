@@ -75,7 +75,7 @@ digraph {
 ```
 
 Kun haluat asettaa jotain kaikille solmuille, kirjoita `node [...]`, ja kaikille kaarille
-`edge [...]`. Se koskee sitä, mikä tulee **sen jälkeen**: tässä `draft` tuli liian aikaisin
+`edge [...]`. Se koskee sitä, mikä tulee **sen jälkeen**: tässä `luonnos` tuli liian aikaisin
 ollakseen suorakulmio.
 
 ```dot sample

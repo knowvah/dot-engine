@@ -74,7 +74,7 @@ digraph {
 ```
 
 Pentru a stabili ceva pentru toate nodurile, scrieți `node [...]`, iar pentru toate muchiile
-`edge [...]`. Aceasta este pentru ce vine **după**: aici, `draft` a venit prea devreme ca să
+`edge [...]`. Aceasta este pentru ce vine **după**: aici, `ciornă` a venit prea devreme ca să
 fie un dreptunghi.
 
 ```dot sample

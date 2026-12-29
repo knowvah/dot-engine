@@ -28,7 +28,7 @@ Servono tre cose:
 1. `compound=true` sul grafo.
 2. Un arco tra due nodi veri, uno in ogni cluster.
 3. `lhead`, `ltail` o entrambi su quell'arco, con il **nome** del cluster. Qui il nome è
-   `cluster_bank`; `Bank` è solo la sua etichetta.
+   `cluster_bank`; `Banca` è solo la sua etichetta.
 
 Lo fa solo il motore dot. Gli altri disegnano l'arco fino al nodo.
 

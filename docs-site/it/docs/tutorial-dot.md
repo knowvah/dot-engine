@@ -75,7 +75,7 @@ digraph {
 ```
 
 Per impostare qualcosa per tutti i nodi, scrivi `node [...]`, e per tutti gli archi
-`edge [...]`. Vale per ciò che viene **dopo**: qui `draft` è arrivato troppo presto per essere
+`edge [...]`. Vale per ciò che viene **dopo**: qui `bozza` è arrivato troppo presto per essere
 un rettangolo.
 
 ```dot sample

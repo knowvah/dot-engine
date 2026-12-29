@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { dotLang } from './dot.tmLanguage.js';
 import { sampleMarkdown, type MarkdownLike } from './sample-fence.js';
+import { translateForPage } from './sample-words/index.js';
 import { docsFrontmatter, docsSidebar } from './docs-pages.js';
 import { EN_DOCS, type DocsStrings } from './theme/docs-strings.js';
 import type { ComponentStrings } from './theme/strings.js';
@@ -133,8 +134,9 @@ export default defineConfigWithTheme<SiteThemeConfig>({
         useCurrentColor: true,
         wrapperClass: 'dot-figure',
       });
-      // ```dot sample fences become live samples (theme/DotSample.vue).
-      sampleMarkdown(md as MarkdownLike);
+      // ```dot sample fences become live samples (theme/DotSample.vue), with
+      // their words in the language of the page.
+      sampleMarkdown(md as MarkdownLike, translateForPage);
     },
   },
   head: [

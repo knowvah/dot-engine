@@ -74,7 +74,7 @@ digraph {
 ```
 
 Til að stilla eitthvað fyrir alla hnúta skrifarðu `node [...]` og fyrir alla leggi
-`edge [...]`. Það gildir um það sem kemur **á eftir**: hér kom `draft` of snemma til að
+`edge [...]`. Það gildir um það sem kemur **á eftir**: hér kom `drög` of snemma til að
 verða rétthyrningur.
 
 ```dot sample

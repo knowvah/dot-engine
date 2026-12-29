@@ -28,7 +28,7 @@ Jsou k tomu potřeba tři věci:
 1. `compound=true` na grafu.
 2. Hrana mezi dvěma skutečnými uzly, po jednom v každém clusteru.
 3. `lhead`, `ltail` nebo obojí na této hraně, s **názvem** clusteru. Název je zde
-   `cluster_bank`; `Bank` je jen jeho popisek.
+   `cluster_bank`; `Banka` je jen jeho popisek.
 
 Toto umí jen modul dot. Ostatní nakreslí hranu až k uzlu.
 

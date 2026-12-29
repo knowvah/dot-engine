@@ -28,7 +28,7 @@ Il faut trois choses :
 1. `compound=true` sur le graphe.
 2. Une arête entre deux vrais nœuds, un dans chaque cluster.
 3. `lhead`, `ltail` ou les deux sur cette arête, avec le **nom** du cluster. Le nom est ici
-   `cluster_bank` ; `Bank` n’est que son étiquette.
+   `cluster_bank` ; `Banque` n’est que son étiquette.
 
 Seul le moteur dot fait cela. Les autres dessinent l’arête jusqu’au nœud.
 

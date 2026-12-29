@@ -74,7 +74,7 @@ digraph {
 ```
 
 Ak chcete niečo nastaviť všetkým uzlom, napíšte `node [...]`, a všetkým hranám `edge [...]`.
-Platí to pre to, čo nasleduje **po** tom: tu prišiel `draft` priskoro na to, aby bol
+Platí to pre to, čo nasleduje **po** tom: tu prišiel `návrh` priskoro na to, aby bol
 obdĺžnikom.
 
 ```dot sample

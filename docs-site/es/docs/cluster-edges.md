@@ -28,7 +28,7 @@ Hacen falta tres cosas:
 1. `compound=true` en el grafo.
 2. Una arista entre dos nodos reales, uno en cada clúster.
 3. `lhead`, `ltail` o ambos en esa arista, con el **nombre** del clúster. Aquí el nombre
-   es `cluster_bank`; `Bank` es solo su etiqueta.
+   es `cluster_bank`; `Banco` es solo su etiqueta.
 
 Solo el motor dot hace esto. Los demás dibujan la arista hasta el nodo.
 

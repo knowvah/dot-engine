@@ -87,6 +87,10 @@ Not every change is noticed: `feature-changes.test.ts` says what it cannot see.
 
 ### When a drawing or a sentence is out of date
 
+- **A sample shows a new word** (`sample-texts.test.ts`). The words that a drawing shows are
+  translated when the site is built. Add the word to `SAMPLE_TEXTS` in
+  `sample-words/words.ts` and its translation to each `sample-words/<locale>.ts`, or to
+  `KEPT` if it is a name or code.
 - **A drawing has changed** (`approved-drawings.test.ts`). Each sample has an approved
   drawing in `test/docs/approved/`. `npm run docs:review` shows old and new side by
   side, with the text; `npm run docs:review -- fonts` shows one page. If the change was

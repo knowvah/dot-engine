@@ -66,23 +66,28 @@ export function parseSampleInfo(info: string): SampleInfo | null {
   return { engine };
 }
 
+/** Returns the text of a sample as a page shows it: in the language of the page. */
+export type TranslateSample = (source: string, page: string) => string;
+
 /**
  * Installs the sample rule in front of the current fence rule. The text goes
  * percent-encoded into an attribute: the page is compiled as a Vue template,
  * where `{{`, quotes and `</script>` would otherwise mean something.
  */
-export function sampleMarkdown(md: MarkdownLike): void {
+export function sampleMarkdown(md: MarkdownLike, translate: TranslateSample = (source) => source): void {
   const next = md.renderer.rules.fence;
   md.renderer.rules.fence = (tokens, idx, options, env, self) => {
     const token = tokens[idx] as FenceToken;
     let sample: SampleInfo | null;
+    let text = token.content.replace(/\n$/, '');
     try {
       sample = parseSampleInfo(token.info);
+      if (sample) text = translate(text, env.relativePath ?? '');
     } catch (cause) {
       throw new Error(`${env.relativePath ?? 'page'}: ${(cause as Error).message}`, { cause });
     }
     if (!sample) return next ? next(tokens, idx, options, env, self) : '';
-    const source = encodeURIComponent(token.content.replace(/\n$/, ''));
+    const source = encodeURIComponent(text);
     return `<DotSample source="${source}" engine="${sample.engine}"></DotSample>\n`;
   };
 }

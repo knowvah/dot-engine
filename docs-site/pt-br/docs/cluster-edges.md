@@ -28,7 +28,7 @@ São necessárias três coisas:
 1. `compound=true` no grafo.
 2. Uma aresta entre dois nós reais, um em cada cluster.
 3. `lhead`, `ltail` ou ambos nessa aresta, com o **nome** do cluster. O nome aqui é
-   `cluster_bank`; `Bank` é apenas o rótulo dele.
+   `cluster_bank`; `Banco` é apenas o rótulo dele.
 
 Apenas o mecanismo dot faz isso. Os outros desenham a aresta até o nó.
 

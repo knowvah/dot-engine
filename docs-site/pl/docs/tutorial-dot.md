@@ -75,7 +75,7 @@ digraph {
 ```
 
 Aby ustawić coś dla wszystkich węzłów, napisz `node [...]`, a dla wszystkich krawędzi
-`edge [...]`. Dotyczy to tego, co pojawia się **później**: tutaj `draft` pojawił się za
+`edge [...]`. Dotyczy to tego, co pojawia się **później**: tutaj `szkic` pojawił się za
 wcześnie, żeby być prostokątem.
 
 ```dot sample
