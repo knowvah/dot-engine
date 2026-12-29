@@ -1,5 +1,5 @@
 ---
-sourceHash: 3d15763baac8b6d86c1f835e1c633c2b13aba787da3d897db25cb3038b8e2d78
+sourceHash: 420dea544dfb2723d893ea12d16502445c44b64269c86e57ed986279b9e8f334
 ---
 
 # Przepisy
@@ -61,6 +61,7 @@ naprawdę za efekt uboczny w postaci układu.
 
 ## 3. Wybierz oś y dla swojego renderera
 
+<!-- ts-check: prelude import type { Graph } from '@knowvah/dot-engine'; declare const g: Graph; -->
 ```ts
 import { getLayout } from '@knowvah/dot-engine';
 
@@ -220,7 +221,7 @@ obliczył sam Graphviz.
 
 Zauważ, że są to punkty zaczepienia na granicy węzła. Własny renderer
 Graphviza cofa rysowany wielokąt względem nich o wartość zależną od
-`penwidth`, więc rysuj *do* `ep`, zamiast oczekiwać, że będzie równe czubkowi
+penwidth, więc rysuj *do* `ep`, zamiast oczekiwać, że będzie równe czubkowi
 wyrenderowanej strzałki.
 
 ## 6. Odwzoruj nazwy klastrów z @knowvah/dot-engine z powrotem na swoje
@@ -331,6 +332,11 @@ const c = g.nodes.get('b')!;
 addEdge(g, a, c);
 ```
 
+Pełną sygnaturę `addEdge` i jej zachowanie deduplikujące w grafach strict
+znajdziesz w `/reference`.
+
+## 7b. Wypisz węzły i krawędzie pliku DOT bez obliczania układu
+
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
 
@@ -354,8 +360,13 @@ for (const node of reader.nodes()) {
 // 0 label html <b>Start</b>
 ```
 
-Pełną sygnaturę `addEdge` i jej zachowanie deduplikujące w grafach strict
-znajdziesz w `/reference`.
+**Dlaczego:** `readGraph` odczytuje to, co mówi plik, bez uruchamiania układu, więc czas
+działania rośnie wraz z rozmiarem grafu i nadaje się to do bardzo dużych plików. Węzły
+rozróżnia się po `index`, a nie po nazwie: `"b"` i `<b>` to dwa węzły, które oba mają nazwę
+`b`, a krawędzie podają swoje końce jako indeksy w `nodes()`. Wartość z `html: true` została
+zapisana w pliku jako `<...>`; to niezaufane dane wejściowe, więc pokaż ją jako tekst i nigdy
+nie wstawiaj jej do strony jako znaczników. Pozostałe reguły opisuje
+[`readGraph`](/pl/guide/api#readgraph).
 
 ## 8. Wszystko razem
 
