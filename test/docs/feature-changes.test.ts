@@ -17,7 +17,7 @@ import {
 } from '../../src/index.js';
 import { added, mentions, removed, removedMessage } from '../helpers/feature-changes.js';
 import {
-  attributeLookups, grammarRules, htmlNames, lookupsIn, ROOT, styleNames,
+  allTexts, attributeLookups, grammarRules, htmlNames, lookupsIn, ROOT, styleNames,
 } from '../helpers/feature-sources.js';
 import { readTopicPage } from '../helpers/docs-samples.js';
 import { assignments, withoutFeature } from '../helpers/without-feature.js';
@@ -90,10 +90,11 @@ describe('lookupsIn', () => {
     const code = [
       "n.attrs.get('one');", "g.nodeDefaults.has('two');", "aggetGraph(g, 'three');",
       "edgeAttrDeclared(g, 'four');", "colors.get('red');", "n.attrs.get('not a name');",
-      "// n.attrs.get('comment')", "log('five');",
+      "// n.attrs.get('comment')", "log('five');", "e.attrs.get(head ? 'six' : 'seven');",
     ].join('\n');
     expect([...lookupsIn('a.ts', code)]).toEqual([
       ['one', 'a.ts:1'], ['two', 'a.ts:2'], ['three', 'a.ts:3'], ['four', 'a.ts:4'],
+      ['six', 'a.ts:9'], ['seven', 'a.ts:9'],
     ]);
   });
 });
@@ -126,6 +127,11 @@ describe('a feature that has gone from the code', () => {
   it('is not in the catalog: HTML-like labels and styles', () => {
     expect(removed('html', htmlNames(), CATALOG, PAGES, HTML_ELSEWHERE)).toEqual([]);
     expect(removed('style', styleNames(), CATALOG, PAGES)).toEqual([]);
+  });
+
+  it('is not in the catalog: attributes, also those that change nothing you can see', () => {
+    const used = CATALOG.filter(({ status }) => status !== 'ignored');
+    expect(removed('attribute', allTexts(), used, PAGES)).toEqual([]);
   });
 
   /** The output for a graph, or null when it cannot be drawn. */

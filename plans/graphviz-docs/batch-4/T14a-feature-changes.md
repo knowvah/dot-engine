@@ -36,8 +36,9 @@ is proposed, and not approved yet.
 ## Not seen
 
 An attribute whose name is put together in the code or kept in a constant (such as
-`headURL`), and new escapes, ports, types and record fields. The rule in
-`CLAUDE.md` covers those.
+`headURL`), and new escapes, ports, types and record fields. Also the removal of an
+attribute that changes nothing visible and whose name has other uses, such as `id`.
+The rule in `CLAUDE.md` covers those.
 
 ## Acceptance criteria
 

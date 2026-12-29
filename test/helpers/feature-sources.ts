@@ -48,15 +48,21 @@ function looksUpAttribute({ expression }: ts.CallExpression): boolean {
   return LOOKUP_METHODS.includes(expression.name.text) && ATTRIBUTE_STORE.test(store);
 }
 
+/** The texts that an argument can be: `'a'`, or both of `head ? 'a' : 'b'`. */
+function textsOf(argument: ts.Expression): ts.StringLiteralLike[] {
+  if (ts.isConditionalExpression(argument)) {
+    return [...textsOf(argument.whenTrue), ...textsOf(argument.whenFalse)];
+  }
+  return ts.isStringLiteralLike(argument) ? [argument] : [];
+}
+
 /** The attribute names that one file looks up. */
 export function lookupsIn(file: string, text: string): Names {
   const found: Names = new Map();
   visit(parseSource(file, text), (node) => {
     if (!ts.isCallExpression(node) || !looksUpAttribute(node)) return;
-    for (const argument of node.arguments) {
-      if (ts.isStringLiteralLike(argument) && ATTRIBUTE_NAME.test(argument.text)) {
-        found.set(argument.text, place(argument));
-      }
+    for (const name of node.arguments.flatMap(textsOf)) {
+      if (ATTRIBUTE_NAME.test(name.text)) found.set(name.text, place(name));
     }
   });
   return found;
@@ -126,6 +132,11 @@ export function styleNames(): Names {
     ...textsIn(declaration(source, 'SUPPORTED_STYLES')),
     ...textsIn(declaration(source, 'checkStyleTokens')),
   ]);
+}
+
+/** Every text in the source, whatever it is for. */
+export function allTexts(): Names {
+  return new Map(sourceFiles('src').flatMap((file) => [...textsIn(readSource(file))]));
 }
 
 export function grammarRules(): Names {
