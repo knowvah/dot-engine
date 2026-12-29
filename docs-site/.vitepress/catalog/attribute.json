@@ -953,7 +953,7 @@
     "minimum": "epsilon",
     "values": null,
     "status": "works",
-    "statusNote": null,
+    "statusNote": "Only with mode=KK.",
     "evidence": {
       "c": "lib/neatogen/stuff.c:265",
       "port": "src/layout/neato/kk.ts:99",
@@ -5142,13 +5142,13 @@
     "minimum": "3",
     "values": null,
     "status": "partial",
-    "statusNote": "With overlap=voronoi, a value below the default gives another layout than Graphviz (#492).",
+    "statusNote": "Works in image maps. With overlap=voronoi, dot-engine ignores it (#492).",
     "evidence": {
       "c": "lib/common/emit.c:1671",
       "port": "src/gvc/anchor.ts:273",
       "render": null
     },
-    "noVisibleEffect": null,
+    "noVisibleEffect": "Only image maps show it. The drawing does not change.",
     "assets": [
       {
         "ref": "graphviz.org:docs/attrs/samplepoints.md",
@@ -5597,11 +5597,11 @@
     "appliesTo": ["graph"],
     "engines": ["neato", "fdp", "sfdp"],
     "type": "type:startType",
-    "default": "random",
+    "default": "1",
     "minimum": null,
     "values": null,
-    "status": "works",
-    "statusNote": null,
+    "status": "partial",
+    "statusNote": "random gives the same drawing each time. In Graphviz it is another one each time (#506).",
     "evidence": {
       "c": "lib/neatogen/neatoinit.c:921",
       "port": "src/layout/fdp/tlayout-parms.ts:136",
@@ -6107,7 +6107,7 @@
     "minimum": null,
     "values": null,
     "status": "ignored",
-    "statusNote": "Graphviz fills it with the corners of the shape in dot and json output; dot-engine does not (#493).",
+    "statusNote": "If you set it, Graphviz fills it with the corners of the shape in dot and json output; dot-engine does not (#493).",
     "evidence": {
       "c": "lib/common/input.c:750",
       "port": null,

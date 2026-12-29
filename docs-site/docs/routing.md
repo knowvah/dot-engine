@@ -18,7 +18,7 @@ digraph {
 
 ## splines {#splines}
 
-<KeywordFacts ids="attribute:splines" />
+<KeywordFacts ids="attribute:splines type:splineType" />
 
 | Value | Edges |
 |---|---|
