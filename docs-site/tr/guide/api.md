@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # API referansı
@@ -13,16 +13,16 @@ yükleme için ise oluşturulan [Referans](/reference/) bölümüne bakın.
 > Tür bildirimleri (`.d.ts`) `npm run build` ile üretilir (`build:types` adımı
 > `tsc -p tsconfig.build.json` komutunu çalıştırır). `package.json` içindeki
 > `exports` eşlemesi her giriş için `types` koşullarını bağlar; böylece
-> `@knowvah/dot-engine`, `@knowvah/dot-engine/api` ve
-> `@knowvah/dot-engine/render` türleri düzenleyicilerde ve aşağı akış
-> derlemelerinde çözümlenir.
+> `@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` ve `@knowvah/dot-engine/topfish` türleri
+> düzenleyicilerde ve aşağı akış derlemelerinde çözümlenir.
 >
 > Derleme ayrıca bildirim haritalarını (`.d.ts.map`) ve JS kaynak haritalarını
 > da üretir ve paket `src/` kaynaklarını da içerir — böylece "tanıma git"
 > doğrudan gerçek TypeScript koduna atlar; kodu okumayı ve bir PR açmayı
 > kolaylaştırır.
 
-Bu sayfa üç giriş noktasına göre düzenlenmiştir (her birine ne zaman
+Bu sayfa giriş noktasına göre düzenlenmiştir (her birine ne zaman
 başvurulacağını [Genel bakış](/tr/guide/overview) anlatır): kök
 `@knowvah/dot-engine` paketi (tek çağrıda ayrıştırma + işleme ve süreç genelinde
 yapılandırma), `@knowvah/dot-engine/api` (kodla graf oluşturma, hesaplanan
@@ -31,7 +31,9 @@ geometriyi geri okuma) ve `@knowvah/dot-engine/render` (çok biçimli çıktı v
 (`src/index.ts` içinde `export * from './api/index.js'` /
 `export * from './render/index.js'`) — her şeyi `@knowvah/dot-engine` üzerinden
 içe aktarmak çalışır, ancak alt yol içe aktarmaları hangi katmana dokunduğunuz
-konusunda daha açıktır.
+konusunda daha açıktır. Bunun istisnası
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish) giriş noktasıdır;
+onu yalnızca kendi giriş noktası dışa aktarır.
 
 ## `@knowvah/dot-engine` (kök)
 
@@ -87,16 +89,29 @@ function parse(dotSource: string | Uint8Array): Graph;
 function encodeBytes(text: string): Uint8Array;
 ```
 
-DOT'u, yerleştirmeden, bellek içi graf modeline ayrıştırır. Grafı incelemek ya
-da dönüştürmek — veya işlemeden önce `@knowvah/dot-engine/api`'nin `getLayout` /
-`@knowvah/dot-engine/render`'ın `render` işlevine vermek — için kullanışlıdır.
+DOT'u, **yerleştirmeden**, bellek içi graf modeline ayrıştırır. İşlemeden önce
+grafı [`readGraph`](#readgraph) ile incelemek, dönüştürmek veya
+`@knowvah/dot-engine/api`'nin `getLayout` / `@knowvah/dot-engine/render`'ın
+`render` işlevine vermek için kullanışlıdır.
+
+**Bayt girdisi.** Graphviz bayt okur ve bir DOT dosyasının geçerli UTF-8 olması
+gerekmez (örneğin eski bir Latin-1 dosyası). Böyle bir dosyayı `Uint8Array`
+olarak geçirin: düzgün biçimlendirilmiş hiçbir UTF-8 dizisinin parçası olmayan
+bir bayt, graphviz'in yaptığı gibi korunur, ölçülür ve yazılır. Kitaplığın
+döndürdüğü dizelerde tek bir eşleşmemiş düşük vekil (U+DC00 + bayt) olarak
+görünür. Böyle bir çıktıyı `encodeBytes` ile yazın; `TextEncoder`'ın U+FFFD
+yazacağı yerde onu yeniden o bayta çevirir; geçerli UTF-8 için bir işleme
+çıktısının `encodeBytes` sonucu `TextEncoder` sonucuna eşittir. `Uint8Array`,
+çağıranın kendi ortamından (realm, `instanceof`) gelmelidir: bir iframe'den veya
+bir `vm` bağlamından gelen diziyi önce `new Uint8Array(other)` ile kopyalayın.
+`renderSvg`, `tryRenderSvg` ve `renderSvgAsync` yalnızca dize alır.
 
 - **Fırlatır:** sözdizimi hataları veya kenar yönü ihlalleri için `ParseError`
   (ör. yönsüz bir grafta `->`). `ParseError`, `DotEngineError` sınıfını
   genişletir ve `GvError` yapısını `type: 'syntax'` ile uygular;
-  `location: { line, column, offset? }` taşır. `dotSource` bir dize değilse
-  `TypeError` `ERR_INVALID_ARG_TYPE`. [Hatalar ve istisnalar](/tr/guide/errors),
-  [Referans](/reference/).
+  `location: { line, column, offset? }` taşır. `dotSource` ne bir dize ne de bir
+  `Uint8Array` ise `TypeError` `ERR_INVALID_ARG_TYPE`.
+  [Hatalar ve istisnalar](/tr/guide/errors), [Referans](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
 
@@ -128,7 +143,8 @@ bir dot-engine hatasıdır; `cause`, bir hata sarılmışsa özgün hatayı tuta
 `RangeError` / `Error` fırlatır. `isGvError`, dize türünde `type` ve `code`
 değerlerini denetler; bu yüzden yinelenen paketler arasında çalışır. Her kod ve
 her işlevin neler fırlatabileceği için [Hatalar ve istisnalar](/tr/guide/errors),
-`GvError` yapısı için [Türler](/tr/guide/types), `GvErrorCode` üye listesi için
+`GvError` yapısı ile `Expectation` ve `DotEngineErrorOptions` türleri için
+[Türler](/tr/guide/types#renderresult-and-errors), `GvErrorCode` üye listesi için
 [Referans](/reference/) bölümüne bakın.
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -139,11 +155,14 @@ function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
 Yerleşim sırasında etiketleri boyutlandırmak için başvurulan, süreç genelindeki
-metin ölçeri kaydeder (veya `null` ile temizler). Temizlemek, kitaplık
-varsayılanına geri döner (tarayıcı: `CanvasTextMeasurer`; başsız/Node:
-`EstimateTextMeasurer`, bir LUT ölçeri bağlanmamışsa — tam çözümleme sırası ve
-bu işlevlerle birlikte dışa aktarılan `CanvasTextMeasurer` /
-`EstimateTextMeasurer` / `LutTextMeasurer` uygulamaları için bkz.
+metin ölçeri kaydeder (veya `undefined` ile temizler); `null`, `code` değeri
+`ERR_INVALID_ARG_TYPE` olan bir `TypeError` fırlatır. Çağıran bir ölçer
+ayarlamadıkça `getTextMeasurer`, `undefined` döndürür. Temizlemek, kitaplık
+varsayılanına geri döner (tarayıcı: `CanvasTextMeasurer`; Worker: aynısı, bir
+`OffscreenCanvas` üzerinde; başsız/Node: `EstimateTextMeasurer`, LUT ölçeri
+yalnızca isteğe bağlı olarak — tam çözümleme sırası ve bu işlevlerle birlikte
+dışa aktarılan `CanvasTextMeasurer` / `EstimateTextMeasurer` /
+`LutTextMeasurer` uygulamaları için bkz.
 [Metin ölçümü](/tr/guide/text-measurement)).
 [Referans](/reference/).
 
@@ -164,7 +183,7 @@ etkisizdir:
   ham geçirmek yerine `data:` URI olarak satır içine yerleştirebilmesi için
   gerçek görsel *baytlarını* sağlar.
 
-Boyutlandırıcı **doğal pikselleri** döndürür. Yerleşim bunları grafiğin `dpi` değerinde noktaya çevirir (varsayılan 96) ve bir düğümün `image=` özniteliği için 2 pt dolgu ekler; çizici görseli, yerel Graphviz gibi, çıktının dpi değerinde çizer (`dpi` ayarlanmadıkça SVG ve xdot için 72). Örneğin bir düğümdeki 40×20 px görsel yerleşimde 30×15 pt (artı dolgu) yer ayırır ve SVG'de 40×20 olarak çizilir.
+Boyutlandırıcı **doğal pikselleri** döndürür. Yerleşim bunları grafın `dpi` değerinde noktaya çevirir (varsayılan 96) ve bir düğümün `image=` özniteliği için 2 pt dolgu ekler; çizici görseli, yerel Graphviz gibi, çıktının dpi değerinde çizer (`dpi` ayarlanmadıkça SVG ve xdot için 72). Örneğin bir düğümdeki 40×20 px görsel yerleşimde 30×15 pt (artı dolgu) yer ayırır ve SVG'de 40×20 olarak çizilir.
 
 ```ts
 type ImageSizer = (src: string) => { w: number; h: number } | null;
@@ -203,9 +222,9 @@ function setMathRenderer(renderer: MathRenderer | null): void;
 ```
 
 Etiketler LaTeX formülleri içerebilir. dot-engine bunları kendisi çizmez; burada
-kaydettiğiniz render motorunu çağırır.
+kaydettiğiniz işleyiciyi çağırır.
 [`@knowvah/dot-engine-mathjax`](https://www.npmjs.com/package/@knowvah/dot-engine-mathjax)
-eklentisinde, MathJax içine yerleştirilmiş hâlde böyle bir motor vardır:
+eklentisinde, MathJax içine yerleştirilmiş hâlde böyle bir işleyici vardır:
 
 ```bash
 npm i @knowvah/dot-engine @knowvah/dot-engine-mathjax
@@ -243,7 +262,7 @@ digraph {
 ```
 
 Formül satır içi stildedir, yanındaki metnin taban çizgisinde durur, boyutunu ve rengini
-onu çevreleyen `<FONT>` öğesinden alır. `<MATH>` öznitelik almaz ve başka öğe içermez.
+onu çevreleyen `<FONT>` öğesinden alır. Etiket öznitelik almaz ve başka etiket içermez.
 `&` ve `<` karakterlerini `&amp;` ve `&lt;` olarak yazın ya da kaynağı `<![CDATA[...]]>`
 içine koyun; orada `<` ve `>` çiftler hâlinde olmalıdır, yoksa DOT etiketin sonunu
 bulamaz.
@@ -259,15 +278,15 @@ kendisinden sonraki bütün harfleri alır; yani `\Gamma` ve `\nu` Yunan harfler
 Arkalarına boşluk koyun: `x\n y` iki satırdır, `x\ny` ise bilinmeyen `\ny` komutudur.
 `&amp;` gibi varlıkların kodu çözülmez. Bu dizilerin hiçbiri `<MATH>` içinde çalışmaz.
 
-**Hatalar.** Render motoru hata bildirdiğinde etikette `Invalid LaTeX`, motor yoksa
+**Hatalar.** İşleyici hata bildirdiğinde etikette `Invalid LaTeX`, işleyici yoksa
 `Install a math renderer` görünür. Ayrıntılar hata akışına gider
-([`agseterrf`](#agseterrf) bölümüne bakın); render başarısız olmaz.
+([`agseterrf`](#agseterrf) bölümüne bakın); işleme başarısız olmaz.
 
 **Sınırlar.** `labelformat`, record düğümlerini ve HTML benzeri etiketleri etkilemez,
 bunlarda uyarı verir. SVG çizimi alır; xdot, json ve `getDrawOps` LaTeX kaynağını metin
 olarak alır. `labelaligned=true` olan bir kenarın formülleri dik kalır.
 
-**Kendi render motorunuz** kaynağı, punto cinsinden yazı tipi boyutunu ve ayrı satır
+**Kendi işleyiciniz** kaynağı, punto cinsinden yazı tipi boyutunu ve ayrı satır
 stili için `display: true` değerini alır. Şunları döndürür:
 
 - punto cinsinden `width` ve `height` ile yüksekliğin taban çizgisi altında kalan bölümü
@@ -277,16 +296,16 @@ stili için `display: true` değerini alır. Şunları döndürür:
   Etiketin `fontcolor` değeri olan `currentColor` ile çizin ve `id` kullanmayın;
 - ya da kaynağı çizemiyorsa veya `format` değerini bilmiyorsa `{ error }`.
 
-Çağrı eşzamanlıdır, çünkü yerleşim de öyledir. Render motorunu kaldırmak için `null`
+Çağrı eşzamanlıdır, çünkü yerleşim de öyledir. İşleyiciyi kaldırmak için `null`
 verin.
 
 **Güvenlik:** dot-engine `svg` değerini çıktıya olduğu gibi yazar, bu yüzden güvenli
-olmasını render motoru sağlamalıdır. `@knowvah/dot-engine-mathjax` bunu her formül için
-yapar. Kendi motorunuzda bu size aittir.
+olmasını işleyici sağlamalıdır. `@knowvah/dot-engine-mathjax` bunu her formül için
+yapar. Kendi işleyicinizde bu size aittir.
 
 `GvcContext.mathRenderer` ile `renderAsync`, `renderSvgAsync` ve `renderSvgInto`
-işlevlerinin `mathRenderer` seçeneği, kayıtlı motora göre önceliklidir.
-[Başvuru](/reference/).
+işlevlerinin `mathRenderer` seçeneği, kayıtlı işleyiciye göre önceliklidir.
+[Referans](/reference/).
 
 ### `agseterrf`
 
@@ -305,10 +324,27 @@ yükler.
 İşlev her iletiyi Graphviz'in yazdığı parçalar halinde alır: `"Warning"` veya
 `"Error"`, ardından `": "`, sonra satır sonuyla birlikte metin. Devam satırının
 öneki yoktur. Parçalar birleştirildiğinde yerel `dot`'un stderr'e yazdığı metin
-elde edilir. Metin kaçışsız olarak iletilir; denetim karakterlerini yalnızca
-konsol yolu kaçışlar. Ayar süreç genelindedir ve oluşturmalar boyunca kalıcıdır.
-Yerel Graphviz'in hata API'sinin dışında yazdığı iletiler, örneğin ortho'nun
-yamuk hataları, yine konsola gider.
+elde edilir. Bu metni `encodeBytes` ile yazın: bir ileti,
+[`parse`](#parse-parseerror) altında bayt girdisi için anlatıldığı gibi, tek bir
+baytın yerini tutan eşleşmemiş bir düşük vekil içerebilir. İki ileti, dize
+girdisi için de böyle bir vekil içerebilir, çünkü Graphviz metinlerini bir
+karakterin içinden keser: bir ada bitişen sayı hakkındaki uyarı (`2é` için metin,
+`2` ve `é` karakterinin ilk baytı olan U+DCC3'tür) ile sonlandırılmamış bir dize
+veya HTML dizesi hakkındaki hatada yer alan 80 baytlık alıntı. Konsol bunun
+yerine U+FFFD gösterir, `JSON.stringify` onu `\udcXX` olarak yazar ve
+`encodeURIComponent` hata fırlatır. İşleviniz hata fırlatırsa iletiyi yazdıran
+`parse` veya işleme başarısız olur.
+
+Metin kaçışsız olarak iletilir; denetim karakterlerini yalnızca konsol yolu
+kaçışlar. Bir ileti DOT kaynağından dizeler taşıyabilir; bu yüzden güvenilmeyen
+bir kaynaktan gelen bir iletiyi terminale veya günlüğe yazmadan önce denetim
+karakterlerini kendiniz kaçışlayın. Ayar süreç genelindedir ve işlemeler boyunca
+kalıcıdır. Yerel Graphviz'in hata API'sinin dışında yazdığı iletiler, örneğin
+ortho'nun yamuk hataları, yine konsola gider.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -349,14 +385,20 @@ interface RenderSvgIntoOptions extends AsyncSvgOptions {
 
 `renderSvgAsync`, `renderSvg`'nin eşzamansız karşılığıdır: grafın ihtiyaç
 duyduğu web yazı tiplerini ve görsel verisini önceden getirir, ardından
-yerleştirir ve işler. `renderSvgInto`, `id` kimlikli öğenin alt öğelerini işler
-ve değiştirir; SVG'yi varsayılan olarak temizler (`trusted: true` bunu atlar;
-`sanitize` yerleşik temizleyicinin yerini alır). Hatalı argümanlar dahil
+yerleştirir ve işler. `renderSvgInto` işler ve `id` kimlikli öğenin alt
+öğelerini değiştirir; SVG'yi varsayılan olarak temizler (`trusted: true` bunu
+atlar; `sanitize` yerleşik temizleyicinin yerini alır). Hatalı argümanlar dahil
 başarısızlıklar, `renderSvg` ile aynı hata sınıflarıyla promise reddi olarak
-gelir; eksik bir öğe kimliği `ERR_INVALID_ARG_VALUE` ile reddedilir. Yazı tipi
-sorunları asla reddetmez; `fontIssues` içinde döner. Bkz.
+gelir; eksik bir öğe kimliği `ERR_INVALID_ARG_VALUE` ile, dize olmayan bir `id`
+`ERR_INVALID_ARG_TYPE` ile, eksik bir `document` veya `DOMParser`
+`ERR_INVALID_STATE` ile (`TypeError` değil, bir `Error`), ayrıştırılamayan SVG
+ise bir `RenderError` ile reddedilir. Tarayıcı dışında `document` ve `domParser`
+geçirin (`parseFromString(text, type)` işlevi olan herhangi bir nesne; türü
+[`SvgParserLike`](/tr/guide/types#svgparserlike)).
+Yazı tipi sorunları asla reddetmez; `fontIssues` içinde döner. Bkz.
 [Tarayıcıda kullanım](/tr/guide/browser) ve
-[Görsellerle çalışma](/tr/guide/images), ayrıca [Referans](/reference/).
+[Görsellerle çalışma](/tr/guide/images), sonuç yapıları için
+[Türler](/tr/guide/types), ayrıca [Referans](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -391,7 +433,20 @@ duyduğunuzda doğrudan başvurun — örneğin motorların bir alt kümesini ka
 özel bir `LayoutEngine` veya `RendererPlugin` eklemek ya da aynı yerleştirilmiş
 grafı yerleşimi yeniden çalıştırmadan birden çok biçime işlemek için (bir kez
 `layout`, ardından her biçim için `renderWithContext`, sonra `freeLayout`
-çağırın). [Referans](/reference/).
+çağırın). `bestRenderer(format)`, bir biçim için kayıtlı en yüksek kaliteli
+işleyiciyi döndürür. Bir bağlam üzerindeki `imageSizer`, `imageResolver` ve
+`mathRenderer`, genel `setImageSizer`, `setImageResolver` ve `setMathRenderer`
+kayıtlarına göre önceliklidir. `inlineImages` (varsayılan `false`), `render`'ın
+[`inlineImages`](#inlineimages) seçeneğinin yaptığını yapar: SVG işleyicisi her
+görsel için `setImageResolver` ile kayıtlı çözümleyiciye sorar ve sonuç varsa bir
+`data:` URI'sini satır içine yerleştirir. `LayoutEngine`, `RendererPlugin`,
+`DebugOptions` ve `RenderJob` (bir işleyicinin yazdığı yer) tür olarak, bir
+işleyicinin karşılaştırma yaptığı `PenType` gibi enum'lar ise değer olarak içe
+aktarılabilir; her birinin ne yaptığı ve sınırları için
+[Türler](/tr/guide/types#gvccontext-types), bunlarda ana sürüm artışı olmadan
+nelerin değişebileceği için [Türlerin uyumluluğu](/tr/guide/types#compatibility-of-the-types)
+bölümüne bakın.
+[Referans](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -413,7 +468,7 @@ function createGraph(opts?: {
 `render` / `getLayout` / `getDrawOps` işlevlerine devredilmeye hazır yeni bir
 graf oluşturur. Varsayılanlar: `directed: true`, `strict: false`, `name: ''`.
 Bir `GvGraphBuilder` döndürür — `addNode`, `addEdge`, `addSubgraph`,
-`setAttr`/`getAttr`, `setHtmlAttr` (HTML tablo etiketleri için) ve opak `Graph`
+`setAttr`/`getAttr`, `setHtmlAttr` (HTML tablo etiketleri için) ve `Graph`
 tutamacını sunan bir `.graph` özelliği. Bkz.
 [Kodla graf oluşturma](/tr/guide/build-a-graph) ve tam
 `GvGraphBuilder`/`GvNode`/`GvEdge` arayüzleri için [Referans](/reference/).
@@ -425,9 +480,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 ```
 
 `GvGraphBuilder.addEdge` altında yatan alt düzey kenar ekleme yardımcısı —
-oluşturucunun opak `GvNode`/`GvEdge` tutamaçları yerine dahili `Node`/`Edge`
-referanslarıyla çalışan çağıranlar için (ör. `parse()` ile döndürülen bir grafa
-eklenen kenarlar) doğrudan dışa aktarılır. Çoğu çağıran bunun yerine
+oluşturucunun opak `GvNode`/`GvEdge` tutamaçları yerine dahili modelin düğüm ve
+kenarlarıyla çalışan çağıranlar için (ör. `parse()` ile döndürülen bir grafa
+eklenen kenarlar) doğrudan dışa aktarılır. `Node` ve `Edge` tür olarak içe
+aktarılabilir; bkz. [Türler](/tr/guide/types#graph). Çoğu çağıran bunun yerine
 `createGraph(...).addEdge(tail, head, attrs?)` kullanmalıdır.
 
 - **`name`** — kenar anahtarı; varsayılanı `''` (adsız). Yalnızca `(tail, head)`
@@ -443,10 +499,6 @@ Bkz. [Kodla graf oluşturma](/tr/guide/build-a-graph) ve
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 Grafın hesaplanmış geometrisinin düz, JSON'a dönüştürülebilir bir anlık
@@ -473,13 +525,55 @@ saklar); diğer tüm koordinatlar zaten puntodur. Koordinat sistemi anlatımı i
 listeleri için [Türler](/tr/guide/types) / [Referans](/reference/) bölümüne
 bakın.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Ayrıştırılmış (veya oluşturulmuş) bir grafın ne içerdiğinin salt okunur bir
+görünümü: düğümleri, kenarları, alt grafları, öznitelikleri ve saklanan
+konumları; yerleşim yapılmadan. Her şeyi okumak grafın boyutuyla orantılı zaman
+alır; bu yüzden çok büyük dosyalara uygundur.
+
+- **Düğümleri `name` ile değil `index` ile ayırt edin.** `"b"` ve `<b>`, ikisi
+  de `b` adlı iki ayrı düğümdür; `htmlName` hangisinin `<...>` olarak yazıldığını
+  söyler. Bir kenar uçlarını düğüm indeksiyle adlandırır (`tail`, `head`).
+- **Öznitelikler**, öğenin kendi öznitelikleri ile oluşturulduğu anda geçerli
+  olan varsayılan değerlerdir. Hiç ayarlanmamış olan yoktur; `""` olarak
+  ayarlanmış olan `""` olarak döndürülür.
+- **Alt graflar** `subgraphs()` işlevinden gelir; kümeler ve diğerleri her
+  derinlikte, her biri kendisini içerenden sonra. `parent`, içeren alt grafın
+  indeksidir; grafın kendisi için `null` değeridir.
+- **Bir alt grafın öznitelikleri** yalnızca o alt grafta ayarlananlardır.
+  Çevresindeki graftan kopyaladığı değerler yoktur; bu yüzden `xdot` metninde
+  sayfanın `_draw_` değeri düz bir `{ ... }` üzerinde yinelenmez. Grafın kendi
+  öznitelikleri, örneğin `bgcolor`, okuyucunun `attributes()` işlevinden gelir.
+- **`html: true` olan bir değer** dosyada `<...>` olarak yazılmıştır. Onu metin
+  olarak gösterin; bir sayfaya işaretleme olarak eklemeyin.
+- **Görünüm canlıdır.** `render(g, 'dot')` yerleşimini grafta saklar; bu yüzden
+  sonrasında yapılan bir okuma yeni `pos`, `width` ve `height` değerlerini
+  döndürür. Üzerinde yinelerken grafı değiştirmeyin. `position()`, `pos`
+  değerinin başlangıcıdır; punto cinsinden ve y ekseni yukarı doğrudur, ya da
+  `null` olur.
+- **Fırlatır:** `g` bir nesne değilse `TypeError` `ERR_INVALID_ARG_TYPE`.
+
+Çalışılmış bir örnek için [tarife](/tr/guide/recipes#_7b-bir-dot-dosyasının-dugum-ve-kenarlarını-yerlesim-yapmadan-listeleme),
+`GraphReader`, `NodeView`, `EdgeView`, `SubgraphView` ve `AttributeView` için
+[Türler](/tr/guide/types#read-a-parsed-graph-readgraph) bölümüne bakın.
+[Referans](/reference/).
+
 ### `Graph`
 
-Dahili modelden yeniden dışa aktarılan opak tutamaç türü. Yalnızca *tür*
-açığa çıkarılır (değiştirilebilir sınıf değil) — bir oluşturucunun `.graph`
-değerini veya bir `parse()` sonucunu tutan bir değişkeni bununla ek açıklayın,
-ancak alanlarını doğrudan oluşturmayın veya incelemeyin; durumu geri okumak
-için oluşturucuyu, `getLayout` veya `getDrawOps` işlevini kullanın.
+Dahili modelden yeniden dışa aktarılan tutamaç türü. Yalnızca *tür* açığa
+çıkarılır (değiştirilebilir sınıf değil) — bir oluşturucunun `.graph` değerini
+veya bir `parse()` sonucunu tutan bir değişkeni bununla ek açıklayın, ancak
+alanlarını doğrudan oluşturmayın veya incelemeyin; içerdiği düğümleri, kenarları,
+alt grafları ve öznitelikleri okumak için [`readGraph`](#readgraph), hesaplanan
+geometri için `getLayout` veya `getDrawOps` kullanın. Üyelerinin kullandığı
+türlerin bazıları (`Node`, `Edge`, `GraphInfo`, `GraphKind`, `AttrKind`,
+`IdMap`) da yalnızca tür olarak içe aktarılabilir; bkz.
+[Türler](/tr/guide/types#graph).
 [Referans](/reference/).
 
 ## `@knowvah/dot-engine/render`
@@ -522,6 +616,7 @@ Tam `OutputFormat` birleşimi ve `RenderOptions` yapısı için bkz.
 ve SVG olmayan biçimler üzerinde de etkisizdir. Ayarlanmadığında çıktı, bu
 seçenek var olmadan önceki çıktıyla bayt bayt aynıdır.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -564,8 +659,10 @@ interface AsyncRenderOptions extends RenderOptions {
 `render`'ın eşzamansız karşılığı: aynı biçimler ve `engine`/`inlineImages`
 seçenekleri, ayrıca çağrı başına eşzamansız görsel kancaları ve yazı tipi
 önceden getirme. Her görsel kancası her ayrı `src` için en fazla bir kez
-çalışır; bir throw veya reject bir ıskalama sayılır. Çıktı, işaretleme
-biçimleri için temizlenmemiş işaretlemedir; bkz. README "Security" bölümü.
+çalışır; bir throw veya reject bir ıskalama sayılır. `src` DOT metninden gelir;
+bu yüzden onu getiren veya okuyan bir kanca, kabul ettiklerini bir izin
+listesiyle sınırlamalıdır. Çıktı, işaretleme biçimleri için temizlenmemiş
+işaretlemedir; bkz. README "Security" bölümü.
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
 
@@ -594,6 +691,13 @@ birleşimi ve `Xdot`/`XdotColor` yapıları için [Türler](/tr/guide/types) /
 [Referans](/reference/) bölümüne bakın.
 
 ## `@knowvah/dot-engine/topfish`
+
+Tümüyle gösterilemeyecek kadar büyük graflar için bir görünüm: ayrıntı tek bir
+düğümün çevresinde kalır, uzaktaki düğümler daha az sayıda öğede birleşir.
+Graphviz'in görüntüleyicisi Smyrna'daki topolojik balıkgözünün bir portudur.
+Konumlara ihtiyaç duyar; bu yüzden önce grafı yerleştirin veya saklanan konumları
+[`readGraph`](#readgraph) ile okuyun. Yalnızca sayılar üzerinde çalışır ve ne
+ayrıştırıcıyı ne de yerleşimleri yükler; bu yüzden bir web worker'a uygundur.
 
 ### `createFisheye`
 
@@ -630,6 +734,33 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Grafı bir kez hazırlar; ardından `focus`, herhangi bir düğümün çevresindeki
+görünümü, 0, 0 köşesinden başlayarak `size` alanını dolduracak biçimde
+ölçeklenmiş olarak verir. 150 000 düğümü hazırlamak yaklaşık bir saniye, her
+odaklama ise bir saniyenin onda birinden çok daha az sürer.
+
+- **Bir öğe**, tek bir düğüm veya birleştirilmiş birkaç düğümdür. `ids`,
+  `counts`, `representatives` ve `positions` (x, sonra y) her öğe için bir girdi
+  taşır: adı, kaç düğüm tuttuğu, o düğümlerden biri ve yeri.
+- **`ids`**, tek bir `Fisheye` nesnesinin her görünümünde aynı düğümleri aynı
+  numarayla adlandırır; böylece bir öğeyi bir odaktan diğerine izleyebilirsiniz.
+- **`itemOf`** her düğüm için bir girdi taşır: öğesinin `ids` içindeki yeri.
+- **`edges`**, `ids` içindeki yer çiftleridir; her çift bir kez bulunur ve hiçbiri
+  bir öğeden kendisine gitmez.
+- **`fineNodes`**, odağın çevresinde yaklaşık kaç düğümün birleştirilmeden
+  kalacağıdır; **`coarsening`**, her daha kaba düzeyin kaç kat daha fazla düğüm
+  kapsadığıdır; **`distortion`**, öğelerin eşit biçimde ne kadar güçlü
+  yayıldığıdır; **`dist2Limit`**, yalnızca en fazla üç değil iki kenar uzaktaki
+  düğümleri birleştirir.
+- **Diziler sizindir.** Her görünümün, bir worker'ın aktarabileceği yeni dizileri
+  vardır. `createFisheye`, girdisinden ihtiyaç duyduğunu kopyalar.
+- **Aynı girdi aynı görünümleri verir.** Bunlar, kendi görünümleri çalıştırmadan
+  çalıştırmaya değişen Smyrna'nınkilerden farklı olabilir: bkz.
+  [Bilinen farklılıklar](/tr/divergences#a17-topological-fisheye).
+- **Fırlatır:** yanlış türde bir argüman için `TypeError` `ERR_INVALID_ARG_TYPE`;
+  düğümü olmayan bir indeks, sonlu olmayan bir konum ya da aralığının dışındaki
+  bir seçenek veya boyut için `RangeError` `ERR_OUT_OF_RANGE`.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';
