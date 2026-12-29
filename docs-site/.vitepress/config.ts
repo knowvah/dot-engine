@@ -6,6 +6,8 @@ import { fileURLToPath, URL } from 'node:url';
 import { dotLang } from './dot.tmLanguage.js';
 import { sampleMarkdown, type MarkdownLike } from './sample-fence.js';
 import { translateForPage } from './sample-words/index.js';
+import { searchTexts, themeTexts, THEME_WORDS } from './theme-words/index.js';
+import { themeMarkdown } from './theme-words/markdown.js';
 import { docsFrontmatter, docsSidebar } from './docs-pages.js';
 import { EN_DOCS, type DocsStrings } from './theme/docs-strings.js';
 import type { ComponentStrings } from './theme/strings.js';
@@ -78,6 +80,7 @@ function localesConfig() {
           label: loc.label,
           lang: loc.lang,
           themeConfig: {
+            ...(THEME_WORDS[prefix] && themeTexts(THEME_WORDS[prefix])),
             nav: navFor(`/${prefix}`, loc.ui, loc.pending),
             sidebar: {
               ...(loc.docs && {
@@ -128,6 +131,8 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     //   node_modules — a published snapshot, not this repo's src.)
     // - wrapperClass 'dot-figure': reuse the existing custom.css styling.
     config: (md) => {
+      // First: it changes what VitePress renders, before the rules below take over fences.
+      themeMarkdown(md as unknown as Parameters<typeof themeMarkdown>[0]);
       dotMarkdown(md, {
         renderLanguage: 'graphviz',
         mode: 'client',
@@ -151,7 +156,7 @@ export default defineConfigWithTheme<SiteThemeConfig>({
     // Nav-bar mark, beside the site title.
     logo: '/knowvah_logo.svg',
     // Built-in offline search (MiniSearch); no external service.
-    search: { provider: 'local' },
+    search: { provider: 'local', options: { locales: searchTexts() } },
     // `lang` → component strings for every registered locale; theme
     // components resolve theirs with `pickStrings` (theme/strings.ts), since
     // the filesystem-reading registry cannot reach the client bundle.
