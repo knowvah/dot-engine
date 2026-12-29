@@ -1,5 +1,5 @@
 ---
-sourceHash: 531611fae951170703d0beb05a1343b625efba2d03ef896496660e7cbc105e8b
+sourceHash: d99f82de884c20805192ff504cc0026b9c9fcc3f100aab7e52700382bbd85217
 ---
 
 <!-- SPDX-License-Identifier: EPL-2.0 -->
@@ -158,6 +158,7 @@ kóða.
 | `renderWithContext(ctx, g, format, inlineImages?)` | Notkun (`ctx` ekki `GvcContext`, `g` ekki hlutur, `format` ekki strengur); `TypeError` `ERR_INVALID_ARG_VALUE` (engin teiknivél fyrir `format`). Teiknibilanir berast áfram óvafðar |
 | `setImageSizer(sizer)` | Notkun (ekki fall eða `null`) |
 | `setImageResolver(fn)` | Notkun (ekki fall eða `null`) |
+| `setMathRenderer(renderer)` | Notkun (ekkert `render`-fall og ekki `null`) |
 | `setTextMeasurer(measurer)` | Notkun (ekki `TextMeasurer` eða `undefined`) |
 
 ### Hvaða föll vefja aðskotakösti

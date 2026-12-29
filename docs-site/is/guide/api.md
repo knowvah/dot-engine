@@ -1,5 +1,5 @@
 ---
-sourceHash: 743fb8b8b92ce0e7980303f19ee7c401618f6831dbc55ec3e79fc0d77d96a305
+sourceHash: 6f32f8be950ae546f1ae412dec6990b44231a259db522a3b44abde6e288b9906
 ---
 
 # API-tilvísun
@@ -12,14 +12,14 @@ yfirhleðslur.
 
 > Tegundayfirlýsingar (`.d.ts`) eru búnar til með `npm run build` (`build:types`-skrefið
 > keyrir `tsc -p tsconfig.build.json`). `exports`-kortið í `package.json`
-> tengir `types`-skilyrði fyrir hvern aðgangspunkt, þannig að `@knowvah/dot-engine`, `@knowvah/dot-engine/api`
-> og `@knowvah/dot-engine/render` leysast allir upp í tegundir í ritlum og eftirfylgjandi smíðum.
+> tengir `types`-skilyrði fyrir hvern aðgangspunkt, þannig að `@knowvah/dot-engine`, `@knowvah/dot-engine/api`,
+> `@knowvah/dot-engine/render` og `@knowvah/dot-engine/topfish` leysast allir upp í tegundir í ritlum og eftirfylgjandi smíðum.
 >
 > Smíðin býr einnig til yfirlýsingakort (`.d.ts.map`) og JS-source map-skrár, og
 > pakkinn fylgir með `src/`-frumkóðanum sínum — svo „fara í skilgreiningu“ stekkur beint
 > í raunverulega TypeScript-kóðann, sem gerir auðvelt að lesa kóðann og opna PR.
 
-Þessari síðu er skipt eftir aðgangspunktunum þremur ([Yfirlit](/is/guide/overview)
+Þessari síðu er skipt eftir aðgangspunktum ([Yfirlit](/is/guide/overview)
 útskýrir hvenær á að grípa til hvers): rótarpakkinn `@knowvah/dot-engine` (þátta + teikna
 í einu kalli, auk altækrar stillingar fyrir ferlið), `@knowvah/dot-engine/api` (smíða
 graf í kóða, lesa reiknaða rúmfræði til baka) og `@knowvah/dot-engine/render`
@@ -27,7 +27,9 @@ graf í kóða, lesa reiknaða rúmfræði til baka) og `@knowvah/dot-engine/ren
 rótarpakkanum (`export * from './api/index.js'` /
 `export * from './render/index.js'` í `src/index.ts`) — að flytja allt inn
 úr `@knowvah/dot-engine` virkar, en undirslóðainnflutningur er skýrari um
-hvaða lag þú ert að snerta.
+hvaða lag þú ert að snerta. Undantekningin er
+[`@knowvah/dot-engine/topfish`](#knowvah-dot-engine-topfish), sem aðeins eigin
+aðgangspunktur þess flytur út.
 
 ## `@knowvah/dot-engine` (rót)
 
@@ -81,14 +83,27 @@ function encodeBytes(text: string): Uint8Array;
 ```
 
 Þáttar DOT í grafalíkanið í minni **án** þess að raða því upp. Gagnlegt
-til að skoða eða umbreyta grafinu — eða afhenda það `getLayout` í `@knowvah/dot-engine/api` /
+til að skoða grafið með [`readGraph`](#readgraph), umbreyta því eða
+afhenda það `getLayout` í `@knowvah/dot-engine/api` /
 `render` í `@knowvah/dot-engine/render` — áður en teiknað er.
+
+**Bætainntak.** Graphviz les bæti og DOT-skrá þarf ekki að vera gilt UTF-8
+(gömul Latin-1-skrá, til dæmis). Gefðu slíka skrá sem `Uint8Array`: bæti
+sem er ekki hluti af neinni rétt myndaðri UTF-8-runu er haldið, mælt og skrifað eins og
+graphviz gerir það. Í strengjunum sem safnið skilar birtist það sem eitt
+óparað lágt staðgengilstákn (U+DC00 + bætið). Skrifaðu slíkt úttak með
+`encodeBytes`, sem breytir því aftur í það bæti þar sem `TextEncoder` myndi
+skrifa U+FFFD; fyrir gilt UTF-8 er `encodeBytes` af úttaki teikningar jafnt
+`TextEncoder`.
+`Uint8Array` verður að koma úr sama keyrsluheimi (realm) og kallandinn (`instanceof`): afritaðu
+eitt úr iframe eða `vm`-samhengi með `new Uint8Array(other)` fyrst.
+`renderSvg`, `tryRenderSvg` og `renderSvgAsync` taka aðeins við strengjum.
 
 - **Kastar** `ParseError` fyrir setningafræðivillur eða brot á leggjastefnu (t.d.
   `->` í óstefnugrafi). `ParseError` erfir frá `DotEngineError` og
   útfærir `GvError` með `type: 'syntax'`; hún ber
   `location: { line, column, offset? }`. `TypeError` `ERR_INVALID_ARG_TYPE` ef
-  `dotSource` er ekki strengur. [Villur og undantekningar](/is/guide/errors),
+  `dotSource` er hvorki strengur né `Uint8Array`. [Villur og undantekningar](/is/guide/errors),
   [Tilvísun](/reference/).
 
 ### `DotEngineError` / `RenderError` / `InternalError`
@@ -120,7 +135,8 @@ upprunalegu villuna þegar ein var vafin. Mistök kallanda kasta venjulegri `Typ
 / `RangeError` / `Error` með `code` í staðinn. `isGvError` kannar hvort `type` og `code`
 séu strengir, svo það virkar milli tvítekinna búnta. Sjá
 [Villur og undantekningar](/is/guide/errors) fyrir hvern kóða og hvað hvert fall getur
-kastað, [Tegundir](/is/guide/types) fyrir lögun `GvError` og
+kastað, [Tegundir](/is/guide/types#renderresult-og-villur) fyrir lögun `GvError` og
+tegundirnar `Expectation` og `DotEngineErrorOptions`, og
 [Tilvísun](/reference/) fyrir meðlimalista `GvErrorCode`.
 
 ### `setTextMeasurer` / `getTextMeasurer`
@@ -130,12 +146,15 @@ function setTextMeasurer(measurer: TextMeasurer | undefined): void;
 function getTextMeasurer(): TextMeasurer | undefined;
 ```
 
-Skráir (eða hreinsar, með `null`) altækan textamæli ferlisins sem er hafður til ráða
-við uppsetningu til að stærðarmæla merkimiða. Hreinsun fellur aftur á sjálfgildi bókasafnsins
-(vafri: `CanvasTextMeasurer`; haus-laust/Node: `EstimateTextMeasurer`, nema
-LUT-mælir sé tengdur — sjá [Textamæling](/is/guide/text-measurement) fyrir
-fulla úrlausnarröð og útfærslurnar `CanvasTextMeasurer` / `EstimateTextMeasurer` /
-`LutTextMeasurer` sem eru fluttar út samhliða þessum föllum).
+Skráir (eða hreinsar, með `undefined`) altækan textamæli ferlisins sem er hafður til ráða
+við uppsetningu til að stærðarmæla merkimiða; `null` kastar `TypeError` með `code`
+`ERR_INVALID_ARG_TYPE`. `getTextMeasurer` skilar `undefined` nema kallandinn
+hafi sett mæli. Hreinsun fellur aftur á sjálfgildi bókasafnsins (vafri:
+`CanvasTextMeasurer`; Worker: sami mælir ofan á `OffscreenCanvas`; haus-laust/Node:
+`EstimateTextMeasurer`, og LUT-mælirinn aðeins ef beðið er um hann — sjá
+[Textamæling](/is/guide/text-measurement) fyrir fulla úrlausnarröð og
+útfærslurnar `CanvasTextMeasurer` / `EstimateTextMeasurer` / `LutTextMeasurer`
+sem eru fluttar út samhliða þessum föllum).
 [Tilvísun](/reference/).
 
 ### `setImageSizer` / `setImageResolver`
@@ -291,11 +310,26 @@ stjórnborðið.
 Fallið fær hver skilaboð í þeim hlutum sem Graphviz skrifar: `"Warning"` eða
 `"Error"`, síðan `": "` og svo textann með línulokum. Framhaldslína hefur engan
 forskeyti. Þegar hlutarnir eru tengdir saman fæst textinn sem upprunalega `dot`
-skrifar á stderr. Textinn er sendur óbreyttur, án undankomu; aðeins
-stjórnborðsleiðin ræður við stýristafi með undankomu. Stillingin gildir fyrir
-allt ferlið og helst á milli teikninga. Skilaboð sem upprunalegt Graphviz
+skrifar á stderr. Skrifaðu þann texta með `encodeBytes`: skilaboð geta innihaldið
+óparað lágt staðgengilstákn sem stendur fyrir eitt bæti, eins og lýst er um bætainntak undir
+[`parse`](#parse-parseerror). Tvenns konar skilaboð geta líka innihaldið slíkt við strengjainntak,
+því Graphviz klippir texta þeirra inni í staf: viðvörunin um tölu sem
+rennur saman við nafn (fyrir `2é` er textinn `2` og U+DCC3, fyrsta bætið í
+`é`) og 80 bæta útdrátturinn í villunni um óloknan streng í gæsalöppum eða
+HTML-streng. Stjórnborð sýnir U+FFFD fyrir það, `JSON.stringify` skrifar það sem `\udcXX` og
+`encodeURIComponent` kastar. Ef fallið þitt kastar mistekst það `parse` eða sú teikning sem
+prentaði skilaboðin.
+
+Textinn er sendur óbreyttur, án undankomu; aðeins stjórnborðsleiðin ræður við stýristafi með undankomu.
+Skilaboð geta borið strengi úr DOT-frumkóðanum, svo beittu sjálfur undankomu á stýristafi
+áður en þú skrifar skilaboð úr ótraustri uppsprettu í skjáhermi eða annál.
+Stillingin gildir fyrir allt ferlið og helst á milli teikninga. Skilaboð sem upprunalegt Graphviz
 skrifar utan villu-API síns, svo sem trapisuvillur ortho, fara áfram á
 stjórnborðið.
+
+<!-- Code review: this example logs with console.log, which shows U+FFFD for a
+surrogate that stands for a byte. Revisit when the locale pages are
+retranslated: a code fence must equal theirs. -->
 
 ```ts
 const messages: string[] = [];
@@ -339,10 +373,15 @@ og myndagögnin sem grafið þarf, og raðar síðan upp og teiknar. `renderSvgI
 teiknar og skiptir út börnum þáttarins með auðkenni `id`, og hreinsar SVG-ið
 sjálfgefið (`trusted: true` sleppir því; `sanitize` kemur í stað innbyggða hreinsarans).
 Bilanir, þar á meðal slæmar röksemdir, eru höfnun á promise með sömu villuflokkum
-og `renderSvg`; þáttarauðkenni sem vantar hafnar með `ERR_INVALID_ARG_VALUE`.
+og `renderSvg`; þáttarauðkenni sem vantar hafnar með `ERR_INVALID_ARG_VALUE`,
+`id` sem er ekki strengur með `ERR_INVALID_ARG_TYPE`, `document` eða
+`DOMParser` sem vantar með `ERR_INVALID_STATE` (`Error`, ekki `TypeError`), og SVG
+sem ekki þáttast með `RenderError`. Utan vafra skaltu gefa `document` og
+`domParser` (hvaða hlut sem er með `parseFromString(text, type)`; tegund hans er
+[`SvgParserLike`](/is/guide/types#svgparserlike)).
 Leturvandamál hafna aldrei; þau koma til baka í `fontIssues`. Sjá
-[Notkun í vafra](/is/guide/browser) og [Unnið með myndir](/is/guide/images), og
-[Tilvísun](/reference/).
+[Notkun í vafra](/is/guide/browser) og [Unnið með myndir](/is/guide/images),
+[Tegundir](/is/guide/types) fyrir lögun niðurstaðnanna og [Tilvísun](/reference/).
 
 ### `GvcContext` / `renderWithContext`
 
@@ -376,7 +415,19 @@ smíða samhengi, skrá vélar/teiknivélar, `layout`, `renderWithContext`,
 dæmis til að skrá hlutmengi véla, bæta við sérsniðinni `LayoutEngine` eða
 `RendererPlugin`, eða teikna sama uppsetta grafið á mörgum sniðum
 án þess að keyra uppsetningu aftur (kallaðu á `layout` einu sinni, síðan `renderWithContext` fyrir
-hvert snið, síðan `freeLayout`). [Tilvísun](/reference/).
+hvert snið, síðan `freeLayout`). `bestRenderer(format)` skilar
+þeirri skráðu teiknivél fyrir snið sem hefur mest gæði. `imageSizer`,
+`imageResolver` og `mathRenderer` á samhengi ganga fyrir altæku
+`setImageSizer`, `setImageResolver` og `setMathRenderer`. `inlineImages` (sjálfgefið `false`) gerir það sama og
+[`inlineImages`](#inlineimages)-valkostur `render`: SVG-teiknivélin spyr
+leysinn sem skráður var með `setImageResolver` um hverja mynd og fellir inn `data:`-URI
+þegar hann finnur hana. `LayoutEngine`, `RendererPlugin`, `DebugOptions` og `RenderJob`
+(það sem teiknivél skrifar í) er hægt að flytja inn sem tegundir, og upptalningarnar sem teiknivél
+ber saman við, svo sem `PenType`, sem gildi; sjá
+[Tegundir](/is/guide/types#gvccontext-tegundir) um hvað hver þeirra gerir og takmörk þeirra, og
+[Samhæfi tegundanna](/is/guide/types#samhæfi-tegundanna) um hvað má
+breytast í þeim án nýrrar aðalútgáfu.
+[Tilvísun](/reference/).
 
 ## `@knowvah/dot-engine/api`
 
@@ -399,7 +450,7 @@ Býr til nýtt graf tilbúið til afhendingar í `render` / `getLayout` /
 `getDrawOps`. Sjálfgildi: `directed: true`, `strict: false`, `name: ''`. Skilar
 `GvGraphBuilder` — `addNode`, `addEdge`, `addSubgraph`, `setAttr`/`getAttr`,
 `setHtmlAttr` (fyrir merkimiða í HTML-töflum) og `.graph`-eigind sem sýnir
-ógagnsæja `Graph`-haldið. Sjá [Smíða graf í kóða](/is/guide/build-a-graph) og
+`Graph`-haldið. Sjá [Smíða graf í kóða](/is/guide/build-a-graph) og
 [Tilvísun](/reference/) fyrir öll `GvGraphBuilder`/`GvNode`/`GvEdge`-
 viðmótin.
 
@@ -410,9 +461,10 @@ function addEdge(g: Graph, tail: Node, head: Node, name?: string): Edge;
 ```
 
 Lægra stigs hjálparfall fyrir leggjainnsetningu sem liggur að baki `GvGraphBuilder.addEdge` —
-flutt út beint fyrir kallendur sem vinna með innri `Node`/`Edge`-
-tilvísanir (t.d. leggi sem bætt er við graf sem `parse()` skilaði) frekar en
-ógagnsæ `GvNode`/`GvEdge`-höldin í smiðnum. Flestir kallendur ættu að nota
+flutt út beint fyrir kallendur sem vinna með hnúta og leggi innra líkansins
+(t.d. leggi sem bætt er við graf sem `parse()` skilaði) frekar en
+ógagnsæ `GvNode`/`GvEdge`-höldin í smiðnum. `Node` og `Edge` er hægt að flytja inn sem tegundir; sjá
+[Tegundir](/is/guide/types#graph). Flestir kallendur ættu að nota
 `createGraph(...).addEdge(tail, head, attrs?)` í staðinn.
 
 - **`name`** — lykill leggsins; sjálfgefið `''` (nafnlaus). Hunsað við afritun í strict-grafi,
@@ -427,10 +479,6 @@ Sjá [Smíða graf í kóða](/is/guide/build-a-graph) og
 
 ```ts
 function getLayout(g: Graph, opts?: { yAxis?: 'up' | 'down' }): LayoutSnapshot;
-```
-
-```ts
-function readGraph(g: Graph): GraphReader;
 ```
 
 Skilar hreinni, JSON-raðgeranlegri skyndimynd af reiknaðri rúmfræði grafsins —
@@ -455,13 +503,52 @@ og [Tegundir](/is/guide/types) / [Tilvísun](/reference/) fyrir fulla reitalista
 `LayoutSnapshot`, `NodeGeometry`, `EdgeGeometry`, `ClusterGeometry` og
 `BoundsGeometry`.
 
+### `readGraph`
+
+```ts
+function readGraph(g: Graph): GraphReader;
+```
+
+Skrifvarin sýn á það sem þáttað (eða smíðað) graf inniheldur: hnúta þess, leggi,
+hlutnet, eigindi og geymdar staðsetningar, án þess að reikna uppsetninguna. Að lesa allt
+tekur tíma í takt við stærð grafsins, svo hún hentar mjög stórum skrám.
+
+- **Aðgreindu hnúta eftir `index`, ekki `name`.** `"b"` og `<b>` eru tveir hnútar
+  sem heita báðir `b`; `htmlName` segir hvor var skrifaður sem `<...>`.
+  Leggur nefnir enda sína með vísi hnúts (`tail`, `head`).
+- **Eigindi** eru eigin eigindi hlutarins og þau sjálfgildi sem voru í gildi þegar hann var
+  búinn til. Eigindi sem aldrei var sett er ekki til staðar; eigindi sett sem `""` er skilað sem
+  `""`.
+- **Hlutnet** koma frá `subgraphs()`, klasar og önnur á hvaða dýpt sem er, hvert
+  á eftir því sem inniheldur það. `parent` er vísir þess, eða `null` fyrir
+  grafið sjálft.
+- **Eigindi undirnets** eru aðeins þau sem voru sett í því hlutneti. Gildi sem það
+  afritaði frá grafinu umhverfis eru ekki til staðar, svo í `xdot`-texta er `_draw_`
+  síðunnar ekki endurtekið á venjulegu `{ ... }`. Eigindi grafsins sjálfs,
+  svo sem `bgcolor`, koma frá `attributes()` lesarans.
+- **Gildi með `html: true`** var skrifað sem `<...>` í skránni. Sýndu það sem
+  texta; settu það ekki inn í síðu sem ívafsmál.
+- **Sýnin er lifandi.** `render(g, 'dot')` geymir uppsetningu sína í grafinu, svo
+  lestur á eftir skilar nýju `pos`, `width` og `height`. Ekki breyta
+  grafinu meðan þú ferð í gegnum það. `position()` er byrjunin á `pos`, í punktum
+  með y upp á við, eða `null`.
+- **Kastar** `TypeError` `ERR_INVALID_ARG_TYPE` ef `g` er ekki hlutur.
+
+Sjá [uppskriftina](/is/guide/recipes#_7b-telja-upp-hnuta-og-leggi-dot-skrar-an-uppsetningar) um útfært dæmi og
+[Tegundir](/is/guide/types#lesa-þattað-graf-readgraph) fyrir `GraphReader`,
+`NodeView`, `EdgeView`, `SubgraphView` og `AttributeView`. [Tilvísun](/reference/).
+
 ### `Graph`
 
-Ógagnsæ haldtegund endurútflutt úr innra líkaninu. Aðeins *tegundin* er
+Haldtegund endurútflutt úr innra líkaninu. Aðeins *tegundin* er
 sýnd (ekki breytilegi flokkurinn) — merktu breytu sem geymir `.graph` smiðs
 eða niðurstöðu `parse()` með henni, en smíðaðu hana ekki né skoðaðu reiti hennar
-beint; notaðu smiðinn, `getLayout` eða `getDrawOps` til að lesa ástand
-til baka. [Tilvísun](/reference/).
+beint; notaðu [`readGraph`](#readgraph) til að lesa hnútana, leggina,
+hlutnetin og eigindin sem það geymir, og `getLayout` eða `getDrawOps` fyrir reiknaða rúmfræði. Sumar
+tegundirnar sem meðlimir þess nota (`Node`, `Edge`, `GraphInfo`, `GraphKind`,
+`AttrKind`, `IdMap`) er líka hægt að flytja inn, aðeins sem tegundir; sjá
+[Tegundir](/is/guide/types#graph).
+[Tilvísun](/reference/).
 
 ## `@knowvah/dot-engine/render`
 
@@ -501,6 +588,7 @@ fyrir fullt `OutputFormat`-samband og lögun `RenderOptions`.
 áhrif á snið sem eru ekki SVG. Óstillt er úttakið bæti fyrir bæti eins og áður en
 þessi valkostur kom til.
 
+<!-- ts-check: prelude declare function fetchLogoBytesSync(): Uint8Array; -->
 ```ts
 import { setImageResolver } from '@knowvah/dot-engine';
 import { render } from '@knowvah/dot-engine/render';
@@ -542,7 +630,9 @@ interface AsyncRenderOptions extends RenderOptions {
 
 Ósamstillt hliðstæða `render`: sömu snið og `engine`/`inlineImages`-valkostir,
 auk ósamstilltra myndakróka fyrir hvert kall og forsóknar leturs. Hver myndakrókur keyrir í mesta lagi
-einu sinni fyrir hvert aðgreint `src`; kast eða höfnun telst missir. Úttak er óhreinsað
+einu sinni fyrir hvert aðgreint `src`; kast eða höfnun telst missir. `src` kemur úr DOT-
+textanum, svo krókur sem sækir það eða les ætti að nota leyfislista yfir það sem hann tekur við.
+Úttak er óhreinsað
 markup fyrir markup-sniðin; sjá „Security“-kafla README.
 
 ### `getDrawOps` / `DEFAULT_DRAW_ENGINE`
@@ -569,6 +659,12 @@ og útfært canvas-dæmi, og [Tegundir](/is/guide/types) /
 [Tilvísun](/reference/) fyrir fullt `XdotOp`-samband og lögun `Xdot`/`XdotColor`.
 
 ## `@knowvah/dot-engine/topfish`
+
+Sýn fyrir graf sem eru of stór til að sýna í heild: smáatriði haldast umhverfis einn hnút og
+fjarlægir hnútar sameinast í færri atriði. Þetta er flutningur á grannfræðilega fiskauganu í
+skoðaranum Smyrna í Graphviz. Það þarf staðsetningar, svo reiknaðu uppsetningu grafsins fyrst eða lestu
+geymdar staðsetningar með [`readGraph`](#readgraph). Það vinnur eingöngu með tölur og hleður
+hvorki þáttaranum né uppsetningarvélunum, svo það hentar web worker.
 
 ### `createFisheye`
 
@@ -605,6 +701,31 @@ interface FisheyeView {
   readonly edges: Uint32Array;
 }
 ```
+
+Undirbýr grafið einu sinni; `focus` gefur síðan sýnina umhverfis hvaða hnút sem er, skalaða til að
+fylla `size` frá horni þess í 0, 0. Að undirbúa 150.000 hnúta tekur um eina sekúndu
+og hver brennipunktur vel undir tíunda hluta úr sekúndu.
+
+- **Atriði** er einn hnútur eða nokkrir sameinaðir. `ids`, `counts`,
+  `representatives` og `positions` (x, síðan y) hafa eina færslu fyrir hvert atriði: nafn þess,
+  hversu marga hnúta það inniheldur, einn af þeim hnútum og stað þess.
+- **`ids`** nefna sömu hnúta með sama númeri í öllum sýnum eins
+  `Fisheye`, svo þú getur fylgt atriði frá einum brennipunkti til þess næsta.
+- **`itemOf`** hefur eina færslu fyrir hvern hnút: sæti atriðis hans í `ids`.
+- **`edges`** eru pör af sætum í `ids`, hvert par einu sinni og ekkert frá atriði
+  til sjálfs sín.
+- **`fineNodes`** er um það bil hversu margir hnútar umhverfis brennipunktinn eru ósameinaðir;
+  **`coarsening`** er hversu mörgum sinnum fleiri hnúta hvert grófara stig nær yfir;
+  **`distortion`** er hversu sterkt atriðum er dreift jafnt; **`dist2Limit`**
+  sameinar aðeins hnúta sem eru í mesta lagi tvo leggi hvor frá öðrum, ekki þrjá.
+- **Fylkin eru þín.** Hver sýn hefur ný fylki, sem worker getur flutt.
+  `createFisheye` afritar það sem það þarf úr inntaki sínu.
+- **Sama inntak gefur sömu sýnir.** Þær geta verið ólíkar sýnum Smyrna, sem
+  sjálfar eru ólíkar milli keyrslna: sjá
+  [Þekkt frávik](/is/divergences#a17-topological-fisheye).
+- **Kastar** `TypeError` `ERR_INVALID_ARG_TYPE` fyrir röksemd af rangri tegund,
+  og `RangeError` `ERR_OUT_OF_RANGE` fyrir vísi án hnúts, staðsetningu sem
+  er ekki endanleg, eða valkost eða stærð utan leyfilegs bils.
 
 ```ts
 import { parse, readGraph } from '@knowvah/dot-engine';

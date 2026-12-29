@@ -1,5 +1,5 @@
 ---
-sourceHash: c1145cf7f785db594331c479aa069e7295f3d5b1cc4c44089fc5973971f8e2fb
+sourceHash: aa2eca4f2f08a3f0795af58109b8e4f058b1562cdd54265c419e65b40abe1679
 ---
 
 # Tegundatilvísun
@@ -20,10 +20,67 @@ athugasemdina um y-ásinn í stuttu máli hvar sem reitir tegundar eru háðir h
 
 ### `Graph`
 
-Ógagnsætt hald á innra grafalíkaninu. Skilað af `parse()` og af
-`createGraph().graph`. Sendu það í `render`, `getLayout` og `getDrawOps`;
-smíðaðu það ekki né skoðaðu beint — smiðurinn og þátturinn eru einu
-studdu leiðirnar til að búa það til.
+Hald á innra grafalíkaninu. Skilað af `parse()` og af
+`createGraph().graph`. Sendu það í `readGraph`, `render`, `getLayout` og
+`getDrawOps`; smíðaðu það ekki né skoðaðu beint — smiðurinn og þátturinn
+eru einu studdu leiðirnar til að búa það til og `readGraph` er leiðin til að lesa
+það sem það geymir.
+
+`@knowvah/dot-engine/api` og rótaraðgangspunkturinn flytja líka út sumar þeirra tegunda sem
+meðlimir þess nota, svo kóði geti nefnt þær, til dæmis til að tegundarmerkja hnútana sem gefnir eru
+`addEdge`:
+
+| Tegund | Hvað hún er |
+|---|---|
+| `Node` | Hnútur innra líkansins |
+| `Edge` | Leggur innra líkansins; `addEdge` skilar honum |
+| `GraphInfo` | Uppsetningarstaðan sem graf ber (`Graph.info`) |
+| `GraphKind` | `'directed'`, `'undirected'`, `'strict-directed'` eða `'strict-undirected'` |
+| `AttrKind` | Sú tegund hlutar sem eigindi tilheyrir: `'graph'`, `'node'` eða `'edge'` |
+| `IdMap` | Tölulegu auðkennin sem grafið gefur hlutum sem hafa ekkert eigið nafn, og þau sem skráð eru fyrir staðbundin nöfn (sem byrja á `%`) |
+
+Þetta eru aðeins tegundir: `Node`, `Edge` og `IdMap` eru klasar inni í safninu,
+en enginn aðgangspunktur flytur út smið. Þær spegla cgraph og bera uppsetningarstöðu.
+
+Tegundirnar sem meðlimir þeirra nota koma frá sömu tveimur aðgangspunktum, nema
+tegundir teiknivélarinnar sjálfrar (`TextlabelT`, merkimiðar `Edge.info`, og `GvcContext`),
+sem rótaraðgangspunkturinn flytur út:
+
+| Tegund | Hvað hún er |
+|---|---|
+| `AttrMap` | Eigindagildi grafs, hnúts eða leggs (`attrs`), eftir nafni. Klasi, fluttur út aðeins sem tegund. `get` skilar texta gildis; upptalning skilar geymda strengnum, þar sem HTML-líkt gildi byrjar á merkistaf |
+| `NodeInfo` | Uppsetningarstaðan sem hnútur ber (`Node.info`). `width` og `height` eru í tommum, `coord` í punktum |
+| `EdgeInfo` | Uppsetningarstaðan sem leggur ber (`Edge.info`): tengi hans, merkimiðar og `spl`, splínan |
+| `EdgeList` | Listi yfir leggi og `size` hans, eins og `NodeInfo` geymir þá |
+| `Point` | `x` og `y` |
+| `Box` | Rétthyrningur: `ll` (neðra vinstra horn) og `ur` (efra hægra horn) |
+| `Port` | Hvar leggur snertir hnút: punktur miðað við miðju hnútsins og hvernig á að klippa þar |
+| `Spline` | Ferlar leggs: listi af `Bezier` og umlykjandi kassi þeirra |
+| `Bezier` | Einn ferill: stýripunktar hans og örvaroddarnir `sp` og `ep` með flöggunum sem segja hvort þeir eru settir |
+| `ArrowDrawOp` | Ein lögun örvarodds: `polygon`, `ellipse`, `polyline` eða `bezier`, þrengt á `kind`, í punktum |
+| `LayoutParams` | Uppsetningarfæribreytur á grafstigi: `size`, `ratio`, `dpi`, `margin` og svo framvegis |
+| `RatioKind` | Hvernig `ratio` var gefið: `'none'`, `'value'`, `'fill'`, `'compress'`, `'auto'` eða `'expand'` |
+| `FontnameKind` | `fontnames` grafsins sem tala: 0 (upprunaleg nöfn, sjálfgefið), 1 (`ps`) eða 2 (`svg`) |
+| `RankTable` | Þrep dot-uppsetningar: fylki af `RankEntry` |
+| `RankEntry` | Eitt þrep: hnútar þess í röð og hæð þess |
+| `AdjMatrix` | Bitafylki sem dot heldur fyrir leggina innan eins þreps |
+
+Síðasti hópurinn er vinnustaða einnar uppsetningarvélar, geymd í `Node.info.alg`. Hún
+gagnast aðeins kóða sem vinnur inni í þeirri vél:
+
+| Tegund | Hvað hún er |
+|---|---|
+| `NodeAlgData` | Sammengi tegundanna hér á eftir, þrengt á `kind` |
+| `DotAlgData`, `NeatoAlgData`, `PatchworkAlgData` | Frátekið: dot, neato og patchwork geyma enga færslu, svo enginn hnútur hefur neina þeirra |
+| `FdpAlgData`, `FdpDndata` | fdp: hnútur í inntaksgrafinu og hnútur í afleiddu grafi |
+| `CircoNData`, `CircoCData` | circo: færslan sem hnútur byrjar með og vinnufærslan sem kemur í stað hennar og hnútarnir halda eftir uppsetningu (allir nema sá fyrsti) |
+| `TwopiAlgData` | twopi: staður hnútsins í tré hringanna |
+| `OsageAlgData` | osage: klasinn sem á hnútinn |
+
+Þessar tegundir gera þér kleift að nefna það sem þú hefur í höndunum; þær eru ekki leiðin til að lesa það. Til að lesa
+graf skaltu nota [`readGraph`](#lesa-þattað-graf-readgraph), til að lesa rúmfræði þess
+[`getLayout`](#rumfræðiskyndimynd-getlayout) og til að smíða graf
+`createGraph`.
 
 ### `CreateGraphOptions`
 
@@ -86,6 +143,18 @@ interface GvGraphBuilder {
 }
 ```
 
+Skilað af `createGraph(...)`. `addSubgraph` skilar hreiðruðum smið sem afmarkast
+við það hlutnet; hnútar sem bætt er við gegnum hann eru einnig meðlimir rótargrafsins.
+`.graph` er afhendingarpunkturinn í `render`/`getLayout`/`getDrawOps`. Sjá
+[Smíða graf í kóða](/is/guide/build-a-graph).
+
+## Lesa þáttað graf (`readGraph`)
+
+`readGraph(g)` skilar þessum sýnum á hnúta, leggi, hlutnet og eigindi grafs,
+án uppsetningar. Sjá [`readGraph`](/is/guide/api#readgraph) um reglurnar.
+
+### `GraphReader`
+
 ```ts
 interface GraphReader {
   readonly directed: boolean;
@@ -98,6 +167,13 @@ interface GraphReader {
 }
 ```
 
+`directed` er satt fyrir `digraph`. `attributes()` gefur eigindin sem sett eru fyrir
+grafið sjálft, svo sem `bgcolor`. `nodes()`, `edges()` og `subgraphs()`
+telja upp í þeirri röð sem hlutirnir voru búnir til. Öll fjögur byrja upp á nýtt í hvert sinn sem farið er í gegnum þau. Sýnin er lifandi: fjöldatölur og
+upptalningar sýna grafið eins og það er þegar það er lesið.
+
+### `NodeView`
+
 ```ts
 interface NodeView {
   readonly index: number;
@@ -108,6 +184,16 @@ interface NodeView {
 }
 ```
 
+- `index`: sæti hnútsins í `nodes()`, frá 0; þetta, ekki `name`, er auðkenni
+  hans.
+- `name`: nafnið sem texti; `htmlName` er satt ef það var skrifað sem `<...>`.
+- `attributes()`: eigin eigindi hans og þau `node [...]`-sjálfgildi sem voru í gildi
+  þegar hann var búinn til. Eigindi sem aldrei var sett er ekki til staðar; eigindi sett sem `""` er `""`.
+- `position()`: byrjunin á `pos`, í punktum með y upp á við, eða `null` ef
+  ekkert `pos` er til staðar eða það byrjar ekki á tveimur endanlegum tölum.
+
+### `EdgeView`
+
 ```ts
 interface EdgeView {
   readonly index: number;
@@ -116,6 +202,14 @@ interface EdgeView {
   attributes(): Iterable<AttributeView>;
 }
 ```
+
+- `index`: sæti leggsins í `edges()`, frá 0.
+- `tail` / `head`: `NodeView.index` hnútsins sem leggurinn byrjar í og
+  fer til.
+- `attributes()`: eigin eigindi hans og þau `edge [...]`-sjálfgildi sem voru í gildi
+  þegar hann var búinn til, eftir sömu reglum og hjá hnút.
+
+### `SubgraphView`
 
 ```ts
 interface SubgraphView {
@@ -126,6 +220,17 @@ interface SubgraphView {
 }
 ```
 
+- `index`: sæti hlutnetsins í `subgraphs()`, frá 0; þetta, ekki `name`, er
+  auðkenni þess.
+- `name`: nafnið sem texti. Hlutnet sem skrifað er án nafns hefur það nafn sem graphviz
+  gefur því, `%` og tölu.
+- `parent`: `SubgraphView.index` þess hlutnets sem inniheldur þetta, eða
+  `null` ef grafið sjálft gerir það.
+- `attributes()`: aðeins það sem var sett í þessu hlutneti. Gildi sem það afritaði frá
+  grafinu umhverfis er ekki til staðar.
+
+### `AttributeView`
+
 ```ts
 interface AttributeView {
   readonly key: string;
@@ -134,10 +239,9 @@ interface AttributeView {
 }
 ```
 
-Skilað af `createGraph(...)`. `addSubgraph` skilar hreiðruðum smið sem afmarkast
-við það hlutnet; hnútar sem bætt er við gegnum hann eru einnig meðlimir rótargrafsins.
-`.graph` er afhendingarpunkturinn í `render`/`getLayout`/`getDrawOps`. Sjá
-[Smíða graf í kóða](/is/guide/build-a-graph).
+`value` er textinn; fyrir HTML-streng, ívafsmálið milli `<` og `>`.
+`html` er satt ef gildið var skrifað sem `<...>`: það kemur úr skránni, svo
+sýndu það sem texta og settu það aldrei inn í síðu sem ívafsmál.
 
 ## Rúmfræðiskyndimynd (`getLayout`)
 
@@ -304,35 +408,6 @@ interface RenderOptions {
 }
 ```
 
-```ts
-interface AsyncRenderResult {
-  output: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface AsyncSvgResult {
-  svg: string;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-interface RenderSvgIntoResult {
-  element: SVGSVGElement;
-  fontIssues: FontIssue[];
-}
-```
-
-```ts
-type AsyncImageSize = { w: number; h: number } | null;
-```
-
-```ts
-type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
-```
-
 Valkostir fyrir `render`. `engine` er sjálfgefið `'dot'`. `inlineImages` (nýtt)
 er sjálfgefið `false`; þegar það er `true` fellir SVG-útgefandinn ytri myndir inn
 (`image=`/HTML `<IMG>`) sem `data:`-URI með því að leita til leysisins sem skráður var
@@ -354,6 +429,55 @@ staðsetningar veldur `RENDER_ERROR`. Vélarnar `nop` og `nop2` gera það sama 
 `yAxis` tilheyrir `getLayout`. `render` skrifar upprunaleg hnit með y upp á við
 í textasniðum sínum nema þú stillir `yInvert`.
 :::
+
+### Teikna (ósamstillt): `AsyncRenderResult` / `AsyncSvgResult` / `RenderSvgIntoResult`
+
+```ts
+interface AsyncRenderResult {
+  output: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Það sem `renderAsync` skilar: teiknaða `output` á umbeðnu sniði
+og þær vefleturgerðir sem brugðust eða runnu út á tíma (`fontIssues`, tómt þegar allar
+hlóðust). Leturvandamál hafna aldrei.
+
+```ts
+interface AsyncSvgResult {
+  svg: string;
+  fontIssues: FontIssue[];
+}
+```
+
+Það sem `renderSvgAsync` skilar: það sama, með úttakið undir nafninu `svg`.
+
+```ts
+interface RenderSvgIntoResult {
+  element: SVGSVGElement;
+  fontIssues: FontIssue[];
+}
+```
+
+Það sem `renderSvgInto` skilar: rótarstakið `<svg>` sem það setti inn í
+síðuna og leturvandamálin.
+
+### Teikna (ósamstillt): `AsyncImageSize` / `AsyncImageBytes`
+
+```ts
+type AsyncImageSize = { w: number; h: number } | null;
+```
+
+Það sem `AsyncRenderOptions.imageSizer` skilar: náttúruleg stærð myndar í
+díplum, eða `null` ef hún finnst ekki (kast eða höfnun telst líka svo).
+
+```ts
+type AsyncImageBytes = { bytes: Uint8Array; mime?: string } | Uint8Array | null;
+```
+
+Það sem `AsyncRenderOptions.imageResolver` skilar: bæti myndarinnar (með
+valfrjálsri MIME-tegund, annars ályktaðri af skráarendingunni), eða `null` ef
+hún finnst ekki. Aðeins spurt þegar `inlineImages` er `true`.
 
 ### `DrawOpsOptions`
 
@@ -413,8 +537,25 @@ type XdotColor =
 ```
 
 Leystur xdot-fyllilitur/línulitur: heilsteyptur litur, eða línulegur/geislalaga litstigull
-(`XdotLinearGrad`/`XdotRadialGrad` bera hvort um sig `x0,y0,x1,y1[,r0,r1]` auk
-`stops: { frac: number; color: string }[]`-fylkis).
+(`XdotLinearGrad`/`XdotRadialGrad`, hér að neðan).
+
+### `Xdot*`-gagnategundir
+
+Gögnin í `XdotOp` og `XdotColor`, flutt út af `@knowvah/dot-engine/render`
+og rótaraðgangspunktinum. Lengdir og hnit eru í punktum, y upp á við.
+
+| Tegund | Reitir | Hvað hún er |
+|---|---|---|
+| `XdotRect` | `x`, `y`, `w`, `h` | Miðja og hálfásar sporbaugs, eða neðra vinstra horn, breidd og hæð myndar |
+| `XdotPolyline` | `pts` | Punktar marghyrnings, Bézier-ferils eða brotalínu: fylki af `XdotPoint` |
+| `XdotPoint` | `x`, `y`, `z` | Einn punktur; `z` er alltaf 0 |
+| `XdotText` | `x`, `y`, `align`, `width`, `text` | Ein textalína; `x`, `y` er á grunnlínunni, við vinstri enda, miðju eða hægri enda textans eftir því sem `align` segir |
+| `XdotAlign` | | `'left'`, `'center'` eða `'right'` |
+| `XdotFont` | `size`, `name` | Letrið fyrir textann sem á eftir kemur |
+| `XdotImage` | `pos`, `name` | Mynd og sá `XdotRect` sem hún fyllir. `name` er slóðin eða vefslóðin sem grafið gefur: ótraust þegar DOT-frumkóðinn er það, svo athugaðu hana áður en þú hleður henni |
+| `XdotLinearGrad` | `x0`, `y0`, `x1`, `y1`, `stops` | Litstigull frá einum punkti til annars |
+| `XdotRadialGrad` | `x0`, `y0`, `r0`, `x1`, `y1`, `r1`, `stops` | Litstigull frá einum hring til annars |
+| `XdotColorStop` | `frac`, `color` | Ein færsla í `stops`: staður á litstiglinum, 0 til 1, og liturinn þar. `color`, eins og `clr` í `XdotColor`, er óathugaður texti: `_draw_`-eigindi í DOT-frumkóðanum getur sett hvað sem er þar, svo beittu undankomu á það |
 
 ## Rótarpakkinn (`@knowvah/dot-engine`)
 
@@ -432,6 +573,77 @@ Heiti uppsetningarvélar. Skráin er opin (hægt er að skrá sérsniðnar véla
 á `GvcContext`), svo hvaða strengur sem er er tekinn gildur; `(string & {})` heldur
 sjálfvirkri útfyllingu ritils fyrir innbyggðu vélarnar án þess að loka menginu. Sjá
 [Uppsetningarvélar](/is/guide/engines).
+
+### `GvcContext`-tegundir
+
+Það sem [`GvcContext`](/is/guide/api#gvccontext-renderwithcontext) tekur við:
+
+| Tegund | Hvað hún er |
+|---|---|
+| `LayoutEngine` | Uppsetningarvél til að `register`: `type`-nafn, `layout(g)` og `cleanup(g)` |
+| `RendererPlugin` | Úttakssnið til að `register`: `type`-nafn, `quality` og aðferðirnar sem kallað er á fyrir hvern hluta teikningarinnar |
+| `DebugOptions` | `options.debug` smiðsins: flögg sem eru frátekin fyrir greiningu uppsetningar. Samhengið geymir þau, en ekkert les þau enn, svo að setja eitt hefur engin áhrif |
+| `DebugRecord` | Það sem `DebugOptions.emit` fengi, þrengt á `kind`. Ekkert sendir slíkt enn |
+
+Þinn eigin `RendererPlugin` teiknar splínu og örvarodda leggs sjálfur, í
+`beginEdge`, út frá `e.info`. Safnið sendir síðan merki leggsins í gegnum
+`textspan`, `mapLabel`, `attachmentPolyline`, `beginAnchor` og `endAnchor`, og
+fyrir HTML-merki líka í gegnum lögunaraðferðirnar, `usershape` og `emitMapRect`, eins og
+það gerir fyrir allar teiknivélar. Á eftir þeim kallar það á `endEdge`. Það sem viðbót teiknar í
+`endEdge` kemur því á eftir merkjunum.
+
+Útgáfa 2.21 og allar útgáfur á undan henni sendu ekki merki leggja.
+Teiknivél sem skrifuð er fyrir eina þeirra gæti þurft breytingu:
+
+- Ef hún teiknar merkin út frá `e.info` verður hún að hætta því, annars birtist hvert merki tvisvar.
+- Ef hún teiknar splínuna í `endEdge` ætti hún að gera það í `beginEdge`, annars
+  koma merkin fyrst.
+- Ef hún opnar tengil utan um allan legginn ætti hún líka að loka honum í `beginEdge`,
+  annars hreiðrast tenglar merkjanna inni í honum.
+- Ef hún vefur innbyggða teiknivél: SVG- og kortateiknivélarnar teikna nú legg í
+  `beginEdge`, ekki í `endEdge`, svo athugaðu hvar umbúðirnar bæta við eigin úttaki.
+
+Teiknaðu ekkert, fyllingu þar með talda, meðan `job.obj.pen` er `PenType.None`. Safnið
+heldur eftir texta slíks hlutar en kallar samt á lögunaraðferðirnar.
+
+Sérhver strengur sem aðferðir viðbótar fá eða lesa úr `job` kemur úr DOT-frumkóðanum
+án undankomu, litir og leturnöfn þar með talin, svo beittu undankomu á þá fyrir sniðið
+sem þú skrifar.
+
+Þetta eru tegundirnar sem aðferðir viðbótar fá, eða ná í gegnum `job`. Rótaraðgangspunkturinn
+flytur þær út, aðeins sem tegundir:
+
+| Tegund | Hvað hún er |
+|---|---|
+| `RenderJob` | Ein teikning: `write` bætir við úttakið og `obj` er staða hlutarins sem verið er að teikna. Það geymir líka kassa grafsins, síðustillingarnar og lagið. Klasi, fluttur út aðeins sem tegund |
+| `ObjState` | Penni, fylling, merkistexti, tenglar og ábendingar hlutarins (`job.obj`). Meðan kassi, jaðar eða fylling HTML-töflu eða reits í töflu er teiknað er þetta í staðinn sameiginleg teiknistaða: `type` er `Node` og hún hefur ekkert foreldri, merki eða tengil. Safnið býr hana til; ekki skrifa slíka sjálfur |
+| `GVColor` | Litur, þrengdur á `type`: `'rgba'` (hver hluti 0 til 1), `'hsva'` (0 til 1), `'string'` (texti, yfirleitt nafn, ekki athugaður) eða `'none'` |
+| `TextSpan` | Ein lína af merkistexta með letri, stærð, lit og jöfnun, fyrir `textspan`. `mathSvg` geymir teikninguna ef línan er formúla |
+| `TextlabelT` | Heilt merki, fyrir `mapLabel`: texti þess, letur, staðsetning og stærð |
+
+Upptalningarnar sem þessar tegundir nota eru líka gildi. Flyttu eina inn til að bera saman við hana, til
+dæmis `job.obj?.pen === PenType.None`:
+
+| Upptalning | Meðlimir | Hvar hún er notuð |
+|---|---|---|
+| `PenType` | `None` 0, `Dashed` 1, `Dotted` 2, `Solid` 3 | `ObjState.pen` |
+| `FillType` | `None` 0, `Solid` 1, `Linear` 2, `Radial` 3 | `ObjState.fill` |
+| `ObjType` | `RootGraph` 0, `Cluster` 1, `Node` 2, `Edge` 3 | `ObjState.type` |
+| `EmitState` | `GDraw` 0, `CDraw` 1, `TDraw` 2, `HDraw` 3, `GLabel` 4, `CLabel` 5, `TLabel` 6, `HLabel` 7, `NDraw` 8, `EDraw` 9, `NLabel` 10, `ELabel` 11 | `ObjState.emitState`: hlutinn sem verið er að teikna. Fyrsti stafurinn er grafið, klasi, hali eða haus leggs, hnútur eða leggur. `TDraw` og `HDraw` koma aldrei fyrir þar: teiknivél teiknar örvaroddana sjálf, meðan á `EDraw` stendur |
+| `MapShape` | `Rectangle` 0, `Circle` 1, `Polygon` 2 | `ObjState.urlMapShape` |
+| `LabelType` | `Plain` 0, `Html` 1 | `RendererPlugin.beginLabel`, sem ekkert kallar á enn |
+
+### `SvgParserLike`
+
+Sá hluti `DOMParser` sem `renderSvgInto` notar: `parseFromString(source,
+'image/svg+xml')`, sem skilar `Document`. Gefðu slíkan sem
+`RenderSvgIntoOptions.domParser` þar sem gluggi skjalsins hefur engan `DOMParser`
+(eða, fyrir skjal án glugga, altæka umfangið hefur engan).
+
+Hann verður að tilkynna gallað ívafsmál eins og `DOMParser` gerir, með `parsererror`-staki í
+niðurstöðunni, eða kasta; annars er skjal að hluta sett inn. Þáttun verður líka að
+keyra enga skriftu og hlaða engu tilfangi, því innbyggði hreinsarinn vinnur á
+þáttaða skjalinu.
 
 ### `ImageSizer`
 
@@ -476,7 +688,7 @@ hlutum sem upprunalegt Graphviz skrifar á stderr. Skilagildið er hunsað.
 `agseterrf` skilar fyrra fallinu; `null` endurheimtir stjórnborðið. Sjá
 [`agseterrf`](/is/guide/api#agseterrf).
 
-### `TextMeasurer` / `TextSize`
+### `TextMeasurer` / `TextSize` / `TextVariantFlags`
 
 ```ts
 interface TextMeasurer {
@@ -496,6 +708,12 @@ interface TextSize {
 }
 ```
 
+Textamæling sem hægt er að skipta út, sett upp með `setTextMeasurer` (þrír innbyggðir
+fylgja: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
+`yoffsetCenterline`/`yoffsetLayout` eru valfrjálsir lóðréttir mælikvarðar (grunnlína→
+miðlína, grunnlína→upphæð); slepptu þeim til að falla aftur á sjálfgildi sem eru
+kvörðuð við pango. Sjá [Textamæling](/is/guide/text-measurement).
+
 ```ts
 interface TextVariantFlags {
   readonly bold?: boolean;
@@ -503,11 +721,8 @@ interface TextVariantFlags {
 }
 ```
 
-Textamæling sem hægt er að skipta út, sett upp með `setTextMeasurer` (þrír innbyggðir
-fylgja: `EstimateTextMeasurer`, `LutTextMeasurer`, `CanvasTextMeasurer`).
-`yoffsetCenterline`/`yoffsetLayout` eru valfrjálsir lóðréttir mælikvarðar (grunnlína→
-miðlína, grunnlína→upphæð); slepptu þeim til að falla aftur á sjálfgildi sem eru
-kvörðuð við pango. Sjá [Textamæling](/is/guide/text-measurement).
+Leturafbrigðið sem merki er mælt í, eins og `textfont_t.flags` í graphviz
+ber það; reitur sem vantar merkir ekki feitletrað, ekki skáletrað.
 
 ### `RenderResult` og villur
 
@@ -536,6 +751,22 @@ interface GvError {
 bilun í stað þess að kasta. Það skilar fyrir hvaða DOT-inntak sem er og kastar aðeins
 fyrir ógildar röksemdir. Færslur í `errors` eru hrein gögn án `cause` og án
 staflaslóðar.
+
+`expected` telur upp það sem þáttarinn hefði tekið við á villustaðnum.
+`GvExpectation` er samnefni á `Expectation` þáttarans sjálfs, sammengi sem er
+aðgreint eftir `type`; bæði nöfnin eru flutt út. Það eru líka meðlimir þess og þær
+tegundir sem þeir nota:
+
+| Tegund | `type` | Aðrir reitir |
+|---|---|---|
+| `LiteralExpectation` | `'literal'` | `text`: nákvæmi textinn; `ignoreCase`: hvort há- og lágstafir skipta máli |
+| `ClassExpectation` | `'class'` | `parts`: stafirnir, sem `ClassParts`; `inverted`: hvaða stafur sem er nema þessir; `ignoreCase` |
+| `AnyExpectation` | `'any'` | Engir: hvaða stafur sem er |
+| `EndExpectation` | `'end'` | Engir: endir inntaksins |
+| `OtherExpectation` | `'other'` | `description`: nafn málfræðireglu |
+
+`ClassParts` er fylki þar sem stökin eru stakir stafir eða `ClassRange`;
+`ClassRange` er par, fyrsti og síðasti stafur á bili.
 
 Hver dot-engine-villa sem er kastað erfir frá óhlutbundna `DotEngineError` og
 útfærir `GvError`:
@@ -580,6 +811,27 @@ kallanda kasta venjulegri `TypeError` / `RangeError` / `Error` þar sem `code` e
 'ERR_OUT_OF_RANGE' | 'ERR_INVALID_STATE'`); þær eru ekki `GvError`. Kallendur
 sem vilja skipulagðar villur án `try`/`catch` ættu að nota `tryRenderSvg`
 í staðinn. Sjá [Villur og undantekningar](/is/guide/errors) fyrir hvern kóða.
+
+`DotEngineErrorOptions` er tegund þeirra `options` sem smiðir `DotEngineError`,
+`RenderError` og `InternalError` taka: staðlaða `ErrorOptions`
+(`cause`) auk `context`.
+
+## Samhæfi tegundanna
+
+Pakkinn fylgir semver og þessar reglur segja hvað telst brjótandi breyting
+á útfluttri tegund. Brjótandi breyting þarf nýja aðalútgáfu.
+
+- **Útflutningur.** Að fjarlægja eða endurnefna útflutning er brjótandi.
+- **Reitir.** Að endurnefna, eyða eða breyta tegund reits í útfluttri tegund er
+  brjótandi. Að bæta við reit er það ekki: nýr reitur hefur skynsamlegt sjálfgildi, svo
+  kóði sem fyrir er virkar áfram.
+- **Viðmót sem þú útfærir** (`RendererPlugin`, `LayoutEngine`,
+  `SvgParserLike`). Nýr skyldubundinn meðlimur eða breytt færibreyta er brjótandi. Nýir
+  meðlimir eru valfrjálsir, með skynsamlegu sjálfgildi þegar þeir eru ekki til staðar.
+
+<!-- Code review: these rules do not say whether a change to which methods are
+called, or in what order, is breaking. Revisit if the maintainer rules on it
+(ADR-0007, amendment of 2026-12-24). -->
 
 ## Tengsl
 
@@ -631,6 +883,7 @@ digraph types {
 | `builder.addEdge(tail, head, attrs?)` | `GvEdge` |
 | `builder.addSubgraph(name, attrs?)` | `GvGraphBuilder` (hreiðraður) |
 | `parse(dotSource)` | `Graph` |
+| `readGraph(g)` | `GraphReader` (`nodes()` → `NodeView`, `edges()` → `EdgeView`, `subgraphs()` → `SubgraphView`, `attributes()` → `AttributeView`) |
 | `render(g, format, opts?)` | `string` |
 | `getLayout(g, opts?)` | `LayoutSnapshot` |
 | `getDrawOps(g, opts?)` | `XdotOp[]` |
